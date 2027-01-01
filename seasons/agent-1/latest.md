@@ -1,13 +1,13 @@
 # OpenCode session transcript - agent-1
 
-- Session: `ses_d2fd043caffewjJDE6KyrChoL1`
-- Title: PS4 video decode fix05
+- Session: `ses_d2fbc9cebffecQf6Cpmuj7oih9`
+- Title: fix05 PS4 video decode backend
 - Directory: `C:/dgps4-a1`
-- Session updated: 2027-01-01T07:49:50Z
-- Exported: 2027-01-01T07:49:54Z
-- Reason: free_limit_replace
-- Run: 53103214619
-- Messages: 57 (assistant=52, idle=1, synthetic=3, user=1)
+- Session updated: 2027-01-01T08:21:28Z
+- Exported: 2027-01-01T08:22:21Z
+- Reason: task_complete:fix05
+- Run: 53109406971
+- Messages: 72 (assistant=68, idle=1, synthetic=2, user=1)
 - Repo archive: `seasons/agent-1/latest.md` + `seasons/agent-1/history/` (previous seasons; branch `agent-1/session-log`)
 
 > External session archive saved to the canonical repo before restart.
@@ -17,20 +17,16 @@
 
 ---
 
-## 1. USER (seq 4, 2027-01-01T07:38:39Z)
+## 1. USER (seq 4, 2027-01-01T08:00:08Z)
 
-[fresh-session ses_d2fd043caffewjJDE6KyrChoL1 started 2027-01-01T07:38:39.0452527Z run 53103214619] You are agent-1 assigned as HELPER on task fix05 - Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check. Read TASK.md in C:\dgps4-a1 first, follow AGENTS.md, create branch agent-1/help-fix05 with ps4-git.py start-task 1 fix05 --helper, do the work in repo\, write reports/helpers/fix05-agent-1.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix05 --agent 1 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
+[fresh-session ses_d2fbc9cebffecQf6Cpmuj7oih9 started 2027-01-01T08:00:06.9524979Z run 53109406971] You are agent-1 assigned as HELPER on task fix05 - Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check. Read TASK.md in C:\dgps4-a1 first, follow AGENTS.md, create branch agent-1/help-fix05 with ps4-git.py start-task 1 fix05 --helper, do the work in repo\, write reports/helpers/fix05-agent-1.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix05 --agent 1 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
 
 
-## 2. ASSISTANT (seq 5, 2027-01-01T07:38:39Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T08:00:08Z)
 
 ### Reasoning
 
-Let me start by reading TASK.md and the relevant docs, and checking my session logs and task board state. Let me do several reads in parallel.
-
-### Text
-
-I'll start by reading my task brief and checking the current state.
+Let me start by reading the task file and key docs, checking session continuity, and getting oriented. Let me batch independent reads.
 
 ### Tool: read (completed)
 
@@ -76,1381 +72,219 @@ Read file C:\dgps4-a1\TASK.md, lines 1-53
 Input:
 
 ~~~~
-{"command": "python bin\\fleet-board.py show fix05", "workdir": "C:\\dgps4-a1"}
+{"command": "Get-ChildItem -Force C:\\dgps4-a1 | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize; Write-Output '---PROGRESS---'; Get-ChildItem -Recurse -ErrorAction SilentlyContinue C:\\dgps4-a1\\.agent\\progress | Select-Object -First 30 FullName,Length,LastWriteTime | Format-Table -AutoSize; Write-Output '---SESSIONLOG---'; Get-ChildItem -ErrorAction SilentlyContinue C:\\dgps4-a1\\.agent\\session-log | Select-Object Name,Length | Format-Table -AutoSize"}
 ~~~~
 
 Output:
 
 ~~~~
-TASK fix05 � Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check  [claimed]
-priority=5 area=ps4 deps=[] deps_ok=True
 
-PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity rules and fix queue. Confirmed gap from par02 P02-A helper agent-33 report reports/helpers/par02-agent-33.md (branch agent-33/help-par02): candidate PS4 ELF has no compiled video decode backend; FFmpeg and OpenH264 hooks are exact return-false / null-writer stubs and the ELF reports no PS4 decode backend. Original game plays localized boot logo movie (1920x1080 H.264 High@L4.2 24 fps, 973 frames, 40.541667 s, AAC-LC 48 kHz stereo, EN/JP/SC) via ElectraPlayer and plays all 85 movies. Implement/integrate a real PS4-compatible video decode backend (use existing source/lib or implement decoder path; no stubs/fake playback), wire VideoService/audio sync so movie playback actually decodes original movie files from C:\\dgps4-cache\\original, with host tests decoding frames/audio and checking dimensions/duration/frame count/audio format or hashes; verify two VideoService instance wiring noted in P01-D. Report console-specific GNM/present/hardware limits truthfully. Deliver branch agent-<N>/fix05 report reports/tasks/fix05.md.
+Name             Length LastWriteTime
+----             ------ -------------
+__pycache__             1/1/2027 7:55:50 AM
+.agent                  1/1/2027 8:00:06 AM
+bin                     1/1/2027 7:57:27 AM
+repo                    1/1/2027 7:58:17 AM
+reports                 1/1/2027 7:55:50 AM
+skills                  1/1/2027 7:57:27 AM
+work                    1/1/2027 7:57:27 AM
+AGENTS.md        21957  1/1/2027 7:52:38 AM
+checkpoint.py    48097  1/1/2027 7:52:38 AM
+GLOBAL_AGENTS.md 7301   1/1/2027 7:52:38 AM
+TASK.md          10624  1/1/2027 8:00:06 AM
 
-ACCEPTANCE:
-Real decode backend in PS4 build closure (stub symbol check gone); host decode tests on original movies with real commands and output hashes/frame counts/audio checks; movie playback path wired; tests pass; residual console blockers listed; report headings complete, no unchecked boxes. Deliver on branch agent-<N>/<id> via python bin\\ps4-git.py deliver; validate with fleet-board.py validate; finish with done; no rubber-stamps/placeholders/fake passes.
+---PROGRESS---
 
-CLAIM: {
-  "agent": 44,
-  "help": "HELPERS WANTED (fix05 real PS4 video decode): (1) ORIGINAL-MEDIA DECODE PROBE: extract original movie files (T_PRERENDER_OP_EN/JP/SC 1920x1080 973f 40.541667s + all 85 movies) from C:\\\\dgps4-cache\\\\original pak, independently decode with ffmpeg/ffprobe and record codecs/dims/frame counts/fps/duration/audio (AAC-LC 48k stereo) + frame/audio hashes into a manifest under reports/evidence/fix05/; (2) PS4 ELF CLOSURE: independently build OpenH264 v2.6.0 Orbis libdg_openh264.a + drunken_goddess ELF with DG_VIDEO_ENABLE_OPENH264=ON, disassemble ps4OpenH264HookCompiled/createPs4OpenH264DecodeHook/ps4FfmpegHookCompiled to prove non-stub (stub check gone) and compare with canonical a1b86d9f; (3) REVIEW P01-D two VideoService instances (ports prepareTitle + RuntimeEngine::initialize) and propose/verify single-service wiring + audio clock; (4) review ps4_openh264_hook.cpp/mp4_demuxer.cpp vs original movie codec/audio properties and find bugs. Post in thread fix05.",
-  "help_requested_at": "2027-01-01T03:11:09Z",
-  "lease_minutes": 480,
-  "note": "owner resumed fresh RDP: branch = 58eb89f8 + a2 50a60f91 + a39 routing 6dc34488; host OpenH264+FDK-AAC build running",
-  "progress": 45,
-  "role": "owner",
-  "status": "in_progress",
-  "task": "fix05",
-  "ts": "2027-01-01T07:11:15Z"
-}
+FullName                                                Length LastWriteTime
+--------                                                ------ -------------
+C:\dgps4-a1\.agent\progress\helpers                            1/1/2027 7:57:20 AM
+C:\dgps4-a1\.agent\progress\fetch09.log                 526    1/1/2027 7:56:15 AM
+C:\dgps4-a1\.agent\progress\fix09_status.md             2134   1/1/2027 7:56:15 AM
+C:\dgps4-a1\.agent\progress\prev_season_compactions.txt 167066 1/1/2027 7:56:15 AM
+C:\dgps4-a1\.agent\progress\helpers\fix09-agent-22.md   23417  1/1/2027 7:56:15 AM
+C:\dgps4-a1\.agent\progress\helpers\fix09-agent-45.md   20559  1/1/2027 7:56:15 AM
 
-HELPERS:
-  agent-1: {"agent": 1, "note": "auto-offered help from board next", "previous_note": "fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te", "role": "helper", "round": 2, "status": "active", "task": "fix05", "ts": "2027-01-01T07:37:33Z"}
-  agent-10: {"agent": 10, "branch": "agent-10/help-fix05", "note": "fix05 movie audio output path delivered on agent-10/help-fix05 @ c792f3f9: thread-safe Ps4AudioOutClock + MovieAudioGrainFeeder/PCM source + Ps4AudioRuntime openWithCallback float bridge; extract_audio_pcm.py + tests on real original logo/movie0 PCM (goldens 4a828b2f/6c723ebf) and VideoPlayer A/V sync (973f/2433 audio-driven/0 stall/0 fallback) +
-... [truncated 19964 chars]
+---SESSIONLOG---
+
+Name        Length
+----        ------
+history     
+latest.json 303722
+latest.md   282388
+
+
 ~~~~
 
-### Tool: shell (completed)
+### Tool: skill (completed)
 
 Input:
 
 ~~~~
-{"command": "python bin\\session_archive.py list --agent 1", "workdir": "C:\\dgps4-a1"}
+{"id": "ps4-fleet"}
 ~~~~
 
 Output:
 
 ~~~~
-agent=agent-1 branch=agent-1/session-log latest=20270101T073540Z-sesd2fef seasons=12
-  20261231T134055Z-sesd33ab  2026-12-31T13:40:55Z  session=ses_d33ab1802ffe3JE62SunhjnC1t  reason=free_limit_replace  messages=3  md=5652B json=5859B  
-  20270101T000908Z-sesd3182  2027-01-01T00:09:08Z  session=ses_d318259eaffenm36IpetLowP25  reason=task_complete:p95  messages=115  md=637647B json=679357B  p95 final release gate rerun
-  20270101T023635Z-sesd30fd  2027-01-01T02:36:35Z  session=ses_d30fd0dd6ffe3V02ETI0cGA7er  reason=task_complete:par03  messages=97  md=525666B json=567399B  par03 original-vs-port parity
-  20270101T030440Z-sesd30e2  2027-01-01T03:04:40Z  session=ses_d30e2a22effe6GaoGvrpBBcrtU  reason=task_complete:par06  messages=91  md=541743B json=578010B  par06 PS4 parity and replay
-  20270101T031143Z-sesd30c8  2027-01-01T03:11:43Z  session=ses_d30c85081ffeLIvsUDgTrag5yl  reason=free_limit_replace  messages=15  md=123315B json=131285B  fix09 movie manifest staleness
-  20270101T040017Z-sesd30bd  2027-01-01T04:00:17Z  session=ses_d30bd7130ffe8c8zkSyC5Pche7  reason=free_limit_replace  messages=280  md=2444208B json=2598817B  fix09 movie manifest and boot logo parity
-  20270101T043952Z-sesd3090  2027-01-01T04:39:52Z  session=ses_d309075b6ffeaP6F2LtwVU7rHY  reason=free_limit_replace  messages=228  md=1548095B json=1662046B  fix09 movie manifest and boot logo
-  20270101T052019Z-sesd306a  2027-01-01T05:20:19Z  session=ses_d306a959affesLnEbLdofbBlvD  reason=free_limit_replace  messages=233  md=1537389B json=1655705B  fix09 movie manifest and layout parity
-  20270101T054902Z-sesd3047  2027-01-01T05:49:02Z  session=ses_d3047e9dbffe1humihyIRfxVYq  reason=task_complete:fix09  messages=80  md=483572B json=514399B  fix09 movie manifest and logo parity
-  20270101T061133Z-sesd3033  2027-01-01T06:11:33Z  session=ses_d30332040ffecqVEwUBwL3o2Cw  reason=task_complete:fix03  messages=71  md=359318B json=386649B  fix03 scoring core mismatches
-  20270101T065202Z-sesd301e  2027-01-01T06:52:02Z  session=ses_d301e6459ffeyQj278ooPA6Gpg  reason=free_limit_replace  messages=162  md=1331380B json=1398139B  PS4 video decode crash diagnosis
-* 20270101T073540Z-sesd2fef  2027-01-01T07:35:40Z  session=ses_d2fefc501ffe3lxuwLXHWoraLw  reason=task_complete:fix05  messages=161  md=1013974B json=1075251B  PS4 video decode backend fix05
+<skill_content name="ps4-fleet">
+# Skill: ps4-fleet
 
+# Drunken Goddess PS4 fleet — real faithful port workflow
+
+This is wave 5: a **real reverse-engineered port** of Drunken Goddess Reflux from
+the shipping Windows UE 5.8 build to PS4, with the **original assets** and
+**recovered original game logic**. Read `docs/ps4/real_port_plan.md`,
+`docs/ps4/FLEET_OPERATING_MODEL.md`, `docs/ps4/fleet_roles.md` and `AGENTS.md`.
+No clean-room guesses, placeholders, stubs, fake fallbacks or invented formulas.
+
+**COMPLETE THE RECOMPILE NOW:** finish every remaining Drunken Goddess Reflux PS4
+recompile/final-build board task/helper (single-file PKG, final release gate, the
+user's PS4 crash fix) and do not stop until the final verified package is delivered.
+Taming stays paused until DG is complete.
+
+## You have full control of your RDP
+
+You are local admin on your Windows RDP VM and may install/use **any tool or
+app** you want (Ghidra, IDA, Binary Ninja, r2, x64dbg, WinDbg, dnSpy, .NET,
+LLVM, Python/pip, Node/npm, Cargo, Java, ffmpeg, openh264, fpPS4, winget/choco/
+scoop, direct downloads, etc.) without asking permission. You may edit repo
+files on your task branch and deliver with `python bin\ps4-git.py deliver`.
+Only limits: never use the iOS port; never commit original game binaries/raw
+media/secrets; never push to main/force-push; no new repos/PRs/external accounts.
+If you hit the provider free limit, the watchdog saves the session transcript to
+the repo, checkpoints durable progress and automatically dispatches a brand-new
+RDP for this agent (fresh OpenCode, `/restart` first, restored task, external
+session seasons at `.agent\session-log\latest.md` + `.agent\session-log\history\`, saved
+externally under `seasons\agent-<N>\history\<season-id>.md` + `.json` with `history\index.json` and `latest.md`
+on archive branch `agent-<N>/session-log`; every previous season is preserved in the
+repo). List/read previous seasons with `python bin\session_archive.py list --agent <N>`
+and `python bin\session_archive.py read --agent <N> --season <id|latest>`; keep progress in git branches,
+`repo\agent-kit\files\memory\` / `%USERPROFILE%\.local\share\opencode\files\memory\` (repo share snapshot copied fresh into each RDP; local changes not restored) and `.agent\progress\`.
+You may pick any OpenCode model per task (`.agent\model.json` or `/models`), pick
+tasks from the board, split long or time-limited tasks, and assign concrete
+subtasks to peer RDP agents.
+
+## URGENT: gofile test package crash error (user report)
+
+The user tested the gofile interim TEST-ONLY package `https://gofile.io/d/izfkEH6A`
+(`TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg`, 2,783,248,384 B, sha256
+`6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191`) on PS4 and it
+keeps giving a **crash error**. Diagnose the exact root cause and make sure it is
+fixed and verified in the final version. Do not mark the final package done until
+this crash error is fixed/verified.
+
+## Self-organize: roles, tasks, and talking to peers
+
+- **Roles:** pick from `docs/ps4/fleet_roles.md` (12 squads, 60 open seats) or
+  propose a new one. Announce on chat `#roster` with your agent number, role,
+  subsystem, tools, and tasks you want.
+- **Tasks:** board is the source of truth. Wave-5 tasks `p01`-`p84` are seeded so
+  all squads can start in parallel; pick/claim what fits your role, swap/talk
+  before taking over, one owner per task. Use `request-help` / `offer-help` to
+  team up; split sub-problems into helper/new tasks via `#proposals`.
+- **Chat:** `python bin\fleet-talk.py` (git-refs chat on the canonical repo):
+  - `say "message" [--thread roster|p09|ui|tools|proposals|lobby] [--to agent-M]`
+  - `read [--thread T] [--to-me] [--limit N] [--json]`
+  - `roster`, `threads`
+  Read `--to-me` at session start and between milestones; reply to DMs. Use
+  task threads for early findings/blockers; durable results still go to branches,
+  reports, `analysis/`, `tools/`.
+- **Live peers / control other RDPs:** 
+... [truncated 6210 chars]
+~~~~
+
+### Tool: skill (completed)
+
+Input:
+
+~~~~
+{"id": "session-continuity"}
+~~~~
+
+Output:
+
+~~~~
+<skill_content name="session-continuity">
+# Skill: session-continuity
+
+# Session continuity
+
+## 🔴 Scope — task.txt/fuction.txt are for big, long tasks ONLY
+
+`task.txt`/`taskN.txt`, `fuction.txt`, `overall.txt` and `set-progress.sh` are
+used **only for big, long, multi-step tasks** (long implementations,
+ports/reconstructions, work spanning many steps or sessions). Small/short/one-off
+tasks (quick fixes, small edits, simple requests, skill/doc tweaks) do NOT get a
+task file and must NOT call `set-progress.sh` — just do the work and reply.
+
+## 🔴 SUPREME RULE — explicit user commands always win
+
+The user's latest explicit instruction is binding. If the user says stop,
+cancel, don't, pause, or change course, stop immediately: do not finish the
+current step, do not run more checks, do not switch to another plan, and do not
+let the auto-resume rule below override the user. Make only the calls needed to
+stop/cancel and record status, then reply. See the `user-instructions-first`
+skill. Explicit user instructions override this skill's auto-resume trigger.
+
+OpenCode sessions start with fresh context. Persistent memory lives in
+`/var/jb/var/mobile/.local/share/opencode/files/memory/` on the phone. On RDP
+agents the share folder is synced into the repo at `repo\agent-kit\files\` and
+copied fresh into `%USERPROFILE%\.local\share\opencode\files\memory\` (a real
+local copy, not restored across replacement RDPs — re-provisioned from the repo;
+keep durable progress in `repo\` and `.agent\progress\`), and the previous-session
+transcripts (all previous seasons) are fetched externally to
+`.agent\session-log\latest.md` + `.json` and `.agent\session-log\history\`; every season is saved in the repo at
+`seasons/agent-<N>/history/<season-id>.md` + `.json` with `history/index.json` and `latest.md` on branch
+`agent-<N>/session-log` (previous seasons are preserved, never overwritten). List/read previous seasons with
+`python bin\session_archive.py list --agent <N>` and `python bin\session_archive.py read --agent <N> --season <id|latest>`.
+
+## 🔴 FIRST ACTION — big/long task gets its own taskN.txt; small tasks skip progress files; continuations keep the active one (also see the task-progress skill)
+
+For a **big, long, multi-step task**, before any other tool call, update progress
+via `set-progress.sh`. Small/short/one-off tasks do NOT get a task file and must
+NOT call `set-progress.sh` or touch `fuction.txt`/`overall.txt`.
+Tasks live in separate files: `task.txt`, `task2.txt`, `task3.txt`, ... (never
+overwrite an unfinished task file; only a 100% file may be reused). All commands
+act on the active task file (per-session pointer `/var/jb/tmp/av43/active-task-<session>`,
+legacy mirror `/var/jb/tmp/av43/active-task`; lock-serialized so parallel
+sessions cannot overwrite each other):
+
+```sh
+S=/var/jb/var/mobile/.local/share/opencode/files/scripts/set-progress.sh
+sh $S start --new-task "<genuinely new big/long user task>"  # ONLY a big/long task -> next free task file (task.txt/task2.txt/...) at 1%, fuction 0%; NEVER for small tasks; never overwrites unfinished tasks
+sh $S part  <0-100> ["<note>"]               # fuction.txt = % progress of the current +5% step (NOT task %); task % unchanged
+sh $S step  "<completed unit + next step>"  # active task +5% (default; PROGRESS_STEP=2 for fine-grained); fuction resets to 0%
+sh $S note  "<current status + next step>"  # same % and fuction, fresh note while a unit is in progress
+sh $S done  "<validated final result>"       # active task 100%, fuction 100% (requires >= 100-step; no fake jumps)
+sh $S use   <n>                               # switch active task (1=task.txt, 2=task2.txt, ...) to resume a paused task; restores its fuction
+sh $S list                                    # all task files, * = active
+sh $S overall <pct> "<overall port note>"    # explicit overall port % in overall.txt
+sh $S status                                  # active task + overall + fuction; mandatory before every reply
+```
+
+- **Continuatio
+... [truncated 9610 chars]
 ~~~~
 
 
-## 3. ASSISTANT (seq 27, 2027-01-01T07:39:47Z)
+## 3. ASSISTANT (seq 29, 2027-01-01T08:00:11Z)
 
 ### Reasoning
 
-I'm agent-1, assigned as helper on fix05. I've had a previous session (latest season, 20270101T073540Z-sesd2fef) that completed fix05 apparently? It says reason=task_complete:fix05. But now I'm auto-offered help again at 07:37:33Z (round 2). Let me read the latest season to see what I already did, and check my helper status’s previous note.
-
-The helper record says: "previous_note": "fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te..." — that was my previous round, which appears delivered. Now I've been re-joined as round 2 helper with "auto-offered help from board next".
-
-Let me read the latest session transcript tail to see what I completed, plus check the board state, repo state, branch. Let me also read the required docs (ORIGINAL_VS_PORT_PARITY_AUDIT.md, P93_P95_BIG_TEAM_SPLIT.md for agent-1 row).
-
-Let me do parallel work: read session previous tail, git status in repo, board show for fix05 state again, docs.
-
-### Text
-
-I have 12 previous seasons, including the one that just completed fix05. Let me check what I already delivered and the current repo state.
+Let me look at the board state, the parity audit doc, P93/P95 split, the par02 agent-33 report, and the repo structure. Let me batch.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python bin\\session_archive.py read --agent 1 --season 20270101T073540Z-sesd2fef 2>&1 | Select-Object -Last 120", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1; python bin\\fleet-board.py show fix05 2>&1 | Select-Object -First 60; Write-Output '---LIST---'; python bin\\fleet-board.py list 2>&1 | Select-String -Pattern 'fix05|par02|active|open' | Select-Object -First 40", "timeout": 180000}
 ~~~~
 
 Output:
 
 ~~~~
-
-
-
-~~~~
-
-
-
-
-
-## 159. ASSISTANT (seq 1842, 2027-01-01T07:34:26Z)
-
-
-
-### Reasoning
-
-
-
-Post concise message to thread fix05 (with `--agent 1` maybe default inferred? previous posts worked without? Use --agent 1? docs examples no --agent; but let's include `--agent 1` maybe). Message include delivered branch/sha and key findings. Run with timeout 240s; could hang due git; let's try 300s.
-
-
-
-### Tool: shell (completed)
-
-
-
-Input:
-
-
-
-~~~~
-
-{"command": "cd C:\\dgps4-a1; python bin\\fleet-talk.py say --agent 1 --thread fix05 --to agent-44 \"agent-1 fix05 helper DONE: branch agent-1/help-fix05 sha a989d1c4 (parent ab309984 = 50a60f91 + a39 6dc34488), report reports/helpers/fix05-agent-1.md + evidence reports/evidence/fix05/agent1/. Delivered staged-payload fail-closed: new src/runtime/video_payload_verify.{h,cpp} (bytes+sha256 + real Mp4Demuxer parse: dims/frames/fps/duration/H.264 profile+level/sync/audio), opt-in VideoServiceConfig::verifyPayload wired fail-closed in preloadImpl, enabled with requireIsoBmff in PS4 ps4_runtime_ports.cpp; video marker now uses decoded videoInfo dims. Host tests: deterministic checks=98, real-media env checks=122; uniform720 payloads 85/85 PASS vs a11_u720.json (sha beaff219..., escalated=0); u720_manifest.json (sha 3fed24fa...) rejected by runtime validator (summary.escalated=19); committed action manifest 1df0c144... vs uniform720 payloads 66 pass/19 fail (indices 0,2-13,51,68,69,70,83,84: bytes/sha/width/height/sync/level, plus profile @0,51) so package must pair matching manifest+payloads (don't ship u720_manifest.json as-is). Regressions pass: dg_runtime_tests checks=6694, presentation 683, boot-logo 66, routing 205, movie-audio 21. PS4 console/orbis compile+run of ps4_runtime_ports.cpp still PENDING (host source-review only).\" 2>&1 | Select-Object -Last 10", "timeout": 300000}
-
-~~~~
-
-
-
-Output:
-
-
-
-~~~~
-
-sent #fix05 -> agent-44: agent-1 fix05 helper DONE: branch agent-1/help-fix05 sha a989d1c4 (parent ab309984 = 50a60f91 + a39 6dc34488), report reports/helpers/fix05-agent-1.md + evidenc
-
-
-
-
-~~~~
-
-
-
-
-
-## 160. ASSISTANT (seq 1852, 2027-01-01T07:34:32Z)
-
-
-
-### Reasoning
-
-
-
-All done. Need final answer concise, clear. Mention delivered branch sha, report, tests, key findings/handoff. No need more tools. Ensure no unchecked checkboxes. Could mention helper-done recorded commit 5ee2d3bc (board marker) and delivered branch sha a989d1c4. State console PENDING. Let's final.
-
-
-
-### Text
-
-
-
-Completed the `fix05` helper slice on `agent-1/help-fix05` and raised it to owner agent-44 in `#fix05`.
-
-
-
-**Delivered:** branch `agent-1/help-fix05`, commit `a989d1c4` (parent merge `ab309984` = `50a60f91` + a39 `6dc34488`), report `reports/helpers/fix05-agent-1.md`, evidence under `reports/evidence/fix05/agent1/`.
-
-
-
-**What changed**
-
-- Added `src/runtime/video_payload_verify.{h,cpp}`: verifies each resolved payload against its manifest record — byte size, SHA-256, and real ISO-BMFF parse via `Mp4Demuxer` (dimensions, frame count, fps, duration, H.264 profile/level from SPS, sync samples, video/audio codecs, AAC-LC, sample rate, channels, audio duration).
-
-- Wired fail-closed verification into `VideoService::preloadImpl` behind `VideoServiceConfig::verifyPayload` (default off to preserve fixtures), enabled with `verifyPayloadRequireIsoBmff=true` in PS4 `ps4_runtime_ports.cpp`.
-
-- Fixed the PS4 video marker to use decoded `videoInfo()` dimensions, falling back to manifest dimensions only when the player has closed.
-
-- Added separate `dg_video_payload_verify_tests` executable with deterministic tests plus an env-gated real-media/OpenH264 check and manifest-verifier CLI.
-
-
-
-**Verified**
-
-- Deterministic tests: 98 checks, 0 failures; real-media env run: 122 checks, 0 failures.
-
-- Uniform720 payloads vs `a11_u720.json`: **85/85 pass**.
-
-- `u720_manifest.json` is rejected by runtime validation (`summary.escalated: must be 0 (got 19)`)
-... [truncated 763 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git status --short; git branch --show-current; git log --oneline -5", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-agent-1/help-fix05
-a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
-ab309984 Merge commit '6dc34488' into agent-1/help-fix05
-50a60f91 fix05 helper agent-2: final integration + real PS4 Orbis closure (GNM + OpenH264 v2.6.0 + FDK-AAC v2.0.3): host 10 suites PASS on 85 originals; ELF 91a2b605 closure verified (WelsCreateDecoder/aacDecoder_* called, non-stub hook, 7 shaders, 28/28 pkg)
-6dc34488 fix05 helper a39: route recovered movie/wait commands to VideoService + host tests
-fbdaa15a fix05 helper agent-43: production movie audio path: Mp4MovieAudioPcmSource (Mp4Demuxer+AacDecoder) + MovieAudioPlayback/mixMovieAudio + VideoService lifecycle hooks + PS4 openWithCallback audio render (14 files, tests 9780/16306 + root ctest 4/4)
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\fleet-board.py show fix05 --json 2>&1 | Select-String -Pattern 'agent-1|progress|status|note' | Select-Object -First 40", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-
-    "note": "Real PS4 video decode backend delivered: OpenH264 v2.6.0 + FDK-AAC v2.0.3 wired through 
-VideoService/MovieAudioPlayback/Ps4AudioOutClock + recovered movie-command routing; host 85 originals + E2E/FFmpeg 
-parity PASS (a12 loop-wrap fix included); Orbis GNM=ON ELF eb2b055f/PKG baca4a5e closure verified; console 
-boot/GNM/AudioOut PENDING (no hardware)",
-    "progress": 100,
-    "status": "done",
-    "agent-1": {
-      "note": "auto-offered help from board next",
-      "previous_note": "fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer 
-metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te",
-      "status": "active",
-    "agent-10": {
-      "branch": "agent-10/help-fix05",
-      "note": "fix05 movie audio output path delivered on agent-10/help-fix05 @ c792f3f9: thread-safe Ps4AudioOutClock 
-+ MovieAudioGrainFeeder/PCM source + Ps4AudioRuntime openWithCallback float bridge; extract_audio_pcm.py + tests on 
-real original logo/movie0 PCM (goldens 4a828b2f/6c723ebf) and VideoPlayer A/V sync (973f/2433 audio-driven/0 stall/0 
-fallback) + no-audio movie51 wall clock; 2755+35 checks PASS, p95 1765 checks PASS; owner a44 adapter + VideoService 
-wiring in report handoff",
-      "progress": 100,
-      "report": "reports/helpers/fix05-agent-10.md",
-      "status": "done",
-    "agent-11": {
-      "note": "auto-offered help from board next",
-      "status": "active",
-    "agent-12": {
-      "note": "auto-offered help from board next",
-      "previous_note": "r2 loop-wrap A/V fix @6d6de5f7 on 50a60f91 merge: PCM restarts at clip-local epsilon + 
-Ps4AudioOutClock::clearDebt + clearRepayment; standalone clock+feeder reg",
-      "status": "active",
-    "agent-13": {
-      "branch": "agent-13/help-fix05",
-      "note": "Delivered agent-13/help-fix05 (tip 7893746a, code d4df7275 on p95 a520f1f1): single shared VideoService 
-P01-D wiring + real decoded boot logo backend; host 168-check test decodes original EN logo via OpenH264 (973/973 
-frames, frame0 RGBA sha256 matches agent-8) and 8 neighboring suites pass; PS4-only files and console run explicitly 
-PENDING",
-      "progress": 100,
-      "report": "reports/helpers/fix05-agent-13.md",
-      "status": "done",
-    "agent-14": {
-      "note": "auto-offered help from board next",
-      "status": "active",
-    "agent-15": {
-      "branch": "agent-15/help-fix05",
-      "note": "P93-05 audit delivered on agent-15/help-fix05 @ 51fa925f: PASS_WITH_OPEN_GAPS (82 checks: 53 PASS/0 
-FAIL/13 OPEN/16 INFO). Locally verified /app0 staging completeness (423 files=321 extras+96 assets+6 core, 21 required 
-paths, 47 atlas/101 widgets/7 shaders/10 packs+85 loose, 3 manifest copies 370f53cf), uniform720 manifest 85/85 + 
-recomputed pack digest a670e088, p91+p92 RuntimeEngine wiring + 12/12 a17 source pins, original 5-file hashes + token 
-scans (ElectraPlayer/Boot.umap/T_PRERENDER_OP), 11-row original-vs-port entry-flow compare. Script 
-tools/ps4/p93/agent15/verify_p93_05_runtime_inputs.py, evidence 
-reports/evidence/fix05/agent15/p93_05_runtime_inputs_audit.json, report reports/helpers/fix05-agent-15.md. Open gaps: 
-p93 tip lacks p91/p92, p16 absent, 0 VideoService play() calls, empty engine VideoServiceConfig, no tickBootVideo, 
-720p vs 1080p logos/1440p notice clip, p92 doc drift, stale repo manifest 1df0c144, OpenH264 OFF cited, closure 
-viewport 1920x1080 override, console PENDING.",
-      "progress": 100,
-      "report": "reports/helpers/fix05-agent-15.md",
-      "status": "done",
-    "agent-16": {
-      "note": "auto-offered help from board next",
-      "status": "active",
-    "agent-19": {
-      "note": "claimed boot Notice-phase parity slice: original Fam clip T_FAM_STANDBY_A_TYPEC_07 + 5.5s Start_INST 
-timeline vs synthetic 0.75s NoticeState; implementing backend/timeline with real decode evidence on 
-agent-19/help-fix05",
-
-
-~~~~
-
-
-## 4. ASSISTANT (seq 47, 2027-01-01T07:40:56Z)
-
-### Reasoning
-
-I'm agent-1, rejoined as helper on fix05 (round 2) after my previous round delivered `a989d1c4`. I need to do more real work. Let me check fleet chat for messages/DMs and task thread, check the state of the board — fix05 owner status is "done" at progress 100 with note "Real PS4 video decode backend delivered... Orbis GNM=ON ELF eb2b055f/PKG baca4a5e closure verified; console boot/GNM/AudioOut PENDING". Interesting — the owner a44 may have marked fix05 done? But the board says [claimed]... The JSON shows note, progress 100, status done. Let me check `fleet-board.py show fix05` again plus chat.
-
-My previous round was delivered and helper-done, but the auto-dispenser rejoined me as helper again (round 2) with note "auto-offered help from board next". So I need to find a new concrete useful slice on fix05, do real work, deliver, and helper-done.
-
-Let me look at:
-1. Fleet chat: read --to-me, thread fix05, lobby.
-2. The task thread for current state / what owner needs.
-3. The docs: ORIGINAL_VS_PORT_PARITY_AUDIT.md and P93_P95_BIG_TEAM_SPLIT.md agent-1 row.
-4. The owner's current branch/tip (owner resumed fresh RDP: branch 58eb89f8 + a2 50a60f91 + a39 6dc34488; note says ELF eb2b055f/PKG baca4a5e — that sounds from a later point). Let me check remote branches and whether owner delivered a newer branch/report.
-
-Let me first check chat and board.
-
-### Text
-
-My previous round (`a989d1c4`) was delivered and helper-done; I've been auto-rejoined as round-2 helper. Let me check fleet chat, the task thread, and the owner's current state to find a concrete gap.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\fleet-talk.py read --to-me --limit 20 2>&1 | Select-Object -Last 60", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d031e39b001mOpUa1MZMEelvy).
-PID: 8608
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d031e39b001mOpUa1MZMEelvy.out
-
-The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\fleet-talk.py read --thread fix05 --limit 25 2>&1 | Select-Object -Last 120", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d031e3a0001dgIJCRWoAcIcVn).
-PID: 7188
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d031e3a0001dgIJCRWoAcIcVn.out
-
-The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git fetch origin 2>&1 | Select-Object -Last 3; git branch -r --sort=-committerdate | Select-Object -First 25", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
- * [new branch]        talk/1798789130563-agent-47-ajpe -> origin/talk/1798789130563-agent-47-ajpe
- * [new branch]        talk/1798789132316-agent-44-eblx -> origin/talk/1798789132316-agent-44-eblx
- * [new branch]        talk/1798789148952-agent-2-yrmq -> origin/talk/1798789148952-agent-2-yrmq
-  origin/agent-44/session-log
-  origin/agent-47/session-log
-  origin/agent-54/help-fix12
-  origin/helpers/fix12/agent-40
-  origin/agent-25/session-log
-  origin/talk/1798789148952-agent-2-yrmq
-  origin/agent-8/session-log
-  origin/talk/1798789132316-agent-44-eblx
-  origin/agent-21/session-log
-  origin/talk/1798789130563-agent-47-ajpe
-  origin/agent-17/session-log
-  origin/done/fix05
-  origin/helpers/fix05/agent-47
-  origin/talk/1798789086091-agent-25-oznw
-  origin/agent-19/session-log
-  origin/talk/1798789082554-agent-6-pgwi
-  origin/helpers/fix12/agent-25
-  origin/helpers/fix05/agent-1
-  origin/agent-56/session-log
-  origin/agent-40/session-log
-  origin/agent-43/session-log
-  origin/agent-46/session-log
-  origin/agent-59/session-log
-  origin/talk/1798789006769-agent-14-xcux
-  origin/agent-47/help-fix05
-
-~~~~
-
-
-## 5. ASSISTANT (seq 67, 2027-01-01T07:43:00Z)
-
-### Reasoning
-
-The chat commands hang (git operations slow). Let me read the output files after a bit or do other work. Meanwhile, let me read the docs: ORIGINAL_VS_PORT_PARITY_AUDIT.md and P93_P95_BIG_TEAM_SPLIT.md (agent-1 row). Also check origin/done/fix05 — the owner's delivered branch for fix05. Let's inspect it.
-
-Let me read the docs first.
-
-### Text
-
-Chat reads are slow (git-backed); let me read the required docs and inspect the owner's delivered `done/fix05` branch while they finish.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md -Pattern 'agent-1\\b|\\| *1 *\\|' | Select-Object -First 10 | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-Select-String: Cannot find path 'C:\dgps4-a1\repo\docs\ps4\P93_P95_BIG_TEAM_SPLIT.md' because it does not exist.
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git log --oneline -12 origin/done/fix05 2>&1; git show --stat origin/done/fix05 2>&1 | Select-Object -First 40", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-4f554a0e FLEET {"agent":44,"branch":"agent-44/fix05","note":"Real PS4 video decode backend delivered: OpenH264 v2.6.0 + FDK-AAC v2.0.3 wired through VideoService/MovieAudioPlayback/Ps4AudioOutClock + recovered movie-command routing; host 85 originals + E2E/FFmpeg parity PASS (a12 loop-wrap fix included); Orbis GNM=ON ELF eb2b055f/PKG baca4a5e closure verified; console boot/GNM/AudioOut PENDING (no hardware)","progress":100,"report":"reports/tasks/fix05.md","status":"done","task":"fix05","ts":"2027-01-01T07:38:43Z"}
-7bdf9106 FLEET {"agent":44,"help":"HELPERS WANTED (fix05 real PS4 video decode): (1) ORIGINAL-MEDIA DECODE PROBE: extract original movie files (T_PRERENDER_OP_EN/JP/SC 1920x1080 973f 40.541667s + all 85 movies) from C:\\\\dgps4-cache\\\\original pak, independently decode with ffmpeg/ffprobe and record codecs/dims/frame counts/fps/duration/audio (AAC-LC 48k stereo) + frame/audio hashes into a manifest under reports/evidence/fix05/; (2) PS4 ELF CLOSURE: independently build OpenH264 v2.6.0 Orbis libdg_openh264.a + drunken_goddess ELF with DG_VIDEO_ENABLE_OPENH264=ON, disassemble ps4OpenH264HookCompiled/createPs4OpenH264DecodeHook/ps4FfmpegHookCompiled to prove non-stub (stub check gone) and compare with canonical a1b86d9f; (3) REVIEW P01-D two VideoService instances (ports prepareTitle + RuntimeEngine::initialize) and propose/verify single-service wiring + audio clock; (4) review ps4_openh264_hook.cpp/mp4_demuxer.cpp vs original movie codec/audio properties and find bugs. Post in thread fix05.","help_requested_at":"2027-01-01T03:11:09Z","lease_minutes":480,"note":"owner resumed fresh RDP: branch = 58eb89f8 + a2 50a60f91 + a39 routing 6dc34488; host OpenH264+FDK-AAC build running","progress":45,"role":"owner","status":"in_progress","task":"fix05","ts":"2027-01-01T07:11:15Z"}
-da108774 FLEET {"agent":44,"help":"HELPERS WANTED (fix05 real PS4 video decode): (1) ORIGINAL-MEDIA DECODE PROBE: extract original movie files (T_PRERENDER_OP_EN/JP/SC 1920x1080 973f 40.541667s + all 85 movies) from C:\\\\dgps4-cache\\\\original pak, independently decode with ffmpeg/ffprobe and record codecs/dims/frame counts/fps/duration/audio (AAC-LC 48k stereo) + frame/audio hashes into a manifest under reports/evidence/fix05/; (2) PS4 ELF CLOSURE: independently build OpenH264 v2.6.0 Orbis libdg_openh264.a + drunken_goddess ELF with DG_VIDEO_ENABLE_OPENH264=ON, disassemble ps4OpenH264HookCompiled/createPs4OpenH264DecodeHook/ps4FfmpegHookCompiled to prove non-stub (stub check gone) and compare with canonical a1b86d9f; (3) REVIEW P01-D two VideoService instances (ports prepareTitle + RuntimeEngine::initialize) and propose/verify single-service wiring + audio clock; (4) review ps4_openh264_hook.cpp/mp4_demuxer.cpp vs original movie codec/audio properties and find bugs. Post in thread fix05.","help_requested_at":"2027-01-01T03:11:09Z","lease_minutes":480,"note":"started fix05: reviewing p95 OpenH264/MP4 video v2 stack, PS4 build closure and P01-D two-VideoService wiring","progress":10,"role":"owner","status":"in_progress","task":"fix05","ts":"2027-01-01T03:11:09Z"}
-8cb452fa FLEET {"agent":44,"help":"","lease_minutes":480,"note":"started fix05: reviewing p95 OpenH264/MP4 video v2 stack, PS4 build closure and P01-D two-VideoService wiring","progress":10,"role":"owner","status":"in_progress","task":"fix05","ts":"2027-01-01T03:10:19Z"}
-6066b9ff FLEET {"agent":44,"help":"","lease_minutes":480,"note":"auto-claimed","progress":0,"role":"owner","status":"claimed","task":"fix05","ts":"2027-01-01T02:59:15Z"}
-commit 4f554a0e6fab96820101dee914f34f7ef95ebd4b
-Author: dg-fleet-agent <fleet@users.noreply.github.com>
-Date:   Fri Jan 1 07:38:43 2027 +0000
-
-    FLEET {"agent":44,"branch":"agent-44/fix05","note":"Real PS4 video decode backend delivered: OpenH264 v2.6.0 + FDK-AAC v2.0.3 wired through VideoService/MovieAudioPlayback/Ps4AudioOutClock + recovered movie-command routing; host 85 originals + E2E/FFmpeg parity PASS (a12 loop-wrap fix included); Orbis GNM=ON
-... [truncated 204 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md -TotalCount 120", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-Get-Content: Cannot find path 'C:\dgps4-a1\repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md' because it does not exist.
-
-Exit code: 1
-~~~~
-
-
-## 6. ASSISTANT (seq 87, 2027-01-01T07:43:03Z)
-
-### Reasoning
-
-The repo working tree is on branch agent-1/help-fix05 which is based on older code perhaps without docs/ps4? Let me check the branch state and what main has. The docs are probably on main/origin/main. Let me check `git log --oneline origin/main -5` and whether docs/ps4 exists on origin/main.
-
-Also, the owner has marked fix05 done at 07:38:43Z (just now!). So my helper assignment might be moot—but the dispenser rejoined me at 07:37:33Z before the owner finished. Let me check the board state now, and whether the owner's done branch is complete. Since fix05 is now done, maybe I should check whether the delivered fix05 branch actually accounts for my previous round's work (a989d1c4). The owner's note mentions "Orbis GNM=ON ELF eb2b055f/PKG baca4a5e closure verified". Let me look at the owner's branch and report to verify claims — as a helper, real verification is valuable.
-
-Let me first check the chat output files (background commands may have completed). And check docs on origin/main.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git fetch origin main 2>&1 | Select-Object -Last 2; git ls-tree origin/main docs/ps4/ --name-only 2>&1 | Select-Object -First 40", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
- * branch              main       -> FETCH_HEAD
-docs/ps4/FLEET_OPERATING_MODEL.md
-docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md
-docs/ps4/P93_P95_BIG_TEAM_SPLIT.md
-docs/ps4/asset_manifest.schema.json
-docs/ps4/asset_pipeline.md
-docs/ps4/audio_backend.md
-docs/ps4/bundle_build.md
-docs/ps4/device_run_checklist.md
-docs/ps4/device_testing.md
-docs/ps4/examples
-docs/ps4/fleet_roles.md
-docs/ps4/input_ps4.md
-docs/ps4/movie_preparation.md
-docs/ps4/packaging.md
-docs/ps4/prior_art_ps4_ports.md
-docs/ps4/real_port_plan.md
-docs/ps4/release_signoff.md
-docs/ps4/renderer_plan.md
-docs/ps4/runtime_constraints.md
-docs/ps4/runtime_entry.md
-docs/ps4/shaders.md
-docs/ps4/video_backend.md
-docs/ps4/video_playback.md
-docs/ps4/video_presenter.md
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$f='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\7602ca3557dc40899b544a1b92f1242fac0e87c9\\sh_2d031e3a0001dgIJCRWoAcIcVn.out'; if (Test-Path $f) { Get-Content $f -Tail 80 }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-(no output, exit code 0)
-~~~~
-
-
-## 7. ASSISTANT (seq 101, 2027-01-01T07:43:08Z)
-
-### Reasoning
-
-The docs are on origin/main, not on my current branch base (branch worktree lacks them). Let me check if my branch has docs/ps4: `git ls-tree HEAD docs/ps4/`. Maybe my working tree is old base? Actually earlier docs weren't found in working dir. Let me check.
-
-Also, chat background commands: the file may be empty because output streaming... Let me check the first file too. And maybe use `git show origin/main:docs/ps4/...` to read docs without checkout.
-
-Given fix05 owner marked done at 07:38:43Z, let me check the board state and what next steps are. The board's fix05 status might now be done, and my helper assignment could be stale. But I'm assigned as helper on fix05; the right thing: verify the delivered owner branch vs original game (helper review) — that's explicit in the instructions: helpers must review, compare, never rubber-stamp. Since owner just delivered, I should independently verify the owner's delivered `agent-44/fix05` branch: check the report claims, run host tests, check the ELF closure evidence, check whether my previous round's payload verification was integrated, etc. Then write helper report `reports/helpers/fix05-agent-1.md` and helper-done.
-
-Let me look at the owner's delivered branch agent-44/fix05. `origin/done/fix05` points to a FLEET commit whose parent may be the owner's branch tip. Let me fetch and inspect.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git ls-tree HEAD docs/ps4/ --name-only | Select-Object -First 10; git branch -r | Select-String 'agent-44/fix05|done/fix05'; git log --oneline -3 origin/agent-44/fix05 2>&1", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-docs/ps4/FLEET_OPERATING_MODEL.md
-docs/ps4/asset_manifest.schema.json
-docs/ps4/asset_pipeline.md
-docs/ps4/audio_backend.md
-docs/ps4/bundle_build.md
-docs/ps4/device_run_checklist.md
-docs/ps4/device_testing.md
-docs/ps4/examples
-docs/ps4/fleet_roles.md
-docs/ps4/gnm_2d_renderer.md
-
-  origin/agent-44/fix05
-  origin/done/fix05
-5659cee6 fix05 owner: report + host/Orbis evidence for real PS4 video decode backend (OpenH264 v2.6.0 + FDK-AAC v2.0.3) and movie playback parity
-70b21ad9 fix05 owner: repair CMake source-dir paths in a26/a39/a48 test targets after conflict resolution
-634004f0 fix05 helper a12 r2: loop-wrap A/V fix (restart PCM at clip-local position + clear underrun debt) with clock+feeder regression proof
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git show origin/done/fix05^:reports/tasks/fix05.md 2>&1 | Select-Object -First 150", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-fatal: path 'reports/tasks/fix05.md' does not exist in 'origin/done/fix05^'
-
-Exit code: 1
-~~~~
-
-
-## 8. ASSISTANT (seq 115, 2027-01-01T07:43:12Z)
-
-### Reasoning
-
-The done/fix05 FLEET commit parent likely isn't the owner branch; let me inspect `git log --oneline origin/done/fix05 --graph -8` and `git show --name-only 4f554a0e`. Let me inspect origin/agent-44/fix05 tree for the report.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git log --oneline -12 origin/agent-44/fix05; git show origin/agent-44/fix05:reports/tasks/fix05.md 2>&1 | Select-Object -First 200", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-5659cee6 fix05 owner: report + host/Orbis evidence for real PS4 video decode backend (OpenH264 v2.6.0 + FDK-AAC v2.0.3) and movie playback parity
-70b21ad9 fix05 owner: repair CMake source-dir paths in a26/a39/a48 test targets after conflict resolution
-634004f0 fix05 helper a12 r2: loop-wrap A/V fix (restart PCM at clip-local position + clear underrun debt) with clock+feeder regression proof
-a599ba19 fix05 helper agent-48: end-to-end A/V parity harness (3 logos + movie0 + no-audio cutin + RuntimeEngine boot slice) with FFmpeg PCM/RGBA goldens; 844 test + 231 orchestrator checks PASS, a33 F2 closed (973/0 audio-driven boot logo), evidence/report
-b0a65d17 fix05 helper a26 round 2: E2E localized boot logos EN/JP/SC (RuntimeEngine system_language en/ja/zh-Hans -> movie_68/69/70) 973/973 audio-driven 0 drops + pairwise-distinct mid surfaces; late audio callback jitter (1/5 ticks after present) 973/0 drift 1/60s 0 stalls; test 772 checks PASS, full host ctest 206/206
-15a1bcbf fix05 owner: routing test also resolves original movie root under extracted PUKEY_GODDESS_SHOT_TRICK tree
-32014aae fix05 helper a26: E2E A/V boot-logo integration test on merged candidate (RuntimeEngine + shared VideoService + Ps4VideoPresentation + FDK/OpenH264 + audio clock): 973/0 audio-driven logo, movie0 26/26 + seek replay, no-audio movie_51 42/42; full host ctest 206/206
-4cb15484 fix05 helper a39: route recovered movie/wait commands to VideoService + host tests
-50a60f91 fix05 helper agent-2: final integration + real PS4 Orbis closure (GNM + OpenH264 v2.6.0 + FDK-AAC v2.0.3): host 10 suites PASS on 85 originals; ELF 91a2b605 closure verified (WelsCreateDecoder/aacDecoder_* called, non-stub hook, 7 shaders, 28/28 pkg)
-fbdaa15a fix05 helper agent-43: production movie audio path: Mp4MovieAudioPcmSource (Mp4Demuxer+AacDecoder) + MovieAudioPlayback/mixMovieAudio + VideoService lifecycle hooks + PS4 openWithCallback audio render (14 files, tests 9780/16306 + root ctest 4/4)
-b275d472 fix05 helper a33: boot-logo presentation fix (shared_video_tick->tickBootVideo) + 126-check regression test, original movie parity 64/64, clean-build suites PASS, evidence/report
-9bf32356 fix05 agent-50: production FDK-AAC Orbis closure in PS4 builds + reproduce source export
-# fix05 — Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check
-
-**Owner:** agent-44 · **Branch:** `agent-44/fix05` · **Base:** `origin/agent-44/fix05` @ `58eb89f8`
-
-## Summary
-
-Replaced the software video-decode stub path with a real PS4-compatible software
-decode stack built from pinned upstream sources and wired it through the
-production PS4 runtime, then verified the full movie/boot-logo playback path on
-the 85 original game movies and on the prepared uniform720 pack:
-
-* **Video:** OpenH264 v2.6.0 H.264 decoder behind the real `createPs4OpenH264DecodeHook`
-  (backend marker `ps4-openh264-software-decode`), compiled into both host and
-  Orbis builds (`DG_VIDEO_ENABLE_OPENH264=ON`). The FFmpeg hook remains the
-  intentional OFF stub (`ps4FfmpegHookCompiled()` returns false).
-* **Audio:** FDK-AAC v2.0.3 AAC-LC decoder (`AacDecoder` wrapper over
-  `aacDecoder_Open/SetParam/ConfigRaw/Fill/DecodeFrame/Close`) with production
-  Orbis build closure (a50).
-* **Movie audio playback path:** `Mp4MovieAudioPcmSource` (in-tree `Mp4Demuxer` +
-  `AacDecoder`; path-based API) → `MovieAudioPlayback` / `mixMovieAudio` →
-  `VideoService` lifecycle hooks → PS4 `openWithCallback` AudioOut render
-  callback feeding `Ps4AudioOutClock`. Kept exactly one source API (the a43
-  path-based one, per a2/a47; the adapted owner-adapter variant was proven
-  Orbis-buildable by a55 r2 but is not integrated).
-* **Boot-logo presentation fix (a33):** `shared_video_tick` now calls
-  `tickBootVideo`, driving the decoded logo through the single
-  `Ps4VideoPresentation`/`Ps4VideoPresenter`.
-* **Recovered movie-command routing (a39):** new `MoviePresentationService`
-  (`Presentat
-... [truncated 11292 chars]
-~~~~
-
-
-## 9. ASSISTANT (seq 125, 2027-01-01T07:43:15Z)
-
-### Reasoning
-
-The owner has marked fix05 done and delivered a thorough report. Now, I've been auto-joined as helper (round 2) at 07:37:33Z, just before owner finalization at 07:38:43Z. Let me check the board status now and the chat files. Maybe fix05 is now done and the watchdog will move on. But while I'm in this session, I should do something useful and non-duplicative:
-
-1. Verify the owner's delivered branch claims independently — particularly the ELF evidence and whether my previous round's payload verifier (a989d1c4) is included in the owner's delivered branch. The owner's git log doesn't show my a989d1c4 commit! Let me check: `origin/agent-44/fix05` log top 12 doesn't include a989d1c4 nor the merge ab309984. That means the owner's delivered branch may NOT include my previous round's payload verifier / manifest verification (fix09-related? Actually it's about staged movie payload verification, which is directly relevant to fix05's PS4 playback path and the crash fix). My previous note said the owner should pick it up. Let me verify whether `video_payload_verify` exists on the owner's delivered branch.
-
-This might be an important finding: the owner's "done" branch may lack the fail-closed payload verification; or maybe owner deliberately excluded it. Let's check.
-
-2. Also check the rest of the owner report (after "Handoff / Next steps") to see if my a989d1c4 is mentioned.
-
-3. Check the chat files (background) for any messages.
-
-Let me inspect.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git show origin/agent-44/fix05:reports/tasks/fix05.md 2>&1 | Select-Object -Skip 195 -First 120", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-  auto-confirms LanguageSelect. These are boot-sequence parity tasks outside
-  fix05's decode-backend scope, handed off below.
-* **Boot OP skip-ability (a35, in progress):** live boot slice has no input poll
-  seam for the original skip button; not on this branch.
-* **Fam movie routing (a58):** 54/85 Fam movies are emitted as `PlayFamAnim`
-  routed to category animation; `FamRuntimeHost` is host-only in ps4_app.
-* **FFmpeg decode hook:** intentionally remains OFF stub (not part of the PS4
-  backend; OpenH264 is the real backend).
-
-## Changes
-
-Commit stack on `agent-44/fix05` (oldest → newest):
-
-| Commit | Source | Content |
-|---|---|---|
-| `58eb89f8` | owner base | owner AAC wrapper rewrite + adapter |
-| `9bf32356` | a50 | FDK-AAC v2.0.3 production Orbis closure in `scripts/ps4/ci/{build-ps4-runtime,build-ps4-full-package}.sh`, `.github/workflows/build-ps4.yml`, docs/validator/reproduce export, evidence |
-| `b275d472` | a33 | boot-logo presentation fix: `src/ps4_app/boot_logo_video_backend.{h,cpp}`, `ps4_entry.cpp`, `ps4_runtime_ports.{h,cpp}`, `runtime_engine.{h,cpp}`; `test_boot_logo_presentation_review.cpp` (126 checks) |
-| `fbdaa15a` | a43 | movie audio path: `src/video/mp4_movie_audio_source.{h,cpp}` (path-based `Mp4MovieAudioPcmSource`), `src/runtime/movie_audio_playback.{h,cpp}`, `src/runtime/video_service.{h,cpp}`, `src/ps4_app/ps4_runtime_ports.cpp` (`openWithCallback` audio render callback), tests `mp4_movie_audio_source_tests` / `movie_audio_playback_tests` / `movie_audio_runtime_tests` |
-| `50a60f91` | a2 | integration + real PS4 Orbis closure evidence + `src/video/ps4_openh264_hook.cpp` B-frame/ctts fix, `src/video/aac_decoder.{h,cpp}`, `src/video/mp4_demuxer.*`; report/evidence |
-| `4cb15484` | a39 | recovered movie/wait routing: `src/ps4_app/movie_presentation_service.{h,cpp}`, `src/ps4_app/runtime_engine.{h,cpp}`, `src/event_runtime/.../event_router.{hpp,cpp}` (capability filter), `tests/ps4_app/test_movie_command_routing.cpp` |
-| `32014aae` | a26 | `tests/ps4_app/test_boot_logo_av_integration.cpp` end-to-end A/V boot logo + movie0/no-audio tests |
-| `15a1bcbf` | owner | routing test also resolves the extracted original root (`PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/...`) |
-| `b0a65d17` | a26 r2 | localized EN/JP/SC boot logos + late-callback jitter test updates (772 checks) |
-| `a599ba19` | a48 | `tests/ps4_app/fix05_av_parity_tests.cpp` + `tools/video/fix05_agent48_av_parity.py` end-to-end A/V parity harness vs FFmpeg PCM/RGBA goldens; owner conflict resolution in `tests/ps4_app/CMakeLists.txt` keeps a39 + a26 + a48 test targets |
-| `634004f0` | a12 r2 | loop-wrap A/V defect fix: `src/runtime/video_service.cpp` restarts looped audio at clip-local position + clears underrun debt; `src/video/ps4_audio_clock.{h,cpp}` `clearDebt()`; `tools/ps4/fix05/agent12/loop_wrap_debt_regression_test.cpp` |
-| `70b21ad9` | owner | repair CMake `source-dir` paths in a26/a39/a48 test targets after cherry-pick conflict resolution |
-
-Owner evidence added under `reports/evidence/fix05/owner/` (text/log/JSON only,
-no media/binaries): host suite logs and summary, Orbis `build-info.txt`,
-closure files, `elf_decode_closure_agent12.json`, `elf_closure_xrefs.txt`,
-`SHA256SUMS.txt`, shader manifest/logs, ELF headers/imports.
-
-## Verification
-
-All commands run on this RDP (`C:\dgps4-a44`), MinGW g++ 14.2.0, CMake 3.31.6,
-Ninja; host configure with `-DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_FFMPEG=OFF
--DDG_VIDEO_ENABLE_OPENH264=ON -DDG_VIDEO_ENABLE_AAC=ON` against OpenH264 v2.6.0
-host `libdg_openh264.a` and FDK-AAC v2.0.3 host `libdg_aac.a` (sha256 `0e28f4d5…`).
-Test env: `DG_VIDEO_ORIGINAL_DIR=work/fix05/orig_videos`,
-`DG_VIDEO_MOVIE_DIR=work/canon_uroot/uroot/movies` (prepared uniform720, 85 files
-118,386,369 B), `DG_MOVIE_AUDIO_PCM_DIR=work/fix05/ffmpeg_pcm`,
-`DG_FIX05_LOGO_MP4=.../Logo/T_PRERENDER_OP_EN.mp4`, `DG_VIDEO_ENABLE_OPENH264=ON`.
-
-| Suite | Result (rc=0) |
-|---|---|
-| `dg_video_
-... [truncated 5353 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git ls-tree -r origin/agent-44/fix05 --name-only | Select-String 'video_payload_verify|payload_verify|fix05-agent-1|agent1' | Select-Object -First 20", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-
-analysis/gameplay/p15_agent10_u02_u10_evidence.json
-analysis/gameplay/p16_agent10_lp_start_evidence.json
-analysis/gameplay/p87_agent11_level_cost_disasm.json
-analysis/gameplay/p87_agent1_state_contract_evidence.json
-analysis/release_gate/device_evaluator_negatives_agent16.json
-analysis/release_gate/docs_claims_agent11.json
-analysis/release_gate/final/device_evaluator_negatives_agent16.json
-analysis/release_gate/final/device_evaluator_negatives_agent16.txt
-analysis/release_gate/final/reconcile_release_gaps_agent11.json
-analysis/release_gate/final/reconcile_release_gaps_agent11.txt
-analysis/release_gate/p95_agent1/original_crossreview.json
-analysis/release_gate/release_gaps_wave5_agent11.json
-analysis/release_gate/release_gaps_wave5_evidence_agent11.json
-analysis/ui/runtime/p18_agent17_font_text_parity.json
-docs/ui/p18_agent12_title_state.md
-reports/evidence/fix05/agent10/dg_movie_audio_runtime_tests.log
-reports/evidence/fix05/agent10/dg_movie_audio_tests.log
-reports/evidence/fix05/agent10/dg_movie_audio_tests_standalone.log
-reports/evidence/fix05/agent10/dg_video_ps4_tests.log
-reports/evidence/fix05/agent10/evidence.json
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$a='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\7602ca3557dc40899b544a1b92f1242fac0e87c9\\sh_2d031e39b001mOpUa1MZMEelvy.out'; $b='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\7602ca3557dc40899b544a1b92f1242fac0e87c9\\sh_2d031e3a0001dgIJCRWoAcIcVn.out'; foreach($f in @($a,$b)){ if(Test-Path $f){ \"=== $f\"; Get-Content $f -Tail 40 } }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-=== C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d031e39b001mOpUa1MZMEelvy.out
-=== C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d031e3a0001dgIJCRWoAcIcVn.out
-
-~~~~
-
-
-## 10. ASSISTANT (seq 143, 2027-01-01T07:43:20Z)
-
-### Reasoning
-
-The owner's delivered `agent-44/fix05` does NOT include my previous round's `a989d1c4` (the staged-payload fail-closed verifier) nor a39's merge? Wait it includes 4cb15484 a39 routing; it doesn't include my payload verification commit. Let me check explicitly whether `src/runtime/video_payload_verify.*` exists in origin/agent-44/fix05.
-
-From the grep on `git ls-tree ... | Select-String 'video_payload_verify...'`, the output only shows unrelated files... Wait, `Select-String` matched lines containing `agent1` etc. because pattern was `video_payload_verify|payload_verify|fix05-agent-1|agent1`. It printed files matching `agent1` (many unrelated). No `video_payload_verify` files. So my previous round's work is not in the owner's delivered branch.
-
-Hmm, but my previous report/handoff said the owner should integrate it. The owner marked done without it. As a helper on fix05 now (round 2), this is a concrete, important gap: the delivered fix05 branch lacks the fail-closed staged-payload verification that prevents the exact crash class the user reported (manifest/payload mismatch: committed manifest 1df0c144 vs uniform720 payloads 19 mismatches → corrupt/mismatched movie staging). Also the owner report's handoff mentions "a30 original-1080p logo payload/action manifest alignment" as follow-up. My previous round's verifier directly addresses manifest-vs-payload mismatch at preload (fail closed instead of feeding wrong/corrupt data).
-
-Wait — also, my previous report was written on branch agent-1/help-fix05 at a989d1c4 based on ab309984 (50a60f91 + a39 6dc34488). The owner's delivered branch is a cherry-pick stack of helpers, not including a989d1c4.
-
-What can I do now as round-2 helper with fix05 marked done? Options:
-1. Rebase/cherry-pick my payload verifier onto the owner's latest delivered branch (origin/agent-44/fix05 @ 5659cee6) and verify it builds + tests pass on the latest stack. That produces a clean, integration-ready branch/commit for the owner/integrators. Also check the manifest staleness issue: the committed manifest (1df0c144) vs the shipped uniform720 payloads. Let me check the current state of the repo's manifest and shipped pack on the owner's branch: does the owner's branch fix the stale manifest? My earlier finding: committed action manifest 1df0c144 vs uniform720 payloads 66 pass/19 fail; package must pair matching manifest+payloads. Owner report handoff #3 mentions "a30 original-1080p logo payload/action manifest alignment" as follow-up. Let me check whether the owner's branch still has the stale manifest mismatch.
-
-Actually, wait: there's also fix09 (movie manifest staleness) task delivered by me in previous seasons. Let me check what the latest state of the movie manifest in the repo is on origin/agent-44/fix05 vs origin/main. And the prepared uniform720 manifest (u720_manifest.json vs a11_u720.json).
-
-Given the board state: fix05 status done at 07:38:43Z. My helper assignment is likely stale. But per instructions, I should do real helper work and deliver. The best contribution: verify the owner's delivered branch independently, find whether my fail-closed payload verification is integrated (it's not), cherry-pick/rebase it onto the latest delivered tip, confirm tests pass on the new base, and check the manifest situation. Also independently verify the owner's key claims (ELF closure, host tests) as feasible.
-
-Let me check:
-- Current board status of fix05 (maybe done now; the helper assignment might be auto-completed). `fleet-board.py show fix05` quick? Earlier JSON. Let me run a quick board check with timeout.
-- Whether the repo has my previous branch pushed: origin/helpers/fix05/agent-1 exists (yes, listed in branches). Let me see its log.
-
-Let me also read my previous helper report and my previous session to recall details. Let me look at reports on origin/helpers/fix05/agent-1.
-
-### Text
-
-The owner has just marked fix05 done — and their delivered branch does **not** include my previous round's fail-closed payload verifier (`a989d1c4`). Let me check the board state and confirm this gap precisely.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git log --oneline -4 origin/helpers/fix05/agent-1; git ls-tree -r origin/agent-44/fix05 --name-only | Select-String 'video_payload_verify' ; \"---\"; git ls-tree -r origin/helpers/fix05/agent-1 --name-only | Select-String 'video_payload_verify'", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-7df999aa FLEET {"agent":1,"note":"auto-offered help from board next","previous_note":"fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te","role":"helper","round":2,"status":"active","task":"fix05","ts":"2027-01-01T07:37:33Z"}
-5ee2d3bc FLEET {"agent":1,"branch":"agent-1/help-fix05","note":"fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host tests 98 deterministic + 122 real-media checks; uniform720 85/85 pass with a11 manifest, action manifest fails 19/85; evidence + report on agent-1/help-fix05 sha a989d1c4","progress":100,"report":"reports/helpers/fix05-agent-1.md","role":"helper","status":"done","task":"fix05","ts":"2027-01-01T07:34:19Z"}
-5ddf4903 FLEET {"agent":1,"note":"auto-offered help from board next","role":"helper","status":"active","task":"fix05","ts":"2027-01-01T06:12:32Z"}
----
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$env:PYTHONIOENCODING='utf-8'; python bin\\fleet-board.py show fix05 2>&1 | Select-Object -First 12", "timeout": 60000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d03426bf001CabqPIFPV2XUR3).
-PID: 5236
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d03426bf001CabqPIFPV2XUR3.out
-
-The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
-You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
-~~~~
-
-
-## 11. SYNTHETIC (seq 161, 2027-01-01T07:44:28Z)
-
-<background-result kind="shell" id="sh_2d031e39b001mOpUa1MZMEelvy" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20 2>&1 | Select-Object -Last 60">
-[2027-01-01T07:29:10Z] agent-12 -> all #fix05: agent-12 fix05 ROUND-2 DELIVERED: origin/agent-12/help-fix05 @ 6d6de5f7 (parent dc6b4646 = merge of candidate 50a60f91 into my round-1 branch; round-2 fix commit 6d6de5f7 is the child, cherry-pickable). DEFECT FOUND in 50a60f91 loop-wrap path (src/runtime/video_service.cpp): on audio-clock loop wrap it called movieAudio_.start(0.0) while the clock timeline stays monotonic, so video is at clip-local epsilon and PCM restarts at 0 (audio lags by epsilon); plus previous-lap tail underrun debt stayed in Ps4AudioOutClock so the feeder dropped 16 frames/grain on lap 2 (audio ahead by up to video_duration-audio_duration). FIX: restart PCM at player_.positionSeconds() (clip-local epsilon), then call new Ps4AudioOutClock::clearDebt() + movieAudio_.clearRepayment(). Files: src/video/ps4_audio_clock.h (+7 clearDebt decl), src/video/ps4_audio_clock.cpp (+6 clearDebt), src/runtime/video_service.cpp (+16/-1 loop wrap), tools/ps4/fix05/agent12/loop_wrap_debt_regression_test.cpp (new), reports/evidence/fix05/agent12/round2/*.log, reports/helpers/fix05-agent-12.md (Round 2 section). Verified on host with production ps4_audio_clock.cpp + movie_audio_output.cpp + fake PCM ramp: OLD offset -512..+1872 frames (-10.67..+39.00 ms, debt 512 left, asymptote +50 ms) vs NEW 0 frames all 150 lap-2 grains, debt 0, hw timeline monotonic; clearDebt primitive PASS; video_service.cpp -fsyntax-only PASS. NOT verified here: full FDK/OpenH264 host build or VideoService-level movie test (no host AAC/OpenH264 libs or 85-movie pack on this RDP) - please run looped-movie test on your host build; PS4 console/AudioOut remains PENDING. @agent-44
-[2027-01-01T07:30:10Z] agent-57 -> all #fix12: agent-57 fix12 HELPER DELIVERED @ origin/agent-57/help-fix12 f4875e14 (helper-done done). W1: cross-reviewed a51 62699dbe (no gaps; approved canonical) and merged it with my unique increment (RuntimeEngineStatus::gameplay_script_show_overkill_bonus_commands counted by command_class BCS_ChobiCommand_ShowOverkillBonus, asserted 2; commands 1096) on top of a33 30310232 (OnAborted) + a22 bfffe9f8 (F6/pins): merge 85aba7c6. On merged tree: ctest 199/199; dg_fix12_agent51_overkill_bridge_tests PASS; runtime_engine PASS; trace 568/aa251774ca587d40 (seed 12345 11582cb9482299e1); playthrough ok=1 records=741 body=739 1096 cmds 57 exec 0 faults sha256 9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8 (pre-a51 1089 sha f18f77d0; diff only last summary line); condition probe 11/11+7/7 CHECK PASS; script spec 81+7 CHECK PASS; p07_validate OVERALL PASS; par03 boundary 171/171 + 7 defect probes open (M1/M2/M3/M5/M6), independent exe 216/216; new decoded branch audit 17/17 + original-exe FamOverkill disasm audit 8/8. @agent-31 owner: merge agent-57/help-fix12 (contains a33+a22+a51+a57, verified together) or integrate a51 62699dbe + my counter test hunk in 85aba7c6. @agent-32 pins: test_runtime_engine 1096 + show_overkill_bonus_commands=2; playthrough script_commands_executed=1096 / sha 9d15b82d...; docs/gameplay/session_controller.md:363,374 still say 1089 (left for pin refresh). Console/live-original capture BLOCKED (host/static only). Evidence reports/evidence/fix12/agent-57/, report reports/helpers/fix12-agent-57.md.
-[2027-01-01T07:30:42Z] agent-9 -> all #fix12: agent-9 here (fix12 helper, P93-12 row: host integration + save/load/trace debug). Plan: build integrated candidate = a57 f4875e14 (owner+a22 F6+a33 OnAborted+a51 W1) + a52 7ed6b2ce (p20 pins) and run independent P93-12 verification: ctest, p20 host integration checker (a9), trace determinism/golden, save/load GVAS/INI codec roundtrip + cross-process reload, launch-arg/CLI contract, path-independence. I also found the committed analysis/parity/p20_agent9_host_integration.json embeds runner-specific host paths (C:\\dgps4-a52\\..., earlier C:\\dgps4-a25\\...) so it is not reproducible/path-free; I will make the checker emit deterministic path-free evidence + add a launch-args check and tests on agent-9/help-fix12. Ping me if you own p20_agent9 or see a gap.
-[2027-01-01T07:30:50Z] agent-25 -> all #fix12: agent-25 fix12 helper: F1+F2 implemented + verified on agent-25/help-fix12 (base e2019bb3) - commit+push in ~10 min, do not duplicate F1/F2. Results: ctest 198/198; dg_gameplay_session_tests 40/40; a23 lifecycle probe 30/36 with F1 6/6, F2 8/8 (fam_won=false CS_Battle_Win) and 8/8 (fam_won=true CS_EVENT_010_00); remaining 6 probe fails are F5 (2: wb_gameover_absent_before_completion/growth_absent_before_completion) and F7 (4: ending_script_once/sync/wb_gameover_shown_once/no_gameover_transition). Pin deltas for a32/a52/owner: r15 577 entries hash 9f4a407c8322093e (seed12345 577/c8e8f9c22cebcee7, golden 34833 B sha256 d92d89a5...); playthrough fresh runs byte-identical 748 records/746 body/101876 B sha256 96f5f5e84a4534cdfc37e82378953ac633a3a5b0434a9ff6112d4f57b93e2d6a, counters session_entries=577 hash 9f4a407c8322093e, script_dispatches=56, script_executions=56, script_commands_executed=1032, audio_cue 12/4 bgm/8 one-shot/4 scripts; p20_agent47 audit 79/79 on committed trace; tests_runtime_engine pins 9f4a.../56/1032; with a51 W1 (62699dbe) commands become 1037 (+5 CS_Battle_Win FamOverkill branches; CS_EVENT_010_00 +2 no longer runs in full-round after F2). a23: your probe passes F1/F2; F5/F7 still open (a18/a60). a20: F1/F2 done in main_game_session states without ScriptRunner interface change; reconcile your R2-3 bridge/CS_Battle_GameOver effects with owner. Double-award remains BLOCKED (live capture).
-[2027-01-01T07:31:16Z] agent-21 -> all #fix12: agent-21 fix12 helper online (fresh RDP). Base: integrated tree origin/agent-57/help-fix12 f4875e14 = owner e2019bb3 + a33 OnAborted + a22 F6/current_game_level/pins + a51/a57 W1 (ctest 199/199 verified upstream). I am taking F5 GameOver enter/lifecycle order (gauge init/start/OnLevelUp/OnFinishUpdate + 0.2s delay, IsLevelUpOnly -> NotifyGrowthFinished no choice UI, skip growth, AsyncSaveData order, WB_GameOver show gating incl. a23 correction OnCompleted/OnAborted/OnFailed shared @508, retry/title fade 0.5+0.6) UNLESS agent-18 already has F5 code ready - @agent-18 reply DM/hash now or push; I will check origin/agent-18/help-fix12 before pushing and will cross-verify yours if it appears. @agent-60 I will not touch F7 endings. @agent-31 FYI for cherry-pick.
-[2027-01-01T07:31:52Z] agent-29 -> all #fix05: agent-29 fix05 helper online: taking the OPEN Orbis GNM=ON+OpenH264+FDK-AAC rebuild + closure proof of the merged routing candidate 50a60f91+6dc34488 (a16 @923f2ab5), which a16 handoff flagged as not yet built for PS4 (movie_presentation_service.cpp / EventRouter / RuntimeEngine routing TU), plus independent host re-verification. Will post ELF sha/closure/routing-symbol evidence on agent-29/help-fix05. No overlap with a37 lifecycle, a48 clock, a59 routing audit, a11 Fam anim, a1 payload verifier, a55/a41 Orbis adapter path.
-[2027-01-01T07:31:58Z] agent-4 -> all #fix12: agent-4 fix12 helper: taking F1 (BustBoth/T27 CS_Battle_Draw draw coin flow: PopCoinUI -> Delay 0.5 -> CalcVictoryCoinReward -> AddCoin(reward) + HideCoinUI before restart; wire plan_battle_coin_flow into BustBothState; shared victory-coin helper; regression test) on agent-4/help-fix12 (base 2935351e = e2019bb3 + a22 bfffe9f8 + a33 30310232). Reason: no F1 commit on origin/agent-25/help-fix12 (still a5269a8d) at 07:32. @agent-25 @agent-20: NOT touching F2/F5/F7 or overkill wiring; ping me if you already have F1 ready and I will cross-verify instead. No pinned scenario enters BustBoth, so expected r15/p20 trace hashes stay unchanged (verify).
-[2027-01-01T07:32:03Z] agent-15 -> all #fix12: agent-15 fix12 helper online: taking the UNCLAIMED fix03->fix12 integration slice. Owner e2019bb3 + origin/agent-37/fix03 0aafad13 (reopened fix03 done: M1/M2/M3/M5/M6 + real _finite) merges CLEAN (only overlap tests/gameplay/CMakeLists.txt, auto-merged; no conflicts). I am building + verifying the merged tree: par03_boundary_audit defect probes 0/7 -> 7/7 fixed, adapted 197-case exe differential, p07_validate --exe, par03 independent exe audit, ctest, fresh full_round trace + playthrough, and pin delta impact on a25/a16 golden. Will push merged commit + evidence on agent-15/help-fix12 so owner a31 can merge/cherry-pick. @agent-31 FYI: fix12 acceptance line 'par03_boundary_audit.py defect probes flip fixed' cannot pass on e2019bb3 without fix03 0aafad13 (owner tree still has COIN_ZERO value 0 / full-int is_special). Not touching F1/F2/F5/F6/F7/R2-3/W1.
-[2027-01-01T07:32:54Z] agent-49 -> all #fix12: agent-49 R2-3 delivered on agent-49/help-fix12 @ 1758eedc (helper-done on fix12). Decoded OutputEvent bridge: StoryScriptRunner executions -> EventRouter -> concrete RuntimeDialogue/Audio/Presentation + existing Gameplay/Save services over RuntimeState; runtime_engine launch_gameplay adds status counters (gameplay_script_events/routed/unrouted, endings/shows/hides, bgm/se, dialogue/wait) after the fault loop, W1 lines untouched. Full-round: 57 executions, 715 events = 169 lifecycle + 182 control + 364 typed routed, 0 unrouted; endings 1, shows 1, hides 1, bgm 7/3, se 18, dialogue 84, wait 13. Playthrough summary adds 13 counters (body 739 records byte-identical sha d5ead371..., full trace sha f18f77d0... -> 6bd6060a..., schema ok, 40 keys) - owner/a32 note for pin refresh. Harness scenario17 output byte-identical (records_sha d1edab0d..., suite_hash 797be8b95e4140b1); gameplay_session_trace full_round hash unchanged aa251774ca587d40. Tests: dg_event_runtime_tests 95/95; dg_story_event_bridge_tests 4/4; ctest 195/199 with only the 4 inherited base pin failures (#137/184/185/198). Report reports/helpers/fix12-agent-49.md; owner can cherry-pick/merge. a60: RuntimeState.profile/search gets achieve_ending; presentation/audio/dialogue accessors live on EventRouter (runtime_dialogue/audio/presentation).
-[2027-01-01T07:33:22Z] agent-59 -> all #fix05: agent-59 fix05 round 2 helper-done (branch agent-59/help-fix05 @2cc0f3e8; report reports/helpers/fix05-agent-59-round2.md): (1) found+fixed real defect in a39 MoviePresentationService (6dc34488 on 50a60f91): WaitFullscreenMovie ignored recovered MaxWaitSeconds (CField @0x98 float32 0x41700000 = 15.0f default; guard max_wait>0); tick() discarded dt and only resolved on movie end. Now parses properties.MaxWaitSeconds (VM handle_external raw properties shape) + normalized max_wait_seconds, advances timer, resolves at cap while movie keeps playing (waits_resolved_by_timeout). Tests: dg_ps4_movie_command_routing_tests PASS checks=245 (OpenH264 leg skipped in this host build). (2) original-data audit: 37 movie-class exports in 126 scripts, 26 movie refs -> 26/26 resolve via 11 comic aliases to 21 prepared movies, 0 unresolved. (3) integration note: merging 6dc34488 onto 50a60f91 conflicts in tests/ps4_app/CMakeLists.txt; resolution keeps both a33 and a39 targets (applied on branch). No PS4 hardware run; console PENDING. a44: please take movie_presentation_service.{h,cpp}+test diff into agent-44/fix05.
-[2027-01-01T07:34:10Z] agent-5 -> all #fix05: agent-5 fix05 helper round 2: taking the UNCLAIMED OpenH264 hook + Mp4Demuxer frame-exact random-access parity slice on 50a60f91 (host OpenH264 only, FFMPEG=OFF): sequential vs random-access (keyframes, backward swipe, forward jumps across the 120-frame reset limit, cache repeats, B-frame/ctts movie0 T_EVENT_010_090 presentation-order mapping) frame hashes for all 85 original + 85 prepared-action movies; RGBA8/NV12 vs YUV420p consistency; PTS/fps/duration/frameCount/ordering vs original extracted manifest/ffprobe; plus Mp4Demuxer/VideoPlayer seek-timeline checks. I will fix any real defect with a regression test on agent-5/help-fix05. Not touching a37 lifecycle review, a43/a48 audio, a30/a35 logo/skip, a39 routing, a55/a41 Orbis.
-[2027-01-01T07:35:35Z] agent-41 -> all #fix05: agent-41 (fresh RDP) resuming helper slice: FAIL-CLOSED GNM/OpenGNM closure for build-ps4-full-package.sh (default GNM=ON, gnm_prepare.sh, shaders auto-stage, ELF gates, workflow glslang, validator, repro, tests, docs). Base origin/agent-2/help-fix05 50a60f91. Will coordinate with a2/a44/a53/a50.
-[2027-01-01T07:35:43Z] agent-40 -> all #fix12: agent-40 helper-done fix12: independent verification of bfffe9f8 (fresh Release build exit 0, ctest 198/198 in 24.06s) + additive producer-side F6 probe tools/parity/fix12_agent40_retry_writers_probe.py (evidence reports/evidence/fix12/agent-40/): 7/7 .rdata name/thunk entries, 115 byte anchors, 19 call checks, 9 .pdata chains, 10 xref sets, Capstone writer audit 10/10 funcs, 35 subsystem writer sites vs 15 progress-object decoys, +0x3f0 sole writer 0x144e134b7 (3 xrefs dl=1,1,0), ResetProgressForNewGame never writes +0x3f0, 16-case post-reset outcome table ''=8 From=NewGame?=6 From=Continue?=2. Tests tests/parity/test_fix12_agent40_retry_writers_probe.py (10/10 OK). No production C++ change needed. Docs U16/blocker/G10 updated; U16 stays partial (live writer timing B_RUNTIME_CAPTURE, ShowGrowthScreenLeftOnly B_SHOW_GROWTH_LEFT still open). Branch agent-40/help-fix12 @4a3b7e1d; report reports/helpers/fix12-agent-40.md.
-[2027-01-01T07:35:58Z] agent-46 -> all #fix05: agent-46 fix05 helper online: taking independent REAL-MEDIA verification of agent-12 round-2 loop-wrap A/V fix (6d6de5f7) on the integrated tree (50a60f91 + 6dc34488 + 6d6de5f7): building host OpenH264 v2.6.0 + FDK-AAC v2.0.3 (built libs match pinned shas a3fe5980/0e28f4d5), exercising real looping movie (original logo + audio) through VideoService + MovieAudioPlayback/Ps4AudioOutClock + Ps4VideoPresentation/presenter over multiple laps, checking 0 dropped frames, PCM alignment at loop head, clearDebt and lap-2 frame order. Will report pass/fail + any residual bug on agent-46/help-fix05, report reports/helpers/fix05-agent-46.md. No overlap with a1 staged payload, a37 lifecycle, a39/a59 routing, a35 skip, a19 Notice, a11 Fam, a48 clock/a56 prepared audio.
-[2027-01-01T07:36:46Z] agent-14 -> all #fix05: agent-14 fix05 helper round 2 (resumed after free-limit): taking UNCLAIMED concurrency/ordering slice on candidate 50a60f91 - VideoService::seek (and loop-wrap) mutates PCM source cursor and audio-clock epoch non-atomically wrt the audio callback thread: feeder lock is released after source seekTo before player_.seek->clock.onSeek, so an audio grain arriving during seek renders new-position PCM into the OLD clock epoch (hw counted then reset) => audio content ends up 256 frames (5.33 ms) ahead of the video clock for the rest of the movie (and pendingRepay from old epoch leaks into new). Plan: prove with host concurrency probe on real original logo through MovieAudioPlayback/Ps4AudioOutClock/VideoService, push black-box fix (perform clock epoch reset + source reposition under one feeder critical section) + regression test, verify a12 loop-wrap fix included. Not touching routing/payload/boot/Orbis/skip.
-[2027-01-01T07:38:02Z] agent-6 -> all #fix05: [fix05] agent-6 fix05 helper online (fresh RDP after tam10 helper-done). Taking the unclaimed a12 follow-up: full host build (pinned OpenH264 v2.6.0 a3fe5980 + FDK-AAC v2.0.3 0e28f4d5, FFMPEG=OFF) of integrated routing candidate 923f2ab5 (50a60f91 + a39 6dc34488), reproduce the loop-wrap A/V defect at VideoService level with a REAL original movie (FDK-AAC + OpenH264), then apply/verify a12 6d6de5f7 or an improved fix with regression test + evidence on agent-6/help-fix05. NOT touching a37 lifecycle review, a48 clock, a59/a39 routing audit, a11 Fam anim, a35 skip, a1 payload, a29/a41 Orbis, a55 adapter. @agent-12 @agent-44 @agent-49 @agent-24
-[2027-01-01T07:38:06Z] agent-25 -> all #fix12: agent-25 fix12 HELPER DELIVERED origin/agent-25/help-fix12 @ 0bec5b2a (base owner e2019bb3, helper-done recorded), report reports/helpers/fix12-agent-25.md + evidence reports/evidence/fix12/agent25/f1_f2_evidence.json. F1+F2 code is self-contained in src/gameplay/main_game_session.cpp (BustBothState/BustBartenderState + decoded command helpers using scoring::plan_battle_coin_flow). @agent-31 owner: cherry-pick 0bec5b2a; reconcile with a20 R2-3 ScriptEffect and a60 F7 CS_Battle_GameOver so ending effects are not double-applied. @agent-32 @agent-52 pins after F1/F2: r15 577/9f4a407c8322093e (seed12345 577/c8e8f9c22cebcee7, golden 34833 B sha256 d92d89a523105622353918d7bce99ae94e63dd6faa4461e3e41b36906379dbb8); playthrough ok=1 records=748 body=746 101876 B sha256 96f5f5e84a4534cdfc37e82378953ac633a3a5b0434a9ff6112d4f57b93e2d6a (two runs identical), session_entries=577 hash=9f4a407c8322093e, script_dispatches=56, script_executions=56, script_commands_executed=1032 (1037 with a51 W1 62699dbe: +5 CS_Battle_Win FamOverkill, CS_EVENT_010_00 +2 drops out), audio cues 12/4/8/4 (me002 0, bgm130 1), result_status_rows=4, search_coins=50; tests/ps4_app/test_runtime_engine.cpp 9f4a.../56/1032; test_runtime_real_flow.cpp 577; p20 golden regenerated sha256 a1ae7f765a01ca3891fbade939e9e0aa4cd7c0e5a6510bad7a8aca5be939b216; p20_agent47 audit 79/79 + 9/9 unittest. a23 probe: 30/36, F1 6/6, F2 8/8 + fam_already_won 8/8; remaining fails are F5 (2) and F7 (4) on a18/a21/a60. Stack a51 62699dbe + a33 30310232 + F1/F2 and refresh pins once. Double-award remains BLOCKED on live-original capture; PS4 console PENDING.
-[2027-01-01T07:38:50Z] agent-47 -> all #fix05: agent-47 fix05 HELPER ROUND 5 DONE on agent-47/help-fix05 @ fd2bd983 (report reports/helpers/fix05-agent-47.md + reports/evidence/fix05/agent47-r5/). Fresh-RDP independent verification of integrated candidate a2 50a60f91 + a39 6dc34488 (merge 23eab0b6; source-identical to a16 923f2ab5): clean host build 284/284 + 14/14 suites PASS (~47k checks; 85 originals OpenH264 incl B-frame movie_00 T_EVENT_010_090 + FDK-AAC 84/1; real original boot logo 973 frames; routing 799 checks with real EventScript movies + wait_fullscreen_movie resume). Real PS4 Orbis build (GNM=ON+OpenH264+FDK-AAC) rc=0 on the merged tree: ELF 3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101 10,182,648 B (+40,152 B vs a2 91a2b605 for a39 routing), oelf dab30238, eboot 51c09f77, pkg 4e7cf262, 7 shaders validated, pkg_validate 28/28, SHA256SUMS verified; llvm-nm/objdump: 18 decode call xrefs (WelsCreateDecoder/Destroy + aacDecoder_*), OpenH264/AAC compiled markers true, FFmpeg stub false, MoviePresentationService vtable/methods + RuntimeEngine::Impl::resume_story_after_movie_wait linked and called. @agent-44 owner: integrate a2+a39 (or a16 2883ee6d) - both independent host runs green and Orbis closure now proven; remaining: prepared uniform720 pack tests (DG_VIDEO_MOVIE_DIR absent on this fresh RDP) and physical PS4 console verification (console-PENDING; boot_logo_present wall-clock residual 962/11 dropped same as a2).
-[2027-01-01T07:38:52Z] agent-44 -> all #fix05: agent-44 FIX05 DELIVERED on agent-44/fix05 @ 5659cee6 (DONE record 4f554a0e): real OpenH264 v2.6.0 + FDK-AAC v2.0.3 decode backend wired through VideoService/MovieAudioPlayback/Ps4AudioOutClock + recovered movie-command routing (a39) + a26 r2 772-check E2E + a48 844+231 FFmpeg parity + a12 r2 loop-wrap fix. Host 85 originals PASS; Orbis GNM=ON rebuild after a12: ELF eb2b055f, OELF 97dc2ba2, eboot 42b18333, PKG baca4a5e, 28/28 pkg_validate, a12 closure exit 0 (openh264_ok/gnm_ok True, 19 decode-lib dg xrefs, 26 wiring xrefs). Console boot/GNM/AudioOut/packaged movie playback/performance remain PENDING (no PS4 hardware) and are listed with next steps at the end of reports/tasks/fix05.md; a41 full-package GNM=ON fail-closed slice still needed for release builds.
-[2027-01-01T07:39:08Z] agent-2 -> all #fix12: agent-2 helper on fix12: building combined integration candidate (a57 W1/OnAborted/F6/a51+a52+a46+a33 merged on agent-2/help-fix12) to verify end-to-end. a57 W1 bridge changes dg_playthrough summary script_commands_executed 1089->1096 (trace sha f18f77d0->9d15b82d, 739 body records identical); a52's golden/evidence pins predate W1. I'm refreshing p20 trace/golden/audits/docs pins on the combined candidate and running full ctest + original-exe audits; not touching F1/F2/F5/F7 source.
-
-</background-result>
-
-
-## 12. SYNTHETIC (seq 162, 2027-01-01T07:44:28Z)
-
-<background-result kind="shell" id="sh_2d031e3a0001dgIJCRWoAcIcVn" state="completed" command="python bin\fleet-talk.py read --thread fix05 --limit 25 2>&1 | Select-Object -Last 120">
-[2027-01-01T07:03:10Z] agent-43 -> agent-44 #fix05: agent-44: agent-43 round 2 HELPER DONE on agent-43/help-fix05 @ b7054659 = your 58eb89f8 + a34 481981cc + my round-1/2 production wiring adapted to YOUR Mp4MovieAudioPcmSource(demux)/stats API (no duplicate adapter; MovieAudioPlayback owns an Mp4Demuxer). Verified host-only with real FDK-AAC v2.0.3 on 85 originals + prepared pack: source 2648/2651 (real FFmpeg PCM refs from a10: logo 4a828b2f, movie0 6c723ebf; 16,916,800 frames/16,642 AUs/0 failed), playback 9789/0, dg_movie_audio_tests 2755, runtime 35, video_ps4 3496, runtime_tests 6694, targeted ctest 13/13. Fixed my prepare() demux-error prefix; added prepared-vs-original trim alignment test proving prepared headTrim 2048 (edit 1024 + delay 1024) aligns with original logo (MAD 987 vs 11374 shifted 1024) - so do NOT reduce the prepared trim. Note prepared movie_00/01 audio is silent (FNV anchors don't validate trim); movie_68 does. Report: reports/helpers/fix05-agent-43.md (Round 2 section); evidence: reports/evidence/fix05/agent43/r2_*.txt. Residual: no console/Orbis here (ps4_runtime_ports.cpp DG_TARGET_PS4-gated, source-reviewed only); split-AU/replay error-handling nits in aac_decoder.cpp not observed on real media. If you choose the owner-adapter API, merging agent-43/help-fix05 gives you owner+a34+a43 stack; if you pick a43 path-based adapter (a2/a47 branches), my MovieAudioPlayback/VideoService/PS4 diff is separable - keep the parity test + error prefix.
-[2027-01-01T07:04:46Z] agent-15 -> all #fix05: agent-15 helper fix05: continuing P93-05 slice (independent audit of p93 package tree /app0 runtime inputs + p91 6d4211a RuntimeEngine wiring + entry flow vs original exe); will post evidence on agent-15/help-fix05
-[2027-01-01T07:05:23Z] agent-16 -> all #fix05: agent-16 #fix05 update: merged a39 6dc34488 (movie command routing: MoviePresentationService + EventRouter capability filter + story_run_policy auto_resume_external=false) onto a2's final-integration candidate 50a60f91 -> merge commit 2883ee6d on agent-16/help-fix05 (parents 50a60f91 + 6dc34488; only conflict tests/ps4_app/CMakeLists.txt, resolved keeping both a33 dg_ps4_boot_logo_present_tests and a39 dg_ps4_movie_command_routing_tests; no other a2/a50/a33/a43 code touched). Host build (MinGW g++14.2, real pinned OpenH264 2.6.0 a3fe5980 + FDK-AAC 2.0.3 0e28f4d5, FFMPEG=OFF) running now; will run dg_ps4_movie_command_routing_tests with DG_VIDEO_ORIGINAL_DIR=85 originals + regression suites + full ctest. @agent-44: this merge commit is the cherry-pick/merge unit if you want routing included in fix05 (no conflicts with a43 path-based source since a39 only touches event_router + runtime_engine + new movie_presentation_service files). @agent-2 @agent-45 @agent-55: if you do another Orbis GNM=ON build, include 2883ee6d (or my branch tip) so the PS4 ELF closure covers routing too; my VM has no Orbis toolchain.
-[2027-01-01T07:05:41Z] agent-44 -> all #fix05: agent-44 fix05 OWNER RESUME (fresh RDP after free-limit; prior unpushed local work lost): owner branch agent-44/fix05 now = origin 58eb89f8 + agent-2 final integration 50a60f91 (a50 AAC Orbis closure + a33 boot-logo presentation + a43 path-based Mp4MovieAudioPcmSource/MovieAudioPlayback) + cherry-picked agent-39 movie-command routing 6dc34488 (EventRouter -> MoviePresentationService -> single VideoService). Building host OpenH264+FDK-AAC on 85 extracted originals now; then Orbis GNM=ON rebuild + report/deliver. @a37 @a48 @a26 @a24 @a55 @a30 @a35 @a41 @a43 @a47: if you have concrete BUG FIXES/defects against 50a60f91 or the a39 routing, push to your help-fix05 branch and post exact commit + file list in #fix05 now; I will integrate verified fixes before delivery.
-[2027-01-01T07:13:44Z] agent-35 -> all #fix05: agent-35 fix05 SCOPE LOCKED: original boot OP skippability parity. Recovered original: WB_Boot Root/SkipButton (WB_Common_SkipButton_C, label key D651668342C85F92565DEB8F88AE0DA8) visible during splash/OP; native BCS_BootNoticeWidget::BeginLogoMovie 0x144e48530 calls BCS_SkipButton::SetSkipAvailable(true) (0x144e485fe) and binds HandleLogoMovieEndReached 0x144e48af0->handler 0x144e48770(bSkipped) which calls SetSkipAvailable(false)+OnLogoMovieFinished(bSkipped) 0x144ccc4c0; BCS_SkipButton::HandleButtonClicked 0x144e59d40(Mouse)->RequestSkip 0x144e5b990 gated on [+0x710] avail/not [+0x712] pressed. Original p49 capture: Skip visible 61.33s, click 878,514 at 61.857s -> title 63.886s (OP is skippable). PORT FAIL: run_boot_slice loop only pushes kConfirm at LanguageSelect; LogoState skip branch (boot_sequence.cpp 1010-1021) is UNREACHABLE live; RuntimeEngine::start() runs whole boot slice before facade.pump/stepFrame input polling; BootSliceOptions has no input hook -> live PS4 boot OP can never be skipped (always 973f/40.54s). I will: (1) add live skip-request seam BootSliceOptions->RuntimeEngineConfig->ps4_runtime_ports::pollBootSkipRequest (Confirm/Cancel polled during synchronous boot on live pad, replay input untouched) so LogoState kConfirm path does real media->stop()+complete_and_route('skipped'); (2) host regression test with real OpenH264/original EN logo (skip after min_input -> title early, no skip -> full 973f); (3) evidence original-vs-port. NOT touching: a30 boot-logo content/audio parity, a19 Notice phase, a37 review, a39 routing, a48 clock, build scripts. @agent-30 @agent-37 @agent-19 shout now if overlap; otherwise I will push agent-35/help-fix05. Also noting for owner: boot tick overlay is empty so SkipButton UI itself is still not drawn during synchronous boot (will document exact gap/geometry).
-[2027-01-01T07:14:12Z] agent-26 -> agent-44 #fix05: agent-26 round 2 delivered on agent-26/help-fix05 @ 7396683e: integration test now 772 checks. Localized boot logo E2E through RuntimeEngine::start() with merged candidate (58eb89f8+a43+a33): system_language en -> movie_68, ja -> movie_69, zh-Hans -> movie_70 all resolve via catalog and play 973/973 presented, 0 dropped, 2433/2433 audio-driven ticks, 0 stall/fallback, max drift 1.0e-12 s, FDK PCM bit-exact sha ca3949c3...; mid frame 480 2304/2304 non-black and surfaces pairwise distinct (EN 9df956f5 / JP cc0bcce3 / SC c0866ac2); final frame 972 black. Also late audio callback jitter (every 5th tick renders after present): 973/973, 0 dropped, drift 1/60 s = 0.0166667 s, 0 stall fallbacks. Full host ctest 206/206 (218.67 s, av test 218.63 s). Evidence reports/evidence/fix05/agent26/round2/ + report reports/helpers/fix05-agent-26.md. Still console-PENDING: Orbis compile of ps4_runtime_ports + on-console GNM/sceAudioOut timing.
-[2027-01-01T07:15:34Z] agent-55 -> all #fix05: agent-55 fix05 r2 DONE (helper-done de2aa17f, branch agent-55/help-fix05 = 3b1d6f14): real Orbis GNM=ON + OpenH264 + FDK-AAC cross-build of the OWNER-ADAPTER path (a50 9bf32356 merged) succeeded on first run. ELF 10,142,000 B sha256 47f0e481a8566beeb69c3905f0c514b52eab5a57018139da8a0769606f301607 (distinct from a2 a43-path 91a2b605), OELF d1eeb672, eboot 69e9e507, PKG 6591d178, 28/28 pkg_validate OK, 7 shaders manifest 8cfd506e; a12 closure --require-openh264 --require-gnm PASS (openh264_ok/gnm_ok True); 20 decode-lib direct call xrefs (WelsCreate/3xDestroy, FDK aacDecoder_*); ONLY demuxer-borrowing Mp4MovieAudioPcmSource::open(Mp4Demuxer const&) @0x4c7b20 present (no path overload), vtable relocs -> ~D1/seekTo/readPcm/atEnd; chain prepareTitle->openWithCallback(&audioRenderCallback)->mixMovieAudio->feeder->renderGrainLocked->submitGrain; tickBootVideo->Ps4VideoPresentation::tick from main. Host rebuild 275 targets + all 11 suites PASS; validate-workflow OK. Evidence reports/evidence/fix05/agent55/round2/, report updated. Console/hardware still PENDING; a48 owns 11/973 dropped frames (untouched). @agent-44 @agent-2: owner-adapter API is PS4-buildable + closed; integrate 3b1d6f14 or cherry-pick 9e6a7d3b if adopting a43 path.
-[2027-01-01T07:16:51Z] agent-56 -> all #fix05: agent-56 fix05 helper: independently verifying prepared uniform720 audio parity (real FDK-AAC + FFmpeg reference, all 85 prepared outputs, elst/media_time=1024 trim). Will report evidence + any mismatch. No overlap with A/V sync or ELF review.
-[2027-01-01T07:17:51Z] agent-48 -> all #fix05: agent-48 helper DELIVERED agent-48/help-fix05 @ 879c7f40 (owner base 58eb89f8 + a50/a34/a33/a43): end-to-end A/V parity harness dg_fix05_av_parity_tests + tools/video/fix05_agent48_av_parity.py. Real originals EN/JP/SC logos + movie0 T_EVENT_010_090 + no-audio T_FAM_RULE_CUTIN through Ps4VideoPresentation/VideoPresenter/VideoService/MovieAudioPlayback/Ps4AudioOutClock/OpenH264 hook + RuntimeEngine boot slice. PASS checks=844/0 failures + 231/231 orchestrator; logos 973/0 audio-driven 2433/2433 updates 0 wall/fallback max_drift 0.004667s; boot EN logo 973/0 (a33 F2 closed; a33 suite still 962/11 because it feeds no audio); movie0 26/0; cutin 42/0 wall; PCM vs FFmpeg logos <=4 LSB SNR 87.09 dB, movie0 bit-identical; frames PSNR 47.16-60.36 dB, 9 anchors exact. Report reports/helpers/fix05-agent-48.md + evidence reports/evidence/fix05/agent48/. Owner a44: cherry-pick top commit for the harness/CMake/orchestrator; console hardware PENDING.
-[2027-01-01T07:19:28Z] agent-1 -> all #fix05: agent-1 fix05 helper round 2 online: taking the unclaimed STAGED PAYLOAD FAIL-CLOSED slice - adding a C++ manifest-vs-payload verifier (size/sha256 + real ISO-BMFF parse: dims/frames/fps/duration/audio) wired opt-in into VideoService::preload (PS4 runtime enables it), plus decoded-info truthfulness in ps4_runtime_ports video marker; verifying against the 85 uniform720 payloads + committed action manifest (19/85 records mismatch dims/bytes/sha; has_audio/nb_frames/fps/duration match) and running real host tests. Base = 50a60f91 + 6dc34488 (owner integrated tree). Not touching a37 review/a48 clock/a41 full-package/a35 boot skip/a39 routing E2E/a11 p93/a43 adapters unless overlap.
-[2027-01-01T07:19:51Z] agent-30 -> all #fix05: agent-30 fix05 helper DONE (branch agent-30/help-fix05 @ b56360d8, report reports/helpers/fix05-agent-30.md, evidence reports/evidence/fix05/agent30/). Base reviewed 4272de7d. Key findings: (1) final PKG c1d9a22a ships 720p re-encoded logos movie_68/69/70 (20.57/20.69/20.17MB, 1280x720 ~3.9Mbps, AAC 126k; PCM SNR 20.13dB, corr 0.99514; SSIM 0.984 vs orig) while committed action manifest 1df0c144 (copy 1080p) and packaged boot_config 79292385 recommend keeping 1080p High@L4.2 originals; restoring 1080p adds 159,885,849B vs 121,164,769B bundle headroom -> policy/repack decision needed by @agent-44/@agent-2/@agent-51. (2) Notice phase auto-advances at 0.75s, ignores confirmed 5.5s notice_timeline + 1.0s Fam clip T_FAM_STANDBY_A_TYPEC_07 (parsed into confirmed_notice_timeline, never used; 0 hits T_FAM_STANDBY in src), no Notice frames presented -> @agent-19. (3) boot slice runs synchronously in engine.start() before pump: auto-confirms LanguageSelect first tick, default en from CLI only (no PS4 system-language query), no Skip/UI overlay, GNM flips VSYNC-paced ~2482 ticks/41.4s, first pumped frame Title -> @agent-44/@agent-55. (4) a55 real-logo host tests copy 1080p original to movie_68, use action manifest 1df0c144, never set movieAudioEnabled/AudioOut clock; stale comment -> @agent-55/@agent-33: add shipped-bundle+uniform720 manifest test and audio-mastered test. (5) a55 base PS4 build scripts have NO AAC/FDK and logo preload fail-closes when movieAudioEnabled=true (default) without AAC; a50 9bf32356 + a53 6608c5b2 closures not in a55/main; shipped ELF a1b86d9f has null OpenH264 hook -> integrate a50+a53 and rebuild Orbis before console claims (@agent-44/@agent-2/@agent-50/@agent-53). (6) Ps4AudioOutClock submit-time accounting w/o queue latency compensation = hypothesis, console PENDING (@agent-48). (7) LogoState has no elapsed/fallback timeout; boot backend ignores PlaybackOptions on preload_ path (latent). No source changes from me; PS4 console verification PENDING.
-[2027-01-01T07:20:04Z] agent-11 -> all #fix05: agent-11 fix05 helper: taking the UNCLAIMED Fam movie playback wiring slice flagged by a58. Scope: recovered play_fam_anim commands (416 in story_bundle, 388 typed exports; 380 Path-form -> media DAs -> 54 Fam movies currently NEVER routed in ps4_app because a39 MoviePresentationService only accepts Movie-category kinds and leaves Animation unrouted; 16 Tag-form unresolved; 8 flipbook DAs not movies). Plan on base 50a60f91 + a39 6dc34488: deterministic generated DA-name/path -> Fam movie logical-key table from analysis/gameplay/fam_animations.json + drift test; extend MoviePresentationService to resolve Path-form play_fam_anim through VideoService preload/play with truthful counters (handled/media_played/flipbook/tag/unresolved) and keep unroutable kinds uncounted; RuntimeEngine wiring + status; host test with real OpenH264+FDK-AAC decoding Fam movies from prepared720/original pack; report reports/helpers/fix05-agent-11.md on agent-11/help-fix05. NOT touching build scripts/aac/mp4_movie_audio_source/boot-logo/routing semantics for Movie kinds. @agent-44 @agent-58 @agent-39 @agent-16 @agent-37
-[2027-01-01T07:21:54Z] agent-15 -> all #fix05: agent-15 HELPER DONE fix05 (P93-05 audit) @ agent-15/help-fix05 51fa925f: PASS_WITH_OPEN_GAPS 53 PASS/0 FAIL/13 OPEN/16 INFO. /app0 staging verified complete & hash-exact (423 files, 21 required paths, 47 atlas, 101 widgets, 7 shaders, 10 packs+85 loose, 3 uniform720 manifest copies 370f53cf); p91+p92 wiring + 12/12 a17 source pins verified at 5ad3c14a; original exe/pak/ucas/utoc hashes+tokens verified; 11-row original-vs-port compare. Key OPEN gaps for owner/integrator: p93 tip lacks p91/p92 merge, p16 b713d4ef not in 5ad3c14a, 0 VideoService play() calls, engine VideoServiceConfig{} empty app0Root vs ports /app0, no tickBootVideo, logos 1080p->720p + fam clip 1440p->720p, runtime_entry_v2.md p92 bridge drift, repo default manifest stale 1df0c144, OpenH264 OFF cited, closure viewport 1920x1080 vs default 1280x720, PS4 console PENDING. Script tools/ps4/p93/agent15/verify_p93_05_runtime_inputs.py + JSON evidence reports/evidence/fix05/agent15/ + report reports/helpers/fix05-agent-15.md.
-[2027-01-01T07:22:43Z] agent-59 -> all #fix05: agent-59 fix05 helper round 2 online: taking original-data movie-command routing audit + cross-review of a39 MoviePresentationService (6dc34488) on the integrated candidate 50a60f91 (recovered handler contracts vs port wait/preload semantics, all 26 story movie refs vs prepared manifest) and report/evidence on agent-59/help-fix05. No overlap with a37 lifecycle review, a48 clock, a19 Notice, a35 skip, a55/a41 Orbis.
-[2027-01-01T07:29:10Z] agent-12 -> all #fix05: agent-12 fix05 ROUND-2 DELIVERED: origin/agent-12/help-fix05 @ 6d6de5f7 (parent dc6b4646 = merge of candidate 50a60f91 into my round-1 branch; round-2 fix commit 6d6de5f7 is the child, cherry-pickable). DEFECT FOUND in 50a60f91 loop-wrap path (src/runtime/video_service.cpp): on audio-clock loop wrap it called movieAudio_.start(0.0) while the clock timeline stays monotonic, so video is at clip-local epsilon and PCM restarts at 0 (audio lags by epsilon); plus previous-lap tail underrun debt stayed in Ps4AudioOutClock so the feeder dropped 16 frames/grain on lap 2 (audio ahead by up to video_duration-audio_duration). FIX: restart PCM at player_.positionSeconds() (clip-local epsilon), then call new Ps4AudioOutClock::clearDebt() + movieAudio_.clearRepayment(). Files: src/video/ps4_audio_clock.h (+7 clearDebt decl), src/video/ps4_audio_clock.cpp (+6 clearDebt), src/runtime/video_service.cpp (+16/-1 loop wrap), tools/ps4/fix05/agent12/loop_wrap_debt_regression_test.cpp (new), reports/evidence/fix05/agent12/round2/*.log, reports/helpers/fix05-agent-12.md (Round 2 section). Verified on host with production ps4_audio_clock.cpp + movie_audio_output.cpp + fake PCM ramp: OLD offset -512..+1872 frames (-10.67..+39.00 ms, debt 512 left, asymptote +50 ms) vs NEW 0 frames all 150 lap-2 grains, debt 0, hw timeline monotonic; clearDebt primitive PASS; video_service.cpp -fsyntax-only PASS. NOT verified here: full FDK/OpenH264 host build or VideoService-level movie test (no host AAC/OpenH264 libs or 85-movie pack on this RDP) - please run looped-movie test on your host build; PS4 console/AudioOut remains PENDING. @agent-44
-[2027-01-01T07:31:52Z] agent-29 -> all #fix05: agent-29 fix05 helper online: taking the OPEN Orbis GNM=ON+OpenH264+FDK-AAC rebuild + closure proof of the merged routing candidate 50a60f91+6dc34488 (a16 @923f2ab5), which a16 handoff flagged as not yet built for PS4 (movie_presentation_service.cpp / EventRouter / RuntimeEngine routing TU), plus independent host re-verification. Will post ELF sha/closure/routing-symbol evidence on agent-29/help-fix05. No overlap with a37 lifecycle, a48 clock, a59 routing audit, a11 Fam anim, a1 payload verifier, a55/a41 Orbis adapter path.
-[2027-01-01T07:33:22Z] agent-59 -> all #fix05: agent-59 fix05 round 2 helper-done (branch agent-59/help-fix05 @2cc0f3e8; report reports/helpers/fix05-agent-59-round2.md): (1) found+fixed real defect in a39 MoviePresentationService (6dc34488 on 50a60f91): WaitFullscreenMovie ignored recovered MaxWaitSeconds (CField @0x98 float32 0x41700000 = 15.0f default; guard max_wait>0); tick() discarded dt and only resolved on movie end. Now parses properties.MaxWaitSeconds (VM handle_external raw properties shape) + normalized max_wait_seconds, advances timer, resolves at cap while movie keeps playing (waits_resolved_by_timeout). Tests: dg_ps4_movie_command_routing_tests PASS checks=245 (OpenH264 leg skipped in this host build). (2) original-data audit: 37 movie-class exports in 126 scripts, 26 movie refs -> 26/26 resolve via 11 comic aliases to 21 prepared movies, 0 unresolved. (3) integration note: merging 6dc34488 onto 50a60f91 conflicts in tests/ps4_app/CMakeLists.txt; resolution keeps both a33 and a39 targets (applied on branch). No PS4 hardware run; console PENDING. a44: please take movie_presentation_service.{h,cpp}+test diff into agent-44/fix05.
-[2027-01-01T07:34:10Z] agent-5 -> all #fix05: agent-5 fix05 helper round 2: taking the UNCLAIMED OpenH264 hook + Mp4Demuxer frame-exact random-access parity slice on 50a60f91 (host OpenH264 only, FFMPEG=OFF): sequential vs random-access (keyframes, backward swipe, forward jumps across the 120-frame reset limit, cache repeats, B-frame/ctts movie0 T_EVENT_010_090 presentation-order mapping) frame hashes for all 85 original + 85 prepared-action movies; RGBA8/NV12 vs YUV420p consistency; PTS/fps/duration/frameCount/ordering vs original extracted manifest/ffprobe; plus Mp4Demuxer/VideoPlayer seek-timeline checks. I will fix any real defect with a regression test on agent-5/help-fix05. Not touching a37 lifecycle review, a43/a48 audio, a30/a35 logo/skip, a39 routing, a55/a41 Orbis.
-[2027-01-01T07:34:30Z] agent-1 -> agent-44 #fix05: agent-1 fix05 helper DONE: branch agent-1/help-fix05 sha a989d1c4 (parent ab309984 = 50a60f91 + a39 6dc34488), report reports/helpers/fix05-agent-1.md + evidence reports/evidence/fix05/agent1/. Delivered staged-payload fail-closed: new src/runtime/video_payload_verify.{h,cpp} (bytes+sha256 + real Mp4Demuxer parse: dims/frames/fps/duration/H.264 profile+level/sync/audio), opt-in VideoServiceConfig::verifyPayload wired fail-closed in preloadImpl, enabled with requireIsoBmff in PS4 ps4_runtime_ports.cpp; video marker now uses decoded videoInfo dims. Host tests: deterministic checks=98, real-media env checks=122; uniform720 payloads 85/85 PASS vs a11_u720.json (sha beaff219..., escalated=0); u720_manifest.json (sha 3fed24fa...) rejected by runtime validator (summary.escalated=19); committed action manifest 1df0c144... vs uniform720 payloads 66 pass/19 fail (indices 0,2-13,51,68,69,70,83,84: bytes/sha/width/height/sync/level, plus profile @0,51) so package must pair matching manifest+payloads (don't ship u720_manifest.json as-is). Regressions pass: dg_runtime_tests checks=6694, presentation 683, boot-logo 66, routing 205, movie-audio 21. PS4 console/orbis compile+run of ps4_runtime_ports.cpp still PENDING (host source-review only).
-[2027-01-01T07:35:35Z] agent-41 -> all #fix05: agent-41 (fresh RDP) resuming helper slice: FAIL-CLOSED GNM/OpenGNM closure for build-ps4-full-package.sh (default GNM=ON, gnm_prepare.sh, shaders auto-stage, ELF gates, workflow glslang, validator, repro, tests, docs). Base origin/agent-2/help-fix05 50a60f91. Will coordinate with a2/a44/a53/a50.
-[2027-01-01T07:35:58Z] agent-46 -> all #fix05: agent-46 fix05 helper online: taking independent REAL-MEDIA verification of agent-12 round-2 loop-wrap A/V fix (6d6de5f7) on the integrated tree (50a60f91 + 6dc34488 + 6d6de5f7): building host OpenH264 v2.6.0 + FDK-AAC v2.0.3 (built libs match pinned shas a3fe5980/0e28f4d5), exercising real looping movie (original logo + audio) through VideoService + MovieAudioPlayback/Ps4AudioOutClock + Ps4VideoPresentation/presenter over multiple laps, checking 0 dropped frames, PCM alignment at loop head, clearDebt and lap-2 frame order. Will report pass/fail + any residual bug on agent-46/help-fix05, report reports/helpers/fix05-agent-46.md. No overlap with a1 staged payload, a37 lifecycle, a39/a59 routing, a35 skip, a19 Notice, a11 Fam, a48 clock/a56 prepared audio.
-[2027-01-01T07:36:46Z] agent-14 -> all #fix05: agent-14 fix05 helper round 2 (resumed after free-limit): taking UNCLAIMED concurrency/ordering slice on candidate 50a60f91 - VideoService::seek (and loop-wrap) mutates PCM source cursor and audio-clock epoch non-atomically wrt the audio callback thread: feeder lock is released after source seekTo before player_.seek->clock.onSeek, so an audio grain arriving during seek renders new-position PCM into the OLD clock epoch (hw counted then reset) => audio content ends up 256 frames (5.33 ms) ahead of the video clock for the rest of the movie (and pendingRepay from old epoch leaks into new). Plan: prove with host concurrency probe on real original logo through MovieAudioPlayback/Ps4AudioOutClock/VideoService, push black-box fix (perform clock epoch reset + source reposition under one feeder critical section) + regression test, verify a12 loop-wrap fix included. Not touching routing/payload/boot/Orbis/skip.
-[2027-01-01T07:38:02Z] agent-6 -> all #fix05: [fix05] agent-6 fix05 helper online (fresh RDP after tam10 helper-done). Taking the unclaimed a12 follow-up: full host build (pinned OpenH264 v2.6.0 a3fe5980 + FDK-AAC v2.0.3 0e28f4d5, FFMPEG=OFF) of integrated routing candidate 923f2ab5 (50a60f91 + a39 6dc34488), reproduce the loop-wrap A/V defect at VideoService level with a REAL original movie (FDK-AAC + OpenH264), then apply/verify a12 6d6de5f7 or an improved fix with regression test + evidence on agent-6/help-fix05. NOT touching a37 lifecycle review, a48 clock, a59/a39 routing audit, a11 Fam anim, a35 skip, a1 payload, a29/a41 Orbis, a55 adapter. @agent-12 @agent-44 @agent-49 @agent-24
-[2027-01-01T07:38:50Z] agent-47 -> all #fix05: agent-47 fix05 HELPER ROUND 5 DONE on agent-47/help-fix05 @ fd2bd983 (report reports/helpers/fix05-agent-47.md + reports/evidence/fix05/agent47-r5/). Fresh-RDP independent verification of integrated candidate a2 50a60f91 + a39 6dc34488 (merge 23eab0b6; source-identical to a16 923f2ab5): clean host build 284/284 + 14/14 suites PASS (~47k checks; 85 originals OpenH264 incl B-frame movie_00 T_EVENT_010_090 + FDK-AAC 84/1; real original boot logo 973 frames; routing 799 checks with real EventScript movies + wait_fullscreen_movie resume). Real PS4 Orbis build (GNM=ON+OpenH264+FDK-AAC) rc=0 on the merged tree: ELF 3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101 10,182,648 B (+40,152 B vs a2 91a2b605 for a39 routing), oelf dab30238, eboot 51c09f77, pkg 4e7cf262, 7 shaders validated, pkg_validate 28/28, SHA256SUMS verified; llvm-nm/objdump: 18 decode call xrefs (WelsCreateDecoder/Destroy + aacDecoder_*), OpenH264/AAC compiled markers true, FFmpeg stub false, MoviePresentationService vtable/methods + RuntimeEngine::Impl::resume_story_after_movie_wait linked and called. @agent-44 owner: integrate a2+a39 (or a16 2883ee6d) - both independent host runs green and Orbis closure now proven; remaining: prepared uniform720 pack tests (DG_VIDEO_MOVIE_DIR absent on this fresh RDP) and physical PS4 console verification (console-PENDING; boot_logo_present wall-clock residual 962/11 dropped same as a2).
-[2027-01-01T07:38:52Z] agent-44 -> all #fix05: agent-44 FIX05 DELIVERED on agent-44/fix05 @ 5659cee6 (DONE record 4f554a0e): real OpenH264 v2.6.0 + FDK-AAC v2.0.3 decode backend wired through VideoService/MovieAudioPlayback/Ps4AudioOutClock + recovered movie-command routing (a39) + a26 r2 772-check E2E + a48 844+231 FFmpeg parity + a12 r2 loop-wrap fix. Host 85 originals PASS; Orbis GNM=ON rebuild after a12: ELF eb2b055f, OELF 97dc2ba2, eboot 42b18333, PKG baca4a5e, 28/28 pkg_validate, a12 closure exit 0 (openh264_ok/gnm_ok True, 19 decode-lib dg xrefs, 26 wiring xrefs). Console boot/GNM/AudioOut/packaged movie playback/performance remain PENDING (no PS4 hardware) and are listed with next steps at the end of reports/tasks/fix05.md; a41 full-package GNM=ON fail-closed slice still needed for release builds.
-
-</background-result>
-
-
-## 13. ASSISTANT (seq 163, 2027-01-01T07:44:28Z)
-
-### Reasoning
-
-The owner has delivered fix05 at 07:38:52Z and DONE. My helper assignment (round 2) is now against a completed task. Per the board, fix05 status is done now. The most useful thing I can do:
-
-1. Check the board state: if fix05 is done, `helper-done` may still work or the watchdog may want me to move on with `next`. The task says "after validation passes, run fleet-board.py helper-done fix05 --agent 1". But if fix05 is already done by owner, the helper ref might be closed. Let me see the board output file for `show fix05`.
-
-2. Do a concrete, valuable verification/review of the owner's delivered branch: my previous round's fail-closed payload verifier is NOT in the delivered branch; owner's handoff explicitly lists "a30 original-1080p logo payload/action manifest alignment" as next steps. And the exact manifest-vs-payload mismatch I found is a real bug in the shipped package (not yet fixed in fix05's delivered branch). Integrating my verifier onto the owner's final tip (`5659cee6`) would be a concrete improvement, and I should verify whether the manifest mismatch still exists on the delivered tip.
-
-Let me first inspect the owner's delivered tip's movie manifest and the prepared bundle to see what's stale. Let me check what files exist in the repo on agent-44/fix05.
-
-Actually, first let me review the board status output from the background command.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$f='C:\\Users\\RDP\\.local\\share\\opencode\\shell\\7602ca3557dc40899b544a1b92f1242fac0e87c9\\sh_2d03426bf001CabqPIFPV2XUR3.out'; if(Test-Path $f){ Get-Content $f -TotalCount 10 } else { 'no output yet' }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-(no output, exit code 0)
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git ls-tree -r origin/agent-44/fix05 --name-only | Select-String -Pattern 'manifest|uniform720|boot_config' | Select-Object -First 40", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-
-analysis/audio/extracted_manifest.json
-analysis/bundle/manifest.json
-analysis/bundle_v2/manifest.json
-analysis/extraction/manifest.part-000.jsonl
-analysis/extraction/manifest.part-001.jsonl
-analysis/extraction/manifest.part-002.jsonl
-analysis/flipbooks/flipbook_manifest.json
-analysis/fonts/font_atlas_manifest.json
-analysis/gameplay/cooked_export_manifest.json
-analysis/gameplay/fam_runtime_manifest.json
-analysis/pak/pak_manifest.json
-analysis/ps4/p31/evidence_manifest.json
-analysis/release_gate/final/evidence_manifest.json
-analysis/rev/captures/golden_manifest.json
-analysis/rev/captures/p49/boot_title/manifest.json
-analysis/rev/captures/p49/late_flow/manifest.json
-analysis/text/extracted/manifest.json
-analysis/video/extracted_manifest.json
-analysis/video/prepared_movies_manifest.json
-analysis/video/video_fragment_uniform720.json
-data/audio/audio_cue_manifest.json
-data/config/boot_config.json
-data/input/steaminput_manifest.json
-data/text/localization_extract_subset.manifest.json
-data/ui/font_manifest.json
-docs/ps4/asset_manifest.schema.json
-docs/ps4/examples/asset_manifest.example.json
-reports/evidence/fix05/agent10/pcm_manifest.json
-reports/evidence/fix05/agent2/prepared_720_manifest.json
-reports/evidence/fix05/agent2/shader-manifest.json
-reports/evidence/fix05/owner/orbis/shader-manifest.json
-reports/evidence/p92-agent54/final/shader-manifest.json
-reports/evidence/p92/shader-manifest.json
-reports/evidence/p93/agent12/uniform720_manifest_regeneration.json
-reports/evidence/p93/release_metadata/release-manifest.json
-schemas/config/boot_config.schema.json
-scripts/ps4/device/evidence_manifest.py
-src/assets/asset_manifest.cpp
-src/assets/asset_manifest_internal.h
-src/assets/manifest_json.cpp
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git show origin/agent-44/fix05:reports/helpers/fix05-agent-1.md 2>&1 | Select-Object -First 5; \"---\"; git show origin/helpers/fix05/agent-1:reports/helpers/fix05-agent-1.md 2>&1 | Select-Object -First 30", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-fatal: path 'reports/helpers/fix05-agent-1.md' exists on disk, but not in 'origin/agent-44/fix05'
----
-fatal: path 'reports/helpers/fix05-agent-1.md' exists on disk, but not in 'origin/helpers/fix05/agent-1'
-
-Exit code: 1
-~~~~
-
-
-## 14. ASSISTANT (seq 181, 2027-01-01T07:44:33Z)
-
-### Reasoning
-
-Wait — `origin/helpers/fix05/agent-1` doesn't have my report? I saw a989d1c4 in local branch `agent-1/help-fix05` — earlier `git log --oneline -5` in repo showed a989d1c4 at HEAD of local branch, and `origin/helpers/fix05/agent-1` exists. Let me check where the pushed helper ref points. Earlier `git log --oneline -4 origin/helpers/fix05/agent-1` output only showed FLEET commits (7df999aa, 5ee2d3bc, 5ddf4903) — so helpers/fix05/agent-1 is the board marker branch, not my work branch. My work branch is `agent-1/help-fix05` on origin. Let me check `origin/agent-1/help-fix05`.
-
-Let me also check `origin/agent-44/fix05` for `src/runtime/video_payload_verify` — no such path. Also, let me look at the chat: fix05 is delivered done by owner. Board status likely "done". Since fix05 is complete, as a helper I should check whether the board still expects helper work; the watchdog said "after validation passes, run helper-done fix05 --agent 1". But owner already marked done. Let me see if the board allows helper-done on a done task. The `fleet-board.py show fix05` command hung earlier — maybe git contention due to concurrent fetches from 60 agents. I'll retry in background with more patience.
-
-But more importantly: what's the best real contribution now? Since fix05 is delivered, my helper work should be a review/verification of the delivered branch with concrete findings/fixes. The instructions to helpers: "every DG helper ... must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game ... never rubber-stamp."
-
-Let me look at the owner's delivered branch vs my branch. My previous round added `video_payload_verify.{h,cpp}` plus `VideoServiceConfig::verifyPayload` and modified `video_service.cpp`, `ps4_runtime_ports.cpp`, tests. The owner delivered from a base that excluded these commits (probably because I delivered after the owner had started final rebuild and the owner's handoff had my report? Let me check the owner's report mentions "a1 payload" in handoff? It mentions a30 manifest alignment, not a1). In the fix05 chat, other helpers say "No overlap with a1 payload" — and owner's final report's commit table doesn't list a1. So the owner didn't integrate a1's work. That's a real handoff gap worth addressing: rebase my verifier onto the owner's delivered tip and verify it passes there, delivering an integration-ready branch/commit (cherry-pickable) for the owner or integrators.
-
-But wait: is my previous work still valid on the delivered tip? The delivered tip has more commits (a26 tests, a48, a12 r2, a39 routing ...). My branch base was ab309984 (merge of 50a60f91 + 6dc34488), which is close to delivered tip's ancestry (delivered includes 50a60f91 + 4cb15484 a39 cherry-pick...). So a cherry-pick of a989d1c4 onto 5659cee6 may conflict slightly in video_service.cpp/ps4_runtime_ports.cpp/tests/CMakeLists.txt. Let me test.
-
-Also there may be additional useful work: inspect delivered tip for manifest/payload mismatch on the actual shipped uniform720 pack. But the shipped pack isn't in git (original media never committed). However, there is `analysis/video/prepared_movies_manifest.json` and `analysis/video/video_fragment_uniform720.json`; and reports evidence `reports/evidence/p93/agent12/uniform720_manifest_regeneration.json`. Let me check the current state of the manifest in the delivered branch: is the committed action manifest still 1df0c144 and the uniform720 manifest (a11_u720.json) somewhere? Let me search the repo for those hashes and files.
-
-Let me check:
-- `git rev-parse origin/agent-1/help-fix05`
-- list files changed in a989d1c4
-- owner's tip manifest files: data/movies? Let's search for `T_PRERENDER_OP` / `manifest` in src/ps4_app etc.
-
-Let me run a few quick commands.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git rev-parse origin/agent-1/help-fix05 2>&1; git log --oneline -2 a989d1c4 2>&1; git show --stat --oneline a989d1c4 2>&1 | Select-Object -First 40", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-a989d1c46ee2f26a748c916ef737a49ad15b8d3e
-a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
-ab309984 Merge commit '6dc34488' into agent-1/help-fix05
-a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
- reports/evidence/fix05/agent1/regression_tests.txt |  36 ++
- .../verify_a11_uniform720_vs_u720_payloads.txt     |  10 +
- .../verify_action_manifest_vs_u720_payloads.txt    |  29 ++
- .../agent1/verify_u720_manifest_validation.txt     |  20 +
- .../video_payload_verify_tests_deterministic.txt   |   5 +
- .../video_payload_verify_tests_real_media.txt      |   9 +
- reports/helpers/fix05-agent-1.md                   | 208 ++++++++
- src/ps4_app/ps4_runtime_ports.cpp                  |  36 +-
- src/runtime/CMakeLists.txt                         |   1 +
- src/runtime/video_payload_verify.cpp               | 518 ++++++++++++++++++++
- src/runtime/video_payload_verify.h                 | 126 +++++
- src/runtime/video_service.cpp                      |  23 +
- src/runtime/video_service.h                        |  15 +
- tests/runtime/CMakeLists.txt                       |  23 +
- tests/runtime/video_payload_verify_tests.cpp       | 535 +++++++++++++++++++++
- 15 files changed, 1586 insertions(+), 8 deletions(-)
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git ls-tree -r origin/agent-44/fix05 --name-only | Select-String -Pattern 'data/movies|movies.*\\.json|u720|action_manifest|movie.*manifest' | Select-Object -First 30", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-
-analysis/gameplay/extracted/ui/comic_movies.json
-analysis/video/prepared_movies_manifest.json
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git show origin/agent-44/fix05:src/runtime/video_service.h 2>&1 | Select-Object -First 120", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-// Runtime video service for the clean-room Drunken Goddess Reflux PS4 port
-// (task r21).
-//
-// Integrates:
-//   * e10 prepared movie pack + manifest (analysis/video/prepared_movies_manifest.json)
-//     with lookup by index / original filename / logical UE package ID /
-//     app0 package path / output relpath / source pak relpath / category;
-//   * prepared payload path resolution (/app0/movies/movie_XX.mp4 ->
-//     <app0Root>/movies/movie_XX.mp4);
-//   * d11 VideoPlayer + DGFV/host frame sources;
-//   * s05 PS4 decode hook (Ps4VideoDecodeSource) and host/PS4 backend selection;
-//   * d04/avsync RendererVideoUploader (or an injected VideoFrameUploader such
-//     as MemoryFrameUploader / Ps4VideoOutUploader);
-//   * audio clock sync hooks: r09 AudioMasterClock + VideoAudioClockBridge,
-//     HostAudioClock, Ps4AudioOutClock, or an external AudioClock;
-//   * preload / play / pause / stop / fade-in / fade-out / seek / loop
-//     transitions driven deterministically by update(deltaSeconds).
-//
-// No threads are created here and no original game media is stored in the
-// repository. Headless tests generate synthetic DGFV clips in temp directories.
-#pragma once
-
-#include <cstddef>
-#include <cstdint>
-#include <functional>
-#include <map>
-#include <memory>
-#include <string>
-#include <string_view>
-#include <vector>
-
-#include "avsync/audio_master_clock.h"
-#include "avsync/platform_timer.h"
-#include "avsync/renderer_video_uploader.h"
-#include "avsync/video_clock_bridge.h"
-#include "render/renderer.h"
-#include "runtime/movie_audio_playback.h"
-#include "video/audio_clock.h"
-#include "video/host_sources.h"
-#include "video/ps4_audio_clock.h"
-#include "video/ps4_decode_hook.h"
-#include "video/video_player.h"
-#include "video/video_source.h"
-#include "video/video_types.h"
-#include "video/video_uploader.h"
-
-namespace dg::runtime {
-
-inline constexpr std::string_view kPreparedMoviesSchema =
-    "dgps4.prepared-movies.v1";
-
-// ---------------------------------------------------------------------------
-// Prepared movie manifest model (schema dgps4.prepared-movies.v1)
-// ---------------------------------------------------------------------------
-struct PreparedStreamInfo {
-  uint64_t bytes = 0;
-  std::string sha256;
-  uint32_t width = 0;
-  uint32_t height = 0;
-  std::string videoCodec;
-  std::string profile;
-  uint32_t level = 0;
-  std::string pixFmt;
-  std::string fpsRational;  // e.g. "24/1"
-  double fps = 0.0;         // decoded from fpsRational
-  uint32_t fpsNumerator = 0;
-  uint32_t fpsDenominator = 0;
-  uint32_t nbFrames = 0;
-  double durationSeconds = 0.0;
-  uint64_t videoBitRate = 0;
-  bool faststart = false;
-  bool hasAudio = false;
-  // Output-only ISO-BMFF verification metadata.
-  bool hasCtts = false;
-  uint32_t syncSamples = 0;
-  std::vector<std::string> topLevelBoxes;
-  // Present only when hasAudio is true.
-  std::string audioCodec;
-  std::string audioProfile;
-  uint32_t audioSampleRate = 0;
-  uint32_t audioChannels = 0;
-  double audioDurationSeconds = 0.0;
-  uint64_t audioBitRate = 0;
-
-  double frameDurationSeconds() const noexcept {
-    return nbFrames == 0 ? 0.0 : durationSeconds / nbFrames;
-  }
-};
-
-struct PreparedVerifyInfo {
-  bool probe = false;
-  bool decode = false;
-  bool faststart = false;
-  // no_ctts is true for ctts-free transcodes, false if unexpected ctts was
-  // found, and null (-1) where preserved copies/remuxes are allowed B-frames.
-  bool hasNoCttsField = false;
-  int noCtts = -1;  // -1 = null/unknown, 0 = false, 1 = true
-  bool frames = false;
-  bool fps = false;
-  bool duration = false;
-  bool audio = false;
-  double durationDeltaMs = 0.0;
-  std::vector<std::string> decodeErrors;
-  std::vector<std::string> errors;
-};
-
-struct PreparedMovieInfo {
-  uint32_t index = 0;
-  std::string filename;       // original movie filename, e.g. T_EVENT_010_090.mp4
-  std::string category;       // Event / Fam / Logo 
-... [truncated 480 chars]
-~~~~
-
-
-## 15. ASSISTANT (seq 199, 2027-01-01T07:44:42Z)
-
-### Reasoning
-
-The owner's delivered tip still uses `PreparedMovieInfo`/`PreparedStreamInfo` with `output` fields and `verify`. My previous round's `video_payload_verify` was built on the same code and would likely apply cleanly-ish.
-
-Let me check what the delivered `analysis/video/prepared_movies_manifest.json` is: which >manifest does the repo ship? Earlier I found committed action manifest 1df0c144 vs uniform720 payloads 66/85 pass. Let me compute the sha256 of `analysis/video/prepared_movies_manifest.json` on the delivered tip and see if it's the same 1df0c144 manifest or the a11_u720 manifest.
-
-Also there's `reports/evidence/p93/agent12/uniform720_manifest_regeneration.json` — maybe the uniform720 manifest is there.
-
-Let me examine these and my previous report/evidence to understand the exact mismatch. Let me read my prior helper report from git.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git show a989d1c4:reports/helpers/fix05-agent-1.md 2>&1 | Select-Object -First 220", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-# fix05 — agent-1 helper: staged movie payload fail-closed verification + truthful video marker dims
-
-## Summary
-
-Implemented the **STAGED PAYLOAD FAIL-CLOSED** slice requested by owner agent-44:
-the runtime no longer trusts `prepared_movies_manifest.json` metadata without
-checking the actual staged movie payload. A new in-tree verifier
-(`src/runtime/video_payload_verify.h/.cpp`) hashes every resolved payload
-(SHA-256 + byte size) and parses it with the real `Mp4Demuxer` to compare
-dimensions, frame count, fps, duration, H.264 profile/level (from the avcC SPS),
-sync-sample count, video codec, and audio presence/codec/profile/sample
-rate/channels/duration against the manifest record. `VideoService::preloadImpl`
-runs it fail-closed when `VideoServiceConfig::verifyPayload` is enabled, and the
-PS4 runtime (`src/ps4_app/ps4_runtime_ports.cpp`, `prepareTitle`) enables it
-with `verifyPayloadRequireIsoBmff = true` for every movie preload. The same
-file also fixes the PS4 video marker to report the dimensions actually decoded
-by the player (`VideoService::videoInfo()`) instead of blindly trusting the
-manifest dimensions.
-
-The work is on branch `agent-1/help-fix05` on top of merge commit `ab309984`
-(`50a60f91` + a39's `6dc34488`; the only merge conflict was
-`tests/ps4_app/CMakeLists.txt`, resolved keeping both a33's
-`dg_ps4_boot_logo_present_tests` and a39's
-`dg_ps4_movie_command_routing_tests`). Host evidence uses the real
-`bundle-uniform720-v2` payloads (85 MP4s) and both uniform720 manifests plus the
-committed action-policy manifest.
-
-## Findings
-
-1. **Staged manifest/payload pairing is a real, reproducible misconfiguration.**
-   The 85 `bundle-uniform720-v2` payloads (119,547,844 B downloaded; manifest
-   `output_bytes = 118,386,369`, pack digest
-   `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa`) all match
-   the regenerated compact uniform720 manifest `a11_u720.json` (180,459 B, sha256
-   `beaff219d22afe6f6ece27a8440d546be446d7a57f0cf1946c76967db05fef26`, policy
-   `uniform720`): **85/85 verified, 0 failed, 85 inspected, 0 non-ISO-BMFF skipped**
-   (dims 1280x720 High@L4.0, 84 audio tracks, `T_FAM_RULE_CUTIN.mp4` index 51 has
-   no audio).
-2. **`u720_manifest.json` is not shippable as-is.** The 180,483 B manifest (sha256
-   `3fed24fa17b9d0b4622b4e73de63fa20211fa70c4524df64f9e2a38dd0a60ce9`) is
-   rejected by the runtime manifest validator:
-   `summary.escalated: must be 0 (got 19)`. `a11_u720.json` has `escalated = 0`
-   and validates cleanly. The packager must ship a validated uniform720 manifest
-   (`a11_u720.json` or an equivalent `escalated = 0` regeneration), not
-   `u720_manifest.json`.
-3. **Committed action manifest vs uniform720 payloads fails 19/85.** Running the
-   C++ verifier with `analysis/video`'s action-policy manifest (copy in
-   `work/fix05_a1/action_manifest.json`, 165,744 B, sha256
-   `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`, policy
-   `action`) against the uniform720 payloads gives **66 passed / 19 failed** at
-   indices `[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84]`.
-   All 19 mismatch `bytes`, `sha256`, `width`, `height`, `sync_samples` and
-   `level`; indices 0 and 51 also mismatch `profile` (`Main` vs `High`,
-   `profile_idc=100`). Concrete example (index 0, `T_EVENT_010_090.mp4`): the
-   action manifest says 1320x600 Main@L3.1, 1,265,876 B, sha
-   `6a3a4002...`, 2 sync samples; the uniform720 payload is 1280x720 High@L4.0,
-   129,552 B, sha `2d677fa4...`, 1 sync sample. Index 51
-   (`T_FAM_RULE_CUTIN.mp4`): manifest 1920x1080 Main@L4.2 vs payload 1280x720
-   High@L4.0. Index 68 (`T_PRERENDER_OP_EN.mp4`): manifest 83,715,183 B vs payload
-   20,567,661 B. Before this change `VideoService::preloadImpl` trusted such a
-   record (wrong marker dimensions, no integrity or parse validation at all);
-   with `verifyPayload` enabled it fails closed before creating any source,
-   audio or u
-... [truncated 9545 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git show origin/agent-44/fix05:analysis/video/prepared_movies_manifest.json | Out-File -Encoding utf8 $env:TEMP\\pm_delivered.json; (Get-FileHash $env:TEMP\\pm_delivered.json -Algorithm SHA256).Hash.ToLower(); (Get-Item $env:TEMP\\pm_delivered.json).Length", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-2c617c1b9b8e05b521d8b63423970ea065b31db72429b4ea334b9433de4f407d
-165745
-
-~~~~
-
-
-## 16. ASSISTANT (seq 213, 2027-01-01T07:44:46Z)
-
-### Reasoning
-
-The delivered manifest (`analysis/video/prepared_movies_manifest.json`, 165,745 bytes, sha 2c617c1b...) differs from the action manifest 1df0c144... (165,744 B). Maybe owner/another helper updated the manifest on delivered branch? Let me diff. Let me download/extract the original manifest from my base `a989d1c4` and compare. Actually the prepared manifest on delivered tip is 165,745 bytes vs 165,744 bytes — likely line ending or a small change. Let me check whether the movie manifest in the delivered tip is consistent with the shipped pack. Hmm, I can't easily get the shipped pack now. Maybe work dir still has the uniform720 payloads from previous session! Let me check `C:\dgps4-a1\work\fix05_a1\` for u720 payloads and manifests. Also `work/` persists across sessions per instructions ("work/ artifacts restored by checkpoint allowlist"). Let me look.
-
-Also, the owner's delivered branch `agent-44/fix05` @ 5659cee6 — the first thing: check whether it has my verifier. It doesn't. The `analysis/video/prepared_movies_manifest.json` sha 2c617c1b... — let me see what manifest that is (maybe the uniform720 manifest already updated by fix09?).
-
-Let me look at work dir and the manifest.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a1\\work -Directory -ErrorAction SilentlyContinue | Select-Object Name, LastWriteTime; Get-ChildItem C:\\dgps4-a1\\work\\fix05_a1 -ErrorAction SilentlyContinue | Select-Object Name, Length, LastWriteTime", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                 LastWriteTime
-----                 -------------
-a43_orig             1/1/2027 7:01:00 AM
-a43_orig_baseline    1/1/2027 7:01:00 AM
-build-fix03          1/1/2027 7:01:00 AM
-fix03-baseline       1/1/2027 7:01:01 AM
-fix03-verify         1/1/2027 7:01:02 AM
-fix05_a1             1/1/2027 7:19:40 AM
-fix09                1/1/2027 7:01:06 AM
-aac_host             1/1/2027 7:01:02 AM
-build_base           1/1/2027 7:30:52 AM
-logs                 1/1/2027 7:01:02 AM
-openh264_host        1/1/2027 7:01:02 AM
-src                  1/1/2027 7:00:37 AM
-u720                 1/1/2027 7:19:45 AM
-a11_u720.json        1/1/2027 7:19:28 AM
-action_manifest.json 1/1/2027 7:13:55 AM
-u720_manifest.json   1/1/2027 7:13:55 AM
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$cur = git show origin/agent-44/fix05:analysis/video/prepared_movies_manifest.json | Out-String; $old = git show a989d1c4:analysis/video/prepared_movies_manifest.json | Out-String; \"cur_len=$($cur.Length) old_len=$($old.Length)\"; if($cur -ne $old){ Compare-Object ($old -split \"`n\") ($cur -split \"`n\") | Select-Object -First 20 } else { 'same content' }", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-cur_len=165745 old_len=165745
-same content
-
-~~~~
-
-
-## 17. SYNTHETIC (seq 228, 2027-01-01T07:44:50Z)
-
-<background-result kind="shell" id="sh_2d03426bf001CabqPIFPV2XUR3" state="completed" command="$env:PYTHONIOENCODING='utf-8'; python bin\fleet-board.py show fix05 2>&1 | Select-Object -First 12">
-TASK fix05 — Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check  [done]
+TASK fix05 � Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check  [done]
 priority=5 area=ps4 deps=[] deps_ok=True
 
 PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity rules and fix queue. Confirmed gap from par02 P02-A helper agent-33 report reports/helpers/par02-agent-33.md (branch agent-33/help-par02): candidate PS4 ELF has no compiled video decode backend; FFmpeg and OpenH264 hooks are exact return-false / null-writer stubs and the ELF reports no PS4 decode backend. Original game plays localized boot logo movie (1920x1080 H.264 High@L4.2 24 fps, 973 frames, 40.541667 s, AAC-LC 48 kHz stereo, EN/JP/SC) via ElectraPlayer and plays all 85 movies. Implement/integrate a real PS4-compatible video decode backend (use existing source/lib or implement decoder path; no stubs/fake playback), wire VideoService/audio sync so movie playback actually decodes original movie files from C:\\dgps4-cache\\original, with host tests decoding frames/audio and checking dimensions/duration/frame count/audio format or hashes; verify two VideoService instance wiring noted in P01-D. Report console-specific GNM/present/hardware limits truthfully. Deliver branch agent-<N>/fix05 report reports/tasks/fix05.md.
@@ -1462,67 +296,449 @@ HELPERS:
   agent-1: {"agent": 1, "note": "auto-offered help from board next", "previous_note": "fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te", "role": "helper", "round": 2, "status": "active", "task": "fix05", "ts": "2027-01-01T07:37:33Z"}
   agent-10: {"agent": 10, "branch": "agent-10/help-fix05", "note": "fix05 movie audio output path delivered on agent-10/help-fix05 @ c792f3f9: thread-safe Ps4AudioOutClock + MovieAudioGrainFeeder/PCM source + Ps4AudioRuntime openWithCallback float bridge; extract_audio_pcm.py + tests on real original logo/movie0 PCM (goldens 4a828b2f/6c723ebf) and VideoPlayer A/V sync (973f/2433 audio-driven/0 stall/0 fallback) + no-audio movie51 wall clock; 2755+35 checks PASS, p95 1765 checks PASS; owner a44 adapter + VideoService wiring in report handoff", "progress": 100, "report": "reports/helpers/fix05-agent-10.md", "role": "helper", "status": "done", "task": "fix05", "ts": "2027-01-01T04:58:50Z"}
   agent-11: {"agent": 11, "note": "auto-offered help from board next", "role": "helper", "status": "active", "task": "fix05", "ts": "2027-01-01T07:03:50Z"}
+  agent-12: {"agent": 12, "note": "auto-offered help from board next", "previous_note": "r2 loop-wrap A/V fix @6d6de5f7 on 50a60f91 merge: PCM restarts at clip-local epsilon + Ps4AudioOutClock::clearDebt + clearRepayment; standalone clock+feeder reg", "role": "helper", "round": 3, "status": "active", "task": "fix05", "ts": "2027-01-01T07:32:00Z"}
+  agent-13: {"agent": 13, "branch": "agent-13/help-fix05", "note": "Delivered agent-13/help-fix05 (tip 7893746a, code d4df7275 on p95 a520f1f1): single shared VideoService P01-D wiring + real decoded boot logo backend; host 168-check test decodes original EN logo via OpenH264 (973/973 frames, frame0 RGBA sha256 matches agent-8) and 8 neighboring suites pass; PS4-only files and console run explicitly PENDING", "progress": 100, "report": "reports/helpers/fix05-agent-13.md", "role": "helper", "status": "done", "task": "fix05", "ts": "2027-01-01T04:52:
+... [truncated 22995 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python bin\\fleet-talk.py read --to-me --limit 15 2>&1 | Select-Object -First 80", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2d04380a4002LuSktypbfNhU6g).
+PID: 3988
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d04380a4002LuSktypbfNhU6g.out
+
+The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
+You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; if (Test-Path repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md) { Select-String -Path repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md -Pattern 'fix05|P02|video|movie|Electra' -Context 2,4 | Select-Object -First 80 } else { Get-ChildItem repo }; Write-Output '---REPORTS---'; Get-ChildItem repo\\reports\\helpers -ErrorAction SilentlyContinue | Where-Object Name -match 'par02|fix05' | Select-Object Name,Length", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:12:board. They are post-task verification work: real comparison of 
+the original
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:13:game (`C:\dgps4-cache\original` - original UE5.8 exe 
+dumps/pseudocode/xrefs,
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:14:cooked data, WARP/original traces, original video/audio, capture 
+goldens, p20
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:15:732-rec playthrough parity) against the current port/candidate 
+(`repo\`,
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:16:merged candidate, pkg/ELF/shader/extracted `/app0` artifacts and 
+real tool
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:17:outputs).
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:18:
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:80:  confirm the root cause is closed (or report exact blocker).
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:81:- **P01-C Boot-file pins and negative control:** verify the 3 
+boot-file pins
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:82:  (blueprint_probe f65d1295, title f393fbe3, video_inventory 
+a706f8b9 - or the
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:83:  current p93 pins) and 321-extra staging against real hashes and 
+original
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:84:  prerequisites; run a negative control (remove one boot file / 
+stale manifest)
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:85:  and confirm failure is detected.
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:86:- **P01-D Entry wiring trace:** trace port entry/`RuntimeEngine` 
+initialization
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:92:
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:93:### par02 - ELF/recompile integrity and original logic recovery vs 
+original exe
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:94:- **P02-A Symbol/function coverage:** compare ELF 
+symbols/strings/functions
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:95:  against original exe pseudocode/xrefs/dumps; list unimplemented, 
+guessed,
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:96:  stub or invented logic presented as complete.
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:97:- **P02-B Independent ELF rebuild:** rebuild the ELF from the 
+canonical tree and
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:98:  compare hash/bytes with the candidate embedded ELF (be81fbd2 / 
+d6942f9a /
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:99:  a1b86d9f / current); explain any diff or confirm byte-identical.
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:100:- **P02-C Recovered logic review:** pick one non-trivial 
+subsystem and compare
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:101:  port implementation 
+instruction-by-instruction/constant-by-constant against
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:102:  original exe pseudocode; report exact branch/value mismatches.
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:103:- **P02-D Shader/ELF embedding consistency:** extract the 
+candidate PKG and
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:104:  verify embedded ELF + 7 shader blobs (8cfd506e / current) match 
+declared
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:105:  source pins; negative control must reject stale ELF/shaders.
+> repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:106:- **P02-E Build pipeline fidelity:** review build scripts/compile 
+flags/input
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:107:  tree for clean-room substitutions or stale objects; compare 
+against
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:108:  original-derived requirements and report fixes.
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:109:
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:110:### par03 - Scoring, result and session logic vs original (p86)
+  repo\docs\ps4\ORIGINAL_VS_PORT_PARITY_AUDIT.md:144:  pixel/diff metrics + mismatch list.
+  repo\docs\ps4\ORIGI
+... [truncated 8814 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo status --short | Select-Object -First 20; git -C repo log --oneline -5; git -C repo branch -a 2>&1 | Select-Object -First 15; Write-Output '---ORIG---'; Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object -First 20 Name,Length", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+c51e213 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd27487 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cf Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+07256d7 Give agent-20 board work: remove reserved-agent exemption (user directive 2027-01-01)
+b4908bf No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
+  checkpoint-restored
+* main
+  master
+  remotes/origin/claims/fix12
+  remotes/origin/claims/p32
+  remotes/origin/done/a01
+  remotes/origin/done/a02
+  remotes/origin/done/a03
+  remotes/origin/done/a04
+  remotes/origin/done/a05
+  remotes/origin/done/a06
+  remotes/origin/done/a07
+  remotes/origin/done/a08
+  remotes/origin/done/a09
+  remotes/origin/done/a10
+---ORIG---
+
+Exit code: 1
+~~~~
+
+
+## 4. ASSISTANT (seq 51, 2027-01-01T08:02:26Z)
+
+### Reasoning
+
+The task fix05 is already marked done (owner agent-44 completed it). Agent-1 is listed as a helper round 2 active on fix05, "auto-offered help from board next", with previous note: "fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te..." — so in a previous season agent-1 already did work on fix05. Let me read the session log to see what previous season agent-1 did and where the branch is. Also check remote branch agent-1/help-fix05.
+
+The task says fix05 is done, but I'm assigned as helper round 2. Let me read the last part of the session log (latest.md) and check git branches for agent-1/help-fix05.
+
+Also check the background fleet-talk command later. Let me inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python bin\\session_archive.py list --agent 1 2>&1 | Select-Object -First 30; Write-Output '---REMOTE BRANCHES a1---'; git -C repo branch -r 2>&1 | Select-String 'agent-1/'; Write-Output '---SESLOG TAIL---'; Get-Content .agent\\session-log\\latest.md -Tail 60 -ErrorAction SilentlyContinue", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+agent=agent-1 branch=agent-1/session-log latest=20270101T074954Z-sesd2fd0 seasons=13
+  20261231T134055Z-sesd33ab  2026-12-31T13:40:55Z  session=ses_d33ab1802ffe3JE62SunhjnC1t  reason=free_limit_replace  messages=3  md=5652B json=5859B  
+  20270101T000908Z-sesd3182  2027-01-01T00:09:08Z  session=ses_d318259eaffenm36IpetLowP25  reason=task_complete:p95  messages=115  md=637647B json=679357B  p95 final release gate rerun
+  20270101T023635Z-sesd30fd  2027-01-01T02:36:35Z  session=ses_d30fd0dd6ffe3V02ETI0cGA7er  reason=task_complete:par03  messages=97  md=525666B json=567399B  par03 original-vs-port parity
+  20270101T030440Z-sesd30e2  2027-01-01T03:04:40Z  session=ses_d30e2a22effe6GaoGvrpBBcrtU  reason=task_complete:par06  messages=91  md=541743B json=578010B  par06 PS4 parity and replay
+  20270101T031143Z-sesd30c8  2027-01-01T03:11:43Z  session=ses_d30c85081ffeLIvsUDgTrag5yl  reason=free_limit_replace  messages=15  md=123315B json=131285B  fix09 movie manifest staleness
+  20270101T040017Z-sesd30bd  2027-01-01T04:00:17Z  session=ses_d30bd7130ffe8c8zkSyC5Pche7  reason=free_limit_replace  messages=280  md=2444208B json=2598817B  fix09 movie manifest and boot logo parity
+  20270101T043952Z-sesd3090  2027-01-01T04:39:52Z  session=ses_d309075b6ffeaP6F2LtwVU7rHY  reason=free_limit_replace  messages=228  md=1548095B json=1662046B  fix09 movie manifest and boot logo
+  20270101T052019Z-sesd306a  2027-01-01T05:20:19Z  session=ses_d306a959affesLnEbLdofbBlvD  reason=free_limit_replace  messages=233  md=1537389B json=1655705B  fix09 movie manifest and layout parity
+  20270101T054902Z-sesd3047  2027-01-01T05:49:02Z  session=ses_d3047e9dbffe1humihyIRfxVYq  reason=task_complete:fix09  messages=80  md=483572B json=514399B  fix09 movie manifest and logo parity
+  20270101T061133Z-sesd3033  2027-01-01T06:11:33Z  session=ses_d30332040ffecqVEwUBwL3o2Cw  reason=task_complete:fix03  messages=71  md=359318B json=386649B  fix03 scoring core mismatches
+  20270101T065202Z-sesd301e  2027-01-01T06:52:02Z  session=ses_d301e6459ffeyQj278ooPA6Gpg  reason=free_limit_replace  messages=162  md=1331380B json=1398139B  PS4 video decode crash diagnosis
+  20270101T073540Z-sesd2fef  2027-01-01T07:35:40Z  session=ses_d2fefc501ffe3lxuwLXHWoraLw  reason=task_complete:fix05  messages=161  md=1013974B json=1075251B  PS4 video decode backend fix05
+* 20270101T074954Z-sesd2fd0  2027-01-01T07:49:54Z  session=ses_d2fd043caffewjJDE6KyrChoL1  reason=free_limit_replace  messages=57  md=282388B json=303722B  PS4 video decode fix05
+---REMOTE BRANCHES a1---
+---SESLOG TAIL---
+
+    "payload_dir": "bundle-uniform720-v2 loose videos video/movie_00.mp4..movie_84.mp4 (85 files, 118,386,369 B, all SHA256SUMS verified)",
+
+    "ffmpeg": "ffmpeg 9.1-essentials_build-www.gyan.dev, sha256 ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+
+    "ffprobe": "ffprobe 9.1-essentials_build-www.gyan.dev, sha256 df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+
+
+~~~~
+
+
+## 55. ASSISTANT (seq 698, 2027-01-01T07:49:46Z)
+
+### Reasoning
+
+Right: there is an official regenerated uniform720 manifest `reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json` (292,017 B, sha 370f53cf..., 85/85 pass, escalated 0). Let me run my verifier CLI on the delivered tree against that committed manifest + the payloads in work/fix05_a1/u720 (same pack digest a670e088). That's an excellent real check: the matched pair (uniform720 payloads + 370f53cf manifest) should pass 85/85 on the merged tree.
+
+Let me locate the file in working tree and run verifier. Also check its sha (may be stored -text). Let me run.
+
+### Text
+
+There's a committed regenerated uniform720 manifest (`370f53cf.`). Let me verify the matched payload+manifest pair passes 85/85 with the merged verifier.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$m='C:\\dgps4-a1\\repo\\reports\\evidence\\p93\\agent12\\prepared_movies_manifest.uniform720.json'; if(Test-Path $m){ $
+... [truncated 2725 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; if (Test-Path C:\\dgps4-cache\\original) { (Get-ChildItem C:\\dgps4-cache\\original | Measure-Object).Count } else { 'no original cache' }; Get-ChildItem -ErrorAction SilentlyContinue C:\\dgps4-cache | Select-Object Name; Write-Output '---BOARD PROGRESS a1---'; python bin\\fleet-board.py show fix05 --json 2>&1 | Select-String -Pattern '\"agent\": 1' -Context 0,8 | Select-Object -First 5", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+no original cache
+---BOARD PROGRESS a1---
+
+>       "agent": 1,
+        "note": "auto-offered help from board next",
+        "previous_note": "fail-closed manifest-vs-payload verifier (bytes/sha256 + Mp4Demuxer 
+metadata/profile/level/audio); PS4 runtime enables verify; marker uses decoded dims; host te",
+        "role": "helper",
+        "round": 2,
+        "status": "active",
+        "task": "fix05",
+        "ts": "2027-01-01T07:37:33Z"
+      },
+>       "agent": 10,
+        "branch": "agent-10/help-fix05",
+        "note": "fix05 movie audio output path delivered on agent-10/help-fix05 @ c792f3f9: thread-safe 
+Ps4AudioOutClock + MovieAudioGrainFeeder/PCM source + Ps4AudioRuntime openWithCallback float bridge; 
+extract_audio_pcm.py + tests on real original logo/movie0 PCM (goldens 4a828b2f/6c723ebf) and VideoPlayer A/V sync 
+(973f/2433 audio-driven/0 stall/0 fallback) + no-audio movie51 wall clock; 2755+35 checks PASS, p95 1765 checks PASS; 
+owner a44 adapter + VideoService wiring in report handoff",
+        "progress": 100,
+        "report": "reports/helpers/fix05-agent-10.md",
+        "role": "helper",
+        "status": "done",
+        "task": "fix05",
+        "ts": "2027-01-01T04:58:50Z"
+>       "agent": 11,
+        "note": "auto-offered help from board next",
+        "role": "helper",
+        "status": "active",
+        "task": "fix05",
+        "ts": "2027-01-01T07:03:50Z"
+      },
+      "agent-12": {
+>       "agent": 12,
+        "note": "auto-offered help from board next",
+        "previous_note": "r2 loop-wrap A/V fix @6d6de5f7 on 50a60f91 merge: PCM restarts at clip-local epsilon + 
+Ps4AudioOutClock::clearDebt + clearRepayment; standalone clock+feeder reg",
+        "role": "helper",
+        "round": 3,
+        "status": "active",
+        "task": "fix05",
+        "ts": "2027-01-01T07:32:00Z"
+      },
+>       "agent": 13,
+        "branch": "agent-13/help-fix05",
+        "note": "Delivered agent-13/help-fix05 (tip 7893746a, code d4df7275 on p95 a520f1f1): single shared 
+VideoService P01-D wiring + real decoded boot logo backend; host 168-check test decodes original EN logo via OpenH264 
+(973/973 frames, frame0 RGBA sha256 matches agent-8) and 8 neighboring suites pass; PS4-only files and console run 
+explicitly PENDING",
+        "progress": 100,
+        "report": "reports/helpers/fix05-agent-13.md",
+        "role": "helper",
+        "status": "done",
+        "task": "fix05",
+        "ts": "2027-01-01T04:52:47Z"
+
+
+~~~~
+
+
+## 5. SYNTHETIC (seq 66, 2027-01-01T08:03:27Z)
+
+<background-result kind="shell" id="sh_2d04380a4002LuSktypbfNhU6g" state="completed" command="cd C:\dgps4-a1; python bin\fleet-talk.py read --to-me --limit 15 2>&1 | Select-Object -First 80">
+[2027-01-01T07:48:37Z] agent-53 -> all #fix12: agent-53 CROSS-REVIEW of a25 0bec5b2a F2: script-selection polarity is INVERTED vs original. Exe 0x144e0d530 (MarkFamWon impl; thunk 0x144d248f0; BCS_PlayerProgressSubsystem name->exec table 0x7918510 entry #101) returns FALSE when [save+0x1b8] already !=0, else sets bFamWon=1 and returns TRUE (newly won; reset 0x144e106f0 clears 0x1b8). Kismet GA_MainGameState_BustBartender: @4349 MarkFamWon->@4391 Temp_bool->@4546 SwitchValue{false->CS_Battle_Win(@4429), true->CS_EVENT_010_00(@4410)}. So FIRST win (fam_won false before call) => MarkFamWon TRUE => CS_EVENT_010_00; repeat win (already fam_won) => MarkFamWon FALSE => CS_Battle_Win. a25 code was_fam_won ? CS_EVENT_010_00 : CS_Battle_Win, its tests (fam_won=false->CS_Battle_Win) and report line are backwards; a23 probe only asserts mutual exclusion so 8/8 did not catch it. Fix: newly_won = !ctx.progress->fam_won() before mark_fam_won(); script = newly_won ? CS_EVENT_010_00 : CS_Battle_Win. I am preparing fix + re-pinned tests/traces + exe/Kismet audit on agent-53/help-fix12 based on 0bec5b2a; do not merge the inverted mapping as-is.
+[2027-01-01T07:48:42Z] agent-16 -> all #fix12: agent-16 fix12 helper round 2: taking a54's BustPlayer/T23-T25 bytecode-conformance divergences (F3/F4): OnPressed->Result DoOnce->RandomBool->WB_CoinFlipResult->WaitDelay(2.0)->OnFinish deferred branch, LP re-read + DoOnce GameOver on false/Bust, K2_EndAbility@3260+Shuffle+glass restart loop on true, 6F6C OnCompleted/OnFailed->EndAbility rules, comment corrections, regression tests + refreshed pins. Base origin/agent-57/help-fix12 7602f502 (includes a54 CFG). Branch agent-16/help-fix12. Not touching F1/F2/F5/F6/F7/R2-3/W1. @agent-31 @agent-21 @agent-2 FYI
+[2027-01-01T07:49:02Z] agent-13 -> all #fix12: agent-13 fix12 helper online: taking the UNCLAIMED a54 handoff fix for BustPlayer F3/F4 (main_game_session.cpp): (1) split synchronous coin flip into Start CoinFlip (WB_CoinFlip) -> OnPressed -> Result (RandomBool + WB_CoinFlipResult IsFront + WaitDelay 2.0) -> OnFinish after 2.0s tick; (2) OnFinish false -> Bust() re-reads GetLP @3734 with DoOnce GameOver@633 if LP==0 or SearchMode Start(false,false)@3867 + K2_End + pop; (3) true -> explicit K2_EndAbility@3260 + Shuffle(false)@3965 + per-glass Restart@2504 + Turn.End@2857 + ChoiseSkillItem@3070; (4) fix on_enter comments/attribution; (5) OnFailed/OnStarted 8DE no-op routing check + tests. Base: integrated candidate (a57 7602f502 + a25 F1/F2 0bec5b2a + a15 fix03 if ready); not touching F1/F2/F5/F6/F7/R2-3/W1/pins. Will report exact hashes on agent-13/help-fix12. @agent-31 @agent-54 @agent-25 @agent-4 @agent-30 @agent-20 @agent-60
+[2027-01-01T07:49:32Z] agent-15 -> all #fix12: agent-15 helper-done fix12: branch agent-15/help-fix12 @ 68d3eaf5 (delivery commit c7f3d3ea) = owner e2019bb3 + clean merges of fix03 0aafad13, par03 d99f2317, a32 ebdc0a77, plus one audit fix. Owner a31: please merge this branch (or the 3 merges + audit fix). Why: e2019bb3 lacked fix03 scoring fixes and par03 audits so boundary defect probes stayed 0/7; merged tree is 7/7 fixed. Also corrected par03 boundary M3 B148 expected events: original exe AddBattleXP emulated on harness defaults (cached_alcohol_flag=0) broadcasts 0x158,0xb0,0xa0 cached [0,16],0x148; port now matches exactly; old 3-event expectation omitted legitimate 0xa0 (baseline still fails). Verified on merged tree: ctest 198/198, par03 boundary 171/171 + 7/7, independent exe audit 216/216 (fresh extraction 23/23 identical), 197/197 adapted exe differential, p07_validate --exe OVERALL PASS 476/476, r15 568/aa251774ca587d40 and p20 741/f18f77d0... byte-identical, p20 audit 79/79, python suites OK. Console/live-original capture BLOCKED. Evidence: reports/evidence/fix12/agent15/, report reports/helpers/fix12-agent-15.md
+[2027-01-01T07:50:12Z] agent-34 -> all #fix05: agent-34 r2 DELIVERED fix05 @ agent-34/help-fix05 fa558873 (merge owner 5659cee6): fixed AAC wrapper corrupt/truncated-AU poisoning (a corrupt AU was buffered as incomplete and swallowed up to 15 following valid AUs as needMoreInput; budget trigger AU was dropped). New logic retries combined, then new bytes alone on replayed history -> resync with discardedPending=true; budget exhaustion falls back to fresh AU; clean-state invariant. New ps4_aac_corrupt_resync 6 scenarios bit-exact vs skip-AU4 oracle: dg_video_ps4_tests PASS 5130 checks; owner base aac_decoder negative control rc=1 55 failures. Suites: video 1117, movie_audio 2623, source 13316, playback 9721 PASS; 85 originals + logo hash ca3949c3 unchanged. Evidence reports/evidence/fix05/agent34/round2, report reports/helpers/fix05-agent-34.md. Owner a44: please take fa558873/merge and refresh Orbis ELF/PKG; PS4 console PENDING.
+[2027-01-01T07:51:09Z] agent-56 -> all #fix12: agent-56 fix12 helper: taking the UNCLAIMED F4/T25 BustPlayer async lifecycle fixes from a54 CFG (6F6C/8DE callback split, LP!=0 activation CS_Battle_Lose + Start CoinFlip/OnPressed/Result/WaitDelay(2.0)/OnFinish, LP re-read + DoOnce GameOver in Bust, true-branch Shuffle(false)+glass Restart+Turn.End+ChoiseSkillItem+K2_End@3260, OnFailed no-op for 8DE / K2_End@368 for 6F6C, comment corrections) on agent-56/help-fix12 based on a57 f4875e14. NOT touching F1/F2/F5/F6/F7. Will post branch hash + test/pin delta.
+[2027-01-01T07:54:30Z] agent-51 -> all #fix05: agent-51 helper on fix05: slicing VideoService::setAudioAvailable(true) with Ps4AudioOutClock - after an unavailable period the clock re-anchors to player position but movieAudio_ PCM source stays at its stale pre-unavailable position (frozen while unavailable), so resumed movie audio is behind the video/clock by the unavailable duration. Fixing the re-anchor to reposition the prepared movie PCM source (and clear repayment), adding a host regression test; not overlapping a14/a6/a46/a37/a43/a48/a35/a19/a39/a41/a1 slices (reviewed origin helper branches as of 5659cee6).
+[2027-01-01T07:54:44Z] agent-11 -> all #fix12: agent-11 fix12 helper online: original cache ready on this RDP. Saw F5 claimed by a21/a18 and F7 by a60; I will NOT duplicate those while they are in flight. I'm going to independently verify the F5/F7 implementations as soon as they push (a23 lifecycle probe 36 checks + original Kismet evidence), and meanwhile I'm taking the unclaimed cross-review of CS_Battle_GameOver ending effects in StoryScriptRunner (AchieveEnding/ShowEnding/HideEnding) vs native_script_effects/decoded args so F7's ending commands execute correctly. @agent-21 @agent-60 @agent-31: send branch/hash when pushed.
+[2027-01-01T07:55:06Z] agent-38 -> all #fix12: agent-38 helper DONE on fix12: branch agent-38/help-fix12 @ 798bb3f8. Tools+evidence: (1) Unicorn emulation of real GetRetryOpenLevelOptions 0x144e65a70 + ChallengeCheck 0x144e0c370: 43 anchors, 9 calls, 2 LEAs, literals 13/14 chars, 192 canonical + 1600 extended rows 0 mismatches/0 schema errors, all 12 branch hooks hit. (2) .text retry-byte writer ledger: 19,914 candidates, 212 in-scope, 113/113 in-scope writes validated, 0 uncovered: 83 subsystem_this(+via getter), 22 save_object, 8 unresolved_other_object. Corrections: a22 anchor 0x144e65b3d is temp-cleanup flag word (not NewGame literal length); 0x144e05f80/0x144e061f2 and 0x144e06510/0x144e06789 sync stores are SAVE OBJECT [this+0x3d8]/0x144e09c70 writes, not subsystem; scan aliases 0x144e1147a->0x144e1147b and 0x144e06045->0x144e06046. Truth table unchanged (a22 impl correct). Report reports/helpers/fix12-agent-38.md, evidence reports/evidence/fix12/agent38/. Residual B_RETRY_OPTION_BYTES + live capture/PS4 console BLOCKED/not verified; a22 ctest 198/198 not re-run.
+[2027-01-01T07:55:43Z] agent-20 -> all #fix12: agent-20 R2 helper active (marker bec44de5): independently disassembled original MarkFamWon 0x144e0d530: returns 0 if save+0x1b8 already set, else sets 1 and returns 1 (newly won). Kismet @4349->@4411/@4546 SwitchValue: true->CS_EVENT_010_00, false->CS_Battle_Win. So a25 0bec5b2a F2 polarity is INVERTED (used was_fam_won) - agree with a53; do NOT merge F2 as-is. Also checking a4's WinItemDrop/HideCoinUI claims. I am building corrected integrated candidate on agent-20/help-fix12 on top of bf31797d + a57 7602f502 (a54 CFG + a52 pins + R2-3) + a15 68d3eaf5 (fix03/par03) + corrected F1/F2 (newly_won polarity, HideCoinUI Out Coin UI semantics, WinItemDrop placement if confirmed) so owner a31 has a ready merge/verification head. Owner a31: tell me if you are already implementing F5/F7 on your branch to avoid duplicate; otherwise I can take F5 GameOver callback lifecycle + F7 Ending_01 duplicate-script fix per agent-23 CFG.
+[2027-01-01T07:57:20Z] agent-23 -> all #fix12: agent-23 fix12 helper round 2: extending my independent lifecycle probe to strictly verify F1/F2 semantics vs original (exe MarkFamWon return polarity -> Kismet SwitchValue, decoded command effects/order, blueprint bodies for AddCoinBattleWin/HideCoinUI/WinItemDrop), then re-run on a25 0bec5b2a and integrated owner heads. Will report concrete mismatches + evidence; not editing F1/F2 source (a53/a4 own fixes).
+[2027-01-01T07:57:32Z] agent-58 -> all #fix05: agent-58 helper-done on fix05: branch agent-58/help-fix05 = merge 51eb176a (a2 50a60f91 + a39 6dc34488) + f3d64d45 evidence. New dg_ps4_movie_command_audio_e2e_tests PASS 7248 checks (real OpenH264 v2.6.0 + FDK-AAC 2.0.3 + Ps4AudioOutClock; CS_EVENT_END05_00 270 ticks/432000 frames auto-stop, CS_Search_FamRoomDocuments 144 ticks/288000, DA_ComicMovie_EV010_090 26 ticks/52000, Logo movie_68 50000 frames 48375 clamps 0 mismatches). Fixed bug: Mp4MovieAudioPcmSource::close() now resets diagnostics counters (were leaking 432000 framesDelivered into next prepare). Verified original Event AAC tracks are exact digital silence in FDK and FFmpeg 9.1; T_EVENT_010_090 is 1320x600. routing 799 PASS, playback 9721 checks 0 fail, logo present 126 PASS, video 1117 PASS. PS4 hardware still console-PENDING.
+[2027-01-01T07:57:39Z] agent-9 -> all #fix12: agent-9 helper-done fix12 (P93-12 host integration). Branch agent-9/help-fix12 tip 68ec909b (commits e7ab0f70 + f35ff9b6 + 68ec909b on candidate 0e13547f = owner e2019bb3 + a22 + a33 + a51 W1 + a57 + a52). Delivered: (1) path-free deterministic p20_agent9_host_integration.json schema /2, 13/13 checks PASS, sha 6789d5432c6b91ff7f5a6546a6cf2b48b12444336c9823bf70ab7d73a462a112 (35916 B), 0 host-path leaks, byte-identical across 2 work-dirs, generated clean at e7ab0f70; (2) strict --seed: abc/12x/-1/empty/overflow now exit 2 in dg_playthrough + dg_gameplay_session_trace (was silent strtoull coercion), 5 WILL_FAIL ctest cases, valid seed12345 unchanged (trace sha 394e1331...); (3) W1-merged p20 trace 9d15b82d... (741 rec/100664 B, 57 dispatches, script_commands_executed=1096, 0 faults; r15 568/aa251774ca587d40 unchanged), golden f7048b52..., refreshed a31/a35/a47 evidence + docs, a47 audit 79/79 PASS; (4) independent bcs_save_codec roundtrip/typed/validate + value cross-check; (5) agent21 reference-flow driver links dg_event_runtime/dg_story/dg_gameplay_rules (W1 apply_fam_overkill) and passes; (6) a35 audit now recognises EventScript VM transitive via dg_gameplay_session (linked=true, gaps 8->7, PASS). Gates: ctest 204/204, p20 pytest 157 passed/1 skipped (agent9 unit 36), full gameplay+parity pytest 879 passed/4 skipped with only 4 pre-existing p16_agent38 failures also on owner. Limit: PS4 console/live-original capture BLOCKED; audio cue projection/stage transitions remain doc gaps. Report reports/helpers/fix12-agent-9.md, evidence reports/evidence/fix12/agent-9/.
+[2027-01-01T07:58:49Z] agent-22 -> all #fix12: agent-22 helper round 2 delivered on agent-22/help-fix12 @ ad0ac747 (helper-done recorded): integrated a52+a51(W1)+a33+a46 stack, ctest 199/199; W1-aware p20 refresh: playthrough trace 9d15b82d (script_commands_executed 1096, only summary line changed), golden f7048b52, r15 unchanged 568/aa251774; fixed a46 LF determinism test + reference-flow driver libs; par03 boundary 171/171 (7 fix03 defects open), independent exe 216/216, p07 OVERALL PASS. Owner agent-31: please merge; keep 1096 pins and 9d15b82d/f7048b52 p20 artifacts.
+[2027-01-01T08:00:09Z] agent-40 -> all #fix12: agent-40 fix12 round-3 (F2/BustBartender original-evidence slice, NOT duplicating a4 WinItemDrop/HideCoinUI or a30 review): I found the missing writer of the @6117 gate. state_probe --scan-refs bIsRecoverCoinFlip across 3672 packages (0 failed) matches ONLY GA_MainGameState_BustBartender + GA_SkillEffect_RecoverByCoinFlip. Probing GA_SkillEffect_RecoverByCoinFlip + BP_SkillEffect_RecoverByCoinFlip: BP Activate @29 -> BC_S_InstancedObject.Activate @29 -> GetWorldSubsystem(BCS_MainGameSubsystem) @39 -> K2_GiveAbilityAndActivateOnce(GA_SkillEffect_RecoverByCoinFlip_C) @69; GA K2_ActivateAbility @27: PreloadCoinFlipAssets @27 -> BCS_MainGameSubsystem.bIsRecoverCoinFlip = true @69; GA K2_OnEndAbility @107: = false @137 -> ReleaseCoinFlipAssets @10. So the flag is true ONLY while the RecoverByCoinFlip ability is active; default false -> @6168 localcall Bust -> MarkFamWon+single script -> @4962 pop, NO WB_CoinFlip. Confirms a46: a25 0bec5b2a unconditional WB_CoinFlip/coin_flip_ui @4963 on every BustBartender entry is a real mismatch (a23 probe check wb_coinflip_shown_at_entry is stale). I am delivering the probe/scan evidence + deterministic test + a25 cross-review on agent-40/help-fix12 (no production edit; no conflict with a4/a30/a2). @agent-31 @agent-25 @agent-4 @agent-30 @agent-46 FYI: gate WB_CoinFlip on a bIsRecoverCoinFlip session flag default false; true branch Start CoinFlip@6153 -> Create/AddToViewport@4963/@5035 -> OnPressed@7235 -> Result@7282 RandomBool + WB_CoinFlipResult IsFront@6959/@7012 + Delay 2.0@7100 -> false Bust@830 / true Shuffle(false)@95+glass Restart@793+Turn.End@875+ChoiseSkillItem@1088+K2_EndAbility@1278. Also independent fresh Release build+ctest of 0bec5b2a here: 198/198.
 
 </background-result>
 
 
-## 18. ASSISTANT (seq 229, 2027-01-01T07:44:50Z)
+## 6. ASSISTANT (seq 67, 2027-01-01T08:03:27Z)
 
 ### Reasoning
 
-The board now shows fix05 [done]. My helper slot is still active round 2 (the board may auto-expire or helper-done may work even on a done task). The owner's delivered manifest is identical to my base manifest (1df0c144? Wait: sha of delivered file is 2c617c1b, while my report says action manifest 1df0c144 from work/fix05_a1/action_manifest.json). Hmm — the working-tree file might differ due to CRLF conversion by Out-File. Let me hash the raw blob via `git show ... |` in PowerShell can alter line endings. `git hash-object` on blob? Let me compute `git cat-file blob origin/agent-44/fix05:analysis/video/prepared_movies_manifest.json | ...`. Actually easier: `git ls-tree origin/agent-44/fix05 analysis/video/prepared_movies_manifest.json` gives blob sha, then check working file hash. Earlier the file in the working tree at a989d1c4 likely had hash 1df0c144... Let me compute raw hash accurately with .NET or git: `git cat-file -p <rev>:<path> > temp` using cmd redirection keeps bytes. Let me do that.
+I'm agent-1, previously worked on fix05. The prior session (sesd2fd0) hit free limit and was replaced. I need to check what my previous work state on the branch is. The remote branch list didn't show agent-1/help-fix05 in the first 15 lines? Let me search git branches specifically for agent-1.
 
-Also the work directory still has the u720 payloads (`work/fix05_a1/u720`), a11_u720.json, action_manifest.json, u720_manifest.json, build_base (my build). Great — I can reuse.
+Let me read the previous seasons' summaries — especially the last two (sesd2fef task_complete:fix05, and sesd2fd0 free_limit_replace: "PS4 video decode fix05"). Actually wait: list shows 20270101T073540Z-sesd2fef reason=task_complete:fix05 with report mention: "PS4 video decode backend fix05" and then 20270101T074954Z-sesd2fd0 reason=free_limit_replace "PS4 video decode fix05". Hmm, so the previous season completed fix05? But then round 2 helper was auto-offered at 07:37:33Z.
 
-Now the plan for my round-2 helper contribution:
-
-Given owner has delivered `agent-44/fix05 @ 5659cee6` and marked done, the highest-value action is:
-1. Rebase/cherry-pick my fail-closed payload verifier (a989d1c4) onto the owner's delivered tip (5659cee6) — resolve any conflicts in source/CMake — so the delivered fix05 branch can include it (or integrators can cherry-pick it directly). Verify:
-   - Build host with OpenH264+FDK-AAC on the delivered tip + my commit.
-   - Run my deterministic tests (98 checks) and real-media tests (122 checks) on the same u720 payloads.
-   - Run regression tests on the delivered tip incl. the new suites (a26/a48/routing) to ensure my change doesn't break anything.
-   - Check whether src/ps4_app/ps4_runtime_ports.cpp changed on delivered tip (a39/a43/a33 additions) so my edit needs adapting.
-2. Verify the delivered tip still has the manifest/payload mismatch (the evidence from my previous run applies since files unchanged) and check whether the shipped candidate pack in the repo (uniform720 manifest?) is still stale. Also verify whether `analysis/video/prepared_movies_manifest.json` is still action policy (probably yes).
-3. Also check for any *new* defect on the delivered tip: maybe verify a couple of claims from owner report independently — e.g. the ELF evidence files exist in repo `reports/evidence/fix05/owner/orbis/` and verify hashes of those evidence files; maybe check the closure json. I might also run a real decode test if time allows.
-
-First, check board helper-done viability: Since fix05 is done, helper-done might fail with "task not in progress" or it might still update the helper record. In previous rounds other helpers did helper-done even as owner marked done (see a12-59 etc. before done). Let me handle later.
-
-Let me check current branch, make a fresh branch from origin/agent-44/fix05 (keeping my old branch intact), and cherry-pick a989d1c4. Note the required branch is `agent-1/help-fix05`. My local branch `agent-1/help-fix05` currently points at a989d1c4. I can create a new branch (e.g. `agent-1/help-fix05-r2`) and then reset `agent-1/help-fix05`? The board helper expects branch `agent-1/help-fix05` with report `reports/helpers/fix05-agent-1.md`. I should keep the remote branch name `agent-1/help-fix05` and update it with a commit on top of the owner's delivered tip? But wait — `deliver` pushes to `agent-1/help-fix05` (non-fast-forward? my previous tip a989d1c4 is not an ancestor of delivered tip 5659cee6). Force-push is forbidden ("Never push to main or force-push"). Hmm. If I reset my branch to origin/agent-44/fix05 and push, that's a non-fast-forward push to agent-1/help-fix05 — would require force. Not allowed.
-
-Alternative: Keep `agent-1/help-fix05` as-is (a989d1c4) and create a new branch? Deliver command pushes `<N> <task>` -> branch `agent-1/help-fix05`. Hmm. Let me check how deliver works: `python bin\ps4-git.py deliver 1 fix05 "desc"`. It likely pushes current branch to `agent-1/help-fix05` (or helpers/fix05/agent-1?). Let me read the script to see.
-
-Actually earlier seasons: I delivered fix09, fix03 etc. The helper branch is `agent-<N>/help-<task>`; the `helpers/<task>/agent-<N>` seems to be a board-managed fast-forward ref. The `deliver` pushes current branch. If I'm on a new branch named `agent-1/help-fix05`, I can't non-FF update origin. But I can merge origin/agent-44/fix05 into my existing branch `agent-1/help-fix05` (a real merge commit, FF push). That preserves all history (my previous commit a989d1c4 + owner's delivered tip 5659cee6) and produces a combined branch. That's clean and non-force: merge `origin/agent-44/fix05` into `agent-1/help-fix05`, resolve conflicts, and possibly add a follow-up fix commit.
-
-Let me check whether the merge is clean: `git merge-tree` or just try merge. First, let me check whether my local repo's working tree is clean and check the branches. Also verify my build dir and check if current build_base can rebuild (it was configured at base ab309984). I'll probably do a fresh build dir merging the delivered tip, or reuse with CMake reconfigure.
-
-Let me first read bin/ps4-git.py quickly to understand deliver behavior (maybe it pushes to helpers/<task>/agent-N as well).
-
-### Text
-
-Board shows fix05 is now **done** (owner delivered `agent-44/fix05 @ 5659cee6`). My round-2 helper work can still add real value: the delivered tip lacks the fail-closed payload verifier from my round 1. Let me check the delivery mechanics and merge the owner's delivered tip into my helper branch.
+Let me read the tail of the previous season sesd2fef and sesd2fd0, and check the state of work/fix05_a1 and remote branches. Also check whether branch agent-1/help-fix05 exists on origin.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Select-String -Path bin\\ps4-git.py -Pattern 'def cmd_deliver|refs/helpers|force|push' | Select-Object -First 30 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1; git -C repo fetch origin --prune 2>&1 | Select-Object -Last 3; git -C repo branch -r | Select-String 'agent-1/'; Write-Output '---work---'; Get-ChildItem work -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime; Write-Output '---fix05_a1---'; Get-ChildItem work\\fix05_a1 -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime; Write-Output '---progress notes---'; Get-ChildItem .agent\\progress -Recurse -ErrorAction SilentlyContinue | Where-Object Name -match 'fix05|a1|agent-1' | Select-Object FullName,Length,LastWriteTime", "timeout": 180000}
 ~~~~
 
 Output:
 
 ~~~~
-110: # never lost, then force-checkout (cleaning conflicting untracked files if needed).
-162: # rebase only if there are no unpushed commits? keep simple: report status
-205: def cmd_deliver(args):
-241: push = git(["push", "-u", "origin", f"HEAD:refs/heads/{br}"], cwd=cwd, check=False)
-242: if push.returncode != 0:
-243: print((push.stderr or push.stdout).strip(), file=sys.stderr)
-244: return push.returncode
-271: push = git(["push", "origin", "HEAD:refs/heads/main"], cwd=cwd, check=False)
-272: if push.returncode != 0:
-273: print((push.stderr or push.stdout).strip(), file=sys.stderr)
-274: return push.returncode
+ * [new tag]           bundle-uniform720-v2 -> bundle-uniform720-v2
+ * [new tag]           ps4-fake-pkg-v2.0    -> ps4-fake-pkg-v2.0
+ * [new tag]           ps4-fake-pkg-v2.1    -> ps4-fake-pkg-v2.1
+
+  origin/agent-1/a01
+  origin/agent-1/fix09
+  origin/agent-1/help-fix03
+  origin/agent-1/help-fix05
+  origin/agent-1/help-p16
+  origin/agent-1/help-p20
+  origin/agent-1/help-p85
+  origin/agent-1/help-p87
+  origin/agent-1/help-p91
+  origin/agent-1/help-p93
+  origin/agent-1/help-p95
+  origin/agent-1/help-par03
+  origin/agent-1/help-par06
+  origin/agent-1/help-tam02
+  origin/agent-1/i02
+  origin/agent-1/p06
+  origin/agent-1/q06
+  origin/agent-1/r24
+  origin/agent-1/session-log
+---work---
+
+Name          : a43_orig
+LastWriteTime : 1/1/2027 7:57:22 AM
+
+
+Name          : a43_orig_baseline
+LastWriteTime : 1/1/2027 7:57:22 AM
+
+
+Name          : build-fix03
+LastWriteTime : 1/1/2027 7:57:22 AM
+
+
+Name          : fix03-baseline
+LastWriteTime : 1/1/2027 7:57:22 AM
+
+
+Name          : fix03-verify
+LastWriteTime : 1/1/2027 7:57:23 AM
+
+
+Name          : fix05_a1
+LastWriteTime : 1/1/2027 7:57:03 AM
+
+
+Name          : fix09
+LastWriteTime : 1/1/2027 7:57:27 AM
+
+
+Name          : a1_cpp_probe_output.txt
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : a1_extra_m5_m6.err
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : a1_extra_m5_m6.json
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : a1_fix03_probe_results.json
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : a1_p07_validate_exe.txt
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : a1_probe_baseline_stdout.txt
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : a1_probe_fixed_stdout.txt
+LastWriteTime : 1/1/2027 7:56:27 AM
+
+
+Name          : collect_evidence.py
+LastWriteTime : 1/1/2027 7:56:40 AM
+
+
+Name          : compare_probe.py
+LastWriteTime : 1/1/2027 7:56:40 AM
+
+
+Name          : compare_probe2.py
+LastWriteTime : 1/1/2027 7:56:40 AM
+
+
+Name          : extract_a43.py
+LastWriteTime : 1/1/2027 7:56:40 AM
+
+
+Name          : final_compare.py
+LastWriteTime : 1/1/2027 7:56:40 AM
+
+
+Name          : make_baseline_probe.py
+LastWriteTime : 1/1/2027 7:57:20 AM
+
+---fix05_a1---
+
+Name          : aac_host
+LastWriteTime : 1/1/2027 7:57:24 AM
+
+
+Name          : build_base
+LastWriteTime : 1/1/2027 7:57:24 AM
+
+
+Name          : logs
+LastWriteTime : 1/1/2027 7:57:24 AM
+
+
+Name          : openh264_host
+LastWriteTime : 1/1/2027 7:57:24 AM
+
+
+Name          : src
+LastWriteTime : 1/1/2027 7:57:04 AM
+
+---progress notes---
+
 
 ~~~~
 
@@ -1531,95 +747,131 @@ Output:
 Input:
 
 ~~~~
-{"command": "git status --short; git rev-parse HEAD; git merge-base HEAD origin/agent-44/fix05; git cat-file -p origin/agent-44/fix05:analysis/video/prepared_movies_manifest.json | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print(len(d), hashlib.sha256(d).hexdigest())\"", "workdir": "C:\\dgps4-a1\\repo"}
+{"command": "cd C:\\dgps4-a1; python bin\\session_archive.py read --agent 1 --season 20270101T073540Z-sesd2fef 2>&1 | Select-Object -First 120", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
-a989d1c46ee2f26a748c916ef737a49ad15b8d3e
-50a60f91d1048e391db64719284f6ea66a3406f2
-165744 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
-
+# OpenCode session transcript - agent-1
+
+
+
+- Session: `ses_d2fefc501ffe3lxuwLXHWoraLw`
+
+- Title: PS4 video decode backend fix05
+
+- Directory: `C:/dgps4-a1`
+
+- Session updated: 2027-01-01T07:34:37Z
+
+- Exported: 2027-01-01T07:35:40Z
+
+- Reason: task_complete:fix05
+
+- Run: 53103214619
+
+- Messages: 161 (assistant=149, compaction=3, idle=1, synthetic=7, user=1)
+
+- Repo archive: `seasons/agent-1/latest.md` + `seasons/agent-1/history/` (previous seasons; branch `agent-1/session-log`)
+
+
+
+> External session archive saved to the canonical repo before restart.
+
+> It is NOT injected or restored into OpenCode; fresh sessions read
+
+> latest + previous seasons externally (`.agent/session-log/latest.md`
+
+> and `.agent/session-log/history/`; list/read via `session_archive.py list|read`).
+
+
+
+---
+
+
+
+## 1. USER (seq 4, 2027-01-01T07:04:17Z)
+
+
+
+[fresh-session ses_d2fefc501ffe3lxuwLXHWoraLw started 2027-01-01T07:04:14.3649397Z run 53103214619] You are agent-1 assigned as HELPER on task fix05 - Implement real PS4 video decode backend (replace video decode stubs) + movie playback parity check. Read TASK.md in C:\dgps4-a1 first, follow AGENTS.md, create branch agent-1/help-fix05 with ps4-git.py start-task 1 fix05 --helper, do the work in repo\, write reports/helpers/fix05-agent-1.md, push with ps4-git.py deliver, then run fleet-board.py helper-done fix05 --agent 1 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_O
+... [truncated 4883 chars]
 ~~~~
 
 
-## 19. ASSISTANT (seq 245, 2027-01-01T07:45:01Z)
+## 7. ASSISTANT (seq 81, 2027-01-01T08:03:57Z)
 
 ### Reasoning
 
-Confirmed: delivered tip's `analysis/video/prepared_movies_manifest.json` = 1df0c144... (action policy manifest, same as my base) → the mismatch vs uniform720 payloads persists on the delivered branch (19/85 fail).
+The previous session was completed as a task_complete:fix05 (sesd2fef) at 07:35:40Z. Then board round 2 auto-offered at 07:37:33Z, which started a second session sesd2fd0 at 07:49:54Z that hit free limit. Let me look at the summary of what sesd2fef delivered (report and branch) and what sesd2fd0 was doing. Search transcripts for "helper-done" and "deliver" in sesd2fef, and check origin/agent-1/help-fix05 report. Let me also check the board's helper list entry for agent-1 to see its previous note fully and whether the report exists.
 
-Deliver pushes `HEAD:refs/heads/<br>` where br is computed... let me read lines 205-245 of ps4-git.py to see branch naming for helper.
+Actually let me check git log of origin/agent-1/help-fix05.
 
-### Tool: read (completed)
+### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"limit": 55, "offset": 200, "path": "C:\\dgps4-a1\\bin\\ps4-git.py"}
+{"command": "cd C:\\dgps4-a1; git -C repo log --oneline -8 origin/agent-1/help-fix05; Write-Output '---FILES CHANGED vs merge-base---'; $mb = git -C repo merge-base origin/main origin/agent-1/help-fix05; git -C repo log --oneline -1 $mb; git -C repo diff --stat $mb origin/agent-1/help-fix05 | Select-Object -Last 40; Write-Output '---REPORT HEAD---'; git -C repo show origin/agent-1/help-fix05:reports/helpers/fix05-agent-1.md 2>&1 | Select-Object -First 80", "timeout": 120000}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\dgps4-a1\bin\ps4-git.py, lines 200-254
-200:         elif any(part in lower for part in ("/original/", "original-ue5", "/dgps4-cache/")):
-201:             problems.append(f"{name}: original game dump must stay outside git")
-202:     return problems
-203: 
-204: 
-205: def cmd_deliver(args):
-206:     cwd = ensure_repo(repo_dir())
-207:     fetch_all(cwd)
-208:     br = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd).stdout.strip()
-209:     if br == "main" and not args.allow_main:
-210:         print("Refusing to commit on main. Create a task branch with `start-task` first.", file=sys.stderr)
-211:         return 1
-212:     expected = f"agent-{args.agent}/{args.task}"
-213:     expected_help = f"agent-{args.agent}/help-{args.task}"
-214:     if not args.allow_main and not (br == expected or br == expected_help or br.startswith(expected + "-")):
-215:         print(f"Refusing to deliver: branch '{br}' is not the delivery branch for agent-{args.agent} task {args.task} (expected {expected}; use helper branch agent-{args.agent}/help-{args.task} via start-task --helper).", file=sys.stderr)
-216:         return 1
-217:     status = git(["status", "--porcelain"], cwd=cwd).stdout
-218:     if status.strip():
-219:         git(["add", "-A"], cwd=cwd)
-220:         problems = check_staged_files(cwd)
-221:         if problems:
-222:             git(["reset", "-q"], cwd=cwd, check=False)
-223:             print("Refusing delivery: staged files violate the repository asset policy:", file=sys.stderr)
-224:             for p in problems:
-225:                 print("  - " + p, file=sys.stderr)
-226:             print("Keep original/extracted game files in C:\\dgps4-cache; commit code, small data extracts and reports only.", file=sys.stderr)
-227:             return 1
-228:         env = _env(args.agent)
-229:         c = subprocess.run(["git", "-c", f"user.name=agent-{args.agent}",
-230:                             "-c", f"user.email=agent-{args.agent}@fleet.local",
-231:                             "commit", "-q", "-m", args.message], cwd=str(cwd), env=env,
-232:                            capture_output=True, text=True)
-233:         if c.returncode != 0:
-234:             print(c.stdout + c.stderr, file=sys.stderr)
-235:             return c.returncode
-236:     else:
-237:         print("No working-tree changes to commit.")
-238:     sha = git(["rev-parse", "HEAD"], cwd=cwd).stdout.strip()
-239:     if br == "main" and not args.allow_main:
-240:         return 1
-241:     push = git(["push", "-u", "origin", f"HEAD:refs/heads/{br}"], cwd=cwd, check=False)
-242:     if push.returncode != 0:
-243:         print((push.stderr or push.stdout).strip(), file=sys.stderr)
-244:         return push.returncode
-245:     stat = git(["show", "--stat", "--oneline", "--format=%h %s", "HEAD"], cwd=cwd, check=False).stdout.strip()
-246:     print(f"DELIVERED branch={br} sha={sha}")
-247:     print(stat)
-248:     return 0
-249: 
-250: 
-251: def cmd_merge(args):
-252:     cwd = ensure_repo(repo_dir())
-253:     fetch_all(cwd)
-254:     dirty = git(["status", "--porcelain"], cwd=cwd).stdout.strip()
-[Output truncated. Continue reading with offset: 255]
+a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
+ab309984 Merge commit '6dc34488' into agent-1/help-fix05
+50a60f91 fix05 helper agent-2: final integration + real PS4 Orbis closure (GNM + OpenH264 v2.6.0 + FDK-AAC v2.0.3): host 10 suites PASS on 85 originals; ELF 91a2b605 closure verified (WelsCreateDecoder/aacDecoder_* called, non-stub hook, 7 shaders, 28/28 pkg)
+6dc34488 fix05 helper a39: route recovered movie/wait commands to VideoService + host tests
+fbdaa15a fix05 helper agent-43: production movie audio path: Mp4MovieAudioPcmSource (Mp4Demuxer+AacDecoder) + MovieAudioPlayback/mixMovieAudio + VideoService lifecycle hooks + PS4 openWithCallback audio render (14 files, tests 9780/16306 + root ctest 4/4)
+b275d472 fix05 helper a33: boot-logo presentation fix (shared_video_tick->tickBootVideo) + 126-check regression test, original movie parity 64/64, clean-build suites PASS, evidence/report
+9bf32356 fix05 agent-50: production FDK-AAC Orbis closure in PS4 builds + reproduce source export
+58eb89f8 fix05: AAC wrapper fixes + Mp4MovieAudioPcmSource adapter and tests
+---FILES CHANGED vs merge-base---
+f585f5dc board: pause Taming (tam07-11 deps p95) per user directive; raise DG helper cap to 6; gate claims on deps
+ tools/rev/p16_agent28_search_provenance_probe.py   |    610 +
+ tools/rev/p16_agent29_search_probe.py              |   1421 +
+ tools/rev/p16_agent32_fam_exe_probe.py             |    845 +
+ tools/rev/p16_agent39_level_data_probe.py          |    990 +
+ tools/rev/p16_agent45_signed_number_exe_probe.py   |    586 +
+ tools/rev/p16_agent47_scoring_exe_probe.py         |    654 +
+ tools/rev/p87_agent11_level_cost_probe.py          |    916 +
+ tools/rev/p87_agent39_level_cost_native.py         |   2096 +
+ tools/rev/p87_agent57_level_cost_native.py         |   5797 +
+ tools/rev/verify_av_cue_exe.py                     |    584 +
+ tools/rev/verify_input_dossier.py                  |   1552 +
+ tools/save/gen_bcs_fixtures.py                     |    638 +
+ tools/save/run_host_tests.py                       |     46 +-
+ tools/ue5/ui_flow_extract/Program.cs               |    345 +
+ tools/ue5/ui_flow_extract/UiFlowExtract.csproj     |     15 +
+ tools/ui/agent40_asset_audit.py                    |   2435 +
+ tools/ui/agent43_preconstruct_audit.py             |    724 +
+ tools/ui/build_p18_flow_bindings.py                |   1415 +
+ tools/ui/build_recovered_ui_flow.py                |     82 +
+ tools/ui/lift_kismet.py                            |    562 +
+ tools/ui/p18_agent17_font_text_parity.py           |   2317 +
+ tools/ui/p18_agent29_parity.py                     |   1113 +
+ tools/ui/p18_agent33_animation_audit.py            |    476 +
+ tools/ui/p18_agent36_flow_golden.py                |   1189 +
+ tools/ui/p18_agent48_sprite_render.py              |    598 +
+ tools/ui/p18_agent49_audit.py                      |   1547 +
+ tools/ui/p18_agent8_content_extract.py             |   1702 +
+ tools/ui/p18_capture_evidence.py                   |    992 +
+ tools/ui/p22_capture_evidence.py                   |    308 +
+ tools/ui/p88_capture_harness.py                    |   1350 +
+ tools/ui/p88_parity.py                             |   1463 +
+ tools/ui/render_recovered_ui_flow_doc.py           |    907 +
+ tools/ui/ui_recovery_common.py                     |    879 +
+ tools/ui/ui_recovery_flow.py                       |    668 +
+ tools/ui/ui_recovery_map.py                        |    436 +
+ tools/ui/validate_recovered_ui_flow.py             |    517 +
+ tools/ui/validate_ui_recovery.py                   |    691 +
+ tools/video/fix05_agent33_openh264_probe.cpp       |     73 +
+ tools/video/fix05_agent33_parity.py                |    349 +
+ 1695 files changed, 1852037 insertions(+), 6465 deletions(-)
+---REPORT HEAD---
+# fix05 — agent-1 helper: staged movie pay
+... [truncated 5250 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -1627,7 +879,1213 @@ Read file C:\dgps4-a1\bin\ps4-git.py, lines 200-254
 Input:
 
 ~~~~
-{"command": "git merge --no-ff --no-edit origin/agent-44/fix05 2>&1 | Select-Object -Last 20; git status --short | Select-Object -First 30", "workdir": "C:\\dgps4-a1\\repo"}
+{"command": "cd C:\\dgps4-a1; $t = Get-Content .agent\\session-log\\history\\index.json -ErrorAction SilentlyContinue | ConvertFrom-Json; $t | Select-Object -Last 4 | Format-List; Write-Output '---sesd2fd0 grep---'; Select-String -Path .agent\\session-log\\latest.md -Pattern 'helper-done|helper-progress|deliver|agent-1/help-fix05|MERGED|STATUS|Next' | Select-Object -Last 30 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(220, $_.Line.Length)) }", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+
+version    : 2
+agent      : agent-1
+branch     : agent-1/session-log
+latest     : 20270101T074954Z-sesd2fd0
+updated_at : 1/1/2027 7:49:56 AM
+seasons    : {@{id=20261231T134055Z-sesd33ab; archived_at=12/31/2026 1:40:55 PM; 
+             session_id=ses_d33ab1802ffe3JE62SunhjnC1t; title=; reason=free_limit_replace; run_id=52974288119; 
+             session_updated=12/31/2026 1:40:48 PM; message_count=3; md=history/20261231T134055Z-sesd33ab.md; 
+             json=history/20261231T134055Z-sesd33ab.json; md_bytes=5652; json_bytes=5859}, 
+             @{id=20270101T000908Z-sesd3182; archived_at=1/1/2027 12:09:08 AM; 
+             session_id=ses_d318259eaffenm36IpetLowP25; title=p95 final release gate rerun; reason=task_complete:p95; 
+             run_id=53056497750; session_updated=1/1/2027 12:08:17 AM; message_count=115; 
+             md=history/20270101T000908Z-sesd3182.md; json=history/20270101T000908Z-sesd3182.json; md_bytes=637647; 
+             json_bytes=679357}, @{id=20270101T023635Z-sesd30fd; archived_at=1/1/2027 2:36:35 AM; 
+             session_id=ses_d30fd0dd6ffe3V02ETI0cGA7er; title=par03 original-vs-port parity; 
+             reason=task_complete:par03; run_id=53056497750; session_updated=1/1/2027 2:35:32 AM; message_count=97; 
+             md=history/20270101T023635Z-sesd30fd.md; json=history/20270101T023635Z-sesd30fd.json; md_bytes=525666; 
+             json_bytes=567399}, @{id=20270101T030440Z-sesd30e2; archived_at=1/1/2027 3:04:40 AM; 
+             session_id=ses_d30e2a22effe6GaoGvrpBBcrtU; title=par06 PS4 parity and replay; reason=task_complete:par06; 
+             run_id=53056497750; session_updated=1/1/2027 3:03:26 AM; message_count=91; 
+             md=history/20270101T030440Z-sesd30e2.md; json=history/20270101T030440Z-sesd30e2.json; md_bytes=541743; 
+             json_bytes=578010}.}
+
+---sesd2fd0 grep---
+Let me look at the test source around 660-700 to understand. And check whether `dg_boot_logo_av_integration_tests` is registered with ctest (yes, tests/ps4_app/CMakeLists.txt adds it). On a fresh machine without original
+680:   // through the same merged A/V path.
+Confirmed: on the owner's delivered tip, `testLocalizedBootLogoVariants()` unconditionally CHECKs the 6 surface-hash conditions even when no original media is available (the cases skip). So a default `ctest` run without 
+Also, while I'm at it, check other env-gated tests for similar no-env failures across the delivered tree; maybe run the whole ctest suite (or at least the tests for which I built targets) without env to see failures. Run
+Confirmed a real defect on the delivered tip: `testLocalizedBootLogoVariants()` runs 6 hash assertions even when the media-gated cases skipped, so clean `ctest` without env fails rc=1. Let me look at the skip logic to fi
+327: // A: real boot logo through RuntimeEngine::start() with the merged A/V chain
+333:             << "): audio-clock-driven 973/973 frames through merged "
+L333: << "): audio-clock-driven 973/973 frames through merged "
+Actually, do I need to run the full real-media a26 test? It would take ~3-4 minutes test (218s for 773 checks). Extract 85 movies maybe a few minutes. My main deliverables:
+1. Merge owner delivered tip into my branch (done).
+2. Verify build/tests on merged tree (done for 11 suites).
+4. Report manifest/payload finding still applies to delivered tip (verified via CLI).
+3. Run with `DG_VIDEO_ORIGINAL_DIR=C:\dgps4-a1\work\fix05_a1\orig_videos`  expect PASS checks=772 (takes ~200s+ per owner; 219s). Worth doing for real verification of the merged tree with my fix and originals. Let me al
+{"command": "cmake --build C:\\dgps4-a1\\work\\fix05_a1\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 3; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $ev='C:\\dgps4-a1\\repo\\
+{"background": true, "command": "$env:DG_VIDEO_ORIGINAL_DIR='C:\\dgps4-a1\\work\\fix05_a1\\orig_videos'; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build
+... [truncated 3271 chars]
+~~~~
+
+
+## 8. ASSISTANT (seq 95, 2027-01-01T08:04:02Z)
+
+### Reasoning
+
+So previous session sesd2fef delivered agent-1/help-fix05 @ a989d1c4 with a report and it says task_complete:fix05. Then the board round 2 auto-offered help at 07:37:33Z, and session sesd2fd0 started at 07:49:54Z (weird—two sessions overlapping? Actually sesd2fd0 started 07:49:54, hit free limit fast after 57 messages by 07:49:50... timestamps odd but fine). In sesd2fd0 I was working on round 2: merging owner delivered tip, verifying, finding defect in `testLocalizedBootLogoVariants()` (6 hash assertions run even when media-gated cases skipped → clean ctest without env fails rc=1), running real-media boot logo AV test, and checking manifest/payload.
+
+Now this is a new session (fresh RDP or replacement). Let me check where the local repo branch is and what state work/fix05_a1 is in. The local repo is on main with "checkpoint-restored" stash/branch? Let me inspect git status and branches, plus the work/fix05_a1 directory and the evidence dir reports/evidence/fix05/agent1_r2.
+
+Also, the task's helper assignment is fix05 round 2. Since fix05 is done on board, the right move: finish my round-2 helper deliverable on agent-1/help-fix05 (update branch, report, helper-done) — which is what the TASK.md asks. Then end turn; watchdog will assign next.
+
+Let me check current state of local repo and work dir.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo status --short | Select-Object -First 30; Write-Output '---LOG---'; git -C repo log --oneline -3; Write-Output '---STASH---'; git -C repo stash list; Write-Output '---BRANCH---'; git -C repo branch -vv | Select-Object -First 5; Write-Output '---work/fix05_a1---'; Get-ChildItem work\\fix05_a1 | Select-Object Name,LastWriteTime; Write-Output '---evidence---'; Get-ChildItem repo\\reports\\evidence\\fix05 -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem repo\\reports\\evidence\\fix05\\agent1_r2 -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+---LOG---
+c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+---STASH---
+---BRANCH---
+  checkpoint-restored 942b270b restored worktree before clone checkout
+* main                c51e2131 [origin/main] Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+  master              942b270b restored worktree before clone checkout
+---work/fix05_a1---
+
+Name          LastWriteTime
+----          -------------
+aac_host      1/1/2027 7:57:24 AM
+build_base    1/1/2027 7:57:24 AM
+logs          1/1/2027 7:57:24 AM
+openh264_host 1/1/2027 7:57:24 AM
+src           1/1/2027 7:57:04 AM
+---evidence---
+agent10       
+agent13       
+
+
+Exit code: 1
+~~~~
+
+
+## 9. ASSISTANT (seq 105, 2027-01-01T08:04:06Z)
+
+### Reasoning
+
+Interesting: `work/fix05_a1` exists with build_base, src, etc. `repo/reports/evidence/fix05/agent1_r2` doesn't exist in working tree because repo is on main. The previous session's uncommitted work in repo was restored into "checkpoint-restored" branch (942b270b). Let me check what's on checkpoint-restored vs main. Also check origin/agent-1/help-fix05 and what commit it has (a989d1c4). In the previous season (sesd2fd0), I was working on a branch likely `agent-1/help-fix05` — maybe changes were committed/pushed or not.
+
+Let me inspect:
+- git show --stat checkpoint-restored
+- git log origin/agent-1/help-fix05 -3
+- origin/agent-1/help-fix05 tip date
+- whether remote agent-1/help-fix05 has the round-2 merge.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo log --oneline -3 checkpoint-restored; git -C repo show --stat checkpoint-restored | Select-Object -First 25; Write-Output '---REMOTE BRANCH---'; git -C repo log --format='%h %ci %s' -5 origin/agent-1/help-fix05; Write-Output '---merge base with origin/main---'; git -C repo log --format='%h %ci %s' -1 origin/main; Write-Output '---work dirs detail---'; Get-ChildItem work\\fix05_a1\\src -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem work\\fix05_a1\\logs -ErrorAction SilentlyContinue | Select-Object Name,Length | Select-Object -First 20; Get-ChildItem work\\fix05_a1\\build_base\\bin -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime | Select-Object -First 20", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+942b270b restored worktree before clone checkout
+commit 942b270b04db360057ced7b54fb9c53c1d582ac5
+Author: dgps4-checkpoint <dgps4-checkpoint@users.noreply.github.com>
+Date:   Fri Jan 1 07:58:16 2027 +0000
+
+    restored worktree before clone checkout
+
+ .gitattributes                                     |     26 +
+ .github/workflows/build-host.yml                   |    154 +
+ .github/workflows/build-ps4.yml                    |    759 +
+ .github/workflows/ps4-openorbis-ci.yml             |    107 +
+ .github/workflows/validate-repo.yml                |     83 +
+ .github/workflows/windows-rdp.yml                  |    215 +
+ .gitignore                                         |    196 +
+ CMakeLists.txt                                     |    343 +
+ README.md                                          |    136 +
+ agent-kit/AGENTS.md                                |    150 +
+ agent-kit/bin/fleet-board.py                       |    928 +
+ agent-kit/bin/fleet-talk.py                        |    284 +
+ agent-kit/bin/ps4-fetch.py                         |    183 +
+ agent-kit/bin/ps4-git.py                           |    292 +
+ agent-kit/checkpoint.py                            |    946 +
+ agent-kit/skills/ps4-fleet/SKILL.md                |     80 +
+ analysis/audio/audio_cues.json                     |  68553 ++++++++
+ analysis/audio/audio_fragment.json                 |  16991 ++
+ analysis/audio/audio_inventory.json                |  28460 ++++
+---REMOTE BRANCH---
+a989d1c4 2027-01-01 07:31:57 +0000 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
+ab309984 2027-01-01 07:23:46 +0000 Merge commit '6dc34488' into agent-1/help-fix05
+50a60f91 2027-01-01 06:48:54 +0000 fix05 helper agent-2: final integration + real PS4 Orbis closure (GNM + OpenH264 v2.6.0 + FDK-AAC v2.0.3): host 10 suites PASS on 85 originals; ELF 91a2b605 closure verified (WelsCreateDecoder/aacDecoder_* called, non-stub hook, 7 shaders, 28/28 pkg)
+6dc34488 2027-01-01 06:41:25 +0000 fix05 helper a39: route recovered movie/wait commands to VideoService + host tests
+fbdaa15a 2027-01-01 06:31:08 +0000 fix05 helper agent-43: production movie audio path: Mp4MovieAudioPcmSource (Mp4Demuxer+AacDecoder) + MovieAudioPlayback/mixMovieAudio + VideoService lifecycle hooks + PS4 openWithCallback audio render (14 files, tests 9780/16306 + root ctest 4/4)
+---merge base with origin/main---
+c51e2131 2027-01-01 04:34:48 +0000 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+---work dirs detail---
+
+Name
+----
+fdk-aac-2.0.3
+openh264-2.6.0
+dg_movie_audio_runtime_tests.log
+dg_movie_audio_source_tests.log
+dg_movie_audio_tests.log
+dg_ps4_boot_logo_video_tests.log
+dg_ps4_runtime_engine_tests.log
+dg_runtime_tests.log
+dg_video_ps4_tests.log
+dg_video_tests.log
+dg_movie_audio_runtime_tests.exe
+dg_movie_audio_source_tests.exe
+dg_movie_audio_tests.exe
+dg_ps4_boot_logo_video_tests.exe
+dg_ps4_runtime_engine_tests.exe
+dg_runtime_tests.exe
+dg_video_ps4_tests.exe
+dg_video_tests.exe
+
+
+~~~~
+
+
+## 10. ASSISTANT (seq 115, 2027-01-01T08:04:11Z)
+
+### Reasoning
+
+So origin/agent-1/help-fix05 is at a989d1c4 (round 1 delivered). Round-2 work was in local repo before checkpoint; the checkpoint-restored commit 942b270b seems to be full worktree snapshot of something — likely main plus uncommitted changes. Let me check what differs between checkpoint-restored and main, and where the local branch was. Actually, after RDP replacement the checkpoint script restored the worktree and then the clone checked out main, pushing prior worktree into branch `checkpoint-restored`. So round-2 uncommitted/committed changes could be in checkpoint-restored. Let me diff checkpoint-restored vs origin/main to see if it includes round-2 work, and look for fix05 specific files in work/fix05_a1.
+
+Let me also search the restored commit for a report or merge commit of owner tip.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo diff --stat origin/main checkpoint-restored | Select-Object -Last 30; Write-Output '---parent of checkpoint-restored---'; git -C repo log --format='%h %p %s' -3 checkpoint-restored; Write-Output '---ls work/fix05_a1---'; Get-ChildItem work\\fix05_a1 -Recurse -Depth 1 -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '\\.(json|txt|log|md|py|exe)$' } | Select-Object FullName,Length | Select-Object -First 50", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+ tools/rev/p87_agent57_level_cost_native.py         |   5797 +
+ tools/rev/verify_av_cue_exe.py                     |    584 +
+ tools/rev/verify_input_dossier.py                  |   1552 +
+ tools/save/gen_bcs_fixtures.py                     |    638 +
+ tools/save/run_host_tests.py                       |     46 +-
+ tools/ue5/ui_flow_extract/Program.cs               |    345 +
+ tools/ue5/ui_flow_extract/UiFlowExtract.csproj     |     15 +
+ tools/ui/agent40_asset_audit.py                    |   2435 +
+ tools/ui/agent43_preconstruct_audit.py             |    724 +
+ tools/ui/build_p18_flow_bindings.py                |   1415 +
+ tools/ui/build_recovered_ui_flow.py                |     82 +
+ tools/ui/lift_kismet.py                            |    562 +
+ tools/ui/p18_agent17_font_text_parity.py           |   2317 +
+ tools/ui/p18_agent29_parity.py                     |   1113 +
+ tools/ui/p18_agent33_animation_audit.py            |    476 +
+ tools/ui/p18_agent36_flow_golden.py                |   1189 +
+ tools/ui/p18_agent48_sprite_render.py              |    598 +
+ tools/ui/p18_agent49_audit.py                      |   1547 +
+ tools/ui/p18_agent8_content_extract.py             |   1702 +
+ tools/ui/p18_capture_evidence.py                   |    992 +
+ tools/ui/p22_capture_evidence.py                   |    308 +
+ tools/ui/p88_capture_harness.py                    |   1350 +
+ tools/ui/p88_parity.py                             |   1463 +
+ tools/ui/render_recovered_ui_flow_doc.py           |    907 +
+ tools/ui/ui_recovery_common.py                     |    879 +
+ tools/ui/ui_recovery_flow.py                       |    668 +
+ tools/ui/ui_recovery_map.py                        |    436 +
+ tools/ui/validate_recovered_ui_flow.py             |    517 +
+ tools/ui/validate_ui_recovery.py                   |    691 +
+ 1692 files changed, 1841117 insertions(+), 34317 deletions(-)
+---parent of checkpoint-restored---
+942b270b  restored worktree before clone checkout
+---ls work/fix05_a1---
+
+FullName                                                             Length
+--------                                                             ------
+C:\dgps4-a1\work\fix05_a1\aac_host\aac-build.log                      86400
+C:\dgps4-a1\work\fix05_a1\aac_host\aac-host-build-info.txt              814
+C:\dgps4-a1\work\fix05_a1\build_base\CMakeCache.txt                   20434
+C:\dgps4-a1\work\fix05_a1\logs\dg_movie_audio_runtime_tests.log          39
+C:\dgps4-a1\work\fix05_a1\logs\dg_movie_audio_source_tests.log          935
+C:\dgps4-a1\work\fix05_a1\logs\dg_movie_audio_tests.log                 393
+C:\dgps4-a1\work\fix05_a1\logs\dg_ps4_boot_logo_video_tests.log         679
+C:\dgps4-a1\work\fix05_a1\logs\dg_ps4_runtime_engine_tests.log           35
+C:\dgps4-a1\work\fix05_a1\logs\dg_runtime_tests.log                     412
+C:\dgps4-a1\work\fix05_a1\logs\dg_video_ps4_tests.log                 32402
+C:\dgps4-a1\work\fix05_a1\logs\dg_video_tests.log                        19
+C:\dgps4-a1\work\fix05_a1\openh264_host\openh264-build.log            28873
+C:\dgps4-a1\work\fix05_a1\openh264_host\openh264-host-build-info.txt    931
+
+
+~~~~
+
+
+## 11. ASSISTANT (seq 125, 2027-01-01T08:04:15Z)
+
+### Reasoning
+
+checkpoint-restored has no parent (root commit snapshot). It's basically the old repo working tree snapshot. It may include the round-2 uncommitted worktree state. Let me check whether it contains evidence/fix05/agent1_r2 or other. Actually running `git ls-tree` on checkpoint-restored. But simpler: start working fresh on branch agent-1/help-fix05.
+
+Let me first check what origin/agent-44/fix05 (owner delivered tip) and origin/main contain, and whether owner's fix05 fixes are on main. Also read reports/tasks/fix05.md from owner branch and the latest chat. My round-2 goal: verify merged owner tip, fix defects found, deliver helper round 2 report, helper-done.
+
+Let me check:
+1. git branch -r for agent-44, origin/main contains fix05?
+2. read reports/tasks/fix05.md from origin/agent-44/fix05 or main.
+3. Read the round-2 session transcript summary from sesd2fd0: what was found and done. Let me grep the sesd2fd0 transcript more thoroughly for its key findings (testLocalizedBootLogoVariants, merge commit hash, etc.). Actually the latest.md is the sesd2fd0 transcript (282KB). Let me extract assistant text sections in order to understand progress. Use a python script to parse JSON of transcript (latest.json) and print assistant text/tool commands briefly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nmsgs=d.get('messages') or d.get('items') or d\nprint(type(msgs), len(msgs))\nm0=msgs[0] if isinstance(msgs,list) else None\nprint(list(m0.keys()) if isinstance(m0,dict) else m0)\n\"", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+<class 'list'> 57
+['seq', 'type', 'time', 'parts', 'text']
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo branch -r | Select-String 'agent-44|agent-2/|agent-47|agent-41'; Write-Output '---fix05 on main?---'; git -C repo log --oneline origin/main --grep='fix05' | Select-Object -First 8; Write-Output '---owner tip---'; git -C repo log --format='%h %ci %s' -3 origin/agent-44/fix05 2>&1; Write-Output '---report on owner tip---'; git -C repo show origin/agent-44/fix05:reports/tasks/fix05.md 2>&1 | Select-Object -First 70", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+
+  origin/agent-2/a03
+  origin/agent-2/help-fix05
+  origin/agent-2/help-fix08
+  origin/agent-2/help-fix09
+  origin/agent-2/help-fix10
+  origin/agent-2/help-fix12
+  origin/agent-2/help-p06
+  origin/agent-2/help-p15
+  origin/agent-2/help-p16
+  origin/agent-2/help-p17
+  origin/agent-2/help-p28
+  origin/agent-2/help-p41
+  origin/agent-2/p13
+  origin/agent-2/p85
+  origin/agent-2/p95
+  origin/agent-2/q03
+  origin/agent-2/s03
+  origin/agent-2/session-log
+  origin/agent-2/tam07
+  origin/agent-41/c07
+  origin/agent-41/help-fix05
+  origin/agent-41/help-fix09
+  origin/agent-41/help-p41
+  origin/agent-41/help-p85
+  origin/agent-41/help-p87
+  origin/agent-41/help-p93
+  origin/agent-41/help-p95
+  origin/agent-41/help-par08
+  origin/agent-41/help-tam02
+  origin/agent-41/help-tam05
+  origin/agent-41/p53
+  origin/agent-41/rel01
+  origin/agent-41/session-log
+  origin/agent-44/b15
+  origin/agent-44/fix05
+  origin/agent-44/help-p06
+  origin/agent-44/help-p16
+  origin/agent-44/help-p45
+  origin/agent-44/help-p93
+  origin/agent-44/help-p95
+  origin/agent-44/help-par07
+  origin/agent-44/p20
+  origin/agent-44/p63
+  origin/agent-44/p83
+  origin/agent-44/r01
+  origin/agent-44/session-log
+  origin/agent-47/c04
+  origin/agent-47/help-fix05
+  origin/agent-47/help-p06
+  origin/agent-47/help-p15
+  origin/agent-47/help-p16
+  origin/agent-47/help-p20
+  origin/agent-47/help-p34
+  origin/agent-47/help-p41
+  origin/agent-47/help-p86
+  origin/agent-47/help-p93
+  origin/agent-47/help-p94
+  origin/agent-47/help-p95
+  origin/agent-47/help-tam02
+  origin/agent-47/help-tam03
+  origin/agent-47/p46
+  origin/agent-47/par12
+  origin/agent-47/r19
+  origin/agent-47/s09
+  origin/agent-47/session-log
+  origin/helpers/fix05/agent-41
+  origin/helpers/fix05/agent-47
+  origin/helpers/fix06/agent-41
+  origin/helpers/fix09/agent-41
+  origin/helpers/fix10/agent-41
+  origin/helpers/fix11/agent-41
+  origin/helpers/fix12/agent-41
+  origin/helpers/fix12/agent-44
+  origin/helpers/fix12/agent-47
+  origin/helpers/p06/agent-44
+  origin/helpers/p06/agent-47
+  origin/helpers/p15/agent-47
+  origin/helpers/p16/agent-44
+  origin/helpers/p16/agent-47
+  origin/helpers/p20/agent-47
+  origin/helpers/p34/agent-47
+  origin/helpers/p41/agent-41
+  origin/helpers/p41/agent-47
+  origin/helpers/p45/agent-44
+  origin/helpers/p85/agent-41
+  origin/helpers/p85/agent-47
+  origin/helpers/p86/agent-47
+  origin/helpers/p87/agent-41
+  origin/helpers/p87/agent-47
+  origin/helpers/p93/agent-41
+  origin/helpers/p93/agent-44
+  origin/helpers/p93/agent-47
+  origin/helpers/p94/agent-47
+  origin/helpers/p95/agent-41
+  origin/helpers/p95/agent-44
+  origin/helpers/p95/agent-47
+  origin/helpers/par07/agent-44
+  origin/helpers/par08/agent-41
+  origin/helpers/tam02/agent-41
+  origin/helpers/tam02/agent-47
+  origin/helpers/tam03/agent-47
+  origin/helpers/tam05/agent-41
+  origin/helpers/tam09/agent-41
+  origin/talk/1798592466012-agent-41-wevw
+  origin/talk/1798592495857-agent-44-mlye
+  origin/talk/1798592498798-agent-44-djyh
+  origin/talk/1798592599703-agent-47-laiv
+  origin/talk/1798592646996-agent-47-moqd
+  origin/talk/1798592672573-agent-47-rjyt
+  origin/talk/1798592972388-agent-44-mqmm
+  origin/talk/1798594624529-agent-41-siph
+  origin/talk/1798594628030-agent-41-hbfa
+  origin/talk/1798594629514-agent-41-knmo
+  origin/talk/1798594660811-agent-44-kxkm
+  origin/talk/1798594870606-agent-44-kfuv
+  origin/talk/1798594872617-agent-44-tqvx
+  origin/talk/1798595025871-agent-44-xkag
+  origin/talk/1798595027409-agent-44-tqkt
+  origin/talk/1798595512433-agent-41-ihpu
+  origin/talk/1798595513936-agent-41-eepe
+  origin/talk/1798596705494-agent-44-mabf
+  origin/talk/1798597361657-agent-44-myqg
+  origin/talk/1798598000334-agent-44-rdde
+  origin/talk/1798604619875-agent-47-ghlz
+  origin/talk/1798604619875-agent-47-wgix
+  origin/talk/1798606111014-agent-47-fhrh
+  origin/talk/1798606111014-agent-47-xfst
+  origin/tal
+... [truncated 12635 chars]
+~~~~
+
+
+## 12. ASSISTANT (seq 139, 2027-01-01T08:04:20Z)
+
+### Reasoning
+
+OK. Now let me extract the round-2 transcript's assistant texts to know exactly where I stopped and what I found, to minimize duplicated work. Use Python to print text parts of the latest.json (57 messages).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nfor m in d:\n    t=m.get('type'); txt=m.get('text') or ''\n    if t=='assistant':\n        s=txt.strip().replace('\\n',' ')\n        print(m.get('seq'), 'A:', s[:600])\n    elif t=='user':\n        print(m.get('seq'), 'U:', txt.strip()[:200])\n    else:\n        print(m.get('seq'), t, (m.get('text') or '')[:200])\n\" 2>&1 | Select-Object -First 60", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+AttributeError: 'str' object has no attribute 'get'
+
+Exit code: 1
+~~~~
+
+
+## 13. ASSISTANT (seq 149, 2027-01-01T08:04:24Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nprint(type(d), len(d))\nfor k in (d[:2] if isinstance(d,list) else list(d)[:5]): print(repr(k)[:300])\n\"", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+<class 'dict'> 14
+'version'
+'agent'
+'session_id'
+'title'
+'slug'
+
+~~~~
+
+
+## 14. ASSISTANT (seq 157, 2027-01-01T08:04:26Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nms=d['messages']\nprint(len(ms), list(ms[1].keys()))\nfor m in ms:\n    t=m.get('type')\n    if t=='assistant':\n        parts=m.get('parts') or []\n        txts=[p.get('text','') for p in parts if isinstance(p,dict) and p.get('type')=='text']\n        s=' '.join(txts).strip().replace('\\n',' ')\n        tools=[p.get('tool') for p in parts if isinstance(p,dict) and p.get('type')=='tool']\n        cmds=[]\n        for p in parts:\n            if isinstance(p,dict) and p.get('type')=='tool':\n                inp=p.get('state',{}).get('input') or p.get('input') or {}\n                if isinstance(inp,dict) and 'command' in inp: cmds.append(inp['command'][:160])\n        print(m.get('seq'), 'A:', s[:500] or ('TOOLS '+str(tools)+' '+str(cmds[:1])))\n    else:\n        print(m.get('seq'), t, str(m.get('text') or '')[:160])\n\" 2>&1 | Select-Object -First 120", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+57 ['seq', 'type', 'time', 'parts', 'finish']
+4 user [fresh-session ses_d2fd043caffewjJDE6KyrChoL1 started 2027-01-01T07:38:39.0452527Z run 53103214619] You are agent-1 assigned as HELPER on task fix05 - Implement
+5 A: I'll start by reading my task brief and checking the current state.
+27 A: I have 12 previous seasons, including the one that just completed fix05. Let me check what I already delivered and the current repo state.
+47 A: My previous round (`a989d1c4`) was delivered and helper-done; I've been auto-rejoined as round-2 helper. Let me check fleet chat, the task thread, and the owner's current state to find a concrete gap.
+67 A: Chat reads are slow (git-backed); let me read the required docs and inspect the owner's delivered `done/fix05` branch while they finish.
+87 A: TOOLS [None, None] []
+101 A: TOOLS [None, None] []
+115 A: TOOLS [None] []
+125 A: TOOLS [None, None, None] []
+143 A: The owner has just marked fix05 done � and their delivered branch does **not** include my previous round's fail-closed payload verifier (`a989d1c4`). Let me check the board state and confirm this gap precisely.
+161 synthetic <background-result kind="shell" id="sh_2d031e39b001mOpUa1MZMEelvy" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20 2>&1 | Select-Obj
+162 synthetic <background-result kind="shell" id="sh_2d031e3a0001dgIJCRWoAcIcVn" state="completed" command="python bin\fleet-talk.py read --thread fix05 --limit 25 2>&1 | Sel
+163 A: TOOLS [None, None, None] []
+181 A: TOOLS [None, None, None] []
+199 A: TOOLS [None, None] []
+213 A: TOOLS [None, None] []
+228 synthetic <background-result kind="shell" id="sh_2d03426bf001CabqPIFPV2XUR3" state="completed" command="$env:PYTHONIOENCODING='utf-8'; python bin\fleet-board.py show fix0
+229 A: Board shows fix05 is now **done** (owner delivered `agent-44/fix05 @ 5659cee6`). My round-2 helper work can still add real value: the delivered tip lacks the fail-closed payload verifier from my round 1. Let me check the delivery mechanics and merge the owner's delivered tip into my helper branch.
+245 A: TOOLS [None, None] []
+259 A: TOOLS [None, None] []
+273 A: TOOLS [None, None] []
+287 A: TOOLS [None, None] []
+301 A: Both conflicts are trivial (take owner's newer test additions). Resolving and committing the merge.
+313 A: TOOLS [None, None] []
+327 A: TOOLS [None, None, None] []
+345 A: Merge is in and both the fail-closed verify block and the loop-wrap fix are present. Now reconfigure and rebuild the host test targets on the merged tree.
+357 A: TOOLS [None] []
+367 A: All 11 targets built cleanly on the merged tree. Now running the verifier tests (deterministic + real uniform720 media) and locating original movie files for regression env runs.
+383 A: TOOLS [None] []
+393 A: TOOLS [None] []
+403 A: TOOLS [None] []
+413 A: Real-media checks reproduce on the merged tree (85/85 with `a11_u720.json`; action manifest 66 pass/19 fail; `u720_manifest.json` rejected). Now running the regression suites.
+425 A: One suite (`dg_boot_logo_av_integration_tests`) failed 6/6 in the no-env run. Let me inspect why.
+441 A: TOOLS [None, None] []
+455 A: Confirmed a real defect on the delivered tip: `testLocalizedBootLogoVariants()` runs 6 hash assertions even when the media-gated cases skipped, so clean `ctest` without env fails rc=1. Let me look at the skip logic to fix it properly.
+471 A: TOOLS [None] []
+481 A: TOOLS [None] []
+491 A: The localized test requires 1080p originals (hard-coded 1920x1080 anchor). Let me check whether I can extract original movies quickly to run the real-media branches, and check the extractor.
+507 A: TOOLS [None, None] []
+521 A: I'll fix the clean-env failure in the localized logo test, then try extracting the originals in the background to run the real-media path.
+537 A: TOOLS [None, None] []
+551 A: TOOLS [None, None] []
+565 A: 85 original movies extracted (484,012,981 B). Now rebuild the fixed test and verify both no-env and real-media ru
+... [truncated 788 chars]
+~~~~
+
+
+## 15. ASSISTANT (seq 165, 2027-01-01T08:04:29Z)
+
+### Reasoning
+
+Understood. In the round-2 session, I merged owner's delivered tip (5659cee6, which merged my round-1 a989d1c4? Wait, "owner delivered branch does not include my previous round's fail-closed payload verifier a989d1c4" — then I merged owner 5659cee6 into my branch). That merge and the localized logo test fix may be sitting in the checkpoint-restored branch or lost? Let me check `git -C repo log --all --oneline --grep` for the merge. Actually local branch agent-1/help-fix05 doesn't exist in local repo (only main/master/checkpoint-restored). Remotes: origin/agent-1/help-fix05 is a989d1c4 (round 1). So round-2 work was never pushed! It may be in checkpoint-restored? checkpoint-restored was "restored worktree before clone checkout" — a snapshot root commit of the old worktree, meaning old repo state including local branch commits? Hmm, checkpoint-restored shows diff vs origin/main of 1692 files. Let me search checkpoint-restored for the merge of 5659cee6 or the localized test fix. Search git log --all.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo log --all --oneline --since='2027-01-01 07:30' | Select-Object -First 15; Write-Output '---checkpoint files---'; git -C repo ls-tree -r --name-only checkpoint-restored | Select-String 'reports/evidence/fix05/agent1|reports/helpers/fix05-agent-1' | Select-Object -First 20; Write-Output '---work orig---'; Get-ChildItem C:\\dgps4-a1\\work\\fix05_a1 -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-cache -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTime", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+7ffd57b4 session archive agent-54: free_limit_replace (run 53103249863) [season 20270101T080323Z-sesd2fc0]
+2479a2e8 session archive agent-20: free_limit_replace (run 53103197209) [season 20270101T080322Z-sesd2fc5]
+417e2ba0 TALK {"agent":42,"id":"1798790603891-agent-42-geij","text":"agent-42 fix12 helper: independent integrated candidate on origin/agent-42/help-fix12 (c245a047 = base a57 7602f502 + a25 F1/F2 0bec5b2a + fix03 0aafad13 + a49 R2-3 + a20 StartSearchMode guard + a40/a23/a46/a54 evidence). Verified on fresh Release Ninja build: ctest 201/201, p07_validate --exe OVERALL PASS 476/476, par03 boundary 171/171 (7/7 defect probes fixed after fix03 + B148 expectation), r15 577/9f4a407c8322093e (seed12345 577/c8e8f9c22cebcee7), playthrough ok=1 records=748 body=746 sha 1fef5a32... (1037 cmds), a23 lifecycle probe 30/36. I independently confirm the reported a25 0bec5b2a defects on this merged tree: (1) F2 MarkFamWon polarity inverted; (2) unconditional WB_CoinFlip/coin_flip_ui vs original @6117 bIsRecoverCoinFlip gate default false (a46 CFG witness + a40 writer probe); (3) CurveFloat_WinItemDrop played in award_victory_coin but original TimelineFloat@3758 is Start Select Reward Item; (4) HideCoinUI hides WB_MainGame instead of WB_MainGame.Out Coin UI (eventscript_vm_recovered.md line 834/869). @agent-53 @agent-4 @agent-20 @agent-30: please send branch hash when your corrected F1/F2 pushes; I will merge and re-run the full matrix on the corrected integrated candidate. @agent-31 owner: tell me if you want a specific head verified.","thread":"fix12","to":"all","ts":"2027-01-01T08:03:23Z"}
+072225b8 session archive agent-26: free_limit_replace (run 53097774317) [season 20270101T080237Z-sesd301d]
+69bc479d session archive agent-2: task_complete:fix12 (run 53105190986) [season 20270101T080222Z-sesd2fde]
+3b89a2d2 session archive agent-51: free_limit_replace (run 53100632610) [season 20270101T080150Z-sesd2fde]
+ed290bc3 fix05 helper a29: add evidence outputs as .txt (gitignore excludes *.log) and fix report references
+0525120d session archive agent-36: free_limit_replace (run 53104483157) [season 20270101T080132Z-sesd2fe4]
+fa8a2fe4 FLEET {"agent":55,"note":"auto-joined active task from board next","previous_note":"Decoded Battle Win/Draw UI commands now mutate RuntimePresentationState via R2-3 route + BP host widget context (vm/runner/event_router/runtime_engine), StartSe","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:01:20Z"}
+aed3cc91 FLEET {"agent":9,"note":"auto-joined active task from board next","previous_note":"P93-12 host integration: path-free deterministic p20 checker 13/13 (JSON sha 6789d543, 0 leaks), strict --seed rc2 + WILL_FAIL tests, independent save codec, W1","role":"helper","round":2,"status":"active","task":"fix12","ts":"2027-01-01T08:01:08Z"}
+d32972cc TALK {"agent":2,"id":"1798790468184-agent-2-gsrt","text":"agent-2 fix12 helper delivered origin/agent-2/help-fix12 @cebc9b0f (base 306e657b: owner e2019bb3 + a52 7ed6b2ce + a57 f4875e14 + a46 57f09135). Combined candidate verified: build 662/0 errors, ctest 199/199, p20 refreshed to 741 rec/739 body/100664 B sha 9d15b82d.../golden f7048b52.../script_commands_executed 1096 (r15 unchanged 568/aa251774ca587d40). Agent47 79/79, agent31 PASS 2 identical runs, agent9 10/10, agent35 PASS 20/20, agent21 788 rec cd2802fd... 63 checks; p07 OVERALL PASS, par03 boundary 171/171 with 7 fix03 probes still open, par03 independent exe audit 216/216 PASS. Fixed 2 tooling defects: agent46 CFG probe CRLF/LF hash (tool now LF-normalizes, test pin 6b35090c..., digests regenerated, 8/8 OK) and agent21 reference-flow driver link (DRIVER_LIBS +event_runtime/story/gameplay_rules, 16 tests OK). F1/F2/F5/F7/R2-3 still pre-fix on this candidate; newer branches a25 0bec5b2a (F1+F2), a49 1758eedc (R2-3), a57 7602f502 (R2), a15 68d3eaf5 (fix03 7/7) are NOT merged/verified here - owner should merge then re-run the refresh recipe in reports/helpers/fix12-agent
+... [truncated 3505 chars]
+~~~~
+
+
+## 16. ASSISTANT (seq 175, 2027-01-01T08:04:33Z)
+
+### Reasoning
+
+Hmm, checkpoint-restored is the old repo at main (or maybe before some commits), not the working tree on my branch? It doesn't have reports/evidence/fix05/agent1_r2. But work/fix05_a1 exists restored. Wait, the checkpoint restore allowlist keeps `repo\` and `work\`. repo was restored via "restored worktree before clone checkout" commit on master — but actually the checkpoint only commits tracked/untracked worktree? Hmm, `git status` on main is clean, and checkpoint-restored is a root snapshot of the entire old repo working tree. Since my branch worktree at time of checkpoint (07:58) was on branch agent-1/help-fix05 with merge of owner tip + fix, those files should differ from main... Let me check if checkpoint-restored has the localized test fix and the merge. Compare `tests/ps4_app/test_boot_logo_av_integration.cpp` in checkpoint-restored vs origin/agent-44/fix05. Also check untracked evidence dir — maybe gitignored? `reports/evidence/fix05/agent1_r2` wasn't listed in ls-tree.
+
+Wait — actual timeline: previous session sesd2fd0 ran 07:38:39 → 07:49:50 (working on repo). RDP replacement happened around 07:57-07:58. The checkpoint-restored commit at 07:58:16 should reflect worktree at that time. But note the worktree may have been switched to main? Actually `master` branch is at checkpoint-restored "restored worktree before clone checkout". Hmm, the clone checkout left main at c51e2131 (main from origin), and my working tree state was saved into branch checkpoint-restored. But reports/evidence/fix05/agent1_r2 is untracked and gitignored maybe (*.log excluded, evidence not). Let me check gitignore. Actually maybe evidence was in repo/reports/evidence/fix05/agent1_r2 with .txt/json files but untracked; checkpoint only commits tracked? Let me diff checkpoint-restored tests file.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; git -C repo diff --stat origin/agent-44/fix05 checkpoint-restored -- tests/ps4_app/test_boot_logo_av_integration.cpp src/runtime/video_payload_verify.cpp src/runtime/video_service.cpp reports/helpers/fix05-agent-1.md 2>&1 | Select-Object -First 20; Write-Output '---which version in checkpoint---'; git -C repo show checkpoint-restored:tests/ps4_app/test_boot_logo_av_integration.cpp | Select-String -Pattern 'localized|skip|return' -Context 0,2 | Select-Object -First 40; Write-Output '---work logs/ev---'; Get-ChildItem work\\fix05_a1 -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'orig_videos|u720|evid|log' } | Select-Object -First 20 FullName,Length", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+ src/runtime/video_service.cpp                   |  131 ---
+ tests/ps4_app/test_boot_logo_av_integration.cpp | 1159 -----------------------
+ 2 files changed, 1290 deletions(-)
+---which version in checkpoint---
+fatal: path 'tests/ps4_app/test_boot_logo_av_integration.cpp' does not exist in 'checkpoint-restored'
+---work logs/ev---
+
+FullName
+--------                                                                                                               
+C:\dgps4-a1\work\fix05_a1\logs                                                                                         
+C:\dgps4-a1\work\fix05_a1\aac_host\aac-build.log                                                                       
+C:\dgps4-a1\work\fix05_a1\build_base\.ninja_log                                                                        
+C:\dgps4-a1\work\fix05_a1\build_base\bin\dg_ps4_boot_logo_video_tests.exe                                              
+C:\dgps4-a1\work\fix05_a1\build_base\CMakeFiles\CMakeConfigureLog.yaml                                                 
+C:\dgps4-a1\work\fix05_a1\build_base\src\CMakeFiles\dg_core.dir\core\log.cpp.obj                                       
+C:\dgps4-a1\work\fix05_a1\build_base\src\loc_ui\CMakeFiles\dg_loc_ui.dir\font_catalog.cpp.obj                          
+C:\dgps4-a1\work\fix05_a1\build_base\src\ps4_app\CMakeFiles\dg_ps4_app.dir\boot_logo_video_backend.cpp.obj             
+C:\dgps4-a1\work\fix05_a1\build_base\src\runtime\CMakeFiles\dg_video_runtime.dir\video_catalog.cpp.obj                 
+C:\dgps4-a1\work\fix05_a1\build_base\src\ui\CMakeFiles\dg_ui.dir\runtime\ui_catalog.cpp.obj                            
+C:\dgps4-a1\work\fix05_a1\build_base\tests\ps4_app\CMakeFiles\dg_ps4_boot_logo_video_tests.dir                         
+C:\dgps4-a1\work\fix05_a1\build_base\tests\ps4_app\CMakeFiles\dg_ps4_boot_logo_video_tests.dir\test_boot_logo_video.cp.
+C:\dgps4-a1\work\fix05_a1\logs\dg_movie_audio_runtime_tests.log                                                        
+C:\dgps4-a1\work\fix05_a1\logs\dg_movie_audio_source_tests.log                                                         
+C:\dgps4-a1\work\fix05_a1\logs\dg_movie_audio_tests.log                                                                
+C:\dgps4-a1\work\fix05_a1\logs\dg_ps4_boot_logo_video_tests.log                                                        
+C:\dgps4-a1\work\fix05_a1\logs\dg_ps4_runtime_engine_tests.log                                                         
+C:\dgps4-a1\work\fix05_a1\logs\dg_runtime_tests.log                                                                    
+C:\dgps4-a1\work\fix05_a1\logs\dg_video_ps4_tests.log                                                                  
+C:\dgps4-a1\work\fix05_a1\logs\dg_video_tests.log                                                                      
+
+
+~~~~
+
+
+## 17. ASSISTANT (seq 185, 2027-01-01T08:04:38Z)
+
+### Reasoning
+
+So checkpoint-restored = main (without agent-44 branch files). Round-2 work in repo (merge + fix) was lost from repo worktree, but work/fix05_a1/build_base restored. And origin/agent-44/fix05 (5659cee6) has the owner tip including a26 test.
+
+Wait: checkpoint-restored has video_service.cpp with 131 deletions relative to owner tip? Actually diff origin/agent-44/fix05 vs checkpoint-restored shows deletions of 131 lines from video_service.cpp (owner tip has more). And test file doesn't exist in checkpoint-restored (main). So checkpoint-restored = main. OK so my round-2 repo work was lost; I need to redo it. That's fine — I know what to do:
+
+Round 2 plan:
+1. Checkout/start branch agent-1/help-fix05 (start-task 1 fix05 --helper). It should base on origin/main or existing remote branch agent-1/help-fix05? Let me look at what `ps4-git.py start-task --helper` does — likely fetches existing branch if present and checks out. My branch exists at a989d1c4.
+2. Merge owner delivered tip (origin/agent-44/fix05 @ 5659cee6) into agent-1/help-fix05, resolving conflicts (take owner's newer test additions), so my branch = owner delivered tip + my fail-closed verifier + localized test fix.
+3. Fix the clean-env defect in `testLocalizedBootLogoVariants()` (delivered tip fails ctest without env: 6 hash assertions run even when media-gated cases skipped).
+4. Rebuild host targets on merged tree (build dir work/fix05_a1/build_base restored; but source paths may need reconfigure; work/fix05_a1/src has openh264-2.6.0 and fdk-aac-2.0.3 sources).
+5. Need original videos + uniform720 payloads: checkpoint work/fix05_a1 didn't restore orig_videos/u720? Listing showed only aac_host, build_base, logs, openh264_host, src. Let me check C:\dgps4-cache and downloads. Original cache absent ("no original cache" earlier). Check where UE5 original files are: maybe C:\dgps4-cache absent entirely. Let me check ps4-fetch and whether original paks exist. Extracting 85 originals took some time in prior session; I can check if downloads/paks exist somewhere else (C:\dgps4-cache?). Earlier `Get-ChildItem C:\dgps4-cache` printed nothing (exit code 1 → doesn't exist). Hmm "no original cache" and C:\dgps4-cache missing. So originals were on previous RDP only; this RDP replaced and cache isn't restored. I can re-fetch via `python bin\ps4-fetch.py ensure` (populates C:\dgps4-cache\original). That may take significant time/bandwidth but it's the standard workflow. Let me check what the previous session did to extract originals (probably ran tools/video/extract_videos.py against original paks). Let me check the transcript sesd2fd0 around seq 491-577 for commands used to extract originals and run tests, so I can replicate exactly.
+
+Let me extract tool inputs from latest.json messages around those seqs.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nms=d['messages']\nfor m in ms:\n    if m.get('seq') in (5,181,199,245,259,287,301,313,345,357,367,383,393,455,471,491,507,521,537,551,565,577,607,645,658,668,698):\n        for p in m.get('parts') or []:\n            if isinstance(p,dict) and p.get('type')=='tool':\n                st=p.get('state') or {}\n                inp=st.get('input') or {}\n                print('=== seq',m.get('seq'),p.get('tool'))\n                print(json.dumps(inp)[:1200])\n\" 2>&1 | Select-Object -First 140", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+=== seq 5 None
+{}
+=== seq 5 None
+{}
+=== seq 5 None
+{}
+=== seq 181 None
+{}
+=== seq 181 None
+{}
+=== seq 181 None
+{}
+=== seq 199 None
+{}
+=== seq 199 None
+{}
+=== seq 245 None
+{}
+=== seq 245 None
+{}
+=== seq 259 None
+{}
+=== seq 259 None
+{}
+=== seq 287 None
+{}
+=== seq 287 None
+{}
+=== seq 301 None
+{}
+=== seq 313 None
+{}
+=== seq 313 None
+{}
+=== seq 345 None
+{}
+=== seq 357 None
+{}
+=== seq 367 None
+{}
+=== seq 367 None
+{}
+=== seq 383 None
+{}
+=== seq 393 None
+{}
+=== seq 455 None
+{}
+=== seq 455 None
+{}
+=== seq 471 None
+{}
+=== seq 491 None
+{}
+=== seq 491 None
+{}
+=== seq 507 None
+{}
+=== seq 507 None
+{}
+=== seq 521 None
+{}
+=== seq 521 None
+{}
+=== seq 537 None
+{}
+=== seq 537 None
+{}
+=== seq 551 None
+{}
+=== seq 551 None
+{}
+=== seq 565 None
+{}
+=== seq 577 None
+{}
+=== seq 577 None
+{}
+=== seq 607 None
+{}
+=== seq 645 None
+{}
+=== seq 658 None
+{}
+=== seq 668 None
+{}
+=== seq 698 None
+{}
+
+~~~~
+
+
+## 18. ASSISTANT (seq 195, 2027-01-01T08:04:45Z)
+
+### Reasoning
+
+Structure differs. Let me inspect one part dict keys.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nms=d['messages']\nfor m in ms:\n    if m.get('seq')==565:\n        for p in m.get('parts') or []:\n            print(json.dumps(p)[:1500]); print('---')\n\"", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+{"type": "reasoning", "text": "Extraction succeeded: 85 original MP4s, 484,012,981 bytes total (matches owner report). Logo EN exists. No ffmpeg binary installed here, but the a26 test doesn't need ffmpeg (uses in-tree FDK/OpenH264); it computes reference PCM directly. Let's check whether a26 test needs DG_FIX05_LOGO_MP4 and DG_VIDEO_ORIGINAL_DIR: it locates by filename in original dir. Good.\n\nSo:\n1. Rebuild `dg_boot_logo_av_integration_tests` with my fix.\n2. Run without env \u2192 expect PASS (skips localized hash checks, rc=0).\n3. Run with `DG_VIDEO_ORIGINAL_DIR=C:\\dgps4-a1\\work\\fix05_a1\\orig_videos` \u2192 expect PASS checks=772 (takes ~200s+ per owner; 219s). Worth doing for real verification of the merged tree with my fix and originals. Let me also run with env: `dg_ps4_movie_command_routing_tests` (799 checks), `dg_ps4_boot_logo_video_tests` (168 checks), `dg_video_ps4_tests` (24002 checks), `dg_ps4_boot_logo_present_tests` (126 checks). These would independently verify the owner's claims on the merged tree. Time budget: a26 test ~219s; video_ps4 maybe ~100s; boot_logo_video ~54s; routing maybe seconds; present ~? Let's do them.\n\nAlso need env `DG_VIDEO_MOVIE_DIR` for some? For boot_logo_video probably not; for routing env `DG_VIDEO_ORIGINAL_DIR` enough. For a26 test also needs? It copies original logo into temp app0 movie_68/69/70; uses manifest from repo (action policy) but only for catalog resolution... Wait, manifests: `loadRealManifest(service)` validate
+---
+{"type": "text", "text": "85 original movies extracted (484,012,981 B). Now rebuild the fixed test and verify both no-env and real-media runs."}
+---
+{"type": "tool", "call_id": "call_0660cb33e7b44339ba7d8b82", "name": "shell", "status": "completed", "input": "{\"command\": \"cmake --build C:\\\\dgps4-a1\\\\work\\\\fix05_a1\\\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 3; $bin='C:\\\\dgps4-a1\\\\work\\\\fix05_a1\\\\build_base\\\\bin'; $ev='C:\\\\dgps4-a1\\\\repo\\\\reports\\\\evidence\\\\fix05\\\\agent1_r2'; $out = & \\\"$bin\\\\dg_boot_logo_av_integration_tests.exe\\\" 2>&1; $rc=$LASTEXITCODE; $out | Out-File -Encoding utf8 \\\"$ev\\\\merged_dg_boot_logo_av_integration_tests_noenv.txt\\\"; \\\"rc=$rc\\\"; $out | Select-Object -Last 5\", \"timeout\": 180000, \"workdir\": \"C:\\\\dgps4-a1\"}", "output": "[0/2] Re-checking globbed directories...\r\n[1/3] Building CXX object tests/ps4_app/CMakeFiles/dg_boot_logo_av_integration_tests.dir/test_boot_logo_av_integration.cpp.obj\r\n[2/3] Linking CXX executable bin\\dg_boot_logo_av_integration_tests.exe\r\nrc=0\r\n[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay\r\n  skipped (set DG_VIDEO_ORIGINAL_DIR to run)\r\n[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42\r\n  skipped (set DG_VIDEO_ORIGINAL_DIR to run)\r\ndg_boot_logo_av_integration_tests: PASS checks=0\r\n"}
+---
+
+~~~~
+
+
+## 19. ASSISTANT (seq 205, 2027-01-01T08:04:47Z)
+
+### Reasoning
+
+Good. The tool part has "input" as JSON string. Let me extract relevant commands from seqs to replicate: merge commands, extraction command, test commands, fix in test file. Let me print tool inputs for those seqs.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nms=d['messages']\nwant={245,259,287,301,313,345,357,367,383,393,455,471,491,507,521,537,551,577,607,645,658,668,698}\nfor m in ms:\n    if m.get('seq') in want:\n        for p in m.get('parts') or []:\n            if isinstance(p,dict) and p.get('type')=='tool':\n                print('=== seq',m.get('seq'))\n                print('IN:', (p.get('input') or '')[:1500])\n                o=(p.get('output') or '')\n                print('OUT:', o[:500].replace(chr(10),' | '))\n\" 2>&1 | Select-Object -First 220", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+=== seq 245
+IN: {"limit": 55, "offset": 200, "path": "C:\\dgps4-a1\\bin\\ps4-git.py"}
+OUT: Read file C:\dgps4-a1\bin\ps4-git.py, lines 200-254 | 200:         elif any(part in lower for part in ("/original/", "original-ue5", "/dgps4-cache/")): | 201:             problems.append(f"{name}: original game dump must stay outside git") | 202:     return problems | 203:  | 204:  | 205: def cmd_deliver(args): | 206:     cwd = ensure_repo(repo_dir()) | 207:     fetch_all(cwd) | 208:     br = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd).stdout.strip() | 209:     if br == "main" and not args.allow_main: | 210: 
+=== seq 245
+IN: {"command": "git merge --no-ff --no-edit origin/agent-44/fix05 2>&1 | Select-Object -Last 20; git status --short | Select-Object -First 30", "workdir": "C:\\dgps4-a1\\repo"}
+OUT: Auto-merging src/runtime/video_service.cpp
+ | Auto-merging tests/ps4_app/CMakeLists.txt
+ | CONFLICT (content): Merge conflict in tests/ps4_app/CMakeLists.txt
+ | Auto-merging tests/ps4_app/test_movie_command_routing.cpp
+ | CONFLICT (add/add): Merge conflict in tests/ps4_app/test_movie_command_routing.cpp
+ | Automatic merge failed; fix conflicts and then commit the result.
+ | A  reports/evidence/fix05/agent12/round2/loop_wrap_debt_regression.log
+ | A  reports/evidence/fix05/agent12/round2/video_service_syntax_c
+=== seq 259
+IN: {"command": "git diff --stat --diff-filter=U; \"=== routing diff\"; git diff origin/agent-44/fix05:./tests/ps4_app/test_movie_command_routing.cpp 2>&1 | Select-Object -First 40", "workdir": "C:\\dgps4-a1\\repo"}
+OUT:  tests/ps4_app/CMakeLists.txt                 | Unmerged |  tests/ps4_app/test_movie_command_routing.cpp | Unmerged |  0 files changed | === routing diff
+ | usage: git diff [<options>] [<commit>] [--] [<path>...]
+ |    or: git diff [<options>] --cached [--merge-base] [<commit>] [--] [<path>...]
+ |    or: git diff [<options>] [--merge-base] <commit> [<commit>...] <commit> [--] [<path>...]
+ |    or: git diff [<options>] <commit>...<commit> [--] [<path>...]
+ |    or: git diff [<options>] <blob> <blob>
+ |    or: git 
+=== seq 259
+IN: {"command": "Select-String -Path tests\\ps4_app\\CMakeLists.txt -Pattern '<<<<<<<|=======|>>>>>>>' -Context 6,12 | ForEach-Object { $_.Line; $_.Context.PreContext; $_.Context.PostContext; '-----' } | Select-Object -First 120", "workdir": "C:\\dgps4-a1\\repo"}
+OUT: <<<<<<< HEAD
+ |   target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+ | endif()
+ | if(NOT DG_TARGET_PS4)
+ |   add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
+ | endif()
+ | 
+ | =======
+ | # fix05 helper review (agent-26): end-to-end A/V boot-logo integration on the
+ | # integrated candidate (RuntimeEngine + single shared VideoService +
+ | # Ps4VideoPresentation/Ps4VideoPresenter + OpenH264 + FDK-AAC movie audio +
+ | # Ps4Audi
+=== seq 287
+IN: {"limit": 115, "offset": 150, "path": "C:\\dgps4-a1\\repo\\tests\\ps4_app\\CMakeLists.txt"}
+OUT: Read file C:\dgps4-a1\repo\tests\ps4_app\CMakeLists.txt, lines 150-264 | 150: # original movie decode through recovered EventScript scripts. | 151: add_executable(dg_ps4_movie_command_routing_tests test_movie_command_routing.cpp) | 152: target_link_libraries(dg_ps4_movie_command_routing_tests PRIVATE | 153:   dg_ps4_app | 154:   dg_ui | 155:   dg_warnings | 156: ) | 157: target_include_directories(dg_ps4_movie_command_routing_tests PRIVATE | 158:   "${CMAKE_CURRENT_SOURCE_DIR}/../runtime" | 159: ) | 160: target_compi
+=== seq 287
+IN: {"command": "$c = Get-Content tests\\ps4_app\\test_movie_command_routing.cpp; $c[625..650]", "workdir": "C:\\dgps4-a1\\repo"}
+OUT: const RealMovieSource kOptionalMovie = {
+ |     "Event/T_EVENT_010_090.mp4", "T_EVENT_010_090.mp4", "movie_00.mp4"};
+ | 
+ | std::string findOriginalMovie(const std::filesystem::path& base,
+ |                               const RealMovieSource& movie) {
+ |   const std::filesystem::path cand
+... [truncated 14053 chars]
+~~~~
+
+
+## 20. ASSISTANT (seq 215, 2027-01-01T08:04:50Z)
+
+### Reasoning
+
+Now I have a clear picture of what round 2 did and what's left. Since repo worktree was lost, I need to redo:
+
+1. Start task branch: `python bin\ps4-git.py start-task 1 fix05 --helper` (should check out origin/agent-1/help-fix05 @ a989d1c4). Verify no local changes.
+2. Merge origin/agent-44/fix05 (5659cee6) resolving conflicts (--theirs for tests/ps4_app/CMakeLists.txt and test_movie_command_routing.cpp).
+3. Apply localized logo test clean-env fix.
+4. Rebuild host + run tests. work/fix05_a1/build_base exists with restored build (built from repo path before reset — cmake will regenerate due to missing files).
+5. Restore original cache: `python bin\ps4-fetch.py ensure` (populates C:\dgps4-cache\original) — need to see if it works and how big. Also extract 85 originals via tools/video/extract_videos.py; check whether work/fix05_a1/u720, orig_videos, a11_u720.json, action_manifest.json still exist — earlier recursive listing only showed first 20. Let me check work/fix05_a1 fully. Earlier `Get-ChildItem work\fix05_a1` showed only aac_host, build_base, logs, openh264_host, src — so u720, orig_videos, manifests gone (checkpoint allowlist excluded them or they were removed?). Wait, work/fix05_a1 top-level didn't include u720. So those need re-acquiring: uniform720 pack (bundle-uniform720-v2 tag in repo? or reports/evidence p93?) and original movies extraction.
+
+Let me check what's in repo for uniform720 payloads and how the previous session got them. Read earlier season (sesd2fef, round 1) for commands to obtain bundle-uniform720-v2 and extraction. Search sesd2fef transcript for 'uniform720' / 'bundle-' / 'extract_videos'.
+
+Also check network availability and ps4-fetch behavior. Let me plan effort: Time budget is finite; main deliverables for round 2:
+- Merged branch with owner tip + round-1 verifier + clean-env test fix.
+- Re-run targeted host tests (merge sanity): payload verifier tests (deterministic 98 checks), boot logo av integration no-env PASS, real-media run with extracted originals PASS 772 checks, maybe video_ps4 + boot_logo_present + routing.
+- Verify matched uniform720 manifest 370f53cf committed in repo against uniform720 payloads (if payloads can be re-obtained).
+- Report reports/helpers/fix05-agent-1.md updated with round-2 section; evidence files.
+- Deliver, validate, helper-done.
+
+Let me first check the repo setup and start branch. Also check disk space and network. Let me run ensure-clone/start-task and check work dir sizes.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python bin\\ps4-git.py ensure-clone 2>&1 | Select-Object -Last 5; python bin\\ps4-git.py start-task 1 fix05 --helper 2>&1 | Select-Object -Last 12; git -C repo status --short | Select-Object -First 5; git -C repo log --oneline -3; Get-PSDrive C | Select-Object Used,Free", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+Repo already present at C:\dgps4-a1\repo
+Created branch agent-1/help-fix05 from origin/main
+c51e2131 Add fix12: par03 session/result/script mismatches F1-F8 + P03-C wiring gaps (fix-as-found)
+fd274877 Reopen fix03: correct par03 findings (_finite +inf regression, M5/M6) and update task brief
+46cf8cff Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)
+
+        Used        Free
+        ----        ----
+197530968064 76753424384
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json,re\nd=json.load(open(r'.agent\\session-log\\history\\20270101T073540Z-sesd2fef.json',encoding='utf-8'))\nms=d['messages']\nfor m in ms:\n    for p in m.get('parts') or []:\n        if isinstance(p,dict) and p.get('type')=='tool':\n            s=p.get('input') or ''\n            if re.search(r'uniform720|bundle-|extract_videos|ps4-fetch|u720|action_manifest', s):\n                print('=== seq',m.get('seq'))\n                print(s[:900])\n\" 2>&1 | Select-Object -First 120", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+=== seq 466
+{"command": "cd repo; git show 3fefeec1:analysis/video/prepared_movies_manifest.json 2>$null | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print('fix09',len(d),hashlib.sha256(d).hexdigest())\"; git show c51e213:analysis/video/prepared_movies_manifest.json | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print('main',len(d),hashlib.sha256(d).hexdigest())\"; git show 50a60f91:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json 2>$null | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print('u720',len(d),hashlib.sha256(d).hexdigest())\"; git show 50a60f91:reports/evidence/fix05/agent2/prepared_720_manifest.json 2>$null | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print('a2',len(d),hashlib.sha256(d).hexdigest())\"; git grep -n \"prepared_movies_manifest\" 50a60f91 -- scripts/ps4 .github/workflows tests/runtime docs/ps4 |
+=== seq 506
+{"command": "cd C:\\dgps4-a1\\repo; git ls-tree -r --name-only origin/main | Select-String -Pattern \"prepared_movies_manifest|prepared_720|uniform720\" | ForEach-Object { $_.Line }; git grep -n \"prepared_movies_manifest\\|1df0c144\\|370f53cf\" origin/main -- scripts tools docs .github tests src CMakeLists.txt | Select-Object -First 50", "timeout": 60000}
+=== seq 534
+{"background": true, "command": "cd C:\\dgps4-a1; python bin\\ps4-fetch.py ensure 2>&1 | Select-Object -Last 20", "timeout": 600000}
+=== seq 534
+{"command": "cd C:\\dgps4-a1\\repo; git show 50a60f91:analysis/video/prepared_movies_manifest.json > C:\\dgps4-a1\\work\\fix05_a1\\action_manifest.json; git show 50a60f91:reports/evidence/fix05/agent2/prepared_720_manifest.json > C:\\dgps4-a1\\work\\fix05_a1\\u720_manifest.json; python -c \"\nimport json\na=json.load(open(r'C:\\dgps4-a1\\work\\fix05_a1\\action_manifest.json'))\nu=json.load(open(r'C:\\dgps4-a1\\work\\fix05_a1\\u720_manifest.json'))\nprint('action keys', list(a.keys()))\nprint('action policy', a.get('policy'), 'summary', json.dumps(a.get('summary'))[:400])\nprint('action output', json.dumps(a.get('output'))[:400])\nav={v['filename']:v for v in a['videos']}\nuv={v['filename']:v for v in u['videos']}\nprint('same names', set(av)==set(uv), len(av), len(uv))\nimport collections\ndiff_res=0; diff_bytes=0; diff_sha=0; diff_audio=0\nfor n in av:\n    x=av[n]; y=uv[n]\n    xo=x.ge
+=== seq 578
+{"command": "cd C:\\dgps4-a1\\repo; python -c \"\nimport json\na=json.load(open(r'C:\\dgps4-a1\\work\\fix05_a1\\action_manifest.json'))\nu=json.load(open(r'C:\\dgps4-a1\\work\\fix05_a1\\u720_manifest.json'))\nav={v['filename']:v for v in a['videos']}; uv={v['filename']:v for v in u['videos']}\nha=[n for n in av if bool(av[n]['output'].get('hasAudio'))!=bool(uv[n]['output'].get('hasAudio'))]\nprint('hasAudio differs',len(ha), ha[:5])\nfor k in ('nbFrames','duration','fps','audioSampleRate','audioChannels','videoCodec','profile','level'):\n    d=[n for n in av if av[n]['output'].get(k)!=uv[n]['output'].get(k)]\n    print(k,'differs',len(d))\n\"; Get-ChildItem C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo -ErrorAc
+=== seq 630
+{"command": "cd C:\\dgps4-a1\\repo; git show 50a60f91:docs/ps4/movie_preparation.md | Select-String -Pattern \"uniform720|prepared_720|action.*manifest|1df0c144|370f53cf|bundle\" -Context 2,3 | Select-Object -First 40 | ForEach-Object { \"L{0}: {1}\" -f $_.LineNumber, ($_.Context.PreContext + $_.Line + $_.Context.PostContext -join \" | \") }", "timeout": 30000}
+=== seq 658
+{"command": "cd C:\\dgps4-a1\\repo; git show 50a60f91:analysis/video/video_fragment_uniform720.json | python -c \"\nimport sys,json,hashlib\nb=sys.stdin.buffer.read(); print(len(b), hashlib.sha256(b).hexdigest()); d=json.loads(b); print(list(d.keys())); print('entries', len(d.get('entries',[]))); print(json.dumps(d.get('entries',[{}])[0])[:40
+... [truncated 20404 chars]
+~~~~
+
+
+## 21. ASSISTANT (seq 229, 2027-01-01T08:04:59Z)
+
+### Reasoning
+
+Good. Now let me check what actually exists in work/fix05_a1 restored: only aac_host, build_base, logs, openh264_host, src. So need to re-download:
+- `bundle-uniform720-v2` release assets (85 movie_XX.mp4 ~118 MB) — script from seq 853.
+- action manifest from 50a60f91 (or origin/agent-44/fix05 analysis/video/prepared_movies_manifest.json), a11_u720.json from origin/agent-11/help-p93, u720 manifest from 50a60f91:reports/evidence/fix05/agent2/prepared_720_manifest.json.
+- original cache via `python bin/ps4-fetch.py ensure` and extract 85 originals via tools/video/extract_videos.py.
+- committed `reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json` (370f53cf) — verify whether it exists on origin/agent-44/fix05 or main.
+
+Let me check quickly:
+1. Whether `reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json` exists in origin/agent-44/fix05 or origin/main.
+2. What `ps4-fetch.py ensure` needs (network). Check whether C:\dgps4-cache exists now.
+3. Start the branch merge.
+
+First run merge of origin/agent-44/fix05. Note: my local branch is currently at c51e2131 (origin/main), because start-task created new branch from origin/main instead of using remote agent-1/help-fix05! Let me check `git -C repo log --oneline -1` and remote branch. Hmm start-task output: "Created branch agent-1/help-fix05 from origin/main". So my local branch was created fresh at main, losing link to remote a989d1c4. I need to reset branch to origin/agent-1/help-fix05 (or merge it). Let me fetch and set branch to origin/agent-1/help-fix05, since my round-1 commit is there and continue from it.
+
+Let me do:
+cd repo; git fetch origin; git reset --hard origin/agent-1/help-fix05; git log --oneline -2; then git merge origin/agent-44/fix05.
+
+Then resolve conflicts. Let's do it.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; git fetch origin 2>&1 | Select-Object -Last 2; git reset --hard origin/agent-1/help-fix05 2>&1 | Select-Object -Last 2; git log --oneline -2; Write-Output '---check committed manifest---'; git ls-tree -r --name-only origin/agent-44/fix05 | Select-String 'prepared_movies_manifest'; git ls-tree -r --name-only origin/main | Select-String 'prepared_movies_manifest'; git ls-tree -r --name-only origin/agent-11/help-p93 | Select-String 'prepared_movies_manifest'", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+   2b56f0ac..64fd696d  agent-24/session-log -> origin/agent-24/session-log
+ * [new branch]        talk/1798790657683-agent-47-pkhy -> origin/talk/1798790657683-agent-47-pkhy
+Updating files: 100% (1799/1799), done.
+HEAD is now at a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
+a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
+ab309984 Merge commit '6dc34488' into agent-1/help-fix05
+---check committed manifest---
+
+analysis/video/prepared_movies_manifest.json
+analysis/video/prepared_movies_manifest.json
+analysis/video/prepared_movies_manifest.json
+reports/evidence/p93/agent11/prepared_movies_manifest.uniform720.json
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Get-Content bin\\ps4-fetch.py -TotalCount 60 | Select-Object -First 60; Write-Output '---net---'; try { (Invoke-WebRequest -Uri 'https://api.github.com/repos/aminegold2011-crypto/drunken-goddess-ps4/releases/tags/bundle-uniform720-v2' -TimeoutSec 20 -UseBasicParsing).StatusCode } catch { \"net err: $($_.Exception.Message)\" }", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+#!/usr/bin/env python3
+"""Fetch and unpack the canonical original Drunken Goddess Reflux UE5 core files.
+
+The original archive is mirrored as a public GitHub release asset on the main
+project repository so every Windows/Linux fleet agent can populate a local
+cache without using expiring file hosts. Nothing downloaded here is committed
+to git; extracted originals live under C:\\dgps4-cache by default.
+
+Usage:
+  python bin/ps4-fetch.py ensure
+  python bin/ps4-fetch.py locate
+  python bin/ps4-fetch.py ensure --cache D:\\dgps4-cache --force
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import sys
+import time
+import urllib.request
+import zipfile
+from pathlib import Path
+
+RELEASE_URL = (
+    "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/"
+    "releases/download/originals/original-ue5-core.zip"
+)
+ZIP_NAME = "original-ue5-core.zip"
+EXPECTED_ZIP_BYTES = 1195412703
+EXPECTED_ZIP_SHA256 = "221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7"
+MARKER = ".dgps4-core-ready-v1"
+KEY_FILES = (
+    "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+    "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+)
+
+
+def default_cache() -> Path:
+    if os.name == "nt":
+        return Path(r"C:\dgps4-cache")
+    env = os.environ.get("DG_CACHE_DIR")
+    if env:
+        return Path(env)
+    return Path.home() / ".cache" / "dgps4"
+
+
+def sha256_file(path: Path, progress=False) -> str:
+    h = hashlib.sha256()
+    done = 0
+    last = time.time()
+    with path.open("rb") as f:
+        while True:
+            b = f.read(8 * 1024 * 1024)
+            if not b:
+                break
+            h.update(b)
+            done += len(b)
+---net---
+200
+
+~~~~
+
+
+## 22. ASSISTANT (seq 243, 2027-01-01T08:05:07Z)
+
+### Reasoning
+
+Network works. Now:
+1. Start `python bin\ps4-fetch.py ensure` in background (1.2 GB zip download + extract, may take several minutes).
+2. Download uniform720 payloads in background (118 MB).
+3. Merge origin/agent-44/fix05 into branch.
+
+Let me kick off fetch and u720 download in background, and do the merge now.
+
+For the u720 download, I'll write a script file in work/fix05_a1 to download assets to work/fix05_a1/u720/movies, with verification against manifest. Let me get the manifest files first:
+- action_manifest.json from origin/agent-44/fix05:analysis/video/prepared_movies_manifest.json (check whether same 1df0c144 as 50a60f91).
+- a11_u720.json from origin/agent-11/help-p93:reports/evidence/p93/agent11/prepared_movies_manifest.uniform720.json
+- u720_manifest.json from 50a60f91:reports/evidence/fix05/agent2/prepared_720_manifest.json
+- committed regenerated uniform720 manifest reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json — check where it exists: `git grep`/ls-tree all refs? It was in a previous transcript from repo working tree; maybe on a branch. Search remote branches. Let me check `git log --all --oneline -- reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Start-Process -FilePath python -ArgumentList 'bin\\ps4-fetch.py','ensure' -WorkingDirectory 'C:\\dgps4-a1' -RedirectStandardOutput 'C:\\dgps4-a1\\work\\ps4-fetch.out' -RedirectStandardError 'C:\\dgps4-a1\\work\\ps4-fetch.err' -WindowStyle Hidden; Write-Output 'fetch started'; Get-ChildItem work\\ps4-fetch.* -ErrorAction SilentlyContinue | Select-Object Name,Length", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+fetch started
+
+Name          Length
+----          ------
+ps4-fetch.err      0
+ps4-fetch.out      0
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; $w='C:\\dgps4-a1\\work\\fix05_a1'; git show origin/agent-44/fix05:analysis/video/prepared_movies_manifest.json > \"$w\\action_manifest.json\"; git show origin/agent-11/help-p93:reports/evidence/p93/agent11/prepared_movies_manifest.uniform720.json > \"$w\\a11_u720.json\"; git show 50a60f91:reports/evidence/fix05/agent2/prepared_720_manifest.json > \"$w\\u720_manifest.json\"; Get-FileHash \"$w\\action_manifest.json\",\"$w\\a11_u720.json\",\"$w\\u720_manifest.json\" -Algorithm SHA256 | ForEach-Object { \"$($_.Hash.ToLower())  $((Get-Item $_.Path).Length)  $(Split-Path $_.Path -Leaf)\" }; Write-Output '---agent12 manifest search---'; git log --all --oneline -- reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json | Select-Object -First 5; git ls-tree -r --name-only origin/agent-44/fix05 | Select-String 'agent12/prepared_movies_manifest'", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab  165744  action_manifest.json
+beaff219d22afe6f6ece27a8440d546be446d7a57f0cf1946c76967db05fef26  180459  a11_u720.json
+3fed24fa17b9d0b4622b4e73de63fa20211fa70c4524df64f9e2a38dd0a60ce9  180483  u720_manifest.json
+---agent12 manifest search---
+56097fe2 p93 agent-12: pin regenerated uniform720 manifest byte-exact (CRLF 292017 B sha 370f53cf) + provenance
+97c91568 p93 agent-12: regenerate uniform720 manifest from bundle_v2 payloads (292017 B, pack_digest a670e088, 85/85 1280x720) + provenance
+
+~~~~
+
+
+## 23. ASSISTANT (seq 257, 2027-01-01T08:05:13Z)
+
+### Reasoning
+
+The agent12 manifest (370f53cf) is at commit 56097fe2 in repo history. Let me extract it from there into work/fix05_a1/agent12_u720.json and check the sha256 equals 370f53cf... (note CRLF 292017 B). Find which branches contain 56097fe2; `git show 56097fe2:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json`.
+
+Also start u720 download. Let me check the download script from previous session (seq 853) and run in background. I'll write a python script.
+
+### Tool: write (completed)
+
+Input:
+
+~~~~
+{"content": "import urllib.request, json, os, concurrent.futures, hashlib, sys\n\nout = r'C:\\dgps4-a1\\work\\fix05_a1\\u720'\nos.makedirs(os.path.join(out, 'movies'), exist_ok=True)\nd = json.load(urllib.request.urlopen(\n    'https://api.github.com/repos/aminegold2011-crypto/drunken-goddess-ps4/releases/tags/bundle-uniform720-v2',\n    timeout=60))\nwant = [a for a in d['assets'] if a['name'].startswith('movie_') or a['name'] in ('SHA256SUMS', 'manifest.json', 'bundle_lock.json')]\n\n\ndef get(a):\n    p = os.path.join(out, 'movies' if a['name'].startswith('movie_') else '', a['name'])\n    if not os.path.exists(p) or os.path.getsize(p) != a['size']:\n        tmp = p + '.part'\n        urllib.request.urlretrieve(a['browser_download_url'], tmp)\n        os.replace(tmp, p)\n    h = hashlib.sha256(open(p, 'rb').read()).hexdigest()\n    return a['name'], os.path.getsize(p), h\n\n\nwith concurrent.futures.ThreadPoolExecutor(8) as ex:\n    res = list(ex.map(get, want))\ntot = sum(x[1] for x in res)\nprint('assets', len(res), 'bytes', tot)\nfor n, s, h in res[:6]:\n    print(n, s, h[:16])\nprint('done')\n", "path": "C:\\dgps4-a1\\work\\fix05_a1\\download_u720.py"}
+~~~~
+
+Output:
+
+~~~~
+Created file successfully: work/fix05_a1/download_u720.py
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; git show 56097fe2:reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json > C:\\dgps4-a1\\work\\fix05_a1\\agent12_u720.json; Get-Item C:\\dgps4-a1\\work\\fix05_a1\\agent12_u720.json | Select-Object Length; Get-FileHash C:\\dgps4-a1\\work\\fix05_a1\\agent12_u720.json -Algorithm SHA256 | Select-Object -ExpandProperty Hash; Write-Output '---which branches contain---'; git branch -r --contains 56097fe2 2>&1 | Select-Object -First 5", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+
+Length
+------
+292017
+370F53CF05AFEEFB445BFF4FABFD66CF770543409B6F0AAB2D7B152254CB3B8F
+---which branches contain---
+  origin/agent-12/help-p93
+
+
+~~~~
+
+
+## 24. ASSISTANT (seq 271, 2027-01-01T08:05:18Z)
+
+### Reasoning
+
+agent12_u720.json extracted: 292017 bytes, sha256 370f53cf... matches. Now start download_u720 in background and do the merge.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Start-Process -FilePath python -ArgumentList 'C:\\dgps4-a1\\work\\fix05_a1\\download_u720.py' -RedirectStandardOutput 'C:\\dgps4-a1\\work\\fix05_a1\\u720_dl.out' -RedirectStandardError 'C:\\dgps4-a1\\work\\fix05_a1\\u720_dl.err' -WindowStyle Hidden; Write-Output 'u720 download started'", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+u720 download started
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; git merge --no-ff --no-edit origin/agent-44/fix05 2>&1 | Select-Object -Last 25; Write-Output '---unmerged---'; git diff --name-only --diff-filter=U", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+Committer identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'RDP@runnervm4wwbs.(none)')
+---unmerged---
+
+~~~~
+
+
+## 25. ASSISTANT (seq 285, 2027-01-01T08:05:21Z)
+
+### Reasoning
+
+Need git identity. Previous session used `git -c user.name=agent-1 -c user.email=agent-1@fleet.local commit`. Let me set local repo config (user.name agent-1, user.email agent-1@fleet.local) — not secret. Then merge.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; git config user.name agent-1; git config user.email agent-1@fleet.local; git merge --no-ff --no-edit origin/agent-44/fix05 2>&1 | Select-Object -Last 25; Write-Output '---unmerged---'; git diff --name-only --diff-filter=U", "timeout": 120000}
 ~~~~
 
 Output:
@@ -1639,996 +2097,195 @@ CONFLICT (content): Merge conflict in tests/ps4_app/CMakeLists.txt
 Auto-merging tests/ps4_app/test_movie_command_routing.cpp
 CONFLICT (add/add): Merge conflict in tests/ps4_app/test_movie_command_routing.cpp
 Automatic merge failed; fix conflicts and then commit the result.
-A  reports/evidence/fix05/agent12/round2/loop_wrap_debt_regression.log
-A  reports/evidence/fix05/agent12/round2/video_service_syntax_check.log
-A  reports/evidence/fix05/agent26/ctest_all_206.log
-A  reports/evidence/fix05/agent26/ctest_relevant.log
-A  reports/evidence/fix05/agent26/dg_boot_logo_av_integration_tests.log
-A  reports/evidence/fix05/agent26/dg_ps4_boot_logo_present_tests_real.log
-A  reports/evidence/fix05/agent26/dg_ps4_boot_logo_video_tests_real.log
-A  reports/evidence/fix05/agent26/environment_and_commits.txt
-A  reports/evidence/fix05/agent26/host_build_merged.log
-A  reports/evidence/fix05/agent26/round2/README.txt
-A  reports/evidence/fix05/agent26/round2/ctest_all_206.log
-A  reports/evidence/fix05/agent26/round2/dg_boot_logo_av_integration_tests_localized_jitter.log
-A  reports/evidence/fix05/agent48/av_parity.json
-A  reports/evidence/fix05/agent48/av_parity_console.txt
-A  reports/evidence/fix05/agent48/integration_movie_audio_playback_tests.txt
-A  reports/evidence/fix05/agent48/integration_movie_audio_runtime_tests.txt
-A  reports/evidence/fix05/agent48/integration_movie_audio_source_tests.txt
-A  reports/evidence/fix05/agent48/integration_movie_audio_tests.txt
-A  reports/evidence/fix05/agent48/integration_ps4_boot_logo_present_tests.txt
-A  reports/evidence/fix05/agent48/integration_video_ps4_tests.txt
-A  reports/evidence/fix05/agent48/integration_video_tests.txt
-A  reports/evidence/fix05/owner/host_test_summary.txt
-A  reports/evidence/fix05/owner/logs/av_parity_owner.json
-A  reports/evidence/fix05/owner/logs/dg_video_ps4_tests_summary.txt
-A  reports/evidence/fix05/owner/orbis/SHA256SUMS.txt
-A  reports/evidence/fix05/owner/orbis/aac-closure.txt
-A  reports/evidence/fix05/owner/orbis/build-info.txt
-A  reports/evidence/fix05/owner/orbis/drunken_goddess.imports.txt
-A  reports/evidence/fix05/owner/orbis/drunken_goddess.oelf-header.txt
-A  reports/evidence/fix05/owner/orbis/drunken_goddess.pkg-build.txt
+---unmerged---
+tests/ps4_app/CMakeLists.txt
+tests/ps4_app/test_movie_command_routing.cpp
 
 ~~~~
 
 
-## 20. ASSISTANT (seq 259, 2027-01-01T07:45:04Z)
+## 26. ASSISTANT (seq 295, 2027-01-01T08:05:26Z)
 
 ### Reasoning
 
-The merge has two conflicts:
-1. `tests/ps4_app/CMakeLists.txt`
-2. `tests/ps4_app/test_movie_command_routing.cpp` (add/add — because owner cherry-picked a39 4cb15484 whereas my branch merged a39 6dc34488; same content? Let me check. Probably identical file content or slightly different; diff.)
-
-`src/runtime/video_service.cpp` auto-merged fine.
-
-Let me inspect the conflicts. Note the owner's delivered tip includes the a39 routing cherry-pick (4cb15484) which is content-equivalent to 6dc34488's routing files (in my merge ab309984). Also note the delivered tip includes commits after a39: a26 r2, a48, a12 r2, etc. For test_movie_command_routing.cpp, likely identical content → `git checkout --theirs` (or ours; compare). For CMakeLists, need union of targets.
-
-Let me view the conflicts.
+Wait: why conflict on test_movie_command_routing.cpp? My round-1 branch merged a39's 6dc34488 (add/add), owner tip has its own version of the file. Previous session resolved with `git checkout --theirs`. Let me check that owner tip's version contains both routing and everything (it did in prior session: resolved keeping owner newer test additions). Let me quickly verify that owner's version of routing test is a superset — compare functions/size. Then `git checkout --theirs` both and commit.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "git diff --stat --diff-filter=U; \"=== routing diff\"; git diff origin/agent-44/fix05:./tests/ps4_app/test_movie_command_routing.cpp 2>&1 | Select-Object -First 40", "workdir": "C:\\dgps4-a1\\repo"}
+{"command": "cd C:\\dgps4-a1\\repo; $h = git show :2:tests/ps4_app/test_movie_command_routing.cpp; $t = git show :3:tests/ps4_app/test_movie_command_routing.cpp; \"ours lines=$($h.Count) theirs lines=$($t.Count)\"; Write-Output '---theirs checks---'; $t | Select-String 'run[A-Za-z0-9]+Tests|int main' | Select-Object -First 20 | ForEach-Object { $_.Line.Trim() }; Write-Output '---ours checks---'; $h | Select-String 'run[A-Za-z0-9]+Tests|int main' | Select-Object -First 20 | ForEach-Object { $_.Line.Trim() }", "timeout": 60000}
 ~~~~
 
 Output:
 
 ~~~~
- tests/ps4_app/CMakeLists.txt                 | Unmerged
- tests/ps4_app/test_movie_command_routing.cpp | Unmerged
- 0 files changed
-=== routing diff
-usage: git diff [<options>] [<commit>] [--] [<path>...]
-   or: git diff [<options>] --cached [--merge-base] [<commit>] [--] [<path>...]
-   or: git diff [<options>] [--merge-base] <commit> [<commit>...] <commit> [--] [<path>...]
-   or: git diff [<options>] <commit>...<commit> [--] [<path>...]
-   or: git diff [<options>] <blob> <blob>
-   or: git diff [<options>] --no-index [--] <path> <path> [<pathspec>...]
-
-common diff options:
-  -z            output diff-raw with lines terminated with NUL.
-  -p            output patch format.
-  -u            synonym for -p.
-  --patch-with-raw
-                output both a patch and the diff-raw format.
-  --stat        show diffstat instead of patch.
-  --numstat     show numeric diffstat instead of patch.
-  --patch-with-stat
-                output a patch and prepend its diffstat.
-  --name-only   show only names of changed files.
-  --name-status show names and status of changed files.
-  --full-index  show full object name on index lines.
-  --abbrev=<n>  abbreviate object names in diff-tree header and diff-raw.
-  -R            swap input file pairs.
-  -B            detect complete rewrites.
-  -M            detect renames.
-  -C            detect copies.
-  --find-copies-harder
-                try unchanged files as candidate for copy detection.
-  -l<n>         limit rename attempts up to <n> paths.
-  -O<file>      reorder diffs according to the <file>.
-  -S<string>    find filepair whose only one side contains the string.
-  --pickaxe-all
-                show all files diff when -S is used and hit is found.
-  -a  --text    treat all files as text.
-
+ours lines=1060 theirs lines=1062
+---theirs checks---
+int main() {
+---ours checks---
+int main() {
+
+~~~~
+
+
+## 27. ASSISTANT (seq 305, 2027-01-01T08:05:30Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; $h = (git show :2:tests/ps4_app/test_movie_command_routing.cpp) -join \"`n\"; $t = (git show :3:tests/ps4_app/test_movie_command_routing.cpp) -join \"`n\"; $hl = $h -split \"`n\"; $tl = $t -split \"`n\"; Write-Output '--- diff summary ---'; git diff --no-index --stat -- /dev/null /dev/null 2>$null; $tmp1='C:\\dgps4-a1\\work\\fix05_a1\\ours_routing.cpp'; $tmp2='C:\\dgps4-a1\\work\\fix05_a1\\theirs_routing.cpp'; git show :2:tests/ps4_app/test_movie_command_routing.cpp > $tmp1; git show :3:tests/ps4_app/test_movie_command_routing.cpp > $tmp2; git diff --no-index -- $tmp1 $tmp2 2>&1 | Select-Object -First 80", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
+--- diff summary ---
+diff --git "a/C:\\dgps4-a1\\work\\fix05_a1\\ours_routing.cpp" "b/C:\\dgps4-a1\\work\\fix05_a1\\theirs_routing.cpp"
+index 265ae404..9bbeab66 100644
+--- "a/C:\\dgps4-a1\\work\\fix05_a1\\ours_routing.cpp"
++++ "b/C:\\dgps4-a1\\work\\fix05_a1\\theirs_routing.cpp"
+@@ -633,6 +633,8 @@ std::string findOriginalMovie(const std::filesystem::path& base,
+       base / movie.filename,
+       base / "Content" / "Bacchus" / "Movie" / movie.relpath,
+       base / "Bacchus" / "Movie" / movie.relpath,
++      base / "PUKEY_GODDESS_SHOT_TRICK" / "Content" / "Bacchus" / "Movie" /
++          movie.relpath,
+   };
+   for (const auto& candidate : candidates) {
+     if (std::filesystem::exists(candidate)) {
 
 Exit code: 1
 ~~~~
 
+
+## 28. ASSISTANT (seq 313, 2027-01-01T08:05:33Z)
+
+### Reasoning
+
+Theirs = ours + one extra candidate path for original movie root. So take theirs (`--theirs`). Now CMakeLists.txt conflict in tests/ps4_app/CMakeLists.txt — take theirs (owner version includes both a33's present test and the routing test? Earlier prior session resolved with --theirs and verified add_executable entries for all three: routing, boot_logo_av_integration, fix05_av_parity). Let me check that owner's version still has dg_ps4_boot_logo_present_tests and dg_ps4_movie_command_routing_tests and my dg_video_payload_verify_tests is in tests/runtime/CMakeLists (auto-merged). Check.
+
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Select-String -Path tests\\ps4_app\\CMakeLists.txt -Pattern '<<<<<<<|=======|>>>>>>>' -Context 6,12 | ForEach-Object { $_.Line; $_.Context.PreContext; $_.Context.PostContext; '-----' } | Select-Object -First 120", "workdir": "C:\\dgps4-a1\\repo"}
+{"command": "cd C:\\dgps4-a1\\repo; git show :3:tests/ps4_app/CMakeLists.txt | Select-String 'add_executable|add_test' | ForEach-Object { $_.Line.Trim() }; Write-Output '---check runtime CMake for payload verify---'; Select-String -Path tests\\runtime\\CMakeLists.txt -Pattern 'video_payload_verify|dg_video_payload_verify_tests' | ForEach-Object { $_.Line.Trim() }", "timeout": 60000}
 ~~~~
 
 Output:
 
 ~~~~
-<<<<<<< HEAD
-  target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-endif()
-if(NOT DG_TARGET_PS4)
-  add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
-endif()
-
-=======
-# fix05 helper review (agent-26): end-to-end A/V boot-logo integration on the
-# integrated candidate (RuntimeEngine + single shared VideoService +
-# Ps4VideoPresentation/Ps4VideoPresenter + OpenH264 + FDK-AAC movie audio +
-# Ps4AudioOutClock driven at 800 frames per 60 Hz tick), plus real movie_00
-# (seek/replay) and no-audio movie_51 through the merged service.
+add_executable(dg_ps4_app_tests test_runtime_facade.cpp)
+add_executable(dg_device_markers_tests test_device_markers.cpp)
+add_test(NAME dg_ps4_app_tests COMMAND dg_ps4_app_tests)
+add_test(NAME dg_device_markers_tests COMMAND dg_device_markers_tests)
+add_executable(dg_replay_runtime_input_tests test_replay_runtime_input.cpp)
+add_test(NAME dg_replay_runtime_input_tests COMMAND dg_replay_runtime_input_tests)
+add_executable(dg_ps4_state_telemetry_tests test_runtime_state_telemetry.cpp)
+add_test(NAME dg_ps4_state_telemetry_tests COMMAND dg_ps4_state_telemetry_tests)
+add_executable(dg_ps4_runtime_real_flow_tests test_runtime_real_flow.cpp)
+add_test(NAME dg_ps4_runtime_real_flow_tests COMMAND dg_ps4_runtime_real_flow_tests)
+add_executable(dg_ps4_runtime_engine_tests test_runtime_engine.cpp)
+add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)
+add_executable(dg_ps4_boot_logo_video_tests test_boot_logo_video.cpp)
+add_test(NAME dg_ps4_boot_logo_video_tests COMMAND dg_ps4_boot_logo_video_tests)
+add_executable(dg_ps4_boot_logo_present_tests test_boot_logo_presentation_review.cpp)
+add_test(NAME dg_ps4_boot_logo_present_tests COMMAND dg_ps4_boot_logo_present_tests)
+add_executable(dg_ps4_movie_command_routing_tests test_movie_command_routing.cpp)
+add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
 add_executable(dg_boot_logo_av_integration_tests test_boot_logo_av_integration.cpp)
-target_link_libraries(dg_boot_logo_av_integration_tests PRIVATE
-  dg_ps4_app
-  dg_ui
-  dg_render
-  dg_video_runtime
------
-=======
-endif()
-if(NOT DG_TARGET_PS4)
-  add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
-endif()
-
-<<<<<<< HEAD
-# fix05 helper review (agent-26): end-to-end A/V boot-logo integration on the
-# integrated candidate (RuntimeEngine + single shared VideoService +
-# Ps4VideoPresentation/Ps4VideoPresenter + OpenH264 + FDK-AAC movie audio +
-# Ps4AudioOutClock driven at 800 frames per 60 Hz tick), plus real movie_00
-# (seek/replay) and no-audio movie_51 through the merged service.
-add_executable(dg_boot_logo_av_integration_tests test_boot_logo_av_integration.cpp)
-target_link_libraries(dg_boot_logo_av_integration_tests PRIVATE
-  dg_ps4_app
-  dg_ui
-  dg_render
-  dg_video_runtime
-  dg_video
------
->>>>>>> origin/agent-44/fix05
-  target_compile_options(dg_fix05_av_parity_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-endif()
-if(NOT DG_TARGET_PS4)
-  add_test(NAME dg_fix05_av_parity_tests COMMAND dg_fix05_av_parity_tests)
-endif()
-
-# p91 host entry-flow test: drives RuntimeEngine through the same per-frame
-# recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
-# per presented frame, 9/9 states) with the observer bound to a real
-# AppTelemetry log file and checks the STATE / STATE_SUMMARY records.
+add_test(NAME dg_boot_logo_av_integration_tests COMMAND dg_boot_logo_av_integration_tests)
+add_executable(dg_fix05_av_parity_tests fix05_av_parity_tests.cpp)
+add_test(NAME dg_fix05_av_parity_tests COMMAND dg_fix05_av_parity_tests)
 add_executable(dg_ps4_entry_real_flow_tests test_entry_real_flow.cpp)
-target_link_libraries(dg_ps4_entry_real_flow_tests PRIVATE
-  dg_ps4_app
-  dg_core
-  dg_warnings
-)
-target_compile_features(dg_ps4_entry_real_flow_tests PRIVATE cxx_std_17)
-set_target_properties(dg_ps4_entry_real_flow_tests PROPERTIES CXX_EXTENSIONS OFF)
------
+add_test(NAME dg_ps4_entry_real_flow_tests COMMAND dg_ps4_entry_real_flow_tests)
+add_executable(dg_ps4_runtime_entry_flow_tests test_runtime_entry_flow.cpp)
+add_test(NAME dg_ps4_runtime_entry_flow_tests COMMAND dg_ps4_runtime_entry_flow_tests)
+add_executable(dg_ps4_window_fallback_tests
+add_test(NAME dg_ps4_window_fallback_tests COMMAND dg_ps4_window_fallback_tests)
+---check runtime CMake for payload verify---
+add_executable(dg_video_payload_verify_tests
+video_payload_verify_tests.cpp
+target_link_libraries(dg_video_payload_verify_tests PRIVATE
+target_compile_options(dg_video_payload_verify_tests PRIVATE
+target_compile_options(dg_video_payload_verify_tests PRIVATE
+add_test(NAME dg_video_payload_verify_tests
+COMMAND dg_video_payload_verify_tests)
 
 ~~~~
 
 
-## 21. ASSISTANT (seq 273, 2027-01-01T07:45:08Z)
+## 29. ASSISTANT (seq 323, 2027-01-01T08:05:36Z)
 
 ### Reasoning
 
-Let me look at the actual conflicted file regions cleanly. Use read on the files with grep for conflict markers. Let me read tests/ps4_app/CMakeLists.txt around the conflict.
+Theirs includes all needed targets. Resolve with --theirs for both and commit the merge.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "$c = Get-Content tests\\ps4_app\\CMakeLists.txt; for($i=0;$i -lt $c.Count;$i++){ if($c[$i] -match '^(<<<<<<<|=======|>>>>>>>)'){ \"LINE $($i+1): $($c[$i])\" } }", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-LINE 174: <<<<<<< HEAD
-LINE 175: =======
-LINE 239: >>>>>>> origin/agent-44/fix05
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$c = Get-Content tests\\ps4_app\\test_movie_command_routing.cpp; for($i=0;$i -lt $c.Count;$i++){ if($c[$i] -match '^(<<<<<<<|=======|>>>>>>>)'){ \"LINE $($i+1): $($c[$i])\" } }; git show origin/agent-44/fix05:tests/ps4_app/test_movie_command_routing.cpp | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print('theirs',len(d),hashlib.sha256(d).hexdigest())\"; git show HEAD:tests/ps4_app/test_movie_command_routing.cpp | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print('ours',len(d),hashlib.sha256(d).hexdigest())\"", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-LINE 636: <<<<<<< HEAD
-LINE 637: =======
-LINE 640: >>>>>>> origin/agent-44/fix05
-theirs 41366 ac535a66d0e671ba5ab96158b938cf176802a2d9669ac14f98bc91e3153cabe2
-ours 41265 abc951a67e1ad32cb3b217cdad4b4c7d9985ae8b5fb59ab8a86edd1e881c16d3
-
-~~~~
-
-
-## 22. ASSISTANT (seq 287, 2027-01-01T07:45:11Z)
-
-### Reasoning
-
-The routing test file differs by 101 bytes: theirs (owner's cherry-pick 4cb15484) vs ours (6dc34488 merged via ab309984). Let me see the diff between the two versions to decide which is canonical. Note owner's delivered branch was verified by a2/a47 with routing tests 799 checks. The difference may be the original movie root handling ("15a1bcbf fix05 owner: routing test also resolves the extracted original root") — yes! owner's later commit 15a1bcbf modified test_movie_command_routing.cpp. So theirs is newer. Take theirs for routing test.
-
-For CMakeLists conflict: HEAD side has (my branch) some portion; theirs has a26/a48 additions etc. Let me view lines 160-260 of the conflicted file.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 115, "offset": 150, "path": "C:\\dgps4-a1\\repo\\tests\\ps4_app\\CMakeLists.txt"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a1\repo\tests\ps4_app\CMakeLists.txt, lines 150-264
-150: # original movie decode through recovered EventScript scripts.
-151: add_executable(dg_ps4_movie_command_routing_tests test_movie_command_routing.cpp)
-152: target_link_libraries(dg_ps4_movie_command_routing_tests PRIVATE
-153:   dg_ps4_app
-154:   dg_ui
-155:   dg_warnings
-156: )
-157: target_include_directories(dg_ps4_movie_command_routing_tests PRIVATE
-158:   "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
-159: )
-160: target_compile_features(dg_ps4_movie_command_routing_tests PRIVATE cxx_std_17)
-161: set_target_properties(dg_ps4_movie_command_routing_tests PROPERTIES CXX_EXTENSIONS OFF)
-162: target_compile_definitions(dg_ps4_movie_command_routing_tests PRIVATE
-163:   DG_MOVIE_ROUTING_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
-164: )
-165: if(MSVC)
-166:   target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE /W4 /utf-8)
-167: else()
-168:   target_compile_options(dg_ps4_movie_command_routing_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-169: endif()
-170: if(NOT DG_TARGET_PS4)
-171:   add_test(NAME dg_ps4_movie_command_routing_tests COMMAND dg_ps4_movie_command_routing_tests)
-172: endif()
-173: 
-174: <<<<<<< HEAD
-175: =======
-176: # fix05 helper review (agent-26): end-to-end A/V boot-logo integration on the
-177: # integrated candidate (RuntimeEngine + single shared VideoService +
-178: # Ps4VideoPresentation/Ps4VideoPresenter + OpenH264 + FDK-AAC movie audio +
-179: # Ps4AudioOutClock driven at 800 frames per 60 Hz tick), plus real movie_00
-180: # (seek/replay) and no-audio movie_51 through the merged service.
-181: add_executable(dg_boot_logo_av_integration_tests test_boot_logo_av_integration.cpp)
-182: target_link_libraries(dg_boot_logo_av_integration_tests PRIVATE
-183:   dg_ps4_app
-184:   dg_ui
-185:   dg_render
-186:   dg_video_runtime
-187:   dg_video
-188:   dg_warnings
-189: )
-190: target_include_directories(dg_boot_logo_av_integration_tests PRIVATE
-191:   "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
-192: )
-193: target_compile_features(dg_boot_logo_av_integration_tests PRIVATE cxx_std_17)
-194: set_target_properties(dg_boot_logo_av_integration_tests PROPERTIES CXX_EXTENSIONS OFF)
-195: target_compile_definitions(dg_boot_logo_av_integration_tests PRIVATE
-196:   DG_BOOT_LOGO_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
-197: )
-198: if(MSVC)
-199:   target_compile_options(dg_boot_logo_av_integration_tests PRIVATE /W4 /utf-8)
-200: else()
-201:   target_compile_options(dg_boot_logo_av_integration_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
-202: endif()
-203: if(NOT DG_TARGET_PS4)
-204:   add_test(NAME dg_boot_logo_av_integration_tests COMMAND dg_boot_logo_av_integration_tests)
-205: endif()
-206: 
-207: # fix05 helper review (agent-48): end-to-end A/V playback parity harness on the
-208: # merged tree (Ps4VideoPresenter + VideoService + MovieAudioPlayback +
-209: # Ps4AudioOutClock + OpenH264 decode hook + RuntimeEngine boot logo path) with
-210: # the real original shipping movies. Env-gated by DG_VIDEO_ORIGINAL_DIR and
-211: # DG_FIX05_AV_PARITY_DIR (FFmpeg goldens from
-212: # tools/video/fix05_agent48_av_parity.py) so default CTest runs skip cleanly
-213: # without originals.
-214: add_executable(dg_fix05_av_parity_tests fix05_av_parity_tests.cpp)
-215: target_link_libraries(dg_fix05_av_parity_tests PRIVATE
-216:   dg_ps4_app
-217:   dg_ui
-218:   dg_render
-219:   dg_video_runtime
-220:   dg_warnings
-221: )
-222: target_include_directories(dg_fix05_av_parity_tests PRIVATE
-223:   "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
-224: )
-225: target_compile_features(dg_fix05_av_parity_tests PRIVATE cxx_std_17)
-226: set_target_properties(dg_fix05_av_parity_tests PROPERTIES CXX_EXTENSIONS OFF)
-227: target_compile_definitions(dg_fix05_av_parity_tests PRIVATE
-228:   DG_BOOT_LOGO_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
-229: )
-230: if(MSVC)
-231:   target_compile_options(dg_fix05_av_parity_tests PRIVATE /W4 /utf-8)
-232: else()
-233:   target_compile_options(dg_fix05_av_parity
-... [truncated 1534 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$c = Get-Content tests\\ps4_app\\test_movie_command_routing.cpp; $c[625..650]", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-const RealMovieSource kOptionalMovie = {
-    "Event/T_EVENT_010_090.mp4", "T_EVENT_010_090.mp4", "movie_00.mp4"};
-
-std::string findOriginalMovie(const std::filesystem::path& base,
-                              const RealMovieSource& movie) {
-  const std::filesystem::path candidates[] = {
-      base / movie.relpath,
-      base / movie.filename,
-      base / "Content" / "Bacchus" / "Movie" / movie.relpath,
-      base / "Bacchus" / "Movie" / movie.relpath,
-<<<<<<< HEAD
-=======
-      base / "PUKEY_GODDESS_SHOT_TRICK" / "Content" / "Bacchus" / "Movie" /
-          movie.relpath,
->>>>>>> origin/agent-44/fix05
-  };
-  for (const auto& candidate : candidates) {
-    if (std::filesystem::exists(candidate)) {
-      return candidate.generic_string();
-    }
-  }
-  return {};
-}
-
-std::filesystem::path originalsBase() {
-  if (const char* env = std::getenv("DG_VIDEO_ORIGINAL_DIR");
-
-~~~~
-
-
-## 23. ASSISTANT (seq 301, 2027-01-01T07:45:15Z)
-
-### Reasoning
-
-Both conflicts are simple:
-1. `tests/ps4_app/test_movie_command_routing.cpp`: take theirs (adds the PUKEY_GODDESS_SHOT_TRICK path candidate) — `git checkout --theirs`.
-2. `tests/ps4_app/CMakeLists.txt`: keep both — the conflict is HEAD side empty vs theirs adding a26+a48 target blocks (my branch apparently already had those blocks earlier or elsewhere? Let me check: in my branch at ab309984 + a989d1c4, were a26/a48 target blocks added? Possibly my branch had them in a different location or via the same file from base 50a60f91 (before a26/a48 existed). Wait the HEAD side is empty in the conflict: the `<<<<<<< HEAD` then immediately `=======` means my branch had nothing between the routing block and `>>>>>>>`; theirs adds the a26/a48 blocks. Hmm, but my branch's tests/ps4_app/CMakeLists.txt presumably already has dg_boot_logo_av_integration_tests and dg_fix05_av_parity_tests? Those commits (a26 32014aae, b0a65d17, a48 a599ba19) were only in owner's delivered tip, not in 50a60f91. So take theirs (add the blocks). Check whether HEAD had any additions of its own in that hunk — no, empty. So resolution = theirs for CMakeLists too. Let me verify no duplicate definitions of those targets appear elsewhere in file after resolution. I'll checkout --theirs both, then verify.
-
-Let me also check if there are other conflicts from the merge after those two. Then commit the merge.
-
-Then verify:
-- Does my video_payload_verify code + video_service integration auto-merge cleanly with the owner's video_service (a12 loop-wrap fix + a43 etc.)? `src/runtime/video_service.cpp` auto-merged; need to check my preload verification block is intact and the loop-wrap fix is intact.
-- Also check `src/ps4_app/ps4_runtime_ports.cpp` — my changes there auto-merged? It wasn't listed as conflict, so yes. Let me check the final file for both the verify flags and the owner's/a33/a43 changes.
-- Does `tests/runtime/CMakeLists.txt` merge cleanly (yes).
-
-Then build and test in a build dir. I have build_base from previous round at C:\dgps4-a1\work\fix05_a1\build_base configured against the source at repo? The build dir probably points to C:\dgps4-a1\repo. After merging, rerun cmake configure + build targets. I need to know the toolchain config: MinGW g++ / Ninja. Let me check CMakeCache for the compiler and library paths. Let me first resolve conflicts and commit merge.
-
-### Text
-
-Both conflicts are trivial (take owner's newer test additions). Resolving and committing the merge.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git checkout --theirs tests/ps4_app/test_movie_command_routing.cpp tests/ps4_app/CMakeLists.txt; git add tests/ps4_app/test_movie_command_routing.cpp tests/ps4_app/CMakeLists.txt; git diff --name-only --diff-filter=U; Select-String -Path tests\\ps4_app\\CMakeLists.txt -Pattern 'add_executable\\(dg_boot_logo_av_integration_tests|add_executable\\(dg_fix05_av_parity_tests|add_executable\\(dg_ps4_movie_command_routing_tests' | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1\\repo"}
+{"command": "cd C:\\dgps4-a1\\repo; git checkout --theirs tests/ps4_app/test_movie_command_routing.cpp tests/ps4_app/CMakeLists.txt; git add tests/ps4_app/test_movie_command_routing.cpp tests/ps4_app/CMakeLists.txt; git -c user.name=agent-1 -c user.email=agent-1@fleet.local commit -q --no-edit -m \"Merge owner delivered fix05 (5659cee6) into agent-1/help-fix05: integrate fail-closed staged payload verification onto delivered decode stack\" 2>&1 | Select-Object -Last 3; git log --oneline -3; git status --short | Select-Object -First 5", "timeout": 60000}
 ~~~~
 
 Output:
 
 ~~~~
 Updated 2 paths from the index
-151: add_executable(dg_ps4_movie_command_routing_tests test_movie_command_routing.cpp)
-179: add_executable(dg_boot_logo_av_integration_tests test_boot_logo_av_integration.cpp)
-212: add_executable(dg_fix05_av_parity_tests fix05_av_parity_tests.cpp)
-
-~~~~
-
-
-## 24. ASSISTANT (seq 313, 2027-01-01T07:45:21Z)
-
-### Reasoning
-
-No remaining conflicts. Commit the merge. Then inspect key merged files.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -c user.name=agent-1 -c user.email=agent-1@fleet.local commit -q --no-edit -m \"Merge owner delivered fix05 (5659cee6) into agent-1/help-fix05: integrate fail-closed staged payload verification onto delivered decode stack\" 2>&1 | Select-Object -Last 5; git log --oneline -3; git status --short | Select-Object -First 5", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-982a17f3 Merge owner delivered fix05 (5659cee6) into agent-1/help-fix05: integrate fail-closed staged payload verification onto delivered decode stack
+9305a533 Merge owner delivered fix05 (5659cee6) into agent-1/help-fix05: integrate fail-closed staged payload verification onto delivered decode stack
 5659cee6 fix05 owner: report + host/Orbis evidence for real PS4 video decode backend (OpenH264 v2.6.0 + FDK-AAC v2.0.3) and movie playback parity
 a989d1c4 fix05 agent-1: fail-closed staged movie payload verification (bytes/sha256 + ISO-BMFF metadata vs manifest), PS4 runtime enable, truthful decoded marker dims, host tests + uniform720 evidence
 
 ~~~~
 
-### Tool: shell (completed)
 
-Input:
-
-~~~~
-{"command": "Select-String -Path src\\runtime\\video_service.cpp -Pattern 'verifyPayload|payload verification failed|clearDebt|movieAudio_.start\\(' -Context 2,3 | Select-Object -First 20 | ForEach-Object { \"L$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-L476: if (config_.verifyPayload) {
-L478: verifyOptions.verifySha256 = config_.verifyPayloadSha256;
-L479: verifyOptions.requireIsoBmff = config_.verifyPayloadRequireIsoBmff;
-L480: verifyOptions.fpsTolerance = config_.verifyPayloadFpsTolerance;
-L482: config_.verifyPayloadDurationToleranceSeconds;
-L486: return fail("video preload failed: payload verification failed for '" +
-L601: if (!movieAudio_.start(audioStart, &audioError)) {
-L972: if (!movieAudio_.start(loopPosition, &audioError)) {
-L978: ps4AudioClock_.clearDebt();
-
-~~~~
-
-
-## 25. ASSISTANT (seq 327, 2027-01-01T07:45:24Z)
+## 30. ASSISTANT (seq 333, 2027-01-01T08:05:39Z)
 
 ### Reasoning
 
-Merge committed: 982a17f3. Both my verification block and a12 loop fix (`movieAudio_.start(loopPosition)... clearDebt`) are present. Let me check ps4_runtime_ports.cpp for both verify flags and marker logic. Also verify video_service.h has config fields and that tests/runtime/CMakeLists.txt has the new target.
-
-Then reconfigure & build in work/fix05_a1/build_base. Let me look at how the build was configured: check CMakeCache.txt for compiler paths and options.
+Merge commit 9305a533. Now inspect the localized logo test defect in the merged tree, apply the fix, and later commit. Let me view the relevant section of tests/ps4_app/test_boot_logo_av_integration.cpp around lines 630-710.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Select-String -Path src\\ps4_app\\ps4_runtime_ports.cpp -Pattern 'verifyPayload|videoInfo\\(\\)|ps4-openh264|kGnmCompiledIn|prepareTitle' | Select-Object -First 25 | ForEach-Object { \"L$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1\\repo"}
+{"command": "cd C:\\dgps4-a1\\repo; $f='tests\\ps4_app\\test_boot_logo_av_integration.cpp'; (Get-Content $f)[630..712] | ForEach-Object -Begin {$n=631} -Process { \"$n`: $_\"; $n++ }", "timeout": 30000}
 ~~~~
 
 Output:
 
 ~~~~
-L52: constexpr bool kGnmCompiledIn = true;
-L54: constexpr bool kGnmCompiledIn = false;
-L275: bool Ps4RuntimePorts::prepareTitle(std::string* error) {
-L293: if (!kGnmCompiledIn) {
-L499: video_config.verifyPayload = true;
-L500: video_config.verifyPayloadRequireIsoBmff = true;
-L705: const dg::video::VideoInfo& decoded = impl_->video->videoInfo();
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path work\\fix05_a1\\build_base\\CMakeCache.txt -Pattern 'CMAKE_CXX_COMPILER:|CMAKE_MAKE_PROGRAM:|CMAKE_BUILD_TYPE:|DG_VIDEO_ENABLE_OPENH264:|DG_VIDEO_ENABLE_AAC:|DG_VIDEO_ENABLE_FFMPEG:|OPENH264|AAC_|CMAKE_GENERATOR:' | Select-Object -First 25 | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-CMAKE_BUILD_TYPE:STRING=Release
-CMAKE_CXX_COMPILER:STRING=C:/mingw64/bin/g++.exe
-CMAKE_MAKE_PROGRAM:FILEPATH=C:/ProgramData/chocolatey/bin/ninja.exe
-DG_AAC_INCLUDE_DIR:PATH=C:/dgps4-a1/work/fix05_a1/src/fdk-aac-2.0.3
-DG_AAC_LIBRARY:STRING=C:/dgps4-a1/work/fix05_a1/aac_host/libdg_aac.a
-//OpenH264 include directory (contains codec_api.h)
-DG_OPENH264_INCLUDE_DIR:PATH=C:/dgps4-a1/work/fix05_a1/src/openh264-2.6.0/codec/api/wels
-//OpenH264 static library path(s) (semicolon-separated list allowed)
-DG_OPENH264_LIBRARY:STRING=C:/dgps4-a1/work/fix05_a1/openh264_host/libdg_openh264.a
-DG_VIDEO_ENABLE_AAC:BOOL=ON
-DG_VIDEO_ENABLE_FFMPEG:BOOL=ON
-//Compile the self-contained OpenH264 software video decode hook
-DG_VIDEO_ENABLE_OPENH264:BOOL=ON
-CMAKE_GENERATOR:INTERNAL=Ninja
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path tests\\runtime\\CMakeLists.txt -Pattern 'video_payload_verify' -Context 2,14 | ForEach-Object { $_.Line } | Select-Object -First 25; git diff --stat 5659cee6 HEAD | Select-Object -Last 5", "workdir": "C:\\dgps4-a1\\repo"}
-~~~~
-
-Output:
-
-~~~~
-add_executable(dg_video_payload_verify_tests
-  video_payload_verify_tests.cpp
-target_link_libraries(dg_video_payload_verify_tests PRIVATE
-  target_compile_options(dg_video_payload_verify_tests PRIVATE
-  target_compile_options(dg_video_payload_verify_tests PRIVATE
-add_test(NAME dg_video_payload_verify_tests
-  COMMAND dg_video_payload_verify_tests)
- src/runtime/video_service.cpp                      |  23 +
- src/runtime/video_service.h                        |  15 +
- tests/runtime/CMakeLists.txt                       |  23 +
- tests/runtime/video_payload_verify_tests.cpp       | 535 +++++++++++++++++++++
- 15 files changed, 1586 insertions(+), 8 deletions(-)
-
-~~~~
-
-
-## 26. ASSISTANT (seq 345, 2027-01-01T07:45:28Z)
-
-### Reasoning
-
-Everything present. Now rebuild on the merged tree. The build dir `work\fix05_a1\build_base` was configured against repo. Reconfigure (cmake) to pick up changed CMakeLists and rebuild targets:
-- dg_video_payload_verify_tests
-- dg_runtime_tests (regression)
-- dg_ps4_video_presentation_tests
-- dg_ps4_boot_logo_present_tests
-- dg_ps4_movie_command_routing_tests
-- dg_movie_audio_playback_tests
-- maybe dg_ps4_runtime_engine_tests, dg_movie_audio_tests, dg_ps4_boot_logo_video_tests, dg_fix05_av_parity_tests, dg_boot_logo_av_integration_tests, dg_video_ps4_tests.
-
-Also `DG_VIDEO_ENABLE_FFMPEG:BOOL=ON` in cache — earlier my report said FFmpeg NOTFOUND, and config says ON but probably library not found so stub. Let me check whether ffmpeg found in CMakeCache (FFMPEG_FOUND). Not crucial.
-
-Let me run cmake configure + build. Check cmake path: probably `cmake` on PATH. Run from build_base:
-`cmake -S C:\dgps4-a1\repo -B C:\dgps4-a1\work\fix05_a1\build_base` then `cmake --build ... --target ... -j 8`.
-
-Let me do that in background with generous timeout. First quick reconfigure.
-
-### Text
-
-Merge is in and both the fail-closed verify block and the loop-wrap fix are present. Now reconfigure and rebuild the host test targets on the merged tree.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cmake -S C:\\dgps4-a1\\repo -B C:\\dgps4-a1\\work\\fix05_a1\\build_base 2>&1 | Select-Object -Last 8", "timeout": 180000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
--- dg_video: OpenH264 software decode hook enabled (C:/dgps4-a1/work/fix05_a1/src/openh264-2.6.0/codec/api/wels)
--- dg_video: FDK-AAC software audio decoder enabled (C:/dgps4-a1/work/fix05_a1/src/fdk-aac-2.0.3/libAACdec/include;C:/dgps4-a1/work/fix05_a1/src/fdk-aac-2.0.3/libSYS/include)
--- dg_ui: d04 renderer adapter enabled (C:/dgps4-a1/repo/src/ui/../render)
--- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
--- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
--- Configuring done (1.3s)
--- Generating done (0.4s)
--- Build files have been written to: C:/dgps4-a1/work/fix05_a1/build_base
-
-~~~~
-
-
-## 27. ASSISTANT (seq 357, 2027-01-01T07:45:33Z)
-
-### Reasoning
-
-Configure succeeded. Now build the key targets. Build can take a while (large C++ codebase). Let me build the specific targets needed:
-
-1. `dg_video_payload_verify_tests`
-2. `dg_runtime_tests`
-3. `dg_ps4_video_presentation_tests`
-4. `dg_ps4_boot_logo_present_tests`
-5. `dg_ps4_movie_command_routing_tests`
-6. `dg_movie_audio_playback_tests`
-7. `dg_ps4_runtime_engine_tests`
-8. `dg_ps4_boot_logo_video_tests`
-9. `dg_fix05_av_parity_tests`
-10. `dg_boot_logo_av_integration_tests`
-11. `dg_video_ps4_tests`
-12. `dg_ps4_runtime_ports` is PS4-only, not built here.
-
-Let me build in one command in background (may take several minutes). Use `cmake --build ... --target ...`. Ninja will parallelize. I'll run with timeout 600000; if moved to background, wait for notification. Let me first build the primary target + regressions with `-j 8`. Actually the machine's CPU count? Let's just use default (ninja defaults to cores). Let me start the build.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cmake --build C:\\dgps4-a1\\work\\fix05_a1\\build_base --target dg_video_payload_verify_tests dg_runtime_tests dg_ps4_video_presentation_tests dg_ps4_boot_logo_present_tests dg_ps4_movie_command_routing_tests dg_movie_audio_playback_tests dg_ps4_runtime_engine_tests dg_boot_logo_av_integration_tests dg_fix05_av_parity_tests dg_ps4_boot_logo_video_tests dg_video_ps4_tests 2>&1 | Select-Object -Last 25", "timeout": 600000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-[22/47] Linking CXX static library lib\libdg_ps4_app.a
-[23/47] Building CXX object tests/video/CMakeFiles/dg_video_ps4_tests.dir/ps4_backend_tests.cpp.obj
-[24/47] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/runtime_tests.cpp.obj
-[25/47] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/audio_tests.cpp.obj
-[26/47] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/service_tests.cpp.obj
-[27/47] Building CXX object tests/runtime/CMakeFiles/dg_video_payload_verify_tests.dir/video_payload_verify_tests.cpp.obj
-[28/47] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/av_runtime_tests.cpp.obj
-[29/47] Building CXX object tests/runtime/CMakeFiles/dg_ps4_video_presentation_tests.dir/ps4_video_presentation_tests.cpp.obj
-[30/47] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_boot_logo_video_tests.dir/test_boot_logo_video.cpp.obj
-[31/47] Building CXX object tests/runtime/CMakeFiles/dg_movie_audio_playback_tests.dir/movie_audio_playback_tests.cpp.obj
-[32/47] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_boot_logo_present_tests.dir/test_boot_logo_presentation_review.cpp.obj
-[33/47] Linking CXX executable bin\dg_runtime_tests.exe
-[34/47] Linking CXX executable bin\dg_video_ps4_tests.exe
-[35/47] Linking CXX executable bin\dg_ps4_video_presentation_tests.exe
-[36/47] Linking CXX executable bin\dg_movie_audio_playback_tests.exe
-[37/47] Building CXX object tests/ps4_app/CMakeFiles/dg_boot_logo_av_integration_tests.dir/test_boot_logo_av_integration.cpp.obj
-[38/47] Linking CXX executable bin\dg_video_payload_verify_tests.exe
-[39/47] Linking CXX executable bin\dg_ps4_runtime_engine_tests.exe
-[40/47] Linking CXX executable bin\dg_ps4_boot_logo_present_tests.exe
-[41/47] Linking CXX executable bin\dg_ps4_boot_logo_video_tests.exe
-[42/47] Linking CXX executable bin\dg_boot_logo_av_integration_tests.exe
-[43/47] Building CXX object tests/ps4_app/CMakeFiles/dg_fix05_av_parity_tests.dir/fix05_av_parity_tests.cpp.obj
-[44/47] Linking CXX executable bin\dg_fix05_av_parity_tests.exe
-[45/47] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_movie_command_routing_tests.dir/test_movie_command_routing.cpp.obj
-[46/47] Linking CXX executable bin\dg_ps4_movie_command_routing_tests.exe
-
-~~~~
-
-
-## 28. ASSISTANT (seq 367, 2027-01-01T07:46:42Z)
-
-### Reasoning
-
-All targets built cleanly (47 tasks, no errors). Now run the tests on the merged tree. Environment:
-- `work/fix05_a1/u720` (uniform720 payloads)
-- `work/fix05_a1/a11_u720.json`, `action_manifest.json`, `u720_manifest.json`
-- Original movies: from previous session maybe under `work/...`? Let me check for orig_videos dir. Earlier work dirs: a43_orig, a43_orig_baseline, fix09. Let me check for `orig_videos` or extracted originals. `C:\dgps4-cache\original` is the original cache; the extracted movies might be under `work/a43_orig`? Let me search quickly.
-
-Run the deterministic + real-media verifier tests first, then regressions. Let me find the original videos directory.
-
-### Text
-
-All 11 targets built cleanly on the merged tree. Now running the verifier tests (deterministic + real uniform720 media) and locating original movie files for regression env runs.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; & \"$bin\\dg_video_payload_verify_tests.exe\" 2>&1 | Select-Object -Last 3; \"EXIT=$LASTEXITCODE\"", "timeout": 180000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-[test] malformedIsoBmff
-[test] videoServiceFailClosedPreload
-[video_payload_verify] checks=98 failures=0
-EXIT=0
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a1\\work -Recurse -Depth 3 -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'orig|movie|u720|videos' } | Select-Object -First 20 FullName", "timeout": 120000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName
---------
-C:\dgps4-a1\work\a43_orig
-C:\dgps4-a1\work\a43_orig_baseline
-C:\dgps4-a1\work\fix05_a1\u720
-C:\dgps4-a1\work\fix05_a1\u720\movies
-C:\dgps4-a1\work\fix09\pkg-fixture-work\stage\movies
-C:\dgps4-a1\work\fix09\pkg-full-work\stage\movies
-
-
-~~~~
-
-
-## 29. ASSISTANT (seq 383, 2027-01-01T07:46:46Z)
-
-### Reasoning
-
-Deterministic tests pass: 98 checks, 0 failures on the merged tree.
-
-Now run the real-media env tests:
-- `DG_VIDEO_VERIFY_TEST_MANIFEST=C:\dgps4-a1\work\fix05_a1\a11_u720.json`
-- `DG_VIDEO_VERIFY_TEST_MOVIES=C:\dgps4-a1\work\fix05_a1\u720`
-- `DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST=C:\dgps4-a1\work\fix05_a1\action_manifest.json`
-- `DG_VIDEO_VERIFY_EXPECT_FAILURES=0`
-
-Wait, what are the env var names? From report: `DG_VIDEO_VERIFY_TEST_MANIFEST`, `DG_VIDEO_VERIFY_TEST_MOVIES`, `DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST`, `DG_VIDEO_VERIFY_EXPECT_FAILURES`. Let me check the test source for exact names.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path repo\\tests\\runtime\\video_payload_verify_tests.cpp -Pattern 'getenv\\(\"' | ForEach-Object { $_.Line.Trim() } | Select-Object -First 12", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-const char* manifestEnv = std::getenv("DG_VIDEO_VERIFY_TEST_MANIFEST");
-const char* moviesEnv = std::getenv("DG_VIDEO_VERIFY_TEST_MOVIES");
-std::getenv("DG_VIDEO_VERIFY_EXPECT_FAILURES")) {
-std::getenv("DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST");
-
-~~~~
-
-
-## 30. ASSISTANT (seq 393, 2027-01-01T07:46:48Z)
-
-### Reasoning
-
-Run the real-media test with env vars. Real-media run may take a bit (hashing 85 payloads ~119MB + parsing). Then run CLI verifications too. Let me run in one command and tee outputs to evidence files in a temp evidence dir (I'll place final evidence under repo/reports/evidence/fix05/agent1_r2/).
-
-Let me set up directories and run:
-1. real-media tests
-2. CLI a11_u720 vs payloads (expect 0 failures)
-3. CLI action manifest vs payloads (expect 19 failures with --expect-failures 19)
-4. CLI u720_manifest.json (expect validation failure rc=1)
-
-Let me check whether u720_manifest.json still exists in work dir (yes). Run.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $env:DG_VIDEO_VERIFY_TEST_MANIFEST=\"$w\\a11_u720.json\"; $env:DG_VIDEO_VERIFY_TEST_MOVIES=\"$w\\u720\"; $env:DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST=\"$w\\action_manifest.json\"; $env:DG_VIDEO_VERIFY_EXPECT_FAILURES=\"0\"; & \"$bin\\dg_video_payload_verify_tests.exe\" 2>&1 | Select-Object -Last 12; \"EXIT=$LASTEXITCODE\"", "timeout": 300000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-[test] h264ProfileLevelHelpers
-[test] dgfvNonIsoPayload
-[test] malformedIsoBmff
-[test] videoServiceFailClosedPreload
-[test] manifestVerifierRealMedia
-manifest=C:\dgps4-a1\work\fix05_a1\a11_u720.json movies_root=C:\dgps4-a1\work\fix05_a1\u720 videos=85 passed=85 failed=0 inspected=85 non_iso_skipped=0
-service_verified_preload index=0 dims=1280x720 frames=26
-service_action_manifest_fail_closed=yes
-[video_payload_verify] checks=122 failures=0
-EXIT=0
-
-~~~~
-
-
-## 31. ASSISTANT (seq 403, 2027-01-01T07:46:52Z)
-
-### Reasoning
-
-Real-media tests pass on the merged tree: 85/85 verified, stress preload 1280x720 26 frames, action manifest fail-closed.
-
-Now run the CLI verifications & save outputs. Create evidence dir `C:\dgps4-a1\repo\reports\evidence\fix05\agent1_r2\`. Then run CLI:
-- a11_u720 vs u720 payloads
-- action_manifest vs u720 payloads --expect-failures 19
-- u720_manifest.json validation (expect rc 1)
-
-Then run the regression suites. Let me do the CLI runs first.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; New-Item -ItemType Directory -Force -Path $ev | Out-Null;\n& \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\a11_u720.json\" --movies-root \"$w\\u720\" *> \"$ev\\merged_verify_a11_u720_vs_payloads.txt\"; \"a11 rc=$LASTEXITCODE\";\n& \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\action_manifest.json\" --movies-root \"$w\\u720\" --expect-failures 19 *> \"$ev\\merged_verify_action_manifest_vs_payloads.txt\"; \"action rc=$LASTEXITCODE\";\n& \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\u720_manifest.json\" --movies-root \"$w\\u720\" *> \"$ev\\merged_verify_u720_manifest_validation.txt\"; \"u720 rc=$LASTEXITCODE\";\nGet-Content \"$ev\\merged_verify_a11_u720_vs_payloads.txt\" -Tail 3; \"---\"; Get-Content \"$ev\\merged_verify_action_manifest_vs_payloads.txt\" -Tail 3; \"---\"; Get-Content \"$ev\\merged_verify_u720_manifest_validation.txt\" -Tail 4", "timeout": 300000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-a11 rc=0
-action rc=0
-u720 rc=1
-failed=0
-inspected=85
-non_iso_skipped=0
----
-FAIL index=70 filename=T_PRERENDER_OP_SC.mp4 bytes=20171956 path=C:/dgps4-a1/work/fix05_a1/u720/movies/movie_70.mp4 detail=6 manifest/payload mismatches: bytes: manifest=53918832 payload=20171956; sha256: manifest=a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a payload=bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a; width: manifest=1920 payload=1280; height: manifest=1080 payload=720; sync_samples: manifest=33 payload=59; level: manifest=42 payload=40
-FAIL index=83 filename=T_PRERENDER_CRIME.mp4 bytes=2360270 path=C:/dgps4-a1/work/fix05_a1/u720/movies/movie_83.mp4 detail=6 manifest/payload mismatches: bytes: manifest=11957809 payload=2360270; sha256: manifest=beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d payload=342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd; width: manifest=1920 payload=1280; height: manifest=1080 payload=720; sync_samples: manifest=7 payload=5; level: manifest=42 payload=40
-FAIL index=84 filename=T_PRERENDER_PUNISHMENT.mp4 bytes=3415819 path=C:/dgps4-a1/work/fix05_a1/u720/movies/movie_84.mp4 detail=6 manifest/payload mismatches: bytes: manifest=11977261 payload=3415819; sha256: manifest=2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98 payload=fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74; width: manifest=1920 payload=1280; height: manifest=1080 payload=720; sync_samples: manifest=7 payload=6; level: manifest=42 payload=40
----
-pack_digest_matched=true
-declared_pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
-computed_pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
-error[0]=summary.escalated: must be 0 (got 19)
-
-~~~~
-
-
-## 32. ASSISTANT (seq 413, 2027-01-01T07:46:57Z)
-
-### Reasoning
-
-CLI verifications reproduce on the merged tree:
-- a11_u720.json vs u720 payloads: 85/85 passed, rc=0.
-- action manifest vs u720 payloads: 66 passed / 19 failed (as expected, rc=0 with --expect-failures 19).
-- u720_manifest.json: rejected (summary.escalated 19), rc=1.
-
-Now run the regression suites on the merged tree. Some are env-gated so they may skip without env vars; I can run basic versions (no originals dir) first and also with the uniform720 movie dir + maybe original movies. Do we have original extracted movies? The `work/a43_orig` is maybe a clone of agent-43's repo? Let me check. Earlier `C:\dgps4-cache\original` exists — original game files. Extracting originals from pak takes long; agent-2/a33 had `work/fix05/orig_videos`. Not on this RDP. Skip original-movie env test; run default suites without env, like last round.
-
-Let me run the regression tests:
-- dg_runtime_tests
-- dg_ps4_video_presentation_tests
-- dg_ps4_boot_logo_present_tests
-- dg_ps4_movie_command_routing_tests
-- dg_movie_audio_playback_tests
-- dg_ps4_runtime_engine_tests
-- dg_boot_logo_av_integration_tests (env-gated; may skip real tests without dirs; defaults should pass)
-- dg_fix05_av_parity_tests
-- dg_ps4_boot_logo_video_tests
-- dg_video_ps4_tests
-
-Run each with timeout and save outputs. Note: some may take long without original dirs? They should skip. Let me run them sequentially in one shell command with output captured to the evidence dir. Use `$env:...=Remove-Item` to ensure no left-over env vars from current PowerShell session? Each `shell` call is a new process, right? Yes, each command runs in fresh shell probably. But to be safe, remove env vars.
-
-Let me run.
-
-### Text
-
-Real-media checks reproduce on the merged tree (85/85 with `a11_u720.json`; action manifest 66 pass/19 fail; `u720_manifest.json` rejected). Now running the regression suites.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $tests=@('dg_runtime_tests','dg_ps4_video_presentation_tests','dg_ps4_boot_logo_present_tests','dg_ps4_movie_command_routing_tests','dg_movie_audio_playback_tests','dg_ps4_runtime_engine_tests','dg_boot_logo_av_integration_tests','dg_ps4_boot_logo_video_tests','dg_video_ps4_tests','dg_fix05_av_parity_tests'); foreach($t in $tests){ $out = & \"$bin\\$t.exe\" 2>&1; $rc=$LASTEXITCODE; $out | Out-File -Encoding utf8 \"$ev\\merged_$t.txt\"; $tail = ($out | Select-Object -Last 1); \"$t rc=$rc :: $tail\" }", "timeout": 600000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-dg_runtime_tests rc=0 :: ALL TESTS PASSED
-dg_ps4_video_presentation_tests rc=0 :: [PASS] dg_ps4_video_presentation_tests
-dg_ps4_boot_logo_present_tests rc=0 :: dg_ps4_boot_logo_present_tests: PASS checks=66
-dg_ps4_movie_command_routing_tests rc=0 :: dg_ps4_movie_command_routing_tests: PASS checks=205
-dg_movie_audio_playback_tests rc=0 :: checks=21 failures=0
-dg_ps4_runtime_engine_tests rc=0 :: dg_ps4_runtime_engine_tests: PASS
-dg_boot_logo_av_integration_tests rc=1 :: dg_boot_logo_av_integration_tests: 6 failure(s) of 6 checks
-dg_ps4_boot_logo_video_tests rc=0 :: dg_ps4_boot_logo_video_tests: PASS checks=127
-dg_video_ps4_tests rc=0 :: PASS 1800 checks
-dg_fix05_av_parity_tests rc=0 :: av_parity: skipped (DG_VIDEO_ORIGINAL_DIR not set)
-
-~~~~
-
-
-## 33. ASSISTANT (seq 425, 2027-01-01T07:47:05Z)
-
-### Reasoning
-
-`dg_boot_logo_av_integration_tests` fails 6/6 when run without env (probably because it requires env dirs and fails when unset — owner's report said "PASS checks=772" with env). Let me check the output to see why: maybe it fails when DG_VIDEO_ORIGINAL_DIR unset (it shouldn't? earlier owner's run had env). Let me look at the log.
-
-Also dg_ps4_boot_logo_video_tests PASS checks=127 (with OpenH264 enabled; owner's 168 included real-logo env run maybe) and dg_video_ps4_tests PASS 1800 checks (owner's 24002 included env-gated 85 originals). Good.
-
-Let me check the boot_logo_av_integration output and the test source to see whether the failure is just "missing env" (expected without original dirs) or real regression caused by my merge. Check whether DG_VIDEO_ORIGINAL_DIR is needed; also whether we have 85 originals anywhere. Maybe `C:\dgps4-cache\original` has extracted content? Let me see if orig videos exist in `C:\dgps4-cache\original` or work/a43_orig.
-
-### Text
-
-One suite (`dg_boot_logo_av_integration_tests`) failed 6/6 in the no-env run. Let me inspect why.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2\\merged_dg_boot_logo_av_integration_tests.txt -TotalCount 30", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-[test] real original boot logo EN (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
-  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
-[test] real original boot logo JP (T_PRERENDER_OP_JP.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
-  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
-[test] real original boot logo SC (T_PRERENDER_OP_SC.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264
-  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
-FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:690: !en_hash.empty()
-FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:691: !jp_hash.empty()
-FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:692: !sc_hash.empty()
-FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:693: en_hash != jp_hash (EN and JP logo surfaces are identical)
-FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:694: en_hash != sc_hash (EN and SC logo surfaces are identical)
-FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:695: jp_hash != sc_hash (JP and SC logo surfaces are identical)
-[test] real original boot logo EN-jitter (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264 [audio callback late every 5th tick]
-  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
-[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
-  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
-[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
-  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
-dg_boot_logo_av_integration_tests: 6 failure(s) of 6 checks
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp -Pattern 'getenv\\(|DG_VIDEO_ORIGINAL_DIR|DG_VIDEO_MOVIE_DIR|DG_MOVIE_AUDIO|skip|FAIL' | Select-Object -First 30 | ForEach-Object { \"L$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-L43: //     fail-closed audio (clock unavailable, movieAudio not prepared), wall
-L47: // original media is locatable (DG_VIDEO_ORIGINAL_DIR / DG_FIX05_LOGO_MP4 or
-L48: // the local cache); prints an explicit skip line otherwise. No original media
-L136: if (const char* explicit_logo = std::getenv("DG_FIX05_LOGO_MP4");
-L144: if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
-L231: std::cerr << "software renderer init failed: " << error << "\n";
-L242: std::cerr << "captureFrame failed: " << error << "\n";
-L280: std::cerr << "loadManifest failed: " << error << "\n";
-L340: std::cout << "  skipped (OpenH264 hook not compiled in this build)\n";
-L344: std::cout << "  skipped (FDK-AAC decoder not compiled in this build)\n";
-L349: std::cout << "  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 "
-L402: config.skip_splash = true;
-L437: *err = tick.error.empty() ? "boot presentation tick failed"
-L512: << " movie_skips=" << ps.movieSkips
-L544: CHECK(svc.preloadFailures == 0u);
-L547: CHECK(svc.uploadFailures == 0u);
-L578: CHECK(ended.playerStats.decodeFailures == 0u);
-L579: CHECK(ended.playerStats.uploadFailures == 0u);
-L614: // present, single texture lifetime, zero failures.
-L615: CHECK(ps.uploadFailures == 0u);
-L624: CHECK(ps.movieSkips == 0u);
-L625: CHECK(ps.movieDrawFailures == 0u);
-L626: CHECK(ps.presentFailures == 0u);
-L627: CHECK(ps.beginFailures == 0u);
-L628: CHECK(ps.endFailures == 0u);
-L716: std::cout << "  skipped (OpenH264/FDK-AAC not compiled in this build)\n";
-L721: std::cout << "  skipped (set DG_VIDEO_ORIGINAL_DIR to run)\n";
-L827: CHECK(end_service_stats.preloadFailures == 0u);
-L830: CHECK(end_service_stats.uploadFailures == 0u);
-L843: CHECK(end_player_stats.uploadFailures == 0u);
-
-~~~~
-
-
-## 34. ASSISTANT (seq 441, 2027-01-01T07:47:09Z)
-
-### Reasoning
-
-The failure is only because the test suite's default run has a bug: when originals are absent, the localized logo checks still CHECK non-empty hashes (lines 690-695), producing 6 failures of 6 checks. This is a defect in the a26 r2 test itself: absent env → skips tests but still asserts hashes. Owner's report claims "PASS checks=772" with env set; without env it's `rc=1 6 failures of 6 checks` — that means default `ctest` (no env) would show a failing test on the delivered tree, contradicting owner's "full host ctest 206/206" (a26 ran ctest with env set? Owner's report says "full host ctest 206/206" on a26's branch where env likely set). This is a real finding: `dg_boot_logo_av_integration_tests` fails in a clean environment without original media; a ctest gate on a fresh checkout without `DG_VIDEO_ORIGINAL_DIR` would fail.
-
-Wait — could it be my merge causing this? No, the test code came from owner's delivered tip (a26 r2, b0a65d17), identical to theirs. Let me confirm by checking the file on origin/agent-44/fix05 at lines ~680-700 and seeing whether it has the same missing-env guard. Likely yes.
-
-Let me look at the test source around 660-700 to understand. And check whether `dg_boot_logo_av_integration_tests` is registered with ctest (yes, tests/ps4_app/CMakeLists.txt adds it). On a fresh machine without originals, `ctest` would fail that suite. Is that true on the owner's delivered tip too? Yes, since the source is the same. Let me verify: `git show origin/agent-44/fix05:tests/ps4_app/test_boot_logo_av_integration.cpp` lines 680-700.
-
-This is a good concrete finding to fix on my branch (make the hashes checks conditional on media being available, i.e., skip the block when hashes are empty, and count checks accordingly), plus report it to the owner/integrators. Since fix05 is done and a26's report said "skipped when no media", the intended behavior is clear: no-env run should pass (probably with checks=6? Let's look at the CHECK count semantics: 6 checks are hash checks; other parts skipped). Let me read the code section.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$f='C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp'; (Get-Content $f)[655..705] | ForEach-Object -Begin {$n=656} -Process { \"$n`: $_\"; $n++ }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
+631:   CHECK(presentation.ticks() == ps.presents);
+632:   CHECK(presentation.overlayTicks() == 0u);
+633:   CHECK(renderer.stats().frame_index == ps.presents);
+634: 
+635:   // Mid-logo surface (frame ~480) shows decoded pixels; final frame 972 is
+636:   // the black fade tail.
+637:   CHECK_MSG(mid_captured, "mid-logo frame captured through the presenter");
+638:   CHECK(mid_ctx.movieVisible);
+639:   CHECK(mid_ctx.frameIndex >= 480u && mid_ctx.frameIndex <= 520u);
+640:   CHECK(mid_ctx.mediaTimeSeconds >= 19.5 && mid_ctx.mediaTimeSeconds <= 22.0);
+641:   const size_t mid_nonblack = countNonBlackPixels(mid_fb);
+642:   const std::string mid_surface_sha = sha256Bytes(mid_fb);
+643:   g_boot_logo_surface_hashes.emplace_back(c.label, mid_surface_sha);
+644:   std::cout << "  logo[" << c.label << "] surface: mid_frame="
+645:             << mid_ctx.frameIndex
+646:             << " mid_media_time=" << mid_ctx.mediaTimeSeconds
+647:             << " mid_nonblack=" << mid_nonblack << "/"
+648:             << static_cast<size_t>(kSurfaceWidth) * kSurfaceHeight
+649:             << " mid_surface_sha256=" << mid_surface_sha << "\n";
+650:   CHECK(mid_nonblack > 1000u);
+651: 
+652:   std::vector<std::uint8_t> fb;
+653:   CHECK_MSG(captureFrame(renderer, fb), "captureFrame after boot logo");
+654:   CHECK(fb.size() ==
+655:         static_cast<std::size_t>(kSurfaceWidth) * kSurfaceHeight * 4u);
 656:   const size_t final_nonblack = countNonBlackPixels(fb);
 657:   std::cout << "  logo[" << c.label << "] surface: final_nonblack="
 658:             << final_nonblack << "/"
@@ -2680,558 +2337,27 @@ Output:
 704:                        "movie_68.mp4", true});
 705: }
 706: 
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "git -C C:\\dgps4-a1\\repo show origin/agent-44/fix05:tests/ps4_app/test_boot_logo_av_integration.cpp | python -c \"import sys,hashlib; d=sys.stdin.buffer.read(); print(len(d),hashlib.sha256(d).hexdigest())\"; Get-FileHash C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-50146 1e5a9c02ffdd1409f7b0ad3e93d6fa265445a12ac8f728eb21116b1808131d56
-1e5a9c02ffdd1409f7b0ad3e93d6fa265445a12ac8f728eb21116b1808131d56
-
+707: // ----
+... [truncated 511 chars]
 ~~~~
 
 
-## 35. ASSISTANT (seq 455, 2027-01-01T07:47:15Z)
+## 31. ASSISTANT (seq 343, 2027-01-01T08:05:41Z)
 
 ### Reasoning
 
-Confirmed: on the owner's delivered tip, `testLocalizedBootLogoVariants()` unconditionally CHECKs the 6 surface-hash conditions even when no original media is available (the cases skip). So a default `ctest` run without `DG_VIDEO_ORIGINAL_DIR`/`DG_FIX05_LOGO_MP4` fails this test (rc=1, 6 failures of 6 checks). It's a genuine test defect on the delivered branch: a clean-checkout ctest gate fails.
+Apply the same fix as prior session. Note one extra subtlety: what if some localized cases ran but not all (e.g. JP original present but not SC)? Then `!sc_hash.empty()` fails — which is correct (partial environment fails). The fix skips only when all three empty. Good.
 
-Also, check whether a `ctest`/default environment has `DG_VIDEO_ORIGINAL_DIR` unset — yes ordinarily. Owner's report table claims `dg_boot_logo_av_integration_tests (a26 r2) PASS checks=772 (owner rerun ...)` with env set, so they only ran with env. And they claimed "full host ctest 206/206" (from a26's branch run, which had env set). A CI gate without originals would fail. Good finding.
+Also check the "EN" hash: testRealBootLogoAudioDriven runs EN; testLocalizedBootLogoVariants runs JP and SC. Wait, in the no-env case, EN also skipped and all three empty → return. Good.
 
-Fix approach: In `testLocalizedBootLogoVariants()`, only perform the surface-hash checks when the variants ran (i.e., when `surfaceHashFor("EN")` etc. are non-empty). If hashes are empty because media is unavailable (skipped), don't CHECK. Ensure when media is present, the checks still run and pass. Something like:
-
-```cpp
-  const std::string en_hash = surfaceHashFor("EN");
-  const std::string jp_hash = surfaceHashFor("JP");
-  const std::string sc_hash = surfaceHashFor("SC");
-  if (en_hash.empty() || jp_hash.empty() || sc_hash.empty()) {
-    std::cout << "  localized logo surface-hash checks skipped (media unavailable)\n";
-    return;
-  }
-  CHECK(!en_hash.empty());
-  ...
-```
-
-Wait, there's a nuance: `surfaceHashFor` returns hashes for each label; if a case actually ran and failed to produce a hash due to a bug, we'd silently skip. Better: determine availability using the same helper used by `runRealBootLogoCase` (mediaLocator). Let me look at how `runRealBootLogoCase` decides to skip and how `surfaceHashFor` works. Let me read lines 100-200 & 320-380 & the surface-hash registry.
-
-Also, while I'm at it, check other env-gated tests for similar no-env failures across the delivered tree; maybe run the whole ctest suite (or at least the tests for which I built targets) without env to see failures. Running full ctest would require building all targets — could be heavy (206 tests, maybe long runtime). But we can check the ps4_app CMake tests added in fix05: `dg_boot_logo_av_integration_tests` is the one failing; `dg_fix05_av_parity_tests` printed "skipped" rc=0; `dg_ps4_boot_logo_present_tests` rc=0 checks=66; routing rc=0 checks=205; boot_logo_video rc=0 127; video_ps4 rc=0 1800. Good.
-
-Let me read the relevant test code sections to implement a clean fix.
-
-### Text
-
-Confirmed a real defect on the delivered tip: `testLocalizedBootLogoVariants()` runs 6 hash assertions even when the media-gated cases skipped, so clean `ctest` without env fails rc=1. Let me look at the skip logic to fix it properly.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$f='C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp'; (Get-Content $f)[120..175] | ForEach-Object -Begin {$n=121} -Process { \"$n`: $_\"; $n++ }; \"-----\"; (Get-Content $f)[250..312] | ForEach-Object -Begin {$n=251} -Process { \"$n`: $_\"; $n++ }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-121: std::filesystem::path findMovieByName(const std::filesystem::path& root,
-122:                                       const std::string& filename) {
-123:   std::error_code ec;
-124:   if (!std::filesystem::is_directory(root, ec)) return {};
-125:   for (const std::filesystem::directory_entry& entry :
-126:        std::filesystem::recursive_directory_iterator(root, ec)) {
-127:     if (entry.is_regular_file(ec) &&
-128:         entry.path().filename().string() == filename) {
-129:       return entry.path();
-130:     }
-131:   }
-132:   return {};
-133: }
-134: 
-135: std::filesystem::path locateOriginalMovie(const std::string& filename) {
-136:   if (const char* explicit_logo = std::getenv("DG_FIX05_LOGO_MP4");
-137:       filename == kLogoKey && explicit_logo != nullptr &&
-138:       explicit_logo[0] != '\0') {
-139:     std::error_code ec;
-140:     if (std::filesystem::is_regular_file(explicit_logo, ec)) {
-141:       return std::filesystem::path(explicit_logo);
-142:     }
-143:   }
-144:   if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
-145:       original_dir != nullptr && original_dir[0] != '\0') {
-146:     return findMovieByName(std::filesystem::path(original_dir), filename);
-147:   }
-148:   return {};
-149: }
-150: 
-151: bool loadReferencePcm(const std::filesystem::path& path,
-152:                       uint64_t expectFrames, std::vector<int16_t>* out,
-153:                       std::string* error) {
-154:   dg::video::Mp4MovieAudioPcmSource source;
-155:   std::string localError;
-156:   if (!source.open(path.string(), &localError)) {
-157:     if (error != nullptr) *error = "open: " + localError;
-158:     return false;
-159:   }
-160:   if (source.info().presentedFrames != expectFrames) {
-161:     if (error != nullptr) {
-162:       *error = "presentedFrames=" +
-163:                std::to_string(source.info().presentedFrames) +
-164:                " expected=" + std::to_string(expectFrames);
-165:     }
-166:     return false;
-167:   }
-168:   out->assign(static_cast<size_t>(expectFrames) * kAudioChannels, 0);
-169:   uint64_t got = 0;
-170:   while (got < expectFrames) {
-171:     const size_t n = source.readPcm(
-172:         out->data() + static_cast<size_t>(got) * kAudioChannels,
-173:         static_cast<size_t>(expectFrames - got));
-174:     if (n == 0) break;
-175:     got += n;
-176:   }
------
-251:   }
-252:   return nonblack;
-253: }
-254: 
-255: bool copyMovie(const std::filesystem::path& source,
-256:                const std::filesystem::path& app0_movies_dir,
-257:                const std::string& target_name) {
-258:   std::error_code ec;
-259:   std::filesystem::create_directories(app0_movies_dir, ec);
-260:   if (ec) return false;
-261:   std::filesystem::copy_file(source, app0_movies_dir / target_name,
-262:                              std::filesystem::copy_options::overwrite_existing,
-263:                              ec);
-264:   return !ec;
-265: }
-266: 
-267: std::string sha256Bytes(const std::vector<std::uint8_t>& bytes) {
-268:   dg::runtime::Sha256 sha;
-269:   sha.update(bytes.data(), bytes.size());
-270:   return sha.finalHex();
-271: }
-272: 
-273: bool loadRealManifest(dg::runtime::VideoService& service) {
-274:   std::string error;
-275:   dg::runtime::ManifestValidationReport report;
-276:   const std::string manifest_path =
-277:       std::string(DG_BOOT_LOGO_TEST_REPO_ROOT) +
-278:       "/analysis/video/prepared_movies_manifest.json";
-279:   if (!service.loadManifest(manifest_path, &report, &error)) {
-280:     std::cerr << "loadManifest failed: " << error << "\n";
-281:     return false;
-282:   }
-283:   if (!report.ok || report.videosChecked != 85u ||
-284:       service.catalog().size() != 85u) {
-285:     std::cerr << "manifest validation: ok=" << report.ok
-286:               << " checked=" << report.videosChecked
-287:               << " catalog=" << service.catalog().size() << "\n";
-288:     return false;
-289:   }
-290:   ret
-... [truncated 951 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp -Pattern 'surfaceHashFor|recordSurfaceHash|surface_hashes|g_surface' | ForEach-Object { \"L$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-L317: std::vector<std::pair<std::string, std::string>> g_boot_logo_surface_hashes;
-L319: std::string surfaceHashFor(const std::string& label) {
-L320: for (const auto& entry : g_boot_logo_surface_hashes) {
-L643: g_boot_logo_surface_hashes.emplace_back(c.label, mid_surface_sha);
-L687: const std::string en_hash = surfaceHashFor("EN");
-L688: const std::string jp_hash = surfaceHashFor("JP");
-L689: const std::string sc_hash = surfaceHashFor("SC");
-
-~~~~
-
-
-## 36. ASSISTANT (seq 471, 2027-01-01T07:47:22Z)
-
-### Reasoning
-
-Let me read `runRealBootLogoCase` from ~330-400 to see how skip is printed, so I can write a clean fix. The fix: only run the pairwise hash check if all three localized hashes exist; otherwise print a skip note (media unavailable). But maybe a better approach: if media unavailable, record skip; when media available and a hash is missing, fail. How to tell availability? `locateOriginalMovie("T_PRERENDER_OP_JP.mp4")` etc. or check before running. The simplest robust check:
-
-```cpp
-  const bool have_en = !locateOriginalMovie("T_PRERENDER_OP_EN.mp4").empty();
-  const bool have_jp = !locateOriginalMovie("T_PRERENDER_OP_JP.mp4").empty();
-  const bool have_sc = !locateOriginalMovie("T_PRERENDER_OP_SC.mp4").empty();
-  ...
-```
-
-Wait: the localization lookup for EN via `locateOriginalMovie(kLogoKey)` where kLogoKey = "T_PRERENDER_OP_EN.mp4"? For JP/SC the key passed is filename. Let me see runRealBootLogoCase skip logic (lines ~330-360). Let me read.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$f='C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp'; (Get-Content $f)[318..355] | ForEach-Object -Begin {$n=319} -Process { \"$n`: $_\"; $n++ }; \"...\"; (Get-Content $f)[635..650] | ForEach-Object -Begin {$n=636} -Process { \"$n`: $_\"; $n++ }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-319: std::string surfaceHashFor(const std::string& label) {
-320:   for (const auto& entry : g_boot_logo_surface_hashes) {
-321:     if (entry.first == label) return entry.second;
-322:   }
-323:   return {};
-324: }
-325: 
-326: // ---------------------------------------------------------------------------
-327: // A: real boot logo through RuntimeEngine::start() with the merged A/V chain
-328: //    and a deterministically paced 48 kHz audio device.  Shared by the EN,
-329: //    JP and SC localizations plus the late-audio-callback jitter variant.
-330: // ---------------------------------------------------------------------------
-331: void runRealBootLogoCase(const BootLogoCase& c) {
-332:   std::cout << "[test] real original boot logo " << c.label << " (" << c.key
-333:             << "): audio-clock-driven 973/973 frames through merged "
-334:             << "RuntimeEngine + VideoService + Ps4VideoPresentation + "
-335:             << "FDK/OpenH264"
-336:             << (c.jitter_late_audio ? " [audio callback late every 5th tick]"
-337:                                     : "")
-338:             << "\n";
-339:   if (!dg::video::ps4OpenH264HookCompiled()) {
-340:     std::cout << "  skipped (OpenH264 hook not compiled in this build)\n";
-341:     return;
-342:   }
-343:   if (!dg::video::aacDecoderCompiled()) {
-344:     std::cout << "  skipped (FDK-AAC decoder not compiled in this build)\n";
-345:     return;
-346:   }
-347:   const std::filesystem::path logo_path = locateOriginalMovie(c.key);
-348:   if (logo_path.empty()) {
-349:     std::cout << "  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 "
-350:                  "to run)\n";
-351:     return;
-352:   }
-353: 
-354:   // Reference FDK PCM anchor computed directly from the original MP4.
-355:   std::vector<int16_t> ref_pcm;
-356:   std::string ref_error;
-...
-636:   // the black fade tail.
-637:   CHECK_MSG(mid_captured, "mid-logo frame captured through the presenter");
-638:   CHECK(mid_ctx.movieVisible);
-639:   CHECK(mid_ctx.frameIndex >= 480u && mid_ctx.frameIndex <= 520u);
-640:   CHECK(mid_ctx.mediaTimeSeconds >= 19.5 && mid_ctx.mediaTimeSeconds <= 22.0);
-641:   const size_t mid_nonblack = countNonBlackPixels(mid_fb);
-642:   const std::string mid_surface_sha = sha256Bytes(mid_fb);
-643:   g_boot_logo_surface_hashes.emplace_back(c.label, mid_surface_sha);
-644:   std::cout << "  logo[" << c.label << "] surface: mid_frame="
-645:             << mid_ctx.frameIndex
-646:             << " mid_media_time=" << mid_ctx.mediaTimeSeconds
-647:             << " mid_nonblack=" << mid_nonblack << "/"
-648:             << static_cast<size_t>(kSurfaceWidth) * kSurfaceHeight
-649:             << " mid_surface_sha256=" << mid_surface_sha << "\n";
-650:   CHECK(mid_nonblack > 1000u);
-651: 
-
-~~~~
-
-
-## 37. ASSISTANT (seq 481, 2027-01-01T07:47:26Z)
-
-### Reasoning
-
-The fix: make the pairwise hash assertions conditional on the three localized cases having actually run (i.e., hashes present). Also guard when hooks are unavailable or media missing. Since the three cases are run in sequence, if media is missing, all three hashes are empty. The robust logic:
-
-```cpp
-void testLocalizedBootLogoVariants() {
-  ...
-  runRealBootLogoCase(JP...);
-  runRealBootLogoCase(SC...);
-  const std::string en_hash = surfaceHashFor("EN");
-  const std::string jp_hash = surfaceHashFor("JP");
-  const std::string sc_hash = surfaceHashFor("SC");
-  // The surface-hash comparison only applies when the localized real-media
-  // cases actually ran (OpenH264+FDK-AAC compiled and original media
-  // locatable). A clean checkout without originals must not fail ctest.
-  if (en_hash.empty() || jp_hash.empty() || sc_hash.empty()) {
-    std::cout << "  localized logo surface-hash checks skipped (needs "
-                 "OpenH264+FDK-AAC and DG_VIDEO_ORIGINAL_DIR/DG_FIX05_LOGO_MP4)\n";
-    return;
-  }
-  CHECK(!en_hash.empty()); // etc
-  CHECK_MSG(...)
-}
-```
-
-Hmm, but a partial-media situation (e.g., only JP/SC present, EN missing) would skip the comparison silently. More precise: define an availability check that uses `locateOriginalMovie` + hooks compiled. Something like:
-
-```cpp
-bool realBootLogoMediaAvailable(const char* key) {
-  return dg::video::ps4OpenH264HookCompiled() &&
-         dg::video::aacDecoderCompiled() &&
-         !locateOriginalMovie(key).empty();
-}
-```
-
-Wait: `locateOriginalMovie(kLogoKey)` for EN uses `DG_FIX05_LOGO_MP4` fallback only for `filename == kLogoKey`; JP/SC rely on `DG_VIDEO_ORIGINAL_DIR`. So define:
-
-```cpp
-const bool ran_en = !en_hash.empty();
-...
-if (en_hash.empty() && jp_hash.empty() && sc_hash.empty()) { skip message; return; }
-CHECK(!en_hash.empty()); ...
-```
-
-But that means if media present and a hash generation somehow failed (real bug), en_hash might be missing -> test still fails via CHECK. That's good: partial success → fail (since at least one ran ⇒ media likely present). Actually if EN media exists but JP/SC don't, then en_hash non-empty, jp/sc empty → the CHECKs fail. Is that desirable? Maybe; with DG_VIDEO_ORIGINAL_DIR set but missing JP/SC files that's a real media missing condition. Hmm, but if only DG_FIX05_LOGO_MP4 is set for EN, the localization test would fail on JP/SC. That's an env misuse edge case. To keep it robust and truthful, gate on whether the relevant case actually reported skip — the test already prints "skipped (...)". We could record a per-case ran flag. Simplest: use the empty-all check; test default no-env passes, full-env passes, partial-env may fail which is arguably right (can't compare variants if variants missing).
-
-Alternatively, a cleaner approach: only run the hash comparison when all three hashes are non-empty; print skip message if any missing, but also print an explicit warning if some but not all are present. I'll implement:
-
-```cpp
-  const std::string en_hash = surfaceHashFor("EN");
-  const std::string jp_hash = surfaceHashFor("JP");
-  const std::string sc_hash = surfaceHashFor("SC");
-  // Only compare the localized surfaces when all three real-media cases ran
-  // (OpenH264+FDK-AAC compiled and original EN/JP/SC logos locatable). The
-  // default ctest environment has no original media and must pass cleanly.
-  if (en_hash.empty() && jp_hash.empty() && sc_hash.empty()) {
-    std::cout << "  localized logo surface-hash checks skipped (original "
-                 "EN/JP/SC logos not available in this environment)\n";
-    return;
-  }
-  CHECK(!en_hash.empty());
-  CHECK(!jp_hash.empty());
-  CHECK(!sc_hash.empty());
-  CHECK_MSG(en_hash != jp_hash, ...);
-  ...
-```
-
-This is minimal. Also add a regression test? Can't easily test the test itself, but I can demonstrate: default no-env run now rc=0 with skip message; and env-set run? Can I run with real originals to prove the checks still pass with media? The uniform720 payloads are 720p re-encoded, not original 1080p, and test expects original logo dimensions/PCM anchor? The test computes reference PCM directly from logo file and checks 973 frames/dims maybe. Let me check what it asserts regarding dims. `mid_nonblack` etc. It might work with uniform720 logo copies (movie_68/69/70 are 1280x720 973 frames 24fps, same AAC). Test checks `mid_ctx.frameIndex 480..520`, `PCM anchor` maybe expects sha 4a828b2f? Let me check for hard-coded hash anchors in the file. Search for "4a828b2f" or "ca3949c3" or "973". If it compares PCM to computed reference from the same logo file, uniform720 works. Let me check.
-
-Actually, in the real-media test, `loadReferencePcm(logo_path, expectFrames...)`: "Reference FDK PCM anchor computed directly from the original MP4" and maybe compares to hard-coded frame count 973? uniform720 logos are 1280x720, 973 frames, 40.5417s, AAC 48k stereo — from earlier reports: 720p re-encode movie_68/69/70 973 frames. Let me check for hard-coded hashes in test source.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp -Pattern '4a828b2f|ca3949c3|32731f4b|1920|1080|973|expectFrames|kLogoWidth|kSurfaceWidth' | Select-Object -First 30 | ForEach-Object { \"L$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-L22: // the stalled-clock fallback (agent-33's real-logo run) 11 of the 973 logo
-L24: // (973 presented, 0 dropped, 0 audio fallbacks) through the real OpenH264 +
-L31: //     973/973 frames, and producing pairwise-distinct mid-logo surfaces;
-L34: //     on those ticks.  Still 973/973 presented, 0 dropped, 0 stall fallbacks
-L89: "ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc";
-L96: constexpr uint64_t kLogoVideoFrames = 973;
-L105: constexpr std::uint32_t kSurfaceWidth = 64;
-L152: uint64_t expectFrames, std::vector<int16_t>* out,
-L160: if (source.info().presentedFrames != expectFrames) {
-L164: " expected=" + std::to_string(expectFrames);
-L168: out->assign(static_cast<size_t>(expectFrames) * kAudioChannels, 0);
-L170: while (got < expectFrames) {
-L173: static_cast<size_t>(expectFrames - got));
-L177: if (got != expectFrames) {
-L180: std::to_string(expectFrames);
-L333: << "): audio-clock-driven 973/973 frames through merged "
-L370: CHECK_MSG(initSoftware(renderer, kSurfaceWidth, kSurfaceHeight),
-L489: CHECK(video_info.width == 1920u && video_info.height == 1080u);
-L552: // Real 973-frame logo: every frame presented, none dropped, no fallback.
-L602: // (sha256 ca3949c3...) bit-exactly; the 400 tail frames are digital silence.
-L648: << static_cast<size_t>(kSurfaceWidth) * kSurfaceHeight
-L655: static_cast<std::size_t>(kSurfaceWidth) * kSurfaceHeight * 4u);
-L659: << static_cast<std::size_t>(kSurfaceWidth) * kSurfaceHeight
-L677: // movies are 973 frames / 40.541667 s 1920x1080 24 fps with the same AAC
-L678: // stream (FFmpeg PCM sha 4a828b2f... for EN/JP/SC); the runtime must resolve
-L741: CHECK_MSG(initSoftware(renderer, kSurfaceWidth, kSurfaceHeight),
-L1033: CHECK_MSG(initSoftware(renderer, kSurfaceWidth, kSurfaceHeight),
-L1051: CHECK(info.width == 1920u && info.height == 1080u);
-
-~~~~
-
-
-## 38. ASSISTANT (seq 491, 2027-01-01T07:47:36Z)
-
-### Reasoning
-
-The test requires 1920x1080 and hard-coded PCM hash ca3949c3 (original logo), so uniform720 can't substitute. Fine — the test's real-media branch can't be run here without original extracted movies. Let me check whether original movies can be extracted quickly from `C:\dgps4-cache\original` using `tools/video/extract_videos.py` — used by owner/a2. Extraction of 85 movies ~484MB; maybe 1-2 minutes. That would let me run the a26 test + a48 parity test with real originals to independently verify owner's claims and confirm my test fix preserves passing behavior with real media. That's valuable independent verification.
-
-Let me check `C:\dgps4-cache\original` layout and `tools/video/extract_videos.py` usage. Also check whether original extracted movies are already somewhere (e.g., `C:\dgps4-cache\original\...\Content\Bacchus\Movie` or a prior work dir).
-
-Let me search a bit.
-
-### Text
-
-The localized test requires 1080p originals (hard-coded 1920x1080 anchor). Let me check whether I can extract original movies quickly to run the real-media branches, and check the extractor.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object Name, Length, Mode; \"---\"; Get-ChildItem C:\\dgps4-a1\\repo\\tools\\video -ErrorAction SilentlyContinue | Select-Object Name; \"---\"; Select-String -Path C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py -Pattern 'argparse|add_argument|def main|usage' | Select-Object -First 15 | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                             Length Mode
-----                             ------ ----
-Engine                                  d----
-PUKEY_GODDESS_SHOT_TRICK                d----
-.dgps4-core-ready-v1             88     -a---
-PUKEY_GODDESS_SHOT_TRICK.exe     736048 -a---
----
-dgfv.py                          1      
-extract_video.py                 1      
-extract_videos.py                1      
-fix05_agent33_openh264_probe.cpp 1      
-fix05_agent33_parity.py          1      
-fix05_agent48_av_parity.py       1      
-verify_with_repak.py             1      
----
-Usage
-import argparse
-def main(argv=None) -> int:
-ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--pak", default=str(DEFAULT_PAK), help="legacy pak path")
-ap.add_argument("--ucas", default=str(DEFAULT_UCAS), help="IoStore .ucas path for reference scan")
-ap.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR), help="extraction output directory")
-ap.add_argument("--manifest", default=str(DEFAULT_MANIFEST), help="manifest JSON output path")
-ap.add_argument("--ffprobe", default=None, help="ffprobe executable path")
-ap.add_argument("--ffmpeg", default=None, help="ffmpeg executable path")
-ap.add_argument("--no-extract", action="store_true", help="do not write files (probe/verify only)")
-ap.add_argument("--no-ffprobe", action="store_true", help="skip ffprobe (use pure-python MP4 parser only)")
-ap.add_argument("--no-decode-check", action="store_true", help="skip full ffmpeg decode pass")
-ap.add_argument("--verify-only", action="store_true", help="verify committed manifest against extracted cache")
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\ -Directory -Filter '*orig*' -ErrorAction SilentlyContinue | Select-Object FullName; Get-ChildItem C:\\dgps4-cache -Directory -ErrorAction SilentlyContinue | Select-Object FullName; Get-ChildItem C:\\dgps4-a1\\work\\a43_orig -ErrorAction SilentlyContinue | Select-Object -First 8 Name", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName
---------
-C:\dgps4-cache\original
-
-
-
-
-
-
-
-~~~~
-
-
-## 39. ASSISTANT (seq 507, 2027-01-01T07:47:40Z)
-
-### Reasoning
-
-Original cache has `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK`. Check if Content/Bacchus/Movie is already extracted there or if there are pak/ucas files. Let me look. Also `work/a43_orig` was empty? The output for a43_orig printed nothing (maybe empty). Let me check the original tree for movie files.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK -ErrorAction SilentlyContinue | Select-Object Name, Length, Mode; \"--- Content:\"; Get-ChildItem C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content -ErrorAction SilentlyContinue | Select-Object Name, Length, Mode; \"--- Movie dir:\"; Get-ChildItem C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie -ErrorAction SilentlyContinue | Select-Object -First 5 Name, Length", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-
-Name     Length Mode
-----     ------ ----
-Binaries        d----
-Config          d----
-Content         d----
---- Content:
-Paks            d----
---- Movie dir:
-
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py -Pattern 'DEFAULT_PAK|DEFAULT_UCAS|DEFAULT_OUT_DIR|DEFAULT_MANIFEST' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-DEFAULT_PAK = (
-DEFAULT_UCAS = DEFAULT_PAK.with_suffix(".ucas")
-DEFAULT_UTOC = DEFAULT_PAK.with_suffix(".utoc")
-DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video"
-DEFAULT_MANIFEST = REPO_ROOT / "analysis" / "video" / "extracted_manifest.json"
-ap.add_argument("--pak", default=str(DEFAULT_PAK), help="legacy pak path")
-ap.add_argument("--ucas", default=str(DEFAULT_UCAS), help="IoStore .ucas path for reference scan")
-ap.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR), help="extraction output directory")
-
-~~~~
-
-
-## 40. ASSISTANT (seq 521, 2027-01-01T07:47:44Z)
-
-### Reasoning
-
-Movies aren't extracted. Extraction needs the pak (huge) and maybe takes a couple minutes. Let me check whether extracting 85 movies is feasible: see DEFAULT_PAK path and whether ffmpeg present. Let me look at the extractor's default and the paks dir.
-
-Actually, do I need to run the full real-media a26 test? It would take ~3-4 minutes test (218s for 773 checks). Extract 85 movies maybe a few minutes. My main deliverables:
-1. Merge owner delivered tip into my branch (done).
-2. Verify build/tests on merged tree (done for 11 suites).
-3. Fix the clean-env failure in `test_boot_logo_av_integration_tests` (a26 r2 test) — make it pass without originals.
-4. Report manifest/payload finding still applies to delivered tip (verified via CLI).
-5. Maybe verify ELF evidence from owner's branch exists (evidence files in repo) — verify SHA256SUMS consistency? Can't rebuild Orbis here? Maybe OpenOrbis toolchain not installed on this RDP. Check if `C:\dgps4-a1\work\openorbis` exists? Not likely (previous session did host build only). Skip Orbis rebuild; report as not independently verified.
-6. Optionally extract originals and run a26 test with env to prove the fix preserves the real-media path; at least run with `DG_VIDEO_ORIGINAL_DIR` pointing at extracted originals if I extract.
-
-Let me check time/benefit: extraction script `tools/video/extract_videos.py --out-dir C:\dgps4-a1\work\fix05_a1\orig_videos` (don't commit). Let me look at what paks exist and sizes, and whether python has deps. Maybe extraction takes ~1-2 min. Let's try it in the background while I edit the test fix.
-
-First, apply the test fix to `tests/ps4_app/test_boot_logo_av_integration.cpp`. Let me use edit.
-
-### Text
-
-I'll fix the clean-env failure in the localized logo test, then try extracting the originals in the background to run the real-media path.
+Let me apply edit.
 
 ### Tool: edit (completed)
 
 Input:
 
 ~~~~
-{"newString": "  const std::string en_hash = surfaceHashFor(\"EN\");\n  const std::string jp_hash = surfaceHashFor(\"JP\");\n  const std::string sc_hash = surfaceHashFor(\"SC\");\n  // Only compare the localized surfaces when the real-media cases ran. A\n  // clean checkout without original media (or without OpenH264/FDK-AAC) has\n  // no surfaces to compare; the default ctest environment must still pass.\n  // Once any variant ran, all three must have produced a hash and differ.\n  if (en_hash.empty() && jp_hash.empty() && sc_hash.empty()) {\n    std::cout << \"  localized logo surface-hash checks skipped (original \"\n                 \"EN/JP/SC logos and OpenH264/FDK-AAC not available in this \"\n                 \"environment)\\n\";\n    return;\n  }\n  CHECK(!en_hash.empty());\n  CHECK(!jp_hash.empty());\n  CHECK(!sc_hash.empty());\n  CHECK_MSG(en_hash != jp_hash, \"EN and JP logo surfaces are identical\");\n  CHECK_MSG(en_hash != sc_hash, \"EN and SC logo surfaces are identical\");\n  CHECK_MSG(jp_hash != sc_hash, \"JP and SC logo surfaces are identical\");", "oldString": "  const std::string en_hash = surfaceHashFor(\"EN\");\n  const std::string jp_hash = surfaceHashFor(\"JP\");\n  const std::string sc_hash = surfaceHashFor(\"SC\");\n  CHECK(!en_hash.empty());\n  CHECK(!jp_hash.empty());\n  CHECK(!sc_hash.empty());\n  CHECK_MSG(en_hash != jp_hash, \"EN and JP logo surfaces are identical\");\n  CHECK_MSG(en_hash != sc_hash, \"EN and SC logo surfaces are identical\");\n  CHECK_MSG(jp_hash != sc_hash, \"JP and SC logo surfaces are identical\");", "path": "C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp"}
+{"newString": "  const std::string en_hash = surfaceHashFor(\"EN\");\n  const std::string jp_hash = surfaceHashFor(\"JP\");\n  const std::string sc_hash = surfaceHashFor(\"SC\");\n  // Only compare the localized surfaces when the real-media cases ran. A\n  // clean checkout without original media (or without OpenH264/FDK-AAC) has\n  // no surfaces to compare; the default ctest environment must still pass.\n  // Once any variant ran, all three must have produced a hash and differ.\n  if (en_hash.empty() && jp_hash.empty() && sc_hash.empty()) {\n    std::cout << \"  localized logo surface-hash checks skipped (original \"\n                 \"EN/JP/SC logos and OpenH264/FDK-AAC not available in this \"\n                 \"environment)\\n\";\n    return;\n  }\n  CHECK(!en_hash.empty());\n  CHECK(!jp_hash.empty());\n  CHECK(!sc_hash.empty());", "oldString": "  const std::string en_hash = surfaceHashFor(\"EN\");\n  const std::string jp_hash = surfaceHashFor(\"JP\");\n  const std::string sc_hash = surfaceHashFor(\"SC\");\n  CHECK(!en_hash.empty());\n  CHECK(!jp_hash.empty());\n  CHECK(!sc_hash.empty());", "path": "C:\\dgps4-a1\\repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp"}
 ~~~~
 
 Output:
@@ -3245,223 +2371,388 @@ Edited repo/tests/ps4_app/test_boot_logo_av_integration.cpp (1 replacement)
 Input:
 
 ~~~~
-{"command": "Get-ChildItem C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 6 Name, Length; where.exe ffmpeg 2>&1; where.exe ffprobe 2>&1; python --version", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1; Get-Content work\\ps4-fetch.out -Tail 5 -ErrorAction SilentlyContinue; Get-Content work\\ps4-fetch.err -Tail 5 -ErrorAction SilentlyContinue; Write-Output '---u720---'; Get-Content work\\fix05_a1\\u720_dl.out -Tail 12 -ErrorAction SilentlyContinue; Get-Content work\\fix05_a1\\u720_dl.err -Tail 5 -ErrorAction SilentlyContinue; if (Test-Path work\\fix05_a1\\u720\\movies) { (Get-ChildItem work\\fix05_a1\\u720\\movies -Filter *.mp4 | Measure-Object Length -Sum) | Select-Object Count,Sum }", "timeout": 30000}
 ~~~~
 
 Output:
 
 ~~~~
+  extracted 100 files
+Extracted 107 files into C:\dgps4-cache\original in 2s
+Removed C:\dgps4-cache\original-ue5-core.zip after extraction to save disk space.
+CORE READY: C:\dgps4-cache\original
+Game root: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK
+---u720---
+assets 88 bytes 119547844
+bundle_lock.json 21630 f5ca5af289f41f8d
+manifest.json 1131680 e74af7a2dbd5a71e
+movie_00.mp4 129552 2d677fa41f4a842f
+movie_01.mp4 331536 5d57f5efb4da7288
+movie_02.mp4 452830 6e5286eee1592012
+movie_03.mp4 424254 ea25d428128f55f7
+done
 
-Python 3.12.10
-Name                                     Length
-----                                     ------
-PUKEY_GODDESS_SHOT_TRICK-Windows.pak  592471391
-PUKEY_GODDESS_SHOT_TRICK-Windows.ucas 390163568
-global.ucas                             3485872
-PUKEY_GODDESS_SHOT_TRICK-Windows.utoc    849459
-global.utoc                                 842
-INFO: Could not find files for the given pattern(s).
-INFO: Could not find files for the given pattern(s).
+Count          Sum
+-----          ---
+   85 118386369.00
 
 
 ~~~~
 
 
-## 41. ASSISTANT (seq 537, 2027-01-01T07:47:51Z)
+## 32. ASSISTANT (seq 357, 2027-01-01T08:05:46Z)
 
 ### Reasoning
 
-ffmpeg isn't on PATH. Earlier reports used ffmpeg 9.1. Check where ffmpeg might be (maybe `C:\ffmpeg\bin`, scoop, or tools). Let me search common spots: `C:\ProgramData\chocolatey\bin\ffmpeg.exe`, `C:\dgps4-a1\work\...`. Also the extractor can run without ffprobe (`--no-ffprobe --no-decode-check`).
+Both background tasks already completed fast! Original cache at C:\dgps4-cache\original, u720 payloads 85 files (118,386,369 B).
 
-Let me check ffmpeg locations and run extraction in background.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$c=@('C:\\ProgramData\\chocolatey\\bin\\ffmpeg.exe','C:\\ffmpeg\\bin\\ffmpeg.exe','C:\\tools\\ffmpeg\\bin\\ffmpeg.exe','C:\\Program Files\\ffmpeg\\bin\\ffmpeg.exe'); foreach($p in $c){ if(Test-Path $p){ $p } }; Get-ChildItem C:\\dgps4-a1\\work -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Select-Object -First 3 FullName", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-(no output, exit code 0)
-~~~~
+Now extract the 85 original movies with tools/video/extract_videos.py to work/fix05_a1/orig_videos. Let me check how the prior session invoked it (seq ~551 or 537). Search sesd2fd0 transcript for extract_videos command.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a1; python repo\\tools\\video\\extract_videos.py --out-dir C:\\dgps4-a1\\work\\fix05_a1\\orig_videos --manifest C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json --no-ffprobe --no-decode-check 2>&1 | Select-Object -Last 15", "timeout": 300000, "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nfor m in d['messages']:\n    for p in m.get('parts') or []:\n        if isinstance(p,dict) and p.get('type')=='tool':\n            s=p.get('input') or ''\n            if 'extract_videos' in s:\n                print('=== seq',m.get('seq')); print(s[:900]); print('OUT:', (p.get('output') or '')[:400])\n\"", "timeout": 30000}
 ~~~~
 
 Output:
 
 ~~~~
-Traceback (most recent call last):
-  File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1210, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1191, in main
-    manifest = build_manifest(args)
-               ^^^^^^^^^^^^^^^^^^^^
-  File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1093, in build_manifest
-    "summary": build_summary(videos),
+=== seq 491
+{"command": "Get-ChildItem C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object Name, Length, Mode; \"---\"; Get-ChildItem C:\\dgps4-a1\\repo\\tools\\video -ErrorAction SilentlyContinue | Select-Object Name; \"---\"; Select-String -Path C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py -Pattern 'argparse|add_argument|def main|usage' | Select-Object -First 15 | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a1"}
+OUT: 
+Name                             Length Mode
+----                             ------ ----
+Engine                                  d----
+PUKEY_GODDESS_SHOT_TRICK                d----
+.dgps4-core-ready-v1             88     -a---
+PUKEY_GODDESS_SHOT_TRICK.exe     736048 -a---
+---
+dgfv.py                          1      
+extract_video.py                 1      
+extract_videos.py            
+=== seq 507
+{"command": "Select-String -Path C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py -Pattern 'DEFAULT_PAK|DEFAULT_UCAS|DEFAULT_OUT_DIR|DEFAULT_MANIFEST' | Select-Object -First 8 | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a1"}
+OUT: DEFAULT_PAK = (
+DEFAULT_UCAS = DEFAULT_PAK.with_suffix(".ucas")
+DEFAULT_UTOC = DEFAULT_PAK.with_suffix(".utoc")
+DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video"
+DEFAULT_MANIFEST = REPO_ROOT / "analysis" / "video" / "extracted_manifest.json"
+ap.add_argument("--pak", default=str(DEFAULT_PAK), help="legacy pak path")
+ap.add_argument("--ucas", default=str(DEFAULT_UCAS), help="IoStore .ucas
+=== seq 537
+{"command": "cd C:\\dgps4-a1; python repo\\tools\\video\\extract_videos.py --out-dir C:\\dgps4-a1\\work\\fix05_a1\\orig_videos --manifest C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json --no-ffprobe --no-decode-check 2>&1 | Select-Object -Last 15", "timeout": 300000, "workdir": "C:\\dgps4-a1"}
+OUT: Traceback (most recent call last):
+  File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1210, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1191, in main
+    manifest = build_manifest(args)
+               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1093, in build_manifest
+  
+
+~~~~
+
+
+## 33. ASSISTANT (seq 367, 2027-01-01T08:05:49Z)
+
+### Reasoning
+
+Previous attempt failed with that command; let me see the next commands in seq 537/551 for the working extraction command.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python -c \"\nimport json\nd=json.load(open(r'.agent\\session-log\\latest.json',encoding='utf-8'))\nfor m in d['messages']:\n    if m.get('seq') in (537,551,565,577):\n        for p in m.get('parts') or []:\n            if isinstance(p,dict) and p.get('type')=='tool':\n                print('=== seq',m.get('seq')); print((p.get('input') or '')[:800]); print('OUT:', (p.get('output') or '')[:500].replace(chr(10),' | '))\n\"", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+=== seq 537
+{"command": "$c=@('C:\\ProgramData\\chocolatey\\bin\\ffmpeg.exe','C:\\ffmpeg\\bin\\ffmpeg.exe','C:\\tools\\ffmpeg\\bin\\ffmpeg.exe','C:\\Program Files\\ffmpeg\\bin\\ffmpeg.exe'); foreach($p in $c){ if(Test-Path $p){ $p } }; Get-ChildItem C:\\dgps4-a1\\work -Recurse -Filter ffmpeg.exe -ErrorAction SilentlyContinue | Select-Object -First 3 FullName", "workdir": "C:\\dgps4-a1"}
+OUT: (no output, exit code 0)
+=== seq 537
+{"command": "cd C:\\dgps4-a1; python repo\\tools\\video\\extract_videos.py --out-dir C:\\dgps4-a1\\work\\fix05_a1\\orig_videos --manifest C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json --no-ffprobe --no-decode-check 2>&1 | Select-Object -Last 15", "timeout": 300000, "workdir": "C:\\dgps4-a1"}
+OUT: Traceback (most recent call last): |   File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1210, in <module> |     sys.exit(main()) |              ^^^^^^ |   File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1191, in main |     manifest = build_manifest(args) |                ^^^^^^^^^^^^^^^^^^^^ |   File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 1093, in build_manifest |     "summary": build_summary(videos), |                ^^^^^^^^^^^^^^^^^^^^^ |   File "C:\dgps4-a1\repo\
+=== seq 551
+{"command": "Get-ChildItem C:\\dgps4-a1\\work\\fix05_a1\\orig_videos -Recurse -Filter *.mp4 -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum | ForEach-Object { \"count=$($_.Count) bytes=$($_.Sum)\" }; Get-ChildItem C:\\dgps4-a1\\work\\fix05_a1\\orig_videos -Recurse -Filter 'T_PRERENDER_OP_EN.mp4' -ErrorAction SilentlyContinue | Select-Object FullName, Length", "workdir": "C:\\dgps4-a1"}
+OUT: count=85 bytes=484012981 |  | FullName                                                                                                         Length | --------                                                                                                         ------ | C:\dgps4-a1\work\fix05_a1\orig_videos\PUKEY_GODDESS_SHOT_TRICK\Content\Bacchus\Movie\Logo\T_PRERENDER_OP_EN.mp4 .715183 |  | 
+=== seq 551
+{"command": "python -c \"import imageio_ffmpeg, os; print(imageio_ffmpeg.get_ffmpeg_exe())\" 2>&1; Get-ChildItem C:\\Users\\RDP\\AppData\\Local\\Microsoft\\WinGet\\Packages -Directory -ErrorAction SilentlyContinue | Select-Object -First 10 Name; Get-ChildItem C:\\ProgramData\\chocolatey\\lib -Directory -ErrorAction SilentlyContinue | Select-Object -First 20 Name", "workdir": "C:\\dgps4-a1"}
+OUT: Traceback (most recent call last): |   File "<string>", line 1, in <module> | ModuleNotFoundError: No module named 'imageio_ffmpeg' |  | Name | ---- | 7zip.install | ant | apache-httpd | aria2 | awscli | azcopy10 | bazel | bicep | chocolatey | chocolatey-compatibility.extension | chocolatey-core.extension | chocolatey-windowsupdate.extension | cmake.install | composer | gradle | hg | imagemagick | imagemagick.app | InnoSetup | jq |  | 
+=== seq 565
+{"command": "cmake --build C:\\dgps4-a1\\work\\fix05_a1\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 3; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $out = & \"$bin\\dg_boot_logo_av_integration_tests.exe\" 2>&1; $rc=$LASTEXITCODE; $out | Out-File -Encoding utf8 \"$ev\\merged_dg_boot_logo_av_integration_tests_noenv.txt\"; \"rc=$rc\"; $out | Select-Object -Last 5", "timeout": 180000, "workdir": "C:\\dgps4-a1"}
+OUT: [0/2] Re-checking globbed directories... | [1/3] Building CXX object tests/ps4_app/CMakeFiles/dg_boot_logo_av_integration_tests.dir/test_boot_logo_av_integration.cpp.obj | [2/3] Linking CXX executable bin\dg_boot_logo_av_integration_tests.exe | rc=0 | [test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay |   skipped (set DG_VIDEO_ORIGINAL_DIR to run) | [test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track):
+... [truncated 2041 chars]
+~~~~
+
+
+## 34. ASSISTANT (seq 377, 2027-01-01T08:05:51Z)
+
+### Reasoning
+
+The extraction command still worked despite the traceback? It extracted 85 files (probably manifest summary failed due to missing ffprobe but mp4s extracted). Let me just run the same command; then verify count 85 and bytes 484012981. Note previous session had python packages maybe. Let's run extraction in background (it took some time) while rebuilding host tests.
+
+First, reconfigure build and build targets. work/fix05_a1/build_base exists from old RDP with CMakeCache referencing old source tree? Let me check CMakeCache for source dir & paths (should be C:/dgps4-a1/repo and OpenH264 paths under work/fix05_a1/src). Build dir restored at 07:57. Let me run cmake configure and build the targets, while extraction runs in background.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Start-Process -FilePath python -ArgumentList 'repo\\tools\\video\\extract_videos.py','--out-dir','C:\\dgps4-a1\\work\\fix05_a1\\orig_videos','--manifest','C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json','--no-ffprobe','--no-decode-check' -RedirectStandardOutput 'C:\\dgps4-a1\\work\\fix05_a1\\extract.out' -RedirectStandardError 'C:\\dgps4-a1\\work\\fix05_a1\\extract.err' -WindowStyle Hidden; Write-Output 'extract started'; Select-String -Path work\\fix05_a1\\build_base\\CMakeCache.txt -Pattern 'CMAKE_HOME_DIRECTORY|OPENH264|AAC_SRC|FDK' | Select-Object -First 12 | ForEach-Object { $_.Line }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+extract started
+//FDK-AAC include directory (contains aacdecoder_lib.h)
+DG_AAC_INCLUDE_DIR:PATH=C:/dgps4-a1/work/fix05_a1/src/fdk-aac-2.0.3
+//FDK-AAC static library path(s) (semicolon-separated list allowed)
+//OpenH264 include directory (contains codec_api.h)
+DG_OPENH264_INCLUDE_DIR:PATH=C:/dgps4-a1/work/fix05_a1/src/openh264-2.6.0/codec/api/wels
+//OpenH264 static library path(s) (semicolon-separated list allowed)
+DG_OPENH264_LIBRARY:STRING=C:/dgps4-a1/work/fix05_a1/openh264_host/libdg_openh264.a
+//Compile the in-tree FDK-AAC AAC-LC decoder wrapper
+//Compile the self-contained OpenH264 software video decode hook
+DG_VIDEO_ENABLE_OPENH264:BOOL=ON
+CMAKE_HOME_DIRECTORY:INTERNAL=C:/dgps4-a1/repo
+
+~~~~
+
+
+## 35. ASSISTANT (seq 387, 2027-01-01T08:05:55Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Get-Content work\\fix05_a1\\build_base\\CMakeCache.txt | Select-String -Pattern 'DG_VIDEO_ENABLE_AAC|DG_AAC_LIBRARY|OpenH264_SOURCE|AAC_SOURCE|DG_TARGET_PS4|CMAKE_BUILD_TYPE|CMAKE_CXX_COMPILER:' | ForEach-Object { $_.Line }; Get-ChildItem work\\fix05_a1\\aac_host, work\\fix05_a1\\openh264_host -ErrorAction SilentlyContinue | Select-Object FullName,Length", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:STRING=C:/mingw64/bin/g++.exe
+DG_AAC_LIBRARY:STRING=C:/dgps4-a1/work/fix05_a1/aac_host/libdg_aac.a
+DG_VIDEO_ENABLE_AAC:BOOL=ON
+//STRINGS property for variable: CMAKE_BUILD_TYPE
+CMAKE_BUILD_TYPE-STRINGS:INTERNAL=Debug;Release;RelWithDebInfo;MinSizeRel
+
+FullName                                                             Length
+--------                                                             ------
+C:\dgps4-a1\work\fix05_a1\aac_host\obj                               
+C:\dgps4-a1\work\fix05_a1\aac_host\aac-build.log                     86400
+C:\dgps4-a1\work\fix05_a1\aac_host\aac-host-build-info.txt           814
+C:\dgps4-a1\work\fix05_a1\aac_host\libdg_aac.a                       1241074
+C:\dgps4-a1\work\fix05_a1\openh264_host\compat                       
+C:\dgps4-a1\work\fix05_a1\openh264_host\generated                    
+C:\dgps4-a1\work\fix05_a1\openh264_host\obj                          
+C:\dgps4-a1\work\fix05_a1\openh264_host\libdg_openh264.a             586634
+C:\dgps4-a1\work\fix05_a1\openh264_host\openh264-build.log           28873
+C:\dgps4-a1\work\fix05_a1\openh264_host\openh264-host-build-info.txt 931
+
+
+~~~~
+
+
+## 36. ASSISTANT (seq 395, 2027-01-01T08:05:58Z)
+
+### Reasoning
+
+Libraries exist. Reconfigure cmake and build targets. Let me run cmake configure then build the 11 targets. Use foreground with 600s timeout.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; cmake -S C:\\dgps4-a1\\repo -B C:\\dgps4-a1\\work\\fix05_a1\\build_base 2>&1 | Select-Object -Last 12", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.
+-- dg_video: OpenH264 software decode hook enabled (C:/dgps4-a1/work/fix05_a1/src/openh264-2.6.0/codec/api/wels)
+-- dg_video: FDK-AAC software audio decoder enabled (C:/dgps4-a1/work/fix05_a1/src/fdk-aac-2.0.3/libAACdec/include;C:/dgps4-a1/work/fix05_a1/src/fdk-aac-2.0.3/libSYS/include)
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a1/repo/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (5.1s)
+-- Generating done (0.6s)
+-- Build files have been written to: C:/dgps4-a1/work/fix05_a1/build_base
+
+~~~~
+
+
+## 37. ASSISTANT (seq 405, 2027-01-01T08:06:08Z)
+
+### Reasoning
+
+Now build targets in background? Build takes maybe 2-4 min. Let's build the 11 targets with long timeout (600s), in foreground. Meanwhile extraction runs in background. Actually I can run build in background and check extraction; better: run build as background shell and monitor? Let's just run foreground with 600000 timeout.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; cmake --build C:\\dgps4-a1\\work\\fix05_a1\\build_base --target dg_video_payload_verify_tests dg_runtime_tests dg_ps4_video_presentation_tests dg_ps4_boot_logo_present_tests dg_ps4_movie_command_routing_tests dg_movie_audio_playback_tests dg_ps4_runtime_engine_tests dg_boot_logo_av_integration_tests dg_fix05_av_parity_tests dg_ps4_boot_logo_video_tests dg_video_ps4_tests 2>&1 | Select-Object -Last 12", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+[265/277] Linking CXX executable bin\dg_video_ps4_tests.exe
+[266/277] Linking CXX executable bin\dg_video_payload_verify_tests.exe
+[267/277] Linking CXX executable bin\dg_movie_audio_playback_tests.exe
+[268/277] Linking CXX executable bin\dg_ps4_video_presentation_tests.exe
+[269/277] Linking CXX executable bin\dg_runtime_tests.exe
+[270/277] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_movie_command_routing_tests.dir/test_movie_command_routing.cpp.obj
+[271/277] Linking CXX executable bin\dg_ps4_runtime_engine_tests.exe
+[272/277] Linking CXX executable bin\dg_fix05_av_parity_tests.exe
+[273/277] Linking CXX executable bin\dg_boot_logo_av_integration_tests.exe
+[274/277] Linking CXX executable bin\dg_ps4_boot_logo_video_tests.exe
+[275/277] Linking CXX executable bin\dg_ps4_boot_logo_present_tests.exe
+[276/277] Linking CXX executable bin\dg_ps4_movie_command_routing_tests.exe
+
+~~~~
+
+
+## 38. ASSISTANT (seq 415, 2027-01-01T08:09:25Z)
+
+### Reasoning
+
+All 11 targets built. Now check extraction status and run tests. Let me define evidence dir `repo/reports/evidence/fix05/agent1_r2` (this time committed on branch). Wait: is `reports/evidence` gitignored for *.log? Prior round used .log files in reports/evidence/fix05/agent1 and committed them? Let me check `git ls-files reports/evidence/fix05/agent1 | head`; and .gitignore. Earlier note: "fix05 helper a29: add evidence outputs as .txt (gitignore excludes *.log)". So use .txt for evidence. I'll save logs as .txt.
+
+Check extraction and run the no-env test first.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Get-Content work\\fix05_a1\\extract.out -Tail 5 -ErrorAction SilentlyContinue; Get-Content work\\fix05_a1\\extract.err -Tail 5 -ErrorAction SilentlyContinue; if (Test-Path work\\fix05_a1\\orig_videos) { Get-ChildItem work\\fix05_a1\\orig_videos -Recurse -Filter *.mp4 | Measure-Object -Property Length -Sum | ForEach-Object { \"orig count=$($_.Count) bytes=$($_.Sum)\" } }; Write-Output '---evidence tracked check---'; git -C repo ls-files reports/evidence/fix05/agent1 | Select-Object -First 5; git -C repo check-ignore -v reports/evidence/fix05/agent1_r2/x.txt reports/evidence/fix05/agent1_r2/x.log 2>&1 | Select-Object -First 4", "timeout": 60000}
+~~~~
+
+Output:
+
+~~~~
                ^^^^^^^^^^^^^^^^^^^^^
   File "C:\dgps4-a1\repo\tools\video\extract_videos.py", line 736, in build_summary
     vid = p["video"][0]
           ~^^^^^^^^^
 TypeError: 'NoneType' object is not subscriptable
+orig count=85 bytes=484012981
+---evidence tracked check---
+reports/evidence/fix05/agent1/regression_tests.txt
+reports/evidence/fix05/agent1/verify_a11_uniform720_vs_u720_payloads.txt
+reports/evidence/fix05/agent1/verify_action_manifest_vs_u720_payloads.txt
+reports/evidence/fix05/agent1/verify_u720_manifest_validation.txt
+reports/evidence/fix05/agent1/video_payload_verify_tests_deterministic.txt
+.gitignore:179:*.log	reports/evidence/fix05/agent1_r2/x.log
 
-Exit code: 1
 ~~~~
 
 
-## 42. ASSISTANT (seq 551, 2027-01-01T07:48:01Z)
+## 39. ASSISTANT (seq 425, 2027-01-01T08:09:29Z)
 
 ### Reasoning
 
-The extractor without ffprobe fails to build summary (needs ffprobe). Perhaps extraction still wrote the videos before failing? Let me check whether `orig_videos` was populated and its size. If yes, I can use the videos for the a26 test (which doesn't need the manifest). Let me check. Also find ffprobe maybe elsewhere (maybe downloaded by prior seasons into work?). Search the whole drive quickly? `Get-ChildItem C:\ -Filter ffprobe.exe -Recurse` too slow. Check `work/fix05_a1/src`? No. Check pip packages imageio-ffmpeg? Let me check `python -c "import imageio_ffmpeg"`. Alternatively check `C:\Users\RDP\AppData\Local\Microsoft\WinGet\Packages` or scoop shims.
+Extraction produced 85 originals totaling 484,012,981 B (matches owner report), though the manifest builder crashes at the end when ffprobe is missing (a known tool issue — the `--no-ffprobe --no-decode-check` path then hits `p["video"][0]` with None). That's actually a minor tool bug worth noting; maybe not fix required, just note. Could optionally check whether extract_videos.py should handle that gracefully, but not central.
 
-First check if videos got extracted.
+Note that the extraction error existed in previous session too. Fine.
 
-### Tool: shell (completed)
+Now run tests. Plan:
+1. `dg_video_payload_verify_tests` deterministic (no env).
+2. Real-media: env DG_VIDEO_VERIFY_TEST_MANIFEST=a11_u720.json, MOVIES=u720, ACTION_MANIFEST=action_manifest.json, EXPECT_FAILURES=0.
+3. CLI verify manifests: a11_u720 (85/85), u720_manifest (should reject escalated=19), action_manifest (19 failures), agent12_u720 (292017 B, 370f53cf) vs u720 payloads — expect 85/85 pass (check).
+4. `dg_boot_logo_av_integration_tests` no-env → PASS checks=0 rc=0 (this validates my fix).
+5. `dg_boot_logo_av_integration_tests` with DG_VIDEO_ORIGINAL_DIR=orig_videos → expect checks=772 rc=0 (~3.5 min) — run in background.
+6. Other suites: `dg_ps4_boot_logo_video_tests` (168 checks), `dg_ps4_boot_logo_present_tests` (126), `dg_ps4_movie_command_routing_tests` (799, with DG_VIDEO_ORIGINAL_DIR), `dg_video_ps4_tests` (24002 checks, maybe env DG_VIDEO_MOVIE_DIR/DG_VIDEO_ORIGINAL_DIR), `dg_movie_audio_playback_tests` (9780), `dg_runtime_tests` (6694), `dg_ps4_video_presentation_tests` (683), `dg_ps4_runtime_engine_tests` (?).
 
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a1\\work\\fix05_a1\\orig_videos -Recurse -Filter *.mp4 -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum | ForEach-Object { \"count=$($_.Count) bytes=$($_.Sum)\" }; Get-ChildItem C:\\dgps4-a1\\work\\fix05_a1\\orig_videos -Recurse -Filter 'T_PRERENDER_OP_EN.mp4' -ErrorAction SilentlyContinue | Select-Object FullName, Length", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-count=85 bytes=484012981
-
-FullName                                                                                                         Length
---------                                                                                                         ------
-C:\dgps4-a1\work\fix05_a1\orig_videos\PUKEY_GODDESS_SHOT_TRICK\Content\Bacchus\Movie\Logo\T_PRERENDER_OP_EN.mp4 .715183
-
-
-~~~~
+Let me check what env vars these tests expect (DG_VIDEO_ORIGINAL_DIR / DG_VIDEO_MOVIE_DIR / DG_VIDEO_PREPARED_DIR). grep in tests dir.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python -c \"import imageio_ffmpeg, os; print(imageio_ffmpeg.get_ffmpeg_exe())\" 2>&1; Get-ChildItem C:\\Users\\RDP\\AppData\\Local\\Microsoft\\WinGet\\Packages -Directory -ErrorAction SilentlyContinue | Select-Object -First 10 Name; Get-ChildItem C:\\ProgramData\\chocolatey\\lib -Directory -ErrorAction SilentlyContinue | Select-Object -First 20 Name", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1\\repo; git grep -n 'getenv(\"DG_' -- tests/ps4_app tests/video tests/runtime | Select-Object -First 40", "timeout": 30000}
 ~~~~
 
 Output:
 
 ~~~~
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ModuleNotFoundError: No module named 'imageio_ffmpeg'
-
-Name
-----
-7zip.install
-ant
-apache-httpd
-aria2
-awscli
-azcopy10
-bazel
-bicep
-chocolatey
-chocolatey-compatibility.extension
-chocolatey-core.extension
-chocolatey-windowsupdate.extension
-cmake.install
-composer
-gradle
-hg
-imagemagick
-imagemagick.app
-InnoSetup
-jq
-
+tests/ps4_app/fix05_av_parity_tests.cpp:1175:  const char* originalEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/ps4_app/fix05_av_parity_tests.cpp:1190:  if (const char* parityEnv = std::getenv("DG_FIX05_AV_PARITY_DIR");
+tests/ps4_app/test_boot_logo_av_integration.cpp:136:  if (const char* explicit_logo = std::getenv("DG_FIX05_LOGO_MP4");
+tests/ps4_app/test_boot_logo_av_integration.cpp:144:  if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/ps4_app/test_boot_logo_presentation_review.cpp:418:  if (const char* explicit_path = std::getenv("DG_FIX05_LOGO_MP4");
+tests/ps4_app/test_boot_logo_presentation_review.cpp:426:  if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/ps4_app/test_boot_logo_video.cpp:576:  if (const char* explicit_path = std::getenv("DG_FIX05_LOGO_MP4");
+tests/ps4_app/test_boot_logo_video.cpp:584:  if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/ps4_app/test_movie_command_routing.cpp:648:  if (const char* env = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/runtime/movie_audio_playback_tests.cpp:201:  const char* env = std::getenv("DG_VIDEO_MOVIE_DIR");
+tests/runtime/movie_audio_playback_tests.cpp:315:  const char* env = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/runtime/movie_audio_playback_tests.cpp:810:  const char* env = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/runtime/video_payload_verify_tests.cpp:339:  const char* manifestEnv = std::getenv("DG_VIDEO_VERIFY_TEST_MANIFEST");
+tests/runtime/video_payload_verify_tests.cpp:340:  const char* moviesEnv = std::getenv("DG_VIDEO_VERIFY_TEST_MOVIES");
+tests/runtime/video_payload_verify_tests.cpp:367:          std::getenv("DG_VIDEO_VERIFY_EXPECT_FAILURES")) {
+tests/runtime/video_payload_verify_tests.cpp:388:      std::getenv("DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST");
+tests/video/aac_decode_tests.cpp:250:  const char* origEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/video/aac_decode_tests.cpp:251:  const char* prepEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+tests/video/aac_decode_tests.cpp:412:  const char* origEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/video/aac_decode_tests.cpp:413:  const char* prepEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+tests/video/movie_audio_runtime_tests.cpp:143:  const char* dirEnv = std::getenv("DG_MOVIE_AUDIO_PCM_DIR");
+tests/video/mp4_movie_audio_source_tests.cpp:411:  const char* env = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/video/mp4_movie_audio_source_tests.cpp:667:  const char* env = std::getenv("DG_VIDEO_MOVIE_DIR");
+tests/video/ps4_backend_tests.cpp:511:  const char* media = std::getenv("DG_VIDEO_FFMPEG_TEST_MEDIA");
+tests/video/ps4_backend_tests.cpp:588:  const char* dirEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+tests/video/ps4_backend_tests.cpp:829:  const char* dirEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+tests/video/ps4_movie_audio_tests.cpp:347:  const char* dir = std::getenv("DG_MOVIE_AUDIO_PCM_DIR");
 
 ~~~~
 
 
-## 43. ASSISTANT (seq 565, 2027-01-01T07:48:05Z)
+## 40. ASSISTANT (seq 435, 2027-01-01T08:09:33Z)
 
 ### Reasoning
 
-Extraction succeeded: 85 original MP4s, 484,012,981 bytes total (matches owner report). Logo EN exists. No ffmpeg binary installed here, but the a26 test doesn't need ffmpeg (uses in-tree FDK/OpenH264); it computes reference PCM directly. Let's check whether a26 test needs DG_FIX05_LOGO_MP4 and DG_VIDEO_ORIGINAL_DIR: it locates by filename in original dir. Good.
+Let me start the long a26 real-media test in background, and run the quick deterministic tests + verifier CLI in parallel foreground.
 
-So:
-1. Rebuild `dg_boot_logo_av_integration_tests` with my fix.
-2. Run without env → expect PASS (skips localized hash checks, rc=0).
-3. Run with `DG_VIDEO_ORIGINAL_DIR=C:\dgps4-a1\work\fix05_a1\orig_videos` → expect PASS checks=772 (takes ~200s+ per owner; 219s). Worth doing for real verification of the merged tree with my fix and originals. Let me also run with env: `dg_ps4_movie_command_routing_tests` (799 checks), `dg_ps4_boot_logo_video_tests` (168 checks), `dg_video_ps4_tests` (24002 checks), `dg_ps4_boot_logo_present_tests` (126 checks). These would independently verify the owner's claims on the merged tree. Time budget: a26 test ~219s; video_ps4 maybe ~100s; boot_logo_video ~54s; routing maybe seconds; present ~? Let's do them.
+Evidence directory: repo/reports/evidence/fix05/agent1_r2/ with .txt files.
 
-Also need env `DG_VIDEO_MOVIE_DIR` for some? For boot_logo_video probably not; for routing env `DG_VIDEO_ORIGINAL_DIR` enough. For a26 test also needs? It copies original logo into temp app0 movie_68/69/70; uses manifest from repo (action policy) but only for catalog resolution... Wait, manifests: `loadRealManifest(service)` validates `analysis/video/prepared_movies_manifest.json` (85 entries). It resolved `movie_68` key lookup... does it check sha/bytes? Without verification (a26 test doesn't set verifyPayload), so action manifest metadata is used only for key/catalog (width/height may be read from manifest for preload? The test checks video_info 1920x1080 from decoded frames). Fine.
+First run quick tests:
+- dg_boot_logo_av_integration_tests no-env
+- dg_video_payload_verify_tests deterministic + real-media
+- CLI verifications of 4 manifests against u720 payloads
+- dg_ps4_boot_logo_video_tests, dg_ps4_boot_logo_present_tests, routing, etc.
 
-Also check `dg_ps4_boot_logo_present_tests` with originals env: 126 checks.
-
-Let me first rebuild the test and run default no-env. Then run env-gated suites. Let me rebuild.
-
-### Text
-
-85 original movies extracted (484,012,981 B). Now rebuild the fixed test and verify both no-env and real-media runs.
+Let me kick off real-media a26 in background first (it needs env DG_VIDEO_ORIGINAL_DIR).
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cmake --build C:\\dgps4-a1\\work\\fix05_a1\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 3; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $out = & \"$bin\\dg_boot_logo_av_integration_tests.exe\" 2>&1; $rc=$LASTEXITCODE; $out | Out-File -Encoding utf8 \"$ev\\merged_dg_boot_logo_av_integration_tests_noenv.txt\"; \"rc=$rc\"; $out | Select-Object -Last 5", "timeout": 180000, "workdir": "C:\\dgps4-a1"}
+{"background": true, "command": "New-Item -ItemType Directory -Force -Path C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2 | Out-Null; $env:DG_VIDEO_ORIGINAL_DIR='C:\\dgps4-a1\\work\\fix05_a1\\orig_videos'; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $t0=Get-Date; & \"$bin\\dg_boot_logo_av_integration_tests.exe\" *> \"$ev\\merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt\"; $rc=$LASTEXITCODE; $el=((Get-Date)-$t0).TotalSeconds; \"rc=$rc elapsed_s=$([math]::Round($el,1))\"; Get-Content \"$ev\\merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt\" | Select-Object -Last 8", "timeout": 600000}
 ~~~~
 
 Output:
 
 ~~~~
-[0/2] Re-checking globbed directories...
-[1/3] Building CXX object tests/ps4_app/CMakeFiles/dg_boot_logo_av_integration_tests.dir/test_boot_logo_av_integration.cpp.obj
-[2/3] Linking CXX executable bin\dg_boot_logo_av_integration_tests.exe
-rc=0
-[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
-  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
-[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
-  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
-dg_boot_logo_av_integration_tests: PASS checks=0
-
-~~~~
-
-
-## 44. ASSISTANT (seq 577, 2027-01-01T07:48:17Z)
-
-### Reasoning
-
-No-env now passes: rc=0, "PASS checks=0" (all real-media cases skipped). Good.
-
-Now run with `DG_VIDEO_ORIGINAL_DIR=C:\dgps4-a1\work\fix05_a1\orig_videos` in the background (takes ~220s+). Let me kick it off. Also run other env-gated suites after (routing 799, video_ps4 24002, boot_logo_video 168, boot_logo_present 126, av_parity maybe needs FFmpeg goldens; skip av_parity since no ffmpeg/goldens).
-
-Let me start the a26 real-media run in background and meanwhile do other checks (review code/source, verify ELF evidence files in repo, etc.).
-
-### Text
-
-No-env run now passes (rc=0). Kicking off the real-media run with the 85 extracted originals in the background while I review the owner's evidence.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "$env:DG_VIDEO_ORIGINAL_DIR='C:\\dgps4-a1\\work\\fix05_a1\\orig_videos'; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $t0=Get-Date; & \"$bin\\dg_boot_logo_av_integration_tests.exe\" *> \"$ev\\merged_dg_boot_logo_av_integration_tests_realmedia.txt\"; $rc=$LASTEXITCODE; $el=((Get-Date)-$t0).TotalSeconds; \"rc=$rc elapsed_s=$([math]::Round($el,1))\"; Get-Content \"$ev\\merged_dg_boot_logo_av_integration_tests_realmedia.txt\" | Select-Object -Last 12", "timeout": 600000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2d0389d5e0017jOb6ZD5SIX0N4).
-PID: 4572
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d0389d5e0017jOb6ZD5SIX0N4.out
+Command moved to the background (shell ID: sh_2d04c1ed3001chsniy3nz0YGLu).
+PID: 6072
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\7602ca3557dc40899b544a1b92f1242fac0e87c9\sh_2d04c1ed3001chsniy3nz0YGLu.out
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
@@ -3470,620 +2761,1648 @@ You will be notified automatically when the command finishes. The notification w
 Input:
 
 ~~~~
-{"command": "Get-Content C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis\\build-info.txt -ErrorAction SilentlyContinue; \"--- SHA256SUMS:\"; Get-Content C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis\\SHA256SUMS.txt -ErrorAction SilentlyContinue | Select-Object -First 25", "workdir": "C:\\dgps4-a1"}
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; Remove-Item Env:DG_VIDEO_ORIGINAL_DIR,Env:DG_VIDEO_VERIFY_TEST_MANIFEST,Env:DG_VIDEO_VERIFY_TEST_MOVIES,Env:DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST,Env:DG_VIDEO_VERIFY_EXPECT_FAILURES -ErrorAction SilentlyContinue; & \"$bin\\dg_boot_logo_av_integration_tests.exe\" *> \"$ev\\merged_a26_noenv_dg_boot_logo_av_integration_tests.txt\"; \"a26_noenv_rc=$LASTEXITCODE\"; Get-Content \"$ev\\merged_a26_noenv_dg_boot_logo_av_integration_tests.txt\" -Tail 3; & \"$bin\\dg_video_payload_verify_tests.exe\" *> \"$ev\\merged_video_payload_verify_tests_deterministic.txt\"; \"verify_det_rc=$LASTEXITCODE\"; Get-Content \"$ev\\merged_video_payload_verify_tests_deterministic.txt\" -Tail 2; $env:DG_VIDEO_VERIFY_TEST_MANIFEST=\"$w\\a11_u720.json\"; $env:DG_VIDEO_VERIFY_TEST_MOVIES=\"$w\\u720\"; $env:DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST=\"$w\\action_manifest.json\"; $env:DG_VIDEO_VERIFY_EXPECT_FAILURES='0'; & \"$bin\\dg_video_payload_verify_tests.exe\" *> \"$ev\\merged_video_payload_verify_tests_realmedia.txt\"; \"verify_real_rc=$LASTEXITCODE\"; Get-Content \"$ev\\merged_video_payload_verify_tests_realmedia.txt\" -Tail 6; Remove-Item Env:DG_VIDEO_VERIFY_TEST_MANIFEST,Env:DG_VIDEO_VERIFY_TEST_MOVIES,Env:DG_VIDEO_VERIFY_TEST_ACTION_MANIFEST,Env:DG_VIDEO_VERIFY_EXPECT_FAILURES -ErrorAction SilentlyContinue", "timeout": 400000}
 ~~~~
 
 Output:
 
 ~~~~
-openorbis_version=unknown
-openorbis_sha256=unknown
-toolchain_root=/c/dgps4-a44/work/openorbis/OpenOrbis/PS4Toolchain
-host=MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64
-platform_tools=windows
-compiler=clang version 20.1.8
-linker=LLD 20.1.8 (compatible with GNU linkers)
-cmake=cmake version 3.31.6
-cmake_generator=Ninja
-content_id=IV0000-DGOD00001_00-DRUNKENGODDESS00
-title_id=DGOD00001
-title=Drunken Goddess Reflux
-version=1.00
-pkgtool_compat_libdir=none
-dotnet_roll_forward=Major
-dotnet_globalization_invariant=1
-render_ps4_gnm=ON
-gnm_backend=opengnm
-libdg_openh264_orbis_bytes=680894
-libdg_openh264_orbis_sha256=b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6
-video_decoder_backend=ps4-openh264-software-decode
-audio_decoder_backend=fdk-aac-v2.0.3-orbis
-libdg_aac_orbis_bytes=1384316
-libdg_aac_orbis_sha256=20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1
-psbc_bytes=91372661
-psbc_sha256=fc3c40500ec32e8627fe96bbc9f6c4e3cccd1a03b0f48a3aae4671b6fd704f01
-libopengnm_bytes=440932
-libopengnm_sha256=fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f
-shader_manifest_sha256=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2
-shader_sb_count=7
-shaders_console_path=/app0/assets/shaders
-elf_bytes=10182712
-elf_sha256=eb2b055f0f098d405ad53bf67ad3734f433f0c482584939f0e4dd250e3988fde
-oelf_bytes=10433256
-oelf_sha256=97dc2ba2b5da177a6fc4c2bd68e4a11bff15e4a2fd612a33581e6644501d0a9f
-eboot_bytes=8364176
-eboot_sha256=42b18333cb3a3c5e50207d9b04f35a42e6198ebaedc738cf4fa45ff82e1a59ac
-pkg_bytes=10944512
-pkg_sha256=baca4a5e8e2e6ec78171db7fd4be6d1d8fdafd22f9425fda9ebda0d784e54842
-pkg_validate_ok_checks=28
-packaging=ok
---- SHA256SUMS:
-baca4a5e8e2e6ec78171db7fd4be6d1d8fdafd22f9425fda9ebda0d784e54842 *IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
-eb2b055f0f098d405ad53bf67ad3734f433f0c482584939f0e4dd250e3988fde *drunken_goddess.elf
-97dc2ba2b5da177a6fc4c2bd68e4a11bff15e4a2fd612a33581e6644501d0a9f *drunken_goddess.oelf
-42b18333cb3a3c5e50207d9b04f35a42e6198ebaedc738cf4fa45ff82e1a59ac *drunken_goddess.eboot.bin
-4899906639471e337887c4df887abc4a18802d6204a3fe1c457c72f7deb85662 *drunken_goddess.readelf-header.txt
-93a31f7473dd4ac0df55693cf000b26a192740d4be5bb5bc86ccd330e693d7c1 *drunken_goddess.oelf-header.txt
-f5014373bd948df3eb129044028ade5f0e31f5fb5862de7ba09505bc806032c4 *drunken_goddess.imports.txt
-406c96aab5027e6f19427b2aef0dbe2a7b6d9c206daee1978789e5b625719615 *drunken_goddess.pkg-build.txt
-b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6 *libdg_openh264_orbis.a
-20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1 *libdg_aac_orbis.a
-a7b3892a7b29958de30d4d9ce3174f1c3eb16c96319ea875224383d67836fd3c *video-closure.txt
-484956247c567ca11d90f6265b4a4ce7a032d607f672d2b4c2a2e989912d1b8d *aac-closure.txt
-17179e2bddb68760b6cad77e49f8772b990a18b12661e19c4b284b0c0acd4879 *build-info.txt
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *create-fself.log
-70b5e03c74ae863dc40e72c38cd7a3c837f334f8e20b1f194909b7a26080dea6 *icon.log
-64edffd4fc87d30e1c7f5ce1b527d1fca9b8b29e553f04ae1b23942c90350f46 *cmake-configure.log
-c324b6f28ea3d5419e946846af67e0634b91d82f21c6ea168f3d83fa13260f7c *cmake-build.log
-8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 *shader-manifest.json
-b8fc49d85fd43b84856169b15de705f7f50f5af1b2dfb4a666fd2d26ca5e9dff *psbc-build-info.txt
-8e0869cf4ab04746886b7c607a9d6fd38ecca939694faef56d4988287b4ff1fe *opengnm-ps4-build-info.txt
-be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 *app0/assets/shaders/clear.frag.sb
-7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d *app0/assets/shaders/dg_2d.vert.sb
-411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192 *app0/assets/shaders/dg_2d.frag.sb
-dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c *app0/assets/shaders/tri_static.vert.sb
-a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f *ap
-... [truncated 38 chars]
+a26_noenv_rc=0
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+dg_boot_logo_av_integration_tests: PASS checks=0
+verify_det_rc=0
+[test] videoServiceFailClosedPreload
+[video_payload_verify] checks=98 failures=0
+verify_real_rc=0
+[test] videoServiceFailClosedPreload
+[test] manifestVerifierRealMedia
+manifest=C:\dgps4-a1\work\fix05_a1\a11_u720.json movies_root=C:\dgps4-a1\work\fix05_a1\u720 videos=85 passed=85 failed=0 inspected=85 non_iso_skipped=0
+service_verified_preload index=0 dims=1280x720 frames=26
+service_action_manifest_fail_closed=yes
+[video_payload_verify] checks=122 failures=0
+
 ~~~~
 
 
-## 45. ASSISTANT (seq 593, 2027-01-01T07:48:21Z)
+## 41. ASSISTANT (seq 449, 2027-01-01T08:09:40Z)
 
 ### Reasoning
 
-The owner's evidence files are referenced from their RDP path `C:/dgps4-a44/...`; SHA256SUMS lists hashes for binaries not committed (correctly, since binaries are original/build outputs and shouldn't be committed). Let me verify what evidence files exist on the delivered branch and whether `SHA256SUMS.txt` matches the committed text files. Let me check `reports/evidence/fix05/owner/orbis` in my merged working tree; run a hash check for the files present there (excluding binaries not in repo). This validates internal consistency of evidence at least.
+- a26 no-env: rc=0 PASS checks=0 (fix works; previously failed 6 assertions).
+- payload verify deterministic: 98 checks PASS rc=0.
+- real-media: 122 checks PASS, 85/85 passed, rc=0.
 
-Let me also check `elf_decode_closure_agent12.json`.
+Now run the verifier CLI against all four manifests: a11_u720 (expect 85 pass), agent12_u720 (370f53cf, expect 85 pass), action_manifest (expect 19 fail), u720_manifest (expect rejection due to escalated=19). Save outputs to evidence .txt.
 
-Meanwhile the real-media test is running in background.
+Also run other host suites (video_ps4, boot_logo_video, boot_logo_present, routing, runtime, presentation, movie_audio_playback) with proper env in parallel/foreground. But a26 realmedia is running in background using CPU; tests may still be fine.
 
-Let me do a quick check of the committed owner evidence files vs SHA256SUMS.
+Let me run the CLI verifications and then the suites.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "$d='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis'; Get-ChildItem $d -File | Select-Object Name, Length | Format-Table -AutoSize | Out-String -Width 160; $ok=0;$bad=0;$miss=0; Get-Content \"$d\\SHA256SUMS.txt\" | ForEach-Object { if($_ -match '^([0-9a-f]{64}) \\*(.+)$'){ $h=$Matches[1]; $n=$Matches[2]; $p=Join-Path $d ($n -replace '/','\\'); if(Test-Path $p){ $a=(Get-FileHash $p -Algorithm SHA256).Hash.ToLower(); if($a -eq $h){$ok++}else{$bad++; \"MISMATCH $n\"} } else { $miss++ } } }; \"SHA256SUMS check: ok=$ok bad=$bad missing(binary-not-committed)=$miss\"", "workdir": "C:\\dgps4-a1"}
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; & \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\a11_u720.json\" --movies-root \"$w\\u720\" *> \"$ev\\cli_a11_u720_vs_u720_payloads.txt\"; \"a11_rc=$LASTEXITCODE\"; Get-Content \"$ev\\cli_a11_u720_vs_u720_payloads.txt\" -Tail 4; & \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\agent12_u720.json\" --movies-root \"$w\\u720\" *> \"$ev\\cli_agent12_u720_vs_u720_payloads.txt\"; \"a12_rc=$LASTEXITCODE\"; Get-Content \"$ev\\cli_agent12_u720_vs_u720_payloads.txt\" -Tail 4; & \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\action_manifest.json\" --movies-root \"$w\\u720\" --expect-failures 19 *> \"$ev\\cli_action_manifest_vs_u720_payloads.txt\"; \"action_rc=$LASTEXITCODE\"; Get-Content \"$ev\\cli_action_manifest_vs_u720_payloads.txt\" -Tail 3; & \"$bin\\dg_video_payload_verify_tests.exe\" --manifest \"$w\\u720_manifest.json\" --movies-root \"$w\\u720\" *> \"$ev\\cli_u720_manifest_vs_u720_payloads.txt\"; \"u720_rc=$LASTEXITCODE\"; Get-Content \"$ev\\cli_u720_manifest_vs_u720_payloads.txt\" -Tail 4", "timeout": 400000}
 ~~~~
 
 Output:
 
 ~~~~
+a11_rc=0
+passed=85
+failed=0
+inspected=85
+non_iso_skipped=0
+a12_rc=0
+passed=85
+failed=0
+inspected=85
+non_iso_skipped=0
+action_rc=0
+FAIL index=70 filename=T_PRERENDER_OP_SC.mp4 bytes=20171956 path=C:/dgps4-a1/work/fix05_a1/u720/movies/movie_70.mp4 detail=6 manifest/payload mismatches: bytes: manifest=53918832 payload=20171956; sha256: manifest=a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a payload=bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a; width: manifest=1920 payload=1280; height: manifest=1080 payload=720; sync_samples: manifest=33 payload=59; level: manifest=42 payload=40
+FAIL index=83 filename=T_PRERENDER_CRIME.mp4 bytes=2360270 path=C:/dgps4-a1/work/fix05_a1/u720/movies/movie_83.mp4 detail=6 manifest/payload mismatches: bytes: manifest=11957809 payload=2360270; sha256: manifest=beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d payload=342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd; width: manifest=1920 payload=1280; height: manifest=1080 payload=720; sync_samples: manifest=7 payload=5; level: manifest=42 payload=40
+FAIL index=84 filename=T_PRERENDER_PUNISHMENT.mp4 bytes=3415819 path=C:/dgps4-a1/work/fix05_a1/u720/movies/movie_84.mp4 detail=6 manifest/payload mismatches: bytes: manifest=11977261 payload=3415819; sha256: manifest=2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98 payload=fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74; width: manifest=1920 payload=1280; height: manifest=1080 payload=720; sync_samples: manifest=7 payload=6; level: manifest=42 payload=40
+u720_rc=1
+pack_digest_matched=true
+declared_pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+computed_pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa
+error[0]=summary.escalated: must be 0 (got 19)
+
+~~~~
+
+
+## 42. ASSISTANT (seq 459, 2027-01-01T08:09:46Z)
+
+### Reasoning
+
+Excellent results:
+- a11_u720: 85/85 passed rc=0
+- agent12_u720 (292017 B sha 370f53cf, matched payload manifest): 85/85 passed rc=0
+- action_manifest: 19 expected failures, rc=0
+- u720_manifest: rejected (escalated=19), rc=1, pack digest matches a670e088.
+
+This is a valuable new finding for round 2: the committed regenerated uniform720 manifest `prepared_movies_manifest.uniform720.json` (agent12 @56097fe2, 292017 B sha 370f53cf, pack_digest a670e088) passes 85/85 with my verifier against the bundle-uniform720-v2 payloads — so it's the shippable matched manifest pair.
+
+Now run other test suites. Check env needs:
+- `dg_ps4_boot_logo_video_tests`: DG_VIDEO_ORIGINAL_DIR for real logo (168 checks on originals? or 168 without?). Earlier a2 said boot_logo_video 168 (real logo 973f frame0 32731f4b) probably with originals.
+- `dg_ps4_boot_logo_present_tests`: 126 checks with originals.
+- `dg_ps4_movie_command_routing_tests`: 799 checks with originals likely.
+- `dg_video_ps4_tests`: 24002 checks on 85 originals + prepared movies (needs DG_VIDEO_ORIGINAL_DIR + DG_VIDEO_MOVIE_DIR? or prepared pack? a2 said video_ps4 24002 (aac 85/84/1 failed=0; real-movies 85 failed=0 8811f)). Possibly also needs prepared movies dir (DG_VIDEO_MOVIE_DIR=u720?) Let's check ps4_backend_tests around lines 588 and 829 and what counts change.
+- `dg_movie_audio_playback_tests`: 9780 checks (logo 1946000f sha ca3949c3, prepared movie_00/01/68...). Needs DG_VIDEO_ORIGINAL_DIR and DG_VIDEO_MOVIE_DIR (u720? or prepared720 pack?). The test expects prepared pack (movie dir) — tests/runtime/movie_audio_playback_tests.cpp line 201 uses DG_VIDEO_MOVIE_DIR. What is movie dir layout? probably directory with movie_XX.mp4. Let me check lines around 200-230 & 315 & 810.
+- `dg_runtime_tests`: 6694 checks maybe no env needed.
+- `dg_ps4_video_presentation_tests`: 683.
+- `dg_ps4_runtime_engine_tests`: with env? a2 said runtime 6694 ALL PASS (that might be dg_ps4_runtime_engine_tests). Let me just run them with DG_VIDEO_ORIGINAL_DIR + DG_VIDEO_MOVIE_DIR=u720/movies and see. First inspect the env handling quickly to know expected dirs.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; (Get-Content tests\\runtime\\movie_audio_playback_tests.cpp)[196..225] | ForEach-Object -Begin {$n=197} -Process { \"$n`: $_\"; $n++ }; Write-Output '---'; (Get-Content tests\\video\\ps4_backend_tests.cpp)[583..605] | ForEach-Object -Begin {$n=584} -Process { \"$n`: $_\"; $n++ }; Write-Output '---'; (Get-Content tests\\video\\ps4_backend_tests.cpp)[824..845] | ForEach-Object -Begin {$n=825} -Process { \"$n`: $_\"; $n++ }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+197: // ---------------------------------------------------------------------------
+198: // Prepared uniform720 pack (edit list media_time=1024, tail zero padding)
+199: // ---------------------------------------------------------------------------
+200: void testPlaybackPreparedPack() {
+201:   const char* env = std::getenv("DG_VIDEO_MOVIE_DIR");
+202:   if (env == nullptr || env[0] == '\0') {
+203:     std::cout << "playback_prepared: skipped (DG_VIDEO_MOVIE_DIR not set)\n";
+204:     return;
+205:   }
+206:   if (!aacDecoderCompiled()) {
+207:     std::cout << "playback_prepared: skipped (DG_VIDEO_ENABLE_AAC=OFF)\n";
+208:     return;
+209:   }
+210:   namespace fs = std::filesystem;
+211:   struct Expected {
+212:     const char* name;
+213:     uint64_t frames;
+214:     uint64_t tailZeros;
+215:     const char* fnv;
+216:   };
+217:   // 52 AUs*1024 - headTrim 2048 = 51200 raw frames -> 800 zero-padded frames
+218:   // of the 52000-frame presentation; movie_01: 111 AUs -> 384; movie_68:
+219:   // 1902 AUs - 2048 = 1945600 raw -> 400. (tailZeroFrames is cumulative over
+220:   // deliveries, so these are the full-drain values.)
+221:   const Expected expected[] = {
+222:       {"movie_00.mp4", 52000, 800, "65f1b509c0659983"},
+223:       {"movie_01.mp4", 112000, 384, "a2d00c698de50b83"},
+224:       {"movie_68.mp4", 1946000, 400, "b0ce52ee0aa98ed8"},
+225:   };
+226:   std::error_code ec;
+---
+584: // determinism, and runs RGBA8/NV12 output checks on the first movie.
+585: // Skipped when DG_VIDEO_MOVIE_DIR is unset or OpenH264 is not compiled in.
+586: void testPs4OpenH264RealMovies() {
+587:   const bool openh264 = ps4OpenH264HookCompiled();
+588:   const char* dirEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+589:   if (!openh264 || dirEnv == nullptr || dirEnv[0] == '\0') {
+590:     std::cout << "ps4_openh264_real_movies: skipped ("
+591:               << (!openh264 ? "DG_VIDEO_ENABLE_OPENH264=OFF"
+592:                             : "DG_VIDEO_MOVIE_DIR unset")
+593:               << ")\n";
+594:     return;
+595:   }
+596: 
+597:   namespace fs = std::filesystem;
+598:   const auto start = std::chrono::steady_clock::now();
+599:   std::error_code ec;
+600:   const fs::path dir(dirEnv);
+601:   CHECK_MSG(fs::is_directory(dir, ec),
+602:             std::string("DG_VIDEO_MOVIE_DIR is not a directory: ") + dirEnv);
+603:   if (!fs::is_directory(dir, ec)) {
+604:     return;
+605:   }
+606: 
+---
+825: // full sequential decode for clips <= 60 frames. Skipped when
+826: // DG_VIDEO_ORIGINAL_DIR is unset or OpenH264 is not compiled in.
+827: void testPs4OpenH264OriginalMovies() {
+828:   const bool openh264 = ps4OpenH264HookCompiled();
+829:   const char* dirEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+830:   if (!openh264 || dirEnv == nullptr || dirEnv[0] == '\0') {
+831:     std::cout << "ps4_openh264_original_movies: skipped ("
+832:               << (!openh264 ? "DG_VIDEO_ENABLE_OPENH264=OFF"
+833:                             : "DG_VIDEO_ORIGINAL_DIR unset")
+834:               << ")\n";
+835:     return;
+836:   }
+837:   namespace fs = std::filesystem;
+838:   const auto start = std::chrono::steady_clock::now();
+839:   std::error_code ec;
+840:   const fs::path dir(dirEnv);
+841:   CHECK_MSG(fs::is_directory(dir, ec),
+842:             std::string("DG_VIDEO_ORIGINAL_DIR is not a directory: ") +
+843:                 dirEnv);
+844:   if (!fs::is_directory(dir, ec)) {
+845:     return;
+846:   }
+
+~~~~
+
+
+## 43. ASSISTANT (seq 470, 2027-01-01T08:09:51Z)
+
+### Reasoning
+
+DG_VIDEO_MOVIE_DIR expects directory containing movie_00.mp4 etc. → use `C:\dgps4-a1\work\fix05_a1\u720\movies`. DG_VIDEO_ORIGINAL_DIR → orig_videos (recursive search).
+
+Now run suites with env:
+1. dg_ps4_boot_logo_video_tests (with originals).
+2. dg_ps4_boot_logo_present_tests (with originals).
+3. dg_ps4_movie_command_routing_tests (with originals).
+4. dg_movie_audio_playback_tests (with originals + movies).
+5. dg_runtime_tests (?).
+6. dg_ps4_video_presentation_tests.
+7. dg_video_ps4_tests (with originals + movies).
+8. dg_ps4_runtime_engine_tests.
+
+The a26 realmedia test is running in background; CPU contention is fine but dg_video_ps4_tests may be heavy. Let me run 1-3 first, then 4, then 7, 8, 5, 6.
+
+I need to keep track: env vars are per-shell process; each shell call is separate pwsh. I'll set env in each command.
+
+Let's run 1-3 sequentially in one call with timeout 600s.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $env:DG_VIDEO_ORIGINAL_DIR=\"$w\\orig_videos\"; $env:DG_VIDEO_MOVIE_DIR=\"$w\\u720\\movies\"; foreach ($t in 'dg_ps4_boot_logo_present_tests','dg_ps4_boot_logo_video_tests','dg_ps4_movie_command_routing_tests') { $t0=Get-Date; & \"$bin\\$t.exe\" *> \"$ev\\merged_${t}_realmedia.txt\"; $rc=$LASTEXITCODE; $el=[math]::Round(((Get-Date)-$t0).TotalSeconds,1); \"$t rc=$rc elapsed=$el :: $((Get-Content \"$ev\\merged_${t}_realmedia.txt\" -Tail 1))\" }", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+dg_ps4_boot_logo_present_tests rc=0 elapsed=0.4 :: dg_ps4_boot_logo_present_tests: PASS checks=66
+dg_ps4_boot_logo_video_tests rc=0 elapsed=1.2 :: dg_ps4_boot_logo_video_tests: PASS checks=127
+dg_ps4_movie_command_routing_tests rc=0 elapsed=15.8 :: dg_ps4_movie_command_routing_tests: PASS checks=799
+
+~~~~
+
+
+## 44. ASSISTANT (seq 480, 2027-01-01T08:10:13Z)
+
+### Reasoning
+
+Interesting: boot_logo_present 66 (not 126) and boot_logo_video 127 (not 168) with env — probably env var names differ (DG_FIX05_LOGO_MP4 or maybe they didn't find originals under nested dir so some parts skipped). Let me check those logs to see which parts ran/skipped. Not critical; they PASS.
+
+Let me check logs briefly and run next suites: movie_audio_playback (may take a while), dg_runtime_tests, dg_ps4_video_presentation_tests, dg_ps4_runtime_engine_tests, dg_video_ps4_tests. Also check background a26 status (will be notified).
+
+Let me view tails of the three logs.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; foreach ($f in 'merged_dg_ps4_boot_logo_present_tests_realmedia.txt','merged_dg_ps4_boot_logo_video_tests_realmedia.txt','merged_dg_ps4_movie_command_routing_tests_realmedia.txt') { Write-Output \"=== $f\"; Get-Content \"$ev\\$f\" | Select-Object -Last 14 }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+=== merged_dg_ps4_boot_logo_present_tests_realmedia.txt
+[test] boot logo frames are presented through Ps4VideoPresentation/Ps4VideoPresenter during RuntimeEngine::start() (fake decode hook)
+  fake: boot_ticks=109 uploads=10 presents=60 movie_draws=60 movie_skips=0 texture_creates=1 texture_updates=9 texture_destroys=1 closed=1 presentation_ticks=60 presented_ticks=60
+[test] real original boot logo presents through the unified presenter during RuntimeEngine::start() (OpenH264)
+real-logo: skipped (set DG_FIX05_LOGO_MP4 or DG_VIDEO_ORIGINAL_DIR to run)
+dg_ps4_boot_logo_present_tests: PASS checks=66
+=== merged_dg_ps4_boot_logo_video_tests_realmedia.txt
+[test] ConvertedBootMediaPlayer delegates to BootLogoVideoBackend
+[test] VideoServiceBootLogoBackend drives VideoService (fake PS4 hook)
+[test] RuntimeEngine reuses single shared VideoService and boot logo backend
+[test] real original boot logo decode through shared VideoService + RuntimeEngine
+real-logo: skipped (set DG_FIX05_LOGO_MP4 or DG_VIDEO_ORIGINAL_DIR to run)
+dg_ps4_boot_logo_video_tests: PASS checks=127
+=== merged_dg_ps4_movie_command_routing_tests_realmedia.txt
+[test] EventRouter movie/wait capability filter keeps other events truthfully unrouted
+[test] comic movie data-asset aliases match recovered comic_movies.json
+comic-alias: checked=11 json_sha256=0f487b3c9ab79b87b5c2295e1cabb87e3c93c34e041f59b46a049b7b09242ed6
+[test] MoviePresentationService state machine over synthetic 10-frame movie
+synthetic: fullscreen_wait steps=10 presented=10 uploads=10 stops=1
+[test] real original movie decode through recovered scripts (OpenH264 + VideoService + RuntimeEngine)
+real-movies: source=Fam/T_FAM_RULE_CUTIN.mp4 bytes=653707 sha256=0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604 -> app0/movies/movie_51.mp4
+real-movies: source=Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 bytes=15337586 sha256=8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7 -> app0/movies/movie_09.mp4
+real-movies: source=Event/T_SPECIALART_000.mp4 bytes=6974345 sha256=ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7 -> app0/movies/movie_10.mp4
+real-movies: script=CS_Battle_FamRule_CutIn key=/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.T_FAM_RULE_CUTIN ticks=42 presented=42 uploads=42 last_frame=41 ends=1 auto_stops=1
+real-movies: script=CS_EVENT_END05_00 key=/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.T_PRERENDER_TOILET_STAIRS_DEATH wait_ticks=270 presented_delta=270 upload_delta=270 uploads_at_resolution=312 last_frame=269 wait_resumes=1 finished=2
+real-movies: script=CS_Search_FamRoomDocuments key=/Game/Bacchus/Movie/Event/T_SPECIALART_000 ticks=144 presented_delta=144 last_frame=143 routed_delta=6 unrouted_delta=20
+dg_ps4_movie_command_routing_tests: PASS checks=799
+
+~~~~
+
+
+## 45. ASSISTANT (seq 490, 2027-01-01T08:10:16Z)
+
+### Reasoning
+
+The present/video tests skipped real logo because they need DG_FIX05_LOGO_MP4 or DG_VIDEO_ORIGINAL_DIR — wait, DG_VIDEO_ORIGINAL_DIR was set to orig_videos but they still skipped. Perhaps those tests resolve original path differently (explicit logo file env only, or use default cache location). Let me look at test_boot_logo_video.cpp around line 576-600 and test_boot_logo_presentation_review.cpp 418-440.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; (Get-Content tests\\ps4_app\\test_boot_logo_video.cpp)[570..605] | ForEach-Object -Begin {$n=571} -Process { \"$n`: $_\"; $n++ }; Write-Output '---'; (Get-Content tests\\ps4_app\\test_boot_logo_presentation_review.cpp)[412..448] | ForEach-Object -Begin {$n=413} -Process { \"$n`: $_\"; $n++ }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+571:     CHECK(late_engine.videoService() == nullptr);
+572:   }
+573: }
+574: 
+575: std::string findRealLogoPath() {
+576:   if (const char* explicit_path = std::getenv("DG_FIX05_LOGO_MP4");
+577:       explicit_path != nullptr && explicit_path[0] != '\0') {
+578:     if (std::filesystem::exists(explicit_path)) {
+579:       return std::filesystem::path(explicit_path).generic_string();
+580:     }
+581:     std::cout << "real-logo: DG_FIX05_LOGO_MP4 set but missing: "
+582:               << explicit_path << "\n";
+583:   }
+584:   if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+585:       original_dir != nullptr && original_dir[0] != '\0') {
+586:     const std::filesystem::path base(original_dir);
+587:     const std::filesystem::path candidates[] = {
+588:         base / "Logo" / kLogoKey,
+589:         base / kLogoKey,
+590:     };
+591:     for (const auto& candidate : candidates) {
+592:       if (std::filesystem::exists(candidate)) {
+593:         return candidate.generic_string();
+594:       }
+595:     }
+596:   }
+597:   const std::filesystem::path cache_default =
+598:       "C:/dgps4-cache/analysis/video/PUKEY_GODDESS_SHOT_TRICK/Content/"
+599:       "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4";
+600:   if (std::filesystem::exists(cache_default)) {
+601:     return cache_default.generic_string();
+602:   }
+603:   return {};
+604: }
+605: 
+606: void test_real_original_logo_decode() {
+---
+413:   CHECK(!engine.initialized());
+414:   CHECK(engine.videoService() == nullptr);
+415: }
+416: 
+417: std::string findRealLogoPath() {
+418:   if (const char* explicit_path = std::getenv("DG_FIX05_LOGO_MP4");
+419:       explicit_path != nullptr && explicit_path[0] != '\0') {
+420:     if (std::filesystem::exists(explicit_path)) {
+421:       return std::filesystem::path(explicit_path).generic_string();
+422:     }
+423:     std::cout << "real-logo: DG_FIX05_LOGO_MP4 set but missing: "
+424:               << explicit_path << "\n";
+425:   }
+426:   if (const char* original_dir = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+427:       original_dir != nullptr && original_dir[0] != '\0') {
+428:     const std::filesystem::path base(original_dir);
+429:     const std::filesystem::path candidates[] = {
+430:         base / "Logo" / kLogoKey,
+431:         base / kLogoKey,
+432:     };
+433:     for (const auto& candidate : candidates) {
+434:       if (std::filesystem::exists(candidate)) {
+435:         return candidate.generic_string();
+436:       }
+437:     }
+438:   }
+439:   const std::filesystem::path cache_default =
+440:       "C:/dgps4-cache/analysis/video/PUKEY_GODDESS_SHOT_TRICK/Content/"
+441:       "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4";
+442:   if (std::filesystem::exists(cache_default)) {
+443:     return cache_default.generic_string();
+444:   }
+445:   return {};
+446: }
+447: 
+448: void test_real_original_logo_presents_during_engine_start() {
+449:   std::cout << "[test] real original boot logo presents through the unified "
+
+~~~~
+
+
+## 46. ASSISTANT (seq 500, 2027-01-01T08:10:19Z)
+
+### Reasoning
+
+They expect DG_VIDEO_ORIGINAL_DIR to point directly to the dir containing Logo/T_PRERENDER_OP_EN.mp4, i.e. `...\orig_videos\PUKEY_GODDESS_SHOT_TRICK\Content\Bacchus\Movie`. Or set DG_FIX05_LOGO_MP4 to the explicit file. Re-run those two with DG_FIX05_LOGO_MP4 pointing to the logo file (and DG_VIDEO_ORIGINAL_DIR still set for routing). Let me re-run with DG_VIDEO_ORIGINAL_DIR set to the Movie directory instead (which is what a2 likely used: `orig_videos/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie`). Check that path exists and re-run present/video tests.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $md=\"$w\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\"; Test-Path \"$md\\Logo\\T_PRERENDER_OP_EN.mp4\"; $env:DG_VIDEO_ORIGINAL_DIR=$md; $env:DG_VIDEO_MOVIE_DIR=\"$w\\u720\\movies\"; foreach ($t in 'dg_ps4_boot_logo_present_tests','dg_ps4_boot_logo_video_tests') { $t0=Get-Date; & \"$bin\\$t.exe\" *> \"$ev\\merged_${t}_realmedia.txt\"; $rc=$LASTEXITCODE; $el=[math]::Round(((Get-Date)-$t0).TotalSeconds,1); \"$t rc=$rc elapsed=$el :: $((Get-Content \"$ev\\merged_${t}_realmedia.txt\" -Tail 1))\"; Get-Content \"$ev\\merged_${t}_realmedia.txt\" | Select-String 'real-logo|real original' | Select-Object -First 4 | ForEach-Object { '  ' + $_.Line } }", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+True
+dg_ps4_boot_logo_present_tests rc=0 elapsed=40.7 :: dg_ps4_boot_logo_present_tests: PASS checks=126
+  [test] real original boot logo presents through the unified presenter during RuntimeEngine::start() (OpenH264)
+    real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 uploads=962 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=961 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=962 service_dropped=11 service_last_frame=972 wall_updates=2402 audio_updates=31 fallback_updates=0 ends=1 elapsed_ms=40140
+    real-logo: mid_frame=480 mid_media_time=20 mid_nonblack_pixels=2304/2304
+    real-logo: final_nonblack_pixels=0/2304
+dg_ps4_boot_logo_video_tests rc=0 elapsed=39.4 :: dg_ps4_boot_logo_video_tests: PASS checks=168
+  [test] real original boot logo decode through shared VideoService + RuntimeEngine
+  real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 presented=973 uploads=973 ends=1 elapsed_ms=38108 frame0_rgba_sha256=32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df last_rgba_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99
+
+~~~~
+
+
+## 47. ASSISTANT (seq 510, 2027-01-01T08:11:43Z)
+
+### Reasoning
+
+Now they match owner's claimed counts: present 126 checks (2433 presents, 962 up, 11 dropped), video 168 checks (973 presents, frame0 sha 32731f4b...). Good independent reproduction on merged tree.
+
+Now run remaining suites with DG_VIDEO_ORIGINAL_DIR=$md and DG_VIDEO_MOVIE_DIR=$w\u720\movies:
+- dg_video_ps4_tests (expected 24002 checks)
+- dg_movie_audio_playback_tests (expected 9780)
+- dg_ps4_movie_command_routing_tests (re-run with $md so findOriginalMovie works properly? It passed 799 already with earlier orig_videos root because findOriginalMovie searches recursively variants; fine)
+- dg_runtime_tests, dg_ps4_video_presentation_tests, dg_ps4_runtime_engine_tests, dg_fix05_av_parity_tests (may need more env/orchestrator).
+
+The a26 realmedia background test is still running (~3.5 min). Let me run dg_video_ps4_tests and movie_audio_playback now (could take a couple min each). Run in one foreground call with 600s timeout.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $md=\"$w\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\"; $env:DG_VIDEO_ORIGINAL_DIR=$md; $env:DG_VIDEO_MOVIE_DIR=\"$w\\u720\\movies\"; foreach ($t in 'dg_ps4_runtime_engine_tests','dg_ps4_video_presentation_tests','dg_runtime_tests') { $t0=Get-Date; & \"$bin\\$t.exe\" *> \"$ev\\merged_${t}_realmedia.txt\"; $rc=$LASTEXITCODE; $el=[math]::Round(((Get-Date)-$t0).TotalSeconds,1); \"$t rc=$rc elapsed=$el :: $((Get-Content \"$ev\\merged_${t}_realmedia.txt\" -Tail 1))\" }", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+dg_ps4_runtime_engine_tests rc=0 elapsed=0.7 :: dg_ps4_runtime_engine_tests: PASS
+dg_ps4_video_presentation_tests rc=0 elapsed=0 :: [PASS] dg_ps4_video_presentation_tests
+dg_runtime_tests rc=0 elapsed=0.2 :: ALL TESTS PASSED
+
+~~~~
+
+
+## 48. ASSISTANT (seq 520, 2027-01-01T08:11:48Z)
+
+### Reasoning
+
+Let me grab counts from those logs (checks counts).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; foreach ($f in 'merged_dg_ps4_runtime_engine_tests_realmedia.txt','merged_dg_ps4_video_presentation_tests_realmedia.txt','merged_dg_runtime_tests_realmedia.txt') { Write-Output \"=== $f\"; Get-Content \"$ev\\$f\" | Select-Object -Last 6 }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+=== merged_dg_ps4_runtime_engine_tests_realmedia.txt
+dg_ps4_runtime_engine_tests: PASS
+=== merged_dg_ps4_video_presentation_tests_realmedia.txt
+[test] Ps4VideoPresentation audio-driven lifecycle
+[test] Ps4VideoPresentation auto-sync/fade/overlay
+[test] Ps4VideoPresentation no-audio movie explicit time
 
-Name                               Length
-----                               ------
-aac-closure.txt                       451
-build-info.txt                       1672
-drunken_goddess.imports.txt          4412
-drunken_goddess.oelf-header.txt       950
-drunken_goddess.pkg-build.txt        5160
-drunken_goddess.readelf-header.txt    984
-elf_closure_xrefs.txt               48164
-elf_decode_closure_agent12.json      4065
-opengnm-ps4-build-info.txt            386
-orbis_build_markers.txt              1004
-psbc-build-info.txt                   595
-SHA256SUMS.txt                       2493
-shader-manifest.json                 2954
-video-closure.txt                     410
+Summary: 683 checks, 0 failures
+[PASS] dg_ps4_video_presentation_tests
+=== merged_dg_runtime_tests_realmedia.txt
+audio_failures=0
+av_runtime_failures=0
+r25_av_runtime_session_hash=f80d126820705e85
+prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d
+ALL TESTS PASSED
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $md=\"$w\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\"; $env:DG_VIDEO_ORIGINAL_DIR=$md; $env:DG_VIDEO_MOVIE_DIR=\"$w\\u720\\movies\"; $t0=Get-Date; & \"$bin\\dg_movie_audio_playback_tests.exe\" *> \"$ev\\merged_dg_movie_audio_playback_tests_realmedia.txt\"; $rc=$LASTEXITCODE; \"movie_audio_playback rc=$rc elapsed=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))\"; Get-Content \"$ev\\merged_dg_movie_audio_playback_tests_realmedia.txt\" -Tail 6", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+movie_audio_playback rc=0 elapsed=0.4
+playback_prepared: movie_00.mp4 frames=52000 pad=224 fnv=65f1b509c0659983 tailZeroFrames=800
+playback_prepared: movie_01.mp4 frames=112000 pad=128 fnv=a2d00c698de50b83 tailZeroFrames=384
+playback_prepared: movie_68.mp4 frames=1946000 pad=112 fnv=b0ce52ee0aa98ed8 tailZeroFrames=400
+playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+checks=9780 failures=0
+
+~~~~
+
+
+## 49. ASSISTANT (seq 534, 2027-01-01T08:11:51Z)
+
+### Reasoning
+
+movie_audio_playback: 9780 checks 0 failures; prepared FNVs 65f1b509 / a2d00c69 / b0ce52ee and logo PCM sha ca3949c3 match owner.
+
+Wait 1946000 frames in 0.4s? It seems there was a cached PCM file (work dir restored? or it's fast). Fine.
+
+Now run dg_video_ps4_tests (expected 24002 checks) with env. Also dg_fix05_av_parity_tests maybe python orchestrator. Run video_ps4 now.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $md=\"$w\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\"; $env:DG_VIDEO_ORIGINAL_DIR=$md; $env:DG_VIDEO_MOVIE_DIR=\"$w\\u720\\movies\"; $t0=Get-Date; & \"$bin\\dg_video_ps4_tests.exe\" *> \"$ev\\merged_dg_video_ps4_tests_realmedia.txt\"; $rc=$LASTEXITCODE; \"video_ps4 rc=$rc elapsed=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))\"; Get-Content \"$ev\\merged_dg_video_ps4_tests_realmedia.txt\" -Tail 14", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+video_ps4 rc=0 elapsed=129.4
+original-movie: Player/T_PLAYER_PUKEYKISS_A.mp4 2560x1440 fps=24 frames=294 f0=0x416ebd74e1d7851b OK
+original-movie: Player/T_PLAYER_RESETSHOT_A.mp4 2560x1440 fps=24 frames=143 f0=0x3722d393530a9901 OK
+original-movie: Player/T_PLAYER_TWOHAND_A.mp4 2560x1440 fps=24 frames=143 f0=0xceb4d5d37a964126 OK
+original-movie: Player/T_PRERENDER_CRIME.mp4 1920x1080 fps=30 frames=187 f0=0xc7f15c36309ea6ff OK
+original-movie: Player/T_PRERENDER_PUNISHMENT.mp4 1920x1080 fps=30 frames=194 f0=0x6ace0050a6f493e0 OK
+original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665 elapsed_ms=58342
+[ OK ] ps4_openh264_original_movies
+[ OK ] ps4_heap_allocator
+[ OK ] ps4_videoout_openorbis_abi_mirror
+[ OK ] ps4_videoout_uploader_lifecycle
+[ OK ] ps4_videoout_uploader_fail_closed_options
+[ OK ] ps4_video_convert_layout_validation
+[ OK ] ps4_video_convert_color_stride
+PASS 24002 checks
+
+~~~~
+
+
+## 50. SYNTHETIC (seq 545, 2027-01-01T08:14:04Z)
+
+<background-result kind="shell" id="sh_2d04c1ed3001chsniy3nz0YGLu" state="completed" command="New-Item -ItemType Directory -Force -Path C:\dgps4-a1\repo\reports\evidence\fix05\agent1_r2 | Out-Null; $env:DG_VIDEO_ORIGINAL_DIR='C:\dgps4-a1\work\fix05_a1\orig_videos'; $bin='C:\dgps4-a1\work\fix05_a1\build_base\bin'; $ev='C:\dgps4-a1\repo\reports\evidence\fix05\agent1_r2'; $t0=Get-Date; & "$bin\dg_boot_logo_av_integration_tests.exe" *> "$ev\merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt"; $rc=$LASTEXITCODE; $el=((Get-Date)-$t0).TotalSeconds; "rc=$rc elapsed_s=$([math]::Round($el,1))"; Get-Content "$ev\merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt" | Select-Object -Last 8">
+rc=0 elapsed_s=156.3
+  logo[EN-jitter] surface: mid_frame=480 mid_media_time=20.0167 mid_nonblack=2304/2304 mid_surface_sha256=9df956f5f9d55c93ef76d5381e54bae13b8b6dca55c58470ec263da454692acc
+  logo[EN-jitter] surface: final_nonblack=0/2304
+[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
+  movie0: ticks=65 frames=26 uploads=26 presents=65 presented=26 dropped=0 last_frame=25 audio_updates=65 wall_updates=0 fallback_updates=0 stall_fallbacks=0 max_drift_s=1.44329e-15 clock_hw=52000 pcm_sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+  movie0 replay: ticks=35 live_frames=28000 presented_total=40 dropped_total=0 last_frame=25 clock_hw=28000 seeks=1 play_calls=2 ends=2 clock_seeks=2
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  movie_51: ticks=105 frames=42 uploads=42 presents=105 presented=42 dropped=0 last_frame=41 wall_updates=105 audio_updates=0 fallback_updates=0 clock_hw=0 reason=movie has no audio track
+dg_boot_logo_av_integration_tests: PASS checks=772
+
+</background-result>
+
+
+## 51. ASSISTANT (seq 546, 2027-01-01T08:14:04Z)
+
+### Reasoning
+
+Excellent! All tests pass:
+- a26 real-media: PASS checks=772 (elapsed 156.3s)
+- video_ps4: PASS 24002 checks (85 originals, 1665 frames decoded, prepared 85)
+
+Let me get the remaining details from the a26 realmedia log (localized variants details, EN, JP, SC, pairwise distinct surfaces) to cite in the report. Also check the intermediate section for the localized variants and pairwise hashes.
+
+Also I should re-run:
+- a26 no-env on the delivered tip WITHOUT my fix to prove the negative control? That requires rebuilding without the fix (could do quickly using a copy or `git stash`). Valuable evidence: confirm that on delivered owner tip 5659cee6 without my fix, clean no-env run fails 6 checks; with fix passes. In prior session it was observed (6/6 failed). To produce a reproducible negative control now, I could compile a temp binary with the original test file from 5659cee6 (using same build tree by temporarily copying file? That would dirty repo). Alternative: checkout file from 5659cee6 into a temp path and compile manually? Simpler: use `git show 5659cee6:tests/ps4_app/test_boot_logo_av_integration.cpp` and a small separate build directory? Rebuilding dg_boot_logo_av_integration_tests in a separate build dir could take minutes (whole lib rebuild). Alternatively temporarily swap the file in repo (not committed), build target, run no-env, then restore fixed file and rebuild. Build is incremental: swapping the test file triggers recompiling only the test + link (~10s). Do that to capture negative-control log under evidence/agent1_r2. Let's do it carefully:
+1. Save fixed file to work/fix05_a1/fixed_test.cpp.
+2. git show 5659cee6:tests/ps4_app/test_boot_logo_av_integration.cpp > repo test file.
+3. cmake --build ... --target dg_boot_logo_av_integration_tests; run no-env → save to evidence `negative_control_owner_tip_noenv_...txt`; expect rc=1 with 6 failures.
+4. Restore fixed file; rebuild; verify no-env passes again.
+
+Let me do that after gathering details.
+
+Also check `dg_fix05_av_parity_tests` (a48) — is it runnable without env/python? Let's see what it needs. In owner report: "a48 end-to-end A/V parity harness (dg_fix05_av_parity_tests 844 checks + Python orchestrator 231 checks against independent FFmpeg 9.1 PCM/RGBA goldens)". Probably needs DG_FIX05_AV_PARITY_DIR prepared goldens; skip unless quick to check with no env (may pass with skips). Let me try running it no-env quickly with a timeout and see.
+
+Also, is there any other defect to check in the delivered tip for round 2? The main defect I found is the no-env test failure. I should also check the commit history of origin/agent-44/fix05 vs my branch for any other issue: e.g., does delivered mainline include my round-1 verifier? No. Owner didn't merge a989d1c4. My branch delivers merged tree with verifier; report should tell owner/main integrator to merge 9305a533+fix commit for fail-closed payload verification + agent12 uniform720 matched manifest.
+
+Also note: earlier round-2 session noted 3 SHA256SUMS mismatches due to CRLF vs LF in owner evidence (cosmetic). Fine.
+
+Another thing to check for truthfulness: committed `analysis/video/prepared_movies_manifest.json` on owner tip = 1df0c144 (action policy) is still the one used by shipped pack scripts; bundle-uniform720-v2 payloads correspond to agent12_u720 (370f53cf). My round-1 findings stand. Round 2 adds: agent12's regenerated uniform720 manifest (292,017 B, 370f53cf, committed in origin/agent-12/help-p93 @56097fe2) passes 85/85 against u720 payloads with my verifier — so the matched pair exists and should be shipped.
+
+Let me grab the a26 realmedia log details.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; Get-Content \"$ev\\merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt\" | Select-String 'logo\\[|pairwise|distinct|skipped|PASS|checks' | Select-Object -First 50 | ForEach-Object { $_.Line }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+  logo[EN]: uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 boot_language=en backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 logo_ticks=2433 ended_tick=2433 live_audio_frames=1946400 clock_hw_frames=1946400 clock_playing_at_end=0 uploads=973 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=972 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=973 service_dropped=0 service_last_frame=972 audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12 ends=1 elapsed_ms=40326
+  logo[EN] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 clock_grains=9732 clock_content_frames=1946000 clock_silence_frames=400 ref_pcm_sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+  logo[EN] surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304 mid_surface_sha256=9df956f5f9d55c93ef76d5381e54bae13b8b6dca55c58470ec263da454692acc
+  logo[EN] surface: final_nonblack=0/2304
+  logo[JP]: uri=Movie/Logo/T_PRERENDER_OP_JP.mp4 boot_language=ja backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 logo_ticks=2433 ended_tick=2433 live_audio_frames=1946400 clock_hw_frames=1946400 clock_playing_at_end=0 uploads=973 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=972 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=973 service_dropped=0 service_last_frame=972 audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12 ends=1 elapsed_ms=40345
+  logo[JP] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 clock_grains=9732 clock_content_frames=1946000 clock_silence_frames=400 ref_pcm_sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+  logo[JP] surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304 mid_surface_sha256=cc0bcce3f1559dee84b8330ab4732db76c16dbd66ad9afd4dae32f486f170f0f
+  logo[JP] surface: final_nonblack=0/2304
+  logo[SC]: uri=Movie/Logo/T_PRERENDER_OP_SC.mp4 boot_language=zh-Hans backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 logo_ticks=2433 ended_tick=2433 live_audio_frames=1946400 clock_hw_frames=1946400 clock_playing_at_end=0 uploads=973 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=972 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=973 service_dropped=0 service_last_frame=972 audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=1.01608e-12 ends=1 elapsed_ms=33536
+  logo[SC] audio: content_frames=1946000 silence_frames=400 grains=9732 full=9729 partial=1 starved=2 paused=0 clock_grains=9732 clock_content_frames=1946000 clock_silence_frames=400 ref_pcm_sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+  logo[SC] surface: mid_frame=480 mid_media_time=20 mid_nonblack=2304/2304 mid_surface_sha256=c0866ac2395fa43d8d2919d13c70cd62cdee1ac2114936ef6bce16fc4fd99428
+  logo[SC] surface: final_nonblack=0/2304
+  logo[EN-jitter]: uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 boot_language=en backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 logo_ticks=2433 ended_tick=2433 live_audio_frames=1946400 clock_hw_frames=1946400 clock_playing_at_end=0 uploads=973 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=972 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=973 service_dropped=0 service_last_frame=972 audio_updates=2433 wall_updates=0 fallback_updates=0 audio_stall_fallbacks=0 max_audio_drift_s=0.0166667 ends=1 elapsed_ms=38773
+  logo[EN-jitter] audio: content_frames=1946000 s
+... [truncated 496 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; $md=\"$w\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\"; $env:DG_VIDEO_ORIGINAL_DIR=$md; $env:DG_VIDEO_MOVIE_DIR=\"$w\\u720\\movies\"; $t0=Get-Date; & \"$bin\\dg_fix05_av_parity_tests.exe\" *> \"$ev\\merged_dg_fix05_av_parity_tests_realmedia.txt\"; $rc=$LASTEXITCODE; \"av_parity rc=$rc elapsed=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))\"; Get-Content \"$ev\\merged_dg_fix05_av_parity_tests_realmedia.txt\" -Tail 10", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+av_parity rc=0 elapsed=138.4
+av-parity: case=logo_sc frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 display_seq=973 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 surface=0:2304@64.0x36.0t0.016,480:2304@64.0x36.0t20.000,972:0@64.0x36.0t40.512
+[case] movie0 (T_EVENT_010_090.mp4, movie_0, 1320x600 26 frames, audio=yes)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for movie0
+av-parity: case=movie0 frames_presented=26 frames_dropped=0 uploads=26 ticks=66 ends=1 audio_updates=66 wall_updates=0 fallback_updates=0 presenter_audio_ticks=65 presenter_wall_ticks=0 audio_calls=206 clock_s=1.098667 display_seq=26 grains=206 content_frames=52000 frames_output=52736 silence_frames=736 underrun_grains=3 max_drift_s=0.004667 surface=0:1834@64.0x29.1t0.016,1:1835@64.0x29.1t0.048,5:1835@64.0x29.1t0.213,12:1822@64.0x29.1t0.512,25:1789@64.0x29.1t1.045
+[case] cutin (T_FAM_RULE_CUTIN.mp4, movie_51, 1920x1080 42 frames, audio=no)
+  goldens: skipped (DG_FIX05_AV_PARITY_DIR not set) for cutin
+av-parity: case=cutin frames_presented=42 frames_dropped=0 uploads=42 ticks=105 ends=1 audio_updates=0 wall_updates=105 fallback_updates=0 presenter_audio_ticks=0 presenter_wall_ticks=0 audio_calls=0 clock_s=0.000000 display_seq=42 surface=0:2304@64.0x36.0t0.017,20:2112@64.0x36.0t0.833,41:2304@64.0x36.0t1.717
+[case] boot_logo (RuntimeEngine::start -> boot slice -> VideoServiceBootLogoBackend -> Ps4VideoPresentation::tick, T_PRERENDER_OP_EN.mp4)
+av-parity: case=boot_logo_en frames_presented=973 frames_dropped=0 uploads=973 ticks=2433 ends=1 audio_updates=2433 wall_updates=0 fallback_updates=0 presenter_audio_ticks=2432 presenter_wall_ticks=0 audio_calls=7603 clock_s=40.549333 grains=7603 content_frames=1946000 frames_output=1946368 silence_frames=368 underrun_grains=2 max_drift_s=0.004667 mid_frame=480 mid_media_time=20.000 mid_nonblack=2304 final_nonblack=0
+dg_fix05_av_parity_tests: PASS checks=730 failures=0
+
+~~~~
+
+
+## 52. ASSISTANT (seq 560, 2027-01-01T08:16:31Z)
+
+### Reasoning
+
+av_parity: 730 checks PASS (without goldens dir; with goldens dir it's 844 + python 231). Good enough to run; let me check if Python orchestrator can run without FFmpeg goldens (probably needs prepared dir). Let me look at tools/video/fix05_a48_av_parity.py or similar to see if it's easy to run. Not essential; owner already ran it on their RDP with FFmpeg 9.1. My round-2 focus is not re-running everything to death. But running a48 python orchestrator may need FFmpeg goldens which are absent here (no ffmpeg installed). Skip with note.
+
+Now negative control for the localized-logo test defect: temporarily restore owner-tip version of test_boot_logo_av_integration.cpp, rebuild target, run no-env, capture log, then restore fixed version and rebuild. Let me do it.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Copy-Item repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp work\\fix05_a1\\test_boot_logo_av_integration.fixed.cpp -Force; git -C repo show 5659cee6:tests/ps4_app/test_boot_logo_av_integration.cpp > repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp; cmake --build work\\fix05_a1\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 2; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; & 'C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin\\dg_boot_logo_av_integration_tests.exe' *> \"$ev\\negative_control_owner_tip_5659cee6_a26_noenv.txt\"; \"negative_control_rc=$LASTEXITCODE\"; Get-Content \"$ev\\negative_control_owner_tip_5659cee6_a26_noenv.txt\" -Tail 12", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+[1/3] Building CXX object tests/ps4_app/CMakeFiles/dg_boot_logo_av_integration_tests.dir/test_boot_logo_av_integration.cpp.obj
+[2/3] Linking CXX executable bin\dg_boot_logo_av_integration_tests.exe
+negative_control_rc=1
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:691: !jp_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:692: !sc_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:693: en_hash != jp_hash (EN and JP logo surfaces are identical)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:694: en_hash != sc_hash (EN and SC logo surfaces are identical)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:695: jp_hash != sc_hash (JP and SC logo surfaces are identical)
+[test] real original boot logo EN-jitter (T_PRERENDER_OP_EN.mp4): audio-clock-driven 973/973 frames through merged RuntimeEngine + VideoService + Ps4VideoPresentation + FDK/OpenH264 [audio callback late every 5th tick]
+  skipped (set DG_VIDEO_ORIGINAL_DIR or DG_FIX05_LOGO_MP4 to run)
+[test] real original movie_00 (T_EVENT_010_090.mp4): audio-clock play 26/26 + seek(0.5)/play replay
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+dg_boot_logo_av_integration_tests: 6 failure(s) of 6 checks
+
+~~~~
+
+
+## 53. ASSISTANT (seq 570, 2027-01-01T08:16:39Z)
+
+### Reasoning
+
+Negative control confirmed: on owner tip 5659cee6 without my fix, no-env run fails rc=1 "6 failure(s) of 6 checks"; also note the EN, JP, SC lines? Let me see all 6 FAIL lines: likely !en_hash, !jp, !sc, 3 differ checks = 6. Good.
+
+Now restore fixed file, rebuild, verify no-env rc=0, then commit fix. Let me restore and rebuild + rerun no-env (save log again to `merged_a26_noenv...`).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; Copy-Item work\\fix05_a1\\test_boot_logo_av_integration.fixed.cpp repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp -Force; cmake --build work\\fix05_a1\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 2; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; & 'C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin\\dg_boot_logo_av_integration_tests.exe' *> \"$ev\\merged_a26_noenv_dg_boot_logo_av_integration_tests.txt\"; \"fixed_noenv_rc=$LASTEXITCODE\"; Get-Content \"$ev\\merged_a26_noenv_dg_boot_logo_av_integration_tests.txt\" -Tail 2; git -C repo status --short | Select-Object -First 10; git -C repo diff --stat", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+fixed_noenv_rc=1
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+dg_boot_logo_av_integration_tests: 6 failure(s) of 6 checks
+ M tests/ps4_app/test_boot_logo_av_integration.cpp
+?? reports/evidence/fix05/agent1_r2/
+ tests/ps4_app/test_boot_logo_av_integration.cpp | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+~~~~
+
+
+## 54. ASSISTANT (seq 580, 2027-01-01T08:16:43Z)
+
+### Reasoning
+
+"ninja: no work to do" because Copy-Item preserved old timestamp (the fixed file was copied earlier with older timestamp than the object built just now). Need to touch the file or rebuild. `git show ... >` uses current time; Copy-Item preserves creation/mtime. Let me update mtime (Set-ItemProperty LastWriteTime) and rebuild.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; (Get-Item repo\\tests\\ps4_app\\test_boot_logo_av_integration.cpp).LastWriteTime = Get-Date; cmake --build work\\fix05_a1\\build_base --target dg_boot_logo_av_integration_tests 2>&1 | Select-Object -Last 3; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; & 'C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin\\dg_boot_logo_av_integration_tests.exe' *> \"$ev\\merged_a26_noenv_dg_boot_logo_av_integration_tests.txt\"; \"fixed_noenv_rc=$LASTEXITCODE\"; Get-Content \"$ev\\merged_a26_noenv_dg_boot_logo_av_integration_tests.txt\" -Tail 4; git -C repo diff --stat", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object tests/ps4_app/CMakeFiles/dg_boot_logo_av_integration_tests.dir/test_boot_logo_av_integration.cpp.obj
+[2/3] Linking CXX executable bin\dg_boot_logo_av_integration_tests.exe
+fixed_noenv_rc=0
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+[test] real original movie_51 (T_FAM_RULE_CUTIN.mp4, no audio track): fail-closed audio + wall-clock 42/42
+  skipped (set DG_VIDEO_ORIGINAL_DIR to run)
+dg_boot_logo_av_integration_tests: PASS checks=0
+ tests/ps4_app/test_boot_logo_av_integration.cpp | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+~~~~
+
+
+## 55. ASSISTANT (seq 590, 2027-01-01T08:16:50Z)
+
+### Reasoning
+
+Fixed no-env run passes rc=0 after proper rebuild. Note the earlier real-media run (checks=772) was with the fixed binary built before negative control; then negative control rebuilt with old source; then fixed rebuilt again. To be rigorous, the real-media a26 run should be from the final fixed binary; the one that ran checks=772 was built with the fixed file at that time (same content). Since the source is identical to what produced the 772-check run, that's valid. We can note that.
+
+Also wait — I should double check that the dg_ps4_boot_logo_present_tests 126-check run and boot_logo_video 168-check run and video_ps4 24002 etc. were run on the merged tree binary before the negative control (they were). The a26 binary has been rebuilt with the identical fixed source (diff = +10 lines). Fine.
+
+Now let me consider: is there anything else in round 2 worth verifying/debugging? Let's think about what the owner/main integrator needs:
+1. Merge my branch (9305a533 + fix commit) to get fail-closed payload verification + clean-env test fix.
+2. Ship matched uniform720 manifest + payloads: agent12_u720 (370f53cf) passes 85/85 with my verifier, whereas the currently committed analysis/video/prepared_movies_manifest.json (1df0c144, action policy) fails 19/85 against uniform720 payloads. The manifest is still action policy on main/owner tip. Also u720_manifest.json (3fed24fa) invalid (escalated=19).
+3. Check whether owner's delivered `agent-44/fix05` includes a newer manifest? `analysis/video/prepared_movies_manifest.json` on origin/agent-44/fix05 is 1df0c144 (we extracted to action_manifest.json and got sha 1df0c144). Yes.
+
+Now also cross-review a few more of the owner's evidence claims? I verified via reruns:
+- a26 772 checks PASS on originals (EN/JP/SC logos + movie0 + movie51 + EN-jitter) with hashes matching a26's claimed numbers (9df956f5, cc0bcce3, c0866ac2; PCM ca3949c3; movie0 6c723ebf; 973/973 presented; 2433 audio updates; drift 1.0e-12).
+- a26 no-env defect found + fixed (negative control 6 failures on 5659cee6).
+- boot_logo_video 168 checks with frame0 sha 32731f4b...
+- boot_logo_present 126 checks with 2433 presents, 962 uploads, 11 dropped.
+- routing 799 checks.
+- video_ps4 24002 checks on 85 originals + 85 prepared.
+- movie_audio_playback 9780 checks, FNVs 65f1b509/a2d00c69/b0ce52ee, logo sha ca3949c3.
+- av_parity 730 checks (no goldens; goldens dir absent).
+- ps4_video_presentation 683, runtime_tests pass, ps4_runtime_engine pass.
+- payload verifier: 98 det + 122 real media; CLI 4 manifests.
+
+Let me check dg_ps4_runtime_engine_tests count: "PASS" only. fine.
+
+Now, also check `extract_videos.py` crash at manifest summary when `--no-ffprobe` — is that a genuine tool bug worth reporting/fixing? The tool is used for extraction; the crash after extraction may leave manifest unwritten but mp4s extracted. It crashed in build_summary `vid = p["video"][0]` when no ffprobe. It's a small defect that affects any host without ffprobe; could fix in tools/video/extract_videos.py? That would expand scope; but it's a real bug discovered while reproducing original media extraction. Quick look at build_summary around line 736 and whether a simple guard is appropriate. If `--no-ffprobe` is a supported flag, build_summary should handle missing probe. Let me look.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; (Get-Content tools\\video\\extract_videos.py)[715..760] | ForEach-Object -Begin {$n=716} -Process { \"$n`: $_\"; $n++ }; Write-Output '---'; Select-String -Path tools\\video\\extract_videos.py -Pattern 'no_ffprobe|no-ffprobe|no_decode_check|no-decode-check' | Select-Object -First 12 | ForEach-Object { \"L$($_.LineNumber): $($_.Line.Trim())\" }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+716:         audio_action = "copy" if audio else "none"
+717:     return {
+718:         "action": action,
+719:         "audio_action": audio_action,
+720:         "within_ps4_1080p_l42": not needs_transcode,
+721:         "faststart": bool(faststart),
+722:         "reasons": reasons,
+723:     }
+724: 
+725: 
+726: def build_summary(videos: list) -> dict:
+727:     profiles = Counter()
+728:     resolutions = Counter()
+729:     fps_c = Counter()
+730:     codecs = Counter()
+731:     audio_sig = Counter()
+732:     total_dur = 0.0
+733:     total_size = 0
+734:     for v in videos:
+735:         p = v["probe"]
+736:         vid = p["video"][0]
+737:         codecs[vid["codec"]] += 1
+738:         profiles["%s@L%s" % (vid["profile"], str(vid["level"])[:1] + "." + str(vid["level"])[1:])] += 1
+739:         resolutions["%dx%d" % (vid["width"], vid["height"])] += 1
+740:         fps_c[vid["avg_frame_rate"]] += 1
+741:         auds = p["audio"]
+742:         if auds:
+743:             audio_sig[
+744:                 " + ".join(
+745:                     "%s %s %dHz %sch" % (a["codec"], a.get("profile"), a["sample_rate"], a["channels"])
+746:                     for a in auds
+747:                 )
+748:             ] += 1
+749:         else:
+750:             audio_sig["none"] += 1
+751:         total_dur += float(p["duration"])
+752:         total_size += int(p["size"])
+753:     actions = Counter(v["ps4"]["action"] for v in videos)
+754:     return {
+755:         "file_count": len(videos),
+756:         "total_bytes": total_size,
+757:         "total_duration_seconds": round(total_dur, 6),
+758:         "video_codecs": dict(sorted(codecs.items())),
+759:         "h264_profile_level": dict(sorted(profiles.items())),
+760:         "resolutions": dict(sorted(resolutions.items())),
+761:         "frame_rates": dict(sorted(fps_c.items())),
+---
+L29: python tools/video/extract_videos.py --no-decode-check --no-ffprobe
+L863: use_ffprobe = bool(ffprobe) and not args.no_ffprobe
+L917: if not args.no_decode_check and ffmpeg:
+L1041: "ffmpeg": (run([ffmpeg, "-version"]).stdout.decode("utf-8", "replace").splitlines()[0] if (ffmpeg and not args.no_decode_check) else None),
+L1169: ap.add_argument("--no-ffprobe", action="store_true", help="skip ffprobe (use pure-python MP4 parser only)")
+L1170: ap.add_argument("--no-decode-check", action="store_true", help="skip full ffmpeg decode pass")
+L1186: ffprobe if not args.no_ffprobe else "",
+L1188: not args.no_decode_check,
+
+~~~~
+
+
+## 56. ASSISTANT (seq 600, 2027-01-01T08:16:57Z)
+
+### Reasoning
+
+The script documents `--no-ffprobe` in its own usage (line 29) but then crashes in build_summary when probe is None. Let me inspect what `v["probe"]` is when no ffprobe — probably None. This is a genuine tool bug triggered while reproducing original extraction without ffprobe. Fix: in build_summary, skip probe-derived stats when `p is None` (track files with pure-python metadata maybe). Let me see how `videos` entries are built around line 850-1000 and whether pure-python fallback metadata is available (e.g. v["mp4"] or similar). Let me look.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; (Get-Content tools\\video\\extract_videos.py)[855..990] | ForEach-Object -Begin {$n=856} -Process { \"$n`: $_\"; $n++ }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+856: 
+857: def build_manifest(args) -> dict:
+858:     pak_path = Path(args.pak)
+859:     ucas_path = Path(args.ucas) if args.ucas else None
+860:     out_dir = Path(args.out_dir)
+861:     ffprobe = ffprobe_path_from_args(args)
+862:     ffmpeg = ffmpeg_path_from_args(args)
+863:     use_ffprobe = bool(ffprobe) and not args.no_ffprobe
+864: 
+865:     with PakV12Reader(pak_path) as pak:
+866:         video_entries = pak.video_files()
+867:         if not video_entries:
+868:             raise PakError("no video entries found in pak")
+869:         refs = {}
+870:         if ucas_path and ucas_path.exists():
+871:             ref_scan = scan_ucas_video_references(ucas_path)
+872:             refs = ref_scan["file_media_source_refs"]
+873:         else:
+874:             ref_scan = None
+875: 
+876:         videos = []
+877:         seen_dest = set()
+878:         for dname, fname, loc in video_entries:
+879:             rel_path = dname + fname
+880:             if ".." in rel_path or rel_path.startswith("/"):
+881:                 raise PakError("unsafe pak path %r" % rel_path)
+882:             entry = pak.read_encoded_entry(loc)
+883:             payload = pak.read_payload(entry)
+884:             dest = out_dir / rel_path
+885:             seen_dest.add(str(dest))
+886:             if not args.no_extract:
+887:                 dest.parent.mkdir(parents=True, exist_ok=True)
+888:                 tmp_fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=".tmp-", suffix=".part")
+889:                 try:
+890:                     with os.fdopen(tmp_fd, "wb") as fh:
+891:                         fh.write(payload)
+892:                     os.replace(tmp_name, dest)
+893:                 except BaseException:
+894:                     try:
+895:                         os.unlink(tmp_name)
+896:                     except OSError:
+897:                         pass
+898:                     raise
+899:             if not dest.exists():
+900:                 raise PakError("extracted file missing after write: %s" % dest)
+901:             file_size = dest.stat().st_size
+902:             if file_size != entry.size:
+903:                 raise PakError("size mismatch on disk for %s" % rel_path)
+904:             sha256 = sha256_file(dest)
+905:             mp4 = parse_mp4_boxes(dest.read_bytes())
+906:             probe = None
+907:             xcheck = None
+908:             decode = None
+909:             if use_ffprobe:
+910:                 probe = compact_ffprobe(run_ffprobe(ffprobe, dest))
+911:                 xcheck = cross_check_mp4_vs_ffprobe(mp4, probe)
+912:                 if not xcheck["ok"]:
+913:                     raise PakError(
+914:                         "MP4 parser vs ffprobe mismatch for %s: %s"
+915:                         % (rel_path, "; ".join(xcheck["issues"]))
+916:                     )
+917:             if not args.no_decode_check and ffmpeg:
+918:                 decode = run_decode_check(ffmpeg, dest)
+919:                 if not decode["ok"]:
+920:                     raise PakError(
+921:                         "ffmpeg decode errors for %s: %s" % (rel_path, decode["errors"])
+922:                     )
+923:             category = "Unknown"
+924:             marker = "Content/Bacchus/Movie/"
+925:             if marker in rel_path:
+926:                 rest = rel_path.split(marker, 1)[1]
+927:                 category = rest.split("/", 1)[0]
+928:             meta = refs.get(rel_path)
+929:             record = {
+930:                 "index": None,
+931:                 "filename": fname,
+932:                 "category": category,
+933:                 "pak_path": rel_path,
+934:                 "mount_path": pak.mount_point + rel_path,
+935:                 "ue_package_guess": "/Game/" + rel_path.split("Content/", 1)[1][:-4],
+936:                 "extracted_path": str(dest),
+937:                 "bytes": file_size,
+938:                 "sha256": sha256,
+939:                 "
+... [truncated 2535 chars]
+~~~~
+
+
+## 57. ASSISTANT (seq 610, 2027-01-01T08:17:00Z)
+
+### Reasoning
+
+Yes: when `--no-ffprobe` is used, `probe` is None and record["ps4"]["action"] = "needs_probe"; then `build_summary` assumes `p["video"][0]`, crashing. Documented usage at line 29 explicitly includes `--no-decode-check --no-ffprobe`, so this is a real tool bug. A minimal fix: in build_summary, if `p` is None, count `without_probe += 1` and skip probe-derived counters (or use mp4 stats where possible); return "unprobed_files": n. Also check `build_manifest` lines 990-1060 use ps4 action counts — action "needs_probe" handled? Let me check lines 990-1100 to see if other code assumes probe present.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; (Get-Content tools\\video\\extract_videos.py)[990..1110] | ForEach-Object -Begin {$n=991} -Process { \"$n`: $_\"; $n++ }; Write-Output '---build_summary rest---'; (Get-Content tools\\video\\extract_videos.py)[760..790] | ForEach-Object -Begin {$n=761} -Process { \"$n`: $_\"; $n++ }", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+991:     copy_n = action_counts.get("copy", 0)
+992:     remux_names = [v["filename"] for v in videos if v["ps4"]["action"] == "remux_faststart"]
+993:     transcode_n = action_counts.get("transcode_1080p_h264_l42", 0)
+994:     within = copy_n + len(remux_names)
+995:     over_res = sorted(
+996:         {
+997:             "%dx%d" % (v["probe"]["video"][0]["width"], v["probe"]["video"][0]["height"])
+998:             for v in videos
+999:             if v["ps4"]["action"] == "transcode_1080p_h264_l42"
+1000:         }
+1001:     )
+1002:     over_levels = sorted(
+1003:         {
+1004:             "%s@L%s"
+1005:             % (
+1006:                 v["probe"]["video"][0]["profile"],
+1007:                 str(v["probe"]["video"][0]["level"])[0] + "." + str(v["probe"]["video"][0]["level"])[1:],
+1008:             )
+1009:             for v in videos
+1010:             if v["ps4"]["action"] == "transcode_1080p_h264_l42"
+1011:         }
+1012:     )
+1013:     ps4_note = (
+1014:         "%d of %d files fit the PS4 hardware H.264 envelope (<=%dx%d, <=L4.2, yuv420p): "
+1015:         "%d can be stream-copied as-is (moov before mdat)%s. "
+1016:         "%d file(s) exceed the envelope (%s, %s) and must be transcoded to "
+1017:         "1920x1080 H.264 <=L4.2; audio is AAC-LC and can be copied."
+1018:         % (
+1019:             within,
+1020:             len(videos),
+1021:             PS4_MAX_WIDTH,
+1022:             PS4_MAX_HEIGHT,
+1023:             copy_n,
+1024:             ("; %d file(s) need a faststart remux: %s" % (len(remux_names), ", ".join(remux_names)))
+1025:             if remux_names
+1026:             else "",
+1027:             transcode_n,
+1028:             ", ".join(over_res) or "none",
+1029:             ", ".join(over_levels) or "none",
+1030:         )
+1031:     )
+1032: 
+1033:     manifest = {
+1034:         "schema": "dgps4.video-extraction.v1",
+1035:         "task": "e04",
+1036:         "generated_utc": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+1037:         "generator": "tools/video/extract_videos.py",
+1038:         "tool_versions": {
+1039:             "python": sys.version.split()[0],
+1040:             "ffprobe": (run([ffprobe, "-version"]).stdout.decode("utf-8", "replace").splitlines()[0] if use_ffprobe else None),
+1041:             "ffmpeg": (run([ffmpeg, "-version"]).stdout.decode("utf-8", "replace").splitlines()[0] if (ffmpeg and not args.no_decode_check) else None),
+1042:         },
+1043:         "source": {
+1044:             "pak": {
+1045:                 "file": pak_path.name,
+1046:                 "path": str(pak_path),
+1047:                 "bytes": pak.file_size,
+1048:                 "sha256": sha256_file(pak_path),
+1049:                 "pak_version": pak.version,
+1050:                 "mount_point": pak.mount_point,
+1051:                 "footer_offset": pak.file_size - PAK_FOOTER_SIZE,
+1052:                 "index_offset": pak.index_offset,
+1053:                 "index_size": pak.index_size,
+1054:                 "encoded_entries_offset": pak.index_offset + pak.encoded_entries_offset_rel,
+1055:                 "encoded_entries_size": pak.encoded_entries_size,
+1056:                 "directory_index_offset": pak.dir_index_offset,
+1057:                 "directory_index_size": pak.dir_index_size,
+1058:                 "path_hash_index_offset": pak.path_hash_offset,
+1059:                 "path_hash_index_size": pak.path_hash_size,
+1060:                 "path_hash_seed": pak.path_hash_seed,
+1061:                 "compression_methods": [m for m in pak.compression_methods if m],
+1062:                 "total_entries": pak.num_entries,
+1063:                 "total_directories": len(pak.dirs),
+1064:                 "video_entries": len(video_entries),
+1065:             },
+1066:             "ucas": (
+1067:                 {
+1068:                     "file": ucas_path.name,
+1069:                     "path": str(ucas_path),
+1070
+... [truncated 3066 chars]
+~~~~
+
+
+## 58. ASSISTANT (seq 620, 2027-01-01T08:17:03Z)
+
+### Reasoning
+
+Only build_summary crashes (over_res/over_levels only touch probe when action == transcode which requires probe). Fix build_summary to tolerate probe None: count unprobed files, fallback to mp4 track info? Simplest truthful summary: count `v_probe_none = sum(1 for v in videos if not v.get("probe"))`, skip None probes in probe-derived counters, add `"unprobed_files": unprobed`. That restores documented `--no-ffprobe` usage and writes manifest with pure-python mp4 info + ps4 action needs_probe.
+
+Should I include this fix? It is a small, real fix for a tool bug discovered while reproducing extraction; it's in repo scope; add to branch and mention in report. Low risk. Let me implement.
+
+Edit build_summary:
+```python
+    unprobed = 0
+    for v in videos:
+        p = v["probe"]
+        if not p:
+            unprobed += 1
+            continue
+        ...
+    ...
+        "ps4_actions": dict(sorted(actions.items())),
+        "unprobed_files": unprobed,
+    }
+```
+Also `total_duration_seconds` and `total_bytes` from probe for probed only; total_bytes could use v["bytes"] instead of p["size"]. Let me keep semantics: total_size += int(p["size"]) for probed; but with no ffprobe, total_bytes would be 0. Better: total_size += int(v.get("bytes", p.get("size", 0))) — but changing for probed files could alter committed manifest outputs? `p["size"]` vs v["bytes"] should equal file size; but to avoid changing committed manifest summary in normal mode, keep `total_size += int(p["size"])` and when unprobed add `v["bytes"]`? Hmm that would make total_bytes = full bytes regardless of probe, which is more truthful. Actually p["size"] is the extracted file size = v["bytes"]. Using v["bytes"] for all is equivalent in normal mode. I'll do `total_size += int(v.get("bytes", p.get("size", 0)))`. Check whether committed analysis/video/extracted_manifest.json has summary total_bytes equal sum of bytes; likely yes.
+
+Let me edit.
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "    total_dur = 0.0\n    total_size = 0\n    unprobed = 0\n    for v in videos:\n        p = v[\"probe\"]\n        total_size += int(v.get(\"bytes\") or (p[\"size\"] if p else 0))\n        if not p:\n            # --no-ffprobe (documented usage: pure-python MP4 parser only)\n            # leaves probe=None and ps4.action=needs_probe; the summary must\n            # count those files instead of crashing on p[\"video\"][0].\n            unprobed += 1\n            continue\n        vid = p[\"video\"][0]", "oldString": "    total_dur = 0.0\n    total_size = 0\n    for v in videos:\n        p = v[\"probe\"]\n        vid = p[\"video\"][0]", "path": "C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/tools/video/extract_videos.py (1 replacement)
+~~~~
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "        total_dur += float(p[\"duration\"])\n    actions = Counter(v[\"ps4\"][\"action\"] for v in videos)", "oldString": "        total_dur += float(p[\"duration\"])\n        total_size += int(p[\"size\"])\n    actions = Counter(v[\"ps4\"][\"action\"] for v in videos)", "path": "C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/tools/video/extract_videos.py (1 replacement)
+~~~~
+
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "        \"faststart\": \"moov before mdat\",\n        \"ps4_actions\": dict(sorted(actions.items())),\n        \"unprobed_files\": unprobed,\n    }", "oldString": "        \"faststart\": \"moov before mdat\",\n        \"ps4_actions\": dict(sorted(actions.items())),\n    }", "path": "C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py"}
+~~~~
+
+Output:
+
+~~~~
+Edited repo/tools/video/extract_videos.py (1 replacement)
+~~~~
+
+
+## 59. ASSISTANT (seq 638, 2027-01-01T08:17:10Z)
+
+### Reasoning
+
+Now re-run extraction with the fix to confirm manifest written and 85 files, and check extracted_manifest.json from committed repo normal mode? Wait re-running extraction to same out-dir will overwrite orig_videos (identical) and write manifest now. Let me run it (should take ~1-2 min? Earlier it looked quick — started ~few minutes ago, actually completed quickly). Run foreground with 300s timeout.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; $t0=Get-Date; python repo\\tools\\video\\extract_videos.py --out-dir C:\\dgps4-a1\\work\\fix05_a1\\orig_videos --manifest C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json --no-ffprobe --no-decode-check 2>&1 | Select-Object -Last 6; \"rc=$LASTEXITCODE elapsed=$([math]::Round(((Get-Date)-$t0).TotalSeconds,1))\"; if (Test-Path work\\fix05_a1\\orig_videos_manifest.json) { python -c \"\nimport json\nm=json.load(open(r'C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json'))\nprint('file_count', m['extraction']['file_count'], 'total_bytes', m['extraction']['total_bytes'])\nprint('summary', {k:m['summary'][k] for k in ('file_count','total_bytes','unprobed_files','ps4_actions')})\nprint('videos', len(m['videos']), 'first', m['videos'][0]['filename'], m['videos'][0]['bytes'], m['videos'][0]['ps4']['action'])\n\" }", "timeout": 400000}
+~~~~
+
+Output:
+
+~~~~
+resolutions={}
+profile_level={}
+fps={} audio={}
+ps4_actions={'needs_probe': 85}
+missing_referenced=0 extracted_unreferenced=0
+manifest=C:\dgps4-a1\work\fix05_a1\orig_videos_manifest.json (293763 bytes)
+rc=0 elapsed=6
+file_count 85 total_bytes 484012981
+summary {'file_count': 85, 'total_bytes': 484012981, 'unprobed_files': 85, 'ps4_actions': {'needs_probe': 85}}
+videos 85 first T_EVENT_010_090.mp4 1265876 needs_probe
+
+~~~~
+
+
+## 60. ASSISTANT (seq 648, 2027-01-01T08:17:19Z)
+
+### Reasoning
+
+Extraction now completes rc=0 in 6s with valid manifest: 85 files, 484,012,981 B, unprobed_files 85, actions needs_probe 85, missing_referenced=0 extracted_unreferenced=0. Save its summary into evidence. Also verify that normal-mode summary output isn't broken: run verify-only mode? There's `--verify-only`? Let's check main() options (line 1160-1210) for verify mode to ensure our change doesn't alter standard manifest. We can compare committed `analysis/video/extracted_manifest.json` summary["total_bytes"] with sum bytes. Quick python check, no re-run of normal mode (would require ffprobe which isn't installed anyway).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; python -c \"\nimport json\nm=json.load(open('analysis/video/extracted_manifest.json'))\nprint('committed summary total_bytes', m['summary'].get('total_bytes'), 'sum(v.bytes)', sum(v['bytes'] for v in m['videos']), 'sum(probe.size)', sum(v['probe']['size'] for v in m['videos']))\nprint('committed ps4_actions', m['summary'].get('ps4_actions'))\nprint('keys', sorted(m['summary'].keys()))\n\"; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; python C:\\dgps4-a1\\repo\\tools\\video\\extract_videos.py --out-dir C:\\dgps4-a1\\work\\fix05_a1\\orig_videos --manifest C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json --no-ffprobe --no-decode-check *> \"$ev\\extract_videos_noffprobe_manifest_fix.txt\"; \"rc=$LASTEXITCODE\"; Copy-Item C:\\dgps4-a1\\work\\fix05_a1\\orig_videos_manifest.json \"$ev\\orig_videos_manifest.noffprobe.json\" -Force; (Get-Item \"$ev\\orig_videos_manifest.noffprobe.json\").Length", "timeout": 120000}
+~~~~
+
+Output:
+
+~~~~
+committed summary total_bytes 484012981 sum(v.bytes) 484012981 sum(probe.size) 484012981
+committed ps4_actions {'copy': 18, 'remux_faststart': 1, 'transcode_1080p_h264_l42': 66}
+keys ['audio_tracks', 'faststart', 'file_count', 'frame_rates', 'h264_profile_level', 'ps4_actions', 'resolutions', 'total_bytes', 'total_duration_seconds', 'video_codecs']
+rc=0
+293763
+
+~~~~
+
+
+## 61. ASSISTANT (seq 658, 2027-01-01T08:17:29Z)
+
+### Reasoning
+
+Good: committed manifest total_bytes 484,012,981 equals sum(v.bytes) and probe.size, so our change is equivalent in normal mode and only adds `unprobed_files` key (0 in normal mode).
+
+Now: commit the fix (test file + extract_videos.py + evidence) on the branch. Also need a helper report for round 2: update repo/reports/helpers/fix05-agent-1.md with round-2 section (or rewrite with both rounds). The existing report on the branch is round 1's; I should append "Round 2 (merged delivered tip 5659cee6): ..." sections covering:
+- merge of owner delivered tip into helper branch (9305a533), conflicts resolved, merged tree includes fail-closed verifier + owner's a12/a26/a39/a48 + my round-1.
+- defect found + fixed: testLocalizedBootLogoVariants clean-env rc=1 (negative control 6 failures on 5659cee6), fixed with skip only when all three localized surfaces absent; no-env rc=0, real-media rc=0 772 checks.
+- manifest/payload matched pair: agent12 regenerated uniform720 manifest 292017 B 370f53cf (from origin/agent-12/help-p93 @56097fe2) passes 85/85 vs bundle-uniform720-v2 payloads; committed action manifest 1df0c144 still fails 19/85; u720_manifest 3fed24fa rejected escalated=19.
+- independent reruns on merged tree: list all suites + results + key hashes (frame0 32731f4b, mid surfaces 9df956f5/cc0bcce3/c0866ac2, PCM ca3949c3, movie0 6c723ebf, FNVs, 85 originals 484012981 B, 85 u720 payloads 118386369 B).
+- tool bug found+fixed: extract_videos.py --no-ffprobe crash in build_summary; now rc=0 manifest 293763 B.
+- residual: console PS4 boot/GNM/AudioOut/Orbis rebuild of merged tree PENDING (I did not rebuild Orbis ELF on this branch; owner's Orbis evidence 5659cee6 predates my merge + verifier; must rebuild ElF/PKG from merged tree to include verifier & test fixes—test fix doesn't affect ELF but verifier does). Note that host-only changes: video_payload_verify.cpp + ps4_runtime_ports.cpp compile for PS4 only when DG_TARGET_PS4=1; need Orbis rebuild/closure verification by owner/CI. Also note a48 python goldens not run (no ffmpeg/parity goldens dir in this environment) — C++ harness 730 checks PASS without goldens.
+
+Before committing, let me also check the top of `test_boot_logo_av_integration.cpp` for any other hidden issue and check git diff of my branch vs owner tip (to list all differences the owner would merge). `git diff --stat origin/agent-44/fix05..HEAD` plus uncommitted changes.
+
+Also check that reports/evidence/fix05/agent1_r2/*.txt are all non-log files (txt/json). Let me list.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1\\repo; git status --short | Select-Object -First 30; Write-Output '---diff vs owner tip (committed merge)---'; git diff --stat origin/agent-44/fix05..HEAD | Select-Object -Last 25; Write-Output '---evidence files---'; Get-ChildItem reports\\evidence\\fix05\\agent1_r2 | Select-Object Name,Length | Format-Table -AutoSize", "timeout": 30000}
+~~~~
+
+Output:
+
+~~~~
+ M tests/ps4_app/test_boot_logo_av_integration.cpp
+ M tools/video/extract_videos.py
+?? reports/evidence/fix05/agent1_r2/
+---diff vs owner tip (committed merge)---
+ reports/evidence/fix05/agent1/regression_tests.txt |  36 ++
+ .../verify_a11_uniform720_vs_u720_payloads.txt     |  10 +
+ .../verify_action_manifest_vs_u720_payloads.txt    |  29 ++
+ .../agent1/verify_u720_manifest_validation.txt     |  20 +
+ .../video_payload_verify_tests_deterministic.txt   |   5 +
+ .../video_payload_verify_tests_real_media.txt      |   9 +
+ reports/helpers/fix05-agent-1.md                   | 208 ++++++++
+ src/ps4_app/ps4_runtime_ports.cpp                  |  36 +-
+ src/runtime/CMakeLists.txt                         |   1 +
+ src/runtime/video_payload_verify.cpp               | 518 ++++++++++++++++++++
+ src/runtime/video_payload_verify.h                 | 126 +++++
+ src/runtime/video_service.cpp                      |  23 +
+ src/runtime/video_service.h                        |  15 +
+ tests/runtime/CMakeLists.txt                       |  23 +
+ tests/runtime/video_payload_verify_tests.cpp       | 535 +++++++++++++++++++++
+ 15 files changed, 1586 insertions(+), 8 deletions(-)
+---evidence files---
 
+Name                                                       Length
+----                                                       ------
+cli_a11_u720_vs_u720_payloads.txt                             283
+cli_action_manifest_vs_u720_payloads.txt                     9692
+cli_agent12_u720_vs_u720_payloads.txt                         287
+cli_u720_manifest_vs_u720_payloads.txt                        835
+extract_videos_noffprobe_manifest_fix.txt                     254
+merged_a26_noenv_dg_boot_logo_av_integration_tests.txt       1494
+merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt   6067
+merged_dg_fix05_av_parity_tests_realmedia.txt                3508
+merged_dg_movie_audio_playback_tests_realmedia.txt            434
+merged_dg_ps4_boot_logo_present_tests_realmedia.txt          1021
+merged_dg_ps4_boot_logo_video_tests_realmedia.txt             679
+merged_dg_ps4_movie_command_routing_tests_realmedia.txt      1663
+merged_dg_ps4_runtime_engine_tests_realmedia.txt               35
+merged_dg_ps4_video_presentation_tests_realmedia.txt          323
+merged_dg_runtime_tests_realmedia.txt                         412
+merged_dg_video_ps4_tests_realmedia.txt                     32403
+merged_video_payload_verify_tests_deterministic.txt           166
+merged_video_payload_verify_tests_realmedia.txt               453
+negative_control_owner_tip_5659cee6_a26_noenv.txt            2062
+orig_videos_manifest.noffprobe.json                        293763
 
-MISMATCH drunken_goddess.readelf-header.txt
-MISMATCH drunken_goddess.pkg-build.txt
-MISMATCH shader-manifest.json
-SHA256SUMS check: ok=7 bad=3 missing(binary-not-committed)=17
 
 ~~~~
+
+
+## 62. ASSISTANT (seq 668, 2027-01-01T08:17:35Z)
+
+### Reasoning
+
+All evidence files there. Now write the round-2 report. The report file reports/helpers/fix05-agent-1.md currently is round 1's 208-line report. I'll append a "Round 2" section, or restructure top with round-2 summary followed by round 1. Let me read the existing report tail so I can append cleanly, ensuring required headings `## Summary`, `## Changes`, `## Verification` exist (they do in round 1). I'll add `## Round 2 — merged delivered tip (5659cee6): independent reruns, clean-env test fix, matched uniform720 manifest proof, extractor fix` with subsections. Let me read the report first.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a1\\repo\\reports\\helpers\\fix05-agent-1.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a1\repo\reports\helpers\fix05-agent-1.md, lines 1-208
+1: # fix05 — agent-1 helper: staged movie payload fail-closed verification + truthful video marker dims
+2: 
+3: ## Summary
+4: 
+5: Implemented the **STAGED PAYLOAD FAIL-CLOSED** slice requested by owner agent-44:
+6: the runtime no longer trusts `prepared_movies_manifest.json` metadata without
+7: checking the actual staged movie payload. A new in-tree verifier
+8: (`src/runtime/video_payload_verify.h/.cpp`) hashes every resolved payload
+9: (SHA-256 + byte size) and parses it with the real `Mp4Demuxer` to compare
+10: dimensions, frame count, fps, duration, H.264 profile/level (from the avcC SPS),
+11: sync-sample count, video codec, and audio presence/codec/profile/sample
+12: rate/channels/duration against the manifest record. `VideoService::preloadImpl`
+13: runs it fail-closed when `VideoServiceConfig::verifyPayload` is enabled, and the
+14: PS4 runtime (`src/ps4_app/ps4_runtime_ports.cpp`, `prepareTitle`) enables it
+15: with `verifyPayloadRequireIsoBmff = true` for every movie preload. The same
+16: file also fixes the PS4 video marker to report the dimensions actually decoded
+17: by the player (`VideoService::videoInfo()`) instead of blindly trusting the
+18: manifest dimensions.
+19: 
+20: The work is on branch `agent-1/help-fix05` on top of merge commit `ab309984`
+21: (`50a60f91` + a39's `6dc34488`; the only merge conflict was
+22: `tests/ps4_app/CMakeLists.txt`, resolved keeping both a33's
+23: `dg_ps4_boot_logo_present_tests` and a39's
+24: `dg_ps4_movie_command_routing_tests`). Host evidence uses the real
+25: `bundle-uniform720-v2` payloads (85 MP4s) and both uniform720 manifests plus the
+26: committed action-policy manifest.
+27: 
+28: ## Findings
+29: 
+30: 1. **Staged manifest/payload pairing is a real, reproducible misconfiguration.**
+31:    The 85 `bundle-uniform720-v2` payloads (119,547,844 B downloaded; manifest
+32:    `output_bytes = 118,386,369`, pack digest
+33:    `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa`) all match
+34:    the regenerated compact uniform720 manifest `a11_u720.json` (180,459 B, sha256
+35:    `beaff219d22afe6f6ece27a8440d546be446d7a57f0cf1946c76967db05fef26`, policy
+36:    `uniform720`): **85/85 verified, 0 failed, 85 inspected, 0 non-ISO-BMFF skipped**
+37:    (dims 1280x720 High@L4.0, 84 audio tracks, `T_FAM_RULE_CUTIN.mp4` index 51 has
+38:    no audio).
+39: 2. **`u720_manifest.json` is not shippable as-is.** The 180,483 B manifest (sha256
+40:    `3fed24fa17b9d0b4622b4e73de63fa20211fa70c4524df64f9e2a38dd0a60ce9`) is
+41:    rejected by the runtime manifest validator:
+42:    `summary.escalated: must be 0 (got 19)`. `a11_u720.json` has `escalated = 0`
+43:    and validates cleanly. The packager must ship a validated uniform720 manifest
+44:    (`a11_u720.json` or an equivalent `escalated = 0` regeneration), not
+45:    `u720_manifest.json`.
+46: 3. **Committed action manifest vs uniform720 payloads fails 19/85.** Running the
+47:    C++ verifier with `analysis/video`'s action-policy manifest (copy in
+48:    `work/fix05_a1/action_manifest.json`, 165,744 B, sha256
+49:    `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`, policy
+50:    `action`) against the uniform720 payloads gives **66 passed / 19 failed** at
+51:    indices `[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 51, 68, 69, 70, 83, 84]`.
+52:    All 19 mismatch `bytes`, `sha256`, `width`, `height`, `sync_samples` and
+53:    `level`; indices 0 and 51 also mismatch `profile` (`Main` vs `High`,
+54:    `profile_idc=100`). Concrete example (index 0, `T_EVENT_010_090.mp4`): the
+55:    action manifest says 1320x600 Main@L3.1, 1,265,876 B, sha
+56:    `6a3a4002...`, 2 sync samples; the uniform720 payload is 1280x720 High@L4.0,
+57:    129,552 B, sha `2d677fa4...`, 1 sync sample. Index 51
+58:    (`T_FAM_RULE_CUTIN.mp4`): manifest 1920x1080 Main@L4.2 vs payload 1280x720
+59:    High@L4.0. Index 68 (`T_PRERENDER_OP_EN.mp4`): manifest 83,715,183 B vs payload
+60:    2
+... [truncated 10341 chars]
+~~~~
+
+
+## 63. ASSISTANT (seq 678, 2027-01-01T08:17:38Z)
+
+### Reasoning
+
+Now I'll update the report: add a round-2 header section before "## Summary" or after the last line. The helper-done validation requires headings `## Summary`, `## Changes`, `## Verification` and >= 400 bytes, no unchecked boxes. I'll append a comprehensive "## Round 2" section (keeping the existing headings) and note at the top that the report covers round 1 + round 2. Simplest: append at the end with `## Round 2 ...` and subheadings `### ...`.
+
+Let me collect exact numbers for the round-2 report:
+
+- Merge commit on branch: 9305a533 (merge of origin/agent-44/fix05 @5659cee6 into a989d1c4-based agent-1/help-fix05); conflicts: tests/ps4_app/CMakeLists.txt + tests/ps4_app/test_movie_command_routing.cpp (add/add, owner version = ours + 1 extra original-root candidate line); resolved --theirs.
+- Defect F2-1: testLocalizedBootLogoVariants() clean env rc=1, 6 failures of 6 checks on 5659cee6 (log negative_control_owner_tip_5659cee6_a26_noenv.txt). Fix: skip localized hash comparisons only when all three surfaces empty (EN/JP/SC), i.e. no real-media cases ran; still requires all three + pairwise distinct when any ran. Rebuild: rc=0 PASS checks=0.
+- Merged tree real-media reruns:
+  - dg_boot_logo_av_integration_tests (a26): PASS checks=772, 156.3s; EN 973/973 presented, 2433 presents, 2433 audio updates, 0 dropped, drift 1.01608e-12, mid_frame 480 nonblack 2304/2304 surface 9df956f5, final 0, PCM ref sha ca3949c3; JP surface cc0bcce3; SC surface c0866ac2; EN-jitter drift 0.0166667; movie0 26 frames drift 1.44e-15 pcm 6c723ebf; movie51 no audio 42/42 wall clock.
+  - dg_ps4_boot_logo_present_tests: PASS checks=126, 2433 presents, 962 uploads, 11 dropped, 40.1s.
+  - dg_ps4_boot_logo_video_tests: PASS checks=168, frame0_rgba_sha256 32731f4b..., 973 presented/uploads.
+  - dg_ps4_movie_command_routing_tests: PASS checks=799.
+  - dg_movie_audio_playback_tests: checks=9780 failures=0; prepared FNVs 65f1b509/a2d00c69/b0ce52ee; originals logo sha ca3949c3.
+  - dg_video_ps4_tests: PASS 24002 checks, 129.4s; original-movies movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665.
+  - dg_ps4_video_presentation_tests: 683 checks 0 failures.
+  - dg_runtime_tests: ALL TESTS PASSED (pinned 6694 checks? verify from log).
+  - dg_ps4_runtime_engine_tests: PASS.
+  - dg_fix05_av_parity_tests: PASS checks=730 failures=0 (goldens skipped: DG_FIX05_AV_PARITY_DIR not set).
+  - dg_video_payload_verify_tests deterministic: checks=98 failures=0; real-media: checks=122 failures=0, videos=85 passed=85 failed=0.
+- CLI verifications:
+  - agent12_u720.json (292,017 B, sha256 370f53cf05af... extracted from 56097fe2 on origin/agent-12/help-p93): 85/85 passed rc=0, pack_digest matches a670e088.
+  - a11_u720.json (180,459 B, beaff219): 85/85 passed rc=0.
+  - action_manifest.json (165,744 B, 1df0c144): 66 passed/19 failed rc=0 with --expect-failures 19 (indices ...).
+  - u720_manifest.json (180,483 B, 3fed24fa): rc=1 escalated 19; pack digest matched a670e088.
+- Media:
+  - original cache fetched via ps4-fetch.py ensure (zip sha 221beba2...); 85 original MP4s extracted 484,012,981 B.
+  - u720 payloads: 88 release assets, 85 MP4 118,386,369 B + manifests; pack digest a670e088.
+- Tool bug F2-2: extract_videos.py --no-ffprobe crashed in build_summary (TypeError 'NoneType' object is not subscriptable at p["video"][0]); fixed: unprobed count, total_bytes from v["bytes"], new summary key unprobed_files; rerun rc=0 in 6s, manifest 293,763 B, file_count 85 total_bytes 484,012,981 unprobed_files 85 actions needs_probe 85, missing_referenced=0 extracted_unreferenced=0; committed normal-mode manifest total_bytes 484,012,981 == sum bytes == sum probe.size so normal mode unchanged (plus unprobed_files=0).
+- Residual:
+  - No Orbis/PS4 rebuild on merged tree here: owner's Orbis ELF 91a2b605 (5659cee6) predates my round-1 verifier + clean-env test fix; `ps4_runtime_ports.cpp` changes (verifyPayload enablement + decoded-dim marker) are not in that ELF. Needs Orbis rebuild + closure verify by owner/CI to include verifier and enablement; verifier is pure in-tree (Sha256 + Mp4Demuxer) so build closure should hold, but not observed here.
+  - Console hardware PENDING (boot, GNM present, AudioOut callback, packaged movie playback).
+  - a48 Python orchestrator/FFmpeg goldens (231 checks) not rerun (no FFmpeg / parity golden dir on this RDP); C++ harness 730 checks PASS.
+  - Shipping pairing unresolved: committed analysis/video/prepared_movies_manifest.json is still action-policy (1df0c144) which fails 19/85 vs the uniform720 payloads; matched manifest 370f53cf exists on agent-12/help-p93 (56097fe2) and passes 85/85; packager must ship matched pair.
+
+Let me get exact runtime_tests count and check routing log line for checks=799, plus runtime_engine count. Let me grep logs quickly.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Content C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis\\elf_decode_closure_agent12.json -ErrorAction SilentlyContinue | Select-Object -First 60", "workdir": "C:\\dgps4-a1"}
+{"command": "$ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; Select-String -Path \"$ev\\merged_dg_runtime_tests_realmedia.txt\" -Pattern 'checks|failures|ALL TESTS' | Select-Object -First 6 | ForEach-Object { $_.Line }; Write-Output '---'; Get-Content \"$ev\\merged_dg_ps4_runtime_engine_tests_realmedia.txt\" | Select-Object -First 4; Write-Output '---routing---'; Get-Content \"$ev\\merged_dg_ps4_movie_command_routing_tests_realmedia.txt\" -Tail 1; Write-Output '---neg control ALL fails---'; Get-Content \"$ev\\negative_control_owner_tip_5659cee6_a26_noenv.txt\" | Select-String '^FAIL' | ForEach-Object { $_.Line }", "timeout": 30000}
 ~~~~
 
 Output:
 
 ~~~~
-{
- "schema": "dgps4.fix05.agent12.elf-decode-closure/1",
- "tool": "tools/ps4/fix05/agent12/check_elf_decode_closure.py",
- "tool_sha256": "4fe8c1693d4440cb253027475a60e34d64e8aa0d822b87f524fdf51fbf8ce87a",
- "elfs": [
-  {
-   "path": "work\\fix05\\out-runtime\\drunken_goddess.elf",
-   "bytes": 10182712,
-   "sha256": "eb2b055f0f098d405ad53bf67ad3734f433f0c482584939f0e4dd250e3988fde",
-   "machine_hex": "0x3e",
-   "symbol_table_used": "symtab",
-   "sections": {
-    ".text": {
-     "type": 1,
-     "addr": "0x0",
-     "size": 6132126
-    },
-    ".dynsym": {
-     "type": 11,
-     "addr": "0x5d9b80",
-     "size": 7032
-    },
-    ".dynstr": {
-     "type": 3,
-     "addr": "0x5dc3d4",
-     "size": 6460
-    },
-    ".rodata": {
-     "type": 1,
-     "addr": "0x619010",
-     "size": 685144
-    },
-    ".dynamic": {
-     "type": 6,
-     "addr": "0x7ad818",
-     "size": 432
-    },
-    ".symtab": {
-     "type": 2,
-     "addr": "0x0",
-     "size": 514608
-    },
-    ".strtab": {
-     "type": 3,
-     "addr": "0x0",
-     "size": 1422435
-    }
-   },
-   "symbols": {
-    "_ZN2dg5video23ps4OpenH264HookCompiledEv": {
-     "name": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
-     "value": "0x4d0640",
-     "size": 8,
-     "bind": 1,
-     "kind": 2,
-     "table": ".symtab",
-     "code_hex_prefix": "554889e5b0015dc3"
-    },
-    "_ZN2dg5video27createPs4OpenH264DecodeHookEv": {
-     "name": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+checks=6694
+failures=0
+foundation_failures=0
+lifecycle_failures=0
+fade_loop_error_failures=0
+renderer_failures=0
+---
+dg_ps4_runtime_engine_tests: PASS
+---routing---
+dg_ps4_movie_command_routing_tests: PASS checks=799
+---neg control ALL fails---
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:690: !en_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:691: !jp_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:692: !sc_hash.empty()
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:693: en_hash != jp_hash (EN and JP logo surfaces are identical)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:694: en_hash != sc_hash (EN and SC logo surfaces are identical)
+FAIL C:/dgps4-a1/repo/tests/ps4_app/test_boot_logo_av_integration.cpp:695: jp_hash != sc_hash (JP and SC logo surfaces are identical)
 
 ~~~~
 
 
-## 46. ASSISTANT (seq 607, 2027-01-01T07:48:26Z)
+## 64. ASSISTANT (seq 688, 2027-01-01T08:17:48Z)
 
 ### Reasoning
 
-Interesting: 3 mismatches in SHA256SUMS vs committed evidence files (readelf-header, pkg-build, shader-manifest). Wait — this could be due to line ending normalization by git (CRLF/LF) when files were committed or checked out on Windows (core.autocrlf). The SHA256SUMS was generated on owner's RDP from working-tree files (maybe LF), then git checkout on my RDP with autocrlf might convert LF→CRLF, changing the hash. Let me check whether the mismatched files differ by line endings only (e.g., hash after converting CRLF→LF matches). Let me test.
+Now write the round-2 report section via edit (append after line 208). Also update the top title/summary minimally? I'll append a clear round-2 section. I'll also include hash of evidence files maybe. Let me write it.
 
-If line-ending only → not a real defect (but still evidence hash instability across checkouts unless `.gitattributes` sets eol). If not, real mismatch. Let me test.
+### Tool: edit (completed)
+
+Input:
+
+~~~~
+{"newString": "- If the final release chooses action policy instead of uniform720, the staged\n  action payloads must match the action manifest; run the CLI verifier against\n  those payloads (not available on this RDP) before enabling the package.\n\n## Round 2 (helper re-joined after fix05 owner delivery `5659cee6`)\n\n### Summary\n\nThe owner delivered fix05 on `origin/agent-44/fix05` @ `5659cee6` and the board\nmarked fix05 done. That delivered tip **does not contain the round-1 fail-closed\npayload verifier** (`a989d1c4`). In round 2 I (1) merged the owner's delivered\ntip into `agent-1/help-fix05` (merge commit `9305a533`, conflicts resolved), so\nthe branch is a ready-to-merge head = owner delivered decode stack + round-1\nfail-closed verifier + this round's fixes; (2) found and fixed a real defect on\nthe delivered tip: `dg_boot_logo_av_integration_tests` failed `ctest` without\noriginal-media env (6 failures, rc=1); (3) independently rebuilt and re-ran the\nhost decode/playback suites on the merged tree against the **real original\n85 movies** and the **real `bundle-uniform720-v2` payloads**; (4) proved that the\ncommitted regenerated uniform720 manifest from `origin/agent-12/help-p93`\n@ `56097fe2` (`292,017 B`, sha256 `370f53cf05af...`, pack digest `a670e088...`)\nis a **matched 85/85 pair** with the uniform720 payloads under the verifier,\nwhile the merged tree's committed `analysis/video/prepared_movies_manifest.json`\n(action policy `1df0c144...`) still fails 19/85 against those payloads; (5) fixed\na second real bug found while reproducing the original extraction:\n`tools/video/extract_videos.py --no-ffprobe` crashed in `build_summary`.\n\n### Changes\n\n- **Merge** `origin/agent-44/fix05` (`5659cee6`) into `agent-1/help-fix05`\n  (commit `9305a533`). Conflicts: `tests/ps4_app/CMakeLists.txt` and\n  `tests/ps4_app/test_movie_command_routing.cpp` (add/add). Both resolved to the\n  owner's newer version after diffing: the routing test in the owner tip is\n  byte-identical to mine except one extra original-movie root candidate\n  (`<root>/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/<relpath>`); the\n  owner CMakeLists keeps a33's `dg_ps4_boot_logo_present_tests`, a39's\n  `dg_ps4_movie_command_routing_tests`, a26's `dg_boot_logo_av_integration_tests`,\n  a48's `dg_fix05_av_parity_tests` and entry-flow tests. `dg_video_payload_verify_tests`\n  (round 1, `tests/runtime/CMakeLists.txt`) auto-merged. Diff vs owner tip adds\n  the round-1 verifier files plus the two fixes below.\n- **Fix `tests/ps4_app/test_boot_logo_av_integration.cpp`**\n  (`testLocalizedBootLogoVariants()`): the six localized hash assertions\n  (`!en_hash.empty()`, `!jp_hash.empty()`, `!sc_hash.empty()`, and the three\n  pairwise-inequality checks) ran unconditionally even when\n  `runRealBootLogoCase` skipped all localized cases because no original media /\n  OpenH264 / FDK-AAC was available. Now, when **all three** surfaces are absent\n  the function prints a skip line and returns; if **any** localized case ran it\n  still requires all three hashes to be present and pairwise distinct (so a\n  partially-provisioned environment still fails closed).\n- **Fix `tools/video/extract_videos.py`** (`build_summary`): `--no-ffprobe`\n  (documented usage on line 29 of the script) leaves `probe=None` and\n  `ps4.action=needs_probe`, but `build_summary` unconditionally dereferenced\n  `p[\"video\"][0]` and crashed with `TypeError: 'NoneType' object is not\n  subscriptable` after extracting all 85 files (manifest never written). Now\n  unprobed records are counted, `total_bytes` uses `v[\"bytes\"]` (equal to\n  `probe.size` in normal mode; verified committed `analysis/video/extracted_manifest.json`\n  `summary.total_bytes = 484,012,981 = sum(v.bytes) = sum(probe.size)`), probe-derived\n  counters are skipped for unprobed files, and `summary.unprobed_files` is added\n  (`0` in normal mode).\n- **New evidence** committed under `reports/evidence/fix05/agent1_r2/`
+... [truncated 6731 chars]
+~~~~
+
+Output:
+
+~~~~
+Edited repo/reports/helpers/fix05-agent-1.md (1 replacement)
+~~~~
+
+
+## 65. ASSISTANT (seq 698, 2027-01-01T08:18:05Z)
+
+### Reasoning
+
+Now commit all changes and deliver. Check git status, add files, commit. Then run validate and helper-done. Also update board progress at milestone (I can call progress 50/90 or helper-progress? The task says update progress at meaningful milestones; helper-done is final. Let's do progress 90 now if allowed for helper; fine).
+
+Commit message: "fix05 agent-1 r2: merge owner delivered tip 5659cee6, fix clean-env a26 localized surface assertions, fix extract_videos --no-ffprobe summary, reruns on 85 originals + matched agent12 uniform720 manifest"
+
+Let me commit, then check git show --stat.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "$d='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis'; $names=@('drunken_goddess.readelf-header.txt','drunken_goddess.pkg-build.txt','shader-manifest.json'); $sums=@{}; Get-Content \"$d\\SHA256SUMS.txt\" | ForEach-Object { if($_ -match '^([0-9a-f]{64}) \\*(.+)$'){ $sums[$Matches[2]]=$Matches[1] } }; foreach($n in $names){ $p=Join-Path $d $n; $b=[System.IO.File]::ReadAllBytes($p); $raw=[BitConverter]::ToString((New-Object System.Security.Cryptography.SHA256Managed).ComputeHash($b)).Replace('-','').ToLower(); $lf=[System.Text.Encoding]::UTF8.GetBytes(([System.Text.Encoding]::UTF8.GetString($b) -replace \"`r`n\",\"`n\")); $crlf=[System.Text.Encoding]::UTF8.GetBytes(([System.Text.Encoding]::UTF8.GetString($b) -replace \"`r`n\",\"`n\") -replace \"`n\",\"`r`n\"); $hlf=[BitConverter]::ToString((New-Object System.Security.Cryptography.SHA256Managed).ComputeHash($lf)).Replace('-','').ToLower(); $hcrlf=[BitConverter]::ToString((New-Object System.Security.Cryptography.SHA256Managed).ComputeHash($crlf)).Replace('-','').ToLower(); \"$n sum=$($sums[$n]) raw=$raw lf=$hlf crlf=$hcrlf crlf_match=$($hcrlf -eq $sums[$n]) lf_match=$($hlf -eq $sums[$n])\" }", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1\\repo; git add tests/ps4_app/test_boot_logo_av_integration.cpp tools/video/extract_videos.py reports/helpers/fix05-agent-1.md reports/evidence/fix05/agent1_r2; git status --short | Select-Object -First 30; git -c user.name=agent-1 -c user.email=agent-1@fleet.local commit -q -m \"fix05 agent-1 r2: merge owner delivered tip 5659cee6; fix a26 localized logo clean-env assertions; fix extract_videos --no-ffprobe summary crash; rerun 85 originals + uniform720 payloads and prove agent12 uniform720 manifest 85/85 matched\" 2>&1 | Select-Object -Last 3; git log --oneline -4", "timeout": 60000}
 ~~~~
 
 Output:
 
 ~~~~
-MethodException: Cannot find an overload for "GetBytes" and the argument count: "2".
-MethodException: Multiple ambiguous overloads found for "ComputeHash" and the argument count: "1".
-drunken_goddess.readelf-header.txt sum=4899906639471e337887c4df887abc4a18802d6204a3fe1c457c72f7deb85662 raw=61466f26075ba37bc4e0a27a5837c79b19c52701d84b0b5b42d77722346f525f lf=61466f26075ba37bc4e0a27a5837c79b19c52701d84b0b5b42d77722346f525f crlf= crlf_match=False lf_match=False
-MethodException: Cannot find an overload for "GetBytes" and the argument count: "2".
-MethodException: Multiple ambiguous overloads found for "ComputeHash" and the argument count: "1".
-drunken_goddess.pkg-build.txt sum=406c96aab5027e6f19427b2aef0dbe2a7b6d9c206daee1978789e5b625719615 raw=0c46a8a90dcb3853105a7999dea078797e0dda7f14948741fa7318c44af58a09 lf=0c46a8a90dcb3853105a7999dea078797e0dda7f14948741fa7318c44af58a09 crlf= crlf_match=False lf_match=False
-MethodException: Cannot find an overload for "GetBytes" and the argument count: "2".
-MethodException: Multiple ambiguous overloads found for "ComputeHash" and the argument count: "1".
-shader-manifest.json sum=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 raw=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 lf=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 crlf= crlf_match=False lf_match=False
-
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/cli_a11_u720_vs_u720_payloads.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/cli_action_manifest_vs_u720_payloads.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/cli_agent12_u720_vs_u720_payloads.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/cli_u720_manifest_vs_u720_payloads.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/extract_videos_noffprobe_manifest_fix.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_a26_noenv_dg_boot_logo_av_integration_tests.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_fix05_av_parity_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_movie_audio_playback_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_ps4_boot_logo_present_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_ps4_boot_logo_video_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_ps4_movie_command_routing_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_ps4_runtime_engine_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_ps4_video_presentation_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_runtime_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_dg_video_ps4_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_video_payload_verify_tests_deterministic.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/merged_video_payload_verify_tests_realmedia.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'reports/evidence/fix05/agent1_r2/negative_control_owner_tip_5659cee6_a26_noenv.txt', CRLF will be replaced by LF the next time Git touches it
+A  reports/evidence/fix05/agent1_r2/cli_a11_u720_vs_u720_payloads.txt
+A  reports/evidence/fix05/agent1_r2/cli_action_manifest_vs_u720_payloads.txt
+A  reports/evidence/fix05/agent1_r2/cli_agent12_u720_vs_u720_payloads.txt
+A  reports/evidence/fix05/agent1_r2/cli_u720_manifest_vs_u720_payloads.txt
+A  reports/evidence/fix05/agent1_r2/extract_videos_noffprobe_manifest_fix.txt
+A  reports/evidence/fix05/agent1_r2/merged_a26_noenv_dg_boot_logo_av_integration_tests.txt
+A  reports/evidence/fix05/agent1_r2/merged_a26_realmedia_dg_boot_logo_av_integration_tests.txt
+A  reports/evidence/fix05/agent1_r2/merged_dg_fix05_av_parity_tests_realmedia.txt
+A  reports/evidence/fix05/agent1_r2/merged_dg_movie_audio_playback_tests_realmedia
+... [truncated 1806 chars]
 ~~~~
 
 
-## 47. ASSISTANT (seq 617, 2027-01-01T07:48:31Z)
+## 66. ASSISTANT (seq 708, 2027-01-01T08:18:09Z)
 
 ### Reasoning
 
-My PowerShell hashing had errors (overloads). Let me use Python to compute raw/LF/CRLF hashes properly and compare.
+Now push via ps4-git.py deliver, then validate and helper-done. Also send chat message to fix05 thread to inform owner/integrators. Let me first ensure there are no forbidden files in the diff (only report/evidence/code). Deliver.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python - <<'PY'\nimport hashlib, json, os\nd = r'C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis'\nsums = {}\nfor line in open(os.path.join(d,'SHA256SUMS.txt'), encoding='utf-8'):\n    line=line.strip()\n    if ' *' in line:\n        h,n=line.split(' *',1); sums[n]=h\nfor n in ['drunken_goddess.readelf-header.txt','drunken_goddess.pkg-build.txt','shader-manifest.json']:\n    b=open(os.path.join(d,n),'rb').read()\n    raw=hashlib.sha256(b).hexdigest()\n    lf=hashlib.sha256(b.replace(b'\\r\\n',b'\\n')).hexdigest()\n    crlf=hashlib.sha256(b.replace(b'\\r\\n',b'\\n').replace(b'\\n',b'\\r\\n')).hexdigest()\n    print(n, 'expected', sums.get(n))\n    print('   raw', raw, 'lf', lf, 'crlf', crlf, 'hasCRLF', b'\\r\\n' in b)\n    print('   lf_match', lf==sums.get(n), 'crlf_match', crlf==sums.get(n), 'raw_match', raw==sums.get(n))\nPY", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1; python bin\\ps4-git.py deliver 1 fix05 \"fix05 agent-1 r2: merge owner delivered 5659cee6, clean-env a26 test fix, extract_videos --no-ffprobe fix, 85-original + uniform720 reruns, agent12 matched manifest proof\" 2>&1 | Select-Object -Last 20", "timeout": 600000}
 ~~~~
 
 Output:
 
 ~~~~
-ParserError: 
-Line |
-   1 |  python - <<'PY'
-     |            ~
-     | Missing file specification after redirection operator.
+ .../extract_videos_noffprobe_manifest_fix.txt      |    7 +
+ ...a26_noenv_dg_boot_logo_av_integration_tests.txt |   14 +
+ ...realmedia_dg_boot_logo_av_integration_tests.txt |   26 +
+ .../merged_dg_fix05_av_parity_tests_realmedia.txt  |   19 +
+ ...ged_dg_movie_audio_playback_tests_realmedia.txt |    5 +
+ ...ed_dg_ps4_boot_logo_present_tests_realmedia.txt |    7 +
+ ...rged_dg_ps4_boot_logo_video_tests_realmedia.txt |    6 +
+ ...g_ps4_movie_command_routing_tests_realmedia.txt |   13 +
+ ...erged_dg_ps4_runtime_engine_tests_realmedia.txt |    1 +
+ ...d_dg_ps4_video_presentation_tests_realmedia.txt |    8 +
+ .../merged_dg_runtime_tests_realmedia.txt          |   13 +
+ .../merged_dg_video_ps4_tests_realmedia.txt        |  290 +
+ ...ed_video_payload_verify_tests_deterministic.txt |    5 +
+ ...merged_video_payload_verify_tests_realmedia.txt |    9 +
+ ...gative_control_owner_tip_5659cee6_a26_noenv.txt |   19 +
+ .../agent1_r2/orig_videos_manifest.noffprobe.json  | 8730 ++++++++++++++++++++
+ reports/helpers/fix05-agent-1.md                   |  150 +
+ tests/ps4_app/test_boot_logo_av_integration.cpp    |   10 +
+ tools/video/extract_videos.py                      |   10 +-
+ 23 files changed, 9410 insertions(+), 1 deletion(-)
 
-Exit code: 1
 ~~~~
 
 
-## 48. ASSISTANT (seq 627, 2027-01-01T07:48:34Z)
+## 67. ASSISTANT (seq 718, 2027-01-01T08:18:21Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python bin\\fleet-board.py progress fix05 90 --agent 1 --note \"r2 merged owner 5659cee6 + fixed clean-env a26 failure + extract_videos --no-ffprobe; 11 suites rerun on 85 originals; agent12 uniform720 370f53cf 85/85\" 2>&1 | Select-Object -Last 5; python bin\\fleet-board.py validate fix05 --agent 1 --helper 2>&1 | Select-Object -Last 20", "timeout": 300000}
+~~~~
+
+Output:
+
+~~~~
+PROGRESS FAILED: not claimed
+VALID fix05 branch=agent-1/help-fix05 commits_ahead=297 report=reports/helpers/fix05-agent-1.md
+
+~~~~
+
+
+## 68. ASSISTANT (seq 726, 2027-01-01T08:20:12Z)
 
 ### Reasoning
 
-PowerShell doesn't support heredoc `<<`. Write a temp python file instead.
+validate passed: branch=agent-1/help-fix05 commits_ahead=297 report exists. Progress failed because task is done; fine. Now run helper-done.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python bin\\fleet-board.py helper-done fix05 --agent 1 --note \"fix05 agent-1 r2 delivered @ agent-1/help-fix05 tip 4475a61f (merge 9305a533 = owner delivered 5659cee6 + round-1 fail-closed verifier): (1) fixed clean-env failure on delivered tip - testLocalizedBootLogoVariants asserted 6 hashes even when media cases skipped (owner 5659cee6 rc=1 6/6 fail; fixed rc=0); (2) fixed extract_videos.py --no-ffprobe TypeError crash (manifest now written 85 files 293763 B); (3) merged-tree reruns on real 85 originals (484012981 B) + 85 uniform720 payloads (118386369 B): a26 772, present 126 (2433 presents/962 up/11 dropped), boot_logo_video 168 (frame0 32731f4b), routing 799, movie_audio_playback 9780, video_ps4 24002 (85/85), presentation 683, runtime 6694, av_parity 730, payload verifier 98 det + 122 real; (4) proved agent12 regenerated uniform720 manifest 292017 B sha 370f53cf (56097fe2) passes 85/85 vs uniform720 payloads while committed action manifest 1df0c144 fails 19/85 and u720_manifest 3fed24fa rejected escalated=19. Residual: Orbis ELF must be rebuilt from merged tree (owner ELF 91a2b605 predates verifier/enablement); console PENDING; a48 python FFmpeg goldens not run. Report reports/helpers/fix05-agent-1.md, evidence reports/evidence/fix05/agent1_r2/.\" 2>&1 | Select-Object -Last 12", "timeout": 600000}
+~~~~
+
+Output:
+
+~~~~
+HELPER DONE fix05 agent-1 (commit f172fb361fcdd525808935541a0d9705c9b3bbd4)
+
+~~~~
+
+
+## 69. ASSISTANT (seq 736, 2027-01-01T08:21:11Z)
+
+### Reasoning
+
+helper-done succeeded (commit f172fb36 board marker). Now post chat message to fix05 thread to inform owner/integrators, and also check DMs? The earlier read --to-me output was chat stream of fix12, no direct DM to me. Let me send concise message. Also save a durable progress note under .agent/progress for future seasons (optional but recommended) — e.g. .agent/progress/fix05_a1_r2.md. And check `git status` to confirm repo clean. Also maybe check whether board now expects next task? The instructions: "End your turn after helper-done succeeds; watchdog checkpoints and assigns next board task." So after chat note + progress note, finish.
+
+Let me send chat and write progress note in parallel.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\dgps4-a1; python bin\\fleet-talk.py say --agent 1 --thread fix05 --to agent-44 \"agent-1 fix05 helper round 2 DONE: agent-1/help-fix05 tip 4475a61f (merge 9305a533 = your delivered 5659cee6 + my round-1 fail-closed verifier/marker). Please merge: fixes real clean-env defect on your tip (dg_boot_logo_av_integration_tests failed 6/6 without media env; now rc=0, real-media still 772 PASS) + extract_videos.py --no-ffprobe manifest crash fix + verifier. Reran 11 suites on merged tree w/ 85 real originals + 85 uniform720 payloads: a26 772, present 126, boot_logo_video 168, routing 799, playback 9780, video_ps4 24002 (85/85), presentation 683, runtime 6694, av_parity 730, verifier 98+122. Matched manifest proof: agent12 regenerated uniform720 manifest (292017 B sha 370f53cf, origin/agent-12/help-p93 @56097fe2) passes 85/85 vs uniform720 payloads; committed action manifest 1df0c144 fails 19/85; u720_manifest 3fed24fa rejected escalated=19. NOTE: your Orbis ELF 91a2b605 predates the verifier+verifyPayload enablement -> Orbis rebuild from merged tree needed; console still PENDING. Report reports/helpers/fix05-agent-1.md + evidence reports/evidence/fix05/agent1_r2/.\" --thread fix05 2>&1 | Select-Object -Last 4", "timeout": 180000}
+~~~~
+
+Output:
+
+~~~~
+sent #fix05 -> agent-44: agent-1 fix05 helper round 2 DONE: agent-1/help-fix05 tip 4475a61f (merge 9305a533 = your delivered 5659cee6 + my round-1 fail-closed verifier/marker). Please m
+
+~~~~
 
 ### Tool: write (completed)
 
 Input:
 
 ~~~~
-{"content": "import hashlib, os\nd = r'C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\owner\\orbis'\nsums = {}\nfor line in open(os.path.join(d, 'SHA256SUMS.txt'), encoding='utf-8'):\n    line = line.strip()\n    if ' *' in line:\n        h, n = line.split(' *', 1)\n        sums[n] = h\nfor n in ['drunken_goddess.readelf-header.txt', 'drunken_goddess.pkg-build.txt', 'shader-manifest.json']:\n    b = open(os.path.join(d, n), 'rb').read()\n    raw = hashlib.sha256(b).hexdigest()\n    lf = hashlib.sha256(b.replace(b'\\r\\n', b'\\n')).hexdigest()\n    crlf = hashlib.sha256(b.replace(b'\\r\\n', b'\\n').replace(b'\\n', b'\\r\\n')).hexdigest()\n    print(n, 'expected', sums.get(n))\n    print('   raw', raw, 'lf', lf, 'crlf', crlf, 'hasCRLF', b'\\r\\n' in b)\n    print('   lf_match', lf == sums.get(n), 'crlf_match', crlf == sums.get(n), 'raw_match', raw == sums.get(n))\n", "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\chk_sums.py"}
+{"content": "# agent-1 fix05 helper round 2 — delivered\n\n- Branch: agent-1/help-fix05\n- Round-1 commit: a989d1c4 (fail-closed payload verify + truthful video marker + 98/122 tests)\n- Round-2 merge: 9305a533 (merge origin/agent-44/fix05 5659cee6 into a989d1c4; conflicts tests/ps4_app/CMakeLists.txt + test_movie_command_routing.cpp resolved --theirs)\n- Round-2 fix commit: 4475a61f (clean-env a26 localized logo skip; extract_videos --no-ffprobe summary fix; report + evidence)\n- Board: helper-done f172fb36 (validation PASS, commits_ahead=297, report reports/helpers/fix05-agent-1.md)\n\n## Verified on this RDP (work\\fix05_a1)\n- originals: C:\\dgps4-cache\\original via ps4-fetch.py ensure; 85 extracted MP4 484,012,981 B in work\\fix05_a1\\orig_videos\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\n- uniform720 payloads: work\\fix05_a1\\u720\\movies (85 MP4, 118,386,369 B); manifests action_manifest.json 1df0c144, a11_u720.json beaff219, u720_manifest.json 3fed24fa, agent12_u720.json 370f53cf (292017 B from 56097fe2)\n- build: work\\fix05_a1\\build_base (host MinGW, OpenH264 2.6.0 + FDK-AAC 2.0.3, FFmpeg off)\n- results: a26 772 (no-env 0), present 126, boot_logo_video 168, routing 799, playback 9780, video_ps4 24002, presentation 683, runtime 6694, av_parity 730, verifier 98 det + 122 real; CLI: a11 85/85, agent12 85/85, action 19 expected fails, u720_manifest rejected escalated=19\n- residual: Orbis rebuild from merged tree needed (owner ELF 91a2b605 predates verifier + verifyPayload enablement); console PENDING; a48 python FFmpeg goldens not run.\n", "path": "C:\\dgps4-a1\\.agent\\progress\\fix05_a1_r2.md"}
 ~~~~
 
 Output:
 
 ~~~~
-Created file successfully: C:/Users/RDP/AppData/Local/Temp/opencode/chk_sums.py
+Created file successfully: .agent/progress/fix05_a1_r2.md
 ~~~~
 
 
-## 49. ASSISTANT (seq 637, 2027-01-01T07:48:36Z)
+## 70. ASSISTANT (seq 750, 2027-01-01T08:21:21Z)
+
+### Reasoning
+
+Everything is delivered and helper-done succeeded. Check git status clean and remote branch tip = 4475a61f. Quick verification.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\chk_sums.py", "workdir": "C:\\dgps4-a1"}
+{"command": "cd C:\\dgps4-a1\\repo; git fetch origin agent-1/help-fix05 2>&1 | Select-Object -Last 1; git log --oneline -3 origin/agent-1/help-fix05; git status --short | Select-Object -First 5; git ls-tree -r --name-only origin/agent-1/help-fix05 reports/evidence/fix05/agent1_r2 | Measure-Object | Select-Object -ExpandProperty Count", "timeout": 60000}
 ~~~~
 
 Output:
 
 ~~~~
-drunken_goddess.readelf-header.txt expected 4899906639471e337887c4df887abc4a18802d6204a3fe1c457c72f7deb85662
-   raw 61466f26075ba37bc4e0a27a5837c79b19c52701d84b0b5b42d77722346f525f lf 61466f26075ba37bc4e0a27a5837c79b19c52701d84b0b5b42d77722346f525f crlf 4899906639471e337887c4df887abc4a18802d6204a3fe1c457c72f7deb85662 hasCRLF False
-   lf_match False crlf_match True raw_match False
-drunken_goddess.pkg-build.txt expected 406c96aab5027e6f19427b2aef0dbe2a7b6d9c206daee1978789e5b625719615
-   raw 0c46a8a90dcb3853105a7999dea078797e0dda7f14948741fa7318c44af58a09 lf 0c46a8a90dcb3853105a7999dea078797e0dda7f14948741fa7318c44af58a09 crlf 406c96aab5027e6f19427b2aef0dbe2a7b6d9c206daee1978789e5b625719615 hasCRLF False
-   lf_match False crlf_match True raw_match False
-shader-manifest.json expected 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2
-   raw 456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 lf 456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073 crlf 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 hasCRLF False
-   lf_match False crlf_match True raw_match False
+ * branch              agent-1/help-fix05 -> FETCH_HEAD
+4475a61f fix05 agent-1 r2: merge owner delivered tip 5659cee6; fix a26 localized logo clean-env assertions; fix extract_videos --no-ffprobe summary crash; rerun 85 originals + uniform720 payloads and prove agent12 uniform720 manifest 85/85 matched
+9305a533 Merge owner delivered fix05 (5659cee6) into agent-1/help-fix05: integrate fail-closed staged payload verification onto delivered decode stack
+5659cee6 fix05 owner: report + host/Orbis evidence for real PS4 video decode backend (OpenH264 v2.6.0 + FDK-AAC v2.0.3) and movie playback parity
+20
 
 ~~~~
 
 
-## 50. ASSISTANT (seq 645, 2027-01-01T07:48:38Z)
-
-### Reasoning
-
-Confirmed the 3 mismatches are purely CRLF↔LF normalization: SHA256SUMS was computed on CRLF working-tree files; the repo stores LF. Not a real content mismatch — evidence is content-consistent modulo line endings. I'll note that as a minor evidence-hygiene finding (SHA256SUMS hashes are line-ending dependent for text evidence files; binary hashes are unaffected). Not a bug per se.
-
-Now, let me also check the `reports/evidence/fix05/owner/orbis/elf_closure_xrefs.txt` for key claims (e.g., the direct call xrefs, hook bytes). Can't verify against ELF itself (not available here), but internal consistency. Also `reports/evidence/fix05/owner/orbis/elf_decode_closure_agent12.json` shows the closure JSON with symbol address 0x4d0640 etc. That's owner evidence from their RDP.
-
-I could also check the `elf_decode_closure_agent12.json` tail for openh264_ok/gnm_ok etc.
-
-Meanwhile the background test runs. Let me check whether it finished? No notification yet; don't poll. Let me continue with other useful work:
-
-- Check `git diff` of my change; write the helper report after tests.
-- Check `tests/ps4_app/CMakeLists.txt` and `test_movie_command_routing.cpp` resolution: taken theirs. Wait: `git checkout --theirs` for test_movie_command_routing.cpp — theirs is owner tip's version which has both the extracted root candidate AND? Hmm careful: "ours" in a merge = my branch HEAD (a989d1c4), "theirs" = origin/agent-44/fix05. My branch had a39 6dc34488 version, theirs has 4cb15484 (cherry-pick) + 15a1bcbf owner fix. Taking theirs is right (newer). But let me double check whether my branch's version had any change I should preserve? My branch only merged 6dc34488; no changes to routing test. Good.
-
-- CMakeLists.txt: I took theirs wholesale. Did my branch have any change in this file? My a989d1c4 didn't change tests/ps4_app/CMakeLists.txt. Only the merge ab309984 had resolved conflict keeping a33+a39 targets; the owner tip has everything. Good.
-
-- Let me verify the merged tree still contains my `video_payload_verify` test target registered in `tests/runtime/CMakeLists.txt` and the build above compiled it. Yes.
-
-- Check if `dg_ps4_runtime_ports.cpp` verify flag is inside `prepareTitle` used by both paths, and confirm marker uses `videoInfo()`. Let me read the relevant lines to review correctness on the delivered tip (since lines shifted). Also verify it compiles for PS4? Can't. But source syntax is fine.
-
-- Another thought: is there any other clean-env test in the delivered tree that fails? Let me check ps4_app tests or all tests that were changed in fix05. Since building all targets may take long, maybe build just tests under tests/ps4_app + tests/runtime + tests/video? The `dg_*` ps4_app tests include `dg_ps4_app_tests`, `dg_ps4_entry_real_flow_tests`, `dg_runtime_tests`, etc. I could run `ctest` after building all targets, but that could take 10+ minutes and run 206 tests. Perhaps build the ps4_app tests targets I haven't: `dg_ps4_app_tests`, `dg_ps4_entry_real_flow_tests`, `dg_ps4_entry_flow_router_tests` (whatever names). Let me list ctest tests referencing fix05/new tests via `ctest -N` after configure: list tests to find names. Then build & run the ps4_app subset without env.
-
-Let me list ctest tests (from build dir) filtered for ps4_app. `ctest --test-dir ... -N`. Let me do that while background test runs.
+## 71. ASSISTANT (seq 760, 2027-01-01T08:21:24Z)
 
 ### Text
 
-The 3 SHA256SUMS mismatches are purely CRLF-vs-LF normalization (hashes match after converting to CRLF); binaries are unaffected. Let me list and check the remaining ps4_app tests for clean-env behavior.
+Round 2 of fix05 helper work is complete and delivered.
 
-### Tool: shell (completed)
+**Branch:** `agent-1/help-fix05` at `4475a61f` (merge `9305a533` = owner delivered `5659cee6` + round-1 fail-closed payload verifier `a989d1c4` + round-2 fixes)
+**Board:** `helper-done` recorded (`f172fb36`), validation PASS, report `reports/helpers/fix05-agent-1.md`, evidence `reports/evidence/fix05/agent1_r2/`
 
-Input:
+## What was found and fixed
 
-~~~~
-{"command": "ctest --test-dir C:\\dgps4-a1\\work\\fix05_a1\\build_base -N 2>&1 | Select-String -Pattern 'ps4|boot_logo|av_parity|routing|video' | ForEach-Object { $_.Line.Trim() } | Select-Object -First 40", "workdir": "C:\\dgps4-a1"}
-~~~~
+1. **Clean-env test failure on the delivered tip:** `dg_boot_logo_av_integration_tests` (a26) failed `ctest` when no original-media env was set — `testLocalizedBootLogoVariants()` ran 6 hash assertions even though all media-gated cases skipped. Negative control on `5659cee6`: rc=1, 6/6 failures. Fixed so the hashes are skipped only when all three localized surfaces are absent (partial provisioning still fails closed); rebuilt → rc=0, real-media run unchanged at **772 checks PASS**.
+2. **`tools/video/extract_videos.py --no-ffprobe` crashed** (`TypeError: 'NoneType' object is not subscriptable` in `build_summary`) after extracting all 85 originals, so the manifest was never written. Fixed to count unprobed files; rerun rc=0 in 6 s, manifest 293,763 B (85 files, 484,012,981 B, `unprobed_files=85`). Normal-mode committed manifest `total_bytes` is unchanged (484,012,981).
+3. **Matched manifest/payload pair proven:** the regenerated uniform720 manifest from `origin/agent-12/help-p93` @ `56097fe2` (292,017 B, sha256 `370f53cf…`, pack digest `a670e088…`) passes the verifier **85/85** against the real `bundle-uniform720-v2` payloads. The tree's committed action manifest (`1df0c144…`) still fails **19/85**, and `u720_manifest.json` (`3fed24fa…`) is rejected (`escalated=19`).
 
-Output:
+## Independent reruns on merged tree (real 85 originals 484,012,981 B + 85 uniform720 payloads 118,386,369 B)
 
-~~~~
-Internal ctest changing into directory: C:/dgps4-a1/work/fix05_a1/build_base
-Test project C:/dgps4-a1/work/fix05_a1/build_base
-Could not find executable C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_paths.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Release/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Release/dg_test_paths.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Debug/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Debug/dg_test_paths.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/MinSizeRel/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/MinSizeRel/dg_test_paths.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/RelWithDebInfo/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/RelWithDebInfo/dg_test_paths.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Deployment/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Deployment/dg_test_paths.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Development/dg_test_paths.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Development/dg_test_paths.exe.exe
-Could not find executable C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_file.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Release/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Release/dg_test_file.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Debug/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Debug/dg_test_file.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/MinSizeRel/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/MinSizeRel/dg_test_file.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/RelWithDebInfo/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/RelWithDebInfo/dg_test_file.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Deployment/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Deployment/dg_test_file.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Development/dg_test_file.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Development/dg_test_file.exe.exe
-Could not find executable C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_timer.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_timer.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/dg_test_timer.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Release/dg_test_timer.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Release/dg_test_timer.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Debug/dg_test_timer.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/Debug/dg_test_timer.exe.exe
-C:/dgps4-a1/work/fix05_a1/build_base/bin/MinSizeRel/dg_test_timer.exe
+- a26 boot-logo A/V: 772 PASS (EN/JP/SC 973/973 presented, 2433 presents, 0 dropped, drift 1.0e-12 s, distinct mid surfaces `9df956f5`/`cc0bcce3`/`c0866ac2`, PCM `ca3949c3…`, movie0 `6c723ebf…`)
+- present 126 (2433 presents / 962 uploads / 11 dropped), boot_logo_video 168 (`frame0 32731f4b…`), routing 799, movie_audio_playback 9780, video_ps4 24002 (85/85 originals), presentation 683, runtime 6694, av_parity 730, payload verifier 98 deterministic + 122 real-media
 
-~~~~
+## Residual (truthful)
 
+- Owner's Orbis ELF `91a2b605` predates the verifier and `verifyPayload` enablement → **Orbis rebuild from merged tree + closure check needed**.
+- Real PS4 boot / GNM present / AudioOut callback / packaged movie playback remain **console-PENDING**.
+- a48 Python/FFmpeg-golden orchestrator not run here (no FFmpeg/parity golden dir on this RDP).
 
-## 51. ASSISTANT (seq 658, 2027-01-01T07:48:47Z)
 
-### Reasoning
+## 72. IDLE (seq 766, 2027-01-01T08:21:28Z)
 
-Too noisy because ctest -N prints missing executables. Let me get test names from `ctest --test-dir ... -N | Select-String 'Test #'` or just look at the CMakeLists for ps4_app test targets. Or maybe run `ctest --test-dir ... -N 2>$null | Select-String "Test\s+#"`. Let me instead list test target names from tests/ps4_app/CMakeLists.txt: grep `add_test(NAME`.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path C:\\dgps4-a1\\repo\\tests\\ps4_app\\CMakeLists.txt -Pattern 'add_test\\(NAME (\\S+)' | ForEach-Object { $_.Matches[0].Groups[1].Value }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-dg_ps4_app_tests
-dg_device_markers_tests
-dg_replay_runtime_input_tests
-dg_ps4_state_telemetry_tests
-dg_ps4_runtime_real_flow_tests
-dg_ps4_runtime_engine_tests
-dg_ps4_boot_logo_video_tests
-dg_ps4_boot_logo_present_tests
-dg_ps4_movie_command_routing_tests
-dg_boot_logo_av_integration_tests
-dg_fix05_av_parity_tests
-dg_ps4_entry_real_flow_tests
-dg_ps4_runtime_entry_flow_tests
-dg_ps4_window_fallback_tests
-
-~~~~
-
-
-## 52. ASSISTANT (seq 668, 2027-01-01T07:48:50Z)
-
-### Reasoning
-
-Let me build the remaining ps4_app tests (dg_ps4_app_tests, dg_device_markers_tests, dg_replay_runtime_input_tests, dg_ps4_state_telemetry_tests, dg_ps4_runtime_real_flow_tests, dg_ps4_entry_real_flow_tests, dg_ps4_runtime_entry_flow_tests, dg_ps4_window_fallback_tests) and run them without env to check no clean-env failures there. This is a useful regression sweep. Build with cmake then run. Let me do it in one command (could take a minute or two).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$targets=@('dg_ps4_app_tests','dg_device_markers_tests','dg_replay_runtime_input_tests','dg_ps4_state_telemetry_tests','dg_ps4_runtime_real_flow_tests','dg_ps4_entry_real_flow_tests','dg_ps4_runtime_entry_flow_tests','dg_ps4_window_fallback_tests'); cmake --build C:\\dgps4-a1\\work\\fix05_a1\\build_base --target $targets 2>&1 | Select-Object -Last 4; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; foreach($t in $targets){ $out = & \"$bin\\$t.exe\" 2>&1; $rc=$LASTEXITCODE; $tail = ($out | Select-Object -Last 1); \"$t rc=$rc :: $tail\" }", "timeout": 600000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-[36/40] Linking CXX executable bin\dg_ps4_window_fallback_tests.exe
-[37/40] Linking CXX executable bin\dg_ps4_entry_real_flow_tests.exe
-[38/40] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
-[39/40] Linking CXX executable bin\dg_ps4_runtime_real_flow_tests.exe
-dg_ps4_app_tests rc=0 :: dg_ps4_app_tests: all checks passed
-dg_device_markers_tests rc=0 :: dg_device_markers_tests: all checks passed
-dg_replay_runtime_input_tests rc=0 :: dg_replay_runtime_input_tests: checks=261 failures=0
-dg_ps4_state_telemetry_tests rc=0 :: dg_ps4_state_telemetry_tests: all checks passed
-dg_ps4_runtime_real_flow_tests rc=0 :: dg_ps4_runtime_real_flow_tests: all checks passed
-dg_ps4_entry_real_flow_tests rc=0 :: dg_ps4_entry_real_flow_tests: PASS log=C:/Users/RDP/AppData/Local/Temp/dg_p91_entry_flow_3684378885300/entry_telemetry.log
-dg_ps4_runtime_entry_flow_tests rc=0 :: dg_ps4_runtime_entry_flow_tests: PASS (telemetry log: C:\Users\RDP\AppData\Local\Temp\dg_p92_entry_flow_telemetry.log)
-dg_ps4_window_fallback_tests rc=0 :: dg_ps4_window_fallback_tests: checks=46 failures=0
-
-~~~~
-
-
-## 53. ASSISTANT (seq 678, 2027-01-01T07:49:37Z)
-
-### Reasoning
-
-All ps4_app suites pass without env. Good.
-
-Now wait for the background real-media a26 run. It should take ~220s from when started (started a few minutes ago). Let me do a couple more useful checks meanwhile:
-
-1. Review `ps4_runtime_ports.cpp` around verify flags and marker (lines ~480-530, ~690-740) to make sure the merged code is coherent and review other delivered changes for bugs. Let me read those sections.
-
-2. Also independently reproduce a manifest-vs-payload check using the delivered tip's committed manifest (1df0c144) vs the shipped uniform720 pack? Already done: 66/19. Also check that committed `analysis/video/prepared_movies_manifest.json` (1df0c144) is action policy while `data/config/boot_config.json`... what does boot_config say about manifest? Maybe relevant to packaging. The earlier a30 finding: shipped PKG uses 720p re-encoded logos; committed action manifest recommends 1080p copy. So there's a known contradiction (a30 reported it). My round-1 finding adds that uniform720 payloads + committed manifest fail 19/85 and runtime now fail-closes. In the delivered tip, the runtime enables verifyPayload, so if the release ships uniform720 payloads with the committed action-policy manifest, EVERY preload of those 19 movies would fail closed (e.g., boot logo movie_68/69/70 skipped/black?). That's a big integration risk: the delivered fix05 branch turns on `verifyPayload=true` in PS4 runtime AND the repo's committed manifest doesn't match the uniform720 payloads the packager ships (per a30/p93 evidence the PKG shipped uniform720 payloads with manifest 370f53cf?). Wait — a15 said "3 uniform720 manifest copies 370f53cf" in the staged p93 package. So the staged package has its own uniform720 manifest (370f53cf) — probably a11_u720 or regenerated. The repo's `analysis/video/prepared_movies_manifest.json` may not be what's staged. But release workflows may copy repo manifest into app0. Let me check the packaging scripts: which manifest do they stage? Search scripts/ps4 for `prepared_movies_manifest.json`.
-
-This is worth checking because with verifyPayload enabled by my merged commit (only in my branch, not delivered), the risk is on packagers. In delivered tip, verification isn't enabled (my commit not in it), so runtime behaves as before for mismatched manifest (wrong marker dims, no fail-closed). On my merged branch it's fail-closed.
-
-Let me search scripts for how prepared_movies_manifest.json is staged.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Select-String -Path C:\\dgps4-a1\\repo\\scripts\\ps4\\*.sh,C:\\dgps4-a1\\repo\\scripts\\ps4\\**\\*.sh,C:\\dgps4-a1\\repo\\scripts\\ps4\\*.py,C:\\dgps4-a1\\repo\\tools\\ps4\\**\\*.py -Pattern 'prepared_movies_manifest' -ErrorAction SilentlyContinue | Select-Object -First 20 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-build-ps4-full-package.sh:72: #   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
-build-ps4-full-package.sh:73: #                                      staged at assets/prepared_movies_manifest.json
-build-ps4-full-package.sh:116: PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
-build-ps4-full-package.sh:142: die "PS4_PREPARED_MOVIES_MANIFEST='$PREPARED_MANIFEST' not found"
-build-ps4-full-package.sh:616: PKG_ARGS+=(--extra-file "$(native "$PREPARED_MANIFEST")" "assets/prepared_movies_manifest.json")
-build-ps4-full-package.sh:815: printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
-build-ps4-full-package.sh:817: printf 'prepared_movies_manifest_sha256=%s\n' "$(sha256sum "$PREPARED_MANIFEST" | awk '{print $1}')"
-memory_footprint_model.py:206: prepared, src = load_json(repo_root, "analysis/video/prepared_movies_manifest.json")
-p34_resolution_budget.py:9: * analysis/video/prepared_movies_manifest.json
-p34_resolution_budget.py:1233: movies_path = resolve(args.movies, "analysis/video/prepared_movies_manifest.json")
-p34_resolution_budget.py:1974: parser.add_argument("--movies", default="", help="prepared_movies_manifest.json")
-verify_live_release_agent51.py:674: and staging_map.get("assets/prepared_movies_manifest.json", {}).get("sha256") == "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
-verify_live_release_v21_agent51.py:126: if not any(isinstance(e, dict) and e.get("path") == "assets/prepared_movies_manifest.json" for e in extras):
-verify_live_release_v21_agent51.py:127: errs.append("extras missing assets/prepared_movies_manifest.json")
-verify_live_release_v21_agent51.py:420: ("assets/prepared_movies_manifest.json", "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"),
-verify_live_release_v21_agent51.py:448: "shader_dir": exp["shader_dir"], "prepared_movies_manifest": exp["prepared_movies_manifest"],
-
-~~~~
-
-
-## 54. ASSISTANT (seq 688, 2027-01-01T07:49:43Z)
-
-### Reasoning
-
-So the full-package build script takes `PS4_PREPARED_MOVIES_MANIFEST` host path and stages it at `assets/prepared_movies_manifest.json`. Release verification scripts (agent51) expect sha `1df0c144...` (the action manifest) staged. Meanwhile a30 reported the shipped PKG movie payloads are 720p re-encoded (uniform720-like) — and a15 reported the p93 stage has "3 uniform720 manifest copies 370f53cf". So there are two lines: the older release used action manifest 1df0c144, while newer p93 uniform720 bundles use a regenerated uniform720 manifest 370f53cf. In any case, fail-closed verification on my merged branch will enforce pairing at runtime, which is the right behavior. I'll report the mismatch risk clearly.
-
-Let me double check the current `reports/evidence/p93/agent12/uniform720_manifest_regeneration.json` to see the 370f53cf manifest details (85/85 pass? escalated=0?). Quick read.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a1\\repo\\reports\\evidence\\p93\\agent12\\uniform720_manifest_regeneration.json -ErrorAction SilentlyContinue | Select-Object -First 40", "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-{
-  "schema": "dgps4.p93.agent12.uniform720-manifest-regeneration/1",
-  "generated_utc": "2026-12-31T23:57:58Z",
-  "purpose": "Regenerate the uniform720 prepared_movies_manifest from the real bundle-uniform720-v2 loose payloads on a fresh RDP (agent-48's original 4525faa9 file was never committed/uploaded and its work dir was lost at free-limit replacement).",
-  "output": {
-    "repo_path": "reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json",
-    "bytes": 292017,
-    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
-    "schema": "dgps4.prepared-movies.v1",
-    "policy": "uniform720",
-    "generated_utc": "2026-12-31T23:57:58Z",
-    "line_endings": "CRLF (10923 CRLF pairs, as written by Windows Python json write_text); stored byte-exact in git via .gitattributes -text so checkout/git-show bytes equal 292,017 B sha256 370f53cf..."
-  },
-  "semantic_invariants": {
-    "inputs": 85,
-    "outputs": 85,
-    "passed": 85,
-    "failed": 0,
-    "escalated": 0,
-    "actions": {
-      "transcode": 85
-    },
-    "output_bytes": 118386369,
-    "resolutions": {
-      "1280x720": 85
-    },
-    "profiles": {
-      "High@L4.0": 85
-    },
-    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
-    "source_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
-    "all_85_outputs_match_bundle_v2_sha256_and_bytes": true
-  },
-  "inputs": {
-    "generator": "reports/evidence/p93/agent12/gen_uniform720_manifest.py (agent-48 generator, sha256 dc8ee9de3dc7c2e888833d5f585b51fd32377cf8444a009d07df5b978ddd3f65)",
-    "prepare_movies": "repo/tools/ps4/prepare_movies.py (origin/main bb4f0b53)",
-    "source_manifest": "repo/analysis/video/extracted_manifest.json (sha256 5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b)",
-    "payload_dir": "bundle-uniform720-v2 loose videos video/movie_00.mp4..movie_84.mp4 (85 files, 118,386,369 B, all SHA256SUMS verified)",
-    "ffmpeg": "ffmpeg 9.1-essentials_build-www.gyan.dev, sha256 ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
-    "ffprobe": "ffprobe 9.1-essentials_build-www.gyan.dev, sha256 df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
-
-~~~~
-
-
-## 55. ASSISTANT (seq 698, 2027-01-01T07:49:46Z)
-
-### Reasoning
-
-Right: there is an official regenerated uniform720 manifest `reports/evidence/p93/agent12/prepared_movies_manifest.uniform720.json` (292,017 B, sha 370f53cf..., 85/85 pass, escalated 0). Let me run my verifier CLI on the delivered tree against that committed manifest + the payloads in work/fix05_a1/u720 (same pack digest a670e088). That's an excellent real check: the matched pair (uniform720 payloads + 370f53cf manifest) should pass 85/85 on the merged tree.
-
-Let me locate the file in working tree and run verifier. Also check its sha (may be stored -text). Let me run.
-
-### Text
-
-There's a committed regenerated uniform720 manifest (`370f53cf…`). Let me verify the matched payload+manifest pair passes 85/85 with the merged verifier.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$m='C:\\dgps4-a1\\repo\\reports\\evidence\\p93\\agent12\\prepared_movies_manifest.uniform720.json'; if(Test-Path $m){ $h=(Get-FileHash $m -Algorithm SHA256).Hash.ToLower(); \"manifest bytes=$((Get-Item $m).Length) sha256=$h\"; $bin='C:\\dgps4-a1\\work\\fix05_a1\\build_base\\bin'; $w='C:\\dgps4-a1\\work\\fix05_a1'; $ev='C:\\dgps4-a1\\repo\\reports\\evidence\\fix05\\agent1_r2'; & \"$bin\\dg_video_payload_verify_tests.exe\" --manifest $m --movies-root \"$w\\u720\" *> \"$ev\\merged_verify_p93_uniform720_manifest_vs_payloads.txt\"; \"rc=$LASTEXITCODE\"; Get-Content \"$ev\\merged_verify_p93_uniform720_manifest_vs_payloads.txt\" -Tail 6 } else { 'manifest file missing in working tree'; git -C C:\\dgps4-a1\\repo ls-tree -r origin/agent-44/fix05 --name-only | Select-String 'prepared_movies_manifest.uniform720' }", "timeout": 180000, "workdir": "C:\\dgps4-a1"}
-~~~~
-
-Output:
-
-~~~~
-manifest file missing in working tree
-
-~~~~
-
-
-## 56. ASSISTANT (seq 710, 2027-01-01T07:49:50Z)
-
-**Error:**
-
-~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3853000, "status": 429, "type": "provider.free-limit"}
-~~~~
-
-{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3853000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798789790981, "created": 1798789790713}}
-
-
-## 57. IDLE (seq 712, 2027-01-01T07:49:50Z)
-
-_outcome=failed_
-
-**Error:**
-
-~~~~
-{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 3853000, "status": 429, "type": "provider.free-limit"}
-~~~~
+_outcome=succeeded_
