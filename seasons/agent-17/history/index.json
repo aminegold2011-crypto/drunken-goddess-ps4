@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-17",
   "branch": "agent-17/session-log",
-  "latest": "20270101T020736Z-sesd3111",
-  "updated_at": "2027-01-01T02:07:37Z",
+  "latest": "20270101T022934Z-sesd30fd",
+  "updated_at": "2027-01-01T02:29:35Z",
   "seasons": [
     {
       "id": "20261231T134302Z-sesd33a9",
@@ -60,6 +60,20 @@
       "json": "history/20270101T020736Z-sesd3111.json",
       "md_bytes": 494971,
       "json_bytes": 524076
+    },
+    {
+      "id": "20270101T022934Z-sesd30fd",
+      "archived_at": "2027-01-01T02:29:34Z",
+      "session_id": "ses_d30fd93f4ffef3W4dDGD4DxNiE",
+      "title": "par02 ELF parity and crash",
+      "reason": "free_limit_replace",
+      "run_id": "53070478612",
+      "session_updated": "2027-01-01T02:29:30Z",
+      "message_count": 146,
+      "md": "history/20270101T022934Z-sesd30fd.md",
+      "json": "history/20270101T022934Z-sesd30fd.json",
+      "md_bytes": 953554,
+      "json_bytes": 1007822
     }
   ]
 }
