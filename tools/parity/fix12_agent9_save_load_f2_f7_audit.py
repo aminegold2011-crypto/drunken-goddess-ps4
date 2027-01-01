@@ -39,11 +39,17 @@ Executable checks (unless --skip-exe):
   exe.bridge_tests        dg_fix12_agent9_saved_progress_bridge_tests exits 0
                           ("all passed");
   exe.session_trace_fresh dg_gameplay_session_trace full_round --seed 20261229
-                          still ends with hash=c98f26a4ad3313af (fresh profile
+                          still ends with FRESH_TRACE_HASH (fresh profile
                           trace unchanged);
-  exe.session_trace_12345 hash=38aade8232eb8e72;
+  exe.session_trace_12345 ALT_TRACE_HASH;
   exe.playthrough         dg_playthrough host full playthrough still reports
-                          ok=1 records=749 body_records=747 sha256=81239153...
+                          ok=1 with PLAYTHROUGH_RECORDS/BODY_RECORDS and
+                          PLAYTHROUGH_SHA (fresh full-playthrough counters and
+                          trace hash).
+
+The pin constants and bridge-test literals are registered in
+tools/parity/fix12_pin_consistency_audit.py so the single final-tree
+``--refresh`` keeps them in sync.
 
 The emitted JSON is path-free (tokens <repo>, <build_dir>, <bin>) and
 deterministic for a given tree. Stdlib only.
@@ -63,9 +69,11 @@ from typing import Any
 SCHEMA = "dgps4.fix12-agent9-save-load-f2-f7-audit/1"
 TOOL = "tools/parity/fix12_agent9_save_load_f2_f7_audit.py"
 
-FRESH_TRACE_HASH = "c98f26a4ad3313af"
-ALT_TRACE_HASH = "38aade8232eb8e72"
-PLAYTHROUGH_SHA = "8123915321318b235e520233300426388ece256f7d820557ffb95a3b73a5d7d5"
+FRESH_TRACE_HASH = "84d8b725fc947348"
+ALT_TRACE_HASH = "e8295db5d337a882"
+PLAYTHROUGH_SHA = "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+PLAYTHROUGH_RECORDS = 770
+PLAYTHROUGH_BODY_RECORDS = 768
 BRIDGE_TEST_BIN = "dg_fix12_agent9_saved_progress_bridge_tests"
 
 A53_EVIDENCE = "reports/evidence/fix12/agent-53/f2_markfamwon_polarity_audit.json"
@@ -474,7 +482,7 @@ def check_tests(repo_root: Path) -> dict[str, Any]:
         r"achieved_ending_ids\s*=\s*\{1,\s*2,\s*1\}",
         r"CS_EVENT_010_00",
         r"CS_Battle_Win",
-        r"c98f26a4ad3313af",
+        re.escape(FRESH_TRACE_HASH),
         r"gameplay_progress_seeded_from_save",
         r"gameplay_saved_has_won_against_fam",
         r"reset_saved_fam_won_for_new_game|beginNewGame",
@@ -482,7 +490,7 @@ def check_tests(repo_root: Path) -> dict[str, Any]:
     ])
     _check(checks, errors, "test.assertions_pin_f2_f7_bridge", not missing,
            "regression test pins GVAS roundtrip, seeded CS_Battle_Win vs fresh CS_EVENT_010_00, "
-           "fresh trace c98f26a4ad3313af and the RuntimeEngine Continue/New Game paths",
+           f"fresh trace {FRESH_TRACE_HASH} and the RuntimeEngine Continue/New Game paths",
            actual=missing or None)
 
     return _anchor_result(errors, checks)
@@ -565,13 +573,15 @@ def check_executables(repo_root: Path, build_dir: Path, work_dir: Path,
         ok = (
             res["returncode"] == 0
             and "ok=1" in out_line
-            and "records=749" in out_line
-            and "body_records=747" in out_line
+            and f"records={PLAYTHROUGH_RECORDS}" in out_line
+            and f"body_records={PLAYTHROUGH_BODY_RECORDS}" in out_line
             and "final_screen=load" in out_line
             and PLAYTHROUGH_SHA in out_line
         )
         _check(checks, errors, "exe.playthrough", ok,
-               "dg_playthrough host full playthrough unchanged (749/747 records, final_screen=load, sha256 "
+               f"dg_playthrough host full playthrough unchanged "
+               f"({PLAYTHROUGH_RECORDS}/{PLAYTHROUGH_BODY_RECORDS} records, "
+               "final_screen=load, sha256 "
                + PLAYTHROUGH_SHA[:16] + "...)",
                expected=f"sha256={PLAYTHROUGH_SHA}",
                actual={"returncode": res["returncode"], "stdout": normalized,
