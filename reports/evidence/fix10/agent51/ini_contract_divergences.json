@@ -1,0 +1,186 @@
+{
+ "source": "tools/rev/fix10_agent51_inspect_case.py / codec probe vs tools/gameplay/bcs_save_codec.py",
+ "probe_sha256": "1d8aba31a0d1a1029192c891513ef5a44520d5478214691dc3671ecfba644c89",
+ "cases": [
+  {
+   "case_id": "ini_base_fixture_game_user_settings_minimal.ini",
+   "input": {
+    "bytes": 124,
+    "sha256": "50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 444,
+    "fnv": "e8e0a2d61d0c63c7",
+    "detail": ""
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 444,
+    "fnv": "eac8444a538efd47",
+    "detail": ""
+   },
+   "same_bytes": false,
+   "diagnosis": "Both OK/444 B but different bytes: C++ appends the 13 missing keys at the end of the section, keeping the 3 pre-existing keys in input order (keys[0..2] = TextSpeedType, SoundVolumeMaster, bSpecialScreenEffect, matching test_bcs_save.cpp:1520-1522); Python inserts each missing canonical key after the previously processed canonical key, so pre-existing bSpecialScreenEffect is pushed to its canonical position #7 (matching test_bcs_save_codec.py:1131-1139)."
+  },
+  {
+   "case_id": "ini_base_vector_p12_settings_gvas_keys.ini",
+   "input": {
+    "bytes": 143,
+    "sha256": "e178208102b0eb9a49e878eff26eee52ab6af5ba1c18ec32c6c82a642ad1bf6e"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 511,
+    "fnv": "2178abe91116cb06",
+    "detail": ""
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 511,
+    "fnv": "dfd243f4f5ab1a96",
+    "detail": ""
+   },
+   "same_bytes": false,
+   "diagnosis": "Both OK/511 B but different bytes: C++ keeps DialogueTextSpeedScale/bDialogueIgnoreUserTextSpeed at their existing positions (key #1/#2) and appends the 15 missing canonical keys after them; Python inserts the 15 missing canonical keys after TextSpeedType, which pushes the 2 GVAS-only keys to the end of the section."
+  },
+  {
+   "case_id": "ini_eof_no_eol_section_only",
+   "input": {
+    "bytes": 38,
+    "sha256": "59a8b3c838ab433c9b16e68c7f066ea6164018be692d3ae1949e2b541e113c86"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 462,
+    "fnv": "7cedb0c0347a56ca",
+    "detail": ""
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 462,
+    "fnv": "593dae3ba5aa579e",
+    "detail": ""
+   },
+   "same_bytes": false,
+   "diagnosis": "Python reference bug: input is a section header with no trailing EOL; Python emits [/Script/Bacchus.BCS_GameUserSettings]TextSpeedType=... concatenated on one line (corrupt INI); C++ emits a separate header line and CRLF key lines (valid INI)."
+  },
+  {
+   "case_id": "ini_bom",
+   "input": {
+    "bytes": 2235,
+    "sha256": "171e22dd20e92a5e571eb5f8777fd689810430938ecb013a5e2ade53225f199d"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2235,
+    "fnv": "3f8be45cc4f223ac",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "fnv": "0000000000000000",
+    "detail": "INI starts with a UTF-8 BOM (not observed in original)"
+   },
+   "same_bytes": false,
+   "diagnosis": "Live INI prefixed with UTF-8 BOM: C++ accepts (strips BOM for parsing, preserves raw BOM line and round-trips 2235 B); Python rejects PARSE_ERROR 'INI starts with a UTF-8 BOM'."
+  },
+  {
+   "case_id": "ini_bcs_bad_intpoint",
+   "input": {
+    "bytes": 2233,
+    "sha256": "b2ef1fb91a6585b4c8e23c78d803216a2745b2546610252245fe4803ae90a56c"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2232,
+    "fnv": "6c0dddd69b4500c1",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "VALIDATION_FAILED",
+    "len": 0,
+    "fnv": "0000000000000000",
+    "detail": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '(X=960, Y=720)' (expected (X=<int>,Y=<int>))"
+   },
+   "same_bytes": false,
+   "diagnosis": "BorderlessRenderResolution=(X=960, Y=720) (space after comma): C++ accepts and normalizes on apply to (X=960,Y=720) producing 2232 B equal to canonical live output (sha256 270902ab...); Python _RESOLUTION_RE rejects with VALIDATION_FAILED."
+  },
+  {
+   "case_id": "ini_bcs_intpoint_spaces",
+   "input": {
+    "bytes": 2236,
+    "sha256": "4a7d5a4394b676c4d63d8d0ff578c4c875753df7642a9450ac698e5d27ca02b0"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2232,
+    "fnv": "6c0dddd69b4500c1",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "VALIDATION_FAILED",
+    "len": 0,
+    "fnv": "0000000000000000",
+    "detail": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '( X=960 , Y=720 )' (expected (X=<int>,Y=<int>))"
+   },
+   "same_bytes": false,
+   "diagnosis": "BorderlessRenderResolution=( X=960 , Y=720 ): C++ accepts and normalizes; Python rejects."
+  },
+  {
+   "case_id": "ini_bcs_empty_name",
+   "input": {
+    "bytes": 2228,
+    "sha256": "88beeb1119840b5b9451955925cfa43fb8039919863b98a9a62b39b79aac2793"
+   },
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2228,
+    "fnv": "3167201af7f6aa7e",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "VALIDATION_FAILED",
+    "len": 0,
+    "fnv": "0000000000000000",
+    "detail": "BCS_GameUserSettings.MoveKeyPreset: empty Name value"
+   },
+   "same_bytes": false,
+   "diagnosis": "MoveKeyPreset= empty: C++ trims and accepts empty string (2228 B); Python rejects VALIDATION_FAILED 'empty Name value'."
+  }
+ ],
+ "fresh_and_live_apply_identity": {
+  "empty_ini_apply_cpp_equals_py_fresh": true,
+  "empty_ini_apply_len": 464,
+  "empty_ini_apply_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+  "live_ini_apply_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "live_ini_input_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "live_ini_apply_byte_identical_to_live": true,
+  "live_ini_parse_byte_identical_to_live": true
+ },
+ "live_ini_unknown_count": {
+  "cpp_props_unknown_lines": 42,
+  "py_unknown_unique_keys": 35,
+  "cause": "C++ IniDocument::keys() returns raw key lines including duplicates; live BCS section has 58 key lines / 51 unique keys (LastCPUBenchmarkSteps x2, LastGPUBenchmarkSteps x7). Python doc.keys() dedupes; both treat all 35 unique engine keys as unknown settings props."
+ },
+ "repository_test_contract_conflict": {
+  "cpp": "src/save/tests/test_bcs_save.cpp (append-order assertions on minimal INI)",
+  "python": "tests/gameplay/test_bcs_save_codec.py test_apply_adds_missing_keys_in_canonical_order",
+  "evidence": "Both test suites assert different insertion order for missing keys on minimal/gvas-keys INI inputs; the live original INI contains all 16 observed keys so it cannot decide missing-key insertion order."
+ }
+}

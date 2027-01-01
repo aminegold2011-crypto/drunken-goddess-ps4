@@ -1,0 +1,70 @@
+{
+ "helper": "agent-51",
+ "task": "fix10",
+ "base_commit": "a520f1f10b4615923f5560f90e2937974afea171",
+ "owner_branch": "agent-30/fix10",
+ "owner_branch_pushed_on_origin_at_review": false,
+ "snapshot_source": "ssh agent-30 C:\\dgps4-a30\\repo working tree (read-only copy of 6 modified files)",
+ "files": {
+  "src/save/include/dg/save/bcs_save.hpp": {
+   "bytes": 17387,
+   "sha256": "07482896b1513becd734bf8d3f3629a771fe6030b17be7f4e295041bb1778fae"
+  },
+  "src/save/include/dg/save/gvas.hpp": {
+   "bytes": 8681,
+   "sha256": "9703bb8d7603ac75cd514532a1d139b8941bc7f18796eb674cca8aa6e00a6b1f"
+  },
+  "src/save/include/dg/save/save_io.hpp": {
+   "bytes": 2419,
+   "sha256": "b8f7fce13f383ae4cdb801be8eaf57c3c77aaf2cf757d9470f8005bb8d1a9c29"
+  },
+  "src/save/src/bcs_save.cpp": {
+   "bytes": 74603,
+   "sha256": "bdbc38a3f83c91cd91fc9cc9e6532a013a3d3148bec9df1623b2f645850fe69a"
+  },
+  "src/save/src/gvas.cpp": {
+   "bytes": 47214,
+   "sha256": "e101b7845e4163ebebfdd33b30e7a3a2681fbf1a22cba5519261033c0d054a21"
+  },
+  "src/save/src/save_io.cpp": {
+   "bytes": 23164,
+   "sha256": "6e487d937982f65a4e92d25a365e1988d05e781fd78fad761a572d57df1d959c"
+  }
+ },
+ "agent43_prior_review_hashes": {
+  "src/save/include/dg/save/bcs_save.hpp": "07482896b1513becd734bf8d3f3629a771fe6030b17be7f4e295041bb1778fae",
+  "src/save/include/dg/save/gvas.hpp": "9703bb8d7603ac75cd514532a1d139b8941bc7f18796eb674cca8aa6e00a6b1f",
+  "src/save/include/dg/save/save_io.hpp": "ebad40fd8746573e616e944385a9c288671a7eaceac13e776be3d4631cfe2819",
+  "src/save/src/bcs_save.cpp": "bdbc38a3f83c91cd91fc9cc9e6532a013a3d3148bec9df1623b2f645850fe69a",
+  "src/save/src/gvas.cpp": "e101b7845e4163ebebfdd33b30e7a3a2681fbf1a22cba5519261033c0d054a21",
+  "src/save/src/save_io.cpp": "453d8fe68cefd8fbb0a92617998c566bf92c3f0ebdc4d082c22e5c4706dd1a82"
+ },
+ "changed_since_agent43_review": [
+  "src/save/include/dg/save/save_io.hpp",
+  "src/save/src/save_io.cpp"
+ ],
+ "live_captures": {
+  "GameData_live.sav": {
+   "bytes": 2190,
+   "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72"
+  },
+  "GameData_live_run2.sav": {
+   "bytes": 2190,
+   "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+  },
+  "SystemData.sav": {
+   "bytes": 1866,
+   "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+  },
+  "GameUserSettings.ini": {
+   "bytes": 2232,
+   "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+  }
+ },
+ "toolchain": {
+  "python": "3.12.10",
+  "g++": "g++.exe (x86_64-posix-seh-rev2, MinGW-Builds) 14.2.0",
+  "probe_owner_sha256": "1d8aba31a0d1a1029192c891513ef5a44520d5478214691dc3671ecfba644c89",
+  "probe_nocap_sha256": "7aa93b85c13444675adec34c2d90e74347f2203614ce9243d548ab66089ecbb0"
+ }
+}

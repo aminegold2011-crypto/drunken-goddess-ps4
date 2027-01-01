@@ -1,0 +1,1784 @@
+{
+ "source": "tools/rev/fix10_agent51_typed_check.py",
+ "probe_owner_sha256": "1d8aba31a0d1a1029192c891513ef5a44520d5478214691dc3671ecfba644c89",
+ "probe_nocap_sha256": "7aa93b85c13444675adec34c2d90e74347f2203614ce9243d548ab66089ecbb0",
+ "nocap_probe_note": "analysis-only copy of owner snapshot with kCurrentBcsSaveDataVersion set to INT32_MAX in a private work tree; the owner snapshot/repo sources were not modified",
+ "generated_at_utc": "2027-01-01T05:03:28Z",
+ "stats": {
+  "entries": 2260,
+  "cases": 1130,
+  "owner_vs_nocap_status_diff": 804,
+  "nocap_vs_py_status_mismatch": 42,
+  "nocap_vs_py_bytes_mismatch": 46,
+  "nocap_vs_py_code_diff": 36,
+  "nocap_vs_py_agree_ok": 1451,
+  "nocap_vs_py_agree_err": 721
+ },
+ "status_mismatch_causes": {
+  "gd_strict": {
+   "cpp_reject_fstring_missing_nul": 3,
+   "py_reject_property_tag": 4,
+   "py_reject_typetree_mismatch": 11
+  },
+  "gd_tolerant": {
+   "cpp_reject_fstring_missing_nul": 3,
+   "py_reject_property_tag": 4,
+   "py_reject_typetree_mismatch": 11
+  },
+  "sys_strict": {
+   "cpp_reject_fstring_missing_nul": 2,
+   "py_reject_property_tag": 1
+  },
+  "sys_tolerant": {
+   "cpp_reject_fstring_missing_nul": 2,
+   "py_reject_property_tag": 1
+  }
+ },
+ "owner_vs_nocap_status_diff_groups": [
+  {
+   "mode": "gd_strict",
+   "case_prefix": "base_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 1
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "base_live_GameData_live_run2.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 1
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "flip_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 305
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "hdr_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 32
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "randflip_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 35
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "sdv_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 7
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "sdv_live_GameData_live_run2.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 7
+  },
+  {
+   "mode": "gd_strict",
+   "case_prefix": "trunc_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 1
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "base_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 1
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "base_live_GameData_live_run2.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 1
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "flip_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 311
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "hdr_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 51
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "randflip_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 36
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "sdv_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 7
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "sdv_live_GameData_live_run2.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 7
+  },
+  {
+   "mode": "gd_tolerant",
+   "case_prefix": "trunc_live_GameData_live.sav",
+   "owner": "ERR:UnsupportedVersion",
+   "nocap": "OK:Ok",
+   "count": 1
+  }
+ ],
+ "owner_vs_nocap_examples": [
+  {
+   "mode": "gd_strict",
+   "id": "base_live_GameData_live.sav",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_tolerant",
+   "id": "base_live_GameData_live.sav",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_strict",
+   "id": "base_live_GameData_live_run2.sav",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_tolerant",
+   "id": "base_live_GameData_live_run2.sav",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_strict",
+   "id": "hdr_live_GameData_live.sav__file_version_3",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_tolerant",
+   "id": "hdr_live_GameData_live.sav__file_version_3",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_tolerant",
+   "id": "hdr_live_GameData_live.sav__file_version_4",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gd_tolerant",
+   "id": "hdr_live_GameData_live.sav__file_version_5",
+   "owner": {
+    "status": "ERR",
+    "code": "UnsupportedVersion",
+    "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+   },
+   "nocap": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   }
+  }
+ ],
+ "nocap_vs_py_status_entries": [
+  {
+   "id": "flip_live_GameData_live.sav__off47",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off47",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1769",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1769",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2034",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.AlcoholMax: unexpected property tag 0xff (expected 0x00)"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2034",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.AlcoholMax: unexpected property tag 0xff (expected 0x00)"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2048",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2048",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2150",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoeUObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2150",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoeUObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2151",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CorUObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2151",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CorUObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2152",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreªObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2152",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreªObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2153",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreU°bject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2153",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreU°bject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2154",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUOject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2154",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUOject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2155",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObect]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2155",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObect]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2156",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObjct]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2156",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObjct]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2157",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObjet]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2157",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObjet]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2158",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObjec]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2158",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUObjec]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2168",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: datetime tag 0xf7, expected 0x08"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2168",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: datetime tag 0xf7, expected 0x08"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off47",
+   "mode": "sys_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off47",
+   "mode": "sys_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1845",
+   "mode": "sys_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SystemSaveGame.CultureName: unexpected property tag 0xff (expected 0x00)"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1845",
+   "mode": "sys_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SystemSaveGame.CultureName: unexpected property tag 0xff (expected 0x00)"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1852",
+   "mode": "sys_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1871,
+    "detail": ""
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1852",
+   "mode": "sys_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "len": 0,
+    "detail": "FString missing NUL terminator for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1871,
+    "detail": ""
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__00",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Scri`t/CoreUObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__00",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Scri`t/CoreUObject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__33",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.SeenSkillRanks: unexpected property tag 0x80 (expected 0x00)"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__33",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.SeenSkillRanks: unexpected property tag 0x80 (expected 0x00)"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__52",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUobject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__52",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "KIND_MISMATCH",
+    "len": 0,
+    "detail": "BCS_SaveGame.LastSavedTime: property 'LastSavedTime' has type tree 'StructProperty'[DateTime[/Script/CoreUobject]], expected 'StructProperty'[DateTime[/Script/CoreUObject]]"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__56",
+   "mode": "gd_strict",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.UnlockedDrinkIDs: unexpected property tag 0x04 (expected 0x00)"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__56",
+   "mode": "gd_tolerant",
+   "kind": "STATUS",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "len": 0,
+    "detail": "BCS_SaveGame.UnlockedDrinkIDs: unexpected property tag 0x04 (expected 0x00)"
+   }
+  }
+ ],
+ "nocap_vs_py_bytes_groups": {
+  "gd_strict|hdr_live_GameData_live.sav": 6,
+  "gd_tolerant|hdr_live_GameData_live.sav": 6,
+  "sys_strict|hdr_live_SystemData.sav": 6,
+  "sys_tolerant|hdr_live_SystemData.sav": 6,
+  "gd_strict|flip_live_GameData_live.sav": 4,
+  "gd_tolerant|flip_live_GameData_live.sav": 4,
+  "sys_strict|flip_live_SystemData.sav": 6,
+  "sys_tolerant|flip_live_SystemData.sav": 6,
+  "gd_strict|randflip_live_GameData_live.sav": 1,
+  "gd_tolerant|randflip_live_GameData_live.sav": 1
+ },
+ "nocap_vs_py_bytes_entries": [
+  {
+   "id": "hdr_live_GameData_live.sav__leading_byte_1",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "9927a3d99ea97c7c"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__leading_byte_1",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "9927a3d99ea97c7c"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__leading_byte_2",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "f41cd21d195d4a05"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__leading_byte_2",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "f41cd21d195d4a05"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__leading_byte_255",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "9a065cd4c805583a"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__leading_byte_255",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "9a065cd4c805583a"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__trailer_ffffffff",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "a307c7a3a15762f7"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__trailer_ffffffff",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "a307c7a3a15762f7"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__trailer_gvas",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "b8ff0f3f8528e1b2"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__trailer_gvas",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "b8ff0f3f8528e1b2"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__trailer_00000001",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "c7ecd34db0f6dde8"
+   }
+  },
+  {
+   "id": "hdr_live_GameData_live.sav__trailer_00000001",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "c7ecd34db0f6dde8"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__leading_byte_1",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "e35eaf134ce64ec9"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__leading_byte_1",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "e35eaf134ce64ec9"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__leading_byte_2",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "764df9bad5a1ed10"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__leading_byte_2",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "764df9bad5a1ed10"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__leading_byte_255",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "beb168655d0da8cf"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__leading_byte_255",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "beb168655d0da8cf"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__trailer_ffffffff",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "3adbc9fa75c11ff2"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__trailer_ffffffff",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "3adbc9fa75c11ff2"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__trailer_gvas",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "c6b3ac1ed376c99b"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__trailer_gvas",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "c6b3ac1ed376c99b"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__trailer_00000001",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "22813831637fea49"
+   }
+  },
+  {
+   "id": "hdr_live_SystemData.sav__trailer_00000001",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "22813831637fea49"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2186",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "671261a37f9212d4"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2186",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "671261a37f9212d4"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2187",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "4403834a913fb8ba"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2187",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "4403834a913fb8ba"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2188",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "ca618a4db30d083c"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2188",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "ca618a4db30d083c"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2189",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "c7ece14db0f6f5b2"
+   }
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2189",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "c7ecd44db0f6df9b"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "c7ece14db0f6f5b2"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1850",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1869,
+    "fnv": "bc64f8057dd56e8d"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1869,
+    "fnv": "3cf78ace99b28903"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1850",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1869,
+    "fnv": "bc64f8057dd56e8d"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1869,
+    "fnv": "3cf78ace99b28903"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1851",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1869,
+    "fnv": "99e60d9a36736448"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1869,
+    "fnv": "a4a448b8ef10d47b"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1851",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1869,
+    "fnv": "99e60d9a36736448"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1869,
+    "fnv": "a4a448b8ef10d47b"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1862",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "ff71fffae45b2fd9"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1862",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "ff71fffae45b2fd9"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1863",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "a274502ed6f899bf"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1863",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "a274502ed6f899bf"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1864",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "217b893162a19541"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1864",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "217b893162a19541"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1865",
+   "mode": "sys_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "2282123163815cb7"
+   }
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1865",
+   "mode": "sys_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 1866,
+    "fnv": "22813731637fe896"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 1866,
+    "fnv": "2282123163815cb7"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__10",
+   "mode": "gd_strict",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "4e5148197f3bebcb"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "fbd2dda93f045d0b"
+   }
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__10",
+   "mode": "gd_tolerant",
+   "kind": "BYTES",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "len": 2190,
+    "fnv": "4e5148197f3bebcb"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "len": 2190,
+    "fnv": "fbd2dda93f045d0b"
+   }
+  }
+ ],
+ "diagnoses": {
+  "py_reject_property_tag": "Python decode_value checks property tag byte (0x00 for non-bool, 0x08 for DateTime/IntPoint, 0x00/0x10 for bool); C++ typed readers ignore GvasProperty::tag_byte.",
+  "py_reject_typetree_mismatch": "Python compares full type-tree signature; C++ read_datetime_prop checks StructProperty -> DateTime but not the /Script/CoreUObject leaf (and corresponding map/array readers do not validate leaf package names).",
+  "cpp_reject_fstring_missing_nul": "C++ GvasFString reader requires a trailing NUL for ANSI/UTF-16 strings; Python parser tolerates missing NUL on those mutated bytes.",
+  "bytes_header_trailer_canonicalization": "On typed save C++ rebuilds canonical GVAS header fields and zero trailer; Python TypedFile preserves parsed class_leading_byte and trailer.",
+  "bytes_ansi_non_ascii": "C++ converts non-ASCII ANSI string bytes via UTF-8 decode with U+FFFD replacement into UTF-16; Python preserves latin-1 code points. ASCII data (all valid originals/fixtures observed) is unaffected."
+ }
+}

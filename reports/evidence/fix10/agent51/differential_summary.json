@@ -1,0 +1,1204 @@
+{
+ "source": "tools/rev/fix10_agent51_differential_fuzz.py against owner snapshot probe",
+ "probe_sha256": "1d8aba31a0d1a1029192c891513ef5a44520d5478214691dc3671ecfba644c89",
+ "generated_at_utc": "2027-01-01T05:03:47Z",
+ "corpus_files": 1313,
+ "manifest_cases": 2746,
+ "elapsed_seconds": 1.09,
+ "totals": {
+  "status_mismatch": 41,
+  "bytes_mismatch": 59,
+  "code_diff": 34,
+  "agree_ok": 1830,
+  "agree_err": 816,
+  "crashes": 0
+ },
+ "stats_by_mode": {
+  "gvas_strict": {
+   "total": 1255,
+   "agree_ok": 810,
+   "agree_err": 400,
+   "status_mismatch": 18,
+   "bytes_mismatch": 27,
+   "code_diff": 17,
+   "py_exception": 0,
+   "err_code_same": 383
+  },
+  "gvas_tolerant": {
+   "total": 1255,
+   "agree_ok": 881,
+   "agree_err": 329,
+   "status_mismatch": 18,
+   "bytes_mismatch": 27,
+   "code_diff": 17,
+   "py_exception": 0,
+   "err_code_same": 312
+  },
+  "gd_strict": {
+   "total": 55,
+   "agree_ok": 21,
+   "agree_err": 34,
+   "status_mismatch": 0,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0,
+   "err_code_same": 34
+  },
+  "gd_tolerant": {
+   "total": 55,
+   "agree_ok": 22,
+   "agree_err": 33,
+   "status_mismatch": 0,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0,
+   "err_code_same": 33
+  },
+  "sys_strict": {
+   "total": 4,
+   "agree_ok": 4,
+   "agree_err": 0,
+   "status_mismatch": 0,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0
+  },
+  "sys_tolerant": {
+   "total": 4,
+   "agree_ok": 4,
+   "agree_err": 0,
+   "status_mismatch": 0,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0
+  },
+  "ini_parse": {
+   "total": 58,
+   "agree_ok": 49,
+   "agree_err": 8,
+   "status_mismatch": 1,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0,
+   "err_code_same": 8
+  },
+  "ini_apply": {
+   "total": 58,
+   "agree_ok": 37,
+   "agree_err": 12,
+   "status_mismatch": 4,
+   "bytes_mismatch": 5,
+   "code_diff": 0,
+   "py_exception": 0,
+   "err_code_same": 12
+  },
+  "set_strict": {
+   "total": 1,
+   "agree_ok": 1,
+   "agree_err": 0,
+   "status_mismatch": 0,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0
+  },
+  "set_tolerant": {
+   "total": 1,
+   "agree_ok": 1,
+   "agree_err": 0,
+   "status_mismatch": 0,
+   "bytes_mismatch": 0,
+   "code_diff": 0,
+   "py_exception": 0
+  }
+ },
+ "crashes": [],
+ "status_mismatch_groups": [
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString length out of bounds for StrProperty value",
+   "count": 3
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for StrProperty value",
+   "count": 1
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for TypeTree node name",
+   "count": 3
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for engine branch",
+   "count": 2
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for property name",
+   "count": 2
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for save game class name",
+   "count": 3
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "UTF-16 FString length out of bounds for StrProperty value",
+   "count": 1
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "UTF-16 FString length out of bounds for property name",
+   "count": 1
+  },
+  {
+   "mode": "gvas_strict",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "array count out of bounds",
+   "count": 2
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString length out of bounds for StrProperty value",
+   "count": 3
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for StrProperty value",
+   "count": 1
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for TypeTree node name",
+   "count": 3
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for engine branch",
+   "count": 2
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for property name",
+   "count": 2
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "FString missing NUL terminator for save game class name",
+   "count": 3
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "UTF-16 FString length out of bounds for StrProperty value",
+   "count": 1
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "UTF-16 FString length out of bounds for property name",
+   "count": 1
+  },
+  {
+   "mode": "gvas_tolerant",
+   "cpp_status": "ERR",
+   "cpp_code": "ParseError",
+   "py_status": "OK",
+   "py_code": "OK",
+   "cpp_detail_prefix": "array count out of bounds",
+   "count": 2
+  },
+  {
+   "mode": "ini_apply",
+   "cpp_status": "OK",
+   "cpp_code": "Ok",
+   "py_status": "ERR",
+   "py_code": "PARSE_ERROR",
+   "cpp_detail_prefix": "",
+   "count": 1
+  },
+  {
+   "mode": "ini_apply",
+   "cpp_status": "OK",
+   "cpp_code": "Ok",
+   "py_status": "ERR",
+   "py_code": "VALIDATION_FAILED",
+   "cpp_detail_prefix": "",
+   "count": 3
+  },
+  {
+   "mode": "ini_parse",
+   "cpp_status": "OK",
+   "cpp_code": "Ok",
+   "py_status": "ERR",
+   "py_code": "PARSE_ERROR",
+   "cpp_detail_prefix": "",
+   "count": 1
+  }
+ ],
+ "status_mismatch_entries": [
+  {
+   "mode": "gvas_strict",
+   "id": "hdr_fixture_bcs_savegame_default.sav__class_all_A",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for save game class name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "hdr_fixture_bcs_savegame_default.sav__class_all_A",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for save game class name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "hdr_live_GameData_live.sav__class_all_A",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for save game class name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "hdr_live_GameData_live.sav__class_all_A",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for save game class name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "hdr_live_SystemData.sav__class_all_A",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for save game class name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "hdr_live_SystemData.sav__class_all_A",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for save game class name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off47",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off47",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off1769",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off1769",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off1867",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "array count out of bounds"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off1867",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "array count out of bounds"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off1869",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "array count out of bounds"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off1869",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "array count out of bounds"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off2048",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off2048",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off2128",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "UTF-16 FString length out of bounds for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off2128",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "UTF-16 FString length out of bounds for property name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_GameData_live.sav__off2159",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for TypeTree node name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_GameData_live.sav__off2159",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for TypeTree node name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off47",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off47",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for engine branch"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off1836",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for TypeTree node name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off1836",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for TypeTree node name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off1846",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off1846",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off1847",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off1847",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off1848",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off1848",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off1849",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "UTF-16 FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off1849",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "UTF-16 FString length out of bounds for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "flip_live_SystemData.sav__off1852",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "flip_live_SystemData.sav__off1852",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for StrProperty value"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_strict",
+   "id": "randflip_live_GameData_live.sav__01",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for TypeTree node name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "gvas_tolerant",
+   "id": "randflip_live_GameData_live.sav__01",
+   "cpp": {
+    "status": "ERR",
+    "code": "ParseError",
+    "detail": "FString missing NUL terminator for TypeTree node name"
+   },
+   "py": {
+    "status": "OK",
+    "code": "OK",
+    "detail": ""
+   }
+  },
+  {
+   "mode": "ini_parse",
+   "id": "ini_bom",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "detail": "INI starts with a UTF-8 BOM (not observed in original)"
+   }
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_bom",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "PARSE_ERROR",
+    "detail": "INI starts with a UTF-8 BOM (not observed in original)"
+   }
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_bcs_bad_intpoint",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "VALIDATION_FAILED",
+    "detail": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '(X=960, Y=720)' (expected (X=<int>,Y=<int>))"
+   }
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_bcs_intpoint_spaces",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "VALIDATION_FAILED",
+    "detail": "BCS_GameUserSettings.BorderlessRenderResolution: invalid IntPoint value '( X=960 , Y=720 )' (expected (X=<int>,Y=<int>))"
+   }
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_bcs_empty_name",
+   "cpp": {
+    "status": "OK",
+    "code": "Ok",
+    "detail": ""
+   },
+   "py": {
+    "status": "ERR",
+    "code": "VALIDATION_FAILED",
+    "detail": "BCS_GameUserSettings.MoveKeyPreset: empty Name value"
+   }
+  }
+ ],
+ "bytes_mismatch_gvas_distinct_cases": 27,
+ "bytes_mismatch_gvas_len_delta_histogram": {
+  "12": 15,
+  "14": 2,
+  "15": 1,
+  "20": 9
+ },
+ "bytes_mismatch_gvas_cases": [
+  {
+   "id": "flip_live_GameData_live.sav__off1775",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2202,
+   "py_len": 2190,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1780",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2202,
+   "py_len": 2190,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1833",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2204,
+   "py_len": 2190,
+   "delta": 14
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1853",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2202,
+   "py_len": 2190,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1903",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2202,
+   "py_len": 2190,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off1908",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2202,
+   "py_len": 2190,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2150",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2151",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2152",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2153",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2154",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2155",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2156",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2157",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_GameData_live.sav__off2158",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2210,
+   "py_len": 2190,
+   "delta": 20
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1826",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1827",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1828",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1829",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1830",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1831",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1832",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1833",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1834",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "flip_live_SystemData.sav__off1835",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 1878,
+   "py_len": 1866,
+   "delta": 12
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__05",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2205,
+   "py_len": 2190,
+   "delta": 15
+  },
+  {
+   "id": "randflip_live_GameData_live.sav__25",
+   "modes": [
+    "gvas_strict",
+    "gvas_tolerant"
+   ],
+   "cpp_len": 2204,
+   "py_len": 2190,
+   "delta": 14
+  }
+ ],
+ "bytes_mismatch_ini": [
+  {
+   "mode": "ini_apply",
+   "id": "base_fixture_game_user_settings_minimal.ini",
+   "cpp_len": 444,
+   "cpp_fnv": "e8e0a2d61d0c63c7",
+   "py_len": 444,
+   "py_fnv": "eac8444a538efd47"
+  },
+  {
+   "mode": "ini_apply",
+   "id": "base_vector_p12_settings_gvas_keys.ini",
+   "cpp_len": 511,
+   "cpp_fnv": "2178abe91116cb06",
+   "py_len": 511,
+   "py_fnv": "dfd243f4f5ab1a96"
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_base_fixture_game_user_settings_minimal.ini",
+   "cpp_len": 444,
+   "cpp_fnv": "e8e0a2d61d0c63c7",
+   "py_len": 444,
+   "py_fnv": "eac8444a538efd47"
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_base_vector_p12_settings_gvas_keys.ini",
+   "cpp_len": 511,
+   "cpp_fnv": "2178abe91116cb06",
+   "py_len": 511,
+   "py_fnv": "dfd243f4f5ab1a96"
+  },
+  {
+   "mode": "ini_apply",
+   "id": "ini_eof_no_eol_section_only",
+   "cpp_len": 462,
+   "cpp_fnv": "7cedb0c0347a56ca",
+   "py_len": 462,
+   "py_fnv": "593dae3ba5aa579e"
+  }
+ ],
+ "note_valid_originals": "No unmutated .sav case or live .sav/.ini case had a status or bytes mismatch. All 41 status mismatches and 54 GVAS bytes mismatches are on mutated/synthetic inputs; of the 5 INI bytes mismatches, 2 fixture inputs (minimal, p12 gvas_keys) appear twice each (base_ and ini_ copies) and 1 is the synthetic EOF-no-EOL case."
+}

@@ -1,0 +1,155 @@
+{
+ "probe_sha256": "1d8aba31a0d1a1029192c891513ef5a44520d5478214691dc3671ecfba644c89",
+ "note": "owner snapshot probe against the four live original captures and committed fixtures; fnv = 16-hex-digit FNV-1a-64 of re-serialized bytes as printed by the probe",
+ "results": [
+  {
+   "id": "l0",
+   "mode": "gvas_tolerant",
+   "status": "OK",
+   "code": "Ok",
+   "len": 2190,
+   "fnv": "c7ecd44db0f6df9b",
+   "props": "6",
+   "cls": "/Script/Bacchus.BCS_SaveGame",
+   "detail": ""
+  },
+  {
+   "id": "l1",
+   "mode": "gd_strict",
+   "status": "ERR",
+   "code": "UnsupportedVersion",
+   "len": 0,
+   "fnv": "0000000000000000",
+   "props": "",
+   "cls": "",
+   "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+  },
+  {
+   "id": "l2",
+   "mode": "gd_tolerant",
+   "status": "ERR",
+   "code": "UnsupportedVersion",
+   "len": 0,
+   "fnv": "0000000000000000",
+   "props": "",
+   "cls": "",
+   "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+  },
+  {
+   "id": "l3",
+   "mode": "gvas_tolerant",
+   "status": "OK",
+   "code": "Ok",
+   "len": 2190,
+   "fnv": "a0ff78e370ca6857",
+   "props": "6",
+   "cls": "/Script/Bacchus.BCS_SaveGame",
+   "detail": ""
+  },
+  {
+   "id": "l4",
+   "mode": "gd_tolerant",
+   "status": "ERR",
+   "code": "UnsupportedVersion",
+   "len": 0,
+   "fnv": "0000000000000000",
+   "props": "",
+   "cls": "",
+   "detail": "BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3"
+  },
+  {
+   "id": "l5",
+   "mode": "sys_strict",
+   "status": "OK",
+   "code": "Ok",
+   "len": 1866,
+   "fnv": "22813731637fe896",
+   "props": "0",
+   "cls": "BCS_SystemSaveGame",
+   "detail": ""
+  },
+  {
+   "id": "l6",
+   "mode": "sys_tolerant",
+   "status": "OK",
+   "code": "Ok",
+   "len": 1866,
+   "fnv": "22813731637fe896",
+   "props": "0",
+   "cls": "BCS_SystemSaveGame",
+   "detail": ""
+  },
+  {
+   "id": "l7",
+   "mode": "ini_parse",
+   "status": "OK",
+   "code": "Ok",
+   "len": 2232,
+   "fnv": "6c0dddd69b4500c1",
+   "props": "4",
+   "cls": "",
+   "detail": ""
+  },
+  {
+   "id": "l8",
+   "mode": "ini_apply",
+   "status": "OK",
+   "code": "Ok",
+   "len": 2232,
+   "fnv": "6c0dddd69b4500c1",
+   "props": "42",
+   "cls": "",
+   "detail": ""
+  },
+  {
+   "id": "l9",
+   "mode": "gvas_strict",
+   "status": "OK",
+   "code": "Ok",
+   "len": 2190,
+   "fnv": "c7ecd44db0f6df9b",
+   "props": "6",
+   "cls": "/Script/Bacchus.BCS_SaveGame",
+   "detail": ""
+  },
+  {
+   "id": "l10",
+   "mode": "gd_strict",
+   "status": "ERR",
+   "code": "UnsupportedVersion",
+   "len": 0,
+   "fnv": "0000000000000000",
+   "props": "",
+   "cls": "",
+   "detail": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+  },
+  {
+   "id": "l11",
+   "mode": "gd_tolerant",
+   "status": "OK",
+   "code": "Ok",
+   "len": 1763,
+   "fnv": "cacd6e3951946308",
+   "props": "0",
+   "cls": "BCS_SaveGame",
+   "detail": ""
+  },
+  {
+   "id": "l12",
+   "mode": "gvas_strict",
+   "status": "ERR",
+   "code": "UnsupportedVersion",
+   "len": 0,
+   "fnv": "0000000000000000",
+   "props": "",
+   "cls": "",
+   "detail": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+  }
+ ],
+ "ini_output_sha256": {
+  "empty_ini_apply_464B": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+  "live_ini_apply_2232B": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "live_ini_parse_2232B": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "live_ini_input_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d"
+ }
+}
