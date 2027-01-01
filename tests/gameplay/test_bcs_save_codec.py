@@ -255,10 +255,7 @@ class VectorRoundTripTests(unittest.TestCase):
         "p12_settings_gvas_nondefault.sav",
         "p12_savegame_forward_props.sav",
     )
-    STRICT_VALID = tuple(n for n in SAVIDS_ALL if n not in (
-        "bcs_savegame_file_version4.sav",
-        "bcs_savegame_future_data_version.sav",
-    ))
+    STRICT_VALID = tuple(n for n in SAVIDS_ALL if n != "bcs_savegame_file_version4.sav")
 
     def test_generic_roundtrip_all_vectors_tolerant(self):
         for name in self.SAVIDS_ALL:
@@ -269,8 +266,6 @@ class VectorRoundTripTests(unittest.TestCase):
 
     def test_typed_roundtrip_all_valid_vectors_tolerant(self):
         for name in self.SAVIDS_ALL:
-            if name == "bcs_savegame_future_data_version.sav":
-                continue
             with self.subTest(name=name):
                 data = vec(name)
                 tf = C.load_typed(data, C.ORIGINAL_TOLERANT_POLICY)
@@ -300,14 +295,19 @@ class VectorRoundTripTests(unittest.TestCase):
         self.assertEqual(C.save_typed(tf), data)
 
     def test_future_data_version_policy(self):
+        # No artificial cap: the live original writer emits GameData v19 and
+        # SystemData v1, and the original loader has no upper bound.  The v4
+        # vector loads under both header policies and re-saves byte-exact.
         data = vec("bcs_savegame_future_data_version.sav")
         for policy in (C.DEFAULT_POLICY, C.ORIGINAL_TOLERANT_POLICY):
-            doc = C.parse_gvas(data, policy)
-            self.assertEqual(C.serialize_gvas(doc), data)
-            self.assertEqual(len(doc.properties), 1)
-            with self.assertRaises(C.CodecError) as cm:
-                C.load_typed(data, policy)
-            self.assertEqual(cm.exception.code, "UNSUPPORTED_VERSION")
+            with self.subTest(policy=policy):
+                doc = C.parse_gvas(data, policy)
+                self.assertEqual(C.serialize_gvas(doc), data)
+                self.assertEqual(len(doc.properties), 1)
+                tf = C.load_typed(data, policy)
+                self.assertEqual(tf.values["SaveDataVersion"], 4)
+                self.assertEqual(tf.unknown_properties, [])
+                self.assertEqual(C.save_typed(tf), data)
 
     def test_legacy_file_version2_refused(self):
         data = vec("p12_file_version2.sav")
@@ -343,6 +343,40 @@ class TypedSchemaTests(unittest.TestCase):
         # Default typed file writes zero properties.
         self.assertEqual(C.save_typed(tf), vec("bcs_savegame_default.sav"))
         self.assertEqual(C.save_typed(C.new_typed_file(C.CLASS_SAVEGAME)), vec("bcs_savegame_default.sav"))
+        # The CDO default stays 0 (omitted); fresh-save values are separate.
+        self.assertEqual(tf.values["SaveDataVersion"], 0)
+        self.assertEqual(C.new_typed_file(C.CLASS_SYSTEM_SAVEGAME).values["CultureName"], "")
+
+    def test_fresh_save_writer_values(self):
+        # Live original writer captures: GameData SaveDataVersion=19;
+        # SystemData SaveDataVersion=1 CultureName="en".
+        game = C.new_fresh_save_file(C.CLASS_SAVEGAME)
+        self.assertEqual(game.values["SaveDataVersion"], 19)
+        game_raw = C.save_typed(game)
+        # 1763-byte zero-property default + 49-byte SaveDataVersion tag.
+        self.assertEqual(len(game_raw), 1812)
+        self.assertEqual(game_raw.count(b"SaveDataVersion\x00"), 1)
+        for policy in (C.DEFAULT_POLICY, C.ORIGINAL_TOLERANT_POLICY):
+            loaded = C.load_typed(game_raw, policy)
+            self.assertEqual(loaded.values["SaveDataVersion"], 19)
+            self.assertEqual(C.save_typed(loaded), game_raw)
+        system = C.new_fresh_save_file(C.CLASS_SYSTEM_SAVEGAME)
+        self.assertEqual(system.values["SaveDataVersion"], 1)
+        self.assertEqual(system.values["CultureName"], "en")
+        sys_raw = C.save_typed(system)
+        # Byte-identical to the live original SystemData.sav capture
+        # (agent-39 par06; re-verified by fix10 agents 33/43).
+        self.assertEqual(len(sys_raw), 1866)
+        self.assertEqual(
+            sha256(sys_raw),
+            "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+        )
+        loaded_sys = C.load_typed(sys_raw, C.DEFAULT_POLICY)
+        self.assertEqual(loaded_sys.values, system.values)
+        self.assertEqual(C.save_typed(loaded_sys), sys_raw)
+        with self.assertRaises(C.CodecError) as cm:
+            C.new_fresh_save_file(C.CLASS_GAME_USER_SETTINGS)
+        self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
 
     def test_scalars_fixture_values(self):
         tf = C.load_typed(vec("bcs_savegame_scalars.sav"))
@@ -748,32 +782,43 @@ class CorruptionTests(unittest.TestCase):
         self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
 
     def test_save_data_version_validation(self):
-        for value, code in ((4, "UNSUPPORTED_VERSION"), (5, "UNSUPPORTED_VERSION"),
-                            (2147483647, "UNSUPPORTED_VERSION"), (-1, "VALIDATION_FAILED"),
-                            (-2147483648, "VALIDATION_FAILED")):
-            for cls in (C.CLASS_SAVEGAME, C.CLASS_SYSTEM_SAVEGAME):
+        # No upper cap: original loader has no upper bound and the live writer
+        # emits GameData 19 / SystemData 1.  Any int32 >= 0 is accepted on save
+        # and load and preserved verbatim; negative/non-int stay rejected.
+        for cls in (C.CLASS_SAVEGAME, C.CLASS_SYSTEM_SAVEGAME):
+            for value in (0, 1, 2, 3, 4, 5, 19, 2147483647):
                 tf = C.new_typed_file(cls)
                 tf.values["SaveDataVersion"] = value
+                raw = C.save_typed(tf)
+                for policy in (C.DEFAULT_POLICY, C.ORIGINAL_TOLERANT_POLICY):
+                    loaded = C.load_typed(raw, policy)
+                    self.assertEqual(loaded.values["SaveDataVersion"], value, (cls, value))
+                    self.assertEqual(C.save_typed(loaded), raw, (cls, value))
+            for bad in (-1, -2147483648, 2147483648, True, 1.0, "3", None):
+                tf = C.new_typed_file(cls)
+                tf.values["SaveDataVersion"] = bad
                 with self.assertRaises(C.CodecError) as cm:
                     C.save_typed(tf)
-                self.assertEqual(cm.exception.code, code, (cls, value))
-        # Load path: mutate encoded SaveDataVersion to 4 and -1.
-        for value, code in ((4, "UNSUPPORTED_VERSION"), (-1, "VALIDATION_FAILED")):
-            tf = C.new_typed_file(C.CLASS_SAVEGAME)
-            tf.values["SaveDataVersion"] = 3
-            raw = bytearray(C.save_typed(tf))
-            idx = raw.find(struct.pack("<i", 3), 0x6D5)
-            self.assertGreater(idx, 0)
+                self.assertEqual(cm.exception.code, "VALIDATION_FAILED", (cls, bad))
+        # Load path: mutate encoded SaveDataVersion to 4/19/INT_MAX and -1.
+        tf = C.new_typed_file(C.CLASS_SAVEGAME)
+        tf.values["SaveDataVersion"] = 3
+        base = C.save_typed(tf)
+        idx = base.find(struct.pack("<i", 3), 0x6D5)
+        self.assertGreater(idx, 0)
+        for value in (4, 19, 2147483647):
+            raw = bytearray(base)
             struct.pack_into("<i", raw, idx, value)
+            for policy in (C.DEFAULT_POLICY, C.ORIGINAL_TOLERANT_POLICY):
+                loaded = C.load_typed(bytes(raw), policy)
+                self.assertEqual(loaded.values["SaveDataVersion"], value)
+                self.assertEqual(C.save_typed(loaded), bytes(raw))
+        raw = bytearray(base)
+        struct.pack_into("<i", raw, idx, -1)
+        for policy in (C.DEFAULT_POLICY, C.ORIGINAL_TOLERANT_POLICY):
             with self.assertRaises(C.CodecError) as cm:
-                C.load_typed(bytes(raw))
-            self.assertEqual(cm.exception.code, code)
-        # Accepted range 0..3 on save and load.
-        for value in (0, 1, 2, 3):
-            tf = C.new_typed_file(C.CLASS_SAVEGAME)
-            tf.values["SaveDataVersion"] = value
-            raw = C.save_typed(tf)
-            self.assertEqual(C.load_typed(raw).values["SaveDataVersion"], value)
+                C.load_typed(bytes(raw), policy)
+            self.assertEqual(cm.exception.code, "VALIDATION_FAILED")
 
     def test_enum_validation(self):
         for bad in ("Nightmare", "EBCS_MAX", "EBCS_Difficulty::Hard", "hard", "", None):
@@ -1280,6 +1325,14 @@ class CliTests(unittest.TestCase):
         rc, out = self._run(["roundtrip", str(VECTORS / "bcs_savegame_file_version4.sav")])
         self.assertEqual(rc, 0)
         self.assertIn("TYPED_ROUNDTRIP_OK", out)
+        rc, out = self._run(["roundtrip", str(VECTORS / "bcs_savegame_future_data_version.sav")])
+        self.assertEqual(rc, 0)
+        self.assertIn("TYPED_ROUNDTRIP_OK", out)
+        rc, out = self._run(["info", str(VECTORS / "bcs_savegame_future_data_version.sav")])
+        self.assertEqual(rc, 0)
+        summary = json.loads(out)
+        self.assertEqual(summary["typed"]["values"]["SaveDataVersion"], 4)
+        self.assertNotIn("typed_error", summary)
         rc, out = self._run(["info", "--tolerant", str(VECTORS / "bcs_savegame_scalars.sav")])
         self.assertEqual(rc, 0)
         summary = json.loads(out)

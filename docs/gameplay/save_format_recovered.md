@@ -15,7 +15,7 @@ console-PENDING. Companion artifacts:
   model, path/slot helpers, CLI.
 - `tools/gameplay/gen_save_vectors.py` + `tests/gameplay/save_vectors/` —
   deterministic generator, 20 pinned test vectors and manifest.
-- `tests/gameplay/test_bcs_save_codec.py` — 73-test stdlib `unittest` suite.
+- `tests/gameplay/test_bcs_save_codec.py` — 74-test stdlib `unittest` suite.
 - `tools/gameplay/build_save_format_analysis.py`,
   `tools/gameplay/validate_save_format.py` — deterministic analysis builder and
   stdlib validator.
@@ -363,14 +363,18 @@ evidence), independently re-checked in p12 codec tables:
 Two codec policies:
 
 - `DEFAULT_POLICY = LoadPolicy(strict=True, max_file_version=64)` — port
-  policy: `FileVersion == 3`, `UE4Version >= 522`, `UE5Version >= 1018`,
-  `CustomVersionFormat == 3`, `SaveDataVersion` in `0..3`.
+  header policy: `FileVersion == 3`, `UE4Version >= 522`, `UE5Version >= 1018`,
+  `CustomVersionFormat == 3`. `SaveDataVersion` is a typed game-data property
+  and is **not** capped by either policy (any int32 >= 0 is accepted).
 - `ORIGINAL_TOLERANT_POLICY = LoadPolicy(strict=False, max_file_version=None)`
   — mirrors the observed original loader: `FileVersion >= 3` takes the same v3
   layout with **no upper bound** (probe31 accepted FileVersion 4); package
-  versions are not floor-checked (probe31 accepted UE4 523 / UE5 1019); the
-  typed `SaveDataVersion` bounds still apply because the game's typed load
-  refuses data versions above 3.
+  versions are not floor-checked (probe31 accepted UE4 523 / UE5 1019). The
+  original loader `0x142890130` only compares `FileVersion` against signed
+  lower bounds (`< 3` / `< 2`); it has no upper bound, and the live original
+  writer emits `SaveDataVersion=19` for GameData and `SaveDataVersion=1`
+  (`CultureName="en"`) for SystemData (agent-39 par06 captures, re-verified
+  byte-exact by fix10 agents 33/43).
 
 Error codes (`CodecError.code`): `INVALID_ENVELOPE`, `UNSUPPORTED_VERSION`,
 `PARSE_ERROR`, `KIND_MISMATCH`, `VALIDATION_FAILED`. The CLI prints them in a
@@ -394,8 +398,8 @@ single line and exits 1 on failure.
 | Known property with wrong TypeTree | not probed | `KIND_MISMATCH` | `KIND_MISMATCH` |
 | Unknown property name (known or unknown TypeTree) | game logic ignores unknown property | preserved verbatim + reported in `unknown_fields` | same |
 | Unknown enum member / `EBCS_MAX` / missing prefix | not probed | `VALIDATION_FAILED` | `VALIDATION_FAILED` |
-| `SaveDataVersion > 3` (e.g. 4) | not probed | generic OK; typed `UNSUPPORTED_VERSION` | same |
-| `SaveDataVersion < 0` | not probed | `VALIDATION_FAILED` | `VALIDATION_FAILED` |
+| `SaveDataVersion > 3` (e.g. 4, live 19) | no probed refusal; live writer emits GameData 19 / SystemData 1 | accepted, value preserved verbatim on re-save | same |
+| `SaveDataVersion < 0` | not probed | `VALIDATION_FAILED` (host sanity check) | `VALIDATION_FAILED` (host sanity check) |
 | Map first i32 ≠ 0 | not probed | `PARSE_ERROR` (layout not recovered) | same |
 | Duplicate map key | not probed | `PARSE_ERROR` | same |
 | Bool payload non-empty / tag not `0x00`/`0x10` | not probed | `PARSE_ERROR` | same |
@@ -405,10 +409,19 @@ single line and exits 1 on failure.
 | Non-finite float/double, bool where int expected, int out of range | not probed | `VALIDATION_FAILED` | same |
 | Struct payload missing `None` terminator | not probed | `PARSE_ERROR` | same |
 
-`SaveDataVersion` is read from the typed values: valid range `0..3`; `> 3`
-is `UNSUPPORTED_VERSION`, `< 0` is `VALIDATION_FAILED` (on both save and load).
-Generic parsing does not inspect it, so a future-data-version file still
-round-trips generically (vector `bcs_savegame_future_data_version.sav`).
+`SaveDataVersion` is read from the typed values. The former host cap of 3 was
+removed: the original loader has no upper bound on either `FileVersion` or
+`SaveDataVersion`, and the live original writer emits 19 (GameData) and 1
+(SystemData). Any int32 `>= 0` is accepted on load and save and preserved
+verbatim on re-save; `< 0` or non-int is `VALIDATION_FAILED` (host sanity
+check, not originally probed). Generic parsing does not inspect it, and the
+future-data-version vector `bcs_savegame_future_data_version.sav`
+(`SaveDataVersion=4`) round-trips generic and typed byte-exact under both
+policies. `new_fresh_save_file()` builds a fresh GameData with
+`SaveDataVersion=19` and a fresh SystemData with `SaveDataVersion=1`,
+`CultureName="en"`; the SystemData output is byte-identical to the live
+original capture (1866 B, sha256 `7f28e230...`). The CDO/class default stays 0
+so zero-property default fixtures stay unchanged.
 
 ## 5. Typed save schemas
 
@@ -428,7 +441,7 @@ Defaults marked `*` were checked in both codec and tests.
 
 | # | Property | Type | Default | Notes |
 |---:|---|---|---|---|
-| 0 | `SaveDataVersion` | Int | 0 | valid 0..3; >3 refused typed |
+| 0 | `SaveDataVersion` | Int | 0 | CDO default 0; fresh writer emits 19; any int32 >= 0 accepted and preserved |
 | 1 | `ClearRoundIndex` | Int | 0 | |
 | 2 | `GameLevel` | Int | 1 * | |
 | 3 | `LevelWinCount` | Int | 0 | |
@@ -525,7 +538,11 @@ default):
 
 Default 0-property file is 1769 bytes (`0x6E9`); class name is 6 bytes longer
 than `BCS_SaveGame`. `CultureName` is a plain FString and can be UTF-16LE
-(`p12_system_utf16.sav`: `日本語`, negative length `-4`).
+(`p12_system_utf16.sav`: `日本語`, negative length `-4`). The live original
+writer emits `SaveDataVersion=1`, `CultureName="en"` for a fresh SystemData
+(1866 B, sha256 `7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0`,
+agent-39 par06 capture re-verified by fix10 agents 33/43);
+`new_fresh_save_file(CLASS_SYSTEM_SAVEGAME)` reproduces those bytes exactly.
 
 ### 5.5 `BCS_GameUserSettings` — class `/Script/Bacchus.BCS_GameUserSettings` (18 properties)
 
@@ -731,7 +748,7 @@ remaining 5 `.sav` and 4 `.ini` files are p12 synthetic vectors.
 |---|---:|---|---|---|
 | `bcs_savegame_default.sav` | 1763 | `f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2` | capture-identical | BCS_SaveGame default (0 properties) |
 | `bcs_savegame_file_version4.sav` | 1763 | `37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de` | synthetic | default body, header FileVersion=4; strict refuses, tolerant accepts |
-| `bcs_savegame_future_data_version.sav` | 1812 | `908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343` | synthetic | SaveDataVersion=4; generic OK, typed `UNSUPPORTED_VERSION` |
+| `bcs_savegame_future_data_version.sav` | 1812 | `908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343` | synthetic | SaveDataVersion=4; generic + typed round-trip OK and value preserved (no cap; live original writer emits GameData 19) |
 | `bcs_savegame_map_int_int.sav` | 1924 | `a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4` | capture-identical | Map<Int,Int> EachRoundWinCounts `[(1,10),(2,20)]` |
 | `bcs_savegame_map_name_int.sav` | 1876 | `128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e` | capture-identical | Map<Name,Int> AcquiredSoulCounts `[(SoulABC,3)]` |
 | `bcs_savegame_scalars.sav` | 2327 | `1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be` | capture-identical | Int/Bool/Array<Int>/Enum<Difficulty>/DateTime coverage |
@@ -761,10 +778,10 @@ python tools\gameplay\bcs_save_codec.py info tests\gameplay\save_vectors\bcs_sav
 ```
 
 Expected: generator `20 vectors + manifest.json checked, 0 failure(s), pinned
-spec hashes 11/11 match`; unittest `Ran 73 tests ... OK`; analysis check prints
-the on-disk SHA-256 (`e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210`
+spec hashes 11/11 match`; unittest `Ran 74 tests ... OK`; analysis check prints
+the on-disk SHA-256 (`d927ca11728af4652525eda75a97094e669742b25a229b5c10763a45fca901bc`
 for the committed JSON); validator prints `OK ... 20 vectors checked (32193
-bytes), pinned spec hashes 11/11 match`. Coverage of the 73 tests includes:
+bytes), pinned spec hashes 11/11 match`. Coverage of the 74 tests includes:
 
 - header bytes/offsets, constant pins, 83-entry table, FString encodings and
   malformed FStrings;
@@ -774,7 +791,9 @@ bytes), pinned spec hashes 11/11 match`. Coverage of the 73 tests includes:
   version floors, custom-version format/count bounds, truncation at every byte
   of the default fixture and sampled offsets of a large fixture, trailing
   bytes, duplicate properties, wrong TypeTree (`KIND_MISMATCH`), unknown
-  class, `SaveDataVersion` bounds, enum validation, array/map hostile counts
+  class, `SaveDataVersion` >= 0 acceptance/preservation and negative
+  rejection, fresh-save writer values (GameData 19, SystemData 1/`en`), enum
+  validation, array/map hostile counts
   (negative/huge/removed-count/non-zero/duplicate key), tag/size validation,
   NaN/Inf/type/range validation;
 - schema defaults and omission rules (`bWin` default true, default-true
@@ -786,8 +805,8 @@ bytes), pinned spec hashes 11/11 match`. Coverage of the 73 tests includes:
 - Windows/legacy/PS4 paths, slot validation, legacy candidates, CLI `info` /
   `roundtrip` / `paths` and failure exit codes.
 
-`analysis/gameplay/save_format_recovered.json` (80,423 bytes, SHA-256
-`e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210`) was
+`analysis/gameplay/save_format_recovered.json` (81,111 bytes, SHA-256
+`d927ca11728af4652525eda75a97094e669742b25a229b5c10763a45fca901bc`) was
 validated with both the repo's stdlib validator (which also re-runs the
 analysis builder and vector checks) and `jsonschema` 4.26.0
 `Draft202012Validator` (schema valid, 0 errors; a deliberate mutation produced
@@ -861,7 +880,8 @@ Reconciliation with peers:
   agrees with p73's C++ `GvasHeader` defaults, typed values and roundtrip
   claims. p12 adds a stricter/tolerant policy split, explicit test vectors for
   `FileVersion=2/4`, `SaveDataVersion=4`, UTF-16 strings, unknown nested
-  properties and a full 73-test suite at disjoint paths. p12 did not modify
+  properties and a 73-test suite (74 tests after fix10's SaveDataVersion-cap
+  removal and live-capture checks) at disjoint paths. p12 did not modify
   `src/save/*`, `tools/save/*`, or `docs/gameplay/save_format_host.md`.
 - **p45 (agent-54)**: p45 owns `BCS_GameUserSettings` + INI semantics; p12's
   INI codec and 18-property GVAS schema use the same property names and enum

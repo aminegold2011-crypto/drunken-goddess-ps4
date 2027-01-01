@@ -2020,7 +2020,8 @@
       "ue4_min": 522,
       "ue5_min": 1018,
       "custom_version_format": 3,
-      "max_file_version_sanity": 64
+      "max_file_version_sanity": 64,
+      "save_data_version": "any int32 >= 0 (no cap; preserved on save)"
     },
     "tolerant_policy": {
       "name": "ORIGINAL_TOLERANT_POLICY",
@@ -2029,6 +2030,7 @@
       "ue5_min": null,
       "custom_version_format": 3,
       "max_file_version_sanity": null,
+      "save_data_version": "any int32 >= 0 (no cap; preserved on save)",
       "note": "mirrors observed original-loader acceptance (v4, UE4 523, UE5 1019)"
     },
     "rows": [
@@ -2141,16 +2143,16 @@
         "tolerant_host": "VALIDATION_FAILED"
       },
       {
-        "situation": "SaveDataVersion > 3 (e.g. 4)",
-        "original_loader": "not probed",
-        "strict_host": "UNSUPPORTED_VERSION (generic parse still succeeds)",
-        "tolerant_host": "UNSUPPORTED_VERSION (generic parse still succeeds)"
+        "situation": "SaveDataVersion > 3 (e.g. 4, live 19)",
+        "original_loader": "no probed refusal; live original writer emits GameData SaveDataVersion=19 and SystemData=1 (agent-39 captures, re-verified by fix10 agents 33/43)",
+        "strict_host": "accepted, value preserved verbatim on re-save",
+        "tolerant_host": "accepted, value preserved verbatim on re-save"
       },
       {
         "situation": "SaveDataVersion < 0",
         "original_loader": "not probed",
-        "strict_host": "VALIDATION_FAILED",
-        "tolerant_host": "VALIDATION_FAILED"
+        "strict_host": "VALIDATION_FAILED (host sanity check)",
+        "tolerant_host": "VALIDATION_FAILED (host sanity check)"
       },
       {
         "situation": "map first i32 (removed-key count) != 0",
@@ -2335,7 +2337,7 @@
         "bytes": 1812,
         "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
         "provenance": "synthetic",
-        "description": "BCS_SaveGame SaveDataVersion=4; generic parse OK, typed load refuses UNSUPPORTED_VERSION (matches 0 captures)"
+        "description": "BCS_SaveGame SaveDataVersion=4; generic and typed round-trip OK and the value is preserved (no host cap; live original writer emits GameData v19, SystemData v1; matches 0 captures)"
       },
       {
         "name": "bcs_savegame_map_int_int.sav",
@@ -2552,7 +2554,8 @@
       "probe33: BCS_SaveGame / BCS_SystemSaveGame CDO raw defaults (GameLevel=1, ChallengeMaxStartedInternalLevel=1, PlayerLevel=1, ...)",
       "probe34: loading the default save yields SearchState bytes 00 01 ... -> bInProgress=false, bWin=true",
       "mappings_save.txt: reflected property shapes for BCS_SaveGame (46), BCS_SearchSaveState (12), nested struct arrays (2/3), BCS_SystemSaveGame (2), BCS_GameUserSettings (18)",
-      "GameUserSettings.ini captures: section [/Script/Bacchus.BCS_GameUserSettings] with the 16 observed keys and TextSpeedType=EBCS_TextSpeedType_* spelling"
+      "GameUserSettings.ini captures: section [/Script/Bacchus.BCS_GameUserSettings] with the 16 observed keys and TextSpeedType=EBCS_TextSpeedType_* spelling",
+      "live original captures (agent-39 par06, re-verified byte-exact by fix10 agents 33/43): GameData_live.sav SaveDataVersion=19 (2190 B, 29699fef...); SystemData.sav SaveDataVersion=1 CultureName=en (1866 B, 7f28e230...); fresh-save SystemData writer output is byte-identical to that capture"
     ]
   },
   "open_items": [
@@ -2618,6 +2621,6 @@
       "python tools/gameplay/build_save_format_analysis.py --check",
       "python tools/gameplay/validate_save_format.py"
     ],
-    "expected": "generator: 20 vectors + manifest.json, pinned spec hashes 11/11 match; unittest: 73 tests OK; analysis check: sha256 matches; validator: OK"
+    "expected": "generator: 20 vectors + manifest.json, pinned spec hashes 11/11 match; unittest: 74 tests OK; analysis check: sha256 matches; validator: OK"
   }
 }
