@@ -3,7 +3,7 @@
 
 Mirrors fleet-board.py `next` semantics for already-running agents whose own
 watchdog is on standby, using only GitHub REST APIs (Python stdlib urllib):
-  1. skip agents that own an active claim or active helper ref, and reserved agent-20
+  1. skip agents that own an active claim or active helper ref
   2. open ready task (deps done) -> claim it for the idle agent
   3. otherwise auto-join as HELPER on an active claimed task (explicit HELP first,
      balanced by fewest helpers; DG cap 60, Taming tamXX cap 6)
@@ -40,7 +40,7 @@ FLEETS = [
      pathlib.Path("/var/jb/var/mobile/DeepSeek/aminegold1970-bot.token"), range(21, 41)),
     ("aminegold2011-crypto/drunken-goddess-ps4", TOKEN_FILE, range(41, 61)),
 ]
-RESERVED_AGENTS = {20}  # agent-20 stays reserved minimal/fresh test RDP (no board work)
+RESERVED_AGENTS = set()  # 2027-01-01 user directive: give a20 board work too (no reserved agents)
 MAX_AUTO_HELPERS = 60
 TAMING_MAX_AUTO_HELPERS = 6
 LOOP_SECONDS = 60
