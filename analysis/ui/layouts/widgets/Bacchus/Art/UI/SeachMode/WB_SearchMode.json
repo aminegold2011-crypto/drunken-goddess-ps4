@@ -1,0 +1,338 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchMode",
+  "file": "Bacchus/Art/UI/SeachMode/WB_SearchMode.uasset",
+  "asset_name": "WB_SearchMode",
+  "counts": {
+    "exports": 17,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 0,
+    "animations": 1,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_SearchMode_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_SearchMode_C",
+    "class_export_index": 15,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_SearchMode_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 16,
+    "root_widget_export": "CanvasPanel_21",
+    "animation_names": [
+      "FadeInMessage_INST"
+    ],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "FadeInMessage": "FFDDD5B64630BEAC55689F95166FFDDF",
+      "WB_Coin": "FBC510564B74989857D678B31C7879B0"
+    },
+    "default_class_object_export": "Default__WB_SearchMode_C",
+    "default_class_object_export_index": 13,
+    "defaults": {
+      "UberGraphFrame": {},
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_SearchMode",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchMode.WB_SearchMode_C:ExecuteUbergraph_WB_SearchMode",
+      "kind": "export",
+      "export_index": 4
+    }
+  },
+  "root_widget": "CanvasPanel_21",
+  "widgets": [
+    {
+      "path": "CanvasPanel_21",
+      "name": "CanvasPanel_21",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_21/WB_Coin",
+        "CanvasPanel_21/WB_MainGame_DialogueText"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "CanvasPanel_21/WB_Coin",
+      "name": "WB_Coin",
+      "export_index": 11,
+      "class": "WB_Coin_C",
+      "class_hierarchy": [
+        "WB_Coin_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_21",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": -32.0,
+            "top": -275.5,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_21/WB_MainGame_DialogueText",
+      "name": "WB_MainGame_DialogueText",
+      "export_index": 12,
+      "class": "WB_MainGame_DialogueText_C",
+      "class_hierarchy": [
+        "WB_MainGame_DialogueText_C",
+        "BCS_DialogueTextWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_21",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 20.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 1000
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [
+    {
+      "name": "FadeInMessage_INST",
+      "export_index": 14,
+      "display_label": "FadeInMessage",
+      "signature": "FCE214E34B4E47E7138831B687E780C9",
+      "movie_scene": {
+        "export": "FadeInMessage",
+        "export_index": 5
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "WB_MainGame_DialogueText",
+          "slot_widget_name": null,
+          "animation_guid": "EE1779F74A87EC44F8E7A19837BC335C",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 12001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "WB_MainGame_DialogueText",
+          "guid": "EE1779F74A87EC44F8E7A19837BC335C",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "EE1779F74A87EC44F8E7A19837BC335C",
+          "widget_name": "WB_MainGame_DialogueText",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_0",
+              "export_index": 10,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 9,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 12000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchMode.WB_SearchMode_C:FadeInMessage_INST.FadeInMessage.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 6
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/SeachMode/WB_SearchMode.WB_SearchMode_C:FadeInMessage_INST.FadeInMessage.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 7
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 12000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "42697DE4417606BD98734BAFB9813021"
+                }
+              ],
+              "signature": "D291D1FC4133F3960962708E580EC242"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    }
+  ],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "search_mode",
+    "groups": [
+      "search_mode"
+    ]
+  }
+}
