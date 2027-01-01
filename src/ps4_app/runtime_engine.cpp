@@ -759,23 +759,50 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (story_library) {
       std::shared_ptr<const dg::story::ScriptLibrary> library(
           story_library.get(), [](const dg::story::ScriptLibrary*) {});
+      // fix12 W1 (agent-57): share the engine's live RuntimeState with the
+      // session StoryScriptRunner. The P03-C on_overkill_evaluated handler
+      // above writes story_state->battle.fam_overkill through
+      // RuntimeGameplayService::apply_battle_overkill; without this alias the
+      // runner evaluates every BCS_ChobiCondition_* against its own private
+      // default RuntimeState, so CS_Battle_Win If_9 / CS_EVENT_010_00 If_1
+      // (both BCS_ChobiCondition_FamOverkill, exports 98/34) never observe
+      // FamOverkill on launch_gameplay. The engine owns story_state for the
+      // lifetime of the scenario, hence the non-owning shared_ptr alias.
+      dg::gameplay::session::StoryScriptRunner::Options script_options;
+      if (story_state) {
+        script_options.condition_state =
+            std::shared_ptr<dg::event_runtime::RuntimeState>(
+                story_state.get(), [](dg::event_runtime::RuntimeState*) {});
+      }
       auto script_runner =
-          std::make_shared<dg::gameplay::session::StoryScriptRunner>(std::move(library));
+          std::make_shared<dg::gameplay::session::StoryScriptRunner>(
+              std::move(library), std::move(script_options));
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, script_runner, std::move(session_policies));
       status.gameplay_script_executions =
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
       long long commands = 0;
+      int show_overkill_commands = 0;
       for (const dg::gameplay::session::ScriptExecution& execution :
            script_runner->executions()) {
         commands += static_cast<long long>(execution.executed_commands);
         if (!execution.found || !execution.finished || execution.faulted) {
           ++faults;
         }
+        for (const dg::story::OutputEvent& event : execution.events) {
+          // Mapped handlers emit their own kind (show_overkill_bonus), so
+          // match the decoded class like ScriptExecution::class_count does.
+          if (event.export_index >= 0 &&
+              event.command_class == "BCS_ChobiCommand_ShowOverkillBonus") {
+            ++show_overkill_commands;
+          }
+        }
       }
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
+      status.gameplay_script_show_overkill_bonus_commands =
+          show_overkill_commands;
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, std::move(session_policies));

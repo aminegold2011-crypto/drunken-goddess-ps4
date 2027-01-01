@@ -197,10 +197,15 @@ int main() {
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
   // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130) and the
-  // scenario executes 1089 decoded commands (previously 1012 with every
-  // non-RemainLife condition hard-false).
-  CHECK_EQ(status.gameplay_script_commands, 1089LL);
+  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130).
+  // fix12 W1 (agent-57): the runner now shares the engine's live story_state,
+  // so the turn-4 overkill set by on_overkill_evaluated reaches
+  // BCS_ChobiCondition_FamOverkill while BustBartender runs CS_EVENT_010_00
+  // and CS_Battle_Win: +2 and +5 commands (1089 -> 1096) and both scripts
+  // execute ShowOverkillBonus. Without the condition_state wiring the count
+  // drops back to 1089 and the counter below is 0.
+  CHECK_EQ(status.gameplay_script_commands, 1096LL);
+  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 2);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // P03-C: each Cheer forwarded its recovered overkill evaluation into the
   // event-runtime RuntimeState via RuntimeGameplayService::apply_battle_overkill.
