@@ -1,0 +1,3004 @@
+{
+ "schema": "dgps4-cooked-input-assets-v1",
+ "task": "b07",
+ "description": "Derived typed-property dump of the 31 cooked input assets (21 under /Game/Bacchus/Gameplay/Input + Data_InputConfig_Player; 10 under /UINavigation/Input). Metadata only; decoded with tools/ue5/data_asset_dump (CUE4Parse) from the original Windows shipping build's legacy-extracted cooked packages. No raw game bytes or .usmap binaries are committed.",
+ "tool": "tools/ue5/data_asset_dump",
+ "cue4parse_version": "1.2.2.202612",
+ "engine": {
+  "egame": "GAME_UE5_8",
+  "note": "Cooked packages are unversioned (PKG_UnversionedProperties); property decoding requires a .usmap mapping."
+ },
+ "mappings": {
+  "required_for_unversioned_packages": true,
+  "source": "generated_from_shipping_executable",
+  "usmap_bytes": 1651197,
+  "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+  "struct_types": 11593,
+  "enum_types": 2079,
+  "committed": false
+ },
+ "source_batches": [
+  {
+   "batch": "project_input_assets",
+   "requested_assets": 21,
+   "requested": [
+    "Bacchus/Gameplay/Input/DA_SteamInputMappings_Player.uasset",
+    "Bacchus/Gameplay/Input/IA_Common_Next.uasset",
+    "Bacchus/Gameplay/Input/IA_Interact.uasset",
+    "Bacchus/Gameplay/Input/IA_Look.uasset",
+    "Bacchus/Gameplay/Input/IA_LookGamepad.uasset",
+    "Bacchus/Gameplay/Input/IA_MouseMove.uasset",
+    "Bacchus/Gameplay/Input/IA_Move.uasset",
+    "Bacchus/Gameplay/Input/IA_OpenSettingMenu.uasset",
+    "Bacchus/Gameplay/Input/IA_Select_Down.uasset",
+    "Bacchus/Gameplay/Input/IA_Select_Left.uasset",
+    "Bacchus/Gameplay/Input/IA_Select_Right.uasset",
+    "Bacchus/Gameplay/Input/IA_Select_Up.uasset",
+    "Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold.uasset",
+    "Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Trigger.uasset",
+    "Bacchus/Gameplay/Input/IMC_Common.uasset",
+    "Bacchus/Gameplay/Input/IMC_Debug.uasset",
+    "Bacchus/Gameplay/Input/IMC_MainGame.uasset",
+    "Bacchus/Gameplay/Input/IMC_Menu.uasset",
+    "Bacchus/Gameplay/Input/IMC_Search.uasset",
+    "Bacchus/Gameplay/Input/IMC_SettingMenu.uasset",
+    "Bacchus/Gameplay/Character/Player/Data_InputConfig_Player.uasset"
+   ],
+   "loaded_assets": 21,
+   "failed_assets": 0,
+   "raw_dump_sha256": "f82946fecf35ab51642897cd6570f75ed747219c63a0fa25f69e457ad7d28ff0"
+  },
+  {
+   "batch": "uinavigation_input_assets",
+   "requested_assets": 10,
+   "requested": [
+    "Plugins/UINavigation/Content/Input/IA_MenuDown.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuLeft.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuNext.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuPrevious.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuReturn.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuRight.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuSelect.uasset",
+    "Plugins/UINavigation/Content/Input/IA_MenuUp.uasset",
+    "Plugins/UINavigation/Content/Input/IC_UINav.uasset",
+    "Plugins/UINavigation/Content/Input/UINavEnhancedInputActions.uasset"
+   ],
+   "loaded_assets": 10,
+   "failed_assets": 0,
+   "raw_dump_sha256": "8596d515b2271241e7e4668b532b800b130536250c6f22e32381e7d3693abf6b"
+  }
+ ],
+ "assets": [
+  {
+   "file": "Bacchus/Gameplay/Character/Player/Data_InputConfig_Player.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Character/Player/Data_InputConfig_Player.uasset",
+   "package": "/Game/Bacchus/Gameplay/Character/Player/Data_InputConfig_Player",
+   "cooked_class": "BCS_InputConfig",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "Data_InputConfig_Player",
+     "class": "BCS_InputConfig",
+     "class_hierarchy": [
+      "BCS_InputConfig"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "AbilityInputActions",
+       "type": "MapProperty",
+       "value": {
+        "count": 1,
+        "entries": [
+         {
+          "key": {
+           "TagName": "Bacchus"
+          },
+          "value": "None"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/DA_SteamInputMappings_Player.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/DA_SteamInputMappings_Player.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/DA_SteamInputMappings_Player",
+   "cooked_class": "SIB_SteamInputActionMappings",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "DA_SteamInputMappings_Player",
+     "class": "SIB_SteamInputActionMappings",
+     "class_hierarchy": [
+      "SIB_SteamInputActionMappings"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "ActionSetNames",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 2,
+        "items": [
+         "GameControls",
+         "SearchControls"
+        ]
+       }
+      },
+      {
+       "name": "DigitalMappings",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 18,
+        "items": [
+         {
+          "SteamActionName": "Up",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Up"
+          }
+         },
+         {
+          "SteamActionName": "Down",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Down"
+          }
+         },
+         {
+          "SteamActionName": "Left",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Left"
+          }
+         },
+         {
+          "SteamActionName": "Right",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Right"
+          }
+         },
+         {
+          "SteamActionName": "Interact",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_FaceButton_Bottom"
+          }
+         },
+         {
+          "SteamActionName": "Back",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_FaceButton_Right"
+          }
+         },
+         {
+          "SteamActionName": "Menu",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_Special_Right"
+          }
+         },
+         {
+          "SteamActionName": "TabLeft",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_LeftShoulder"
+          }
+         },
+         {
+          "SteamActionName": "TabRight",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_RightShoulder"
+          }
+         },
+         {
+          "SteamActionName": "Search_Up",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Up"
+          }
+         },
+         {
+          "SteamActionName": "Search_Down",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Down"
+          }
+         },
+         {
+          "SteamActionName": "Search_Left",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Left"
+          }
+         },
+         {
+          "SteamActionName": "Search_Right",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_DPad_Right"
+          }
+         },
+         {
+          "SteamActionName": "Search_Interact",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_FaceButton_Bottom"
+          }
+         },
+         {
+          "SteamActionName": "Search_Back",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_FaceButton_Right"
+          }
+         },
+         {
+          "SteamActionName": "Search_Menu",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_Special_Right"
+          }
+         },
+         {
+          "SteamActionName": "Search_TabLeft",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_LeftShoulder"
+          }
+         },
+         {
+          "SteamActionName": "Search_TabRight",
+          "EmulatedKey": {
+           "KeyName": "Gamepad_RightShoulder"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "AnalogMappings",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 3,
+        "items": [
+         {
+          "SteamActionName": "Move",
+          "EmulatedKeyX": {
+           "KeyName": "Gamepad_LeftX"
+          },
+          "EmulatedKeyY": {
+           "KeyName": "Gamepad_LeftY"
+          },
+          "DeadZone": 0.05,
+          "bInvertY": false
+         },
+         {
+          "SteamActionName": "Camera",
+          "EmulatedKeyX": {
+           "KeyName": "Gamepad_RightX"
+          },
+          "EmulatedKeyY": {
+           "KeyName": "Gamepad_RightY"
+          },
+          "DeadZone": 0.05,
+          "bInvertY": true
+         },
+         {
+          "SteamActionName": "Search_Camera",
+          "EmulatedKeyX": {
+           "KeyName": "Gamepad_RightX"
+          },
+          "EmulatedKeyY": {
+           "KeyName": "Gamepad_RightY"
+          },
+          "DeadZone": 0.05,
+          "bInvertY": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Common_Next.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Common_Next.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Common_Next",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Common_Next",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/Game/Bacchus/Gameplay/Input/IA_Common_Next.IA_Common_Next:InputTriggerDown_1'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_1",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Interact.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Interact.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Interact",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Interact",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Look.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Look.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Look",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Look",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "ValueType",
+       "type": "EnumProperty",
+       "value": "EInputActionValueType::Axis2D"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_LookGamepad.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_LookGamepad.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_LookGamepad",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_LookGamepad",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "ValueType",
+       "type": "EnumProperty",
+       "value": "EInputActionValueType::Axis2D"
+      },
+      {
+       "name": "Modifiers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputModifierSmooth'/Game/Bacchus/Gameplay/Input/IA_LookGamepad.IA_LookGamepad:InputModifierSmooth_0'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputModifierSmooth_0",
+     "class": "InputModifierSmooth",
+     "class_hierarchy": [
+      "InputModifierSmooth"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_MouseMove.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_MouseMove.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_MouseMove",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MouseMove",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "ValueType",
+       "type": "EnumProperty",
+       "value": "EInputActionValueType::Axis2D"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Move.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Move.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Move",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Move",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "ValueType",
+       "type": "EnumProperty",
+       "value": "EInputActionValueType::Axis2D"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_OpenSettingMenu.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_OpenSettingMenu",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "ActionDescription",
+       "type": "TextProperty",
+       "value": "FText[Base]"
+      },
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Select_Down.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Select_Down.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Down",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Select_Down",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Select_Left.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Select_Left.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Left",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Select_Left",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Select_Right.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Select_Right.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Right",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Select_Right",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_Select_Up.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_Select_Up.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_Select_Up",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_Select_Up",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_ToggleDebugMenu_Hold",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Trigger.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Trigger.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Trigger",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_ToggleDebugMenu_Trigger",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IMC_Common.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IMC_Common.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IMC_Common",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IMC_Common",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 20,
+         "items": [
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Common_Next.IA_Common_Next'",
+           "Key": {
+            "KeyName": "LeftMouseButton"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Common_Next.IA_Common_Next'",
+           "Key": {
+            "KeyName": "Enter"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Common_Next.IA_Common_Next'",
+           "Key": {
+            "KeyName": "SpaceBar"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Common_Next.IA_Common_Next'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Bottom"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Up.IA_Select_Up'",
+           "Key": {
+            "KeyName": "W"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Up.IA_Select_Up'",
+           "Key": {
+            "KeyName": "Gamepad_LeftStick_Up"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Up.IA_Select_Up'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Up"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Right.IA_Select_Right'",
+           "Key": {
+            "KeyName": "D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Down.IA_Select_Down'",
+           "Key": {
+            "KeyName": "S"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Left.IA_Select_Left'",
+           "Key": {
+            "KeyName": "A"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Right.IA_Select_Right'",
+           "Key": {
+            "KeyName": "Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Down.IA_Select_Down'",
+           "Key": {
+            "KeyName": "Down"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Left.IA_Select_Left'",
+           "Key": {
+            "KeyName": "Left"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Right.IA_Select_Right'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Down.IA_Select_Down'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Down"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Right.IA_Select_Right'",
+           "Key": {
+            "KeyName": "Gamepad_LeftStick_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Down.IA_Select_Down'",
+           "Key": {
+            "KeyName": "Gamepad_LeftStick_Down"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Left.IA_Select_Left'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Left"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Select_Left.IA_Select_Left'",
+           "Key": {
+            "KeyName": "Gamepad_LeftStick_Left"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_MouseMove.IA_MouseMove'",
+           "Key": {
+            "KeyName": "Mouse2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IMC_Debug.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IMC_Debug.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IMC_Debug",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IMC_Debug",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 3,
+         "items": [
+          {
+           "Triggers": {
+            "count": 2,
+            "items": [
+             "InputTriggerChordAction'/Game/Bacchus/Gameplay/Input/IMC_Debug.IMC_Debug:InputTriggerChordAction_0'",
+             "InputTriggerPressed'/Game/Bacchus/Gameplay/Input/IMC_Debug.IMC_Debug:InputTriggerPressed_0'"
+            ]
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Trigger.IA_ToggleDebugMenu_Trigger'",
+           "Key": {
+            "KeyName": "Enter"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 1,
+            "items": [
+             "InputTriggerHold'/Game/Bacchus/Gameplay/Input/IMC_Debug.IMC_Debug:InputTriggerHold_0'"
+            ]
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold.IA_ToggleDebugMenu_Hold'",
+           "Key": {
+            "KeyName": "LeftShift"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 1,
+            "items": [
+             "InputTriggerHold'/Game/Bacchus/Gameplay/Input/IMC_Debug.IMC_Debug:InputTriggerHold_1'"
+            ]
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold.IA_ToggleDebugMenu_Hold'",
+           "Key": {
+            "KeyName": "RightShift"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerChordAction_0",
+     "class": "InputTriggerChordAction",
+     "class_hierarchy": [
+      "InputTriggerChordAction"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "ChordAction",
+       "type": "ObjectProperty",
+       "value": "InputAction'/Game/Bacchus/Gameplay/Input/IA_ToggleDebugMenu_Hold.IA_ToggleDebugMenu_Hold'"
+      }
+     ]
+    },
+    {
+     "export_index": 2,
+     "name": "InputTriggerHold_0",
+     "class": "InputTriggerHold",
+     "class_hierarchy": [
+      "InputTriggerHold"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "HoldTimeThreshold",
+       "type": "FloatProperty",
+       "value": 0.0
+      }
+     ]
+    },
+    {
+     "export_index": 3,
+     "name": "InputTriggerHold_1",
+     "class": "InputTriggerHold",
+     "class_hierarchy": [
+      "InputTriggerHold"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "HoldTimeThreshold",
+       "type": "FloatProperty",
+       "value": 0.0
+      }
+     ]
+    },
+    {
+     "export_index": 4,
+     "name": "InputTriggerPressed_0",
+     "class": "InputTriggerPressed",
+     "class_hierarchy": [
+      "InputTriggerPressed"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IMC_MainGame.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IMC_MainGame.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IMC_MainGame",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IMC_MainGame",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 6,
+         "items": [
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Look.IA_Look'",
+           "Key": {
+            "KeyName": "Mouse2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 3,
+            "items": [
+             "InputModifierDeadZone'/Game/Bacchus/Gameplay/Input/IMC_MainGame.IMC_MainGame:InputModifierDeadZone_0'",
+             "InputModifierResponseCurveExponential'/Game/Bacchus/Gameplay/Input/IMC_MainGame.IMC_MainGame:InputModifierResponseCurveExponential_0'",
+             "InputModifierScalar'/Game/Bacchus/Gameplay/Input/IMC_MainGame.IMC_MainGame:InputModifierScalar_0'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_LookGamepad.IA_LookGamepad'",
+           "Key": {
+            "KeyName": "Gamepad_Right2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Bottom"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 2,
+            "items": [
+             "InputModifierNegate'/Game/Bacchus/Gameplay/Input/IMC_MainGame.IMC_MainGame:InputModifierNegate_0'",
+             "InputModifierDeadZone'/Game/Bacchus/Gameplay/Input/IMC_MainGame.IMC_MainGame:InputModifierDeadZone_1'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Look.IA_Look'",
+           "Key": {
+            "KeyName": "Gamepad_Right2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "SpaceBar"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "Enter"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputModifierDeadZone_0",
+     "class": "InputModifierDeadZone",
+     "class_hierarchy": [
+      "InputModifierDeadZone"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 2,
+     "name": "InputModifierDeadZone_1",
+     "class": "InputModifierDeadZone",
+     "class_hierarchy": [
+      "InputModifierDeadZone"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 3,
+     "name": "InputModifierNegate_0",
+     "class": "InputModifierNegate",
+     "class_hierarchy": [
+      "InputModifierNegate"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "bX",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "bZ",
+       "type": "BoolProperty",
+       "value": false
+      }
+     ]
+    },
+    {
+     "export_index": 4,
+     "name": "InputModifierResponseCurveExponential_0",
+     "class": "InputModifierResponseCurveExponential",
+     "class_hierarchy": [
+      "InputModifierResponseCurveExponential"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "CurveExponent",
+       "type": "StructProperty",
+       "value": "X=2.000 Y=2.000 Z=2.000"
+      }
+     ]
+    },
+    {
+     "export_index": 5,
+     "name": "InputModifierScalar_0",
+     "class": "InputModifierScalar",
+     "class_hierarchy": [
+      "InputModifierScalar"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "Scalar",
+       "type": "StructProperty",
+       "value": "X=90.000 Y=70.000 Z=1.000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IMC_Menu.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IMC_Menu.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IMC_Menu",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IMC_Menu",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 18,
+         "items": [
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuUp.IA_MenuUp'",
+           "Key": {
+            "KeyName": "W"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuDown.IA_MenuDown'",
+           "Key": {
+            "KeyName": "S"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuLeft.IA_MenuLeft'",
+           "Key": {
+            "KeyName": "A"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuRight.IA_MenuRight'",
+           "Key": {
+            "KeyName": "D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'",
+           "Key": {
+            "KeyName": "Enter"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'",
+           "Key": {
+            "KeyName": "Escape"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuNext.IA_MenuNext'",
+           "Key": {
+            "KeyName": "E"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuPrevious.IA_MenuPrevious'",
+           "Key": {
+            "KeyName": "Q"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'",
+           "Key": {
+            "KeyName": "SpaceBar"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'",
+           "Key": {
+            "KeyName": "Tab"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuUp.IA_MenuUp'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Up"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuDown.IA_MenuDown'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Down"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuLeft.IA_MenuLeft'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Left"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuRight.IA_MenuRight'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Bottom"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuNext.IA_MenuNext'",
+           "Key": {
+            "KeyName": "Gamepad_RightShoulder"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuPrevious.IA_MenuPrevious'",
+           "Key": {
+            "KeyName": "Gamepad_LeftShoulder"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IMC_Search.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IMC_Search.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IMC_Search",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 2,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "BCS_InputModifier_LookSettings_0",
+     "class": "BCS_InputModifier_LookSettings",
+     "class_hierarchy": [
+      "BCS_InputModifier_LookSettings"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 1,
+     "name": "BCS_InputModifier_LookSettings_1",
+     "class": "BCS_InputModifier_LookSettings",
+     "class_hierarchy": [
+      "BCS_InputModifier_LookSettings"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "Device",
+       "type": "EnumProperty",
+       "value": "EBCS_LookInputDevice::Gamepad"
+      }
+     ]
+    },
+    {
+     "export_index": 2,
+     "name": "IMC_Search",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 15,
+         "items": [
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 1,
+            "items": [
+             "InputModifierSwizzleAxis'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierSwizzleAxis_0'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "W"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 2,
+            "items": [
+             "InputModifierSwizzleAxis'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierSwizzleAxis_1'",
+             "InputModifierNegate'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierNegate_4'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "S"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 1,
+            "items": [
+             "InputModifierNegate'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierNegate_1'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "A"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 1,
+            "items": [
+             "InputModifierSwizzleAxis'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierSwizzleAxis_2'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "Up"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 2,
+            "items": [
+             "InputModifierSwizzleAxis'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierSwizzleAxis_3'",
+             "InputModifierNegate'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierNegate_2'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "Down"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 1,
+            "items": [
+             "InputModifierNegate'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierNegate_3'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "Left"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 2,
+            "items": [
+             "InputModifierDeadZone'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierDeadZone_0'",
+             "InputModifierScalar'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierScalar_0'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Move.IA_Move'",
+           "Key": {
+            "KeyName": "Gamepad_Left2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "E"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 1,
+            "items": [
+             "BCS_InputModifier_LookSettings'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:BCS_InputModifier_LookSettings_0'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Look.IA_Look'",
+           "Key": {
+            "KeyName": "Mouse2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 3,
+            "items": [
+             "InputModifierNegate'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierNegate_0'",
+             "InputModifierDeadZone'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:InputModifierDeadZone_1'",
+             "BCS_InputModifier_LookSettings'/Game/Bacchus/Gameplay/Input/IMC_Search.IMC_Search:BCS_InputModifier_LookSettings_1'"
+            ]
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Look.IA_Look'",
+           "Key": {
+            "KeyName": "Gamepad_Right2D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Bottom"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "SpaceBar"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_Interact.IA_Interact'",
+           "Key": {
+            "KeyName": "Enter"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 3,
+     "name": "InputModifierDeadZone_0",
+     "class": "InputModifierDeadZone",
+     "class_hierarchy": [
+      "InputModifierDeadZone"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 4,
+     "name": "InputModifierDeadZone_1",
+     "class": "InputModifierDeadZone",
+     "class_hierarchy": [
+      "InputModifierDeadZone"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 5,
+     "name": "InputModifierNegate_0",
+     "class": "InputModifierNegate",
+     "class_hierarchy": [
+      "InputModifierNegate"
+     ],
+     "is_top_level": false,
+     "properties": [
+      {
+       "name": "bX",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "bZ",
+       "type": "BoolProperty",
+       "value": false
+      }
+     ]
+    },
+    {
+     "export_index": 6,
+     "name": "InputModifierNegate_1",
+     "class": "InputModifierNegate",
+     "class_hierarchy": [
+      "InputModifierNegate"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 7,
+     "name": "InputModifierNegate_2",
+     "class": "InputModifierNegate",
+     "class_hierarchy": [
+      "InputModifierNegate"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 8,
+     "name": "InputModifierNegate_3",
+     "class": "InputModifierNegate",
+     "class_hierarchy": [
+      "InputModifierNegate"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 9,
+     "name": "InputModifierNegate_4",
+     "class": "InputModifierNegate",
+     "class_hierarchy": [
+      "InputModifierNegate"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 10,
+     "name": "InputModifierScalar_0",
+     "class": "InputModifierScalar",
+     "class_hierarchy": [
+      "InputModifierScalar"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 11,
+     "name": "InputModifierSwizzleAxis_0",
+     "class": "InputModifierSwizzleAxis",
+     "class_hierarchy": [
+      "InputModifierSwizzleAxis"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 12,
+     "name": "InputModifierSwizzleAxis_1",
+     "class": "InputModifierSwizzleAxis",
+     "class_hierarchy": [
+      "InputModifierSwizzleAxis"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 13,
+     "name": "InputModifierSwizzleAxis_2",
+     "class": "InputModifierSwizzleAxis",
+     "class_hierarchy": [
+      "InputModifierSwizzleAxis"
+     ],
+     "is_top_level": false,
+     "properties": []
+    },
+    {
+     "export_index": 14,
+     "name": "InputModifierSwizzleAxis_3",
+     "class": "InputModifierSwizzleAxis",
+     "class_hierarchy": [
+      "InputModifierSwizzleAxis"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Bacchus/Gameplay/Input/IMC_SettingMenu.uasset",
+   "asset_path": "/Game/Bacchus/Gameplay/Input/IMC_SettingMenu.uasset",
+   "package": "/Game/Bacchus/Gameplay/Input/IMC_SettingMenu",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IMC_SettingMenu",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 3,
+         "items": [
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.IA_OpenSettingMenu'",
+           "Key": {
+            "KeyName": "Escape"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.IA_OpenSettingMenu'",
+           "Key": {
+            "KeyName": "Gamepad_Special_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu.IA_OpenSettingMenu'",
+           "Key": {
+            "KeyName": "O"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "name": "ContextDescription",
+       "type": "TextProperty",
+       "value": "FText[Base]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuDown.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuDown.uasset",
+   "package": "/UINavigation/Input/IA_MenuDown",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuDown",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuDown.IA_MenuDown:InputTriggerDown_0'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_0",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuLeft.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuLeft.uasset",
+   "package": "/UINavigation/Input/IA_MenuLeft",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuLeft",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuLeft.IA_MenuLeft:InputTriggerDown_0'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_0",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuNext.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuNext.uasset",
+   "package": "/UINavigation/Input/IA_MenuNext",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuNext",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuNext.IA_MenuNext:InputTriggerDown_1'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_1",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuPrevious.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuPrevious.uasset",
+   "package": "/UINavigation/Input/IA_MenuPrevious",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuPrevious",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuPrevious.IA_MenuPrevious:InputTriggerDown_1'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_1",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuReturn.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuReturn.uasset",
+   "package": "/UINavigation/Input/IA_MenuReturn",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuReturn",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn:InputTriggerDown_1'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_1",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuRight.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuRight.uasset",
+   "package": "/UINavigation/Input/IA_MenuRight",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuRight",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuRight.IA_MenuRight:InputTriggerDown_0'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_0",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuSelect.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuSelect.uasset",
+   "package": "/UINavigation/Input/IA_MenuSelect",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuSelect",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect:InputTriggerDown_1'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_1",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IA_MenuUp.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IA_MenuUp.uasset",
+   "package": "/UINavigation/Input/IA_MenuUp",
+   "cooked_class": "InputAction",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IA_MenuUp",
+     "class": "InputAction",
+     "class_hierarchy": [
+      "InputAction"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "bTriggerWhenPaused",
+       "type": "BoolProperty",
+       "value": true
+      },
+      {
+       "name": "bConsumeInput",
+       "type": "BoolProperty",
+       "value": false
+      },
+      {
+       "name": "Triggers",
+       "type": "ArrayProperty",
+       "value": {
+        "count": 1,
+        "items": [
+         "InputTriggerDown'/UINavigation/Input/IA_MenuUp.IA_MenuUp:InputTriggerDown_0'"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "export_index": 1,
+     "name": "InputTriggerDown_0",
+     "class": "InputTriggerDown",
+     "class_hierarchy": [
+      "InputTriggerDown"
+     ],
+     "is_top_level": false,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/IC_UINav.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/IC_UINav.uasset",
+   "package": "/UINavigation/Input/IC_UINav",
+   "cooked_class": "InputMappingContext",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "IC_UINav",
+     "class": "InputMappingContext",
+     "class_hierarchy": [
+      "InputMappingContext"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "DefaultKeyMappings",
+       "type": "StructProperty",
+       "value": {
+        "Mappings": {
+         "count": 18,
+         "items": [
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuUp.IA_MenuUp'",
+           "Key": {
+            "KeyName": "W"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuDown.IA_MenuDown'",
+           "Key": {
+            "KeyName": "S"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuLeft.IA_MenuLeft'",
+           "Key": {
+            "KeyName": "A"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuRight.IA_MenuRight'",
+           "Key": {
+            "KeyName": "D"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'",
+           "Key": {
+            "KeyName": "Enter"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'",
+           "Key": {
+            "KeyName": "Escape"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuNext.IA_MenuNext'",
+           "Key": {
+            "KeyName": "E"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuPrevious.IA_MenuPrevious'",
+           "Key": {
+            "KeyName": "Q"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'",
+           "Key": {
+            "KeyName": "SpaceBar"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'",
+           "Key": {
+            "KeyName": "Tab"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuUp.IA_MenuUp'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Up"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuDown.IA_MenuDown'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Down"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuLeft.IA_MenuLeft'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Left"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuRight.IA_MenuRight'",
+           "Key": {
+            "KeyName": "Gamepad_DPad_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Bottom"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'",
+           "Key": {
+            "KeyName": "Gamepad_FaceButton_Right"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuNext.IA_MenuNext'",
+           "Key": {
+            "KeyName": "Gamepad_RightShoulder"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          },
+          {
+           "Triggers": {
+            "count": 0,
+            "items": []
+           },
+           "Modifiers": {
+            "count": 0,
+            "items": []
+           },
+           "Action": "InputAction'/UINavigation/Input/IA_MenuPrevious.IA_MenuPrevious'",
+           "Key": {
+            "KeyName": "Gamepad_LeftShoulder"
+           },
+           "SettingBehavior": "EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction",
+           "PlayerMappableKeySettings": "None"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Plugins/UINavigation/Content/Input/UINavEnhancedInputActions.uasset",
+   "asset_path": "/Game/Plugins/UINavigation/Content/Input/UINavEnhancedInputActions.uasset",
+   "package": "/UINavigation/Input/UINavEnhancedInputActions",
+   "cooked_class": "UINavEnhancedInputActions",
+   "primary_export_index": 0,
+   "top_level_export_count": 1,
+   "exports": [
+    {
+     "export_index": 0,
+     "name": "UINavEnhancedInputActions",
+     "class": "UINavEnhancedInputActions",
+     "class_hierarchy": [
+      "UINavEnhancedInputActions"
+     ],
+     "is_top_level": true,
+     "properties": [
+      {
+       "name": "IA_MenuUp",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuUp.IA_MenuUp'"
+      },
+      {
+       "name": "IA_MenuDown",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuDown.IA_MenuDown'"
+      },
+      {
+       "name": "IA_MenuLeft",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuLeft.IA_MenuLeft'"
+      },
+      {
+       "name": "IA_MenuRight",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuRight.IA_MenuRight'"
+      },
+      {
+       "name": "IA_MenuSelect",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuSelect.IA_MenuSelect'"
+      },
+      {
+       "name": "IA_MenuReturn",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuReturn.IA_MenuReturn'"
+      },
+      {
+       "name": "IA_MenuNext",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuNext.IA_MenuNext'"
+      },
+      {
+       "name": "IA_MenuPrevious",
+       "type": "ObjectProperty",
+       "value": "InputAction'/UINavigation/Input/IA_MenuPrevious.IA_MenuPrevious'"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
