@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 577,
-                "ticks": 32,
+                "entries": 597,
+                "ticks": 153,
                 "visited_states": 15,
                 "trace_hash": "a6ce4727d645f155",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 577)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 597)
         self.assertEqual(
             metrics["search"],
             {
@@ -318,11 +318,11 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks +11 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
-        # in the bar_round step stream, one extra p16 search-level event, and
-        # +9 F1/F2 result-flow rows with the LP-residual line (566 -> 577).
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 606)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 608)
+        # Local ticks 626/628: r15 bar_round now runs the full F1/F2/F3/F4/F5/F7
+        # decoded lifecycle (597 entries / 153 ticks vs 566/32) and the driver's
+        # stage tick counter includes the 6 P03-C overkill step rows.
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)
