@@ -145,13 +145,16 @@ namespace WRMY.Lobby
 				titleText.text = title;
 				titleText.font = font;
 				titleText.fontSize = 44;
+				// HYPOTHESIS: the title text color was an erased Color local (no static
+				// field or constant survives for it in the lifted IL).
 				titleText.color = new Color(1f, 0.96f, 0.88f, 1f);
 				titleText.alignment = TextAnchor.MiddleCenter;
 				titleText.raycastTarget = false;
 				Shadow titleShadow = titleGo.GetComponent<Shadow>();
+				// HYPOTHESIS: the shadow color was an erased Color local.
 				titleShadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
-				// IL keeps the -2f literal for the vertical effect distance and loses
-				// the horizontal one; (2, -2) is the conventional drop shadow offset.
+				// HYPOTHESIS: IL keeps the -2f literal for the vertical effect distance
+				// and loses the horizontal one; (2, -2) is the conventional drop shadow offset.
 				titleShadow.effectDistance = new Vector2(2f, -2f);
 			}
 
@@ -189,8 +192,9 @@ namespace WRMY.Lobby
 				if (!rowEnabled)
 				{
 					Color c = rowImage.color;
-					// IL multiplies the row color channels using the erased static
-					// DisabledRowColor channels (component-wise tint).
+					// HYPOTHESIS: IL multiplies the row color channels using the erased
+					// static DisabledRowColor channels (component-wise tint; the actual
+					// channel values are lost and set as a labelled constant above).
 					rowImage.color = new Color(c.r * DisabledRowColor.r, c.g * DisabledRowColor.g, c.b * DisabledRowColor.b, c.a * DisabledRowColor.a);
 				}
 				Button rowButton = rowGo.GetComponent<Button>();

@@ -1,0 +1,135 @@
+{
+ "target": "WRMY/Lobby/ChoiceOverlay.cs",
+ "baseline_sha256": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210",
+ "override_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+ "override_bytes": 10972,
+ "override_lines": 311,
+ "baseline": {
+  "lines": 1529,
+  "bytes": 54217,
+  "marker_breakdown": {
+   "//IL_": 207,
+   "NoteDecompilerIssue": 99,
+   "Method not found @": 39
+  },
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "files_zero_error_zero_markers_reported": 271,
+  "markers_total": 23496,
+  "sources": 388,
+  "refs": 271
+ },
+ "after": {
+  "errors": 12671,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "files_zero_error_zero_markers_reported": 276,
+  "markers_total": 23151,
+  "sources": 388,
+  "refs": 271
+ },
+ "target_before": {
+  "errors": 178,
+  "markers": 345
+ },
+ "target_after": {
+  "errors": 0,
+  "markers": 0
+ },
+ "delta": {
+  "errors": 178,
+  "markers": 345,
+  "files_with_errors": 1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "per_code": {
+   "CS0019": {
+    "before": 1235,
+    "after": 1230,
+    "delta": 5
+   },
+   "CS0029": {
+    "before": 294,
+    "after": 284,
+    "delta": 10
+   },
+   "CS0030": {
+    "before": 6795,
+    "after": 6639,
+    "delta": 156
+   },
+   "CS0122": {
+    "before": 680,
+    "after": 678,
+    "delta": 2
+   },
+   "CS0165": {
+    "before": 26,
+    "after": 25,
+    "delta": 1
+   },
+   "CS0266": {
+    "before": 769,
+    "after": 767,
+    "delta": 2
+   },
+   "CS1061": {
+    "before": 1463,
+    "after": 1461,
+    "delta": 2
+   }
+  }
+ },
+ "conservation": {
+  "errors_delta_equals_target_before": true,
+  "markers_delta_equals_target_before": true,
+  "files_with_errors_delta_equals_1": true,
+  "only_target_changed": true,
+  "other_files_checked": 387
+ },
+ "fixed_error_files": [
+  "WRMY/Lobby/ChoiceOverlay.cs"
+ ],
+ "cleared_marker_files": [
+  "WRMY/Lobby/ChoiceOverlay.cs"
+ ],
+ "regressions": [],
+ "non_target_changes": [],
+ "override_scan": {
+  "active_marker_count": 0,
+  "active_markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "hard_tokens": {
+   "TODO": 0,
+   "FIXME": 0,
+   "NotImplementedException": 0,
+   "NotSupportedException": 0
+  },
+  "throw_new": 0,
+  "forbidden_total": 0,
+  "hypothesis_occurrences": 14,
+  "hypothesis_lines": [
+   9,
+   39,
+   76,
+   93,
+   111,
+   137,
+   148,
+   154,
+   156,
+   174,
+   188,
+   195,
+   201,
+   301
+  ]
+ },
+ "ok": true
+}

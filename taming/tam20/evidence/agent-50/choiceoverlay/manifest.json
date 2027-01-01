@@ -1,0 +1,183 @@
+{
+ "schema": "tam20-agent50-manifest/1",
+ "task": "tam20",
+ "helper": "agent-50",
+ "round": 3,
+ "branch": "agent-50/help-tam20",
+ "target": "WRMY/Lobby/ChoiceOverlay.cs",
+ "generated_utc": "2027-01-01",
+ "toolchain": {
+  "dotnet_sdk": "10.0.405",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "refs": "C:\\taming\\unityrefs\\refs2 (271 dll, Unity 6000.0.85f1)",
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "ilspy": "11.3.0.10298",
+  "raw_decompile": "C:\\taming\\raw388",
+  "python": "3.12.10"
+ },
+ "baseline": {
+  "file": "WRMY/Lobby/ChoiceOverlay.cs",
+  "sha256": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210",
+  "bytes": 54217,
+  "lines": 1529,
+  "errors": 178,
+  "warnings": {
+   "CS8500": 1
+  },
+  "error_codes": {
+   "CS0030": 156,
+   "CS0029": 10,
+   "CS0019": 5,
+   "CS0122": 2,
+   "CS1061": 2,
+   "CS0266": 2,
+   "CS0165": 1
+  },
+  "markers": 345,
+  "marker_breakdown": {
+   "//IL_": 207,
+   "NoteDecompilerIssue": 99,
+   "Method not found @": 39
+  },
+  "method_not_found_addresses": {
+   "18032C750": 2,
+   "18032B9C0": 12,
+   "18032C370": 12,
+   "180002430": 3,
+   "180003CD0": 2,
+   "18032B9E0": 5,
+   "1804D2EA0": 2,
+   "180335080": 1
+  }
+ },
+ "override": {
+  "file": "WRMY/Lobby/ChoiceOverlay.cs",
+  "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+  "bytes": 10972,
+  "lines": 311,
+  "errors": 0,
+  "warnings": 0,
+  "markers": 0,
+  "hypothesis_occurrences": 14,
+  "hypothesis_lines": [
+   9,
+   39,
+   76,
+   93,
+   111,
+   137,
+   148,
+   154,
+   156,
+   174,
+   188,
+   195,
+   201,
+   301
+  ],
+  "forbidden_tokens": 0
+ },
+ "full_tree": {
+  "sources": 388,
+  "refs": 271,
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "markers_total": 23496
+  },
+  "after": {
+   "errors": 12671,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "files_zero_error_zero_markers_reported": 276,
+   "markers_total": 23151
+  },
+  "delta": {
+   "errors": 178,
+   "markers": 345,
+   "files_with_errors": 1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1
+  },
+  "conservation": {
+   "errors_delta_equals_target_before": true,
+   "markers_delta_equals_target_before": true,
+   "files_with_errors_delta_equals_1": true,
+   "only_target_changed": true,
+   "other_files_checked": 387
+  },
+  "regressions": [],
+  "non_target_changes": [],
+  "source_diff": {
+   "changed_files": [
+    "WRMY/Lobby/ChoiceOverlay.cs"
+   ],
+   "unchanged_other_files": 387
+  }
+ },
+ "deliverables": {
+  "helper_drop": {
+   "path": "taming/tam20/helpers/agent-50/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceOverlay.cs",
+   "bytes": 10972,
+   "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0"
+  },
+  "report": "reports/helpers/tam20-agent-50.md",
+  "evidence_dir": "taming/tam20/evidence/agent-50/choiceoverlay/"
+ },
+ "verification_ok": true,
+ "evidence_files": [
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/blockers.json",
+   "bytes": 10113,
+   "sha256": "e83bda06bdc0ec79bfbdcec8aa4a928ab8b5ece120ed1208850ef40726842d48"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/compile_after.json",
+   "bytes": 22843,
+   "sha256": "d03f2c40996b3b0657568f1fa15a83410659c72a408c3da56bc49ba41c30d90b"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/compile_before.json",
+   "bytes": 18923,
+   "sha256": "4d09e4be740044e4b63ff8151a896a9a8206a150fe50d39b7087dd3139f1f6cf"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/compile_run.txt",
+   "bytes": 3453,
+   "sha256": "e0124d3be132ea754aa6dbcbe5ce201428a666bcfd784f68ea367db7d06385d7"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/il_loss_blockers.md",
+   "bytes": 11298,
+   "sha256": "3be916f2e183c0b88d96699601f61ae4c899e9d328b7199d668cb3c8fb8f14a9"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/README.md",
+   "bytes": 2413,
+   "sha256": "c605963d8ee4d67b696fd583a180469f82872f39171fc54246132ca7c3e49ddb"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/target_after_diagnostics.txt",
+   "bytes": 195,
+   "sha256": "c47bb09f66a7c18d8a380b9d9bd33a567d4ec724893e342fad329d29bb5566bd"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/target_before_diagnostics.txt",
+   "bytes": 24860,
+   "sha256": "c3dd50b41830ff30356af329227200f7fce84c60d915953538ac610df56ccd4f"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/choiceoverlay/verification.json",
+   "bytes": 2683,
+   "sha256": "cde870806a2b33fc9fea5bd831252589d75617fcbc81970c4079bcc977b108ea"
+  },
+  {
+   "path": "taming/tam20/evidence/agent-50/tools/verify_choiceoverlay.py",
+   "bytes": 8200,
+   "sha256": "962c034f02621f9f7ec31fda6ea86a77463f8a00398b21f316a8a8340d352011"
+  }
+ ]
+}

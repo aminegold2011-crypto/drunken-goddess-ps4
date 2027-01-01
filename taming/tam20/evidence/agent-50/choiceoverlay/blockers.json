@@ -1,0 +1,307 @@
+{
+ "schema": "tam20-agent50-il-loss/1",
+ "target": "WRMY/Lobby/ChoiceOverlay.cs",
+ "baseline_sha256": "b1b791b7eedcd96987d8921529ff5107e5a3d4818cb0465d36bea3653adff210",
+ "override_sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+ "status": "clean 0-error / 0-active-marker override delivered; every inferred site is HYPOTHESIS-labelled in the source and listed below; no method was dropped",
+ "method_not_found_addresses": {
+  "18032C750": 2,
+  "18032B9C0": 12,
+  "18032C370": 12,
+  "180002430": 3,
+  "180003CD0": 2,
+  "18032B9E0": 5,
+  "1804D2EA0": 2,
+  "180335080": 1
+ },
+ "method_not_found_total_occurrences": 39,
+ "method_not_found_notes": {
+  "18032B9C0": "lifted Type[] component-array init guards (newarr/stelem null checks) - replaced by direct component arrays",
+  "18032C370": "lifted RuntimeTypeHandle/cast checks inside array initializers - replaced by typeof casts",
+  "18032B9E0": "shared error-epilogue target of array-init null guards - lifter plumbing only",
+  "180002430": "ICollection<string>.get_Count for labels.Count (layout + loop) and enabled.Count",
+  "180003CD0": "IList<bool> indexer enabled[i] and IList<string> indexer labels[i]",
+  "1804D2EA0": "Stretch(RectTransform) call between SetParent(false) and GetComponent on Dim and row label",
+  "18032C750": "iterator IEnumerator.Reset() NotSupportedException path (compiler-generated state machine)",
+  "180335080": "loop-condition epilogue token (IL_10b9 -> IL_10c8) in Show for-loop"
+ },
+ "unmanaged_memory_loads": [
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1+110]",
+   "occurrences": 4
+  },
+  {
+   "message": "Unmanaged memory load: [v100 @ rcx_v7 (System.Action`1<System.Int32>)+18]",
+   "occurrences": 3
+  },
+  {
+   "message": "Unmanaged memory load: [v100 @ rcx_v7 (System.Action`1<System.Int32>)+28]",
+   "occurrences": 3
+  },
+  {
+   "message": "Unmanaged memory load: [v100 @ rcx_v7 (System.Action`1<System.Int32>)+40]",
+   "occurrences": 3
+  },
+  {
+   "message": "Unmanaged memory load: [181F44CC0]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v133 @ r10_v21 (Il2CppClass<System.Collections.Generic.IList`1<System.String>>)+12E]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1+108]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1+118]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1+128]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1-50]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [181F45310]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [181F45430]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [181F45440]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [181F45450]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [181F45460]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [181F45470]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v1230 @ rdx_v205 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v133 @ r10_v21 (Il2CppClass<System.Collections.Generic.IList`1<System.String>>)+B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1+120]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v18 @ rbp_v1+130]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2465 @ rdx_v198 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2493 @ rdx_v196 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2541 @ r8_v32 (Il2CppClass<UnityEngine.UI.Image>)+2A8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2716 @ r8_v83+8+v2777 @ rcx_v192*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2716 @ r8_v83+v2719 @ rax_v223*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2774 @ rax_v110+8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2816 @ rdx_v193 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2868 @ rdx_v191 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v2964 @ rdx_v189 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3005 @ rdx_v154 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3046 @ rdx_v152 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3091 @ rdx_v150 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3123 @ r8_v91 (Il2CppClass<UnityEngine.UI.Text>)+5E8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3155 @ r8_v98 (Il2CppClass<UnityEngine.UI.Text>)+2D0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3233 @ r8_v76 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3350 @ r8_v74 (Il2CppClass<UnityEngine.UI.Image>)+2B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3457 @ rdx_v141 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v3485 @ rdx_v139 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v375 @ rax_v152 (UnityEngine.UI.Button)+94]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v375 @ rax_v152 (UnityEngine.UI.Button)+A4]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v789 @ rdx_v207 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  }
+ ],
+ "hypothesis_sites": [
+  {
+   "line": 39,
+   "site": "static readonly Color constants TextColor/DisabledRowColor/DisabledTextColor (.cctor RVA 0x153ba4)",
+   "il_loss": "empty Color local 0 and ldc.i4.0 conv.i after note [181F45440]",
+   "reconstruction": "TextColor=(1,1,1,1); DisabledRowColor=(0.5,0.5,0.5,1); DisabledTextColor=(0.55,0.55,0.55,1)"
+  },
+  {
+   "line": 76,
+   "site": "root RectTransform pivot/anchors + fallback sizeDelta",
+   "il_loss": "erased Vector2 ldloc 149 at 0x1d08-0x1d2a; fallback only literal 1080f at 0x431",
+   "reconstruction": "pivot=anchorMax=anchorMin=(0.5,0.5); fallback sizeDelta=(1080,1080)"
+  },
+  {
+   "line": 93,
+   "site": "overlay._onPick = onPick assignment",
+   "il_loss": "no stfld _onPick in lifted Show IL; only ldc.i4.0 conv.i pop at 0x50c (baseline L1097 _ = 0)",
+   "reconstruction": "overlay._onPick = onPick right after AddComponent<ChoiceOverlay>()"
+  },
+  {
+   "line": 111,
+   "site": "Dim Image.color (0x984)",
+   "il_loss": "empty Color local 213",
+   "reconstruction": "new Color(0,0,0,0.6f)"
+  },
+  {
+   "line": 137,
+   "site": "Title RectTransform pivot/anchors/sizeDelta + anchoredPosition Y (0xe57-0xecf)",
+   "il_loss": "erased vectors; only x=rowsBase+46+35 survives",
+   "reconstruction": "pivot/anchors=(0.5,0.5); sizeDelta=(810,70); y=0"
+  },
+  {
+   "line": 148,
+   "site": "Title Text.color (0xf78-0xf80)",
+   "il_loss": "empty Color local 213",
+   "reconstruction": "new Color(1,0.96,0.88,1)"
+  },
+  {
+   "line": 154,
+   "site": "Title Shadow.effectColor (0x1002)",
+   "il_loss": "empty Color local 213",
+   "reconstruction": "new Color(0,0,0,0.8)"
+  },
+  {
+   "line": 156,
+   "site": "Title Shadow.effectDistance (0x100f-0x1035)",
+   "il_loss": "erased Vector2; only -2f at 0x1030 survives",
+   "reconstruction": "new Vector2(2,-2)"
+  },
+  {
+   "line": 174,
+   "site": "Row RectTransform pivot/anchors/sizeDelta + anchoredPosition X (0x15b1-0x1626)",
+   "il_loss": "erased vectors; y arithmetic survives (45f/116f)",
+   "reconstruction": "pivot/anchors=(0.5,0.5); sizeDelta=(810,90); x=0"
+  },
+  {
+   "line": 188,
+   "site": "Row Image.color on rowSprite == null (0x16c8-0x16f9)",
+   "il_loss": "empty Color local 213",
+   "reconstruction": "new Color(0.16,0.16,0.2,0.92)"
+  },
+  {
+   "line": 195,
+   "site": "disabled row tint (0x204a-0x2088)",
+   "il_loss": "erased DisabledRowColor channels via ldloc 149",
+   "reconstruction": "component-wise multiply of rowImage.color by DisabledRowColor"
+  },
+  {
+   "line": 201,
+   "site": "Row Button.colors ColorBlock (0x1714-0x17a3)",
+   "il_loss": "struct fields zeroed except float bits 1034147594 = 0.08f",
+   "reconstruction": "plausible 5 colors, colorMultiplier=1, fadeDuration=0.08f"
+  },
+  {
+   "line": 301,
+   "site": "Stretch(RectTransform) (RVA 0x153b40)",
+   "il_loss": "all four corner vectors from one erased Vector2 local 1",
+   "reconstruction": "anchorMin=(0,0); anchorMax=(1,1); offsetMax=(0,0); offsetMin=(0,0)"
+  }
+ ],
+ "hypothesis_occurrences_in_override": 14,
+ "hypothesis_lines": [
+  9,
+  39,
+  76,
+  93,
+  111,
+  137,
+  148,
+  154,
+  156,
+  174,
+  188,
+  195,
+  201,
+  301
+ ],
+ "preserved_methods": [
+  "Show(Transform, Sprite, Font, IList<string>, Action<int>, string, IList<bool>)",
+  "Pick(int)",
+  "Fade(float, Action)",
+  "Stretch(RectTransform)",
+  ".ctor()",
+  ".cctor()"
+ ],
+ "residual_limitations": [
+  "no original Unity source/prefab metadata; color/vector hypotheses cannot be checked against a compiled scene",
+  "_onPick = onPick absent from lifted IL (needed for the callback to fire)",
+  "Pick(int) has no callers in recovered IL (Show click handler inlines the same guard/fade body); kept as original metadata",
+  "ColorBlock 0.08f field placement inferred",
+  "title size 810x70 and anchoredPosition y inferred from 35f = height/2 and RowWidth"
+ ],
+ "verification_ok": true
+}
