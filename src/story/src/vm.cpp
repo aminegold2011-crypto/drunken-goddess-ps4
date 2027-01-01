@@ -1338,17 +1338,9 @@ ScriptVm::Flow ScriptVm::handle_bp_command(const Export& export_value) {
   }
   // Host context defaults model the isolated runtime with no WB_MainGame_C
   // widgets, valid SelectGlassGuide object, available subsystems and a zero
-  // victory-coin reward. Callers that know the live host context can supply
-  // it through VmConfig (fix12 helper agent-55). execute_bp_program then
-  // models the exact decoded Kismet step sequence and event decisions for
-  // that context.
-  recovered::BpExecutionContext context;
-  context.main_game_widget_count = config_.bp_main_game_widget_count;
-  context.select_glass_guide_valid = config_.bp_select_glass_guide_valid;
-  context.world_subsystem_available = config_.bp_world_subsystem_available;
-  context.game_instance_subsystem_available =
-      config_.bp_game_instance_subsystem_available;
-  context.victory_coin_reward = config_.bp_victory_coin_reward;
+  // victory-coin reward. execute_bp_program then models the exact decoded
+  // Kismet step sequence and event decisions for that context.
+  const recovered::BpExecutionContext context;
   const recovered::BpExecutionResult result =
       recovered::execute_bp_program(cls, context);
   if (!result.known_class) {

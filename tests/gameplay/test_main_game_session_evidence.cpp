@@ -530,6 +530,51 @@ DG_TEST(r15_names_enums_and_state_factories) {
     DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverTitle)),
                 std::string("GameOver.Title"));
     DG_CHECK_EQ(std::string(event_type_name(session_events::kReroll)), std::string("Reroll"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kCoinFlipPressed)),
+                std::string("BustPlayer.CoinFlip.Pressed"));
+    // Cross-branch event-id uniqueness guard (a57 integration review): session
+    // events must not alias each other or the reused core menu events. 1022 is
+    // intentionally unused here (reserved for F5 kGameOverSkipGrowth), so the
+    // coin-flip press lives at 1023.
+    {
+        const dg::core::EventType ids[] = {
+            session_events::kShuffleStart,
+            session_events::kShuffleEnd,
+            session_events::kSkillMovieEnd,
+            session_events::kGlassSelected,
+            session_events::kGlassSelectedFam,
+            session_events::kGlassReturnToDeck,
+            session_events::kTurnEnd,
+            session_events::kDrank,
+            session_events::kCoinFlipFinish,
+            session_events::kCoolOffFinish,
+            session_events::kSkillItemHovered,
+            session_events::kSkillItemUnHovered,
+            session_events::kSkillItemSelected,
+            session_events::kInputNext,
+            session_events::kInputDown,
+            session_events::kInputUp,
+            session_events::kInputRight,
+            session_events::kInputLeft,
+            session_events::kInputInteract,
+            session_events::kGameOverRetry,
+            session_events::kGameOverTitle,
+            session_events::kReroll,
+            session_events::kCoinFlipPressed,
+            session_events::kConfirm,
+            session_events::kCancel,
+            session_events::kPause,
+            session_events::kQuit,
+        };
+        constexpr std::size_t count = sizeof(ids) / sizeof(ids[0]);
+        for (std::size_t i = 0; i < count; ++i) {
+            for (std::size_t j = i + 1; j < count; ++j) {
+                DG_CHECK(ids[i] != ids[j]);
+            }
+        }
+        DG_CHECK_EQ(session_events::kCoinFlipPressed,
+                    static_cast<dg::core::EventType>(1023));
+    }
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kAppQuit)),
                 std::string("App.Quit"));
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuConfirm)),
@@ -660,7 +705,11 @@ DG_TEST(r15_memory_services) {
 
         progress.set_lp(1);
         progress.set_run_alcohol_consumed(9);
-        progress.mark_fam_won();
+        // Original 0x144e0d530: first MarkFamWon sets bFamWon (+0x1b8) and
+        // returns TRUE; a second call sees it set and returns FALSE.
+        DG_CHECK(progress.mark_fam_won());
+        DG_CHECK(progress.fam_won());
+        DG_CHECK(!progress.mark_fam_won());
         progress.reset_progress_for_new_game();
         DG_CHECK_EQ(progress.get_lp(), 4);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
@@ -700,7 +749,6 @@ DG_TEST(r15_memory_services) {
         MemoryPresentationService pres;
         pres.show_widget("W");
         pres.hide_widget("H");
-        pres.out_coin_ui("WB_MainGame");
         pres.set_text("T", "V");
         pres.play_audio("A");
         pres.play_sequence("S");
@@ -714,11 +762,9 @@ DG_TEST(r15_memory_services) {
         dialog.use_money = false;
         dialog.retry_text_resolved = true;
         pres.show_choice_dialog(dialog);
-        DG_CHECK_EQ(pres.events().size(), static_cast<std::size_t>(11));
+        DG_CHECK_EQ(pres.events().size(), static_cast<std::size_t>(10));
         DG_CHECK_EQ(pres.count("show_widget"), 1);
         DG_CHECK_EQ(pres.count("hide_widget"), 1);
-        DG_CHECK_EQ(pres.count("out_coin_ui"), 1);
-        DG_CHECK(pres.has("out_coin_ui", "WB_MainGame"));
         DG_CHECK_EQ(pres.count("sequence"), 1);
         DG_CHECK(pres.has("set_text", "T=V"));
         DG_CHECK(pres.has("audio", "A"));

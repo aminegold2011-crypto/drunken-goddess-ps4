@@ -349,75 +349,6 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
-  } else if (event.kind == "show_overkill_bonus") {
-    state_.presentation.overkill_bonus_visible = true;
-    state_.presentation.overkill_bonus_shows += 1;
-    state_.presentation.overkill_bonus_text_key =
-        payload_string(payload, "text_key");
-  } else if (event.kind == "hide_overkill_bonus") {
-    state_.presentation.overkill_bonus_visible = false;
-    state_.presentation.overkill_bonus_hides += 1;
-  } else if (event.kind == "show_level_up") {
-    state_.presentation.level_up_visible = true;
-    state_.presentation.level_up_shows += 1;
-    double fade_seconds = 0.0;
-    if (payload_number(payload, "fade_seconds", &fade_seconds)) {
-      state_.presentation.level_up_fade_seconds = fade_seconds;
-    }
-    double max_wait_seconds = 0.0;
-    if (payload_number(payload, "max_wait_seconds", &max_wait_seconds)) {
-      state_.presentation.level_up_max_wait_seconds = max_wait_seconds;
-    }
-  } else if (event.kind == "bp_addcoinbattlewin") {
-    // Recovered BP_ChobiCommand_AddCoinBattleWin_C (recovered_core_handlers.cpp):
-    // first event = Execute stage (GetAllWidgetsOfClass(WB_MainGame_C) ->
-    // unguarded Array_Get -> Pop Coin UI -> Delay(0.5)); latent_resume_ran
-    // event = Delay continuation (CalcVictoryCoinReward -> AddCoin(reward)).
-    const bool latent_resume =
-        payload_bool(payload, "latent_resume_ran", false);
-    if (!latent_resume) {
-      state_.presentation.add_coin_battle_win_commands += 1;
-      double delay_seconds = 0.0;
-      if (payload_number(payload, "delay_seconds", &delay_seconds)) {
-        state_.presentation.coin_ui_delay_seconds = delay_seconds;
-      }
-      if (payload_bool(payload, "widget_action_invoked", false)) {
-        state_.presentation.coin_ui_visible = true;
-        state_.presentation.coin_ui_pops += 1;
-      } else {
-        state_.presentation.widget_actions_skipped += 1;
-      }
-    } else {
-      state_.presentation.add_coin_battle_win_latent_resumes += 1;
-      if (payload_bool(payload, "reward_computed", false)) {
-        state_.presentation.coin_reward_last =
-            static_cast<int>(payload_int(payload, "reward", 0));
-      }
-      if (payload_bool(payload, "add_coin_invoked", false)) {
-        state_.presentation.coin_reward_total +=
-            static_cast<int>(payload_int(payload, "coin_balance_delta", 0));
-      }
-    }
-  } else if (event.kind == "bp_hidecoinui") {
-    if (payload_bool(payload, "widget_action_invoked", false)) {
-      state_.presentation.coin_ui_visible = false;
-      state_.presentation.coin_ui_hides += 1;
-    } else {
-      state_.presentation.widget_actions_skipped += 1;
-    }
-  } else if (event.kind == "bp_showselectglassguide" ||
-             event.kind == "bp_hideselectglassguide") {
-    if (payload_bool(payload, "widget_action_invoked", false)) {
-      const bool show = event.kind == "bp_showselectglassguide";
-      state_.presentation.select_glass_guide_visible = show;
-      if (show) {
-        state_.presentation.select_glass_guide_shows += 1;
-      } else {
-        state_.presentation.select_glass_guide_hides += 1;
-      }
-    } else {
-      state_.presentation.widget_actions_skipped += 1;
-    }
   }
 }
 
@@ -488,14 +419,37 @@ void RuntimeGameplayService::on_gameplay_event(
         static_cast<int>(payload_int(payload, "amount", 0));
     state_.search.coins += amount;
     state_.profile.coins += amount;
-  } else if (event.kind == "start_search_mode" ||
-             event.kind == "resume_search_mode") {
+  } else if (event.kind == "start_search_mode") {
+    // BCS_ChobiCommand_StartSearchMode wrapper 0x144d74b00 maps cmd+0x98 Win
+    // -> arg1 (default true) and cmd+0x99 EventScene -> arg2 (default false);
+    // BCS_SearchModeSubsystem::Start 0x144e200f0 returns RejectedAlreadyActive
+    // when [0x1f1] != 0 and RejectedArg2 when arg2 != 0, before resolving the
+    // subsystem (gameplay/native_script_effects.h). EventScene=true
+    // (CS_EVENT_000_00 export 29) is an event-scene transition and must not
+    // flip search_active/profile.search.in_progress.
+    const bool win = payload_bool(payload, "win", true);
+    const bool event_scene = payload_bool(payload, "event_scene", false);
+    RuntimeSearchCommandState& command = state_.search_command;
+    command.start_requests += 1;
+    command.last_win = win;
+    command.last_event_scene = event_scene;
+    if (state_.search.search_active) {
+      command.rejected_already_active += 1;
+      command.last_outcome = "rejected_already_active";
+    } else if (event_scene) {
+      command.rejected_event_scene += 1;
+      command.last_outcome = "rejected_event_scene";
+    } else {
+      state_.search.search_active = true;
+      state_.profile.search.in_progress = true;
+      command.started += 1;
+      command.last_outcome = "started";
+    }
+  } else if (event.kind == "resume_search_mode") {
     state_.search.search_active = true;
     state_.profile.search.in_progress = true;
-    if (event.kind == "resume_search_mode") {
-      state_.search.suspended_search = false;
-      state_.search.search_resumed = true;
-    }
+    state_.search.suspended_search = false;
+    state_.search.search_resumed = true;
   } else if (event.kind == "apply_battle_start_bonus") {
     state_.battle.after_retry = false;
     state_.battle.fam_overkill = false;

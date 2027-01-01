@@ -119,41 +119,27 @@ struct RuntimePresentationState {
   int fade_ins = 0;
   int fade_outs = 0;
   double last_fade_seconds = 0.0;
+};
 
-  // fix12 helper agent-55: decoded main-game result-command UI state applied
-  // from the routed UI events of CS_Battle_Win / CS_Battle_Draw /
-  // CS_EVENT_010_00 (no longer record-only):
-  //   * BCS_ChobiCommand_ShowOverkillBonus / HideOverkillBonus -> WB_OverkillBonus
-  //   * BCS_ChobiCommand_ShowLevelUp -> WB_LevelUpOk result dialog
-  //   * BP_ChobiCommand_AddCoinBattleWin_C -> PopCoinUI (non-latent stage) and
-  //     CalcVictoryCoinReward -> AddCoin (latent_resume_ran stage)
-  //   * BP_ChobiCommand_HideCoinUI_C -> OutCoinUI (WB_MainGame_C)
-  //   * BP_ChobiCommand_Show/HideSelectGlassGuide_C -> SelectGlassGuide
-  //     StartIn/StartOut
-  // The widget actions only fire when the VM's recovered Blueprint host
-  // context reports a WB_MainGame_C widget (widget_action_invoked), matching
-  // recovered_core_handlers.cpp; widget_actions_skipped counts the isolated
-  // no-widget path.
-  bool overkill_bonus_visible = false;
-  int overkill_bonus_shows = 0;
-  int overkill_bonus_hides = 0;
-  std::string overkill_bonus_text_key;  // ShowOverkillBonus Text
-  bool level_up_visible = false;
-  int level_up_shows = 0;
-  double level_up_fade_seconds = 0.0;     // ShowLevelUp FadeSeconds
-  double level_up_max_wait_seconds = 0.0; // ShowLevelUp MaxWaitSeconds
-  bool coin_ui_visible = false;
-  int coin_ui_pops = 0;   // AddCoinBattleWin PopCoinUI
-  int coin_ui_hides = 0;  // HideCoinUI OutCoinUI
-  double coin_ui_delay_seconds = 0.0;  // AddCoinBattleWin Delay(0.5)
-  int add_coin_battle_win_commands = 0;         // non-latent stages
-  int add_coin_battle_win_latent_resumes = 0;   // Delay continuation stages
-  int coin_reward_last = 0;   // last CalcVictoryCoinReward reward value
-  int coin_reward_total = 0;  // summed AddCoin(reward) deltas from BP events
-  bool select_glass_guide_visible = false;
-  int select_glass_guide_shows = 0;
-  int select_glass_guide_hides = 0;
-  int widget_actions_skipped = 0;  // no WB_MainGame_C widget in host context
+// Transient snapshot of decoded BCS_ChobiCommand_StartSearchMode routing.
+// Original wrapper 0x144d74b00 reads cmd+0x98 Win -> arg1 and cmd+0x99
+// EventScene -> arg2 (ctor 0x144d74ad0 defaults Win=true, EventScene=false;
+// analysis/rev/p15_agent52_startsearchmode_q3.json). SearchMode::Start
+// 0x144e200f0 returns RejectedAlreadyActive when [0x1f1] != 0 at entry and
+// RejectedArg2 when arg2 != 0, before resolving the subsystem
+// (gameplay/native_script_effects.h NativeScriptEffects::start_search_mode).
+// `search_active` is the [0x1f1] mirror used by the guard; an EventScene=true
+// request (CS_EVENT_000_00 export 29) must not set search_active /
+// profile.search.in_progress. Not part of the r28 save schema.
+struct RuntimeSearchCommandState {
+  int start_requests = 0;
+  int started = 0;
+  int rejected_already_active = 0;
+  int rejected_event_scene = 0;
+  bool last_win = true;           // decoded Win (arg1), default true
+  bool last_event_scene = false;  // decoded EventScene (arg2), default false
+  std::string last_outcome;       // started / rejected_already_active /
+                                  // rejected_event_scene
 };
 
 // Transient dialogue/wait snapshot updated by RuntimeDialogueService from the
@@ -185,6 +171,7 @@ struct RuntimeState {
   RuntimeDialogueState dialogue;
   RuntimeAudioState audio;
   RuntimePresentationState presentation;
+  RuntimeSearchCommandState search_command;
   // [inferred] MainGameRule.OneNightEndingCount was not present in the
   // extracted data (analysis/gameplay/scoring.json lists it as unresolved);
   // the runtime treats profile.one_night_count >= threshold as OneNightEnding.

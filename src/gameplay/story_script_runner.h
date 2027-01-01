@@ -92,14 +92,6 @@ public:
         // dg::event_runtime::make_runtime_state() (game_level=1,
         // challenge_bgm_level=1, battle/phase/progress flags at defaults).
         std::shared_ptr<dg::event_runtime::RuntimeState> condition_state;
-        // fix12 helper agent-55: optional recovered Blueprint host context
-        // for the BP_ChobiCommand_*_C classes (VmConfig::bp_*). Defaults are
-        // the isolated zero-widget / zero-reward context.
-        int bp_main_game_widget_count = 0;
-        bool bp_select_glass_guide_valid = true;
-        bool bp_world_subsystem_available = true;
-        bool bp_game_instance_subsystem_available = true;
-        int64_t bp_victory_coin_reward = 0;
     };
 
     struct Call {
@@ -134,6 +126,12 @@ public:
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
     void run_script(const ScriptRequest& request, ScriptDone done,
                     ScriptDone on_aborted) override;
+    // Full invocation with distinct OnFailed continuation (a54 BustPlayer:
+    // 8DE OnFailed@41 no-op, 6F6C OnFailed@349 -> K2_EndAbility@368). A
+    // missing or faulted script is a failure (on_failed, else on_aborted, else
+    // done); an unfinished non-faulted script takes on_aborted (else done).
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted, ScriptDone on_failed) override;
     void pump() override;
     bool has_pending() const override { return !pending_.empty(); }
     // Completes deferred async scripts through their OnAborted continuation

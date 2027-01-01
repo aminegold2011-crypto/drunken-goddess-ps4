@@ -1,0 +1,15 @@
+0x144d92740: 4053                     push rbx
+0x144d92742: 4883ec20                 sub rsp, 0x20
+0x144d92746: 488bd9                   mov rbx, rcx
+0x144d92749: e8b2fb75fc               call 0x1414f2300
+0x144d9274e: 488bd0                   mov rdx, rax
+0x144d92751: 488bcb                   mov rcx, rbx
+0x144d92754: e897f7f4ff               call 0x144ce1ef0
+0x144d92759: 488d050090b002           lea rax, [rip + 0x2b09000]
+0x144d92760: c6433800                 mov byte ptr [rbx + 0x38], 0
+0x144d92764: 488903                   mov qword ptr [rbx], rax
+0x144d92767: 488bc3                   mov rax, rbx
+0x144d9276a: c7433c01000000           mov dword ptr [rbx + 0x3c], 1
+0x144d92771: 4883c420                 add rsp, 0x20
+0x144d92775: 5b                       pop rbx
+0x144d92776: c3                       ret 

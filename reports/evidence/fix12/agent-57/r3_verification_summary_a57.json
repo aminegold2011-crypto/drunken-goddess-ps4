@@ -1,0 +1,156 @@
+{
+  "schema": "fix12_agent57.r3-integration-verification/v1",
+  "branch": "agent-57/help-fix12",
+  "base_owner_wip": "e2019bb3",
+  "r2_head": "7602f502",
+  "r3_commits": {
+    "event_id_collision_fix_audit": "8e1a2d13",
+    "merge_agent13_r2": "3746690b",
+    "merge_agent60_f7": "89131db1",
+    "merge_agent18_f5": "921f2625",
+    "golden_pin_refresh": "working-tree commit on top of 921f2625"
+  },
+  "merged_origins": {
+    "agent13_r2": "79316381",
+    "agent60_f7": "1f013c9d",
+    "agent18_f5": "8898db4e"
+  },
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "event_id_audit": {
+    "checks": 7,
+    "passed": 7,
+    "failed": 0,
+    "verdict": "PASS",
+    "kCoinFlipPressed": 1023,
+    "kGameOverSkipGrowth": 1022
+  },
+  "tests": {
+    "ctest": {
+      "passed": 201,
+      "total": 201,
+      "failed": 0,
+      "log": "reports/evidence/fix12/agent-57/ctest_a57_r3.txt"
+    },
+    "session_tests": {
+      "passed": 48,
+      "total": 48,
+      "failed_checks": 0
+    },
+    "event_id_tests": {
+      "passed": 8,
+      "total": 8
+    },
+    "parity_p20_python_tests": {
+      "passed": 134,
+      "skipped": 2,
+      "result": "OK"
+    },
+    "reference_flow_tests": {
+      "passed": 16,
+      "total": 16,
+      "result": "OK"
+    },
+    "agent47_audit_tests": {
+      "passed": 9,
+      "total": 9,
+      "result": "OK"
+    },
+    "p07_validate_exe": "OVERALL PASS (data 5/5, vectors 414/414, dossier 30/30, constants 111/111, exe 88/88 + data_checks 14/14)"
+  },
+  "r15_full_round": {
+    "entries": 589,
+    "ticks": 153,
+    "trace_hash": "571eb369dfbe3c52",
+    "file": "analysis/gameplay/r15_full_round_trace.txt",
+    "file_bytes": 36773,
+    "file_sha256": "3bc04f8a811676f9653ed9a57244f4aee46f5ec88af384b786862986a5e5818e",
+    "seed_12345_entries": 589,
+    "seed_12345_ticks": 153,
+    "seed_12345_hash": "0d71289b94f44938",
+    "script_executions": 57,
+    "script_commands_executed": 1096,
+    "script_faults": 0,
+    "pre_a13": {
+      "entries": 568,
+      "ticks": 32,
+      "trace_hash": "aa251774ca587d40"
+    },
+    "a13_r2": {
+      "entries": 576,
+      "ticks": 153,
+      "trace_hash": "59cf0e5d7ee1cf6e"
+    },
+    "delta_f5": 13
+  },
+  "p20_playthrough": {
+    "ok": 1,
+    "records": 762,
+    "body_records": 760,
+    "final_tick": 2795,
+    "final_screen": "load",
+    "bytes": 105076,
+    "sha256": "1f0bf01b7fbc39bfd44ece7d404c380e2380e86ae2c3cc48d3d27862476c3db6",
+    "trace": "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "golden": "analysis/parity/p20_trace_golden.json",
+    "golden_bytes": 2596,
+    "golden_sha256": "35958d2fdbd807754f7b78e4d763648b2273438145124ae4ad661305b2a84852",
+    "cues": {
+      "audio": 14,
+      "event": 587,
+      "input": 39,
+      "save": 8,
+      "ui": 32,
+      "video": 2
+    },
+    "bar_round_records": 607,
+    "bar_round_events": 532,
+    "p20_trace_tool_validate": "PASS",
+    "p20_trace_tool_check_golden": "PASS",
+    "run_parity_validate": "VALID"
+  },
+  "p20_reference_flow": {
+    "records": 809,
+    "bytes": 144453,
+    "sha256": "ead743e4a8991f67e4e6796df5e48c7768afee540620d615dfbbe38cde712d3c",
+    "runs": 2,
+    "deterministic": true,
+    "checks_passed": 63,
+    "oracle_check_count": 63,
+    "oracle_all_passed": true,
+    "bar_round_entries": 589,
+    "bar_round_ticks": 153,
+    "bar_round_trace_hash": "571eb369dfbe3c52",
+    "evidence": "analysis/parity/p20_agent21_reference_flow_evidence.json"
+  },
+  "p20_agent47_scoring_audit": {
+    "checks_passed": 79,
+    "checks_total": 79,
+    "result": "PASS"
+  },
+  "lifecycle_probe_a23": {
+    "summary": {
+      "checks": 36,
+      "passed": 20,
+      "failed": 16
+    },
+    "scenarios": {
+      "f5_gameover": "8/8 PASS",
+      "f7_ending_01": "6/6 PASS",
+      "f1_f7_bustboth_t27": "2/6",
+      "f2_bustbartender_t26": "2/8",
+      "f2_bustbartender_t26_fam_already_won": "2/8"
+    },
+    "remaining_failures": "all 16 remaining failures are F1 (BustBoth T27 draw coin/restart after script) and F2 (BustBartender T26 script choice/polarity), not yet merged",
+    "evidence": "reports/evidence/fix12/agent-57/fix12_lifecycle_probe_a57_a13_a60_a18.json",
+    "history": {
+      "r2_7602f502": "14/36",
+      "a13_r2": "14/36",
+      "a13_r2_a60_f7": "18/36 (F7 6/6)",
+      "a13_r2_a60_f7_a18_f5": "20/36 (F5 8/8, F7 6/6)"
+    }
+  },
+  "blocked": [
+    "PS4 console/hardware verification",
+    "live-original runtime capture"
+  ]
+}

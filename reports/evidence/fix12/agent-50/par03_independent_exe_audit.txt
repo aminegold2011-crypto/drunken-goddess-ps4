@@ -1,0 +1,225 @@
+PASS exe_identity       A01_exe_size  original exe size
+PASS exe_identity       A02_exe_sha256  original exe sha256
+PASS exe_identity       A03_image_base  PE image base
+PASS exe_identity       A04_pe_sections  8 PE sections with .text/.rdata/.data present
+PASS exe_identity       A05_pe_header  PE32+ magic 0x20b and MZ/PE signatures
+PASS rodata             B_max_int_double  rodata max_int_double @0x14695a190 (8 B)
+PASS rodata             B_neg_half_f32  rodata neg_half_f32 @0x146926430 (4 B)
+PASS rodata             B_pct_fallback_0_02f  rodata pct_fallback_0_02f @0x146a81350 (4 B)
+PASS rodata             B_one_f32  rodata one_f32 @0x146926338 (4 B)
+PASS rodata             B_default_modifiers_block  rodata default_modifiers_block @0x14874f600 (80 B)
+PASS rodata             B_signed_format  rodata signed_format @0x147120488 (18 B)
+PASS rodata             B_signed_plus  rodata signed_plus @0x1469372b8 (4 B)
+PASS rodata             B_signed_minus  rodata signed_minus @0x1469372b0 (4 B)
+PASS rodata             B_signed_space  rodata signed_space @0x146925788 (4 B)
+PASS rodata             B_signed_empty  rodata signed_empty @0x146922a20 (4 B)
+PASS rodata             B_level_param_descriptor_table  rodata level_param_descriptor_table @0x14793c9e0 (96 B)
+PASS rodata             B_param_key_020  rodata param_key_020 @0x14793ca50 (34 B)
+PASS rodata             B_param_key_022  rodata param_key_022 @0x14793ca90 (34 B)
+PASS rodata             B_param_key_023  rodata param_key_023 @0x14793cac8 (34 B)
+PASS rodata             B_param_key_021  rodata param_key_021 @0x14793cb08 (34 B)
+PASS rodata             B_max_int_double_value  0x14695a190 decodes to double 2147483647.0
+PASS rodata             B_neg_half_f32_value  0x146926430 decodes to f32 -0.5
+PASS rodata             B_pct_fallback_0_02f_value  0x146a81350 decodes to f32 ~0.02 (|x-0.02|<1e-6)
+PASS rodata             B_one_f32_value  0x146926338 decodes to f32 1.0
+PASS rodata             B_default_modifiers_layout  default modifiers block = 12 zero dwords, 7 x 1.0f, 1 zero dword
+PASS rodata             B_default_modifiers_float_0x30  default modifiers +0x30 = 1.0f
+PASS rodata             B_default_modifiers_float_0x34  default modifiers +0x34 = 1.0f
+PASS rodata             B_default_modifiers_float_0x38  default modifiers +0x38 = 1.0f
+PASS rodata             B_default_modifiers_float_0x3c  default modifiers +0x3c = 1.0f
+PASS rodata             B_default_modifiers_float_0x40  default modifiers +0x40 = 1.0f
+PASS rodata             B_default_modifiers_float_0x44  default modifiers +0x44 = 1.0f
+PASS rodata             B_default_modifiers_float_0x48  default modifiers +0x48 = 1.0f
+PASS rodata             B_fallback_AlcoholMax  UTF-16 fallback label @0x14793ca40
+PASS rodata             B_fallback_TrickCount  UTF-16 fallback label @0x14793ca78
+PASS rodata             B_fallback_HandLimit  UTF-16 fallback label @0x14793cab8
+PASS rodata             B_fallback_LP  UTF-16 fallback label @0x14793caf0
+PASS fresh_data_hash    C_file_character_setup.json  fresh extraction vs candidate extracted/data: character_setup.json
+PASS fresh_data_hash    C_file_characters.json  fresh extraction vs candidate extracted/data: characters.json
+PASS fresh_data_hash    C_file_chobi_asset_table.json  fresh extraction vs candidate extracted/data: chobi_asset_table.json
+PASS fresh_data_hash    C_file_curves.json  fresh extraction vs candidate extracted/data: curves.json
+PASS fresh_data_hash    C_file_deck_templates.json  fresh extraction vs candidate extracted/data: deck_templates.json
+PASS fresh_data_hash    C_file_drinks.json  fresh extraction vs candidate extracted/data: drinks.json
+PASS fresh_data_hash    C_file_fam_animations.json  fresh extraction vs candidate extracted/data: fam_animations.json
+PASS fresh_data_hash    C_file_fam_mouth_table.json  fresh extraction vs candidate extracted/data: fam_mouth_table.json
+PASS fresh_data_hash    C_file_fam_skill_deck.json  fresh extraction vs candidate extracted/data: fam_skill_deck.json
+PASS fresh_data_hash    C_file_fam_skills.json  fresh extraction vs candidate extracted/data: fam_skills.json
+PASS fresh_data_hash    C_file_fam_trick_cutin.json  fresh extraction vs candidate extracted/data: fam_trick_cutin.json
+PASS fresh_data_hash    C_file_game_levels.json  fresh extraction vs candidate extracted/data: game_levels.json
+PASS fresh_data_hash    C_file_interact_points.json  fresh extraction vs candidate extracted/data: interact_points.json
+PASS fresh_data_hash    C_file_key_items.json  fresh extraction vs candidate extracted/data: key_items.json
+PASS fresh_data_hash    C_file_level_looks.json  fresh extraction vs candidate extracted/data: level_looks.json
+PASS fresh_data_hash    C_file_main_game_rule.json  fresh extraction vs candidate extracted/data: main_game_rule.json
+PASS fresh_data_hash    C_file_nega_pulse.json  fresh extraction vs candidate extracted/data: nega_pulse.json
+PASS fresh_data_hash    C_file_skill_items.json  fresh extraction vs candidate extracted/data: skill_items.json
+PASS fresh_data_hash    C_file_souls.json  fresh extraction vs candidate extracted/data: souls.json
+PASS fresh_data_hash    C_file_tables_DT_PlayerLevelStatus.json  fresh extraction vs candidate extracted/data: tables/DT_PlayerLevelStatus.json
+PASS fresh_data_hash    C_file_tables_DT_StaffRoll.json  fresh extraction vs candidate extracted/data: tables/DT_StaffRoll.json
+PASS fresh_data_hash    C_file_tables_DT_StaffRoll_Ending.json  fresh extraction vs candidate extracted/data: tables/DT_StaffRoll_Ending.json
+PASS fresh_data_hash    C_file_tips.json  fresh extraction vs candidate extracted/data: tips.json
+PASS fresh_data_hash    C_file_count  fresh cooked-data JSON count
+PASS source_of_truth    C_recovered_exe_sha256  scoring_recovered.json exe_sha256 matches fresh exe
+PASS source_of_truth    C_recovered_exe_size  scoring_recovered.json exe_size_bytes matches fresh exe
+PASS source_of_truth    C_recovered_image_base  scoring_recovered.json image_base matches fresh exe
+PASS source_of_truth    C_sot_data_game_levels.json  source_of_truth data hash vs fresh extraction: game_levels.json
+PASS source_of_truth    C_sot_data_key_items.json  source_of_truth data hash vs fresh extraction: key_items.json
+PASS source_of_truth    C_sot_data_main_game_rule.json  source_of_truth data hash vs fresh extraction: main_game_rule.json
+PASS source_of_truth    C_sot_data_skill_items.json  source_of_truth data hash vs fresh extraction: skill_items.json
+PASS source_of_truth    C_sot_data_tables_DT_PlayerLevelStatus.json  source_of_truth data hash vs fresh extraction: tables/DT_PlayerLevelStatus.json
+PASS cooked_data        D_dt_row_count  DT_PlayerLevelStatus rowCount == 20
+PASS cooked_data        D_dt_keys_1_to_20  row keys exactly '1'..'20'
+PASS cooked_data        D_dt_row1  DT row 1 exact fields
+PASS cooked_data        D_dt_row20  DT row 20 exact fields
+PASS cooked_data        D_dt_xp_norm_row01  DT row 1 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row01  DT row 1 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row02  DT row 2 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row02  DT row 2 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row03  DT row 3 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row03  DT row 3 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row04  DT row 4 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row04  DT row 4 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row05  DT row 5 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row05  DT row 5 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row06  DT row 6 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row06  DT row 6 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row07  DT row 7 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row07  DT row 7 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row08  DT row 8 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row08  DT row 8 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row09  DT row 9 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row09  DT row 9 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row10  DT row 10 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row10  DT row 10 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row11  DT row 11 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row11  DT row 11 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row12  DT row 12 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row12  DT row 12 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row13  DT row 13 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row13  DT row 13 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row14  DT row 14 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row14  DT row 14 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row15  DT row 15 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row15  DT row 15 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row16  DT row 16 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row16  DT row 16 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row17  DT row 17 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row17  DT row 17 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row18  DT row 18 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row18  DT row 18 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row19  DT row 19 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row19  DT row 19 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_row20  DT row 20 XPToThisLevel
+PASS cooked_data        D_dt_xp_hard_row20  DT row 20 XPToThisLevelHard
+PASS cooked_data        D_dt_xp_norm_monotonic  Normal XP column non-decreasing
+PASS cooked_data        D_dt_xp_hard_monotonic  Hard XP column non-decreasing and >= Normal per row
+PASS cooked_data        D_cum_normal_list  recomputed Normal cumulative XP table (20 rows)
+PASS cooked_data        D_cum_hard_list  recomputed Hard cumulative XP table (20 rows)
+PASS cooked_data        D_cum_norm_idx00  cumulative Normal XP[0] (level 1)
+PASS cooked_data        D_cum_hard_idx00  cumulative Hard XP[0] (level 1)
+PASS cooked_data        D_cum_norm_idx01  cumulative Normal XP[1] (level 2)
+PASS cooked_data        D_cum_hard_idx01  cumulative Hard XP[1] (level 2)
+PASS cooked_data        D_cum_norm_idx02  cumulative Normal XP[2] (level 3)
+PASS cooked_data        D_cum_hard_idx02  cumulative Hard XP[2] (level 3)
+PASS cooked_data        D_cum_norm_idx03  cumulative Normal XP[3] (level 4)
+PASS cooked_data        D_cum_hard_idx03  cumulative Hard XP[3] (level 4)
+PASS cooked_data        D_cum_norm_idx04  cumulative Normal XP[4] (level 5)
+PASS cooked_data        D_cum_hard_idx04  cumulative Hard XP[4] (level 5)
+PASS cooked_data        D_cum_norm_idx05  cumulative Normal XP[5] (level 6)
+PASS cooked_data        D_cum_hard_idx05  cumulative Hard XP[5] (level 6)
+PASS cooked_data        D_cum_norm_idx06  cumulative Normal XP[6] (level 7)
+PASS cooked_data        D_cum_hard_idx06  cumulative Hard XP[6] (level 7)
+PASS cooked_data        D_cum_norm_idx07  cumulative Normal XP[7] (level 8)
+PASS cooked_data        D_cum_hard_idx07  cumulative Hard XP[7] (level 8)
+PASS cooked_data        D_cum_norm_idx08  cumulative Normal XP[8] (level 9)
+PASS cooked_data        D_cum_hard_idx08  cumulative Hard XP[8] (level 9)
+PASS cooked_data        D_cum_norm_idx09  cumulative Normal XP[9] (level 10)
+PASS cooked_data        D_cum_hard_idx09  cumulative Hard XP[9] (level 10)
+PASS cooked_data        D_cum_norm_idx10  cumulative Normal XP[10] (level 11)
+PASS cooked_data        D_cum_hard_idx10  cumulative Hard XP[10] (level 11)
+PASS cooked_data        D_cum_norm_idx11  cumulative Normal XP[11] (level 12)
+PASS cooked_data        D_cum_hard_idx11  cumulative Hard XP[11] (level 12)
+PASS cooked_data        D_cum_norm_idx12  cumulative Normal XP[12] (level 13)
+PASS cooked_data        D_cum_hard_idx12  cumulative Hard XP[12] (level 13)
+PASS cooked_data        D_cum_norm_idx13  cumulative Normal XP[13] (level 14)
+PASS cooked_data        D_cum_hard_idx13  cumulative Hard XP[13] (level 14)
+PASS cooked_data        D_cum_norm_idx14  cumulative Normal XP[14] (level 15)
+PASS cooked_data        D_cum_hard_idx14  cumulative Hard XP[14] (level 15)
+PASS cooked_data        D_cum_norm_idx15  cumulative Normal XP[15] (level 16)
+PASS cooked_data        D_cum_hard_idx15  cumulative Hard XP[15] (level 16)
+PASS cooked_data        D_cum_norm_idx16  cumulative Normal XP[16] (level 17)
+PASS cooked_data        D_cum_hard_idx16  cumulative Hard XP[16] (level 17)
+PASS cooked_data        D_cum_norm_idx17  cumulative Normal XP[17] (level 18)
+PASS cooked_data        D_cum_hard_idx17  cumulative Hard XP[17] (level 18)
+PASS cooked_data        D_cum_norm_idx18  cumulative Normal XP[18] (level 19)
+PASS cooked_data        D_cum_hard_idx18  cumulative Hard XP[18] (level 19)
+PASS cooked_data        D_cum_norm_idx19  cumulative Normal XP[19] (level 20)
+PASS cooked_data        D_cum_hard_idx19  cumulative Hard XP[19] (level 20)
+PASS source_of_truth    D_recovered_H1_normal_table_text  scoring_recovered H1 text embeds recomputed Normal table
+PASS source_of_truth    D_recovered_H1_hard_table_text  scoring_recovered H1 text embeds recomputed Hard table
+PASS cooked_data        D_rule_InitialAlcoholMax  DA_MainGameRule InitialAlcoholMax == 14
+PASS cooked_data        D_rule_HardModifiers_FamAlcoholMaxMultiplier  HardModifiers.FamAlcoholMaxMultiplier == 1.5
+PASS cooked_data        D_rule_GameLevelDatas_count  DA_MainGameRule GameLevelDatas count == 5
+PASS cooked_data        D_rule_PlayerLevelDataTable  DA_MainGameRule PlayerLevelDataTable references DT_PlayerLevelStatus
+PASS cooked_data        D_skill_item1_RankRequiredAlcohol  DA_SkillItemV2_0001 RankRequiredAlcohol == [1,13,25,37]
+PASS candidate_metadata E_data_default_modifiers_block  model EXE_DATA_CHECKS default_modifiers_block @0x14874f600 matches fresh exe
+PASS candidate_metadata E_data_level_param_descriptor_table  model EXE_DATA_CHECKS level_param_descriptor_table @0x14793c9e0 matches fresh exe
+PASS candidate_metadata E_data_max_int_double  model EXE_DATA_CHECKS max_int_double @0x14695a190 matches fresh exe
+PASS candidate_metadata E_data_param_key_020  model EXE_DATA_CHECKS param_key_020 @0x14793ca50 matches fresh exe
+PASS candidate_metadata E_data_param_key_021  model EXE_DATA_CHECKS param_key_021 @0x14793cb08 matches fresh exe
+PASS candidate_metadata E_data_param_key_022  model EXE_DATA_CHECKS param_key_022 @0x14793ca90 matches fresh exe
+PASS candidate_metadata E_data_param_key_023  model EXE_DATA_CHECKS param_key_023 @0x14793cac8 matches fresh exe
+PASS candidate_metadata E_data_percent_fallback_const_a  model EXE_DATA_CHECKS percent_fallback_const_a @0x146926430 matches fresh exe
+PASS candidate_metadata E_data_percent_fallback_const_b  model EXE_DATA_CHECKS percent_fallback_const_b @0x146a81350 matches fresh exe
+PASS candidate_metadata E_data_signed_empty  model EXE_DATA_CHECKS signed_empty @0x146922a20 matches fresh exe
+PASS candidate_metadata E_data_signed_format  model EXE_DATA_CHECKS signed_format @0x147120488 matches fresh exe
+PASS candidate_metadata E_data_signed_minus  model EXE_DATA_CHECKS signed_minus @0x1469372b0 matches fresh exe
+PASS candidate_metadata E_data_signed_plus  model EXE_DATA_CHECKS signed_plus @0x1469372b8 matches fresh exe
+PASS candidate_metadata E_data_signed_space  model EXE_DATA_CHECKS signed_space @0x146925788 matches fresh exe
+PASS candidate_metadata E_data_checks_count  model EXE_DATA_CHECKS entry count
+PASS candidate_metadata E_fingerprints_88  88 declared function entry16 bytes match fresh exe (sha256 over entries)
+PASS candidate_metadata E_fingerprints_count  model FUNCTION_FINGERPRINTS entry count
+PASS instruction_anchor F_slot_GetEffectiveTotalXP_impl  capstone @0x144e07f00 == 'mov qword ptr [rsp + 8], rbx'
+PASS instruction_anchor F_M1_GetEffectiveTotalXP_movzx_dl  capstone @0x144e07f17 == 'movzx ebx, dl'
+PASS instruction_anchor F_M1_CalcLevelForXP_movzx_r8b  capstone @0x144e07fc8 == 'movzx ebx, r8b'
+PASS instruction_anchor F_M1_GetCumulativeXPTable_movzx_r8b  capstone @0x144e0a7c4 == 'movzx esi, r8b'
+PASS instruction_anchor F_M1_GetDifficultyPreview_movzx_r8b  capstone @0x144e0abd0 == 'movzx esi, r8b'
+PASS instruction_anchor F_slot_GetEffectiveTotalXP_ret  capstone @0x144e07fb0 == 'mov dword ptr [rsp + 0x10], edx'
+PASS instruction_anchor F_M6_CalcDrinkDeckBonus_cmp_byte  capstone @0x144deceb6 == 'cmp byte ptr [rsi + 0x48], 0'
+PASS instruction_anchor F_M5_AddCoinHelper_mov_r8d_1  capstone @0x144e128c6 == 'mov r8d, 1'
+PASS instruction_anchor F_AddCoin_wrapper_mov_r8b_1  capstone @0x144e12810 == 'mov r8b, 1'
+PASS instruction_anchor F_slot_AddCoinHelper  capstone @0x144e12820 == 'mov qword ptr [rsp + 0x20], rbx'
+PASS instruction_anchor F_slot_SetCoin  capstone @0x144d28010 == 'mov qword ptr [rsp + 8], rbx'
+PASS instruction_anchor F_slot_AddCoin  capstone @0x144d1b310 == 'mov qword ptr [rsp + 0x10], rbx'
+PASS instruction_anchor F_slot_AddBattleXP  capstone @0x144e05570 == 'mov r11, rsp'
+PASS instruction_anchor F_slot_ApplyLevelRow  capstone @0x144e05e50 == 'mov qword ptr [rsp + 0x10], rbx'
+PASS instruction_anchor F_slot_CalcDrinkDeckBonus  capstone @0x144decde0 == 'mov r11, rsp'
+PASS instruction_anchor F_slot_GetDifficulty  capstone @0x144e0aad0 == 'push rbx'
+PASS instruction_anchor F_slot_GetCumulativeXPTable  capstone @0x144e0a7b0 == 'mov qword ptr [rsp + 0x18], rbx'
+PASS instruction_anchor F_slot_GetDifficultyPreview  capstone @0x144e0abb0 == 'mov qword ptr [rsp + 8], rbx'
+PASS instruction_anchor F_slot_GetLevelRow  capstone @0x144e0b130 == 'push rdi'
+PASS instruction_anchor F_slot_GetMaxPlayerLevel  capstone @0x144e0b670 == 'mov qword ptr [rsp + 0x10], rbx'
+PASS instruction_anchor F_slot_BuildRankThresholds  capstone @0x144dcfc10 == 'mov qword ptr [rsp + 8], rbx'
+PASS instruction_anchor F_slot_GetDefaultDifficultyModifiers  capstone @0x144de61c0 == 'sub rsp, 0x28'
+PASS instruction_anchor F_slot_CalcLevelForXP  capstone @0x144e07fb0 == 'mov dword ptr [rsp + 0x10], edx'
+PASS instruction_anchor F_ApplyCoinGainedMultiplier_mult_a_0x398  capstone @0x144deb61a == 'movss xmm7, dword ptr [rcx + 0x398]'
+PASS instruction_anchor F_ApplyCoinGainedMultiplier_finite_a  capstone @0x144deb62b == 'call qword ptr [rip + 0x1b072df]'
+PASS instruction_anchor F_ApplyCoinGainedMultiplier_mult_b_0x3a0  capstone @0x144deb647 == 'movss xmm6, dword ptr [rdi + 0x3a0]'
+PASS instruction_anchor F_ApplyCoinGainedMultiplier_finite_b  capstone @0x144deb652 == 'call qword ptr [rip + 0x1b072b8]'
+PASS instruction_anchor F_GetEffectiveTotalXP_finite_call  capstone @0x144e07f57 == 'call qword ptr [rip + 0x1aea9b3]'
+PASS instruction_anchor F_finite_slot_GetEffectiveTotalXP_0x144e07f57  RIP-relative call @0x144e07f57 resolves to IAT 0x1468f2910
+PASS instruction_anchor F_finite_slot_ApplyCoinGainedMultiplier_0x144deb62b  RIP-relative call @0x144deb62b resolves to IAT 0x1468f2910
+PASS instruction_anchor F_finite_slot_ApplyCoinGainedMultiplier_0x144deb652  RIP-relative call @0x144deb652 resolves to IAT 0x1468f2910
+PASS instruction_anchor F_finite_iat_slot  IAT slot 0x1468f2910 is inside .rdata and holds a non-zero qword
+PASS defect_anchor      G_defect_M1_bytes  M1: 4 movzx low-byte difficulty loads present in fresh exe
+PASS defect_anchor      G_defect_M5_bytes  M5: AddCoinHelper sets r8d=1 at 0x144e128c6 and wrapper r8b=1
+PASS defect_anchor      G_defect_M6_bytes  M6: CalcDrinkDeckBonus tests only byte [rsi+0x48]
+PASS defect_anchor      G_agent43_crossref  agent-43 P03-E verdict recorded for cross-reference (informational)
+group candidate_metadata 17/17 pass
+group cooked_data        93/93 pass
+group defect_anchor      4/4 pass
+group exe_identity       5/5 pass
+group fresh_data_hash    24/24 pass
+group instruction_anchor 32/32 pass
+group rodata             31/31 pass
+group source_of_truth    10/10 pass
+checks=216 passed=216 failed=0 verdict=PASS
