@@ -1,0 +1,184 @@
+Independent original-exe disassembly anchor evidence for a37 growth-widget wiring (agent-56)
+Exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size 151393064 imagebase 0x140000000
+Tool: work/a56_fix12/dis_a37.py + dis_a37_full.py (pefile + capstone CS_ARCH_X86/CS_MODE_64)
+
+--- ShowGrowthScreen 0x144d86f30 / ShowLevelUp 0x144d890b0 selected context ---
+==== ShowGrowthScreen 0x144d86f30 insns 1074
+  ...
+  0x144d870e6: call 0x14141a2a0
+  0x144d870eb: xor edx, edx
+  0x144d870ed: mov qword ptr [rbx + 0xa8], rdi
+  0x144d870f4: mov rcx, rdi
+  0x144d870f7: call 0x144e65f50
+  0x144d870fc: lea rdx, [rbx + 0x98]
+  0x144d87103: mov rcx, rdi
+  0x144d87106: call 0x144e65f60
+  0x144d8710b: mov rax, qword ptr [rbx]
+  0x144d8710e: mov rdx, rdi
+  0x144d87111: mov rcx, rbx
+  0x144d87114: call qword ptr [rax + 0x2e8]
+  0x144d8711a: xorps xmm1, xmm1
+  0x144d8711d: mov rcx, rbx
+  ...
+  0x144d872c6: mov rbx, rdx
+  0x144d872c9: call 0x1411ffe80
+  0x144d872ce: mov rdx, rax
+  0x144d872d1: mov rcx, rbx
+  0x144d872d4: call 0x144e65f60
+  0x144d872d9: mov byte ptr [rbx + 0x340], 1
+  0x144d872e0: add rsp, 0x20
+  0x144d872e4: pop rbx
+==== ShowLevelUp 0x144d890b0 insns 549
+  ...
+  0x144d890f3: call 0x1413ee610
+  0x144d890f8: mov rdx, qword ptr [rdi + 0x118]
+  0x144d890ff: test rdx, rdx
+  0x144d89102: je 0x144d89141
+  0x144d89104: mov rax, qword ptr [rdx + 0x2e8]
+  0x144d8910b: lea rcx, [rsp + 0x50]
+  0x144d89110: add rdx, 0x2f0
+  ...
+  0x144d89283: call 0x14141a2a0
+  0x144d89288: mov dl, 1
+  0x144d8928a: mov qword ptr [rbx + 0xa0], rsi
+  0x144d89291: mov rcx, rsi
+  0x144d89294: call 0x144e65f50
+  0x144d89299: lea rcx, [rsi + 0x350]
+  0x144d892a0: mov r8, rbx
+
+--- Full small anchor functions ---
+=== 0x144e65f50 sha256_32=9f39d9e3ec2d14e8fdba14eb06d301e320d2e01bce3d69af0395dc32c3993da7
+0x144e65f50: mov byte ptr [rcx + 0x328], dl
+0x144e65f56: ret 
+0x144e65f57: int3 
+0x144e65f58: int3 
+0x144e65f59: int3 
+0x144e65f5a: int3 
+0x144e65f5b: int3 
+0x144e65f5c: int3 
+0x144e65f5d: int3 
+0x144e65f5e: int3 
+0x144e65f5f: int3 
+0x144e65f60: mov qword ptr [rsp + 0x10], rbx
+0x144e65f65: mov qword ptr [rsp + 0x18], rsi
+0x144e65f6a: push rdi
+0x144e65f6b: sub rsp, 0x20
+0x144e65f6f: mov rbx, rcx
+0x144e65f72: mov rdi, rdx
+0x144e65f75: mov rcx, qword ptr [rdx]
+
+
+=== 0x144e65f60 sha256_32=ea656a1c942989b5c20184f8a08c59c4b64fa7bf766b0a2393f0a94051c51fd1
+0x144e65f60: mov qword ptr [rsp + 0x10], rbx
+0x144e65f65: mov qword ptr [rsp + 0x18], rsi
+0x144e65f6a: push rdi
+0x144e65f6b: sub rsp, 0x20
+0x144e65f6f: mov rbx, rcx
+0x144e65f72: mov rdi, rdx
+0x144e65f75: mov rcx, qword ptr [rdx]
+0x144e65f78: mov rsi, qword ptr [rbx + 0x330]
+0x144e65f7f: cmp rsi, rcx
+0x144e65f82: je 0x144e65fae
+0x144e65f84: mov qword ptr [rbx + 0x330], rcx
+0x144e65f8b: test rcx, rcx
+0x144e65f8e: je 0x144e65f96
+0x144e65f90: mov rax, qword ptr [rcx]
+0x144e65f93: call qword ptr [rax + 8]
+0x144e65f96: test rsi, rsi
+0x144e65f99: je 0x144e65fa9
+0x144e65f9b: mov rax, qword ptr [rsi]
+0x144e65f9e: lea rdx, [rsp + 0x30]
+0x144e65fa3: mov rcx, rsi
+0x144e65fa6: call qword ptr [rax + 0x10]
+0x144e65fa9: mov eax, dword ptr [rdi + 8]
+0x144e65fac: jmp 0x144e65fb1
+0x144e65fae: mov eax, dword ptr [rdx + 8]
+0x144e65fb1: mov rsi, qword ptr [rsp + 0x40]
+0x144e65fb6: mov dword ptr [rbx + 0x338], eax
+0x144e65fbc: mov rbx, qword ptr [rsp + 0x38]
+0x144e65fc1: add rsp, 0x20
+0x144e65fc5: pop rdi
+0x144e65fc6: ret 
+0x144e65fc7: int3 
+0x144e65fc8: int3 
+0x144e65fc9: int3 
+0x144e65fca: int3 
+0x144e65fcb: int3 
+0x144e65fcc: int3 
+0x144e65fcd: int3 
+
+
+=== 0x144e65ec0 sha256_32=77f0e98d5c9f4ddc160e5a386e96a678b2c2e57ca3af60acb5f8b6dd530f3c1f
+0x144e65ec0: mov qword ptr [rsp + 8], rbx
+0x144e65ec5: mov qword ptr [rsp + 0x10], rsi
+0x144e65eca: push rdi
+0x144e65ecb: sub rsp, 0x20
+0x144e65ecf: cmp byte ptr [rcx + 0x340], 0
+0x144e65ed6: mov rsi, r8
+0x144e65ed9: mov rbx, rdx
+0x144e65edc: je 0x144e65f00
+0x144e65ede: call 0x1411ffe80
+0x144e65ee3: mov qword ptr [rbx], 0
+0x144e65eea: mov rdi, rax
+0x144e65eed: mov rcx, qword ptr [rax]
+0x144e65ef0: mov qword ptr [rbx], rcx
+0x144e65ef3: test rcx, rcx
+0x144e65ef6: je 0x144e65f2d
+0x144e65ef8: mov rdx, qword ptr [rcx]
+0x144e65efb: call qword ptr [rdx + 8]
+0x144e65efe: jmp 0x144e65f2d
+0x144e65f00: lea rdi, [rcx + 0x330]
+0x144e65f07: mov rcx, rdi
+0x144e65f0a: call 0x141205d30
+0x144e65f0f: test al, al
+0x144e65f11: mov qword ptr [rbx], 0
+0x144e65f18: cmovne rdi, rsi
+0x144e65f1c: mov rcx, qword ptr [rdi]
+0x144e65f1f: mov qword ptr [rbx], rcx
+0x144e65f22: test rcx, rcx
+0x144e65f25: je 0x144e65f2d
+0x144e65f27: mov rax, qword ptr [rcx]
+0x144e65f2a: call qword ptr [rax + 8]
+0x144e65f2d: mov eax, dword ptr [rdi + 8]
+0x144e65f30: mov rsi, qword ptr [rsp + 0x38]
+0x144e65f35: mov dword ptr [rbx + 8], eax
+0x144e65f38: mov rax, rbx
+0x144e65f3b: mov rbx, qword ptr [rsp + 0x30]
+0x144e65f40: add rsp, 0x20
+0x144e65f44: pop rdi
+0x144e65f45: ret 
+0x144e65f46: int3 
+0x144e65f47: int3 
+0x144e65f48: int3 
+0x144e65f49: int3 
+0x144e65f4a: int3 
+0x144e65f4b: int3 
+
+
+=== 0x144d872c0 sha256_32=4dd3395bb844a107e21939c904f85e57c583a38c99186e5242e1ac609b9e1c49
+0x144d872c0: push rbx
+0x144d872c2: sub rsp, 0x20
+0x144d872c6: mov rbx, rdx
+0x144d872c9: call 0x1411ffe80
+0x144d872ce: mov rdx, rax
+0x144d872d1: mov rcx, rbx
+0x144d872d4: call 0x144e65f60
+0x144d872d9: mov byte ptr [rbx + 0x340], 1
+0x144d872e0: add rsp, 0x20
+0x144d872e4: pop rbx
+0x144d872e5: ret 
+0x144d872e6: int3 
+0x144d872e7: int3 
+0x144d872e8: int3 
+0x144d872e9: int3 
+0x144d872ea: int3 
+0x144d872eb: int3 
+0x144d872ec: int3 
+0x144d872ed: int3 
+0x144d872ee: int3 
+0x144d872ef: int3 
+0x144d872f0: push rbx
+0x144d872f2: sub rsp, 0x20
+0x144d872f6: mov rbx, rcx
+

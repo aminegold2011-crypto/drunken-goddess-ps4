@@ -1,0 +1,23 @@
+Clean-VM independent gate #3 (P95-08 / fix12 helper agent-56) - fresh clone and fresh build
+Fresh clone: C:\dgps4-a56\work\a56_gate3_clone
+Fresh clone HEAD: e4803e4d575538a8bf11ecc4c0193ae2850bd9c5 (e4803e4d fix12: final owner report (rewritten for final tree 168120a5: helper fixes, a37 wiring, a54 disposition, 206/206 ctest, 54 pins, full verification evidence) + final source head_sha)
+Fresh clone working tree clean after all gates: yes
+Fresh build dir: C:\dgps4-a56\work\a56_gate3_build (outside the clone tree)
+Generator: Ninja (C:/ProgramData/Chocolatey/bin/ninja.exe), compiler C:/mingw64/bin/c++.exe, Release, DG_BUILD_TESTS=ON
+Configure: -- Generating done (1.0s) | -- Build files have been written to: C:/dgps4-a56/work/a56_gate3_build | exit=0
+Build: 738 log lines, last: [674/675] Linking CXX executable bin\dg_runtime_app_tests.exe | exit=0 (675/675 targets)
+CTest: 100% tests passed out of 206 | Total Test time (real) =  43.99 sec | exit=0
+Fresh-clone dg_gameplay_session_tests.exe: Summary: 71/71 tests passed, 0 failed checks (exit=0)
+Fresh-clone fix12_pin_consistency_audit (no refresh): verdict=PASS, pins total=54, mismatches=[], artifacts ok=[True, True, True], legacy advisory=10, updated_files=[]
+  r15: entries=598 ticks=153 hash=84d8b725fc947348 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+  p20: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+Fresh-clone dg_playthrough.exe x2 (run from clone cwd):
+  run1: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a56\work\a56_fix12\ev\fresh_p20_run1/trace.jsonl
+  run2: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a56\work\a56_fix12\ev\fresh_p20_run2/trace.jsonl
+  trace.jsonl run1 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+  trace.jsonl run2 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+  committed clone analysis/parity/p20_full_playthrough.trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+  equal to committed trace: True
+Fresh-clone p20 acceptance run (2 runs, fresh build exe): PASS (p20 acceptance run, 2 runs) | ok: runs_completed | ok: determinism | ok: acceptance_all_runs | traces: identical=True sha256=['a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77', 'a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77'] bytes=[106429, 106429] | exit=0
+Fresh-clone p20 agent9 host integration (--build-dir a56_gate3_build): PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+Fresh-clone lifecycle probe (build a56_gate3_build + candidate clone a56_gate3_clone): {'checks': 61, 'passed': 61, 'failed': 0} | exit=0

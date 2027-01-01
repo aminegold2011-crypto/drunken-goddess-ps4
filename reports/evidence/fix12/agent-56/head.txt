@@ -1,0 +1,12 @@
+fix12 independent helper verification (agent-56) - candidate identity
+HEAD: e4803e4d575538a8bf11ecc4c0193ae2850bd9c5
+HEAD tree: 091af13f91d753428a09b00cd41cfd1307001521
+Branch: agent-56/help-fix12
+HEAD commit: 2027-01-01T12:19:07Z fix12: final owner report (rewritten for final tree 168120a5: helper fixes, a37 wiring, a54 disposition, 206/206 ctest, 54 pins, full verification evidence) + final source head_sha
+Source tree commit 168120a5 is ancestor of HEAD: YES
+Files changed 168120a5..HEAD under src/ tools/ tests/ data/: 0 []
+Files changed 168120a5..HEAD under analysis/: analysis/parity/p20_agent31_full_run_acceptance.json, analysis/parity/p20_agent35_acceptance_audit.json, analysis/parity/p20_agent9_host_integration.json
+Total files changed 168120a5..HEAD: 35 (analysis/parity outputs + reports/evidence + reports/tasks + head_sha.txt)
+Working tree clean: yes (git status --porcelain empty)
+Original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+Original exe sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (151,393,064 B, image base 0x140000000)

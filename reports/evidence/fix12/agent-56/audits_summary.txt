@@ -1,0 +1,70 @@
+fix12 independent re-verification on owner head e4803e4d (tree 091af13f, source tree 168120a5) - agent-56
+Original exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (151,393,064 B)
+
+ctest (work/build_a56_fix12): 100% passed out of 206 (206/206 passed, 0 failed); Total Test time 29.09 sec
+dg_gameplay_session_tests: Summary: 71/71 tests passed, 0 failed checks
+fix12_pin_consistency_audit (no refresh): verdict=PASS, pins total=54, mismatches=0, artifacts=analysis/gameplay/r15_full_round_trace.txt ok=True, analysis/parity/p20_full_playthrough.trace.jsonl ok=True, analysis/parity/p20_trace_golden.json ok=True, refresh=False, updated_files=0, legacy advisory literals=10
+pin r15: entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+pin p20: records=770 body_records=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+p20 trace validate: PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+p20 check-golden: PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429 records=770
+p20 run_parity validate: VALID trace=analysis\parity\p20_full_playthrough.trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+p20 dg_playthrough.exe two runs: run1 ok=True records=770 body=768 final_tick=2795 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 | run2 records=770 body=768 final_tick=2795 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+a16 overkill busted audit: passed=40 failed=0
+a28 abort callback audit: passed=45 total=45
+a37 growth widget audit: {'total': 59, 'passed': 59, 'failed': 0, 'failed_names': []}
+dg_fix12_agent37_growth_widget_tests: Summary: 4/4 tests passed, 0 failed checks
+a49 retry branch progress audit: summary={'total': 72, 'passed': 72, 'failed': 0} pass=True
+a52 polarity bridge audit: checked=42 passed=42 failed=0 pass=True
+a53 F2 polarity audit: {'checked': 36, 'passed': 36, 'failed': 0, 'skipped': 0, 'result': 'PASS'}
+a56 RestartMainGame audit: passed=26 failed=0 checks=26
+a57 overkill branch audit: verdict=PASS 17/17
+a57 overkill exe audit: verdict=PASS 8/8
+a57 event id audit: verdict=PASS checks=7
+a6 coin flow order audit: PASS: 93/93 checks decoded_sha256=4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+a6 retry state probe: byte_checks: 100/100 ; call_checks: 17/17 ; jmp_checks: 2/2 ; model_cases: 23/23 ; bundle_commands_ok: True ; VERDICT: PASS
+a9 save/load F2/F7 audit: dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26 skipped=0 errors=0
+a19 result command audit: PASS: 1 result-script run(s), 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+a43 C++ vs exe scoring conformance: vector_count=198 probe_summary={'MATCH': 197} cpp_vs_exe={'MATCH': 193} mismatch_reasons={'probe_static_not_cpp_runner': 4} register_residuals=5 row_status={'MATCH': 193}
+a43 residual list: add_coin_helper|old0_neg5_noop|register_residual: exe rax=-5 cpp return=0; add_coin_helper|old0_to_neg10_noop_return|register_residual: exe rax=-10 cpp return=0; add_coin_helper|old0_to_intmin_noop_return|register_residual: exe rax=-2147483648 cpp return=0; add_coin_helper|old0_cap100_to_neg5_noop_return|register_residual: exe rax=-5 cpp return=0; add_coin_helper|old0_neg_cap100_to_5_noop_return|register_residual: exe rax=-100 cpp return=0
+a54 cfg tool: ALL PASS witnesses=27 invariants=20 digest=791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c
+a54 parity unittest: 9 tests OK (see a54_parity.txt)
+par03 boundary audit: vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+par03 independent exe audit: checks=216 passed=216 failed=0 verdict=PASS
+p07 validate (original exe): [data]     hashes 5/5 PASS | [vectors]  476/476 PASS units=30 | [dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS | [constants] 111/111 PASS | [exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS | sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000 | OVERALL PASS
+fix12_f5_evidence_audit: VERDICT PASS
+p20 agent47 scoring flow audit: p20-agent47-scoring-flow-v1: trace=analysis\parity\p20_full_playthrough.trace.jsonl bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770 | checks 79/79
+p20 agent35 acceptance audit: verdict=PASS
+p20 agent31 acceptance (2 runs, no acceptance-golden available): PASS (p20 acceptance run, 2 runs) | ok: runs_completed ; ok: determinism ; ok: acceptance_all_runs
+p20 agent9 host integration (no --build-dir): PASS checks=10 failed=[] skipped=['linkage'] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+p20 agent21 reference flow: records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 oracle_all_passed=True checks=63
+p20 av cue table --check: OK C:\dgps4-a56\repo\analysis\parity\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213
+duplicate DG test names: files_scanned=144 total_tests=466 distinct_names=466 duplicates=0 | RESULT PASS
+script command spec audit: PASS: 81 script checks, 7 exe checks
+condition default probe: PASS: 11/11 offline checks, 7/7 exe checks
+parity unittest discover: Ran 410 tests in 679.450s | OK (skipped=4) | exit=0
+
+--- Fresh clean clone/build/ctest/gates ---
+Clean-VM independent gate #3 (P95-08 / fix12 helper agent-56) - fresh clone and fresh build
+Fresh clone: C:\dgps4-a56\work\a56_gate3_clone
+Fresh clone HEAD: e4803e4d575538a8bf11ecc4c0193ae2850bd9c5 (e4803e4d fix12: final owner report (rewritten for final tree 168120a5: helper fixes, a37 wiring, a54 disposition, 206/206 ctest, 54 pins, full verification evidence) + final source head_sha)
+Fresh clone working tree clean after all gates: yes
+Fresh build dir: C:\dgps4-a56\work\a56_gate3_build (outside the clone tree)
+Generator: Ninja (C:/ProgramData/Chocolatey/bin/ninja.exe), compiler C:/mingw64/bin/c++.exe, Release, DG_BUILD_TESTS=ON
+Configure: -- Generating done (1.0s) | -- Build files have been written to: C:/dgps4-a56/work/a56_gate3_build | exit=0
+Build: 738 log lines, last: [674/675] Linking CXX executable bin\dg_runtime_app_tests.exe | exit=0 (675/675 targets)
+CTest: 100% tests passed out of 206 | Total Test time (real) =  43.99 sec | exit=0
+Fresh-clone dg_gameplay_session_tests.exe: Summary: 71/71 tests passed, 0 failed checks (exit=0)
+Fresh-clone fix12_pin_consistency_audit (no refresh): verdict=PASS, pins total=54, mismatches=[], artifacts ok=[True, True, True], legacy advisory=10, updated_files=[]
+  r15: entries=598 ticks=153 hash=84d8b725fc947348 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+  p20: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 deterministic=True
+Fresh-clone dg_playthrough.exe x2 (run from clone cwd):
+  run1: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a56\work\a56_fix12\ev\fresh_p20_run1/trace.jsonl
+  run2: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:\dgps4-a56\work\a56_fix12\ev\fresh_p20_run2/trace.jsonl
+  trace.jsonl run1 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+  trace.jsonl run2 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+  committed clone analysis/parity/p20_full_playthrough.trace.jsonl sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 bytes=106429
+  equal to committed trace: True
+Fresh-clone p20 acceptance run (2 runs, fresh build exe): PASS (p20 acceptance run, 2 runs) | ok: runs_completed | ok: determinism | ok: acceptance_all_runs | traces: identical=True sha256=['a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77', 'a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77'] bytes=[106429, 106429] | exit=0
+Fresh-clone p20 agent9 host integration (--build-dir a56_gate3_build): PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 records=770
+Fresh-clone lifecycle probe (build a56_gate3_build + candidate clone a56_gate3_clone): {'checks': 61, 'passed': 61, 'failed': 0} | exit=0
