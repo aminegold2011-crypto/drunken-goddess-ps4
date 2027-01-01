@@ -1,0 +1,50 @@
+{
+ "override": "SaveSlot.cs",
+ "reference": "C:\\taming\\ilspy_all\\SaveSlot.cs",
+ "reference_exists": true,
+ "il_evidence": "out\\SaveSlot.il",
+ "string_literals_cand": 17,
+ "strings_in_cand_not_in_ilspy_ref": [
+  "Lv.{0}",
+  "Save Data{0}",
+  "float ^ 0",
+  "{0:0.#}/{1}"
+ ],
+ "strings_in_cand_not_in_IL": [
+  "Body",
+  "Parent of all save info below. Hidden when the slot is empty",
+  "data + 28",
+  "float ^ 0"
+ ],
+ "strings_in_ref_dropped_by_cand": [
+  "Indirect call: [v108 @ r8_v1 (Il2CppClass<UnityEngine.Component>)+2A8] (should have been resolved before IL gen)",
+  "Lv.{arg2}",
+  "Method not found @18032B9C0",
+  "Method not found @18032C370",
+  "Method not found @18032C750",
+  "Save Data{arg}",
+  "Unknown call target operand: \\\"il2cpp_value_box\\\"",
+  "Unmanaged memory load: [181F44D70]",
+  "Unmanaged memory load: [1829A74DB]",
+  "Unmanaged memory load: [v855 @ rdx_v43 (Il2CppClass<System.Object[]>)+40]",
+  "{arg:0.#}/{arg2}"
+ ],
+ "artifact_counts_ref": {
+  "lost_switch_const": 0,
+  "uninit_guard": 1,
+  "throw_nre_artifact": 2,
+  "default_literal": 12,
+  "uninitialized_default": 12
+ },
+ "artifact_counts_cand": {
+  "lost_switch_const": 0,
+  "uninit_guard": 0,
+  "throw_nre_artifact": 1,
+  "default_literal": 0,
+  "uninitialized_default": 0
+ },
+ "notes_ref": 15,
+ "notes_cand": 0,
+ "il_notes": 17,
+ "hypothesis_tags": 15
+}
