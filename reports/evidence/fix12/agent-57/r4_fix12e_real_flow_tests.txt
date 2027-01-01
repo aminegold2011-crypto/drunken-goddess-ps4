@@ -1,0 +1,5 @@
+[test] real_host_runtime_flow_with_telemetry
+FAIL C:/dgps4-a57/work/wt_fix12e/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32
+FAIL C:/dgps4-a57/work/wt_fix12e/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576
+[real-flow] boot=Title boot_writes=2 flow_final=gameplay score=30 pause_opens=1 settings_opens=1 round_hash=d4693f732f73531a search_result=2 save_loads=1 telemetry_coverage=9/9
+dg_ps4_runtime_real_flow_tests: 2 failure(s)

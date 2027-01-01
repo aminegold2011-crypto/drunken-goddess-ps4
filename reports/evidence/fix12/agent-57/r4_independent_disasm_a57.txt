@@ -1,0 +1,129 @@
+exe bytes 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+image_base 0x140000000
+== BCS_ChobiCondition_FamOverkill 0x144d91550 rva 0x4d91550 file_off 0x4d90b50
+  0x144d91550 sub        rsp, 0x28
+  0x144d91554 call       0x144d56780
+  0x144d91559 test       rax, rax
+  0x144d9155c je         0x144d9157e
+  0x144d9155e mov        rcx, rax
+  0x144d91561 call       0x144d56ca0
+  0x144d91566 test       rax, rax
+  0x144d91569 je         0x144d9157e
+  0x144d9156b mov        rcx, rax
+  0x144d9156e call       0x144df26b0
+  0x144d91573 test       al, al
+  0x144d91575 je         0x144d9157e
+  0x144d91577 mov        al, 1
+  0x144d91579 add        rsp, 0x28
+  0x144d9157d ret        
+  0x144d9157e xor        al, al
+  0x144d91580 add        rsp, 0x28
+  0x144d91584 ret        
+  0x144d91585 int3       
+  0x144d91586 int3       
+  0x144d91587 int3       
+  0x144d91588 int3       
+  0x144d91589 int3       
+  0x144d9158a int3       
+  0x144d9158b int3       
+  0x144d9158c int3       
+  0x144d9158d int3       
+  0x144d9158e int3       
+  0x144d9158f int3       
+== IsFamOverkill 0x144df26b0 rva 0x4df26b0 file_off 0x4df1cb0
+  0x144df26b0 mov        qword ptr [rsp + 8], rbx
+  0x144df26b5 mov        qword ptr [rsp + 0x10], rsi
+  0x144df26ba push       rdi
+  0x144df26bb sub        rsp, 0x20
+  0x144df26bf mov        rbx, qword ptr [rcx + 0xb8]
+  0x144df26c6 xor        esi, esi
+  0x144df26c8 mov        rdi, rcx
+  0x144df26cb test       rbx, rbx
+  0x144df26ce je         0x144df26fe
+  0x144df26d0 cmp        byte ptr [rip + 0x3b262e9], sil
+  0x144df26d7 mov        rbx, qword ptr [rbx + 0x340]
+  0x144df26de je         0x144df26ed
+  0x144df26e0 test       rbx, rbx
+  0x144df26e3 je         0x144df2701
+  0x144df26e5 mov        rcx, rbx
+  0x144df26e8 call       0x14141a2a0
+  0x144df26ed test       rbx, rbx
+  0x144df26f0 je         0x144df2701
+  0x144df26f2 mov        rcx, rbx
+  0x144df26f5 call       0x144daa4d0
+  0x144df26fa mov        esi, eax
+  0x144df26fc jmp        0x144df2701
+  0x144df26fe mov        rbx, rsi
+  0x144df2701 mov        rax, qword ptr [rdi + 0x2d0]
+  0x144df2708 test       rax, rax
+  0x144df270b je         0x144df271f
+  0x144df270d mov        eax, dword ptr [rax + 0xec]
+  0x144df2713 mov        ecx, 1
+  0x144df2718 cmp        eax, ecx
+  0x144df271a cmovl      eax, ecx
+  0x144df271d jmp        0x144df2724
+  0x144df271f mov        eax, 0xa
+  0x144df2724 mov        rcx, qword ptr [rdi + 0xb0]
+  0x144df272b test       rcx, rcx
+  0x144df272e je         0x144df2749
+  0x144df2730 mov        rdx, qword ptr [rcx + 0x340]
+  0x144df2737 test       rdx, rdx
+  0x144df273a je         0x144df2749
+  0x144df273c cmp        byte ptr [rdx + 0x120], 0
+  0x144df2743 je         0x144df2749
+  0x144df2745 mov        dl, 1
+  0x144df2747 jmp        0x144df274b
+  0x144df2749 xor        dl, dl
+  0x144df274b test       rbx, rbx
+  0x144df274e je         0x144df2779
+  0x144df2750 test       rcx, rcx
+  0x144df2753 je         0x144df2779
+  0x144df2755 cmp        qword ptr [rcx + 0x340], 0
+  0x144df275d je         0x144df2779
+  0x144df275f cmp        esi, eax
+  0x144df2761 jl         0x144df2779
+  0x144df2763 test       dl, dl
+  0x144df2765 jne        0x144df2779
+  0x144df2767 mov        al, 1
+  0x144df2769 mov        rbx, qword ptr [rsp + 0x30]
+  0x144df276e mov        rsi, qword ptr [rsp + 0x38]
+  0x144df2773 add        rsp, 0x20
+  0x144df2777 pop        rdi
+  0x144df2778 ret        
+  0x144df2779 mov        rbx, qword ptr [rsp + 0x30]
+  0x144df277e xor        al, al
+  0x144df2780 mov        rsi, qword ptr [rsp + 0x38]
+  0x144df2785 add        rsp, 0x20
+  0x144df2789 pop        rdi
+  0x144df278a ret        
+  0x144df278b int3       
+  0x144df278c int3       
+  0x144df278d int3       
+  0x144df278e int3       
+  0x144df278f int3       
+  0x144df2790 mov        rax, qword ptr [rcx + 0x2d0]
+  0x144df2797 test       rax, rax
+  0x144df279a je         0x144df27b6
+  0x144df279c mov        eax, dword ptr [rax + 0x1f8]
+  0x144df27a2 mov        edx, 1
+  0x144df27a7 cmp        eax, edx
+  0x144df27a9 cmovl      eax, edx
+== GetExcessAlcohol 0x144daa4d0 rva 0x4daa4d0 file_off 0x4da9ad0
+  0x144daa4d0 mov        edx, dword ptr [rcx + 0x124]
+  0x144daa4d6 xor        eax, eax
+  0x144daa4d8 sub        edx, dword ptr [rcx + 0x12c]
+  0x144daa4de test       edx, edx
+  0x144daa4e0 cmovg      eax, edx
+  0x144daa4e3 ret        
+  0x144daa4e4 int3       
+  0x144daa4e5 int3       
+  0x144daa4e6 int3       
+  0x144daa4e7 int3       
+  0x144daa4e8 int3       
+  0x144daa4e9 int3       
+  0x144daa4ea int3       
+  0x144daa4eb int3       
+  0x144daa4ec int3       
+  0x144daa4ed int3       
+  0x144daa4ee int3       
+  0x144daa4ef int3       

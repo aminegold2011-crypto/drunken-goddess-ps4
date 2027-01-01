@@ -1,0 +1,13 @@
+FAIL C:/dgps4-a57/work/wt_fix12e/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)
+  actual:   153
+  expected: 32
+FAIL C:/dgps4-a57/work/wt_fix12e/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)
+  actual:   597
+  expected: 576
+FAIL C:/dgps4-a57/work/wt_fix12e/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+FAIL C:/dgps4-a57/work/wt_fix12e/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+  actual:   d4693f732f73531a
+  expected: 3a80607ffc002bcb
+dg_fix12_agent51_overkill_bridge_tests: 4 failure(s)

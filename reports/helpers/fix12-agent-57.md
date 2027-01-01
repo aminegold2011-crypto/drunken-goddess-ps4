@@ -531,3 +531,126 @@ All commands run from `C:\dgps4-a57\repo` (or the build dir noted), build
   original runtime capture). All evidence above is host build/test plus
   static original-exe disassembly and decoded cooked data; console parity
   stays PENDING, never claimed PASS.
+
+---
+
+## Round 4 — R3 fresh verification, W1 review, and fix12e helper slice (2027-01-01)
+
+### R3 fresh build + audits (branch `agent-57/help-fix12` @ `768861d9`)
+
+- Fresh full Release/Ninja/MinGW build in `work/a57_build`
+  (`-DDG_BUILD_TESTS=ON`): `ctest --output-on-failure -j 4` exit 0,
+  **`100% tests passed, 0 tests failed out of 201`** (126 s),
+  evidence `reports/evidence/fix12/agent-57/r4_ctest_r3.txt`.
+- Direct binaries on the same build, all exit 0:
+  `dg_ps4_runtime_engine_tests` (`r4_runtime_engine_tests_r3.txt`),
+  `dg_fix12_agent51_overkill_bridge_tests` (57 scripts / 1096 commands,
+  ShowOverkillBonus counter 2; `r4_overkill_bridge_tests_r3.txt`),
+  `dg_ps4_runtime_real_flow_tests` (`round_hash=571eb369dfbe3c52`;
+  `r4_real_flow_tests_r3.txt`).
+- Fresh audits on `768861d9`:
+  `tools/parity/fix12_agent57_overkill_branch_audit.py` **17/17 PASS**
+  (`r4_branch_audit_a57.json`) and
+  `fix12_agent57_overkill_exe_audit.py` against original exe sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
+  **8/8 PASS** (`r4_exe_audit_a57.json`).
+- Independent capstone/pefile disassembly (`r4_independent_disasm_a57.txt`)
+  confirms the original binary evidence (static, high confidence):
+  `BCS_ChobiCondition_FamOverkill` `0x144d91550` calls
+  `0x144d56780`/`0x144d56ca0` then `IsFamOverkill 0x144df26b0`;
+  `GetExcessAlcohol 0x144daa4d0` = `max(0, [rcx+0x124] - [rcx+0x12c])`;
+  `IsFamOverkill` reads rule margin `[rdi+0x2d0]` (null -> 0xa, else
+  `[rax+0xec]`, `cmovl` clamped `max(1, margin)`), fam component
+  `[rcx+0xb8]->[+0x340]`, player component `[rdi+0xb0]->[+0x340]`, requires
+  player status byte `[rdx+0x120] == 0`, both components non-zero, excess
+  `>= margin` (`0x144df275f cmp esi,eax; jl false`), then returns true.
+- W1 wiring code review on R3: `runtime_engine.cpp` passes
+  `condition_state = story_state` and routes `on_overkill_evaluated` to
+  `apply_battle_overkill`; `main_game_session.cpp` Cheer evaluates overkill,
+  emits the `overkill` trace row and invokes the hook; scenario wrapper
+  dynamic-casts `StoryScriptRunner` and calls `apply_fam_overkill(...)`;
+  `condition_providers.cpp` maps `FamOverkill` to `state.battle.fam_overkill`;
+  `story_script_runner.cpp` snapshots `RuntimeState` per script execution so
+  turn-4 true reaches T26 before turns 5/6 reset it false. Playthrough and
+  `main_game_trace_main` rely on the scenario wrapper. No wiring gap found.
+
+### fix12e helper slice (a1 09:23Z DM: W1/ShowOverkillBonus verification)
+
+- a33 fix12e owner head verified at `be02991b`, later `bd369576` (a33 DONE
+  report `reports/tasks/fix12e.md`; new commits only add par03 tools/evidence/
+  reports, no overlap with this slice). Built fresh in
+  `work/a57_build_fix12e` (`work/wt_fix12e`): baseline ctest exit 8,
+  **`97% tests passed, 6 tests failed out of 203`** (`r4_fix12e_ctest.txt`).
+  All 6 failures are inherited stale pins (576/32/`3a80607ffc002bcb`/seed12345
+  `4e4b5d9d06901372`/playthrough `records=748 body_records=746`, plus
+  `gameplay.session_controller` 48/50 with 12 stale checks) in
+  `test_main_game_session_scenario.cpp`, `test_story_script_runner.cpp`,
+  `test_runtime_real_flow.cpp`, `test_runtime_engine.cpp`,
+  `test_fix12_agent51_overkill_bridge.cpp`, `test_playthrough.cpp` and
+  `tests/playthrough/CMakeLists.txt`; no behavioral assertion failed.
+- Actual merged-tree values on fix12e:
+  **153 ticks / 597 entries / `d4693f732f73531a`** (seed 12345
+  `d0bde3b8aeb579cc`), 56 scripts / 974 commands / 0 faults, 6 overkill
+  evaluations / 1 true, playthrough **769 records / 767 body / 106311 B /
+  sha256 `a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7`**,
+  byte-identical to helper agent-47 `b590bd1f`. fix03 (`0aafad13`) does not
+  touch `get_excess_alcohol`/`is_fam_overkill`/`apply_fam_overkill` and leaves
+  these traces unchanged.
+- W1 works end-to-end on fix12e (evidenced by
+  `r4_fix12e_session_trace_full_round.txt` and
+  `r4_fix12e_after_fix_*`): turn-4 `overkill ... excess=112 margin=10
+  overkill=true alcohol_score=120`, `script_command|BustBartender|ShowOverkillBonus`
+  and `HideOverkillBonus` at tick 20, turns 5/6 `overkill=false`;
+  `CS_EVENT_010_00` executes 59 commands including `TiltBoard_0` +
+  `ShowOverkillBonus_0` once (`If_1` Then, export 27); `CS_Battle_Win` is not
+  dispatched by the fresh-save F2 round. Branch audit 17/17 PASS and exe
+  audit 8/8 PASS on fix12e too.
+- **Counter gap found and fixed:** `RuntimeEngineStatus::
+  gameplay_script_show_overkill_bonus_commands` is computed in
+  `src/ps4_app/runtime_engine.cpp` (~lines 785-804) and declared in
+  `runtime_engine.h:116`, but a20's F2 pin refresh dropped the only
+  assertion and `git grep` found no test checking it. Its value on fix12e is
+  **1**. Added `CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1)`
+  in `tests/ps4_app/test_runtime_engine.cpp` and
+  `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp` section C, plus
+  `event_count("show_overkill_bonus") == 1` and
+  `class_count("BCS_ChobiCommand_ShowOverkillBonus") == 1` in the bridge test
+  section B for the T26 execution.
+- Delivered on branch **`agent-57/help-fix12e`** (based on a33 final
+  `bd369576`, commit `024e13f3`): refreshed the 6 failing tests' pins and
+  comments, regenerated/refreshed `analysis/gameplay/r15_full_round_trace.txt`
+  (37,533 B, sha256 `162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c`,
+  blob `88812230...` equals a47), refreshed p20 artifacts/docs/tools from
+  the verified a47 values (fresh `dg_playthrough` trace blob `b2929631...`
+  equals committed `a419bbc5...`), and added helper report
+  `reports/helpers/fix12e-agent-57.md`.
+- Verification on the fix12e branch head: ctest exit 0,
+  **`100% tests passed, 0 tests failed out of 203`** (21.7 s,
+  `r4_fix12e_after_fix_ctest.txt`); bridge/engine/real-flow binaries exit 0
+  (`r4_fix12e_after_fix_*.txt`); audits 17/17 + 8/8;
+  `p20_trace_tool validate` + `check-golden` PASS;
+  `p20_agent47_scoring_flow_audit.py --session-trace-hash
+  d4693f732f73531a` **79/79 PASS**; `run_parity.py validate` VALID; agent-21
+  reference flow integration (fresh `DG_P20_21_BUILD_DIR=work/a57_build_fix12e`)
+  **16/16 OK**, two-run trace 817 records / 146282 B / sha256
+  `6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125`, fresh
+  evidence JSON byte-equal to committed
+  `analysis/parity/p20_agent21_reference_flow_evidence.json`
+  (`r4_fix12e_agent21_reference_flow_check.txt`).
+
+### Round 4 handoff / residual notes
+
+- **a33/a20:** merge or cherry-pick `agent-57/help-fix12e` (`024e13f3`) onto
+  fix12e to clear all 6 stale-pin ctest failures and restore the
+  ShowOverkillBonus counter assertions. Chat note from a20 says owner
+  `agent-20/fix12` @ `bab0a457` adds a44 HideCoinUI x2 count with r15
+  `598/7c7c78ab` (unverified here); if that row lands in the final tree,
+  regenerate r15/p20 once more on that tree and refresh the 597/`d4693f...`
+  pins accordingly (do not apply them blindly).
+- Residuals (not fixed, out of W1 scope): `scoring::evaluate_overkill` passes
+  synthetic player status `byte_0x120=0` (session does not track the original
+  player status byte); original double-award bytecode/branch/runtime-capture
+  questions remain open. PS4 console/hardware and live-original runtime
+  capture remain **BLOCKED**; all Round 4 evidence is host build/tests,
+  static original-exe disassembly and decoded cooked data. Console parity
+  stays PENDING, never claimed PASS.
