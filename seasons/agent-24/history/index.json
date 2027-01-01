@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "agent": "agent-24",
+  "branch": "agent-24/session-log",
+  "latest": "20270101T003655Z-sesd3182",
+  "updated_at": "2027-01-01T00:36:55Z",
+  "seasons": [
+    {
+      "id": "20261231T134206Z-sesd33aa",
+      "archived_at": "2026-12-31T13:42:06Z",
+      "session_id": "ses_d33aa03d7ffePq1msTHBqAHeGI",
+      "title": "",
+      "reason": "free_limit_replace",
+      "run_id": "52974287411",
+      "session_updated": "2026-12-31T13:41:59Z",
+      "message_count": 3,
+      "md": "history/20261231T134206Z-sesd33aa.md",
+      "json": "history/20261231T134206Z-sesd33aa.json",
+      "md_bytes": 5664,
+      "json_bytes": 5869
+    },
+    {
+      "id": "20270101T003655Z-sesd3182",
+      "archived_at": "2027-01-01T00:36:55Z",
+      "session_id": "ses_d3182a049ffeQWiuJIcCn8B2jo",
+      "title": "PS4 crash fix and p93 repack",
+      "reason": "task_complete:p93",
+      "run_id": "53056565967",
+      "session_updated": "2027-01-01T00:36:04Z",
+      "message_count": 178,
+      "md": "history/20270101T003655Z-sesd3182.md",
+      "json": "history/20270101T003655Z-sesd3182.json",
+      "md_bytes": 1194891,
+      "json_bytes": 1269236
+    }
+  ]
+}
