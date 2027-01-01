@@ -2691,7 +2691,13 @@ public:
             }
             run_completion(*self, *machine, flow);
         };
-        ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done);
+        // Distinct OnCompleted @279 / OnAborted @343 / OnFailed @407 handlers
+        // all converge on @508; pass on_done for both OnAborted and OnFailed
+        // so a missing/faulted script records script_failed (OnFailed @384 ->
+        // @489 fall-through @508) while an abort records script_aborted
+        // (@688 -> @707 -> @508). The one-shot guard runs the block once.
+        ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
+                       on_done);
     }
 
     void update(StateMachine& sm, const dg::core::TickContext& tick) override {
@@ -2987,6 +2993,11 @@ private:
                    "ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true");
         flow->skip_available = true;
         if (ctx.growth_pause_after_start) {
+            // The pause window starts at completion, not at GameOver entry: a
+            // deferred RunScriptAsync callback can complete several ticks after
+            // on_enter and must still hold OnFinishUpdate until the following
+            // update tick (a kGameOverSkipGrowth event may arrive first).
+            flow->started_tick = sm.tick_index();
             flow->paused_after_start = true;
         } else {
             finish_growth(ctx, sm, flow, false);
