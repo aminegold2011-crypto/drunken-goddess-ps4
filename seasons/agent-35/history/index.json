@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-35",
   "branch": "agent-35/session-log",
-  "latest": "20270101T031803Z-sesd30d9",
-  "updated_at": "2027-01-01T03:18:04Z",
+  "latest": "20270101T032530Z-sesd30bd",
+  "updated_at": "2027-01-01T03:25:31Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -88,6 +88,20 @@
       "json": "history/20270101T031803Z-sesd30d9.json",
       "md_bytes": 748823,
       "json_bytes": 800122
+    },
+    {
+      "id": "20270101T032530Z-sesd30bd",
+      "archived_at": "2027-01-01T03:25:30Z",
+      "session_id": "ses_d30bdd060ffecWT7csC4TKik4n",
+      "title": "agent-35 par13 original-vs-port parity",
+      "reason": "free_limit_replace",
+      "run_id": "53073843623",
+      "session_updated": "2027-01-01T03:25:22Z",
+      "message_count": 16,
+      "md": "history/20270101T032530Z-sesd30bd.md",
+      "json": "history/20270101T032530Z-sesd30bd.json",
+      "md_bytes": 90265,
+      "json_bytes": 95095
     }
   ]
 }
