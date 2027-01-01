@@ -11,7 +11,7 @@ and maps each finding to the recovered dossier (p06 search U01-U21, p07 scoring
 H1-H10/U01-U20, p08 Fam runtime/rule-0010/manifest-gaps/open-blockers).
 
 Baseline inventory: `analysis/gameplay/p16_agent57_cleanroom_inventory.json`
-(sha256 `601945631c17def94e769cafdb9765562f90ec0dfb435269aff1dad785619ad3`),
+(sha256 `c2499be8ebaa06b175e5e26e6cb02df799311428ec4e4147b1da4c57c9289d2d`),
 generated deterministically by `tools/gameplay/p16_agent57_cleanroom_audit.py`
 at baseline commit `0b1f53703fc81e9db1e57f6b3ee78656155089d7`
 (`origin/agent-60/p16`, 2026-12-30T11:02:01Z).
@@ -60,7 +60,7 @@ committed source files and the three committed recovered JSON dossiers.
     (refreshed after agent-52 C03 ctor `0x14448f6f0` closure + U10/U06
     updates; p06 U17 findings now resolve as `recovered`)
   - `analysis/gameplay/scoring_recovered.json`
-    `4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341` (80,687 B)
+    `ec10a4565a6d22267780ffcec65f9408b363c069bd485a8a93df285ab912c4e5` (92,084 B; refreshed by fix03: real _finite gate, COIN_ZERO=1, low-byte is_special, 476 vectors)
     (refreshed after agent-45 resolved p07 U18 `MakeSignedNumberText` comma
     grouping and agent-10 resolved H5/U05 base LP; p07 H5/U05 findings now
     resolve as `resolved`, 16 open blockers)
@@ -397,7 +397,7 @@ Commands run at baseline `0b1f537`:
   are `resolved`; summary counts updated above.
 - p95/p87 merge refresh (`--root <baseline 0b1f537 target snapshot + current
   dossiers> --write-inventory`) ->
-  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=601945631c17def94e769cafdb9765562f90ec0dfb435269aff1dad785619ad3)`;
+  `wrote analysis/gameplay/p16_agent57_cleanroom_inventory.json (findings=231, sha256=c2499be8ebaa06b175e5e26e6cb02df799311428ec4e4147b1da4c57c9289d2d)`;
   refreshes the p08 `fam_runtime_recovered.json` pin to `cd39ced1...`
   (137,106 B) and keeps all 231 baseline anchors resolved.
 - `--check` at the baseline target snapshot with current dossiers ->

@@ -1,124 +1,328 @@
-# fix03 — Fix scoring core exe-emulation mismatches M1-M4 (P02-C, 23 MISMATCH cases)
+# fix03 - Fix scoring core exe-emulation mismatches (reopened: real `_finite` gate, M5 `COIN_ZERO=1`, M6 `is_special & 0xFF`)
 
 ## Summary
 
-Fixed the four root causes (M1-M4) reported by par02 helper agent-17 in the p07 recovered scoring core:
+Complete fix for the reopened `fix03` task (P02-C corrected by the par03 audit):
+the recovered scoring core now matches the original shipping executable
+(`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
+sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+151,393,064 B, image base `0x140000000`) on every adapted differential case.
 
-* Python reference model `tools/gameplay/p07_scoring_model.py`
-* C++ recovered runtime `src/gameplay/scoring_recovered.{h,cpp}`
-* C++ vector adapter `src/gameplay/scoring_vector_runner.cpp` (+ `.h` comment)
-* Vectors `analysis/gameplay/scoring_vectors.json` / `tools/gameplay/p07_vectors.py`
-* Dossier `analysis/gameplay/scoring_recovered.json` and `docs/gameplay/scoring_recovered.md`
-
-Result against the original shipping exe (`C:\dgps4-cache\original\...\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, 151,393,064 B, image base `0x140000000`):
+* The first fix03 delivery (`fa616d3c`) fixed M1-M4 but introduced a wrong `+inf`
+  XPMultiplier regression because the old P02-C emulator harness patched the
+  `0x144E07F57` call site instead of executing CRT `_finite`. The par03 audit
+  (agent-60/agent-43) exposed this: real `fa616d3c` was **186 MATCH / 11 MISMATCH**
+  out of 197 adapted cases (helper agent-60 and agent-13/55/57/46/38/28
+  independently reproduced 186/11).
+* Owner agent-37 adopted the corrected helper candidate from
+  `origin/agent-60/help-fix03` (tree `3ac74434`, head `04653811`, cherry-picked as
+  `f8a5d236`), then refreshed all remaining 476-vector test/tool pins and added
+  C++ M5/M6 probe coverage and archived the adapted 197-case probe.
 
 | Run | Cases | MATCH | MISMATCH | Other |
 | --- | ---: | ---: | ---: | --- |
-| Before (unmodified candidate `a520f1f1`, agent-17 129-case harness) | 129 | 105 | 23 | 1 MODEL_ONLY_PARAM |
-| After (fix03 extended harness, `reports/evidence/fix03/fix03_probe_results.json`) | 201 | 200 | **0** | 1 MODEL_ONLY_PARAM |
+| P02-C baseline (unmodified `a520f1f1`, agent-17 129-case harness) | 129 | 105 | 23 | 1 MODEL_ONLY_PARAM |
+| First fix03 (`fa616d3c`, agent-43 adapted 197-case probe) | 197 | 186 | 11 | 0 |
+| **This delivery (adapted 197-case probe, real `_finite` IAT hook)** | **197** | **197** | **0** | **0** |
+| This delivery extended owner probe (`fix03_probe_results.json`) | 201 | 200 | **0** | 1 MODEL_ONLY_PARAM |
 
-The single remaining non-MATCH is the pre-existing `get_difficulty demo_build_model_only` model-only demonstration: in the shipped exe `ShippingDemoFlag` (`0x144480680`) is the constant `xor al,al; ret`, so the demo branch is unreachable; the port exposes `demo_build` as an offline model parameter only. No MISMATCH remains.
+The single non-MATCH in the 201-case owner probe is the pre-existing
+`get_difficulty demo_build_model_only` model-only demonstration: in the shipped
+exe `ShippingDemoFlag` (`0x144480680`) is the constant `xor al,al; ret`, so the
+demo branch is unreachable; the port exposes `demo_build` as an offline model
+parameter only. No MISMATCH remains.
 
-`p07_validate.py --exe` PASSES (474/474 vectors, dossier 30/30, constants 111/111, exe fingerprints 88/88, data checks 14/14). C++ conformance tests pass 474/474 + Overkill 19/19, facade parity 8/8, legacy scoring 17/17. Console/PS4 hardware execution of the scoring core is **PENDING** (host-testable core only; no PS4 run claimed).
+`p07_validate.py --exe` PASSES (476/476 vectors, dossier 30/30, constants
+111/111, exe fingerprints 88/88, data checks 14/14). C++ conformance passes
+476/476 + Overkill 19/19, facade 8/8, legacy scoring 17/17, result-UI 96/476
+slice matched, and full `ctest --test-dir build-fix03` passes **198/198**.
+Console/PS4 hardware execution of the scoring core is **PENDING** (host-testable
+core only; no PS4 run claimed).
 
 ## Findings
 
-Baseline root causes from agent-17 (`reports/helpers/par02-agent-17.md`, `reports/evidence/par02/agent17/`) were re-verified directly against the exe with Unicorn + Capstone before editing; every fix below is backed by exe offsets:
+### Reopened par03 corrections (exe anchors independently verified)
 
-* **M1 — `GetEffectiveTotalXP` `0x144e07f00` (thunk `0x144e0ad70`)**
-  * `0x144e07f17` `movzx ebx, dl`: difficulty is the uint8 low byte; Hard iff `(difficulty & 0xFF) == 1` and `rule != null`.
-  * Multiplier read from `f32[rule+0x84]` (`HardModifiers.XPMultiplier`), default `1.0f`.
-  * `0x144e07f61` `xorps xmm0,xmm0; comiss xmm6,xmm0; jae` keeps all ordered values `>= 0` — including `+inf` and `-0.0`; only NaN, negative and `-inf` are replaced by `1.0f`. The old port used `_f32_finite_nonneg_or_one` (mapped `+inf` to `1.0f`).
-  * Product is `double(max(0, s32[+0x250])) * double(m)`; `0.0 * +inf = NaN`. `roundpd` floor then `minsd(_, 2147483647.0)` maps NaN, `+inf` and `> INT_MAX` to `INT_MAX`; `maxsd(_, 0.0)` floors negatives; `cvttsd2si` truncates.
-  * Differential now matches: `hard_posinf_37/0/-5 = 2147483647` (old port: 37/0/0), NaN/`-inf` fall back to raw, `-0.0 * 37 = 0`, `rule == null` uses `1.0f`.
-* **M2 — `ApplyLevelRow` `0x144e05e50` and `CalcCachedAlcohol` `0x144e07e80`**
-  * Exact side-effect order recovered: (1) `alcohol_max = max(0, min(rule ? s32[rule+0xf8] : INT_MAX, row.AlcoholMax))`; on change store `+0x23c`, and if `byte[+0x41a] == 0` set 1 and broadcast delegate `+0xb0` payload byte 1. (2) If `byte[+0x1ec] == 0`: `new = CalcCachedAlcohol(state)`; if `new != s32[+0x1e8]` store `+0x1e8` and broadcast `+0xa0` pair `{old,new}`. (3) `+0x248 = +0x244 = row.LP`; `+0x278 = clamp_signed(row.TrickCount, 0, 5)`. (4) second `byte[+0x41a] == 0` check -> set 1, broadcast `+0xb0` byte 1 (fires when alcohol did not change so step 1 did not consume the flag). (5) `+0x234 = max(0,row.HandLimit)`, `+0x264 = row.SoulCapacity`, `+0x268 = row.SoulVariety`.
-  * `CalcCachedAlcohol 0x144e07e80` (wrapper `0x144e0a180`): `sum = sext(s32[+0x240]) + sext(s32[+0x23c])`; if external lookup `0x144e0b870(state)` returns non-null add `sext(s32[+0x2b0]) + sext(s32[+0x248])`; `cap = rule ? s32[rule+0xf8] : INT_MAX`, negative cap clamped to 0; result `max(0, min(sum, cap))` as int32 (int64 additions avoid overflow).
-  * Port changes: removed the old synthetic `alcohol_max_changed` event; emits `one_shot_flag_broadcast` and `cached_alcohol_changed`; added `cached_alcohol_flag` (+0x1ec), `cached_alcohol` (+0x1e8), `alcohol_max_base` (+0x240) to `PlayerState` and the vector schema; added optional `progress_2b0`/`progress_248` inputs (0 when the UE subsystem lookup is null) and a direct `calc_cached_alcohol` runner/vector group.
-  * Differential now matches all 39 `apply_level_row` cases and all 10 `calc_cached_alcohol` cases (cap, negative cap, rule null, progress terms, negative floor, 2e9+2e9 saturation).
-* **M3 — `AddBattleXP` `0x144e05570` broadcast order / missing `+0xa0`**
-  * Order verified: total_xp stored (`sext(total)+sext(amount)`, clamp to `INT_MAX` only, no lower clamp) -> broadcast `+0x158` effective XP -> `GetDifficulty 0x144e0aad0` -> `CalcLevelForXP` -> on level-up `ApplyLevelRow(new_row)` which itself emits `+0xb0`/`+0xa0` in the order above -> `+0xc0` LP-change pair if changed -> `+0x148` level-change pair `{old,new}` (even if new row null) -> trailing `+0xb0` byte 1 only if `byte[+0x41a]` is still 0 (i.e. no new row applied). Early path (`amount<=0 || DataTable==null`) emits only `+0xb0` when saved run-alcohol != 0 and flag was 0.
-  * All 39 `add_battle_xp` differential cases match, including full `+0x158, +0xb0, +0xa0, +0xc0, +0x148` sequences.
-* **M4 — difficulty treated as full int instead of uint8**
-  * Exe uses `movzx`/`r8b` low-byte compares in `GetCumulativeXPTable 0x144e0a7b0`, `CalcLevelForXP 0x144e07fb0`, `GetEffectiveTotalXP 0x144e07f00`, `GetDifficultyPreview 0x144e0abb0`; `GetDifficulty 0x144e0aad0` returns `byte[+0x254]`.
-  * Port masks `& 0xFF` in Python and C++; `0x101`/`0x201`/`0x301` now Hard, `0x100`/`0x1ff` Normal (previously `0x101` misrouted in all affected functions and previews).
+* **M1/P02-C correction - `GetEffectiveTotalXP` `0x144e07f00` (thunk `0x144e0ad70`)**
+  * `0x144e07f57` bytes `ff 15 b3 a9 ae 01` = `call qword ptr [rip+0x1aea9b3]`
+    -> IAT slot `0x1468f2910` = `api-ms-win-crt-math-l1-1-0.dll!_finite`.
+  * `0x144e07f5d` `test eax,eax; je 0x144e07f69`: `_finite(+inf/-inf/NaN) == 0`
+    takes the `1.0f` fallback loaded from `0x146926338` (`00 00 80 3f`).
+  * `0x144e07f61` `xorps xmm0,xmm0; comiss xmm6,xmm0; jae 0x144e07f71` keeps
+    finite values `>= 0.0` (including `-0.0`); negative finite values also fall
+    back to `1.0f`. The earlier P02-C claim that `+inf` is kept and saturates
+    `INT_MAX` was a **harness false positive** caused by overwriting
+    `0x144E07F57` with `mov eax,2; nop` in `reports/evidence/fix03/emu_lib.py`.
+  * Restored `_f32_finite_nonneg_or_one` in `tools/gameplay/p07_scoring_model.py`
+    and `f32_finite_nonneg_or_one` in `src/gameplay/scoring_recovered.cpp`;
+    `H3_U03_029..031` expectations are `37/0/0`; NaN/-inf/-0.0 vectors
+    `H3_U03_032..034` derive `37/37/0`; `M1_inf_37/0/neg5` in the C++ probe are
+    `37/0/0` and `M3_posinf_hard` is `total=47 eff=47 level=2`.
+  * `reports/evidence/fix03/emu_lib.py` now leaves the call site untouched and
+    hooks the real IAT slot `0x1468F2910` with a `ret` stub (`0x61000000`) that
+    reads XMM0 low double and returns `math.isfinite(d)`; `fix03_probe.py`
+    carries corrected `+inf/NaN/-inf/-0.0` notes and cases.
+* **M5 - `COIN_ZERO` payload value = 1**
+  * `0x144e128c6` bytes `41 b8 01 00 00 00` = `mov r8d,1` before the
+    `AddSaveStat(FName 0x14793cbd8)` call; `SetCoin` wrapper `0x144e12810`
+    sets `mov r8b,1`.
+  * Updated Python model + `src/gameplay/scoring_recovered.cpp` to emit
+    `{"fname_va": 0x14793CBD8, "value": 1}`; vectors `H10_U14_003`,
+    `H10_U14_004`, `H10_U14_011` now expect value `1`, and the repaired
+    `p16_agent5_extra_vectors.json` `A5_X49/X51/X53` entries match.
+  * Supplementary exe-emulation `extra_m5_m6.py` confirms flag-set and
+    gain-false helper paths (`6/6 MATCH`).
+* **M6 - `is_special` low-byte gate (`& 0xFF`)**
+  * `0x144deceb6` bytes `80 7e 48 00 74 03` = `cmp byte ptr [rsi+0x48],0`,
+    so only the low 8 bits of `is_special` count (`256/512/0x10000 -> 0`,
+    `257/-1/65537 -> 1`).
+  * Updated Python model, C++ runtime, result-UI oracle and C++ result-UI test
+    harness; added vectors `H8_U09_014_deck_special_raw_256_lowbyte0`
+    (`bonus=30, special_count=0`) and
+    `H8_U09_015_deck_special_raw_257_lowbyte1` (`bonus=35, special_count=1`).
+
+### Baseline 11 MISMATCH cases on `fa616d3c` -> fixed
+
+| Group / case | Exe emulated (real `_finite`) | `fa616d3c` port | This delivery |
+| --- | --- | --- | --- |
+| `effective_total_xp` `hard_posinf_37` / `_0` / `_neg5` | `37` / `0` / `0` | `2147483647` x3 | `37` / `0` / `0` MATCH |
+| `get_difficulty_preview` `posinf_mult` | `[2,20,37,50,16,0,0,3,1,0,0,1]` | INT_MAX level/eff etc. | exact MATCH |
+| `add_battle_xp` `posinf_mult_hard_broadcast_sequence` | total 47, level 2, eff 47 | level 20, eff INT_MAX | total 47, level 2, eff 47 MATCH |
+| `add_coin_helper` 3 zero cases (`old100_to_0`, `old100_neg10_to_0`, `old50_neg_cap_to_0`) | `COIN_ZERO` value `1` | value `0` | value `1` MATCH |
+| `set_coin_wrapper` `set_0_from_300`, `set_neg5_clamp0` | `COIN_ZERO` value `1` | value `0` | value `1` MATCH |
+| `calc_drink_deck_bonus` `special_raw_256_byte0` | `[30,0,1,30]` | `[30,1,1,35]` | `[30,0,1,30]` MATCH |
+
+### Initial fix03 M1-M4 root causes (retained from `fa616d3c`)
+
+* **M1 - `GetEffectiveTotalXP` `0x144e07f00`**: difficulty uint8 low byte
+  (`0x144e07f17` `movzx ebx, dl`), `HardModifiers.XPMultiplier` at `f32[rule+0x84]`,
+  finite `>=0` gate -> double product -> floor/clamp/truncate (`roundpd`,
+  `minsd 2147483647.0`, `maxsd 0.0`, `cvttsd2si`). Corrected semantics now use
+  the real `_finite` gate above.
+* **M2 - `ApplyLevelRow` `0x144e05e50` / `CalcCachedAlcohol` `0x144e07e80`**:
+  exact side-effect order recovered (`alcohol_max` change + `+0x41a` flag
+  one-shot broadcast `+0xb0`; `+0x1ec == 0` cached-alcohol recompute and
+  `+0xa0` `{old,new}` broadcast; LP/max LP/trick/hand/soul stores; second
+  `+0x41a` check; cap clamp `rule+0xf8`, progress terms `+0x2b0/+0x248`).
+  Added `calc_cached_alcohol` runner/vectors and `PlayerState` fields
+  `cached_alcohol_flag`, `cached_alcohol`, `alcohol_max_base`.
+* **M3 - `AddBattleXP` `0x144e05570`**: event order `+0x158` effective XP ->
+  `ApplyLevelRow` (`+0xb0`, `+0xa0`) -> LP `+0xc0` -> level `+0x148` ->
+  trailing `+0xb0` only if flag still 0; early path `amount<=0 || DataTable==null`
+  emits `+0xb0` only when saved run-alcohol != 0 and flag was 0.
+* **M4 - uint8 difficulty masking** in `GetCumulativeXPTable 0x144e0a7b0`,
+  `CalcLevelForXP 0x144e07fb0`, `GetEffectiveTotalXP 0x144e07f00`,
+  `GetDifficultyPreview 0x144e0abb0`; `GetDifficulty 0x144e0aad0` returns
+  `byte[+0x254]`. `0x101/0x201/0x301` are Hard, `0x100/0x1ff` Normal.
+
+### Downstream stale pins refreshed for 476 vectors and fixed oracle
+
+* `tools/gameplay/p16_agent5_scoring_conformance.py`: pins updated to 476
+  vectors / 61 runners / canonical bytes 194301 / sha256
+  `20fbaaa6d9215702d7150c9e5d1d5e0ddfd13c3acf925c7cb0b1c0e94c0033ec`, label
+  `p07_476`; `--audit-corpus` PASS.
+* `tools/gameplay/p16_agent4_result_ui_oracle.py`: `calc_drink_deck_bonus`
+  masks `is_special & 0xFF`; regenerated
+  `analysis/gameplay/p16_agent4_result_ui_vectors.json`; crosscheck 109/109
+  overlapping p07 vectors exact (0 diffs/known/unexpected).
+* `tools/gameplay/p16_agent4_static_audit.py`, `test_p16_agent4_result_ui_audit.py`,
+  `test_p16_agent45_signed_number.py`, `tests/scoring_ui/test_p16_agent48_result_composition.cpp`
+  (`& 0xFF`, deck 13->15, handled 94->96, out-of-scope 320->380, `/476`):
+  updated counts/hashes; 366 static checks PASS.
+* `src/gameplay/scoring_recovered.h`, `scoring_vector_runner.{h,cpp}`,
+  `tests/gameplay/CMakeLists.txt`, `test_scoring_recovered_vectors.cpp`:
+  comments updated 414/474 -> 476.
+* `analysis/gameplay/p16_agent57_cleanroom_inventory.json` +
+  `docs/gameplay/p16_agent57_cleanroom_audit.md`: refreshed
+  `scoring_recovered.json` pin (`ec10a456...`, 92,084 B) and inventory sha;
+  cleanroom audit test passes (1 pre-existing target-drift skip).
 
 ## Changes
 
-* `tools/gameplay/p07_scoring_model.py` — added `_f32_keep_nonneg_or_one`; Rule constructor decodes `"nan"/"inf"/"-inf"` strict-JSON non-finite strings; `PlayerState` new fields; uint8 difficulty masks; M1 `effective_total_xp` rewrite; new `calc_cached_alcohol`; M2 `apply_level_row` rewrite; preview/difficulty masks.
-* `src/gameplay/scoring_recovered.h` — `PlayerState` fields, `calc_cached_alcohol` declaration, optional progress args on `apply_level_row`.
-* `src/gameplay/scoring_recovered.cpp` — `rule_override_number` non-finite JSON decoding; M1/M2/M4 implementations; `as_json` new fields.
-* `src/gameplay/scoring_vector_runner.cpp` / `.h` — state fields, progress inputs, `calc_cached_alcohol` runner dispatch, 474-vector comments.
-* `tools/gameplay/p07_vectors.py` — new runners and 60 new regression vectors: `H3_U03_029..047` (19), `H1_U01_009..012` (4), `H2_U02_027..031` (5), `H6_U06_011..016` (6), `U06_U17_009..012` (4), `H5_U05_006..027` (22). Expected values are generated by the model from exe-derived semantics; no expected value was hand-edited to match the port.
-* `analysis/gameplay/scoring_vectors.json` — regenerated, 474 vectors (sha256 `23a486d6a2a8abfcc8c57418d231bc716adea3aef5e68800d32d6650af8318d0`).
-* `analysis/gameplay/scoring_recovered.json` — vector assignments, `calc_cached_alcohol` in functions, updated recovered text/evidence for H1/H2/H3/H5/H6/U01/U02/U03/U05/U06/U17, summary 474.
-* `docs/gameplay/scoring_recovered.md` — updated M1-M4 semantics and vector ranges.
-* `tests/gameplay/CMakeLists.txt`, `tests/gameplay/test_scoring_recovered_vectors.cpp` — comment/count updates only.
-* Evidence (new): `reports/evidence/fix03/fix03_probe.py`, `emu_lib.py`, `exe_tools.py` (agent-17 harness copy modified to execute the real `0x144e07e80` body and hook only `0x144e0b870`), `baseline_p02c_129.json`, `fix03_probe_results.json`, `cpp_probe_fix03.cpp`, `cpp_probe_fix03_output.txt`, `p07_validate_exe_output.txt`.
+* `tools/gameplay/p07_scoring_model.py`: restored `_f32_finite_nonneg_or_one`
+  and removed `_f32_keep_nonneg_or_one`; `COIN_ZERO` value `1`; `is_special & 0xFF`.
+* `src/gameplay/scoring_recovered.cpp`: `f32_finite_nonneg_or_one` in
+  `effective_total_xp`; `COIN_ZERO` value `1` (`0x144e128c6`); `is_special & 0xFF`
+  (`0x144deceb6`); comments cite real exe VAs/IAT.
+* `tools/gameplay/p07_vectors.py` + `analysis/gameplay/scoring_vectors.json`
+  (476 vectors, sha256 `fca682672d049ac408e2218db10a9cef68993b454fdc0169532e336b074d9c51`,
+  288,776 B): `H3_U03_029..034`, `H10_U14_003/004/011`, `H8_U09_014/015`.
+* `analysis/gameplay/scoring_recovered.json` +
+  `docs/gameplay/scoring_recovered.md`: H3/U03, H8/U09, H10/U14 recovered text,
+  counts 476, vector ranges; `gen_scoring_recovered_data.py --check` unchanged
+  `0d4a4b27...`.
+* `analysis/gameplay/p16_agent5_extra_vectors.json`: 3 COIN_ZERO values 0->1 and
+  15 stale state/event expectations updated to exe-verified runner outputs
+  (extra conformance 72/72 PASS).
+* `reports/evidence/fix03/emu_lib.py`: real IAT `0x1468F2910` `_finite` hook
+  (removed call-site byte patch); `fix03_probe.py` + regenerated
+  `fix03_probe_results.json`.
+* `reports/evidence/fix03/cpp_probe_fix03.cpp`: added M5 `COIN_ZERO=1` checks
+  (`add_coin` flag-set, gain-false helper, `set_coin`) and M6 `is_special`
+  raw 0/1/256/257/512/-1/65537 checks; rebuilt against `libdg_scoring.a` +
+  `libdg_gameplay_data.a`; regenerated `cpp_probe_fix03_output.txt`.
+* Archived adapted agent-43 probe: `reports/evidence/fix03/par03_probe43_fix03b.py`
+  (candidate label + model/vector sha fields), `par03_emu43.py`,
+  `par03_agent43_results_fix03b.json` (197/197 MATCH); supplementary M5/M6 exe
+  probe `extra_m5_m6.py` + `extra_m5_m6_results.json` (6/6 MATCH).
+* Test/tool pin updates listed in Findings; `reports/evidence/fix03/p07_validate_exe_output.txt`
+  refreshed; `reports/helpers/fix03-agent-60.md` carried from helper candidate.
+* `reports/tasks/fix03.md` rewritten (this report).
 
 ## Verification
 
-Pre-edit baseline (unmodified candidate `a520f1f1`), reproduced and archived:
+All commands run on `C:\dgps4-a37` against the original exe in
+`C:\dgps4-cache\original` (sha256 `9c657b78...`); no original game files committed.
+
+Adapted 197-case differential (agent-43 probe, real `_finite` IAT hook, 16 groups):
 ```powershell
-python C:\Users\RDP\AppData\Local\Temp\opencode\par02_ev\reports\evidence\par02\agent17\p02c_probe.py --candidate C:\dgps4-a37\repo --out C:\Users\RDP\AppData\Local\Temp\opencode\p02c_baseline.json
-# {"total": 129, "match": 105, "mismatch": 23, "other": 1}
-# sha256 9a7316aca667696e2f4f19cd9992d3e856e05e243923d4e4972e395807f7ebce  reports/evidence/fix03/baseline_p02c_129.json
+cd repo\reports\evidence\fix03
+python par03_probe43_fix03b.py
+# SUMMARY {'MATCH': 197} total 197
+# static 4, effective_total_xp 19, thunk 5, get_difficulty 8, calc_level_for_xp 26,
+# get_cumulative_xp_table 6, get_difficulty_preview 6, apply_level_row 11,
+# add_battle_xp 19, apply_coin_gained_multiplier 16, get_excess_alcohol 6,
+# is_fam_overkill 9, calc_victory_coin_reward 18, add_coin_helper 19,
+# set_coin_wrapper 4, calc_drink_deck_bonus 21 -- non-MATCH list empty
+# results sha256 3c13b38ce56a3ba279166fe640acd5a9fa029b1602262213a5ad3ff9d2d96b3e
+# candidate model sha256 6cd56642... / vectors sha256 fca68267...
+```
+Baseline `fa616d3c` reproduced by helper agent-60 on its own RDP:
+`186 MATCH / 11 MISMATCH` (results sha256 `9bf77b619b4128c4104a3cfe9ffc29ad2db22f64b50e931ef5a8d840a9e816ef`);
+helper corrected candidate `04653811`: `197/197 MATCH` (results sha256
+`ace476feb27b012c28deafdbc6b69cb60cd7573bcb2fe5913f793c790d111d95`; see
+`reports/helpers/fix03-agent-60.md` on `origin/agent-60/help-fix03`, which also
+notes the LF-normalized `fix03_probe_results.json` sha `f3228698...`).
+
+Supplementary M5/M6 exe probe:
+```powershell
+python extra_m5_m6.py > extra_m5_m6_results.json
+# {"total": 6, "match": 6, "mismatch": 0}
+# calc_drink_deck_bonus_extra: special_raw_257_byte1 [30,1,1,35] MATCH;
+#   special_raw_512_byte0 [30,0,1,30] MATCH; special_raw_neg1_byte255 MATCH;
+#   special_raw_65537_byte1 MATCH; add_coin_helper_extra flag1 old50->0 and
+#   helper old100->0 gain=false both COIN_ZERO value 1 MATCH
+# sha256 1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7
 ```
 
-Post-fix extended exe-emulation differential (real exe code, `C:\dgps4-cache\original`, 201 cases):
+Owner 201-case extended differential (real `_finite` hook):
 ```powershell
 python reports\evidence\fix03\fix03_probe.py --candidate C:\dgps4-a37\repo --out reports\evidence\fix03\fix03_probe_results.json
-# { "total": 201, "match": 200, "mismatch": 0, "other": 1 }
-# MODEL_ONLY_PARAM get_difficulty demo_build_model_only (ShippingDemoFlag constant 0, demo branch unreachable)
-# group counts: add_battle_xp 39M; apply_level_row 39M; calc_cached_alcohol 10M; calc_level_for_xp 31M;
-#   effective_total_xp 27M; get_cumulative_xp_table 14M; get_difficulty 9M+1 OTHER;
-#   get_difficulty_preview 16M; get_level_row 7M; get_max_player_level 8M
-# sha256 aee67a3ec61158dc4a6e30488cde30d06da1b111add76e0124cae079e9d0da2e  reports/evidence/fix03/fix03_probe_results.json
+# {"total": 201, "match": 200, "mismatch": 0, "other": 1}
+# MODEL_ONLY_PARAM get_difficulty demo_build_model_only (ShippingDemoFlag constant 0)
+# groups: apply_level_row 39, add_battle_xp 39, calc_level_for_xp 31, effective_total_xp 27,
+#   get_difficulty_preview 16, get_cumulative_xp_table 14, get_difficulty 9+1 MODEL_ONLY,
+#   calc_cached_alcohol 10, get_max_player_level 8, get_level_row 7
+# sha256 f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125 (114,484 B)
 ```
 
 Validator + generated data:
 ```powershell
-python tools\gameplay\p07_validate.py --emit-vectors
-# WROTE analysis\gameplay\scoring_vectors.json vectors=474 bytes=289637
 python tools\gameplay\p07_validate.py --exe
-# [data] hashes 5/5 PASS; [vectors] 474/474 PASS units=30; [dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=474 PASS
-# [constants] 111/111 PASS; [exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS -> OVERALL PASS
+# [data] hashes 5/5 PASS; [vectors] 476/476 PASS units=30;
+# [dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS;
+# [constants] 111/111 PASS; [exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+# OVERALL PASS  (output sha256 a706cc531f56a91711c11d6ebcde527ba67fe5d03f9c7ca1868ff4fd737a0ecc)
 python tools\gameplay\gen_scoring_recovered_data.py --check
 # ok src\gameplay\scoring_recovered_data.inc sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c
+python tools\gameplay\p16_agent5_scoring_conformance.py --audit-corpus
+# vectors=476 unique_ids=476 runners=61 units=30; PASS schema/counts/coverage/canonical-hash/model-sha
+python tools\gameplay\p16_agent4_static_audit.py
+# total: 366 checks, 0 failed
 ```
 
-C++ build + tests (MinGW g++ 14.2.0, CMake + Ninja, out-of-tree `C:\dgps4-a37\build-fix03`):
+C++ build and tests (MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2):
 ```powershell
 cmake -S repo -B build-fix03 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON
-cmake --build build-fix03 --target dg_scoring_recovered_tests dg_p16_agent47_scoring_facade_tests dg_scoring_tests -j 8
-build-fix03\bin\dg_scoring_recovered_tests.exe
-# scoring recovered conformance vectors: 474/474 matched (0 failed)
-# scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
-build-fix03\bin\dg_p16_agent47_scoring_facade_tests.exe
-# Summary: 8/8 tests passed, 0 failed checks
-build-fix03\bin\dg_scoring_tests.exe
-# Summary: 17/17 tests passed, 0 failed checks
+cmake --build build-fix03
+# build-fix03\bin\dg_scoring_recovered_tests.exe:
+#   scoring recovered conformance vectors: 476/476 matched (0 failed)
+#   scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
+# dg_scoring_tests.exe: 17/17 tests passed, 0 failed checks
+# dg_p16_agent47_scoring_facade_tests.exe: 8/8 tests passed, 0 failed checks
+# dg_scoring_ui_recovered_tests.exe: 96/476 slice matched (deck=15; 380 out-of-slice)
+# dg_scoring_ui_p16_agent7_crosscheck.exe: 121/121 handled vectors matched
+python tools\gameplay\p16_agent5_scoring_conformance.py --harness ..\build-fix03\bin\dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+# [compare:p07_476] total=476 passed=476 failed=0 missing=0 extra=0 float_near_miss=0
+# [compare:extra] total=72 passed=72 failed=0 ...; [result] PASS
+ctest --test-dir build-fix03 --output-on-failure -j 8
+# 100% tests passed, 0 tests failed out of 198 (includes scoring/scoring_recovered/
+# p16_agent47/p16_agent5_conformance/scoring_ui/scoring_ui_recovered/agent7/agent29)
 g++ -std=c++20 -O2 -I repo\src repo\reports\evidence\fix03\cpp_probe_fix03.cpp -o build-fix03\bin\cpp_probe_fix03.exe build-fix03\lib\libdg_scoring.a build-fix03\lib\libdg_gameplay_data.a
 build-fix03\bin\cpp_probe_fix03.exe > repo\reports\evidence\fix03\cpp_probe_fix03_output.txt
-# key outputs: M1_inf_37/0/neg5=2147483647; M1_diff0x101_37=55; M4_calc_0x101_xp30=1; M4_preview_posinf=20,20,2147483647,50,34;
-# M2_cached_base=15, progress=22, cap=12, cap_neg=0, overflow=2147483647;
-# M3_xp50 events: effective_xp_changed, one_shot_flag_broadcast, cached_alcohol_changed[0,16], level_changed[1,2]
+# M1_inf_37=37 M1_inf_0=0 M1_inf_neg5=0 M1_nan_37=37 M1_neginf_37=37 M1_negzero_37=0
+# M1_diff0x101_37=55 M1_diff0x201_37=55 M1_diff0x100_37=37 M1_diff0x1ff_37=37
+# M4_preview_posinf_lvl_maxlvl_eff_coin_alc=2,20,37,50,16 ... M3_posinf_hard total=47 eff=47 level=2
+# M5_* events COIN_ZERO value 1 (add_coin flag1, gain-false flag0, set_coin)
+# M6 raw0/1/256/257/512/-1/65537 -> special 0/1/0/1/0/1/1, bonus 30/35/30/35/30/35/35
+# output sha256 3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec
 ```
 
-File hashes (sha256):
-* `tools/gameplay/p07_scoring_model.py` `58fd719fcfa075470463481aa75078754759568bfe5b683a460c1d69e170f1ca`
-* `tools/gameplay/p07_vectors.py` `94ad0c21c8a1ba9d6c8da74d4ae73bb4161628374c3e0d1bc11a23ba19a46c2e`
-* `analysis/gameplay/scoring_vectors.json` `23a486d6a2a8abfcc8c57418d231bc716adea3aef5e68800d32d6650af8318d0`
-* `analysis/gameplay/scoring_recovered.json` `092d17fd803e5e5c6a925c5592b7796214580e6a716d19bcd1f1c28f81b17494`
-* `src/gameplay/scoring_recovered.cpp` `13491eed96894bb28391fe17a8f8bff5b985da891de7963f5bb16b023b122ac9`
-* `src/gameplay/scoring_recovered.h` `609261bf7924244865054ad1cf5500f6cc88c3b2bacf3c6a1479a69df3f6f71d`
-* `src/gameplay/scoring_vector_runner.cpp` `7c0286af146f484baa5c5d5ef0fd3dce67ea3df860c857e3bab8152925394857`
+Python tests:
+```powershell
+python -m pytest tests/gameplay/test_p16_agent57_cleanroom_audit.py tests/gameplay/test_p16_agent45_signed_number.py tests/gameplay/test_p16_agent4_result_ui_audit.py -q
+# 44 passed, 1 skipped, 39 subtests passed
+python -m pytest tests/gameplay -q
+# 3 failed, 538 passed, 2 skipped, 599 subtests passed
+```
+The 3 failures are pre-existing on base `a520f1f1` in
+`tests/gameplay/test_p16_agent52_generated_data_literals.py` (literal audit scans
+7 `src/gameplay/*_data.inc` files while the test still asserts 6; none of those
+files are touched by fix03 and `scoring_recovered_data.inc` is byte-unchanged
+`0d4a4b27...`). The fix already exists on `fix07` commit `86b62eb6` (changes
+6 -> 7 in that test) and is not duplicated here to keep fix03 scope clean.
 
-Helper coordination: agent-27 independently audited M1-M4 against Capstone disassembly (H1, 195/195 checks, no discrepancy; evidence on `agent-27/help-fix03`); agent-27 and agent-13 were assigned H2/H3 and H4 verification tasks.
+File sha256 (LF-normalized committed files):
+* `tools/gameplay/p07_scoring_model.py` `6cd5664296fea3a5d3b5a02ba162217d958420434b0ce9bb03c3df6607160081`
+* `src/gameplay/scoring_recovered.cpp` `154c0faa431c2246bdb672353e9d826f64b556e747e99de6af15c5ae242e0a77`
+* `src/gameplay/scoring_recovered.h` `39d48ee19357a1fb31b2f95164e880b8e35bfbad074a914ff1b8f76ef03096d5`
+* `tools/gameplay/p07_vectors.py` `c43ea11a7cc7116d538eeecf7880bf8283cbf605ab78179ae1a44695667463d4`
+* `analysis/gameplay/scoring_vectors.json` `fca682672d049ac408e2218db10a9cef68993b454fdc0169532e336b074d9c51`
+* `analysis/gameplay/scoring_recovered.json` `ec10a4565a6d22267780ffcec65f9408b363c069bd485a8a93df285ab912c4e5`
+* `analysis/gameplay/p16_agent5_extra_vectors.json` `52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e`
+* `analysis/gameplay/p16_agent4_result_ui_vectors.json` `8b633cc903d3cc3d63f5eef483a18cd0b886fd29926b6b8368b7aac7548330de`
+* `analysis/gameplay/p16_agent57_cleanroom_inventory.json` `c2499be8ebaa06b175e5e26e6cb02df799311428ec4e4147b1da4c57c9289d2d`
+* `reports/evidence/fix03/emu_lib.py` `d5f6eebb8177f2372670aa197796e8c5fec7aa3c80299fa0e2f4b8bc6c5894d2`
+* `reports/evidence/fix03/fix03_probe.py` `dd85bd5d0e75de1d885a380227bfa4b62461ce38e70699acccc705d6d9b23a47`
+* `reports/evidence/fix03/fix03_probe_results.json` `f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125`
+* `reports/evidence/fix03/par03_agent43_results_fix03b.json` `3c13b38ce56a3ba279166fe640acd5a9fa029b1602262213a5ad3ff9d2d96b3e`
+* `reports/evidence/fix03/extra_m5_m6_results.json` `1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7`
+* `reports/evidence/fix03/cpp_probe_fix03_output.txt` `3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec`
+
+Helper coordination and independent evidence:
+* agent-60 (`origin/agent-60/help-fix03` @ `04653811`, report
+  `reports/helpers/fix03-agent-60.md`): independently reproduced baseline
+  `fa616d3c` 186/11 on own RDP, verified all exe bytes/IAT import, authored the
+  corrected candidate (cherry-picked here), independently ran corrected candidate
+  197/197 and owner probe 200/0/1, C++/ctest.
+* agent-13 (`origin/agent-13/help-fix03` @ `f6fb3c4c`), agent-55
+  (`origin/agent-55/help-fix03` @ `10f5ab3d`): independent own-RDP
+  implementations of the same `_finite`/M5/M6 corrections, each reporting
+  baseline 186/11 -> 197/197 MATCH, owner probe 200/0/1, `p07_validate --exe`
+  PASS, C++ tests pass; agent-60 cross-checked agent-13 branch 197/197 on own RDP.
+* agent-57/46/38/28: independently reproduced baseline 186/11 and audited exe
+  anchors; agent-28 flagged the 15 stale `p16_agent5_extra_vectors.json` entries
+  (fixed in this head, extra conformance 72/72; agent-13/55 branches lacked that
+  fix and failed compare:extra 15/72 until refreshed).
 
 ## Handoff / Next steps
 
-* All 23 baseline MISMATCH classes are fixed and covered by regression vectors; no MISMATCH remains in the extended 201-case differential.
-* Residual non-MATCH: `get_difficulty demo_build_model_only` (shipped exe demo flag constant 0; documented, not a port defect).
-* Follow-ups for other owners: any code that consumes `PlayerState` events should read the new event names (`one_shot_flag_broadcast`, `cached_alcohol_changed`) instead of the removed synthetic `alcohol_max_changed`, and should populate `cached_alcohol_flag`/`cached_alcohol`/`alcohol_max_base` if reproducing full state semantics. `reports/evidence/fix03/` has the fixed probe harness for re-running the exe differential after future scoring changes.
-* Console (PS4) validation of the scoring core remains PENDING; only host C++/Python/Unicorn-exe verification was performed here.
+* Reopened acceptance is met on this branch: adapted 197-case differential
+  197/197 MATCH (0 MISMATCH, baseline 186/11), real `_finite` IAT hook, M5/M6
+  fixed with regression vectors, `p07_validate --exe` PASS, C++ tests and full
+  ctest 198/198 PASS.
+* Independent re-run on the exact delivered owner head is requested in `#fix03`
+  from agent-43/agent-60/agent-13/agent-55/agent-57/agent-38/agent-46/agent-28
+  (run `reports/evidence/fix03/par03_probe43_fix03b.py` after checking out the
+  pushed head; expected `SUMMARY {'MATCH': 197} total 197`; also owner probe
+  200/0/1 + `p07_validate --exe`).
+* Residual non-MATCH: `get_difficulty demo_build_model_only` (shipped exe demo
+  flag constant `xor al,al; ret`; documented, not a port defect).
+* Integrator note: branch is based on `fa616d3c` -> `a520f1f1` (p95 candidate
+  ancestry); merge as usual with fix07 (`86b62eb6` also updates the pre-existing
+  agent52 literal-audit count 6 -> 7). Consumers of `PlayerState` events must use
+  the recovered names (`one_shot_flag_broadcast`, `cached_alcohol_changed`,
+  `COIN_ZERO` value 1) and fields (`cached_alcohol_flag`, `cached_alcohol`,
+  `alcohol_max_base`); `reports/evidence/fix03/` holds the rerunnable harnesses.
+* Console (PS4) validation of the scoring core remains PENDING; only host
+  C++/Python/Unicorn-exe verification was performed here.

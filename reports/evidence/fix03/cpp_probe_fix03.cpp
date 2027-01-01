@@ -1,4 +1,4 @@
-// fix03 C++ crosscheck probe for the recovered scoring runtime (M1-M4).
+// fix03 C++ crosscheck probe for the recovered scoring runtime (M1-M6).
 // Built out-of-tree against libdg_scoring.a + libdg_gameplay_data.a and run
 // against the Unicorn-exe differential expectations (fix03_probe_results.json).
 #include <cmath>
@@ -260,6 +260,57 @@ int main() {
   std::printf("M3_xp50_flag1_f1ec0_base5: f1e8=%lld events=", b6.cached_alcohol);
   print_events(b6);
   std::printf("\n");
+
+  // ---- M5: COIN_ZERO payload value = 1 (0x144e128c6 mov r8d,1) ----
+  PlayerState c1;
+  c1.coin = 50;
+  c1.broadcast_flag = 1;
+  add_coin(c1, -50, nullptr);
+  std::printf("M5_add_50_to_0_flag1: coin=%lld flag=%lld events=", c1.coin,
+              c1.broadcast_flag);
+  print_events(c1);
+  std::printf("\n");
+
+  PlayerState c2;
+  c2.coin = 100;
+  c2.broadcast_flag = 0;
+  add_coin(c2, -100, nullptr, false);
+  std::printf("M5_add_100_to_0_gain_false_flag0: coin=%lld flag=%lld events=",
+              c2.coin, c2.broadcast_flag);
+  print_events(c2);
+  std::printf("\n");
+
+  PlayerState c3;
+  c3.coin = 300;
+  c3.broadcast_flag = 1;
+  set_coin(c3, 0, nullptr);
+  std::printf("M5_set_300_to_0_flag1: coin=%lld events=", c3.coin);
+  print_events(c3);
+  std::printf("\n");
+
+  // ---- M6: is_special low-byte gate (0x144deceb6 cmp byte ptr [rsi+0x48],0) ----
+  auto deck_case = [](long long special, const char* label) {
+    JsonValue::Array comps;
+    JsonValue::Object plain;
+    plain["alcohol"] = JsonValue::make_number(10);
+    comps.push_back(JsonValue::make_object(plain));
+    JsonValue::Object sp;
+    sp["alcohol"] = JsonValue::make_number(20);
+    sp["is_special"] = JsonValue::make_number(static_cast<double>(special));
+    comps.push_back(JsonValue::make_object(sp));
+    const DrinkDeckBonus d =
+        calc_drink_deck_bonus(JsonValue::make_array(comps));
+    std::printf("M6_deck_%s: sum=%lld special=%lld same=%lld bonus=%lld\n",
+                label, d.sum_alcohol, d.special_count, d.same_alcohol_count,
+                d.bonus);
+  };
+  deck_case(0, "raw0");
+  deck_case(1, "raw1");
+  deck_case(256, "raw256_byte0");
+  deck_case(257, "raw257_byte1");
+  deck_case(512, "raw512_byte0");
+  deck_case(-1, "rawneg1_byte255");
+  deck_case(65537, "raw65537_byte1");
 
   return 0;
 }
