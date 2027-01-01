@@ -1,0 +1,11 @@
+[mem] baseline working_set=3452928 peak_working_set=3452928 private_usage=913408 pagefile_usage=913408
+[engine] mode=single initialize_ok=1 err= mounts=1 shared=0 packs=6 pack_bytes=203040514 entries=805 fonts=0 textures=0 story=0 audio=0 video=0 ui=0
+[reg] engine ptr=000001a4e65233c0 mounted=1 packs=6 pack_bytes=203040514 entries=805
+[mem] after_engine_mount working_set=209408000 peak_working_set=209854464 private_usage=206671872 pagefile_usage=206671872
+[reg] ports_adopted ptr=000001a4e65233c0 mounted=1 packs=6 pack_bytes=203040514 entries=805
+[adopt] adopted=1 same_ptr=1 engine_mounts=1
+[mem] after_ports_adopt working_set=209408000 peak_working_set=209854464 private_usage=206671872 pagefile_usage=206671872
+[shutdown] ports_keeps_registry_alive=1
+[reg] ports_after_engine_shutdown ptr=000001a4e65233c0 mounted=1 packs=6 pack_bytes=203040514 entries=805
+[mem] after_engine_shutdown_ports_holds working_set=209420288 peak_working_set=209854464 private_usage=206671872 pagefile_usage=206671872
+[mem] after_all_released working_set=4345856 peak_working_set=209854464 private_usage=1183744 pagefile_usage=1183744

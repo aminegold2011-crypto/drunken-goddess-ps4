@@ -184,9 +184,10 @@
   191,388,946 B) from `package-report.json`.
 - `reports/helpers/fix02-agent-4.md` — this helper report.
 - `reports/evidence/fix02/agent4/` — small evidence files only:
-  `measure_single.log`, `measure_double.log`, `measure_summary.json`,
+  `measure_single.txt`, `measure_double.txt`, `measure_summary.json`,
   `extras_audit.json`, `original_exe_evidence.json`, `build_verify.json`,
-  `ctest_6_targets.log`, `clang_syntax_review.log`. No original game files.
+  `ctest_6_targets.txt`, `clang_syntax_review.txt` (captured logs use `.txt`
+  because `.gitignore` excludes `*.log`). No original game files.
 - No C++ runtime behavior was changed: the owner's implementation passed
   review and all host checks. The branch `agent-4/help-fix02` is based on the
   owner's fix02 commit `d7f91cdf` so this helper commit applies directly on

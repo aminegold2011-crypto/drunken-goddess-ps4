@@ -1,0 +1,8 @@
+[mem] baseline working_set=3461120 peak_working_set=3461120 private_usage=921600 pagefile_usage=921600
+[engine] mode=double initialize_ok=1 err= mounts=1 shared=0 packs=6 pack_bytes=203040514
+[reg] engine ptr=000001a56ec45ce0 mounted=1 packs=6 pack_bytes=203040514 entries=805
+[mem] after_engine_mount working_set=209895424 peak_working_set=209895424 private_usage=207421440 pagefile_usage=207421440
+[ports] second_mount_ok=1 message=
+[reg] ports_second_mount ptr=000001a56ecfe830 mounted=1 packs=6 pack_bytes=203040514 entries=805
+[resident] distinct_registries=2 engine_packs=6 ports_packs=6 total_pack_bytes=406081028
+[mem] after_second_ports_mount working_set=414683136 peak_working_set=415412224 private_usage=412348416 pagefile_usage=412348416
