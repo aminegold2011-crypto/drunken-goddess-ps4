@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-34",
   "branch": "agent-34/session-log",
-  "latest": "20270101T025257Z-sesd30ff",
-  "updated_at": "2027-01-01T02:52:58Z",
+  "latest": "20270101T031632Z-sesd30cb",
+  "updated_at": "2027-01-01T03:16:33Z",
   "seasons": [
     {
       "id": "20261231T134101Z-sesd33ab",
@@ -60,6 +60,20 @@
       "json": "history/20270101T025257Z-sesd30ff.json",
       "md_bytes": 1251109,
       "json_bytes": 1337003
+    },
+    {
+      "id": "20270101T031632Z-sesd30cb",
+      "archived_at": "2027-01-01T03:16:32Z",
+      "session_id": "ses_d30cba474ffenMvI8sG3dT7f8i",
+      "title": "Save/load and progression persistence parity",
+      "reason": "task_complete:par07",
+      "run_id": "53078594746",
+      "session_updated": "2027-01-01T03:15:28Z",
+      "message_count": 52,
+      "md": "history/20270101T031632Z-sesd30cb.md",
+      "json": "history/20270101T031632Z-sesd30cb.json",
+      "md_bytes": 251867,
+      "json_bytes": 269548
     }
   ]
 }
