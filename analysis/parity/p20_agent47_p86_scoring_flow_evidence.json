@@ -16,17 +16,17 @@
       "checks_passed": "79/79",
       "command": "python -X utf8 tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
       "result": "PASS (p86 scoring/result transitions conform)",
-      "tool_default_hash": "1f78bbcd77032a08",
+      "tool_default_hash": "9d50ee33e2d3fa67",
       "unit_tests": "python -X utf8 -m unittest tests.parity.test_p20_agent47_scoring_flow_audit -> Ran 9 tests OK"
     },
     "evidence_policy": "The pre-p86 and owner-WIP sections above are kept verbatim as historical agent-47 evidence (pre-p86 trace audit). Current pins and results are in this fix12_p03c_refresh block.",
     "p20_full_playthrough": {
-      "body_records": 737,
-      "bytes": 100266,
+      "body_records": 768,
+      "bytes": 106417,
       "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
       "record_counts": {
-        "audio": 14,
-        "event": 564,
+        "audio": 13,
+        "event": 596,
         "header": 1,
         "input": 39,
         "save": 8,
@@ -36,37 +36,37 @@
         "ui": 32,
         "video": 2
       },
-      "records": 739,
+      "records": 770,
       "result_bound": 37,
       "result_status_rows": 4,
       "save_profile_bytes": 4623,
       "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
-      "session_entries": 566,
-      "session_ticks": 32,
-      "session_trace_hash": "1f78bbcd77032a08",
-      "sha256": "0ff5ad29e6a076cf0af2af58d5127212759e2e730096dfe4d688002e4657d05b"
+      "session_entries": 598,
+      "session_ticks": 153,
+      "session_trace_hash": "9d50ee33e2d3fa67",
+      "sha256": "615a75f6faae2b2e7d7bfc4665e1ccc0679673d75dfb2134f1e911a2c31794b1"
     },
     "r15_reference_trace": {
-      "add_coin_line": "365|20|add_coin|BustBartender|amount=1600 coin=0->1600",
-      "bytes_lf": 33880,
-      "entries": 566,
-      "hash": "1f78bbcd77032a08",
+      "add_coin_line": "368|20|add_coin|BustBartender|amount=1600 coin=0->1600",
+      "bytes_lf": 37568,
+      "entries": 598,
+      "hash": "9d50ee33e2d3fa67",
       "overkill_lines": [
         "82|5|overkill|Cheer|player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
         "169|10|overkill|Cheer|player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4",
         "255|15|overkill|Cheer|player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6",
         "350|20|overkill|Cheer|player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120",
-        "447|26|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
-        "540|31|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
+        "456|26|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
+        "558|152|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
       ],
       "path": "analysis/gameplay/r15_full_round_trace.txt",
       "recovered_basis": "BCS_ChobiCondition_FamOverkill 0x144d91550; IsFamOverkill 0x144df26b0; GetExcessAlcohol 0x144daa4d0; margin CDO +0xec=10; CalcVictoryCoinReward 0x144ded2b0 (base = 2*(player_intox + fam_intox) + 5*excess when excess >= 10, fam rule 1 MultiplyCostCoin x2 => 800*2=1600).",
-      "seed12345_bytes": 33612,
-      "seed12345_hash": "5f1362b3cb90180d",
-      "seed12345_sha256": "046e69218b49e6b965f247bcc20a34d85120f9f19113c1406b2113a4aac21302",
-      "sha256": "80425901baf9d7d1a3c1101ea9cd3b9aaccd568d87b3302fd9ca4e6a5fa15109",
-      "ticks": 32,
-      "victory_coin_line": "364|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved="
+      "seed12345_bytes": 37568,
+      "seed12345_hash": "0eda12d270a1dbc5",
+      "seed12345_sha256": "9fced2cf13e94757f4899f887d46c7a059cb7b3b5fcbc670f140bdd730db3c22",
+      "sha256": "d80cde7b222157c78d5a3cf6473fb52511beaafc549118f754682e4061637986",
+      "ticks": 153,
+      "victory_coin_line": "367|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved="
     },
     "tool_pins_after": {
       "ADD_COIN": {
@@ -74,11 +74,11 @@
         "coin_after": 1600,
         "coin_before": 0
       },
-      "P86_SEED12345_ENTRIES": 566,
-      "P86_SEED12345_HASH": "5f1362b3cb90180d",
-      "P86_SESSION_ENTRIES": 566,
-      "P86_SESSION_TICKS": 32,
-      "P86_SESSION_TRACE_HASH": "1f78bbcd77032a08",
+      "P86_SEED12345_ENTRIES": 598,
+      "P86_SEED12345_HASH": "0eda12d270a1dbc5",
+      "P86_SESSION_ENTRIES": 598,
+      "P86_SESSION_TICKS": 153,
+      "P86_SESSION_TRACE_HASH": "9d50ee33e2d3fa67",
       "VICTORY_COIN": {
         "base": 800,
         "coins": 1600,
@@ -103,7 +103,8 @@
         "unresolved": ""
       }
     },
-    "why": "fix12 P03-C wired the recovered IsFamOverkill/GetExcessAlcohol evaluation into CheerState (ctx.overkill_excess, battle_alcohol_score, trace action 'overkill' per Cheer) and RuntimeEngine RuntimeGameplayService::apply_battle_overkill; the r15/trace pins in p20_agent47_scoring_flow_audit.py were refreshed from the pre-fix p86/merged values to the current merged p95+fix12 golden."
+    "why": "fix12 P03-C wired the recovered IsFamOverkill/GetExcessAlcohol evaluation into CheerState (ctx.overkill_excess, battle_alcohol_score, trace action 'overkill' per Cheer) and RuntimeEngine RuntimeGameplayService::apply_battle_overkill; the r15/trace pins in p20_agent47_scoring_flow_audit.py were refreshed from the pre-fix p86/merged values to the current merged p95+fix12 golden.",
+    "refreshed_by": "agent-56 helper on merged fix12 tree (a50 base + a13 F3/F4 + a18 F5 + a60 F7); see fix12_merged_refresh"
   },
   "owner_wip_trace_audit_pre_p86": {
     "audit_checks": "68/79 passed, 11 failed",
@@ -192,5 +193,19 @@
   "task": "p20",
   "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
   "tool_audit_version": "p20-agent47-scoring-flow-v1",
-  "tool_tests": "tests/parity/test_p20_agent47_scoring_flow_audit.py (9 unittest cases, 79 checks on valid synthetic post-p86 trace)"
+  "tool_tests": "tests/parity/test_p20_agent47_scoring_flow_audit.py (9 unittest cases, 79 checks on valid synthetic post-p86 trace)",
+  "fix12_merged_refresh": {
+    "by": "agent-56 helper",
+    "command": "python -X utf8 tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+    "result": "checks passed: 79/79, RESULT: PASS",
+    "unit_tests": "python -X utf8 -m unittest tests.parity.test_p20_agent47_scoring_flow_audit -> Ran 9 tests OK",
+    "pins": {
+      "P86_SESSION_ENTRIES": 598,
+      "P86_SESSION_TICKS": 153,
+      "P86_SESSION_TRACE_HASH": "9d50ee33e2d3fa67",
+      "P86_SEED12345_ENTRIES": 598,
+      "P86_SEED12345_HASH": "0eda12d270a1dbc5"
+    },
+    "note": "fix12_p03c_refresh above was updated in place to the merged-tree values; the pre-p86 and owner-WIP blocks at the top remain historical agent-47 evidence."
+  }
 }

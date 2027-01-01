@@ -96,9 +96,9 @@
   "schema": "dg-p20-agent21-reference-flow-evidence-v1",
   "stages": {
     "bar_round": {
-      "entries": 566,
-      "ticks": 32,
-      "trace_hash": "1f78bbcd77032a08",
+      "entries": 598,
+      "ticks": 153,
+      "trace_hash": "9d50ee33e2d3fa67",
       "visited_states": 15
     },
     "boot": {
@@ -112,12 +112,12 @@
     },
     "driver": {
       "first_global_tick": 2556,
-      "last_global_tick": 3155,
-      "local_ticks": 600,
-      "records": 669
+      "last_global_tick": 3187,
+      "local_ticks": 632,
+      "records": 701
     },
     "driver_stage_events": {
-      "bar_round_steps": 566,
+      "bar_round_steps": 598,
       "menu_actions": 13,
       "search_events": 14
     },
@@ -146,7 +146,7 @@
   "trace": {
     "body_type_counts": {
       "audio": 1,
-      "event": 668,
+      "event": 700,
       "input": 59,
       "save": 4,
       "score": 5,
@@ -154,12 +154,12 @@
       "ui": 22,
       "video": 2
     },
-    "bytes": 138618,
+    "bytes": 146449,
     "deterministic": true,
     "final_screen": "title",
     "record_counts": {
       "audio": 1,
-      "event": 668,
+      "event": 700,
       "header": 1,
       "input": 59,
       "save": 4,
@@ -169,20 +169,20 @@
       "ui": 22,
       "video": 2
     },
-    "records": 786,
+    "records": 818,
     "runs": [
       {
         "boot_raw_bytes": 17553,
         "boot_records": 117,
         "boot_summary_result": "quit",
         "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
-        "bytes": 138618,
-        "driver_records": 669,
+        "bytes": 146449,
+        "driver_records": 701,
         "index": 1,
-        "records": 786,
+        "records": 818,
         "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
         "save_size": 3464,
-        "sha256": "fec307c7d19c8ca40c183ef9064547d0ac907d1981dc1fae1248bd2557a5b0e4",
+        "sha256": "85a3558603ca33970f120a69c5c7a31abe9deab9c11a99d8ecfbe6e88cd6ac94",
         "tick_offset": 2556
       },
       {
@@ -190,13 +190,13 @@
         "boot_records": 117,
         "boot_summary_result": "quit",
         "boot_trace_sha256": "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
-        "bytes": 138618,
-        "driver_records": 669,
+        "bytes": 146449,
+        "driver_records": 701,
         "index": 2,
-        "records": 786,
+        "records": 818,
         "save_sha256": "afdeda843b3271773d40b775477974c281255230bbaa86765139e312c2c0d73f",
         "save_size": 3464,
-        "sha256": "fec307c7d19c8ca40c183ef9064547d0ac907d1981dc1fae1248bd2557a5b0e4",
+        "sha256": "85a3558603ca33970f120a69c5c7a31abe9deab9c11a99d8ecfbe6e88cd6ac94",
         "tick_offset": 2556
       }
     ],
@@ -216,7 +216,7 @@
       "pause",
       "video"
     ],
-    "sha256": "fec307c7d19c8ca40c183ef9064547d0ac907d1981dc1fae1248bd2557a5b0e4",
+    "sha256": "85a3558603ca33970f120a69c5c7a31abe9deab9c11a99d8ecfbe6e88cd6ac94",
     "source": "port",
     "summary_result": "ok",
     "tick_rate": 60
