@@ -87,19 +87,20 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(second.ticks, 32ULL);
     // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
     // rebind + p87 level runtime + fix12 P03-C overkill wiring) was 568 trace
-    // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25)
-    // rebuilds the T26/T27 result flow from the original Kismet and decoded
-    // scripts: BustBartender (T26) marks the fam won, runs a single async
-    // CS_Battle_Win script (fam_won=false), shows WB_CoinFlip, executes the
-    // decoded commands (ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI /
-    // HideOverkillBonus / ShowLevelUp / StartSearchMode) and only then records
-    // Delay(3.0) / Out Coin UI / Turn.End / T26; the pre-F1/F2 T26 block had
-    // 10 rows (both scripts, mark_fam_won after coin), the recovered block has
-    // 19 rows (+9 = 577 entries, hash 9f4a407c8322093e). The T26 reward now
-    // comes from the decoded AddCoinBattleWin command: turn-4 Fam 118/6,
-    // excess 112, alcohol score 120, rule 1 x2 => base=800 coins=1600
-    // (coin 0->1600), matching the recovered p07/p86 model.
-    DG_CHECK_EQ(first.trace_hash, std::string("9f4a407c8322093e"));
+    // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25,
+    // polarity corrected per original MarkFamWon 0x144e0d530) rebuilds the
+    // T26/T27 result flow from the original Kismet and decoded scripts:
+    // BustBartender (T26) marks the fam won (returns TRUE on the fresh save),
+    // runs the single async CS_EVENT_010_00 script, shows WB_CoinFlip,
+    // executes the decoded commands (ShowOverkillBonus -> AddCoinBattleWin ->
+    // HideCoinUI / HideOverkillBonus / ShowLevelUp / StartSearchMode) and only
+    // then records Delay(3.0) / Out Coin UI / Turn.End / T26; the pre-F1/F2
+    // T26 block had 10 rows (both scripts, mark_fam_won after coin), the
+    // recovered block has 19 rows (+9 = 577 entries, hash 52befc0c2a90a8c3).
+    // The T26 reward comes from the decoded AddCoinBattleWin command: turn-4
+    // Fam 118/6, excess 112, alcohol score 120, rule 1 x2 => base=800
+    // coins=1600 (coin 0->1600), matching the recovered p07/p86 model.
+    DG_CHECK_EQ(first.trace_hash, std::string("52befc0c2a90a8c3"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -198,9 +199,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(577));
-    // Seed 12345 golden refreshed for the fix12 F1/F2 result flow (+9 rows,
-    // 577 entries, hash c8e8f9c22cebcee7).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("c8e8f9c22cebcee7"));
+    // Seed 12345 golden refreshed for the corrected F1/F2 result flow (+9 rows,
+    // 577 entries, hash 8f675a2b03515ec6).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("8f675a2b03515ec6"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

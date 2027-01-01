@@ -2102,25 +2102,30 @@ public:
         begin_gameplay_state(ctx, StateIndex::BustBartender, sm);
         ctx.last_bust_outcome = "BustBartender";
 
-        // fix12 F2 (agent-23/agent-46 Kismet evidence, original
-        // GA_MainGameState_BustBartender): K2_ActivateAbility @6117 gate ->
-        // Bust @6909 -> @4319 PlayerProgress->MarkFamWon() @4349 ->
-        // SwitchValue @4546 selects exactly ONE script (fam_won true ->
-        // CS_EVENT_010_00, false -> CS_Battle_Win) -> RunScriptAsync @4546 ->
-        // Activate @4926 -> Create WB_CoinFlip_C @4963 + AddToViewport(0)
-        // @5035. CalcVictoryCoinReward @1596 / AddCoin @1646 / Delay(3.0)
-        // @1687 / Out Coin UI @1485 / OnPressedAccept @1521 live in the later
-        // coin-UI continuation, so no coin is awarded before the script runs.
-        // The port drives that continuation from the script completion
-        // callback (a23 lifecycle probe contract) and executes the decoded
-        // result-script commands through scoring::plan_battle_coin_flow.
-        const bool was_fam_won = ctx.progress->fam_won();
-        ctx.progress->mark_fam_won();
-        ctx.record("mark_fam_won", name(), sm.tick_index(), "fam_won=true");
-        const std::string script_id = was_fam_won ? "CS_EVENT_010_00" : "CS_Battle_Win";
+        // fix12 F2 (agent-23/agent-46 Kismet evidence + original exe
+        // 0x144e0d530 MarkFamWon, confirmed independently by agent-53 and the
+        // agent-50 disasm probe): K2_ActivateAbility @6117 gate -> Bust @6909
+        // -> @4319 PlayerProgress->MarkFamWon() @4349 -> @4391 Temp_bool ->
+        // SwitchValue @4546 selects exactly ONE script: MarkFamWon()==true
+        // (bFamWon was 0, first win) -> CS_EVENT_010_00 (@4410); false
+        // (already won, bFamWon +0x1b8 != 0) -> CS_Battle_Win (@4429) ->
+        // RunScriptAsync @4546 -> Activate @4926 -> Create WB_CoinFlip_C
+        // @4963 + AddToViewport(0) @5035. CalcVictoryCoinReward @1596 /
+        // AddCoin @1646 / Delay(3.0) @1687 / Out Coin UI @1485 /
+        // OnPressedAccept @1521 live in the later coin-UI continuation, so no
+        // coin is awarded before the script runs. The port drives that
+        // continuation from the script completion callback (a23 lifecycle
+        // probe contract) and executes the decoded result-script commands
+        // through scoring::plan_battle_coin_flow.
+        const bool mark_fam_won_result = ctx.progress->mark_fam_won();
+        ctx.record("mark_fam_won", name(), sm.tick_index(),
+                   "MarkFamWon=" + bool_text(mark_fam_won_result) +
+                       " fam_won=true");
+        const std::string script_id =
+            mark_fam_won_result ? "CS_EVENT_010_00" : "CS_Battle_Win";
         ctx.record("script_select", name(), sm.tick_index(),
-                   "MarkFamWon=" + bool_text(was_fam_won) + " -> " + script_id +
-                       " (SwitchValue @4546)");
+                   "MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " +
+                       script_id + " (SwitchValue @4546)");
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_CoinFlip");
         }

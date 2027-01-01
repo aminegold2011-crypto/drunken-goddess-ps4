@@ -660,7 +660,11 @@ DG_TEST(r15_memory_services) {
 
         progress.set_lp(1);
         progress.set_run_alcohol_consumed(9);
-        progress.mark_fam_won();
+        // Original 0x144e0d530: first MarkFamWon sets bFamWon (+0x1b8) and
+        // returns TRUE; a second call sees it set and returns FALSE.
+        DG_CHECK(progress.mark_fam_won());
+        DG_CHECK(progress.fam_won());
+        DG_CHECK(!progress.mark_fam_won());
         progress.reset_progress_for_new_game();
         DG_CHECK_EQ(progress.get_lp(), 4);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
