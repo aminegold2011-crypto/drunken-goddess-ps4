@@ -1,0 +1,95 @@
+{
+ "schema": "tam12-agent26-candidate-provenance/1",
+ "candidate": "C:\\dgps4-a26\\work\\wt_a26_tam12_owner\\taming\\tam12\\candidate",
+ "bundle": {
+  "files": 452,
+  "bytes": 3949056,
+  "bundle_sha256": "82d38666faecb356a74984e74c04b57f85764c118540f480dc52c5d43d02b2aa",
+  "matches_owner_bundle_manifest": true,
+  "bundle_manifest_mismatch": [],
+  "bundle_manifest_extra": []
+ },
+ "manifest": {
+  "payload_files": 447,
+  "payload_bytes": 3778058,
+  "by_source": {
+   "tam05": 91,
+   "tam04": 94,
+   "tam02": 233,
+   "tam05-scene": 1,
+   "tam12-markers": 4,
+   "tam10": 12,
+   "tam11": 10,
+   "tam09": 2
+  },
+  "by_action": {
+   "add": 95,
+   "replace": 352
+  },
+  "all_payload_sha_and_provenance_ok": true,
+  "provenance_ok_by_source": {
+   "tam05": 91,
+   "tam04": 94,
+   "tam02": 233,
+   "tam05-scene": 1,
+   "tam12-markers": 4,
+   "tam10": 12,
+   "tam11": 10,
+   "tam09": 2
+  },
+  "provenance_mismatches": [],
+  "extra_payload_files": [],
+  "deletions": [
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shader.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shader.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shader.meta"
+  ],
+  "deletions_json_matches": true,
+  "labels": [
+   "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs",
+   "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs",
+   "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+   "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+  ],
+  "replacements": [
+   "Assets/Shader/UI_HeartSaturation.shader",
+   "Assets/Shader/UI_Multiply.shader"
+  ],
+  "tam05_raw_branch_guid_normalized_files": [
+   "Assets/Resources/fonts & materials/Bangers SDF Logo - URP.mat",
+   "Assets/Resources/fonts & materials/LiberationSans SDF - Metalic Green.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - HDRP Unlit.mat",
+   "Assets/Resources/fonts & materials/Roboto-Bold SDF - URP.mat",
+   "Assets/Resources/fonts & materials/Unity Atlas Material.mat",
+   "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Bloom.mat",
+   "Assets/Resources/fonts & materials/Unity SDF - HDRP LIT - Outline.mat",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP LIT.shadergraph.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-HDRP UNLIT.shadergraph.meta",
+   "Assets/Shader/TextMeshPro_SRP_TMP_SDF-URP Lit.shadergraph.meta"
+  ]
+ },
+ "markers": {
+  "candidate_cs_files": 261,
+  "hard_marker_files": {},
+  "active_markers_by_file_nonzero": {
+   "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs": 187,
+   "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs": 121,
+   "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs": 4,
+   "Assets/Scripts/Assembly-CSharp/MeasureManager.cs": 10,
+   "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs": 1476,
+   "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs": 412
+  },
+  "active_markers_total": 2210
+ },
+ "guards": {
+  "wip_partial_hash_matches_in_candidate": [],
+  "tam08_demoshowcase_files_in_candidate": [],
+  "source_collisions": {},
+  "lockerhotspot_from_tam11_ok": true,
+  "lockerhotspot_manifest_source": "tam11"
+ }
+}

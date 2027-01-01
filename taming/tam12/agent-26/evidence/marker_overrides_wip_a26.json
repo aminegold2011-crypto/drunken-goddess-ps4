@@ -1,0 +1,141 @@
+{
+ "schema": "tam12-agent26-marker-overrides-wip/1",
+ "wip_partial": "C:\\dgps4-a26\\work\\wt_a26_tam02\\taming\\tam02\\wip_partial\\Assets\\Scripts\\Assembly-CSharp",
+ "out": "C:\\taming\\a26\\marker_overrides_wip",
+ "il_source": {
+  "assembly": "taming/ExportedProject export AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+  "bytes": 3724800,
+  "sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+  "tool": "ilspycmd 11.3.0.10298 -il"
+ },
+ "hard_markers_before": 5,
+ "hard_markers_after": 0,
+ "active_markers_before": 2211,
+ "active_markers_after": 2194,
+ "files": [
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs",
+   "source": "tam02/wip_partial canonical compile fixture",
+   "source_sha256": "300f339b61b6a1c591324a753ffb71758a11b44912dd761e87b22f24995b4f81",
+   "out_sha256": "0d47e78f2cdbf30daeabefbe9211b9be3a1bde282d6b9ec616f8e92368d220d8",
+   "source_bytes": 42929,
+   "out_bytes": 42959,
+   "before": {
+    "hard": 1,
+    "hard_error_stmt": 1,
+    "active": {
+     "//IL_": 112,
+     "NoteDecompilerIssue": 58,
+     "Method not found @": 18
+    },
+    "active_total": 188
+   },
+   "after": {
+    "hard": 0,
+    "hard_error_stmt": 0,
+    "active": {
+     "//IL_": 112,
+     "NoteDecompilerIssue": 57,
+     "Method not found @": 18
+    },
+    "active_total": 187
+   },
+   "delta_hard": -1,
+   "delta_active_markers": -1,
+   "label": "PARTIAL_MARKER_CLEARED_WIP_FIXTURE"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "source": "tam02/wip_partial canonical compile fixture",
+   "source_sha256": "0272b34a075747a228e755f00ff75d2e151bc1f944a59444e2c805468c771d68",
+   "out_sha256": "ed2a249007cfb14cfa5121256f8fd3acd63ff58b78100001222196844e7df9eb",
+   "source_bytes": 24520,
+   "out_bytes": 24043,
+   "before": {
+    "hard": 1,
+    "hard_error_stmt": 1,
+    "active": {
+     "//IL_": 77,
+     "NoteDecompilerIssue": 38,
+     "Method not found @": 15
+    },
+    "active_total": 130
+   },
+   "after": {
+    "hard": 0,
+    "hard_error_stmt": 0,
+    "active": {
+     "//IL_": 72,
+     "NoteDecompilerIssue": 34,
+     "Method not found @": 15
+    },
+    "active_total": 121
+   },
+   "delta_hard": -1,
+   "delta_active_markers": -9,
+   "label": "PARTIAL_MARKER_CLEARED_WIP_FIXTURE"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs",
+   "source": "tam02/wip_partial canonical compile fixture",
+   "source_sha256": "cadeaa8bc35be027e5ffe4d0e7baf27757046300f9db9a1d36f8e125f3860c0a",
+   "out_sha256": "c2eee1c99169a31b5b2474621fc7ee556c1b7c27183395444308affcbb6dccd4",
+   "source_bytes": 528478,
+   "out_bytes": 527790,
+   "before": {
+    "hard": 2,
+    "hard_error_stmt": 2,
+    "active": {
+     "//IL_": 890,
+     "NoteDecompilerIssue": 414,
+     "Method not found @": 176
+    },
+    "active_total": 1480
+   },
+   "after": {
+    "hard": 0,
+    "hard_error_stmt": 0,
+    "active": {
+     "//IL_": 890,
+     "NoteDecompilerIssue": 408,
+     "Method not found @": 176
+    },
+    "active_total": 1474
+   },
+   "delta_hard": -2,
+   "delta_active_markers": -6,
+   "label": "PARTIAL_MARKER_CLEARED_WIP_FIXTURE"
+  },
+  {
+   "path": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs",
+   "source": "tam02/wip_partial canonical compile fixture",
+   "source_sha256": "a6eac8998552fcc61da1fd7f22e61a48dd0a31247d10c118672e1ea2498a03bf",
+   "out_sha256": "9a72a62cf96066d4dbffe690c66da80c92d3388f87b41de7c7cc676270d6ebfc",
+   "source_bytes": 82000,
+   "out_bytes": 82188,
+   "before": {
+    "hard": 1,
+    "hard_error_stmt": 1,
+    "active": {
+     "//IL_": 260,
+     "NoteDecompilerIssue": 121,
+     "Method not found @": 32
+    },
+    "active_total": 413
+   },
+   "after": {
+    "hard": 0,
+    "hard_error_stmt": 0,
+    "active": {
+     "//IL_": 260,
+     "NoteDecompilerIssue": 120,
+     "Method not found @": 32
+    },
+    "active_total": 412
+   },
+   "delta_hard": -1,
+   "delta_active_markers": -1,
+   "label": "PARTIAL_MARKER_CLEARED_WIP_FIXTURE"
+  }
+ ]
+}

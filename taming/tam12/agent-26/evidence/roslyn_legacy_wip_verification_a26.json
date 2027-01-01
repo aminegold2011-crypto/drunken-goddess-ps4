@@ -1,0 +1,337 @@
+{
+ "schema": "tam12-roslyn-verification/1",
+ "harness": {
+  "compile_script": "C:\\dgps4-a26\\work\\wt_a26_tam12_owner\\taming\\tam12\\tools\\compile_real.py",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "baseline_tree": "raw388 + tam02 delivered clean overrides + tam02 wip_partial compile fixture (tam02 pass5 integrated baseline, 388 sources)",
+  "after_tree": "baseline + tam09/tam10/tam11 clean overrides (latest clean wins) + optional tam12 marker overrides"
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 13934,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226,
+  "markers_total": 27540,
+  "per_code_top": {
+   "CS0030": 8244,
+   "CS1061": 1571,
+   "CS0019": 1384,
+   "CS0266": 874,
+   "CS0037": 798,
+   "CS0029": 360,
+   "CS0023": 234,
+   "CS1510": 82,
+   "CS1503": 77,
+   "CS1950": 43,
+   "CS1678": 32,
+   "CS1661": 29
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12203,
+  "files_with_errors": 118,
+  "files_zero_error": 270,
+  "files_zero_error_zero_markers": 249,
+  "markers_total": 24364,
+  "per_code_top": {
+   "CS0030": 7124,
+   "CS1061": 1301,
+   "CS0019": 1288,
+   "CS0266": 803,
+   "CS0037": 715,
+   "CS0029": 320,
+   "CS0023": 218,
+   "CS1503": 77,
+   "CS1510": 72,
+   "CS1950": 43,
+   "CS1678": 28,
+   "CS0165": 27
+  }
+ },
+ "delta": {
+  "errors": -1731,
+  "files_with_errors": -21,
+  "files_zero_error": 21,
+  "files_zero_error_zero_markers": 23,
+  "markers": -3176
+ },
+ "applied_overrides": 28,
+ "targets": {
+  "ActionEntryButton.cs": {
+   "source": "tam12-markers",
+   "before_errors": 121,
+   "after_errors": 118,
+   "before_markers": 188,
+   "after_markers": 187,
+   "delta_errors": -3,
+   "delta_markers": -1
+  },
+  "ActionOrderManager.cs": {
+   "source": "tam10",
+   "before_errors": 264,
+   "after_errors": 0,
+   "before_markers": 400,
+   "after_markers": 0,
+   "delta_errors": -264,
+   "delta_markers": -400
+  },
+  "ArinIdleTalk.cs": {
+   "source": "tam10",
+   "before_errors": 5,
+   "after_errors": 0,
+   "before_markers": 34,
+   "after_markers": 0,
+   "delta_errors": -5,
+   "delta_markers": -34
+  },
+  "ArinNextPanel.cs": {
+   "source": "tam12-markers",
+   "before_errors": 90,
+   "after_errors": 88,
+   "before_markers": 130,
+   "after_markers": 121,
+   "delta_errors": -2,
+   "delta_markers": -9
+  },
+  "CharacterInteractionMenu.cs": {
+   "source": "tam10",
+   "before_errors": 71,
+   "after_errors": 0,
+   "before_markers": 103,
+   "after_markers": 0,
+   "delta_errors": -71,
+   "delta_markers": -103
+  },
+  "ConfirmWindowManager.cs": {
+   "source": "tam10",
+   "before_errors": 8,
+   "after_errors": 0,
+   "before_markers": 6,
+   "after_markers": 0,
+   "delta_errors": -8,
+   "delta_markers": -6
+  },
+  "GambleRoulette.cs": {
+   "source": "tam11",
+   "before_errors": 2,
+   "after_errors": 0,
+   "before_markers": 20,
+   "after_markers": 0,
+   "delta_errors": -2,
+   "delta_markers": -20
+  },
+  "Lobby/DateSkip/CalendarGridUI.cs": {
+   "source": "tam09",
+   "before_errors": 287,
+   "after_errors": 0,
+   "before_markers": 476,
+   "after_markers": 0,
+   "delta_errors": -287,
+   "delta_markers": -476
+  },
+  "LockerMiniGame/LockerCutscene.cs": {
+   "source": "tam11",
+   "before_errors": 32,
+   "after_errors": 0,
+   "before_markers": 127,
+   "after_markers": 0,
+   "delta_errors": -32,
+   "delta_markers": -127
+  },
+  "LockerMiniGame/LockerHotspot.cs": {
+   "source": "tam11",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 0,
+   "after_markers": 0,
+   "delta_errors": 0,
+   "delta_markers": 0
+  },
+  "LockerMiniGame/WomenRoomGate.cs": {
+   "source": "tam10",
+   "before_errors": 42,
+   "after_errors": 0,
+   "before_markers": 77,
+   "after_markers": 0,
+   "delta_errors": -42,
+   "delta_markers": -77
+  },
+  "MTimingBar.cs": {
+   "source": "tam10",
+   "before_errors": 278,
+   "after_errors": 0,
+   "before_markers": 357,
+   "after_markers": 0,
+   "delta_errors": -278,
+   "delta_markers": -357
+  },
+  "PoseChangeTalk.cs": {
+   "source": "tam11",
+   "before_errors": 10,
+   "after_errors": 0,
+   "before_markers": 53,
+   "after_markers": 0,
+   "delta_errors": -10,
+   "delta_markers": -53
+  },
+  "Reception/Controllers/CommandExecutor.cs": {
+   "source": "tam12-markers",
+   "before_errors": 408,
+   "after_errors": 402,
+   "before_markers": 1480,
+   "after_markers": 1474,
+   "delta_errors": -6,
+   "delta_markers": -6
+  },
+  "Reception/Controllers/CommandRegistry.cs": {
+   "source": "tam10",
+   "before_errors": 46,
+   "after_errors": 0,
+   "before_markers": 186,
+   "after_markers": 0,
+   "delta_errors": -46,
+   "delta_markers": -186
+  },
+  "Reception/Controllers/DanaController.cs": {
+   "source": "tam10",
+   "before_errors": 45,
+   "after_errors": 0,
+   "before_markers": 57,
+   "after_markers": 0,
+   "delta_errors": -45,
+   "delta_markers": -57
+  },
+  "Reception/Controllers/OrderMenuBuilder.cs": {
+   "source": "tam10",
+   "before_errors": 3,
+   "after_errors": 0,
+   "before_markers": 29,
+   "after_markers": 0,
+   "delta_errors": -3,
+   "delta_markers": -29
+  },
+  "Reception/Controllers/TouchMenuBuilder.cs": {
+   "source": "tam11",
+   "before_errors": 2,
+   "after_errors": 0,
+   "before_markers": 8,
+   "after_markers": 0,
+   "delta_errors": -2,
+   "delta_markers": -8
+  },
+  "Reception/Data/CommandDefinition.cs": {
+   "source": "tam10",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 0,
+   "delta_errors": 0,
+   "delta_markers": -2
+  },
+  "Reception/UI/CommandBox.cs": {
+   "source": "tam10",
+   "before_errors": 70,
+   "after_errors": 0,
+   "before_markers": 144,
+   "after_markers": 0,
+   "delta_errors": -70,
+   "delta_markers": -144
+  },
+  "Reception/UI/HeartGauge.cs": {
+   "source": "tam11",
+   "before_errors": 1,
+   "after_errors": 0,
+   "before_markers": 12,
+   "after_markers": 0,
+   "delta_errors": -1,
+   "delta_markers": -12
+  },
+  "Reception/UI/StatusHeartsUI.cs": {
+   "source": "tam11",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 40,
+   "after_markers": 0,
+   "delta_errors": 0,
+   "delta_markers": -40
+  },
+  "Reception/Utils/DanaVoiceManager.cs": {
+   "source": "tam10",
+   "before_errors": 9,
+   "after_errors": 0,
+   "before_markers": 23,
+   "after_markers": 0,
+   "delta_errors": -9,
+   "delta_markers": -23
+  },
+  "TargetManager.cs": {
+   "source": "tam09",
+   "before_errors": 386,
+   "after_errors": 0,
+   "before_markers": 672,
+   "after_markers": 0,
+   "delta_errors": -386,
+   "delta_markers": -672
+  },
+  "WRMY/Lobby/HStatusPage.cs": {
+   "source": "tam12-markers",
+   "before_errors": 195,
+   "after_errors": 195,
+   "before_markers": 413,
+   "after_markers": 412,
+   "delta_errors": 0,
+   "delta_markers": -1
+  },
+  "WRMY/Lobby/HintTooltip.cs": {
+   "source": "tam11",
+   "before_errors": 75,
+   "after_errors": 0,
+   "before_markers": 167,
+   "after_markers": 0,
+   "delta_errors": -75,
+   "delta_markers": -167
+  },
+  "WRMY/Lobby/LobbyEasterEggs.cs": {
+   "source": "tam11",
+   "before_errors": 52,
+   "after_errors": 0,
+   "before_markers": 119,
+   "after_markers": 0,
+   "delta_errors": -52,
+   "delta_markers": -119
+  },
+  "WRMY/VersionLabel.cs": {
+   "source": "tam11",
+   "before_errors": 32,
+   "after_errors": 0,
+   "before_markers": 47,
+   "after_markers": 0,
+   "delta_errors": -32,
+   "delta_markers": -47
+  }
+ },
+ "targets_all_zero_err_zero_markers": false,
+ "error_regressions": [],
+ "marker_regressions": [],
+ "conservation": {
+  "total_error_delta": -1731,
+  "sum_target_error_delta": -1731,
+  "error_delta_conserved": true,
+  "total_marker_delta": -3176,
+  "sum_target_marker_delta": -3176,
+  "marker_delta_conserved": true,
+  "error_identical_before": true,
+  "marker_identical_before": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true
+ }
+}
