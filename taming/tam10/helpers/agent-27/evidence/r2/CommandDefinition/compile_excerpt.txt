@@ -1,0 +1,32 @@
+TAM10 agent-27 ROUND 2 CommandDefinition.cs compile evidence excerpt
+==============================================================================
+
+== Baseline (C:\taming\sub_r2_a27 = current C:\taming\work + round-1 CommandRegistry.cs +
+   round-1 WomenRoomGate.cs + agent-34 MTimingBar.cs from origin/agent-34/help-tam10 @18be8bc) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\sub_r2_a27 --log C:\taming\sub_r2_a27.log --json C:\taming\sub_r2_a27.json
+rc=1 sources=388 refs=167 errors=13506 files_with_errors=131 files_zero_error=257 files_zero_error_zero_markers=234 total_markers=26725
+Reception/Data/CommandDefinition.cs: errors=0 markers=2 log_lines=0
+
+Baseline command lines are the Cpp2IL note/comment markers in the original file:
+  (in old CommandDefinition.cs) //IL_003d: Expected VT, but got Obj
+  (in old CommandDefinition.cs) Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v26 @ stack_30+8]");
+
+== After reconstruction (C:\taming\sub_r2b_a27: copy of sub_r2_a27 with ONLY CommandDefinition.cs replaced) ==
+Command: python C:\taming\tools\compile_real.py --src C:\taming\sub_r2b_a27 --log C:\taming\sub_r2b_a27.log --json C:\taming\sub_r2b_a27.json
+rc=1 sources=388 refs=167 errors=13506 files_with_errors=131 files_zero_error=257 files_zero_error_zero_markers=235 total_markers=26723
+Reception/Data/CommandDefinition.cs: errors=0 markers=0 log_lines=0
+
+== Differential vs baseline (full JSONs committed as before.json and after.json) ==
+CHANGED Reception/Data/CommandDefinition.cs: errors 0 -> 0, markers 2 -> 0
+Files changed: 1 of 388 checked; errors delta +0 (13506 -> 13506); markers delta -2 (26725 -> 26723); zero_error_zero_markers 234 -> 235.
+rc=1 is expected: 131 untouched files still carry baseline compiler errors; CommandDefinition.cs has 0 errors and 0 markers.
+
+== Marker scan of delivered file (committed copy under repo/taming/tam10/helpers/agent-27) ==
+Reception/Data/CommandDefinition.cs: bytes=796 lines=43 sha256=c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40
+  marker counts: {'//IL_': 0, 'NoteDecompilerIssue': 0, 'Method not found @': 0, 'Cpp2IL': 0, 'NotImplementedException': 0} total_forbidden=0
+
+== Evidence file hashes ==
+evidence/r2/CommandDefinition/before.json: bytes=19685 sha256=52d64ae69b9fd9c25c7ecfa19337c350e5f305085e57804841dc36ee5b88c339
+evidence/r2/CommandDefinition/after.json: bytes=19685 sha256=7a712c3f31584fea32d1929572daab46f2eb54a550861433d8a874932f287ef2
+evidence/r2/CommandDefinition/CommandDefinition.il.txt: bytes=2542 sha256=e44682883409d432a405c1772085afc6c43ab06503a2fd1be2d5a569cdc227c8
+evidence/r2/CommandDefinition/NOTES.md: bytes=7363 sha256=46b726bc04652062c9668b1e1c2fc36776434869f81dfb5eb37942183cc2c6ff

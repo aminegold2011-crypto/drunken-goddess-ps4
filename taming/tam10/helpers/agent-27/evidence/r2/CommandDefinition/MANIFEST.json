@@ -1,0 +1,211 @@
+{
+  "task": "tam10",
+  "helper": "agent-27",
+  "owner": "agent-9",
+  "role": "helper",
+  "round": 2,
+  "branch": "agent-27/help-tam10",
+  "base_commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "round1_commit": "181328b4c20fe04135851029a6da9b43278ccd23",
+  "scope_note": "Round-2 addendum. Round-1 files (Reception/Controllers/CommandRegistry.cs, LockerMiniGame/WomenRoomGate.cs) and round-1 evidence under evidence/ are unchanged. This round delivers Reception/Data/CommandDefinition.cs (unowned dependency of CommandRegistry, not in the tam10/tam11 named-file lists or the owner 04:39Z partition; offered for owner overlay) and an independent review of agent-34's MTimingBar.cs.",
+  "delivered_files": {
+    "Reception/Data/CommandDefinition.cs": {
+      "path": "taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+      "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+      "bytes": 796,
+      "lines": 43,
+      "before_errors": 0,
+      "before_markers": 2,
+      "after_errors": 0,
+      "after_markers": 0
+    }
+  },
+  "baseline": {
+    "tree": "C:\\taming\\sub_r2_a27 = current C:\\taming\\work (388 sources, owner agent-9's clean OrderMenuBuilder.cs present) + round-1 CommandRegistry.cs + round-1 WomenRoomGate.cs + agent-34 MTimingBar.cs (origin/agent-34/help-tam10 @18be8bc, sha256 f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\sub_r2_a27 --log C:\\taming\\sub_r2_a27.log --json C:\\taming\\sub_r2_a27.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13506,
+    "files_with_errors": 131,
+    "files_zero_error": 257,
+    "files_zero_error_zero_markers": 234,
+    "total_markers": 26725,
+    "target": {
+      "Reception/Data/CommandDefinition.cs": {
+        "errors": 0,
+        "markers": 2,
+        "log_lines": 0
+      }
+    },
+    "compile_log": {
+      "bytes": 2488364,
+      "sha256": "c35dea3b1f71578df1791c22aa0768da11d251fe0d953804d9bfd600da290364"
+    }
+  },
+  "after": {
+    "tree": "C:\\taming\\sub_r2b_a27 (copy of sub_r2_a27 with ONLY Reception/Data/CommandDefinition.cs replaced)",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\sub_r2b_a27 --log C:\\taming\\sub_r2b_a27.log --json C:\\taming\\sub_r2b_a27.json",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13506,
+    "files_with_errors": 131,
+    "files_zero_error": 257,
+    "files_zero_error_zero_markers": 235,
+    "total_markers": 26723,
+    "target": {
+      "Reception/Data/CommandDefinition.cs": {
+        "errors": 0,
+        "markers": 0,
+        "log_lines": 0
+      }
+    },
+    "compile_log": {
+      "bytes": 2502919,
+      "sha256": "040e4f5438df69ee942473204771e3a9a61daa6d8b08fe10f2249c2320fa6646"
+    }
+  },
+  "delta": {
+    "errors": 0,
+    "markers": -2,
+    "files_zero_error_zero_markers": 1,
+    "files_changed": 1
+  },
+  "regressions": {
+    "changed_files": [
+      "Reception/Data/CommandDefinition.cs"
+    ],
+    "other_files_checked": 387,
+    "other_files_with_changed_error_counts": 0,
+    "other_files_with_changed_marker_counts": 0,
+    "other_387_files_identical": true
+  },
+  "marker_scan_delivered_file": {
+    "Reception/Data/CommandDefinition.cs": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "Cpp2IL": 0,
+      "NotImplementedException": 0,
+      "total": 0
+    }
+  },
+  "il_evidence": {
+    "source": "C:\\taming\\il\\CommandDefinition.il.txt (committed as evidence/r2/CommandDefinition/CommandDefinition.il.txt)",
+    "dll": "Assembly-CSharp.dll sha256 2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D (copied from agent-9's C:\\taming\\dll; NOT committed)",
+    "tool": "ilspycmd 11.3.0.10298",
+    "rva": "0xded74",
+    "method": "public CommandDefinition(string id, string labelKey, CommandCategory category, int costSeconds, ReactionThreshold reaction, bool isLewd = true)",
+    "param_default_line": ".param [6] = bool(true) (IL line 32)",
+    "code_size": "85 (0x55)",
+    "il_file": {
+      "bytes": 2542,
+      "lines": 77,
+      "sha256": "e44682883409d432a405c1772085afc6c43ab06503a2fd1be2d5a569cdc227c8"
+    },
+    "damage_handled": [
+      "IL_0020 ldloc 4 (int32 local [4]) -> parameter costSeconds (IL lines 57-59)",
+      "IL_0034 ldloc 6 (object local [6]) -> parameter reaction (IL lines 63-65)",
+      "IL_004b ldloc 5 (bool local [5]) -> parameter isLewd (IL lines 71-73)",
+      "IL_003d-0049 Cpp2IL NoteDecompilerIssue artifact removed (2 active markers removed)"
+    ],
+    "hypothesis_items": []
+  },
+  "mtimingbar_review": {
+    "reviewed_artifact": "taming/tam10/helpers/agent-34/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+    "reviewed_branch": "origin/agent-34/help-tam10",
+    "reviewed_commit": "18be8bc25f3b4bbd7407269a9036345b52e17fdf",
+    "reviewed_sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+    "reviewed_bytes": 11032,
+    "reviewed_lines": 400,
+    "verdict": "PASS - no placeholder, stub, fake pass or regression; inferred presentation constants explicitly disclosed in agent-34 NOTES",
+    "independent_compile": {
+      "tree": "C:\\taming\\sub_r2_a27 = sub_a27 + agent-34 MTimingBar.cs only",
+      "errors": 13506,
+      "files_with_errors": 131,
+      "files_zero_error": 257,
+      "files_zero_error_zero_markers": 234,
+      "total_markers": 26725,
+      "vs_sub_a27": "only MTimingBar.cs changed: errors 278 -> 0, markers 357 -> 0; other 387 files identical",
+      "target_after": {
+        "errors": 0,
+        "markers": 0,
+        "log_lines": 0
+      }
+    },
+    "review_file": {
+      "bytes": 7104,
+      "lines": 116,
+      "sha256": "7569923b5e1edfd4778e2b1331e0b5685c19f59336714521e6b4e50cdc76653c",
+      "note": "independent IL spot-check review"
+    },
+    "delivered_copy": {
+      "bytes": 11032,
+      "lines": 400,
+      "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "note": "verbatim copy of agent-34 delivered artifact for audit"
+    }
+  },
+  "evidence_files": {
+    "evidence/r2/CommandDefinition/before.json": {
+      "bytes": 19685,
+      "lines": 565,
+      "sha256": "52d64ae69b9fd9c25c7ecfa19337c350e5f305085e57804841dc36ee5b88c339",
+      "note": "raw compile JSON from C:\\taming\\sub_r2_a27.json (fresh re-run)"
+    },
+    "evidence/r2/CommandDefinition/after.json": {
+      "bytes": 19685,
+      "lines": 565,
+      "sha256": "7a712c3f31584fea32d1929572daab46f2eb54a550861433d8a874932f287ef2",
+      "note": "raw compile JSON from C:\\taming\\sub_r2b_a27.json (fresh re-run)"
+    },
+    "evidence/r2/CommandDefinition/compile_excerpt.txt": {
+      "bytes": 2731,
+      "lines": 32,
+      "sha256": "b9f03e8122f935bb12d1846111b897925c76cf61ceb9c306a1a4c26c9e3b49b2",
+      "note": "human-readable before/after summary, marker scan, hashes"
+    },
+    "evidence/r2/CommandDefinition/NOTES.md": {
+      "bytes": 7363,
+      "lines": 129,
+      "sha256": "46b726bc04652062c9668b1e1c2fc36776434869f81dfb5eb37942183cc2c6ff",
+      "note": "IL mapping, damage handled, verification summary"
+    },
+    "evidence/r2/CommandDefinition/CommandDefinition.il.txt": {
+      "bytes": 2542,
+      "lines": 77,
+      "sha256": "e44682883409d432a405c1772085afc6c43ab06503a2fd1be2d5a569cdc227c8",
+      "note": "ILSpy -il disassembly of Reception.Data.CommandDefinition (77 lines)"
+    },
+    "review/MTimingBar_agent34_independent_review.md": {
+      "bytes": 7104,
+      "lines": 116,
+      "sha256": "7569923b5e1edfd4778e2b1331e0b5685c19f59336714521e6b4e50cdc76653c",
+      "note": "independent review of agent-34 MTimingBar.cs"
+    },
+    "review/MTimingBar_agent34_delivered_copy.cs": {
+      "bytes": 11032,
+      "lines": 400,
+      "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "note": "verbatim copy of reviewed MTimingBar.cs (sha256 f4e205db...a271)"
+    }
+  },
+  "inferred_items": {
+    "CommandDefinition.cs": [
+      "none - the three lost loads map 1:1 to same-named/same-typed ctor parameters (HYPOTHESIS only their identity, documented above)"
+    ],
+    "MTimingBar.cs_review_note": [
+      "agent-34 inferred presentation-only details where Cpp2IL dropped math/color/vector operands (cosine sweep easing, Mathf.Lerp needle x, full-stretch rects, zone anchors (start,0)/(end,1), white/black colors, MiddleCenter alignment, 4f needle width, unused Stretch helper body); all disclosed as Inferred in agent-34 NOTES and not presented as IL facts; control flow/strings/state machine/input gate are IL-backed"
+    ]
+  },
+  "blockers": {
+    "external": [
+      "Original Windows GameAssembly.dll is not available on this RDP; CommandRegistry ctor arg values lost at 0x18044ED40 remain HYPOTHESIS defaults (cost 5, default ReactionThreshold, isLewd true; tempo 0) as documented in round-1 NOTES."
+    ],
+    "for_this_round": []
+  },
+  "compiler": {
+    "tool": "C:\\taming\\tools\\compile_real.py",
+    "compiler_package": "Roslyn via dotnet/csc with C:\\taming\\unityrefs\\refs2 (166 DLLs + 1 extra ref = 167 refs) and C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+    "rc_explanation": "compile_real.py returns rc=1 because 131 untouched files still carry 13506 baseline compiler errors; CommandDefinition.cs has 0 errors and 0 markers and 0 log lines"
+  }
+}

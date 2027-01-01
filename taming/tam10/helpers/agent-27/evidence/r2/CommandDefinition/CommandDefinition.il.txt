@@ -1,0 +1,77 @@
+// IL code: Assembly-CSharp
+.class public auto ansi beforefieldinit Reception.Data.CommandDefinition
+	extends [mscorlib]System.Object
+{
+	// Fields
+	.field public string id
+	.field public string labelKey
+	.field public valuetype Reception.Data.CommandCategory category
+	.field public int32 costSeconds
+	.field public valuetype Reception.Data.ReactionThreshold reaction
+	.field public bool isLewd
+	.field public int32 arousalDelta
+	.field public int32 orgasmDelta
+	.field public int32 suspicionDelta
+	.field public int32 expDelta
+	.field public int32 cumshotDelta
+	.field public int32 workProgressDelta
+	.field public bool isContinuous
+	.field public valuetype [mscorlib]System.Nullable`1<valuetype Reception.Data.TouchCategory> touchCategory
+
+	// Methods
+	.method public hidebysig specialname rtspecialname 
+		instance void .ctor (
+			string id,
+			string labelKey,
+			valuetype Reception.Data.CommandCategory category,
+			int32 costSeconds,
+			valuetype Reception.Data.ReactionThreshold reaction,
+			[opt] bool isLewd
+		) cil managed 
+	{
+		.param [6] = bool(true)
+		// Method begins at RVA 0xded74
+		// Header size: 12
+		// Code size: 85 (0x55)
+		.maxstack 0
+		.locals init (
+			[0] string,
+			[1] valuetype Reception.Data.CommandCategory,
+			[2] string,
+			[3] class Reception.Data.CommandDefinition,
+			[4] int32,
+			[5] bool,
+			[6] object
+		)
+
+		IL_0000: ldarg.0
+		IL_0001: call instance void [mscorlib]System.Object::.ctor()
+		IL_0006: ldarg.0
+		IL_0007: ldarg id
+		IL_000b: stfld string Reception.Data.CommandDefinition::id
+		IL_0010: br IL_0015
+
+		IL_0015: ldarg.0
+		IL_0016: ldarg labelKey
+		IL_001a: stfld string Reception.Data.CommandDefinition::labelKey
+		IL_001f: ldarg.0
+		IL_0020: ldloc 4
+		IL_0024: stfld int32 Reception.Data.CommandDefinition::costSeconds
+		IL_0029: ldarg.0
+		IL_002a: ldarg category
+		IL_002e: stfld valuetype Reception.Data.CommandCategory Reception.Data.CommandDefinition::category
+		IL_0033: ldarg.0
+		IL_0034: ldloc 6
+		IL_0038: stfld valuetype Reception.Data.ReactionThreshold Reception.Data.CommandDefinition::reaction
+		IL_003d: ldstr "Unmanaged memory load: [v26 @ stack_30+8]"
+		IL_0042: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0047: ldc.i4.0
+		IL_0048: conv.i
+		IL_0049: pop
+		IL_004a: ldarg.0
+		IL_004b: ldloc 5
+		IL_004f: stfld bool Reception.Data.CommandDefinition::isLewd
+		IL_0054: ret
+	} // end of method CommandDefinition::.ctor
+
+} // end of class Reception.Data.CommandDefinition

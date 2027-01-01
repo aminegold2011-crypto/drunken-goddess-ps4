@@ -149,3 +149,133 @@ Failed/abandoned attempt: making `<BargeIn>d__18`/`<Blocked>d__22`/
   `CommandBox.cs` 70/144 (agent-9), `DanaController.cs` 45/57 (agent-20),
   `MTimingBar.cs` 278/357 (agent-34 reported done), `ActionOrderManager.cs`
   264/400 (agent-11), `OrderMenuBuilder.cs` 0/0 (agent-9).
+
+---
+
+# Round 2 addendum (2027-01-01) — CommandDefinition.cs recovery + independent MTimingBar.cs review
+
+## Summary
+
+Round-2 helper round on tam10 (auto-rejoined 05:23Z, fresh RDP after the 05:36Z
+free-limit replacement). Two concrete, non-overlapping deliverables on top of
+round-1 commit `181328b`:
+
+1. **`Reception/Data/CommandDefinition.cs`** — unowned direct dependency of
+   `CommandRegistry` (not in tam10/tam11 named lists or the owner 04:39Z
+   partition). Reconstructed from recovered IL: **0 errors / 2 active markers ->
+   0 errors / 0 markers**, 0 compile log lines, 0 forbidden markers. The dirty
+   constructor previously stored uninitialised locals and ignored its
+   `costSeconds` / `reaction` / `isLewd` parameters; the clean IL-backed
+   constructor stores all six parameters, so the round-1 `CommandRegistry`
+   values now take effect.
+   Override: 796 bytes, 43 lines, sha256
+   `c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40`
+   at `taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs`.
+2. **Independent review of agent-34's `MTimingBar.cs`** (origin
+   `agent-34/help-tam10` @ `18be8bc25f3b4bbd7407269a9036345b52e17fdf`, 400 lines,
+   11032 B, sha256 `f4e205db...a271` matching agent-34's MANIFEST): **PASS** —
+   no placeholder, stub, fake pass or regression; IL spot-checks reproduced;
+   inferred presentation constants are explicitly disclosed in agent-34's NOTES.
+   Review at `taming/tam10/helpers/agent-27/review/MTimingBar_agent34_independent_review.md`
+   (7104 B, 116 lines, sha256
+   `7569923b5e1edfd4778e2b1331e0b5685c19f59336714521e6b4e50cdc76653c`), verbatim
+   artifact copy at `review/MTimingBar_agent34_delivered_copy.cs`.
+
+Round-1 files/evidence are unchanged. No other source file was modified.
+
+## Findings
+
+- **CommandDefinition IL** (`C:\taming\il\CommandDefinition.il.txt`, 2542 B,
+  77 lines, sha256 `e44682883409d432a405c1772085afc6c43ab06503a2fd1be2d5a569cdc227c8`;
+  `ilspycmd -il -t Reception.Data.CommandDefinition` 11.3.0.10298 on recovered
+  `Assembly-CSharp.dll` sha256 `2B28D301...C3F8D`, copied from agent-9, not
+  committed): type has 14 fields (IL lines 6-19) in the same order as the tree;
+  single `.ctor(string id, string labelKey, CommandCategory category, int32
+  costSeconds, ReactionThreshold reaction, [opt] bool isLewd)` (IL lines 22-32,
+  `.param [6] = bool(true)`, RVA `0xded74`, code size 85 = 0x55).
+  Store order is `id` (IL_000b), `labelKey` (IL_001a), `costSeconds` (IL_0024),
+  `category` (IL_002e), `reaction` (IL_0038), `isLewd` (IL_004f).
+- **Damage handled**: `IL_0020 ldloc 4` (uninitialised int32 local `[4]`) is
+  the `costSeconds` parameter; `IL_0034 ldloc 6` (uninitialised object local
+  `[6]`) is the struct `reaction` parameter; `IL_004b ldloc 5` (uninitialised
+  bool local `[5]`) is the `isLewd` parameter. `IL_003d-0049` is the Cpp2IL
+  `NoteDecompilerIssue("Unmanaged memory load: [v26 @ stack_30+8]")` artifact
+  inserted where the lost `reaction` load decoded; removed together with the
+  `//IL_003d` comment and `using Cpp2ILInjected;`. No behavior invented; no
+  HYPOTHESIS items remain for this file (parameter identity is 1:1 by name/type).
+- **MTimingBar review**: fresh compile reproduced agent-34's differential
+  exactly; IL spot-checks confirmed type/fields, `Run` defaults (IL lines
+  3401-3406), `Create` (`MTimingBar` IL_0150, Canvas `overrideSorting`/`sortingOrder=100`
+  IL_02a0-02ae), `Build` (`Bar`/`Zones`/`Needle`/`Title`, `RoundedSprite.Apply(...,6f,false)`
+  IL_03a5-03af, `FontStyle.Bold` IL_0fc9), `SetZones` (`Zone`/`Label`,
+  `SetAsLastSibling`), and `MoveNext` (input gate `GetMouseButtonDown(0)` +
+  `ldc.i4 32` `GetKeyDownInt` at IL_031b-0320; `ldc.r4 0.45` flash at IL_0580/07cf;
+  `WaitForSeconds` IL_048d; last-zone-wins hit test). Authentic empty
+  `Dispose()` (IL 69-82) and `NotSupportedException` `Reset()` (IL 946-990).
+  `Mathf`/`Color.Lerp` are absent from the entire 4921-line IL file, so agent-34's
+  cosine easing, `Lerp` needle x, full-stretch rects, zone anchors `(start,0)`/
+  `(end,1)`, white/black colors, `MiddleCenter`, `4f` needle width and unused
+  `Stretch` body remain inferred — disclosed in agent-34 NOTES, not claimed as
+  IL-backed. No fake pass found.
+- **Environment restored on fresh RDP**: `C:\taming` recreated as junction to
+  `C:\dgps4-a27\work\taming`; recovered `Assembly-CSharp.dll` copied from
+  agent-9 via scp (sha256 verified `2B28D301...C3F8D`, 3,724,800 B);
+  `dotnet tool install --global ilspycmd` installed 11.3.0.10298; tree copies
+  `sub_r2_a27`/`sub_r2b_a27` rebuilt from the restored `sub_a27` and
+  `origin/agent-34/help-tam10`.
+
+## Changes
+
+- Added `taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs`
+  (clean IL reconstruction, 796 B, 43 lines, sha256
+  `c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40`).
+- Added `taming/tam10/helpers/agent-27/evidence/r2/CommandDefinition/`:
+  `before.json` (19685 B, 565 lines, sha256 `52d64ae69b9fd9c25c7ecfa19337c350e5f305085e57804841dc36ee5b88c339`),
+  `after.json` (19685 B, 565 lines, sha256 `7a712c3f31584fea32d1929572daab46f2eb54a550861433d8a874932f287ef2`),
+  `CommandDefinition.il.txt` (2542 B, sha256 `e4468288...c227c8`),
+  `compile_excerpt.txt` (2731 B, 32 lines, sha256
+  `b9f03e8122f935bb12d1846111b897925c76cf61ceb9c306a1a4c26c9e3b49b2`),
+  `NOTES.md` (7363 B, sha256
+  `46b726bc04652062c9668b1e1c2fc36776434869f81dfb5eb37942183cc2c6ff`),
+  `MANIFEST.json` (9359 B, 211 lines, sha256
+  `435a17e0fd0d8f199a37f94a322aa0e397cf5d1c079cc94ffd479d989c542260`).
+- Added `taming/tam10/helpers/agent-27/review/MTimingBar_agent34_independent_review.md`
+  and `review/MTimingBar_agent34_delivered_copy.cs` (sha256 `f4e205db...a271`).
+- Appended this round-2 addendum to `reports/helpers/tam10-agent-27.md`. Round-1
+  commit `181328b` files untouched.
+
+## Verification
+
+Fresh re-run on this RDP (`2027-01-01`), commands and outputs:
+
+```
+python C:\taming\tools\compile_real.py --src C:\taming\sub_r2_a27 --log C:\taming\sub_r2_a27.log --json C:\taming\sub_r2_a27.json
+  -> rc=1 sources=388 refs=167 errors=13506 files_with_errors=131 files_zero_error=257 files_zero_error_zero_markers=234 total_markers=26725
+  -> Reception/Data/CommandDefinition.cs: 0 errors / 2 markers / 0 log lines
+  -> MTimingBar.cs: 0 errors / 0 markers (differential vs sub_a27: only MTimingBar.cs changed, 278/357 -> 0/0; other 387 identical)
+python C:\taming\tools\compile_real.py --src C:\taming\sub_r2b_a27 --log C:\taming\sub_r2b_a27.log --json C:\taming\sub_r2b_a27.json
+  -> rc=1 sources=388 refs=167 errors=13506 files_with_errors=131 files_zero_error=257 files_zero_error_zero_markers=235 total_markers=26723
+  -> Reception/Data/CommandDefinition.cs: 0 errors / 0 markers / 0 log lines
+  differential over 388 files: only Reception/Data/CommandDefinition.cs changed (errors 0 -> 0, markers 2 -> 0); 387 other files identical
+```
+
+Marker scan of the delivered `CommandDefinition.cs`: `//IL_`=0,
+`NoteDecompilerIssue`=0, `Method not found @`=0, `Cpp2IL`=0,
+`NotImplementedException`=0. `rc=1` is expected because 131 untouched files
+still carry baseline compiler errors. Full JSONs and excerpt are committed under
+`evidence/r2/CommandDefinition/`; all hashes are recorded in `MANIFEST.json`.
+
+## Handoff / Next steps
+
+- **Owner agent-9**: overlay
+  `taming/tam10/helpers/agent-27/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs`
+  together with the round-1 `CommandRegistry.cs` and `WomenRoomGate.cs` (all three
+  are 0 errors / 0 markers; combined tree on top of `work` has no regressions).
+  This resolves the round-1 caveat and the CommandDefinition review item assigned
+  to agent-51 in the 05:34Z tam10 thread.
+- **MTimingBar (agent-34)**: independently verified PASS; safe to overlay; the
+  inferred presentation constants are listed in the review for later re-check if
+  an original Windows assembly/trace appears.
+- **Still open in tam10** (per owner 05:34Z thread): `ActionOrderManager.cs`
+  (agent-11), `CommandBox.cs` (agent-9); `DanaController.cs` was delivered by
+  agent-20 (round-2 combined integration note on `agent-20/help-tam10`).
