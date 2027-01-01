@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "bytes": 8561560,
+      "checks": [
+        {
+          "detail": "zero forbidden Windows host tokens",
+          "name": "no_host_path_tokens",
+          "ok": true
+        },
+        {
+          "detail": "NUL-wrapped /app0/assets/shaders count=1, raw substring count=1, offsets=['0x5459b4']",
+          "name": "clean_shader_default_token",
+          "ok": true
+        },
+        {
+          "detail": "WelsCreateDecoder=0, ps4-openh264-software-decode=0, OpenH264 v2.6.0 software decode hook=1",
+          "name": "openh264_decoder_compiled_in",
+          "ok": false
+        }
+      ],
+      "clean_substring_count": 1,
+      "clean_token_count": 1,
+      "clean_token_offsets": [
+        "0x5459b4"
+      ],
+      "decoder_markers": {
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "WelsCreateDecoder": 0,
+        "ps4-openh264-software-decode": 0
+      },
+      "decoder_present": false,
+      "host_token_counts": {
+        "/c/": 0,
+        "AppData": 0,
+        "C:/": 0,
+        "C:/Program Files/Git": 0,
+        "Program Files": 0,
+        "Users/": 0,
+        "dgps4-a": 0
+      },
+      "host_token_offsets_head": {},
+      "passed": false,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p93_a29\\canon\\drunken_goddess.elf",
+      "require_decoder": true,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    }
+  ],
+  "tool": "audit_elf_shader_video_agent29"
+}

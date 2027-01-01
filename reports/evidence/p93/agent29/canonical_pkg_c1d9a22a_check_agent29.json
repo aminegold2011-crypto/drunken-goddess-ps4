@@ -1,0 +1,78 @@
+{
+  "agent": "agent-29",
+  "candidate": {
+    "a30_pkg_path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "build_info_checked": true,
+    "build_info_fields": {
+      "eboot_bytes": 6904240,
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "elf_bytes": 8561560,
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "extra_asset_file_count": 321,
+      "extra_file_count": 321,
+      "packaging": "ok",
+      "pkg_extract_checked_files": 421,
+      "pkg_extract_matched_files": 421,
+      "pkg_validate_fail_checks": 0,
+      "pkg_validate_ok_checks": 28,
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "split_release": 0
+    },
+    "pkg_bytes": 2784952320,
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_sha256_source": "direct Get-FileHash on agent-30 + build-info.txt + SHA256SUMS.txt (I did not copy the 2.78 GB PKG to my RDP; peers a25/a9/a12/a6/a42 are doing fresh-download/extract verification)"
+  },
+  "cross_check_a44_a45_p95p87_build": {
+    "observed_path_on_a45": "C:\\dgps4-a45\\work\\p93_a44_verify\\p95_p87_build\\bin\\drunken_goddess",
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "out_eboot": {
+    "C_colon_count": 1,
+    "C_colon_strings": {
+      "0x65c1a9": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+    },
+    "C_program_files_git_count": 0,
+    "bytes": 6904240,
+    "clean_nul_token_count": 1,
+    "embedded_elf_offset": "0x120",
+    "magic": "4f153d1d",
+    "note": "The single C:/ in the SELF is create-fself -in path metadata at 0x65c1a9 (C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf), not a shader default; it is why eboot sha is build-path dependent. Shader default token in the SELF is clean: 0 C:/Program Files/Git, 1 NUL-wrapped /app0/assets/shaders. SELF magic 4f153d1d, embedded ELF at 0x120.",
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "out_elf_audit": {
+    "bytes": 8561560,
+    "checks": [
+      {
+        "detail": "zero forbidden Windows host tokens",
+        "name": "no_host_path_tokens",
+        "ok": true
+      },
+      {
+        "detail": "NUL-wrapped /app0/assets/shaders count=1, raw substring count=1, offsets=['0x5459b4']",
+        "name": "clean_shader_default_token",
+        "ok": true
+      },
+      {
+        "detail": "WelsCreateDecoder=0, ps4-openh264-software-decode=0, OpenH264 v2.6.0 software decode hook=1",
+        "name": "openh264_decoder_compiled_in",
+        "ok": false
+      }
+    ],
+    "clean_substring_count": 1,
+    "clean_token_count": 1,
+    "clean_token_offsets": [
+      "0x5459b4"
+    ],
+    "decoder_markers": {
+      "OpenH264 v2.6.0 software decode hook": 1,
+      "WelsCreateDecoder": 0,
+      "ps4-openh264-software-decode": 0
+    },
+    "decoder_present": false,
+    "host_token_counts": {},
+    "passed": false,
+    "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p93_a29\\canon\\drunken_goddess.elf",
+    "require_decoder": true,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "bytes": 8424520,
+      "checks": [
+        {
+          "detail": "host tokens present: C:/Program Files/Git=1, C:/=1, Program Files=1",
+          "name": "no_host_path_tokens",
+          "ok": false
+        },
+        {
+          "detail": "NUL-wrapped /app0/assets/shaders count=0, raw substring count=1, offsets=[]",
+          "name": "clean_shader_default_token",
+          "ok": false
+        }
+      ],
+      "clean_substring_count": 1,
+      "clean_token_count": 0,
+      "clean_token_offsets": [],
+      "decoder_markers": {
+        "OpenH264 v2.6.0 software decode hook": 0,
+        "WelsCreateDecoder": 0,
+        "ps4-openh264-software-decode": 0
+      },
+      "decoder_present": false,
+      "host_token_counts": {
+        "/c/": 0,
+        "AppData": 0,
+        "C:/": 1,
+        "C:/Program Files/Git": 1,
+        "Program Files": 1,
+        "Users/": 0,
+        "dgps4-a": 0
+      },
+      "host_token_offsets_head": {
+        "C:/": [
+          "0x531030"
+        ],
+        "C:/Program Files/Git": [
+          "0x531030"
+        ],
+        "Program Files": [
+          "0x531033"
+        ]
+      },
+      "passed": false,
+      "path": "C:\\dgps4-a29\\work\\p93_a29\\elf\\drunken_goddess_ef7_mangled_BAD.elf",
+      "require_decoder": false,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+    }
+  ],
+  "tool": "audit_elf_shader_video_agent29"
+}

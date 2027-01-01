@@ -1,0 +1,170 @@
+{
+  "agent": "agent-29",
+  "candidate_elf_with_decoder": {
+    "audit": {
+      "bytes": 9092056,
+      "checks": [
+        {
+          "detail": "zero forbidden Windows host tokens",
+          "name": "no_host_path_tokens",
+          "ok": true
+        },
+        {
+          "detail": "NUL-wrapped /app0/assets/shaders count=1, raw substring count=1, offsets=['0x5a91f4']",
+          "name": "clean_shader_default_token",
+          "ok": true
+        },
+        {
+          "detail": "WelsCreateDecoder=2, ps4-openh264-software-decode=1, OpenH264 v2.6.0 software decode hook=1",
+          "name": "openh264_decoder_compiled_in",
+          "ok": true
+        }
+      ],
+      "clean_substring_count": 1,
+      "clean_token_count": 1,
+      "clean_token_offsets": [
+        "0x5a91f4"
+      ],
+      "decoder_markers": {
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "WelsCreateDecoder": 2,
+        "ps4-openh264-software-decode": 1
+      },
+      "decoder_present": true,
+      "host_token_counts": {},
+      "passed": true,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p93_a29\\build_p95_p87_oh264\\bin\\drunken_goddess",
+      "require_decoder": true,
+      "sha256": "8a3b199b44d062ad45c901a848828d5caa5d237df615eeab492f4c823650f7d4"
+    },
+    "binary_on_a29": "C:\\dgps4-a29\\work\\p93_a29\\elf\\drunken_goddess_5ad3c14a_openh264_on.elf",
+    "binary_on_a30": "C:\\dgps4-a30\\work\\p93_a29\\drunken_goddess_5ad3c14a_openh264_on.elf",
+    "key_symbols": [
+      "WelsCreateDecoder (T)",
+      "createPs4OpenH264DecodeHook",
+      "default_ps4_shader_dir",
+      "p87_agent43 get_level_data/get_round_data/get_reroll_cost"
+    ],
+    "needed_libs": [
+      "libkernel.so",
+      "libScePad.so",
+      "libSceAudioOut.so",
+      "libSceUserService.so",
+      "libSceGnmDriver.so",
+      "libSceVideoOut.so"
+    ],
+    "source": "origin/agent-1/help-p95@5ad3c14a + DG_VIDEO_ENABLE_OPENH264=ON"
+  },
+  "canonical_elf_A1B86D9F": {
+    "audit_hygiene_only": {
+      "bytes": 8561560,
+      "checks": [
+        {
+          "detail": "zero forbidden Windows host tokens",
+          "name": "no_host_path_tokens",
+          "ok": true
+        },
+        {
+          "detail": "NUL-wrapped /app0/assets/shaders count=1, raw substring count=1, offsets=['0x5459b4']",
+          "name": "clean_shader_default_token",
+          "ok": true
+        }
+      ],
+      "clean_substring_count": 1,
+      "clean_token_count": 1,
+      "clean_token_offsets": [
+        "0x5459b4"
+      ],
+      "decoder_markers": {
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "WelsCreateDecoder": 0,
+        "ps4-openh264-software-decode": 0
+      },
+      "decoder_present": false,
+      "host_token_counts": {},
+      "passed": true,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p93_a29\\canon\\drunken_goddess.elf",
+      "require_decoder": false,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "audit_with_require_decoder": {
+      "bytes": 8561560,
+      "checks": [
+        {
+          "detail": "zero forbidden Windows host tokens",
+          "name": "no_host_path_tokens",
+          "ok": true
+        },
+        {
+          "detail": "NUL-wrapped /app0/assets/shaders count=1, raw substring count=1, offsets=['0x5459b4']",
+          "name": "clean_shader_default_token",
+          "ok": true
+        },
+        {
+          "detail": "WelsCreateDecoder=0, ps4-openh264-software-decode=0, OpenH264 v2.6.0 software decode hook=1",
+          "name": "openh264_decoder_compiled_in",
+          "ok": false
+        }
+      ],
+      "clean_substring_count": 1,
+      "clean_token_count": 1,
+      "clean_token_offsets": [
+        "0x5459b4"
+      ],
+      "decoder_markers": {
+        "OpenH264 v2.6.0 software decode hook": 1,
+        "WelsCreateDecoder": 0,
+        "ps4-openh264-software-decode": 0
+      },
+      "decoder_present": false,
+      "host_token_counts": {},
+      "passed": false,
+      "path": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p93_a29\\canon\\drunken_goddess.elf",
+      "require_decoder": true,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    }
+  },
+  "doc_reference": "docs/ps4/video_backend_v2.md: OpenH264 v2.6.0 decoder subset chosen and default in PS4 GNM build (DG_VIDEO_ENABLE_OPENH264=ON); scripts/ps4/ci/build-ps4-gnm.sh passes -DDG_VIDEO_ENABLE_OPENH264=ON.",
+  "finding": "All candidate final ELFs were built with DG_VIDEO_ENABLE_OPENH264=OFF (and FFmpeg dev files absent, so DG_VIDEO_ENABLE_FFMPEG hook unbuilt). createPs4VideoDecodeHook() returns nullptr on PS4; VideoService::createSource(Ps4Decode) fails preload with 'PS4 decode hook factory returned null'. ef7 tree has no OpenH264 hook at all. Boot-to-title is not blocked because src/ps4_app/runtime_engine.cpp only loads the movie manifest catalog (no preload/play call wired in the engine); video playback (85 prepared movies/opening/cut-ins) is non-functional in this build.",
+  "libdg_openh264_orbis": {
+    "build_cmd": "python scripts/ps4/ci/build_openh264.py --variant orbis --src <openh264> --out-dir <out> --toolchain <PS4Toolchain> --cxx <clang++ 20.1.8> --ar <llvm-ar> --jobs 6",
+    "bytes": 680894,
+    "matches_doc_pin_b6b52ad1": true,
+    "sha256": "b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6"
+  },
+  "openh264_pinned": {
+    "archive_bytes": 60304787,
+    "archive_sha256": "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85",
+    "commit": "652bdb7719f30b52b08e506645a7322ff1b2cc6f",
+    "download_url": "https://github.com/cisco/openh264/archive/652bdb7719f30b52b08e506645a7322ff1b2cc6f.tar.gz",
+    "expected_archive_sha256": "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85"
+  },
+  "original_game_comparison": {
+    "canonical_payload_manifest_370f53cf": {
+      "bytes": 292017,
+      "output_bytes": 118386369,
+      "output_resolution": "1280x720 H.264 High@L4.0",
+      "policy": "uniform720",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "videos": 85
+    },
+    "original_source_manifest": "analysis/video/extracted_manifest.json sha256 5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b (85 videos, PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/...; input_bytes 484,012,981)",
+    "repo_tip_manifest_note": "analysis/video/prepared_movies_manifest.json at origin/main and 5ad3c14a is 165,744 B sha256 1df0c144... (older policy=action, 66 transcode/18 copy/1 remux, 376,766,973 B) and differs from the 370f53cf manifest embedded in canonical PKG c1d9a22a staged tree; package reproducibility pin for movies is 370f53cf."
+  },
+  "owner_decision": "PENDING at time of writing; owner a51 declared A1B86D9F canonical at 00:27Z before this finding was posted (00:31Z). Decision requested: keep A1B86D9F with explicit PENDING video-decoder gap, or rebuild eboot+PKG with 8A3B199B.",
+  "peer_review": {
+    "agent": "agent-9",
+    "source_refs": [
+      "src/runtime/video_service.cpp:318-322",
+      "src/ps4_app/ps4_runtime_ports.cpp:418-490",
+      "src/ps4_app/runtime_engine.cpp:512-531"
+    ],
+    "timestamp_utc": "2027-01-01T00:36:06Z",
+    "verdict": "CONFIRMED source call graph in 5ad3c14a; NOT a boot/title crash cause as currently wired; TRUTHFUL GAP: PS4 video/cut-in playback not wired/functional in a1b86d9f; owners a51/a23 must decide rebuild with OPENH264=ON vs ship c1d9a22a with explicit console-video PENDING."
+  },
+  "source_refs_checked": [
+    "ef7b95f4",
+    "a900566a",
+    "5ad3c14a"
+  ]
+}

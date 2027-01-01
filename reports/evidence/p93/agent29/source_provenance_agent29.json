@@ -1,0 +1,49 @@
+{
+  "agent": "agent-29",
+  "candidate_revs": {
+    "ef7": "ef7b95f4",
+    "p86_owner": "3249452b",
+    "p95": "a900566a",
+    "p95_plus_p87": "5ad3c14a"
+  },
+  "checks": [
+    {
+      "main_game_session_lines": 2431,
+      "p87_LevelRuntimeState_refs": 0,
+      "p87_fam_alcohol_max_refs": 12,
+      "recovered_comment_present": false,
+      "rev": "ef7b95f4",
+      "synthetic_victory_coin_reward_return_100_present": true
+    },
+    {
+      "main_game_session_lines": 2435,
+      "p87_LevelRuntimeState_refs": 0,
+      "p87_fam_alcohol_max_refs": 12,
+      "recovered_comment_present": true,
+      "rev": "a900566a",
+      "synthetic_victory_coin_reward_return_100_present": false
+    },
+    {
+      "main_game_session_lines": 2527,
+      "p87_LevelRuntimeState_refs": 7,
+      "p87_fam_alcohol_max_refs": 15,
+      "recovered_comment_present": true,
+      "rev": "5ad3c14a",
+      "synthetic_victory_coin_reward_return_100_present": false
+    },
+    {
+      "main_game_session_lines": 2435,
+      "p87_LevelRuntimeState_refs": 0,
+      "p87_fam_alcohol_max_refs": 12,
+      "recovered_comment_present": true,
+      "rev": "3249452b",
+      "synthetic_victory_coin_reward_return_100_present": false
+    }
+  ],
+  "p28_overlay_check": {
+    "note": "src_p28_5.tar from a45 (5 files) overlaid on ef7b95f4 to build ef7 ELFs; a900566a/5ad3c14a already include compile_shaders.py + dg_scene3d.{frag,vert}.glsl identical to the p28 tar, and carry their own updated build scripts/gnm_prepare.sh."
+  },
+  "staging_compat_from_a6": {
+    "note": "agent-6 reported staged 184 analysis + 43 data files match all three refs byte-for-byte (except deliberate canonical manifest 370f53cf and generated font atlas rasters), so swapping ELF to A1B86D9F needs no payload change."
+  }
+}
