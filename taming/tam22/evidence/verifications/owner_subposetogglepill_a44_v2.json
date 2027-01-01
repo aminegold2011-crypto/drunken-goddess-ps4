@@ -1,0 +1,43 @@
+{
+ "name": "a44_subpose_v2",
+ "targets": [
+  {
+   "path": "SubPoseTogglePill.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\cand\\SubPoseTogglePill.cs",
+   "override_sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+   "baseline_file_sha256": "fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0",
+   "baseline_file_markers": 112,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 14410,
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 112,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -105,
+   "markers_delta": -112
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12744,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23384,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}

@@ -1,0 +1,43 @@
+{
+ "name": "a53_speakerfocus",
+ "targets": [
+  {
+   "path": "WRMY/Lobby/SpeakerFocus.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\cand\\SpeakerFocus.cs",
+   "override_sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+   "baseline_file_sha256": "4c6d7a96f3f7b8a44050266b445a80b7da26798af33bcafac3a19a921e6f6d6c",
+   "baseline_file_markers": 221,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 12506,
+   "before_errors": 107,
+   "after_errors": 0,
+   "before_markers": 221,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -107,
+   "markers_delta": -221
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12742,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23275,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
