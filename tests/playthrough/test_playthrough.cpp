@@ -143,15 +143,16 @@ TEST_CASE("playthrough.compose_full_flow") {
                         // fix12 helper agent-50 (corrected F2 tree): T26 runs
                         // one async CS_EVENT_010_00 (56 session scripts, 59
                         // commands incl. W1 +2), and the merged F1/F2 + F5 +
-                        // fix12c LP-residual full-round trace has 597 entries / 153 ticks.
+                        // fix12c LP-residual tree + decoded second HideCoinUI
+                        // occurrence full-round trace has 598 entries / 153 ticks.
                         CHECK_EQ(counters->get_number("script_executions", 0), 56.0);
                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
                                  974.0);
                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
-                        CHECK_EQ(counters->get_number("session_entries", 0), 597.0);
+                        CHECK_EQ(counters->get_number("session_entries", 0), 598.0);
                         CHECK_EQ(counters->get_number("session_ticks", 0), 153.0);
                         CHECK_EQ(counters->get_string("session_trace_hash", ""),
-                                 std::string("a6ce4727d645f155"));
+                                 std::string("c187ff5fc44a2794"));
                     }
                 }
             } else if (type == "save") {

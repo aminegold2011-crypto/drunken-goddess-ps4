@@ -8,8 +8,8 @@ against the recovered p86 evidence:
   recovered Normal preview values (alcohol_max 15, lp 0, initial_hand 0,
   hand_limit 2, level 1, max_level 20) and real localized English labels.
 * bar round session golden: ``run_full_round_scenario(20261229)`` must match
-  the current merged p95+fix12 pins (597 entries, 153 ticks, trace hash
-  a6ce4727d645f155; seed 12345 => 597 entries / 581e1b878bc2cfbb). This is the
+  the current merged p95+fix12 pins (598 entries, 153 ticks, trace hash
+  c187ff5fc44a2794; seed 12345 => 598 entries / 607f895985e17c6e). This is the
   a57+a13+a60+a18 union plus the fix12 F1/F2 polarity/gate union and fix12c
   par03 LP residual (a16 + a49 R2-1/R2-2 + a25 P03-C + a22 + a13 BustPlayer
   F3/F4 + a60 F7 Ending_01 + a18 F5 GameOver + F1/F2 + LP=0 reset row):
@@ -24,7 +24,9 @@ against the recovered p86 evidence:
   gates WB_GameOver/growth on RunScriptAsync(CS_Battle_GameOver) completion
   and adds 13 GameOver lifecycle rows (+13 -> 589 / 571eb369dfbe3c52), then
   the fix12 F1/F2 polarity/gate union (+8) and fix12c par03 LP residual
-  refresh the hash -> 597 / a6ce4727d645f155. Pass
+  gave 597 / a6ce4727d645f155, then the decoded second HideCoinUI occurrence
+  in CS_EVENT_010_00 completion (+1, agent-44 r3) gives 598 /
+  c187ff5fc44a2794 (seed 12345: 598 / 607f895985e17c6e). Pass
   ``--session-trace-hash`` only when auditing an older trace against its own
   golden.
 * BustBartender victory coin reward: p86 removed the synthetic
@@ -67,21 +69,20 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
 # Recovered p86 expectations refreshed by fix12 helper agent-57 for the merged
 # tree (a57 R2 + a13 F3/F4 + a60 F7 + a18 F5).
 # Sources:
-#  * analysis/gameplay/r15_full_round_trace.txt (597 entries, normalized LF
-#    37,533 bytes, sha256
-#    c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606; raw
-#    Windows CRT stdout CRLF 38,134 bytes sha256 bc828fb2...; regenerated from
-#    the merged a57+a60+a18 tree + fix12 F1/F2 union + fix12c LP residual
-#    reset row lp=0)
+#  * analysis/gameplay/r15_full_round_trace.txt (598 entries, normalized LF
+#    37,580 bytes, sha256
+#    2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766;
+#    regenerated from the merged a57+a60+a18 tree + fix12 F1/F2 union + fix12c
+#    LP residual reset row lp=0 + decoded second HideCoinUI occurrence)
 #  * tests/gameplay/test_scoring.cpp (lv1 level_stat_rows == 4 descriptors)
 #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
-#  * tests/gameplay/test_main_game_session_scenario.cpp (597 entries, 153 ticks,
-#    trace_hash a6ce4727d645f155; seed 12345 -> 597 / 581e1b878bc2cfbb)
-P86_SESSION_TRACE_HASH = "a6ce4727d645f155"
-P86_SESSION_ENTRIES = 597
+#  * tests/gameplay/test_main_game_session_scenario.cpp (598 entries, 153 ticks,
+#    trace_hash c187ff5fc44a2794; seed 12345 -> 598 / 607f895985e17c6e)
+P86_SESSION_TRACE_HASH = "c187ff5fc44a2794"
+P86_SESSION_ENTRIES = 598
 P86_SESSION_TICKS = 153
-P86_SEED12345_HASH = "581e1b878bc2cfbb"
-P86_SEED12345_ENTRIES = 597
+P86_SEED12345_HASH = "607f895985e17c6e"
+P86_SEED12345_ENTRIES = 598
 
 DIFFICULTY_SELECTED = {
     "difficulty": "normal",
@@ -502,7 +503,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--session-trace-hash", default=P86_SESSION_TRACE_HASH,
         help="expected r15 session trace hash (default: current merged "
-             "fix12c golden a6ce4727d645f155; pass an older golden "
+             f"fix12c golden {P86_SESSION_TRACE_HASH}; pass an older golden "
              "such as 571eb369dfbe3c52, 1f78bbcd77032a08 or f142f4eacaa64e57 "
              "only when auditing that older trace)")
     args = parser.parse_args(argv)

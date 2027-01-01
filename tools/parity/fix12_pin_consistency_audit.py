@@ -24,10 +24,17 @@ and exits non-zero.  ``--refresh`` rewrites the committed traces/golden and the
 registered literals in place so a final integration tree can regenerate its
 pins ONCE; after refreshing, the audit runs again to prove the result.
 
-Out of scope (advisory only, listed by ``legacy_pin_scan``): prose docs and the
-p20 agent-21 reference-flow pins/evidence (their integration test needs a
-MinGW/Unix build tree producing ``libdg_*.a``; the MSVC build tree here has
-``dg_*.lib``).  Regenerate those with the final tree's reference-flow run.
+The p20 agent-21 reference-flow pin literals and
+``analysis/parity/p20_agent21_reference_flow_evidence.json`` are refreshed
+together with the other pins when the build tree can run the reference-flow
+driver (MinGW/Unix trees producing ``libdg_*.a`` + ``dg_boot_harness_cli``):
+``--refresh`` rewrites those literals, runs the agent-21 reference flow twice,
+verifies its bar_round metrics equal the freshly derived r15 pins and every
+oracle assertion passed, then writes the evidence JSON.  On trees that cannot
+run it (MSVC trees emit ``dg_*.lib``) those pins stay advisory and are listed
+separately.
+
+Out of scope (advisory only, listed by ``legacy_pin_scan``): prose docs.
 
 Usage:
     python tools/parity/fix12_pin_consistency_audit.py \
@@ -56,6 +63,7 @@ P20_PATH = "analysis/parity/p20_full_playthrough.trace.jsonl"
 GOLDEN_PATH = "analysis/parity/p20_trace_golden.json"
 P20_TOOL = "tools/parity/p20_trace_tool.py"
 A21_EVIDENCE = "analysis/parity/p20_agent21_reference_flow_evidence.json"
+A21_TOOL = "tools/parity/p20_agent21_reference_flow/run_reference_flow.py"
 
 # (file, regex, [actual keys per capture group], re flags)
 PINS: Tuple[Tuple[str, str, Sequence[str], int], ...] = (
@@ -130,6 +138,9 @@ PINS: Tuple[Tuple[str, str, Sequence[str], int], ...] = (
      ["p20.script_commands"], re.S),
     ("tests/playthrough/test_playthrough.cpp",
      r'"session_entries", 0\), (\d+)\.0', ["p20.session_entries"], 0),
+    ("tests/playthrough/test_playthrough.cpp",
+     r'"session_trace_hash", ""\),\s*std::string\("([0-9a-f]{16})"\)',
+     ["p20.session_hash"], 0),
     ("tests/playthrough/CMakeLists.txt",
      r'PASS_REGULAR_EXPRESSION "ok=1 records=(\d+) body_records=(\d+) ',
      ["p20.records", "p20.body_records"], 0),
@@ -150,15 +161,28 @@ PINS: Tuple[Tuple[str, str, Sequence[str], int], ...] = (
      r"P86_SEED12345_ENTRIES = (\d+)", ["r15.seed_entries"], 0),
 )
 
-# p20 agent-21 reference-flow pins are refreshed together with its evidence on
-# a MinGW/Unix build tree (see module docstring).  They are not rewritten here.
+# p20 agent-21 reference-flow pins: refreshed together with its evidence on a
+# MinGW/Unix build tree by refresh_reference_flow() (see module docstring).
+# On MSVC trees they stay advisory and are only reported.
 REFERENCE_FLOW_PINS = (
     ("tests/parity/test_p20_agent21_reference_flow.py",
      r'"entries": (\d+),', "r15.entries"),
     ("tests/parity/test_p20_agent21_reference_flow.py",
+     r'"ticks": (\d+),', "r15.ticks"),
+    ("tests/parity/test_p20_agent21_reference_flow.py",
      r'"trace_hash": "([0-9a-f]{16})",', "r15.hash"),
+    ("tests/parity/test_p20_agent21_reference_flow.py",
+     r'"driver_stage_events"\]\["bar_round_steps"\], (\d+)', "r15.entries"),
+    ("tests/parity/test_p20_agent21_reference_flow.py",
+     r'saves\[0\]\["tick"\], metrics\["tick_offset"\] \+ (\d+)',
+     "ref.save_tick_delta"),
+    ("tests/parity/test_p20_agent21_reference_flow.py",
+     r'loads\[0\]\["tick"\], metrics\["tick_offset"\] \+ (\d+)',
+     "ref.load_tick_delta"),
     ("tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
      r'bar_done\[0\]\["data"\]\.get\("entries"\) == (\d+)', "r15.entries"),
+    ("tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+     r'bar_done\[0\]\["data"\]\.get\("ticks"\) == (\d+)', "r15.ticks"),
     ("tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
      r'bar_done\[0\]\["data"\]\.get\("trace_hash"\) == "([0-9a-f]{16})"',
      "r15.hash"),
@@ -392,7 +416,10 @@ def refresh_pins(repo_root: Path, actual: Dict[str, Any]) -> List[str]:
         if not path.is_file():
             continue
         regex = re.compile(pattern, flags)
-        text = path.read_text(encoding="utf-8")
+        # Read/write bytes (no universal-newline translation) so LF files stay
+        # LF on Windows; Path.write_text would rewrite every newline to CRLF.
+        raw = path.read_bytes()
+        text = raw.decode("utf-8")
         spans: List[Tuple[int, int, str]] = []
         for match in regex.finditer(text):
             for group_idx, key in enumerate(keys, start=1):
@@ -406,8 +433,10 @@ def refresh_pins(repo_root: Path, actual: Dict[str, Any]) -> List[str]:
         # Spans are in file order; apply right-to-left to keep offsets valid.
         for start, end, replacement in sorted(spans, reverse=True):
             text = text[:start] + replacement + text[end:]
-        path.write_text(text, encoding="utf-8")
-        changed.append(rel)
+        encoded = text.encode("utf-8")
+        if encoded != raw:
+            path.write_bytes(encoded)
+            changed.append(rel)
     return sorted(set(changed))
 
 
@@ -552,19 +581,239 @@ def reference_flow_pin_check(repo_root: Path,
         text = path.read_text(encoding="utf-8")
         for match in re.finditer(pattern, text):
             captured = match.group(1)
-            expected = str(actual[key])
+            expected = str(actual[key]) if key in actual else "<missing>"
             results.append({
                 "file": rel,
                 "line": text.count("\n", 0, match.start()) + 1,
                 "key": key, "captured": captured, "expected": expected,
-                "ok": captured == expected,
+                "ok": key in actual and captured == expected,
             })
     return results
+
+
+def refresh_reference_flow_pins(repo_root: Path,
+                                actual: Dict[str, Any],
+                                *, only_file: Optional[str] = None,
+                                keys: Optional[Sequence[str]] = None,
+                                ) -> List[str]:
+    """Rewrite the p20 agent-21 reference-flow pin literals in place.
+
+    ``only_file``/``keys`` restrict the rewrite (used to make the reference-flow
+    tool's own oracle pins current *before* invoking it, so a stale checkout can
+    refresh in one pass); by default every registered pin is rewritten.
+    """
+    changed: List[str] = []
+    for rel, pattern, key in REFERENCE_FLOW_PINS:
+        if only_file is not None and rel != only_file:
+            continue
+        if keys is not None and key not in keys:
+            continue
+        path = repo_root / rel
+        if not path.is_file():
+            continue
+        regex = re.compile(pattern)
+        raw = path.read_bytes()
+        text = raw.decode("utf-8")
+        spans: List[Tuple[int, int, str]] = []
+        for match in regex.finditer(text):
+            captured = match.group(1)
+            expected = str(actual[key])
+            if captured != expected:
+                spans.append((match.start(1), match.end(1), expected))
+        if not spans:
+            continue
+        for start, end, replacement in sorted(spans, reverse=True):
+            text = text[:start] + replacement + text[end:]
+        encoded = text.encode("utf-8")
+        if encoded != raw:
+            path.write_bytes(encoded)
+            changed.append(rel)
+    return sorted(set(changed))
+
+
+def reference_flow_build_ready(repo_root: Path, build_dir: Path) -> bool:
+    """True when the build tree can run the p20 agent-21 reference flow.
+
+    The standalone driver links MinGW/Unix-style ``libdg_*.a`` archives plus
+    ``dg_boot_harness_cli``; MSVC trees emit ``dg_*.lib`` and cannot link it,
+    so the reference-flow pins/evidence remain advisory there.
+    """
+    tool = repo_root / A21_TOOL
+    lib_dir = build_dir / "lib"
+    bin_dir = build_dir / "bin"
+    if not tool.is_file() or not lib_dir.is_dir() or not bin_dir.is_dir():
+        return False
+    exe_name = "dg_boot_harness_cli.exe" if os.name == "nt" else "dg_boot_harness_cli"
+    return ((bin_dir / exe_name).is_file()
+            and (lib_dir / "libdg_gameplay_session.a").is_file())
+
+
+def verify_reference_flow_evidence(repo_root: Path,
+                                   actual: Dict[str, Any]) -> Dict[str, Any]:
+    """Check committed p20 agent-21 evidence against freshly derived r15 pins."""
+    path = repo_root / A21_EVIDENCE
+    expected = {
+        "entries": actual["r15.entries"],
+        "ticks": actual["r15.ticks"],
+        "trace_hash": actual["r15.hash"],
+    }
+    result: Dict[str, Any] = {
+        "path": A21_EVIDENCE, "ok": False, "expected": expected,
+        "committed": {}, "problems": [],
+    }
+    if not path.is_file():
+        result["problems"].append("missing")
+        return result
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        result["problems"].append(f"unreadable: {exc}")
+        return result
+    if not isinstance(data, dict):
+        result["problems"].append("evidence JSON is not an object")
+        return result
+    stages = data.get("stages") or {}
+    bar = stages.get("bar_round") or {}
+    trace = data.get("trace") or {}
+    committed = {
+        "entries": bar.get("entries"),
+        "ticks": bar.get("ticks"),
+        "trace_hash": bar.get("trace_hash"),
+        "save_tick_delta": stages.get("save_tick_delta"),
+        "load_tick_delta": stages.get("load_tick_delta"),
+        "oracle_all_passed": data.get("oracle_all_passed"),
+        "deterministic": trace.get("deterministic"),
+    }
+    result["committed"] = committed
+    for key, want in expected.items():
+        if committed.get(key) != want:
+            result["problems"].append(
+                f"bar_round.{key}: {committed.get(key)!r} != {want!r}")
+    for key in ("save_tick_delta", "load_tick_delta"):
+        if not isinstance(stages.get(key), int):
+            result["problems"].append(f"stages.{key} missing/not int")
+    if committed.get("oracle_all_passed") is not True:
+        result["problems"].append("oracle_all_passed is not true")
+    if committed.get("deterministic") is not True:
+        result["problems"].append("trace.deterministic is not true")
+    result["ok"] = not result["problems"]
+    return result
+
+
+def refresh_reference_flow(repo_root: Path, build_dir: Path,
+                           actual: Dict[str, Any],
+                           *, timeout: int = 1200) -> Dict[str, Any]:
+    """Refresh reference-flow pins + regenerate evidence on a MinGW tree.
+
+    Runs the p20 agent-21 reference flow (two fresh runs inside the tool for
+    determinism), verifies its bar_round metrics equal the freshly derived r15
+    pins and every oracle assertion passed, rewrites the reference-flow pin
+    literals (including the save/load tick deltas from the fresh evidence) and
+    only then writes the evidence JSON.
+    """
+    info: Dict[str, Any] = {
+        "attempted": True, "ok": False, "updated_pins": [],
+        "evidence": None, "error": None,
+    }
+    tool = repo_root / A21_TOOL
+    evidence_path = repo_root / A21_EVIDENCE
+    # The tool's own oracle pins (r15 entries/ticks/hash) must match the fresh
+    # run or the tool exits 1 before any evidence is written.  Pre-update just
+    # those literals, keeping the original bytes so a failed run leaves the
+    # tree untouched.
+    tool_original = tool.read_bytes() if tool.is_file() else None
+    prepatched: List[str] = []
+    pre_actual = dict(actual)
+    pre_actual["ref.save_tick_delta"] = 0
+    pre_actual["ref.load_tick_delta"] = 0
+    prepatched = refresh_reference_flow_pins(
+        repo_root, pre_actual, only_file=A21_TOOL,
+        keys=("r15.entries", "r15.ticks", "r15.hash"))
+
+    def _restore_tool() -> None:
+        if tool_original is not None and tool.is_file():
+            if tool.read_bytes() != tool_original:
+                tool.write_bytes(tool_original)
+        elif tool_original is None and tool.is_file():
+            tool.unlink()
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="fix12_ref_flow_") as tmp:
+            fresh = Path(tmp) / "reference_flow_evidence.json"
+            proc = subprocess.run([
+                sys.executable, "-X", "utf8", str(tool),
+                "--repo-root", str(repo_root),
+                "--build-dir", str(build_dir),
+                "--evidence", str(fresh),
+                "--quiet",
+            ], capture_output=True, text=True, timeout=timeout)
+            if proc.returncode != 0:
+                _restore_tool()
+                info["error"] = (proc.stderr or proc.stdout or "")[-1200:]
+                return info
+            if not fresh.is_file():
+                _restore_tool()
+                info["error"] = "reference-flow tool wrote no evidence JSON"
+                return info
+            raw = fresh.read_bytes()
+            try:
+                data = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                _restore_tool()
+                info["error"] = f"invalid evidence JSON: {exc}"
+                return info
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        _restore_tool()
+        info["error"] = f"reference-flow run failed: {exc}"
+        return info
+    stages = data.get("stages") or {}
+    bar = stages.get("bar_round") or {}
+    trace = data.get("trace") or {}
+    problems: List[str] = []
+    for key, want in (("entries", actual["r15.entries"]),
+                      ("ticks", actual["r15.ticks"]),
+                      ("trace_hash", actual["r15.hash"])):
+        if bar.get(key) != want:
+            problems.append(f"bar_round.{key}={bar.get(key)!r} != {want!r}")
+    for key in ("save_tick_delta", "load_tick_delta"):
+        if not isinstance(stages.get(key), int):
+            problems.append(f"stages.{key} missing/not int")
+    if data.get("oracle_all_passed") is not True:
+        problems.append("oracle_all_passed is not true")
+    if trace.get("deterministic") is not True:
+        problems.append("trace.deterministic is not true")
+    if problems:
+        _restore_tool()
+        info["error"] = "; ".join(problems)
+        return info
+    ref_actual = dict(actual)
+    ref_actual["ref.save_tick_delta"] = stages["save_tick_delta"]
+    ref_actual["ref.load_tick_delta"] = stages["load_tick_delta"]
+    post_pins = refresh_reference_flow_pins(repo_root, ref_actual)
+    info["updated_pins"] = sorted(set(prepatched) | set(post_pins))
+    evidence_path.parent.mkdir(parents=True, exist_ok=True)
+    old = evidence_path.read_bytes() if evidence_path.is_file() else None
+    if old != raw:
+        evidence_path.write_bytes(raw)
+    info["evidence"] = {
+        "updated": old != raw,
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "bar_round": bar,
+        "oracle_check_count": data.get("oracle_check_count"),
+    }
+    info["ok"] = True
+    return info
 
 
 def run_audit(repo_root: Path, build_dir: Path, *, refresh: bool) -> Dict[str, Any]:
     runs = collect_actuals(build_dir, repo_root)
     actual = runs["actual"]
+    ref_ready = reference_flow_build_ready(repo_root, build_dir)
+    ref_refresh: Dict[str, Any] = {
+        "attempted": False, "ok": None, "updated_pins": [],
+        "evidence": None, "error": None,
+    }
     updated: List[str] = []
     if refresh:
         updated.extend(refresh_pins(repo_root, actual))
@@ -574,13 +823,34 @@ def run_audit(repo_root: Path, build_dir: Path, *, refresh: bool) -> Dict[str, A
             # Record the artifact paths touched by refresh even when a check failed.
             pass
         updated.extend([R15_PATH, P20_PATH, GOLDEN_PATH])
+        if ref_ready:
+            ref_refresh = refresh_reference_flow(repo_root, build_dir, actual)
+            updated.extend(ref_refresh.get("updated_pins", []))
+            if ref_refresh.get("ok") and ref_refresh["evidence"]["updated"]:
+                updated.append(A21_EVIDENCE)
     mismatches, pin_total = check_pins(repo_root, actual)
     legacy = legacy_pin_scan(repo_root)
-    ref_pins = reference_flow_pin_check(repo_root, actual)
+    ref_actual = dict(actual)
+    evidence_committed = repo_root / A21_EVIDENCE
+    if evidence_committed.is_file():
+        try:
+            ev_data = json.loads(evidence_committed.read_text(encoding="utf-8"))
+            ev_stages = ev_data.get("stages") if isinstance(ev_data, dict) else None
+            if isinstance(ev_stages, dict):
+                for key in ("save_tick_delta", "load_tick_delta"):
+                    if isinstance(ev_stages.get(key), int):
+                        ref_actual[f"ref.{key}"] = ev_stages[key]
+        except (OSError, json.JSONDecodeError):
+            pass
+    ref_pins = reference_flow_pin_check(repo_root, ref_actual)
     ref_stale = [p for p in ref_pins if not p["ok"]]
+    ref_evidence = verify_reference_flow_evidence(repo_root, actual)
     artifacts_ok = all(a["ok"] for a in artifacts)
+    ref_refresh_ok = (not ref_refresh["attempted"]) or bool(ref_refresh["ok"])
+    ref_ok = (not ref_stale) and ref_evidence["ok"]
+    ref_pass = (not ref_ready) or (ref_ok and ref_refresh_ok)
     verdict = ("PASS" if artifacts_ok and not mismatches and runs["deterministic"]
-               else "FAIL")
+               and ref_pass else "FAIL")
     return {
         "schema": AUDIT_VERSION,
         "repo_root": str(repo_root),
@@ -598,9 +868,15 @@ def run_audit(repo_root: Path, build_dir: Path, *, refresh: bool) -> Dict[str, A
         "reference_flow_pins": {
             "verified": ref_pins,
             "stale": ref_stale,
-            "note": "advisory; regenerate with a MinGW/Unix build tree and the "
-                    "p20 agent-21 reference flow run",
+            "required": ref_ready,
+            "note": (
+                "required: refreshed and checked on this MinGW/Unix build tree"
+                if ref_ready else
+                "advisory on this build tree (needs MinGW/Unix libdg_*.a + "
+                "dg_boot_harness_cli); use --refresh on such a tree"),
         },
+        "reference_flow_evidence": ref_evidence,
+        "reference_flow_refresh": ref_refresh,
         "legacy_pin_scan": legacy,
     }
 
@@ -644,12 +920,34 @@ def _print_report(result: Dict[str, Any]) -> None:
     if len(mismatches) > 40:
         print(f"  ... {len(mismatches) - 40} more")
     stale_ref = result["reference_flow_pins"]["stale"]
+    ref_label = ("required" if result["reference_flow_pins"].get("required")
+                 else "advisory")
     if stale_ref:
-        print(f"advisory reference-flow pins stale: {len(stale_ref)} "
+        print(f"{ref_label} reference-flow pins stale: {len(stale_ref)} "
               f"(regenerate via agent-21 reference flow)")
         for item in stale_ref[:10]:
-            print(f"  ADV {item['file']}:{item['line']} {item['key']} "
-                  f"captured={item['captured']} expected={item['expected']}")
+            print(f"  {ref_label.upper()} {item['file']}:{item['line']} "
+                  f"{item['key']} captured={item['captured']} "
+                  f"expected={item['expected']}")
+    else:
+        print(f"reference-flow pins ({ref_label}): "
+              f"{len(result['reference_flow_pins']['verified'])} checked, 0 stale")
+    ref_ev = result.get("reference_flow_evidence")
+    if ref_ev is not None and not ref_ev["ok"]:
+        print(f"reference-flow evidence STALE: "
+              f"{'; '.join(ref_ev['problems'])}")
+        print(f"  expected={json.dumps(ref_ev['expected'], sort_keys=True)} "
+              f"committed={json.dumps(ref_ev['committed'], sort_keys=True)}")
+    rr = result.get("reference_flow_refresh") or {}
+    if rr.get("attempted"):
+        print(f"reference-flow refresh: {'OK' if rr['ok'] else 'FAILED'} "
+              f"pins={len(rr.get('updated_pins', []))}")
+        if rr.get("error"):
+            print(f"  error={rr['error']}")
+        if rr.get("evidence"):
+            print(f"  evidence updated={rr['evidence']['updated']} "
+                  f"sha256={rr['evidence']['sha256']} "
+                  f"oracle_checks={rr['evidence']['oracle_check_count']}")
     legacy = result["legacy_pin_scan"]
     if legacy:
         print(f"advisory legacy pin literals outside refreshed files: {len(legacy)}")
