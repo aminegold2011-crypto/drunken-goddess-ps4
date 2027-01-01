@@ -319,8 +319,8 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
         # Local ticks +9 vs the old 588/590 pins: 6 fix12 P03-C overkill rows
-        # in the bar_round step stream, one extra p16 search-level event and
-        # 2 more merged owner-WIP session rows (568 total on e2019bb3+a22).
+        # in the bar_round step stream, one extra p16 search-level event, and
+        # 2 fix12 agent-16 F3/F4 BustPlayer trace rows.
         self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 597)
         self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 599)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")

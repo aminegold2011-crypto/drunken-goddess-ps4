@@ -85,17 +85,19 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(568));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    // Combined fix12 golden (p20 recovered bar rules/state machine + p86
-    // scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25 P03-C
-    // overkill wiring + a49 R2-1/R2-2 condition defaults): 568 entries, 32
-    // ticks, hash aa251774ca587d40. p87 adds the Start-state level_runtime
-    // line (+1 vs 559). a16 adds the BustPlayer CS_Battle_Lose RemainLife=1
-    // script argument line and the T25 WB_CoinFlip -> WB_CoinFlipResult
-    // (IsFront=true, WaitDelay=2.0) lines (+2 -> 562, hash
-    // 0518e3a233655d38). a25 P03-C adds six overkill Cheer lines (ticks
-    // 5,10,15,20,26,31) and wires overkill_excess / battle_alcohol_score into
-    // the recovered p07 U08 CalcVictoryCoinReward (4 x 200 base -> coins x2
-    // = 1600): +6 = 568 entries, hash aa251774ca587d40.
+    // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
+    // rebind + p87 level runtime): 560 entries, 32 ticks. p87 adds the
+    // Start-state level_runtime line and uses the recovered L1R1
+    // FamAlcoholMax=6 for Fam drink denominators (+1 trace entry vs the
+    // 559-entry pre-p87 p20 golden f142f4eacaa64e57). fix12 integration on
+    // owner agent-31/fix12 adds: P03-C overkill wiring (+6 Cheer overkill
+    // rows; turn-4 Fam 118/6 excess 112 => victory_coin base=800 coins=1600
+    // and add_coin amount=1600 coin=0->1600 from the recovered p07 U08
+    // reward model), agent-16 F3/F4 BustPlayer CS_Battle_Lose RemainLife=1
+    // line + WB_CoinFlip/WB_CoinFlipResult/WaitDelay rows (+2 BustPlayer
+    // lines), and agent-49 R2-1/R2-2 decoded condition evaluation (1089
+    // executed script commands). Merged golden: 568 entries, 32 ticks, hash
+    // aa251774ca587d40.
     DG_CHECK_EQ(first.trace_hash, std::string("aa251774ca587d40"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
@@ -167,10 +169,18 @@ DG_TEST(r15_full_round_scenario_golden) {
                           "rule=1 fam_intoxication=3"));
     DG_CHECK(scenario_has(first, "transition", "Cheer",
                           "to=BustBartender T21 (K2Node_Select Busted)"));
+    DG_CHECK(scenario_has(first, "overkill", "Cheer",
+                          "player=2/14 fam=118/6 excess=112 margin=10 "
+                          "overkill=true alcohol_score=120"));
     DG_CHECK(scenario_has(first, "victory_coin", "BustBartender",
-                          "base=800 coins=1600 resolved=true"));
+                          "base=800 coins=1600 resolved=true unresolved="));
     DG_CHECK(scenario_has(first, "add_coin", "BustBartender",
                           "amount=1600 coin=0->1600"));
+    DG_CHECK(scenario_has(first, "coin_flip_ui", "BustPlayer",
+                          "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult "
+                          "IsFront=true source=fixed"));
+    DG_CHECK(scenario_has(first, "wait_delay", "BustPlayer",
+                          "WaitDelay=2.000000 IsFront=true"));
     DG_CHECK(scenario_has(first, "transition", "BustBartender",
                           "to=ChoiseSkillItem T26"));
     DG_CHECK(scenario_has(first, "transition", "BustPlayer",
@@ -195,9 +205,10 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(568));
-    // Combined fix12 golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
-    // refreshed after p87 level_runtime/FamAlcoholMax + a16 BustPlayer lines +
-    // a25 P03-C overkill wiring: 568 entries, hash 11582cb9482299e1).
+    // Integrated fix12 golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
+    // refreshed after the p87 level_runtime/FamAlcoholMax merge, P03-C
+    // overkill rows + turn-4 coin reward, agent-16 F3/F4 BustPlayer lines and
+    // agent-49 R2-1/R2-2 condition evaluation).
     DG_CHECK_EQ(other_seed.trace_hash, std::string("11582cb9482299e1"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);

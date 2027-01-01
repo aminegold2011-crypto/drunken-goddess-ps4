@@ -371,18 +371,20 @@ int main() {
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
-  // Combined fix12 golden (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + a16 BustPlayer CS_Battle_Lose RemainLife
-  // args / WB_CoinFlip / WaitDelay lines + a25 P03-C overkill wiring + a49
-  // R2-1/R2-2 condition defaults): 568 trace entries, 32 ticks, hash
-  // aa251774ca587d40 (pre-p87 p95 candidate 559; p87 +1; a16 +2; a25 +6
-  // overkill Cheer lines and wired victory_coin reward).
+  // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
+  // scoring + p87 level runtime + P03-C overkill rows + BustPlayer
+  // CS_Battle_Lose RemainLife=1 args and WB_CoinFlip/WaitDelay lines):
+  // 568 trace entries, 32 ticks, hash aa251774ca587d40 (the pre-p87 p95
+  // candidate produced 559 entries; p87 adds the Start-state level_runtime
+  // trace line and recovered L1R1 FamAlcoholMax=6; fix12 adds 6 P03-C
+  // overkill rows and 2 BustPlayer lines to the 560-entry golden).
   CHECK(round.trace.size() == 568);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
   CHECK(round.trace_hash ==
         dg::gameplay::session::MainGameSession::hash_trace(round.trace));
+  CHECK_STR(round.trace_hash, std::string("aa251774ca587d40"));
   CHECK_STR(round_again.trace_hash, round.trace_hash);
   CHECK_STR(round_again.trace_text, round.trace_text);
   CHECK(round.trace_text.rfind(

@@ -8,7 +8,7 @@ Runs with stdlib unittest or pytest:
 
 The suite covers three layers:
 1. the committed agent-4 oracle vectors are exactly reproducible and the
-   crosscheck against p07's 414 vectors agrees exactly (0 diffs, 0 known
+   crosscheck against p07's 476 vectors agrees exactly (0 diffs, 0 known
    deviations; the former Overkill Tick float ULP and LP fallback VA
    0x14793cae0 typo were fixed in p07 by owner/agent-47);
 2. direct behavioural assertions on H8/U09, H9/U10, U12, U13, U16, U18 and the
@@ -127,10 +127,11 @@ class TestOracleVectors(unittest.TestCase):
     def test_p07_crosscheck_is_exactly_frozen(self) -> None:
         # Owner agent-60 fixed both p07 defects (Overkill Tick SSE order and
         # LP fallback VA).  The oracle and all overlapping p07 vectors must now
-        # agree exactly; p07 has 414 vectors (6 H9_U10_115..120 edge vectors).
+        # agree exactly; p07 has 476 vectors (H9_U10_115..120 edge vectors plus
+        # the fix03 M1-M6 regression vectors).
         report = oracle.crosscheck_p07(REPO_ROOT)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["checked"], 107)
+        self.assertEqual(report["checked"], 109)
         self.assertEqual(len(report["diffs"]), 0)
         self.assertEqual(len(report["known"]), 0)
         self.assertEqual(report["unexpected"], [])
