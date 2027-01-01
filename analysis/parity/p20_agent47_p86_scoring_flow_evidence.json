@@ -11,31 +11,20 @@
     "trace_sha256": "changes after p86 merge; must be regenerated and re-audited with tools/parity/p20_agent47_scoring_flow_audit.py",
     "victory_coin_detail": "base=0 coins=0 resolved=true unresolved="
   },
-  "fix12_integrated_refresh": {
-    "agent": 32,
+  "fix12_merged_refresh": {
+    "agent": 52,
     "audit_result": {
       "checks_passed": "79/79",
       "command": "python -X utf8 tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl",
-      "fresh_json": "reports/evidence/fix12/agent32/p20_agent47_audit_fresh.json",
       "result": "PASS (p86 scoring/result transitions conform)",
       "tool_default_hash": "aa251774ca587d40",
       "unit_tests": "python -X utf8 -m unittest tests.parity.test_p20_agent47_scoring_flow_audit -> Ran 9 tests OK"
     },
-    "evidence_policy": "Pre-p86 and owner-WIP sections and the a25 fix12_p03c_refresh block are kept verbatim as historical evidence. Current integrated fix12 pins and results are in this fix12_integrated_refresh block.",
+    "base": "owner agent-31/fix12 e2019bb3 (+ a22 bfffe9f8 F6/current_game_level): a16+a49+a25 P03-C+a22",
+    "evidence_policy": "The pre-p86, owner-WIP, p86 and fix12_p03c_refresh sections are kept verbatim as historical evidence (a25 P03-C branch pins 566/1f78bbcd77032a08). Current merged-tree pins and results are in this fix12_merged_refresh block.",
     "p20_full_playthrough": {
-      "add_coin": [
-        "amount=1600 coin=0->1600"
-      ],
       "body_records": 739,
       "bytes": 100664,
-      "overkill_events": [
-        "player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
-        "player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4",
-        "player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6",
-        "player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120",
-        "player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
-        "player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
-      ],
       "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
       "record_counts": {
         "audio": 14,
@@ -57,20 +46,12 @@
       "session_entries": 568,
       "session_ticks": 32,
       "session_trace_hash": "aa251774ca587d40",
-      "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926",
-      "victory_coin": [
-        "base=800 coins=1600 resolved=true unresolved="
-      ]
+      "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
     },
     "r15_reference_trace": {
       "add_coin_line": "365|20|add_coin|BustBartender|amount=1600 coin=0->1600",
       "bytes_lf": 34063,
       "entries": 568,
-      "extra_fix12_rows": [
-        "460|26|coin_flip_ui|BustPlayer|WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed",
-        "461|26|wait_delay|BustPlayer|WaitDelay=2.000000 IsFront=true",
-        "458|26|script|BustPlayer|CS_Battle_Lose async RemainLife=1"
-      ],
       "hash": "aa251774ca587d40",
       "overkill_lines": [
         "82|5|overkill|Cheer|player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
@@ -107,7 +88,7 @@
         "unresolved": ""
       }
     },
-    "why": "Integrated fix12 merge of a16 F3/F4 (+2 BustPlayer rows), a49 R2-1/R2-2 condition evaluation, a25 P03-C overkill wiring and a22 add_battle_xp; refreshed the stale mixed 562/566 pins to the actual integrated output 568 entries / aa251774ca587d40, playthrough 741 records / 100664 B / f18f77d0..."
+    "why": "fix12 merged owner WIP (e2019bb3: a16+a49+a25 P03-C + a22 add_battle_xp/current_game_level) produces 568 r15 entries (aa251774ca587d40, seed12345 11582cb9482299e1; +2 vs a25-only 566 from a16's CS_Battle_Lose args/coin_flip rows) and 741 p20 records / 100664 B / sha256 f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926. p20 agent-47 tool pins + Python test fixture + docs refreshed by helper agent-52."
   },
   "fix12_p03c_refresh": {
     "audit_result": {

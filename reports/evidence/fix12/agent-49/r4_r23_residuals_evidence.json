@@ -1,0 +1,108 @@
+{
+  "schema": "dgps4.fix12.agent49.r4_r23_residuals/1",
+  "agent": 49,
+  "task": "fix12",
+  "role": "helper",
+  "round": 4,
+  "branch": "agent-49/help-fix12",
+  "base_commit": "bf31797d6bfeb6c37dcf38b1708235330578f05e",
+  "base_commit_subject": "fix12 helper agent-20: R2-3 bridge integration review + StartSearchMode Win/EventScene guard fix, regression tests, full verification",
+  "residuals": [
+    {
+      "id": "R2-3-RESIDUAL-1",
+      "reported_by": "agent-20",
+      "base_location": "src/event_runtime/src/event_router.cpp:334 (hide_ending branch)",
+      "defect": "RuntimePresentationService::on_presentation_event() wrote HideEnding.FadeSeconds into state_.presentation.ending_fade_seconds, overwriting the ShowEnding.FadeSeconds value.",
+      "fix": "RuntimePresentationState gained a separate ending_hide_fade_seconds field (condition_providers.hpp); hide_ending now writes ending_hide_fade_seconds and leaves ending_fade_seconds (ShowEnding) untouched.",
+      "decoded_payload_evidence": {
+        "source": "analysis/gameplay/story_bundle.json assets[basename=CS_Battle_GameOver]",
+        "BCS_ChobiCommand_ShowEnding_0": {"FadeSeconds": 0.30000001192092896},
+        "BCS_ChobiCommand_HideEnding_0": {"FadeSeconds": 0.30000001192092896, "KeepBackSeconds": 0.20000000298023224},
+        "note": "Both decoded values are 0.3 in CS_Battle_GameOver, so the overwrite was invisible in full-round counters; the defect is structural (independent decoded properties) and is proven by the unit test with distinct values 0.8 / 0.2."
+      }
+    },
+    {
+      "id": "R2-3-RESIDUAL-2",
+      "reported_by": "agent-20",
+      "base_locations": [
+        "src/ps4_app/runtime_engine.cpp:803",
+        "src/playthrough/playthrough.cpp:814"
+      ],
+      "defect": "gameplay_endings_recorded and script_endings_recorded used routed.count_kind(\"achieve_ending\") / play_route.count_kind(\"achieve_ending\") (raw dispatched achieve_ending event count) instead of the deduplicated new-ending record count of RuntimeSaveService.",
+      "fix": "RuntimeSaveService gained new_endings_recorded() counting achieve_ending events whose ending_id (>0) was not already in profile.achieved_ending_ids before the event mutated state; EventRouter exposes runtime_save() for the router-owned RuntimeSaveService bound by bind_runtime_services(); runtime_engine.cpp and playthrough.cpp use it with the old raw count as fallback when no runtime save service is bound."
+    }
+  ],
+  "changed_files": [
+    "src/event_runtime/include/dg/event_runtime/condition_providers.hpp",
+    "src/event_runtime/include/dg/event_runtime/event_router.hpp",
+    "src/event_runtime/src/event_router.cpp",
+    "src/playthrough/playthrough.cpp",
+    "src/ps4_app/runtime_engine.cpp",
+    "tests/event_runtime/test_event_router.cpp",
+    "tests/gameplay/test_story_event_bridge.cpp",
+    "tests/ps4_app/test_runtime_engine.cpp"
+  ],
+  "new_tests": [
+    "event_router.ending_show_and_hide_fades_are_separate (tests/event_runtime/test_event_router.cpp)",
+    "event_router.endings_recorded_counts_deduplicated_new_entries (tests/event_runtime/test_event_router.cpp)",
+    "fix12_bridge_full_round_endings_recorded_is_deduplicated (tests/gameplay/test_story_event_bridge.cpp)",
+    "test_runtime_engine.cpp tightened to CHECK_EQ(status.gameplay_endings_recorded, 1)"
+  ],
+  "toolchain": {
+    "cmake": "3.31.6",
+    "ninja": "1.13.2",
+    "compiler": "g++ (x86_64-posix-seh-rev2, MinGW-Builds) 14.2.0",
+    "python": "3.12.10",
+    "build_dir": "work/build-fix12-a49 (Release, Ninja, DG_BUILD_TESTS=ON)",
+    "base_build_dir": "work/build-base-a49 (same source at bf31797d)"
+  },
+  "verification": {
+    "build": "cmake --build work\\build-fix12-a49 -j 8 -> success",
+    "git_diff_check": "clean",
+    "ctest": "ctest --test-dir work\\build-fix12-a49 -j 8 -> 100% tests passed, 0 tests failed out of 201 (Total 22.51 s)",
+    "targeted_tests": {
+      "dg_event_runtime_tests": {"before": "95 test(s) run, 0 failed", "after": "97 test(s) run, 0 failed"},
+      "dg_story_event_bridge_tests": {"after": "5/5 tests passed, 0 failed checks"},
+      "dg_fix12_agent20_r23_bridge_tests": {"after": "3/3 tests passed, 0 failed checks"},
+      "dg_ps4_runtime_engine_tests": {"before": "PASS", "after": "PASS"}
+    },
+    "trace_full_round": {
+      "command": "dg_gameplay_session_trace.exe full_round",
+      "before": {"lines": 572, "bytes": 34635, "sha256": "633f8e38b25dca08b1c06bf5bfa3837d59bceb866480feba73d6246db9c36943", "hash": "aa251774ca587d40"},
+      "after": {"lines": 572, "bytes": 34635, "sha256": "633f8e38b25dca08b1c06bf5bfa3837d59bceb866480feba73d6246db9c36943", "hash": "aa251774ca587d40"},
+      "identical": true
+    },
+    "playthrough": {
+      "command": "dg_playthrough.exe --repo-root <tree> --out <dir> --trace <dir>\\trace.jsonl --summary <dir>\\summary.json",
+      "before": {"ok": 1, "records": 741, "body_records": 739, "final_tick": 2674, "final_screen": "load", "trace_sha256": "c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a", "summary_sha256": "a4a73e31c7cf31949518d3598e199bd39f5f02c60f7efaba716a79e50816b961"},
+      "after": {"ok": 1, "records": 741, "body_records": 739, "final_tick": 2674, "final_screen": "load", "trace_sha256": "c3cb6e6180cdb8f03bbc902079ac2948b25ffbf18fe802c9a425116a1df9984a", "summary_sha256": "a4a73e31c7cf31949518d3598e199bd39f5f02c60f7efaba716a79e50816b961"},
+      "identical": true,
+      "counters_after": {
+        "script_executions": 57,
+        "script_commands_executed": 1096,
+        "script_events_dispatched": 721,
+        "script_events_routed": 369,
+        "script_events_unrouted": 0,
+        "script_endings_recorded": 1,
+        "script_ending_shows": 1,
+        "script_ending_hides": 1
+      }
+    },
+    "p07_validate": {"command": "python repo\\tools\\gameplay\\p07_validate.py", "result": "OVERALL PASS (hashes 5/5, vectors 414/414, dossier 30/30, constants 111/111)"},
+    "fix12_script_command_spec": {
+      "check": "python -X utf8 repo\\tools\\parity\\fix12_script_command_spec.py --repo repo --skip-exe --check repo\\reports\\evidence\\fix12\\agent-49\\fix12_script_command_spec.json --quiet -> CHECK PASS; PASS: 81 script checks, 0 exe checks (exe checks skipped)",
+      "unittest": "python -X utf8 repo\\tests\\parity\\test_fix12_script_command_spec.py -> Ran 5 tests, OK (skipped=1 exe test)"
+    },
+    "patch_applicability_git_apply_check": {
+      "bf31797d_base": "clean (exit 0)",
+      "80fff40e_agent55_result_ui_tree": "clean (exit 0)",
+      "e2019bb3_older_owner_tree": "does not apply (predates a20/a55 bridge/result-UI integration; merge manually)",
+      "cebc9b0f_agent2_candidate_tree": "does not apply (different lineage; merge manually)"
+    }
+  },
+  "blockers": {
+    "original_exe_reexecution": "C:\\dgps4-cache\\original is absent on this RDP; p07_validate --exe and fix12 spec exe checks were skipped/not runnable. Decoded-field evidence comes from committed analysis/gameplay/story_bundle.json; handler VAs cited in comments were established in prior rounds.",
+    "live_original_capture": "BLOCKED (no original runtime capture)",
+    "ps4_console": "PENDING (host/static tests only, not claimed PASS)"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "blocked": [
+    "PS4 console / hardware verification: BLOCKED (no PS4 console on this host; host build + ctest only)",
+    "live-original runtime capture: BLOCKED (no original game runtime/mesh capture on this host); original evidence is static exe disassembly + decoded cooked data",
+    "par03 defect probes M1/M2/M3/M5/M6 (7 probes) remain open: fix03 scoring semantics scope, not W1"
+  ],
+  "branch": "agent-57/help-fix12",
+  "build": {
+    "build_type": "Release",
+    "compiler_version": "g++ 14.2.0",
+    "cxx": "C:/mingw64/bin/c++.exe",
+    "dir": "work/a57_build",
+    "generator": "Ninja"
+  },
+  "changed_files_sha256": {
+    "src/gameplay/main_game_session.cpp": "1210d72c3b6f11490ad57fbf5ed7a875e47e918dfcebd605e20d3f12c04e70f6",
+    "src/ps4_app/runtime_engine.cpp": "c97a503be41bdd570c38b0762d4a4379a0e1f13eaf8594302ca591a4998f890e",
+    "src/ps4_app/runtime_engine.h": "6e7d959a6045e13c9bc5ee62d5878c04a30a4a221ecfdf279ee943cb88c14cf1",
+    "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp": "b90f1045f6ad5567452571e28a0f0c1c37ee31640082e5d025898eaabcdc938f",
+    "tests/ps4_app/test_runtime_engine.cpp": "b302e1eac7790bbe3d578031b53e9e45e65fe17c2887d7e87bea02ef62776495",
+    "tools/parity/fix12_agent57_overkill_branch_audit.py": "497a01768033d8e1603368871c73105408fdc7ef8ef3cd946c654d23a82dacc5",
+    "tools/parity/fix12_agent57_overkill_exe_audit.py": "d101d7ee1cfcba87916d8037637ed6198ae910af129e09d0914ca4b9b2de76bc"
+  },
+  "commits": {
+    "a51_w1_bridge": "62699dbe (canonical W1 fix; agent-51/help-fix12)",
+    "a57_engine_w1_and_counter": "cb8c7ffe",
+    "a57_merge_final": "85aba7c6 (merges a51 62699dbe with a57 counter/test; keeps a33+a22 merges)",
+    "merged_a22_f6_pins": "bfffe9f8 (merged by a57 81151cea)",
+    "merged_a33_onaborted": "30310232 (merged by a57 330dd04d)",
+    "owner_base": "e2019bb368bbc7bafa36161aa157658d698625ba",
+    "owner_base_subject": "par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence"
+  },
+  "helper": "agent-57",
+  "original_exe": {
+    "bytes": 151393064,
+    "identity_check": "PASS (sha256 + size + image_base 0x140000000)",
+    "overkill_predicate_disasm_checks": "8/8 PASS",
+    "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "schema": "dgps4.fix12.agent57_verification/1",
+  "scope": "W1 P03-C FamOverkill condition_state bridge: cross-review/merge of agent-51 62699dbe (scenario + runtime_engine bridge) with agent-57 gameplay_script_show_overkill_bonus_commands counter/assert + independent verification",
+  "task": "fix12",
+  "verification": {
+    "ctest": {
+      "evidence": "ctest_a57.txt",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 199,
+      "total": 199
+    },
+    "decoded_overkill_branch_audit": {
+      "checks": "17/17",
+      "evidence": "decoded_overkill_branch_audit_a57.json",
+      "result": "PASS",
+      "scripts_json_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+    },
+    "dg_fix12_agent51_overkill_bridge_tests": {
+      "evidence": "dg_fix12_agent51_overkill_bridge_tests_a57.txt",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "dg_playthrough": {
+      "baseline_before_a51_bridge": {
+        "body_records": 739,
+        "records": 741,
+        "script_commands_executed": 1089,
+        "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+      },
+      "body_records": 739,
+      "counters_subset": {
+        "audio_cue_bgm": 5,
+        "audio_cue_one_shot": 9,
+        "menu_bound": 27,
+        "result_bound": 37,
+        "script_commands_executed": 1096,
+        "script_dispatches": 57,
+        "script_executions": 57,
+        "script_faults": 0,
+        "search_coins": 50,
+        "search_events": 8,
+        "session_entries": 568,
+        "session_states": 15,
+        "session_ticks": 32
+      },
+      "evidence": [
+        "playthrough_summary_a57.json",
+        "playthrough_trace_diff_a57.json"
+      ],
+      "final_screen": "load",
+      "final_tick": 2674,
+      "ok": true,
+      "records": 741,
+      "sha256": "9d15b82d030832d4ba357bfe8dbc86c6e16eda2af33df0ca08dc354fb93354e8",
+      "w1_delta": {
+        "body_records_identical": true,
+        "changed_lines": 1,
+        "delta": 7,
+        "script_commands_executed": 1096
+      }
+    },
+    "dg_ps4_runtime_engine_tests": {
+      "evidence": "dg_ps4_runtime_engine_tests_a57.txt",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "dg_ps4_runtime_real_flow_tests": {
+      "evidence": "dg_ps4_runtime_real_flow_tests_a57.txt",
+      "exit_code": 0,
+      "result": "all checks passed"
+    },
+    "fix12_condition_default_probe": {
+      "evidence": "fix12_condition_default_probe_a57.txt",
+      "exe_checks": "7/7",
+      "offline_checks": "11/11",
+      "probe_canonical_sha256": "4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44",
+      "result": "CHECK PASS"
+    },
+    "fix12_script_command_spec": {
+      "evidence": "fix12_script_command_spec_a57.txt",
+      "exe_checks": "7",
+      "result": "CHECK PASS",
+      "script_checks": "81"
+    },
+    "gameplay_session_trace": {
+      "full_round": {
+        "bytes": 34635,
+        "hash": "hash=aa251774ca587d40",
+        "header": "scenario=full_round",
+        "lines": 572,
+        "stdout_sha256": "633f8e38b25dca08b1c06bf5bfa3837d59bceb866480feba73d6246db9c36943",
+        "tail": [
+          "ticks=32",
+          "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+          "hash=aa251774ca587d40"
+        ],
+        "ticks": "ticks=32"
+      },
+      "full_round_seed_12345": {
+        "bytes": 34635,
+        "hash": "hash=11582cb9482299e1",
+        "header": "scenario=full_round",
+        "lines": 572,
+        "stdout_sha256": "fdee6beee6f1dd9d1e7ae39a8c467d391dbc6f926a858da68131fd16044c3a8c",
+        "tail": [
+          "ticks=32",
+          "states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+          "hash=11582cb9482299e1"
+        ],
+        "ticks": "ticks=32"
+      }
+    },
+    "original_exe_overkill_audit": {
+      "checks": "8/8",
+      "evidence": "original_exe_overkill_audit_a57.json",
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "result": "PASS"
+    },
+    "p07_validate": {
+      "constants": "111/111",
+      "data_hashes": "5/5",
+      "dossier": "30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414",
+      "evidence": "p07_validate_a57.txt",
+      "exe": "88/88 + data_checks 14/14",
+      "result": "OVERALL PASS",
+      "vectors": "414/414 units=30"
+    },
+    "par03_boundary_audit": {
+      "evidence": "par03_boundary_audit_a57.json",
+      "harness_actual_source": "harness:C:\\dgps4-a57\\work\\a57_build\\bin\\dg_p16_agent5_scoring_conformance.exe rc:0 stdout_sha256:8cf2019aa32c540588f6c5a419486a2ad2a31e0e43d2fcfae84a1b39130ae106",
+      "result": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN",
+      "summary": {
+        "boundary_failed": 0,
+        "boundary_passed": 171,
+        "boundary_total": 171,
+        "checks_total": 178,
+        "defect_by_class": {
+          "M1": {
+            "open": 1,
+            "pass": 0,
+            "total": 1
+          },
+          "M2": {
+            "open": 1,
+            "pass": 0,
+            "total": 1
+          },
+          "M3": {
+            "open": 1,
+            "pass": 0,
+            "total": 1
+          },
+          "M5": {
+            "open": 3,
+            "pass": 0,
+            "total": 3
+          },
+          "M6": {
+            "open": 1,
+            "pass": 0,
+            "total": 1
+          }
+        },
+        "defect_probes_fixed": 0,
+        "defect_probes_open": 7,
+        "defect_probes_total": 7,
+        "mismatch_count": 7,
+        "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+      },
+      "vectors_file_sha256": "c960b677c6358d666e32e2ea9999e8d999313c67b7762f3b2965c5dee790de14"
+    },
+    "par03_independent_exe_audit": {
+      "by_group": {
+        "candidate_metadata": {
+          "fail": 0,
+          "pass": 17,
+          "total": 17
+        },
+        "cooked_data": {
+          "fail": 0,
+          "pass": 93,
+          "total": 93
+        },
+        "defect_anchor": {
+          "fail": 0,
+          "pass": 4,
+          "total": 4
+        },
+        "exe_identity": {
+          "fail": 0,
+          "pass": 5,
+          "total": 5
+        },
+        "fresh_data_hash": {
+          "fail": 0,
+          "pass": 24,
+          "total": 24
+        },
+        "instruction_anchor": {
+          "fail": 0,
+          "pass": 32,
+          "total": 32
+        },
+        "rodata": {
+          "fail": 0,
+          "pass": 31,
+          "total": 31
+        },
+        "source_of_truth": {
+          "fail": 0,
+          "pass": 10,
+          "total": 10
+        }
+      },
+      "checks_failed": 0,
+      "checks_passed": 216,
+      "checks_total": 216,
+      "evidence": "par03_independent_exe_audit_a57.json",
+      "result": "PASS"
+    }
+  },
+  "w1_summary": {
+    "decoded_predicate_inventory": {
+      "assets": [
+        "CS_Battle_Win",
+        "CS_EVENT_010_00",
+        "CS_EVENT_110_00"
+      ],
+      "famoverkill_instances": 6,
+      "show_overkill_bonus_instances": 3
+    },
+    "fix_a51": "runtime_engine.cpp passes story_state via StoryScriptRunner::Options::condition_state; run_full_round_scenario wraps StoryScriptRunner on_overkill_evaluated to apply_fam_overkill(story_runner->condition_state(), ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks) before the caller observer.",
+    "fix_a57_increment": "RuntimeEngineStatus::gameplay_script_show_overkill_bonus_commands counts executed events with export_index >= 0 and command_class == BCS_ChobiCommand_ShowOverkillBonus (mapped handler kind is show_overkill_bonus); test asserts 2 with W1 and 1096 total commands.",
+    "root_cause": "RuntimeEngine::launch_gameplay built the session StoryScriptRunner without Options::condition_state, and run_full_round_scenario never wrote battle.fam_overkill into a decoded runner's RuntimeState; P03-C on_overkill_evaluated -> apply_battle_overkill wrote RuntimeEngine::Impl::story_state only, so BCS_ChobiCondition_FamOverkill always evaluated false in decoded scripts.",
+    "turn4_effect": {
+      "CS_Battle_Win_if_0_export_235_then": "+5 commands (117 -> 122); If_9 export 237 executes TiltBoard_0(78) + ShowOverkillBonus_0(66)",
+      "CS_EVENT_010_00_if_1_export_55_then": "+2 commands (57 -> 59); TiltBoard_0(32) + ShowOverkillBonus_0(27)",
+      "ShowOverkillBonus_executed": "0 -> 2",
+      "battle_lose_unchanged": 25,
+      "total_commands": "1089 -> 1096 (+7)",
+      "trace_hash_unchanged": "aa251774ca587d40 (568 entries)"
+    }
+  }
+}

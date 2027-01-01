@@ -1930,7 +1930,9 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1; // HideCoinUI export 126 @exec 53
     out.runs_show_overkill_bonus = true;
+    out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
     out.runs_start_search_mode = true;
     out.start_search_mode_win = true;
@@ -1939,6 +1941,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1; // HideCoinUI export 27 @exec 30
     out.runs_restart_main_game = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_Battle_Lose") {
@@ -1950,7 +1953,13 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 2; // HideCoinUI export 35 @exec 20 + export 36 @exec 41
+    // Original top-level order: HideCoinUI @20, HideOverkillBonus @21,
+    // HideCoinUI @41, ShowLevelUp @44, StartSearchMode @46. The second
+    // occurrence therefore follows HideOverkillBonus.
+    out.hide_coin_ui_after_overkill_count = 1;
     out.runs_show_overkill_bonus = true;
+    out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
     out.runs_start_search_mode = true;
     out.start_search_mode_win = true;
@@ -1958,6 +1967,10 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
   } else if (script_name == "CS_EVENT_110_00") {
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
+    // Both ShowOverkillBonus_0 @39 and AddCoinBattleWin_C_0 @40 sit on the
+    // FamOverkill true branch (If_1 @7 -> Jump_0 -> Label_2); the false path
+    // Jump_1 @22 -> Label_3 @48 skips them.
+    out.add_coin_battle_win_requires_overkill = true;
     out.runs_show_overkill_bonus = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_EVENT_000_00") {
@@ -1969,6 +1982,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
              script_name == "CS_Search_GetKey_Silver") {
     out.known_script = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1;
     out.coin_award_unresolved = false;
   } else if (script_name == "CS_Search_StartFromLose") {
     out.known_script = true;
@@ -1981,6 +1995,13 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
                                  out.direct_script_coin_amount ? out.direct_coin_amount
                                                                : (out.runs_hide_coin_ui ? 1 : 0)));
   return out;
+}
+
+bool battle_coin_flow_runs_add_coin(const BattleCoinFlowPlan& plan, int overkill_excess) {
+  if (!plan.runs_add_coin_battle_win) {
+    return false;
+  }
+  return !plan.add_coin_battle_win_requires_overkill || overkill_excess > 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -2483,7 +2504,13 @@ GrowthTransitionResult simulate_growth_transition(const ScoringCatalog& catalog,
   for (const LevelStatRow& row : initial_rows) {
     const std::string category =
         std::string(row.display_key.empty() ? row.parameter_name : row.display_key);
-    StatusUpUpdate update = status_list.add_or_update(category, 0, row.value);
+    // Recovered MakeLevelParamsFromRow 0x144e03bd0 (flag 0, H4/U04):
+    // GetLevelParams emits all 4 descriptors with OldValue == NewValue == the
+    // current row value, so the initial Add Status Up Item rows are equal
+    // (arrow/new hidden, no StatUp SE per WB_GameOver_StatusUp @290/@353).
+    // Evidence: agent-44 F5 disassembly of 0x144e03bd0/0x144e03c10 and the
+    // recovered H4_U04_001_level_params_row1 vector.
+    StatusUpUpdate update = status_list.add_or_update(category, row.value, row.value);
     append_events(result.events, update.events);
   }
 
