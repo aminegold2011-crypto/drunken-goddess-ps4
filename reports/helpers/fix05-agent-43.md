@@ -246,3 +246,166 @@ was possible. Root build tests ran host-only with OpenH264/FFmpeg OFF.
    `flush()` never called here), and enabling `movieAudioEnabled` in any
    other `VideoService` construction path that should carry movie audio
    (host/`RuntimeEngine` non-PS4 path defaults stay `false` intentionally).
+
+---
+
+# Round 2 (helper round 2) - merge owner + a34 source adapter, adapt production wiring, verify trim alignment
+
+## Summary
+
+Round 2 rebases the production movie-audio wiring onto the owner's rewritten
+AAC wrapper plus the `Mp4MovieAudioPcmSource` adapter and agent-34's
+fail-closed fixes, removes the round-1 duplicate adapter, and validates the
+prepared-pack head trim against the original logo audio.
+
+Merged commits on `agent-43/help-fix05` (no force-push, fast-forward only):
+
+| Commit | What |
+| --- | --- |
+| `67dea557` | Merge `origin/agent-44/fix05` (`58eb89f8`, owner: AAC wrapper replay/split-AU fixes + `Mp4MovieAudioPcmSource` + owner source tests) into round-1 tip `a676018f`. |
+| `3645cb89` | Merge `origin/agent-34/help-fix05` (`481981cc`, a34: non-empty `lastError()`, fail-closed `seekTo()` reopen, all-85 oracle + seek sweep) onto the owner merge. |
+| `a39e9e7d` | Working adaptation: `MovieAudioPlayback` owns an `Mp4Demuxer`, `VideoService` stats use the owner `stats()` API, `"movie audio: "` error prefix on demux failures, source diagnostics (`editMediaTime`, `timelinePositionFrames`, `tailZeroFrames`, unknown-duration seek clamp), prepared-vs-original trim alignment test, round-2 evidence logs. |
+
+Deduplication: the owner's `src/video/mp4_movie_audio_source.{h,cpp}` and
+`tests/video/movie_audio_source_tests.cpp` are kept; my round-1 duplicate
+`src/video/mp4_movie_audio_source.{h,cpp}` and
+`tests/video/mp4_movie_audio_source_tests.cpp` are removed (add/add conflicts
+resolved in favour of owner+a34). `MovieAudioPlayback`, `mixMovieAudio`,
+`VideoService` lifecycle hooks, the PS4 `openWithCallback` bridge and
+`tests/runtime/movie_audio_playback_tests.cpp` remain mine and were adapted to
+the owner API: `prepare()` opens an owned `Mp4Demuxer`, then
+`source_.open(demux_, &err)`, and reports `totalPresentationFrames()`.
+
+## Findings
+
+1. **Error-contract bug in my playback layer (fixed).** First run of
+   `dg_movie_audio_playback_tests` against the merged stack had 3 failures:
+   `Mp4Demuxer::openFile` errors (bad path / non-MP4) did not start with
+   `"movie audio: "`, unlike every `Mp4MovieAudioPcmSource::open` error.
+   `MovieAudioPlayback::prepare()` now prefixes demux open errors and closes
+   the demuxer on every failure path; rerun `checks=9789 failures=0`.
+2. **Prepared-pack head trim (2048) is correct, not a double trim.**
+   Forensics showed prepared `movie_68.mp4` audio has `elst media_time=1024`
+   (vs 0 on originals) and a 36-byte AU0 `de 02 00 "Lavc63.24.100" ...`
+   (verified at the MP4 `stco` sample-0 offset, so demuxer offsets are right).
+   The complete FFmpeg-encoded AAC track decodes with 0 FDK errors
+   (`rawFrames = AUs * 1024 = 1,947,648` for 1,902 AUs). Comparing decoded
+   presentation against the original `T_PRERENDER_OP_EN.mp4` (head trim 1024)
+   over the first 10 s: prepared head trim **2048 -> MAD 987.3**;
+   trim 1024 -> 11343.8; trim 0 -> 12126.6; trim 3072 -> 11374.0 (probe:
+   `r2_trim_alignment_probe.txt`, full-track MAD 908.7 at 2048 vs 11808.5 at
+   1024). So trimming `outputDelay(1024) + editMediaTime(1024)` from the raw
+   FDK output aligns the prepared re-encode with the original waveform;
+   FFmpeg's AU0 is encoder pre-roll, not an extra presentable frame.
+   Added as regression assertions in `dg_movie_audio_playback_tests`
+   (`playback_parity: prepared movie_68 vs original logo first10s MAD=987.326
+   shifted1024=11374`, gated on `DG_VIDEO_MOVIE_DIR` + `DG_VIDEO_ORIGINAL_DIR`).
+3. **`movie_00`/`movie_01` audio is all-zero (silent) in both original and
+   prepared pack**, so their FNV anchors cannot validate trim; `movie_68` is
+   the non-silent prepared fixture that does. Original `T_EVENT_010_090.mp4`:
+   52 AUs, 43,329 audio bytes, ASC `1190`, 52,000 decoded frames all zero.
+   Original logo: 1,902 AUs, 1,609,046 bytes, 3,839,270 nonzero samples, peak
+   32768. Prepared tracks use ASC `119056e500`; prepared `movie_68` decodes
+   1,946,000 presented frames, 400 tail-zero frames, sha256
+   `fc891522032e428b2ee8ee31fc8d114fe34ee27e375e842ee7cc820e09cfc4f4`.
+4. **Small robustness fix in `Mp4MovieAudioPcmSource` (mine).** With no
+   container duration (`targetFrames_ == 0`) a huge finite `seekTo()` could
+   overflow `headTrim_ + presentationFrame`; it is now clamped to the
+   decodable presentation length (EOF). Additive diagnostics only otherwise
+   (`editMediaTime()`, `timelinePositionFrames()`, `tailZeroFrames()`).
+5. **Code review of merged owner/a34 stack.** `aac_decoder.cpp` replays
+   history on failed AU, buffers split AUs up to `kMaxPendingBytes=32768`
+   (16 pieces), disables the FDK PCM limiter, seeds `info()` from the ASC
+   before first decode and `flush()` returns 0 frames (a47 D4 respected).
+   `mp4_movie_audio_source.cpp` matches the presentation contract above and
+   fails closed on closed/bad demuxer, no-audio, non-AAC-LC, wrong rate or
+   channels, empty ASC, decoder errors and seek-reopen failure. Residual
+   minor weakness (not triggered by any of the 85 originals or the prepared
+   pack; no change made): on the split-AU continuation path a hard decode
+   error is reported as `needMoreInput` until pending limits are hit, and
+   `replayHistory()` ignores fill/decode return codes.
+6. **Real FFmpeg PCM goldens fetched from agent-10's RDP** (`pcm_repo`:
+   `logo_en/jp/sc.s16le`, `movie0.s16le`; `logo_en.s16le` sha256
+   `4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc`), kept
+   outside git in `work/fix05_r2_env/pcm_repo`; this un-skips a10's real-PCM
+   checks (`dg_movie_audio_tests` 2623 -> 2755 checks; runtime tests 0 -> 35).
+
+## Changes (round 2)
+
+| File | Change |
+| --- | --- |
+| `src/runtime/movie_audio_playback.h/.cpp` | Own `Mp4Demuxer demux_`; `prepare()` calls `demux_.openFile()` then `source_.open(demux_, ...)`, prefixing demux errors with `"movie audio: "` and closing the demuxer on failures; `stop()` closes it; duration uses `totalPresentationFrames()`. |
+| `src/runtime/video_service.cpp` | `makeReport()` uses `source().stats()` (`decodedAccessUnits`, `decodeErrors`, `seeks`). |
+| `src/video/mp4_movie_audio_source.h/.cpp` | Additive: `editMediaTime()`, `timelinePositionFrames()`, `tailZeroFrames()` counters; unknown-duration seek clamp in `beginAtPresentationFrame()`. |
+| `tests/runtime/movie_audio_playback_tests.cpp` | Adapted to owner API (`Mp4Demuxer` + `source.open(demux)`, `headTrimFrames`, `editMediaTime`, `totalPresentationFrames`, `stats`, `timelinePositionFrames`); new `playback_parity` prepared-vs-original logo alignment assertion. |
+| `tests/video/movie_audio_source_tests.cpp`, `src/video/aac_decoder.*` | From owner `58eb89f8` / a34 `481981cc` via merges (not hand-edited). |
+| `reports/evidence/fix05/agent43/r2_*.txt` | 21 round-2 logs/probes (see Verification). |
+
+## Verification (round 2)
+
+Build: `C:\dgps4-a43\work\fix05_r2_env\fdk_src\fdk-aac-2.0.3` (upstream
+v2.0.3 tarball sha256
+`e25671cd96b10bad896aa42ab91a695a9e573395262baed4e4a2df178d6a3a78`) built
+with `scripts/ps4/ci/build_aac.py --variant host` ->
+`fdk_out/libdg_aac.a` (1,314,970 B, sha256
+`00915a8ae76ac189cac31e03bb8a59b9ef48f0def0264b90c31b14bac2c63959`, 100
+sources, 0 errors). Root CMake configure in `C:\dgps4-a43\work\fix05_r2_build`
+(Ninja, MinGW g++ 15.2, `Release`, `DG_VIDEO_ENABLE_AAC=ON`,
+`DG_AAC_INCLUDE_DIR=.../fdk-aac-2.0.3`, `DG_AAC_LIBRARY=.../libdg_aac.a`,
+`DG_VIDEO_ENABLE_OPENH264=OFF`).
+
+Media env for the real-media runs (not committed):
+`DG_VIDEO_ORIGINAL_DIR=C:\dgps4-a43\work\par01_a43\video_regen` (85 extracted
+originals, 461.6 MB), `DG_VIDEO_MOVIE_DIR=C:\dgps4-a43\work\p93_pkg_a43\extract\uroot\movies`
+(85 prepared `movie_XX.mp4`), `DG_MOVIE_AUDIO_PCM_DIR=C:\dgps4-a43\work\fix05_r2_env\pcm_repo`.
+
+| Test | Env | Result (log under `reports/evidence/fix05/agent43/`) |
+| --- | --- | --- |
+| `dg_movie_audio_source_tests` | originals + prepared | `PASS 2648 checks, 0 failures`; all-movies `movies=85 with_audio=84 no_audio=1 pcm_frames=16916800 access_units=16642 failed_movies=0`; prepared `movie_00 edit=1024 headTrim=2048 sha256=6c723ebf...`, `movie_68 edit=1024 headTrim=2048 tail400Zero=1 sha256=fc891522...` (`r2_source_tests_originals_prepared.txt`) |
+| `dg_movie_audio_source_tests` | prepared only | `PASS 2581 checks, 0 failures` (`r2_source_tests_prepared.txt`) |
+| `dg_movie_audio_source_tests` | + PCM goldens | `PASS 2651 checks, 0 failures` (`r2_source_tests_originals_prepared_pcm.txt`) |
+| `dg_movie_audio_source_tests` | no env | `PASS 10 checks, 0 failures` (`r2_source_tests_no_media.txt`) |
+| `dg_movie_audio_playback_tests` | originals + prepared | `checks=9789 failures=0`; `playback_parity: ... MAD=987.326 shifted1024=11374`; logo sha256 `ca3949c3...`; FNV `movie_00=65f1b509c0659983`, `movie_01=a2d00c698de50b83`, `movie_68=b0ce52ee0aa98ed8` (`r2_playback_tests.txt`) |
+| `dg_movie_audio_playback_tests` | no env | `checks=21 failures=0` (`r2_playback_tests_no_media.txt`) |
+| `dg_movie_audio_tests` | + PCM goldens | `PASS 2755 checks, 0 failures`; `[real] logo_en/jp/sc frames=1946000 ... sha256=4a828b2f...`; `movie0 frames=52000 sha256=6c723ebf...`; `[avsync] ticks=2433 audio_driven=2433 wall_driven=0 fallback=0 stall_fallbacks=0 frames_presented=973` (`r2_movie_audio_tests_pcm.txt`) |
+| `dg_movie_audio_tests` | no PCM dir | `PASS 2623 checks, 0 failures` (real PCM skipped) (`r2_movie_audio_tests_no_pcm.txt`) |
+| `dg_movie_audio_runtime_tests` | + PCM goldens | `runtime pipeline: blocks=7602 frames=1946112 pcm_frames=1946000 clock_s=40.544000 telemetry.callbacks=7607 pcm_mismatches=0`; `PASS 35 checks, 0 failures` (`r2_movie_audio_runtime_tests_pcm.txt`) |
+| `dg_movie_audio_runtime_tests` | no PCM dir | `[SKIP] DG_MOVIE_AUDIO_PCM_DIR not set`, exit 0 (`r2_movie_audio_runtime_tests_no_pcm.txt`) |
+| `dg_video_ps4_tests` | originals + prepared | `PASS 3496 checks` (`r2_video_ps4_tests.txt`) |
+| `dg_video_tests` | - | `PASS: 1115 checks` (`r2_video_tests.txt`) |
+| `dg_ps4_video_presentation_tests` | - | `683 checks, 0 failures` (`r2_ps4_video_presentation_tests.txt`) |
+| `dg_ps4_video_presenter_tests` | - | `707 checks, 0 failures` (`r2_ps4_video_presenter_tests.txt`) |
+| `dg_runtime_tests` | - | `checks=6694 failures=0 ... ALL TESTS PASSED` (`r2_runtime_tests.txt`) |
+| `dg_ps4_app_tests` | - | `all checks passed` (`r2_ps4_app_tests.txt`) |
+| `dg_ps4_runtime_engine_tests` | - | `PASS` (`r2_ps4_runtime_engine_tests.txt`) |
+| `dg_ps4_boot_logo_video_tests` | originals + prepared | `PASS checks=127`; real-logo decode skipped because OpenH264 is OFF in this build (`r2_ps4_boot_logo_video_tests.txt`) |
+| `dg_ps4_runtime_entry_flow_tests` | - | `PASS` (`r2_ps4_runtime_entry_flow_tests.txt`) |
+| `ctest -R` 13 movie/video/runtime/ps4_app tests | media + PCM env | `100% tests passed out of 13`, 7.05 s (`r2_ctest_targeted.txt`) |
+| `probe3.exe` trim probe | original logo + prepared `movie_68` | MAD by prepared trim: 0->12697, 1024->11809, 2048->909, 3072->11820 (`r2_trim_alignment_probe.txt`) |
+
+Not verified (honest limits, unchanged from round 1): **no PS4/Orbis
+hardware or SDK on this RDP**, so `src/ps4_app/ps4_runtime_ports.cpp`
+`sceAudioOut` callback playback, GNM presentation and on-device
+`Ps4AudioOutClock` latency are console-PENDING; root build here had
+OpenH264/FFmpeg OFF (host-only AAC path), so `dg_ps4_boot_logo_video_tests`
+skipped its real-H.264 decode. `src/ps4_app/ps4_runtime_ports.cpp` is wrapped
+in `#if defined(DG_TARGET_PS4) && DG_TARGET_PS4` (so the host build compiles
+it as an empty translation unit); the callback changes could only be
+source-reviewed against the `Ps4AudioRuntime` header, not compiled here.
+FFmpeg PCM goldens were copied from agent-10's RDP and are not committed.
+
+## Handoff / Next steps
+
+1. **Owner agent-44 / integrator:** `agent-43/help-fix05` tip now contains
+   owner `58eb89f8` + a34 `481981cc` + my round-1/round-2 wiring and can be
+   merged or fast-forwarded as a single stack; no files from `main` or other
+   agents' branches were changed. `a47` CI AAC build closure and console
+   verification remain open as in round 1.
+2. **Parity:** prepared pack head trim 2048 is now empirically validated
+   against the original logo (first 10 s MAD 987 vs 11374 when shifted by
+   1024); keep `playback_parity` in the regression set whenever the prepared
+   movie recipe changes.
+3. **Remaining owner/decoder items:** the two minor split-AU/replay error
+   handling weaknesses in `aac_decoder.cpp` noted above (no observed failure
+   on real media); `AacDecoder::flush()` stays unused; `movieAudioEnabled`
+   stays opt-in (PS4 runtime enables it with audio).
