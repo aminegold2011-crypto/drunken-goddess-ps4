@@ -231,18 +231,21 @@ int main() {
   // -----------------------------------------------------------------------
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
-  //    (the single overkill Cheer) drives the Then branches. Session trace is
-  //    unchanged (568 entries / aa251774ca587d40, 57 scripts).
+  //    (the single overkill Cheer) drives the Then branch of CS_Battle_Win
+  //    If_0 (+5 commands). fix12 F2 (agent-25): BustBartender reads
+  //    MarkFamWon=false and runs only CS_Battle_Win (not CS_EVENT_010_00), so
+  //    the full round executes 56 scripts and 1032 + 5 = 1037 decoded
+  //    commands; session trace is 577 entries / 9f4a407c8322093e.
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(32));
-    CHECK_EQ(round.trace.size(), std::size_t(568));
-    CHECK_STR(round.trace_hash, std::string("aa251774ca587d40"));
-    CHECK_EQ(runner->executions().size(), std::size_t(57));
-    CHECK_EQ(runner->completed().size(), std::size_t(57));
+    CHECK_EQ(round.trace.size(), std::size_t(577));
+    CHECK_STR(round.trace_hash, std::string("9f4a407c8322093e"));
+    CHECK_EQ(runner->executions().size(), std::size_t(56));
+    CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
     long long commands = 0;
     int faults = 0;
@@ -253,12 +256,12 @@ int main() {
       commands += executedCommands(execution);
     }
     CHECK_EQ(faults, 0);
-    CHECK_EQ(commands, 1096LL);
+    CHECK_EQ(commands, 1037LL);
     const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
-    const ScriptExecution* event = runner->last_execution("CS_EVENT_010_00");
+    // F2: fam_won is false on the first bust, so CS_EVENT_010_00 is never
+    // selected by the session (covered standalone in section A above).
+    CHECK(runner->last_execution("CS_EVENT_010_00") == nullptr);
     CHECK(win != nullptr && win->found && win->finished && !win->faulted);
-    CHECK(event != nullptr && event->found && event->finished &&
-          !event->faulted);
     if (win != nullptr) {
       CHECK_EQ(executedCommands(*win), 122LL);
       CHECK(hasExport(*win, 78));
@@ -269,21 +272,16 @@ int main() {
       CHECK_EQ(win->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
       CHECK_EQ(win->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
     }
-    if (event != nullptr) {
-      CHECK_EQ(executedCommands(*event), 59LL);
-      CHECK(hasExport(*event, 32));
-      CHECK(hasExport(*event, 27));
-      CHECK_EQ(event->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(event->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
-    }
   }
 
   // -----------------------------------------------------------------------
-  // C. Production RuntimeEngine::launch_gameplay path (W1): the runner shares
-  //    StoryState with runtime_gameplay/story_state, so the a25
+  // C. Production RuntimeEngine::launch_gameplay path (W1 + F2): the runner
+  //    shares StoryState with runtime_gameplay/story_state, so the a25
   //    on_overkill_evaluated -> apply_battle_overkill update is visible to
-  //    the decoded scripts. Before the fix this reported 1089 commands (Else
-  //    branch, FamOverkill always false); with the fix 1096.
+  //    the decoded scripts. With F2 only CS_Battle_Win runs at T26
+  //    (56 scripts); the W1 FamOverkill Then branch adds +5 commands over
+  //    the 1032 baseline (-> 1037), and the F1/F2 trace is 577 entries /
+  //    9f4a407c8322093e.
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
@@ -327,9 +325,9 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("aa251774ca587d40"));
-      CHECK_EQ(status.gameplay_script_executions, 57);
-      CHECK_EQ(status.gameplay_script_commands, 1096LL);
+      CHECK_STR(status.gameplay_trace_hash, std::string("9f4a407c8322093e"));
+      CHECK_EQ(status.gameplay_script_executions, 56);
+      CHECK_EQ(status.gameplay_script_commands, 1037LL);
       CHECK_EQ(status.gameplay_script_faults, 0);
       CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
       CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));
