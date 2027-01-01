@@ -358,6 +358,7 @@ struct VictoryCoinInput {
   int game_level_index = 1;
   int player_level = 1;
   int overkill_excess = 0;
+  bool player_busted = false; // live playerStatus.byte[+0x120] (1 when busted)
   Difficulty difficulty = Difficulty::Normal;
   int fam_rule_coin_multiplier = 1;
   bool has_miser_soul = false;
@@ -905,7 +906,8 @@ struct OverkillEvaluation {
 };
 
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
-                                     const ScoringHooks& hooks = ScoringHooks{});
+                                     const ScoringHooks& hooks = ScoringHooks{},
+                                     bool player_busted = false);
 
 // ---------------------------------------------------------------------------
 // WB_MainGame_Board_Score
