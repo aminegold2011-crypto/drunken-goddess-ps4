@@ -1,0 +1,147 @@
+exe=C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+image_base=0x140000000 sections=[('.text', '0x1000', '0x68efbac', '0x600', '0x68efc00'), ('.rdata', '0x68f1000', '0x1d3adec', '0x68f0200', '0x1d3ae00'), ('.data', '0x862c000', '0x5478e8', '0x862b000', '0x1cb600'), ('.pdata', '0x8b74000', '0x53fa0c', '0x87f6600', '0x53fc00'), ('.msvcjmc', '0x90b4000', '0x8', '0x8d36200', '0x200'), ('_RDATA', '0x90b5000', '0x5d410', '0x8d36400', '0x5d600'), ('.rsrc', '0x9113000', '0x8c6ec', '0x8d93a00', '0x8c800'), ('.reloc', '0x91a0000', '0x23d218', '0x8e20200', '0x23d400')]
+
+==== AddBattleXP VA=0x144e05570 ====
+0x144e05570: mov      r11, rsp
+0x144e05573: push     rbp
+0x144e05574: push     rsi
+0x144e05575: push     rdi
+0x144e05576: sub      rsp, 0x60
+0x144e0557a: mov      eax, dword ptr [rcx + 0x258]
+0x144e05580: xor      ebp, ebp
+0x144e05582: test     r8d, r8d
+0x144e05585: mov      dword ptr [rcx + 0x258], ebp
+0x144e0558b: mov      rsi, rdx
+0x144e0558e: mov      rdi, rcx
+0x144e05591: cmovs    r8d, ebp
+0x144e05595: test     r8d, r8d
+0x144e05598: jle      0x144e057c7
+0x144e0559e: cmp      qword ptr [rcx + 0x2d8], rbp
+0x144e055a5: je       0x144e057c7
+0x144e055ab: movsxd   rdx, dword ptr [rcx + 0x250]
+0x144e055b2: mov      qword ptr [r11 + 0x10], rbx
+0x144e055b6: movsxd   rax, r8d
+0x144e055b9: add      rdx, rax
+0x144e055bc: mov      qword ptr [r11 - 0x20], r12
+0x144e055c0: mov      eax, 0x7fffffff
+0x144e055c5: mov      qword ptr [r11 - 0x28], r13
+0x144e055c9: cmp      rdx, rax
+0x144e055cc: mov      qword ptr [r11 - 0x38], r15
+0x144e055d0: cmovl    eax, edx
+0x144e055d3: mov      dword ptr [rcx + 0x250], eax
+0x144e055d9: call     0x144e0ad70
+0x144e055de: lea      rcx, [rdi + 0x158]
+0x144e055e5: mov      dword ptr [rsp + 0x90], eax
+0x144e055ec: lea      rdx, [rsp + 0x90]
+0x144e055f4: mov      ebx, eax
+0x144e055f6: call     0x142302eb0
+0x144e055fb: mov      rcx, rdi
+0x144e055fe: call     0x144e0aad0
+0x144e05603: movzx    r8d, al
+0x144e05607: mov      edx, ebx
+0x144e05609: mov      rcx, rdi
+0x144e0560c: call     0x144e07fb0
+0x144e05611: mov      edx, dword ptr [rdi + 0x24c]
+0x144e05617: mov      ebx, eax
+0x144e05619: mov      r15d, ebp
+0x144e0561c: mov      r12d, ebp
+0x144e0561f: mov      r13d, ebp
+0x144e05622: cmp      eax, edx
+0x144e05624: jle      0x144e05765
+0x144e0562a: mov      rcx, rdi
+0x144e0562d: mov      qword ptr [rsp + 0x48], r14
+0x144e05632: call     0x144e0b130
+0x144e05637: mov      rbp, rax
+0x144e0563a: mov      edx, ebx
+0x144e0563c: mov      eax, dword ptr [rdi + 0x24c]
+0x144e05642: mov      rcx, rdi
+0x144e05645: mov      dword ptr [rsp + 0x80], eax
+0x144e0564c: mov      dword ptr [rdi + 0x24c], ebx
+0x144e05652: call     0x144e0b130
+0x144e05657: mov      r14, rax
+0x144e0565a: test     rax, rax
+0x144e0565d: je       0x144e05731
+0x144e05663: mov      eax, dword ptr [rdi + 0x244]
+0x144e05669: mov      rdx, r14
+0x144e0566c: mov      ebx, dword ptr [rdi + 0x248]
+0x144e05672: mov      rcx, rdi
+0x144e05675: mov      dword ptr [rsp + 0x90], eax
+0x144e0567c: call     0x144e05e50
+0x144e05681: mov      edx, dword ptr [rdi + 0x248]
+0x144e05687: mov      eax, edx
+0x144e05689: mov      r8d, dword ptr [rsp + 0x90]
+0x144e05691: sub      eax, ebx
+0x144e05693: cmovs    eax, r13d
+0x144e05697: add      eax, r8d
+0x144e0569a: cmp      eax, edx
+0x144e0569c: cmovl    edx, eax
+0x144e0569f: mov      eax, r13d
+0x144e056a2: test     edx, edx
+0x144e056a4: cmovg    eax, edx
+0x144e056a7: mov      dword ptr [rdi + 0x244], eax
+0x144e056ad: cmp      r8d, eax
+0x144e056b0: je       0x144e056d5
+0x144e056b2: lea      rcx, [rdi + 0xc0]
+0x144e056b9: mov      dword ptr [rsp + 0x98], r8d
+0x144e056c1: lea      rdx, [rsp + 0x98]
+0x144e056c9: mov      dword ptr [rsp + 0x9c], eax
+0x144e056d0: call     0x142302eb0
+0x144e056d5: test     rbp, rbp
+0x144e056d8: je       0x144e05731
+0x144e056da: mov      r8, r14
+0x144e056dd: lea      rcx, [rsp + 0x20]
+0x144e056e2: mov      rdx, rbp
+0x144e056e5: call     0x144e03bf0
+0x144e056ea: mov      rbx, rax
+0x144e056ed: lea      rax, [rsp + 0x30]
+0x144e056f2: cmp      rax, rbx
+0x144e056f5: je       0x144e05714
+0x144e056f7: xor      edx, edx
+0x144e056f9: xor      ecx, ecx
+0x144e056fb: call     0x144d0d7d0
+0x144e05700: mov      r15, qword ptr [rbx]
+0x144e05703: xor      eax, eax
+0x144e05705: mov      qword ptr [rbx], rax
+0x144e05708: mov      r12d, dword ptr [rbx + 8]
+0x144e0570c: mov      r13d, dword ptr [rbx + 0xc]
+0x144e05710: mov      qword ptr [rbx + 8], rax
+0x144e05714: mov      edx, dword ptr [rsp + 0x28]
+0x144e05718: mov      rcx, qword ptr [rsp + 0x20]
+0x144e0571d: call     0x144d0d7d0
+0x144e05722: mov      rcx, qword ptr [rsp + 0x20]
+0x144e05727: test     rcx, rcx
+0x144e0572a: je       0x144e05731
+0x144e0572c: call     0x1411c4430
+0x144e05731: mov      eax, dword ptr [rsp + 0x80]
+0x144e05738: lea      rcx, [rdi + 0x148]
+0x144e0573f: mov      dword ptr [rsp + 0x80], eax
+0x144e05746: lea      rdx, [rsp + 0x80]
+0x144e0574e: mov      eax, dword ptr [rdi + 0x24c]
+0x144e05754: mov      dword ptr [rsp + 0x84], eax
+0x144e0575b: call     0x142302eb0
+0x144e05760: mov      r14, qword ptr [rsp + 0x48]
+0x144e05765: cmp      byte ptr [rdi + 0x41a], 0
+0x144e0576c: mov      rbx, qword ptr [rsp + 0x88]
+0x144e05774: jne      0x144e05799
+0x144e05776: lea      rcx, [rdi + 0xb0]
+0x144e0577d: mov      byte ptr [rdi + 0x41a], 1
+0x144e05784: lea      rdx, [rsp + 0x90]
+0x144e0578c: mov      byte ptr [rsp + 0x90], 1
+0x144e05794: call     0x142302eb0
+0x144e05799: mov      qword ptr [rsi], r15
+0x144e0579c: xor      edx, edx
+0x144e0579e: xor      ecx, ecx
+0x144e057a0: mov      dword ptr [rsi + 8], r12d
+0x144e057a4: mov      dword ptr [rsi + 0xc], r13d
+0x144e057a8: call     0x144d0d7d0
+0x144e057ad: mov      r15, qword ptr [rsp + 0x40]
+0x144e057b2: mov      rax, rsi
+0x144e057b5: mov      r13, qword ptr [rsp + 0x50]
+0x144e057ba: mov      r12, qword ptr [rsp + 0x58]
+0x144e057bf: add      rsp, 0x60
+0x144e057c3: pop      rdi
+0x144e057c4: pop      rsi
+0x144e057c5: pop      rbp
+0x144e057c6: ret      
+-- 141 instructions shown --

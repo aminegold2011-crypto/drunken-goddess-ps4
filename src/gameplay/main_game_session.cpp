@@ -25,6 +25,7 @@ namespace dg::gameplay::session {
 namespace fam_session = p16_agent12;
 namespace fam_session_a37 = p16_agent37;
 namespace fam_level = dg::gameplay::fam::p87_agent43;
+namespace rec_scoring = scoring::recovered;
 
 // ---------------------------------------------------------------------------
 // Names / evidence tables
@@ -355,9 +356,45 @@ bool MemoryScriptRunner::has_call(std::string_view script_id) const {
 }
 
 int MemoryProgressService::add_battle_xp(int amount) {
-    snapshot_.total_xp += amount;
-    snapshot_.player_level =
-        scoring::player_level_for_total_xp(snapshot_.difficulty, snapshot_.total_xp);
+    // Recovered BCS_PlayerProgressSubsystem.AddBattleXP 0x144e05570
+    // (docs/gameplay/scoring_recovered.md H3, vectors H3_U03_001..028):
+    //   1. RunAlcoholConsumed (+0x258) is always read and zeroed first;
+    //      amount < 0 clamps to 0.
+    //   2. Early-out when amount <= 0 (the recovered 20-row table is the
+    //      DataTable at +0x2d8): no XP/level/LP change.
+    //   3. total_xp = min(INT_MAX, int32(total_xp + amount)) (no lower clamp).
+    //   4. eff = GetEffectiveTotalXP(total_xp, GetDifficulty()); new_level =
+    //      CalcLevelForXP(eff).  The stored level is only raised, never lowered.
+    //   5. On level-up: level = new_level, ApplyLevelRow(new row) (MaxLP and
+    //      current LP from the row), then LP carry
+    //      lp = clamp(old_lp + max(0, new_max_lp - old_max_lp), 0, new_max_lp).
+    //   6. The once-ever +0x41a flag/+0xb0 broadcast is not surfaced by the
+    //      ProgressService interface; recovered events are kept in last_battle_xp_.
+    // The previous host stub ignored the stored level/LP, accepted negative
+    // amounts and never zeroed RunAlcoholConsumed (P03-B mismatch par03/a22).
+    const rec_scoring::Rule rule;
+    const std::vector<rec_scoring::PlayerLevelRow>& rows =
+        rec_scoring::default_level_rows();
+    rec_scoring::PlayerState state;
+    state.total_xp = snapshot_.total_xp;
+    state.level = snapshot_.player_level;
+    state.lp = snapshot_.lp;
+    state.max_lp = snapshot_.max_lp;
+    state.difficulty =
+        snapshot_.difficulty == scoring::Difficulty::Hard ? 1LL : 0LL;
+    // ProgressSnapshot carries no current game level, so the H6 final-level
+    // Hard force (GetDifficulty 0x144e0aad0) is not modelled here (same as
+    // scoring::apply_battle_xp's recovered path).
+    state.current_game_level = 1;
+    state.run_alcohol_consumed = snapshot_.run_alcohol_consumed;
+    const rec_scoring::BattleXpResult result =
+        rec_scoring::add_battle_xp(state, amount, &rows, &rule);
+    snapshot_.total_xp = static_cast<int>(result.total_xp);
+    snapshot_.player_level = static_cast<int>(result.level);
+    snapshot_.lp = static_cast<int>(state.lp);
+    snapshot_.max_lp = static_cast<int>(state.max_lp);
+    snapshot_.run_alcohol_consumed = static_cast<int>(state.run_alcohol_consumed);
+    last_battle_xp_ = result;
     return snapshot_.total_xp;
 }
 
@@ -370,6 +407,7 @@ void MemoryProgressService::achieve_ending(int ending_id) {
 
 void MemoryProgressService::reset_progress_for_new_game() {
     snapshot_.lp = snapshot_.initial_lp;
+    snapshot_.max_lp = snapshot_.initial_lp;
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++reset_count_;
@@ -379,6 +417,7 @@ void MemoryProgressService::start_new_game_with_difficulty(scoring::Difficulty d
     snapshot_.difficulty = difficulty;
     snapshot_.start_new_game = true;
     snapshot_.lp = snapshot_.initial_lp;
+    snapshot_.max_lp = snapshot_.initial_lp;
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++new_game_count_;

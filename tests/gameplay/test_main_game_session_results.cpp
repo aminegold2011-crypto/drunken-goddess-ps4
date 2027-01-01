@@ -1,5 +1,6 @@
 // r15 variant states, bust routing, game-over, ending and pause tests.
 #include <cstddef>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <string>
@@ -622,6 +623,268 @@ DG_TEST(r15_game_over_growth_and_navigation) {
             "choice_dialog",
             "left=SYS_05BTN_END_000 right= use_money=false "
             "retry_text_resolved=true"));
+    }
+}
+
+DG_TEST(r15_progress_add_battle_xp_recovered_semantics) {
+    // Original BCS_PlayerProgressSubsystem::AddBattleXP 0x144e05570
+    // (docs/gameplay/scoring_recovered.md H3; vectors H3_U03_001..028).
+    // The host ProgressService mirror must apply the same state transitions.
+    {
+        // Early-out amount<=0: RunAlcoholConsumed is still zeroed; the stored
+        // level is kept (native never recomputes or lowers it on early-out).
+        ProgressSnapshot snap;
+        snap.total_xp = 10;
+        snap.player_level = 5;
+        snap.lp = 2;
+        snap.max_lp = 3;
+        snap.run_alcohol_consumed = 8;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(0), 10);
+        DG_CHECK_EQ(progress.total_xp(), 10);
+        DG_CHECK_EQ(progress.player_level(), 5);
+        DG_CHECK_EQ(progress.get_lp(), 2);
+        DG_CHECK_EQ(progress.max_lp(), 3);
+        DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
+        DG_CHECK(!progress.last_battle_xp().leveled_up);
+        DG_CHECK(!progress.last_battle_xp().has_effective_xp);
+    }
+    {
+        // Negative amount clamps to 0: XP is never subtracted, level never lowered.
+        ProgressSnapshot snap;
+        snap.total_xp = 30;
+        snap.player_level = 2;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        snap.run_alcohol_consumed = 5;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(-50), 30);
+        DG_CHECK_EQ(progress.total_xp(), 30);
+        DG_CHECK_EQ(progress.player_level(), 2);
+        DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
+        DG_CHECK(!progress.last_battle_xp().leveled_up);
+    }
+    {
+        // Positive amount below the level threshold: XP added, no level-up,
+        // LP/MaxLP untouched.
+        ProgressSnapshot snap;
+        snap.total_xp = 0;
+        snap.player_level = 1;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        snap.run_alcohol_consumed = 3;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(29), 29);
+        DG_CHECK_EQ(progress.player_level(), 1);
+        DG_CHECK_EQ(progress.get_lp(), 0);
+        DG_CHECK_EQ(progress.max_lp(), 0);
+        DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
+        DG_CHECK(!progress.last_battle_xp().leveled_up);
+        DG_CHECK(progress.last_battle_xp().has_effective_xp);
+        DG_CHECK_EQ(progress.last_battle_xp().effective_xp, 29);
+    }
+    {
+        // Normal 30 XP -> level 2: ApplyLevelRow(row 2) sets MaxLP/current LP
+        // from the recovered LP column (row 2 LP=0) and returns the changed
+        // params (AlcoholMax 15->16, HandLimit 2->3).
+        ProgressSnapshot snap;
+        snap.total_xp = 0;
+        snap.player_level = 1;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(30), 30);
+        DG_CHECK_EQ(progress.player_level(), 2);
+        DG_CHECK_EQ(progress.get_lp(), 0);
+        DG_CHECK_EQ(progress.max_lp(), 0);
+        DG_CHECK(progress.last_battle_xp().leveled_up);
+        DG_CHECK_EQ(progress.last_battle_xp().effective_xp, 30);
+        const auto& params = progress.last_battle_xp().level_up_params;
+        DG_CHECK(params.is_array());
+        DG_CHECK_EQ(params.as_array().size(), static_cast<std::size_t>(2));
+        if (params.is_array() && params.as_array().size() == 2) {
+            const auto& first = params.as_array()[0];
+            const auto& second = params.as_array()[1];
+            DG_CHECK(first.find("field") != nullptr);
+            DG_CHECK(second.find("field") != nullptr);
+            if (first.find("field") != nullptr && second.find("field") != nullptr) {
+                DG_CHECK_EQ(first.find("field")->as_string(), std::string("AlcoholMax"));
+                DG_CHECK_EQ(second.find("field")->as_string(), std::string("HandLimit"));
+            }
+            int old_v = 0;
+            int new_v = 0;
+            DG_CHECK(first.find("old_value") != nullptr &&
+                     first.find("old_value")->as_int(old_v));
+            DG_CHECK(first.find("new_value") != nullptr &&
+                     first.find("new_value")->as_int(new_v));
+            DG_CHECK_EQ(old_v, 15);
+            DG_CHECK_EQ(new_v, 16);
+        }
+    }
+    {
+        // Level 2 -> 3 (total 62 + 1): row 3 LP=1 raises MaxLP 0->1 and the
+        // LP carry adds the MaxLP gain: new_lp = min(1, 0 + 1) = 1.
+        ProgressSnapshot snap;
+        snap.total_xp = 62;
+        snap.player_level = 2;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(1), 63);
+        DG_CHECK_EQ(progress.player_level(), 3);
+        DG_CHECK_EQ(progress.max_lp(), 1);
+        DG_CHECK_EQ(progress.get_lp(), 1);
+        DG_CHECK(progress.last_battle_xp().leveled_up);
+    }
+    {
+        // LP carry caps at the new MaxLP and only adds the MaxLP gain:
+        // old lp=2, old MaxLP=2 -> row 3 MaxLP=1, gain 0 -> min(1, 2+0)=1.
+        ProgressSnapshot snap;
+        snap.total_xp = 62;
+        snap.player_level = 2;
+        snap.lp = 2;
+        snap.max_lp = 2;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(1), 63);
+        DG_CHECK_EQ(progress.player_level(), 3);
+        DG_CHECK_EQ(progress.max_lp(), 1);
+        DG_CHECK_EQ(progress.get_lp(), 1);
+    }
+    {
+        // Multi-level jump in one call: 0 + 100 -> level 4; ApplyLevelRow runs
+        // once for the final row (row 4 LP=1 -> MaxLP 0->1, lp=1).
+        ProgressSnapshot snap;
+        snap.total_xp = 0;
+        snap.player_level = 1;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(100), 100);
+        DG_CHECK_EQ(progress.player_level(), 4);
+        DG_CHECK_EQ(progress.max_lp(), 1);
+        DG_CHECK_EQ(progress.get_lp(), 1);
+    }
+    {
+        // Stored level above the XP-derived level: native only raises the
+        // level (new_level > old_level), so a positive grant mapping below
+        // the stored level must not downgrade it nor apply a lower row.
+        ProgressSnapshot snap;
+        snap.total_xp = 0;
+        snap.player_level = 5;
+        snap.lp = 1;
+        snap.max_lp = 1;  // row 5 LP=1, consistent with level 5
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(5), 5);
+        DG_CHECK_EQ(progress.player_level(), 5);
+        DG_CHECK_EQ(progress.get_lp(), 1);
+        DG_CHECK_EQ(progress.max_lp(), 1);
+        DG_CHECK(!progress.last_battle_xp().leveled_up);
+    }
+    {
+        // INT_MAX clamp, same numbers as recovered vector H3_U03_024: stored
+        // level 1, total 2147483640 + 100 -> total saturates to 2147483647,
+        // effective XP 2147483647 -> level 20 (row 20 LP=3 -> MaxLP 3, LP 3).
+        ProgressSnapshot snap;
+        snap.total_xp = std::numeric_limits<int>::max() - 7;
+        snap.player_level = 1;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        snap.run_alcohol_consumed = 2;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(100), std::numeric_limits<int>::max());
+        DG_CHECK_EQ(progress.total_xp(), std::numeric_limits<int>::max());
+        DG_CHECK_EQ(progress.player_level(), 20);
+        DG_CHECK_EQ(progress.max_lp(), 3);
+        DG_CHECK_EQ(progress.get_lp(), 3);
+        DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
+        DG_CHECK(progress.last_battle_xp().leveled_up);
+    }
+    {
+        // Hard difficulty uses the XPToThisLevelHard column (row 2 = 33):
+        // stored level 1 at total 30 (+2 -> 32) stays level 1; +1 -> level 2.
+        ProgressSnapshot snap;
+        snap.total_xp = 30;
+        snap.player_level = 1;
+        snap.difficulty = scoring::Difficulty::Hard;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(2), 32);
+        DG_CHECK_EQ(progress.player_level(), 1);
+        DG_CHECK_EQ(progress.add_battle_xp(1), 33);
+        DG_CHECK_EQ(progress.player_level(), 2);
+        DG_CHECK_EQ(progress.get_lp(), 0);
+    }
+    {
+        // Negative stored total must stay negative (no lower clamp on raw
+        // total_xp; effective XP clamps at 0 for the level lookup). Vector
+        // H3_U03_025: total -5 + 3 -> total -2, effective 0, level unchanged.
+        ProgressSnapshot snap;
+        snap.total_xp = -5;
+        snap.player_level = 1;
+        snap.lp = 0;
+        snap.max_lp = 0;
+        MemoryProgressService progress(snap);
+        DG_CHECK_EQ(progress.add_battle_xp(3), -2);
+        DG_CHECK_EQ(progress.total_xp(), -2);
+        DG_CHECK_EQ(progress.player_level(), 1);
+        DG_CHECK(progress.last_battle_xp().has_effective_xp);
+        DG_CHECK_EQ(progress.last_battle_xp().effective_xp, 0);
+        DG_CHECK(!progress.last_battle_xp().leveled_up);
+    }
+    {
+        // reset_progress_for_new_game / start_new_game_with_difficulty restore
+        // current LP and MaxLP to the initial LP (host mirror of the reset
+        // helper; native ResetProgressForNewGame is audited separately).
+        ProgressSnapshot snap;
+        snap.initial_lp = 2;
+        snap.lp = 1;
+        snap.max_lp = 3;
+        MemoryProgressService progress(snap);
+        progress.reset_progress_for_new_game();
+        DG_CHECK_EQ(progress.get_lp(), 2);
+        DG_CHECK_EQ(progress.max_lp(), 2);
+        progress.set_max_lp(3);
+        progress.start_new_game_with_difficulty(scoring::Difficulty::Hard);
+        DG_CHECK_EQ(progress.get_lp(), 2);
+        DG_CHECK_EQ(progress.max_lp(), 2);
+        DG_CHECK(progress.difficulty() == scoring::Difficulty::Hard);
+    }
+    {
+        // GameOver end-to-end: WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()).
+        // run_alcohol=30 at total 0 -> level 2, total 30, run alcohol zeroed.
+        Rig rig;
+        rig.progress->set_run_alcohol_consumed(30);
+        rig.progress->set_total_xp_and_level(0, 1);
+        rig.progress->set_lp(0);
+        rig.progress->set_max_lp(0);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->total_xp(), 30);
+        DG_CHECK_EQ(rig.progress->player_level(), 2);
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK_EQ(rig.progress->max_lp(), 0);
+        DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver",
+                           "xp=30 total_xp=30 level=2"));
+    }
+    {
+        // GameOver end-to-end level-up to 3 with LP carry (total 62, level 2,
+        // +1 run alcohol -> row 3 LP=1 -> MaxLP 1, LP 1).
+        Rig rig;
+        rig.progress->set_run_alcohol_consumed(1);
+        rig.progress->set_total_xp_and_level(62, 2);
+        rig.progress->set_lp(0);
+        rig.progress->set_max_lp(0);
+        rig.enter(StateIndex::GameOver);
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
+        DG_CHECK_EQ(rig.progress->total_xp(), 63);
+        DG_CHECK_EQ(rig.progress->player_level(), 3);
+        DG_CHECK_EQ(rig.progress->max_lp(), 1);
+        DG_CHECK_EQ(rig.progress->get_lp(), 1);
+        DG_CHECK(trace_has(ctx, "add_battle_xp", "GameOver",
+                           "xp=1 total_xp=63 level=3"));
     }
 }
 

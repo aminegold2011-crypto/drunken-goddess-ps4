@@ -307,6 +307,11 @@ struct ProgressSnapshot {
     int coin = 0;
     int lp = 3;
     int initial_lp = 3;
+    // BCS_PlayerProgressSubsystem MaxLP (+0x248).  The host mirror default
+    // follows the legacy lp=initial_lp=3 default; AddBattleXP applies the
+    // recovered DT_PlayerLevelStatus LP column as the new MaxLP on level-up
+    // (docs/gameplay/scoring_recovered.md H3/H5).
+    int max_lp = 3;
     int total_xp = 0;
     int player_level = 1;
     int run_alcohol_consumed = 0;
@@ -349,6 +354,8 @@ public:
 
     // Host/test configuration helpers (not part of the service interface).
     void set_lp(int lp) { snapshot_.lp = lp; }
+    int max_lp() const { return snapshot_.max_lp; }
+    void set_max_lp(int max_lp) { snapshot_.max_lp = max_lp; }
     void set_coin(int coin) { snapshot_.coin = coin; }
     void set_run_alcohol_consumed(int value) { snapshot_.run_alcohol_consumed = value; }
     void set_difficulty(scoring::Difficulty difficulty) { snapshot_.difficulty = difficulty; }
@@ -356,6 +363,10 @@ public:
     void set_total_xp_and_level(int total_xp, int player_level) {
         snapshot_.total_xp = total_xp;
         snapshot_.player_level = player_level;
+    }
+    // Recovered AddBattleXP 0x144e05570 result/events of the last call (H3).
+    const scoring::recovered::BattleXpResult& last_battle_xp() const {
+        return last_battle_xp_;
     }
     const ProgressSnapshot& snapshot() const { return snapshot_; }
     int save_count() const { return save_count_; }
@@ -365,6 +376,7 @@ public:
 
 private:
     ProgressSnapshot snapshot_;
+    scoring::recovered::BattleXpResult last_battle_xp_;
     int save_count_ = 0;
     int reset_count_ = 0;
     int new_game_count_ = 0;
