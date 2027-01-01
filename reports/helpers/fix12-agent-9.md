@@ -1,4 +1,17 @@
-# fix12-agent-9 — P93-12 host integration: path-free p20 checker, strict launch-arg/save-codec verification, W1-merged trace refresh
+# fix12-agent-9 - P93-12 host integration: path-free p20 checker, strict launch-arg/save-codec verification, W1-merged trace refresh, and round-3 saved-progress F2/F7 bridge
+
+> **Round 3 addendum (2027-01-01, later turns on this branch):** this report
+> now also covers the merge of `origin/agent-53/help-fix12` (`c0a1ebed`, F2
+> polarity + 577-entry trace `c98f26a4ad3313af`) into this branch (merge commit
+> `789e883f`) and the round-3 slice: **saved-progress -> session bridge for
+> F2/F7 across Continue / save-load** (new `restore_saved_progress`,
+> additive 4-arg `run_full_round_scenario` overload, `RuntimeEngine`
+> launch/New Game wiring, `dg_fix12_agent9_saved_progress_bridge_tests`,
+> `tools/parity/fix12_agent9_save_load_f2_f7_audit.py`). See the
+> **Round 3 (saved-progress F2/F7 bridge)** section at the end of this file;
+> the round-1 text above it is kept as the historical record. Round-3
+> verification: ctest 205/205, audit 26/26, playthrough 749/747 records sha
+> `8123915321318b235e520233300426388ece256f7d820557ffb95a3b73a5d7d5`.
 
 ## Summary
 
@@ -249,3 +262,233 @@ sanitized to `<repo>`/`<work>`/`<temp>` there).
   pre-existing `p16_agent38` host/parity pytest failures remain; the F1/F2/F5/F7
   and double-award F2 source questions from the owner brief remain for the
   owner / other helpers.
+
+---
+
+## Round 3 (saved-progress F2/F7 bridge) - branch state, findings, changes, verification, handoff
+
+### Round 3 Summary
+
+Base for round 3: round-1 tip `68ec909b` (on candidate `0e13547f`) merged with
+`origin/agent-53/help-fix12` `c0a1ebed` (F2 `MarkFamWon` polarity correction,
+577-entry trace `c98f26a4ad3313af`, seed-12345 `38aade8232eb8e72`, 56 script
+dispatches, golden `0c384475`, a53 audit 36/36). The merge commit is `789e883f`
+(local, pushed with this slice); conflicts in the r15 trace, p20 trace/golden,
+`test_main_game_session_scenario.cpp`, `test_story_script_runner.cpp`,
+`test_p20_agent47_scoring_flow_audit.py`, `test_runtime_engine.cpp`,
+`test_runtime_real_flow.cpp`, `p20_agent47_scoring_flow_audit.py` and
+`tests/playthrough/CMakeLists.txt` were resolved to the a53 side, and the W1
+overkill bridge test `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`
+plus the `test_runtime_engine.cpp` pins were realigned to the merged tree
+(577 entries, 56 scripts, 974 decoded commands, 1 `ShowOverkillBonus`
+command in `CS_EVENT_010_00`, `CS_Battle_Win` 0 calls on a fresh profile).
+
+Confirmed gap fixed in round 3 (unclaimed by other fix12 helpers/owner as of
+08:41Z): **the port persisted F2/F7 progress in saves but never seeded the
+session progress from a loaded save.** `BCS_SaveGame.bHasWonAgainstFam`
+(`[save+0x1b8]`) and `BCS_SaveGame.AchievedEndingIDs` (`[save+0x168]`) were
+written/read through the recovered GVAS codec (`GameData.sav`) and the host
+`ProfileSave` mirror (`profile.sav`), but:
+
+- `MemoryProgressService::prepare_normal_continue_from_title()` only set
+  `start_new_game=false` and `difficulty=Normal`; it never restored saved
+  `fam_won` / `achieved_endings`;
+- every `run_full_round_scenario()` built a fresh default
+  `MemoryProgressService` (`fam_won=false`, `achieved_endings` empty), so a
+  Continue after a won save would select `CS_EVENT_010_00` instead of
+  `CS_Battle_Win` at T26 and lose the achieved-ending list;
+- `RuntimeEngine::launch_gameplay` had no path to pass loaded saved progress
+  into the scenario; and `RuntimeEngine::Impl::begin_new_game` saved the
+  exported profile without clearing `has_won_against_fam`, so a New Game after
+  a won save would have kept a stale won flag (contrary to the original reset).
+
+Original semantics used as source of truth (committed derived evidence; the
+original exe cache `C:\dgps4-cache\original` is absent on this RDP):
+
+- `MarkFamWon` impl `0x144e0d530` (thunk `0x144d248f0`) reads/writes save byte
+  `+0x1b8` and returns TRUE only on a 0->1 transition; FALSE when already set.
+  BustBartender `SwitchValue @4546` maps MarkFamWon true -> `CS_EVENT_010_00`
+  (first win), false -> `CS_Battle_Win` (repeat win)
+  (`reports/evidence/fix12/agent-53/f2_markfamwon_polarity_audit.json`,
+  `bustbartender_markfamwon_kismet_excerpt.json`).
+- `StartNewGameWithDifficulty_impl_0x144e13350` calls
+  `ResetOrTransitionCore_0x144e106f0`; the reset clears `+0x1b8` at
+  `0x144e1075a` and allocates a fresh save object
+  (`analysis/gameplay/p16_agent10_lp_start_evidence.json`). Continue
+  (`PrepareNormalContinueFromTitle`) never calls the reset; WB_GameOver Retry
+  uses the same reset path.
+- `AchieveEnding 0x144e051a0` appends the ending id to `[subsystem+0x3d8]+0x168`
+  only when absent (no duplicate), and the ending array is not cleared by the
+  New Game/Retry reset.
+- `BCS_SaveGame.AchievedEndingIDs` is `ArrayProperty inner=IntProperty` and
+  `bHasWonAgainstFam` is `BCS_SaveGame.bHasWonAgainstFam`
+  (`analysis/gameplay/b20_token_evidence.json`).
+
+Design decisions:
+
+- `MemoryProgressService::restore_saved_progress(bool, const vector<int>&)`
+  sets `snapshot_.fam_won` as-is and rebuilds `snapshot_.achieved_endings`
+  from the saved ids with first-seen order-preserving dedupe (mirrors
+  `AchieveEnding`).
+- Only these two persisted fields are restored. LP/level/XP/skill ranks stay
+  governed by the existing host scenario/progress services (LP stays the
+  scenario's `set_lp(1)` synthetic setup); seeding a48 LP/XP fields from the
+  profile was deliberately left out to keep the round deterministic and avoid
+  changing the pinned player-level/growth results.
+- `run_full_round_scenario(rng_seed, script_runner, policies, progress)` is an
+  additive 4-arg overload; the existing 3-arg form delegates with a null
+  pointer, and a null pointer still constructs the fresh
+  `MemoryProgressService` with `set_lp(1)`. With a fresh profile
+  (`has_won_against_fam=false`, empty endings) the seeded path is byte-identical
+  to the fresh path (`c98f26a4ad3313af`, 577 entries, 56 scripts, 974 commands,
+  playthrough 749/747 records sha `81239153...`), so the p20 golden is
+  untouched.
+- `RuntimeEngine::Impl::launch_gameplay` seeds a `MemoryProgressService` from
+  `search_runtime->export_profile()` via the new header-only
+  `src/gameplay/saved_progress_bridge.h` (`SavedProgressBridge`:
+  `saved_progress_from_bcs_save` for typed `BcsSaveGame` and
+  `saved_progress_from_profile_save` for the host `ProfileSave` mirror with a
+  strict base-10 int32 token parser that skips/counts non-integer tokens like
+  `SearchRuntime::import_profile` does) and passes it to the 4-arg scenario.
+  `RuntimeEngineStatus` now records `gameplay_progress_seeded_from_save`,
+  `gameplay_saved_has_won_against_fam` and
+  `gameplay_saved_achieved_ending_count`.
+- `RuntimeEngine::Impl::begin_new_game` now calls
+  `SearchRuntime::reset_saved_fam_won_for_new_game()` (clears
+  `base_profile_.has_won_against_fam` only) and clears
+  `story_state->profile.has_won_against_fam` before persisting the New Game
+  profile: New Game after a won save resets the won flag to false while
+  `achieved_ending_ids` persist, matching `ResetOrTransitionCore_0x144e106f0`.
+  The existing `reset_progress_for_new_game()` /
+  `start_new_game_with_difficulty()` clearing `snapshot_.fam_won` was already
+  correct (original reset clears `+0x1b8`) and is pinned by the new test.
+
+### Round 3 Findings
+
+- The saved-progress bridge is now proven end-to-end on the host in the new
+  regression test: GVAS `GameData.sav` roundtrip with
+  `bHasWonAgainstFam=true, AchievedEndingIDs=[1,2,1]` -> typed load -> bridge
+  (dedupe to `[1,2]`, 1 duplicate counted) -> seeded session selects
+  `CS_Battle_Win` (1 call, 0 `CS_EVENT_010_00`, `MarkFamWon=false ->
+  CS_Battle_Win` trace line) while the unseeded fresh session selects
+  `CS_EVENT_010_00` (1 call, 0 `CS_Battle_Win`, `c98f26a4ad3313af`); seeded
+  total command count equals fresh total minus the 59 commands of
+  `CS_EVENT_010_00` plus the executed `CS_Battle_Win` commands.
+- `Ending_01` / `Ending_02` session states with a progress restored from
+  `achieved_endings=[1]`: reaching `Ending_02` appends only `2`; reaching
+  `Ending_01` does not re-append `1` (AchieveEnding dedupe).
+- `RuntimeEngine` host paths verified: fresh `runFullFlow` -> seeded flag true,
+  saved fam_won false, ending count 0, trace `c98f26a4ad3313af`, 56 scripts,
+  974 commands (p20 behavior unchanged); pre-seeded `profile.sav`
+  (`has_won_against_fam=true`, endings `{1,2}`) + `start` + `launchGameplay`
+  (Continue-like; profile is imported by `load_profile` at startup, no New
+  Game) -> `gameplay_saved_has_won_against_fam=true`, ending count 2, seeded
+  trace hash equals the seeded scenario hash, 0 faults, overkill command
+  present; same pre-seeded profile + `beginNewGame` + `launchGameplay` ->
+  fresh trace `c98f26a4ad3313af`, 974 commands, and the re-read
+  `profile.sav` has `has_won_against_fam=false` with endings `{1,2}` and
+  `game_level=2` preserved.
+- `open_save_load()` already re-imports the reloaded profile into both
+  `search_runtime` and `story_state`, so a launch after a save/load roundtrip
+  reads the reloaded `has_won_against_fam` / `achieved_ending_ids` through the
+  same bridge.
+- Note on token domain: `ProfileSave.achieved_ending_ids` is a list of strings.
+  The game-facing convention is decimal integer ids (`SearchRuntime::import_profile`
+  parses with `parse_uint_token`, `playthrough.cpp` maps with
+  `parse_int_token`), while persistence tests use non-numeric ids
+  (`ending_true`); the bridge follows the tolerant `SearchRuntime` behavior
+  (skips and counts invalid tokens) and accepts negative int32 ids like
+  `playthrough.cpp::parse_int_token`.
+
+### Round 3 Changes
+
+- `src/gameplay/main_game_session.h` / `.cpp`:
+  `MemoryProgressService::restore_saved_progress(bool, const vector<int>&)`;
+  additive 4-arg `run_full_round_scenario(...,
+  std::shared_ptr<MemoryProgressService> progress)`; the 3-arg overload now
+  delegates with a null pointer (behavior and trace unchanged).
+- `src/gameplay/saved_progress_bridge.h` (new, header-only):
+  `SavedProgressBridge`, strict `parse_saved_ending_token`,
+  `saved_progress_from_bcs_save`, `saved_progress_from_profile_save`,
+  `restore_saved_progress(MemoryProgressService&, const SavedProgressBridge&)`.
+- `src/gameplay/search_runtime.h` / `.cpp`:
+  `SearchRuntime::reset_saved_fam_won_for_new_game()` clearing only
+  `base_profile_.has_won_against_fam` (New Game reset mirror).
+- `src/ps4_app/runtime_engine.h` / `.cpp`:
+  `RuntimeEngineStatus` saved-progress diagnostics;
+  `launch_gameplay` seeds `MemoryProgressService` from
+  `search_runtime->export_profile()` and passes it to the 4-arg scenario;
+  `begin_new_game` resets saved `bHasWonAgainstFam` (search mirror +
+  `story_state->profile`) before saving the profile.
+- `tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp` (new) +
+  `tests/ps4_app/CMakeLists.txt` target/CTest
+  `dg_fix12_agent9_saved_progress_bridge_tests`.
+- `tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`,
+  `tests/ps4_app/test_runtime_engine.cpp` (in merge commit `789e883f`):
+  realigned to the merged a53 polarity tree pins.
+- `tools/parity/fix12_agent9_save_load_f2_f7_audit.py` (new):
+  schema `dgps4.fix12-agent9-save-load-f2-f7-audit/1`, 26 checks
+  (source 17, evidence 3, tests 2, executables 4), path-free deterministic
+  JSON, `--skip-exe` static mode, `--out`.
+- `tests/parity/test_fix12_agent9_save_load_f2_f7_audit.py` (new): 19 stdlib
+  unittest cases (real-tree positives, 8 mutated-tree negatives, portability
+  leak detection, skip-exe determinism, missing build-dir/binary failures).
+- `reports/evidence/fix12/agent-9/fix12_agent9_save_load_f2_f7_audit.json`
+  (audit run output, 26/26 pass, path-free) and
+  `reports/evidence/fix12/agent-9/round3_verification_a9.txt` (commands and
+  observed outputs, host paths tokenized).
+
+### Round 3 Verification
+
+All commands run on host `agent-9` (Windows, g++ 14.2.0, CMake/Ninja Release
+build directory; paths shown repo-relative/tokenized; full log in
+`reports/evidence/fix12/agent-9/round3_verification_a9.txt`):
+
+- `cmake --build <build> --parallel 8` -> success (all targets).
+- `ctest --test-dir <build> -C Release --output-on-failure -j 8` ->
+  `100% tests passed, 0 tests failed out of 205` (204 round-2 tests +
+  `dg_fix12_agent9_saved_progress_bridge_tests`), total time 22.55 s.
+- `<build>/bin/dg_fix12_agent9_saved_progress_bridge_tests.exe` ->
+  `dg_fix12_agent9_saved_progress_bridge_tests: all passed` (exit 0).
+- `dg_gameplay_session_trace.exe full_round --seed 20261229` -> 577 trace
+  lines, `ticks=32`, `hash=c98f26a4ad3313af`; `--seed 12345` ->
+  `hash=38aade8232eb8e72`.
+- `dg_playthrough.exe --repo-root <repo> --out <work>/playthrough ...` ->
+  `ok=1 records=749 body_records=747 final_tick=2674 final_screen=load
+  sha256=8123915321318b235e520233300426388ece256f7d820557ffb95a3b73a5d7d5`.
+- `python tools/parity/fix12_agent9_save_load_f2_f7_audit.py --repo-root <repo>
+  --build-dir <build> --out reports/evidence/fix12/agent-9/fix12_agent9_save_load_f2_f7_audit.json`
+  -> `dgps4.fix12-agent9-save-load-f2-f7-audit/1 pass=1 checks=26/26
+  skipped=0 errors=0`; `portable_evidence.pass=true, leaks=[]`;
+  `tool_sha256` in the JSON equals the committed tool file sha256.
+- `python -m unittest discover -s tests/parity -p
+  test_fix12_agent9_save_load_f2_f7_audit.py` -> `Ran 19 tests ... OK`;
+  `-p test_p20_agent9_host_integration.py` -> `Ran 36 tests ... OK`.
+  (pytest is not installed in this RDP's Python 3.12.10, so the stdlib
+  unittest runner was used; both suites are plain `unittest.TestCase` and
+  pytest-compatible.)
+
+### Round 3 Handoff / Next steps
+
+- Owner agent-31: integrate `agent-9/help-fix12` (tip contains round-1
+  `68ec909b`, merge `789e883f` of a53 `c0a1ebed`, and the round-3 commit on
+  top). If the owner's tree has moved, the round-3 commit is additive and
+  self-contained (`main_game_session.h/.cpp`, new `saved_progress_bridge.h`,
+  `search_runtime.h/.cpp`, `runtime_engine.h/.cpp`, new test + CMake entry,
+  new audit tool + test, evidence, this report); the merge `789e883f` can be
+  dropped/replayed in favour of the owner's own integration of a53.
+- If another helper/owner adds a public `continueFromTitle` flow or persists
+  `fam_won` / `achieved_endings` back from the session after a round, re-run
+  `tools/parity/fix12_agent9_save_load_f2_f7_audit.py` and the bridge test;
+  the bridge currently seeds at `launch_gameplay` and does not write the
+  scenario's `MemoryProgressService` results back to `profile.sav`/`GameData.sav`
+  (the write-back path remains `SearchRuntime::export_profile`/`persist` and
+  `EventRouter` `AchieveEnding` token append, owned by the search/event-runtime
+  slices).
+- Remaining caveats (honest limits, not fixed here): the host
+  `runFullRoundScenario` path is a synthetic deterministic round and does not
+  represent a live Continue menu stage (no Continue stage in the p20 trace);
+  LP/XP/skill progression is still scenario-host-driven, not seeded from the
+  profile; PS4 console execution and live original-runtime capture remain
+  **BLOCKED** on this host (no console or original cache) - host-only evidence,
+  never a console PASS.

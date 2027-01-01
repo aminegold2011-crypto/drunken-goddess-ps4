@@ -27,6 +27,7 @@
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
+#include "gameplay/saved_progress_bridge.h"
 #include "gameplay/search_runtime.h"
 #include "gameplay/story_script_runner.h"
 #include "input/input_manager.hpp"
@@ -714,6 +715,17 @@ bool RuntimeEngine::Impl::begin_new_game(std::string* error) {
   if (!apply_ui_scenario("difficulty_select", error)) {
     return false;
   }
+  // fix12 helper agent-9: New Game (StartNewGameWithDifficulty 0x144e13350 ->
+  // reset 0x144e106f0) clears the saved bHasWonAgainstFam byte +0x1b8 at
+  // 0x144e1075a. Reset the profile mirror before saving so a New Game started
+  // after loading a won save behaves like a first win (CS_EVENT_010_00), while
+  // AchievedEndingIDs (+0x168) persist across the reset.
+  if (search_runtime) {
+    search_runtime->reset_saved_fam_won_for_new_game();
+  }
+  if (story_state) {
+    story_state->profile.has_won_against_fam = false;
+  }
   if (persistence) {
     const dg::save::ProfileSave profile =
         search_runtime ? search_runtime->export_profile()
@@ -737,6 +749,24 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     return false;
   }
   if (config.enable_gameplay) {
+    // fix12 helper agent-9 F2/F7 saved-progress bridge: seed the session
+    // progress from the loaded save/profile before the round (same fields
+    // playthrough maps into GameData.sav): BCS_SaveGame.bHasWonAgainstFam
+    // [save+0x1b8] -> fam_won, AchievedEndingIDs [save+0x168] ->
+    // achieved_endings. Continue from a won save must run CS_Battle_Win at
+    // T26; New Game already reset the profile flag in begin_new_game.
+    auto session_progress =
+        std::make_shared<dg::gameplay::session::MemoryProgressService>();
+    if (search_runtime) {
+      const dg::save::ProfileSave saved_profile = search_runtime->export_profile();
+      const dg::gameplay::session::SavedProgressBridge bridge =
+          dg::gameplay::session::saved_progress_from_profile_save(saved_profile);
+      dg::gameplay::session::restore_saved_progress(*session_progress, bridge);
+      status.gameplay_progress_seeded_from_save = true;
+      status.gameplay_saved_has_won_against_fam = bridge.has_won_against_fam;
+      status.gameplay_saved_achieved_ending_count =
+          static_cast<int>(bridge.achieved_ending_ids.size());
+    }
     // P03-C: forward each Cheer's recovered overkill evaluation into the
     // event-runtime RuntimeState so BCS_ChobiCondition_FamOverkill is driven
     // by real round state instead of staying permanently false.
@@ -776,7 +806,8 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
           std::make_shared<dg::gameplay::session::StoryScriptRunner>(
               std::move(library), runner_options);
       round = dg::gameplay::session::run_full_round_scenario(
-          20261229, script_runner, std::move(session_policies));
+          20261229, script_runner, std::move(session_policies),
+          session_progress);
       status.gameplay_script_executions =
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
@@ -803,7 +834,9 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
           show_overkill_commands;
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
-          20261229, std::move(session_policies));
+          20261229,
+          std::shared_ptr<dg::gameplay::session::ScriptRunner>{},
+          std::move(session_policies), session_progress);
     }
     status.gameplay_round_ran = true;
     status.gameplay_round_ticks = round.ticks;
