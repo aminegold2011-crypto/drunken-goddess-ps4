@@ -1,0 +1,112 @@
+{
+  "task": "tam10",
+  "helper": "agent-29",
+  "owner": "agent-9",
+  "type": "ActionOrderManager",
+  "target_path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+  "source_file": {
+    "path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+    "bytes": 53313,
+    "lines": 2078,
+    "sha256": "CB1C89C8A806FF032C9D5894AB3DC5176A73E60A26A1826A14BADEF36E68B927",
+    "derived_from": {
+      "description": "owner agent-9 latest work copy of C:\\taming\\work\\ActionOrderManager.cs (timestamp 2027-01-01 06:41:39 on agent-9; copied locally as C:\\taming\\a9_latest_AOM.cs)",
+      "bytes": 52617,
+      "lines": 2070,
+      "sha256": "2DDCA3487603BADE930B41941DCE8896950833ED2F05289134EF615683AC4810"
+    }
+  },
+  "counts": {
+    "before": {
+      "compile": "ver_a29 baseline (C:\\taming\\work before AOM override)",
+      "aom_errors": 10,
+      "aom_markers": 49,
+      "tree_errors": 13137,
+      "files_with_errors": 129,
+      "files_zero_error": 259,
+      "files_zero_error_zero_markers": 237
+    },
+    "candidate_agent9": {
+      "compile": "ver_a29 = work + agent-9 06:41:39 AOM",
+      "aom_errors": 0,
+      "aom_markers": 0,
+      "tree_errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238
+    },
+    "after": {
+      "compile": "ver_a29_fixed = ver_a29 + agent-29 fixed AOM",
+      "aom_errors": 0,
+      "aom_markers": 0,
+      "tree_errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238
+    }
+  },
+  "regressions": {
+    "new_errors_in_other_files": false,
+    "regression_check": "normalized per_file_errors, per_code and per_file_markers(except root prefix) identical between candidate_agent9 and after; before->after only ActionOrderManager.cs cleared (10 errors / 49 markers removed)"
+  },
+  "marker_scan_after": {
+    "IL_": 0,
+    "NoteDecompilerIssue": 0,
+    "_size": 0,
+    "MethodNotFound": 0,
+    "TODO": 0,
+    "FIXME": 0,
+    "NotImplemented": 0,
+    "placeholder": 0,
+    "HYPOTHESIS_comments": 14,
+    "default_initializers": 4
+  },
+  "files": [
+    {
+      "path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+      "bytes": 53313,
+      "sha256": "CB1C89C8A806FF032C9D5894AB3DC5176A73E60A26A1826A14BADEF36E68B927"
+    },
+    {
+      "path": "evidence/NOTES.md",
+      "bytes": 15067,
+      "sha256": "6FF20A299D5898B69B58FC129682716804A150632B70F5457155414E4E232970"
+    },
+    {
+      "path": "evidence/after.json",
+      "bytes": 6264,
+      "sha256": "F989F826CAE4C4AFE31DB65733F47CBB84A1EC3EEEE53F9103AE9E7CC165BD9F"
+    },
+    {
+      "path": "evidence/before.json",
+      "bytes": 6294,
+      "sha256": "B41932A951D7FA016FDF93753AC8349EA2EA2FA189B33471A358F6E5EC41170D"
+    },
+    {
+      "path": "evidence/candidate_agent9.json",
+      "bytes": 6274,
+      "sha256": "C03E325C4CA54146A51E90DFD13993C21B8CE19B90B85AFFE557CE156DF3230C"
+    },
+    {
+      "path": "evidence/compile_excerpt.txt",
+      "bytes": 1780,
+      "sha256": "5FFB5DF473FB1EB53EA0C3775EA530D5B59B0DADFE1D09817691E714D0BE6EC5"
+    },
+    {
+      "path": "evidence/raw_after.json",
+      "bytes": 21601,
+      "sha256": "564EAC1AE18FD123C359A5C37862EC951FC8BCA93EE0B40F7654AFB896442509"
+    },
+    {
+      "path": "evidence/raw_before.json",
+      "bytes": 20488,
+      "sha256": "41E6C99E0D02A98820D9734630D2FA123003FFE5F7DF217D1BA94BA3D7093073"
+    },
+    {
+      "path": "evidence/raw_candidate_agent9.json",
+      "bytes": 20833,
+      "sha256": "C355A9E1BED0EACBAF3715AFE20BE05CEC876A3CDE346516398743AD0FBCE1E4"
+    }
+  ],
+  "note": "MANIFEST.json itself is excluded from files[] because its hash depends on this list."
+}

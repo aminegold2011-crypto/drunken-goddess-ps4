@@ -1,0 +1,21 @@
+tam10 agent-29 ActionOrderManager compile evidence
+tool: C:\taming\tools\compile_real.py (--src <tree> --log <log> --json <json>)
+csc: Roslyn csc.dll from installed dotnet SDK; refs: 167 (unityrefs/refs2 + real System.Runtime.CompilerServices.Unsafe.dll)
+
+[before] tree=before/ errors=13137 files_with_errors=129 files_zero_error=259 files_zero_error_zero_markers=237 AOM_errors=10 AOM_markers=49
+[candidate_agent9] tree=candidate_agent9/ errors=13127 files_with_errors=128 files_zero_error=260 files_zero_error_zero_markers=238 AOM_errors=0 AOM_markers=0
+[after] tree=after/ errors=13127 files_with_errors=128 files_zero_error=260 files_zero_error_zero_markers=238 AOM_errors=0 AOM_markers=0
+
+candidate_agent9 vs after: per_file_errors identical for all 388 files: True
+candidate_agent9 vs after: per_file_markers identical for all 388 files: True
+candidate_agent9 vs after: per_code identical: True
+before -> after: files newly with errors: none
+before -> after: files whose errors cleared: [ActionOrderManager.cs]
+
+compile log errors mentioning ActionOrderManager in after log (ver_a29_fixed.log):
+234: ver_a29_fixed\ArinRequest.cs(3665,37): error CS0079: The event 'ActionOrderManager.SelectionChanged' can only appear on the left hand side of += or -=
+236: ver_a29_fixed\ArinRequest.cs(3706,37): error CS0079: The event 'ActionOrderManager.SelectionChanged' can only appear on the left hand side of += or -=
+
+NOTE: the only two hits mention the ActionOrderManager.SelectionChanged event inside a pre-existing ArinRequest.cs error (ArinRequest.cs(3665,37) and (3706,37), CS0079); they are identical in before/candidate/after and are not ActionOrderManager.cs errors.
+
+Verification build: 388 sources, 0 errors in ActionOrderManager.cs, 0 marker hits in ActionOrderManager.cs.
