@@ -2047,6 +2047,8 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(trace_has(done, "add_coin", "BustBoth",
                            "amount=1600 coin=5->1605"));
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
+        // CS_Battle_Draw executes HideCoinUI once (export 27 @exec index 30).
+        DG_CHECK_EQ(trace_count(done, "script_command", "BustBoth", "HideCoinUI"), 1);
         DG_CHECK(trace_has(done, "script_command", "BustBoth", "RestartMainGame"));
         // BP_ChobiCommand_HideCoinUI_C: WB_MainGame.OutCoinUI() widget
         // function, not hiding the WB_MainGame widget itself.
@@ -2174,6 +2176,9 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "script_command", "BustBartender",
                            "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "HideCoinUI"));
+        // CS_EVENT_010_00 executes HideCoinUI twice on its linear path (export
+        // 35 @20 + export 36 @41); the session must apply both occurrences.
+        DG_CHECK_EQ(trace_count(done, "script_command", "BustBartender", "HideCoinUI"), 2);
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "HideOverkillBonus"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "ShowLevelUp"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "StartSearchMode win=true"));
@@ -2251,6 +2256,8 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         DG_CHECK(trace_has(done, "victory_coin", "BustBartender",
                            "base=100 coins=100 resolved=true"));
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "HideCoinUI"));
+        // CS_Battle_Win executes HideCoinUI once (export 126 @exec index 53).
+        DG_CHECK_EQ(trace_count(done, "script_command", "BustBartender", "HideCoinUI"), 1);
         DG_CHECK(trace_has(done, "script_command", "BustBartender", "StartSearchMode win=true"));
         DG_CHECK(trace_has(done, "transition", "BustBartender",
                            "to=ChoiseSkillItem T26"));

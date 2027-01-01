@@ -1930,6 +1930,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1; // HideCoinUI export 126 @exec 53
     out.runs_show_overkill_bonus = true;
     out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
@@ -1940,6 +1941,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1; // HideCoinUI export 27 @exec 30
     out.runs_restart_main_game = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_Battle_Lose") {
@@ -1951,6 +1953,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 2; // HideCoinUI export 35 @exec 20 + export 36 @exec 41
     out.runs_show_overkill_bonus = true;
     out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
@@ -1971,6 +1974,7 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
              script_name == "CS_Search_GetKey_Silver") {
     out.known_script = true;
     out.runs_hide_coin_ui = true;
+    out.hide_coin_ui_count = 1;
     out.coin_award_unresolved = false;
   } else if (script_name == "CS_Search_StartFromLose") {
     out.known_script = true;

@@ -132,3 +132,81 @@ ctest, session trace and playthrough. Evidence is committed under `reports/evide
 - Blocked items unchanged: live-original runtime capture (F2 double-award multiplicity
   `B_RUNTIME_CAPTURE`), retry-option bytes (`B_RETRY_OPTION_BYTES`), PS4 console verification. These are
   explicitly BLOCKED/PENDING, not PASS.
+
+## Round 3 — independent verification of owner head c73d1677 + decoded HideCoinUI occurrence count
+
+### Summary (round 3)
+
+Independent verification of owner a20's early integration head `origin/agent-20/fix12` @ `c73d1677`
+(MSVC Release build, full ctest), followed by a merge-up of that head into `agent-44/help-fix12`
+(`ce7c3d92`) and a confirmed decoded-script mismatch fix: `CS_EVENT_010_00` executes
+`BP_ChobiCommand_HideCoinUI_C` **twice** on its linear path, while `plan_battle_coin_flow` collapsed it into
+one boolean and the session applied `HideCoinUI` only once. Evidence:
+`reports/evidence/fix12/agent-44/r3_owner_head_and_hide_coin_ui_count.json`.
+
+### Findings (round 3)
+
+1. **Owner head `c73d1677` verification (independent, MSVC/Ninja Release, 667 targets, EXIT=0):**
+   - `ctest` 195/201 passed, 6 failed (`gameplay.session_controller`,
+     `dg_ps4_runtime_real_flow_tests`, `dg_ps4_runtime_engine_tests`,
+     `dg_fix12_agent51_overkill_bridge_tests`, `dg_playthrough_tests`, `dg_playthrough_cli`).
+   - All 6 are stale-pin assertions carrying `576/32/3a80607ffc002bcb` and playthrough `748/746`; actual
+     behavior on `c73d1677` is `153 ticks / 597 entries / d4693f732f73531a` and playthrough
+     `769 records / 767 body / a419bbc5...`. Session suite 48/50, 12 failed checks, all in the two golden
+     tests. No substantive failure on this head.
+2. **Confirmed F8/decoded mismatch — HideCoinUI occurrence count (fixed in this round):**
+   - `analysis/gameplay/event_scripts_decoded.json` `CS_EVENT_010_00` top-level execution order contains
+     `BP_ChobiCommand_HideCoinUI_C_2` (exec index 20, export 35) and `BP_ChobiCommand_HideCoinUI_C_3` (exec
+     index 41, export 36), i.e. two executions on the linear default path. `CS_Battle_Win` has one (export
+     126 @index 53), `CS_Battle_Draw` one (export 27 @index 30).
+   - The decoded StoryScriptRunner path already proves this: existing
+     `tests/gameplay/test_story_script_runner.cpp:745` asserts `CS_EVENT_010_00` `class_count(HideCoinUI) == 2`.
+   - Port before fix: `scoring::BattleCoinFlowPlan::runs_hide_coin_ui` bool applied once in
+     `apply_battle_result_script_commands`; `full_round` on `c73d1677` emitted a single
+     `script_command|BustBartender|HideCoinUI` row. Fixed by adding `hide_coin_ui_count` (2 for
+     `CS_EVENT_010_00`; 1 for Win/Draw/GetKey_Gold/GetKey_Silver) and looping the record +
+     `out_coin_ui("WB_MainGame")` sink that many times (order becomes AddCoinBattleWin, HideCoinUI,
+     HideOverkillBonus, HideCoinUI, ShowLevelUp, matching decoded exec order 8/20/21/41/44).
+3. **a44 F5 scoring initial-row fix is still absent from `c73d1677` (and from a15 `6775a737`):**
+   `simulate_growth_transition` still called `add_or_update(category, 0, row.value)`; the merge-up carries
+   the `old==new` fix and its scoring test.
+
+### Changes (round 3)
+
+- Merge commit `ce7c3d92`: merged `origin/agent-20/fix12` `c73d1677` into `agent-44/help-fix12` (from
+  `d16e93e4`, whose ancestry includes a15 `68d3eaf5` fix03/par03 + a18 F5 + a44 round-1). 11 pin/doc/tool
+  conflicts resolved to owner `c73d1677` versions; `scoring.cpp` initial-row fix retained and a15
+  `cached_alcohol`/`apply_level_row` scoring semantics present.
+- `src/gameplay/scoring.h` / `src/gameplay/scoring.cpp`: `BattleCoinFlowPlan::hide_coin_ui_count` populated
+  from decoded event-script occurrences (bool kept for compatibility).
+- `src/gameplay/main_game_session.cpp`: `apply_battle_result_script_commands` runs HideCoinUI
+  `hide_coin_ui_count` times (trace row + presentation `out_coin_ui` per occurrence).
+- `tests/gameplay/test_scoring.cpp` + `tests/gameplay/test_main_game_session_results.cpp`: occurrence-count
+  assertions (010 = 2; Win/Draw = 1; Lose = 0; session fresh-win `BustBartender` HideCoinUI count 2, repeat
+  `CS_Battle_Win` 1, `BustBoth` `CS_Battle_Draw` 1).
+- `reports/evidence/fix12/agent-44/r3_owner_head_and_hide_coin_ui_count.json`.
+
+### Verification (round 3)
+
+- Merged branch incremental build (MSVC 19.44.35230.0, Ninja, Release): EXIT=0 (80 targets).
+- `dg_scoring_tests.exe`: `Summary: 18/18 tests passed, 0 failed checks`.
+- `dg_gameplay_session_tests.exe`: `Summary: 48/50 tests passed, 12 failed checks` (identical stale-golden
+  checks as `c73d1677`; all new HideCoinUI count assertions and existing F1–F7 semantic tests pass).
+- `ctest`: 195/201, the same 6 stale-pin failures only; actual values now:
+  - `dg_gameplay_session_trace full_round`: **598 entries, 153 ticks, hash `7c7c78abd8ec289b`**, 38,182 B
+    sha256 `17eba93a24b92fd2d80bd95791f0239cc415f356069b0408009ae8130af2d80b`; HideCoinUI rows seq 368/369.
+  - `--seed 12345`: 598 entries, 153 ticks, hash `fc9b0360af53d849`, 38,182 B sha256
+    `5fc6640174022f64fb05ed8117acefb614ff5738f2d75f51186c4a9d30af51ec`.
+  - `dg_playthrough --repo-root . --seed 20261229`: `ok=1 records=770 body_records=768 final_tick=2795
+    final_screen=load sha256=508f220fd2228b8bbdb0fc2674b0d9271e46d669c5f079b953dd00ef2eaf4a7d`
+    (two runs identical).
+- Pins/goldens left at owner `c73d1677` values on purpose (owner regenerates once); do not take pin files
+  from this branch.
+
+### Handoff / Next steps (round 3)
+
+- Owner a20: merge tip of `agent-44/help-fix12` **before** the single pin/golden regeneration so the new
+  values above are what gets pinned. The tree delta vs `c73d1677` is a15 fix03/par03 content + a44 scoring
+  fix + this HideCoinUI count fix + tests/report/evidence; conflicted pin/doc/tool files equal `c73d1677`.
+- PS4 console/hardware and live-original runtime capture remain BLOCKED; `C:\dgps4-cache\original` was
+  absent on this RDP so round 3 performed no fresh exe-dependent audit (a18/a32/a43 cover that leg).
