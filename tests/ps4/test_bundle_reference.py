@@ -539,6 +539,46 @@ class PackageExtraStagingTests(unittest.TestCase):
         with self.assertRaises(pf.PackageError):
             pf.stage_extra_files(self.tmp / "stage-real", records, hardlink=False, dry_run=False)
 
+    def test_plan_extra_file_list_tsv_analysis_and_data_prefixes(self) -> None:
+        boot_pin = self.tmp / "blueprint_probe.json"
+        boot_pin.write_bytes(b'{"pin":"blueprint"}\n')
+        data_file = self.tmp / "unit_table.bin"
+        data_file.write_bytes(b"data-bytes")
+        tsv = self.tmp / "extras.tsv"
+        tsv.write_text(
+            "# host<TAB>stage\n"
+            "\n"
+            f"{boot_pin}\tanalysis/gameplay/blueprint_probe.json\n"
+            f"{data_file}\tdata/unit_table.bin\n",
+            encoding="utf-8",
+        )
+        args = self._args(
+            extra_file=[[str(self.host_manifest), "assets/prepared_movies_manifest.json"]],
+            extra_file_list=str(tsv),
+        )
+        records = pf.plan_extra_files(args)
+        self.assertEqual([r["path"] for r in records], [
+            "assets/shaders/a.frag.sb",
+            "assets/shaders/b.vert.sb",
+            "assets/prepared_movies_manifest.json",
+            "analysis/gameplay/blueprint_probe.json",
+            "data/unit_table.bin",
+        ])
+        self.assertEqual(records[3]["sha256"], hashlib.sha256(b'{"pin":"blueprint"}\n').hexdigest())
+        # Missing and malformed lists fail closed instead of being ignored.
+        with self.assertRaises(pf.PackageError) as ctx:
+            pf.plan_extra_files(self._args(shader_dir=None, extra_file_list=str(self.tmp / "missing.tsv")))
+        self.assertIn("--extra-file-list not found", str(ctx.exception))
+        bad_tsv = self.tmp / "bad.tsv"
+        bad_tsv.write_text("only_one_column\n", encoding="utf-8")
+        with self.assertRaises(pf.PackageError) as ctx:
+            pf.plan_extra_files(self._args(shader_dir=None, extra_file_list=str(bad_tsv)))
+        self.assertIn("expected HOST<TAB>STAGE_REL", str(ctx.exception))
+        bad_prefix = self.tmp / "bad_prefix.tsv"
+        bad_prefix.write_text(f"{self.host_manifest}\tbin/escape.json\n", encoding="utf-8")
+        with self.assertRaises(pf.PackageError):
+            pf.plan_extra_files(self._args(shader_dir=None, extra_file_list=str(bad_prefix)))
+
 
 class WriteReproduceTests(unittest.TestCase):
     def setUp(self) -> None:

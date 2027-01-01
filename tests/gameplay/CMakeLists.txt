@@ -85,6 +85,43 @@ target_compile_definitions(dg_search_p16_agent17_tests PRIVATE
 target_link_libraries(dg_search_p16_agent17_tests PRIVATE
   dg_search_collection dg_gameplay_data dg_warnings)
 
+# p16 agent-23 recovered native search rule predicates: 27 p06 oracle vectors
+# covering U11 (5), U18 (16), U19 (6) plus edge/catalog checks.
+add_executable(dg_search_p16_agent23_tests test_p16_agent23_search_native_rules.cpp)
+target_include_directories(dg_search_p16_agent23_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_definitions(dg_search_p16_agent23_tests PRIVATE
+  "DG_P16_AGENT23_VECTORS_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/p06_search_rules_vectors.json\"")
+target_link_libraries(dg_search_p16_agent23_tests PRIVATE
+  dg_search_native_rules dg_search_collection dg_gameplay_data dg_warnings)
+
+# p16 agent-6 independent search runtime parity probe (integrated by
+# agent-20; driven by tools/gameplay/p16_agent6_search_parity.py, 1284 checks).
+if(TARGET dg_search_runtime AND TARGET dg_search_native_placement AND
+   TARGET dg_search_p16_agent39 AND TARGET dg_save AND TARGET dg_gameplay_data)
+  add_executable(dg_p16_agent6_search_parity_probe
+    p16_agent6_search_parity_probe.cpp)
+  target_include_directories(dg_p16_agent6_search_parity_probe PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/.."
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src/save/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src/gameplay")
+  target_link_libraries(dg_p16_agent6_search_parity_probe PRIVATE
+    dg_search_runtime dg_search_native_placement dg_search_p16_agent39
+    dg_search_collection dg_save dg_gameplay_data dg_warnings)
+  if(WIN32)
+    target_link_libraries(dg_p16_agent6_search_parity_probe PRIVATE winmm)
+  endif()
+endif()
+
+# p16 agent-20 U10 CanAdvanceChallenge overflow regression (32-bit win+1 wrap
+# and 64-bit sum as re-verified from shipping exe 0x144e08170..0x144e08241).
+add_executable(dg_search_p16_agent20_overflow_tests
+  test_p16_agent20_search_native_overflow.cpp)
+target_include_directories(dg_search_p16_agent20_overflow_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_search_p16_agent20_overflow_tests PRIVATE
+  dg_search_collection dg_warnings)
+
 # r18 search-mode/collection runtime adapter tests (requires dg_save from root).
 if(TARGET dg_search_runtime)
   add_executable(dg_search_runtime_tests test_search_runtime.cpp)
@@ -331,6 +368,9 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.search_p06_vectors COMMAND dg_search_p06_vectors_tests)
   add_test(NAME gameplay.search_p16_agent46_vectors COMMAND dg_search_p16_agent46_vectors_tests)
   add_test(NAME gameplay.p16_agent17_search_catalog COMMAND dg_search_p16_agent17_tests)
+  add_test(NAME gameplay.p16_agent20_can_advance_overflow
+    COMMAND dg_search_p16_agent20_overflow_tests)
+  add_test(NAME gameplay.p16_agent23_search_native_rules COMMAND dg_search_p16_agent23_tests)
   if(TARGET dg_p16_agent53_count_drinks_tests)
     add_test(NAME gameplay.p16_agent53_count_drinks_tests
       COMMAND dg_p16_agent53_count_drinks_tests)
@@ -385,6 +425,14 @@ if(NOT DG_TARGET_PS4)
         COMMAND "${Python3_EXECUTABLE}"
           "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent53_count_drinks_conformance.py"
           --harness "$<TARGET_FILE:dg_p16_agent53_count_drinks_conformance>")
+    endif()
+    if(TARGET dg_p16_agent6_search_parity_probe)
+      add_test(NAME gameplay.p16_agent6_search_parity
+        COMMAND "${Python3_EXECUTABLE}"
+          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/gameplay/p16_agent6_search_parity.py"
+          --check --probe "$<TARGET_FILE:dg_p16_agent6_search_parity_probe>")
+      set_tests_properties(gameplay.p16_agent6_search_parity PROPERTIES
+        ENVIRONMENT "PYTHONUTF8=1")
     endif()
     add_test(NAME gameplay.p16_agent45_signed_number
       COMMAND "${Python3_EXECUTABLE}" -m unittest

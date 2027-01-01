@@ -1,0 +1,95 @@
+{
+  "generated_utc": "2027-01-01T01:47:40Z",
+  "note": "Original game files are NOT provisioned on agent-30 (C:/dgps4-cache absent). These are citations of pinned peer evidence captured from the original Windows shipping build; no local re-run against original binaries/media is claimed.",
+  "original_exe": {
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064,
+    "source_branch": "origin/agent-19/help-p93",
+    "source_commit": "5b60babac226fdbe89748d0e20a5bae60c8b0a66",
+    "source_file": "reports/evidence/p93/agent19/u10_exe_probe.json",
+    "u10_checks_passed": 39,
+    "u10_checks_total": 39,
+    "u10_gate": {
+      "end_va": "0x144e08241",
+      "file_offset": 81819666,
+      "hex": "8b8774020000ffc083f8017cd185db7ecd398f380200007cc5486396a800000085d27eba4863c84803cb483bca7faf488b5c24",
+      "section": ".text",
+      "start_va": "0x144e08212"
+    },
+    "u10_prefix_divergences": [
+      "win_i32_max_minus1_i64_sum",
+      "i32_sum_wrap_old_pass_exe_fail",
+      "rounds_i32_max_i64_sum"
+    ],
+    "u10_result": "PASS"
+  },
+  "original_not_provisioned_on_a30": true,
+  "schema": "dgps4.p95.agent30.original_compare_citations/1",
+  "successor_cross_check": {
+    "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+    "bundle_reference_label": "bundle-uniform720-v2",
+    "manifest_bytes": 292017,
+    "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "note": "successor audit (successor_audit.json) verifies all 85 manifest outputs in the extracted uroot against manifest sha256/bytes and recomputes the pack digest; the inputs are identical to originals per a22 85/85.",
+    "pack_digest_sha256_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+  },
+  "video_original_compare": {
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "bytes": 119926,
+        "exists": true,
+        "matches_pin": true,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "bytes": 8457,
+        "exists": true,
+        "matches_pin": true,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      },
+      "analysis/video/video_inventory.json": {
+        "bytes": 491557,
+        "exists": true,
+        "matches_pin": true,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    },
+    "movies": {
+      "bundle_matches_manifest_output": 85,
+      "extract_assets_video_matches": 85,
+      "extract_movies_matches": 85,
+      "faststart_ok": 85,
+      "ffprobe_1280x720_high_l40": 85,
+      "ffprobe_checked": 85,
+      "ffprobe_fail": [],
+      "input_bytes": 484012981,
+      "orig_fresh_files_hashed": 85,
+      "orig_matches_manifest_input": 85,
+      "orig_profile_level_counts": {
+        "High@L42": 17,
+        "Main@L31": 1,
+        "Main@L42": 1,
+        "Main@L50": 66
+      },
+      "orig_resolution_counts": {
+        "1320x600": 1,
+        "1920x1080": 18,
+        "2560x1440": 66
+      },
+      "output_bytes": 118386369,
+      "prepared_videos": 85
+    },
+    "note_a22_scope": "a22 compared the published v2.1 c1d9a22a clean-rebuild extract (ELF a1b86d9f) against fresh original files; agent-30 successor reuses the same pinned manifest 370f53cf, bundle_v2 payloads and boot pins.",
+    "source_branch": "origin/agent-22/help-p93",
+    "source_commit": "867ad25ab18bff281699dea019c32ac5aa48001d",
+    "source_file": "reports/evidence/p93/agent22/a22_original_compare.json",
+    "video_inventory_vs_original": {
+      "fresh_original": 85,
+      "fresh_total_bytes": 484012981,
+      "inventory_movies": 85,
+      "matched": 85,
+      "mismatches": [],
+      "total_bytes": 484012981
+    }
+  }
+}

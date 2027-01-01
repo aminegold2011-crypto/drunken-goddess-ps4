@@ -1,0 +1,34 @@
+{
+  "stage_dir": "D:\\dg30_p95_successor\\release_stage_single",
+  "pkg_mode": "hardlink",
+  "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "pkg_bytes": 2785411072,
+  "pkg_sha256": "284a21a2a29725badf05caf719116143b9cad0f5bdc8a58ebd42547c050c39cb",
+  "pkg_magic": "7f434e54",
+  "manifest_sha256": "999eda05e492bc41d2cb8ac4cc0d8d16a2edeb169996fe1f9d714aabbce421d8",
+  "files": [
+    {
+      "name": "package-report.json",
+      "bytes": 268651,
+      "sha256": "fd3afde58a1be90bef54d68ac9320c81f77bd766c688b708d2665f32f655df12"
+    },
+    {
+      "name": "build-info.txt",
+      "bytes": 2755,
+      "sha256": "c750615ba947695d38d6f3c151cad879c017986b254d1b0f3fed63104f2386e4"
+    },
+    {
+      "name": "reproduce.sh",
+      "bytes": 96158,
+      "sha256": "3dec3ebdaf58142d39ce32573f1d669baf32a72e755bf559e84b6d3b95e0c8b1"
+    }
+  ],
+  "stage_entries": [
+    "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "SHA256SUMS.txt",
+    "build-info.txt",
+    "package-report.json",
+    "release-manifest.json",
+    "reproduce.sh"
+  ]
+}
