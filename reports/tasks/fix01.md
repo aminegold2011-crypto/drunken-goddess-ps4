@@ -152,6 +152,12 @@ All commands below were run on `C:\dgps4-a14` (Windows, MSVC 14.44 Release Ninja
    `dg_ps4_runtime_entry_flow_tests`, `dg_ps4_app_tests`, `dg_ps4_runtime_real_flow_tests`).
    Report committed at `reports/evidence/fix01/owner/after_10977672_parity_report.json`
    (93,886 B sha256 `69968b0acbb83dea80a18ccb4ef4a9299228f10bae0397ad43a3ac9157f9bf67`).
+   Re-run after delivery at commit `d66e2f7e7efd` (same verifier/options, run dir
+   `work\fix01_verify_d66e2f7e`): `label=after git_head=d66e2f7e7efd checks=34 PASS=34
+   MISMATCH=0`, `before_after: fixed=28 still_mismatch=0 regressed=0`, all 9 test binaries exit 0;
+   committed as `reports/evidence/fix01/owner/after_final_parity_report.json` (93,886 B sha256
+   `195be637b600fe6c3940bcda244e92184039da8301cbd0b08811f6838aad2e08`) with log
+   `verifier_final_34_of_34.txt`.
 5. Boot slice fresh + wipe (`dg_boot_slice_cli --repo-root repo --output-dir ... --fresh
    --verify-golden tests\bootslice\golden\boot_slice_golden.txt`):
    `ok=true reached_title=true final_phase=title
