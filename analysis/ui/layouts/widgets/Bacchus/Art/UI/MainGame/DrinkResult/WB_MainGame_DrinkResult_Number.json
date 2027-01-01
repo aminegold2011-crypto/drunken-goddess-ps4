@@ -1,0 +1,700 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number",
+  "file": "Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.uasset",
+  "asset_name": "WB_MainGame_DrinkResult_Number",
+  "counts": {
+    "exports": 27,
+    "widgets": 7,
+    "widgets_reachable": 7,
+    "slot_exports": 6,
+    "widget_slots": 6,
+    "texts": 0,
+    "animations": 1,
+    "asset_refs": 11,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_DrinkResult_Number_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_DrinkResult_Number_C",
+    "class_export_index": 22,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_DrinkResult_Number_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 26,
+    "root_widget_export": "Overlay_0",
+    "animation_names": [
+      "FadeIn_INST"
+    ],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "FadeIn": "8CB396714A76951A7B471F87D882E26E",
+      "Image00": "4A74CB564276092D098D869135AE193B",
+      "Image10": "D80227834D148347F971EEB45188EE68",
+      "Image11": "D20723744796266CF772E695BA8EF1BF",
+      "ImageLead": "A2E8B64F4DEB0B161833B98C3BF19517",
+      "Number": "11D18E1049006A611E96819CA30A3E61",
+      "NumberTextures": "B1E542654A40981F5632F083608B40CA",
+      "WidgetSwitcher_0": "FC7540574316567FBF729DBC111A8060"
+    },
+    "default_class_object_export": "Default__WB_MainGame_DrinkResult_Number_C",
+    "default_class_object_export_index": 20,
+    "defaults": {
+      "UberGraphFrame": {},
+      "Number": 55,
+      "NumberTextures": [
+        {
+          "name": "N2_0_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_0_Number_blackborder.N2_0_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_1_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_1_Number_blackborder.N2_1_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_2_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_2_Number_blackborder.N2_2_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_3_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_3_Number_blackborder.N2_3_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_4_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_4_Number_blackborder.N2_4_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_5_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_5_Number_blackborder.N2_5_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_6_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_6_Number_blackborder.N2_6_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_7_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_7_Number_blackborder.N2_7_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_8_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_8_Number_blackborder.N2_8_Number_blackborder",
+          "kind": "import"
+        },
+        {
+          "name": "N2_9_Number_blackborder",
+          "class": "Texture2D",
+          "path": "/Game/Bacchus/Art/UI/Common/Number/N2_9_Number_blackborder.N2_9_Number_blackborder",
+          "kind": "import"
+        }
+      ],
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_DrinkResult_Number",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.WB_MainGame_DrinkResult_Number_C:ExecuteUbergraph_WB_MainGame_DrinkResult_Number",
+      "kind": "export",
+      "export_index": 0
+    },
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Overlay_0",
+  "widgets": [
+    {
+      "path": "Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 18,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/WidgetSwitcher_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Overlay_0/WidgetSwitcher_0",
+      "name": "WidgetSwitcher_0",
+      "export_index": 23,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 19,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/WidgetSwitcher_0/Image00",
+        "Overlay_0/WidgetSwitcher_0/HorizontalBox_11"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Overlay_0/WidgetSwitcher_0/Image00",
+      "name": "Image00",
+      "export_index": 8,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/WidgetSwitcher_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_2",
+        "export_index": 25,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 114.5,
+            "y": 165.0
+          },
+          "ResourceObject": {
+            "name": "N2_0_Number_blackborder",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/Number/N2_0_Number_blackborder.N2_0_Number_blackborder",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11",
+      "name": "HorizontalBox_11",
+      "export_index": 4,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/WidgetSwitcher_0",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 24,
+        "class": "WidgetSwitcherSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Overlay_0/WidgetSwitcher_0/HorizontalBox_11/ImageLead",
+        "Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image10",
+        "Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image11"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11/ImageLead",
+      "name": "ImageLead",
+      "export_index": 11,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 7,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageSize": {
+            "x": 114.5,
+            "y": 165.0
+          },
+          "ResourceObject": {
+            "name": "N2_-_Number_blackborder",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/Number/N2_-_Number_blackborder.N2_-_Number_blackborder",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image10",
+      "name": "Image10",
+      "export_index": 9,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 5,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 114.5,
+            "y": 165.0
+          },
+          "ResourceObject": {
+            "name": "N2_5_Number_blackborder",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/Number/N2_5_Number_blackborder.N2_5_Number_blackborder",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image11",
+      "name": "Image11",
+      "export_index": 10,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Overlay_0/WidgetSwitcher_0/HorizontalBox_11",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 6,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 114.5,
+            "y": 165.0
+          },
+          "ResourceObject": {
+            "name": "N2_5_Number_blackborder",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Common/Number/N2_5_Number_blackborder.N2_5_Number_blackborder",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [
+    {
+      "name": "FadeIn_INST",
+      "export_index": 21,
+      "display_label": "FadeIn",
+      "signature": "1AA7C465458C07C5B9652C9BEF07FD22",
+      "movie_scene": {
+        "export": "FadeIn",
+        "export_index": 12
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "WB_MainGame_DrinkResult_Number_C_3",
+          "slot_widget_name": null,
+          "animation_guid": "A30FA5BF4141C1CB64B873B55A22D44E",
+          "is_root_widget": true,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 12001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "WB_MainGame_DrinkResult_Number_C_3",
+          "guid": "A30FA5BF4141C1CB64B873B55A22D44E",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "A30FA5BF4141C1CB64B873B55A22D44E",
+          "widget_name": "WB_MainGame_DrinkResult_Number_C_3",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_0",
+              "export_index": 17,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 16,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 12000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.WB_MainGame_DrinkResult_Number_C:FadeIn_INST.FadeIn.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 13
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/MainGame/DrinkResult/WB_MainGame_DrinkResult_Number.WB_MainGame_DrinkResult_Number_C:FadeIn_INST.FadeIn.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 14
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 6000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 12000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "6E2AE4AB47245254D35D6AAA9FBCD26E"
+                }
+              ],
+              "signature": "CF2878834AFD2AF44DC9BFB1C10B6750"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    }
+  ],
+  "asset_refs": [
+    {
+      "name": "N2_-_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_-_Number_blackborder.N2_-_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Overlay_0/WidgetSwitcher_0/HorizontalBox_11/ImageLead.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "N2_0_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_0_Number_blackborder.N2_0_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[0]",
+        "widget:Overlay_0/WidgetSwitcher_0/Image00.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "N2_1_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_1_Number_blackborder.N2_1_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[1]"
+      ]
+    },
+    {
+      "name": "N2_2_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_2_Number_blackborder.N2_2_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[2]"
+      ]
+    },
+    {
+      "name": "N2_3_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_3_Number_blackborder.N2_3_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[3]"
+      ]
+    },
+    {
+      "name": "N2_4_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_4_Number_blackborder.N2_4_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[4]"
+      ]
+    },
+    {
+      "name": "N2_5_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_5_Number_blackborder.N2_5_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[5]",
+        "widget:Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image10.Brush.ResourceObject",
+        "widget:Overlay_0/WidgetSwitcher_0/HorizontalBox_11/Image11.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "N2_6_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_6_Number_blackborder.N2_6_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[6]"
+      ]
+    },
+    {
+      "name": "N2_7_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_7_Number_blackborder.N2_7_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[7]"
+      ]
+    },
+    {
+      "name": "N2_8_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_8_Number_blackborder.N2_8_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[8]"
+      ]
+    },
+    {
+      "name": "N2_9_Number_blackborder",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Number/N2_9_Number_blackborder.N2_9_Number_blackborder",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_DrinkResult_Number_C.NumberTextures[9]"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "result",
+    "groups": [
+      "result",
+      "bar_drink"
+    ]
+  }
+}
