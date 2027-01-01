@@ -1,0 +1,206 @@
+{
+  "base_commit": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+  "branch": "agent-42/help-fix12",
+  "checks": {
+    "check_duplicate_dg_tests": {
+      "duplicates": 0,
+      "files_scanned": 143,
+      "result": "PASS",
+      "total_tests": 462
+    },
+    "compile_story_check": {
+      "mismatches": [],
+      "result": "ok=true",
+      "schema_eol_equivalent": true,
+      "scripts": 126
+    },
+    "ctest": {
+      "exit": 0,
+      "result": "205/205 passed, 0 failed"
+    },
+    "dg_event_runtime_tests": {
+      "result": "98 test(s) run, 0 failed"
+    },
+    "dg_fix12_agent9_saved_progress_bridge_tests": {
+      "result": "all passed"
+    },
+    "dg_gameplay_session_tests": {
+      "exit": 0,
+      "result": "71/71 tests passed, 0 failed checks"
+    },
+    "dg_ps4_runtime_engine_tests": {
+      "result": "PASS"
+    },
+    "dg_scoring_tests": {
+      "result": "19/19"
+    },
+    "dg_scoring_ui_tests": {
+      "result": "11/11"
+    },
+    "fix12_agent53_f2_markfamwon_polarity_audit": {
+      "checks": "36/36",
+      "result": "PASS"
+    },
+    "fix12_condition_default_probe": {
+      "exe_checks": "7/7",
+      "offline_checks": "11/11",
+      "result": "PASS"
+    },
+    "fix12_f5_evidence_audit": {
+      "checks": "154/154",
+      "result": "PASS"
+    },
+    "fix12_lifecycle_probe": {
+      "checks": 61,
+      "failed": 0,
+      "passed": 61
+    },
+    "fix12_script_command_spec": {
+      "exe_checks": "7/7",
+      "result": "PASS",
+      "script_checks": "81/81"
+    },
+    "fix12a_agent16_overkill_busted_audit": {
+      "checks": "40/40",
+      "result": "PASS"
+    },
+    "fix12a_agent28_abort_callback_audit": {
+      "checks": "45/45",
+      "gameover_call": "6-arg on_done complete/aborted/failed",
+      "result": "PASS"
+    },
+    "fix12a_agent49_retry_branch_progress_audit": {
+      "after": "72/72 PASS",
+      "before_af2ddd78": "66/69 FAIL (3 source checks)"
+    },
+    "fix12a_agent52_polarity_bridge_audit": {
+      "checks": "42/42",
+      "result": "PASS"
+    },
+    "overkill_player_busted_probe": {
+      "before_fix_bustboth_coins": 123,
+      "bustbartender_coins": 91,
+      "bustboth_coins": 68,
+      "result": "23/23 PASS, 0 FAIL"
+    },
+    "p07_validate": {
+      "constants": "111/111",
+      "exe": "88/88 + 14/14",
+      "result": "OVERALL PASS",
+      "vectors": "476/476"
+    },
+    "p20_agent21_reference_flow": {
+      "bar_round": {
+        "entries": 598,
+        "ticks": 153,
+        "trace_hash": "84d8b725fc947348",
+        "visited_states": 15
+      },
+      "oracle_checks": 63,
+      "result": "PASS",
+      "trace_bytes": 146463,
+      "trace_sha256": "e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219"
+    },
+    "p20_agent31_acceptance_run": {
+      "bytes": 106429,
+      "deterministic": true,
+      "result": "PASS",
+      "runs": 2,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+    },
+    "p20_agent35_acceptance_audit": {
+      "gaps_documented": 8,
+      "mode": "fresh binary runs",
+      "result": "PASS"
+    },
+    "p20_agent47_scoring_flow_audit": {
+      "checks": "79/79",
+      "result": "PASS"
+    },
+    "p20_agent9_host_integration_check": {
+      "checks": "10/10",
+      "result": "PASS"
+    },
+    "p20_av_cue_table_check": {
+      "bytes": 25213,
+      "result": "OK",
+      "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+    },
+    "p20_check_golden": {
+      "result": "PASS"
+    },
+    "p20_trace_tool_validate": {
+      "bytes": 106429,
+      "records": 770,
+      "result": "PASS",
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+    },
+    "par03_boundary": {
+      "boundary": "171/171",
+      "checks": 178,
+      "defect_probes": "7/7",
+      "open": 0,
+      "result": "BOUNDARY_PASS"
+    },
+    "par03_independent_exe_audit": {
+      "checks": "216/216",
+      "result": "PASS"
+    },
+    "parity_unittests": {
+      "ran": 407,
+      "result": "OK",
+      "skipped": 4
+    },
+    "pin_audit": {
+      "advisory_legacy": 10,
+      "p20": {
+        "body_records": 768,
+        "bytes": 106429,
+        "records": 770,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      "pins_checked": 64,
+      "r15_seed12345": {
+        "entries": 598,
+        "hash": "e8295db5d337a882",
+        "ticks": 153
+      },
+      "r15_seed20261229": {
+        "entries": 598,
+        "hash": "84d8b725fc947348",
+        "ticks": 153
+      },
+      "result": "PASS",
+      "stale_or_missing": 0
+    },
+    "run_parity_validate": {
+      "result": "VALID"
+    },
+    "test_compile_story_eol_check": {
+      "result": "4 tests OK"
+    }
+  },
+  "notes": [
+    "tests/assets discover: 243 tests, 8 pre-existing failures in unrelated suites (test_check_asset_pipeline, test_compile_config_data, test_compile_ui_layouts: BOM/CRLF and committed config/UI outputs mismatch) + 17 skipped; targeted compile_story check + test_compile_story_eol_check.py pass."
+  ],
+  "original_exe": {
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "residual_blockers": [
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE",
+    "B_RETRY_OPTION_BYTES",
+    "PS4 hardware 0/12"
+  ],
+  "schema": "dgps4.fix12-agent42-round3-verification/1",
+  "toolchain": {
+    "build_exit": 0,
+    "build_type": "Release",
+    "cmake": "4.5.0",
+    "compiler": "MinGW g++ 15.2.0",
+    "configure_exit": 0,
+    "python": "3.12.10",
+    "targets": "673/673"
+  }
+}

@@ -1,0 +1,83 @@
+.......ssssss................................s....s.F......................FF.F.F.....................................................FF......F..................................sssssss......s.s......................................error: conflicting duplicate export for '/Game/A/T'
+error: no /Game/ texture exports found in dump
+..............
+======================================================================
+FAIL: test_committed_metadata_gate_passes (test_check_asset_pipeline.GateMetadataTests.test_committed_metadata_gate_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_check_asset_pipeline.py", line 45, in test_committed_metadata_gate_passes
+    self.assertEqual(result.status, "PASS", result.logs)
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+ : ['analysis/parity/p89_live_capture_a34/run_config.json: cannot parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)', 'analysis/release_gate/p95_owner/bootslice_positive.json: cannot parse JSON: Expecting value: line 1 column 1 (char 0)']
+
+======================================================================
+FAIL: test_check_cli_succeeds (test_compile_config_data.CompileOutputTests.test_check_cli_succeeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_config_data.py", line 79, in test_check_cli_succeeds
+    self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+AssertionError: 1 != 0 : MISMATCH differs: analysis/config/config_fragment.json
+MISMATCH differs: data/config/index.json
+MISMATCH differs: data/config/input_map.json
+MISMATCH differs: data/config/replay_version.json
+
+
+======================================================================
+FAIL: test_committed_outputs_match_compiler (test_compile_config_data.CompileOutputTests.test_committed_outputs_match_compiler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_config_data.py", line 68, in test_committed_outputs_match_compiler
+    self.assertEqual(
+AssertionError: b'{\n[404 chars]6": "7325183073d51c4aff0d45801d813f870d674fa25[2625 chars]n}\n' != b'{\n[404 chars]6": "c399a85268b35524cbbbf4268b22d1b4c5035d0c4[2625 chars]n}\n' : analysis/config/config_fragment.json differs from compiler output
+
+======================================================================
+FAIL: test_index_matches_payload_files_and_sources (test_compile_config_data.CompileOutputTests.test_index_matches_payload_files_and_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_config_data.py", line 148, in test_index_matches_payload_files_and_sources
+    self.assertEqual(source["bytes"], len(data), source["path"])
+AssertionError: 6583 != 11636 : CMakeLists.txt
+
+======================================================================
+FAIL: test_provenance_hashes_match_current_sources (test_compile_config_data.CompileOutputTests.test_provenance_hashes_match_current_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_config_data.py", line 173, in test_provenance_hashes_match_current_sources
+    self.assertEqual(ref["bytes"], len(data), ref["path"])
+AssertionError: 3694 != 4396 : src/input/mappings.hpp
+
+======================================================================
+FAIL: test_cli_check_mode_passes (test_compile_ui_layouts.CompileUiLayoutsTests.test_cli_check_mode_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_ui_layouts.py", line 158, in test_cli_check_mode_passes
+    self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+AssertionError: 1 != 0 : out-of-date outputs (rerun tools/assets/compile_ui_layouts.py):
+  C:\dgps4-a42\repo\analysis\ui\runtime\ui_layouts_bundle.json
+  C:\dgps4-a42\repo\analysis\ui\runtime\reference_integrity.json
+  C:\dgps4-a42\repo\analysis\ui\ui_fragment.json
+
+
+======================================================================
+FAIL: test_compiler_output_is_deterministic_and_matches_committed (test_compile_ui_layouts.CompileUiLayoutsTests.test_compiler_output_is_deterministic_and_matches_committed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_ui_layouts.py", line 148, in test_compiler_output_is_deterministic_and_matches_committed
+    self.assertEqual(first["outputs"][rel], data, f"{rel}: committed output is stale")
+AssertionError: b'{\n[3399037 chars]6": "b8ef110816c530f1c87d2918c7d8ca96c746779fa[47548 chars]n}\n' != b'{\n[3399037 chars]6": "58b0a4eefe193c6c0d2d1ce8cb3b199e4412e752d[47548 chars]n}\n' : analysis/ui/runtime/ui_layouts_bundle.json: committed output is stale
+
+======================================================================
+FAIL: test_provenance_is_deterministic_and_relative (test_compile_ui_layouts.CompileUiLayoutsTests.test_provenance_is_deterministic_and_relative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a42\repo\tests\assets\test_compile_ui_layouts.py", line 224, in test_provenance_is_deterministic_and_relative
+    self.assertEqual(rec["bytes"], len(data), rec["path"])
+AssertionError: 1373649 != 1339186 : analysis/audio/extracted_manifest.json
+
+----------------------------------------------------------------------
+Ran 243 tests in 49.741s
+
+FAILED (failures=8, skipped=17)
+wrote C:\Users\RDP\AppData\Local\Temp\dg_x01_sem_gc2eav5j\semantics.json (1046 bytes): 4 entries, srgb=false 1, srgb omitted/default-true 2

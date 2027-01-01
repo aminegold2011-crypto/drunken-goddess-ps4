@@ -1,0 +1,6 @@
+fix12 helper agent-42 round 3 build (combined preview on af2ddd78)
+tree base: af2ddd78 + agent-42/help-fix12 fixes (see reports/helpers/fix12-agent-42.md)
+configure: cmake -S C:/dgps4-a42/repo -B C:/dgps4-a42/work/build_a42_preview -G Ninja -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe -DCMAKE_BUILD_TYPE=Release -> exit 0
+build: cmake --build C:/dgps4-a42/work/build_a42_preview -j 8 -> exit 0, 673/673 targets, 0 errors
+toolchain: MinGW g++ 15.2.0 (C:/mingw64/bin/c++.exe), CMake 4.5.0, Ninja, Python 3.12.10
+configure note (pre-existing environment limitation): dg_video FFmpeg development files not found; FFmpeg software decode hook not compiled (same as owner a20 build note).
