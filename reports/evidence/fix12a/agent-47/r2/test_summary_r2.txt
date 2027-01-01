@@ -1,0 +1,24 @@
+fix12a helper agent-47 round 2 - test summary (build tree C:\dgps4-a47\work\build-a47-r2)
+
+Build: cmake -S repo -B work/build-a47-r2 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON
+Initial build 673 targets: build_exit=0. Incremental rebuilds after edits: build_exit=0.
+
+ctest --test-dir C:\dgps4-a47\work\build-a47-r2 --output-on-failure -j 4
+  100% tests passed, 0 tests failed out of 205 (Total Test time 17.64 sec)
+
+Direct binaries:
+  dg_scoring_tests.exe: 18/18 tests passed, 0 failed checks (includes fix12a_overkill_player_busted_gate)
+  dg_event_runtime_tests.exe: 96 test(s) run, 0 failed (includes event_conditions.level_and_fam_bridges and event_router.runtime_gameplay_apply_battle_overkill)
+  dg_gameplay_session_tests.exe: 63/63 tests passed, 0 failed checks (includes fix12a_overkill_player_busted_bustboth_excludes_overkill_bonus; pins 598 entries / 84d8b725fc947348 unchanged)
+  dg_fix12_agent51_overkill_bridge_tests.exe: PASS
+  dg_fix12_agent9_saved_progress_bridge_tests.exe: all passed
+
+Audits / tools:
+  fix12_pin_consistency_audit.py: pins 40 checked, 0 stale/missing; 10 advisory legacy literals outside refreshed files
+  fix12_agent9_save_load_f2_f7_audit.py: pass=1 checks=26/26 skipped=0 errors=0
+  fix12a_agent28_abort_callback_audit.py: 45/45 checks passed
+  fix12_agent53_f2_markfamwon_polarity_audit.py: checked=36 passed=36 failed=0 skipped=0 -> PASS
+  fix12_agent57_overkill_exe_audit.py: checks=8 passed=8 failed=0 verdict=PASS
+  fix12a_agent47_overkill_coin_exe_disasm.py: checks=5 passed=5 failed=0 verdict=PASS
+
+Original exe identity: sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082, 151393064 bytes.

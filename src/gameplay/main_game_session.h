@@ -513,6 +513,12 @@ public:
     // (ubergraph pc15 -> WB_Coin.End()). Unlike hide_widget("WB_MainGame")
     // this ends the coin widget only, not the whole main HUD.
     virtual void out_coin_ui(std::string_view widget) = 0;
+    // Decoded AddCoinBattleWin sink: BP_ChobiCommand_AddCoinBattleWin_C
+    // (CBS_Command::Execute @182) enumerates WB_MainGame_C @203, calls
+    // Array_Get(0) @255 and the local virtual Pop Coin UI @310
+    // (WB_MainGame ubergraph pc60 -> WB_Coin.Start), then Delay(0.5) @346
+    // before the latent resume @26 computes/grants the reward.
+    virtual void pop_coin_ui(std::string_view widget) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
@@ -533,6 +539,7 @@ public:
     void show_widget(std::string_view widget) override;
     void hide_widget(std::string_view widget) override;
     void out_coin_ui(std::string_view widget) override;
+    void pop_coin_ui(std::string_view widget) override;
     void set_text(std::string_view target, std::string_view value) override;
     void play_audio(std::string_view cue) override;
     void play_sequence(std::string_view sequence) override;
@@ -885,6 +892,17 @@ struct SessionContext {
     bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
     bool start_game_phase_finished_opening = false;
+    // fix12a helper agent-56: native RestartMainGame 0x144df5ed0 sets the
+    // subsystem restart byte +0x459=1 (0x144df5ef8) for the duration of the
+    // StartGamePhase override 0x144df8240 call and restores it to 0 at
+    // 0x144df5f88. While +0x459!=0 StartGamePhase jumps at 0x144df831b/
+    // 0x144df8322 to 0x144df8600, skipping 0x144df8328..0x144df85dc: the
+    // round/level parameter block (progress+0x274+1 read at 0x144df836c,
+    // TryAdvanceGameLevelOnRoundStart 0x144e35b20 at 0x144df8428) and the
+    // 0x144e06a30/[0x644] reset. StartState consumes this flag on entry so a
+    // BustBoth T27 restart keeps the current round_index and level-runtime
+    // mirrors instead of advancing to round+1.
+    bool start_game_phase_restart = false;
 
     // Trace.
     std::uint64_t trace_sequence = 0;
@@ -899,10 +917,10 @@ struct SessionContext {
     // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()). When on_failed is
     // empty a runner-reported failure falls back to on_aborted (legacy
     // 2-callback behaviour); when both are empty the runner calls on_complete.
-    // on_executed is the script body: decoded commands execute inside the
+    // on_executed is the script body: the decoded commands execute inside the
     // script (RunScriptAsync) before OnCompleted fires, so run_script invokes
     // it on the success path before recording script_completed (never on
-    // abort/failure; fix12a helper agent-34 e604718c adapted to HEAD).
+    // abort/failure).
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
                     const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
                     ScriptDone on_failed = {}, ScriptDone on_executed = {});

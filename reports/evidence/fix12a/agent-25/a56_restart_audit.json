@@ -1,0 +1,34 @@
+{
+  "tool": "fix12a_agent56_restart_audit",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "checks": 6,
+  "passed": 5,
+  "failed": 1,
+  "results": [
+    {
+      "ok": false,
+      "detail": "missing original exe: C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+    },
+    {
+      "ok": true,
+      "detail": "SessionContext restart flag mirrors native [0x459]: found 'bool start_game_phase_restart = false;' in main_game_session.h"
+    },
+    {
+      "ok": true,
+      "detail": "StartState consumes restart flag: found 'const bool restart_main_game = ctx.start_game_phase_restart;' in main_game_session.cpp"
+    },
+    {
+      "ok": true,
+      "detail": "BustBoth T27 sets restart flag: found 'c.start_game_phase_restart = true;' in main_game_session.cpp"
+    },
+    {
+      "ok": true,
+      "detail": "restart trace witness action: found 'start_game_phase_restart' in main_game_session.cpp"
+    },
+    {
+      "ok": true,
+      "detail": "regression test present: found 'fix12a_bust_both_restart_keeps_round_and_level_runtime' in test_main_game_session_results.cpp"
+    }
+  ]
+}

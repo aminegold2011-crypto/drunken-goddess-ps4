@@ -1,0 +1,7 @@
+{"data":{"seq":364,"state":"BustBartender"},"detail":"ShowOverkillBonus","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":365,"state":"BustBartender"},"detail":"AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":368,"state":"BustBartender"},"detail":"HideCoinUI","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":369,"state":"BustBartender"},"detail":"HideOverkillBonus","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":370,"state":"BustBartender"},"detail":"HideCoinUI","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":371,"state":"BustBartender"},"detail":"ShowLevelUp","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":372,"state":"BustBartender"},"detail":"StartSearchMode win=true","name":"script_command","tick":2590,"type":"event"}

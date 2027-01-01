@@ -453,7 +453,8 @@ class SearchRuntime {
   // Sanitized copy of the last imported profile; source of pass-through fields
   // and lastSavedTime for export_profile(). Not modified by wrappers (except
   // reset_saved_fam_won_for_new_game(), which mirrors the original New Game
-  // reset of BCS_SaveGame.bHasWonAgainstFam at +0x1b8).
+  // reset of BCS_SaveGame.bHasWonAgainstFam at +0x1b8, and
+  // apply_round_progress_to_saved_profile() for the post-round write-back).
   dg::save::ProfileSave base_profile_;
 };
 

@@ -1,0 +1,53 @@
+fix12a agent-28 abort callback audit: 45/45 checks passed
+  [PASS] BustBothState_call_found: 1 ctx.run_script call(s) with CS_Battle_Draw at lines [2783]
+  [PASS] BustBothState_async_true: async arg=true
+  [PASS] BustBothState_abort_handler_distinct: complete=on_script_completed aborted=on_script_aborted
+  [PASS] BustBothState_no_on_failed_fallback_to_abort: argc=7 failed=ScriptDone{} executed=execute_script_body (explicit empty OnFailed -> runner falls back to on_aborted)
+  [PASS] BustBothState_abort_lambda_present: offset=167620
+  [PASS] BustBothState_abort_lambda_no_continuation: forbidden hits=[]
+  [PASS] BustBothState_abort_lambda_only_records_handler: record() calls in abort lambda=['script_abort_handler']
+  [PASS] BustBothState_abort_lambda_evidence_detail: detail mentions 'K2_EndAbility @10'
+  [PASS] BustBothState_completion_lambda_present: body_offset=164941
+  [PASS] BustBothState_completion_lambda_real_work: body required tokens missing=[]
+  [PASS] BustBothState_completion_lambda_not_same_as_abort: decoded body and abort bodies differ
+  [PASS] BustBothState_completion_continuation_real_work: continuation (offset=166439) tokens missing=[]
+  [PASS] BustBothState_completion_continuation_not_abort: continuation distinct from decoded body and abort
+  [PASS] BustBartenderState_call_found: 1 ctx.run_script call(s) with script_id at lines [2684]
+  [PASS] BustBartenderState_async_true: async arg=true
+  [PASS] BustBartenderState_abort_handler_distinct: complete=on_script_completed aborted=on_script_aborted
+  [PASS] BustBartenderState_no_on_failed_fallback_to_abort: argc=7 failed=ScriptDone{} executed=execute_script_body (explicit empty OnFailed -> runner falls back to on_aborted)
+  [PASS] BustBartenderState_abort_lambda_present: offset=162186
+  [PASS] BustBartenderState_abort_lambda_no_continuation: forbidden hits=[]
+  [PASS] BustBartenderState_abort_lambda_only_records_handler: record() calls in abort lambda=['script_abort_handler']
+  [PASS] BustBartenderState_abort_lambda_evidence_detail: detail mentions 'PopExecutionFlow'
+  [PASS] BustBartenderState_completion_lambda_present: body_offset=159699
+  [PASS] BustBartenderState_completion_lambda_real_work: body required tokens missing=[]
+  [PASS] BustBartenderState_completion_lambda_not_same_as_abort: decoded body and abort bodies differ
+  [PASS] BustBartenderState_completion_continuation_real_work: continuation (offset=160408) tokens missing=[]
+  [PASS] BustBartenderState_completion_continuation_not_abort: continuation distinct from decoded body and abort
+  [PASS] run_script_has_on_failed_arg: SessionContext::run_script signature carries on_failed
+  [PASS] run_script_fail_only_when_callback_supplied: empty on_failed leaves runner fallback to on_aborted/on_complete
+  [PASS] decoded_commands_use_real_services: missing=[]
+  [PASS] hide_coin_ui_uses_out_coin_ui_not_hide_widget: HideCoinUI -> presentation->out_coin_ui(WB_MainGame)
+  [PASS] bust_player_event020_call_found: 1 ctx.run_script call(s) with CS_EVENT_020_00 at lines [2207]
+  [PASS] bust_player_event020_callbacks: complete=on_script_finished aborted=on_script_finished failed=[]() {} (Kismet @305/@61 -> T23, @41 no-op)
+  [PASS] bust_player_event020_completion_real_work: missing=[]
+  [PASS] bust_player_lose_call_found: 1 ctx.run_script call(s) with CS_Battle_Lose at lines [2226]
+  [PASS] bust_player_lose_callbacks: complete=on_lose_end aborted=[]() {} failed=on_lose_end (Kismet @403/@349 -> EndAbility@368, @383 no-op)
+  [PASS] bust_player_lose_end_ability_handler: missing=[]
+  [PASS] gameover_call_found: 1 ctx.run_script call(s) with CS_Battle_GameOver at lines [2836]
+  [PASS] gameover_callbacks_shared_completion: complete=on_done aborted=on_done (Kismet all callbacks -> @508)
+  [PASS] gameover_completion_real_work: on_done invokes run_completion(@508)
+  [PASS] map_entry_plan_script_call_found: calls=1 at lines [1249]
+  [PASS] map_entry_completion_real_work: OnCompleted CS_EVENT_000_00 bStartNewGame=false
+  [PASS] all_result_script_callbacks_classified: unclassified=[]
+  [PASS] decoded_CS_Battle_Draw_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [26], 'actual_indices': [26]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 1, 'expected_indices': [30], 'actual_indices': [30]}, {'prefix': 'BCS_ChobiCommand_RestartMainGame_', 'expected_count': 1, 'expected_indices': [45], 'actual_indices': [45]}]
+  [PASS] decoded_CS_Battle_Win_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [26], 'actual_indices': [26]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 1, 'expected_indices': [53], 'actual_indices': [53]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [54], 'actual_indices': [54]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [60], 'actual_indices': [60]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 3, 'expected_indices': [66, 79, 92], 'actual_indices': [66, 79, 92]}]
+  [PASS] decoded_CS_EVENT_010_00_commands_match_plan: rows=[{'prefix': 'BP_ChobiCommand_AddCoinBattleWin_C_', 'expected_count': 1, 'expected_indices': [8], 'actual_indices': [8]}, {'prefix': 'BP_ChobiCommand_HideCoinUI_C_', 'expected_count': 2, 'expected_indices': [20, 41], 'actual_indices': [20, 41]}, {'prefix': 'BCS_ChobiCommand_HideOverkillBonus_', 'expected_count': 1, 'expected_indices': [21], 'actual_indices': [21]}, {'prefix': 'BCS_ChobiCommand_ShowLevelUp_', 'expected_count': 1, 'expected_indices': [44], 'actual_indices': [44]}, {'prefix': 'BCS_ChobiCommand_StartSearchMode_', 'expected_count': 1, 'expected_indices': [46], 'actual_indices': [46]}]
+ctx.run_script callback call sites:
+  line 1249 MapEntryState: script=plan.script args=3 complete=[self]() { self->progress->set_b_start_new_... aborted= failed= executed= -> complete=clear bStartNewGame (real progress mutation)
+  line 2207 BustPlayerState: script="CS_EVENT_020_00" args=6 complete=on_script_finished aborted=on_script_finished failed=[]() {} executed= -> abort/complete=GameOver T23; failed=Kismet no-op @41
+  line 2226 BustPlayerState: script="CS_Battle_Lose" args=6 complete=on_lose_end aborted=[]() {} failed=on_lose_end executed= -> abort=Kismet no-op @383; complete/failed=EndAbility @368
+  line 2684 BustBartenderState: script=script_id args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26
+  line 2783 BustBothState: script="CS_Battle_Draw" args=7 complete=on_script_completed aborted=on_script_aborted failed=ScriptDone{} executed=execute_script_body -> abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart
+  line 2836 GameOverState: script="CS_Battle_GameOver" args=5 complete=on_done aborted=on_done failed= executed= -> abort/complete=shared @508 completion block

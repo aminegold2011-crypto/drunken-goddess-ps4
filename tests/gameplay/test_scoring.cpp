@@ -1284,6 +1284,8 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(win.runs_add_coin_battle_win);
   DG_CHECK(win.runs_hide_coin_ui);
   DG_CHECK_EQ(win.hide_coin_ui_count, 1);
+  // CS_Battle_Win: HideCoinUI @53 runs BEFORE HideOverkillBonus @54.
+  DG_CHECK_EQ(win.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK(win.runs_show_overkill_bonus);
   // ShowOverkillBonus is nested behind the decoded FamOverkill If; the
   // top-level HideOverkillBonus command (authentic export 54) is separate.
@@ -1293,16 +1295,25 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(win.start_search_mode_win);
   DG_CHECK(win.coin_award_unresolved);
   DG_CHECK(!win.direct_script_coin_amount);
+  // CS_Battle_Win AddCoinBattleWin is root-level @26 (outside the
+  // FamOverkill If_9 branch), so it runs even without overkill.
+  DG_CHECK(!win.add_coin_battle_win_requires_overkill);
+  DG_CHECK(battle_coin_flow_runs_add_coin(win, 0));
 
   BattleCoinFlowPlan draw = plan_battle_coin_flow("CS_Battle_Draw");
   DG_CHECK(draw.known_script);
   DG_CHECK(draw.runs_add_coin_battle_win);
   DG_CHECK(draw.runs_hide_coin_ui);
   DG_CHECK_EQ(draw.hide_coin_ui_count, 1);
+  // CS_Battle_Draw has no HideOverkillBonus; its single HideCoinUI @30
+  // precedes RestartMainGame @45.
+  DG_CHECK_EQ(draw.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK(draw.runs_restart_main_game);
   DG_CHECK(!draw.runs_show_overkill_bonus);
   DG_CHECK(!draw.runs_hide_overkill_bonus);
   DG_CHECK(draw.coin_award_unresolved);
+  DG_CHECK(!draw.add_coin_battle_win_requires_overkill);
+  DG_CHECK(battle_coin_flow_runs_add_coin(draw, 0));
 
   BattleCoinFlowPlan lose = plan_battle_coin_flow("CS_Battle_Lose");
   DG_CHECK(lose.known_script);
@@ -1319,6 +1330,9 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   // (after AddCoinBattleWin @8) and export 36 @exec index 41 (after
   // HideOverkillBonus @21, before ShowLevelUp @44).
   DG_CHECK_EQ(event010.hide_coin_ui_count, 2);
+  // The second HideCoinUI (export 36 @41) runs AFTER HideOverkillBonus @21
+  // and before ShowLevelUp @44; the first (@20) runs before HideOverkillBonus.
+  DG_CHECK_EQ(event010.hide_coin_ui_after_overkill_count, 1);
   DG_CHECK(event010.runs_show_overkill_bonus);
   // CS_EVENT_010_00 export order has HideOverkillBonus at index 21.
   DG_CHECK(event010.runs_hide_overkill_bonus);
@@ -1326,6 +1340,9 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(event010.runs_start_search_mode);
   DG_CHECK(event010.start_search_mode_win);
   DG_CHECK(event010.coin_award_unresolved);
+  // CS_EVENT_010_00 AddCoinBattleWin is root-level @8 (outside If_1).
+  DG_CHECK(!event010.add_coin_battle_win_requires_overkill);
+  DG_CHECK(battle_coin_flow_runs_add_coin(event010, 0));
 
   BattleCoinFlowPlan event110 = plan_battle_coin_flow("CS_EVENT_110_00");
   DG_CHECK(event110.known_script);
@@ -1335,6 +1352,11 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   // HideOverkillBonus export, so the hide flag must stay false.
   DG_CHECK(!event110.runs_hide_overkill_bonus);
   DG_CHECK(event110.coin_award_unresolved);
+  // If_1 FamOverkill @7 -> Jump_0 Label_2 includes ShowOverkillBonus @39 and
+  // AddCoinBattleWin @40; the false path Jump_1 @22 -> Label_3 @48 skips both.
+  DG_CHECK(event110.add_coin_battle_win_requires_overkill);
+  DG_CHECK(!battle_coin_flow_runs_add_coin(event110, 0));
+  DG_CHECK(battle_coin_flow_runs_add_coin(event110, 12));
 
   BattleCoinFlowPlan event000 = plan_battle_coin_flow("CS_EVENT_000_00");
   DG_CHECK(event000.known_script);
@@ -1347,7 +1369,10 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(silver.known_script && silver.runs_hide_coin_ui && !silver.coin_award_unresolved);
   DG_CHECK_EQ(gold.hide_coin_ui_count, 1);
   DG_CHECK_EQ(silver.hide_coin_ui_count, 1);
+  DG_CHECK_EQ(gold.hide_coin_ui_after_overkill_count, 0);
+  DG_CHECK_EQ(silver.hide_coin_ui_after_overkill_count, 0);
   DG_CHECK_EQ(lose.hide_coin_ui_count, 0);
+  DG_CHECK_EQ(lose.hide_coin_ui_after_overkill_count, 0);
 
   BattleCoinFlowPlan from_lose = plan_battle_coin_flow("CS_Search_StartFromLose");
   DG_CHECK(from_lose.known_script);
@@ -2166,6 +2191,68 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
       }
     }
   }
+}
+
+DG_TEST(fix12a_overkill_player_busted_gate) {
+  // fix12a helper agent-47 (independently reproduces a16/a31 finding from
+  // original exe sha256 9c657b78...): IsFamOverkill 0x144df26b0 loads the
+  // player status ([player+0x340]) and tests `cmp byte ptr [rdx+0x120], 0 /
+  // je not_busted` at 0x144df2724-0x144df274b; overkill is true only when
+  // Fam excess >= max(1, rule+0xec)=10 AND playerStatus.byte_0x120 == 0.
+  // CalcVictoryCoinReward 0x144ded2b0 calls IsFamOverkill at 0x144ded350 and
+  // adds Rule+0xf0 (5) * excess only when it returns true.
+  // Fam 118/6 -> excess 112 >= margin 10.
+  OverkillEvaluation not_busted = evaluate_overkill(118, 6, false);
+  DG_CHECK(not_busted.overkill);
+  DG_CHECK_EQ(not_busted.excess, 112);
+  DG_CHECK_EQ(not_busted.reference_margin, 10);
+
+  // Player busted (BustBoth/T27): same excess, but overkill must be false.
+  OverkillEvaluation busted = evaluate_overkill(118, 6, true);
+  DG_CHECK(!busted.overkill);
+  DG_CHECK_EQ(busted.excess, 112);
+  DG_CHECK(busted.resolved);
+  DG_CHECK(has_rule(busted.events, "g02.overkill"));
+  check_events_registered(busted.events);
+
+  // Legacy 3-arg form is the not-busted path.
+  DG_CHECK(evaluate_overkill(118, 6, ScoringHooks{}).overkill);
+  // Hook sees the reference/hook contract unchanged; default reference false
+  // when player_busted=true.
+  bool seen_reference = true;
+  ScoringHooks probe;
+  probe.overkill_predicate = [&seen_reference](int, int, bool reference) {
+    seen_reference = reference;
+    return reference;
+  };
+  OverkillEvaluation probed = evaluate_overkill(118, 6, true, probe);
+  DG_CHECK(!seen_reference);
+  DG_CHECK(!probed.overkill);
+
+  // Victory coin: alcohol_score 120, overkill_excess 112 -> reconstructed
+  // fam 120/8 -> recovered reward 2*120 + 5*112 = 800 (not busted); with
+  // player_busted=true the live status byte +0x120 blocks the bonus: 2*120.
+  VictoryCoinInput input;
+  input.alcohol_score = 120;
+  input.overkill_excess = 112;
+  input.fam_rule_coin_multiplier = 1;
+  VictoryCoinReward normal = evaluate_victory_coin_reward(input);
+  DG_CHECK(normal.resolved);
+  DG_CHECK_EQ(normal.coins_before_multipliers, 800);
+  DG_CHECK_EQ(normal.coins, 800);
+
+  VictoryCoinInput busted_input = input;
+  busted_input.player_busted = true;
+  VictoryCoinReward draw = evaluate_victory_coin_reward(busted_input);
+  DG_CHECK(draw.resolved);
+  DG_CHECK_EQ(draw.coins_before_multipliers, 240);
+  DG_CHECK_EQ(draw.coins, 240);
+
+  // BustBartender (player not busted) overkill reward is unchanged.
+  VictoryCoinInput win_input = input;
+  win_input.player_busted = false;
+  VictoryCoinReward win = evaluate_victory_coin_reward(win_input);
+  DG_CHECK_EQ(win.coins, 800);
 }
 
 int main() { return run_gameplay_test_suite("dg_scoring"); }

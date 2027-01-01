@@ -1884,7 +1884,11 @@ VictoryCoinReward evaluate_victory_coin_reward(const VictoryCoinInput& input,
     const JsonValue player = JsonValue::make_object(std::move(player_obj));
     const JsonValue level_multiplier;  // Null -> recovered default 2
     JsonValue::Object status_obj;
-    status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+    // fix12a (a16/a31/a47): CalcVictoryCoinReward 0x144ded2b0 passes the live
+    // player status to IsFamOverkill 0x144df26b0, which rejects overkill when
+    // playerStatus.byte +0x120 != 0 (player busted). Mirror the caller's
+    // player_busted flag (previously hardcoded 0).
+    status_obj["byte_0x120"] = JsonValue::make_number(input.player_busted ? 1.0 : 0.0);
     const JsonValue status = JsonValue::make_object(std::move(status_obj));
     const double fam_multiplier =
         input.fam_rule_coin_multiplier > 0
@@ -1954,6 +1958,10 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
     out.runs_add_coin_battle_win = true;
     out.runs_hide_coin_ui = true;
     out.hide_coin_ui_count = 2; // HideCoinUI export 35 @exec 20 + export 36 @exec 41
+    // Original top-level order: HideCoinUI @20, HideOverkillBonus @21,
+    // HideCoinUI @41, ShowLevelUp @44, StartSearchMode @46. The second
+    // occurrence therefore follows HideOverkillBonus.
+    out.hide_coin_ui_after_overkill_count = 1;
     out.runs_show_overkill_bonus = true;
     out.runs_hide_overkill_bonus = true;
     out.runs_show_level_up = true;
@@ -1963,6 +1971,10 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
   } else if (script_name == "CS_EVENT_110_00") {
     out.known_script = true;
     out.runs_add_coin_battle_win = true;
+    // Both ShowOverkillBonus_0 @39 and AddCoinBattleWin_C_0 @40 sit on the
+    // FamOverkill true branch (If_1 @7 -> Jump_0 -> Label_2); the false path
+    // Jump_1 @22 -> Label_3 @48 skips them.
+    out.add_coin_battle_win_requires_overkill = true;
     out.runs_show_overkill_bonus = true;
     out.coin_award_unresolved = true;
   } else if (script_name == "CS_EVENT_000_00") {
@@ -1987,6 +1999,13 @@ BattleCoinFlowPlan plan_battle_coin_flow(std::string_view script_name,
                                  out.direct_script_coin_amount ? out.direct_coin_amount
                                                                : (out.runs_hide_coin_ui ? 1 : 0)));
   return out;
+}
+
+bool battle_coin_flow_runs_add_coin(const BattleCoinFlowPlan& plan, int overkill_excess) {
+  if (!plan.runs_add_coin_battle_win) {
+    return false;
+  }
+  return !plan.add_coin_battle_win_requires_overkill || overkill_excess > 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -2119,12 +2138,21 @@ DeckBonusDisplay build_deck_bonus_display(const DeckBonusInputs& inputs,
 
 OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
                                      const ScoringHooks& hooks) {
+  return evaluate_overkill(intoxication, alcohol_max, false, hooks);
+}
+
+OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
+                                     bool player_busted,
+                                     const ScoringHooks& hooks) {
   OverkillEvaluation out;
   out.intoxication = intoxication;
   out.alcohol_max = alcohol_max;
   // Recovered p07 U10: GetExcessAlcohol(Fam) clamps negative excess to 0;
-  // IsFamOverkill requires excess >= Rule.OverkillAlcoholMargin (+0xec, CDO 10)
-  // and playerStatus.byte_0x120 == 0 (world state, not a graphic option).
+  // IsFamOverkill (0x144df26b0) requires excess >= Rule.OverkillAlcoholMargin
+  // (+0xec, CDO 10) and playerStatus.byte_0x120 == 0 (player not busted: the
+  // exe tests cmp byte ptr [rdx+0x120], 0 / je at 0x144df2724-0x144df274b).
+  // fix12a (a16/a31/a47): previously hardcoded 0, so a BustBoth/T27
+  // both-bust Cheer with Fam excess >= margin wrongly reported overkill.
   const rec::Rule rule;
   JsonValue::Object fam_obj;
   fam_obj["alcohol"] = JsonValue::make_number(static_cast<double>(intoxication));
@@ -2134,7 +2162,7 @@ OverkillEvaluation evaluate_overkill(int intoxication, int alcohol_max,
   out.reference_margin = static_cast<int>(std::max(1LL, rule.overkill_margin()));
   out.widget_text_key = "SYS_05BTN_ING_070";
   JsonValue::Object status_obj;
-  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+  status_obj["byte_0x120"] = JsonValue::make_number(player_busted ? 1.0 : 0.0);
   const JsonValue status = JsonValue::make_object(std::move(status_obj));
   const bool reference = rec::is_fam_overkill(&fam, &status, &rule);
   if (hooks.overkill_predicate) {

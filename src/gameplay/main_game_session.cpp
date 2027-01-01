@@ -451,6 +451,24 @@ void MemoryProgressService::achieve_ending(int ending_id) {
     }
 }
 
+void MemoryProgressService::restore_saved_progress(
+    bool saved_has_won_against_fam,
+    const std::vector<int>& saved_achieved_endings) {
+    // BCS_SaveGame bHasWonAgainstFam (+0x1b8) restored as-is: Continue keeps
+    // the loaded value; New Game / Retry reset 0x144e106f0 clears it.
+    snapshot_.fam_won = saved_has_won_against_fam;
+    // AchievedEndingIDs (+0x168): the native subsystem array mirrors the saved
+    // array and AchieveEnding 0x144e051a0 only appends when absent, so keep
+    // first-seen order and drop duplicate ids.
+    snapshot_.achieved_endings.clear();
+    for (const int ending_id : saved_achieved_endings) {
+        if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
+                      ending_id) == snapshot_.achieved_endings.end()) {
+            snapshot_.achieved_endings.push_back(ending_id);
+        }
+    }
+}
+
 void MemoryProgressService::reset_recovered_progress_baseline() {
     // Recovered BCS_PlayerProgressSubsystem::ResetOrTransitionCore 0x144e106f0
     // reset path (@0x144e10cb7..0x144e111ff, p16_agent10_lp_start_evidence.json;
@@ -491,24 +509,6 @@ void MemoryProgressService::reset_recovered_progress_baseline() {
             rec_scoring::get_level_row(&rows, level)) {
         snapshot_.max_lp = static_cast<int>(row->lp);
         snapshot_.lp = static_cast<int>(row->lp);
-    }
-}
-
-void MemoryProgressService::restore_saved_progress(
-    bool saved_has_won_against_fam,
-    const std::vector<int>& saved_achieved_endings) {
-    // BCS_SaveGame bHasWonAgainstFam (+0x1b8) restored as-is: Continue keeps
-    // the loaded value; New Game / Retry reset 0x144e106f0 clears it.
-    snapshot_.fam_won = saved_has_won_against_fam;
-    // AchievedEndingIDs (+0x168): the native subsystem array mirrors the saved
-    // array and AchieveEnding 0x144e051a0 only appends when absent, so keep
-    // first-seen order and drop duplicate ids.
-    snapshot_.achieved_endings.clear();
-    for (const int ending_id : saved_achieved_endings) {
-        if (std::find(snapshot_.achieved_endings.begin(), snapshot_.achieved_endings.end(),
-                      ending_id) == snapshot_.achieved_endings.end()) {
-            snapshot_.achieved_endings.push_back(ending_id);
-        }
     }
 }
 
@@ -566,6 +566,10 @@ void MemoryPresentationService::hide_widget(std::string_view widget) {
 
 void MemoryPresentationService::out_coin_ui(std::string_view widget) {
     push("out_coin_ui", std::string(widget));
+}
+
+void MemoryPresentationService::pop_coin_ui(std::string_view widget) {
+    push("pop_coin_ui", std::string(widget));
 }
 
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
@@ -830,7 +834,6 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
         // Original semantics (RunScriptAsync): the script's decoded commands
         // execute inside the script body and OnCompleted fires only after the
         // script finishes, so body effects record before script_completed.
-        // Abort/failure paths below never invoke the body (agent-28 routing).
         if (body) {
             body();
         }
@@ -1283,10 +1286,27 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::Start, sm);
-        ctx.round_index += 1;
-        // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
-        // current level and 1-based round (DA_GameLevel_01..05).
-        refresh_recovered_level_state(ctx);
+        // fix12a helper agent-56: original RestartMainGame 0x144df5ed0 sets
+        // +0x459=1 (0x144df5ef8) before calling StartGamePhase override
+        // 0x144df8240. StartGamePhase branches at 0x144df831b (cmp byte
+        // [rdi+0x459],r13b) / 0x144df8322 (jne 0x144df8600), skipping
+        // 0x144df8328..0x144df85dc: no round/level parameter recompute
+        // (progress+0x274+1 at 0x144df836c, 0x144e35b20 at 0x144df8428) and
+        // no 0x144e06a30/[0x644] reset. Keep the same round and runtime
+        // mirrors on the T27 restart; only a normal Start advances 0->1.
+        const bool restart_main_game = ctx.start_game_phase_restart;
+        ctx.start_game_phase_restart = false;
+        if (restart_main_game) {
+            ctx.record("start_game_phase_restart", name(), sm.tick_index(),
+                       "RestartMainGame [0x459]=1 -> skip round_index advance/level refresh "
+                       "(0x144df831b/0x144df8322 jne 0x144df8600) round_index=" +
+                           std::to_string(ctx.round_index));
+        } else {
+            ctx.round_index += 1;
+            // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
+            // current level and 1-based round (DA_GameLevel_01..05).
+            refresh_recovered_level_state(ctx);
+        }
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_MainGame");
         }
@@ -2022,13 +2042,24 @@ public:
                        " intoxication=" + std::to_string(ctx.fam_intoxication) + "/" +
                        std::to_string(ctx.fam_alcohol_max));
 
+        // fix12a (a16/a31/a47): IsFamOverkill 0x144df26b0 tests the live
+        // player status byte +0x120 (busted) at call time (cmp byte ptr
+        // [rdx+0x120],0 / je 0x144df2724-0x144df274b). Resolve both bust
+        // flags before evaluating overkill so a BustBoth/T27 both-bust Cheer
+        // never yields a Fam overkill bonus (CalcVictoryCoinReward
+        // 0x144ded2b0 calls IsFamOverkill at 0x144ded350).
+        const bool player_busted = is_bust_outcome(player_app.outcome);
+        const bool fam_busted = is_bust_outcome(fam_app.outcome);
+        ctx.last_player_busted = player_busted;
+        ctx.last_fam_busted = fam_busted;
         // p07 U08/U10 (P03-C): recovered IsFamOverkill 0x144df26b0 /
         // GetExcessAlcohol 0x144daa4d0 feed the next victory-coin calculation
         // (CalcVictoryCoinReward 0x144ded2b0 sums player+Fam alcohol and adds
         // Rule.OverkillCoinPerAlcohol (+0xf0, CDO 5) * Fam excess when the Fam
         // overflow reaches Rule.OverkillAlcoholMargin (+0xec, CDO 10)).
         const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(
-            ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks);
+            ctx.fam_intoxication, ctx.fam_alcohol_max, player_busted,
+            ctx.scoring_hooks);
         ctx.overkill_excess = overkill.overkill ? overkill.excess : 0;
         ctx.battle_alcohol_score = ctx.player_intoxication + ctx.fam_intoxication;
         ctx.record("overkill", name(), sm.tick_index(),
@@ -2066,10 +2097,6 @@ public:
             ctx.record("variable", name(), sm.tick_index(), "bIsFinished1stCheer=true");
         }
         ctx.cheer_count += 1;
-        const bool player_busted = is_bust_outcome(player_app.outcome);
-        const bool fam_busted = is_bust_outcome(fam_app.outcome);
-        ctx.last_player_busted = player_busted;
-        ctx.last_fam_busted = fam_busted;
         ctx.record("busted_select", name(), sm.tick_index(),
                    "isBustedPlayer=" + bool_text(player_busted) +
                        " isBustedBartender=" + bool_text(fam_busted));
@@ -2352,6 +2379,10 @@ scoring::VictoryCoinReward evaluate_session_victory_coin(const SessionContext& c
     input.game_level_index = ctx.game_level_index;
     input.player_level = ctx.progress->player_level();
     input.overkill_excess = ctx.overkill_excess;
+    // fix12a (a16/a31/a47): CalcVictoryCoinReward 0x144ded2b0 passes the live
+    // player status into IsFamOverkill; busted players never receive the
+    // +OverkillCoinPerAlcohol*excess bonus even if overkill_excess were stale.
+    input.player_busted = ctx.last_player_busted;
     input.difficulty = ctx.progress->difficulty();
     // p16 agent-12: recovered item effect magnitude (MultiplyCostCoin)
     // replaces bar::describe_fam_rule on the default session path.
@@ -2422,20 +2453,27 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
             ctx.presentation->show_widget("WB_OverkillBonus");
         }
     }
-    if (plan.runs_add_coin_battle_win) {
+    if (scoring::battle_coin_flow_runs_add_coin(plan, ctx.overkill_excess)) {
         ctx.record("script_command", state, tick,
                    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
+        if (ctx.presentation) {
+            // BP_ChobiCommand_AddCoinBattleWin_C: GetAllWidgetsOfClass(
+            // WB_MainGame_C) -> Array_Get(0) @255 -> local virtual Pop Coin UI
+            // @310 -> WB_MainGame pc60 -> WB_Coin.Start. The latent resume
+            // @26 (after Delay 0.5) then runs CalcVictoryCoinReward/AddCoin;
+            // the host grants synchronously in the same result tick.
+            ctx.presentation->pop_coin_ui("WB_MainGame");
+        }
         award_victory_coin(ctx, state, tick);
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
-    // and export 36 @41) with HideOverkillBonus between them (@21); Win runs
-    // HideCoinUI @53 then HideOverkillBonus @54; Draw runs HideCoinUI @30 then
-    // RestartMainGame @45. Emit occurrences in decoded execution order so the
-    // session trace/presentation matches the original script flow.
-    const int hide_coin_ui_runs =
-        plan.hide_coin_ui_count > 0 ? plan.hide_coin_ui_count
-                                    : (plan.runs_hide_coin_ui ? 1 : 0);
-    auto run_hide_coin_ui = [&ctx, state, tick]() {
+    // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
+    // count AND placement: occurrences decoded before HideOverkillBonus run
+    // here (Win export 126 @53 -> HideOverkillBonus @54; EVENT_010_00 export
+    // 35 @20 -> HideOverkillBonus @21), and occurrences decoded after
+    // HideOverkillBonus run below (EVENT_010_00 export 36 @41 sits between
+    // HideOverkillBonus @21 and ShowLevelUp @44).
+    auto emit_hide_coin_ui = [&ctx, state, tick]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
@@ -2443,8 +2481,16 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
     };
-    if (hide_coin_ui_runs > 0) {
-        run_hide_coin_ui();
+    const int hide_coin_ui_total =
+        plan.hide_coin_ui_count > 0
+            ? plan.hide_coin_ui_count
+            : (plan.runs_hide_coin_ui ? 1 : 0);
+    const int hide_coin_ui_after =
+        std::max(0, std::min(plan.hide_coin_ui_after_overkill_count,
+                             hide_coin_ui_total));
+    const int hide_coin_ui_before = hide_coin_ui_total - hide_coin_ui_after;
+    for (int i = 0; i < hide_coin_ui_before; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
@@ -2452,8 +2498,8 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
     }
-    for (int i = 1; i < hide_coin_ui_runs; ++i) {
-        run_hide_coin_ui();
+    for (int i = 0; i < hide_coin_ui_after; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
@@ -2581,16 +2627,14 @@ public:
             scoring::plan_battle_coin_flow(script_id, ctx.scoring_hooks);
         // Decoded CS_EVENT_010_00 / CS_Battle_Win commands execute inside the
         // script (RunScriptAsync @4546) before OnCompleted: run_script calls
-        // this body before recording script_completed (agent-34 e604718c,
-        // adapted to HEAD's on_failed contract).
+        // this body before recording script_completed.
         auto execute_script_body = [self, machine, script_id, plan]() {
             if (self->active_state != StateIndex::BustBartender) {
                 return;
             }
             SessionContext& c = *self;
             apply_battle_result_script_commands(c, "BustBartender",
-                                                machine->tick_index(), script_id,
-                                                plan);
+                                                machine->tick_index(), script_id, plan);
         };
         // OnCompleted continuation: PopCoin coin-UI host model -> Delay(3.0)
         // @1687 (SkipOffset=1367) -> WB_MainGame Out Coin UI @1485 ->
@@ -2623,9 +2667,9 @@ public:
         // @4299 are identical stubs: EX_LetObj stores Instance then
         // EX_PopExecutionFlow. None of them runs decoded script commands,
         // awards a coin, hides coin UI, sends Turn.End or transitions. Those
-        // effects belong to the script body (run_script on_executed, only on
-        // success) and the widget continuation, so an aborted or faulted
-        // result script leaves the state active and runs no body/continuation.
+        // effects belong to the CBS_ScriptAsset / widget continuation, so an
+        // aborted or faulted result script (which never completes its decoded
+        // command list) must leave the state active and run no continuation.
         auto on_script_aborted = [self, machine, fired, script_id]() {
             if (*fired || self->active_state != StateIndex::BustBartender) {
                 return;
@@ -2674,10 +2718,10 @@ public:
         auto fired = std::make_shared<bool>(false);
         const scoring::BattleCoinFlowPlan plan =
             scoring::plan_battle_coin_flow("CS_Battle_Draw", ctx.scoring_hooks);
-        // Decoded CS_Battle_Draw commands (exec order: AddCoinBattleWin @26,
-        // HideCoinUI @30, RestartMainGame @45) execute inside the script
-        // (RunScriptAsync @127) before OnCompleted: run_script calls this
-        // body before recording script_completed (agent-34 e604718c).
+        // Decoded CS_Battle_Draw commands (orders 26 AddCoinBattleWin, 30
+        // HideCoinUI, 45 RestartMainGame) execute inside the script
+        // (RunScriptAsync @127) before OnCompleted: run_script calls this body
+        // before recording script_completed.
         auto execute_script_body = [self, machine, plan]() {
             if (self->active_state != StateIndex::BustBoth) {
                 return;
@@ -2696,6 +2740,10 @@ public:
                 c.both_glass_slot = -1;
                 c.fam_glass_selected = false;
                 c.start_game_phase_finished_opening = true;
+                // Native RestartMainGame 0x144df5ed0 sets +0x459=1 at
+                // 0x144df5ef8 around the StartGamePhase override; T27's
+                // Start consumes the flag and skips round recompute.
+                c.start_game_phase_restart = true;
                 c.record("start_game_phase", "BustBoth", tick,
                          "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
             }
@@ -2721,8 +2769,7 @@ public:
         // store Instance and end the ability. Only a completed CS_Battle_Draw
         // can let its decoded commands (AddCoinBattleWin @26 -> HideCoinUI @30
         // -> RestartMainGame @45) take effect; abort/failure must not award a
-        // coin, hide the coin UI, restart or transition (run_script skips the
-        // body and this callback only records the Kismet no-op).
+        // coin, hide the coin UI, restart or transition.
         auto on_script_aborted = [self, machine, fired]() {
             if (*fired || self->active_state != StateIndex::BustBoth) {
                 return;
@@ -3677,7 +3724,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
                 const SessionContext& ctx) {
                 dg::event_runtime::apply_fam_overkill(
                     story_runner->condition_state(), ctx.fam_intoxication,
-                    ctx.fam_alcohol_max, ctx.scoring_hooks);
+                    ctx.fam_alcohol_max, ctx.scoring_hooks,
+                    ctx.last_player_busted);
                 if (previous) {
                     previous(ctx);
                 }
