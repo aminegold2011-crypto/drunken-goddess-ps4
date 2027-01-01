@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "agent": "agent-29",
+  "branch": "agent-29/session-log",
+  "latest": "20270101T001035Z-sesd3182",
+  "updated_at": "2027-01-01T00:10:37Z",
+  "seasons": [
+    {
+      "id": "20261231T134108Z-sesd33aa",
+      "archived_at": "2026-12-31T13:41:08Z",
+      "session_id": "ses_d33aae43effe2b9zG7nujzeOTa",
+      "title": "",
+      "reason": "free_limit_replace",
+      "run_id": "52974220396",
+      "session_updated": "2026-12-31T13:41:01Z",
+      "message_count": 3,
+      "md": "history/20261231T134108Z-sesd33aa.md",
+      "json": "history/20261231T134108Z-sesd33aa.json",
+      "md_bytes": 5662,
+      "json_bytes": 5866
+    },
+    {
+      "id": "20270101T001035Z-sesd3182",
+      "archived_at": "2027-01-01T00:10:35Z",
+      "session_id": "ses_d3182c8e6ffelnA3551ATxt4wI",
+      "title": "p95 release-gate rerun and crash",
+      "reason": "task_complete:p95",
+      "run_id": "53056581168",
+      "session_updated": "2027-01-01T00:09:44Z",
+      "message_count": 121,
+      "md": "history/20270101T001035Z-sesd3182.md",
+      "json": "history/20270101T001035Z-sesd3182.json",
+      "md_bytes": 508264,
+      "json_bytes": 551042
+    }
+  ]
+}
