@@ -1,0 +1,500 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton",
+  "file": "Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton.uasset",
+  "asset_name": "WB_GameMenu_OpenButton",
+  "counts": {
+    "exports": 12,
+    "widgets": 5,
+    "widgets_reachable": 5,
+    "slot_exports": 4,
+    "widget_slots": 4,
+    "texts": 1,
+    "animations": 0,
+    "asset_refs": 4,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_GameMenu_OpenButton_C",
+    "BCS_GameMenuOpenButton",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_GameMenu_OpenButton_C",
+    "class_export_index": 10,
+    "parent_class": "BCS_GameMenuOpenButton",
+    "class_hierarchy": [
+      "WB_GameMenu_OpenButton_C",
+      "BCS_GameMenuOpenButton",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 11,
+    "root_widget_export": "RootSize",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_GameMenu_OpenButton_C",
+    "default_class_object_export_index": 9,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "RootSize",
+  "widgets": [
+    {
+      "path": "RootSize",
+      "name": "RootSize",
+      "export_index": 7,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 180.0,
+        "HeightOverride": 64.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "RootSize/OpenButton"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootSize/OpenButton",
+      "name": "OpenButton",
+      "export_index": 1,
+      "class": "Button",
+      "class_hierarchy": [
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootSize",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 8,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.01,
+                "g": 0.01,
+                "b": 0.01,
+                "a": 0.75,
+                "hex": "BF191919"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::NoDrawType",
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "bUseBrushTransparency": false
+            }
+          },
+          "Hovered": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.8,
+                "g": 0.05,
+                "b": 0.3,
+                "a": 0.9,
+                "hex": "E6E83F95"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::NoDrawType",
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "bUseBrushTransparency": false
+            }
+          },
+          "Pressed": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.4,
+                "g": 0.02,
+                "b": 0.15,
+                "a": 0.95,
+                "hex": "F3AA266C"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::NoDrawType",
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "bUseBrushTransparency": false
+            }
+          },
+          "NormalForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "HoveredForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "PressedForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "DisabledForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "ClickedSlateSound": {
+            "ResourceObject": {
+              "name": "ClickButton",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+              "kind": "import"
+            }
+          },
+          "HoveredSlateSound": {
+            "ResourceObject": {
+              "name": "FocusButton",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+              "kind": "import"
+            }
+          }
+        },
+        "ClickMethod": "EButtonClickMethod::MouseDown",
+        "IsFocusable": false
+      },
+      "children": [
+        "RootSize/OpenButton/ContentRow"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootSize/OpenButton/ContentRow",
+      "name": "ContentRow",
+      "export_index": 3,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootSize/OpenButton",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ButtonSlot_0",
+        "export_index": 2,
+        "class": "ButtonSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "RootSize/OpenButton/ContentRow/Image_91",
+        "RootSize/OpenButton/ContentRow/KeyGlyph"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "RootSize/OpenButton/ContentRow/Image_91",
+      "name": "Image_91",
+      "export_index": 6,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootSize/OpenButton/ContentRow",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 4,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 98.0,
+            "y": 59.0
+          },
+          "ResourceObject": {
+            "name": "POSEMENU",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/GameMenu/POSEMENU.POSEMENU",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "RootSize/OpenButton/ContentRow/KeyGlyph",
+      "name": "KeyGlyph",
+      "export_index": 0,
+      "class": "BCS_ButtonGuideGlyph",
+      "class_hierarchy": [
+        "BCS_ButtonGuideGlyph",
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootSize/OpenButton/ContentRow",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 5,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -20.0,
+          "y": 10.0
+        }
+      },
+      "text": {
+        "history_type": "Base",
+        "flags": "Immutable",
+        "text": "Text Block",
+        "key": "TextBlockDefaultValue",
+        "namespace": "UMG",
+        "source_string": "Text Block",
+        "localized_string": "Text Block"
+      },
+      "font": {
+        "FontObject": {
+          "name": "promptfont_Font",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+          "kind": "import"
+        },
+        "TypefaceFontName": "None",
+        "Size": 28.0
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:RootSize/OpenButton/ContentRow/KeyGlyph.Text",
+      "history_type": "Base",
+      "flags": "Immutable",
+      "text": "Text Block",
+      "key": "TextBlockDefaultValue",
+      "namespace": "UMG",
+      "source_string": "Text Block",
+      "localized_string": "Text Block"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "POSEMENU",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/GameMenu/POSEMENU.POSEMENU",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/OpenButton/ContentRow/Image_91.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "ClickButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/OpenButton.WidgetStyle.ClickedSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "FocusButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/OpenButton.WidgetStyle.HoveredSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "promptfont_Font",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/OpenButton/ContentRow/KeyGlyph.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "game_menu",
+    "groups": [
+      "game_menu"
+    ]
+  }
+}
