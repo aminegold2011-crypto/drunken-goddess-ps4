@@ -1,0 +1,19 @@
+Independent FFmpeg CLI audio decode cross-check (generated 2027-01-01, agent-58):
+tool: ffmpeg version 9.1-essentials_build-www.gyan.dev (C:\dgps4-a58\work\par09_audprobe\ffmpeg.exe)
+cmd:  ffmpeg -v error -nostdin -i <original.mp4> -map 0:a:0 -f s16le -ac 2 -ar 48000 -
+sink: sha256 over raw interleaved s16le bytes; nonzero/peak over int16 samples
+
+Event/T_EVENT_010_090.mp4                 rc=0 bytes=208000  frames=52000  sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c nonzero=0       peak=0
+Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 rc=0 bytes=1728000 frames=432000 sha256=75c4124e7b4e22b53b59f9208d359b0cc16157ae1e4beba52159c5a6b801dd2b nonzero=0       peak=0
+Event/T_SPECIALART_000.mp4                rc=0 bytes=1152000 frames=288000 sha256=87b70eb78776e7b61f70a6fdbd06bddbfb7e877812b593071945976f73a89269 nonzero=0       peak=0
+Logo/T_PRERENDER_OP_EN.mp4                rc=0 bytes=7784000 frames=1946000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc nonzero=3839262 peak=32768
+
+Conclusion:
+- The three Event originals carry padded AAC-LC tracks that decode to exact digital
+  silence; the FDK-AAC Mp4MovieAudioPcmSource reference PCM16 hashes are byte-identical
+  to the FFmpeg CLI decode and to the all-zero PCM16 digest for those frame counts.
+- The Logo original decodes to real non-silent audio in both decoders (FDK peak 32768,
+  3,839,270 nonzero samples, presented PCM16 sha ca3949c3...; FFmpeg peak 32768,
+  3,839,262 nonzero samples, raw PCM16 sha 4a828b2f...). The 8-sample nonzero delta and
+  hash difference are the known head-trim/tail-pad presentation handling of
+  Mp4MovieAudioPcmSource (a10/a43), not a silent-track failure.

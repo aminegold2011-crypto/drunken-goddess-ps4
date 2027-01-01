@@ -327,6 +327,7 @@ if(DG_BUILD_TESTS)
     dg_boot_harness_tests
     dg_ps4_app_tests
     dg_ps4_movie_command_routing_tests
+    dg_ps4_movie_command_audio_e2e_tests
     dg_ps4_window_fallback_tests
     dg_runtime_app_tests
     dg_host_av_tests

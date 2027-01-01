@@ -172,6 +172,37 @@ if(NOT DG_TARGET_PS4)
 
 endif()
 
+# fix05 helper agent-58: end-to-end audio-mastered playback from recovered
+# scripts -> MoviePresentationService -> shared VideoService with real
+# OpenH264 + FDK-AAC + Ps4AudioOutClock grains and mixMovieAudio clamping.
+add_executable(dg_ps4_movie_command_audio_e2e_tests
+  test_movie_command_audio_e2e.cpp)
+target_link_libraries(dg_ps4_movie_command_audio_e2e_tests PRIVATE
+  dg_ps4_app
+  dg_ui
+  dg_warnings
+)
+target_include_directories(dg_ps4_movie_command_audio_e2e_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/../runtime"
+)
+target_compile_features(dg_ps4_movie_command_audio_e2e_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_movie_command_audio_e2e_tests PROPERTIES
+  CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_movie_command_audio_e2e_tests PRIVATE
+  DG_MOVIE_E2E_TEST_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_movie_command_audio_e2e_tests PRIVATE
+    /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_movie_command_audio_e2e_tests PRIVATE
+    -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_movie_command_audio_e2e_tests
+    COMMAND dg_ps4_movie_command_audio_e2e_tests)
+endif()
+
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
 # per presented frame, 9/9 states) with the observer bound to a real

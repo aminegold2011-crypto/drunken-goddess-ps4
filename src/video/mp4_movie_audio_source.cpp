@@ -56,6 +56,13 @@ void Mp4MovieAudioPcmSource::close() noexcept {
   open_ = false;
   failed_ = false;
   lastError_.clear();
+  // Diagnostics are documented as cumulative since open(): reset them here so
+  // a reused source (MovieAudioPlayback::prepare -> stop/open) starts at zero.
+  framesDelivered_ = 0;
+  accessUnitsDecoded_ = 0;
+  decodeErrors_ = 0;
+  seekCount_ = 0;
+  tailZeroFrames_ = 0;
 }
 
 bool Mp4MovieAudioPcmSource::openDecoderLocked(std::string* error) {
