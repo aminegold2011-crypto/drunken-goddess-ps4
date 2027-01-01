@@ -1,0 +1,69 @@
+tam22 helper agent-55 - full-tree Roslyn compile evidence (WRMY/Opening/OpeningIntro.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+  ilspycmd 11.3.0.10298 IL dump C:\dgps4-a55\work\tam22\il\OpeningIntro.il (9,755 lines)
+  ILSpy C# decompile C:\taming\ilspy_all\WRMY.Opening\OpeningIntro.cs (79,776 B)
+  raw stripped source baseline_wave3\WRMY\Opening\OpeningIntro.cs (77,724 B, 112 errors, 237 markers)
+  method RVAs in il_methods_rva.json (83 methods including nested iterator state machines)
+
+Candidate file:
+  C:\dgps4-a55\work\tam22\OpeningIntro.cs
+  31863 bytes, 1197 lines
+  SHA-256 a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+  HYPOTHESIS-labelled lines: 23
+
+Tree construction:
+  baseline_wave3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  tree_a55       = copy of baseline_wave3 with only WRMY/Opening/OpeningIntro.cs replaced by the override
+  diff check     = 387 other sources byte-identical (full recursive sha256 comparison); differing files = ['WRMY/Opening/OpeningIntro.cs']
+
+Commands (run from cwd C:\taming):
+  python C:\taming\tools\compile_real.py --src baseline_wave3 --log C:\dgps4-a55\work\tam22\ev\base.log --json C:\dgps4-a55\work\tam22\ev\base.json
+  python C:\taming\tools\compile_real.py --src tree_a55 --log C:\dgps4-a55\work\tam22\ev\after.log --json C:\dgps4-a55\work\tam22\ev\after.json
+  python C:\taming\tools\compile_real.py --src tree_a55 --log C:\dgps4-a55\work\tam22\ev\after_rerun.log --json C:\dgps4-a55\work\tam22\ev\after_rerun.json
+
+Harness output (raw compile_real scalar shown; normalized map counts in Totals):
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12737, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+  rerun:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12737, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}
+
+Zero-error+zero-marker reconciliation:
+  normalized per-file maps: 271 -> 272 (+1)
+  fresh compile raw harness scalar: 275 -> 276 (+1)
+  owner ledger scalar: 275 -> 276 (+1)
+  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. When compiles are launched from C:\taming with relative --src, per_file_errors keys carry a tree prefix ('baseline_wave3\\', 'tree_a55\\'), so 4 baseline error files with zero markers are miscounted as zero-error+zero-marker (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). The normalized per-file maps used here resolve keys against the tree-relative marker keys and give the strict 271 -> 272 (+1 for OpeningIntro.cs).
+
+Per-file check (WRMY/Opening/OpeningIntro.cs):
+  before: 112 errors / 237 active markers
+  after:  0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics
+  baseline error codes fixed: CS0019=6, CS0023=1, CS0030=70, CS0104=1, CS0117=7, CS0122=9, CS0165=1, CS0191=1, CS0266=4, CS1061=11, CS1510=1
+  parse-error diagnostics (CS1002/CS1525/etc.): before=0 after=0
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 271 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12737 errors / 110 files_with_errors / 278 files_zero_error / 272 zero-error+zero-marker / 23259 active markers / 0 hard markers
+  delta:  -112 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -237 markers / 0 hard markers
+
+Determinism:
+  after vs rerun JSON equal: True
+  error line multiset equal: True (12737 error lines each)
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['WRMY/Opening/OpeningIntro.cs', 112, 0]]
+  marker decreases: [['WRMY/Opening/OpeningIntro.cs', 237, 0]]
+
+Conservation checks (24/24 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -6, 'CS0023': -1, 'CS0030': -70, 'CS0104': -1, 'CS0117': -7, 'CS0122': -9, 'CS0165': -1, 'CS0191': -1, 'CS0266': -4, 'CS1061': -11, 'CS1510': -1}
+  target_before_codes={'CS0019': 6, 'CS0023': 1, 'CS0030': 70, 'CS0104': 1, 'CS0117': 7, 'CS0122': 9, 'CS0165': 1, 'CS0191': 1, 'CS0266': 4, 'CS1061': 11, 'CS1510': 1}
+
+Marker scan of the override itself:
+  active: {}
+  hard: {}

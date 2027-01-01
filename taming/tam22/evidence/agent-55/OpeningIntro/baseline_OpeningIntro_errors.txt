@@ -1,0 +1,116 @@
+Baseline compiler errors for WRMY/Opening/OpeningIntro.cs from C:\dgps4-a55\work\tam22\ev\base.log
+total lines: 112
+per code: CS0019=6, CS0023=1, CS0030=70, CS0104=1, CS0117=7, CS0122=9, CS0165=1, CS0191=1, CS0266=4, CS1061=11, CS1510=1
+
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1653,17): error CS0019: Operator '%' cannot be applied to operands of type 'object' and 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1665,25): error CS0019: Operator '^' cannot be applied to operands of type 'float' and 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1697,8): error CS0122: 'OpeningIntro._003CRun_003Ed__76._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1707,8): error CS0122: 'OpeningIntro._003CRun_003Ed__76._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1717,8): error CS0122: 'OpeningIntro._003CRevealScreen_003Ed__77._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1726,8): error CS0122: 'OpeningIntro._003CWaitForAdvance_003Ed__78._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1735,8): error CS0122: 'OpeningIntro._003CClearScreen_003Ed__79._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1745,8): error CS0122: 'OpeningIntro._003CPlayLogo_003Ed__80._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1754,8): error CS0122: 'OpeningIntro._003CPlayVoiceLine_003Ed__81._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1794,15): error CS1061: 'List<List<string>>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<List<string>>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1807,33): error CS1061: 'List<List<string>>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<List<string>>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1812,20): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1900,41): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1916,6): error CS0191: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1938,28): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<string>'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1946,49): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1951,26): error CS0030: Cannot convert type 'WRMY.Opening.OpeningIntro' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1957,25): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1961,31): error CS0030: Cannot convert type 'string' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1964,27): error CS0030: Cannot convert type 'nint' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1967,30): error CS0030: Cannot convert type 'float' to 'string'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1971,28): error CS0030: Cannot convert type 'UnityEngine.UI.Text' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1974,24): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator' to 'float'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1975,23): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator' to 'float'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1978,29): error CS0030: Cannot convert type 'WRMY.Opening.OpeningIntro.Segment' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1982,31): error CS0030: Cannot convert type 'float' to 'string'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1999,24): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<string>'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2002,24): error CS0019: Operator '^' cannot be applied to operands of type 'float' and 'float'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2015,34): error CS1061: 'List<OpeningIntro.Segment>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<OpeningIntro.Segment>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2026,52): error CS0030: Cannot convert type 'UnityEngine.UI.Text' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2033,29): error CS0030: Cannot convert type 'WRMY.Opening.OpeningIntro' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2036,42): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector2'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2038,49): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector2'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2043,30): error CS0030: Cannot convert type 'System.Collections.Generic.List<WRMY.Opening.OpeningIntro.Segment>' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2048,31): error CS0030: Cannot convert type 'System.Collections.Generic.List<WRMY.Opening.OpeningIntro.Segment>' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2053,32): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2073,18): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator' to 'float'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2075,48): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2082,33): error CS0030: Cannot convert type 'float*' to 'UnityEngine.Vector3'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2083,19): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator' to 'float'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2085,25): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2098,26): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<string>'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2100,22): error CS0030: Cannot convert type 'float' to 'UnityEngine.Component'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2109,26): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<string>'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2112,23): error CS0030: Cannot convert type 'System.Type' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2116,29): error CS0030: Cannot convert type 'string' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2119,22): error CS0030: Cannot convert type 'nint' to 'UnityEngine.Component'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2132,37): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector2'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2150,37): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector2'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2158,25): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<string>'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2180,26): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2304,44): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2351,17): error CS0019: Operator '^' cannot be applied to operands of type 'float' and 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2364,44): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2376,36): error CS0030: Cannot convert type 'int' to 'UnityEngine.RectTransform'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2400,9): error CS0030: Cannot convert type 'int' to 'UnityEngine.RectTransform'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2444,15): error CS1061: 'List<List<string>>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<List<string>>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2463,38): error CS1061: 'List<List<string>>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<List<string>>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2466,17): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2472,17): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2507,18): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2534,26): error CS1061: 'List<List<string>>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<List<string>>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2546,4): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2560,21): error CS1061: 'List<string>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<string>' could be found (are you missing a using directive or an assembly reference?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2570,47): error CS0117: 'Input' does not contain a definition for 'GetKeyDownInt'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2570,86): error CS0117: 'Input' does not contain a definition for 'GetKeyDownInt'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2572,18): error CS0117: 'Input' does not contain a definition for 'GetKeyDownInt'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2596,8): error CS0122: 'OpeningIntro._003CWait_003Ed__96._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2604,8): error CS0122: 'OpeningIntro._003CFade_003Ed__97._003C_003E1__state' is inaccessible due to its protection level
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2617,14): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2641,42): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2645,42): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2648,10): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2652,37): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2678,20): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2707,49): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2710,42): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2717,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2719,14): error CS0030: Cannot convert type 'int' to 'string'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2724,13): error CS0030: Cannot convert type 'int' to 'string'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2725,26): error CS0030: Cannot convert type 'System.Type' to 'System.RuntimeTypeHandle'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2730,13): error CS0266: Cannot implicitly convert type 'object' to 'System.Exception'. An explicit conversion exists (are you missing a cast?)
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2741,17): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2744,25): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2749,13): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2752,26): error CS0030: Cannot convert type 'UnityEngine.GameObject' to 'System.RuntimeTypeHandle'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2762,14): error CS0030: Cannot convert type 'System.Type[]' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2795,21): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2821,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2828,16): error CS0030: Cannot convert type 'int' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2843,15): error CS0030: Cannot convert type 'int' to 'UnityEngine.Vector2'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(2876,9): error CS0117: 'MonoBehaviour' does not contain a definition for '_002Ector'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1356,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1376,34): error CS0030: Cannot convert type 'UnityEngine.Color*' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1377,75): error CS0117: 'Input' does not contain a definition for 'GetKeyDownInt'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1377,114): error CS0117: 'Input' does not contain a definition for 'GetKeyDownInt'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1377,154): error CS0117: 'Input' does not contain a definition for 'GetKeyDownInt'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(699,26): error CS0030: Cannot convert type 'UnityEngine.UI.Text' to 'nint'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(789,20): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(1008,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(469,21): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(505,59): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(538,61): error CS0030: Cannot convert type 'object*' to 'UnityEngine.Color'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(549,18): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(386,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(151,150): error CS1510: A ref or out value must be an assignable variable
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(191,47): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(200,11): error CS0030: Cannot convert type 'int' to 'UnityEngine.CanvasGroup'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(227,30): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'UnityEngine.Component'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(234,35): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(251,21): error CS0030: Cannot convert type 'int' to 'System.Array'
+baseline_wave3\WRMY\Opening\OpeningIntro.cs(226,22): error CS0165: Use of unassigned local variable 'obj5'
