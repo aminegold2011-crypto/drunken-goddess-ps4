@@ -1,0 +1,5450 @@
+{
+ "schema": "dg.par01.p01e_agent55/1",
+ "generated_by": "tools/parity/p01e_agent55_first_frame_compare.py",
+ "note": "Host-side derived evidence for P01-E (original p49 WARP capture vs port host software outputs). PS4 GNM pixel output is console-PENDING and not measured here.",
+ "inputs": {
+  "repo_checkout": "C:\\dgps4-a55\\work\\cand1",
+  "capture_dir": "C:\\dgps4-a55\\work\\cand1\\analysis\\rev\\captures\\p49\\boot_title",
+  "port_dir": "C:\\dgps4-a55\\work\\par01_e_agent55",
+  "binaries": {
+   "dg_runtime.exe": {
+    "bytes": 4804205,
+    "sha256": "022f7217d530a5ea173b9ce2b315adc2aa959acc6e019400e6514cad80fedc0e"
+   },
+   "dg_boot_slice_cli.exe": {
+    "bytes": 3050625,
+    "sha256": "a789644eac132925f1024b17fffdacb030c55d9c782fa0a2b867d4694880d40b"
+   },
+   "dg_boot_harness_cli.exe": {
+    "bytes": 3782620,
+    "sha256": "d133830b7916197932eb43459d1b31e9156f45c4888cfe7ef77098964e1d7b10"
+   }
+  },
+  "elf": {
+   "path": "C:\\dgps4-a55\\work\\final_a44\\drunken_goddess.elf",
+   "bytes": 8561560,
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "original_movie": {
+   "path": "C:\\dgps4-a55\\work\\orig_video\\Logo\\T_PRERENDER_OP_EN.mp4",
+   "bytes": 83715183,
+   "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+  }
+ },
+ "capture": {
+  "capture_dir": "C:\\dgps4-a55\\work\\cand1\\analysis\\rev\\captures\\p49\\boot_title",
+  "files": {
+   "manifest.json": {
+    "bytes": 34738,
+    "sha256": "7147fe45330b004f1e183b6712f6272a5707ed22140d5ac18825bad3bc00242f"
+   },
+   "trace.jsonl": {
+    "bytes": 65469,
+    "sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+    "manifest_bytes": 65469,
+    "manifest_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+    "matches_manifest": true
+   },
+   "scenario.json": {
+    "bytes": 7931,
+    "sha256": "6257bf04db8dd8341a54e425a7b03c364b8dfb4297d06bb1d528d2efef5ed5bd",
+    "manifest_sha256": "6257bf04db8dd8341a54e425a7b03c364b8dfb4297d06bb1d528d2efef5ed5bd",
+    "matches_manifest": true
+   },
+   "env.json": {
+    "bytes": 1639,
+    "sha256": "689bf8760b95a495239de1b089cb45d465af678ca3d3eb2c1024d0b733151187"
+   }
+  },
+  "identity": {
+   "schema": "dgps4.p49_bundle/1",
+   "name": "p49_boot_title_960x540",
+   "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "exe_bytes": 151393064,
+   "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+   "fresh_userdata": true,
+   "host": "runnervm4wwbs",
+   "screen": [
+    1024,
+    768
+   ],
+   "shot_count": 13,
+   "run_result": {
+    "status": "ok",
+    "error": null,
+    "shots": 13,
+    "records": 217,
+    "elapsed_ms": 102415,
+    "finished_utc": "2026-12-30T09:05:37.647Z"
+   },
+   "manifest_trace_records": 216
+  },
+  "trace_record_count": 216,
+  "timeline": {
+   "process_launch": {
+    "t_ms": 308,
+    "pid": 7888
+   },
+   "window_found": {
+    "t_ms": 831,
+    "title": "PUKEY GODDESS SHOT TRICK  ",
+    "window_rect": [
+     -8,
+     -31,
+     968,
+     548
+    ],
+    "client_size": [
+     960,
+     540
+    ]
+   },
+   "first_nonblack": {
+    "t_ms": 33947,
+    "elapsed_ms": 30210,
+    "mean_luma": 6.427,
+    "std_luma": 28.956,
+    "lit_ratio": 0.05552
+   },
+   "state_matches": [
+    {
+     "t_ms": 34415,
+     "elapsed_ms": 426,
+     "op": "wait_any_sig",
+     "target": "01_lang_select",
+     "mad": 1.121,
+     "polls": 1,
+     "runner_up": null,
+     "runner_mad": null
+    },
+    {
+     "t_ms": 41775,
+     "elapsed_ms": 384,
+     "op": "wait_any_sig",
+     "target": "03_legal_notice",
+     "mad": 0.793,
+     "polls": 1,
+     "runner_up": null,
+     "runner_mad": null
+    },
+    {
+     "t_ms": 63886,
+     "elapsed_ms": 1552,
+     "op": "wait_any_sig",
+     "target": "05_title",
+     "mad": 1.399,
+     "polls": 2,
+     "runner_up": null,
+     "runner_mad": null
+    },
+    {
+     "t_ms": 68270,
+     "elapsed_ms": 595,
+     "op": "wait_nearest_sig",
+     "target": "06_settings_general",
+     "mad": 0.347,
+     "polls": 1,
+     "runner_up": "07_settings_sound",
+     "runner_mad": 6.995
+    },
+    {
+     "t_ms": 72453,
+     "elapsed_ms": 516,
+     "op": "wait_nearest_sig",
+     "target": "07_settings_sound",
+     "mad": 0.815,
+     "polls": 1,
+     "runner_up": "08_settings_language",
+     "runner_mad": 6.542
+    },
+    {
+     "t_ms": 76265,
+     "elapsed_ms": 459,
+     "op": "wait_nearest_sig",
+     "target": "08_settings_language",
+     "mad": 0.349,
+     "polls": 1,
+     "runner_up": "07_settings_sound",
+     "runner_mad": 5.729
+    },
+    {
+     "t_ms": 80381,
+     "elapsed_ms": 513,
+     "op": "wait_any_sig",
+     "target": "05_title",
+     "mad": 4.521,
+     "polls": 1,
+     "runner_up": null,
+     "runner_mad": null
+    },
+    {
+     "t_ms": 84779,
+     "elapsed_ms": 389,
+     "op": "wait_nearest_sig",
+     "target": "10_difficulty",
+     "mad": 0.453,
+     "polls": 1,
+     "runner_up": "06_settings_general",
+     "runner_mad": 12.491
+    },
+    {
+     "t_ms": 96189,
+     "elapsed_ms": 7967,
+     "op": "wait_any_sig",
+     "target": "11_opening_quote",
+     "mad": 0.019,
+     "polls": 9,
+     "runner_up": null,
+     "runner_mad": null
+    }
+   ],
+   "luma_changes": [
+    {
+     "t_ms": 38090,
+     "op": "wait_color",
+     "elapsed_ms": 354,
+     "mean_luma": null,
+     "std_luma": null,
+     "lit_ratio": null,
+     "mad": null,
+     "polls": null,
+     "rgb": [
+      217,
+      0,
+      76
+     ],
+     "target": [
+      224,
+      27,
+      97
+     ],
+     "delta": 27
+    },
+    {
+     "t_ms": 48373,
+     "op": "wait_change",
+     "elapsed_ms": 4336,
+     "mean_luma": 248.642,
+     "std_luma": 26.566,
+     "lit_ratio": 1.0,
+     "mad": 242.1621,
+     "polls": 3,
+     "rgb": null,
+     "target": null,
+     "delta": null
+    },
+    {
+     "t_ms": 59217,
+     "op": "wait_change",
+     "elapsed_ms": 9437,
+     "mean_luma": 110.418,
+     "std_luma": 47.406,
+     "lit_ratio": 0.93467,
+     "mad": 138.5556,
+     "polls": 7,
+     "rgb": null,
+     "target": null,
+     "delta": null
+    },
+    {
+     "t_ms": 100639,
+     "op": "wait_change",
+     "elapsed_ms": 2498,
+     "mean_luma": 21.759,
+     "std_luma": 32.397,
+     "lit_ratio": 0.30776,
+     "mad": 0.995,
+     "polls": 2,
+     "rgb": null,
+     "target": null,
+     "delta": null
+    }
+   ],
+   "inputs": [
+    {
+     "t_ms": 37682,
+     "action": "mouse",
+     "x": 400,
+     "y": 367,
+     "button": "none",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 40899,
+     "action": "mouse",
+     "x": 480,
+     "y": 367,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 43536,
+     "action": "key",
+     "x": null,
+     "y": null,
+     "button": null,
+     "key": "ENTER",
+     "hold_ms": 120
+    },
+    {
+     "t_ms": 61857,
+     "action": "mouse",
+     "x": 878,
+     "y": 514,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 67102,
+     "action": "mouse",
+     "x": 480,
+     "y": 388,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 71370,
+     "action": "mouse",
+     "x": 480,
+     "y": 156,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 75432,
+     "action": "mouse",
+     "x": 750,
+     "y": 156,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 79446,
+     "action": "mouse",
+     "x": 810,
+     "y": 450,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 84035,
+     "action": "mouse",
+     "x": 480,
+     "y": 323,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 87849,
+     "action": "mouse",
+     "x": 461,
+     "y": 424,
+     "button": "left",
+     "key": null,
+     "hold_ms": null
+    },
+    {
+     "t_ms": 98124,
+     "action": "key",
+     "x": null,
+     "y": null,
+     "button": null,
+     "key": "SPACE",
+     "hold_ms": 120
+    }
+   ],
+   "session_end": {
+    "t_ms": 102434,
+    "status": "ok",
+    "error": null,
+    "shots": 13,
+    "records": 214,
+    "elapsed_ms": 102262
+   },
+   "process_terminated": {
+    "t_ms": 102588,
+    "pid": 7888,
+    "rc": 1
+   },
+   "nonblack_polls": [
+    {
+     "t_ms": 3832,
+     "elapsed_ms": 95,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 6755,
+     "elapsed_ms": 3019,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 10048,
+     "elapsed_ms": 6312,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 14398,
+     "elapsed_ms": 10662,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 17250,
+     "elapsed_ms": 13513,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 20245,
+     "elapsed_ms": 16509,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 24713,
+     "elapsed_ms": 20977,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 27426,
+     "elapsed_ms": 23688,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 30900,
+     "elapsed_ms": 27163,
+     "mean_luma": 0.0,
+     "std_luma": 0.0,
+     "lit_ratio": 0.0
+    },
+    {
+     "t_ms": 33932,
+     "elapsed_ms": 30195,
+     "mean_luma": 6.427,
+     "std_luma": 28.956,
+     "lit_ratio": 0.05552
+    }
+   ]
+  },
+  "shots": [
+   {
+    "index": 0,
+    "file_stem": "001_01_lang_select",
+    "tag": "01_lang_select",
+    "state": "lang_select",
+    "note": "Language Selection screen (fresh launch, 960x540, no hover)",
+    "b64_file": "shots/001_01_lang_select.png.b64",
+    "b64_bytes": 65693,
+    "b64_sha256": "49cc6684f64e66f0df7904d5e1985ad4b422c054894e878aadc464fff02c4924",
+    "png_bytes": 49269,
+    "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+    "manifest_png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+    "sha256_file_value": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 37248,
+     "tag": "01_lang_select",
+     "file": "shots/001_01_lang_select.png",
+     "png_sha256": "79c7631ac35cae65ec3fd7e0a831dd498103ca38836bfb1a3e7857408eedf146",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 7.904,
+     "std_luma": 32.295,
+     "max_luma": 231,
+     "lit16_ratio": 0.06921,
+     "nonzero_luma_ratio": 0.07414,
+     "nonzero_rgb_ratio": 0.07559,
+     "frame_sha256_rgb16": "875016ea9ad5d607"
+    }
+   },
+   {
+    "index": 1,
+    "file_stem": "002_02_lang_select_confirm_hover",
+    "tag": "02_lang_select_confirm_hover",
+    "state": "lang_select_hover",
+    "note": "Language Selection with Confirm hovered (pink highlight)",
+    "b64_file": "shots/002_02_lang_select_confirm_hover.png.b64",
+    "b64_bytes": 68765,
+    "b64_sha256": "53650ab8522772214c265d9e7b8b1bd4b70b763dc2e060248c16185687df1d04",
+    "png_bytes": 51572,
+    "png_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+    "manifest_png_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+    "sha256_file_value": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 40113,
+     "tag": "02_lang_select_confirm_hover",
+     "file": "shots/002_02_lang_select_confirm_hover.png",
+     "png_sha256": "ecadd176a14805d9f1f8a439c223dce77df2db457f1df85d8d7ecda5ee523d7b",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 6.312,
+     "std_luma": 28.27,
+     "max_luma": 255,
+     "lit16_ratio": 0.06471,
+     "nonzero_luma_ratio": 0.06943,
+     "nonzero_rgb_ratio": 0.07051,
+     "frame_sha256_rgb16": "d25b4ce2d6a4f3bb"
+    }
+   },
+   {
+    "index": 2,
+    "file_stem": "003_03_legal_notice",
+    "tag": "03_legal_notice",
+    "state": "legal_notice",
+    "note": "A Request from Hell's Bar legal notice",
+    "b64_file": "shots/003_03_legal_notice.png.b64",
+    "b64_bytes": 42373,
+    "b64_sha256": "3d2cf2f0fb7d2e22ea294d89408ead3e1779d32011861843a444f5a4a40ef312",
+    "png_bytes": 31778,
+    "png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+    "manifest_png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+    "sha256_file_value": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 43308,
+     "tag": "03_legal_notice",
+     "file": "shots/003_03_legal_notice.png",
+     "png_sha256": "136adc8e570007b61c0a36d1040ce92b76205b51b3eede0f420e0182cfcdeb71",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 6.308,
+     "std_luma": 34.561,
+     "max_luma": 255,
+     "lit16_ratio": 0.04094,
+     "nonzero_luma_ratio": 0.04591,
+     "nonzero_rgb_ratio": 0.04744,
+     "frame_sha256_rgb16": "3269dee90e7b727a"
+    }
+   },
+   {
+    "index": 3,
+    "file_stem": "004_04_splash_alliance",
+    "tag": "04_splash_alliance",
+    "state": "splash_alliance",
+    "note": "Alliance Arts boot splash (white logo card) captured at the luma jump",
+    "b64_file": "shots/004_04_splash_alliance.png.b64",
+    "b64_bytes": 85657,
+    "b64_sha256": "093ac2f58bc6b85c41a6e2879ee9db29556bf38348c4aad0ee78196f1f800fa9",
+    "png_bytes": 64242,
+    "png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+    "manifest_png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+    "sha256_file_value": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 49700,
+     "tag": "04_splash_alliance",
+     "file": "shots/004_04_splash_alliance.png",
+     "png_sha256": "48a1394c02c53a5105753cd2c19cd843848770e033d47ba27243fb91ad4c0e6d",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.61,
+     "std_luma": 23.952,
+     "max_luma": 255,
+     "lit16_ratio": 1.0,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "14a4a2497b4e77c9"
+    }
+   },
+   {
+    "index": 4,
+    "file_stem": "005_04b_boot_video_card",
+    "tag": "04b_boot_video_card",
+    "state": "boot_video_card",
+    "note": "Boot video card ('So, you know... shall we say cheers?') with Skip button",
+    "b64_file": "shots/005_04b_boot_video_card.png.b64",
+    "b64_bytes": 577009,
+    "b64_sha256": "2eb1519a0233617e60034908ac0044f023013f1dab7d6f664d55ddd5771535f5",
+    "png_bytes": 432754,
+    "png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+    "manifest_png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+    "sha256_file_value": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 61333,
+     "tag": "04b_boot_video_card",
+     "file": "shots/005_04b_boot_video_card.png",
+     "png_sha256": "4a0d91beff90e7bb87331357e068d8dd1c25af4bb3a4de3587f846a48ef55e06",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 49.487,
+     "std_luma": 38.315,
+     "max_luma": 237,
+     "lit16_ratio": 0.66792,
+     "nonzero_luma_ratio": 0.99831,
+     "nonzero_rgb_ratio": 0.99891,
+     "frame_sha256_rgb16": "f2b514d1167aa1e8"
+    }
+   },
+   {
+    "index": 5,
+    "file_stem": "006_05_title",
+    "tag": "05_title",
+    "state": "title",
+    "note": "Title screen (New Game, Continue disabled, Settings, Quit Game)",
+    "b64_file": "shots/006_05_title.png.b64",
+    "b64_bytes": 752669,
+    "b64_sha256": "ac68ff6484b40a95088433427a415a2da671afa5c3347367f3d099c0ad14add0",
+    "png_bytes": 564499,
+    "png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+    "manifest_png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+    "sha256_file_value": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 66506,
+     "tag": "05_title",
+     "file": "shots/006_05_title.png",
+     "png_sha256": "599f6f9594f8aced2ffc93428d2bffd9c09652fa12c8a4cff53ab93ece04afec",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 39.464,
+     "std_luma": 33.289,
+     "max_luma": 255,
+     "lit16_ratio": 0.88197,
+     "nonzero_luma_ratio": 0.96672,
+     "nonzero_rgb_ratio": 0.96765,
+     "frame_sha256_rgb16": "22b27bf3cdb14d33"
+    }
+   },
+   {
+    "index": 6,
+    "file_stem": "007_06_settings_general",
+    "tag": "06_settings_general",
+    "state": "settings_general",
+    "note": "Settings dialog - General Settings tab",
+    "b64_file": "shots/007_06_settings_general.png.b64",
+    "b64_bytes": 468613,
+    "b64_sha256": "776c99b8a5224bf7efcf5573a54069c4a7d177a0a70d2f7b838ed21975c9115b",
+    "png_bytes": 351459,
+    "png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+    "manifest_png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+    "sha256_file_value": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 70831,
+     "tag": "06_settings_general",
+     "file": "shots/007_06_settings_general.png",
+     "png_sha256": "21ea6cbda22f78b4edecaa35feca54a51589ea7ee7c2d1b5ae25452f75ada602",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 34.486,
+     "std_luma": 45.541,
+     "max_luma": 255,
+     "lit16_ratio": 0.61546,
+     "nonzero_luma_ratio": 0.79245,
+     "nonzero_rgb_ratio": 0.79324,
+     "frame_sha256_rgb16": "e3fd9c302587af05"
+    }
+   },
+   {
+    "index": 7,
+    "file_stem": "008_07_settings_sound",
+    "tag": "07_settings_sound",
+    "state": "settings_sound",
+    "note": "Settings dialog - Sound Settings tab",
+    "b64_file": "shots/008_07_settings_sound.png.b64",
+    "b64_bytes": 485969,
+    "b64_sha256": "311e169bdf922092573283f54c73ab3feeef30e1a427cb09b1fdf5bf9b80ea55",
+    "png_bytes": 364474,
+    "png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+    "manifest_png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+    "sha256_file_value": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 74724,
+     "tag": "07_settings_sound",
+     "file": "shots/008_07_settings_sound.png",
+     "png_sha256": "f0550461f0bc7f5f3d22423055753964cb5ab9a1eff82a5aeba67c5f025beb3d",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 37.183,
+     "std_luma": 39.316,
+     "max_luma": 255,
+     "lit16_ratio": 0.73926,
+     "nonzero_luma_ratio": 0.91371,
+     "nonzero_rgb_ratio": 0.91435,
+     "frame_sha256_rgb16": "cae339cfb320ddfb"
+    }
+   },
+   {
+    "index": 8,
+    "file_stem": "009_08_settings_language",
+    "tag": "08_settings_language",
+    "state": "settings_language",
+    "note": "Settings dialog - Language Settings tab (15 languages, English selected)",
+    "b64_file": "shots/009_08_settings_language.png.b64",
+    "b64_bytes": 543729,
+    "b64_sha256": "92e4e2c31dd5699f2d1d2b99650d3e7ed435f2c8ea0ee677d0881ccdfb60b1e1",
+    "png_bytes": 407796,
+    "png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+    "manifest_png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+    "sha256_file_value": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 78973,
+     "tag": "08_settings_language",
+     "file": "shots/009_08_settings_language.png",
+     "png_sha256": "4e04ac789739abe3de03b2f0963c3dee72a3bf7f13fac97c743f03e4eb50681f",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 40.464,
+     "std_luma": 39.313,
+     "max_luma": 255,
+     "lit16_ratio": 0.81249,
+     "nonzero_luma_ratio": 0.9792,
+     "nonzero_rgb_ratio": 0.97976,
+     "frame_sha256_rgb16": "27eda8ae3cec459e"
+    }
+   },
+   {
+    "index": 9,
+    "file_stem": "010_09_title_after_settings",
+    "tag": "09_title_after_settings",
+    "state": "title",
+    "note": "Title screen after Back from Settings",
+    "b64_file": "shots/010_09_title_after_settings.png.b64",
+    "b64_bytes": 755713,
+    "b64_sha256": "0fcba317acac1b8c14812d3fe3fb71e1813af7ea0dff9bec85feb29a40ad7172",
+    "png_bytes": 566782,
+    "png_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+    "manifest_png_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+    "sha256_file_value": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 83408,
+     "tag": "09_title_after_settings",
+     "file": "shots/010_09_title_after_settings.png",
+     "png_sha256": "1ca554dbbc2af8138c630ba96e5b654a6f4d3b91ae665e0af4212bf3e0eed8d8",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 39.328,
+     "std_luma": 33.048,
+     "max_luma": 255,
+     "lit16_ratio": 0.87545,
+     "nonzero_luma_ratio": 0.9668,
+     "nonzero_rgb_ratio": 0.96771,
+     "frame_sha256_rgb16": "263bef009a2231dd"
+    }
+   },
+   {
+    "index": 10,
+    "file_stem": "011_10_difficulty",
+    "tag": "10_difficulty",
+    "state": "difficulty",
+    "note": "Difficulty prompt after New Game (Straight selected, Level 1/20)",
+    "b64_file": "shots/011_10_difficulty.png.b64",
+    "b64_bytes": 555669,
+    "b64_sha256": "ba5d550c57c84292be17fe4d594efc6a0a7db775815a3085cf17b5092c563677",
+    "png_bytes": 416749,
+    "png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+    "manifest_png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+    "sha256_file_value": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 87429,
+     "tag": "10_difficulty",
+     "file": "shots/011_10_difficulty.png",
+     "png_sha256": "1da4020e3c350cce6aad45e2a0c4973d14ad421f532b05ebe3fcdcdbef58de0f",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 34.458,
+     "std_luma": 43.079,
+     "max_luma": 255,
+     "lit16_ratio": 0.64715,
+     "nonzero_luma_ratio": 0.97567,
+     "nonzero_rgb_ratio": 0.9764,
+     "frame_sha256_rgb16": "61a971abaaaff2c8"
+    }
+   },
+   {
+    "index": 11,
+    "file_stem": "012_11_opening_quote",
+    "tag": "11_opening_quote",
+    "state": "opening_quote",
+    "note": "Opening quote page ('Abandon all despair, ye who enter here.')",
+    "b64_file": "shots/012_11_opening_quote.png.b64",
+    "b64_bytes": 420421,
+    "b64_sha256": "314519935f28452924592f7049c480d3b669da28667c60f0b9e9772bb920ea74",
+    "png_bytes": 315313,
+    "png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+    "manifest_png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+    "sha256_file_value": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 97962,
+     "tag": "11_opening_quote",
+     "file": "shots/012_11_opening_quote.png",
+     "png_sha256": "5aae46fc892982375b9f23bd17f82ca2ea210410fa0f1017b1755148133e294a",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 20.531,
+     "std_luma": 28.627,
+     "max_luma": 255,
+     "lit16_ratio": 0.41005,
+     "nonzero_luma_ratio": 0.65608,
+     "nonzero_rgb_ratio": 0.657,
+     "frame_sha256_rgb16": "de0e42d3a621d235"
+    }
+   },
+   {
+    "index": 12,
+    "file_stem": "013_12_opening_cutscene",
+    "tag": "12_opening_cutscene",
+    "state": "opening_cutscene",
+    "note": "Opening cutscene page ('I love you. I love you') with Skip button",
+    "b64_file": "shots/013_12_opening_cutscene.png.b64",
+    "b64_bytes": 429141,
+    "b64_sha256": "9025ad74dc0812ece360effe6a086c17278ca7f8f1312ef4c10806ec3bf1e004",
+    "png_bytes": 321853,
+    "png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+    "manifest_png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+    "sha256_file_value": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+    "sha256_file_matches": true,
+    "png_sha256_matches_manifest": true,
+    "trace": {
+     "t_ms": 102399,
+     "tag": "12_opening_cutscene",
+     "file": "shots/013_12_opening_cutscene.png",
+     "png_sha256": "3f3242c8258cc961941d78caca6e215faca4a56998b9b3e0db38fc6a01e2e5ee",
+     "width": 960,
+     "height": 540,
+     "frame_decoded_sha16": null
+    },
+    "stats_decoded": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 21.537,
+     "std_luma": 31.774,
+     "max_luma": 255,
+     "lit16_ratio": 0.41566,
+     "nonzero_luma_ratio": 0.65608,
+     "nonzero_rgb_ratio": 0.657,
+     "frame_sha256_rgb16": "5511815db7554ddf"
+    }
+   }
+  ]
+ },
+ "port": {
+  "port_dir": "C:\\dgps4-a55\\work\\par01_e_agent55",
+  "runs": {
+   "dg_boot_slice_cli": {
+    "dir": "boot_slice",
+    "files": {
+     "summary.json": {
+      "bytes": 17714,
+      "sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d"
+     },
+     "trace.txt": {
+      "bytes": 1323,
+      "sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb"
+     },
+     "golden.txt": {
+      "bytes": 11761,
+      "sha256": "1f09f5741bde71fd57808d56f97a117dde9b5980a3602e9b94fb7f364c3467de"
+     }
+    },
+    "summary": {
+     "schema": "dg.boot_slice.summary/1",
+     "ok": true,
+     "reached_title": true,
+     "error": "",
+     "final_phase": "title",
+     "entered_states": [
+      "boot_checks",
+      "loading",
+      "boot_notice",
+      "boot_logo",
+      "language_select",
+      "title"
+     ],
+     "ticks": 2482,
+     "simulated_seconds": 41.366667,
+     "active_language": "en",
+     "ui_language": "en",
+     "golden_format": "boot-slice-golden-v1",
+     "golden_entry_count": 319,
+     "warnings": []
+    },
+    "logo": {
+     "variant": "EN",
+     "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+     "played": true,
+     "finished": true,
+     "duration_seconds": 40.541667
+    },
+    "notice": {
+     "shown": true,
+     "heading_key": "SYS_ATTENTION_010",
+     "body_key": "SYS_ATTENTION_020",
+     "heading": "A Request from Hell's Bar",
+     "body": "This game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell.",
+     "text": "A Request from Hell's Bar\n\nThis game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell."
+    },
+    "title": {
+     "new_game_label": "New Game",
+     "continue_label": "Continue",
+     "settings_label": "Settings",
+     "exit_label": "Quit Game"
+    },
+    "save": {
+     "mode": "persistence",
+     "recovered": false,
+     "has_played_boot_flow": true,
+     "has_saved_language": true,
+     "saved_language": "en",
+     "has_game_save": false,
+     "writes": 2,
+     "system_present": true,
+     "system_bytes": 172,
+     "system_sha256": "306e05d33ec4c611347b70b79dd856ce4161ab3a26c9d6a153fe8c5202649254",
+     "settings_present": true,
+     "settings_bytes": 1144,
+     "settings_sha256": "f8dd4a451784af77ee562b340cf2f8e9e23df89120ce5d85f3a8411c57449bdb"
+    },
+    "trace": {
+     "lines": 35,
+     "entries": 26,
+     "hash": "f476557f2ade1144"
+    },
+    "media": [
+     {
+      "name": "T_PRERENDER_OP_EN",
+      "variant": "EN",
+      "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+      "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "data_size": 83715183,
+      "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "duration_seconds": 40.541667,
+      "width": 1920,
+      "height": 1080,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "metadata_verified": true,
+      "payload_present": false,
+      "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+     },
+     {
+      "name": "T_PRERENDER_OP_JP",
+      "variant": "JP",
+      "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+      "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+      "data_size": 83685215,
+      "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "duration_seconds": 40.541667,
+      "width": 1920,
+      "height": 1080,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "metadata_verified": true,
+      "payload_present": false,
+      "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+     },
+     {
+      "name": "T_PRERENDER_OP_SC",
+      "variant": "SC",
+      "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+      "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+      "data_size": 53918832,
+      "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "duration_seconds": 40.541667,
+      "width": 1920,
+      "height": 1080,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "metadata_verified": true,
+      "payload_present": false,
+      "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+     }
+    ],
+    "ui_screens": [
+     {
+      "phase": "notice",
+      "asset": "WB_Boot",
+      "language": "en",
+      "node_count": 12,
+      "drawn_count": 11,
+      "focusable_count": 0,
+      "text_count": 3,
+      "texts": [
+       {
+        "path": "Root/Attention/TextBlock_Heading",
+        "key": "SYS_ATTENTION_010",
+        "text": "A Request from Hell's Bar"
+       },
+       {
+        "path": "Root/Attention/TextBlock_Body",
+        "key": "SYS_ATTENTION_020",
+        "text": "This game contains depictions of alcohol and drinking.\n\nWhen it comes to Hell's liquor, drink as much as you like.\nWith real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.\n\nIn your match against the demon, wager your soul if you must, but never your life.\n\nAnd now, cheers to Hell."
+       },
+       {
+        "path": "Root/SkipButton/SkipButton/LabelText",
+        "key": "D651668342C85F92565DEB8F88AE0DA8",
+        "text": "スキップ"
+       }
+      ]
+     },
+     {
+      "phase": "logo",
+      "asset": "WB_Title_Logo",
+      "language": "en",
+      "node_count": 4,
+      "drawn_count": 2,
+      "focusable_count": 0,
+      "text_count": 0,
+      "texts": []
+     },
+     {
+      "phase": "language_select",
+      "asset": "WB_LanguageSelect",
+      "language": "en",
+      "node_count": 84,
+      "drawn_count": 69,
+      "focusable_count": 16,
+      "text_count": 16,
+      "texts": [
+       {
+        "path": "Root/Content/DecideButton/NavButton/NavText",
+        "key": "SYS_05BTN_SET_051",
+        "text": "Confirm"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_0/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "English"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_1/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "日本語"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_2/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "简体中文"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_3/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "繁體中文"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_4/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "한국어"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_5/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Русский"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_6/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Français"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_7/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Deutsch"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_8/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Español (España)"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_9/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Español (Latinoamérica)"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_10/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Italiano"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_11/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Português (Brasil)"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_12/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Polski"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_13/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "Türkçe"
+       },
+       {
+        "path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_14/Overlay_Root/NavButton/NavText",
+        "key": "D527EE9C4FD21D699C9E13BA0AE13C6B",
+        "text": "ไทย"
+       }
+      ]
+     },
+     {
+      "phase": "title",
+      "asset": "WB_Title",
+      "language": "en",
+      "node_count": 73,
+      "drawn_count": 54,
+      "focusable_count": 10,
+      "text_count": 17,
+      "texts": [
+       {
+        "path": "Root/VerticalBox_0/Overlay_Challenge/ChallengeNewBadge",
+        "key": "SYS_05BTN_MNU_030",
+        "text": "NEW"
+       },
+       {
+        "path": "Root/VerticalBox_1/Overlay_Issue/Text_Issue",
+        "key": "SYS_05BTN_TTL_060",
+        "text": "Report a Bug"
+       },
+       {
+        "path": "Root/Box_StreamGuide/Overlay_StreamGuide/Text_StreamGuide",
+        "key": "SYS_05BTN_TTL_063",
+        "text": "streaming guidelines"
+       },
+       {
+        "path": "Root/Version",
+        "key": "SYS_VERSION_DEMO_000",
+        "text": "DEMO"
+       },
+       {
+        "path": "Root/©Alliance Arts Inc.",
+        "key": "SYS_COPYRIGHT",
+        "text": "©Alliance Arts Inc."
+       },
+       {
+        "path": "Root/VerticalBox_0/Button_NewGame/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_000",
+        "text": "New Game"
+       },
+       {
+        "path": "Root/VerticalBox_0/Button_Continue/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_010",
+        "text": "Continue"
+       },
+       {
+        "path": "Root/VerticalBox_0/Overlay_Challenge/Button_Challenge/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_005",
+        "text": "99 Showdowns in Hell"
+       },
+       {
+        "path": "Root/VerticalBox_0/Button_Setting/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_020",
+        "text": "Settings"
+       },
+       {
+        "path": "Root/VerticalBox_0/Button_Exit/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_030",
+        "text": "Quit Game"
+       },
+       {
+        "path": "Root/VerticalBox_1/Button_Discord/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_040",
+        "text": "Discord"
+       },
+       {
+        "path": "Root/VerticalBox_1/Button_Twitter/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_050",
+        "text": "X (Twitter)"
+       },
+       {
+        "path": "Root/VerticalBox_1/Button_Credits/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_061",
+        "text": "CREDITS"
+       },
+       {
+        "path": "Root/Button_DeleteSaveGame/NavButton/NavText",
+        "key": "SYS_05BTN_TTL_070",
+        "text": "Delete Save Data"
+       },
+       {
+        "path": "Root/WB_MainGame_DialogueText/HorizontalBox_0/WidgetSwitcher_0/Overlay_54/TextBlock_1Line_Size",
+        "key": "DB98014D4BBC4B0D1A9DEC9835EF674C",
+        "text": "WWWWWWWWWWWWW"
+       },
+       {
+        "path": "Root/WB_MainGame_DialogueText/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay/TextBlock_2Line_Size_0",
+        "key": "75DB2B90495B04861C1FCF9F442A83EB",
+        "text": "WWWWWWWWWWWWW"
+       },
+       {
+        "path": "Root/WB_MainGame_DialogueText/HorizontalBox_0/WidgetSwitcher_0/VerticalBox_33/Overlay_1/TextBlock_2Line_Size_1",
+        "key": "5D26D8A044A67BEF95D91DB5E2E1FF3D",
+        "text": "WWWWWWWWWWWWW"
+       }
+      ]
+     }
+    ],
+    "trace_lines": 35,
+    "trace_tail": [
+     "6|1|enter|loading",
+     "7|3|advance|loading|assets_loaded=12/12",
+     "8|3|exit|loading",
+     "9|3|enter|boot_notice",
+     "10|3|notice_text|boot_notice|text=A Request from Hell's Bar",
+     "",
+     "This game contains depictions of alcohol and drinking.",
+     "",
+     "When it comes to Hell's liquor, drink as much as you like.",
+     "With real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.",
+     "",
+     "In your match against the demon, wager your soul if you must, but never your life.",
+     "",
+     "And now, cheers to Hell.",
+     "11|3|auto_advance|boot_notice|on",
+     "12|48|advance|boot_notice|hold_time",
+     "13|48|exit|boot_notice",
+     "14|48|enter|boot_logo",
+     "15|48|play_media|boot_logo|uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 variant=EN",
+     "16|2481|logo_finished|boot_logo|elapsed=40.550000",
+     "17|2481|complete_flow|boot_logo|media_finished",
+     "18|2481|save|boot_logo|has_played_boot_flow=1",
+     "19|2481|exit|boot_logo",
+     "20|2481|enter|language_select",
+     "21|2481|highlight|language_select|en",
+     "22|2482|language_selected|language_select|en",
+     "23|2482|save|language_select|language=en",
+     "24|2482|exit|language_select",
+     "25|2482|enter|title",
+     "26|2482|title_ready|title|language=en continue=disabled"
+    ]
+   },
+   "dg_runtime_60": {
+    "dir": "dg_runtime_60",
+    "files": {
+     "golden.txt": {
+      "bytes": 666,
+      "sha256": "f95ca7664c2a9927a2b27756c86ee01e27408e44fa66147863208e0700d72dc2"
+     },
+     "trace.txt": {
+      "bytes": 14315,
+      "sha256": "7814dc7b280811162f071dbd54bb7d5bbb658ac1a10c082eef2661924a8f5b17"
+     }
+    },
+    "golden_lines": [
+     "dg_runtime_golden_v1",
+     "trace_sha256=7814dc7b280811162f071dbd54bb7d5bbb658ac1a10c082eef2661924a8f5b17",
+     "ticks_run=60",
+     "final_state=boot_logo",
+     "final_stack=boot_logo",
+     "quit=0",
+     "boot_trace_hash=caec8c5e85396d0a",
+     "boot_error=None",
+     "boot_title_reached=0",
+     "boot_flow_persisted=0",
+     "boot_save_writes=0",
+     "boot_active_language=en",
+     "score=0",
+     "confirms=0",
+     "cancels=0",
+     "pause_opens=0",
+     "settings_opens=0",
+     "title_actions=0",
+     "entered_gameplay=0",
+     "opened_pause=0",
+     "opened_settings=0",
+     "audio_blocks=60",
+     "audio_nonzero_blocks=0",
+     "audio_frames=48000",
+     "audio_one_shots=0",
+     "audio_peak=0.0000",
+     "render_frames=60",
+     "render_draw_calls=2876",
+     "render_triangles=5752",
+     "framebuffer_sha256=3af3c3a58202f3f2160119a4f17039b371aefb3242049da3b6199e0278cb8318"
+    ],
+    "golden": {
+     "trace_sha256": "7814dc7b280811162f071dbd54bb7d5bbb658ac1a10c082eef2661924a8f5b17",
+     "ticks_run": "60",
+     "final_state": "boot_logo",
+     "final_stack": "boot_logo",
+     "quit": "0",
+     "boot_trace_hash": "caec8c5e85396d0a",
+     "boot_error": "None",
+     "boot_title_reached": "0",
+     "boot_flow_persisted": "0",
+     "boot_save_writes": "0",
+     "boot_active_language": "en",
+     "score": "0",
+     "confirms": "0",
+     "cancels": "0",
+     "pause_opens": "0",
+     "settings_opens": "0",
+     "title_actions": "0",
+     "entered_gameplay": "0",
+     "opened_pause": "0",
+     "opened_settings": "0",
+     "audio_blocks": "60",
+     "audio_nonzero_blocks": "0",
+     "audio_frames": "48000",
+     "audio_one_shots": "0",
+     "audio_peak": "0.0000",
+     "render_frames": "60",
+     "render_draw_calls": "2876",
+     "render_triangles": "5752",
+     "framebuffer_sha256": "3af3c3a58202f3f2160119a4f17039b371aefb3242049da3b6199e0278cb8318"
+    },
+    "trace_header": [
+     "dg_runtime_trace_v1",
+     "config ticks=60 dt=0.016666667 backend=software width=960 height=540 windowed=0 script_frames=0 data=localization assets=none save=memory boot_flow=1 skip_boot_flow=0 system_language=- strict_assets=0 video_manifest=none framebuffer=requested",
+     "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31"
+    ],
+    "state_transitions": [
+     {
+      "tick": 1,
+      "state": "loading",
+      "stack": "loading",
+      "phase": "Loading",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "38"
+     },
+     {
+      "tick": 3,
+      "state": "boot_notice",
+      "stack": "boot_notice",
+      "phase": "Notice",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "50"
+     },
+     {
+      "tick": 48,
+      "state": "boot_logo",
+      "stack": "boot_logo",
+      "phase": "Logo",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "38"
+     }
+    ],
+    "state_transition_count": 3,
+    "summary_line": "summary ticks_run=60 ticks_requested=60 quit=0 final_state=boot_logo final_stack=boot_logo score=0 confirms=0 cancels=0 gameplay_ticks=0 pause_opens=0 settings_opens=0 title_actions=0 last_title_action=none entered_gameplay=0 opened_pause=0 opened_settings=0 last_ui_event=- boot_phase=Logo boot_title_reached=0 boot_flow_persisted=0 boot_save_writes=0 boot_active_language=en boot_trace_hash=caec8c5e85396d0a boot_trace_entries=15 boot_error=None boot_error_detail=-",
+    "summary": {
+     "ticks_run": "60",
+     "ticks_requested": "60",
+     "quit": "0",
+     "final_state": "boot_logo",
+     "final_stack": "boot_logo",
+     "score": "0",
+     "confirms": "0",
+     "cancels": "0",
+     "gameplay_ticks": "0",
+     "pause_opens": "0",
+     "settings_opens": "0",
+     "title_actions": "0",
+     "last_title_action": "none",
+     "entered_gameplay": "0",
+     "opened_pause": "0",
+     "opened_settings": "0",
+     "last_ui_event": "-",
+     "boot_phase": "Logo",
+     "boot_title_reached": "0",
+     "boot_flow_persisted": "0",
+     "boot_save_writes": "0",
+     "boot_active_language": "en",
+     "boot_trace_hash": "caec8c5e85396d0a",
+     "boot_trace_entries": "15",
+     "boot_error": "None",
+     "boot_error_detail": "-"
+    },
+    "trace_tail": [
+     "summary_render backend=software width=960 height=540 frames=60 draw_calls=2876 triangles=5752 scene_frames=60 framebuffer_sha256=3af3c3a58202f3f2160119a4f17039b371aefb3242049da3b6199e0278cb8318 framebuffer_width=960 framebuffer_height=540 windowed=0 window_active=0 window_events=0 window_resizes=0",
+     "summary_save kind=memory loads=1 saves=0 system_present=0 system_version=0 refused_newer=0 settings_found=0 settings_parse_ok=0 settings_recovered=0 settings_written=0 settings_unknown=0 last_detail=-",
+     "summary_video checked=0 ok=0 videos=0 sha256=-"
+    ]
+   },
+   "dg_runtime_2500": {
+    "dir": "dg_runtime_2500",
+    "files": {
+     "golden.txt": {
+      "bytes": 689,
+      "sha256": "844ad647d0d58684a5f57f72bf91657e22383d8bf3e27c6d56141607df56d93b"
+     },
+     "trace.txt": {
+      "bytes": 482559,
+      "sha256": "ed07c8bf29e8eb0e89b005cc0a018bd870b31a1dbc7c7522af4149072474d7ed"
+     }
+    },
+    "golden_lines": [
+     "dg_runtime_golden_v1",
+     "trace_sha256=ed07c8bf29e8eb0e89b005cc0a018bd870b31a1dbc7c7522af4149072474d7ed",
+     "ticks_run=2500",
+     "final_state=language_select",
+     "final_stack=language_select",
+     "quit=0",
+     "boot_trace_hash=c170469fddbd6295",
+     "boot_error=None",
+     "boot_title_reached=0",
+     "boot_flow_persisted=1",
+     "boot_save_writes=1",
+     "boot_active_language=en",
+     "score=0",
+     "confirms=0",
+     "cancels=0",
+     "pause_opens=0",
+     "settings_opens=0",
+     "title_actions=0",
+     "entered_gameplay=0",
+     "opened_pause=0",
+     "opened_settings=0",
+     "audio_blocks=2500",
+     "audio_nonzero_blocks=0",
+     "audio_frames=1999999",
+     "audio_one_shots=0",
+     "audio_peak=0.0000",
+     "render_frames=2500",
+     "render_draw_calls=98236",
+     "render_triangles=196472",
+     "framebuffer_sha256=6296010b4ee9b86edba24c15780538d1198b019b9da86c0d66a3f068e128e8f4"
+    ],
+    "golden": {
+     "trace_sha256": "ed07c8bf29e8eb0e89b005cc0a018bd870b31a1dbc7c7522af4149072474d7ed",
+     "ticks_run": "2500",
+     "final_state": "language_select",
+     "final_stack": "language_select",
+     "quit": "0",
+     "boot_trace_hash": "c170469fddbd6295",
+     "boot_error": "None",
+     "boot_title_reached": "0",
+     "boot_flow_persisted": "1",
+     "boot_save_writes": "1",
+     "boot_active_language": "en",
+     "score": "0",
+     "confirms": "0",
+     "cancels": "0",
+     "pause_opens": "0",
+     "settings_opens": "0",
+     "title_actions": "0",
+     "entered_gameplay": "0",
+     "opened_pause": "0",
+     "opened_settings": "0",
+     "audio_blocks": "2500",
+     "audio_nonzero_blocks": "0",
+     "audio_frames": "1999999",
+     "audio_one_shots": "0",
+     "audio_peak": "0.0000",
+     "render_frames": "2500",
+     "render_draw_calls": "98236",
+     "render_triangles": "196472",
+     "framebuffer_sha256": "6296010b4ee9b86edba24c15780538d1198b019b9da86c0d66a3f068e128e8f4"
+    },
+    "trace_header": [
+     "dg_runtime_trace_v1",
+     "config ticks=2500 dt=0.016666667 backend=software width=960 height=540 windowed=0 script_frames=0 data=localization assets=none save=memory boot_flow=1 skip_boot_flow=0 system_language=- strict_assets=0 video_manifest=none framebuffer=requested",
+     "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31"
+    ],
+    "state_transitions": [
+     {
+      "tick": 1,
+      "state": "loading",
+      "stack": "loading",
+      "phase": "Loading",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "38"
+     },
+     {
+      "tick": 3,
+      "state": "boot_notice",
+      "stack": "boot_notice",
+      "phase": "Notice",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "50"
+     },
+     {
+      "tick": 48,
+      "state": "boot_logo",
+      "stack": "boot_logo",
+      "phase": "Logo",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "38"
+     },
+     {
+      "tick": 2481,
+      "state": "language_select",
+      "stack": "language_select",
+      "phase": "LanguageSelect",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "49"
+     }
+    ],
+    "state_transition_count": 4,
+    "summary_line": "summary ticks_run=2500 ticks_requested=2500 quit=0 final_state=language_select final_stack=language_select score=0 confirms=0 cancels=0 gameplay_ticks=0 pause_opens=0 settings_opens=0 title_actions=0 last_title_action=none entered_gameplay=0 opened_pause=0 opened_settings=0 last_ui_event=- boot_phase=LanguageSelect boot_title_reached=0 boot_flow_persisted=1 boot_save_writes=1 boot_active_language=en boot_trace_hash=c170469fddbd6295 boot_trace_entries=21 boot_error=None boot_error_detail=-",
+    "summary": {
+     "ticks_run": "2500",
+     "ticks_requested": "2500",
+     "quit": "0",
+     "final_state": "language_select",
+     "final_stack": "language_select",
+     "score": "0",
+     "confirms": "0",
+     "cancels": "0",
+     "gameplay_ticks": "0",
+     "pause_opens": "0",
+     "settings_opens": "0",
+     "title_actions": "0",
+     "last_title_action": "none",
+     "entered_gameplay": "0",
+     "opened_pause": "0",
+     "opened_settings": "0",
+     "last_ui_event": "-",
+     "boot_phase": "LanguageSelect",
+     "boot_title_reached": "0",
+     "boot_flow_persisted": "1",
+     "boot_save_writes": "1",
+     "boot_active_language": "en",
+     "boot_trace_hash": "c170469fddbd6295",
+     "boot_trace_entries": "21",
+     "boot_error": "None",
+     "boot_error_detail": "-"
+    },
+    "trace_tail": [
+     "summary_render backend=software width=960 height=540 frames=2500 draw_calls=98236 triangles=196472 scene_frames=2500 framebuffer_sha256=6296010b4ee9b86edba24c15780538d1198b019b9da86c0d66a3f068e128e8f4 framebuffer_width=960 framebuffer_height=540 windowed=0 window_active=0 window_events=0 window_resizes=0",
+     "summary_save kind=memory loads=1 saves=1 system_present=0 system_version=0 refused_newer=0 settings_found=0 settings_parse_ok=0 settings_recovered=0 settings_written=0 settings_unknown=0 last_detail=-",
+     "summary_video checked=0 ok=0 videos=0 sha256=-"
+    ]
+   },
+   "dg_runtime_title_skip": {
+    "dir": "dg_runtime_title_skip",
+    "files": {
+     "golden.txt": {
+      "bytes": 652,
+      "sha256": "e0e40b239f2a8f4b3b6465470472f28453729fd30cef4724a5683a9d93a99b87"
+     },
+     "trace.txt": {
+      "bytes": 2887,
+      "sha256": "12a761bf67f35f7abf53c2288d13d65f4b9e6d1c435fcafe3c207b3c3ecb85de"
+     }
+    },
+    "golden_lines": [
+     "dg_runtime_golden_v1",
+     "trace_sha256=12a761bf67f35f7abf53c2288d13d65f4b9e6d1c435fcafe3c207b3c3ecb85de",
+     "ticks_run=5",
+     "final_state=title",
+     "final_stack=title",
+     "quit=0",
+     "boot_trace_hash=cd83aba9915eee77",
+     "boot_error=None",
+     "boot_title_reached=1",
+     "boot_flow_persisted=0",
+     "boot_save_writes=0",
+     "boot_active_language=en",
+     "score=0",
+     "confirms=0",
+     "cancels=0",
+     "pause_opens=0",
+     "settings_opens=0",
+     "title_actions=0",
+     "entered_gameplay=0",
+     "opened_pause=0",
+     "opened_settings=0",
+     "audio_blocks=5",
+     "audio_nonzero_blocks=0",
+     "audio_frames=4000",
+     "audio_one_shots=0",
+     "audio_peak=0.0000",
+     "render_frames=5",
+     "render_draw_calls=265",
+     "render_triangles=530",
+     "framebuffer_sha256=1eb191fab16ede65cd0810898a2dcf9e24593e0eae99fcce6190ab93c23d10e5"
+    ],
+    "golden": {
+     "trace_sha256": "12a761bf67f35f7abf53c2288d13d65f4b9e6d1c435fcafe3c207b3c3ecb85de",
+     "ticks_run": "5",
+     "final_state": "title",
+     "final_stack": "title",
+     "quit": "0",
+     "boot_trace_hash": "cd83aba9915eee77",
+     "boot_error": "None",
+     "boot_title_reached": "1",
+     "boot_flow_persisted": "0",
+     "boot_save_writes": "0",
+     "boot_active_language": "en",
+     "score": "0",
+     "confirms": "0",
+     "cancels": "0",
+     "pause_opens": "0",
+     "settings_opens": "0",
+     "title_actions": "0",
+     "entered_gameplay": "0",
+     "opened_pause": "0",
+     "opened_settings": "0",
+     "audio_blocks": "5",
+     "audio_nonzero_blocks": "0",
+     "audio_frames": "4000",
+     "audio_one_shots": "0",
+     "audio_peak": "0.0000",
+     "render_frames": "5",
+     "render_draw_calls": "265",
+     "render_triangles": "530",
+     "framebuffer_sha256": "1eb191fab16ede65cd0810898a2dcf9e24593e0eae99fcce6190ab93c23d10e5"
+    },
+    "trace_header": [
+     "dg_runtime_trace_v1",
+     "config ticks=5 dt=0.016666667 backend=software width=960 height=540 windowed=0 script_frames=0 data=localization assets=none save=memory boot_flow=1 skip_boot_flow=1 system_language=- strict_assets=0 video_manifest=none framebuffer=requested",
+     "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31"
+    ],
+    "state_transitions": [
+     {
+      "tick": 1,
+      "state": "loading",
+      "stack": "loading",
+      "phase": "Loading",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "38"
+     },
+     {
+      "tick": 3,
+      "state": "title",
+      "stack": "title",
+      "phase": "Title",
+      "audio_nz": "0",
+      "audio_frames": "800",
+      "draws": "63"
+     }
+    ],
+    "state_transition_count": 2,
+    "summary_line": "summary ticks_run=5 ticks_requested=5 quit=0 final_state=title final_stack=title score=0 confirms=0 cancels=0 gameplay_ticks=0 pause_opens=0 settings_opens=0 title_actions=0 last_title_action=none entered_gameplay=0 opened_pause=0 opened_settings=0 last_ui_event=- boot_phase=Title boot_title_reached=1 boot_flow_persisted=0 boot_save_writes=0 boot_active_language=en boot_trace_hash=cd83aba9915eee77 boot_trace_entries=10 boot_error=None boot_error_detail=-",
+    "summary": {
+     "ticks_run": "5",
+     "ticks_requested": "5",
+     "quit": "0",
+     "final_state": "title",
+     "final_stack": "title",
+     "score": "0",
+     "confirms": "0",
+     "cancels": "0",
+     "gameplay_ticks": "0",
+     "pause_opens": "0",
+     "settings_opens": "0",
+     "title_actions": "0",
+     "last_title_action": "none",
+     "entered_gameplay": "0",
+     "opened_pause": "0",
+     "opened_settings": "0",
+     "last_ui_event": "-",
+     "boot_phase": "Title",
+     "boot_title_reached": "1",
+     "boot_flow_persisted": "0",
+     "boot_save_writes": "0",
+     "boot_active_language": "en",
+     "boot_trace_hash": "cd83aba9915eee77",
+     "boot_trace_entries": "10",
+     "boot_error": "None",
+     "boot_error_detail": "-"
+    },
+    "trace_tail": [
+     "summary_render backend=software width=960 height=540 frames=5 draw_calls=265 triangles=530 scene_frames=5 framebuffer_sha256=1eb191fab16ede65cd0810898a2dcf9e24593e0eae99fcce6190ab93c23d10e5 framebuffer_width=960 framebuffer_height=540 windowed=0 window_active=0 window_events=0 window_resizes=0",
+     "summary_save kind=memory loads=1 saves=0 system_present=0 system_version=0 refused_newer=0 settings_found=0 settings_parse_ok=0 settings_recovered=0 settings_written=0 settings_unknown=0 last_detail=-",
+     "summary_video checked=0 ok=0 videos=0 sha256=-"
+    ]
+   },
+   "dg_boot_harness_cli": {
+    "dir": "boot_harness_first_run",
+    "files": {
+     "summary.json": {
+      "bytes": 5197,
+      "sha256": "709d29f5754f9e9dac39a78c9924a8d1f3c96c241ff815671a2c176ed0e888b8"
+     },
+     "trace.jsonl": {
+      "bytes": 19299,
+      "sha256": "33eaadf0b9d24bf9f07eb7fe8312aecde9e04842ccb6bed2ba76910d79859764"
+     }
+    },
+    "summary": {
+     "schema": "dgps4.boot_harness_summary/1",
+     "result": "quit",
+     "ok": true,
+     "error": "",
+     "final_state": "title",
+     "final_screen": "title",
+     "ticks": 161,
+     "last_tick": 160,
+     "active_language": "ja",
+     "scenario": "first_run",
+     "description": "Fresh profile (no save): first-run 15-language selection (ja) -> notice skipped at the min-input gate -> JP logo skipped -> Title in ja -> Settings (Text Speed Normal -> Fast, Apply YES, settings save) -> Title -> Quit Game. Memory boot save store; real r28 settings store.",
+     "state_sequence": [
+      "boot_checks",
+      "language_select",
+      "boot_notice",
+      "boot_logo",
+      "title",
+      "settings",
+      "title"
+     ],
+     "trace_records": 131,
+     "trace_sha256": "33eaadf0b9d24bf9f07eb7fe8312aecde9e04842ccb6bed2ba76910d79859764",
+     "trace_lines": 131,
+     "golden_path": "golden.txt",
+     "screens_dir": "screens",
+     "counters": {
+      "assets_loaded": 1,
+      "events": 32,
+      "input_presses": 31,
+      "input_releases": 30,
+      "language_select_confirms": 1,
+      "logo_skips": 1,
+      "notice_skips": 1,
+      "save_writes": 2,
+      "saves": 4,
+      "script_keys": 31,
+      "script_notes": 15,
+      "settings_applies": 1,
+      "settings_opens": 1,
+      "snapshots": 6,
+      "states": 7,
+      "ticks": 161,
+      "title_actions": 2,
+      "ui": 23,
+      "videos": 2
+     },
+     "snapshots": [
+      {
+       "drawn": 69,
+       "focus": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_0/Overlay_Root/NavButton",
+       "focusable": 16,
+       "id": "01_language_select",
+       "label": "language_select",
+       "nodes": 84,
+       "path": "screens/01_language_select.json",
+       "phase": "language_select",
+       "screen": "boot",
+       "sha256": "7d217734607e6ecdb5e4d04a2a77959db1b94ce075bbf408f878ed7c6ddb1e71",
+       "tick": 11
+      },
+      {
+       "drawn": 11,
+       "focus": "",
+       "focusable": 0,
+       "id": "02_boot_notice",
+       "label": "boot_notice",
+       "nodes": 12,
+       "path": "screens/02_boot_notice.json",
+       "phase": "boot_notice",
+       "screen": "boot",
+       "sha256": "4581e5f67ea783f260a428ec4e7512b95d0fa77b220c9189421717a02a5c080a",
+       "tick": 31
+      },
+      {
+       "drawn": 2,
+       "focus": "",
+       "focusable": 0,
+       "id": "03_boot_logo",
+       "label": "boot_logo",
+       "nodes": 4,
+       "path": "screens/03_boot_logo.json",
+       "phase": "boot_logo",
+       "screen": "video",
+       "sha256": "c48e99d6520be88eba08f3c3ce23787cb099705c997a3021c4383b5906aceddf",
+       "tick": 61
+      },
+      {
+       "drawn": 54,
+       "focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+       "focusable": 10,
+       "id": "04_title",
+       "label": "title",
+       "nodes": 73,
+       "path": "screens/04_title.json",
+       "phase": "title",
+       "screen": "title",
+       "sha256": "0e22835ee0b1421b502b8749dae4afac112dd0473b023f424b53e74d973e542a",
+       "tick": 91
+      },
+      {
+       "drawn": 76,
+       "focus": "SettingsRoot/MainContent/TabGeneralButton",
+       "focusable": 22,
+       "id": "05_settings",
+       "label": "settings",
+       "nodes": 143,
+       "path": "screens/05_settings.json",
+       "phase": "settings",
+       "screen": "settings",
+       "sha256": "dab9e4484136927fbbb343ca478c0fa94aabd0c9423f014e05ca5c29d2b70507",
+       "tick": 98
+      },
+      {
+       "drawn": 54,
+       "focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+       "focusable": 10,
+       "id": "06_title",
+       "label": "title",
+       "nodes": 73,
+       "path": "screens/06_title.json",
+       "phase": "title",
+       "screen": "title",
+       "sha256": "001c053268c932ef29eef739636c7954dfef8249416eb0b5452f64d47366b72d",
+       "tick": 153
+      }
+     ],
+     "saves": {
+      "settings_bytes": 1142,
+      "settings_present": true,
+      "settings_sha256": "3f8a358c66e96bdb1627097cfcbc59ab5961b5b391f3e7bf23ed7113e2d8df69",
+      "system_bytes": 0,
+      "system_present": false,
+      "system_sha256": ""
+     },
+     "save_mode": "memory",
+     "logo": {
+      "asset": "T_PRERENDER_OP_JP",
+      "finish_reason": "input_skip",
+      "finish_tick": 91,
+      "play_tick": 61,
+      "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+      "variant": "JP"
+     },
+     "notice": {
+      "body": "本作にはお酒や飲酒に関する表現が含まれます。\n\n地獄のお酒ならいくら飲んでも構いません。\nですが、現実のお酒は法律を守り、ご自身の体調やペースに合わせて、\n節度を持ってお楽しみください。\n\n悪魔との勝負に魂は賭けても命までは賭けないでください。\n\nそれでは、地獄に乾杯。",
+      "heading": "地獄のバーからのお願い",
+      "language": "ja"
+     },
+     "title": {
+      "actions": 2,
+      "continue_enabled": false
+     },
+     "warnings": []
+    },
+    "events": [
+     {
+      "capture_tool": "dg_boot_harness_cli (p75 host, fixed 60 Hz)",
+      "description": "Fresh profile (no save): first-run 15-language selection (ja) -> notice skipped at the min-input gate -> JP logo skipped -> Title in ja -> Settings (Text Speed Normal -> Fast, Apply YES, settings save) -> Title -> Quit Game. Memory boot save store; real r28 settings store.",
+      "evidence": "Original exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082. Boot.umap ExecuteUbergraph order and BCS_* VAs from task p48 (ShouldPlayBootFlow 0x144cd22d0 -> 0x144e481b0 -> 0x144e47d70; NeedsFirstLanguageSelect 0x144dc0750; SetLanguageByIndex 0x144dc1ef0; SaveCurrentLanguageIfNotSaved 0x144dc19c0; HandleLanguageDecided 0x144ccf200; BeginLogoMovie 0x144ccd5a0; HandleLogoMovieEndReached 0x144ccf220; GetLocalizedLogoMovie 0x144cce4a0 ja->JP zh-Hans/zh-CN/zh-SG->SC else EN). Fresh-launch observed order (p02): language select -> Alliance Arts splash -> notice SYS_ATTENTION_010/020 -> localized logo -> title. Timings from data/config/boot_config.json (u2/u5 synthetic except logo 40.541667 s). r23 settings/pause screens are code-generated with real localization keys and no true-type fonts (5x7 fallback); snapshots are structural, not pixel captures.",
+      "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "provenance": "Host state-flow harness (p75) driven by committed converted data: data/config/boot_config.json, analysis/gameplay + analysis/ui/layouts converted records, r22 localization, r23 settings/pause screens, r28 persistence and r07 input. State order follows the Boot.umap flow evidenced by p48/p02; not captured from the original runtime.",
+      "scenario": "first_run",
+      "schema": "dg-parity-trace-v1",
+      "screens": [
+       "boot",
+       "settings",
+       "title",
+       "video"
+      ],
+      "source": "port",
+      "tick": 0,
+      "tick_rate": 60,
+      "type": "header"
+     },
+     {
+      "phase": "enter",
+      "raw": "boot_checks",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 0,
+      "type": "state"
+     },
+     {
+      "action": "load",
+      "result": "missing",
+      "slot": "system",
+      "tick": 0,
+      "type": "save"
+     },
+     {
+      "data": {
+       "has_game_save": false,
+       "has_played_boot_flow": false,
+       "has_saved_language": false,
+       "language": "en",
+       "needs_language_select": true,
+       "save_status": "missing",
+       "should_play_boot_flow": true
+      },
+      "name": "boot_flow_decided",
+      "tick": 0,
+      "type": "event"
+     },
+     {
+      "data": {
+       "loaded": 12,
+       "ticks": 12,
+       "total": 12
+      },
+      "name": "assets_loaded",
+      "tick": 11,
+      "type": "event"
+     },
+     {
+      "from": "boot",
+      "phase": "replace",
+      "raw": "language_select",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 11,
+      "type": "state"
+     },
+     {
+      "data": {
+       "active_language": "en",
+       "highlighted": 0,
+       "languages": 15
+      },
+      "name": "language_select_opened",
+      "tick": 11,
+      "type": "event"
+     },
+     {
+      "data": {
+       "note": "fresh profile: NeedsFirstLanguageSelect opens WB_LanguageSelect",
+       "state": "language_select",
+       "step": 0
+      },
+      "name": "script_note",
+      "tick": 12,
+      "type": "event"
+     },
+     {
+      "data": {
+       "note": "Right to Lang_1 (ja), Confirm highlights, 4x Down to DecideButton, Confirm applies ja",
+       "state": "language_select",
+       "step": 1
+      },
+      "name": "script_note",
+      "tick": 13,
+      "type": "event"
+     },
+     {
+      "action": "Right",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Right",
+      "state": "press",
+      "tick": 13,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "boot",
+      "tick": 13,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_1/Overlay_Root/NavButton"
+     },
+     {
+      "action": "Right",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Right",
+      "state": "release",
+      "tick": 15,
+      "type": "input"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 16,
+      "type": "input"
+     },
+     {
+      "data": {
+       "code": "ja",
+       "index": 1
+      },
+      "name": "language_highlighted",
+      "tick": 16,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 18,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 19,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "boot",
+      "tick": 19,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_5/Overlay_Root/NavButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 21,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 22,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "boot",
+      "tick": 22,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_9/Overlay_Root/NavButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 24,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 25,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "boot",
+      "tick": 25,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_13/Overlay_Root/NavButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 27,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 28,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "boot",
+      "tick": 28,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/Content/DecideButton/NavButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 30,
+      "type": "input"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 31,
+      "type": "input"
+     },
+     {
+      "action": "save",
+      "result": "ok",
+      "slot": "system",
+      "tick": 31,
+      "type": "save"
+     },
+     {
+      "data": {
+       "index": 1,
+       "language": "ja",
+       "source": "language_select",
+       "ui_language": "ja"
+      },
+      "name": "language_applied",
+      "tick": 31,
+      "type": "event"
+     },
+     {
+      "from": "boot",
+      "phase": "replace",
+      "raw": "boot_notice",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 31,
+      "type": "state"
+     },
+     {
+      "data": {
+       "auto_advance": true,
+       "auto_gate_ticks": 45,
+       "body_key": "SYS_ATTENTION_020",
+       "heading_key": "SYS_ATTENTION_010",
+       "language": "ja",
+       "min_input_ticks": 30
+      },
+      "name": "notice_entered",
+      "tick": 31,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 33,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Confirm at the 0.5 s (30 tick) min-input gate skips the WB_Boot notice",
+       "state": "boot_notice",
+       "step": 2
+      },
+      "name": "script_note",
+      "tick": 61,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 61,
+      "type": "input"
+     },
+     {
+      "data": {
+       "action": "Confirm",
+       "source": "input",
+       "ticks_in_state": 30
+      },
+      "name": "notice_skipped",
+      "tick": 61,
+      "type": "event"
+     },
+     {
+      "from": "boot",
+      "phase": "replace",
+      "raw": "boot_logo",
+      "screen": "video",
+      "stack_depth": 1,
+      "tick": 61,
+      "type": "state"
+     },
+     {
+      "action": "play",
+      "asset": "T_PRERENDER_OP_JP",
+      "duration_ticks": 2433,
+      "loop": false,
+      "tick": 61,
+      "type": "video"
+     },
+     {
+      "data": {
+       "asset": "T_PRERENDER_OP_JP",
+       "duration_ticks": 2433,
+       "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+       "variant": "JP"
+      },
+      "name": "logo_started",
+      "tick": 61,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 63,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Confirm at the 0.5 s gate skips the JA logo movie T_PRERENDER_OP_JP",
+       "state": "boot_logo",
+       "step": 3
+      },
+      "name": "script_note",
+      "tick": 91,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 91,
+      "type": "input"
+     },
+     {
+      "action": "skip",
+      "asset": "T_PRERENDER_OP_JP",
+      "duration_ticks": 30,
+      "tick": 91,
+      "type": "video"
+     },
+     {
+      "data": {
+       "action": "Confirm",
+       "reason": "input_skip",
+       "ticks_in_state": 30
+      },
+      "name": "logo_finished",
+      "tick": 91,
+      "type": "event"
+     },
+     {
+      "from": "video",
+      "phase": "replace",
+      "raw": "title",
+      "screen": "title",
+      "stack_depth": 1,
+      "tick": 91,
+      "type": "state"
+     },
+     {
+      "action": "save",
+      "result": "ok",
+      "slot": "system",
+      "tick": 91,
+      "type": "save"
+     },
+     {
+      "data": {
+       "has_played_boot_flow": true,
+       "language": "ja"
+      },
+      "name": "boot_flow_complete",
+      "tick": 91,
+      "type": "event"
+     },
+     {
+      "data": {
+       "continue_enabled": false,
+       "continue_label": "コンティニュー",
+       "exit_label": "ゲーム終了",
+       "language": "ja",
+       "new_game_label": "ニューゲーム",
+       "settings_label": "設定"
+      },
+      "name": "title_entered",
+      "tick": 91,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 93,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Title in ja; Continue disabled without a game save",
+       "state": "title",
+       "step": 4
+      },
+      "name": "script_note",
+      "tick": 94,
+      "type": "event"
+     },
+     {
+      "data": {
+       "note": "New Game -> Settings (Continue is not in the enabled list)",
+       "state": "title",
+       "step": 5
+      },
+      "name": "script_note",
+      "tick": 95,
+      "type": "event"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 95,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "title",
+      "tick": 95,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/VerticalBox_0/Button_Setting/NavButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 97,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "open Settings from Title (push)",
+       "state": "title",
+       "step": 6
+      },
+      "name": "script_note",
+      "tick": 98,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 98,
+      "type": "input"
+     },
+     {
+      "data": {
+       "action": "settings",
+       "focus": "Root/VerticalBox_0/Button_Setting/NavButton"
+      },
+      "name": "title_action",
+      "tick": 98,
+      "type": "event"
+     },
+     {
+      "from": "title",
+      "phase": "push",
+      "raw": "settings",
+      "screen": "settings",
+      "stack_depth": 2,
+      "tick": 98,
+      "type": "state"
+     },
+     {
+      "data": {
+       "editable": true,
+       "from": "title",
+       "language": "ja"
+      },
+      "name": "settings_opened",
+      "tick": 98,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 100,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Settings opens on the General tab with focus on TabGeneralButton",
+       "state": "settings",
+       "step": 7
+      },
+      "name": "script_note",
+      "tick": 101,
+      "type": "event"
+     },
+     {
+      "data": {
+       "note": "General: Down to Text Speed Prev, Right to Next, Enter steps Normal -> Fast in the draft",
+       "state": "settings",
+       "step": 8
+      },
+      "name": "script_note",
+      "tick": 102,
+      "type": "event"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 102,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 102,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_text_speed_type/Prev"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 104,
+      "type": "input"
+     },
+     {
+      "action": "Right",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Right",
+      "state": "press",
+      "tick": 105,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 105,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_text_speed_type/Next"
+     },
+     {
+      "action": "Right",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Right",
+      "state": "release",
+      "tick": 107,
+      "type": "input"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 108,
+      "type": "input"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 110,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "10x Down reaches Default, Right -> Confirm, Enter opens 'Apply settings?' (default NO)",
+       "state": "settings",
+       "step": 9
+      },
+      "name": "script_note",
+      "tick": 111,
+      "type": "event"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 111,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 111,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_look_sensitivity_mouse/Prev"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 113,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 114,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 114,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_look_sensitivity_gamepad/Prev"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 116,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 117,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 117,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_invert_look_y_mouse/Toggle"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 119,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 120,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 120,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_invert_look_y_gamepad/Toggle"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 122,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 123,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 123,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_special_screen_effect/Toggle"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 125,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 126,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 126,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_search_field_of_view/Prev"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 128,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 129,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 129,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_search_move_speed_percent/Prev"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 131,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 132,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 132,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_dialogue_text_speed_scale/Prev"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 134,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 135,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 135,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/GeneralPage/Row_dialogue_ignore_user_text_speed/Toggle"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 137,
+      "type": "input"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 138,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 138,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/DefaultsButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 140,
+      "type": "input"
+     },
+     {
+      "action": "Right",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Right",
+      "state": "press",
+      "tick": 141,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 141,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/ConfirmButton"
+     },
+     {
+      "action": "Right",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Right",
+      "state": "release",
+      "tick": 143,
+      "type": "input"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 144,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 144,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/ConfirmOverlay/ConfirmNoButton"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 146,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Left -> YES, Enter applies: outcome ok, settings save written",
+       "state": "settings",
+       "step": 10
+      },
+      "name": "script_note",
+      "tick": 147,
+      "type": "event"
+     },
+     {
+      "action": "Left",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Left",
+      "state": "press",
+      "tick": 147,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 147,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/ConfirmOverlay/ConfirmYesButton"
+     },
+     {
+      "action": "Left",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Left",
+      "state": "release",
+      "tick": 149,
+      "type": "input"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 150,
+      "type": "input"
+     },
+     {
+      "data": {
+       "dirty_after": 0,
+       "language_after": "ja",
+       "language_before": "ja",
+       "outcome": "ok"
+      },
+      "name": "settings_applied",
+      "tick": 150,
+      "type": "event"
+     },
+     {
+      "action": "save",
+      "result": "ok",
+      "sha256": "3f8a358c66e96bdb1627097cfcbc59ab5961b5b391f3e7bf23ed7113e2d8df69",
+      "size": 1142,
+      "slot": "settings",
+      "tick": 150,
+      "type": "save"
+     },
+     {
+      "focus": true,
+      "screen": "settings",
+      "tick": 150,
+      "type": "ui",
+      "visible": true,
+      "widget": "SettingsRoot/MainContent/ConfirmButton"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "release",
+      "tick": 152,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Cancel closes settings and pops back to Title (focus preserved on Settings)",
+       "state": "settings",
+       "step": 11
+      },
+      "name": "script_note",
+      "tick": 153,
+      "type": "event"
+     },
+     {
+      "action": "Cancel",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Backspace",
+      "state": "press",
+      "tick": 153,
+      "type": "input"
+     },
+     {
+      "data": {
+       "from": "title",
+       "language": "ja",
+       "ui_language": "ja"
+      },
+      "name": "settings_closed",
+      "tick": 153,
+      "type": "event"
+     },
+     {
+      "from": "settings",
+      "phase": "pop",
+      "raw": "title",
+      "screen": "title",
+      "stack_depth": 1,
+      "tick": 153,
+      "type": "state"
+     },
+     {
+      "data": {
+       "continue_enabled": false,
+       "continue_label": "コンティニュー",
+       "exit_label": "ゲーム終了",
+       "language": "ja",
+       "new_game_label": "ニューゲーム",
+       "settings_label": "設定"
+      },
+      "name": "title_entered",
+      "tick": 153,
+      "type": "event"
+     },
+     {
+      "action": "Cancel",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Backspace",
+      "state": "release",
+      "tick": 155,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Back on Title with focus preserved on the Settings button",
+       "state": "title",
+       "step": 12
+      },
+      "name": "script_note",
+      "tick": 156,
+      "type": "event"
+     },
+     {
+      "data": {
+       "note": "Settings -> Quit Game",
+       "state": "title",
+       "step": 13
+      },
+      "name": "script_note",
+      "tick": 157,
+      "type": "event"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "press",
+      "tick": 157,
+      "type": "input"
+     },
+     {
+      "focus": true,
+      "screen": "title",
+      "tick": 157,
+      "type": "ui",
+      "visible": true,
+      "widget": "Root/VerticalBox_0/Button_Exit/NavButton"
+     },
+     {
+      "action": "Down",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Down",
+      "state": "release",
+      "tick": 159,
+      "type": "input"
+     },
+     {
+      "data": {
+       "note": "Quit Game -> quit",
+       "state": "title",
+       "step": 14
+      },
+      "name": "script_note",
+      "tick": 160,
+      "type": "event"
+     },
+     {
+      "action": "Confirm",
+      "action_set": "GameControls",
+      "device": "keyboard",
+      "key": "Enter",
+      "state": "press",
+      "tick": 160,
+      "type": "input"
+     },
+     {
+      "data": {
+       "action": "exit",
+       "focus": "Root/VerticalBox_0/Button_Exit/NavButton"
+      },
+      "name": "title_action",
+      "tick": 160,
+      "type": "event"
+     },
+     {
+      "counters": {
+       "assets_loaded": 1,
+       "events": 32,
+       "input_presses": 31,
+       "input_releases": 30,
+       "language_select_confirms": 1,
+       "logo_skips": 1,
+       "notice_skips": 1,
+       "save_writes": 2,
+       "saves": 4,
+       "script_keys": 31,
+       "script_notes": 15,
+       "settings_applies": 1,
+       "settings_opens": 1,
+       "snapshots": 6,
+       "states": 7,
+       "ticks": 161,
+       "title_actions": 2,
+       "ui": 23,
+       "videos": 2
+      },
+      "final_screen": "title",
+      "result": "quit",
+      "tick": 160,
+      "type": "summary"
+     }
+    ],
+    "transitions": [
+     {
+      "phase": "enter",
+      "raw": "boot_checks",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 0,
+      "type": "state"
+     },
+     {
+      "from": "boot",
+      "phase": "replace",
+      "raw": "language_select",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 11,
+      "type": "state"
+     },
+     {
+      "from": "boot",
+      "phase": "replace",
+      "raw": "boot_notice",
+      "screen": "boot",
+      "stack_depth": 1,
+      "tick": 31,
+      "type": "state"
+     },
+     {
+      "from": "boot",
+      "phase": "replace",
+      "raw": "boot_logo",
+      "screen": "video",
+      "stack_depth": 1,
+      "tick": 61,
+      "type": "state"
+     },
+     {
+      "from": "video",
+      "phase": "replace",
+      "raw": "title",
+      "screen": "title",
+      "stack_depth": 1,
+      "tick": 91,
+      "type": "state"
+     },
+     {
+      "from": "title",
+      "phase": "push",
+      "raw": "settings",
+      "screen": "settings",
+      "stack_depth": 2,
+      "tick": 98,
+      "type": "state"
+     },
+     {
+      "from": "settings",
+      "phase": "pop",
+      "raw": "title",
+      "screen": "title",
+      "stack_depth": 1,
+      "tick": 153,
+      "type": "state"
+     }
+    ],
+    "snapshots_decoded": [
+     {
+      "file": "01_language_select.json",
+      "bytes": 15410,
+      "nodes": 84,
+      "keys": [
+       "counts",
+       "focus",
+       "label",
+       "language",
+       "nodes",
+       "phase",
+       "scenario",
+       "schema",
+       "screen",
+       "tick"
+      ]
+     },
+     {
+      "file": "02_boot_notice.json",
+      "bytes": 2697,
+      "nodes": 12,
+      "keys": [
+       "counts",
+       "focus",
+       "label",
+       "language",
+       "nodes",
+       "phase",
+       "scenario",
+       "schema",
+       "screen",
+       "tick"
+      ]
+     },
+     {
+      "file": "03_boot_logo.json",
+      "bytes": 755,
+      "nodes": 4,
+      "keys": [
+       "counts",
+       "focus",
+       "label",
+       "language",
+       "nodes",
+       "phase",
+       "scenario",
+       "schema",
+       "screen",
+       "tick"
+      ]
+     },
+     {
+      "file": "04_title.json",
+      "bytes": 12452,
+      "nodes": 73,
+      "keys": [
+       "counts",
+       "focus",
+       "label",
+       "language",
+       "nodes",
+       "phase",
+       "scenario",
+       "schema",
+       "screen",
+       "tick"
+      ]
+     },
+     {
+      "file": "05_settings.json",
+      "bytes": 26292,
+      "nodes": 143,
+      "keys": [
+       "counts",
+       "focus",
+       "label",
+       "language",
+       "nodes",
+       "phase",
+       "scenario",
+       "schema",
+       "screen",
+       "tick"
+      ]
+     },
+     {
+      "file": "06_title.json",
+      "bytes": 12453,
+      "nodes": 73,
+      "keys": [
+       "counts",
+       "focus",
+       "label",
+       "language",
+       "nodes",
+       "phase",
+       "scenario",
+       "schema",
+       "screen",
+       "tick"
+      ]
+     }
+    ]
+   }
+  },
+  "frames": [
+   {
+    "name": "t0001",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0001\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "f7b150055fbaba640131a48adddb151663ecdb59d50fc6e7f32594c46825b51a",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 34.373,
+     "std_luma": 48.368,
+     "max_luma": 255,
+     "lit16_ratio": 0.50425,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "e038de807068d7dd"
+    }
+   },
+   {
+    "name": "t0002",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0002\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "f7b150055fbaba640131a48adddb151663ecdb59d50fc6e7f32594c46825b51a",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 34.373,
+     "std_luma": 48.368,
+     "max_luma": 255,
+     "lit16_ratio": 0.50425,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "e038de807068d7dd"
+    }
+   },
+   {
+    "name": "t0003",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0003\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "1dafda2682c416bf2707c274ea3bb60bbab8752c63d0523444bbca2cff647b24",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 32.607,
+     "std_luma": 45.681,
+     "max_luma": 255,
+     "lit16_ratio": 0.50456,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "6610e0b6edeb6abd"
+    }
+   },
+   {
+    "name": "t0010",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0010\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "62376c95b20153430c06f82b51bfa0867d757a05a793028461aa4fec9d620cbb",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 32.931,
+     "std_luma": 46.253,
+     "max_luma": 255,
+     "lit16_ratio": 0.50456,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "9260c6953a24fa82"
+    }
+   },
+   {
+    "name": "t0047",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0047\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "f47069cecd5d44a63091f941b778e803de8e7feaeb12a0ec6e99ccf5c3ff8022",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 34.635,
+     "std_luma": 49.12,
+     "max_luma": 255,
+     "lit16_ratio": 0.50456,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "4b27f22cd27b0192"
+    }
+   },
+   {
+    "name": "t0048",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0048\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "de7749f35e27c521693aa449d4d4ece661c63d4c67eaaa85a4744579d1473329",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 28.4,
+     "std_luma": 37.1,
+     "max_luma": 255,
+     "lit16_ratio": 0.50457,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "f6c966c979ac0f17"
+    }
+   },
+   {
+    "name": "t0060",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\frames\\t0060\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "1ce976d3e90fa6899c705c92d2401ec3f186a38486d0d3ba9dffbd35b6c6b807",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 28.407,
+     "std_luma": 37.113,
+     "max_luma": 255,
+     "lit16_ratio": 0.50457,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "3a40e68c1f7f50c4"
+    }
+   },
+   {
+    "name": "dg_runtime_2500",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\dg_runtime_2500\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "e1ab92b619219266574b50c11a57f58a5f1cb64139998d5ccd8055ac88ad237a",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 33.005,
+     "std_luma": 46.401,
+     "max_luma": 255,
+     "lit16_ratio": 0.5059,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "05e84b94a6e4d884"
+    }
+   },
+   {
+    "name": "dg_runtime_title_skip",
+    "path": "C:\\dgps4-a55\\work\\par01_e_agent55\\dg_runtime_title_skip\\frame.ppm",
+    "bytes": 1555215,
+    "sha256": "0aac6ea5163897e4993b4e20640e68473f4d0d770a75d2a1c0779b52dd5bdfc9",
+    "stats": {
+     "width": 960,
+     "height": 540,
+     "mean_luma": 36.252,
+     "std_luma": 52.613,
+     "max_luma": 255,
+     "lit16_ratio": 0.50944,
+     "nonzero_luma_ratio": 1.0,
+     "nonzero_rgb_ratio": 1.0,
+     "frame_sha256_rgb16": "11ad6c7deaf51935"
+    }
+   }
+  ],
+  "pairs": [
+   {
+    "orig": "001_01_lang_select",
+    "port": "dg_runtime_2500",
+    "dimensions_match": true,
+    "diff": {
+     "mad_luma": 38.465,
+     "max_luma_delta": 255.0,
+     "changed_pixel_ratio_luma": 0.99973,
+     "changed_rgb_ratio": 1.0,
+     "mad_rgb3": 38.672
+    }
+   },
+   {
+    "orig": "003_03_legal_notice",
+    "port": "t0010",
+    "dimensions_match": true,
+    "diff": {
+     "mad_luma": 37.858,
+     "max_luma_delta": 255.0,
+     "changed_pixel_ratio_luma": 0.99988,
+     "changed_rgb_ratio": 1.0,
+     "mad_rgb3": 39.43
+    }
+   },
+   {
+    "orig": "005_04b_boot_video_card",
+    "port": "t0060",
+    "dimensions_match": true,
+    "diff": {
+     "mad_luma": 47.528,
+     "max_luma_delta": 254.0,
+     "changed_pixel_ratio_luma": 0.99851,
+     "changed_rgb_ratio": 1.0,
+     "mad_rgb3": 67.708
+    }
+   },
+   {
+    "orig": "006_05_title",
+    "port": "dg_runtime_title_skip",
+    "dimensions_match": true,
+    "diff": {
+     "mad_luma": 36.999,
+     "max_luma_delta": 255.0,
+     "changed_pixel_ratio_luma": 0.98286,
+     "changed_rgb_ratio": 1.0,
+     "mad_rgb3": 39.752
+    }
+   },
+   {
+    "orig": "004_04_splash_alliance",
+    "port": "t0001",
+    "dimensions_match": true,
+    "diff": {
+     "mad_luma": 215.264,
+     "max_luma_delta": 241.0,
+     "changed_pixel_ratio_luma": 0.99967,
+     "changed_rgb_ratio": 0.99968,
+     "mad_rgb3": 216.328
+    }
+   }
+  ],
+  "logo_movie_frame_checks": {
+   "available": true,
+   "frames_dir": "C:\\dgps4-a55\\work\\par01_e_agent55\\logo_scan",
+   "frame_count": 81,
+   "frame_sha256": {
+    "f001.png": "f58c04125ab3abbf23e9730957ee5c507e3f48acae1c0cdfa346515f6ab1d0d6",
+    "f002.png": "5a55b0fb33de58c535799bf466381db08521fbee7e8243be8d0a3d798a0986ac",
+    "f003.png": "dfd626b3b97002c4f37a85d79334aef70ca2343c338bc3486d44d77b1195bfc4"
+   },
+   "best_matches_004": [
+    {
+     "file": "f001.png",
+     "t_seconds": 0.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.69,
+     "lit16_ratio": 1.0,
+     "mad_vs_004": 3.861,
+     "mad_vs_005": 200.204,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 249.69,
+      "std_luma": 14.891,
+      "max_luma": 255,
+      "lit16_ratio": 1.0,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "5c495c624431e25d"
+     }
+    },
+    {
+     "file": "f003.png",
+     "t_seconds": 1.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.439,
+     "lit16_ratio": 1.0,
+     "mad_vs_004": 4.561,
+     "mad_vs_005": 199.953,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 249.439,
+      "std_luma": 15.268,
+      "max_luma": 255,
+      "lit16_ratio": 1.0,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "6a72ed8b19682ffc"
+     }
+    },
+    {
+     "file": "f002.png",
+     "t_seconds": 0.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.965,
+     "lit16_ratio": 1.0,
+     "mad_vs_004": 5.367,
+     "mad_vs_005": 200.478,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 249.965,
+      "std_luma": 13.613,
+      "max_luma": 255,
+      "lit16_ratio": 1.0,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "537a12f976cc968d"
+     }
+    },
+    {
+     "file": "f004.png",
+     "t_seconds": 1.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 244.609,
+     "lit16_ratio": 0.99999,
+     "mad_vs_004": 9.822,
+     "mad_vs_005": 195.807,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 244.609,
+      "std_luma": 33.537,
+      "max_luma": 255,
+      "lit16_ratio": 0.99999,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "91fb6217f61f89d6"
+     }
+    },
+    {
+     "file": "f042.png",
+     "t_seconds": 20.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 159.167,
+     "lit16_ratio": 0.9919,
+     "mad_vs_004": 93.266,
+     "mad_vs_005": 114.067,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 159.167,
+      "std_luma": 50.755,
+      "max_luma": 255,
+      "lit16_ratio": 0.9919,
+      "nonzero_luma_ratio": 0.9968,
+      "nonzero_rgb_ratio": 0.99741,
+      "frame_sha256_rgb16": "08ce5fd1d31e1fa4"
+     }
+    }
+   ],
+   "best_matches_005": [
+    {
+     "file": "f062.png",
+     "t_seconds": 30.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 37.414,
+     "lit16_ratio": 0.93514,
+     "mad_vs_004": 212.375,
+     "mad_vs_005": 37.429,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 37.414,
+      "std_luma": 19.453,
+      "max_luma": 255,
+      "lit16_ratio": 0.93514,
+      "nonzero_luma_ratio": 0.99579,
+      "nonzero_rgb_ratio": 0.99848,
+      "frame_sha256_rgb16": "974e3a886e7512b9"
+     }
+    },
+    {
+     "file": "f071.png",
+     "t_seconds": 35.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 31.329,
+     "lit16_ratio": 0.88062,
+     "mad_vs_004": 218.313,
+     "mad_vs_005": 37.533,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 31.329,
+      "std_luma": 10.108,
+      "max_luma": 52,
+      "lit16_ratio": 0.88062,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "4f112aeea4831e59"
+     }
+    },
+    {
+     "file": "f008.png",
+     "t_seconds": 3.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 36.601,
+     "lit16_ratio": 0.68184,
+     "mad_vs_004": 213.13,
+     "mad_vs_005": 39.264,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 36.601,
+      "std_luma": 26.124,
+      "max_luma": 79,
+      "lit16_ratio": 0.68184,
+      "nonzero_luma_ratio": 0.9907,
+      "nonzero_rgb_ratio": 0.99726,
+      "frame_sha256_rgb16": "a51befab5a1bf5fb"
+     }
+    },
+    {
+     "file": "f026.png",
+     "t_seconds": 12.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 55.907,
+     "lit16_ratio": 0.97729,
+     "mad_vs_004": 193.709,
+     "mad_vs_005": 39.971,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 55.907,
+      "std_luma": 27.717,
+      "max_luma": 255,
+      "lit16_ratio": 0.97729,
+      "nonzero_luma_ratio": 0.99714,
+      "nonzero_rgb_ratio": 0.99897,
+      "frame_sha256_rgb16": "659a4a683a9ded61"
+     }
+    },
+    {
+     "file": "f064.png",
+     "t_seconds": 31.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 24.274,
+     "lit16_ratio": 0.82753,
+     "mad_vs_004": 225.336,
+     "mad_vs_005": 41.374,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 24.274,
+      "std_luma": 20.491,
+      "max_luma": 255,
+      "lit16_ratio": 0.82753,
+      "nonzero_luma_ratio": 0.99416,
+      "nonzero_rgb_ratio": 0.99827,
+      "frame_sha256_rgb16": "c3cbc33171ead583"
+     }
+    }
+   ],
+   "frames": [
+    {
+     "file": "f001.png",
+     "t_seconds": 0.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.69,
+     "lit16_ratio": 1.0,
+     "mad_vs_004": 3.861,
+     "mad_vs_005": 200.204,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 249.69,
+      "std_luma": 14.891,
+      "max_luma": 255,
+      "lit16_ratio": 1.0,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "5c495c624431e25d"
+     }
+    },
+    {
+     "file": "f002.png",
+     "t_seconds": 0.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.965,
+     "lit16_ratio": 1.0,
+     "mad_vs_004": 5.367,
+     "mad_vs_005": 200.478,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 249.965,
+      "std_luma": 13.613,
+      "max_luma": 255,
+      "lit16_ratio": 1.0,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "537a12f976cc968d"
+     }
+    },
+    {
+     "file": "f003.png",
+     "t_seconds": 1.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 249.439,
+     "lit16_ratio": 1.0,
+     "mad_vs_004": 4.561,
+     "mad_vs_005": 199.953,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 249.439,
+      "std_luma": 15.268,
+      "max_luma": 255,
+      "lit16_ratio": 1.0,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "6a72ed8b19682ffc"
+     }
+    },
+    {
+     "file": "f004.png",
+     "t_seconds": 1.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 244.609,
+     "lit16_ratio": 0.99999,
+     "mad_vs_004": 9.822,
+     "mad_vs_005": 195.807,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 244.609,
+      "std_luma": 33.537,
+      "max_luma": 255,
+      "lit16_ratio": 0.99999,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "91fb6217f61f89d6"
+     }
+    },
+    {
+     "file": "f005.png",
+     "t_seconds": 2.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 31.863,
+     "lit16_ratio": 0.35684,
+     "mad_vs_004": 217.746,
+     "mad_vs_005": 51.951,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 31.863,
+      "std_luma": 47.209,
+      "max_luma": 188,
+      "lit16_ratio": 0.35684,
+      "nonzero_luma_ratio": 0.9832,
+      "nonzero_rgb_ratio": 0.99246,
+      "frame_sha256_rgb16": "8c3130fd2a4c9ed9"
+     }
+    },
+    {
+     "file": "f006.png",
+     "t_seconds": 2.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 52.657,
+     "lit16_ratio": 0.55771,
+     "mad_vs_004": 197.026,
+     "mad_vs_005": 48.419,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 52.657,
+      "std_luma": 50.21,
+      "max_luma": 243,
+      "lit16_ratio": 0.55771,
+      "nonzero_luma_ratio": 0.99077,
+      "nonzero_rgb_ratio": 0.99582,
+      "frame_sha256_rgb16": "878399e00f1ee058"
+     }
+    },
+    {
+     "file": "f007.png",
+     "t_seconds": 3.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 23.144,
+     "lit16_ratio": 0.4168,
+     "mad_vs_004": 226.48,
+     "mad_vs_005": 46.615,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 23.144,
+      "std_luma": 26.219,
+      "max_luma": 249,
+      "lit16_ratio": 0.4168,
+      "nonzero_luma_ratio": 0.99295,
+      "nonzero_rgb_ratio": 0.99804,
+      "frame_sha256_rgb16": "ce11030c7e1c8468"
+     }
+    },
+    {
+     "file": "f008.png",
+     "t_seconds": 3.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 36.601,
+     "lit16_ratio": 0.68184,
+     "mad_vs_004": 213.13,
+     "mad_vs_005": 39.264,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 36.601,
+      "std_luma": 26.124,
+      "max_luma": 79,
+      "lit16_ratio": 0.68184,
+      "nonzero_luma_ratio": 0.9907,
+      "nonzero_rgb_ratio": 0.99726,
+      "frame_sha256_rgb16": "a51befab5a1bf5fb"
+     }
+    },
+    {
+     "file": "f009.png",
+     "t_seconds": 4.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 14.067,
+     "lit16_ratio": 0.36382,
+     "mad_vs_004": 235.542,
+     "mad_vs_005": 46.2,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 14.067,
+      "std_luma": 17.811,
+      "max_luma": 62,
+      "lit16_ratio": 0.36382,
+      "nonzero_luma_ratio": 0.97132,
+      "nonzero_rgb_ratio": 0.98503,
+      "frame_sha256_rgb16": "aed30c854343392d"
+     }
+    },
+    {
+     "file": "f010.png",
+     "t_seconds": 4.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 69.698,
+     "lit16_ratio": 0.842,
+     "mad_vs_004": 180.794,
+     "mad_vs_005": 41.879,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 69.698,
+      "std_luma": 49.084,
+      "max_luma": 242,
+      "lit16_ratio": 0.842,
+      "nonzero_luma_ratio": 0.98211,
+      "nonzero_rgb_ratio": 0.98943,
+      "frame_sha256_rgb16": "fa546fa10df68efa"
+     }
+    },
+    {
+     "file": "f011.png",
+     "t_seconds": 5.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 49.502,
+     "lit16_ratio": 0.50205,
+     "mad_vs_004": 200.475,
+     "mad_vs_005": 54.584,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 49.502,
+      "std_luma": 58.91,
+      "max_luma": 255,
+      "lit16_ratio": 0.50205,
+      "nonzero_luma_ratio": 0.99148,
+      "nonzero_rgb_ratio": 0.99684,
+      "frame_sha256_rgb16": "26ad45ffe84df787"
+     }
+    },
+    {
+     "file": "f012.png",
+     "t_seconds": 5.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 63.249,
+     "lit16_ratio": 0.62155,
+     "mad_vs_004": 188.277,
+     "mad_vs_005": 55.751,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 63.249,
+      "std_luma": 67.89,
+      "max_luma": 255,
+      "lit16_ratio": 0.62155,
+      "nonzero_luma_ratio": 0.99286,
+      "nonzero_rgb_ratio": 0.9977,
+      "frame_sha256_rgb16": "d7328cb316a5dd64"
+     }
+    },
+    {
+     "file": "f013.png",
+     "t_seconds": 6.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 108.402,
+     "lit16_ratio": 0.95761,
+     "mad_vs_004": 143.136,
+     "mad_vs_005": 70.302,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 108.402,
+      "std_luma": 55.686,
+      "max_luma": 254,
+      "lit16_ratio": 0.95761,
+      "nonzero_luma_ratio": 0.99306,
+      "nonzero_rgb_ratio": 0.99643,
+      "frame_sha256_rgb16": "cda2851826a6add8"
+     }
+    },
+    {
+     "file": "f014.png",
+     "t_seconds": 6.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 104.593,
+     "lit16_ratio": 0.95334,
+     "mad_vs_004": 146.849,
+     "mad_vs_005": 67.751,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 104.593,
+      "std_luma": 55.425,
+      "max_luma": 255,
+      "lit16_ratio": 0.95334,
+      "nonzero_luma_ratio": 0.99292,
+      "nonzero_rgb_ratio": 0.99678,
+      "frame_sha256_rgb16": "e25a31572853a0e2"
+     }
+    },
+    {
+     "file": "f015.png",
+     "t_seconds": 7.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 111.69,
+     "lit16_ratio": 0.9538,
+     "mad_vs_004": 140.115,
+     "mad_vs_005": 74.531,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 111.69,
+      "std_luma": 58.024,
+      "max_luma": 255,
+      "lit16_ratio": 0.9538,
+      "nonzero_luma_ratio": 0.99289,
+      "nonzero_rgb_ratio": 0.99686,
+      "frame_sha256_rgb16": "d0f46a7abffc3f40"
+     }
+    },
+    {
+     "file": "f016.png",
+     "t_seconds": 7.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 107.178,
+     "lit16_ratio": 0.95326,
+     "mad_vs_004": 144.46,
+     "mad_vs_005": 70.632,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 107.178,
+      "std_luma": 57.558,
+      "max_luma": 255,
+      "lit16_ratio": 0.95326,
+      "nonzero_luma_ratio": 0.99288,
+      "nonzero_rgb_ratio": 0.9966,
+      "frame_sha256_rgb16": "436c91bb3b8067b0"
+     }
+    },
+    {
+     "file": "f017.png",
+     "t_seconds": 8.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 60.337,
+     "lit16_ratio": 0.61308,
+     "mad_vs_004": 189.42,
+     "mad_vs_005": 55.138,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 60.337,
+      "std_luma": 58.1,
+      "max_luma": 218,
+      "lit16_ratio": 0.61308,
+      "nonzero_luma_ratio": 0.95569,
+      "nonzero_rgb_ratio": 0.97868,
+      "frame_sha256_rgb16": "0cd4d0e42b4806dc"
+     }
+    },
+    {
+     "file": "f018.png",
+     "t_seconds": 8.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 68.929,
+     "lit16_ratio": 0.62081,
+     "mad_vs_004": 180.907,
+     "mad_vs_005": 61.061,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 68.929,
+      "std_luma": 65.265,
+      "max_luma": 216,
+      "lit16_ratio": 0.62081,
+      "nonzero_luma_ratio": 0.96845,
+      "nonzero_rgb_ratio": 0.98483,
+      "frame_sha256_rgb16": "97a86b414ba5c0e1"
+     }
+    },
+    {
+     "file": "f019.png",
+     "t_seconds": 9.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 60.436,
+     "lit16_ratio": 0.65203,
+     "mad_vs_004": 189.443,
+     "mad_vs_005": 52.664,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 60.436,
+      "std_luma": 56.259,
+      "max_luma": 255,
+      "lit16_ratio": 0.65203,
+      "nonzero_luma_ratio": 0.99276,
+      "nonzero_rgb_ratio": 0.9959,
+      "frame_sha256_rgb16": "e000747512d80582"
+     }
+    },
+    {
+     "file": "f020.png",
+     "t_seconds": 9.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 62.731,
+     "lit16_ratio": 0.681,
+     "mad_vs_004": 187.509,
+     "mad_vs_005": 51.41,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 62.731,
+      "std_luma": 56.797,
+      "max_luma": 255,
+      "lit16_ratio": 0.681,
+      "nonzero_luma_ratio": 0.99382,
+      "nonzero_rgb_ratio": 0.99698,
+      "frame_sha256_rgb16": "2aac719566efd6d8"
+     }
+    },
+    {
+     "file": "f021.png",
+     "t_seconds": 10.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 26.426,
+     "lit16_ratio": 0.64612,
+     "mad_vs_004": 223.198,
+     "mad_vs_005": 44.479,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 26.426,
+      "std_luma": 33.41,
+      "max_luma": 255,
+      "lit16_ratio": 0.64612,
+      "nonzero_luma_ratio": 0.99941,
+      "nonzero_rgb_ratio": 0.9995,
+      "frame_sha256_rgb16": "a0bbcae72fce0156"
+     }
+    },
+    {
+     "file": "f022.png",
+     "t_seconds": 10.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 25.458,
+     "lit16_ratio": 0.58062,
+     "mad_vs_004": 224.176,
+     "mad_vs_005": 45.021,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 25.458,
+      "std_luma": 33.593,
+      "max_luma": 255,
+      "lit16_ratio": 0.58062,
+      "nonzero_luma_ratio": 0.99916,
+      "nonzero_rgb_ratio": 0.99927,
+      "frame_sha256_rgb16": "702c7e54bafe5e84"
+     }
+    },
+    {
+     "file": "f023.png",
+     "t_seconds": 11.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 27.672,
+     "lit16_ratio": 0.64063,
+     "mad_vs_004": 221.965,
+     "mad_vs_005": 45.454,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 27.672,
+      "std_luma": 35.041,
+      "max_luma": 255,
+      "lit16_ratio": 0.64063,
+      "nonzero_luma_ratio": 0.9992,
+      "nonzero_rgb_ratio": 0.99934,
+      "frame_sha256_rgb16": "057afd5fa1495a25"
+     }
+    },
+    {
+     "file": "f024.png",
+     "t_seconds": 11.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 18.668,
+     "lit16_ratio": 0.60764,
+     "mad_vs_004": 231.126,
+     "mad_vs_005": 42.467,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 18.668,
+      "std_luma": 16.085,
+      "max_luma": 255,
+      "lit16_ratio": 0.60764,
+      "nonzero_luma_ratio": 0.99367,
+      "nonzero_rgb_ratio": 0.99734,
+      "frame_sha256_rgb16": "78f9888929a70cae"
+     }
+    },
+    {
+     "file": "f025.png",
+     "t_seconds": 12.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 19.771,
+     "lit16_ratio": 0.61283,
+     "mad_vs_004": 229.961,
+     "mad_vs_005": 42.057,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 19.771,
+      "std_luma": 15.619,
+      "max_luma": 255,
+      "lit16_ratio": 0.61283,
+      "nonzero_luma_ratio": 0.99298,
+      "nonzero_rgb_ratio": 0.99653,
+      "frame_sha256_rgb16": "5ff0bf4655442c57"
+     }
+    },
+    {
+     "file": "f026.png",
+     "t_seconds": 12.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 55.907,
+     "lit16_ratio": 0.97729,
+     "mad_vs_004": 193.709,
+     "mad_vs_005": 39.971,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 55.907,
+      "std_luma": 27.717,
+      "max_luma": 255,
+      "lit16_ratio": 0.97729,
+      "nonzero_luma_ratio": 0.99714,
+      "nonzero_rgb_ratio": 0.99897,
+      "frame_sha256_rgb16": "659a4a683a9ded61"
+     }
+    },
+    {
+     "file": "f027.png",
+     "t_seconds": 13.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 54.572,
+     "lit16_ratio": 0.9754,
+     "mad_vs_004": 195.173,
+     "mad_vs_005": 43.972,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 54.572,
+      "std_luma": 31.427,
+      "max_luma": 255,
+      "lit16_ratio": 0.9754,
+      "nonzero_luma_ratio": 0.99668,
+      "nonzero_rgb_ratio": 0.99868,
+      "frame_sha256_rgb16": "4e1bd6a604900755"
+     }
+    },
+    {
+     "file": "f028.png",
+     "t_seconds": 13.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 55.99,
+     "lit16_ratio": 0.97518,
+     "mad_vs_004": 193.685,
+     "mad_vs_005": 44.387,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 55.99,
+      "std_luma": 32.327,
+      "max_luma": 255,
+      "lit16_ratio": 0.97518,
+      "nonzero_luma_ratio": 0.99696,
+      "nonzero_rgb_ratio": 0.99898,
+      "frame_sha256_rgb16": "70eebe32f546513b"
+     }
+    },
+    {
+     "file": "f029.png",
+     "t_seconds": 14.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 56.283,
+     "lit16_ratio": 0.96548,
+     "mad_vs_004": 193.399,
+     "mad_vs_005": 43.328,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 56.283,
+      "std_luma": 32.619,
+      "max_luma": 255,
+      "lit16_ratio": 0.96548,
+      "nonzero_luma_ratio": 0.99727,
+      "nonzero_rgb_ratio": 0.9991,
+      "frame_sha256_rgb16": "33d3ed2f543c0930"
+     }
+    },
+    {
+     "file": "f030.png",
+     "t_seconds": 14.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 93.934,
+     "lit16_ratio": 0.9158,
+     "mad_vs_004": 156.835,
+     "mad_vs_005": 70.527,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 93.934,
+      "std_luma": 60.087,
+      "max_luma": 255,
+      "lit16_ratio": 0.9158,
+      "nonzero_luma_ratio": 0.99825,
+      "nonzero_rgb_ratio": 0.99922,
+      "frame_sha256_rgb16": "4338af6f3a0f845b"
+     }
+    },
+    {
+     "file": "f031.png",
+     "t_seconds": 15.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 97.302,
+     "lit16_ratio": 0.92591,
+     "mad_vs_004": 153.433,
+     "mad_vs_005": 71.437,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 97.302,
+      "std_luma": 57.52,
+      "max_luma": 255,
+      "lit16_ratio": 0.92591,
+      "nonzero_luma_ratio": 0.99851,
+      "nonzero_rgb_ratio": 0.99944,
+      "frame_sha256_rgb16": "5994caf014c086d1"
+     }
+    },
+    {
+     "file": "f032.png",
+     "t_seconds": 15.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 59.348,
+     "lit16_ratio": 0.61865,
+     "mad_vs_004": 190.3,
+     "mad_vs_005": 54.628,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 59.348,
+      "std_luma": 57.556,
+      "max_luma": 221,
+      "lit16_ratio": 0.61865,
+      "nonzero_luma_ratio": 0.96443,
+      "nonzero_rgb_ratio": 0.98496,
+      "frame_sha256_rgb16": "e9bc2a4bd4df4505"
+     }
+    },
+    {
+     "file": "f033.png",
+     "t_seconds": 16.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 72.48,
+     "lit16_ratio": 0.62632,
+     "mad_vs_004": 177.249,
+     "mad_vs_005": 64.258,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 72.48,
+      "std_luma": 69.609,
+      "max_luma": 227,
+      "lit16_ratio": 0.62632,
+      "nonzero_luma_ratio": 0.97677,
+      "nonzero_rgb_ratio": 0.99041,
+      "frame_sha256_rgb16": "70a9a4707eb572d8"
+     }
+    },
+    {
+     "file": "f034.png",
+     "t_seconds": 16.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 34.46,
+     "lit16_ratio": 0.70556,
+     "mad_vs_004": 215.574,
+     "mad_vs_005": 53.97,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 34.46,
+      "std_luma": 55.342,
+      "max_luma": 255,
+      "lit16_ratio": 0.70556,
+      "nonzero_luma_ratio": 0.99729,
+      "nonzero_rgb_ratio": 0.99858,
+      "frame_sha256_rgb16": "e39beeebd2df2420"
+     }
+    },
+    {
+     "file": "f035.png",
+     "t_seconds": 17.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 39.21,
+     "lit16_ratio": 0.71041,
+     "mad_vs_004": 210.672,
+     "mad_vs_005": 54.381,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 39.21,
+      "std_luma": 58.751,
+      "max_luma": 255,
+      "lit16_ratio": 0.71041,
+      "nonzero_luma_ratio": 0.99773,
+      "nonzero_rgb_ratio": 0.9991,
+      "frame_sha256_rgb16": "2727dd2bed302817"
+     }
+    },
+    {
+     "file": "f036.png",
+     "t_seconds": 17.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 42.605,
+     "lit16_ratio": 0.43143,
+     "mad_vs_004": 207.557,
+     "mad_vs_005": 67.21,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 42.605,
+      "std_luma": 69.417,
+      "max_luma": 255,
+      "lit16_ratio": 0.43143,
+      "nonzero_luma_ratio": 0.99007,
+      "nonzero_rgb_ratio": 0.99434,
+      "frame_sha256_rgb16": "868eeb3daccccebc"
+     }
+    },
+    {
+     "file": "f037.png",
+     "t_seconds": 18.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 40.712,
+     "lit16_ratio": 0.42945,
+     "mad_vs_004": 209.553,
+     "mad_vs_005": 66.088,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 40.712,
+      "std_luma": 68.63,
+      "max_luma": 255,
+      "lit16_ratio": 0.42945,
+      "nonzero_luma_ratio": 0.99032,
+      "nonzero_rgb_ratio": 0.99505,
+      "frame_sha256_rgb16": "97b50f0bda509272"
+     }
+    },
+    {
+     "file": "f038.png",
+     "t_seconds": 18.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 64.904,
+     "lit16_ratio": 0.9707,
+     "mad_vs_004": 185.337,
+     "mad_vs_005": 46.881,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 64.904,
+      "std_luma": 45.511,
+      "max_luma": 255,
+      "lit16_ratio": 0.9707,
+      "nonzero_luma_ratio": 0.99674,
+      "nonzero_rgb_ratio": 0.99811,
+      "frame_sha256_rgb16": "2614cb0a79ee4c07"
+     }
+    },
+    {
+     "file": "f039.png",
+     "t_seconds": 19.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 101.134,
+     "lit16_ratio": 0.84972,
+     "mad_vs_004": 149.502,
+     "mad_vs_005": 71.191,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 101.134,
+      "std_luma": 64.172,
+      "max_luma": 255,
+      "lit16_ratio": 0.84972,
+      "nonzero_luma_ratio": 0.99903,
+      "nonzero_rgb_ratio": 0.99937,
+      "frame_sha256_rgb16": "723ecf499ca3ac94"
+     }
+    },
+    {
+     "file": "f040.png",
+     "t_seconds": 19.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 141.013,
+     "lit16_ratio": 0.98867,
+     "mad_vs_004": 110.705,
+     "mad_vs_005": 96.754,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 141.013,
+      "std_luma": 48.721,
+      "max_luma": 255,
+      "lit16_ratio": 0.98867,
+      "nonzero_luma_ratio": 0.99743,
+      "nonzero_rgb_ratio": 0.99858,
+      "frame_sha256_rgb16": "802ebe7884763eef"
+     }
+    },
+    {
+     "file": "f041.png",
+     "t_seconds": 20.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 155.078,
+     "lit16_ratio": 0.99167,
+     "mad_vs_004": 97.238,
+     "mad_vs_005": 110.234,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 155.078,
+      "std_luma": 50.597,
+      "max_luma": 255,
+      "lit16_ratio": 0.99167,
+      "nonzero_luma_ratio": 0.9968,
+      "nonzero_rgb_ratio": 0.99736,
+      "frame_sha256_rgb16": "890ebe04df40b6f0"
+     }
+    },
+    {
+     "file": "f042.png",
+     "t_seconds": 20.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 159.167,
+     "lit16_ratio": 0.9919,
+     "mad_vs_004": 93.266,
+     "mad_vs_005": 114.067,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 159.167,
+      "std_luma": 50.755,
+      "max_luma": 255,
+      "lit16_ratio": 0.9919,
+      "nonzero_luma_ratio": 0.9968,
+      "nonzero_rgb_ratio": 0.99741,
+      "frame_sha256_rgb16": "08ce5fd1d31e1fa4"
+     }
+    },
+    {
+     "file": "f043.png",
+     "t_seconds": 21.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 66.198,
+     "lit16_ratio": 0.98429,
+     "mad_vs_004": 184.397,
+     "mad_vs_005": 65.928,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 66.198,
+      "std_luma": 65.026,
+      "max_luma": 255,
+      "lit16_ratio": 0.98429,
+      "nonzero_luma_ratio": 0.99945,
+      "nonzero_rgb_ratio": 0.9996,
+      "frame_sha256_rgb16": "af40c60ba32d3994"
+     }
+    },
+    {
+     "file": "f044.png",
+     "t_seconds": 21.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 39.382,
+     "lit16_ratio": 0.5477,
+     "mad_vs_004": 210.357,
+     "mad_vs_005": 47.67,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 39.382,
+      "std_luma": 45.152,
+      "max_luma": 255,
+      "lit16_ratio": 0.5477,
+      "nonzero_luma_ratio": 0.99792,
+      "nonzero_rgb_ratio": 0.99891,
+      "frame_sha256_rgb16": "3e90160c636a02c0"
+     }
+    },
+    {
+     "file": "f045.png",
+     "t_seconds": 22.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 42.881,
+     "lit16_ratio": 0.70417,
+     "mad_vs_004": 206.866,
+     "mad_vs_005": 49.121,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 42.881,
+      "std_luma": 48.002,
+      "max_luma": 255,
+      "lit16_ratio": 0.70417,
+      "nonzero_luma_ratio": 0.99896,
+      "nonzero_rgb_ratio": 0.99943,
+      "frame_sha256_rgb16": "beac3f7266857111"
+     }
+    },
+    {
+     "file": "f046.png",
+     "t_seconds": 22.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 40.729,
+     "lit16_ratio": 0.76572,
+     "mad_vs_004": 209.249,
+     "mad_vs_005": 49.348,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 40.729,
+      "std_luma": 46.082,
+      "max_luma": 255,
+      "lit16_ratio": 0.76572,
+      "nonzero_luma_ratio": 0.99853,
+      "nonzero_rgb_ratio": 0.99917,
+      "frame_sha256_rgb16": "97ee56da1a8dab4e"
+     }
+    },
+    {
+     "file": "f047.png",
+     "t_seconds": 23.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 83.682,
+     "lit16_ratio": 0.46181,
+     "mad_vs_004": 167.025,
+     "mad_vs_005": 91.348,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 83.682,
+      "std_luma": 86.591,
+      "max_luma": 255,
+      "lit16_ratio": 0.46181,
+      "nonzero_luma_ratio": 0.99331,
+      "nonzero_rgb_ratio": 0.99647,
+      "frame_sha256_rgb16": "5427b7207960d0f5"
+     }
+    },
+    {
+     "file": "f048.png",
+     "t_seconds": 23.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 81.217,
+     "lit16_ratio": 0.45435,
+     "mad_vs_004": 169.434,
+     "mad_vs_005": 90.096,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 81.217,
+      "std_luma": 86.103,
+      "max_luma": 255,
+      "lit16_ratio": 0.45435,
+      "nonzero_luma_ratio": 0.99227,
+      "nonzero_rgb_ratio": 0.99617,
+      "frame_sha256_rgb16": "4dbe2bac219d6c90"
+     }
+    },
+    {
+     "file": "f049.png",
+     "t_seconds": 24.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 75.02,
+     "lit16_ratio": 0.72552,
+     "mad_vs_004": 174.589,
+     "mad_vs_005": 59.706,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 75.02,
+      "std_luma": 54.047,
+      "max_luma": 255,
+      "lit16_ratio": 0.72552,
+      "nonzero_luma_ratio": 0.99596,
+      "nonzero_rgb_ratio": 0.99849,
+      "frame_sha256_rgb16": "c813b640f3258b93"
+     }
+    },
+    {
+     "file": "f050.png",
+     "t_seconds": 24.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 75.805,
+     "lit16_ratio": 0.7244,
+     "mad_vs_004": 174.006,
+     "mad_vs_005": 61.148,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 75.805,
+      "std_luma": 55.728,
+      "max_luma": 255,
+      "lit16_ratio": 0.7244,
+      "nonzero_luma_ratio": 0.99556,
+      "nonzero_rgb_ratio": 0.9984,
+      "frame_sha256_rgb16": "e7610213b9458e86"
+     }
+    },
+    {
+     "file": "f051.png",
+     "t_seconds": 25.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 78.504,
+     "lit16_ratio": 0.72899,
+     "mad_vs_004": 171.371,
+     "mad_vs_005": 64.454,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 78.504,
+      "std_luma": 59.019,
+      "max_luma": 255,
+      "lit16_ratio": 0.72899,
+      "nonzero_luma_ratio": 0.99732,
+      "nonzero_rgb_ratio": 0.99901,
+      "frame_sha256_rgb16": "85de6b3b0359c703"
+     }
+    },
+    {
+     "file": "f052.png",
+     "t_seconds": 25.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 69.377,
+     "lit16_ratio": 0.72563,
+     "mad_vs_004": 180.498,
+     "mad_vs_005": 60.028,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 69.377,
+      "std_luma": 55.75,
+      "max_luma": 255,
+      "lit16_ratio": 0.72563,
+      "nonzero_luma_ratio": 0.99707,
+      "nonzero_rgb_ratio": 0.99897,
+      "frame_sha256_rgb16": "911158de61b66dbb"
+     }
+    },
+    {
+     "file": "f053.png",
+     "t_seconds": 26.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 28.138,
+     "lit16_ratio": 0.49191,
+     "mad_vs_004": 221.889,
+     "mad_vs_005": 48.785,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 28.138,
+      "std_luma": 41.685,
+      "max_luma": 255,
+      "lit16_ratio": 0.49191,
+      "nonzero_luma_ratio": 0.99163,
+      "nonzero_rgb_ratio": 0.99576,
+      "frame_sha256_rgb16": "4c2970325892a84a"
+     }
+    },
+    {
+     "file": "f054.png",
+     "t_seconds": 26.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 33.302,
+     "lit16_ratio": 0.77539,
+     "mad_vs_004": 216.58,
+     "mad_vs_005": 42.14,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 33.302,
+      "std_luma": 31.658,
+      "max_luma": 255,
+      "lit16_ratio": 0.77539,
+      "nonzero_luma_ratio": 0.99835,
+      "nonzero_rgb_ratio": 0.99953,
+      "frame_sha256_rgb16": "b14b2035a271cb6c"
+     }
+    },
+    {
+     "file": "f055.png",
+     "t_seconds": 27.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 61.025,
+     "lit16_ratio": 0.61102,
+     "mad_vs_004": 189.106,
+     "mad_vs_005": 55.851,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 61.025,
+      "std_luma": 60.512,
+      "max_luma": 255,
+      "lit16_ratio": 0.61102,
+      "nonzero_luma_ratio": 0.93771,
+      "nonzero_rgb_ratio": 0.98084,
+      "frame_sha256_rgb16": "d05466b8ed62993b"
+     }
+    },
+    {
+     "file": "f056.png",
+     "t_seconds": 27.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 70.585,
+     "lit16_ratio": 0.62069,
+     "mad_vs_004": 179.669,
+     "mad_vs_005": 62.481,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 70.585,
+      "std_luma": 68.023,
+      "max_luma": 255,
+      "lit16_ratio": 0.62069,
+      "nonzero_luma_ratio": 0.97049,
+      "nonzero_rgb_ratio": 0.98722,
+      "frame_sha256_rgb16": "ea687ac6562dd7df"
+     }
+    },
+    {
+     "file": "f057.png",
+     "t_seconds": 28.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 48.668,
+     "lit16_ratio": 0.62664,
+     "mad_vs_004": 201.588,
+     "mad_vs_005": 53.312,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 48.668,
+      "std_luma": 54.492,
+      "max_luma": 255,
+      "lit16_ratio": 0.62664,
+      "nonzero_luma_ratio": 0.99867,
+      "nonzero_rgb_ratio": 0.99936,
+      "frame_sha256_rgb16": "e75c870ebe6544c5"
+     }
+    },
+    {
+     "file": "f058.png",
+     "t_seconds": 28.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 67.242,
+     "lit16_ratio": 0.95587,
+     "mad_vs_004": 183.11,
+     "mad_vs_005": 61.791,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 67.242,
+      "std_luma": 65.581,
+      "max_luma": 255,
+      "lit16_ratio": 0.95587,
+      "nonzero_luma_ratio": 0.99916,
+      "nonzero_rgb_ratio": 0.99973,
+      "frame_sha256_rgb16": "bacb338286bdaaa8"
+     }
+    },
+    {
+     "file": "f059.png",
+     "t_seconds": 29.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 64.811,
+     "lit16_ratio": 0.96781,
+     "mad_vs_004": 185.213,
+     "mad_vs_005": 49.784,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 64.811,
+      "std_luma": 50.553,
+      "max_luma": 255,
+      "lit16_ratio": 0.96781,
+      "nonzero_luma_ratio": 0.99897,
+      "nonzero_rgb_ratio": 0.99977,
+      "frame_sha256_rgb16": "3c216e07902955d6"
+     }
+    },
+    {
+     "file": "f060.png",
+     "t_seconds": 29.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 42.059,
+     "lit16_ratio": 0.9555,
+     "mad_vs_004": 207.83,
+     "mad_vs_005": 44.01,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 42.059,
+      "std_luma": 38.498,
+      "max_luma": 255,
+      "lit16_ratio": 0.9555,
+      "nonzero_luma_ratio": 0.99991,
+      "nonzero_rgb_ratio": 0.99999,
+      "frame_sha256_rgb16": "ca9f93d4e8611cfe"
+     }
+    },
+    {
+     "file": "f061.png",
+     "t_seconds": 30.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 82.348,
+     "lit16_ratio": 0.94392,
+     "mad_vs_004": 167.575,
+     "mad_vs_005": 62.489,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 82.348,
+      "std_luma": 64.491,
+      "max_luma": 255,
+      "lit16_ratio": 0.94392,
+      "nonzero_luma_ratio": 0.99806,
+      "nonzero_rgb_ratio": 0.99917,
+      "frame_sha256_rgb16": "833b588974253f11"
+     }
+    },
+    {
+     "file": "f062.png",
+     "t_seconds": 30.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 37.414,
+     "lit16_ratio": 0.93514,
+     "mad_vs_004": 212.375,
+     "mad_vs_005": 37.429,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 37.414,
+      "std_luma": 19.453,
+      "max_luma": 255,
+      "lit16_ratio": 0.93514,
+      "nonzero_luma_ratio": 0.99579,
+      "nonzero_rgb_ratio": 0.99848,
+      "frame_sha256_rgb16": "974e3a886e7512b9"
+     }
+    },
+    {
+     "file": "f063.png",
+     "t_seconds": 31.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 65.123,
+     "lit16_ratio": 0.8875,
+     "mad_vs_004": 184.536,
+     "mad_vs_005": 51.95,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 65.123,
+      "std_luma": 42.182,
+      "max_luma": 242,
+      "lit16_ratio": 0.8875,
+      "nonzero_luma_ratio": 0.96531,
+      "nonzero_rgb_ratio": 0.97868,
+      "frame_sha256_rgb16": "113c0dcb368eea08"
+     }
+    },
+    {
+     "file": "f064.png",
+     "t_seconds": 31.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 24.274,
+     "lit16_ratio": 0.82753,
+     "mad_vs_004": 225.336,
+     "mad_vs_005": 41.374,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 24.274,
+      "std_luma": 20.491,
+      "max_luma": 255,
+      "lit16_ratio": 0.82753,
+      "nonzero_luma_ratio": 0.99416,
+      "nonzero_rgb_ratio": 0.99827,
+      "frame_sha256_rgb16": "c3cbc33171ead583"
+     }
+    },
+    {
+     "file": "f065.png",
+     "t_seconds": 32.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 26.751,
+     "lit16_ratio": 0.53056,
+     "mad_vs_004": 223.834,
+     "mad_vs_005": 43.765,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 26.751,
+      "std_luma": 34.323,
+      "max_luma": 255,
+      "lit16_ratio": 0.53056,
+      "nonzero_luma_ratio": 0.98724,
+      "nonzero_rgb_ratio": 0.99527,
+      "frame_sha256_rgb16": "53fa458d71d9e9da"
+     }
+    },
+    {
+     "file": "f066.png",
+     "t_seconds": 32.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 27.946,
+     "lit16_ratio": 0.43216,
+     "mad_vs_004": 221.72,
+     "mad_vs_005": 44.219,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 27.946,
+      "std_luma": 40.511,
+      "max_luma": 255,
+      "lit16_ratio": 0.43216,
+      "nonzero_luma_ratio": 0.99151,
+      "nonzero_rgb_ratio": 0.99663,
+      "frame_sha256_rgb16": "e24504641539fde1"
+     }
+    },
+    {
+     "file": "f067.png",
+     "t_seconds": 33.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 24.186,
+     "lit16_ratio": 0.4284,
+     "mad_vs_004": 225.462,
+     "mad_vs_005": 46.917,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 24.186,
+      "std_luma": 40.706,
+      "max_luma": 255,
+      "lit16_ratio": 0.4284,
+      "nonzero_luma_ratio": 0.97999,
+      "nonzero_rgb_ratio": 0.99112,
+      "frame_sha256_rgb16": "1bdff0c52fc374a5"
+     }
+    },
+    {
+     "file": "f068.png",
+     "t_seconds": 33.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 58.494,
+     "lit16_ratio": 0.91629,
+     "mad_vs_004": 191.382,
+     "mad_vs_005": 42.358,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 58.494,
+      "std_luma": 41.863,
+      "max_luma": 255,
+      "lit16_ratio": 0.91629,
+      "nonzero_luma_ratio": 0.99123,
+      "nonzero_rgb_ratio": 0.99564,
+      "frame_sha256_rgb16": "8af02ad2e42713bc"
+     }
+    },
+    {
+     "file": "f069.png",
+     "t_seconds": 34.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 15.899,
+     "lit16_ratio": 0.14986,
+     "mad_vs_004": 234.92,
+     "mad_vs_005": 53.364,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 15.899,
+      "std_luma": 50.661,
+      "max_luma": 255,
+      "lit16_ratio": 0.14986,
+      "nonzero_luma_ratio": 0.96001,
+      "nonzero_rgb_ratio": 0.98487,
+      "frame_sha256_rgb16": "e545fe05c7037148"
+     }
+    },
+    {
+     "file": "f070.png",
+     "t_seconds": 34.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 18.759,
+     "lit16_ratio": 0.26955,
+     "mad_vs_004": 230.851,
+     "mad_vs_005": 45.598,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 18.759,
+      "std_luma": 23.949,
+      "max_luma": 143,
+      "lit16_ratio": 0.26955,
+      "nonzero_luma_ratio": 0.82813,
+      "nonzero_rgb_ratio": 0.84613,
+      "frame_sha256_rgb16": "76daab3d2f29f640"
+     }
+    },
+    {
+     "file": "f071.png",
+     "t_seconds": 35.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 31.329,
+     "lit16_ratio": 0.88062,
+     "mad_vs_004": 218.313,
+     "mad_vs_005": 37.533,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 31.329,
+      "std_luma": 10.108,
+      "max_luma": 52,
+      "lit16_ratio": 0.88062,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "4f112aeea4831e59"
+     }
+    },
+    {
+     "file": "f072.png",
+     "t_seconds": 35.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 23.122,
+     "lit16_ratio": 0.33692,
+     "mad_vs_004": 226.487,
+     "mad_vs_005": 43.549,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 23.122,
+      "std_luma": 24.108,
+      "max_luma": 170,
+      "lit16_ratio": 0.33692,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "5887986bec373fb3"
+     }
+    },
+    {
+     "file": "f073.png",
+     "t_seconds": 36.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 21.677,
+     "lit16_ratio": 0.2177,
+     "mad_vs_004": 227.933,
+     "mad_vs_005": 43.831,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 21.677,
+      "std_luma": 22.893,
+      "max_luma": 157,
+      "lit16_ratio": 0.2177,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "c622819a37422d54"
+     }
+    },
+    {
+     "file": "f074.png",
+     "t_seconds": 36.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 22.793,
+     "lit16_ratio": 0.25654,
+     "mad_vs_004": 226.817,
+     "mad_vs_005": 43.827,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 22.793,
+      "std_luma": 23.898,
+      "max_luma": 163,
+      "lit16_ratio": 0.25654,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "aede15a7bea9bfb6"
+     }
+    },
+    {
+     "file": "f075.png",
+     "t_seconds": 37.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 21.016,
+     "lit16_ratio": 0.20889,
+     "mad_vs_004": 228.594,
+     "mad_vs_005": 43.98,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 21.016,
+      "std_luma": 22.37,
+      "max_luma": 157,
+      "lit16_ratio": 0.20889,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "2e272157b51c30a1"
+     }
+    },
+    {
+     "file": "f076.png",
+     "t_seconds": 37.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 21.366,
+     "lit16_ratio": 0.219,
+     "mad_vs_004": 228.244,
+     "mad_vs_005": 43.784,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 21.366,
+      "std_luma": 22.279,
+      "max_luma": 161,
+      "lit16_ratio": 0.219,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "7615f6cad1e12573"
+     }
+    },
+    {
+     "file": "f077.png",
+     "t_seconds": 38.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 21.774,
+     "lit16_ratio": 0.22524,
+     "mad_vs_004": 227.835,
+     "mad_vs_005": 43.815,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 21.774,
+      "std_luma": 23.028,
+      "max_luma": 160,
+      "lit16_ratio": 0.22524,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "6385af4be53ffe10"
+     }
+    },
+    {
+     "file": "f078.png",
+     "t_seconds": 38.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 21.721,
+     "lit16_ratio": 0.22747,
+     "mad_vs_004": 227.889,
+     "mad_vs_005": 43.758,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 21.721,
+      "std_luma": 22.741,
+      "max_luma": 157,
+      "lit16_ratio": 0.22747,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "8e25ed6b1d88d177"
+     }
+    },
+    {
+     "file": "f079.png",
+     "t_seconds": 39.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 22.407,
+     "lit16_ratio": 0.26621,
+     "mad_vs_004": 227.202,
+     "mad_vs_005": 43.692,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 22.407,
+      "std_luma": 23.246,
+      "max_luma": 162,
+      "lit16_ratio": 0.26621,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "3049b5900070bf85"
+     }
+    },
+    {
+     "file": "f080.png",
+     "t_seconds": 39.5,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 20.85,
+     "lit16_ratio": 0.20013,
+     "mad_vs_004": 228.76,
+     "mad_vs_005": 43.827,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 20.85,
+      "std_luma": 21.852,
+      "max_luma": 156,
+      "lit16_ratio": 0.20013,
+      "nonzero_luma_ratio": 1.0,
+      "nonzero_rgb_ratio": 1.0,
+      "frame_sha256_rgb16": "3efba3ad28b1c6e2"
+     }
+    },
+    {
+     "file": "f081.png",
+     "t_seconds": 40.0,
+     "width": 960,
+     "height": 540,
+     "mean_luma": 0.0,
+     "lit16_ratio": 0.0,
+     "mad_vs_004": 249.61,
+     "mad_vs_005": 49.487,
+     "stats": {
+      "width": 960,
+      "height": 540,
+      "mean_luma": 0.0,
+      "std_luma": 0.0,
+      "max_luma": 0,
+      "lit16_ratio": 0.0,
+      "nonzero_luma_ratio": 0.0,
+      "nonzero_rgb_ratio": 0.0,
+      "frame_sha256_rgb16": "2e842802bccef91c"
+     }
+    }
+   ]
+  }
+ }
+}
