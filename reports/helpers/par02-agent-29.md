@@ -126,8 +126,8 @@ Added only scripts/reports (no game binaries, media, or PKGs committed):
 - `reports/evidence/par02/agent29/negctl_stale_elf_be81fbd2.json` — stale-ELF negative control (41/51, 10 failed).
 - `reports/evidence/par02/agent29/negctl_stale_shader_mutated.json` — mutated-shader negative control (50/51, 1 failed).
 - `reports/evidence/par02/agent29/negctl_stale_manifest.json` — stale-manifest negative control (48/51, 3 failed).
-- `reports/evidence/par02/agent29/validate_sb_canonical_c1d9a22a.log` — upstream validator run log (exit 0, 7/7).
-- `reports/evidence/par02/agent29/pkg_validate_c1d9a22a.log` and `pkg_listentries_c1d9a22a.txt` — PkgTool logs (28 OK/0 FAIL).
+- `reports/evidence/par02/agent29/validate_sb_canonical_c1d9a22a.txt` — upstream validator run log (exit 0, 7/7).
+- `reports/evidence/par02/agent29/pkg_validate_c1d9a22a.txt` and `pkg_listentries_c1d9a22a.txt` — PkgTool logs (28 OK/0 FAIL).
 
 ## Verification
 
