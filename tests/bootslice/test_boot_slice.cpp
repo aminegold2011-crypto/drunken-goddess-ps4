@@ -1243,6 +1243,53 @@ TEST_CASE("bootslice.fresh_wipes_previous_run_outputs") {
     CHECK(verified.mismatches.empty());
 }
 
+TEST_CASE("bootslice.persistence_without_outputs_explicit_save_dir") {
+    // Runtime/PS4 callers (RuntimeEngine) run the boot slice with
+    // write_outputs=false but an explicit save_dir: persistence must be used,
+    // no trace/golden outputs may be created, and a returning profile on the
+    // same save root must skip the boot flow without rewriting the save.
+    TempDir tmp;
+    const std::string save_root = tmp.sub("platform_save");
+    BootSliceOptions options;
+    options.repo_root = kRepoRoot;
+    options.write_outputs = false;
+    options.fresh = false;
+    options.use_persistence_save = true;
+    options.save_dir = save_root;
+    const BootSliceResult first = dg::bootslice::run_boot_slice(options);
+    REQUIRE(first.ok);
+    CHECK(first.reached_title);
+    CHECK_EQ(first.save_mode, std::string("persistence"));
+    CHECK_EQ(first.entered_states_joined,
+             std::string("boot_checks,loading,language_select,boot_notice,splash,"
+                         "boot_logo,title"));
+    CHECK_EQ(first.ticks, 3426);
+    CHECK_EQ(first.saved_language, std::string("en"));
+    CHECK(first.has_played_boot_flow);
+    CHECK_EQ(first.save_writes, static_cast<std::uint64_t>(2));
+    CHECK(first.system_save_present);
+    CHECK(first.settings_save_present);
+    CHECK_EQ(first.system_save_sha256.size(), static_cast<std::size_t>(64));
+    CHECK(file_exists(save_root + "/save/system.sav"));
+    CHECK(file_exists(save_root + "/config/settings.sav"));
+    CHECK(!file_exists(save_root + "/trace.txt"));
+    CHECK(!file_exists(save_root + "/golden.txt"));
+    CHECK(!file_exists(save_root + "/summary.json"));
+    const std::string system_bytes = read_file_text(save_root + "/save/system.sav");
+    REQUIRE(!system_bytes.empty());
+
+    // Second run on the same save root: boot flow skipped, no save writes.
+    const BootSliceResult second = dg::bootslice::run_boot_slice(options);
+    REQUIRE(second.ok);
+    CHECK_EQ(second.save_mode, std::string("persistence"));
+    CHECK_EQ(second.entered_states_joined,
+             std::string("boot_checks,loading,title"));
+    CHECK_EQ(second.save_writes, static_cast<std::uint64_t>(0));
+    CHECK(second.has_played_boot_flow);
+    CHECK_EQ(second.saved_language, std::string("en"));
+    CHECK_EQ(read_file_text(save_root + "/save/system.sav"), system_bytes);
+}
+
 int main(int argc, char** argv) {
     const std::string filter = argc > 1 ? argv[1] : "";
     return dg::test::run_all(filter);

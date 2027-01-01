@@ -1914,7 +1914,13 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
     const std::string cwd = current_cwd();
     const std::string repo_root =
         resolve_repo_root(options.repo_root.empty() ? std::string(".") : options.repo_root);
-    const bool want_persistence = options.write_outputs && options.use_persistence_save;
+    // Persistence needs a writable save root: either the headless output
+    // layout (<output_dir>/save) or an explicit save_dir supplied by a caller
+    // that runs without trace/golden outputs (PS4 RuntimeEngine boots on the
+    // platform save root, write_outputs=false).
+    const bool want_persistence =
+        options.use_persistence_save &&
+        (options.write_outputs || !options.save_dir.empty());
     const std::string save_mode = want_persistence ? "persistence" : "memory";
     result.save_mode = save_mode;
 
@@ -1924,10 +1930,10 @@ BootSliceResult run_boot_slice(const BootSliceOptions& options) {
         const std::string out_opt =
             options.output_dir.empty() ? std::string("boot_slice_output") : options.output_dir;
         output_dir = resolve_abs(out_opt, cwd);
-        if (want_persistence) {
-            save_dir = options.save_dir.empty() ? dg::platform::pathJoin(output_dir, "save")
-                                                : resolve_abs(options.save_dir, cwd);
-        }
+    }
+    if (want_persistence) {
+        save_dir = options.save_dir.empty() ? dg::platform::pathJoin(output_dir, "save")
+                                            : resolve_abs(options.save_dir, cwd);
     }
 
     auto finalize = [&]() {

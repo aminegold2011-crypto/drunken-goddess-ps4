@@ -655,7 +655,17 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     options.write_outputs = config.write_boot_outputs;
     options.replay_boot_flow = config.replay_boot_flow;
     options.skip_splash = config.skip_splash;
+    // PS4 parity: the boot flow persists has_played_boot_flow and the selected
+    // language on the engine's resolved platform save root (the same root the
+    // PS4 ports' PersistenceService uses), so a returning profile skips the
+    // boot flow instead of replaying it from a throwaway memory store. The
+    // boot slice only uses the save store (no trace/golden outputs) when an
+    // explicit save_dir is supplied.
     options.use_persistence_save = false;
+    if (config.boot_use_persistence_save && persistence) {
+      options.use_persistence_save = true;
+      options.save_dir = persistence->paths().root;
+    }
     options.system_language =
         config.system_language.empty() ? config.language : config.system_language;
     options.max_ticks = dg::bootslice::kBootSliceDefaultMaxTicks;
@@ -668,6 +678,12 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     status.boot_error = boot_failure_detail(boot_result);
     status.boot_ticks = boot_result.ticks;
     status.boot_logo_uri = boot_result.logo_uri;
+    status.boot_save_mode = boot_result.save_mode;
+    status.boot_save_writes = boot_result.save_writes;
+    status.boot_has_played_boot_flow = boot_result.has_played_boot_flow;
+    status.boot_has_saved_language = boot_result.has_saved_language;
+    status.boot_saved_language = boot_result.saved_language;
+    status.boot_entered_states = boot_result.entered_states_joined;
 
     if (!boot_result.ok) {
       return fail(error, "boot slice failed: " + status.boot_error);

@@ -70,6 +70,16 @@ struct RuntimeEngineStatus {
   std::string boot_error;
   int boot_ticks = 0;
   std::string boot_logo_uri;
+  // BootFlow persistence and phase-order observations (fix01). On the PS4
+  // runtime path the boot slice runs against the engine's resolved save root
+  // (PersistenceBootSaveStore), so a fresh profile writes has_played_boot_flow
+  // and the selected language and a returning profile skips the boot flow.
+  std::string boot_save_mode;  // "persistence" or "memory"
+  std::uint64_t boot_save_writes = 0;
+  bool boot_has_played_boot_flow = false;
+  bool boot_has_saved_language = false;
+  std::string boot_saved_language;
+  std::string boot_entered_states;  // comma-joined BootFlow state order
 
   // UI flow (WidgetCatalog + p18 flow bindings).
   bool ui_loaded = false;
@@ -156,9 +166,17 @@ struct RuntimeEngineConfig {
   std::string system_language;
 
   // Boot slice options.
-  bool skip_splash = true;
+  // The original shipping build shows the Alliance Arts splash on a fresh
+  // profile (p49/a34 captures, fix01), so the PS4 runtime default keeps it on;
+  // tests that only exercise title/gameplay flows may opt out explicitly.
+  bool skip_splash = false;
   bool replay_boot_flow = false;
   bool write_boot_outputs = false;
+  // Persist the BootFlow state (has_played_boot_flow + selected language) to
+  // the engine's resolved save root through PersistenceBootSaveStore. When
+  // false (or persistence is disabled) the boot slice runs on
+  // MemoryBootSaveStore, which is only appropriate for deterministic tests.
+  bool boot_use_persistence_save = true;
   std::string boot_output_dir = "boot_slice_output";
 
   // Optional observer binding and deterministic clock for state telemetry.

@@ -451,6 +451,11 @@ int main(int argc, char** argv) {
   engine_config.viewport_height = render_height;
   engine_config.write_boot_outputs = false;
   engine_config.replay_boot_flow = false;
+  // PS4 boot parity (fix01): keep the Alliance Arts splash in the boot flow
+  // and persist the BootFlow state (has_played_boot_flow + language) on the
+  // engine's resolved platform save root instead of a memory store.
+  engine_config.skip_splash = false;
+  engine_config.boot_use_persistence_save = true;
   // Packaged PS4 runs require every recovered asset bundle, font atlas and
   // data input: a missing input stops startup with an explicit error instead
   // of running a reduced flow.

@@ -182,9 +182,14 @@ private:
 struct BootSliceOptions {
     std::string repo_root = ".";
     std::string output_dir = "boot_slice_output";
-    // Empty -> <output_dir>/save when persistence saving is enabled.
+    // Explicit save root for persistence. When non-empty, persistence is used
+    // even with write_outputs=false (runtime/PS4 callers that boot on the
+    // platform save root without emitting trace/golden outputs).
+    // Empty -> <output_dir>/save when outputs + persistence are enabled.
     std::string save_dir;
     // Remove output_dir before the run (default save_dir lives inside it).
+    // Only applied when write_outputs is true; a caller running with
+    // write_outputs=false and an explicit save_dir owns cleanup of that dir.
     bool fresh = false;
     // When false the run is fully in memory (no output/trace files).
     bool write_outputs = true;

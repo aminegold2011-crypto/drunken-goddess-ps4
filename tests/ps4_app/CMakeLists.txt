@@ -89,6 +89,28 @@ if(NOT DG_TARGET_PS4)
   add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)
 endif()
 
+# fix01 helper agent-4: PS4 RuntimeEngine boot wiring host test (splash
+# default, BootFlow persistence on the resolved save root, returning-profile
+# boot skip, replay, memory/skip overrides). No PS4 SDK headers.
+add_executable(dg_ps4_boot_wiring_tests test_ps4_boot_wiring.cpp)
+target_link_libraries(dg_ps4_boot_wiring_tests PRIVATE
+  dg_ps4_app
+  dg_warnings
+)
+target_compile_features(dg_ps4_boot_wiring_tests PRIVATE cxx_std_17)
+set_target_properties(dg_ps4_boot_wiring_tests PROPERTIES CXX_EXTENSIONS OFF)
+target_compile_definitions(dg_ps4_boot_wiring_tests PRIVATE
+  DG_PS4_BOOT_WIRING_REPO_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/../.."
+)
+if(MSVC)
+  target_compile_options(dg_ps4_boot_wiring_tests PRIVATE /W4 /utf-8)
+else()
+  target_compile_options(dg_ps4_boot_wiring_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+if(NOT DG_TARGET_PS4)
+  add_test(NAME dg_ps4_boot_wiring_tests COMMAND dg_ps4_boot_wiring_tests)
+endif()
+
 # p91 host entry-flow test: drives RuntimeEngine through the same per-frame
 # recovered sequence as ps4_entry.cpp (boot/title from start(), one transition
 # per presented frame, 9/9 states) with the observer bound to a real
