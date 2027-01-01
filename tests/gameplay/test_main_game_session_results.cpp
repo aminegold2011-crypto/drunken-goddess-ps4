@@ -3436,3 +3436,78 @@ DG_TEST(fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player) {
     DG_CHECK(trace_has(done, "script_command", "BustBoth", "HideCoinUI"));
     DG_CHECK(trace_has(done, "restart_main_game", "BustBoth"));
 }
+
+DG_TEST(fix12_agent26_bust_both_overkill_gate_drink40_and_draw_coin) {
+    // fix12 helper agent-26 independent regression (distinct inputs from
+    // agent-16's drink-10 case): original IsFamOverkill 0x144df26b0 rejects a
+    // busted player via playerStatus.byte[+0x120] != 0 (0x144df273c
+    // cmp byte ptr [rdx+0x120],0 -> 0x144df2745 mov dl,1 -> test/jne false),
+    // and CalcVictoryCoinReward
+    // 0x144ded2b0 calls it at 0x144ded350 before adding
+    // OverkillCoinPerAlcohol(+0xf0, CDO 5) * GetExcessAlcohol(Fam).
+    // With Rule 0 drink 40 (+9 to both actors): Player 13/14 -> 22/14 bust,
+    // Fam 8/6 -> 17/6 overflow 11 >= margin 10. Both bust => BustBoth and the
+    // overkill term must be suppressed even though Fam overflow is 11.
+    // Direct scoring checks first.
+    const scoring::OverkillEvaluation busted_ref =
+        scoring::evaluate_overkill(17, 6, scoring::ScoringHooks{}, true);
+    DG_CHECK_EQ(busted_ref.excess, 11);
+    DG_CHECK(!busted_ref.overkill);
+    const scoring::OverkillEvaluation live_ref =
+        scoring::evaluate_overkill(17, 6, scoring::ScoringHooks{}, false);
+    DG_CHECK_EQ(live_ref.excess, 11);
+    DG_CHECK(live_ref.overkill);
+    scoring::VictoryCoinInput coin_in;
+    coin_in.alcohol_score = 39;  // 22 + 17
+    coin_in.overkill_excess = 11;
+    // Player not busted: +5*11 overkill bonus (only reachable when player alive;
+    // here a direct scoring probe, not the organic both-bust path).
+    const scoring::VictoryCoinReward coin_live =
+        scoring::evaluate_victory_coin_reward(coin_in);
+    DG_CHECK_EQ(coin_live.coins_before_multipliers, 2 * 39 + 5 * 11);
+    coin_in.player_busted = true;
+    const scoring::VictoryCoinReward coin_explicit =
+        scoring::evaluate_victory_coin_reward(coin_in);
+    DG_CHECK_EQ(coin_explicit.coins_before_multipliers, 2 * 39);
+    DG_CHECK_EQ(coin_explicit.coins, 78);
+
+    // Organic Cheer -> BustBoth -> deferred CS_Battle_Draw -> T27 restart.
+    Rig rig({}, false);
+    rig.progress->set_coin(0);
+    rig.ctx().active_fam_rule_id = 0;
+    rig.ctx().has_miser_soul = false;
+    rig.ctx().player_intoxication = 13;
+    rig.ctx().player_alcohol_max = 14;
+    rig.ctx().fam_intoxication = 8;
+    rig.ctx().fam_alcohol_max = 6;
+    rig.ctx().player_drink_id = 40;
+    rig.ctx().fam_drink_id = 40;
+    rig.enter(StateIndex::Cheer);
+    const SessionContext& ctx = rig.ctx();
+    DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+    DG_CHECK(ctx.last_player_busted);
+    DG_CHECK(ctx.last_fam_busted);
+    DG_CHECK(ctx.last_bust_outcome == "BustBoth");
+    DG_CHECK_EQ(ctx.player_intoxication, 22);
+    DG_CHECK_EQ(ctx.fam_intoxication, 17);
+    DG_CHECK_EQ(ctx.overkill_excess, 0);
+    DG_CHECK_EQ(ctx.battle_alcohol_score, 39);
+    DG_CHECK(trace_has(ctx, "overkill", "Cheer",
+                       "player=22/14 fam=17/6 excess=11 margin=10 "
+                       "overkill=false alcohol_score=39"));
+    DG_CHECK(!trace_has(ctx, "overkill", "Cheer", "overkill=true"));
+    DG_CHECK(trace_has(ctx, "busted_select", "Cheer",
+                       "isBustedPlayer=true isBustedBartender=true"));
+    DG_CHECK_EQ(rig.progress->coin(), 0);
+    rig.session.pump(rig.machine);
+    rig.step();
+    const SessionContext& done = rig.ctx();
+    // Original: 2 * 39 = 78; pre-fix overkill=true gave 2*39 + 5*11 = 133.
+    DG_CHECK(trace_has(done, "victory_coin", "BustBoth",
+                       "base=78 coins=78 resolved=true unresolved="));
+    DG_CHECK(!trace_has(done, "victory_coin", "BustBoth", "base=133"));
+    DG_CHECK(trace_has(done, "add_coin", "BustBoth",
+                       "amount=78 coin=0->78"));
+    DG_CHECK_EQ(rig.progress->coin(), 78);
+    DG_CHECK_EQ(done.last_coin_delta, 78);
+}

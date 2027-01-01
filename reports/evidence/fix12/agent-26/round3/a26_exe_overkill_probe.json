@@ -1,0 +1,37 @@
+{
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "bytes": 151393064,
+  "image_base": "0x140000000",
+  "is_fam_overkill_fn": "0x144df26b0",
+  "calc_victory_coin_fn": "0x144ded2b0",
+  "bust_fn": "0x144da9860",
+  "checks": [
+    {
+      "name": "isfamoverkill_cmp_playerstatus_0x120_zero",
+      "ok": true,
+      "detail": "0x144df273c: cmp byte ptr [rdx + 0x120], 0"
+    },
+    {
+      "name": "isfamoverkill_sets_busted_flag_dl",
+      "ok": true,
+      "detail": "0x144df2745: mov dl, 1"
+    },
+    {
+      "name": "isfamoverkill_branch_on_busted_flag",
+      "ok": true,
+      "detail": "0x144df274e: je 0x144df2779"
+    },
+    {
+      "name": "calcvictorycoinreward_calls_isfamoverkill",
+      "ok": true,
+      "detail": "0x144ded350: call 0x144df26b0"
+    },
+    {
+      "name": "bust_writes_playerstatus_byte_0x120_1",
+      "ok": true,
+      "detail": "0x144da9872: mov byte ptr [rcx + 0x120], 1"
+    }
+  ],
+  "all_ok": true
+}

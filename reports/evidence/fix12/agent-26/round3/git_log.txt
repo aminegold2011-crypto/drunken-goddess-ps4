@@ -1,0 +1,36 @@
+203567ce fix12a helper agent-16: IsFamOverkill player-busted (+0x120) gating in overkill/victory coin
+0752d0ef helper a26 r3: sync helper branch tree to owner final tree af2ddd78
+67726a84 Merge remote-tracking branch 'origin/agent-20/fix12' into agent-26/help-fix12
+af2ddd78 fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)
+ .../agent-16/bar_rule_vectors_is_fam_overkill.json | 182 +++++++++
+ reports/evidence/fix12a/agent-16/ctest.txt         | 420 +++++++++++++++++++++
+ .../fix12a/agent-16/dg_event_runtime_tests.txt     | 202 ++++++++++
+ .../fix12a/agent-16/dg_gameplay_session_tests.txt  | 129 +++++++
+ .../evidence/fix12a/agent-16/dg_scoring_tests.txt  |  38 ++
+ .../agent-16/dg_scoring_ui_p16_agent29_tests.txt   |  22 ++
+ .../fix12a/agent-16/dg_scoring_ui_tests.txt        |  45 +++
+ .../dis_calcvictorycoinreward_144ded2b0.txt        |  84 +++++
+ .../agent-16/dis_isfamoverkill_144df26b0.txt       |  65 ++++
+ .../fix12a/agent-16/overkill_busted_audit.json     | 170 +++++++++
+ .../fix12a/agent-16/overkill_busted_audit.txt      |  41 ++
+ reports/helpers/fix12a-agent-16.md                 |  74 ++++
+ .../dg/event_runtime/condition_providers.hpp       |   3 +-
+ .../include/dg/event_runtime/event_router.hpp      |   3 +-
+ src/event_runtime/src/condition_providers.cpp      |   5 +-
+ src/event_runtime/src/event_router.cpp             |   5 +-
+ src/gameplay/main_game_session.cpp                 |  23 +-
+ src/gameplay/scoring.cpp                           |  14 +-
+ src/gameplay/scoring.h                             |   4 +-
+ src/ps4_app/runtime_engine.cpp                     |   3 +-
+ src/scoring_ui/scoring_ui.cpp                      |   4 +-
+ src/scoring_ui/scoring_ui.h                        |   3 +-
+ tests/event_runtime/test_event_router.cpp          |  11 +
+ tests/gameplay/test_main_game_session_results.cpp  | 130 +++++++
+ tests/gameplay/test_scoring.cpp                    |  50 +++
+ tests/scoring_ui/test_scoring_ui.cpp               |   5 +
+ .../fix12a_agent16_overkill_busted_audit.py        | 325 ++++++++++++++++
+ .../fix12a_agent28_abort_callback_audit.py         |  15 +-
+ 28 files changed, 2050 insertions(+), 25 deletions(-)
+ M tests/gameplay/test_main_game_session_results.cpp
+ M tools/gameplay/fix12a_agent28_abort_callback_audit.py
+?? reports/evidence/fix12/agent-26/round3/

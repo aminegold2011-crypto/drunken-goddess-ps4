@@ -467,10 +467,19 @@ def main() -> int:
     check("gameover_call_found", r is not None, detail)
     if r is not None:
         a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
+        # fix12b F5 merged contract: run_script(script, async, on_complete,
+        # args, on_aborted, on_failed[, on_executed]). Agent-26 round 3: the
+        # final tree passes explicit on_failed=on_done (6 args) so a failure
+        # still enters the shared @508 completion block, matching Kismet where
+        # all three callbacks (OnCompleted/OnAborted/OnFailed) route to @508.
+        # Accept legacy 5-arg (no explicit on_failed -> defaults to on_aborted,
+        # also on_done) and 6-arg explicit form.
+        ok = (a[1] == "true" and a[2] == "on_done" and a[4] == "on_done" and
+              (len(a) == 5 or (len(a) == 6 and a[5] == "on_done")))
         check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+              f"complete={a[2]} aborted={a[4]} "
+              f"failed={a[5] if len(a) > 5 else 'default=aborted'} "
+              f"argc={len(a)} (Kismet all callbacks -> @508)")
         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
         check("gameover_completion_real_work",
               pos >= 0 and "run_completion(" in body,
