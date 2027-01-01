@@ -1,0 +1,33 @@
+# tam22 agent-44 SubPoseTogglePill Roslyn verification (fresh, 2027-01-01)
+
+## Commands
+python C:\dgps4-a44\work\tam22\verify_subpose.py
+# (copies baseline_w3 -> runs/agent44_subpose, replaces root SubPoseTogglePill.cs,
+#  then runs the two compile_real.py commands below)
+python C:\taming\tools\compile_real.py --src C:\dgps4-a44\work\tam22\baseline_w3 --log C:\dgps4-a44\work\tam22\out\baseline.log --json C:\dgps4-a44\work\tam22\out\baseline.json
+python C:\taming\tools\compile_real.py --src C:\dgps4-a44\work\tam22\runs\agent44_subpose --log C:\dgps4-a44\work\tam22\out\after_subpose.log --json C:\dgps4-a44\work\tam22\out\after_subpose.json
+python C:\dgps4-a44\work\tam22\build_evidence_round2.py
+
+## Fresh baseline compile (wave-3 baseline_w3, 388 sources, 271 refs)
+rc=1 sources=388 refs=271 errors=12849 files_with_errors=111 files_zero_error=277 files_zero_error_zero_markers=275 markers_total=23496
+SubPoseTogglePill.cs baseline: errors=105 markers=112 sha256=fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0 bytes=30671 lines=912
+
+## After override compile (388 sources, 271 refs)
+rc=1 sources=388 refs=271 errors=12744 files_with_errors=110 files_zero_error=278 files_zero_error_zero_markers=276 markers_total=23384
+TARGET SubPoseTogglePill.cs err 105 -> 0 mk 112 -> 0 clean=True sha256=4e263814c45f6180f5c2f88cb95c82721454e42286ba6c3c57aebddae813a92f bytes=13320 lines=385
+regressions=0 improvements=0 hard_markers=0 all_clean=True
+
+## Conservation
+errors: 12849 -> 12744 (delta -105, target delta -105)
+markers: 23496 -> 23384 (delta -112, target delta -112)
+files_with_errors: 111 -> 110; files_zero_error: 277 -> 278; zero_error_zero_markers: 275 -> 276
+other 387 .cs files byte-identical: True
+
+## Baseline SubPoseTogglePill.cs error-code histogram
+CS0030: 47
+CS0037: 33
+CS0019: 12
+CS1061: 10
+CS0266: 1
+CS0122: 1
+CS1510: 1
