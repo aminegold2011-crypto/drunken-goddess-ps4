@@ -98,9 +98,36 @@ struct RuntimeEngineStatus {
   bool story_loaded = false;
   std::size_t story_script_count = 0;
   std::uint64_t story_scripts_run = 0;
+  std::uint64_t story_scripts_finished = 0;
+  // Total VM OutputEvents dispatched through the EventRouter (lifecycle and
+  // control events included), kept for continuity with earlier builds.
   std::uint64_t story_events_routed = 0;
+  // EventRouter classified routed/unrouted totals (fix05). Unrouted events
+  // are presentation/dialogue/wait commands with no production handler yet.
+  std::uint64_t story_router_routed_events = 0;
+  std::uint64_t story_router_unrouted_events = 0;
+  bool story_waiting_external = false;
+  std::string story_wait_reason;
+  std::uint64_t story_movie_wait_resumes = 0;
   std::string story_last_script;
   std::string story_last_error;
+
+  // Movie command routing (fix05 helper agent-39): EventRouter movie/wait
+  // events -> MoviePresentationService -> the single VideoService.
+  bool movie_routing_enabled = false;
+  std::uint64_t movie_commands_handled = 0;
+  std::uint64_t movie_play_commands = 0;
+  std::uint64_t movie_preloads_ok = 0;
+  std::uint64_t movie_plays_started = 0;
+  std::uint64_t movie_play_failures = 0;
+  std::uint64_t movie_stops = 0;
+  std::uint64_t movie_pauses = 0;
+  std::uint64_t movie_waits_armed = 0;
+  std::uint64_t movie_waits_resolved = 0;
+  bool movie_wait_pending = false;
+  bool movie_fullscreen_active = false;
+  std::string movie_last_key;
+  std::string movie_last_error;
 
   // Gameplay / search runtime.
   bool gameplay_round_ran = false;
