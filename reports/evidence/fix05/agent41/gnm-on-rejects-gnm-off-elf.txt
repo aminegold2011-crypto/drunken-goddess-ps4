@@ -1,0 +1,8 @@
+[ps4-full-package] host: MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64 (+windows, tools bin/windows)
+[ps4-full-package] OpenOrbis: C:/dgps4-cache/ci/oo/OpenOrbis/PS4Toolchain
+[ps4-full-package] mode: fixture dry_run=0
+[ps4-full-package] output: C:/dgps4-a41/work/fix05_agent41/out-reject-off-elf
+[ps4-full-package] scratch: C:/dgps4-a41/work/fix05_agent41/build-reject-off-elf
+[ps4-full-package] GNM shader set verified: 7 .sb files in C:/dgps4-a41/work/fix05_agent41/build-on/shaders/sb (user-supplied)
+[ps4-full-package] ERROR: C:/dgps4-a41/work/fix05_agent41/out-reject-off-elf/drunken_goddess.elf is missing clear.frag.sb (GNM backend was not linked despite DG_RENDER_PS4_GNM=ON)
+GNM_ON_REJECTS_GNM_OFF_ELF_RC=1

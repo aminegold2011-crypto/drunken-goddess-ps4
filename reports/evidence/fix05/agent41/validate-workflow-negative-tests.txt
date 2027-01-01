@@ -1,0 +1,43 @@
+[clean-baseline] rc=0
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 0 error(s))
+    validate-workflow: OK
+[drop-full-package-gnm-env] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: ps4-full-package build step must set PS4_RENDER_PS4_GNM: "ON" (got 'OFF')
+[drop-glslang-install-step] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 2 error(s))
+    ERROR: workflow does not invoke expected script: scripts/ps4/ci/install-glslang-ci.sh
+    ERROR: ps4-full-package job does not install pinned glslang (scripts/ps4/ci/install-glslang-ci.sh)
+[drop-full-package-yaml-mako] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: ps4-full-package job does not install python3-yaml/python3-mako (required by scripts/ps4/opengnm/build_psbc.py)
+[drop-gnm-default-ON] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing PS4_RENDER_PS4_GNM:-ON
+[drop-gnm-prepare-source] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing source "$SCRIPT_DIR/gnm_prepare.sh"
+[drop-gnm-import-gate] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing sceGnmSubmitAndFlipCommandBuffers
+[drop-gnm-off-failfast-gate] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing PS4 GNM renderer required but this build was configured with
+[drop-runtime-presenter-marker] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing unified PS4 presenter active (single VideoOut owner = GNM device)
+[drop-runtime-movie-audio-marker] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing movie audio path enabled: Mp4Demuxer + AAC-LC -> MovieAudioGrainFeeder -> Ps4AudioOutClock
+[drop-gnm-closure-file] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing gnm-closure.txt
+[drop-reproduce-gnm-export] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\write_reproduce.py does not propagate decode/GNM closure input into reproduce.sh: missing PS4_RENDER_PS4_GNM
+[drop-reproduce-gnm-arg] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\build-ps4-full-package.sh does not enforce the GNM/runtime closure: missing --render-ps4-gnm
+[drop-gnm-prepare-opengnm-step] rc=1
+    validate-workflow: checked .github\workflows\build-ps4.yml (58 steps, 4 pinned actions, toolchain v0.5.4, 1 error(s))
+    ERROR: scripts\ps4\ci\gnm_prepare.sh is missing expected GNM setup step: build_opengnm_ps4.py

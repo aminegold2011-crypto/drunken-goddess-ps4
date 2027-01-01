@@ -7,10 +7,18 @@
 #      the CMake target (default drunken_goddess) with the verified OpenOrbis
 #      v0.5.4 headers/libs/link.x and host LLVM clang/clang++/ld.lld. When
 #      building the ELF the pinned OpenH264 v2.6.0 Orbis subset is compiled/
-#      linked with DG_VIDEO_ENABLE_OPENH264=ON, and the pinned FDK-AAC v2.0.3
-#      Orbis subset is built/linked with DG_VIDEO_ENABLE_AAC=ON; any ELF is
+#      linked with DG_VIDEO_ENABLE_OPENH264=ON, the pinned FDK-AAC v2.0.3
+#      Orbis subset is built/linked with DG_VIDEO_ENABLE_AAC=ON, and the real
+#      GNM renderer is enabled by default (DG_RENDER_PS4_GNM=ON): gnm_prepare.sh
+#      builds opengnm-psbc, compiles + validates the seven .sb shaders and
+#      builds libopengnm.a, and the .sb shaders are auto-staged at
+#      assets/shaders (console /app0/assets/shaders). Any ELF is fail-closed
 #      checked for the real video + audio decode backend closure markers/symbols
-#      (fix05; never a decode stub).
+#      and for the GNM/runtime closure (shader markers, libSceGnmDriver +
+#      sceGnmSubmitAndFlipCommandBuffers import, runtime presenter/movie-audio
+#      wiring, absence of the DG_RENDER_PS4_GNM=OFF fail-fast diagnostic).
+#      A GNM-OFF ELF is rejected unless PS4_ALLOW_GNM_OFF=1 explicitly selects
+#      a diagnostic non-release build (prepareTitle() fails fast without GNM).
 #   2. Convert ELF -> fSELF eboot.bin + oelf with create-fself (unless a
 #      prebuilt PS4_EBOOT was supplied or PS4_PACKAGE_DRY_RUN=1).
 #   3. Run scripts/ps4/package_full.py:
@@ -40,7 +48,16 @@
 #   PS4_EBOOT                          optional prebuilt fSELF eboot.bin
 #   PS4_PACKAGE_DRY_RUN                1 = validate/plan only (no PKG/extract)
 #   PS4_CMAKE_TARGET                   CMake target to build (default drunken_goddess)
-#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default OFF)
+#   PS4_RENDER_PS4_GNM                 DG_RENDER_PS4_GNM value (default ON; ON
+#                                      is required for a release package, OFF is
+#                                      rejected unless PS4_ALLOW_GNM_OFF=1)
+#   PS4_ALLOW_GNM_OFF                  1 = diagnostic-only override allowing
+#                                      PS4_RENDER_PS4_GNM=OFF (default 0)
+#   GLSLANG_VALIDATOR / GLSLANG_ROOT   glslang CLI or install prefix used to
+#                                      compile the GNM GLSL shaders (GNM=ON)
+#   PS4_PSBC_WORK / PS4_PSBC_DIST      optional persistent caches for the PSBC
+#                                      checkout and built opengnm-psbc binary
+#                                      (default under $PS4_BUILD_ROOT)
 #   OPENH264_SRC                       pinned OpenH264 v2.6.0 source tree
 #                                      (run fetch-openh264-ci.sh; required
 #                                      when building the app ELF)
@@ -68,7 +85,11 @@
 #   PS4_SPLIT_CHUNK_BYTES              max bytes per split part (default 1992294400
 #                                      = 1,900 MiB; must be < 2 GiB)
 #   PS4_SHADER_DIR                     optional host dir of compiled GNM *.sb shaders
-#                                      staged at assets/shaders/<name>
+#                                      staged at assets/shaders/<name>; when
+#                                      building with GNM=ON and unset, the
+#                                      freshly compiled 7-shader set is staged
+#                                      automatically; a prebuilt ELF/EBOOT with
+#                                      GNM=ON requires it explicitly
 #   PS4_PREPARED_MOVIES_MANIFEST       optional host path of prepared_movies_manifest.json
 #                                      staged at assets/prepared_movies_manifest.json
 #   PS4_EXTRA_FILES                    optional newline-separated HOST<TAB>STAGE_REL
@@ -101,7 +122,8 @@ BUNDLE_DIR="${PS4_BUNDLE_DIR:-}"
 ELF_INPUT="${PS4_ELF:-}"
 EBOOT_INPUT="${PS4_EBOOT:-}"
 CMAKE_TARGET="${PS4_CMAKE_TARGET:-drunken_goddess}"
-RENDER_GNM="${PS4_RENDER_PS4_GNM:-OFF}"
+RENDER_GNM="${PS4_RENDER_PS4_GNM:-ON}"
+ALLOW_GNM_OFF="${PS4_ALLOW_GNM_OFF:-0}"
 OPENH264_SRC="${OPENH264_SRC:-}"
 OPENH264_ORBIS_LIBRARY="${OPENH264_ORBIS_LIBRARY:-}"
 LIBOPENH264=""
@@ -110,9 +132,20 @@ AAC_ORBIS_LIBRARY="${AAC_ORBIS_LIBRARY:-}"
 LIBAAC=""
 VIDEO_CLOSURE_STATUS="not-checked"
 AAC_CLOSURE_STATUS="not-checked"
+GNM_CLOSURE_STATUS="not-checked"
+GNM_BACKEND="nullptr-hook"
+GNM_CMAKE_ARGS=()
+GNM_PSBC_BIN=""
+GNM_LIBOPENGNM=""
+GNM_SHADER_SB_DIR=""
 SPLIT_RELEASE="${PS4_SPLIT_RELEASE:-0}"
 SPLIT_CHUNK_BYTES="${PS4_SPLIT_CHUNK_BYTES:-1992294400}"
-SHADER_DIR="${PS4_SHADER_DIR:-}"
+SHADER_DIR_INPUT="${PS4_SHADER_DIR:-}"
+SHADER_DIR="$SHADER_DIR_INPUT"
+SHADER_DIR_SOURCE="none"
+if [[ -n "$SHADER_DIR_INPUT" ]]; then
+    SHADER_DIR_SOURCE="user-supplied"
+fi
 PREPARED_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-}"
 EXTRA_FILES="${PS4_EXTRA_FILES:-}"
 EXTRA_FILE_LIST="${PS4_EXTRA_FILE_LIST:-}"
@@ -134,9 +167,20 @@ case "$SPLIT_RELEASE" in
     0 | 1) ;;
     *) die "PS4_SPLIT_RELEASE must be 0 or 1 (got '$SPLIT_RELEASE')" ;;
 esac
+case "$RENDER_GNM" in
+    ON | OFF) ;;
+    *) die "PS4_RENDER_PS4_GNM must be 'ON' or 'OFF' (got '$RENDER_GNM')" ;;
+esac
+case "$ALLOW_GNM_OFF" in
+    0 | 1) ;;
+    *) die "PS4_ALLOW_GNM_OFF must be 0 or 1 (got '$ALLOW_GNM_OFF')" ;;
+esac
+if [[ "$RENDER_GNM" == OFF && "$ALLOW_GNM_OFF" != 1 ]]; then
+    die "PS4_RENDER_PS4_GNM=OFF is rejected in the full-package build: the PS4 runtime requires the real GNM renderer and prepareTitle() fails fast without it (set PS4_ALLOW_GNM_OFF=1 only for a diagnostic GNM-OFF build)"
+fi
 [[ "$SPLIT_CHUNK_BYTES" =~ ^[0-9]+$ ]] || die "PS4_SPLIT_CHUNK_BYTES must be a positive integer (got '$SPLIT_CHUNK_BYTES')"
-if [[ -n "$SHADER_DIR" && ! -d "$SHADER_DIR" ]]; then
-    die "PS4_SHADER_DIR='$SHADER_DIR' is not a directory"
+if [[ -n "$SHADER_DIR_INPUT" && ! -d "$SHADER_DIR_INPUT" ]]; then
+    die "PS4_SHADER_DIR='$SHADER_DIR_INPUT' is not a directory"
 fi
 if [[ -n "$PREPARED_MANIFEST" && ! -f "$PREPARED_MANIFEST" ]]; then
     die "PS4_PREPARED_MOVIES_MANIFEST='$PREPARED_MANIFEST' not found"
@@ -238,6 +282,9 @@ PYTHON_BIN="$(choose_tool "${PYTHON:-}" python3 python)"
 pick_tool sha256sum >/dev/null || die "required host tool not found on PATH: sha256sum"
 pick_tool od >/dev/null || die "required host tool not found on PATH: od"
 
+# shellcheck source=gnm_prepare.sh
+source "$SCRIPT_DIR/gnm_prepare.sh"
+
 [[ -d "$TOOLCHAIN" ]] \
     || die "OpenOrbis toolchain not found at '$TOOLCHAIN'. Run scripts/ps4/ci/install-openorbis-ci.sh first or set OO_PS4_TOOLCHAIN/OPENORBIS_ROOT."
 for rel in \
@@ -271,6 +318,9 @@ fi
 NEED_ELF_CHECK=0
 if [[ "$NEED_BUILD" == 1 || -n "$ELF_INPUT" ]]; then
     NEED_ELF_CHECK=1
+fi
+if [[ "$RENDER_GNM" == ON && "$NEED_BUILD" == 0 && -z "$SHADER_DIR_INPUT" ]]; then
+    die "PS4_RENDER_PS4_GNM=ON with a prebuilt PS4_ELF/PS4_EBOOT requires PS4_SHADER_DIR pointing at the 7 validated GNM .sb shaders (clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb dg_scene3d.vert.sb dg_scene3d.frag.sb)"
 fi
 
 CMAKE_BIN=""
@@ -425,6 +475,22 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         GENERATOR_LABEL="Unix Makefiles"
     fi
     CMAKE_BUILD_DIR="$BUILD_ROOT/cmake-build"
+    # fix05 GNM closure: DG_RENDER_PS4_GNM=ON (default) builds the real
+    # OpenGNM/OpenOrbis backend via gnm_prepare.sh (opengnm-psbc, validated .sb
+    # shaders, libopengnm.a) and auto-stages the 7 .sb shaders for packaging.
+    GNM_CMAKE_ARGS=()
+    if [[ "$RENDER_GNM" == ON ]]; then
+        log "GNM renderer enabled (DG_RENDER_PS4_GNM=ON): preparing opengnm-psbc, .sb shaders and libopengnm.a"
+        prepare_gnm_toolchain
+        GNM_BACKEND="opengnm"
+        if [[ -z "$SHADER_DIR_INPUT" ]]; then
+            SHADER_DIR="$GNM_SHADER_SB_DIR"
+            SHADER_DIR_SOURCE="auto-compiled"
+            log "auto-staging GNM .sb shaders from $SHADER_DIR as assets/shaders"
+        fi
+    else
+        log "WARNING: GNM renderer disabled (DG_RENDER_PS4_GNM=OFF, PS4_ALLOW_GNM_OFF=1 diagnostic override): using nullptr GCM hook stub"
+    fi
     log "compiler: $CXX_BIN ($("$CXX_BIN" --version | sed -n '1p'))"
     log "linker:   $LD_BIN ($("$LD_BIN" --version | sed -n '1p'))"
     log "CMake:    $("$CMAKE_BIN" --version | sed -n '1p') [generator: $GENERATOR_LABEL]"
@@ -443,6 +509,7 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
         "-DDG_AAC_INCLUDE_DIR=$(native "$AAC_SRC")" \
         "-DDG_AAC_LIBRARY=$(native "$LIBAAC")" \
         "-DPS4_EXTRA_LINK_LIBRARIES=--undefined=aacDecoder_Open;--undefined=_ZN2dg5video10AacDecoderC1Ev" \
+        "${GNM_CMAKE_ARGS[@]}" \
         "-DPS4_CLANG=$(native "$CLANG_BIN")" \
         "-DPS4_CLANGXX=$(native "$CXX_BIN")" \
         "-DPS4_LD=$(native "$LD_BIN")" \
@@ -465,6 +532,27 @@ elif [[ "$NEED_BUILD" == 1 ]]; then
     HAVE_ELF=1
 fi
 
+# fix05 fail-closed GNM closure: when GNM=ON the package must carry the full
+# validated 7-shader set (auto-compiled and validated by gnm_prepare.sh, or
+# user-supplied via PS4_SHADER_DIR) at assets/shaders/*.sb (console
+# /app0/assets/shaders). A missing/empty shader would make the GNM device fail
+# at runtime.
+if [[ "$RENDER_GNM" == ON ]]; then
+    [[ -n "$SHADER_DIR" && -d "$SHADER_DIR" ]] \
+        || die "GNM=ON full package requires PS4_SHADER_DIR with the 7 validated GNM .sb shaders"
+    for sb in "${GNM_SHADER_SET[@]}"; do
+        [[ -s "$SHADER_DIR/$sb" ]] \
+            || die "GNM=ON full package requires shader $SHADER_DIR/$sb (missing or empty; package would not boot with the GNM renderer)"
+    done
+    # Keep the artifact-dir shader copy identical to what package_full.py
+    # stages into the PKG (auto-compiled via gnm_prepare.sh or user-supplied).
+    mkdir -p "$OUT_DIR/app0/assets/shaders"
+    for sb in "${GNM_SHADER_SET[@]}"; do
+        cp "$SHADER_DIR/$sb" "$OUT_DIR/app0/assets/shaders/$sb"
+    done
+    log "GNM shader set verified: ${#GNM_SHADER_SET[@]} .sb files in $SHADER_DIR ($SHADER_DIR_SOURCE)"
+fi
+
 if [[ "$HAVE_ELF" == 1 ]]; then
     elf_magic="$(magic_of "$APP_ELF")"
     [[ "$elf_magic" == "7f454c46" ]] || die "$APP_ELF does not have ELF magic (7f454c46)"
@@ -473,6 +561,59 @@ if [[ "$HAVE_ELF" == 1 ]]; then
     grep -q 'ELF64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not an ELF64 file"
     grep -q 'X86-64' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not x86-64"
     grep -q 'DYN' "$OUT_DIR/drunken_goddess.readelf-header.txt" || die "$APP_ELF is not a PIE/DYN executable"
+    # fix05 runtime service closure: record the dynamic/undefined import
+    # fingerprint and verify the PS4 runtime services, entry point and (for
+    # GNM=ON) the real OpenGNM backend + runtime wiring are actually linked.
+    imports_file="$OUT_DIR/drunken_goddess.imports.txt"
+    {
+        printf 'elf_bytes=%s\n' "$(wc -c < "$APP_ELF" | tr -d ' \r\n')"
+        printf '\n== dynamic ==\n'
+        "$READELF_BIN" -dW "$(native "$APP_ELF")" | tr -d '\r'
+        printf '\n== undefined symbols ==\n'
+        "$READELF_BIN" --dyn-syms -W "$(native "$APP_ELF")" | tr -d '\r' \
+            | awk '$7 == "UND" && $8 != "" { print $8 }' | sort -u
+    } > "$imports_file"
+    grep -q 'Shared library: \[libkernel.so\]' "$imports_file" \
+        || die "$APP_ELF does not import libkernel.so"
+    for required_import in libSceAudioOut.so libScePad.so libSceUserService.so libSceVideoOut.so; do
+        grep -q "Shared library: \[$required_import\]" "$imports_file" \
+            || die "$APP_ELF does not import $required_import (PS4 runtime service missing)"
+    done
+    if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+        | awk '$5 == "GLOBAL" && $6 == "DEFAULT" && $8 == "main" { found = 1 }
+               END { exit found ? 0 : 1 }'; then
+        die "$APP_ELF does not define main (PS4 entry point missing)"
+    fi
+    GNM_OFF_FAILFAST_OBSERVED="absent"
+    if grep -aq 'PS4 GNM renderer required but this build was configured with' "$APP_ELF"; then
+        GNM_OFF_FAILFAST_OBSERVED="present"
+    fi
+    if [[ "$RENDER_GNM" == ON ]]; then
+        grep -q 'Shared library: \[libSceGnmDriver.so\]' "$imports_file" \
+            || die "$APP_ELF does not import libSceGnmDriver.so (GNM backend not linked despite DG_RENDER_PS4_GNM=ON)"
+        for marker in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb; do
+            grep -aq "$marker" "$APP_ELF" \
+                || die "$APP_ELF is missing $marker (GNM backend was not linked despite DG_RENDER_PS4_GNM=ON)"
+        done
+        grep -qx 'sceGnmSubmitAndFlipCommandBuffers' "$imports_file" \
+            || die "$APP_ELF does not import sceGnmSubmitAndFlipCommandBuffers (GNM backend missing)"
+        if [[ "$GNM_OFF_FAILFAST_OBSERVED" == "present" ]]; then
+            die "$APP_ELF carries the DG_RENDER_PS4_GNM=OFF fail-fast diagnostic (GNM renderer not compiled in)"
+        fi
+        grep -aq 'unified PS4 presenter active (single VideoOut owner = GNM device)' "$APP_ELF" \
+            || die "$APP_ELF is missing the unified GNM presenter runtime wiring marker"
+        grep -aq 'movie audio path enabled: Mp4Demuxer + AAC-LC -> MovieAudioGrainFeeder -> Ps4AudioOutClock' "$APP_ELF" \
+            || die "$APP_ELF is missing the movie audio runtime wiring marker (VideoService/movieAudioEnabled)"
+        for required_wiring in openWithCallback mixMovieAudio; do
+            if ! "$READELF_BIN" -sW "$(native "$APP_ELF")" | tr -d '\r' \
+                | awk -v sym="$required_wiring" '$7 != "UND" && $8 ~ sym { found = 1 }
+                       END { exit found ? 0 : 1 }'; then
+                die "$APP_ELF does not define $required_wiring (PS4 runtime audio/movie wiring missing)"
+            fi
+        done
+    elif [[ "$GNM_OFF_FAILFAST_OBSERVED" == "present" ]]; then
+        log "GNM-OFF diagnostic override: ELF carries the expected prepareTitle() fail-fast diagnostic"
+    fi
     # fix05: never package an ELF whose video decoder is the return-false stub.
     # Built or supplied ELFs must carry the real OpenH264 decode backend.
     grep -aq 'ps4-openh264-software-decode' "$APP_ELF" \
@@ -532,10 +673,74 @@ if [[ "$HAVE_ELF" == 1 ]]; then
         printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
     } > "$OUT_DIR/aac-closure.txt"
     AAC_CLOSURE_STATUS="fdk-aac-v2.0.3-orbis"
+    # fix05 GNM / runtime closure report. When GNM=ON the ELF has passed the
+    # backend marker, libSceGnmDriver + sceGnmSubmitAndFlipCommandBuffers
+    # import, prepareTitle fail-fast-diagnostic absence and runtime
+    # presenter/movie-audio wiring checks above; also record the staged .sb
+    # shader set and the PSBC/libopengnm artifacts.
+    if [[ "$RENDER_GNM" == ON ]]; then
+        GNM_BACKEND="opengnm"
+        GNM_CLOSURE_STATUS="opengnm-verified"
+        shader_sb_count="$(find "$SHADER_DIR" -maxdepth 1 -type f -name '*.sb' 2>/dev/null | wc -l | tr -d ' \r\n')"
+        {
+            printf 'gnm_backend=opengnm\n'
+            printf 'render_ps4_gnm=ON\n'
+            printf 'gnm_closure_status=opengnm-verified\n'
+            printf 'shader_dir_source=%s\n' "$SHADER_DIR_SOURCE"
+            printf 'shader_sb_count=%s\n' "$shader_sb_count"
+            printf 'shaders_console_path=/app0/assets/shaders\n'
+            for sb in "${GNM_SHADER_SET[@]}"; do
+                printf 'shader_sb_%s_sha256=%s\n' "$sb" "$(sha256sum "$SHADER_DIR/$sb" | awk '{print $1}')"
+            done
+            printf 'shader_marker_clear.frag.sb=present\n'
+            printf 'shader_marker_dg_2d.vert.sb=present\n'
+            printf 'shader_marker_dg_2d.frag.sb=present\n'
+            printf 'import_libSceGnmDriver.so=present\n'
+            printf 'import_sceGnmSubmitAndFlipCommandBuffers=present\n'
+            printf 'gnm_off_failfast_diagnostic=absent\n'
+            printf 'runtime_presenter_marker=present\n'
+            printf 'runtime_movie_audio_marker=present\n'
+            printf 'symbol_openWithCallback=defined\n'
+            printf 'symbol_mixMovieAudio=defined\n'
+            printf 'symbol_main=defined\n'
+            if [[ -s "$OUT_DIR/shader-manifest.json" ]]; then
+                printf 'shader_manifest_sha256=%s\n' "$(sha256sum "$OUT_DIR/shader-manifest.json" | awk '{print $1}')"
+            fi
+            if [[ -n "$GNM_PSBC_BIN" && -s "$GNM_PSBC_BIN" ]]; then
+                printf 'psbc_bytes=%s\n' "$(wc -c < "$GNM_PSBC_BIN" | tr -d ' \r\n')"
+                printf 'psbc_sha256=%s\n' "$(sha256sum "$GNM_PSBC_BIN" | awk '{print $1}')"
+            fi
+            if [[ -n "$GNM_LIBOPENGNM" && -s "$GNM_LIBOPENGNM" ]]; then
+                printf 'libopengnm_bytes=%s\n' "$(wc -c < "$GNM_LIBOPENGNM" | tr -d ' \r\n')"
+                printf 'libopengnm_sha256=%s\n' "$(sha256sum "$GNM_LIBOPENGNM" | awk '{print $1}')"
+            fi
+            printf 'elf_bytes=%s\n' "$(wc -c < "$APP_ELF" | tr -d ' \r\n')"
+            printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
+        } > "$OUT_DIR/gnm-closure.txt"
+    else
+        GNM_BACKEND="nullptr-hook"
+        GNM_CLOSURE_STATUS="diagnostic-gnm-off-allowed"
+        {
+            printf 'gnm_backend=nullptr-hook\n'
+            printf 'render_ps4_gnm=OFF\n'
+            printf 'gnm_closure_status=diagnostic-gnm-off-allowed\n'
+            printf 'gnm_off_failfast_diagnostic=%s\n' "$GNM_OFF_FAILFAST_OBSERVED"
+            printf 'note=diagnostic GNM-OFF override (PS4_ALLOW_GNM_OFF=1); not a release ELF\n'
+            printf 'elf_bytes=%s\n' "$(wc -c < "$APP_ELF" | tr -d ' \r\n')"
+            printf 'elf_sha256=%s\n' "$(sha256sum "$APP_ELF" | awk '{print $1}')"
+        } > "$OUT_DIR/gnm-closure.txt"
+    fi
 else
-    log "WARNING: only a prebuilt PS4_EBOOT was supplied; OpenH264/AAC decode closure cannot be verified without the ELF"
+    log "WARNING: only a prebuilt PS4_EBOOT was supplied; OpenH264/AAC decode and GNM/runtime closure cannot be verified without the ELF"
     VIDEO_CLOSURE_STATUS="not-checked-prebuilt-eboot"
     AAC_CLOSURE_STATUS="not-checked-prebuilt-eboot"
+    GNM_CLOSURE_STATUS="not-checked-prebuilt-eboot"
+    {
+        printf 'gnm_backend=%s\n' "$GNM_BACKEND"
+        printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+        printf 'gnm_closure_status=not-checked-prebuilt-eboot\n'
+        printf 'note=no ELF supplied; GNM/runtime closure cannot be verified\n'
+    } > "$OUT_DIR/gnm-closure.txt"
 fi
 
 CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
@@ -726,7 +931,11 @@ REPRO_ARGS=(
     --split-release "$SPLIT_RELEASE"
     --split-chunk-bytes "$SPLIT_CHUNK_BYTES"
     --python "$PYTHON_BIN"
+    --render-ps4-gnm "$RENDER_GNM"
 )
+if [[ "$ALLOW_GNM_OFF" == 1 ]]; then
+    REPRO_ARGS+=(--allow-gnm-off)
+fi
 if [[ -n "$BUNDLE_DIR" ]]; then
     REPRO_ARGS+=(--bundle-dir "$BUNDLE_DIR")
 fi
@@ -735,8 +944,22 @@ if [[ "$MODE" == full ]]; then
 elif [[ -n "$REFERENCE_DIR" ]]; then
     REPRO_ARGS+=(--reference-dir "$REFERENCE_DIR")
 fi
-if [[ -n "$SHADER_DIR" ]]; then
-    REPRO_ARGS+=(--shader-dir "$SHADER_DIR")
+# Only a user-supplied PS4_SHADER_DIR is fixed in reproduce.sh; auto-compiled
+# GNM shaders must be re-derived by the replayed build via gnm_prepare.sh.
+if [[ -n "$SHADER_DIR_INPUT" ]]; then
+    REPRO_ARGS+=(--shader-dir "$SHADER_DIR_INPUT")
+fi
+if [[ -n "${GLSLANG_ROOT:-}" ]]; then
+    REPRO_ARGS+=(--glslang-root "$GLSLANG_ROOT")
+fi
+if [[ -n "${GLSLANG_VALIDATOR:-}" ]]; then
+    REPRO_ARGS+=(--glslang-validator "$GLSLANG_VALIDATOR")
+fi
+if [[ -n "${PS4_PSBC_WORK:-}" ]]; then
+    REPRO_ARGS+=(--psbc-work "$PS4_PSBC_WORK")
+fi
+if [[ -n "${PS4_PSBC_DIST:-}" ]]; then
+    REPRO_ARGS+=(--psbc-dist "$PS4_PSBC_DIST")
 fi
 if [[ -n "$OPENH264_SRC" ]]; then
     REPRO_ARGS+=(--openh264-src "$OPENH264_SRC")
@@ -778,6 +1001,8 @@ log "writing reproduce.sh"
     printf 'cmake_generator=%s\n' "$GENERATOR_LABEL"
     printf 'cmake_target=%s\n' "$CMAKE_TARGET"
     printf 'render_ps4_gnm=%s\n' "$RENDER_GNM"
+    printf 'gnm_backend=%s\n' "$GNM_BACKEND"
+    printf 'gnm_closure_status=%s\n' "$GNM_CLOSURE_STATUS"
     printf 'video_decoder_backend=%s\n' "$VIDEO_CLOSURE_STATUS"
     printf 'audio_decoder_backend=%s\n' "$AAC_CLOSURE_STATUS"
     if [[ -n "$LIBOPENH264" && -s "$LIBOPENH264" ]]; then
@@ -787,6 +1012,21 @@ log "writing reproduce.sh"
     if [[ -n "$LIBAAC" && -s "$LIBAAC" ]]; then
         printf 'libdg_aac_orbis_bytes=%s\n' "$(size_of "$LIBAAC")"
         printf 'libdg_aac_orbis_sha256=%s\n' "$(sha256_of "$LIBAAC")"
+    fi
+    if [[ "$RENDER_GNM" == ON ]]; then
+        if [[ -n "$GNM_PSBC_BIN" && -s "$GNM_PSBC_BIN" ]]; then
+            printf 'psbc_bytes=%s\n' "$(size_of "$GNM_PSBC_BIN")"
+            printf 'psbc_sha256=%s\n' "$(sha256_of "$GNM_PSBC_BIN")"
+        fi
+        if [[ -n "$GNM_LIBOPENGNM" && -s "$GNM_LIBOPENGNM" ]]; then
+            printf 'libopengnm_bytes=%s\n' "$(size_of "$GNM_LIBOPENGNM")"
+            printf 'libopengnm_sha256=%s\n' "$(sha256_of "$GNM_LIBOPENGNM")"
+        fi
+        if [[ -s "$OUT_DIR/shader-manifest.json" ]]; then
+            printf 'shader_manifest_sha256=%s\n' "$(sha256_of "$OUT_DIR/shader-manifest.json")"
+        fi
+        printf 'shader_sb_count=%s\n' "$(find "$SHADER_DIR" -maxdepth 1 -type f -name '*.sb' 2>/dev/null | wc -l | tr -d ' \r\n')"
+        printf 'shaders_console_path=/app0/assets/shaders\n'
     fi
     printf 'package_mode=%s\n' "$MODE"
     printf 'package_dry_run=%s\n' "$DRY_RUN"
@@ -812,6 +1052,7 @@ log "writing reproduce.sh"
     printf 'split_chunk_bytes=%s\n' "$SPLIT_CHUNK_BYTES"
     printf 'reproduce_script=reproduce.sh\n'
     printf 'shader_dir=%s\n' "${SHADER_DIR:-none}"
+    printf 'shader_dir_source=%s\n' "$SHADER_DIR_SOURCE"
     printf 'prepared_movies_manifest=%s\n' "${PREPARED_MANIFEST:-none}"
     if [[ -n "$PREPARED_MANIFEST" ]]; then
         printf 'prepared_movies_manifest_sha256=%s\n' "$(sha256sum "$PREPARED_MANIFEST" | awk '{print $1}')"
@@ -924,7 +1165,15 @@ fi
 checksum_files=()
 while IFS= read -r name; do
     checksum_files+=("$name")
-done < <(cd "$OUT_DIR" && find . -maxdepth 1 -type f ! -name 'SHA256SUMS.txt' ! -name '.*' -printf '%f\n' | LC_ALL=C sort)
+done < <(
+    cd "$OUT_DIR"
+    {
+        find . -maxdepth 1 -type f ! -name 'SHA256SUMS.txt' ! -name '.*' -printf '%f\n'
+        if [[ -d app0/assets/shaders ]]; then
+            find app0/assets/shaders -type f -printf '%p\n'
+        fi
+    } | LC_ALL=C sort
+)
 if [[ ${#checksum_files[@]} -gt 0 ]]; then
     (
         cd "$OUT_DIR"

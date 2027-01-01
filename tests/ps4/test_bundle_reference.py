@@ -725,6 +725,60 @@ class WriteReproduceTests(unittest.TestCase):
         self.assertNotIn("export OPENH264_SRC=", plain)
         self.assertNotIn("export AAC_SRC=", plain)
 
+    def test_gnm_closure_inputs_exported(self) -> None:
+        out = self._run(
+            "--render-ps4-gnm",
+            "ON",
+            "--glslang-root",
+            "C:/glslang dir/16.7.0",
+            "--glslang-validator",
+            "/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang",
+            "--psbc-work",
+            "C:/cache/psbc work",
+            "--psbc-dist",
+            "/cache/psbc-dist",
+        )
+        text = out.read_text(encoding="utf-8")
+        self.assertIn("# render_ps4_gnm_at_build='ON'", text)
+        self.assertIn("# glslang_root_at_build='C:/glslang dir/16.7.0'", text)
+        self.assertIn(
+            "# glslang_validator_at_build='/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang'", text
+        )
+        self.assertIn("# psbc_work_at_build='C:/cache/psbc work'", text)
+        self.assertIn("# psbc_dist_at_build='/cache/psbc-dist'", text)
+        self.assertIn("export PS4_RENDER_PS4_GNM='ON'", text)
+        self.assertNotIn("export PS4_ALLOW_GNM_OFF=", text)
+        self.assertIn(
+            'export GLSLANG_ROOT="${GLSLANG_ROOT:-C:/glslang dir/16.7.0}"', text
+        )
+        self.assertIn(
+            'export GLSLANG_VALIDATOR="${GLSLANG_VALIDATOR:-/opt/pacbrew/ps4/glslang-16.7.0/bin/glslang}"',
+            text,
+        )
+        self.assertIn('export PS4_PSBC_WORK="${PS4_PSBC_WORK:-C:/cache/psbc work}"', text)
+        self.assertIn('export PS4_PSBC_DIST="${PS4_PSBC_DIST:-/cache/psbc-dist}"', text)
+        bash = shutil.which("bash")
+        if bash:
+            proc = subprocess.run([bash, "-n", str(out)], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+        # Diagnostic GNM-OFF override is recorded explicitly when requested.
+        diag = self._run(
+            "--render-ps4-gnm",
+            "OFF",
+            "--allow-gnm-off",
+            out_name="reproduce-gnm-off.sh",
+        ).read_text(encoding="utf-8")
+        self.assertIn("# render_ps4_gnm_at_build='OFF'", diag)
+        self.assertIn("# allow_gnm_off_at_build=1", diag)
+        self.assertIn("export PS4_RENDER_PS4_GNM='OFF'", diag)
+        self.assertIn("export PS4_ALLOW_GNM_OFF='1'", diag)
+        plain = self._run(out_name="reproduce-plain.sh").read_text(encoding="utf-8")
+        self.assertNotIn("export PS4_RENDER_PS4_GNM=", plain)
+        self.assertNotIn("export GLSLANG_ROOT=", plain)
+        self.assertNotIn("export GLSLANG_VALIDATOR=", plain)
+        self.assertNotIn("export PS4_PSBC_WORK=", plain)
+        self.assertNotIn("export PS4_PSBC_DIST=", plain)
+
     def test_sh_default_expands_without_embedded_quotes(self) -> None:
         bash = shutil.which("bash")
         if not bash:

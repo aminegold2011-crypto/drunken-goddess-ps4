@@ -49,6 +49,7 @@ GLSLANG_INSTALLER_REL = Path("scripts/ps4/ci/install-glslang-ci.sh")
 PKGTOOL_COMPAT_REL = Path("scripts/ps4/ci/install-pkgtool-compat-ci.sh")
 ICON_SCRIPT_REL = Path("scripts/ps4/ci/make_ps4_icon.py")
 FULL_PACKAGE_BUILDER_REL = Path("scripts/ps4/ci/build-ps4-full-package.sh")
+GNM_PREPARE_REL = Path("scripts/ps4/ci/gnm_prepare.sh")
 PACKAGE_FULL_SCRIPT_REL = Path("scripts/ps4/package_full.py")
 FIXTURE_BUNDLE_SCRIPT_REL = Path("scripts/ps4/ci/make_fixture_bundle.py")
 EXPECTED_JOBS = ("ps4-samples", "ps4-runtime", "ps4-cross-compile", "ps4-gnm", "ps4-full-package")
@@ -183,6 +184,7 @@ def validate(root: Path) -> list[str]:
         GNM_BUILDER_REL,
         ICON_SCRIPT_REL,
         FULL_PACKAGE_BUILDER_REL,
+        GNM_PREPARE_REL,
         PACKAGE_FULL_SCRIPT_REL,
         FIXTURE_BUNDLE_SCRIPT_REL,
         AAC_FETCH_REL,
@@ -564,11 +566,115 @@ def validate(root: Path) -> list[str]:
     repro_writer = root / REPRODUCE_WRITER_REL
     if repro_writer.is_file():
         repro_text = repro_writer.read_text(encoding="utf-8")
-        for needle in ("--openh264-src", "--aac-src", "OPENH264_SRC", "AAC_SRC"):
+        for needle in (
+            "--openh264-src",
+            "--aac-src",
+            "OPENH264_SRC",
+            "AAC_SRC",
+            "--render-ps4-gnm",
+            "PS4_RENDER_PS4_GNM",
+            "PS4_ALLOW_GNM_OFF",
+            "GLSLANG_ROOT",
+            "PS4_PSBC_WORK",
+        ):
             if needle not in repro_text:
                 errors.append(
-                    f"{REPRODUCE_WRITER_REL} does not propagate decode closure "
+                    f"{REPRODUCE_WRITER_REL} does not propagate decode/GNM closure "
                     f"input into reproduce.sh: missing {needle}"
+                )
+
+    # fix05: the full-package build must enable the real GNM renderer by
+    # default (DG_RENDER_PS4_GNM=ON), run the shared gnm_prepare.sh toolchain
+    # step and fail closed on the GNM/runtime ELF closure; the workflow's
+    # ps4-full-package job must install pinned glslang + PyYAML/Mako (needed
+    # by opengnm-psbc codegen) and pin PS4_RENDER_PS4_GNM=ON.
+    for job_id in ("ps4-runtime", "ps4-full-package"):
+        job = jobs.get(job_id)
+        if isinstance(job, dict):
+            runs = [
+                str(step.get("run", ""))
+                for step in (job.get("steps") or [])
+                if isinstance(step, dict)
+            ]
+            if not any("python3-yaml" in run and "python3-mako" in run for run in runs):
+                errors.append(
+                    f"{job_id} job does not install python3-yaml/python3-mako "
+                    "(required by scripts/ps4/opengnm/build_psbc.py)"
+                )
+    full_job = jobs.get("ps4-full-package")
+    if isinstance(full_job, dict):
+        full_steps = [step for step in (full_job.get("steps") or []) if isinstance(step, dict)]
+        full_runs = [str(step.get("run", "")) for step in full_steps]
+        if not any("scripts/ps4/ci/install-glslang-ci.sh" in run for run in full_runs):
+            errors.append(
+                "ps4-full-package job does not install pinned glslang "
+                "(scripts/ps4/ci/install-glslang-ci.sh)"
+            )
+        full_build_steps = [
+            step for step in full_steps if "build-ps4-full-package.sh" in str(step.get("run", ""))
+        ]
+        if not full_build_steps:
+            errors.append("ps4-full-package job does not run build-ps4-full-package.sh")
+        else:
+            gnm_env = (full_build_steps[0].get("env") or {}).get("PS4_RENDER_PS4_GNM")
+            if str(gnm_env) != "ON":
+                errors.append(
+                    "ps4-full-package build step must set PS4_RENDER_PS4_GNM: \"ON\" "
+                    f"(got {gnm_env!r})"
+                )
+    gnm_prepare = root / GNM_PREPARE_REL
+    if gnm_prepare.is_file():
+        gnm_prepare_text = gnm_prepare.read_text(encoding="utf-8")
+        for needle in (
+            "prepare_gnm_toolchain",
+            "GNM_SHADER_SET",
+            "GNM_CMAKE_ARGS",
+            "build_psbc.py",
+            "compile_shaders.py",
+            "validate_sb.py",
+            "build_opengnm_ps4.py",
+            "libopengnm.a",
+        ):
+            if needle not in gnm_prepare_text:
+                errors.append(f"{GNM_PREPARE_REL} is missing expected GNM setup step: {needle}")
+    full_builder = root / FULL_PACKAGE_BUILDER_REL
+    if full_builder.is_file():
+        full_builder_text = full_builder.read_text(encoding="utf-8")
+        for needle in (
+            "PS4_RENDER_PS4_GNM:-ON",
+            "PS4_ALLOW_GNM_OFF",
+            "source \"$SCRIPT_DIR/gnm_prepare.sh\"",
+            "prepare_gnm_toolchain",
+            "GNM_SHADER_SET[@]",
+            "GNM_CMAKE_ARGS",
+            "-DDG_RENDER_PS4_GNM=$RENDER_GNM",
+            "clear.frag.sb",
+            "dg_2d.vert.sb",
+            "dg_2d.frag.sb",
+            "libSceGnmDriver.so",
+            "sceGnmSubmitAndFlipCommandBuffers",
+            "PS4 GNM renderer required but this build was configured with",
+            "unified PS4 presenter active (single VideoOut owner = GNM device)",
+            "movie audio path enabled: Mp4Demuxer + AAC-LC -> MovieAudioGrainFeeder -> Ps4AudioOutClock",
+            "openWithCallback",
+            "mixMovieAudio",
+            "gnm-closure.txt",
+            "gnm_backend=opengnm",
+            "libopengnm",
+            "psbc_bytes",
+            "shader_manifest_sha256",
+            "shader_sb_count",
+            "/app0/assets/shaders",
+            "--render-ps4-gnm",
+            "--glslang-root",
+            "--glslang-validator",
+            "--psbc-work",
+            "--psbc-dist",
+        ):
+            if needle not in full_builder_text:
+                errors.append(
+                    f"{FULL_PACKAGE_BUILDER_REL} does not enforce the GNM/runtime "
+                    f"closure: missing {needle}"
                 )
 
     # Task s14: full app + asset bundle fake PKG pipeline (fixture default).

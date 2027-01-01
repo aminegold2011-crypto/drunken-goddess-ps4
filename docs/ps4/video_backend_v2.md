@@ -266,6 +266,29 @@ SHA-256 `bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a`.
   `AAC_*` and runs `fetch-aac-ci.sh` in the `ps4-runtime` and
   `ps4-full-package` jobs; `validate-workflow.py` rejects any regression that
   drops the pins, fetch step, flags, or closure checks.
+- fix05 GNM/runtime closure (full package): `scripts/ps4/ci/build-ps4-full-package.sh`
+  now defaults `PS4_RENDER_PS4_GNM=ON` (rejecting `OFF` unless `PS4_ALLOW_GNM_OFF=1`
+  explicitly selects a diagnostic non-release build), sources
+  `scripts/ps4/ci/gnm_prepare.sh`, calls `prepare_gnm_toolchain` before CMake
+  (building `opengnm-psbc`, compiling/validating the seven `.sb` shaders and
+  `libopengnm.a`), passes `GNM_CMAKE_ARGS`, and auto-stages the seven `.sb`
+  shaders as `assets/shaders/*.sb` (console `/app0/assets/shaders`). Every ELF
+  is fail-closed checked for the GNM/runtime closure: `libSceGnmDriver.so` +
+  `sceGnmSubmitAndFlipCommandBuffers` imports, `clear.frag.sb`/`dg_2d.vert.sb`/
+  `dg_2d.frag.sb` markers, absence of the `PS4 GNM renderer required but this
+  build was configured with` fail-fast diagnostic, the unified GNM presenter and
+  movie-audio wiring markers, and defined `openWithCallback`/`mixMovieAudio`
+  symbols (no GNM-OFF `nullptr` hook ELF is packaged in release mode).
+  `gnm-closure.txt` + `build-info.txt` (`gnm_backend=opengnm`, `psbc_*`,
+  `libopengnm_*`, `shader_manifest_sha256`, `shader_sb_count`,
+  `shaders_console_path=/app0/assets/shaders`) record the closure, and
+  `SHA256SUMS.txt` includes the staged shaders. The `ps4-full-package` CI job
+  installs pinned glslang 16.7.0 plus python3-yaml/python3-mako and pins
+  `PS4_RENDER_PS4_GNM=ON`; `write_reproduce.py`/`reproduce.sh` re-export
+  `PS4_RENDER_PS4_GNM` (+ `PS4_ALLOW_GNM_OFF`, `GLSLANG_ROOT`/`GLSLANG_VALIDATOR`,
+  `PS4_PSBC_WORK`/`PS4_PSBC_DIST`), and `validate-workflow.py` rejects any
+  regression that drops the GNM default, `gnm_prepare.sh` step, glslang step,
+  closure checks, or reproduce.sh propagation.
 - `dg_ps4_video_smoke` options (real-movie mode): `--movie PATH`,
   `--format yuv420p|nv12|rgba8`, `--loop/--no-loop`, `--frames N`,
   `--seek-tick T --seek-seconds S`, `--pause-tick T --pause-ticks N`,

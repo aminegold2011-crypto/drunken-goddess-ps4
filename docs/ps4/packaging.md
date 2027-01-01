@@ -603,7 +603,7 @@ Task `s14` adds the end-to-end packaging path that combines the runtime app bina
 | `scripts/ps4/package_full.py` | Validation + staging + packaging + extraction verifier. Supports `--mode fixture\|full`, `--dry-run`, metadata, reference dir, hardlink control, `--keep-extract`. Emits `package-report.json` (`dg.ps4-package-report/1`). |
 | `scripts/ps4/ci/make_fixture_bundle.py` | Builds the tiny synthetic `x12`-format bundle (committed fixtures via `tools/assets/build_game_bundle.py`) for fixture mode. Not shippable game data. |
 | `scripts/ps4/build_pkg.py` | Unchanged `c04` staging→SFO→`create-gp4`→`pkg_build`→`pkg_validate` helper reused by `package_full.py`. |
-| `.github/workflows/build-ps4.yml` job `ps4-full-package` | `ubuntu-latest`, timeout 45 min, pinned actions; restores/verifies OpenOrbis v0.5.4, installs clang-18/lld-18/binutils/ninja-build + PkgTool.Core libssl1.1 compat, runs `build-ps4-full-package.sh` (fixture mode by default), uploads `ps4-full-package-<run_id>-<run_attempt>` from `$PS4_OUT_DIR`, publishes build info/checksums/PKG log tail to the job summary. |
+| `.github/workflows/build-ps4.yml` job `ps4-full-package` | `ubuntu-latest`, timeout 45 min, pinned actions; restores/verifies OpenOrbis v0.5.4, installs clang-18/lld-18/binutils/ninja-build + python3-yaml/python3-mako + pinned glslang 16.7.0 + PkgTool.Core libssl1.1 compat, runs `build-ps4-full-package.sh` with `PS4_RENDER_PS4_GNM=ON` (real GNM renderer; fixture mode by default), uploads `ps4-full-package-<run_id>-<run_attempt>` from `$PS4_OUT_DIR`, publishes build info/checksums/PKG log tail to the job summary. |
 
 `workflow_dispatch` inputs for the job: `package_mode` (`fixture` default or `full`), `bundle_dir` (required
 for `full`, path to a validated `x12` bundle directory with payloads), `dry_run` (validate/plan only), plus
@@ -712,11 +712,29 @@ python scripts/ps4/package_full.py --mode full --bundle-dir /path/to/x12-bundle 
 ```
 
 Environment knobs: `PS4_TITLE_ID`, `PS4_CONTENT_ID`, `PS4_TITLE`, `PS4_VERSION`, `PS4_CMAKE_TARGET`,
-`PS4_RENDER_PS4_GNM` (default `OFF`), `PS4_CLANG/PS4_CXX/PS4_LD/PS4_AR/PS4_RANLIB`, `PS4_READELF`,
+`PS4_RENDER_PS4_GNM` (default `ON`; `OFF` is rejected unless `PS4_ALLOW_GNM_OFF=1` selects a diagnostic build),
+`PS4_ALLOW_GNM_OFF`, `GLSLANG_VALIDATOR`/`GLSLANG_ROOT`, `PS4_PSBC_WORK`/`PS4_PSBC_DIST`, `PS4_CLANG/PS4_CXX/PS4_LD/PS4_AR/PS4_RANLIB`, `PS4_READELF`,
 `PS4_CMAKE_GENERATOR`, `PS4_PACKAGE_KEEP_EXTRACT=1`, `PS4_PACKAGE_NO_HARDLINK=1`, `PS4_REFERENCE_DIR`,
 `PS4_ALLOW_NONREFERENCE_BUNDLE=1`, `PS4_ELF`, `PS4_EBOOT`, `PS4_JOBS`.
 fix05 additions: `OPENH264_SRC` (required when building the ELF; pinned v2.6.0 source from
 `fetch-openh264-ci.sh`) and `OPENH264_ORBIS_LIBRARY` (optional prebuilt Orbis `libdg_openh264.a`).
+fix05 GNM/runtime closure: the wrapper defaults `PS4_RENDER_PS4_GNM=ON`, sources the shared
+`scripts/ps4/ci/gnm_prepare.sh`, builds `opengnm-psbc` + the seven validated `.sb` shaders +
+`libopengnm.a` when it builds the ELF, passes `GNM_CMAKE_ARGS` to CMake and auto-stages the
+seven `.sb` shaders as `assets/shaders/*.sb` (console `/app0/assets/shaders`) unless
+`PS4_SHADER_DIR` is supplied. With GNM=ON a prebuilt `PS4_ELF`/`PS4_EBOOT` requires an
+explicit `PS4_SHADER_DIR` containing all seven `.sb` files. Any ELF is fail-closed checked
+for: `libSceGnmDriver.so` import and `sceGnmSubmitAndFlipCommandBuffers` undefined import,
+the `clear.frag.sb`/`dg_2d.vert.sb`/`dg_2d.frag.sb` shader markers, absence of the
+`PS4 GNM renderer required but this build was configured with` fail-fast diagnostic, the
+unified GNM presenter and movie-audio runtime wiring markers, and defined
+`openWithCallback`/`mixMovieAudio` symbols. Evidence is written to `gnm-closure.txt` and
+`build-info.txt` records `gnm_backend=opengnm`, `gnm_closure_status`, `psbc_{bytes,sha256}`,
+`libopengnm_{bytes,sha256}`, `shader_manifest_sha256`, `shader_sb_count`,
+`shaders_console_path=/app0/assets/shaders`, `shader_dir_source`. A GNM-OFF ELF is only
+accepted with the explicit `PS4_ALLOW_GNM_OFF=1` diagnostic override (recorded as
+`gnm_closure_status=diagnostic-gnm-off-allowed`); release packages must stay GNM=ON because
+`prepareTitle()` fails fast without the GNM renderer.
 A built or supplied ELF must contain the real OpenH264 decode closure (`ps4-openh264-software-decode`,
 defined `createPs4OpenH264DecodeHook`/`WelsCreateDecoder`, hook error path) or packaging fails; a
 prebuilt `PS4_EBOOT` without an ELF records `video_decoder_backend=not-checked-prebuilt-eboot`.
@@ -931,13 +949,17 @@ Split contract (`schema=dg.ps4-release-split/1`):
 
 ### 9.5 Wrapper and CI wiring
 
-`scripts/ps4/ci/build-ps4-full-package.sh` additions (all optional; defaults preserve prior behaviour):
+`scripts/ps4/ci/build-ps4-full-package.sh` additions (fix05 GNM closure defaults `PS4_RENDER_PS4_GNM=ON`; all others optional):
 
 | Env | Default | Meaning |
 | --- | --- | --- |
 | `PS4_SPLIT_RELEASE` | `0` | `1` = run `release_split.py split` after `status=ok` and fail the wrapper if split fails; dry-run skips split |
 | `PS4_SPLIT_CHUNK_BYTES` | `1992294400` | passed as `--chunk-size` |
-| `PS4_SHADER_DIR` | unset | passed as `--shader-dir` |
+| `PS4_RENDER_PS4_GNM` | `ON` | `DG_RENDER_PS4_GNM`; `OFF` rejected unless `PS4_ALLOW_GNM_OFF=1` |
+| `PS4_ALLOW_GNM_OFF` | `0` | `1` = allow diagnostic GNM-OFF build (non-release) |
+| `GLSLANG_VALIDATOR` / `GLSLANG_ROOT` | auto-detected | glslang CLI or prefix for GNM shader compilation |
+| `PS4_PSBC_WORK` / `PS4_PSBC_DIST` | `$PS4_BUILD_ROOT/psbc-*` | persistent PSBC checkout/binary caches |
+| `PS4_SHADER_DIR` | unset | passed as `--shader-dir`; with GNM=ON and a built ELF, unset auto-stages the freshly compiled 7 `.sb` shaders (required explicitly for a prebuilt ELF/EBOOT) |
 | `PS4_PREPARED_MOVIES_MANIFEST` | unset | passed as `--prepared-movies-manifest` |
 | `PS4_EXTRA_FILES` | unset | newline-separated `HOST<TAB>STAGE_REL` lines, passed as repeated `--extra-file` |
 | `PS4_REFERENCE_DIR` | `analysis/bundle` in full mode | passed as `--reference-dir`; relative paths are resolved against the repo root |
@@ -945,7 +967,7 @@ Split contract (`schema=dg.ps4-release-split/1`):
 The wrapper writes `reproduce.sh` before `build-info.txt` (which records `reproduce_script`,
 `split_release`, `split_chunk_bytes`, `shader_dir`, `prepared_movies_manifest`, `extra_file_count`,
 `extra_file_N`, `bundle_reference_*`, `extra_asset_*`, report status/counts and PKG hashes). The top-level
-`SHA256SUMS.txt` still covers only top-level files (it excludes `release/`, whose own `SHA256SUMS.txt` covers
+`SHA256SUMS.txt` covers top-level files plus staged `app0/assets/shaders/*.sb` (it excludes `release/`, whose own `SHA256SUMS.txt` covers
 the split artifacts). `.github/workflows/build-ps4.yml` job `ps4-full-package` adds workflow-dispatch inputs
 `split_release` (default `true`; build events always split), `shader_dir`, `prepared_movies_manifest` and
 `reference_dir` (default `<workspace>/analysis/bundle`; use `analysis/bundle_v2` after committing the v2
@@ -961,8 +983,9 @@ reference), maps them to the env above, and prints `release/SHA256SUMS.txt` in t
    `python scripts/ps4/bundle_reference.py create --bundle-dir <bundle> --out analysis/bundle_v2 --label bundle-uniform720-v2 --generated-utc <UTC>` then
    `python scripts/ps4/bundle_reference.py verify --reference-dir analysis/bundle_v2`. Never hand-edit hashes
    and never commit payloads under `analysis/`.
-3. Build the wave-5 runtime ELF (or have CI compile it) and stage the compiled GNM `.sb` shaders plus the
-   prepared-movies manifest produced by the video pipeline. If the bundle v2 payload tree lives outside the
+3. Build the wave-5 runtime ELF with GNM=ON (or have CI compile it; `build-ps4-full-package.sh` compiles the
+   seven validated GNM `.sb` shaders via `gnm_prepare.sh` and auto-stages them, or stage a supplied dir via
+   `PS4_SHADER_DIR`) plus the prepared-movies manifest produced by the video pipeline. If the bundle v2 payload tree lives outside the
    repo (expected for ~2.5 GiB), configure the CI job inputs
    `package_mode=full`, `bundle_dir=<runner-visible bundle path>`, `reference_dir=analysis/bundle_v2`,
    `shader_dir=<runner-visible shader dir>`, `prepared_movies_manifest=<runner-visible manifest>`,

@@ -8,9 +8,12 @@ enabled, shipped inside ``release/`` and covered by ``SHA256SUMS.txt``.
 It records:
 * the packaging mode (fixture or full), dry-run flag, package metadata,
   toolchain path/version/archive SHA-256, python interpreter, repo commit;
-* optional reference metadata dir, GNM shader dir, prepared-movies manifest,
-  pinned OpenH264 / FDK-AAC source roots (required by the fix05 decode
-  closure when the wrapper builds the ELF) and any
+* optional reference metadata dir, GNM renderer setting
+  (``PS4_RENDER_PS4_GNM``, default ON; diagnostic ``--allow-gnm-off``),
+  glslang/PSBC inputs (``GLSLANG_ROOT``/``GLSLANG_VALIDATOR``,
+  ``PS4_PSBC_WORK``/``PS4_PSBC_DIST``), optional user-supplied GNM shader dir,
+  prepared-movies manifest, pinned OpenH264 / FDK-AAC source roots (required
+  by the fix05 decode closure when the wrapper builds the ELF) and any
   ``--extra-file HOST STAGE_REL`` mappings;
 * split-release settings (enabled + chunk size);
 * observed output provenance from ``package-report.json`` (status, bundle
@@ -153,6 +156,20 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         add(f"# bundle_dir_at_build={sh(args.bundle_dir)}")
     if args.reference_dir:
         add(f"# reference_dir_at_build={sh(args.reference_dir)}")
+    render_gnm = getattr(args, "render_ps4_gnm", "") or ""
+    allow_gnm_off = bool(getattr(args, "allow_gnm_off", False))
+    if render_gnm:
+        add(f"# render_ps4_gnm_at_build={sh(render_gnm)}")
+    if allow_gnm_off:
+        add("# allow_gnm_off_at_build=1")
+    if getattr(args, "glslang_root", ""):
+        add(f"# glslang_root_at_build={sh(args.glslang_root)}")
+    if getattr(args, "glslang_validator", ""):
+        add(f"# glslang_validator_at_build={sh(args.glslang_validator)}")
+    if getattr(args, "psbc_work", ""):
+        add(f"# psbc_work_at_build={sh(args.psbc_work)}")
+    if getattr(args, "psbc_dist", ""):
+        add(f"# psbc_dist_at_build={sh(args.psbc_dist)}")
     if args.shader_dir:
         add(f"# shader_dir_at_build={sh(args.shader_dir)}")
     if args.prepared_movies_manifest:
@@ -211,6 +228,10 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
     add(f"export PS4_VERSION={sh(args.version)}")
     add(f"export PS4_SPLIT_RELEASE={sh('1' if args.split_release else '0')}")
     add(f"export PS4_SPLIT_CHUNK_BYTES={sh(args.split_chunk_bytes)}")
+    if render_gnm:
+        add(f"export PS4_RENDER_PS4_GNM={sh(render_gnm)}")
+    if allow_gnm_off:
+        add("export PS4_ALLOW_GNM_OFF='1'")
     add(sh_default("OO_PS4_TOOLCHAIN", args.toolchain))
     add(sh_default("OPENORBIS_VERSION", args.toolchain_version))
     add(sh_default("OPENORBIS_SHA256", args.toolchain_sha256))
@@ -239,6 +260,17 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         add(sh_default("OPENH264_SRC", args.openh264_src))
     if args.aac_src:
         add(sh_default("AAC_SRC", args.aac_src))
+    # fix05 GNM closure inputs: preserve the exact glslang/PSBC inputs used to
+    # compile the .sb shaders; with GNM=ON and no PS4_SHADER_DIR the replayed
+    # build re-runs gnm_prepare.sh (opengnm-psbc + 7 shaders + libopengnm.a).
+    if getattr(args, "glslang_root", ""):
+        add(sh_default("GLSLANG_ROOT", args.glslang_root))
+    if getattr(args, "glslang_validator", ""):
+        add(sh_default("GLSLANG_VALIDATOR", args.glslang_validator))
+    if getattr(args, "psbc_work", ""):
+        add(sh_default("PS4_PSBC_WORK", args.psbc_work))
+    if getattr(args, "psbc_dist", ""):
+        add(sh_default("PS4_PSBC_DIST", args.psbc_dist))
     if extra_files:
         mapping = "".join(f"{host}\t{stage}\n" for host, stage in extra_files)
         add('if [[ -z "${PS4_EXTRA_FILES+x}" ]]; then')
@@ -310,6 +342,21 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--prepared-movies-manifest", default="")
     parser.add_argument("--openh264-src", default="", help="pinned OpenH264 v2.6.0 source tree at build time")
     parser.add_argument("--aac-src", default="", help="pinned FDK-AAC v2.0.3 source tree at build time")
+    parser.add_argument(
+        "--render-ps4-gnm",
+        choices=("ON", "OFF", ""),
+        default="",
+        help="PS4_RENDER_PS4_GNM value used at build time (ON for release packages)",
+    )
+    parser.add_argument(
+        "--allow-gnm-off",
+        action="store_true",
+        help="record PS4_ALLOW_GNM_OFF=1 (diagnostic GNM-OFF build)",
+    )
+    parser.add_argument("--glslang-root", default="", help="GLSLANG_ROOT install prefix at build time")
+    parser.add_argument("--glslang-validator", default="", help="GLSLANG_VALIDATOR CLI path at build time")
+    parser.add_argument("--psbc-work", default="", help="PS4_PSBC_WORK cache dir at build time")
+    parser.add_argument("--psbc-dist", default="", help="PS4_PSBC_DIST cache dir at build time")
     parser.add_argument(
         "--extra-file", action="append", nargs=2, metavar=("HOST_PATH", "STAGE_REL"), default=None
     )

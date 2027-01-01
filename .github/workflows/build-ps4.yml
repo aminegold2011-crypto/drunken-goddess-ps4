@@ -12,8 +12,10 @@ run-name: "ps4-ci ${{ github.ref_name }} run ${{ github.run_number }}"
 # (dg_ps4_firstlight, dg_ps4_ui2d, dg_ps4_video_smoke ELF/OELF/fake PKG with
 # /app0/assets/shaders),
 # builds and validates the full app + asset-bundle fake PKG (fixture mode by
-# default, full mode with a supplied x12 bundle dir), and uploads all artifact
-# sets. No secrets are used.
+# default, full mode with a supplied x12 bundle dir) with the real GNM renderer
+# (DG_RENDER_PS4_GNM=ON, documented glslang + PSBC .sb shaders auto-staged and
+# fail-closed GNM/runtime ELF closure), and uploads all artifact sets. No
+# secrets are used.
 on:
   workflow_dispatch:
     inputs:
@@ -684,13 +686,18 @@ jobs:
             echo "::error::clang-18/lld-18 are unavailable on this ubuntu-latest image; pin ubuntu-24.04 or update the CI toolchain, LLVM version and scripts/ps4/ci/* together." >&2
             exit 1
           fi
-          sudo apt-get install -y --no-install-recommends clang-18 lld-18 binutils ninja-build
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 lld-18 binutils ninja-build python3-yaml python3-mako
           clang-18 --version | sed -n '1p'
           clang++-18 --version | sed -n '1p'
           ld.lld-18 --version | sed -n '1p'
           readelf --version | sed -n '1p'
           ninja --version
+          python3 -c 'import yaml, mako; print("PyYAML", yaml.__version__, "Mako", mako.__version__)'
           bash scripts/ps4/ci/install-pkgtool-compat-ci.sh
+
+      - name: Install pinned glslang 16.7.0 CLI
+        run: bash scripts/ps4/ci/install-glslang-ci.sh
 
       - name: Fetch pinned OpenH264 v2.6.0 source for the Orbis video decoder
         run: bash scripts/ps4/ci/fetch-openh264-ci.sh
@@ -706,6 +713,7 @@ jobs:
           PS4_BUNDLE_DIR: ${{ inputs.bundle_dir }}
           PS4_PACKAGE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           PS4_SPLIT_RELEASE: ${{ (github.event_name != 'workflow_dispatch' || inputs.split_release) && '1' || '0' }}
+          PS4_RENDER_PS4_GNM: "ON"
           PS4_SHADER_DIR: ${{ inputs.shader_dir }}
           PS4_PREPARED_MOVIES_MANIFEST: ${{ inputs.prepared_movies_manifest }}
           PS4_REFERENCE_DIR: ${{ inputs.reference_dir || format('{0}/analysis/bundle', github.workspace) }}

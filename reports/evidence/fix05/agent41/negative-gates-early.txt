@@ -1,0 +1,32 @@
+=== [neg1] default GNM=ON + prebuilt ELF without PS4_SHADER_DIR
+[ps4-full-package] ERROR: PS4_RENDER_PS4_GNM=ON with a prebuilt PS4_ELF/PS4_EBOOT requires PS4_SHADER_DIR pointing at the 7 validated GNM .sb shaders (clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb dg_scene3d.vert.sb dg_scene3d.frag.sb)
+NEG1_RC=1
+=== [neg2] GNM=OFF without PS4_ALLOW_GNM_OFF
+[ps4-full-package] ERROR: PS4_RENDER_PS4_GNM=OFF is rejected in the full-package build: the PS4 runtime requires the real GNM renderer and prepareTitle() fails fast without it (set PS4_ALLOW_GNM_OFF=1 only for a diagnostic GNM-OFF build)
+NEG2_RC=1
+=== [neg3] invalid PS4_RENDER_PS4_GNM=BOGUS
+[ps4-full-package] ERROR: PS4_RENDER_PS4_GNM must be 'ON' or 'OFF' (got 'BOGUS')
+NEG3_RC=1
+=== [neg4] GNM=ON prebuilt ELF with incomplete shader dir (1 of 7)
+[ps4-full-package] host: MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64 (+windows, tools bin/windows)
+[ps4-full-package] OpenOrbis: C:/dgps4-cache/ci/oo/OpenOrbis/PS4Toolchain
+[ps4-full-package] mode: fixture dry_run=0
+[ps4-full-package] output: C:/dgps4-a41/work/fix05_agent41/out-neg4
+[ps4-full-package] scratch: C:/dgps4-a41/work/fix05_agent41/build-neg4
+[ps4-full-package] ERROR: GNM=ON full package requires shader C:/dgps4-a41/work/fix05_agent41/partial-shaders/dg_2d.vert.sb (missing or empty; package would not boot with the GNM renderer)
+NEG4_RC=1
+=== [neg5] GNM=ON prebuilt truncated ELF with full shader dir
+[ps4-full-package] host: MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64 (+windows, tools bin/windows)
+[ps4-full-package] OpenOrbis: C:/dgps4-cache/ci/oo/OpenOrbis/PS4Toolchain
+[ps4-full-package] mode: fixture dry_run=0
+[ps4-full-package] output: C:/dgps4-a41/work/fix05_agent41/out-neg5
+[ps4-full-package] scratch: C:/dgps4-a41/work/fix05_agent41/build-neg5
+[ps4-full-package] GNM shader set verified: 7 .sb files in C:/dgps4-a41/work/fix05_agent41/build-on/shaders/sb (user-supplied)
+readelf: Error: Reading 36672 bytes extends past end of file for section headers
+readelf: Error: the dynamic segment offset + size exceeds the size of the file
+readelf: Error: Reading 36672 bytes extends past end of file for section headers
+readelf: Error: the dynamic segment offset + size exceeds the size of the file
+readelf: Error: Reading 36672 bytes extends past end of file for section headers
+readelf: Error: the dynamic segment offset + size exceeds the size of the file
+[ps4-full-package] ERROR: C:/dgps4-a41/work/fix05_agent41/out-neg5/drunken_goddess.elf does not import libkernel.so
+NEG5_RC=1

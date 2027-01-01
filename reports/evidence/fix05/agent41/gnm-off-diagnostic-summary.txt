@@ -1,0 +1,31 @@
+== GNM-OFF diagnostic build (PS4_RENDER_PS4_GNM=OFF PS4_ALLOW_GNM_OFF=1, fixture mode) ==
+[ps4-full-package] host: MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64 (+windows, tools bin/windows)
+[ps4-full-package] OpenOrbis: C:/dgps4-cache/ci/oo/OpenOrbis/PS4Toolchain
+[ps4-full-package] mode: fixture dry_run=0
+[ps4-full-package] output: C:/dgps4-a41/work/fix05_agent41/out-off
+[ps4-full-package] scratch: C:/dgps4-a41/work/fix05_agent41/build-off
+[ps4-full-package] building OpenH264 v2.6.0 Orbis subset libdg_openh264.a (scripts/ps4/ci/build_openh264.py)
+[ps4-full-package] OpenH264 Orbis archive ready: C:/dgps4-a41/work/fix05_agent41/out-off/libdg_openh264_orbis.a (b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6)
+[ps4-full-package] building FDK-AAC v2.0.3 Orbis subset libdg_aac.a (scripts/ps4/ci/build_aac.py)
+[ps4-full-package] FDK-AAC Orbis archive ready: C:/dgps4-a41/work/fix05_agent41/out-off/libdg_aac_orbis.a (20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1)
+[ps4-full-package] WARNING: GNM renderer disabled (DG_RENDER_PS4_GNM=OFF, PS4_ALLOW_GNM_OFF=1 diagnostic override): using nullptr GCM hook stub
+[ps4-full-package] compiler: /c/Program Files/LLVM/bin/clang++ (clang version 20.1.8)
+[ps4-full-package] linker:   /c/Program Files/LLVM/bin/ld.lld (LLD 20.1.8 (compatible with GNU linkers))
+[ps4-full-package] CMake:    cmake version 3.31.6 [generator: Ninja]
+[ps4-full-package] configuring PS4 app target 'drunken_goddess' (DG_RENDER_PS4_GNM=OFF)
+[ps4-full-package] building target drunken_goddess (8 jobs)
+[ps4-full-package] GNM-OFF diagnostic override: ELF carries the expected prepareTitle() fail-fast diagnostic
+[ps4-full-package] running create-fself -> oelf + eboot.bin
+[ps4-full-package] script: scripts/ps4/package_full.py
+[package-full] mode=fixture dry_run=false status=ok
+[package-full] bundle: packs=9 entries=18 loose=1 total_bytes=17997 budget_compliant=True reference_verified=False
+[package-full] app: elf=sha256:2638e843b56eb5e9 eboot=sha256:397bd32070a1d397 fself=created-from-elf
+[package-full] pkg: IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=11010048 sha256=d21effea7554142de0f8e7388cddae765dd3f6fa7cfdb1c06935b0e9da94b3aa magic=7f434e54
+[package-full] pkg_validate: 28 [OK] ({'Limit': 1, 'Hash': 25, 'Signature': 2}), 0 [FAIL]
+[package-full] pkg_extract: verified 15/15 staged inner-PFS files under uroot/
+[package-full] report: C:\dgps4-a41\work\fix05_agent41\out-off\package-report.json
+[ps4-full-package] writing reproduce.sh
+[ps4-full-package] artifacts in C:/dgps4-a41/work/fix05_agent41/out-off:
+[ps4-full-package] SHA256SUMS:
+[ps4-full-package] full package complete (mode=fixture, 28 pkg_validate checks OK, extract hashes verified, checksums written)
+GNM_OFF_DIAG_RC=0
