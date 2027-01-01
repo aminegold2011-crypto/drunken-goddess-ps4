@@ -1,0 +1,44 @@
+{
+  "agent": 53,
+  "task": "tam10",
+  "role": "helper",
+  "generated_utc": "2027-01-01T07:07:00Z",
+  "branch": "agent-53/help-tam10",
+  "owner_branch_verified": "origin/agent-9/tam10",
+  "owner_commit_verified": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+  "commandbox_reviewed_sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+  "actionorder_manager_verified_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+  "source_files_modified": [],
+  "files": [
+    {
+      "path": "reports/helpers/tam10-agent-53.md",
+      "bytes": 10056,
+      "sha256": "391ac63e17cd5abd4c94a8f979bebcaffc59e6ce3f10bfd7f99195f8279b338b"
+    },
+    {
+      "path": "taming/tam10/helpers/agent-53/evidence/AOM_INTEGRATION_REVIEW.md",
+      "bytes": 7644,
+      "sha256": "23088b0b6f65ff3f0f8495896b62f80d80be75ad119b2b4d41986adad1d4cf1c"
+    },
+    {
+      "path": "taming/tam10/helpers/agent-53/evidence/COMMANDBOX_IL_REVIEW.md",
+      "bytes": 20725,
+      "sha256": "2b9ebf127562e06d9c6fa6b69a65aad49b6e004b8be2f120bca59ee75c226a3e"
+    },
+    {
+      "path": "taming/tam10/helpers/agent-53/evidence/NOTES.md",
+      "bytes": 4229,
+      "sha256": "9e7a66ff2568ce364cc562b1d528ec55877de0cf80eb8cbc925747cd07288998"
+    },
+    {
+      "path": "taming/tam10/helpers/agent-53/evidence/commandbox_hash_switch.py",
+      "bytes": 1141,
+      "sha256": "36197e7cbe06e9960e45cdac3e75cd76fe5de0737be00ca59bf64dcc36dd9dc9"
+    },
+    {
+      "path": "taming/tam10/helpers/agent-53/evidence/verify.json",
+      "bytes": 11720,
+      "sha256": "eac58e1e61f78235aaa021c42b9d8e63889bd1037f7613759c83db0ff0a02c3d"
+    }
+  ]
+}

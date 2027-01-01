@@ -1,0 +1,337 @@
+{
+  "agent": 53,
+  "task": "tam10",
+  "role": "helper",
+  "generated_utc": "2027-01-01T07:06:35Z",
+  "owner_branch": "origin/agent-9/tam10",
+  "owner_commit": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+  "owner_commit_subject": "tam10 complete: ActionOrderManager.cs override (agent-29 fixed CB1C89C8) + 12/12 clean targets (0 err/0 markers), tree 13968->13127 errors, -1418 markers, 0 regressions; evidence manifest/verify ledger/per-file logs + hypotheses + helpers + final report",
+  "artifacts_under_review": {
+    "CommandBox.cs": {
+      "path": "Reception/UI/CommandBox.cs",
+      "bytes": 19701,
+      "lines": 791,
+      "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c"
+    },
+    "IL_dump": {
+      "path": "C:\\taming\\il\\CommandBox.il.txt",
+      "bytes": 165831,
+      "lines": 5599,
+      "sha256": "4de11171d5311fc114e95c159daf867663ed86912baa2bfa158cf0f32133d2d6"
+    },
+    "ILSpy_decomp": {
+      "path": "C:\\taming\\decomp\\CommandBox.ilspy.cs",
+      "bytes": 45809,
+      "lines": 1537,
+      "sha256": "0bf9f91dba4e807a8da79e0cf8741c1ebf3d60d132d2d5fbdaba3e34f2044bb7"
+    }
+  },
+  "independent_compile_owner_tree": {
+    "tree": "C:\\taming\\ver_a53_owner",
+    "tree_build": "combined raw pass5 tree + 12 files extracted via git archive 96667641 taming/overrides/Assets/Scripts/Assembly-CSharp",
+    "command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\ver_a53_owner --log C:\\taming\\a53_owner.log --json C:\\taming\\a53_owner.json",
+    "summary": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238
+    },
+    "total_markers": 26122,
+    "per_code": {
+      "CS0030": 7616,
+      "CS1061": 1344,
+      "CS0019": 1342,
+      "CS0266": 841,
+      "CS0037": 753,
+      "CS0029": 349,
+      "CS1503": 284,
+      "CS0023": 227,
+      "CS1510": 80,
+      "CS1950": 43,
+      "CS1678": 28,
+      "CS0234": 28,
+      "CS0165": 28,
+      "CS1661": 25,
+      "CS0122": 20,
+      "CS0177": 17,
+      "CS0079": 16,
+      "CS0123": 15,
+      "CS0272": 13,
+      "CS0269": 13,
+      "CS0103": 12,
+      "CS0716": 9,
+      "CS0191": 9,
+      "CS0161": 2,
+      "CS8172": 2,
+      "CS0200": 2,
+      "CS0020": 2,
+      "CS0149": 2,
+      "CS0246": 2,
+      "CS0128": 2,
+      "CS1686": 1
+    },
+    "equals_owner_evidence_compile_after": {
+      "per_file_errors": true,
+      "per_file_markers": true,
+      "per_code": true
+    },
+    "targets_0_err_0_markers": true
+  },
+  "work_snapshot_baseline": {
+    "tree": "C:\\taming\\work (owner work snapshot: 11 clean overrides + CommandDefinition CRLF + ActionOrderManager WIP eb4e7eba)",
+    "summary": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13137,
+      "files_with_errors": 129,
+      "files_zero_error": 259,
+      "files_zero_error_zero_markers": 237
+    },
+    "total_markers": 26171
+  },
+  "work_plus_aom29_fixed": {
+    "tree": "C:\\taming\\ver_a53_final (work + agent-29 fixed ActionOrderManager cb1c89c8)",
+    "summary": {
+      "rc": 1,
+      "sources": 388,
+      "refs": 167,
+      "errors": 13127,
+      "files_with_errors": 128,
+      "files_zero_error": 260,
+      "files_zero_error_zero_markers": 238
+    },
+    "total_markers": 26122,
+    "error_diffs_vs_work": [
+      [
+        "ActionOrderManager.cs",
+        10,
+        0
+      ]
+    ],
+    "marker_diffs_vs_work": [
+      [
+        "ActionOrderManager.cs",
+        49,
+        0
+      ]
+    ],
+    "all_targets_0_0": true
+  },
+  "owner_raw_baseline_cited_from_owner_evidence": {
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "markers": 27540,
+    "note": "from owner commit 96667641 reports/taming/tam10.md + evidence/compile_before.json; agent-53 did not recompile the raw combined baseline"
+  },
+  "target_files": [
+    {
+      "path": "ArinIdleTalk.cs",
+      "bytes": 2571,
+      "lines": 125,
+      "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "ConfirmWindowManager.cs",
+      "bytes": 4872,
+      "lines": 181,
+      "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "Reception/Controllers/OrderMenuBuilder.cs",
+      "bytes": 9524,
+      "lines": 317,
+      "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "Reception/Utils/DanaVoiceManager.cs",
+      "bytes": 3767,
+      "lines": 178,
+      "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "MTimingBar.cs",
+      "bytes": 11032,
+      "lines": 400,
+      "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "Reception/Controllers/CommandRegistry.cs",
+      "bytes": 10365,
+      "lines": 219,
+      "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "CharacterInteractionMenu.cs",
+      "bytes": 12098,
+      "lines": 511,
+      "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "Reception/Controllers/DanaController.cs",
+      "bytes": 25651,
+      "lines": 1114,
+      "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "Reception/UI/CommandBox.cs",
+      "bytes": 19701,
+      "lines": 791,
+      "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "LockerMiniGame/WomenRoomGate.cs",
+      "bytes": 16878,
+      "lines": 634,
+      "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "Reception/Data/CommandDefinition.cs",
+      "bytes": 796,
+      "lines": 43,
+      "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 0,
+      "markers_work_baseline": 0,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    },
+    {
+      "path": "ActionOrderManager.cs",
+      "bytes": 53313,
+      "lines": 2078,
+      "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+      "errors_owner_compile": 0,
+      "markers_owner_compile": 0,
+      "errors_work_baseline": 10,
+      "markers_work_baseline": 49,
+      "errors_work_plus_aom29": 0,
+      "markers_work_plus_aom29": 0,
+      "normalized_equal_to_ver_a53_final": true,
+      "crlf_owner": false
+    }
+  ],
+  "commandbox_review": {
+    "verdict": "PASS with 1 minor non-blocking IL deviation + documented Cpp2IL-damage hypotheses",
+    "methods_reviewed": 26,
+    "deviation": "IsInputLocked override line 113 adds pendingLogs != null guard; recovered IL branches to IL_0125 NullReferenceException path when pendingLogs == null; non-blocking because SystemLog ctor initializes readonly pendingLogs (SystemLog.cs:39,257)",
+    "hypothesis_items": [
+      "ScrollToButton buttonTop sign (unmanaged load [181F44D70])",
+      "ClearButtons foreach+Clear tail damage (@18101C140)",
+      "HandleEntryClick Mathf.RoundToInt @180405B20 identity",
+      "HandleEntryClick wait.tick.alt il2cpp_value_box",
+      "HandleEntryClick fallback Find/TurnManager.Instance garbled block",
+      "BuildOutfitMenu enumerator/MenuEntry ctor @1803F2F90"
+    ],
+    "hash_switch_verified": true,
+    "hash_switch_output": [
+      "main.outfit      il=3388498797 fnv1a=3388498797 match=True",
+      "main.touch       il=4074256421 fnv1a=4074256421 match=True",
+      "main.order       il=4248324906 fnv1a=4248324906 match=True",
+      "touch.cancel     il=2633399888 fnv1a=2633399888 match=True",
+      "main.wait        il=3037181223 fnv1a=3037181223 match=True",
+      "main.masturbate  il=1550257394 fnv1a=1550257394 match=True",
+      "order.cancel     il=1912448349 fnv1a=1912448349 match=True",
+      "outfit.cancel    il= 980729970 fnv1a= 980729970 match=True",
+      "main.quit        il=1435502297 fnv1a=1435502297 match=True",
+      "all_match=True"
+    ]
+  },
+  "aom_fix_spotcheck": {
+    "owner_final_AOM_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+    "earlier_candidate_2ddca348_not_in_final_branch": true,
+    "ConfirmRoutine_args_fix_confirmed_from_IL": true,
+    "GetOrderLabel_throw_fix_confirmed_from_IL": true,
+    "note": "Confirm() inlined construction stores real rageContext/caughtIndex at IL_0706-0720; stub ConfirmRoutine locals [5]/[6] uninitialized. GetOrderLabel IL_010d..011a newobj NRE / ret is Cpp2IL throw->ret mis-render (27 genuine throw opcodes exist in same dump)."
+  },
+  "no_source_files_modified_by_agent53": true,
+  "blockers": []
+}
