@@ -1,4 +1,142 @@
-# fix12 helper (agent-16) — F3/F4/F8: BustPlayer T23/T24/T25 and decoded EventScript execution
+# fix12 helper (agent-16) — Round 1 F3/F4/F8 + Round 2 final-tree verification and IsFamOverkill player-busted fix
+
+## Round 2 Summary
+
+Independent verification of owner final head `origin/agent-20/fix12 @ af2ddd78`
+(source tree `5cb71c28`) found the **IsFamOverkill player-busted (+0x120) gating
+mismatch still OPEN**: the final tree still hardcodes `byte_0x120 = 0.0` in both
+`scoring::evaluate_overkill` (for `CS_Battle_Draw`/`CS_EVENT_110_00` overkill)
+and `scoring::evaluate_victory_coin_reward` (for
+`CalcVictoryCoinReward`), while `CheerState` evaluates overkill at
+`src/gameplay/main_game_session.cpp:2203` **before** resolving
+`player_busted` at `:2242`. The original `IsFamOverkill 0x144df26b0` returns
+false when the Player status byte `[playerStatus+0x120]` is non-zero
+(`0x144df273c cmp byte ptr [rdx+0x120],0`, `0x144df2745 mov dl,1`,
+`0x144df2763 test dl,dl; jne false`), and `CalcVictoryCoinReward 0x144ded2b0`
+calls it at `0x144ded350` to gate the `+5*excess` overkill term. On a `BustBoth`
+where the Player busts and Fam excess is >= 10, `af2ddd78` therefore awards
+`+5*excess` overkill coins and sets `ctx.overkill_excess` where the original
+awards base coins only. The committed F2 disposition in `reports/tasks/fix12.md`
+claims `FIXED (host)`; that overstates F2 until this gating is merged or recorded
+as OPEN.
+
+I cherry-picked my verified fix `1a51af47` (from `agent-16/help-fix12a`) onto
+`af2ddd78` as commit **`1dda000e`** on branch `agent-16/help-fix12` (one commit,
+only the IsFamOverkill/player-busted slice plus its tests/evidence/audit tool).
+The only cherry-pick conflict was a both-added-tail hunk in
+`tests/gameplay/test_scoring.cpp`; I kept both `growth_transition_initial_level_params_old_equals_new`
+and the new `fix12a_agent16_is_fam_overkill_excludes_busted_player` test.
+
+## Round 2 Findings
+
+- **Baseline `af2ddd78` (unmodified) source mismatch:**
+  - `src/gameplay/scoring.cpp:1887` and `:2152`:
+    `status_obj["byte_0x120"] = JsonValue::make_number(0.0);`;
+  - `src/gameplay/main_game_session.cpp:2203` calls `scoring::evaluate_overkill(...)`,
+    and only at `:2242` computes `const bool player_busted = is_bust_outcome(player_app.outcome);`;
+  - `src/event_runtime/src/condition_providers.cpp:572/576` +
+    `src/event_runtime/src/event_router.cpp:606` +
+    `src/ps4_app/runtime_engine.cpp` `apply_battle_overkill` do not carry a
+    `player_busted` parameter; `src/scoring_ui/scoring_ui.cpp:643` hardcodes
+    `predicate.player_status_byte_0x120 = 0;`;
+  - `src/gameplay/main_game_session.cpp:3916` full-round StoryScriptRunner
+    `apply_fam_overkill(...)` also omits the Player bust status.
+- **Baseline audit tool run:** `python tools\gameplay\fix12a_agent16_overkill_busted_audit.py --repo <af2ddd78 worktree>`
+  -> **`Summary: 26/40 checks passed, 14 failed`** (exit 1). The 14 failures are
+  exactly the missing `player_busted` threading + new regression tests
+  (evidence: `reports/evidence/fix12/agent-16/baseline_af2ddd78_overkill_busted_audit.txt`).
+- **Original exe evidence (rechecked):** `C:\dgps4-cache\original\...\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+  sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`:
+  `IsFamOverkill 0x144df26b0` loads Fam status `[subsys+0xb8]->+0x340` and
+  Player status `[subsys+0xb0]->+0x340`; `0x144df273c` compares `[rdx+0x120]`
+  and `0x144df2763/65` makes the result false when busted; `CalcVictoryCoinReward
+  0x144ded2b0` calls it at `0x144ded350` with `test al,al; je 0x144ded3a1`
+  (`0x144ded3a1` base-only) and adds `[rule+0xf0]` (CDO 5) * excess at
+  `0x144ded397` only on true. Drink apply `0x144daa3a2` sets `[rsi+0x120]=1`
+  on bust. Bar-rule vector V128 (`analysis/gameplay/bar_rule_vectors.json`)
+  pins overflow 10 + busted player -> false.
+- **Patched preview `1dda000e` (af2ddd78 + fix):** full Release build exit 0;
+  audit tool **40/40 PASS**; `ctest` **205/205**; `dg_gameplay_session_tests`
+  **70/70** (baseline 69/69 + new `fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player`);
+  `dg_scoring_tests` **19/19** (baseline 18/18 + new
+  `fix12a_agent16_is_fam_overkill_excludes_busted_player`);
+  `dg_event_runtime_tests` **98 tests, 0 failed**; `dg_scoring_ui_tests` **11/11**.
+- **Corroborated concurrently reported final-head defects (not fixed by this
+  slice):** (1) `tools/gameplay/check_duplicate_dg_tests.py` and the corrected
+  `reports/tasks/fix12b.md` from `agent-13/fix12b @ 2d999c83` are absent from
+  `af2ddd78` (a33/a50); (2) committed
+  `tools/gameplay/fix12a_agent28_abort_callback_audit.py` exits 1 on
+  `af2ddd78` (44/45; `gameover_callbacks_shared_completion` still expects the
+  old 5-arg GameOver call while source uses the 6-arg shared completion; a53/a33);
+  (3) stale a28 evidence JSON and doc prose (`fix12.md`, `parity_playthrough.md`)
+  do not match the final source/trace; (4) a49 retry/navigation
+  `reset_progress_for_new_game` early-return gap and a9 `save+0x1b8` attribution
+  finding remain for owner integration.
+
+## Round 2 Changes
+
+- Local branch `agent-16/help-fix12` = `af2ddd78` + commit `1dda000e`
+  ("fix12a helper agent-16: IsFamOverkill player-busted (+0x120) gating in
+  overkill/victory coin") — cherry-pick of `1a51af47` (identical source/test
+  changes, evidence and audit tool; only `tests/gameplay/test_scoring.cpp`
+  conflict resolved by keeping both tail tests).
+- Code/test delta on top of `af2ddd78` (same 14 files as fix12a slice):
+  `VictoryCoinInput::player_busted`; `evaluate_overkill(..., player_busted)`
+  and `evaluate_victory_coin_reward` feed byte `+0x120`; `CheerState` resolves
+  and publishes `ctx.last_player_busted`/`last_fam_busted` before
+  `evaluate_overkill`/`on_overkill_evaluated`; `evaluate_session_victory_coin`
+  forwards `ctx.last_player_busted`; `apply_fam_overkill`/
+  `apply_battle_overkill`/`RuntimeEngine`/full-round wrapper/`bind_overkill`
+  forward it; four regression test additions; audit tool
+  `tools/gameplay/fix12a_agent16_overkill_busted_audit.py` + evidence.
+- Evidence committed under `reports/evidence/fix12/agent-16/`:
+  `baseline_af2ddd78_{ctest,session,scoring,overkill_busted_audit}.txt` and
+  `fix_1dda000e_{ctest,session,scoring,event_runtime,scoring_ui,overkill_busted_audit}.{txt,json}`.
+
+## Round 2 Verification
+
+All commands run from `C:\dgps4-a16\repo` with build dir
+`C:\dgps4-a16\work\a16_fix12_build` (MinGW c++/Ninja Release).
+
+1. Baseline `af2ddd78` (before cherry-pick):
+   - `cmake --build C:\dgps4-a16\work\a16_fix12_build -j 4` -> exit 0.
+   - `ctest --test-dir C:\dgps4-a16\work\a16_fix12_build --output-on-failure -j 4`
+     -> **`100% tests passed, 0 tests failed out of 205`** (corroborates owner
+     claim).
+   - `dg_gameplay_session_tests.exe` -> `Summary: 69/69 tests passed, 0 failed checks`.
+   - `dg_scoring_tests.exe` -> `Summary: 18/18 tests passed, 0 failed checks`.
+   - Audit tool against detached `af2ddd78` worktree -> `Summary: 26/40 checks passed, 14 failed`.
+2. Patched `agent-16/help-fix12 @ 1dda000e`:
+   - `git cherry-pick 1a51af47` -> clean except both-added test tail in
+     `test_scoring.cpp`, resolved keeping both tests; commit `1dda000e`.
+   - `cmake --build C:\dgps4-a16\work\a16_fix12_build -j 4` -> exit 0 (76/76 steps).
+   - `ctest --test-dir C:\dgps4-a16\work\a16_fix12_build --output-on-failure -j 4`
+     -> **`100% tests passed, 0 tests failed out of 205`**.
+   - `dg_gameplay_session_tests.exe` -> **`Summary: 70/70 tests passed, 0 failed checks`**;
+     `dg_scoring_tests.exe` -> **`Summary: 19/19 tests passed, 0 failed checks`**;
+     `dg_event_runtime_tests.exe` -> `[==========] 98 test(s) run, 0 failed`;
+     `dg_scoring_ui_tests.exe` -> `Summary: 11/11 tests passed, 0 failed checks`.
+   - `python tools\gameplay\fix12a_agent16_overkill_busted_audit.py` -> **`Summary: 40/40 checks passed, 0 failed`**.
+3. Host-only verification; PS4 console/hardware run remains PENDING and not claimed.
+
+## Round 2 Handoff / Next steps
+
+- **Owner agent-20 (fix12):** cherry-pick `1dda000e` (or merge
+  `agent-16/help-fix12`) on top of `af2ddd78` before `fix12 done`, then either
+  keep the final-tree pins unchanged (no trace hash changed in my test run:
+  ctest 205/205 with owner pins) and update the F2/F1 disposition in
+  `reports/tasks/fix12.md` to reference the player-busted gating fix instead of
+  claiming F2 fully FIXED before this commit. Also reconcile the still-open
+  a33/a53/a49/a50 items above; do not sign off `fix12` until all are merged or
+  listed as OPEN/BLOCKED.
+- **Agent-31 / agent-53 / agent-34 / agent-44:** reproduce baseline mismatch
+  with `python tools\gameplay\fix12a_agent16_overkill_busted_audit.py --repo C:\dgps4-a16\work\wt_a16_af2_baseline`
+  (26/40, 14 fails) and patched result on `agent-16/help-fix12` (40/40).
+- Round 1 report below remains valid for F3/F4/F8 integration history.
+
+---
+
+# Round 1 — F3/F4/F8: BustPlayer T23/T24/T25 and decoded EventScript execution
 
 ## Summary
 
