@@ -1,0 +1,64 @@
+### Before-fix full parity suite: tests/parity (309 tests, 4 failures, 4 skipped, 216.108s, RC=1)
+FAIL: test_fam_binding_when_recovered_runtime_is_merged (test_p16_agent38_host.HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged)
+FAIL: test_replays_execute_byte_identically_to_goldens (test_p16_agent38_parity.ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens)
+FAIL: test_separate_manifest_gate_passes_with_documented_coverage_gaps (test_p16_agent38_parity.ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps)
+FAIL: test_write_corpus_regenerates_committed_files_byte_for_byte (test_p16_agent38_parity.ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte)
+Ran 309 tests in 216.108s
+FAILED (failures=4, skipped=4)
+
+### Failure tracebacks (verbatim from work/par06-evidence/parity_unittest.txt)
+======================================================================
+FAIL: test_fam_binding_when_recovered_runtime_is_merged (test_p16_agent38_host.HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a50\work\par01-cand\tests\parity\test_p16_agent38_host.py", line 429, in test_fam_binding_when_recovered_runtime_is_merged
+    self.assertEqual(rc, 0, err)
+AssertionError: 1 != 0 : 
+
+
+======================================================================
+FAIL: test_replays_execute_byte_identically_to_goldens (test_p16_agent38_parity.ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a50\work\par01-cand\tests\parity\test_p16_agent38_parity.py", line 215, in test_replays_execute_byte_identically_to_goldens
+    self.assertEqual(parity_schema.trace_sha256(records), entry["sha256"])
+AssertionError: '159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d' != '0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96'
+- 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
++ 0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96
+
+
+
+======================================================================
+FAIL: test_separate_manifest_gate_passes_with_documented_coverage_gaps (test_p16_agent38_parity.ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a50\work\par01-cand\tests\parity\test_p16_agent38_parity.py", line 243, in test_separate_manifest_gate_passes_with_documented_coverage_gaps
+    self.assertEqual(rc, 0, err)
+AssertionError: 1 != 0 : 
+
+
+======================================================================
+FAIL: test_write_corpus_regenerates_committed_files_byte_for_byte (test_p16_agent38_parity.ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a50\work\par01-cand\tests\parity\test_p16_agent38_parity.py", line 280, in test_write_corpus_regenerates_committed_files_byte_for_byte
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-n4n_sizv\tools\parity\p16_agent38_emit.py", line 2202, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-n4n_sizv\tools\parity\p16_agent38_emit.py", line 2167, in main
+    result = write_corpus(repo_root)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-n4n_sizv\tools\parity\p16_agent38_emit.py", line 2053, in write_corpus
+    records = build_trace(provisional, repo_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-n4n_sizv\tools\parity\p16_agent38_emit.py", line 1939, in build_trace
+    counters = meta["builder"](builder, model)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-n4n_sizv\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow
+    "coins": advanced_ch["coins"],
+             ~~~~~~~~~~~^^^^^^^^^
+KeyError: 'coins'
+
+

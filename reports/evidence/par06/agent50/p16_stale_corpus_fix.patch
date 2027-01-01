@@ -1,0 +1,269 @@
+--- a/tools/parity/p16_agent38_emit.py
++++ b/tools/parity/p16_agent38_emit.py
+@@ -803,24 +803,29 @@
+         challenge_player, challenge_data, 5, 400
+     )
+     counters["challenge_advances"] += 1 if advanced_ch["ok"] else 0
++    # Native gate 0x144e1364f (p16-52): (win+1)+N <= required_wins. After the
++    # first skip_5 (win=5, required_wins=10) this second advance is rejected
++    # with exceeds_required_wins and must not mutate coins/win_count
++    # (0x144e136a7 xor al,al; ret) nor emit score deltas.
+     b.event(
+         "search.advance_challenge",
+         {
+             "case": "skip_5_second",
+             "ok": advanced_ch["ok"],
+-            "reason": "",
+-            "coins": advanced_ch["coins"],
+-            "win_count": advanced_ch["win_count"],
++            "reason": advanced_ch.get("reason", ""),
++            "coins": advanced_ch.get("coins", challenge_player["coins"]),
++            "win_count": advanced_ch.get("win_count", challenge_player["win_count"]),
+             "touched_41a": challenge_player["touched_41a"],
+         },
+     )
+-    b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
+-    b.score(
+-        "challenge_win_count",
+-        challenge_player["win_count"],
+-        delta=5,
+-        reason="challenge_skip_5",
+-    )
++    if advanced_ch["ok"]:
++        b.score("coin", challenge_player["coins"], delta=-400, reason="challenge_skip_5")
++        b.score(
++            "challenge_win_count",
++            challenge_player["win_count"],
++            delta=5,
++            reason="challenge_skip_5",
++        )
+ 
+     counters["steps"] = b.steps
+     return counters
+--- a/tools/parity/p16_agent38_manifest.json
++++ b/tools/parity/p16_agent38_manifest.json
+@@ -15,7 +15,7 @@
+       "screens": [
+         "bar_round"
+       ],
+-      "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
++      "sha256": "159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d",
+       "source": "synthetic",
+       "tolerance_profile": "exact"
+     },
+@@ -40,19 +40,19 @@
+     },
+     {
+       "added_by": "agent-38",
+-      "bytes": 10937,
++      "bytes": 10755,
+       "description": "Synthetic p16 recovered-model reference trace for p06 search rules: RNG draws, grouped/weighted/slot picks, soul acquisition gates, eligibility, search count, confirm-finish branches, key grant, round-start level advance and challenge skip rounds (model-derived, not an original capture).",
+       "gate": true,
+       "id": "p16_agent38.search_flow",
+       "path": "p16_agent38_goldens/p16_agent38_search_flow.jsonl",
+       "provenance": "synthetic-p16-recovered-search-rules",
+-      "records": 77,
++      "records": 75,
+       "replay": "p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json",
+       "scenario": "p16_agent38_search_flow",
+       "screens": [
+         "search"
+       ],
+-      "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
++      "sha256": "71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892",
+       "source": "synthetic",
+       "tolerance_profile": "exact"
+     }
+--- a/tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl
++++ b/tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl
+@@ -63,8 +63,8 @@
+ {"data":{"base_change_cost":100,"case":"combo_cached_cost","change_count":0,"cost":44},"name":"fam.rule_change_cost","tick":7,"type":"event"}
+ {"data":{"base_change_cost":100,"case":"combo_no_combos_falls_back_base","change_count":1,"cost":179},"name":"fam.rule_change_cost","tick":7,"type":"event"}
+ {"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count0_free1","cost":0,"count":0,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":0},"name":"fam.reroll_cost","tick":7,"type":"event"}
+-{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count1_free1","cost":0,"count":1,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":1},"name":"fam.reroll_cost","tick":7,"type":"event"}
+-{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count2_free1","cost":44,"count":2,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":2},"name":"fam.reroll_cost","tick":7,"type":"event"}
++{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count1_free1","cost":0,"count":1,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":0},"name":"fam.reroll_cost","tick":7,"type":"event"}
++{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count2_free1","cost":44,"count":2,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":0},"name":"fam.reroll_cost","tick":7,"type":"event"}
+ {"data":{"cache_epoch":2,"cached_max":0,"case":"epoch_mismatch_count5_free1","cost":0,"count":5,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":5},"name":"fam.reroll_cost","tick":7,"type":"event"}
+ {"data":{"alcohol":8,"case":"single_rand15_0","combo_cost":-1,"is_combo":false,"item_id":1,"partner_id":-1,"rand15_single":0},"name":"fam.select_skill","tick":8,"type":"event"}
+ {"data":{"alcohol":8,"case":"single_rand15_29000","combo_cost":-1,"is_combo":false,"item_id":5,"partner_id":-1,"rand15_single":29000},"name":"fam.select_skill","tick":8,"type":"event"}
+--- a/tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl
++++ b/tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl
+@@ -71,7 +71,5 @@
+ {"data":{"case":"skip_5","coins":600,"ok":true,"reason":"","touched_41a":1,"win_count":5},"name":"search.advance_challenge","tick":16,"type":"event"}
+ {"delta":-400,"reason":"challenge_skip_5","target":"coin","tick":16,"type":"score","value":600}
+ {"delta":5,"reason":"challenge_skip_5","target":"challenge_win_count","tick":16,"type":"score","value":5}
+-{"data":{"case":"skip_5_second","coins":200,"ok":true,"reason":"","touched_41a":1,"win_count":10},"name":"search.advance_challenge","tick":17,"type":"event"}
+-{"delta":-400,"reason":"challenge_skip_5","target":"coin","tick":17,"type":"score","value":200}
+-{"delta":5,"reason":"challenge_skip_5","target":"challenge_win_count","tick":17,"type":"score","value":10}
+-{"counters":{"body_records":75,"challenge_advances":2,"key_grants":1,"level_advances":1,"rng_draws":6,"soul_acquisitions":3,"steps":17},"final_screen":"search","result":"ok","tick":17,"type":"summary"}
++{"data":{"case":"skip_5_second","coins":600,"ok":false,"reason":"exceeds_required_wins","touched_41a":1,"win_count":5},"name":"search.advance_challenge","tick":17,"type":"event"}
++{"counters":{"body_records":73,"challenge_advances":1,"key_grants":1,"level_advances":1,"rng_draws":6,"soul_acquisitions":3,"steps":17},"final_screen":"search","result":"ok","tick":17,"type":"summary"}
+--- a/tools/parity/p16_agent38_host.cpp
++++ b/tools/parity/p16_agent38_host.cpp
+@@ -1635,22 +1635,65 @@
+ ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
+                                                 const ChallengeData& data,
+                                                 int rounds, int cost_arg) {
++  // 0x144e13590 inlines every CanAdvanceChallenge gate before mutating
++  // (p16-52 raw x86-64, mirroring native_advance_challenge_rounds in
++  // src/gameplay/search_collection.cpp); rejects leave the player untouched.
+   ChallengeAdvanceResult result;
++  result.coins = player.coins;
++  result.win_count = player.win_count;
++  result.touched_41a = player.touched_41a;
++  if (data.max_level <= 1) {
++    result.reason = "max_level_le_1";
++    return result;
++  }
++  if (player.level != data.max_level) {
++    result.reason = "not_max_level";
++    return result;
++  }
+   const auto rec_it = data.records.find(data.max_level);
+   if (rec_it == data.records.end()) {
+-    result.reason = "cost_mismatch";
+-    result.coins = player.coins;
+-    result.win_count = player.win_count;
++    result.reason = "record_missing";
+     return result;
+   }
+-  const int cost = skip_option_cost(rec_it->second, rounds);
++  const ChallengeRecord& record = rec_it->second;
++  if (!record.enabled) {
++    result.reason = "disabled";
++    return result;
++  }
++  const int cost = skip_option_cost(record, rounds);
+   if (cost < 0 || cost != cost_arg) {
+     result.reason = "cost_mismatch";
+-    result.coins = player.coins;
+-    result.win_count = player.win_count;
+     return result;
+   }
+-  player.coins -= cost;
++  const int win_plus_one =
++      static_cast<int>(static_cast<std::uint32_t>(player.win_count + 1));
++  if (win_plus_one < 1) {
++    result.reason = "win_plus_one_nonpositive";
++    return result;
++  }
++  if (rounds <= 0) {
++    result.reason = "nonpositive_rounds";
++    return result;
++  }
++  if (cost_arg < 0) {
++    result.reason = "negative_cost";
++    return result;
++  }
++  if (player.coins < cost_arg) {
++    result.reason = "insufficient_coins";
++    return result;
++  }
++  if (record.required_wins <= 0) {
++    result.reason = "required_wins_nonpositive";
++    return result;
++  }
++  // 0x144e1364f: (int64)(win+1) + (int64)N <= (int64)required_wins.
++  if (static_cast<long long>(win_plus_one) + static_cast<long long>(rounds) >
++      static_cast<long long>(record.required_wins)) {
++    result.reason = "exceeds_required_wins";
++    return result;
++  }
++  player.coins -= cost_arg;
+   player.win_count += rounds;
+   player.touched_41a = 1;
+   result.ok = true;
+@@ -2158,9 +2201,11 @@
+              {"coins", skip_first.coins},
+              {"win_count", skip_first.win_count},
+              {"touched_41a", skip_first.touched_41a}});
+-    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
+-    b.score("challenge_win_count", challenge_player.win_count, 5,
+-            "challenge_skip_5");
++    if (skip_first.ok) {
++      b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
++      b.score("challenge_win_count", challenge_player.win_count, 5,
++              "challenge_skip_5");
++    }
+ 
+     b.advance_tick();
+     const ChallengeAdvanceResult skip_second =
+@@ -2173,9 +2218,11 @@
+              {"coins", skip_second.coins},
+              {"win_count", skip_second.win_count},
+              {"touched_41a", skip_second.touched_41a}});
+-    b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
+-    b.score("challenge_win_count", challenge_player.win_count, 5,
+-            "challenge_skip_5");
++    if (skip_second.ok) {
++      b.score("coin", challenge_player.coins, -400, "challenge_skip_5");
++      b.score("challenge_win_count", challenge_player.win_count, 5,
++              "challenge_skip_5");
++    }
+ 
+     std::map<std::string, Scalar> counters;
+     counters["soul_acquisitions"] = soul_acquisitions;
+--- a/tests/parity/test_p16_agent38_parity.py
++++ b/tests/parity/test_p16_agent38_parity.py
+@@ -43,8 +43,8 @@
+ EXPECTED = {
+     "p16_agent38_search_flow": {
+         "entry_id": "p16_agent38.search_flow",
+-        "records": 77,
+-        "sha256": "4e11974a170714ac3c1a6d428a11e9f10771d5348366c34346f7514badeb13ce",
++        "records": 75,
++        "sha256": "71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892",
+         "provenance": "synthetic-p16-recovered-search-rules",
+         "screens": ["search"],
+         "last_tick": 17,
+@@ -60,7 +60,7 @@
+     "p16_agent38_fam_flow": {
+         "entry_id": "p16_agent38.fam_flow",
+         "records": 77,
+-        "sha256": "0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96",
++        "sha256": "159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d",
+         "provenance": "synthetic-p16-recovered-fam-rules",
+         "screens": ["bar_round"],
+         "last_tick": 9,
+@@ -293,7 +293,7 @@
+             ).hexdigest()
+             self.assertEqual(
+                 manifest_sha,
+-                "7ef15c8e2d7e8143f716655dab1aa3657de9862c19a4605666c662bf928e24d1",
++                "15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d",
+             )
+ 
+     def test_emitter_rejects_malformed_replay_inputs(self) -> None:
+@@ -400,9 +400,15 @@
+             ["advanced", "locked", "gate", "max_level"],
+         )
+         challenge = events(records, "search.advance_challenge")
+-        self.assertEqual([c["ok"] for c in challenge], [False, True, True])
+-        self.assertEqual([c["win_count"] for c in challenge], [0, 5, 10])
+-        self.assertEqual([c["coins"] for c in challenge], [1000, 600, 200])
++        # Native gate 0x144e1364f (p16-52): (win+1)+N <= required_wins=10
++        # rejects the second skip_5 (win=5 -> 6+5=11) with no mutation.
++        self.assertEqual([c["ok"] for c in challenge], [False, True, False])
++        self.assertEqual(
++            [c["reason"] for c in challenge],
++            ["cost_mismatch", "", "exceeds_required_wins"],
++        )
++        self.assertEqual([c["win_count"] for c in challenge], [0, 5, 5])
++        self.assertEqual([c["coins"] for c in challenge], [1000, 600, 600])
+         summary = records[-1]["counters"]
+         self.assertEqual(summary["rng_draws"], 6)
+         self.assertEqual(summary["soul_acquisitions"], 3)
+--- a/tests/parity/test_p16_agent38_host.py
++++ b/tests/parity/test_p16_agent38_host.py
+@@ -494,7 +494,9 @@
+         self.assertEqual(result["actual"]["source"], "port")
+         self.assertEqual(result["golden"]["source"], "synthetic")
+         self.assertEqual(result["diff"]["counts"]["mismatches"], 0)
+-        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 76)
++        # Search golden now carries 75 records: the second skip_5 advance is
++        # rejected by native gate 0x144e1364f, so 2 score records drop out.
++        self.assertEqual(result["diff"]["counts"]["compared_record_pairs"], 74)
+ 
+ 
+ if __name__ == "__main__":

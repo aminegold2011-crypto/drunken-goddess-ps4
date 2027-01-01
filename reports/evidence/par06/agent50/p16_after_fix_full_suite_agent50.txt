@@ -1,0 +1,10 @@
+### After-fix full parity suite: tests/parity (309 tests, 0 failures, 4 skipped, 176.819s, RC=0)
+ok_count=305
+Ran 309 tests in 176.819s
+OK (skipped=4)
+
+### Skipped (verbatim)
+setUpClass (test_p20_agent21_reference_flow.ReferenceFlowIntegrationTests) ... skipped 'host build tree (dg_boot_harness_cli + static libs) not found; set DG_P20_21_BUILD_DIR to run the integration tests'
+test_boot_harness_replay_is_deterministic_but_not_full_p20 (test_p20_agent31_acceptance.RealHarnessIntegrationTests.test_boot_harness_replay_is_deterministic_but_not_full_p20) ... skipped 'set DG_P20_RUN_ACCEPTANCE_LIVE=1 to run the live harness check'
+test_host_smoke_when_dg_runtime_built (test_parity.RunnerTests.test_host_smoke_when_dg_runtime_built) ... skipped 'dg_runtime host binary not built in this workspace'
+test_runtime_roundtrip_when_available (test_trace_contract.ReplayUtilityTests.test_runtime_roundtrip_when_available) ... skipped 'dg_runtime binary not available'

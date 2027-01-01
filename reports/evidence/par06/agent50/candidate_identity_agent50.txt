@@ -1,0 +1,43 @@
+agent-50 P06-C candidate pin + identity (2027-01-01, fresh RDP)
+
+Pinned refs (git -C repo rev-parse --verify <rev>^{commit}):
+  origin/main (helper branch base) b4908bf559c39cff1bac2c4f7f3b82df94692749
+  origin/agent-2/p95             a520f1f10b4615923f5560f90e2937974afea171
+  origin/agent-51/p93            d8d0a25f634d0058f6997891dc3a73ffde1f6945
+  p95 parent 2c594d427ecd8ce812937b0572227aa940326d69 (ancestor of a520f1f1)
+  merge-base(p95 a520f1f1, p93 d8d0a25f) = d8d0a25f634d0058f6997891dc3a73ffde1f6945
+  is_ancestor d8d0a25f of a520f1f1: True
+  is_ancestor 2c594d42 of a520f1f1: True
+
+Candidate source tree: C:\dgps4-a50\work\par01-cand
+  (the work copy built by the prior P06-C season; its .git gitfile points at a
+  removed worktree, so identity was checked directly against git blobs.)
+  Comparison method: git ls-tree -r -z a520f1f1 vs working-tree files,
+  git blob sha1 (b"blob %d\0" + bytes) per tracked file.
+  RESULT (measured BEFORE the fix experiment was applied to the work tree):
+    tracked_blobs 2844, checked 2844, missing 0, modified 2
+      DIFF docs/ps4/release_signoff.md    (matches 2c594d42 blob 159693ab322f15ff; differs from a520f1f1 fa7b77aa500b231d)
+      DIFF docs/ps4/runtime_constraints.md (matches 2c594d42 blob 7e7b8a94f523e6ac; differs from a520f1f1 184c25586fc85081)
+    All other 2842 tracked blobs (src/, tools/, tests/, data/, analysis/,
+    reports/, docs/ other) are byte-identical to a520f1f1.
+    extra untracked files 57 = 52 .pyc (__pycache__) + 5 prior p89 outputs:
+      analysis/parity/par06_p89_port_vs_original.json
+      analysis/parity/par06_replays/p89.port.p02_full_flow.replay.json
+      analysis/parity/par06_replays/p89.port.p49_boot_title.replay.json
+      analysis/parity/par06_traces/p89.port.p02_full_flow.jsonl
+      analysis/parity/par06_traces/p89.port.p49_boot_title.jsonl
+  The two doc files are the only delta vs a520f1f1 and they are stale pre-p93
+  p95 docs (2c594d42 content, before ee2d4d54/a520f1f1 doc reconciliation); no
+  code/tool/test/data blob differs, so functional results apply to a520f1f1.
+
+Original shipping artifacts (fresh fetch via bin\ps4-fetch.py ensure, RC=0,
+1,195,412,703 B zip SHA-256 221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7 verified):
+  PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe 151,393,064 B sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  PUKEY_GODDESS_SHOT_TRICK-Windows.pak  592,471,391 B sha256 5ce71aed856d5d41...
+  PUKEY_GODDESS_SHOT_TRICK-Windows.ucas 390,163,568 B sha256 03a5b87ed0fb7629...
+  PUKEY_GODDESS_SHOT_TRICK-Windows.utoc     849,459 B sha256 6a4290fe24af158d...
+
+Fresh host binaries (MinGW g++ 14.2, C:\mingw64\bin\g++.exe; work\par06-build\bin):
+  dg_replay.exe             616,472 B sha256 397551ed217d42b2009abd0825ce02dbf62aa4ef5a54a1f1b7bef175b5885396
+  dg_runtime.exe          4,442,516 B sha256 b24d4f60cc544bddc1c3705c715c0898667f19a4df90d28709954f32dab93138
+  dg_regression_runner.exe  890,630 B sha256 f1691f3503c28a7bdd22955c384ffde6dcc1251c3f1cded55051170425214443

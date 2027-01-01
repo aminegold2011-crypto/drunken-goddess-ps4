@@ -1,0 +1,103 @@
+### p95_agent1_original_crossreview fresh (json sha256 11c9fa0b...c43ab == committed analysis/release_gate/p95_agent1/original_crossreview.json)
+# source: work/par06-evidence/fresh_p95_crossreview.txt
+[WARN] code.level_advance_and_rule_change_cost_wiring: recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider
+[WARN] code.reroll_cost_rule_multiplier_layer: handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs
+[PASS] code.legacy_fam_divergent_functions_not_live: legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)
+[PASS] code.session_defaults_match_cooked: player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h
+SUMMARY verdict=PASS pass=14 warn=2 fail=0 total=16
+wrote C:\dgps4-a50\work\par06-evidence\fresh_p95_crossreview.json (6124 B sha256=11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab)
+
+### p89_port_compare fresh (verdict ORIGINAL_PARITY_GAP)
+# source: work/par06-evidence/fresh_p89_port_compare.txt
+{
+  "verdict": "ORIGINAL_PARITY_GAP",
+  "port_replays": [
+    "p89.port.p49_boot_title:60 records sha ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+    "p89.port.p02_full_flow:60 records sha 98948815db35c5d7f240412667225a3fc6bdead50dcc44bd0fca288695054659"
+  ],
+  "diffs_exact": "0/6",
+  "diffs_runtime": "0/6",
+  "semantic_matches": "0/6",
+  "missing_port_screens": [
+    "bar_round",
+    "cutscene",
+    "load",
+    "menu",
+    "pause",
+    "result",
+    "search",
+    "settings"
+  ],
+  "port_screens": [
+    "boot",
+    "gameplay",
+    "title"
+  ],
+  "out": "C:\\dgps4-a50\\work\\par06-evidence\\p89_fresh\\par06_p89_port_vs_original.json",
+  "out_sha256": "ebc8cccd9b0170381bd48ae661781ba996eac04ef0b3c401f3f45183056f8d9e"
+}
+
+### run_parity gate --host-binary dg_runtime.exe --host-smoke --require-original
+# source: work/par06-evidence/fresh_gate_host_smoke.txt
+PARITY GATE PASS
+  manifest: tools/parity/goldens/manifest.json sha256=accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400
+  entries: total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}
+  coverage_ok=True coverage_gaps=[]
+  require_original=True original_loaded=3
+  [PASS] p02.full_flow source=original status=loaded records=178
+  [PASS] p49.boot_title source=original status=loaded records=32
+  [PASS] p49.late_flow source=original status=loaded records=106
+  [PASS] synthetic.bar_round source=synthetic status=replayed records=24 compared=23 mismatches=0
+  [PASS] synthetic.boot_title_menu source=synthetic status=replayed records=19 compared=18 mismatches=0
+  [PASS] synthetic.result source=synthetic status=replayed records=14 compared=13 mismatches=0
+  [PASS] synthetic.save_load source=synthetic status=replayed records=25 compared=24 mismatches=0
+  [PASS] synthetic.search source=synthetic status=replayed records=25 compared=24 mismatches=0
+  [PASS] synthetic.settings source=synthetic status=replayed records=23 compared=22 mismatches=0
+  host-smoke: PASS ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d deterministic=True
+
+### dg_replay replay boot_flow golden (fresh, twice identical)
+# source: work/par06-evidence/fresh_boot_replay_emitted.txt
+actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1
+replay ok hash_match=yes
+
+### dg_regression_runner verify (first PASS line)
+# source: work/par06-evidence/fresh_dg_regression_runner_verify.txt
+PASS boot_flow kind=replay scenario=boot_flow hash_ok=yes metrics_ok=yes codec_ok=yes live_record_ok=yes binary_bytes=4067 json_bytes=19977 expected=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a actual=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a
+
+### dg_replay replay p46 pause vector (tail 4)
+# source: work/par06-evidence/fresh_dg_replay_pause_vector.txt
+actual_trace_hash=d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33
+expected_trace_hash=d8ea74e016583c11829baf227a356e8673ec974e5630c3537bf86e2b1f77cd33
+scenario=p46_pause_frames frames=4 ticks=2 events=0 transitions=2 renders=1 quit=0 stack_empty=0
+replay ok hash_match=yes
+
+### verify_input_dossier --cli dg_replay.exe (tail 4)
+# source: work/par06-evidence/fresh_verify_input_dossier_cli.txt
+SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini: not present in cache
+SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini: not present in cache
+SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini: not present in cache
+checks: passed=1104 failed=0 skipped=3 total=1107
+
+### test_input_replay_recovered --cli dg_replay.exe (tail 2)
+# source: work/par06-evidence/fresh_test_input_replay_recovered_cli.txt
+PASS: 359 checks (input mapping + recovered UINav evidence + DGRP v1 CLI)
+
+### p16_agent38_parity AFTER FIX (tail 6)
+# source: work/par06-evidence/after_fix_p16_parity.txt
+test_search_flow_edges (tests.parity.test_p16_agent38_parity.RecoveredModelEdgeTests.test_search_flow_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.754s
+
+OK
+
+### p16_agent38_host AFTER FIX (tail 6)
+# source: work/par06-evidence/after_fix_p16_host.txt
+test_trace_writer_selftest_emits_valid_port_trace (tests.parity.test_p16_agent38_host.HostHookCompileTests.test_trace_writer_selftest_emits_valid_port_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 95.891s
+
+OK
