@@ -349,6 +349,75 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
+  } else if (event.kind == "show_overkill_bonus") {
+    state_.presentation.overkill_bonus_visible = true;
+    state_.presentation.overkill_bonus_shows += 1;
+    state_.presentation.overkill_bonus_text_key =
+        payload_string(payload, "text_key");
+  } else if (event.kind == "hide_overkill_bonus") {
+    state_.presentation.overkill_bonus_visible = false;
+    state_.presentation.overkill_bonus_hides += 1;
+  } else if (event.kind == "show_level_up") {
+    state_.presentation.level_up_visible = true;
+    state_.presentation.level_up_shows += 1;
+    double fade_seconds = 0.0;
+    if (payload_number(payload, "fade_seconds", &fade_seconds)) {
+      state_.presentation.level_up_fade_seconds = fade_seconds;
+    }
+    double max_wait_seconds = 0.0;
+    if (payload_number(payload, "max_wait_seconds", &max_wait_seconds)) {
+      state_.presentation.level_up_max_wait_seconds = max_wait_seconds;
+    }
+  } else if (event.kind == "bp_addcoinbattlewin") {
+    // Recovered BP_ChobiCommand_AddCoinBattleWin_C (recovered_core_handlers.cpp):
+    // first event = Execute stage (GetAllWidgetsOfClass(WB_MainGame_C) ->
+    // unguarded Array_Get -> Pop Coin UI -> Delay(0.5)); latent_resume_ran
+    // event = Delay continuation (CalcVictoryCoinReward -> AddCoin(reward)).
+    const bool latent_resume =
+        payload_bool(payload, "latent_resume_ran", false);
+    if (!latent_resume) {
+      state_.presentation.add_coin_battle_win_commands += 1;
+      double delay_seconds = 0.0;
+      if (payload_number(payload, "delay_seconds", &delay_seconds)) {
+        state_.presentation.coin_ui_delay_seconds = delay_seconds;
+      }
+      if (payload_bool(payload, "widget_action_invoked", false)) {
+        state_.presentation.coin_ui_visible = true;
+        state_.presentation.coin_ui_pops += 1;
+      } else {
+        state_.presentation.widget_actions_skipped += 1;
+      }
+    } else {
+      state_.presentation.add_coin_battle_win_latent_resumes += 1;
+      if (payload_bool(payload, "reward_computed", false)) {
+        state_.presentation.coin_reward_last =
+            static_cast<int>(payload_int(payload, "reward", 0));
+      }
+      if (payload_bool(payload, "add_coin_invoked", false)) {
+        state_.presentation.coin_reward_total +=
+            static_cast<int>(payload_int(payload, "coin_balance_delta", 0));
+      }
+    }
+  } else if (event.kind == "bp_hidecoinui") {
+    if (payload_bool(payload, "widget_action_invoked", false)) {
+      state_.presentation.coin_ui_visible = false;
+      state_.presentation.coin_ui_hides += 1;
+    } else {
+      state_.presentation.widget_actions_skipped += 1;
+    }
+  } else if (event.kind == "bp_showselectglassguide" ||
+             event.kind == "bp_hideselectglassguide") {
+    if (payload_bool(payload, "widget_action_invoked", false)) {
+      const bool show = event.kind == "bp_showselectglassguide";
+      state_.presentation.select_glass_guide_visible = show;
+      if (show) {
+        state_.presentation.select_glass_guide_shows += 1;
+      } else {
+        state_.presentation.select_glass_guide_hides += 1;
+      }
+    } else {
+      state_.presentation.widget_actions_skipped += 1;
+    }
   }
 }
 
