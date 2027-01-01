@@ -1,0 +1,220 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back",
+  "file": "Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Back.uasset",
+  "asset_name": "WB_MainGame_Board_Back",
+  "counts": {
+    "exports": 10,
+    "widgets": 4,
+    "widgets_reachable": 4,
+    "slot_exports": 3,
+    "widget_slots": 3,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_Board_Back_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_Board_Back_C",
+    "class_export_index": 6,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_Board_Back_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 9,
+    "root_widget_export": "CanvasPanel_24",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "WB_MainGame_Board_Drink": "3ECD4CB84C29551DDC79AFAF3C04EBCB"
+    },
+    "default_class_object_export": "Default__WB_MainGame_Board_Back_C",
+    "default_class_object_export_index": 4,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    }
+  },
+  "root_widget": "CanvasPanel_24",
+  "widgets": [
+    {
+      "path": "CanvasPanel_24",
+      "name": "CanvasPanel_24",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117",
+      "name": "WidgetSwitcher_117",
+      "export_index": 7,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Drink"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Drink",
+      "name": "Overlay_Drink",
+      "export_index": 2,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 8,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_24/WidgetSwitcher_117/Overlay_Drink/WB_MainGame_Board_Drink"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Drink/WB_MainGame_Board_Drink",
+      "name": "WB_MainGame_Board_Drink",
+      "export_index": 5,
+      "class": "WB_MainGame_Board_Drink_C",
+      "class_hierarchy": [
+        "WB_MainGame_Board_Drink_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_24/WidgetSwitcher_117/Overlay_Drink",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 3,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "bar_drink",
+    "groups": [
+      "bar_drink",
+      "main_hud"
+    ]
+  }
+}
