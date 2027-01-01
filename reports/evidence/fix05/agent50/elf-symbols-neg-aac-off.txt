@@ -1,0 +1,44 @@
+# negative 1: DG_VIDEO_ENABLE_AAC=OFF, no extra link anchors (neg-aac-off.elf, 8792864 bytes)
+f0dbb7467b304047e686902c7885ff91921936b504f1bdf54a19b5c87ef1e275 */c/dgps4-a50/work/fix05-a50/neg-aac-off.elf
+aacDecoder_Open                            defined=0 undefined=0
+aacDecoder_ConfigRaw                       defined=0 undefined=0
+aacDecoder_Fill                            defined=0 undefined=0
+aacDecoder_DecodeFrame                     defined=0 undefined=0
+aacDecoder_Close                           defined=0 undefined=0
+aacDecoder_SetParam                        defined=0 undefined=0
+aacDecoder_GetStreamInfo                   defined=0 undefined=0
+_ZN2dg5video10AacDecoderC1Ev               defined=0 undefined=0
+_ZN2dg5video10AacDecoderC2Ev               defined=0 undefined=0
+_ZN2dg5video10AacDecoderD1Ev               defined=0 undefined=0
+_ZN2dg5video10AacDecoderD2Ev               defined=0 undefined=0
+WelsCreateDecoder                          defined=1 undefined=0
+createPs4OpenH264DecodeHook                defined=0 undefined=0
+aacEncOpen                                 defined=0 undefined=0
+--- strings ---
+string[AAC: decoder is not compiled in this build] count=0
+string[ps4-openh264-software-decode] count=1
+string[OpenH264 WelsCreateDecoder failed rc=] count=1
+
+# negative 2: DG_VIDEO_ENABLE_AAC=OFF + PS4_EXTRA_LINK_LIBRARIES=--undefined=_ZN2dg5video10AacDecoderC1Ev (neg-aac-off-stub-linked.elf, 8793736 bytes)
+db9c67fc2a0222076d0de9b891261c638d8b112d6442ab5d28f20325affe5197 */c/dgps4-a50/work/fix05-a50/neg-aac-off-stub-linked.elf
+aacDecoder_Open                            defined=0 undefined=0
+aacDecoder_ConfigRaw                       defined=0 undefined=0
+aacDecoder_Fill                            defined=0 undefined=0
+aacDecoder_DecodeFrame                     defined=0 undefined=0
+aacDecoder_Close                           defined=0 undefined=0
+aacDecoder_SetParam                        defined=0 undefined=0
+aacDecoder_GetStreamInfo                   defined=0 undefined=0
+_ZN2dg5video10AacDecoderC1Ev               defined=1 undefined=0
+_ZN2dg5video10AacDecoderC2Ev               defined=1 undefined=0
+_ZN2dg5video10AacDecoderD1Ev               defined=1 undefined=0
+_ZN2dg5video10AacDecoderD2Ev               defined=1 undefined=0
+WelsCreateDecoder                          defined=1 undefined=0
+createPs4OpenH264DecodeHook                defined=0 undefined=0
+aacEncOpen                                 defined=0 undefined=0
+--- strings ---
+string[AAC: decoder is not compiled in this build] count=1
+string[ps4-openh264-software-decode] count=1
+string[OpenH264 WelsCreateDecoder failed rc=] count=1
+
+# stub diagnostic literal in the stub-linked ELF (single string after literal concatenation):
+AAC: decoder is not compiled in this build (configure with -DDG_VIDEO_ENABLE_AAC=ON)

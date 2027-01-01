@@ -53,7 +53,7 @@ bool contains(const std::vector<std::string>& values,
 }  // namespace
 
 TEST_CASE("event_router.classification_table") {
-  CHECK_EQ(er::event_kind_category_count(), std::size_t(158));
+  CHECK_EQ(er::event_kind_category_count(), std::size_t(162));
   CHECK_EQ(std::string(er::event_kind_category("play_se")),
            std::string("audio"));
   CHECK_EQ(std::string(er::event_kind_category("command")),
@@ -89,6 +89,10 @@ TEST_CASE("event_router.classification_table") {
       {"achieve_ending", er::RouteCategory::Save},
       {"preload_class", er::RouteCategory::System},
       {"hide_frame", er::RouteCategory::Ui},
+      {"bp_addcoinbattlewin", er::RouteCategory::Ui},
+      {"bp_hidecoinui", er::RouteCategory::Ui},
+      {"bp_hideselectglassguide", er::RouteCategory::Ui},
+      {"bp_showselectglassguide", er::RouteCategory::Ui},
       {"lock_input", er::RouteCategory::Input},
       {"play_fullscreen_movie", er::RouteCategory::Movie},
       {"start_comic", er::RouteCategory::Comic},
@@ -383,8 +387,11 @@ TEST_CASE("event_router.concrete_approve_level_advance") {
   CHECK(router.dispatch(approve) == er::RouteCategory::Gameplay);
   CHECK_EQ(state.search.game_level, 1);
   CHECK(!state.battle.level_advanced);
-  CHECK_EQ(state.search.script_approved_levels.size(), std::size_t(1));
-  CHECK_EQ(state.search.script_approved_levels[0], 1);
+  // Recovered p06 U15: ApproveLevelAdvance sets soul+0x31a, then
+  // TryAdvanceGameLevelOnRoundStart (0x144e35b20) clears it on both success
+  // and failure. The blocked attempt (missing KEY_SILVER) therefore leaves no
+  // stored approval behind.
+  CHECK(state.search.script_approved_levels.empty());
   CHECK(!eval(state, "BCS_ChobiCondition_LevelAdvanced"));
 
   state.search.owned_key_items.push_back("KEY_SILVER");

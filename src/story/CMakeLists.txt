@@ -3,6 +3,12 @@ add_library(dg_story STATIC
   src/script.cpp
   src/vm.cpp
   src/bundle.cpp
+  src/recovered_core_handlers.cpp
+  src/recovered_bcs_handlers.cpp
+  src/recovered_condition_classes.cpp
+  src/recovered_vm.cpp
+  src/recovered_bcs_state_handlers.cpp
+  src/recovered_cbs_control.cpp
 )
 add_library(dg::story ALIAS dg_story)
 

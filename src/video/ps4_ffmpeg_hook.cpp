@@ -53,7 +53,8 @@ class FfmpegDecodeHook final : public Ps4VideoDecodeHook {
     caps.detail = std::string("FFmpeg ") + av_version_info() +
                   " software decode (libavformat/libavcodec/libswscale) to "
                   "RGBA8; c09 primary path for host-prepared 720p CFR movies; "
-                  "hardware sceVideodec2 not used (unproven/private ABI)";
+                  "hardware sceVideodec2 not used (requires privileged "
+                  "GoldHEN module + private ABI)";
     return caps;
   }
 

@@ -1,0 +1,102 @@
+{
+  "agent": 47,
+  "task": "p20",
+  "slice": "scoring/result transition verification in host playthrough trace; verify p86 scoring evidence matches p20 flow",
+  "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
+  "tool_audit_version": "p20-agent47-scoring-flow-v1",
+  "tool_tests": "tests/parity/test_p20_agent47_scoring_flow_audit.py (9 unittest cases, 79 checks on valid synthetic post-p86 trace)",
+  "p86_reference": {
+    "branch": "origin/agent-5/p86",
+    "sha": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "independent_verification": {
+      "worktree": "C:\\dgps4-a47\\wt_p86_owner (detached at origin/agent-5/p86)",
+      "build_dir": "C:\\dgps4-a47\\build_p86_owner",
+      "toolchain": "GCC 14.2.0 MinGW, cmake 3.31.6, Ninja 1.13.2, Release -DDG_BUILD_TESTS=ON",
+      "configure_build": "PASS (505 targets)",
+      "ctest": "161/161 passed, 0 failed, 13.82s"
+    },
+    "evidence_paths": [
+      "analysis/gameplay/r15_full_round_trace.txt lines 347-348: 347|20|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved= ; 348|20|add_coin|BustBartender|amount=0 coin=0->0",
+      "tests/gameplay/test_scoring.cpp: level_stat_rows(level 1) == 4 descriptors; level 6 == 4; level 99 empty",
+      "tests/scoring_ui/test_scoring_ui.cpp: bind_game_over status_rows == 4; WB_GameOver level-up bound hash 0xD5309DC9D32046AB; play_rate_resolved true",
+      "tests/gameplay/test_main_game_session_scenario.cpp: run_full_round_scenario(20261229) 559 entries / 32 ticks / trace_hash 9b591e95711a7b4e; seed 12345 -> 547 entries / 2107e5fbaadcf063"
+    ]
+  },
+  "p20_branch_integration_audit": {
+    "owner_base": "origin/agent-44/p20 @ 486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+    "p86_ancestor_of_p20": false,
+    "merge_base_p20_p86": "b6fd9a2fa41c34737db946899b5e10552dcc1b32",
+    "scratch_merge_test": {
+      "command": "git -C wt_p20_mergecheck -c user.name=agent-47 -c user.email=agent-47@fleet.local merge --no-commit --no-ff origin/agent-5/p86",
+      "conflicts": [
+        "docs/gameplay/session_controller.md",
+        "src/gameplay/main_game_session.cpp",
+        "tests/gameplay/test_main_game_session_scenario.cpp",
+        "tests/gameplay/test_p16_agent45_signed_number.py",
+        "tests/scoring_ui/test_scoring_ui.cpp"
+      ],
+      "auto_merged_cleanly": [
+        "src/gameplay/scoring.cpp",
+        "src/gameplay/scoring.h",
+        "src/scoring_ui/scoring_ui.cpp",
+        "src/scoring_ui/scoring_ui.h",
+        "src/gameplay/main_game_session.h",
+        "tests/gameplay/test_main_game_session_results.cpp",
+        "tests/scoring_ui/CMakeLists.txt"
+      ],
+      "files_changed_by_p86": 21
+    },
+    "missing_p86_behaviour_on_p20_base": [
+      "scoring.cpp facade defaults not rebound to scoring_recovered (pre-p86 evaluate_victory_coin_reward leaves U08 unresolved unless a hook provides the base)",
+      "scoring_ui.cpp retains guessed-English fallback resolve_key(key, fallback_en) and pre-p86 choice/status binding",
+      "main_game_session.cpp still installs synthetic scoring_hooks.victory_coin_reward=100 in run_full_round_scenario"
+    ]
+  },
+  "owner_wip_trace_audit_pre_p86": {
+    "captured_from": "agent-44 build-p20/bin/dg_playthrough.exe (built 2026-12-30 17:59 local from uncommitted WIP on base 486a7c4; run into remote temp dir C:\\Users\\RDP\\AppData\\Local\\Temp\\p20_a47_pre)",
+    "trace_bytes": 98170,
+    "trace_records": 730,
+    "trace_sha256": "e5c546ee7c3e3251a3bac46dc034a06427044082c4125db5d2380e0a79ba4246",
+    "audit_checks": "68/79 passed, 11 failed",
+    "failures": [
+      "session.trace_hash: expected '9b591e95711a7b4e', got '18ab32864d7c9869'",
+      "victory_coin.base: expected '0', got '100'",
+      "victory_coin.coins: expected '0', got '200'",
+      "victory_coin.unresolved: expected '', got 'U08'",
+      "victory_coin.no_synthetic_hook: detail='base=100 coins=200 resolved=true unresolved=U08'",
+      "add_coin.amount: expected '0', got '200'",
+      "add_coin.coin_after: expected '0', got '200'",
+      "score.coins.delta: expected 0, got 200",
+      "score.coins.value: expected 0, got 200",
+      "result.growth.status_rows: expected 4, got 6",
+      "summary.result_status_rows: expected 4, got 6"
+    ],
+    "observed_summary_counters": {
+      "session_entries": 559,
+      "session_ticks": 32,
+      "session_trace_hash": "18ab32864d7c9869",
+      "result_status_rows": 6,
+      "result_bound": 47
+    },
+    "matching_p86_checks": [
+      "difficulty_selected: difficulty=normal level=1 max_level=20 alcohol_max=15 hand_limit=2 initial_hand=0 lp=0 bound=27",
+      "menu values/labels: Max Intoxication 15, Lives (number of candles) 0, Starting Hand Size 0, Max Hand Size 2",
+      "GameOver session events: growth_transition xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true; add_battle_xp xp=0 total_xp=0 level=1",
+      "choice_dialog both session detail and binder data: left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true hide_retry_button=false",
+      "growth_layout retry_map/title_map/title_option/fade_out_delay=0.600000",
+      "result bound_gauge texts 1/20; bound_choice TextBox_Left='Title Screen'; score xp.total=0 delta0, player.level=1 delta0"
+    ]
+  },
+  "expected_post_p86_owner_trace": {
+    "status_rows": 4,
+    "result_bound": "not pinned; must be > 0 (binder binds 4 status rows instead of 6)",
+    "session_trace_hash": "9b591e95711a7b4e",
+    "session_entries": 559,
+    "session_ticks": 32,
+    "victory_coin_detail": "base=0 coins=0 resolved=true unresolved=",
+    "add_coin_detail": "amount=0 coin=0->0",
+    "score_coins": "delta=0 value=0 (or omitted if zero-delta score records are skipped)",
+    "trace_sha256": "changes after p86 merge; must be regenerated and re-audited with tools/parity/p20_agent47_scoring_flow_audit.py"
+  },
+  "status": "pre-p86 owner WIP trace fails audit; awaiting owner merge of origin/agent-5/p86 and pushed sha for post-merge re-audit"
+}

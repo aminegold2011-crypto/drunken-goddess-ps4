@@ -1,0 +1,988 @@
+{
+  "artifact_hash_verification": {
+    "md_table_matches": 15,
+    "md_table_rows": 15,
+    "mismatches": [],
+    "register_artifacts_checked": 15,
+    "register_artifacts_ok": 15
+  },
+  "audited_docs": {
+    "README.md": {
+      "bytes": 4152,
+      "exists": true,
+      "lines": 63,
+      "sha256": "7e29bea313e2fbe94e56ac8507387fd9e4a31131d485fbd55fe0500cb5424346"
+    },
+    "docs/RELEASE_GAPS.md": {
+      "bytes": 82085,
+      "exists": true,
+      "lines": 782,
+      "sha256": "85923edb93bedceda3780d26618a8d61bd09dbf5da030508ee100ad0c820857b"
+    },
+    "docs/project_status.md": {
+      "bytes": 16328,
+      "exists": true,
+      "lines": 193,
+      "sha256": "65f2007f6daada4e10df8a200890fb503e7b1fd2dc2a5e24b1c1e970a62137ec"
+    },
+    "docs/ps4/device_testing.md": {
+      "bytes": 59019,
+      "exists": true,
+      "lines": 842,
+      "sha256": "40ae062fc7423a7745c6af0656844b53bbc38615dd7f1f4b6da961e5b772088d"
+    },
+    "docs/ps4/packaging.md": {
+      "bytes": 50395,
+      "exists": true,
+      "lines": 738,
+      "sha256": "102af2362f62a4fd0717f545ecf7c8b6f0ab1138ac3be214af594b5f98caec99"
+    },
+    "docs/ps4/real_port_plan.md": {
+      "bytes": 13959,
+      "exists": true,
+      "lines": 234,
+      "sha256": "f9a1e463b4c77fd76236c953724a7d265f4773702f9475648c786b35ef966c81"
+    },
+    "docs/ps4/release_signoff.md": {
+      "bytes": 5358,
+      "exists": true,
+      "lines": 75,
+      "sha256": "90950afc02a1962726485e38bddbe44ad4312d3ef134221c309d78b917eee71c"
+    }
+  },
+  "audited_tree": {
+    "date": "2026-12-30T13:27:24Z",
+    "sha": "1a767a9f540716248a88ca96141c12643216caa7",
+    "subject": "fleet: add final p85 + Taming Massage Parlor recompile workstream (tam01-tam06); 1 helper per DG task; release remaining deps for parallel owners"
+  },
+  "device_testing_table": {
+    "all_pending": true,
+    "non_pending_on_console_rows": [],
+    "section_2_4_rows": 10
+  },
+  "hash_audit": {
+    "abbreviated_8hex_refs_informational": 19,
+    "by_status": {
+      "drift_note_historical_hash_not_in_tree": 2,
+      "external_toolchain_or_build_pin_not_in_repo": 28,
+      "matches_repo_file": 17
+    },
+    "listed_doc_occurrences": 47,
+    "unique_64hex_values": 42,
+    "unresolved_not_in_tree": []
+  },
+  "hash_occurrences": [
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "| Typed cooked packages | CUE4Parse `1.2.2.202612` with `GAME_UE5_8` loaded 4,201/4,201 packages (0 failures; 4,179 `.uasset` + 22 `.umap`), 18,404 exports, 47,844 properties; generated `.usmap` SHA-2",
+      "line": 19,
+      "matches": [],
+      "sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`) in",
+      "line": 137,
+      "matches": [],
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `eboot.bin` (fSELF, magic `4f 15 3d 1d`) | 1,211,200 | `985d120fd96b4d66501726f3a17a516374fef2b3087ae5547819a057399ecdd8` |",
+      "line": 43,
+      "matches": [],
+      "sha256": "985d120fd96b4d66501726f3a17a516374fef2b3087ae5547819a057399ecdd8",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `sce_sys/param.sfo` (source, before build) | 504 | `e6961b4920b486f82eac3aa09c9d2cb7c37799a33af18088f6c22419d57c80c5` |",
+      "line": 44,
+      "matches": [],
+      "sha256": "e6961b4920b486f82eac3aa09c9d2cb7c37799a33af18088f6c22419d57c80c5",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `IV0000-BREW00083_00-HELLOWORLD000000.pkg` (fake PKG, magic `7f 43 4e 54` = `\\x7fCNT`) | 6,619,136 | `86a3922072e476eb1cae9d7a6f248ccd9393ddf4545d6b8fbaf4173494e49171` |",
+      "line": 45,
+      "matches": [],
+      "sha256": "86a3922072e476eb1cae9d7a6f248ccd9393ddf4545d6b8fbaf4173494e49171",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64`). Not hard-enforced by validator; ship it.",
+      "line": 257,
+      "matches": [],
+      "sha256": "e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "- `sce_module/libc.prx` (52,800 bytes, SHA-256 `39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6`) and",
+      "line": 258,
+      "matches": [],
+      "sha256": "39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`sce_module/libSceFios2.prx` (52,816 bytes, SHA-256 `3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01`):",
+      "line": 259,
+      "matches": [],
+      "sha256": "3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "(truecolor RGB, no alpha), SHA-256 `f05a2231d10ac03296af14f1554788380e900a04242fa9215bb1cae2631dbf7d`.",
+      "line": 275,
+      "matches": [],
+      "sha256": "f05a2231d10ac03296af14f1554788380e900a04242fa9215bb1cae2631dbf7d",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`d0c84c79f65df5afc79a00c578f33ab1aa70aeb9c205f1e789895dc7d4fca38d`.",
+      "line": 378,
+      "matches": [],
+      "sha256": "d0c84c79f65df5afc79a00c578f33ab1aa70aeb9c205f1e789895dc7d4fca38d",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`eb9fee5e9e3618c0a144a6fc6b8fc1ec7e89cf06483ad64ae7c1085efc9525a3`),",
+      "line": 380,
+      "matches": [],
+      "sha256": "eb9fee5e9e3618c0a144a6fc6b8fc1ec7e89cf06483ad64ae7c1085efc9525a3",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`633b2d6618b223f8f0abce77ed6fd0b8ea43b8e0b73e1a62e44c0a928c56ab03`), plus `README.md`, `CHANGELOG.md`,",
+      "line": 382,
+      "matches": [],
+      "sha256": "633b2d6618b223f8f0abce77ed6fd0b8ea43b8e0b73e1a62e44c0a928c56ab03",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| OpenOrbis-PS4-Toolchain | tag `v0.5.4` (release 2026-01-04) | `b458dfd9d2f5c40aa249b127c9b9b4488afdc686` | `toolchain-llvm-18.tar.gz`, 158,688,666 bytes, SHA-256 `3c7cd5bb593ca74fa1c13fd59f3938dc0fc",
+      "line": 500,
+      "matches": [],
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| OpenOrbis-PS4-Toolchain | tag `v0.5.3` (release 2025-02-17) | `6929bafac0b565692ed61e66032a79185ee9cf65` | checked `toolchain-llvm-18.2.zip`, 158,409,243 bytes, SHA-256 `5006bb8629a40093b712fac97145",
+      "line": 501,
+      "matches": [],
+      "sha256": "5006bb8629a40093b712fac971456fa4d5ad3fafaadb16d11c10b8a93b8b496f",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| GoldHEN | release `2.4b18` (prerelease, 2024-10-28) | release tag; master HEAD `3bb36e7a9fdc3f38147f7c59c6cbc464c9ca395c` (2026-02-10); beta `f2cd6f8ec51b6291ef961dc6aa721c96556dbeb4` | `GoldHEN_v2.",
+      "line": 506,
+      "matches": [],
+      "sha256": "d0c84c79f65df5afc79a00c578f33ab1aa70aeb9c205f1e789895dc7d4fca38d",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca` (`build_id=ps4-fixture-bundle-v1`).",
+      "line": 587,
+      "matches": [],
+      "sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> ELF 2,039,736 bytes SHA-256 `e9db78a2da5a294252145be773b7765a55845aecd3858f26bfe12240b3e2fc39`,",
+      "line": 682,
+      "matches": [],
+      "sha256": "e9db78a2da5a294252145be773b7765a55845aecd3858f26bfe12240b3e2fc39",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> PKG 6,619,136 bytes SHA-256 `3591c0202055cab3bc5c28bbb1708b4fec79712f30cc19ddc36d467916a292f4`,",
+      "line": 683,
+      "matches": [],
+      "sha256": "3591c0202055cab3bc5c28bbb1708b4fec79712f30cc19ddc36d467916a292f4",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> `pkg.gp4` `97f295d9f65eae3af88d961dffa17c5254e26c658be163b487d7ba496f4edf04`, staging",
+      "line": 684,
+      "matches": [],
+      "sha256": "97f295d9f65eae3af88d961dffa17c5254e26c658be163b487d7ba496f4edf04",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`; host compiler clang/LLD 20.1.8, CMake 3.31.6,",
+      "line": 689,
+      "matches": [],
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 6,619,136 | `0fb00ac559bba03cf434465501e6e1054f8de44544dccdca4862e1edd742123b` |",
+      "line": 694,
+      "matches": [],
+      "sha256": "0fb00ac559bba03cf434465501e6e1054f8de44544dccdca4862e1edd742123b",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `drunken_goddess.elf` | 2,032,784 | `3b141adbb7607475c554429ae590a0344ae5cae02dabbb50cfe36d57910116e1` |",
+      "line": 695,
+      "matches": [],
+      "sha256": "3b141adbb7607475c554429ae590a0344ae5cae02dabbb50cfe36d57910116e1",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `drunken_goddess.eboot.bin` | 1,432,752 | `351578fd9db88b684d06037c32a99e2b106115922d1a382abd8238764f4de1dc` |",
+      "line": 696,
+      "matches": [],
+      "sha256": "351578fd9db88b684d06037c32a99e2b106115922d1a382abd8238764f4de1dc",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `drunken_goddess.oelf` | 2,116,192 | `8ad692da97d389494268db66218ae74986c383bb9e9ea7a1624922ca9bab6e3a` |",
+      "line": 697,
+      "matches": [],
+      "sha256": "8ad692da97d389494268db66218ae74986c383bb9e9ea7a1624922ca9bab6e3a",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `pkg.gp4` | 2,392 | `648a96830ee74c5391eac4461ce9499d943d4606ca14164eaf5b4f09dd0f68b9` |",
+      "line": 698,
+      "matches": [],
+      "sha256": "648a96830ee74c5391eac4461ce9499d943d4606ca14164eaf5b4f09dd0f68b9",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `SHA256SUMS.txt` | 1,656 | `79001643c3a44ccc53b334d4c0f16b75fcae569855c611532daf6c9aa917d363` |",
+      "line": 699,
+      "matches": [],
+      "sha256": "79001643c3a44ccc53b334d4c0f16b75fcae569855c611532daf6c9aa917d363",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "PKG 6,619,136 bytes SHA-256 `f180033148ea22f3172fb6092116a322908eb843067ef2b9dc469dc06d2a4924`,",
+      "line": 714,
+      "matches": [],
+      "sha256": "f180033148ea22f3172fb6092116a322908eb843067ef2b9dc469dc06d2a4924",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`pkg.gp4` SHA-256 `cd13170904bef65c1dd510d4bf566972da131e5ada4e675df919376ece6e264b`.",
+      "line": 715,
+      "matches": [],
+      "sha256": "cd13170904bef65c1dd510d4bf566972da131e5ada4e675df919376ece6e264b",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/manifest.json`](../analysis/bundle/manifest.json) | 1,111,625 | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |",
+      "line": 544,
+      "matches": [
+        "analysis/bundle/manifest.json"
+      ],
+      "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) | 21,241 | `21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5` |",
+      "line": 545,
+      "matches": [
+        "analysis/bundle/bundle_lock.json"
+      ],
+      "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/sha256_index.json`](../analysis/bundle/sha256_index.json) | 15,061 | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |",
+      "line": 546,
+      "matches": [
+        "analysis/bundle/sha256_index.json"
+      ],
+      "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/SHA256SUMS`](../analysis/bundle/SHA256SUMS) | 8,165 | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |",
+      "line": 547,
+      "matches": [
+        "analysis/bundle/SHA256SUMS"
+      ],
+      "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json) | 22,408 | `b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701` |",
+      "line": 548,
+      "matches": [
+        "analysis/bundle/budget_report.json"
+      ],
+      "sha256": "b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |",
+      "line": 549,
+      "matches": [
+        "analysis/video/video_fragment_uniform720.json"
+      ],
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/config/config_fragment.json`](../analysis/config/config_fragment.json) | 2,993 | `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8` |",
+      "line": 550,
+      "matches": [
+        "analysis/config/config_fragment.json"
+      ],
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/fonts/font_atlas_manifest.json`](../analysis/fonts/font_atlas_manifest.json) | 4,096,679 | `85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f` |",
+      "line": 551,
+      "matches": [
+        "analysis/fonts/font_atlas_manifest.json"
+      ],
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/fonts/font_atlas_fragment.json`](../analysis/fonts/font_atlas_fragment.json) | 32,509 | `6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8` |",
+      "line": 552,
+      "matches": [
+        "analysis/fonts/font_atlas_fragment.json"
+      ],
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`data/audio/audio_cue_manifest.json`](../data/audio/audio_cue_manifest.json) | 125,487 | `2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3` |",
+      "line": 553,
+      "matches": [
+        "data/audio/audio_cue_manifest.json"
+      ],
+      "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`data/audio/audio_catalog.json`](../data/audio/audio_catalog.json) | 532,255 | `847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92` |",
+      "line": 554,
+      "matches": [
+        "data/audio/audio_catalog.json"
+      ],
+      "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/audio/audio_fragment.json`](../analysis/audio/audio_fragment.json) | 509,104 | `aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85` |",
+      "line": 555,
+      "matches": [
+        "analysis/audio/audio_fragment.json"
+      ],
+      "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/text/loc_ui_integration_report.json`](../analysis/text/loc_ui_integration_report.json) | 233,367 | `5214ea5c0c2ace28b0381d26abf076066f7b44e043cfde2e00e149f563f43db9` |",
+      "line": 556,
+      "matches": [
+        "analysis/text/loc_ui_integration_report.json"
+      ],
+      "sha256": "5214ea5c0c2ace28b0381d26abf076066f7b44e043cfde2e00e149f563f43db9",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/gameplay/fam_runtime_manifest.json`](../analysis/gameplay/fam_runtime_manifest.json) | 159,754 | `6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d` |",
+      "line": 557,
+      "matches": [
+        "analysis/gameplay/fam_runtime_manifest.json"
+      ],
+      "sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/gameplay/event_command_handlers.json`](../analysis/gameplay/event_command_handlers.json) | 159,818 | `f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691` |",
+      "line": 558,
+      "matches": [
+        "analysis/gameplay/event_command_handlers.json"
+      ],
+      "sha256": "f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/vi",
+      "line": 562,
+      "matches": [],
+      "sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32",
+      "status": "drift_note_historical_hash_not_in_tree"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/vi",
+      "line": 562,
+      "matches": [
+        "analysis/video/video_fragment_uniform720.json"
+      ],
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/confi",
+      "line": 563,
+      "matches": [],
+      "sha256": "b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b",
+      "status": "drift_note_historical_hash_not_in_tree"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/confi",
+      "line": 563,
+      "matches": [
+        "analysis/config/config_fragment.json"
+      ],
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+      "status": "matches_repo_file"
+    }
+  ],
+  "helper": "agent-8",
+  "link_audit": {
+    "checked": 393,
+    "missing": [],
+    "missing_count": 0,
+    "per_doc": {
+      "README.md": 1,
+      "docs/RELEASE_GAPS.md": 296,
+      "docs/project_status.md": 80,
+      "docs/ps4/device_testing.md": 13,
+      "docs/ps4/packaging.md": 0,
+      "docs/ps4/real_port_plan.md": 0,
+      "docs/ps4/release_signoff.md": 3
+    }
+  },
+  "register_consistency": {
+    "all_checks_pass": true,
+    "base_commit": "c8edad6d8d31fed35eca24fefcb8597af090f761",
+    "base_commit_distance_to_head": 13,
+    "checks": {
+      "base_commit_exists_in_repo": true,
+      "by_kind_matches": true,
+      "by_status_matches": true,
+      "gates_12_pending": true,
+      "items_total_matches": true,
+      "subsystems_len_15": true,
+      "subsystems_len_eq_counts_total": true
+    },
+    "computed": {
+      "by_kind": {
+        "assumption": 5,
+        "drift": 4,
+        "limitation": 5,
+        "missing": 4,
+        "placeholder": 13,
+        "unknown": 26,
+        "unwired": 9
+      },
+      "by_status": {
+        "implemented+pending hardware": 4,
+        "partial": 11
+      },
+      "placeholders_unknowns": 66,
+      "subsystems": 15
+    },
+    "counts": {
+      "by_status": {
+        "implemented+host-tested": 0,
+        "implemented+pending hardware": 4,
+        "missing": 0,
+        "partial": 11
+      },
+      "device_evaluator_subsystems_pass": 0,
+      "device_evaluator_subsystems_pending": 10,
+      "device_evaluator_subsystems_total": 10,
+      "hardware_preconditions_total": 4,
+      "hardware_signoff_gates_pass": 0,
+      "hardware_signoff_gates_pending": 12,
+      "hardware_signoff_gates_total": 12,
+      "placeholder_unknowns_by_kind": {
+        "assumption": 5,
+        "drift": 4,
+        "limitation": 5,
+        "missing": 4,
+        "placeholder": 13,
+        "unknown": 26,
+        "unwired": 9
+      },
+      "placeholder_unknowns_total": 66,
+      "subsystems_total": 15
+    },
+    "generated_utc": "2026-12-29T19:15:10Z",
+    "schema": "dgps4.release-gaps/1",
+    "task": "q08"
+  },
+  "repo_index": {
+    "indexed_files": 1544,
+    "total_bytes": 126811351,
+    "tracked_files": 1544
+  },
+  "schema": "dgps4.p85.doc-audit.agent8/1",
+  "signoff_table": {
+    "any_pass_without_console_evidence": false,
+    "by_status": {
+      "PENDING": 12
+    },
+    "consistent_with_register": true,
+    "gate_numbers_1_to_12": true,
+    "register_counts": {
+      "pass": 0,
+      "pending": 12,
+      "total": 12
+    },
+    "rows": [
+      {
+        "gate": "Boot / startup milestones (`boot`)",
+        "n": 1,
+        "status": "PENDING"
+      },
+      {
+        "gate": "GNM first-light (`gnm_firstlight`)",
+        "n": 2,
+        "status": "PENDING"
+      },
+      {
+        "gate": "2D UI first render (`ui_2d`)",
+        "n": 3,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Audio output (`audio`)",
+        "n": 4,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Video playback (`video`)",
+        "n": 5,
+        "status": "PENDING"
+      },
+      {
+        "gate": "DualShock 4 input (`pad`)",
+        "n": 6,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Saves (`saves`)",
+        "n": 7,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Telemetry and fatal path (`telemetry_fatal`)",
+        "n": 8,
+        "status": "PENDING"
+      },
+      {
+        "gate": "On-console CLI commands (`console_commands`)",
+        "n": 9,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Console and workstation cleanup (`cleanup`)",
+        "n": 10,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Evidence manifest",
+        "n": 11,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Workflow evaluation",
+        "n": 12,
+        "status": "PENDING"
+      }
+    ],
+    "table_rows": 12
+  },
+  "slice": "S5b docs/claims audit",
+  "stale_claims": {
+    "by_severity": {
+      "high": 8,
+      "low": 0,
+      "medium": 11
+    },
+    "hits": [
+      {
+        "category": "stale_wording",
+        "correction": "README: replace the clean-room description with the wave-5 real reverse-engineered port definition and link docs/ps4/real_port_plan.md + final truthful status (p33).",
+        "doc": "README.md",
+        "excerpt": "Clean-room PS4 port of **Drunken Goddess Reflux** (`PUKEY_GODDESS_SHOT_TRICK`, verified original Windows UE 5.8 build; see [`docs/project_status.md`](docs/project_status.md)). This repository is built **only from the original PC release and",
+        "line": 3,
+        "rule": "README-CLEANROOM",
+        "severity": "high",
+        "why": "Wave 5 supersedes the clean-room port (docs/ps4/real_port_plan.md line 4); README still defines the project as a clean-room port."
+      },
+      {
+        "category": "stale_wording",
+        "correction": "README: add wave-5 plan/status/release-evidence links (p33).",
+        "doc": "README.md",
+        "excerpt": "# Drunken Goddess Reflux — fresh PS4 port",
+        "line": 1,
+        "rule": "README-NO-WAVE5-LINK",
+        "severity": "medium",
+        "why": "README does not mention the wave-5 real port plan (docs/ps4/real_port_plan.md) at all."
+      },
+      {
+        "category": "stale_snapshot",
+        "correction": "docs/project_status.md: refresh snapshot to the audited wave-5 release commit and separate wave-4 baseline from wave-5 evidence (p33).",
+        "doc": "docs/project_status.md",
+        "excerpt": "Status snapshot: 2026-12-29, based on `origin/main` at commit `5409753` and a board",
+        "line": 3,
+        "rule": "STATUS-SNAPSHOT",
+        "severity": "high",
+        "why": "Project status is pinned to an old snapshot commit; current main is far ahead and wave-5 branches are not reflected."
+      },
+      {
+        "category": "stale_count",
+        "correction": "docs/project_status.md: update task report count / merged-work table to the final tree.",
+        "doc": "docs/project_status.md",
+        "excerpt": "28 task reports are present in `reports/tasks/` at commit `5409753`:",
+        "line": 28,
+        "rule": "STATUS-REPORT-COUNT",
+        "severity": "high",
+        "why": "Task report count is outdated (see live_count in this audit's summary)."
+      },
+      {
+        "category": "contradicted_by_tree",
+        "correction": "docs/project_status.md: replace with current bundle/PKG v2 status and reference analysis/bundle/ + reports/tasks/x12.md.",
+        "doc": "docs/project_status.md",
+        "excerpt": "No full converted game-asset `.dgpack` bundle exists yet; extraction/conversion",
+        "line": 108,
+        "rule": "STATUS-ASSETS-NOT-BUILT-1",
+        "severity": "medium",
+        "why": "Waves 1-4 delivered the converted reference bundle (analysis/bundle/manifest.json, 2,633 entries) and PKG v1; leaving this line as current status contradicts analysis/bundle/*."
+      },
+      {
+        "category": "contradicted_by_tree",
+        "correction": "docs/project_status.md: rewrite open-blocker list to wave-5 open items / hardware-PENDING gates only.",
+        "doc": "docs/project_status.md",
+        "excerpt": "- **Actual converted assets are not yet built**: only the `.dgpack` v1.0 reader/tool",
+        "line": 172,
+        "rule": "STATUS-ASSETS-NOT-BUILT-2",
+        "severity": "medium",
+        "why": "Contradicted by committed analysis/bundle/manifest.json + reports/tasks/x12.md (reference bundle converted)."
+      },
+      {
+        "category": "stale_snapshot",
+        "correction": "docs/project_status.md: replace the stale board snapshot section with final board/wave-5 status (p33).",
+        "doc": "docs/project_status.md",
+        "excerpt": "### Board next work (snapshot `2026-12-29T10:48Z`)",
+        "line": 185,
+        "rule": "STATUS-BOARD-NEXT-STALE",
+        "severity": "medium",
+        "why": "Board totals (89 tasks) and open task list are from 2026-12-29T10:48Z and are all superseded; see board_next_work_check in this audit."
+      },
+      {
+        "category": "stale_wording",
+        "correction": "docs/ps4/release_signoff.md: change header to wave-5 real reverse-engineered PS4 port; keep all 12 rows PENDING unless real console evidence exists.",
+        "doc": "docs/ps4/release_signoff.md",
+        "excerpt": "(fresh clean-room PS4 port). It is filled from a verified `device_run.py` run record and",
+        "line": 4,
+        "rule": "SIGNOFF-CLEANROOM",
+        "severity": "medium",
+        "why": "Signoff table header still describes the superseded clean-room port."
+      },
+      {
+        "category": "stale_snapshot",
+        "correction": "docs/ps4/release_signoff.md: add wave-5 reconciliation entry (p29/p31/p85) confirming 12/12 still PENDING with no console and stating the exact blocker.",
+        "doc": "docs/ps4/release_signoff.md",
+        "excerpt": "## Current status (as of 2026-12-29, task `q06`)",
+        "line": 12,
+        "rule": "SIGNOFF-DATED-Q06",
+        "severity": "medium",
+        "why": "Status block/change log only reference q06 (2026-12-29); no wave-5 p29/p31/p85 reconciliation yet."
+      },
+      {
+        "category": "stale_scope",
+        "correction": "docs/ps4/real_port_plan.md: update scope to p01-p85 and add the p85 final release gate row/stage.",
+        "doc": "docs/ps4/real_port_plan.md",
+        "excerpt": "Board wave 5 now spans `p01`-`p84`:",
+        "line": 204,
+        "rule": "PLAN-P84-ONLY",
+        "severity": "medium",
+        "why": "board/tasks.json now contains p01-p85 (p85 = final wave-5 release gate); the plan text stops at p84 and lists no p85 row."
+      },
+      {
+        "category": "stale_wording",
+        "correction": "docs/RELEASE_GAPS.md: re-audit against wave-5 branches (p32) and state counts per subsystem + hardware-PENDING-only remainder; do not present q08 counts as final wave-5 status.",
+        "doc": "docs/RELEASE_GAPS.md",
+        "excerpt": "This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` at `c8edad6d8d31fed35eca24fefcb8",
+        "line": 9,
+        "rule": "GAPS-CLEANROOM-AUDIT",
+        "severity": "high",
+        "why": "The gap register is the q08 clean-room audit at c8edad6; wave 5 supersedes both the port and the required zero-open-items bar (real_port_plan.md section 5)."
+      },
+      {
+        "category": "stale_snapshot",
+        "correction": "docs/RELEASE_GAPS.md + analysis/release_gaps.json: rebase snapshot to the final release-gate tree.",
+        "doc": "docs/RELEASE_GAPS.md",
+        "excerpt": "> **Task:** `q08` (agent-32) · **Audit date:** 2026-12-29 · **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`",
+        "line": 3,
+        "rule": "GAPS-BASE-COMMIT",
+        "severity": "high",
+        "why": "Register base commit is behind the audited HEAD (see register_consistency.base_commit_distance)."
+      },
+      {
+        "category": "stale_wording",
+        "correction": "docs/ps4/packaging.md: describe the wave-5 real runtime ELF + real asset bundle + full-mode fake PKG v2 pipeline (keep historical v1 hashes as history only).",
+        "doc": "docs/ps4/packaging.md",
+        "excerpt": "This document describes the current **unsigned / fake-PKG** PS4 path for our clean-room port:",
+        "line": 4,
+        "rule": "PKG-CLEANROOM-PORT",
+        "severity": "medium",
+        "why": "Packaging doc still frames the pipeline around the clean-room port."
+      },
+      {
+        "category": "wave5_blocker_wording",
+        "correction": "docs/ps4/packaging.md: state whether a real 512x512 RGB icon0 derived from original art is supplied in PKG v2, or record it explicitly as a documented PENDING gap (never claim final branding if procedural).",
+        "doc": "docs/ps4/packaging.md",
+        "excerpt": "Use `color type 2` / 8-bit RGB for our clean-room icon. `pic0.png`, `pic1.png`, `snd0.at9` are optional",
+        "line": 276,
+        "rule": "PKG-CLEANROOM-ICON",
+        "severity": "medium",
+        "why": "Wave-5 definition of done requires real original assets rather than procedural/clean-room art; icon0 is still generated procedurally by scripts/ps4/ci/make_ps4_icon.py unless --icon is supplied (see PKG-05)."
+      },
+      {
+        "category": "wave5_blocker_wording",
+        "correction": "docs/ps4/packaging.md: state whether a real 512x512 RGB icon0 derived from original art is supplied in PKG v2, or record it explicitly as a documented PENDING gap (never claim final branding if procedural).",
+        "doc": "docs/ps4/packaging.md",
+        "excerpt": "clean-room art is an open supply item.",
+        "line": 480,
+        "rule": "PKG-CLEANROOM-ICON",
+        "severity": "medium",
+        "why": "Wave-5 definition of done requires real original assets rather than procedural/clean-room art; icon0 is still generated procedurally by scripts/ps4/ci/make_ps4_icon.py unless --icon is supplied (see PKG-05)."
+      },
+      {
+        "category": "stale_wording",
+        "correction": "docs/ps4/device_testing.md: update to wave-5 real runtime ELF / GNM build description.",
+        "doc": "docs/ps4/device_testing.md",
+        "excerpt": "`scripts/ps4/ci/build-ps4-runtime.sh`) builds the clean-room runtime with OpenOrbis v0.5.4, LLVM",
+        "line": 82,
+        "rule": "DEV-CLEANROOM-RUNTIME",
+        "severity": "medium",
+        "why": "Build description still says clean-room runtime."
+      },
+      {
+        "category": "known_doc_drift",
+        "correction": "docs/ps4/device_testing.md sections 2.2/2.4/5.1: reconcile with src/ps4_app/runtime_facade.cpp + docs/ps4/runtime_entry.md (and wave-5 runtime_entry_v2.md).",
+        "doc": "docs/ps4/device_testing.md",
+        "excerpt": "currently runs the runtime skeleton (`src/main.cpp`), not a game boot.",
+        "line": 100,
+        "rule": "DEV-SKELETON-DRIFT",
+        "severity": "high",
+        "why": "Matches RELEASE_GAPS TELE-04: the s12 PS4 ELF via src/ps4_app/runtime_facade.cpp emits all six startup milestones and initializes audio/input; device_testing.md still describes the old 3-milestone src/main.cpp skeleton."
+      },
+      {
+        "category": "known_doc_drift",
+        "correction": "docs/ps4/device_testing.md sections 2.2/2.4/5.1: reconcile with src/ps4_app/runtime_facade.cpp + docs/ps4/runtime_entry.md (and wave-5 runtime_entry_v2.md).",
+        "doc": "docs/ps4/device_testing.md",
+        "excerpt": "| Boot/telemetry skeleton | `drunken_goddess` emits 3 milestones; `dg_telemetry_demo` emits all 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log |",
+        "line": 152,
+        "rule": "DEV-SKELETON-DRIFT",
+        "severity": "high",
+        "why": "Matches RELEASE_GAPS TELE-04: the s12 PS4 ELF via src/ps4_app/runtime_facade.cpp emits all six startup milestones and initializes audio/input; device_testing.md still describes the old 3-milestone src/main.cpp skeleton."
+      },
+      {
+        "category": "stale_count",
+        "correction": "Update docs/project_status.md task report count to the final audited tree.",
+        "doc": "docs/project_status.md",
+        "excerpt": "28 task reports are present in `reports/tasks/` at commit `5409753`:",
+        "line": 28,
+        "rule": "STATUS-REPORT-COUNT-DYNAMIC",
+        "severity": "high",
+        "why": "Stated count is 28; live tree has 138 reports/tasks/*.md."
+      }
+    ],
+    "total_hits": 19
+  },
+  "summary": {
+    "blockers": [
+      "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (1a767a9); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "STALE_HIGH_DOC_CLAIMS: 8 high-severity stale/contradicted doc claims remain (see stale_claims.hits).",
+      "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence)."
+    ],
+    "checks": {
+      "all_audited_docs_present": true,
+      "all_markdown_links_resolve": true,
+      "device_testing_on_console_all_pending": true,
+      "gap_register_internally_consistent": true,
+      "no_unresolved_64hex_hashes": true,
+      "register_artifacts_all_match": true,
+      "signoff_12_gates_all_pending_consistent": true,
+      "wave5_deliverables_merged_on_tree": false
+    },
+    "device_testing_non_pending_rows": 0,
+    "device_testing_rows": 10,
+    "doc_64hex_matched_repo": 17,
+    "doc_64hex_occurrences": 47,
+    "doc_64hex_unresolved": 0,
+    "gap_register_all_checks_pass": true,
+    "gap_register_base_commit_distance": 13,
+    "markdown_links_checked": 393,
+    "markdown_links_missing": 0,
+    "p_task_reports_on_tree": 0,
+    "register_artifacts_ok": "15/15",
+    "release_gaps_md_table_matches": "15/15",
+    "release_ready": false,
+    "signoff_by_status": {
+      "PENDING": 12
+    },
+    "signoff_table_rows": 12,
+    "stale_claim_hits": 19,
+    "stale_claim_hits_by_severity": {
+      "high": 8,
+      "low": 0,
+      "medium": 11
+    },
+    "verdict": "BLOCKED_NOT_RELEASE_READY"
+  },
+  "task": "p85",
+  "tree_and_board_snapshot": {
+    "board": {
+      "p85_present": true,
+      "p_range": [
+        "p01",
+        "p85"
+      ],
+      "p_tasks_total": 85,
+      "tam_tasks_total": 6,
+      "tasks_total": 232
+    },
+    "head": {
+      "date": "2026-12-30T13:27:24Z",
+      "sha": "1a767a9f540716248a88ca96141c12643216caa7",
+      "subject": "fleet: add final p85 + Taming Massage Parlor recompile workstream (tam01-tam06); 1 helper per DG task; release remaining deps for parallel owners"
+    },
+    "origin_done_p_missing": [
+      "p16",
+      "p20",
+      "p28",
+      "p29",
+      "p30",
+      "p31",
+      "p32",
+      "p33",
+      "p34",
+      "p36",
+      "p85"
+    ],
+    "origin_done_p_tasks": 74,
+    "origin_done_refs_total": 216,
+    "origin_done_tam_missing": [
+      "tam01",
+      "tam02",
+      "tam03",
+      "tam04",
+      "tam05",
+      "tam06"
+    ],
+    "p_task_reports_on_tree": [],
+    "project_status_board_next_ids": [
+      "c01",
+      "c03",
+      "g01",
+      "g05",
+      "g06",
+      "i01",
+      "i02",
+      "q01",
+      "q02",
+      "r01",
+      "r03",
+      "r04",
+      "r05",
+      "r06",
+      "r07",
+      "r09",
+      "s02",
+      "s05",
+      "s06",
+      "s07"
+    ],
+    "project_status_board_next_ids_now_done": {
+      "count": 20,
+      "ids": [
+        "c01",
+        "c03",
+        "g01",
+        "g05",
+        "g06",
+        "i01",
+        "i02",
+        "q01",
+        "q02",
+        "r01",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r09",
+        "s02",
+        "s05",
+        "s06",
+        "s07"
+      ]
+    },
+    "task_reports_md_on_tree": 138,
+    "wave5_expected_paths_tracked_on_tree": {
+      "RELEASE_NOTES.md": false,
+      "docs/ps4/runtime_entry_v2.md": false,
+      "reports/tasks/p28.md": false,
+      "reports/tasks/p29.md": false,
+      "reports/tasks/p30.md": false,
+      "reports/tasks/p31.md": false,
+      "reports/tasks/p32.md": false,
+      "reports/tasks/p33.md": false,
+      "reports/tasks/p34.md": false,
+      "reports/tasks/p85.md": false
+    }
+  }
+}

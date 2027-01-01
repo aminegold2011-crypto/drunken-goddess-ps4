@@ -1,0 +1,64 @@
+{
+  "agent": "agent-31",
+  "task": "p20",
+  "role": "helper",
+  "slice": "playthrough edge flows + regression verification vs p20 acceptance",
+  "owner_branch": "agent-44/p20",
+  "owner_sha_observed": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+  "full_runner_available": false,
+  "blocker": "origin/agent-44/p20 @486a7c4 has no src/playthrough/** or docs/parity_playthrough.md; full-playthrough acceptance run waits on owner push",
+  "edge_flow_tests": {
+    "target": "dg_p20_edge_flows_tests",
+    "source": "tests/p20_edge_flows/test_p20_edge_flows.cpp",
+    "source_sha256": "37db5609b523d81bd997e6ef34370973a15fa3b55c0c9a0f563f9523f55ec51b",
+    "cmake_source": "tests/p20_edge_flows/CMakeLists.txt",
+    "cmake_sha256": "d7ce083cb1afe920afd320c21d46aee647bdbf842a45ecf0e4d8d6d7059f2606",
+    "compiler": "g++ (MinGW-w64) 14.2.0",
+    "flags": "-O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic",
+    "cases": [
+      "p20_edge.persistence_slot_search_roundtrip_backup_recovery",
+      "p20_edge.boot_boot_state_adapter_language_ownership",
+      "p20_edge.pause_confirm_embedded_readonly_and_settings_cancel",
+      "p20_edge.search_counters_resume_and_persisted_level_advance",
+      "p20_edge.boot_harness_persistence_replay_deterministic"
+    ],
+    "cases_run": 5,
+    "cases_passed": 5,
+    "cases_failed": 0,
+    "compiler_warnings": 0,
+    "standalone_build": "pass",
+    "cmake_imported_target_wrapper_build": "pass"
+  },
+  "acceptance_tool": {
+    "path": "tools/parity/p20_agent31_acceptance.py",
+    "sha256": "001ac5d6a0c008853f35df30e5236444691684520781e5431ec1c0752874c05a",
+    "subcommands": ["check", "golden", "check-golden", "run"],
+    "unit_tests": {
+      "path": "tests/parity/test_p20_agent31_acceptance.py",
+      "sha256": "996622329c23d1c61260ba68f24761d672e403631e870062da529a10561b9dcc",
+      "without_live_env": {"ran": 40, "ok": true, "skipped": 1},
+      "with_live_env": {"env": "DG_P20_RUN_ACCEPTANCE_LIVE=1", "ran": 40, "ok": true},
+      "full_parity_discovery": {"command": "python -m unittest discover -s tests/parity -p test_*.py", "ran": 203, "ok": true, "skipped": 3}
+    }
+  },
+  "live_boot_harness_probe": {
+    "evidence": "analysis/parity/p20_agent31_boot_harness_probe.json",
+    "sha256": "50085162f1c9630ae91a98106fa4192d6045220f77ec91c42fcd9d7510cd8e2f",
+    "runner": "build/bin/dg_boot_harness_cli.exe --repo-root {repo} --scenario replay_boot_flow --fresh --persistence-boot-save --output-dir {out}",
+    "runs": 2,
+    "bytes": [17553, 17553],
+    "trace_sha256": [
+      "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143",
+      "ddd5c5739afbade4932033dc100ec72e8dd20df7ea3cbbaf4d06b7ff3b791143"
+    ],
+    "determinism_ok": true,
+    "p14_schema_valid": true,
+    "p20_profile_ok": false,
+    "p20_profile_expected_failures": [
+      "summary result is quit, not ok",
+      "missing header/state screens: menu, bar_round, search, result, save, load",
+      "missing cue type: audio",
+      "no load matching an earlier save on slot+sha256+size"
+    ]
+  }
+}

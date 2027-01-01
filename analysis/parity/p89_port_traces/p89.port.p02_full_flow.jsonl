@@ -1,0 +1,60 @@
+{"capture_tool":"dg_runtime","description":"p89 audit-only port replay probe: dg_runtime host driven by the first two curated keyboard inputs of original golden p02.full_flow (ENTER@136524, ENTER@138695), truncated to 300000 ticks (runner cap 1000000 ticks vs original capture 3532767 ms), null render backend. NOT a gate golden; header source=port.","provenance":"dg_runtime host trace (dg_runtime_trace_v1)","scenario":"p89_port_p02_full_flow","schema":"dg-parity-trace-v1","screens":["boot","title","gameplay"],"session":"p89.port.p02_full_flow","source":"port","tick_rate":1000,"type":"header"}
+{"phase":"enter","raw":"loading","screen":"boot","tick":1,"type":"state"}
+{"data":{"stack":"loading"},"name":"runtime.stack","tick":1,"type":"event"}
+{"target":"score","tick":1,"type":"score","value":0}
+{"data":{"events":0,"transitions":2},"name":"runtime.dispatch","tick":1,"type":"event"}
+{"data":{"sequence":1,"state":"boot_checks"},"name":"boot.enter","tick":1,"type":"event"}
+{"data":{"sequence":2,"state":"boot_checks"},"detail":"not_found_defaults","name":"boot.load_system_data","tick":1,"type":"event"}
+{"data":{"sequence":3,"state":"boot_checks"},"detail":"skipped_offline","name":"boot.online_init","tick":1,"type":"event"}
+{"data":{"sequence":4,"state":"boot_checks"},"detail":"boot_flow=play language_select=show splash=skip","name":"boot.gate","tick":1,"type":"event"}
+{"data":{"sequence":5,"state":"boot_checks"},"name":"boot.exit","tick":1,"type":"event"}
+{"data":{"sequence":6,"state":"loading"},"name":"boot.enter","tick":1,"type":"event"}
+{"data":{"events":0,"transitions":0},"name":"runtime.dispatch","tick":2,"type":"event"}
+{"phase":"enter","raw":"boot_notice","screen":"boot","tick":50,"type":"state"}
+{"data":{"stack":"boot_notice"},"name":"runtime.stack","tick":50,"type":"event"}
+{"data":{"events":0,"transitions":1},"name":"runtime.dispatch","tick":50,"type":"event"}
+{"data":{"sequence":7,"state":"loading"},"detail":"assets_loaded=12/12","name":"boot.advance","tick":50,"type":"event"}
+{"data":{"sequence":8,"state":"loading"},"name":"boot.exit","tick":50,"type":"event"}
+{"data":{"sequence":9,"state":"boot_notice"},"name":"boot.enter","tick":50,"type":"event"}
+{"data":{"sequence":10,"state":"boot_notice"},"detail":"text=A Request from Hell's Bar","name":"boot.notice_text","tick":50,"type":"event"}
+{"data":{"sequence":11,"state":"boot_notice"},"detail":"on","name":"boot.auto_advance","tick":50,"type":"event"}
+{"data":{"events":0,"transitions":0},"name":"runtime.dispatch","tick":51,"type":"event"}
+{"phase":"enter","raw":"boot_logo","screen":"boot","tick":800,"type":"state"}
+{"data":{"stack":"boot_logo"},"name":"runtime.stack","tick":800,"type":"event"}
+{"data":{"events":0,"transitions":1},"name":"runtime.dispatch","tick":800,"type":"event"}
+{"data":{"sequence":12,"state":"boot_notice"},"detail":"hold_time","name":"boot.advance","tick":800,"type":"event"}
+{"data":{"sequence":13,"state":"boot_notice"},"name":"boot.exit","tick":800,"type":"event"}
+{"data":{"sequence":14,"state":"boot_logo"},"name":"boot.enter","tick":800,"type":"event"}
+{"data":{"sequence":15,"state":"boot_logo"},"detail":"uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 variant=EN","name":"boot.play_media","tick":800,"type":"event"}
+{"data":{"events":0,"transitions":0},"name":"runtime.dispatch","tick":801,"type":"event"}
+{"phase":"enter","raw":"language_select","screen":"boot","tick":41342,"type":"state"}
+{"data":{"stack":"language_select"},"name":"runtime.stack","tick":41342,"type":"event"}
+{"data":{"events":0,"transitions":1},"name":"runtime.dispatch","tick":41342,"type":"event"}
+{"data":{"sequence":16,"state":"boot_logo"},"detail":"elapsed=40.542000","name":"boot.logo_finished","tick":41342,"type":"event"}
+{"data":{"sequence":17,"state":"boot_logo"},"detail":"media_finished","name":"boot.complete_flow","tick":41342,"type":"event"}
+{"data":{"sequence":18,"state":"boot_logo"},"detail":"has_played_boot_flow=1","name":"boot.save","tick":41342,"type":"event"}
+{"data":{"sequence":19,"state":"boot_logo"},"name":"boot.exit","tick":41342,"type":"event"}
+{"data":{"sequence":20,"state":"language_select"},"name":"boot.enter","tick":41342,"type":"event"}
+{"data":{"sequence":21,"state":"language_select"},"detail":"en","name":"boot.highlight","tick":41342,"type":"event"}
+{"data":{"events":0,"transitions":0},"name":"runtime.dispatch","tick":41343,"type":"event"}
+{"from":"boot","phase":"enter","raw":"title","screen":"title","tick":136525,"type":"state"}
+{"data":{"stack":"title"},"name":"runtime.stack","tick":136525,"type":"event"}
+{"device":"keyboard","key":"Enter","state":"hold","tick":136525,"type":"input"}
+{"data":{"pushes":1},"name":"input.dispatched","tick":136525,"type":"event"}
+{"data":{"events":1,"transitions":1},"name":"runtime.dispatch","tick":136525,"type":"event"}
+{"data":{"sequence":22,"state":"language_select"},"detail":"en","name":"boot.language_selected","tick":136525,"type":"event"}
+{"data":{"sequence":23,"state":"language_select"},"detail":"language=en","name":"boot.save","tick":136525,"type":"event"}
+{"data":{"sequence":24,"state":"language_select"},"name":"boot.exit","tick":136525,"type":"event"}
+{"data":{"sequence":25,"state":"title"},"name":"boot.enter","tick":136525,"type":"event"}
+{"data":{"sequence":26,"state":"title"},"detail":"language=en continue=disabled","name":"boot.title_ready","tick":136525,"type":"event"}
+{"data":{"events":0,"transitions":0},"name":"runtime.dispatch","tick":136526,"type":"event"}
+{"from":"title","phase":"enter","raw":"gameplay","screen":"gameplay","tick":138696,"type":"state"}
+{"data":{"stack":"gameplay"},"name":"runtime.stack","tick":138696,"type":"event"}
+{"device":"keyboard","key":"Enter","state":"hold","tick":138696,"type":"input"}
+{"data":{"pushes":1},"name":"input.dispatched","tick":138696,"type":"event"}
+{"data":{"action":"NewGame"},"name":"title.action","tick":138696,"type":"event"}
+{"data":{"events":1,"transitions":1},"name":"runtime.dispatch","tick":138696,"type":"event"}
+{"data":{"sequence":27,"state":"title"},"detail":"NewGame","name":"boot.title_action","tick":138696,"type":"event"}
+{"data":{"sequence":28,"state":"title"},"name":"boot.exit","tick":138696,"type":"event"}
+{"data":{"events":0,"transitions":0},"name":"runtime.dispatch","tick":138697,"type":"event"}
+{"counters":{"assets_status":"none","audio_bgm_started":0,"audio_blocks":300000,"audio_bus_bgm":1.0,"audio_bus_master":1.0,"audio_bus_sfx":1.0,"audio_bus_ui":1.0,"audio_bus_voice":1.0,"audio_cue_requests":2,"audio_frames":14399999,"audio_last_cue":"se/ClickButton","audio_last_status":"AssetUnavailable","audio_manifest":"loaded","audio_missing_assets":2,"audio_nonzero_blocks":0,"audio_one_shots":0,"audio_peak":0.0,"audio_voice_started":0,"audio_voices_finished":0,"audio_voices_started":0,"boot_active_language":"en","boot_error":"None","boot_error_detail":"-","boot_flow_persisted":1,"boot_phase":"Title","boot_save_writes":2,"boot_title_reached":1,"boot_trace_entries":28,"boot_trace_hash":"0865fd866127f871","cancels":0,"config_assets":"none","config_backend":"null","config_boot_flow":1,"config_data":"localization","config_dt":0.001,"config_framebuffer":"off","config_height":90,"config_save":"memory","config_script_frames":300000,"config_skip_boot_flow":0,"config_strict_assets":0,"config_system_language":"-","config_ticks":300000,"config_video_manifest":"none","config_width":160,"config_windowed":0,"confirms":0,"entered_gameplay":1,"final_stack":"gameplay","final_state":"gameplay","gameplay_ticks":161305,"last_title_action":"NewGame","last_ui_event":"-","opened_pause":0,"opened_settings":0,"pause_opens":0,"quit":0,"render_backend":"null","render_draw_calls":14376133,"render_framebuffer_height":0,"render_framebuffer_sha256":"-","render_framebuffer_width":0,"render_frames":300000,"render_height":90,"render_scene_frames":300000,"render_triangles":28752266,"render_width":160,"render_window_active":0,"render_window_events":0,"render_window_resizes":0,"render_windowed":0,"save_kind":"memory","save_last_detail":"-","save_loads":1,"save_refused_newer":0,"save_saves":2,"save_settings_found":0,"save_settings_parse_ok":0,"save_settings_recovered":0,"save_settings_unknown":0,"save_settings_written":0,"save_system_present":0,"save_system_version":0,"score":0,"settings_opens":0,"ticks_requested":300000,"ticks_run":300000,"title_actions":1,"video_checked":0,"video_ok":0,"video_sha256":"-","video_videos":0},"final_screen":"gameplay","result":"ok","tick":300000,"type":"summary"}

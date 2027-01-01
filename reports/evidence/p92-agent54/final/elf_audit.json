@@ -1,0 +1,120 @@
+{
+  "command": "elf",
+  "passed": true,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "elf_header",
+      "ok": true,
+      "detail": "e_type=3 e_machine=62 entry=0xb9678"
+    },
+    {
+      "name": "main_defined",
+      "ok": true,
+      "detail": "main=yes"
+    },
+    {
+      "name": "ps4_dt_needed",
+      "ok": true,
+      "detail": "needed=libSceAudioOut.so,libSceGnmDriver.so,libScePad.so,libSceUserService.so,libSceVideoOut.so,libkernel.so missing=none foreign=none"
+    },
+    {
+      "name": "ps4_service_imports",
+      "ok": true,
+      "detail": "gnm_imports=14 missing_required=none services={'sceAudioOut': True, 'scePad': True, 'sceUserService': True, 'sceVideoOut': True}"
+    },
+    {
+      "name": "gnm_backend_symbols",
+      "ok": true,
+      "detail": "markers={'createPs4GcmBackend': True, 'Ps4GnmBackend': True, 'Ps4GnmDevice': True}"
+    },
+    {
+      "name": "p28_presenter_telemetry_symbols",
+      "ok": true,
+      "detail": "markers={'Ps4VideoPresenter': True, 'Ps4VideoPresentation': True, 'RuntimeStateTelemetry': True}"
+    },
+    {
+      "name": "real_flow_symbols",
+      "ok": true,
+      "detail": "10/10 groups: assets,audio,boot,gameplay,input,persistence,render,story_event,ui,video missing_critical=none missing=none"
+    }
+  ],
+  "details": {
+    "elf": "C:\\dgps4-a54\\p92-work\\out-final\\drunken_goddess.elf",
+    "bytes": 8424032,
+    "needed": [
+      "libSceAudioOut.so",
+      "libSceGnmDriver.so",
+      "libScePad.so",
+      "libSceUserService.so",
+      "libSceVideoOut.so",
+      "libkernel.so"
+    ],
+    "defined_symbols": 18584,
+    "undefined_symbols": 145,
+    "gnm_imports": [
+      "sceGnmDrawIndex",
+      "sceGnmDrawIndexIndirect",
+      "sceGnmDrawIndexIndirectCountMulti",
+      "sceGnmDrawIndexIndirectMulti",
+      "sceGnmDrawIndexOffset",
+      "sceGnmDrawIndirect",
+      "sceGnmDrawIndirectMulti",
+      "sceGnmDrawInitDefaultHardwareState350",
+      "sceGnmFlushGarlic",
+      "sceGnmInsertWaitFlipDone",
+      "sceGnmSetEmbeddedPsShader",
+      "sceGnmSetEmbeddedVsShader",
+      "sceGnmSubmitAndFlipCommandBuffers",
+      "sceGnmSubmitDone"
+    ],
+    "flow_groups": {
+      "boot": [
+        "BootFlow",
+        "BootSlice",
+        "boot_slice"
+      ],
+      "gameplay": [
+        "MainGameSession",
+        "SearchRuntime",
+        "search_runtime"
+      ],
+      "ui": [
+        "UiFlowRuntime",
+        "RealScreenRenderer",
+        "UiFlow"
+      ],
+      "story_event": [
+        "ScriptVm",
+        "ScriptRunner"
+      ],
+      "persistence": [
+        "PersistenceService",
+        "SaveSlot"
+      ],
+      "video": [
+        "VideoService",
+        "Ps4VideoPresentation"
+      ],
+      "audio": [
+        "Ps4AudioRuntime",
+        "Mixer",
+        "CueController"
+      ],
+      "input": [
+        "RuntimeInput",
+        "InputManager",
+        "ReplayRuntimeInput"
+      ],
+      "render": [
+        "Renderer",
+        "Ps4VideoPresenter"
+      ],
+      "assets": [
+        "AssetRegistry"
+      ]
+    },
+    "missing_flow_groups": []
+  }
+}

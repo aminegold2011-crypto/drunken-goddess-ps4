@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "python3",
+    "tools/gameplay/p15_bar_parity.py",
+    "emit",
+    "--kind",
+    "p04",
+    "--replay",
+    "{replay}",
+    "--out",
+    "{out}",
+    "--repo",
+    "{repo}"
+  ],
+  "description": "p15 helper model replay for the 472 recovered p04 bar-rule vectors; command producer runs the committed Python recovered model and emits dg-parity-trace-v1 JSONL for diffing against the recovered golden trace.",
+  "id": "p15.p04_bar_rules",
+  "producer": "command",
+  "scenario": "p04_bar_rules",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "bar_round"
+  ],
+  "session": "p15.p04_bar_rules",
+  "tick_rate": 60,
+  "ticks": 473
+}

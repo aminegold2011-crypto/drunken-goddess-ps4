@@ -23,6 +23,11 @@ namespace story {
 
 struct CommandHandlerSpec;
 
+namespace recovered {
+struct BpExecutionContext;
+struct BpExecutionResult;
+}  // namespace recovered
+
 struct OutputEvent {
   uint64_t sequence = 0;
   std::string kind;
@@ -53,14 +58,20 @@ struct ConditionContext {
   std::map<std::string, int64_t, std::less<>> ints;
   std::map<std::string, std::string, std::less<>> strings;
   int64_t result_index = 0;
+  std::string result_tag = "None";
 
   // Optional host override for any Chobi condition predicate. It receives
   // the full decoded class name and property map and returns the raw
   // predicate truth value; the VM applies the common bNegate flag afterwards.
-  // Returning nullopt falls back to the built-in bool/int/string lookup.
+  // Returning nullopt falls back to false (recovered BCS handlers always
+  // return a concrete bool; unhandled classes are false).
   std::function<std::optional<bool>(const std::string& class_name,
                                     const Json& properties)>
       evaluator;
+  // Optional 15-bit-random source for CBS_Condition_Random. ScriptVm installs
+  // a deterministic callback backed by its seeded RNG on start(); standalone
+  // callers may leave it empty (rand15 == 0).
+  std::function<uint32_t()> random15;
 
   void set_bool(std::string key, bool value) {
     bools[std::move(key)] = value;
@@ -73,14 +84,19 @@ struct ConditionContext {
   }
 };
 
-// Evaluates a decoded condition export:
-//   CBS_Condition_ArgBool / ArgInt / ResultIndex -> typed core predicates
-//   BCS_ChobiCondition_* -> context.evaluator or bool/int/string predicates
-//   common bNegate -> applied after the raw predicate
+// Evaluates a decoded condition export with p09-recovered semantics:
+//   CBS_Condition_Bool/ArgBool/ArgInt/ResultIndex/ResultTag/ArgTag/Random
+//     -> exact native core predicates (missing Arg* keys use false / 0 and
+//        report a diagnostic through `error`; absent ArgTag returns
+//        !(expected == "None"); Random uses the float32 0x38000100 scale)
+//   BCS_ChobiCondition_DemoBuild -> always false (native handler tail-jumps
+//     to the 3-byte `xor al,al; ret` leaf 0x144480680)
+//   other BCS_ChobiCondition_* -> context.evaluator (unhandled => false)
+//   common bNegate -> XOR applied after the raw predicate
 // Supported comparison ops: ECBS_CompareOp::{Equal,NotEqual,Less,LessOrEqual,
 // Greater,GreaterOrEqual}, with Equal as the absent-property default.
-// Inferred defaults confirmed against decoded payload ladders:
-//   CBS_Condition_ArgInt.Value    defaults to 0 (TrickRank 0..3 switch)
+// Confirmed defaults:
+//   CBS_Condition_ArgInt.Value    defaults to 0
 //   CBS_Condition_ResultIndex.Value defaults to 1 (one-based WaitChoice index)
 bool evaluate_condition(const Export& condition, const ConditionContext& context,
                         std::string* error = nullptr);
@@ -92,6 +108,13 @@ struct VmConfig {
   uint64_t max_commands_per_step = 100000;
   std::size_t max_call_depth = 64;
   bool stop_on_missing_script = false;
+  // Task p70: when true, any command that falls through to the generic
+  // handler (the 4 unmapped BP_ChobiCommand_*_C classes or any class absent
+  // from the generated handler table) faults after emitting its explicit
+  // `command` trace event instead of silently continuing. Default false keeps
+  // the r02/r14 smoke traces unchanged; the trace harness surfaces unknown
+  // command counts/classes and supports --strict-unknown for audits.
+  bool strict_unknown_commands = false;
 };
 
 class ScriptVm {
@@ -131,6 +154,9 @@ class ScriptVm {
   const std::string& wait_reason() const { return wait_reason_; }
   int64_t last_result_index() const { return conditions_.result_index; }
   uint64_t executed_command_count() const { return executed_commands_; }
+  // Number of generic/unmapped command executions in the current run (the
+  // emitted `command` events with schema_mapped=false).
+  uint64_t unknown_command_count() const { return unknown_commands_; }
   const std::vector<OutputEvent>& events() const { return events_; }
   const std::vector<std::string>& diagnostics() const { return diagnostics_; }
   const std::string& last_error() const { return last_error_; }
@@ -175,6 +201,11 @@ class ScriptVm {
   Flow handle_external(const Export& export_value, const char* kind);
   Flow handle_typed_command(const Export& export_value,
                             const CommandHandlerSpec& handler);
+  Flow handle_bp_command(const Export& export_value);
+  void emit_bp_event(const Export& export_value,
+                     const recovered::BpExecutionResult& result,
+                     const recovered::BpExecutionContext& context,
+                     bool latent_stage);
   Flow apply_wait_if_requested(const Export& export_value);
   Flow handle_generic(const Export& export_value,
                       const CommandHandlerSpec* spec = nullptr);
@@ -212,6 +243,10 @@ class ScriptVm {
   uint64_t rng_state_ = 0;
   uint64_t next_event_sequence_ = 1;
   uint64_t executed_commands_ = 0;
+  uint64_t unknown_commands_ = 0;
+  // Deferred timer callback used by latent Blueprint ubergraph continuations
+  // (BP_ChobiCommand_AddCoinBattleWin_C Delay 0.5 s -> latent resume at pc 26).
+  std::function<void()> pending_timer_event_;
 };
 
 }  // namespace story

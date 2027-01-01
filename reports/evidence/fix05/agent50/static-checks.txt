@@ -1,0 +1,33 @@
+# 2027-01-01T06:22:28Z
+## git HEAD (base + local edits):
+58eb89f855b82ab05df3da43f07bc35754390bfb
+ M .github/workflows/build-ps4.yml
+ M docs/ps4/packaging.md
+ M docs/ps4/video_backend_v2.md
+ M scripts/ps4/ci/build-ps4-full-package.sh
+ M scripts/ps4/ci/build-ps4-runtime.sh
+ M scripts/ps4/ci/validate-workflow.py
+ M scripts/ps4/ci/write_reproduce.py
+ M tests/ps4/test_bundle_reference.py
+?? reports/evidence/fix05/agent50/
+
+## bash -n:
+OK scripts/ps4/ci/build-ps4-runtime.sh
+OK scripts/ps4/ci/build-ps4-full-package.sh
+OK scripts/ps4/ci/fetch-aac-ci.sh
+OK scripts/ps4/ci/build-aac.sh
+OK scripts/ps4/ci/build-ps4-full-package.sh
+## validate-workflow.py:
+validate-workflow: checked .github\workflows\build-ps4.yml (57 steps, 4 pinned actions, toolchain v0.5.4, 0 error(s))
+validate-workflow: OK
+## WriteReproduceTests:
+test_closure_source_dirs_exported (__main__.WriteReproduceTests.test_closure_source_dirs_exported) ... ok
+test_fixture_script_content_and_syntax (__main__.WriteReproduceTests.test_fixture_script_content_and_syntax) ... ok
+test_full_script_documents_required_env (__main__.WriteReproduceTests.test_full_script_documents_required_env) ... ok
+test_full_script_without_reference_requires_env (__main__.WriteReproduceTests.test_full_script_without_reference_requires_env) ... ok
+test_sh_default_expands_without_embedded_quotes (__main__.WriteReproduceTests.test_sh_default_expands_without_embedded_quotes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.143s
+
+OK

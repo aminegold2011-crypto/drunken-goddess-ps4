@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "ui/runtime/ui_native_overkill_bonus.h"
 #include "ui/runtime/ui_parse.h"
 
 namespace dg::ui {
@@ -192,6 +193,10 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
         if (const JsonValue* style = props.find("WidgetStyle")) {
             detail::parse_brush_state_map(*style, &node.brush, &node.brush_hovered,
                                           &node.brush_pressed, &node.brush_disabled);
+            if (detail::parse_button_disabled_foreground(*style, &c)) {
+                node.has_text_disabled_color = true;
+                node.text_disabled_color = c;
+            }
         }
     }
     // "Button Style" is emitted on expanded nav button classes and mirrors
@@ -199,6 +204,10 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
     if (const JsonValue* style = props.find("Button Style")) {
         detail::parse_brush_state_map(*style, &node.brush, &node.brush_hovered,
                                       &node.brush_pressed, &node.brush_disabled);
+        if (detail::parse_button_disabled_foreground(*style, &c)) {
+            node.has_text_disabled_color = true;
+            node.text_disabled_color = c;
+        }
     }
     if (const JsonValue* focusable = props.find("IsFocusable")) {
         if (focusable->is_bool()) {
@@ -214,6 +223,30 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
         if (const JsonValue* text = props.find("Text")) {
             if (text->is_object()) {
                 detail::parse_ftext_object(*text, &node.text);
+            }
+        }
+    }
+    // Promoted FText parameters on UserWidget instances (e.g.
+    // WB_Setting.WB_Common_Frame.HeadingText = SYS_05BTN_SET_000, tab buttons
+    // LabelText = SYS_05BTN_SET_010, WB_Title Version, dialogue TitleText).
+    // The embedded widget document only carries design-time defaults, so
+    // expansion needs the outer binding to replace the inner TextBlock value
+    // with the localized parameter string. Only harvested from widget
+    // instances ("_C") so plain TextBlocks keep their own Text/ComponentText.
+    if (!node.text.present && ends_with(node.class_name, "_C")) {
+        static const char* const kPromotedTextProps[] = {
+            "LabelText",       "HeadingText",  "HeadingSerifText", "TitleText",
+            "DescriptionText", "Text_Right",   "In Text",          "PreviewDialogueText",
+            "Name",
+        };
+        for (const char* prop : kPromotedTextProps) {
+            const JsonValue* text = props.find(prop);
+            if (text != nullptr && text->is_object()) {
+                detail::parse_ftext_object(*text, &node.text);
+                if (node.text.present) {
+                    node.promoted_text_property = prop;
+                    break;
+                }
             }
         }
     }
@@ -295,6 +328,12 @@ void apply_extracted_properties(WidgetNode& node, const JsonValue& props,
                     node.brush_hovered = detail::parse_brush(*fill);
                 }
             }
+        }
+        // Slate multiplies the fill image by FillColorAndOpacity (FLinearColor
+        // stored directly as r/g/b/a), e.g. WB_GameOver_Gauge EXPbar fill.
+        if (detail::parse_color_field(props, "FillColorAndOpacity", &c, &has) && has) {
+            node.brush_hovered.has_tint = true;
+            node.brush_hovered.tint = c;
         }
     }
     if (node.kind == WidgetKind::Slider) {
@@ -502,6 +541,273 @@ bool parse_widget_document_flat(const JsonValue& doc, const std::string& asset_n
     return true;
 }
 
+// Extracts the class-default `Button Style` brushes recorded in a widget
+// document's `asset_refs` (`default:Default__<Class>_C.Button Style.<State>.
+// ResourceObject`). UINav user widgets carry their real runtime button art in
+// the class defaults (e.g. WB_UINavButton_Text_C -> Base_Button_Normal_/
+// Hovered_/Pressed_), while the design-time tree's embedded NavButton still
+// holds a designer placeholder WidgetStyle. Instances without their own
+// `Button Style` override must use these class defaults, not the placeholder.
+struct ClassDefaultButtonBrushes {
+    Brush normal;
+    Brush hovered;
+    Brush pressed;
+    Brush disabled;
+    bool has_disabled_foreground = false;
+    Color disabled_foreground{1.0f, 1.0f, 1.0f, 1.0f};
+};
+
+ClassDefaultButtonBrushes class_default_button_brushes(const JsonValue& child_doc,
+                                                       const std::string& base)
+{
+    ClassDefaultButtonBrushes out;
+    // Class-default Button Style foreground colors live in the widget
+    // blueprint CDO defaults (widget_blueprint.defaults["Button Style"]).
+    if (const JsonValue* wb = child_doc.find("widget_blueprint")) {
+        if (wb->is_object()) {
+            if (const JsonValue* defaults = wb->find("defaults")) {
+                if (defaults->is_object()) {
+                    if (const JsonValue* style = defaults->find("Button Style")) {
+                        if (detail::parse_button_disabled_foreground(
+                                *style, &out.disabled_foreground)) {
+                            out.has_disabled_foreground = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    const JsonValue* refs = child_doc.find("asset_refs");
+    if (refs == nullptr || !refs->is_array()) {
+        return out;
+    }
+    const std::string prefix = "default:Default__" + base + "_C.Button Style.";
+    const std::string suffix = ".ResourceObject";
+    for (const JsonValue& ref : refs->array_items) {
+        if (!ref.is_object()) {
+            continue;
+        }
+        const std::string name = ref.get_string("name");
+        const std::string path = ref.get_string("path", name);
+        if (name.empty() && path.empty()) {
+            continue;
+        }
+        const JsonValue* by = ref.find("referenced_by");
+        if (by == nullptr || !by->is_array()) {
+            continue;
+        }
+        for (const JsonValue& item : by->array_items) {
+            if (!item.is_string()) {
+                continue;
+            }
+            const std::string& loc = item.string_value;
+            if (loc.size() <= prefix.size() + suffix.size() ||
+                loc.compare(0, prefix.size(), prefix) != 0 ||
+                loc.compare(loc.size() - suffix.size(), suffix.size(), suffix) != 0) {
+                continue;
+            }
+            const std::string state =
+                loc.substr(prefix.size(), loc.size() - prefix.size() - suffix.size());
+            Brush* target = nullptr;
+            if (state == "Normal") {
+                target = &out.normal;
+            } else if (state == "Hovered") {
+                target = &out.hovered;
+            } else if (state == "Pressed") {
+                target = &out.pressed;
+            } else if (state == "Disabled") {
+                target = &out.disabled;
+            }
+            if (target != nullptr) {
+                target->resource_name = name;
+                target->resource_path = path;
+                target->resource_class = ref.get_string("class");
+                target->has_resource = !path.empty() || !name.empty();
+            }
+        }
+    }
+    return out;
+}
+
+// Recovered PreConstruct sizing semantics from analysis/ui/umg_bytecode_lift.json.
+// These five widget blueprints reach, from PreConstruct -> ExecuteUbergraph,
+// SizeBox_0->SizeBox.SetWidthOverride(In Width Override) and
+// SetHeightOverride(In Height Override). The design-time widget tree keeps
+// placeholder SizeBox_0 extents (e.g. WB_UINavButton_Text 488.4855x200) while
+// `widget_blueprint.defaults` stores the runtime parameter defaults (380x66).
+// Instances with a promoted override use it; instances without one inherit
+// the template class default, exactly as the PreConstruct call executes it.
+bool preconstruct_sets_size_override(const std::string& base)
+{
+    return base == "WB_UINavButton_Text" || base == "WB_UINavButton_NoImage" ||
+           base == "WB_UINavButton_UseImage" ||
+           base == "WB_TutorialDialogButton" ||
+           base == "WB_ChoiseSimpleButton";
+}
+
+const JsonValue* widget_blueprint_defaults(const JsonValue& doc)
+{
+    const JsonValue* wb = doc.find("widget_blueprint");
+    if (wb == nullptr || !wb->is_object()) {
+        return nullptr;
+    }
+    const JsonValue* defaults = wb->find("defaults");
+    if (defaults == nullptr || !defaults->is_object()) {
+        return nullptr;
+    }
+    return defaults;
+}
+
+struct PreconstructSizeDefaults {
+    bool has_width = false;
+    float width = 0.0f;
+    bool has_height = false;
+    float height = 0.0f;
+};
+
+PreconstructSizeDefaults preconstruct_size_defaults(const JsonValue& child_doc,
+                                                    const std::string& base)
+{
+    PreconstructSizeDefaults out;
+    if (!preconstruct_sets_size_override(base)) {
+        return out;
+    }
+    const JsonValue* defaults = widget_blueprint_defaults(child_doc);
+    if (defaults == nullptr) {
+        return out;
+    }
+    const JsonValue* w = defaults->find("In Width Override");
+    if (w != nullptr && w->is_number()) {
+        out.has_width = true;
+        out.width = static_cast<float>(w->number_value);
+    }
+    const JsonValue* h = defaults->find("In Height Override");
+    if (h != nullptr && h->is_number()) {
+        out.has_height = true;
+        out.height = static_cast<float>(h->number_value);
+    }
+    return out;
+}
+
+// Promoted FText parameter -> inner TextBlock bindings recovered from
+// ExecuteUbergraph_<Widget>. `set_in_preconstruct` is true when PreConstruct
+// reaches the SetText call:
+//   WB_ChoiseHandItem_Right PreConstruct -> L1129 goto L190
+//       TextBox_Right.SetText(Text_Right)
+//   WB_Common_OperateGuideItem PreConstruct -> L10 TextBlock_54.SetText(In Text)
+//   WB_CommonButton PreConstruct -> L466 goto L10 TextBlock.SetText(In Text)
+//   WB_MainGame_Board_Score PreConstruct -> L83 TextBlock_Name.SetText(Name)
+//   WB_Setting_TabButton PreConstruct -> L10 Label.SetText(LabelText)
+//   WB_Setting_VolumeRow PreConstruct -> L10 Label.SetText(LabelText)
+// WB_MessageBlackBelt binds TextBlock_38.SetText(In Text) from Construct (L61).
+struct PromotedTextTarget {
+    const char* widget;
+    const char* property;
+    const char* target_node;
+    bool set_in_preconstruct;
+};
+
+constexpr PromotedTextTarget kPromotedTextTargets[] = {
+    {"WB_ChoiseHandItem_Right", "Text_Right", "TextBox_Right", true},
+    {"WB_Common_OperateGuideItem", "In Text", "TextBlock_54", true},
+    {"WB_CommonButton", "In Text", "TextBlock", true},
+    {"WB_MainGame_Board_Score", "Name", "TextBlock_Name", true},
+    {"WB_Setting_TabButton", "LabelText", "Label", true},
+    {"WB_Setting_VolumeRow", "LabelText", "Label", true},
+    {"WB_MessageBlackBelt", "In Text", "TextBlock_38", false},
+};
+
+const PromotedTextTarget* find_promoted_text_target(const std::string& base,
+                                                   const std::string& property)
+{
+    if (property.empty()) {
+        return nullptr;
+    }
+    for (const PromotedTextTarget& target : kPromotedTextTargets) {
+        if (base == target.widget && property == target.property) {
+            return &target;
+        }
+    }
+    return nullptr;
+}
+
+bool preconstruct_text_default(const JsonValue& doc, const std::string& base,
+                               TextSpec* out, const PromotedTextTarget** mapping)
+{
+    for (const PromotedTextTarget& target : kPromotedTextTargets) {
+        if (!target.set_in_preconstruct || base != target.widget) {
+            continue;
+        }
+        // A CDO property absent from widget_blueprint.defaults has its empty
+        // default value (e.g. WB_Setting_VolumeRow.LabelText), and PreConstruct
+        // still executes SetText with that empty FText.
+        TextSpec spec;
+        const JsonValue* defaults = widget_blueprint_defaults(doc);
+        if (defaults != nullptr) {
+            const JsonValue* value = defaults->find(target.property);
+            if (value != nullptr && value->is_object()) {
+                detail::parse_ftext_object(*value, &spec);
+            }
+        }
+        spec.present = true;
+        if (out != nullptr) {
+            *out = spec;
+        }
+        if (mapping != nullptr) {
+            *mapping = &target;
+        }
+        return true;
+    }
+    return false;
+}
+
+// Applies the recovered PreConstruct behavior to a widget document being
+// instantiated as the top-level screen/aux layout (no outer instance).
+void apply_document_preconstruct_defaults(const JsonValue& doc,
+                                          const std::string& base,
+                                          ScreenModel& model, int root_index)
+{
+    const PreconstructSizeDefaults class_sizes =
+        preconstruct_size_defaults(doc, base);
+    if ((class_sizes.has_width || class_sizes.has_height) && root_index >= 0 &&
+        root_index < static_cast<int>(model.nodes.size())) {
+        WidgetNode& root = model.nodes[static_cast<std::size_t>(root_index)];
+        if (root.kind == WidgetKind::SizeBox) {
+            if (class_sizes.has_width) {
+                root.has_width_override = true;
+                root.width_override = class_sizes.width;
+            }
+            if (class_sizes.has_height) {
+                root.has_height_override = true;
+                root.height_override = class_sizes.height;
+            }
+        }
+    }
+    TextSpec class_text;
+    const PromotedTextTarget* mapping = nullptr;
+    if (!preconstruct_text_default(doc, base, &class_text, &mapping) ||
+        mapping == nullptr) {
+        return;
+    }
+    int target_index = -1;
+    for (int idx = 0; idx < static_cast<int>(model.nodes.size()); ++idx) {
+        const WidgetNode& node = model.nodes[static_cast<std::size_t>(idx)];
+        if (node.kind == WidgetKind::TextBlock &&
+            node.name == mapping->target_node) {
+            target_index = idx;
+            break;
+        }
+    }
+    if (target_index < 0) {
+        return;
+    }
+    WidgetNode& target = model.nodes[static_cast<std::size_t>(target_index)];
+    copy_ftext_raw(target.text, class_text);
+    if (target.visibility == Visibility::Collapsed) {
+        target.visibility = Visibility::Visible;
+    }
+}
+
 std::string unique_model_path(ScreenModel& model, const std::string& base)
 {
     if (model.path_index.find(base) == model.path_index.end()) {
@@ -702,22 +1008,39 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
             candidates.push_back(idx);
         }
 
-        // Apply outer overrides.
+        // Apply PreConstruct size overrides: the recovered PreConstruct code
+        // calls SizeBox_0->SetWidthOverride(In Width Override) and
+        // SetHeightOverride(In Height Override) with the instance promoted
+        // override when supplied, otherwise with the template class default.
         WidgetNode& root_now = model.nodes[i];
         if (root_now.kind == WidgetKind::SizeBox) {
+            const PreconstructSizeDefaults class_sizes =
+                preconstruct_size_defaults(*child_doc, base);
             if (outer.has_width_override) {
                 root_now.has_width_override = true;
                 root_now.width_override = outer.width_override;
+            } else if (class_sizes.has_width) {
+                root_now.has_width_override = true;
+                root_now.width_override = class_sizes.width;
             }
             if (outer.has_height_override) {
                 root_now.has_height_override = true;
                 root_now.height_override = outer.height_override;
+            } else if (class_sizes.has_height) {
+                root_now.has_height_override = true;
+                root_now.height_override = class_sizes.height;
             }
         }
+        const ClassDefaultButtonBrushes class_style =
+            class_default_button_brushes(*child_doc, base);
         const bool outer_has_style = brush_defined(outer.brush) ||
                                      brush_defined(outer.brush_hovered) ||
                                      brush_defined(outer.brush_pressed) ||
                                      brush_defined(outer.brush_disabled);
+        const bool class_has_style = brush_defined(class_style.normal) ||
+                                     brush_defined(class_style.hovered) ||
+                                     brush_defined(class_style.pressed) ||
+                                     brush_defined(class_style.disabled);
         int first_button = -1;
         int text_target = -1;
         int first_text = -1;
@@ -735,13 +1058,89 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
                 }
             }
         }
+        // Effective text parameter bound by the template's PreConstruct (or
+        // Construct for WB_MessageBlackBelt): an instance promoted override
+        // wins; when omitted, PreConstruct still runs SetText with the
+        // template class-default parameter in widget_blueprint.defaults.
+        TextSpec effective_text;
+        bool has_effective_text = false;
+        const PromotedTextTarget* mapped_target = nullptr;
+        if (outer.text.present) {
+            effective_text = outer.text;
+            has_effective_text = true;
+            mapped_target =
+                find_promoted_text_target(base, outer.promoted_text_property);
+        } else if (preconstruct_text_default(*child_doc, base, &effective_text,
+                                             &mapped_target)) {
+            has_effective_text = true;
+        }
+        // Recovered explicit parameter-to-node bindings take precedence over
+        // the name-stem heuristic (e.g. WB_Common_OperateGuideItem In Text ->
+        // TextBlock_54, not the BCS_ButtonGuideGlyph placeholder GlyphText).
+        if (mapped_target != nullptr) {
+            for (int idx : candidates) {
+                const WidgetNode& n = model.nodes[static_cast<std::size_t>(idx)];
+                if (n.kind == WidgetKind::TextBlock &&
+                    n.name == mapped_target->target_node) {
+                    text_target = idx;
+                    break;
+                }
+            }
+        }
+        // Otherwise prefer the inner TextBlock whose name matches the promoted
+        // parameter (HeadingText -> HeadingTextBlock, HeadingSerifText ->
+        // HeadingSerifTextBlock, TitleText -> TitleTextBlock, ...).
+        if (text_target < 0 && has_effective_text &&
+            !outer.promoted_text_property.empty()) {
+            std::string stem = lower_ascii(outer.promoted_text_property);
+            if (!stem.empty() && stem.back() == '_') {
+                stem.pop_back();
+            }
+            if (ends_with(stem, "text")) {
+                stem = stem.substr(0, stem.size() - 4);
+            }
+            while (!stem.empty() && (stem.back() == '_' || stem.back() == ' ')) {
+                stem.pop_back();
+            }
+            if (!stem.empty()) {
+                for (int idx : candidates) {
+                    const WidgetNode& n = model.nodes[static_cast<std::size_t>(idx)];
+                    if (n.kind != WidgetKind::TextBlock) {
+                        continue;
+                    }
+                    if (lower_ascii(n.name).find(stem) != std::string::npos) {
+                        text_target = idx;
+                        break;
+                    }
+                }
+            }
+        }
         if (first_button >= 0) {
             WidgetNode& btn = model.nodes[static_cast<std::size_t>(first_button)];
-            if (outer_has_style) {
-                if (brush_defined(outer.brush)) btn.brush = outer.brush;
-                if (brush_defined(outer.brush_hovered)) btn.brush_hovered = outer.brush_hovered;
-                if (brush_defined(outer.brush_pressed)) btn.brush_pressed = outer.brush_pressed;
-                if (brush_defined(outer.brush_disabled)) btn.brush_disabled = outer.brush_disabled;
+            if (outer_has_style || class_has_style) {
+                // Instance Button Style wins per state; states the instance
+                // does not override fall back to the class-default Button
+                // Style recorded on the embedded widget document.
+                if (brush_defined(outer.brush)) {
+                    btn.brush = outer.brush;
+                } else if (brush_defined(class_style.normal)) {
+                    btn.brush = class_style.normal;
+                }
+                if (brush_defined(outer.brush_hovered)) {
+                    btn.brush_hovered = outer.brush_hovered;
+                } else if (brush_defined(class_style.hovered)) {
+                    btn.brush_hovered = class_style.hovered;
+                }
+                if (brush_defined(outer.brush_pressed)) {
+                    btn.brush_pressed = outer.brush_pressed;
+                } else if (brush_defined(class_style.pressed)) {
+                    btn.brush_pressed = class_style.pressed;
+                }
+                if (brush_defined(outer.brush_disabled)) {
+                    btn.brush_disabled = outer.brush_disabled;
+                } else if (brush_defined(class_style.disabled)) {
+                    btn.brush_disabled = class_style.disabled;
+                }
             }
             if (outer.has_text_default_color) {
                 btn.has_text_default_color = true;
@@ -751,17 +1150,46 @@ void expand_embedded_widgets(WidgetCatalog& catalog, ScreenModel& model,
                 btn.has_text_nav_color = true;
                 btn.text_nav_color = outer.text_nav_color;
             }
+            // Button Style DisabledForeground: instance override wins over
+            // the embedded template's class default (never the design-time
+            // magenta UseColor_Foreground placeholder, which parsing ignores).
+            if (outer.has_text_disabled_color) {
+                btn.has_text_disabled_color = true;
+                btn.text_disabled_color = outer.text_disabled_color;
+            } else if (class_style.has_disabled_foreground) {
+                btn.has_text_disabled_color = true;
+                btn.text_disabled_color = class_style.disabled_foreground;
+            }
         }
         if (text_target < 0) {
             text_target = first_text;
         }
-        if (text_target >= 0 && outer.text.present) {
+        if (text_target >= 0 && has_effective_text) {
             WidgetNode& target = model.nodes[static_cast<std::size_t>(text_target)];
             const bool had_color = target.text.has_color;
-            copy_ftext_raw(target.text, outer.text);
+            copy_ftext_raw(target.text, effective_text);
             if (!had_color && outer.has_text_default_color) {
                 target.text.color = outer.text_default_color;
                 target.text.has_color = true;
+            }
+            // A supplied text parameter makes the inner text block (and any
+            // design-time-collapsed wrapper such as WB_Common_Frame's
+            // HeadingRoot) visible in the live widget.
+            if (has_own_text(effective_text)) {
+                if (target.visibility == Visibility::Collapsed) {
+                    target.visibility = Visibility::Visible;
+                }
+                for (int p = target.parent; p >= 0 && p != static_cast<int>(i) &&
+                                      p < static_cast<int>(model.nodes.size());
+                     p = model.nodes[static_cast<std::size_t>(p)].parent) {
+                    WidgetNode& anc = model.nodes[static_cast<std::size_t>(p)];
+                    if (anc.visibility == Visibility::Collapsed) {
+                        anc.visibility = Visibility::Visible;
+                    }
+                    if (anc.parent == p) {
+                        break;
+                    }
+                }
             }
         }
     }
@@ -791,7 +1219,16 @@ bool instantiate_extracted_widget(WidgetCatalog& catalog, const std::string& ass
     ScreenModel model;
     int root_index = 0;
     std::string parse_error;
-    if (!parse_widget_document_flat(*doc, pkg->asset_name, &model, &root_index, &parse_error)) {
+    // WB_OverkillBonus is a native-rooted UserWidget (BCS_OverkillBonusWidget)
+    // whose cooked WidgetTree is empty; its four-child tree is built by
+    // BCS_OverkillBonusWidget::RebuildWidget from native/CDO properties.
+    if (pkg->asset_name == kOverkillBonusAsset) {
+        if (!build_overkill_bonus_model(*doc, pkg->asset_name, &model, nullptr, &parse_error)) {
+            if (error) *error = parse_error;
+            return false;
+        }
+    } else if (!parse_widget_document_flat(*doc, pkg->asset_name, &model, &root_index,
+                                           &parse_error)) {
         if (error) *error = parse_error;
         return false;
     }
@@ -816,6 +1253,8 @@ bool instantiate_extracted_widget(WidgetCatalog& catalog, const std::string& ass
             break;
         }
     }
+
+    apply_document_preconstruct_defaults(*doc, pkg->asset_name, model, root_index);
 
     if (options.expand_embedded) {
         expand_embedded_widgets(catalog, model, options);

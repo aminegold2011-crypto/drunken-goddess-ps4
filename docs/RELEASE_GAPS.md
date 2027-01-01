@@ -1,5 +1,18 @@
 # Release readiness gap register and final PS4 acceptance checklist
 
+<!-- historical-wave4-q08-audit:start -->
+
+> **HISTORICAL WAVE-4 AUDIT (task `q08`), retained for validator/evidence provenance.**
+> This register audited the clean-room prototype on `main` at `c8edad6d8d31fed35eca24fefcb8597af090f761`
+> on 2026-12-29. It is **not** a wave-5 audit and does **not** describe the wave-5 task branches.
+> Current 2026-12-30 canonical status: [project_status.md](project_status.md) ·
+> release reconciliation/commands: [RELEASE_NOTES.md](RELEASE_NOTES.md) · wave-5 plan:
+> [real_port_plan.md](ps4/real_port_plan.md) · hardware gates (all 12 **PENDING**):
+> [release_signoff.md](ps4/release_signoff.md). Wave-5 placeholder status is tracked separately
+> by the branch-only `p77` baseline (716 genuine findings on that branch tree), not by this
+> 66-item q08 register. `tools/ci/check_release_gaps.py` is kept passing as a historical
+> consistency check only.
+
 > **Task:** `q08` (agent-32) · **Audit date:** 2026-12-29 · **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`
 > **Machine-readable register:** [`analysis/release_gaps.json`](../analysis/release_gaps.json)
 > **Release gates:** [`docs/ps4/release_signoff.md`](../docs/ps4/release_signoff.md) · [`docs/ps4/device_testing.md`](../docs/ps4/device_testing.md) · [`docs/ps4/device_run_checklist.md`](../docs/ps4/device_run_checklist.md) · [`scripts/ps4/device/README.md`](../scripts/ps4/device/README.md)
@@ -780,3 +793,5 @@ git diff --check
 ```
 
 `tools/ci/check_release_gaps.py` validates the JSON schema marker and key structure, the exact 15 subsystem IDs and statuses, count consistency, placeholder/unknown inventory accounting, artifact byte sizes and SHA-256 hashes, evidence-file existence, the 12 PENDING gates, Markdown links and coverage of every subsystem/placeholder ID, and the required headings/byte gate/no-unchecked-box rule for `reports/tasks/q08.md`. Update both `analysis/release_gaps.json` and this document when a gap closes, and keep statuses honest: only hardware evidence can move a gate to PASS.
+
+<!-- historical-wave4-q08-audit:end -->

@@ -14,7 +14,9 @@ Source layout:
 | `src/host/telemetry_demo_main.cpp` | `dg_telemetry_demo` deterministic host demo/report CLI |
 | `src/core/headless_host.h`, `src/core/headless_host.cpp` | Placeholder Boot -> Title -> Gameplay run plus `HeadlessObserver` lifecycle/frame callbacks used for milestone emission (s13) |
 | `src/host/headless_main.cpp` | `dg_headless_loop` CLI wired through `AppTelemetry`: emits all six startup milestones, FRAME_STATS and supports `--telemetry-file`, `--no-telemetry`, `--simulate-fatal` |
-| `src/main.cpp` | Runtime skeleton wiring through `AppTelemetry`: default-on telemetry attached to the app logger, startup milestones, fatal hook, `--telemetry-file` / `--no-telemetry` |
+| `src/main.cpp` | Host core CLI entry wiring through `AppTelemetry` and running the recovered host runtime session (`dg::app::run_runtime_session`) for the default run: default-on telemetry attached to the app logger, startup milestones (3 built-ins: `process_start`, `platform_ready`, `startup_complete`), fatal hook, `--telemetry-file` / `--no-telemetry`, plus device-harness flags `--console-commands-check` / `--simulate-fatal` (offline verification only); host CTests only, not the PS4 ELF |
+| `src/ps4_app/ps4_entry.cpp`, `src/ps4_app/runtime_facade.{h,cpp}`, `src/ps4_app/ps4_runtime_ports.{h,cpp}` | PS4 ELF entry (`drunken_goddess` on `DG_TARGET_PS4`): `AppTelemetry` init, all six built-in milestones via the `RuntimeFacade` milestone sink, `FRAME_STATS` + `MEMORY_TOTAL`/`MEMORY` snapshots every 300 frames and after startup, measured executable size category, `--simulate-fatal` (dedicated telemetry file) and `--console-commands-check` harness paths, fatal handler, runtime device markers; host-testable facade |
+| `src/ps4_app/device_markers.{h,cpp}`, `tests/ps4_app/test_device_markers.cpp` | Canonical device marker formatters/predicates (`audio:`, `pad:`, `video:`, `saves:`, `console_commands:`, `cleanup:`), reason sanitizer, console-command checks (real `parse_cli`/`run_self_tests`/`AppTelemetry`/`Logger` probes), real `PersistenceService` scratch save round-trip + corrupt-primary backup recovery self-check, executable file-size measurement; host test `dg_device_markers_tests` |
 | `tests/test_telemetry.cpp`, `tests/test_app_telemetry.cpp` | Deterministic unit tests (fake clock, rollover, exact line format, file recovery, logger hook, thread safety, fatal handler, AppTelemetry hook) |
 | `tests/verify_telemetry.cmake`, `tests/verify_headless_telemetry.cmake` | End-to-end CTest checks of `dg_telemetry_demo`, `drunken_goddess` flags, headless full-startup milestones and the platform fatal subprocess |
 
@@ -136,18 +138,32 @@ by `over_budget` and can be updated when hardware runs validate them.
 | `InteractiveReady` | `interactive_ready` | 300 | 700 | `delta_ms` |
 | `StartupComplete` | `startup_complete` | 1500 | 3000 | total `t_ms` since `Telemetry` construction |
 
-`drunken_goddess` still emits `process_start`, `platform_ready` (after
-`dg::platform::initialize`) and `startup_complete` because it loads no game
-content yet. `dg_headless_loop` (s13) emits the full six-stage sequence during
-its placeholder run: `process_start`, `platform_ready`, then `package_ready`
-on Boot entry, `title_ready` on Title entry, `interactive_ready` on Gameplay
-entry and `startup_complete` immediately after; `dg_telemetry_demo` emits all
-six deterministically. Real package/title/game-loop stages (r11/s12) call the
-same hook. `delta_ms` is the difference of the whole-millisecond `t_ms` values
-(`t_ms - previous t_ms`), so `delta_ms` always stays consistent with the
-integer fields checked by `telemetry_check.py`. `milestone("custom_name")`
-records a sanitized custom mark that is never budget-checked. Every milestone
-flushes the on-disk log immediately.
+The **host core CLI binary** (`src/main.cpp`, host builds only) emits
+`process_start`, `platform_ready` (after `dg::platform::initialize`) and
+`startup_complete` around its default run of the real recovered host runtime
+session (`dg::app::run_runtime_session`, which drives localization, BootFlow,
+input, the audio cue runtime and the software renderer). The **PS4 ELF**
+(`src/ps4_app/ps4_entry.cpp` + `RuntimeFacade`/`Ps4RuntimePorts`) emits all
+six built-in milestones on a normal startup: `process_start`, `platform_ready`
+after `initializePlatform`, `package_ready` after `preparePackage`,
+`title_ready` after `prepareTitle`, then `interactive_ready` and
+`startup_complete` after `enterInteractive`. It also sets the `executable`
+memory category from the measured `/app0/eboot.bin` size (other categories stay
+zero until subsystems report real allocations) and logs `MEMORY_TOTAL` +
+`MEMORY` snapshots right after startup completes and every 300 frames via
+`log_memory_snapshot()` (alongside `FRAME_STATS`). `--simulate-fatal` flushes
+`ProcessStart`/startup telemetry and invokes `dg::platform::fatalError` so the
+installed handler writes the `[FATAL] crash: FATAL message=...` record; always
+point it at a dedicated `--telemetry-file` so normal session logs stay
+FATAL-free. `dg_headless_loop` (s13) emits
+the full six-stage sequence during its placeholder run, and `dg_telemetry_demo`
+emits all six deterministically. `delta_ms` is the difference of the
+whole-millisecond `t_ms` values (`t_ms - previous t_ms`), so `delta_ms` always
+stays consistent with the integer fields checked by `telemetry_check.py`.
+`milestone("custom_name")` records a sanitized custom mark that is never
+budget-checked. Every milestone flushes the on-disk log immediately. The
+`skeleton` profile (3 milestones) is bring-up only for this host binary;
+release sign-off uses `--full-startup` (all six built-ins).
 
 ## 3. Crash-safe file and lifecycle
 
@@ -237,18 +253,43 @@ after a normal run and is verified by `executable.headless_telemetry_verify`.
 
 ## 5. CLI and demo
 
-`drunken_goddess` enables telemetry by default:
+`drunken_goddess` enables telemetry by default (the host `src/main.cpp` binary
+emits the three host-path milestones around the recovered runtime session; the
+PS4 ELF `ps4_entry.cpp` emits all six built-ins via `RuntimeFacade`):
 
 * default: append to `<logDir>/telemetry.log`, attach to the app logger, echo
   generated telemetry records to stderr, install the fatal handler, and emit
   `process_start`, `platform_ready` (if platform init succeeds) and
-  `startup_complete`.
+  `startup_complete` (host CLI path; PS4 ELF adds `package_ready`,
+  `title_ready`, `interactive_ready` on normal startup).
 * `--telemetry-file PATH` / `--telemetry-file=PATH`: use PATH instead of the
   default path.
 * `--no-telemetry`: disable telemetry file/hooks; conflicts with
   `--telemetry-file`.
 * `--log-file PATH` still routes application logs to PATH; telemetry echo
   stays on stderr so Klog capture keeps seeing milestones.
+* `--console-commands-check` (p29, PS4 ELF + host): runs the six console-command
+  checks before logger/telemetry init, prints and (with `--log-file PATH`)
+  appends the canonical `console_commands: RESULT PASS ...` / `RESULT FAIL
+  reason=...` line, and exits 0/1.
+* `--simulate-fatal` (p29, PS4 ELF + host): flushes telemetry after
+  `process_start` and calls `dg::platform::fatalError("simulated fatal:
+  --simulate-fatal")`; the installed handler writes `<UTC> [FATAL] crash: FATAL
+  message=simulated fatal: --simulate-fatal`, mirrors `[FATAL] ...` to
+  stderr/Klog, then aborts. Use a dedicated `--telemetry-file` for this run so
+  the FATAL record never enters the normal session log (conflicts with
+  `--console-commands-check`).
+* `--max-frames N` (p29, PS4 ELF): stop the frame loop after N frames (0/unset
+  = run until system termination); host tests use
+  `RuntimeFacadeOptions::maxFrames` directly.
+
+Device marker/telemetry wiring in `src/ps4_app/device_markers.{h,cpp}` +
+`ps4_entry.cpp` + `ps4_runtime_ports.cpp` covers the runtime `audio:`, `pad:`,
+`video:`, `saves:` and `cleanup:` markers, measured executable `MEMORY`
+snapshots after startup and every 300 frames, the `console_commands:` check and
+the fatal-injection path. Host offline verification lives in
+`tests/ps4_app/test_device_markers.cpp` (`dg_device_markers_tests`); on-console
+execution remains **PENDING** (`docs/ps4/device_testing.md`).
 
 `dg_telemetry_demo` emits a deterministic sample report (fixed wall clock
 `2026-12-29T12:00:00Z`, scripted monotonic offsets) to stdout and summary lines
@@ -289,10 +330,10 @@ allocator/GPU measurement; runtime integration should feed real counters into
 
 ### 5.1 App telemetry hook and headless milestones (s13)
 
-`src/core/app_telemetry.h` is the narrow entry-point hook shared by
-`drunken_goddess`, `dg_headless_loop` and the future runtime shell (r11) / PS4
-entry point (s12). Initialize it as early as possible, before platform
-initialization, and shut it down last:
+`src/core/app_telemetry.h` is the narrow entry-point hook shared by the host
+`drunken_goddess` CLI (`src/main.cpp`), the PS4 ELF entry
+(`src/ps4_app/ps4_entry.cpp`) and `dg_headless_loop`. Initialize it as early as
+possible, before platform initialization, and shut it down last:
 
 ```cpp
 #include "core/app_telemetry.h"
@@ -384,7 +425,10 @@ should include only counts, hashes and short excerpts.
   counters yet; the frame stats, memory categories and structured `log()` API
   are the base for adding them as those subsystems land.
 * Startup phase values in section 2 are the `[ASSUMED]` budgets; hardware runs
-  should validate and update them together with `runtime_constraints.md`.
+  should validate and update them together with `runtime_constraints.md`. The
+  PS4 ELF emits all six built-in milestones, so a console `--full-startup` run
+  can exercise these caps once the real runtime flow (p28) and device markers
+  (p29) are wired; console timing remains PENDING.
 * No `fsync`/platform file-sync barrier and no cross-process file lock yet.
   These require a small d02 platform addition or a posix `fsync`/Win32
   `FlushFileBuffers` hook before claiming power-loss durability.

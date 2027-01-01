@@ -5,9 +5,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Host prototype target: software reference backend + host stubs for the PS4
-# backends. See README.md for the PS4 cross-compile command lines.
-option(DG_PS4_GNM "Compile the PS4 GNM backend instead of the host stub (needs OpenGNM + OpenOrbis headers)" OFF)
+# Host prototype target: software reference backend; the PS4 GNM backend is
+# compiled only with DG_PS4_GNM=ON (see README.md for cross-compile flags).
+option(DG_PS4_GNM "Compile the PS4 GNM backend (needs OpenGNM + OpenOrbis headers)" OFF)
 set(OPENGNM_INCLUDE_DIR "" CACHE PATH "OpenGNM include/ directory")
 set(OPENORBIS_INCLUDE_DIR "" CACHE PATH "OpenOrbis include/ directory (contains orbis/VideoOut.h)")
 
