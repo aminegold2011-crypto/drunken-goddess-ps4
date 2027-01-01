@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-53",
   "branch": "agent-53/session-log",
-  "latest": "20270101T052322Z-sesd3056",
-  "updated_at": "2027-01-01T05:23:23Z",
+  "latest": "20270101T062839Z-sesd3036",
+  "updated_at": "2027-01-01T06:28:41Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -116,6 +116,20 @@
       "json": "history/20270101T052322Z-sesd3056.json",
       "md_bytes": 460483,
       "json_bytes": 485488
+    },
+    {
+      "id": "20270101T062839Z-sesd3036",
+      "archived_at": "2027-01-01T06:28:39Z",
+      "session_id": "ses_d3036abdfffeuB6jBSsFCNE0Mq",
+      "title": "Agent-53 tam10 recompile and parity",
+      "reason": "free_limit_replace",
+      "run_id": "53094241756",
+      "session_updated": "2027-01-01T06:28:36Z",
+      "message_count": 265,
+      "md": "history/20270101T062839Z-sesd3036.md",
+      "json": "history/20270101T062839Z-sesd3036.json",
+      "md_bytes": 1540096,
+      "json_bytes": 1656246
     }
   ]
 }
