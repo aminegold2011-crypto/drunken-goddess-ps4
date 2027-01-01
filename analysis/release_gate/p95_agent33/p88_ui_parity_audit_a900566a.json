@@ -1,0 +1,391 @@
+{
+  "schema": "dgps4.p95.p88-ui-parity-audit.v1",
+  "generated_utc": "2027-01-01T00:32:01Z",
+  "tool": "tools/ps4/p95/agent33/p95_p88_ui_parity_audit.py",
+  "candidate_root": "C:\\dgps4-a33\\wt-p95-refresh-a33",
+  "candidate": {
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "branch": "HEAD",
+    "dirty": true,
+    "p88_head": "b9c4a2427139fa1deb8a254f97e8cb8e217a3a86",
+    "p88_merge_commit": "a87c20152e6dba07b0fa8363a75948779113c649",
+    "p88_head_is_ancestor": true,
+    "merge_commit_is_ancestor": true,
+    "key_files": [
+      {
+        "path": "src/ui/runtime/ui_parse.cpp",
+        "p88_head_blob": "0926587fec27",
+        "candidate_blob": "0926587fec27",
+        "same": true
+      },
+      {
+        "path": "src/ui/flow/ui_runtime_content.cpp",
+        "p88_head_blob": "46ec5fcbbab7",
+        "candidate_blob": "46ec5fcbbab7",
+        "same": true
+      },
+      {
+        "path": "src/ui/flow/ui_runtime_content.h",
+        "p88_head_blob": "3b415a72083f",
+        "candidate_blob": "3b415a72083f",
+        "same": true
+      },
+      {
+        "path": "src/ui/flow/ui_flow_runtime.cpp",
+        "p88_head_blob": "4481afee722d",
+        "candidate_blob": "4481afee722d",
+        "same": true
+      },
+      {
+        "path": "src/ui/flow/ui_flow_runtime.h",
+        "p88_head_blob": "1a812f632273",
+        "candidate_blob": "1a812f632273",
+        "same": true
+      },
+      {
+        "path": "src/ui/flow/ui_title_state_agent12.cpp",
+        "p88_head_blob": "c0aa9c0a54d2",
+        "candidate_blob": "c0aa9c0a54d2",
+        "same": true
+      },
+      {
+        "path": "src/ui/flow/ui_title_state_agent12.h",
+        "p88_head_blob": "9da5d49966a3",
+        "candidate_blob": "9da5d49966a3",
+        "same": true
+      },
+      {
+        "path": "src/ui/real/real_screen_renderer.cpp",
+        "p88_head_blob": "c7d829611169",
+        "candidate_blob": "aee685eebeaf",
+        "same": false
+      },
+      {
+        "path": "tools/ui/p88_parity.py",
+        "p88_head_blob": "d1c379f6a3dd",
+        "candidate_blob": "d1c379f6a3dd",
+        "same": true
+      },
+      {
+        "path": "tools/ui/p88_capture_harness.py",
+        "p88_head_blob": "56c2e2f98712",
+        "candidate_blob": "56c2e2f98712",
+        "same": true
+      },
+      {
+        "path": "tests/ui/test_p88_parity.py",
+        "p88_head_blob": "0ad6e2683d92",
+        "candidate_blob": "0ad6e2683d92",
+        "same": true
+      },
+      {
+        "path": "tests/ui/test_p88_capture_harness.py",
+        "p88_head_blob": "3b39c93625d9",
+        "candidate_blob": "3b39c93625d9",
+        "same": true
+      },
+      {
+        "path": "analysis/ui/runtime/p88_shot_mapping.json",
+        "p88_head_blob": "cddb320308c9",
+        "candidate_blob": "cddb320308c9",
+        "same": true
+      },
+      {
+        "path": "analysis/ui/runtime/p88_parity.json",
+        "p88_head_blob": "ad9c76290cfa",
+        "candidate_blob": "ad9c76290cfa",
+        "same": true
+      },
+      {
+        "path": "analysis/ui/runtime/p88_capture_harness.json",
+        "p88_head_blob": "2274d8094bbf",
+        "candidate_blob": "2274d8094bbf",
+        "same": true
+      },
+      {
+        "path": "analysis/ui/runtime/p88_agent56_runtime_content.json",
+        "p88_head_blob": "8fbde0a72904",
+        "candidate_blob": "8fbde0a72904",
+        "same": true
+      },
+      {
+        "path": "reports/tasks/p88.md",
+        "p88_head_blob": "fd4c418bf5cc",
+        "candidate_blob": "fd4c418bf5cc",
+        "same": true
+      },
+      {
+        "path": "reports/helpers/p88-agent-19.md",
+        "p88_head_blob": "1fda91830a25",
+        "candidate_blob": "1fda91830a25",
+        "same": true
+      },
+      {
+        "path": "reports/helpers/p88-agent-22.md",
+        "p88_head_blob": "9f92af685792",
+        "candidate_blob": "9f92af685792",
+        "same": true
+      },
+      {
+        "path": "reports/helpers/p88-agent-56.md",
+        "p88_head_blob": "28174beb4ff8",
+        "candidate_blob": "28174beb4ff8",
+        "same": true
+      }
+    ],
+    "key_files_identical_to_p88_head": 19,
+    "key_files_changed_by_later_slices": [
+      "src/ui/real/real_screen_renderer.cpp"
+    ]
+  },
+  "evidence": {
+    "parity": {
+      "path": "analysis/ui/runtime/p88_parity.json",
+      "present": true,
+      "bytes": 571117,
+      "sha256": "9ad5c993273db9b525a8222a8e83d445d64f4a7cd7af13e99a9309f65b7c543e",
+      "matches_pinned_sha256": true,
+      "matches_pinned_bytes": true,
+      "schema": "dgps4.p88_parity/1",
+      "entries_total": 66,
+      "entries_compared": 57,
+      "entries_no_port_scenario": 9,
+      "full_frame_pass": 0,
+      "full_frame_fail": 57,
+      "ui_near_match": 4,
+      "ui_residual": 53,
+      "mapping_classes": {
+        "aligned": 24,
+        "aligned_state_variant": 4,
+        "no_port_scenario": 9,
+        "partial_layer": 29
+      },
+      "matte_mode_counts": {
+        "clear_diff_region_fallback": 0,
+        "three_clear_matte": 57
+      },
+      "manifest_sha_checks": {
+        "by_reference_set": {
+          "p02_golden": {
+            "entries": 32,
+            "matched": 32,
+            "mismatched": 0,
+            "missing": 0
+          },
+          "p49_boot_title": {
+            "entries": 13,
+            "matched": 13,
+            "mismatched": 0,
+            "missing": 0
+          },
+          "p49_late_flow": {
+            "entries": 21,
+            "matched": 21,
+            "mismatched": 0,
+            "missing": 0
+          }
+        },
+        "mismatched_entries": [],
+        "missing_manifest_sha_entries": []
+      },
+      "sidecar_checks": {
+        "port_scenarios_referenced": 19,
+        "port_scenarios_with_sidecar": 19,
+        "sidecar_fnv1a64_matched": 19,
+        "sidecar_fnv1a64_mismatches": [],
+        "sidecar_scenario_mismatches": []
+      },
+      "port_run": {
+        "clear_color_override": null,
+        "exe": {
+          "filename": "dg_ui_real_flow_demo.exe",
+          "sha256": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4"
+        },
+        "label": "agent-33/p88-8d3e39a0-srgb-title-a56-content"
+      }
+    },
+    "harness": {
+      "path": "analysis/ui/runtime/p88_capture_harness.json",
+      "present": true,
+      "bytes": 35666,
+      "sha256": "68d8044a3babb07064c61fb7420700d648216d7567656c1340b1f45d69e8b38f",
+      "matches_pinned_sha256": true,
+      "matches_pinned_bytes": true,
+      "schema": "dgps4.p88_capture_harness/1",
+      "ok": true,
+      "errors": [],
+      "frames_expected": 84,
+      "scenarios_total": 28,
+      "render_failures": [],
+      "scenarios_with_missing_glyphs": [
+        {
+          "scenario": "settings_basic",
+          "text_missing_glyphs": 1,
+          "draw_calls": 452
+        },
+        {
+          "scenario": "settings_confirm",
+          "text_missing_glyphs": 1,
+          "draw_calls": 475
+        }
+      ],
+      "parity_evidence_sha256": "9ad5c993273db9b525a8222a8e83d445d64f4a7cd7af13e99a9309f65b7c543e",
+      "parity_evidence_sha256_matches": true,
+      "full_frame_pass_count": null,
+      "full_frame_fail_count": 57
+    },
+    "mapping": {
+      "path": "analysis/ui/runtime/p88_shot_mapping.json",
+      "present": true,
+      "bytes": 37448,
+      "sha256": "b3ff1b05278313bef94f14f29c7513e60c85d322106e8f2370640508eb20ed16",
+      "matches_pinned_sha256": true,
+      "entries": 66,
+      "mapping_classes": {
+        "aligned_state_variant": 4,
+        "aligned": 24,
+        "no_port_scenario": 9,
+        "partial_layer": 29
+      }
+    },
+    "port_exe_sha256": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4"
+  },
+  "evidence_provenance": {
+    "pinned_port_exe_sha256": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4",
+    "candidate_built_port_exe": {
+      "path": "C:\\dgps4-build-a33\\p95\\bin\\dg_ui_real_flow_demo.exe",
+      "present": true,
+      "bytes": 946688,
+      "sha256": "870621657552c49e13bc20c5687d4fb54dff16735445ed491d4e73d50a079267",
+      "pinned_sha256": "f949d6c95d5f22fed85b1df6da763616ca15ee40f5651ce80964362361fa45d4",
+      "matches_pinned": false
+    },
+    "reproducible_on_candidate_build": false,
+    "note": "p88_parity.json port_run.exe pins the p88-head build; if the tracked candidate build differs (e.g. after p90 real_flow_demo changes), the parity evidence must be regenerated before gate use."
+  },
+  "explicit_blockers": [
+    {
+      "id": "p88_b1_ud7_glyph_atlas",
+      "title": "U+00D7 glyph missing from main-stack font atlas (real asset blocker)",
+      "evidence": "p88_capture_harness.json render.scenarios settings_basic/settings_confirm text_missing_glyphs=1 (native GetOptionTexts formats %dx%d -> '960x720'); committed atlas has codepoint 215 only in promptfont (112/120)."
+    },
+    {
+      "id": "p88_b2_wb_setting_overlay",
+      "title": "WB_Setting center-panel overlay/layout (PanelOverlay/BackgroundImage hides settings tabs/rows 1-2)",
+      "evidence": "p88.md handoff: helper a3 isolated WB_Common_Frame + PanelOverlay/BackgroundImage (DialogueBox_sub) overlay; settings UI MAE 21-27."
+    },
+    {
+      "id": "p88_b3_disabled_continue_style",
+      "title": "Disabled Continue label styling unresolved (host C0C0C0 opaque vs original FF005A ~0.45 alpha)",
+      "evidence": "p88.md handoff: native UINavButton disabled-content opacity/colour rule not recovered; no native constant evidence."
+    },
+    {
+      "id": "p88_b4_title_version_string",
+      "title": "Title version string host DEMO vs original Ver.1.0.2; Button_DeleteSaveGame enabled state unresolved",
+      "evidence": "p88.md handoff: SYS_VERSION_DEMO_000 vs Ver.1.0.2; no recovered state-dependent rule / SetIsEnabled call."
+    },
+    {
+      "id": "p88_b5_no_live_backgrounds",
+      "title": "No live title 3D candle scene / movie / in-game 3D compositing in standalone host frames",
+      "evidence": "p88_parity.json: 0/57 full-frame PASS, 57 full-frame FAIL; 4 UI_NEAR_MATCH / 53 UI_RESIDUAL."
+    },
+    {
+      "id": "p88_b6_unmapped_originals",
+      "title": "9 original shots have no host port scenario",
+      "evidence": "p88_shot_mapping.json: 9 no_port_scenario entries (splash/boot video card, probe, after-level-rule, continue-load, after-fade)."
+    }
+  ],
+  "gate_evidence_wiring": {
+    "bundle_dir": "analysis/release_gate/final",
+    "bundle_present": true,
+    "p88_parity_referenced_in_bundle": true,
+    "p88_ui_parity_audit_in_bundle": false,
+    "parity_component_evidence": [
+      "parity_audit_agent4.json",
+      "parity_gate_agent4.json",
+      "parity_gate_agent4.txt",
+      "p88_audit_fresh_pre.json"
+    ],
+    "files_mentioning_p88_parity": [
+      "p29_verify.json",
+      "p29_verify.txt",
+      "p31_verify.json",
+      "p88_audit_fresh_pre.json",
+      "p88_audit_fresh_pre.md"
+    ],
+    "files_mentioning_p88_blockers": [
+      "p88_audit_fresh_pre.json",
+      "p88_audit_fresh_pre.md"
+    ],
+    "notes": []
+  },
+  "checks": [
+    {
+      "id": "p88_head_merged",
+      "ok": true
+    },
+    {
+      "id": "p88_merge_commit_present",
+      "ok": true
+    },
+    {
+      "id": "p88_parity_sha_pinned",
+      "ok": true
+    },
+    {
+      "id": "p88_parity_bytes_pinned",
+      "ok": true
+    },
+    {
+      "id": "p88_harness_sha_pinned",
+      "ok": true
+    },
+    {
+      "id": "p88_harness_bytes_pinned",
+      "ok": true
+    },
+    {
+      "id": "p88_mapping_sha_pinned",
+      "ok": true
+    },
+    {
+      "id": "p88_harness_ok",
+      "ok": true
+    },
+    {
+      "id": "p88_parity_provenance_manifest_66",
+      "ok": true
+    },
+    {
+      "id": "p88_parity_three_clear_matte_57",
+      "ok": true
+    },
+    {
+      "id": "p88_port_exe_pinned",
+      "ok": true
+    },
+    {
+      "id": "p88_gate_bundle_documents_blockers",
+      "ok": true
+    },
+    {
+      "id": "p88_gate_parity_component_references_p88",
+      "ok": true
+    },
+    {
+      "id": "p88_port_exe_matches_candidate_build",
+      "ok": false
+    }
+  ],
+  "failed_checks": [
+    "p88_port_exe_matches_candidate_build"
+  ],
+  "parity_verdict": {
+    "full_frame_pass": 0,
+    "full_frame_fail": 57,
+    "ui_near_match": 4,
+    "ui_residual": 53,
+    "entries_compared": 57,
+    "status": "BLOCKED"
+  }
+}

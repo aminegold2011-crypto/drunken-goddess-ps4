@@ -1,0 +1,247 @@
+{
+  "schema": "dgps4.p95.elf-shader-path-audit.v1",
+  "generated_utc": "2027-01-01T00:27:24Z",
+  "tool": "tools/ps4/p95/agent33/audit_elf_shader_path.py",
+  "required_clean_token": "\\x00/app0/assets/shaders\\x00",
+  "banned_tokens": {
+    "c_forward_slash": "C:/",
+    "c_backslash": "C:\\",
+    "program_files": "Program Files",
+    "program_files_git": "Program Files/Git",
+    "users_backslash": "\\Users\\",
+    "users_forward_slash": "/Users/"
+  },
+  "files": [
+    {
+      "bytes": 8424520,
+      "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "size": 8424520,
+      "elf_magic": true,
+      "banned_token_counts": {
+        "c_forward_slash": 1,
+        "c_backslash": 0,
+        "program_files": 1,
+        "program_files_git": 1,
+        "users_backslash": 0,
+        "users_forward_slash": 0
+      },
+      "banned_token_first_offsets": {
+        "c_forward_slash": 5443632,
+        "c_backslash": -1,
+        "program_files": 5443635,
+        "program_files_git": 5443635,
+        "users_backslash": -1,
+        "users_forward_slash": -1
+      },
+      "banned_token_total": 3,
+      "clean_app0_shader_dir_count": 0,
+      "clean_app0_shader_dir_first_offset": -1,
+      "app0_substring_count": 1,
+      "app0_substring_first_offset": 5443652,
+      "checks": [
+        {
+          "id": "elf_magic",
+          "ok": true,
+          "detail": "7f454c46"
+        },
+        {
+          "id": "zero_host_path_tokens",
+          "ok": false,
+          "detail": "{\"c_backslash\": 0, \"c_forward_slash\": 1, \"program_files\": 1, \"program_files_git\": 1, \"users_backslash\": 0, \"users_forward_slash\": 0}"
+        },
+        {
+          "id": "clean_nul_bounded_app0_shader_dir",
+          "ok": false,
+          "detail": "count=0 substring=1 (require NUL-bounded \\x00/app0/assets/shaders\\x00)"
+        }
+      ],
+      "ok": false,
+      "path": "C:\\dgps4-build-a33\\p95_a33\\elfs\\bad_be81fbd2.elf"
+    },
+    {
+      "bytes": 8424520,
+      "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "size": 8424520,
+      "elf_magic": true,
+      "banned_token_counts": {
+        "c_forward_slash": 0,
+        "c_backslash": 0,
+        "program_files": 0,
+        "program_files_git": 0,
+        "users_backslash": 0,
+        "users_forward_slash": 0
+      },
+      "banned_token_first_offsets": {
+        "c_forward_slash": -1,
+        "c_backslash": -1,
+        "program_files": -1,
+        "program_files_git": -1,
+        "users_backslash": -1,
+        "users_forward_slash": -1
+      },
+      "banned_token_total": 0,
+      "clean_app0_shader_dir_count": 1,
+      "clean_app0_shader_dir_first_offset": 5454433,
+      "app0_substring_count": 1,
+      "app0_substring_first_offset": 5454434,
+      "checks": [
+        {
+          "id": "elf_magic",
+          "ok": true,
+          "detail": "7f454c46"
+        },
+        {
+          "id": "zero_host_path_tokens",
+          "ok": true,
+          "detail": "{\"c_backslash\": 0, \"c_forward_slash\": 0, \"program_files\": 0, \"program_files_git\": 0, \"users_backslash\": 0, \"users_forward_slash\": 0}"
+        },
+        {
+          "id": "clean_nul_bounded_app0_shader_dir",
+          "ok": true,
+          "detail": "count=1 substring=1 (require NUL-bounded \\x00/app0/assets/shaders\\x00)"
+        }
+      ],
+      "ok": true,
+      "path": "C:\\dgps4-build-a33\\p95_a33\\elfs\\fixed_elf_F5F288ED.elf"
+    },
+    {
+      "bytes": 8539832,
+      "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+      "size": 8539832,
+      "elf_magic": true,
+      "banned_token_counts": {
+        "c_forward_slash": 0,
+        "c_backslash": 0,
+        "program_files": 0,
+        "program_files_git": 0,
+        "users_backslash": 0,
+        "users_forward_slash": 0
+      },
+      "banned_token_first_offsets": {
+        "c_forward_slash": -1,
+        "c_backslash": -1,
+        "program_files": -1,
+        "program_files_git": -1,
+        "users_backslash": -1,
+        "users_forward_slash": -1
+      },
+      "banned_token_total": 0,
+      "clean_app0_shader_dir_count": 1,
+      "clean_app0_shader_dir_first_offset": 5517166,
+      "app0_substring_count": 1,
+      "app0_substring_first_offset": 5517167,
+      "checks": [
+        {
+          "id": "elf_magic",
+          "ok": true,
+          "detail": "7f454c46"
+        },
+        {
+          "id": "zero_host_path_tokens",
+          "ok": true,
+          "detail": "{\"c_backslash\": 0, \"c_forward_slash\": 0, \"program_files\": 0, \"program_files_git\": 0, \"users_backslash\": 0, \"users_forward_slash\": 0}"
+        },
+        {
+          "id": "clean_nul_bounded_app0_shader_dir",
+          "ok": true,
+          "detail": "count=1 substring=1 (require NUL-bounded \\x00/app0/assets/shaders\\x00)"
+        }
+      ],
+      "ok": true,
+      "path": "C:\\dgps4-build-a33\\p95_a33\\elfs\\fixed_elf_p95_950c7ed0.elf"
+    },
+    {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "size": 8561560,
+      "elf_magic": true,
+      "banned_token_counts": {
+        "c_forward_slash": 0,
+        "c_backslash": 0,
+        "program_files": 0,
+        "program_files_git": 0,
+        "users_backslash": 0,
+        "users_forward_slash": 0
+      },
+      "banned_token_first_offsets": {
+        "c_forward_slash": -1,
+        "c_backslash": -1,
+        "program_files": -1,
+        "program_files_git": -1,
+        "users_backslash": -1,
+        "users_forward_slash": -1
+      },
+      "banned_token_total": 0,
+      "clean_app0_shader_dir_count": 1,
+      "clean_app0_shader_dir_first_offset": 5527988,
+      "app0_substring_count": 1,
+      "app0_substring_first_offset": 5527989,
+      "checks": [
+        {
+          "id": "elf_magic",
+          "ok": true,
+          "detail": "7f454c46"
+        },
+        {
+          "id": "zero_host_path_tokens",
+          "ok": true,
+          "detail": "{\"c_backslash\": 0, \"c_forward_slash\": 0, \"program_files\": 0, \"program_files_git\": 0, \"users_backslash\": 0, \"users_forward_slash\": 0}"
+        },
+        {
+          "id": "clean_nul_bounded_app0_shader_dir",
+          "ok": true,
+          "detail": "count=1 substring=1 (require NUL-bounded \\x00/app0/assets/shaders\\x00)"
+        }
+      ],
+      "ok": true,
+      "path": "C:\\dgps4-build-a33\\p95_a33\\elfs\\fixed_elf_p95p87_a1b86d9f.elf"
+    },
+    {
+      "bytes": 7950664,
+      "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+      "size": 7950664,
+      "elf_magic": true,
+      "banned_token_counts": {
+        "c_forward_slash": 1,
+        "c_backslash": 1,
+        "program_files": 1,
+        "program_files_git": 1,
+        "users_backslash": 0,
+        "users_forward_slash": 0
+      },
+      "banned_token_first_offsets": {
+        "c_forward_slash": 5081387,
+        "c_backslash": 28386,
+        "program_files": 5081390,
+        "program_files_git": 5081390,
+        "users_backslash": -1,
+        "users_forward_slash": -1
+      },
+      "banned_token_total": 4,
+      "clean_app0_shader_dir_count": 0,
+      "clean_app0_shader_dir_first_offset": -1,
+      "app0_substring_count": 1,
+      "app0_substring_first_offset": 5081407,
+      "checks": [
+        {
+          "id": "elf_magic",
+          "ok": true,
+          "detail": "7f454c46"
+        },
+        {
+          "id": "zero_host_path_tokens",
+          "ok": false,
+          "detail": "{\"c_backslash\": 1, \"c_forward_slash\": 1, \"program_files\": 1, \"program_files_git\": 1, \"users_backslash\": 0, \"users_forward_slash\": 0}"
+        },
+        {
+          "id": "clean_nul_bounded_app0_shader_dir",
+          "ok": false,
+          "detail": "count=0 substring=1 (require NUL-bounded \\x00/app0/assets/shaders\\x00)"
+        }
+      ],
+      "ok": false,
+      "path": "C:\\dgps4-build-a33\\p95_a33\\elfs\\interim_d6942f9a.elf"
+    }
+  ],
+  "ok": false
+}

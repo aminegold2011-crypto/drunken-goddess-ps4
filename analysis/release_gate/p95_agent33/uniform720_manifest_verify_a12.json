@@ -1,0 +1,80 @@
+{
+  "schema": "dgps4.p95.uniform720-manifest-verify.v1",
+  "generated_utc": "2027-01-01T00:11:19Z",
+  "checks": [
+    {
+      "id": "schema",
+      "ok": true,
+      "detail": "dgps4.prepared-movies.v1"
+    },
+    {
+      "id": "policy",
+      "ok": true,
+      "detail": "uniform720"
+    },
+    {
+      "id": "entries_85",
+      "ok": true,
+      "detail": "videos=85 85/85"
+    },
+    {
+      "id": "passed_85_failed_0_escalated_0",
+      "ok": true,
+      "detail": "passed=85 failed=0 escalated=0"
+    },
+    {
+      "id": "resolution_1280x720_all",
+      "ok": true,
+      "detail": "{\"1280x720\": 85}"
+    },
+    {
+      "id": "profile_high_l40_all",
+      "ok": true,
+      "detail": "{\"High@L4.0\": 85}"
+    },
+    {
+      "id": "output_bytes",
+      "ok": true,
+      "detail": "118386369"
+    },
+    {
+      "id": "input_bytes",
+      "ok": true,
+      "detail": "484012981"
+    },
+    {
+      "id": "entries_all_ok_indexed",
+      "ok": true,
+      "detail": "n=85"
+    },
+    {
+      "id": "entry_byte_sums",
+      "ok": true,
+      "detail": "in=484012981 out=118386369"
+    },
+    {
+      "id": "pack_digest_recomputed",
+      "ok": true,
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    },
+    {
+      "id": "pack_digest_declared",
+      "ok": true,
+      "detail": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "ok": true,
+  "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "generated_utc_in_manifest": "2026-12-31T23:57:58Z",
+  "wall_seconds_in_manifest": 14.341,
+  "note": "raw manifest sha256 varies with generated_utc/wall_seconds; semantic content + pack_digest are the stable release pins; raw sha256 differs from legacy pin (expected: run-volatile)",
+  "manifest": {
+    "path": "C:\\dgps4-build-a33\\manifest_a12.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  "raw_sha256_expected": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+  "raw_sha256_matches_expected": false
+}
