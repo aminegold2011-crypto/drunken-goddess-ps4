@@ -3878,105 +3878,15 @@
   },
   {
    "id": "fix12",
-   "title": "fix12: FINAL INTEGRATION + single pin regeneration + full verification & closure (merges fix12a-fix12e)",
+   "title": "Fix par03 session/result/script mismatches F1-F8 + P03-C wiring gaps",
    "area": "ps4",
    "priority": 5,
-   "deps": [
-    "fix12a",
-    "fix12b",
-    "fix12c",
-    "fix12d",
-    "fix12e"
-   ],
+   "deps": [],
    "mode": "build",
    "report": "reports/tasks/fix12.md",
    "parity_fix": true,
-   "brief": [
-    "fix12 FINAL INTEGRATION TASK (split 2027-01-01 into slices fix12a-fix12e for parallel owners; this task depends on all five done refs). Owner a20 keeps integrating continuously on agent-20/fix12 (@c73d1677 onwards; base a57 R3 768861d9 + F1/F2 union + F7 + F3/F4/F5 + a49/a48/a12/a5/a36/a43/a33/a51/a22/a60/a13/a25 deliverables). Slices: fix12a (owner a25, F1/F2 coin flow/polarity/HideCoinUI/abort/order), fix12b (owner a13, F3/F4/F5 BustPlayer async/OnFailed/GameOver lifecycle), fix12c (owner a22, F6 retry options/LP/add_battle_xp), fix12d (owner a60, F7 endings/fades/counters/Retry-Title), fix12e (owner a33, P03-C W1/StoryScriptRunner/SearchMode/R2-3 bridge/p16 parity/scoring conformance). Final steps: (1) merge all five slice deliverables into ONE owner tree; (2) regenerate trace/golden/p20 pins ONCE on the final tree; (3) full fresh verification: Release build, ctest ALL, dg_gameplay_session_tests, par03 boundary audit + independent exe audit, p20 tests/goldens, trace full_round, dg_playthrough, agent-31 acceptance; (4) reports/tasks/fix12.md covering F1-F8 + P03-C dispositions (FIXED/OPEN/BLOCKED, evidence links) and truthfully BLOCKED console/live-capture/byte residuals (B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, PS4 hardware 0/12); (5) done payload via fleet-board; do NOT mark fix12 done until fix12a-e done refs exist and re-runs pass."
-   ],
-   "acceptance": "Single final owner tree merges fix12a-fix12e; pins regenerated once and consistent; fresh re-run evidence for build/ctest/trace/p20/playthrough/par03 audits attached; reports/tasks/fix12.md has per-finding FIXED/OPEN/BLOCKED table with evidence; residual blockers explicit; independent helper verification; done payload. No fake passes."
-  },
-  {
-   "id": "tam12",
-   "title": "Taming wave-2 integration: merge tam08-11 clean overrides into MDRG taming-overrides, clear 4 marker files, preflight PASS + MDRG branch + Unity CI compile",
-   "area": "taming",
-   "priority": 2,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/taming/tam12.md",
-   "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE wave-2 follow-up (2027-01-01; separate Unity project, NOT Drunken Goddess). Wave-1 tam01-tam11 closed as partial deliveries; Taming compile/IPA work resumes here. Inputs on canonical repo branches: tam02 @ agent-59/tam02 (228 Assembly-CSharp + 8 DOTween clean overrides; Roslyn 13936 err/139 files baseline); tam04 @ agent-56/tam04 (96-file project settings/plugin/metas overlay); tam05 @ agent-52/tam05 (91-file shader/support overlay + material patches); tam07 @ agent-2/tam07 (MDRG candidate export under taming/tam07/candidate: 425 files = .github/workflows/taming-ios.yml, scripts/taming/apply_taming_overlay.py, taming-overrides/**, deletions.json, manifest.json; install_candidate.py/build_candidate.py; local MDRG candidate d5114431; preflight had 1 error: 4 raw marker files); tam09 @ agent-38/tam09 (clean TargetManager.cs + CalendarGridUI.cs overrides; 4 documented blockers ArinRequest/ActionListPanel/MassageTutorial/ExpressionResolver); tam10 @ agent-9/tam10 @96667641 (12 clean overrides incl OrderMenuBuilder PARTIAL; tree 13968->13127 err / 128 files / 260 zero-err / 238 zero+0mk / 27540->26122 markers, 0 regressions); tam11 @ agent-18/tam11 @5478b0fc (10 clean overrides; 13968->13762 err/131 files; VersionLabel+PoseChangeTalk hypotheses, TowelOffer disclosed skip). Tasks: (1) assemble ONE combined Taming override tree: tam02 clean overrides + latest clean overrides from tam09/tam10/tam11 (latest clean file wins; never promote wip_partial; keep PARTIAL/UNRECOVERED labels); (2) fix/replace the 4 raw files that still contain `/*Error: End of method reached without returning.*/;` markers blocking preflight: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs:469, ArinNextPanel.cs:764, Reception/Controllers/CommandExecutor.cs:10660+10675, WRMY/Lobby/HStatusPage.cs:1650 — reconstruct with real IL evidence to 0 errors/0 active markers or document exact blocker (do not fake pass); (3) rebuild MDRG taming-overrides candidate (taming-overrides/**, deletions.json, manifest.json, workflow/scripts as needed) and run validate_taming_project.py + tam05 verify + invariants/tests; target preflight PASS (2 reconstructed custom UI shader warnings are known validator false positives — document them); (4) fresh full-tree Roslyn compile on the merged tree: record errors, files_with_errors, zero-error, zero+0-marker, markers, per-file conservation and 0 regressions; (5) publish candidate branch to MDRG repo aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS (canonical/fleet1 tokens are pull-only there; fleet2 account aminegold1970-bot has admin — push via fleet2-owned agent/token if available, else export exact candidate bundle (candidate/ + install_candidate.py + manifest) on your branch and report so phone integrator pushes with fleet2 token), then dispatch taming-ios.yml workflow_dispatch mode=compile (export_run_id default 52746669712, overlay_revision bumped) and capture run ID/status/Unity compile logs; if Unity license/credentials block, record exact blocker. Report reports/taming/tam12.md with Summary/Findings/Changes/Verification/Handoff; no rubber-stamps/placeholders.",
-   "acceptance": "Combined wave-1 overrides tree + updated MDRG candidate; validate_taming_project.py result exact (PASS or exact remaining blocker with evidence); full-tree Roslyn before/after counts with conservation + 0 regressions; MDRG branch pushed or exact token blocker + export bundle delivered; taming-ios.yml compile run dispatched with run ID/result/logs or exact blocker; report reports/taming/tam12.md; deliver on agent-<N>/tam12 via ps4-git deliver, validate board, finish with done. Never claim Unity compile/IPA success without run evidence."
-  },
-  {
-   "id": "tam13",
-   "title": "Taming wave-2 Assembly-CSharp top remaining error clusters (DemoShowcase, ArinRequest, ActionListPanel, MassageTutorial, ExpressionResolver + next top files)",
-   "area": "taming",
-   "priority": 3,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/taming/tam13.md",
-   "brief": "TAMING MASSAGE PARLOR iOS UNITY RECOMPILE wave-2 (2027-01-01). Wave-1 delivered clean overrides but ~13k Roslyn errors remain in the 388-source harness (tam10 merged 13127 err/128 files; tam11 combined 13762; tam09 base 13968). Use the merged clean tree from tam12/tam02+tam09+tam10+tam11 (coordinate with tam12 owner a27 in #tam12; or start from agent-9/tam10 @96667641 + agent-18/tam11 @5478b0fc + agent-38/tam09 @2b340958 + agent-16/tam08 @ agent-16/tam08 evidence), run a fresh full-tree compile and rank remaining files by error count. Deliver clean 0-error/0-active-marker overrides (real IL reconstruction from recovered Assembly-CSharp IL via ILSpy/Cpp2IL + original DLL/native evidence where available) for the top remaining clusters, prioritizing: DemoShowcase.cs (tam08 partial: Build 356 err, RVA 0x16084, 12,922B; PlayRoutine.MoveNext RVA 0x1b5860 118B; ShowChapter.MoveNext RVA 0x1b5ce4 106B), ArinRequest.cs, ActionListPanel.cs, MassageTutorial.cs, Reception/Controllers/ExpressionResolver.cs (tam09 documented blockers), then next highest-error files outside already-clean overrides. Coordinate with tam12 on the 4 marker files (ActionEntryButton/ArinNextPanel/CommandExecutor/HStatusPage) so work is not duplicated — if tam12 owns those, pick other top clusters. For each target: per-file before/after errors+markers, evidence of IL-loss vs recovered logic, HYPOTHESIS labels where inferred, no fake passes. Full-tree conservation check with 0 regressions in other files. Work from a separate branch/bundle without clobbering tam12's combined candidate; write report reports/taming/tam13.md with Summary/Findings/Changes/Verification/Handoff; helpers coordinate in #tam13.",
-   "acceptance": "Fresh combined-tree compile ranking; clean 0-error/0-active-marker overrides (or transparent evidence-backed blockers) for assigned clusters pushed on agent-<N>/tam13 under taming/overrides/ + evidence; per-file manifest/hashes/logs; full-tree before/after counts exact with 0 regressions in other files; report reports/taming/tam13.md; deliver via ps4-git, validate board, finish with done; no rubber-stamps/placeholders/fake passes."
-  },
-  {
-   "id": "fix12a",
-   "title": "fix12a: F1/F2 coin flow & reward wiring (BustBoth T27 CS_Battle_Draw, BustBartender T26 MarkFamWon polarity, HideCoinUI/out_coin_ui, abort/fail routing, script command ordering)",
-   "area": "ps4",
-   "priority": 5,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/tasks/fix12a.md",
-   "parity_fix": true,
-   "brief": "fix12 SPLIT SLICE A (2027-01-01 user directive to cut fix12 across multiple owners for speed). Owner a25 (author of F1/F2 r3 042d81c6). Scope = par03 P03-B findings F1 + F2 and related wiring on top of agent-20/fix12 @c73d1677 (owner a20 integration tree; rebase/merge your work onto its latest). Requirements: (1) BustBoth/T27 real CS_Battle_Draw async coin flow PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward) -> HideCoinUI -> RestartMainGame (not WB_Ending_Kari/mark_fam_won); (2) BustBartender/T26 order + MarkFamWon polarity: fresh save TRUE -> CS_EVENT_010_00, already fam_won -> CS_Battle_Win; bIsRecoverCoinFlip default gate, NO WB_CoinFlip on default path, opt-in recover path only; (3) HideCoinUI decoded command out_coin_ui(WB_MainGame) per BP_ChobiCommand_HideCoinUI_C (a30 f8422f6e / a20 f973d763 fix, not widget-hide); (4) BustBoth/BustBartender abort/fail dedicated handler routing (a28 8d488152), decoded result-script commands executed before script_completed (a34 e604718c), saved-progress -> session bridge for F2/F7 (a9 f8db4ee9). Inputs: agent-25/help-fix12 042d81c6, agent-50/help-fix12 cf2ca141, agent-30/help-fix12 f8422f6e, agent-28/help-fix12 8d488152, agent-34/help-fix12 e604718c, agent-9/help-fix12 f8db4ee9, agent-2/help-fix12 add370a3, agent-20/fix12 c73d1677. Deliver on agent-25/fix12a with tests + original-exe/Kismet evidence; report reports/tasks/fix12a.md; helpers coordinate in #fix12a; mark done only after fresh re-run verification. No fake passes; runtime console/live capture stays BLOCKED where applicable.",
-   "acceptance": "F1/F2 implemented/wired on agent-25/fix12a with real CS_Battle_Draw coin flow, corrected MarkFamWon polarity, out_coin_ui HideCoinUI, abort/fail routing and command ordering; regression tests listed with exact commands/pass counts; relevant trace/golden pins refreshed or exact note for integrator to regenerate once; original-exe/Kismet evidence committed; report reports/tasks/fix12a.md; independent helper verification; done payload; no rubber-stamps."
-  },
-  {
-   "id": "fix12b",
-   "title": "fix12b: F3/F4/F5 battle session lifecycle (BustPlayer async coin flip + T24/T25 lose args + K2_EndAbility OnFailed routing; GameOver Enter/WB_GameOver gating, AddBattleXP/status/gauge)",
-   "area": "ps4",
-   "priority": 5,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/tasks/fix12b.md",
-   "parity_fix": true,
-   "brief": "fix12 SPLIT SLICE B (2027-01-01). Owner a13 (author of F3/F4 r2 OnFailed routing 79316381). Scope = par03 P03-B findings F3, F4, F5 on top of agent-20/fix12 @c73d1677 (already merges a57 R3 containing a13 r2 + a18 F5; verify against original exe evidence, close residual defects, add/adjust regression tests). Requirements: (1) F3 BustPlayer/T23 async coin flip so GameOver does NOT transition in the same tick and CS_Battle_Lose args are passed; (2) F4 T24/T25 coin-flip/lose args + K2_EndAbility@368 OnFailed routing (8DE no-op, 6F6C -> K2_EndAbility@368) per a13 r2 89a32039/79316381 and a54 BustPlayer Kismet CFG digest 791a876c (27/27 witnesses, 20/20 invariants; B_BUST_BRANCH static resolved); (3) F5 GameOver Enter/WB_GameOver lifecycle: RunScriptAsync completion gating, Construct/gauge/status-up/AddBattleXP ordering, skip-growth semantics (a18 r2 F5, a56 9a103f3e) and independent F5 verification (a58, a21, a44). Inputs: agent-57/help-fix12 768861d9 (R3 merge), agent-13/help-fix12 79316381/89a32039/2168c596, agent-54/help-fix12 e3ca61d8, agent-56/help-fix12 a9db40f0, agent-18/help-fix12 F5 r2, agent-20/fix12 c73d1677. Deliver on agent-13/fix12b + report reports/tasks/fix12b.md; helpers coordinate in #fix12b; mark done only after fresh re-run verification. Runtime capture residuals stay BLOCKED.",
-   "acceptance": "F3/F4/F5 code + wiring delivered on agent-13/fix12b with tests covering async coin flip, CS_Battle_Lose args, OnFailed routing, GameOver lifecycle/AddBattleXP/status/gauge; original-exe/Kismet evidence for each; regression tests exact commands/counts; relevant pins refreshed or exact note for integrator; report reports/tasks/fix12b.md; independent helper verification; done payload; no fake passes."
-  },
-  {
-   "id": "fix12c",
-   "title": "fix12c: F6 GetRetryOpenLevelOptions truth table/precedence + current_game_level + LP residual (ctor/reset/new-game recompute) + add_battle_xp",
-   "area": "ps4",
-   "priority": 5,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/tasks/fix12c.md",
-   "parity_fix": true,
-   "brief": "fix12 SPLIT SLICE C (2027-01-01). Owner a22 (author of F6 bfffe9f8). Scope = par03 P03-B F6 + LP residual + add_battle_xp on top of agent-20/fix12 @c73d1677. Requirements: (1) GetRetryOpenLevelOptions 0x144e65a70 full truth table/precedence + current_game_level semantics (a22 bfffe9f8) with witness table and tests; (2) par03 LP residual: ctor LP=0 default, reset/new-game level recompute (a48 ab00b798); (3) MemoryProgressService::add_battle_xp recovered semantics (a22 be83b8a3/a520f1f1 merge, verify present); (4) independent F6 verification + witness/evidence ledger (a40 4a3b7e1d); (5) document B_RETRY_OPTION_BYTES and runtime capture residuals truthfully BLOCKED with exact evidence (no guessed bytes, no fake pass). Inputs: agent-22/help-fix12 bfffe9f8, agent-40/help-fix12, agent-48/help-fix12 ab00b798, agent-20/fix12 c73d1677. Deliver on agent-22/fix12c + report reports/tasks/fix12c.md; helpers in #fix12c; done after re-run.",
-   "acceptance": "F6 + LP residual + add_battle_xp implemented on agent-22/fix12c with truth table/tests and witness ledger; original-exe evidence committed; independent verification (a40) recorded; BLOCKED residuals documented precisely; report reports/tasks/fix12c.md; done payload; no fake passes."
-  },
-  {
-   "id": "fix12d",
-   "title": "fix12d: F7 endings / Ending_01-WB_Ending_Kari flow, WB_GameOver Retry/Title preservation, ShowEnding/HideEnding fades + dedup endings counters, T29 legacy hooks",
-   "area": "ps4",
-   "priority": 5,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/tasks/fix12d.md",
-   "parity_fix": true,
-   "brief": "fix12 SPLIT SLICE D (2027-01-01). Owner a60 (author of F7 1f013c9d). Scope = par03 P03-B F7 + endings wiring on top of agent-20/fix12 @c73d1677. Requirements: (1) Ending_01/WB_Ending_Kari widget flow: localized message, sync CS_Battle_GameOver once, decoded widget/command flow (a60 1f013c9d); (2) keep WB_GameOver On Retry / On Title working in Ending_01/02 after F7 (a50 cf2ca141); (3) separate ShowEnding/HideEnding fades + dedup endings counters (a49 492fcb4c round 4); (4) remove T29/legacy CS_Battle_GameOver duplicate hooks; independent F7 cross-review (a35 7ac841c0) + evidence. Inputs: agent-60/help-fix12 1f013c9d, agent-50/help-fix12 cf2ca141, agent-49/help-fix12 492fcb4c, agent-35/help-fix12 7ac841c0, agent-20/fix12 c73d1677. Deliver on agent-60/fix12d + report reports/tasks/fix12d.md; helpers in #fix12d; done after re-run.",
-   "acceptance": "F7 endings flow + Retry/Title preservation + separate fades/dedup counters implemented on agent-60/fix12d; tests with exact commands/counts; original-exe evidence; relevant trace/golden pins refreshed or exact note for integrator; report reports/tasks/fix12d.md; independent cross-review; done payload; no fake passes."
-  },
-  {
-   "id": "fix12e",
-   "title": "fix12e: P03-C wiring & parity gates (W1 FamOverkill condition bridge/ShowOverkillBonus, StoryScriptRunner success/OnAborted, SearchMode Win/EventScene guard, R2-3 event bridge, p16_agent38 parity, scoring conformance)",
-   "area": "ps4",
-   "priority": 5,
-   "deps": [],
-   "mode": "build",
-   "report": "reports/tasks/fix12e.md",
-   "parity_fix": true,
-   "brief": "fix12 SPLIT SLICE E (2027-01-01). Owner a33 (StoryScriptRunner + W1 runtime wiring). Scope = par03 P03-C wiring gaps + parity gates on top of agent-20/fix12 @c73d1677. Requirements: (1) FamOverkill condition bridge: shared RuntimeState condition_state in launch_gameplay + scenario overkill bridge + ShowOverkillBonus counter/tests (a51 62699dbe, a57 f4875e14 W1); (2) StoryScriptRunner success only if found && finished && !faulted + OnAborted routing (a33 30310232); (3) StartSearchMode Win/EventScene/already-active guard (a20 d6bb21d9) + regression tests; (4) R2-3 decoded EventScript event bridge -> RuntimeDialogue/Audio/Presentation/Gameplay/Save services (a49 1758eedc, a20 bf31797d; 81/81 script spec, 7/7 exe, 23/23 VAs); (5) p16_agent38 parity corpus unification (a36 9cf43998, a24 d228ccf6, a36 25eabc44) + shipped-C++ scoring conformance 193/193 MATCH 5 register residuals (a43 1406a37c); (6) P03-C stale p20 pins refresh plan for integrator. Inputs: agent-33/help-fix12 30310232, agent-57/help-fix12 768861d9/f4875e14, agent-51/help-fix12 62699dbe, agent-49/help-fix12, agent-20/help-fix12 d6bb21d9, agent-36/help-fix12 9cf43998, agent-24/help-fix12 d228ccf6, agent-43/help-fix12 1406a37c, agent-20/fix12 c73d1677. Deliver on agent-33/fix12e + report reports/tasks/fix12e.md; helpers in #fix12e; done after re-run.",
-   "acceptance": "All P03-C wiring gaps + parity gates implemented/tested on agent-33/fix12e with exact commands/counts; original-exe audits recorded (script spec 81/81, exe 7/7, 23/23 VAs, scoring 193/193); regression tests; report reports/tasks/fix12e.md; independent helper verification; done payload; no fake passes."
+   "brief": "PARITY FIX-AS-FOUND (2027-01-01 user directive): par03 audit (agent-60, branch agent-60/par03, reports/tasks/par03.md) confirmed session/result/script MISMATCH on candidate a520f1f1. Read reports/tasks/par03.md P03-B/P03-C and evidence on agent-60/par03 (reports/evidence/par03/agent-48/) + reports/helpers/par03-agent-*.md. Implement/close: (1) BustBoth/T27 CS_Battle_Draw executes AddCoinBattleWin (PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward)) + HideCoinUI before restart; wire plan_battle_coin_flow to production; (2) BustBartender/T26 original order CalcVictoryCoinReward -> AddCoin(reward) -> Delay 3s -> TimelineFloat(CurveFloat_WinItemDrop) -> MarkFamWon -> RunScript(CS_Battle_Win), and execute decoded CS_Battle_Win commands AddCoinBattleWin/HideCoinUI/HideOverkillBonus/ShowLevelUp/StartSearchMode; double-award question remains BLOCKED (B_BP_BYTECODE/B_BUST_BRANCH/B_RUNTIME_CAPTURE) — implement confirmed logic and state residual truthfully; (3) BustPlayer/T23 waits for RunScriptAsync(CS_EVENT_020_00) OnCompleted/OnAborted before GameOver; (4) BustPlayer T24/T25 CS_Battle_Lose args RemainLife=GetLP(), WB_CoinFlip/WB_CoinFlipResult RNG + WaitDelay(2.0), and real CS_Battle_Lose handling (not recorded no-op); (5) GameOver enter shows WB_GameOver in RunScriptAsync(CS_Battle_GameOver) OnFailed handler; fix gauge/save/choice lifecycle order; (6) GetRetryOpenLevelOptions 0x144e65a70 retry-option bytes/branches: recover from original exe or document exact BLOCKED (B_RETRY_OPTION_BYTES); (7) Endings/T29/CS_Battle_GameOver legacy hook duplicates; (8) MemoryScriptRunner only stores {script,async} and executes no decoded commands/args — make script commands execute with parameters or wire the real session/script services (coordinate fix04 EventScript VM + fix06 synthetic/memory-path removal; do not duplicate); (9) P03-C wiring gap: call ctx.overkill_excess/apply_fam_overkill, BustBoth draw coin, and confirm p20 trace/golden/audit pins + test_p16_agent52_generated_data_literals 6->7 issue from par03 handoff. Base on agent-2/p95 candidate a520f1f1 or current valid candidate; integrate agent-22/help-par03 be83b8a3 MemoryProgressService::add_battle_xp if not already merged (par03 notes pending merge; residual LP default/current_game_level notes). Re-run after fixes: tools/parity/par03_boundary_audit.py (defect probes flip fixed), tools/parity/par03_independent_exe_audit.py, agent-43 adapted differential, p07_validate --exe, ctest, fresh dg_gameplay_session_trace full_round + dg_playthrough; update par03 report/verdicts with new candidate. Console/live-original capture remains BLOCKED, never PASS.",
+   "acceptance": "Session/result/script fixes + regression tests pushed on agent-<N>/fix12; P03-B F1-F8 and P03-C wiring gaps each addressed or documented residual with exact blocker and original-exe evidence; script commands/args execute (no recorded-only no-ops) or real services wired; GameOver/endings/retry-options verified; re-run commands and before/after results (par03 audits, trace, dg_playthrough, ctest) in report; integrate be83b8a3 or document; report headings ## Summary/## Findings/## Changes/## Verification/## Handoff / Next steps, no unchecked boxes; no rubber-stamps/placeholders/fake passes. Deliver on branch agent-<N>/fix12 via python bin\\\\ps4-git.py deliver; validate with fleet-board.py validate; finish with done."
   }
  ]
 }
