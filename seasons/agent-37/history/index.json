@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "agent": "agent-37",
+  "branch": "agent-37/session-log",
+  "latest": "20270101T001859Z-sesd3181",
+  "updated_at": "2027-01-01T00:18:59Z",
+  "seasons": [
+    {
+      "id": "20261231T134100Z-sesd33ab",
+      "archived_at": "2026-12-31T13:41:00Z",
+      "session_id": "ses_d33ab016affeiHVK8ajxx0EfGy",
+      "title": "",
+      "reason": "free_limit_replace",
+      "run_id": "52974243843",
+      "session_updated": "2026-12-31T13:40:53Z",
+      "message_count": 3,
+      "md": "history/20261231T134100Z-sesd33ab.md",
+      "json": "history/20261231T134100Z-sesd33ab.json",
+      "md_bytes": 5662,
+      "json_bytes": 5867
+    },
+    {
+      "id": "20270101T001859Z-sesd3181",
+      "archived_at": "2027-01-01T00:18:59Z",
+      "session_id": "ses_d31817782ffeYoTL2Oes91BZAh",
+      "title": "p95 release gate crash fix",
+      "reason": "task_complete:p95",
+      "run_id": "53056607904",
+      "session_updated": "2027-01-01T00:17:49Z",
+      "message_count": 58,
+      "md": "history/20270101T001859Z-sesd3181.md",
+      "json": "history/20270101T001859Z-sesd3181.json",
+      "md_bytes": 315728,
+      "json_bytes": 337680
+    }
+  ]
+}
