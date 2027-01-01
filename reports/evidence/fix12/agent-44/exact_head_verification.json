@@ -1,0 +1,254 @@
+{
+  "schema": "fix12b.agent44.exact_head_verification.v1",
+  "generated_on": "2027-01-01",
+  "repo_head_under_test": {
+    "branch": "agent-13/fix12b",
+    "commit": "40c8da8bf3f1548e02076b4cd139afc46f1b2d5f",
+    "base": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+    "commits": [
+      "15b513af",
+      "40c8da8b"
+    ],
+    "helper_branch": "agent-44/help-fix12b"
+  },
+  "verdict": "BLOCKED on exact head 40c8da8b (full build fails: duplicate DG_TEST); with the single-block duplicate removal applied in a scratch working tree everything claimed by the owner reproduces (build, ctest 201/201, session 53/53, scoring 18/18, probe 61/61, audit 154/154, p20/parity evidence).",
+  "blocker": {
+    "file": "tests/gameplay/test_story_script_runner.cpp",
+    "duplicate_test": "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+    "first_block_lines": "559-602 (added by 15b513af, cherry-pick of a21 029976d6)",
+    "duplicate_block_lines": "604-647 (byte-identical 44-line block added by 40c8da8b)",
+    "compiler_error": [
+      "error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'",
+      "error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'",
+      "ninja: build stopped: subcommand failed."
+    ],
+    "exact_head_build_rc": 1,
+    "fix": "delete duplicate block lines 604-647 (plus separating blank line; 45 lines total) - proposed_duplicate_test_fix.diff",
+    "evidence": {
+      "build_failure_txt": {
+        "bytes": 5034,
+        "sha256": "1592354a27f897566d399ffdb4e3e5f92b60c7f3a2fa27137af29dc251ea0080"
+      },
+      "proposed_fix_diff": {
+        "bytes": 3264,
+        "sha256": "195e56658221fc1020f97b2d9ec36482373f2d29cf20614be35e6efbdd5c4b3c"
+      },
+      "dup_test_count_at_head": 2,
+      "dup_test_count_after_fix": 1
+    }
+  },
+  "scratch_fix_experiment": {
+    "description": "uncommitted deletion of lines 604-648 in working tree on top of 40c8da8b, fresh Release Ninja build dir work/a44_fix12b_head_build (MinGW g++ 14.2), then restored with git checkout --",
+    "build_rc": 0,
+    "build_steps_completed": "183/183 remaining steps after supported targets build",
+    "ctest": "100% tests passed, 0 tests failed out of 201 (Total Test time 25.51 sec)",
+    "session_tests": "Summary: 53/53 tests passed, 0 failed checks",
+    "ctest_log_sha256": "807ba362af2716e312dd45fe2f6030a5b526fec22228bb94d7b7bfb1d99265b2",
+    "evidence": {
+      "ctest_summary": {
+        "bytes": 923,
+        "sha256": "817150901e34cbb71d20a28ecee023052e3cd83672261bbcc3df32477ee80461"
+      },
+      "session_tests_log": {
+        "bytes": 5790,
+        "sha256": "17124062e6506b301635399dec0c1ab029994df2b214852b33361f0585cfb9b7"
+      }
+    }
+  },
+  "negative_controls": {
+    "nc1_scoring_old_eq_new_reverted": {
+      "mutation": "src/gameplay/scoring.cpp:2494 status_list.add_or_update(category, row.value, row.value) -> add_or_update(category, 0, row.value)",
+      "dg_scoring_tests": "rc=1, Summary: 17/18 tests passed, 8 failed checks; [ FAIL ] growth_transition_initial_level_params_old_equals_new (8 failed checks)",
+      "failed_checks": [
+        "test_scoring.cpp:2177 item.old_value == item.new_value (got 0 vs 15)",
+        "test_scoring.cpp:2178 !item.arrow_visible",
+        "test_scoring.cpp:2179 !item.new_visible",
+        "test_scoring.cpp:2177 item.old_value == item.new_value (got 0 vs 2)",
+        "test_scoring.cpp:2186 equal_rows == 4 (got 2 vs 4)",
+        "test_scoring.cpp:2187 !has_type(plain.events, EventType::StatusUpChanged)"
+      ],
+      "dg_gameplay_session_tests": "rc=0, 53/53 (the r15/p20 GameOver status_up_item rows are recorded directly in main_game_session.cpp:2841 via evaluate_status_up_update(row.value,row.value), independent of simulate_growth_transition)",
+      "full_round_trace": "hash=d4693f732f73531a unchanged; log nc1_trace_full_round.txt sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "log": {
+        "bytes": 2567,
+        "sha256": "df49d43b5e450e8f175953a363724f61a65fd4bf77729101222029317e80aa87"
+      }
+    },
+    "nc2_onfailed_routing_reverted": {
+      "mutation": "src/gameplay/main_game_session.cpp:2630 ctx.run_script(\"CS_Battle_GameOver\", true, on_done, ScriptRunArgs{}, on_done, on_done) -> 5-arg call without distinct on_failed",
+      "dg_gameplay_session_tests": "rc=1, Summary: 51/53 tests passed, 4 failed checks",
+      "failed_tests": [
+        "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion (2 failed checks)",
+        "fix12_f5_gameover_script_failure_runs_shared_completion_once (2 failed checks)"
+      ],
+      "failed_checks": [
+        "test_story_script_runner.cpp:578 trace_has(ctx, \"script_failed\", \"GameOver\", \"CS_Battle_GameOver\")",
+        "test_story_script_runner.cpp:580 !trace_has(ctx, \"script_aborted\", \"GameOver\", \"CS_Battle_GameOver\")",
+        "test_main_game_session_results.cpp:2458 trace_has(ctx, \"script_failed\", \"GameOver\", \"CS_Battle_GameOver\")",
+        "test_main_game_session_results.cpp:2460 !trace_has(ctx, \"script_aborted\", \"GameOver\", \"CS_Battle_GameOver\")"
+      ],
+      "log": {
+        "bytes": 6416,
+        "sha256": "83d6cfd6c2d67542e9b7f23acea2acb070992c6511f2508fec315189d82cdc71"
+      }
+    },
+    "nc3_pause_seam_anchor_removed": {
+      "mutation": "src/gameplay/main_game_session.cpp:2911 remove flow->started_tick = sm.tick_index() in run_completion",
+      "dg_gameplay_session_tests": "rc=0, 53/53 passed",
+      "interpretation": "expected/known behavior-neutral under pump-between-steps ordering (a21/a58 documented); not caught by fix12_f5_gameover_deferred_completion_pause_window, defensive hardening only; trace unchanged",
+      "evidence": {
+        "bytes": 3836,
+        "sha256": "ec6f5b0f5a38e38e3486abdd08717bd7b37d211037ff48507bd8778573d68743"
+      }
+    }
+  },
+  "exact_head_reproduced": {
+    "build_supported_targets_excluding_broken_test": {
+      "rc": 0,
+      "targets": [
+        "dg_gameplay_session_trace",
+        "dg_boot_harness_cli",
+        "dg_scoring_tests",
+        "dg_playthrough",
+        "dg_ps4_runtime_engine_tests",
+        "dg_fix12_agent51_overkill_bridge_tests",
+        "dg_playthrough_tests",
+        "dg_ps4_runtime_real_flow_tests"
+      ],
+      "log_sha256": "5891f100cbb9c9643bd3af4e1cd13c89802f6a5be7bb215a35236c143ad98f29"
+    },
+    "binaries_exact_head": {
+      "dg_scoring_tests": "18/18 tests passed, 0 failed checks; growth_transition_initial_level_params_old_equals_new OK",
+      "dg_playthrough_tests": "2 test(s) run, 0 failed",
+      "dg_ps4_runtime_engine_tests": "PASS",
+      "dg_ps4_runtime_real_flow_tests": "all checks passed; round_hash=d4693f732f73531a",
+      "dg_fix12_agent51_overkill_bridge_tests": "PASS"
+    },
+    "r15_full_round": {
+      "entries": 597,
+      "ticks": 153,
+      "hash": "d4693f732f73531a",
+      "bytes": 37533,
+      "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "matches_committed_analysis_trace": true,
+      "seed_12345": {
+        "entries": 597,
+        "ticks": 153,
+        "hash": "d0bde3b8aeb579cc",
+        "bytes": 37533,
+        "sha256": "31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf"
+      },
+      "gameover_status_up_rows": "579-582 old==new arrow=false new_visible=false (AlcoholMax 15/15, TrickCount 0/0, HandLimit 2/2, LP 0/0)"
+    },
+    "p20_playthrough": {
+      "result": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load",
+      "bytes": 106311,
+      "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "runs": 2,
+      "byte_identical_runs": true,
+      "matches_committed_trace": true,
+      "counters": {
+        "session_entries": 597,
+        "session_ticks": 153,
+        "script_dispatches": 56,
+        "script_executions": 56,
+        "script_faults": 0,
+        "records": 769,
+        "body_records": 767
+      }
+    },
+    "p20_tools": {
+      "p20_trace_tool_validate": "PASS sha256=a419bbc5... bytes=106311 records=769",
+      "p20_trace_tool_check_golden": "PASS golden sha256=a419bbc5... bytes=106311 records=769",
+      "p20_agent47_scoring_flow_audit": "79/79 PASS"
+    },
+    "lifecycle_probe_v2": {
+      "checks": 61,
+      "passed": 61,
+      "failed": 0,
+      "json_bytes": 31950,
+      "json_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711",
+      "matches_committed_owner_evidence": true
+    },
+    "f5_evidence_audit": {
+      "checks": 154,
+      "passed": 154,
+      "failed": 0,
+      "verdict": "PASS",
+      "sections": {
+        "wb_gameover_bytecode_lift": "66/66",
+        "gameover_kismet_agent23": "49/49",
+        "candidate_implementation": "33/33",
+        "candidate_tests": "6/6"
+      },
+      "json_bytes": 1982,
+      "json_sha256": "01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537",
+      "matches_committed_owner_evidence": true
+    },
+    "a54_bust_player_cfg": {
+      "witnesses": "27/27",
+      "invariants": "20/20",
+      "dead": [
+        851,
+        862,
+        3661,
+        3672
+      ],
+      "digest": "791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+      "out_json_bytes": 100606,
+      "out_json_sha256": "13541e091ff4e42e1f68ca0094dcfa889d954a5476984890ada04b52e8e723fb"
+    },
+    "p20_agent21_reference_flow": {
+      "checks": "63/63",
+      "oracle_all_passed": true,
+      "records": 817,
+      "bytes": 146282,
+      "sha256": "6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125",
+      "runs": 2,
+      "deterministic": true,
+      "evidence_json_bytes": 7960,
+      "evidence_json_sha256": "c9d81fa4cdad0d2b12f5431c5f0f39c646b576d87170d2d63241d6b37ec83768"
+    },
+    "p20_agent9_host_integration": {
+      "pass": true,
+      "checks": "10/10",
+      "failed": [],
+      "skipped": [],
+      "gaps": [],
+      "trace_sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "records": 769
+    },
+    "p20_agent31_acceptance": {
+      "pass": true,
+      "runs": 2,
+      "determinism": true,
+      "trace_sha256": [
+        "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+        "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"
+      ],
+      "bytes": [
+        106311,
+        106311
+      ]
+    },
+    "python_unittests": {
+      "test_p20_star_with_DG_P20_21_BUILD_DIR": "Ran 150 tests, OK (skipped=1)",
+      "test_fix12_star": "Ran 28 tests, OK (skipped=2)",
+      "test_fix12_agent54_star": "Ran 9 tests, OK",
+      "test_p20_star_without_build_dir": "Ran 134 tests, OK (skipped=2)"
+    }
+  },
+  "minor_findings": [
+    {
+      "id": "minor_audit_test_list_stale",
+      "file": "tools/gameplay/fix12_f5_evidence_audit.py",
+      "detail": "TEST_REQUIRED lists only 6 older F5 tests (candidate_tests 6/6) and does not include the 3 a21 tests or growth_transition_initial_level_params_old_equals_new; static source substring audit only, so 154/154 overlaps but does not replace executing the tests."
+    },
+    {
+      "id": "minor_doc_stale_bar_round_row",
+      "file": "docs/parity_playthrough.md",
+      "line": 26,
+      "detail": "bar_round row still says r15 hash 571eb369dfbe3c52, 589 entries, 607 records, 57 script/script_completed pairs and 17 distinct scripts; actual exact-head trace/p20 row is 597 entries / 153 ticks / d4693f732f73531a, 614 bar_round records (2570-2723: 540 event, 58 state, 13 audio, 2 ui, 1 score), 56 script dispatches. Other lines in the same doc were refreshed (line 280)."
+    }
+  ]
+}

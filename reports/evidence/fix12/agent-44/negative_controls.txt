@@ -1,0 +1,47 @@
+fix12b agent-44 exact-head negative controls and scratch-fix build (2027-01-01)
+head: 40c8da8bf3f1548e02076b4cd139afc46f1b2d5f (origin/agent-13/fix12b)
+
+[exact head build] cmake --build work\a44_fix12b_head_build -j 4
+  FAILED: tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj
+  error: redefinition of 'dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'
+  error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'
+  ninja: build stopped: subcommand failed. BUILD_RC=1
+
+[scratch fix: delete duplicate lines 604-648 (45 lines) of tests/gameplay/test_story_script_runner.cpp]
+  cmake --build work\a44_fix12b_head_build -j 4
+  SCRATCHFIX_BUILD_RC=0 (183/183 remaining steps)
+  ctest --test-dir work\a44_fix12b_head_build --output-on-failure -j 4
+  100% tests passed, 0 tests failed out of 201 (Total Test time 25.51 sec)
+  dg_gameplay_session_tests.exe -> Summary: 53/53 tests passed, 0 failed checks
+
+[NC1 scoring old==new negative control: src/gameplay/scoring.cpp:2494 add_or_update(category,row.value,row.value) -> (category,0,row.value)]
+  dg_scoring_tests.exe -> rc=1
+    FAIL tests/gameplay/test_scoring.cpp:2177: item.old_value == item.new_value (got 0 vs 15)
+    FAIL tests/gameplay/test_scoring.cpp:2178: !item.arrow_visible
+    FAIL tests/gameplay/test_scoring.cpp:2179: !item.new_visible
+    FAIL tests/gameplay/test_scoring.cpp:2177: item.old_value == item.new_value (got 0 vs 2)
+    FAIL tests/gameplay/test_scoring.cpp:2178: !item.arrow_visible
+    FAIL tests/gameplay/test_scoring.cpp:2179: !item.new_visible
+    FAIL tests/gameplay/test_scoring.cpp:2186: equal_rows == 4 (got 2 vs 4)
+    FAIL tests/gameplay/test_scoring.cpp:2187: !has_type(plain.events, EventType::StatusUpChanged)
+    [ FAIL ] growth_transition_initial_level_params_old_equals_new (8 failed checks)
+    Summary: 17/18 tests passed, 8 failed checks
+  dg_gameplay_session_tests.exe -> rc=0, Summary: 53/53 tests passed, 0 failed checks
+  dg_gameplay_session_trace.exe full_round -> hash=d4693f732f73531a (unchanged; GameOver status_up_item trace rows are emitted directly in main_game_session.cpp:2841 via evaluate_status_up_update(row.value,row.value), independent of simulate_growth_transition)
+  restored scoring.cpp -> dg_scoring_tests 18/18, dg_gameplay_session_tests 53/53
+
+[NC2 OnFailed routing negative control: main_game_session.cpp:2630 6-arg run_script -> 5-arg (no distinct on_failed)]
+  dg_gameplay_session_tests.exe -> rc=1
+    FAIL tests/gameplay/test_story_script_runner.cpp:578: trace_has(ctx, "script_failed", "GameOver", "CS_Battle_GameOver")
+    FAIL tests/gameplay/test_story_script_runner.cpp:580: !trace_has(ctx, "script_aborted", "GameOver", "CS_Battle_GameOver")
+    FAIL tests/gameplay/test_main_game_session_results.cpp:2458: trace_has(ctx, "script_failed", "GameOver", "CS_Battle_GameOver")
+    FAIL tests/gameplay/test_main_game_session_results.cpp:2460: !trace_has(ctx, "script_aborted", "GameOver", "CS_Battle_GameOver")
+    [ FAIL ] fix12_f5_gameover_missing_script_runs_on_failed_shared_completion (2 failed checks)
+    [ FAIL ] fix12_f5_gameover_script_failure_runs_shared_completion_once (2 failed checks)
+    Summary: 51/53 tests passed, 4 failed checks
+  restored main_game_session.cpp -> dg_gameplay_session_tests 53/53
+
+[NC3 pause-seam anchor negative control: remove run_completion flow->started_tick = sm.tick_index() (main_game_session.cpp:2911)]
+  dg_gameplay_session_tests.exe -> rc=0, Summary: 53/53 tests passed, 0 failed checks
+  (expected/known: behavior-neutral under pump-between-steps ordering as documented by a21/a58; not caught by fix12_f5_gameover_deferred_completion_pause_window)
+  restored main_game_session.cpp; git status clean at 40c8da8b; duplicate test restored (2 occurrences)

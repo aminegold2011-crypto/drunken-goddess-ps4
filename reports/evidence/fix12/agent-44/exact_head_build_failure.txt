@@ -1,0 +1,46 @@
+head=40c8da8bf3f1548e02076b4cd139afc46f1b2d5f
+
+command: cmake -S repo -B work\a44_fix12b_head_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe ; cmake --build work\a44_fix12b_head_build -j 4
+
+--- g++ -fsyntax-only excerpt (same TU) ---
+In file included from C:/dgps4-a44/repo/tests/gameplay/gameplay_test_runner.h:6,
+                 from C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:14:
+C:/dgps4-a44/repo/tests/test_harness.h:60:34: error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'
+   60 |     static ::dg::test::Registrar dg_test_registrar_##fn_name(#fn_name, &fn_name);           \
+      |                                  ^~~~~~~~~~~~~~~~~~
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:604:1: note: in expansion of macro 'DG_TEST'
+  604 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+      | ^~~~~~~
+C:/dgps4-a44/repo/tests/test_harness.h:60:34: note: 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion' previously declared here
+   60 |     static ::dg::test::Registrar dg_test_registrar_##fn_name(#fn_name, &fn_name);           \
+      |                                  ^~~~~~~~~~~~~~~~~~
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:559:1: note: in expansion of macro 'DG_TEST'
+  559 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+      | ^~~~~~~
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:604:9: error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'
+  604 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/dgps4-a44/repo/tests/test_harness.h:61:17: note: in definition of macro 'DG_TEST'
+   61 |     static void fn_name()
+      |                 ^~~~~~~
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:559:9: note: 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()' previously defined here
+  559 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/dgps4-a44/repo/tests/test_harness.h:61:17: note: in definition of macro 'DG_TEST'
+   61 |     static void fn_name()
+      |                 ^~~~~~~
+
+--- ninja build log excerpt ---
+[17/216] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj
+FAILED: [code=1] tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj 
+C:\mingw64\bin\g++.exe -DDG_EVENT_RUNTIME_HAVE_BAR_RULES=1 -DDG_EVENT_RUNTIME_HAVE_FAM_RUNTIME=1 -DDG_PLATFORM_LINUX=0 -DDG_PLATFORM_PS4=0 -DDG_PLATFORM_WINDOWS=1 -DDG_R15_STATE_MACHINE_JSON=\"C:/dgps4-a44/repo/tests/gameplay/../../analysis/gameplay/state_machine.json\" -DDG_STORY_BUNDLE_PATH=\"C:/dgps4-a44/repo/tests/gameplay/../../analysis/gameplay/story_bundle.json\" -IC:/dgps4-a44/repo/tests/gameplay/.. -IC:/dgps4-a44/repo/src/gameplay/.. -IC:/dgps4-a44/repo/src -IC:/dgps4-a44/repo/src/video -IC:/dgps4-a44/repo/src/video/.. -IC:/dgps4-a44/repo/src/render/.. -IC:/dgps4-a44/repo/src/avsync/.. -IC:/dgps4-a44/repo/src/platform/.. -IC:/dgps4-a44/repo/src/text/../.. -IC:/dgps4-a44/repo/src/story/include -IC:/dgps4-a44/repo/src/save/include -IC:/dgps4-a44/repo/src/event_runtime/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -MD -MT tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj -MF tests\gameplay\CMakeFiles\dg_gameplay_session_tests.dir\test_story_script_runner.cpp.obj.d -o tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj -c C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp
+                 from C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:14:
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:604:1: note: in expansion of macro 'DG_TEST'
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:559:1: note: in expansion of macro 'DG_TEST'
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:604:9: error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:559:9: note: 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()' previously defined here
+C:/dgps4-a44/repo/tests/gameplay/test_story_script_runner.cpp:604:9: warning: 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()' defined but not used [-Wunused-function]
+ninja: build stopped: subcommand failed.
+BUILD_RC=1
+--- ninja FAILED line ---
+FAILED: [code=1] tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj 
