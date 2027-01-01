@@ -1,0 +1,3 @@
+command: python tools/parity/fix12_condition_default_probe.py --repo . --exe <original> --quiet --check reports/evidence/fix12/agent-49/fix12_condition_default_probe.json
+CHECK PASS: generated probe matches reports\evidence\fix12\agent-49\fix12_condition_default_probe.json (offline_checks=11/11 exe_checks=7/7)
+exit_code: 0
