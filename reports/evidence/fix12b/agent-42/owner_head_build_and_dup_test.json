@@ -1,0 +1,252 @@
+{
+  "schema": "fix12b.agent42.owner_head_build_and_f5_review.v1",
+  "generated": "2027-01-01",
+  "provenance": {
+    "original_exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "size": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "verified_by_helper": "Get-FileHash -Algorithm SHA256 directly on this RDP after ps4-fetch.py ensure"
+    },
+    "tools": {
+      "llvm_objdump": "LLVM 20.1.8",
+      "gxx": "g++.exe (x86_64-posix-seh-rev2, MinGW-Builds) 14.2.0",
+      "cmake": "3.31.6",
+      "ninja": "1.13.2",
+      "python": "3.12.10"
+    },
+    "owner": {
+      "branch": "agent-13/fix12b",
+      "head": "40c8da8bf3f1548e02076b4cd139afc46f1b2d5f",
+      "base": "15b513af",
+      "note": "origin/agent-13/fix12b unchanged during a42 verification (git ls-remote)"
+    }
+  },
+  "owner_report_claim_vs_pushed_head": {
+    "claimed_by_owner_report": {
+      "source": "reports/tasks/fix12b.md",
+      "fresh_release_build": "667/667",
+      "ctest": "201/201 passed",
+      "session_tests": "53/53"
+    },
+    "pushed_head_40c8da8b_compile": {
+      "result": "FAIL",
+      "defect": "duplicate DG_TEST fix12_f5_gameover_missing_script_runs_on_failed_shared_completion in tests/gameplay/test_story_script_runner.cpp",
+      "git_blob_line_numbers": [
+        559,
+        604
+      ],
+      "block_bytes_each": 2678,
+      "block_sha256_each": "ae18d4808f203670ae2fea88707234637286f79aac2f4e7a518b993523c81a5c",
+      "byte_identical_after_trailing_newline_normalization": true,
+      "introduced_by": "40c8da8b (second copy appended after the 15b513af copy)",
+      "compiler_diagnostic": "redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion' and redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'",
+      "helper_compile_repro": {
+        "command": "git -C repo show 40c8da8b:tests/gameplay/test_story_script_runner.cpp -> work/owner_head_test_story_script_runner.cpp; g++ -fsyntax-only with the Ninja compile flags for dg_gameplay_session_tests (response file work/a42_gpp_repro.rsp)",
+        "exit": "nonzero (errors)",
+        "log_sha256": "d0cb4626a9bdc37d004519d5f94d9dfee0eb9c5ccd2fc458a9137a57bfb9fd1c",
+        "diagnostic_excerpt": [
+          "C:/dgps4-a42/repo/tests/test_harness.h:60:34: error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'",
+          "work/owner_head_test_story_script_runner.cpp:604:1: note: in expansion of macro 'DG_TEST'",
+          "  604 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {",
+          "C:/dgps4-a42/repo/tests/test_harness.h:60:34: note: 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion' previously declared here",
+          "work/owner_head_test_story_script_runner.cpp:559:1: note: in expansion of macro 'DG_TEST'",
+          "  559 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {",
+          "work/owner_head_test_story_script_runner.cpp:604:9: error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'",
+          "  604 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {"
+        ]
+      },
+      "all_tests_scan_at_40c8da8b": {
+        "unique_test_names_before_fix": 434,
+        "total_dg_test_definitions_before_fix": 435,
+        "duplicate_names": 1,
+        "note": "only duplicate across tests/**/*.cpp at 40c8da8b"
+      },
+      "conclusion": "Owner report's fresh build / ctest / session-test claims cannot have been produced from pushed commit 40c8da8b itself; the pushed head does not compile with either GCC or MSVC (duplicate non-weak symbols)."
+    }
+  },
+  "helper_fix": {
+    "change": "removed the second byte-identical DG_TEST copy (45 lines) from tests/gameplay/test_story_script_runner.cpp; working tree diff vs 40c8da8b = 1 file, 45 deletions",
+    "guard_tool": "tools/gameplay/check_duplicate_dg_tests.py",
+    "guard_tool_result_fixed_tree": {
+      "distinct_names": 435,
+      "duplicates": {},
+      "files_scanned": 140,
+      "ok": true,
+      "schema": "dgps4.check_duplicate_dg_tests.v1",
+      "tests_dir": "tests",
+      "total_tests": 435
+    },
+    "guard_tool_result_owner_head_copy": {
+      "distinct_names": 12,
+      "duplicates": {
+        "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion": [
+          {
+            "file": "work/owner_head_dup_dir/test_story_script_runner.cpp",
+            "line": 559
+          },
+          {
+            "file": "work/owner_head_dup_dir/test_story_script_runner.cpp",
+            "line": 604
+          }
+        ]
+      },
+      "files_scanned": 1,
+      "ok": false,
+      "schema": "dgps4.check_duplicate_dg_tests.v1",
+      "tests_dir": "work/owner_head_dup_dir",
+      "total_tests": 13
+    }
+  },
+  "post_fix_reproduction": {
+    "build": {
+      "dir": "work/build_a42b",
+      "generator": "Ninja",
+      "config": "Release, DG_BUILD_TESTS=ON",
+      "result": "incremental ninja build succeeded after duplicate removal (log work/build_owner_head_a42.log, 2,519 B)"
+    },
+    "ctest": {
+      "command": "ctest --test-dir work/build_a42b --output-on-failure -j 4",
+      "result": "100% tests passed, 0 tests failed out of 201",
+      "total_test_time_seconds": 26.93,
+      "log_sha256": "b7101abb8a56315a545e0babdc808af927abf6795c0f960b70e5a983cc0a08dc"
+    },
+    "dg_gameplay_session_tests": {
+      "result": "Summary: 53/53 tests passed, 0 failed checks",
+      "log_sha256": "17124062e6506b301635399dec0c1ab029994df2b214852b33361f0585cfb9b7"
+    },
+    "r15_full_round": {
+      "default": {
+        "ticks": 153,
+        "entries": 597,
+        "fnv_hash": "d4693f732f73531a",
+        "bytes": 37533,
+        "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+        "matches_committed": "analysis/gameplay/r15_full_round_trace.txt"
+      },
+      "seed_12345_hash": "d0bde3b8aeb579cc"
+    },
+    "fresh_helper_verification": {
+      "fix12_f5_evidence_audit": {
+        "command": "python repo/tools/gameplay/fix12_f5_evidence_audit.py",
+        "result": "TOTAL 154/154 passed, 0 failed, skipped=[]; VERDICT PASS",
+        "log_sha256": "e11d8301970346d57ca2af2be6723c8f5618cfb778a90ea1cae3bceb6edfbc20"
+      },
+      "p20_playthrough": {
+        "command": "work/build_a42b/bin/dg_playthrough.exe --repo-root repo --out work/a42_verify/playthrough --trace work/a42_verify/p20_trace.jsonl --summary work/a42_verify/p20_summary.json",
+        "ok": true,
+        "records": 769,
+        "body_records": 767,
+        "final_tick": 2795,
+        "final_screen": "load",
+        "bytes": 106311,
+        "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+        "trace_tool_validate": "PASS",
+        "trace_tool_check_golden": "PASS (analysis/parity/p20_trace_golden.json)",
+        "scoring_flow_audit": "79/79 checks passed, RESULT PASS (work/a42_verify/a42_p20_scoring_audit.json sha256 92a7780a3e3063a69723e87c1c652ce2595cc90d852b55699f893fba188a07ae)"
+      },
+      "reference_flow": {
+        "command": "python repo/tools/parity/p20_agent21_reference_flow/run_reference_flow.py --repo-root repo --build-dir work/build_a42b --work-dir work/a42_verify/ref_flow_work --output work/a42_verify/ref_flow.jsonl --evidence work/a42_verify/ref_flow_evidence.json",
+        "records": 817,
+        "bytes": 146282,
+        "sha256": "6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125",
+        "runs": 2,
+        "deterministic": true,
+        "oracle_checks": "63/63 passed"
+      },
+      "lifecycle_probe": {
+        "command": "powershell -File repo/tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 -BuildDir work/build_a42b -CandidateRoot repo -OutJson work/a42_verify/lifecycle_probe.json",
+        "summary": {
+          "checks": 61,
+          "passed": 61,
+          "failed": 0
+        },
+        "sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711"
+      },
+      "parity_fix12_unittests": {
+        "command": "python -m unittest discover -s repo/tests/parity -p \"test_fix12*.py\" -v",
+        "result": "Ran 28 tests ... OK"
+      }
+    },
+    "conclusion": "With only the duplicate-test removal, all owner-report verification claims reproduce on this RDP: 201/201 ctest, 53/53 session tests, r15/p20/reference-flow pins byte-exact, 154/154 F5 audit, 61/61 lifecycle probe, 79/79 p20 scoring audit, 28/28 parity unittests."
+  },
+  "growth_is_level_up_only_review": {
+    "owner_head_production_writers": [],
+    "read_sites": [
+      "src/gameplay/main_game_session.cpp:2995 (GameOverState::finish_growth, K@1650 IsLevelUpOnly)"
+    ],
+    "test_only_setters": [
+      "tests/gameplay/test_main_game_session_results.cpp:1072",
+      "tests/gameplay/test_main_game_session_results.cpp:1100"
+    ],
+    "original_exe_anchors": {
+      "SetLevelUpOnly_0x144e65f50": {
+        "instruction": "mov byte ptr [rcx+0x328], dl ; ret",
+        "meaning": "writes widget byte +0x328 preserving upper bytes (p07 U16)"
+      },
+      "IsLevelUpOnly_Read_0x144d23b38": {
+        "entry": "0x144d23aa0 -> impl 0x144d23b38 (BCS_GrowthScreenWidget::IsLevelUpOnly, ui_functions.json)",
+        "instruction": "reads byte [rcx+0x328]"
+      },
+      "ShowLevelUp_0x144d890b0": {
+        "name_string": "ShowLevelUp at 0x1479395f8",
+        "flow": [
+          "0x144d891fb: call [rax+0x170] on command self -> rdi",
+          "0x144d89239: call 0x144d61c90(rcx=rdi, rdx=&widget_ptr, r8=\"ShowLevelUp\") -> rsi (existing widget lookup; not CreateWidget)",
+          "0x144d8924c: 0x144cffb60 class check; 0x144d8925d..0x144d89271 reject if rsi is not a BCS_GrowthScreenWidget subclass",
+          "0x144d89288: mov dl,1; 0x144d8928a: mov [rbx+0xa0],rsi (ActiveWidget); 0x144d89294: call 0x144e65f50 SetLevelUpOnly(rsi,1)",
+          "0x144d892b2: call 0x144485b40 bind OnGrowthFinished delegate at rsi+0x350 -> [rbx+0xb8]"
+        ]
+      },
+      "ShowGrowthScreen_0x144d86f30": {
+        "name_string": "ShowGrowthScreen at 0x147939418",
+        "flow": [
+          "0x144d8705e: call [rax+0x170] -> rsi",
+          "0x144d8709c: call 0x144d61c90(rcx=rsi, rdx=&widget_ptr, r8=\"ShowGrowthScreen\") -> rdi (existing widget lookup)",
+          "0x144d870af: 0x144cffb60 class check -> requires BCS_GrowthScreenWidget subclass",
+          "0x144d870eb: xor edx,edx; 0x144d870ed: mov [rbx+0xa8],rdi (ActiveWidget); 0x144d870f7: call 0x144e65f50 SetLevelUpOnly(rdi,0)",
+          "0x144d87106: call 0x144e65f60 set retry text override from [rbx+0x98]",
+          "0x144d87114: call [rax+0x2e8](rbx, rdi) to show the widget"
+        ]
+      },
+      "helper_0x144d61c90": {
+        "summary": "resolves a UObject by ASCII name against the outer obtained from vtable+0x170; calls 0x1428848a0(rcx,0), 0x1425796e0(name), 0x143dc77f0(outer, &local, name) and returns found pointer or NULL; never allocates a widget",
+        "disasm_workfile_sha256": "a3da145d1c5532f2bb45cb33f832dc4eb89b2a46db7a8153d65b03ea90fc9685"
+      },
+      "WB_GameOver_inheritance": {
+        "source": "analysis/ui/layouts/widgets/Bacchus/Art/UI/GameOver/WB_GameOver.json",
+        "class_hierarchy": [
+          "WB_GameOver_C",
+          "BCS_GrowthScreenWidget",
+          "UserWidget",
+          "Widget",
+          "Visual",
+          "Object"
+        ],
+        "ui_functions_related_blueprints": [
+          "/Game/Bacchus/Art/UI/GameOver/WB_GameOver"
+        ],
+        "note": "only cooked Blueprint inheriting BCS_GrowthScreenWidget; WB_LevelUpOk inherits BCS_TutorialDialogWidget"
+      },
+      "WB_GameOver_ubergraph_IsLevelUpOnly": {
+        "source": "analysis/ui/umg_bytecode_lift.json WB_GameOver ExecuteUbergraph_WB_GameOver",
+        "pseudocode_index_103": "CallFunc_IsLevelUpOnly_ReturnValue = BCS_GrowthScreenWidget.IsLevelUpOnly() (L1650)",
+        "index_105": "if (!IsLevelUpOnly) goto L1695",
+        "index_107": "BCS_GrowthScreenWidget.NotifyGrowthFinished() (L1684)",
+        "index_111": "L1695: Show Choise UI()",
+        "note": "WB_LevelUpOk_C appears only as CDO default LevelUpOkWidgetClass; WB_GameOver bytecode has no Create(WB_LevelUpOk) or direct ShowLevelUp reference"
+      },
+      "GA_MainGameState_GameOver_508": {
+        "source": "reports/evidence/fix12b/agent-21/original_f5_kismet_evidence.json checks/ga_gameover_and_wb_gameover/10",
+        "statement": "EX_LetObj@508 Create WB_GameOver_C (WidgetBlueprintLibrary.Create); @603 bPlayFadeIn=false; @636 AddToPlayerScreen(0)",
+        "meaning": "the GameOver state creates a fresh WB_GameOver_C instance whose bLevelUpOnly retains the CDO default false"
+      }
+    },
+    "conclusion": {
+      "wiring_in_apply_battle_result_script_commands_rejected": "ShowLevelUp resolves an existing named BCS_GrowthScreenWidget via 0x144d61c90 and does not create the widget; GA_MainGameState_GameOver @508 separately CreateWidgets a fresh WB_GameOver_C. Writing ctx.growth_is_level_up_only=true from a ShowLevelUp command in BustBartender/BustPlayer would therefore be ungrounded and would change the pinned r15 full_round / p20 result traces (GameOver at tick 152 in r15 currently runs ShowChoiseUI @1695; flag=true would emit notify_growth_finished @1684 and drop choice_ui/choice_dialog).",
+      "decision_on_owner_head": "no production writer added on helper branch; flag=false default in GameOverState retained (matches @508 fresh Create + CDO default false and all pinned traces).",
+      "remaining_gap_for_followup": "the port's ShowLevelUp command handler still emits show_widget(WB_LevelUpOk) (pre-existing p07 interpretation, asserted by tests at tests/gameplay/test_main_game_session_results.cpp:413 and :2193 and reflected in docs/gameplay/scoring_recovered.md); original handler instead looks up a named BCS_GrowthScreenWidget (only WB_GameOver inherits it) and sets +0x328=1. Resolving what object the names \"ShowLevelUp\"/\"ShowGrowthScreen\" resolve to (UI widget registry / active widget map) requires a live-original runtime capture with breakpoint 0x144d61c90/0x144e65f50; BLOCKED on this RDP (no console/live-original run).",
+      "challenge_choice_only": "still test-only (no production writer). It mirrors WB_GameOver byte +0x341 set by SetupChallengeGameOver 0x144e65fd0 when subsystem +0x3f0 == 1; SessionContext has no recovered challenge-mode production source (retry_challenge_flag_3f0 is a policy mirror with no production writer either)."
+    }
+  }
+}

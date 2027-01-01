@@ -1,0 +1,16 @@
+In file included from C:/dgps4-a42/repo/tests/gameplay/gameplay_test_runner.h:6,
+                 from work/owner_head_test_story_script_runner.cpp:14:
+C:/dgps4-a42/repo/tests/test_harness.h:60:34: error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion'
+   60 |     static ::dg::test::Registrar dg_test_registrar_##fn_name(#fn_name, &fn_name);           \
+      |                                  ^~~~~~~~~~~~~~~~~~
+work/owner_head_test_story_script_runner.cpp:604:1: note: in expansion of macro 'DG_TEST'
+  604 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+      | ^~~~~~~
+C:/dgps4-a42/repo/tests/test_harness.h:60:34: note: 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion' previously declared here
+   60 |     static ::dg::test::Registrar dg_test_registrar_##fn_name(#fn_name, &fn_name);           \
+      |                                  ^~~~~~~~~~~~~~~~~~
+work/owner_head_test_story_script_runner.cpp:559:1: note: in expansion of macro 'DG_TEST'
+  559 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {
+      | ^~~~~~~
+work/owner_head_test_story_script_runner.cpp:604:9: error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()'
+  604 | DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion) {

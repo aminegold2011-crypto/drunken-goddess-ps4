@@ -1,0 +1,20 @@
+{
+  "distinct_names": 12,
+  "duplicates": {
+    "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion": [
+      {
+        "file": "work/owner_head_dup_dir/test_story_script_runner.cpp",
+        "line": 559
+      },
+      {
+        "file": "work/owner_head_dup_dir/test_story_script_runner.cpp",
+        "line": 604
+      }
+    ]
+  },
+  "files_scanned": 1,
+  "ok": false,
+  "schema": "dgps4.check_duplicate_dg_tests.v1",
+  "tests_dir": "work/owner_head_dup_dir",
+  "total_tests": 13
+}
