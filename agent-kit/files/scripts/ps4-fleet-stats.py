@@ -377,8 +377,8 @@ def main():
         for a in agents:
             if a not in agent_task:
                 agent_task[a] = (tid, {"agent": a, "progress": 0}, "helper")
-    reserved_idle = sorted(a for a in active_nums if a not in agent_task and a == 20)
-    idle = sorted(a for a in active_nums if a not in agent_task and a != 20)
+    reserved_idle = []
+    idle = sorted(a for a in active_nums if a not in agent_task)
 
     remaining = [t for t in tasks if t["id"] not in done_ids]
     dg_tasks = sorted(
