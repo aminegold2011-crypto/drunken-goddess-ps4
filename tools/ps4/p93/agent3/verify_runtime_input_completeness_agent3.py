@@ -112,6 +112,10 @@ EXPECTED_SHADERS = {
     "tri_static.frag.sb",
     "tri_static.vert.sb",
 }
+# sha256 of the 3,059-byte shader-manifest.json emitted by the repo's own
+# scripts/ps4/opengnm/validate_sb.py --sb-dir <7 .sb> --target base --manifest ...
+# (this is the fleet label "8cfd506e"; reproduced locally on the a30 shader dir).
+SHADER_MANIFEST_SHA256 = "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
 # Source sites (5ad3c14a): src/render/ps4/gnm_backend.cpp:281-283,
 # src/render/ps4/ps4_gnm_device_ps4.cpp:425-427,
 # src/render/ps4/gnm_scene3d_ps4.cpp:566-570.
@@ -926,6 +930,7 @@ def main(argv=None) -> int:
         f"{Path(f['path']).name} {f['bytes']} {f['sha256']}\n" for f in sorted(shader_files, key=lambda x: x["path"])
     )
     derived_digest = sha256_bytes(digest_lines.encode())
+    shader_manifest_details = {"note": "no --shader-dir given; validate_sb.py manifest digest not recomputed"}
     if args.shader_dir:
         sd = Path(args.shader_dir)
         actual = sorted(p.name for p in sd.glob("*.sb"))
@@ -936,6 +941,45 @@ def main(argv=None) -> int:
             if not p.is_file() or p.stat().st_size != f["bytes"] or sha256_file(p) != f["sha256"]:
                 shader_problems.append(f"shader dir mismatch {p.name}")
         evidence["inputs"]["shader_dir"] = str(sd)
+        # Reproduce the fleet "8cfd506e" shader-manifest digest with the repo's
+        # own validator script (writes only into a private temp dir).
+        vsb = repo / "scripts" / "ps4" / "opengnm" / "validate_sb.py"
+        if vsb.is_file():
+            import subprocess
+            import tempfile
+
+            with tempfile.TemporaryDirectory() as td:
+                mpath = Path(td) / "shader-manifest.json"
+                proc = subprocess.run(
+                    [sys.executable, "-X", "utf8", str(vsb), "--sb-dir", str(sd), "--target", "base", "--manifest", str(mpath)],
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
+                ok_lines = [ln for ln in proc.stdout.splitlines() if ln.startswith("OK ")]
+                if proc.returncode != 0:
+                    shader_problems.append(f"validate_sb.py exit {proc.returncode}: {proc.stderr[-200:]}")
+                    shader_manifest_details = {"script": str(vsb), "exit_code": proc.returncode, "ok_lines": len(ok_lines)}
+                elif not mpath.is_file():
+                    shader_problems.append("validate_sb.py wrote no manifest")
+                    shader_manifest_details = {"script": str(vsb), "exit_code": 0, "manifest_written": False}
+                else:
+                    mb = mpath.read_bytes()
+                    msha = sha256_bytes(mb)
+                    shader_manifest_details = {
+                        "script": str(vsb),
+                        "exit_code": proc.returncode,
+                        "ok_lines": len(ok_lines),
+                        "bytes": len(mb),
+                        "sha256": msha,
+                        "expected_sha256": SHADER_MANIFEST_SHA256,
+                        "matches_fleet_8cfd506e_pin": msha == SHADER_MANIFEST_SHA256,
+                    }
+                    if msha != SHADER_MANIFEST_SHA256:
+                        shader_problems.append(f"shader-manifest.json sha {msha} != pin {SHADER_MANIFEST_SHA256}")
+        else:
+            shader_manifest_details = {"note": "scripts/ps4/opengnm/validate_sb.py not present in this repo checkout; manifest digest not recomputed"}
+        evidence["inputs"]["shader_manifest"] = shader_manifest_details
     R.add(
         "shaders_7_match_runtime_loads",
         not shader_problems,
@@ -943,7 +987,8 @@ def main(argv=None) -> int:
             "shaders": {Path(f["path"]).name: {"bytes": f["bytes"], "sha256": f["sha256"]} for f in sorted(shader_files, key=lambda x: x["path"])},
             "expected_load_sites": SHADER_LOAD_SITES,
             "derived_set_digest_sha256": derived_digest,
-            "note": "derived digest hashes 'name bytes sha256' sorted by path; the '8cfd506e' label in fleet docs has no reproducible recipe in repo tooling",
+            "validate_sb_manifest": shader_manifest_details,
+            "note": "derived_set_digest hashes 'name bytes sha256' lines sorted by path (our own convenience digest); the fleet '8cfd506e' label is reproduced via repo scripts/ps4/opengnm/validate_sb.py --target base --manifest (3,059 B manifest sha256 8cfd506e...)",
             "problems": shader_problems,
         },
     )

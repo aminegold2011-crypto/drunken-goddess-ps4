@@ -26,6 +26,11 @@ Results (all CONFIRMED by executed commands in this session):
   own `pkg_extract`): **321/321 extras byte+SHA-256 match**, 3 prepared-manifest copies
   byte-identical `370f53cf…` (uniform720), `assets/manifest.json` `e74af7a2…`, 10 packs
   and 85 loose videos verified, eboot `38ff5b9e…`; 422 files / 2,762,823,233 B.
+- **Candidate OpenH264-ON ELF audited (agent-29's `8a3b199b…`, 9,092,056 B): 16/16
+  blocking checks + 1/1 advisory PASS** — real `createPs4OpenH264DecodeHook` (322 B),
+  `ps4OpenH264HookCompiledEv` returns true, `WelsCreateDecoder` ×2, 0 host tokens,
+  1 `/app0/assets/shaders`. This is the ready replacement if the owner chooses Option B
+  (rebuild eboot/PKG with this ELF). Evidence: `candidate_openh264_on_elf_audit.json`.
 - **No missing, stale, or placeholder runtime input file** was found for the boot/title
   runtime graph on the canonical a44 payload. Remaining items are one advisory
   functional gap (video decoder not compiled in), original-side fidelity gaps, and
@@ -105,7 +110,7 @@ reported in #p93; not re-executed by me).
 | **Story/text** | `story_bundle.json`: 126 scripts/roots, 6,054 commands, 367 conditions, 3,057 entry nodes, 6,541 properties, 173 command classes, 65/65 jumps, 152/153 run-script targets, 774 distinct localization keys from 1,108 refs; 17 DA tables + combined `data/localization/localization.json` (1,447 entries × 15). 1,107/1,108 loc refs resolve in both; the 1 unresolved is not a key: `cs_search_bardrink#31` Text, `table_id=null`, `key=c4ca4238a0b923820dcc509a6f75849b`, `source_string="1"` (literal, benign). |
 | **Video** | `video_inventory.json` (`a706f8b9…`, 491,557 B): 85 movies, 484,012,981 B, 354.18329 s, all 85 MP4s in the original pak (Event 14 / Fam 54 / Logo 3 / Player 14). Uniform720 manifests: canonical `370f53cf…` (292,017 B, wall 14.341) and earlier run `1251bc9d…` (292,017 B, wall 11.519) are **semantically equal** (only `generated_utc`, `summary.wall_seconds` differ): policy uniform720, 85 outputs 1280x720 High@L4.0, faststart, no ctts, input 484,012,981 B → output 118,386,369 B, `pack_digest_sha256` `a670e088…`, source manifest `5a3c8e2b…` == repo `analysis/video/extracted_manifest.json`. All 85 `movies/movie_XX.mp4` SHA/bytes match uniform720 outputs and the 85 loose `video/movie_XX.mp4` entries in the v2 bundle manifest. **Advisory:** decode hook absent in canonical ELF (Findings §4). |
 | **Data extras** | 43 staged `data/*` extras: 30 map 1:1 to packed v2 manifest entries (`data/config` 5, `data/gameplay` 25 → `gameplay/*`) with identical SHA-256 and `raw_size` (pack record `size` is compressed size). 13 loose-only: 3 runtime-required (`data/ui/font_manifest.json`, `data/audio/audio_cue_manifest.json`, `data/localization/localization.json`), 1 optional loc_ui (`data/ui/font_cmap_ranges.json`), 6 tooling (`data/audio/audio_catalog.json`, `data/input/steaminput_manifest.json`, `data/config/boot_harness_scenarios.json`, `data/text/localization_extract_subset.{compact,coverage,manifest}.json`), 3 staging indexes (`data/{config,gameplay,localization}/index.json`). |
-| **Shaders** | 7 `.sb` files (228–384 B), unique SHA-256, names == the union of names loaded by the 3 GNM source sites: `clear.frag.sb be391a2b…` 240 B, `dg_2d.frag.sb 411de9fa…` 340 B, `dg_2d.vert.sb 7a93aa8f…` 228 B, `dg_scene3d.frag.sb 3bde9545…` 384 B, `dg_scene3d.vert.sb 78423400…` 308 B, `tri_static.frag.sb a85b5ac8…` 248 B, `tri_static.vert.sb dbc2c7f4…` 304 B. Derived set digest (`name bytes sha256` per line, sorted by path) = `0bb6fa5c3794fd51ec18fcc566b3f0d657f0314f1314fe5b03efc02a6df56ebc`. The fleet label `8cfd506e` appears only in docs; no digest recipe exists in repo tooling, so per-file SHA-256 is verified instead of inventing a recipe. |
+| **Shaders** | 7 `.sb` files (228–384 B), unique SHA-256, names == the union of names loaded by the 3 GNM source sites: `clear.frag.sb be391a2b…` 240 B, `dg_2d.frag.sb 411de9fa…` 340 B, `dg_2d.vert.sb 7a93aa8f…` 228 B, `dg_scene3d.frag.sb 3bde9545…` 384 B, `dg_scene3d.vert.sb 78423400…` 308 B, `tri_static.frag.sb a85b5ac8…` 248 B, `tri_static.vert.sb dbc2c7f4…` 304 B. Derived set digest (`name bytes sha256` per line, sorted by path) = `0bb6fa5c3794fd51ec18fcc566b3f0d657f0314f1314fe5b03efc02a6df56ebc`. The fleet label `8cfd506e` **is reproduced** by the verifier with the repo's own validator: `scripts/ps4/opengnm/validate_sb.py --sb-dir <7 .sb> --target base --manifest <tmp>` → exit 0, 7 `OK` lines, 3,059 B manifest sha256 `8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2` == pin (matches agent-35's independent run). |
 | **Bundle v2** | `manifest.json` `e74af7a2…` (1,131,680 B), `game-bundle-v2`, asset_root `/app0/assets`: 2,681 entries = 2,596 packed + 85 loose; types texture 1,225 / audio 890 / data 375 / raw 89 / video 85 / font 17; 10 packs, pack bytes 2,444,803,422, loose 118,386,369, total 2,563,189,791 (headroom 121,164,769 under 2,684,354,560). `SHA256SUMS` `294a0307…` 96 rows == manifest + packs + loose videos; `sha256_index.json` `aa97b981…` 96 files / 2,564,321,471 B; `bundle_lock.json` `f5ca5af2…` complete, gaps empty; `bundle_report.json` verification passed (build_manifest 2,681; cpp_probe 2,596 entries/10 packs PASS; determinism; loose 85). |
 | **Canonical a44 PKG metadata** | `build-info.txt` (`2f973fc0…`): ELF `a1b86d9f…` 8,561,560 B, eboot `38ff5b9e…` 6,904,240 B, PKG `c1d9a22a…` 2,784,952,320 B, `extra_file_count=321`, `extra_file_list_count=313`, `extra_asset_file_count=321`, `extra_asset_total_bytes=191388946`, manifest `370f53cf…`, bundle `e74af7a2…`, packaging ok, report_status ok, pkg_validate 28 ok/0 fail, listentries 14, pkg_extract 421/421. `package-report.json` (`acecfb6f…`): staging extras 321/321 paths match inventory, 318 byte+sha identical + 3 prepared copies all `370f53cf…`, 96 assets / 2,564,321,471 B (manifest + 10 pack SHAs + 85 loose video SHAs all match bundle/inventory), reference/budget/bundle-manifest validation pass. |
 | **a44 extracted payload** | Read-only audit on agent-30 (`extract\uroot` from the a44 build): **321/321 extras matched**, 3 prepared copies identical `370f53cf…`, assets manifest `e74af7a2…` (1,131,680 B), 10 packs 0 bad, 85 loose videos 0 bad, eboot `38ff5b9e…`; 422 files / 2,762,823,233 B. Both `movies/movie_XX.mp4` (85) and `assets/video/movie_XX.mp4` (85) are present (see gap 6). |
@@ -131,9 +136,9 @@ The verifier parses the ELF `.symtab` and disassembles the two hook functions:
   (`src/video/ps4_decode_hook.cpp:78-84`); the stubbed function bodies are the proof.
 - The earlier ef7-tree ELF `f5f288ed…` (8,424,520 B) has no OpenH264 symbols at all
   (`ps4OpenH264HookCompiledEv`/create absent) and the same FFmpeg stubs → also no
-  decode hook. (Agent-29 reported this gap in #p93 at 00:31Z and is building an
-  `-DDG_VIDEO_ENABLE_OPENH264=ON` ELF; I reproduced it independently from the ELF bytes
-  and source.)
+  decode hook. (Agent-29 reported this gap in #p93 at 00:31Z and built an
+  `-DDG_VIDEO_ENABLE_OPENH264=ON` ELF `8a3b199b…`, audited below; I reproduced the gap
+  independently from the ELF bytes and source.)
 - Source consequence (`5ad3c14a`): `src/video/CMakeLists.txt:53-54` defaults
   `DG_VIDEO_ENABLE_OPENH264` OFF; `ps4_decode_hook.cpp:98-116` returns `nullptr` when
   neither hook is compiled; `ps4_runtime_ports.cpp:419-441` configures `VideoService`
@@ -143,6 +148,20 @@ The verifier parses the ELF `.symtab` and disassembles the two hook functions:
   are complete files but non-playable on PS4 with canonical ELF `a1b86d9f`**. Owner
   decision needed: ship an ON ELF (then re-run with `--elf <new> --expect-elf-sha256
   <new>` and expect the advisory to pass) or declare movie playback PENDING.
+
+  **Candidate ON ELF verified (`8a3b199b44d062ad45c901a848828d5caa5d237df615eeab492f4c823650f7d4`,
+  9,092,056 B, agent-29 build from `5ad3c14a`, copy at
+  `C:\dgps4-a30\work\p93_a29\drunken_goddess_5ad3c14a_openh264_on.elf` and local
+  `work\incoming\a29\`):** same verifier run → `RESULT: PASS (blocking 16/16 ok;
+  advisory 1/1 ok)`, 0 failures. `ps4OpenH264HookCompiledEv` bytes
+  `55 48 89 e5 b0 01 5d c3` (`mov al,1` — returns true), `createPs4OpenH264DecodeHookEv`
+  is a real 322-byte function `55 48 89 e5 41 56 53 48 89 fb bf 00 02 00 00 e8 0c ac b8 ff …`,
+  `WelsCreateDecoder` ×2, `ps4-openh264-software-decode` ×1, host tokens all 0,
+  `/app0/assets/shaders` = 1. FFmpeg hook remains the expected stub (OpenH264 is the
+  shipped decoder). Evidence: `analysis/ps4/p93/agent3/candidate_openh264_on_elf_audit.json`
+  (18,894 B). This is the concrete Option B input for the owner: rebuild eboot + PKG
+  from `5ad3c14a` sources with this ELF and regenerate build-info/package-report pins;
+  the verifier's advisory check flips to PASS for the embedded ELF.
 
 ### 5. Gaps / mismatches (none is a missing runtime input file)
 
@@ -175,8 +194,10 @@ The verifier parses the ELF `.symtab` and disassembles the two hook functions:
 ## Changes
 
 - `tools/ps4/p93/agent3/verify_runtime_input_completeness_agent3.py` (sha256
-  `da7364a3f976a8dd1f8785b9837c9e30f762d2e62c7f15d081ea4eb5cc3773c5`) — deterministic
-  stdlib-only verifier: 19 blocking checks + 1 advisory check; options `--bundle-dir`,
+  `e80ea54c0c089a23cf0cd484cb9328450dac6a6bf26225c2d2d78bd010a1b6d0`, 77,079 B) — deterministic
+  stdlib-only verifier: 19 blocking checks + 1 advisory check (the shader check also
+  runs the repo's `scripts/ps4/opengnm/validate_sb.py --target base` in a temp dir and
+  pins the resulting 3,059 B `shader-manifest.json` sha256 `8cfd506e…`); options `--bundle-dir`,
   `--uniform-manifest`, `--reference-uniform-manifest`, `--tsv`, `--elf
   [--expect-elf-sha256]`, `--shader-dir`, `--stage-dir`, `--original-root`,
   `--build-info`, `--package-report`, `--expect-pkg-sha256`, `--source-tree`,
@@ -188,10 +209,13 @@ The verifier parses the ELF `.symtab` and disassembles the two hook functions:
 - `tools/ps4/p93/agent3/audit_extract_payload_agent3.py` — stdlib-only read-only audit
   of an extracted `/app0` payload tree against the inventory + bundle manifest +
   eboot/loose/movies checks (used on agent-30).
-- `analysis/ps4/p93/agent3/runtime_input_completeness_evidence.json` (23,421 B) — full
+- `analysis/ps4/p93/agent3/runtime_input_completeness_evidence.json` (24,285 B) — full
   evidence JSON of the PASS run (canonical a44 ELF/build-info/package-report).
+- `analysis/ps4/p93/agent3/candidate_openh264_on_elf_audit.json` (18,894 B) — verifier
+  evidence JSON for agent-29's OpenH264-ON ELF `8a3b199b…` (16/16 blocking + 1/1 advisory PASS).
 - `analysis/ps4/p93/agent3/runtime_completeness_negative_controls.json` (8,352 B) —
-  6 negative controls with failed check names/details.
+  6 negative controls with failed check names/details (all regenerated with the current
+  verifier sha `e80ea54c…`).
 - `analysis/ps4/p93/agent3/extract_payload_audit_a44.json` (1,668 B) — canonical a44
   extracted payload audit result.
 - `reports/helpers/p93-agent-3.md` — this report.
@@ -242,6 +266,32 @@ Advisory FAIL: `elf_has_compiled_video_decode_hook` (hook_status openh264/ffmpeg
 `stub_returns_false`, `video_decode_hook_compiled=false`).
 Uniform manifest comparison: primary file sha `370f53cf…` (wall 14.341), reference
 `1251bc9d…` (wall 11.519), `semantic_equal_to_primary=true`, `semantic_diff_keys=[]`.
+Shader manifest: the `shaders_7_match_runtime_loads` check ran
+`scripts\ps4\opengnm\validate_sb.py --sb-dir work\incoming\a30\shaders --target base
+--manifest <tmp>\shader-manifest.json` → exit 0, 7 `OK` lines, 3,059 B manifest sha256
+`8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2`,
+`matches_fleet_8cfd506e_pin=true`.
+
+Candidate OpenH264-ON ELF run (agent-29 `8a3b199b…`):
+
+```powershell
+python -X utf8 tools\ps4\p93\agent3\verify_runtime_input_completeness_agent3.py `
+  --source-tree C:\dgps4-a3\work\tree_src --bundle-dir C:\dgps4-a3\work\incoming\a30 `
+  --uniform-manifest ...\uniform720.agent12-370f53cf.json `
+  --tsv ...\extra_files_313.agent12.tsv `
+  --elf C:\dgps4-a3\work\incoming\a29\drunken_goddess_5ad3c14a_openh264_on.elf `
+  --expect-elf-sha256 8a3b199b44d062ad45c901a848828d5caa5d237df615eeab492f4c823650f7d4 `
+  --shader-dir C:\dgps4-a3\work\incoming\a30\shaders `
+  --json-out C:\dgps4-a3\work\evidence_on_elf.json
+```
+
+Output: exit 0, `RESULT: PASS (blocking 16/16 ok; advisory 1/1 ok)` (no
+build-info/package-report/original-root args for this ELF-only candidate run);
+`hook_status={"openh264": "compiled_flag_true", "ffmpeg": "stub_returns_false"}`;
+`ps4OpenH264HookCompiledEv` bytes `554889e5b0015dc3`; `createPs4OpenH264DecodeHookEv`
+size 322; `WelsCreateDecoder` count 2; `ps4-openh264-software-decode` count 1;
+host tokens all 0; `/app0/assets/shaders` count 1. Committed as
+`analysis/ps4/p93/agent3/candidate_openh264_on_elf_audit.json`.
 
 Canonical a44 extracted payload audit (script + inventory copied to
 `C:\dgps4-a30\work\agent3_p93_08\`, run read-only on agent-30, result copied back):
@@ -278,12 +328,12 @@ in `work\tree_src` at `5ad3c14a`; ELF symtab/hex dumps of `a1b86d9f` and `f5f288
 
 ## Handoff / Next steps
 
-1. **Decide on the video decode hook (owner/integrator):** either ship an ELF built
-   with `-DDG_VIDEO_ENABLE_OPENH264=ON` + `DG_OPENH264_*` (agent-29 is building one;
-   re-run this verifier with `--elf <new> --expect-elf-sha256 <new>` and expect the
-   advisory to pass and `createPs4OpenH264DecodeHook` to be non-stub with
-   `WelsCreateDecoder` references > 0), or declare movie playback PENDING in the
-   release gate. Boot/title does not depend on it.
+1. **Decide on the video decode hook (owner/integrator):** Option A — ship canonical
+   `a1b86d9f…`/PKG `c1d9a22a…` and record movie/cut-in playback as PENDING (boot/title
+   unaffected); Option B — rebuild eboot/PKG with agent-29's OpenH264-ON ELF
+   `8a3b199b…` (already audited: 16/16 blocking + 1/1 advisory PASS, see §4), then
+   re-run this verifier with `--elf <new> --build-info <new> --package-report <new>
+   --expect-pkg-sha256 <new>` and expect `elf_has_compiled_video_decode_hook` PASS.
 2. **Packaging gate:** call the verifier after payload extraction
    (`--stage-dir <extracted-app0> --elf <embedded ELF> --build-info … --package-report …
    --bundle-dir … --uniform-manifest … --tsv … --shader-dir … --original-root …`) so
@@ -301,5 +351,6 @@ in `work\tree_src` at `5ad3c14a`; ELF symtab/hex dumps of `a1b86d9f` and `f5f288
    playback must be confirmed on console to close the user-reported crash.
 5. **Fidelity follow-ups (non-blocking):** story missing run-script target
    `EVENT_060/CS_EVENT_060_00`; 2 unbaked font faces; `ui_texture_index` source pin;
-   118 MB duplicate movie copies in payload; document a reproducible shader-set digest
-   recipe if the fleet wants to retire the undocumented `8cfd506e` label.
+   118 MB duplicate movie copies in payload. The shader manifest digest `8cfd506e` is
+   now reproducible via `scripts/ps4/opengnm/validate_sb.py --target base` and is
+   recomputed inside the verifier's `shaders_7_match_runtime_loads` check.
