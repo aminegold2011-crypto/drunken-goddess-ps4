@@ -1,0 +1,1607 @@
+{
+  "schema": "dgps4.par02.agent3.p02e.v4",
+  "row": "P02-E",
+  "agent": "agent-3",
+  "role": "helper",
+  "generated_utc": "2027-01-01T03:15:42Z",
+  "verdict": "MISMATCH",
+  "summary": {
+    "checks": 20,
+    "PASS": [
+      "pins.canonical_pkg",
+      "pins.extract",
+      "provenance.tag_lineage",
+      "pipeline.clean_tag_live_test",
+      "release.metadata_hashes",
+      "staging.extract_vs_report",
+      "source.extras_accounting",
+      "original.media_lineage"
+    ],
+    "MISMATCH": [
+      "provenance.tree_divergence",
+      "pipeline.capability_matrix",
+      "release.build_info_fields",
+      "release.compile_flags_provenance",
+      "pipeline.reproduce_elf_and_flags",
+      "release.reproduce_sh_audit",
+      "pipeline.clean_replay_extra_files",
+      "source.tracked_manifest_stale",
+      "source.shaders_tag_glsl_gap",
+      "source.p16_delta",
+      "eboot.host_paths",
+      "pipeline.a30_build_scripts"
+    ],
+    "NOTE": [],
+    "BLOCKED": []
+  },
+  "inputs": {
+    "repo": "C:\\dgps4-a3\\repo",
+    "pkg": {
+      "path": "C:\\dgps4-a3\\work\\par01_owner\\dl\\canonical_mIkbc6ge.pkg",
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "bytes": 2784952320
+    },
+    "uroot": {
+      "path": "C:\\dgps4-a3\\work\\par01_owner\\uroot_extract\\uroot",
+      "files": 422,
+      "bytes": 2762823233
+    },
+    "original": "C:\\dgps4-cache\\original",
+    "incoming": "C:\\dgps4-a3\\work\\incoming",
+    "pins": {
+      "tag": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "a8fc": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+      "d8": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "src_5ad3c14a": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "p95_tip": "a520f1f10b4615923f5560f90e2937974afea171",
+      "main": "b2ebf335ecd81101451d895c05157fc30f6a312b",
+      "hotfix_a30": "327885d25d1b2cb16d2cc2852abacc0d2c242a04",
+      "p16_merge": "7fbce423"
+    }
+  },
+  "checks": [
+    {
+      "id": "pins.canonical_pkg",
+      "status": "PASS",
+      "detail": "canonical PKG sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 bytes=2784952320 magic=7f434e54",
+      "data": {
+        "path": "C:\\dgps4-a3\\work\\par01_owner\\dl\\canonical_mIkbc6ge.pkg",
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320,
+        "magic": "7f434e54",
+        "pin": {
+          "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+          "bytes": 2784952320
+        }
+      }
+    },
+    {
+      "id": "pins.extract",
+      "status": "PASS",
+      "detail": "uroot files=422 bytes=2762823233 eboot=38ff5b9e (6904240 B) manifest copies=[('movies/prepared_movies_manifest.json', '370f53cf'), ('assets/prepared_movies_manifest.json', '370f53cf'), ('analysis/video/prepared_movies_manifest.json', '370f53cf')] keystone={'sha256': 'd09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac', 'bytes': 96}",
+      "data": {
+        "uroot_files": 422,
+        "uroot_bytes": 2762823233,
+        "eboot": {
+          "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+          "bytes": 6904240,
+          "pin": {
+            "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+            "bytes": 6904240
+          }
+        },
+        "prepared_manifest_copies": {
+          "movies/prepared_movies_manifest.json": {
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          "assets/prepared_movies_manifest.json": {
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          }
+        },
+        "keystone": {
+          "sha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+          "bytes": 96
+        }
+      }
+    },
+    {
+      "id": "provenance.tag_lineage",
+      "status": "PASS",
+      "detail": "tag 35e15dee (=ps4-fake-pkg-v2.1) parent=a8fc9f2a; d8d0a25f parent=35e15dee (d8 = tag + ['M\\treports/tasks/p93.md']); a8fc9f2a ancestor of tag=True; 5ad3c14a ancestor of tag=False d8d0a25f=False p95tip=True; trees tag=30a2c259d81e d8=124687457c87 5ad3=0576619f9d7a; expected_lineage_shape=True; NOTE: release tag is NOT a descendant of declared source 5ad3c14a (tag-vs-source tree divergence is scored in provenance.tree_divergence)",
+      "data": {
+        "tag": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "tag_parents": [
+          "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf"
+        ],
+        "tag_tree": "30a2c259d81eb6e067e978544547a274639e2d16",
+        "a8fc": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+        "d8": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+        "d8_parents": [
+          "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+        ],
+        "d8_tree": "124687457c877cc1d13b2d4ebec72625c6225e66",
+        "tag_vs_d8": [
+          "M\treports/tasks/p93.md"
+        ],
+        "src_5ad3": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "src_tree": "0576619f9d7aa97218b7aaedb7f7ce29d9a9e4c0",
+        "ancestor": {
+          "a8fc_in_tag": true,
+          "5ad3_in_tag": false,
+          "5ad3_in_d8": false,
+          "5ad3_in_p95tip": true
+        },
+        "expected_lineage_shape": true
+      }
+    },
+    {
+      "id": "provenance.tree_divergence",
+      "status": "MISMATCH",
+      "detail": "declared source 5ad3c14a tree=2821 files; tag 35e15dee tree=1588 files; tag/common same=1331 diff=235 tag_only=22 5ad3_only=1255; git diff 5ad3..tag compiled inputs (src/cmake/CMakeLists.txt/third_party)=299 files, all paths=1512; tag glsl=9 vs 5ad3=11 missing=['src/render/ps4/shaders/dg_scene3d.frag.glsl', 'src/render/ps4/shaders/dg_scene3d.vert.glsl']",
+      "data": {
+        "tag_file_count": 1588,
+        "src_file_count": 2821,
+        "common": 1566,
+        "same": 1331,
+        "diff": 235,
+        "tag_only": 22,
+        "src_5ad3_only": 1255,
+        "compiled_input_diff_count": 299,
+        "compiled_input_diff_sample": [
+          "CMakeLists.txt",
+          "src/CMakeLists.txt",
+          "src/boot_harness/CMakeLists.txt",
+          "src/boot_harness/boot_harness.cpp",
+          "src/boot_harness/boot_harness.h",
+          "src/boot_harness/harness_main.cpp",
+          "src/boot_harness/scenarios.cpp",
+          "src/boot_harness/trace_json.cpp",
+          "src/boot_harness/trace_json.h",
+          "src/core/cli.cpp",
+          "src/core/cli.h",
+          "src/event_runtime/CMakeLists.txt",
+          "src/event_runtime/include/dg/event_runtime/trace_harness.hpp",
+          "src/event_runtime/src/event_category_table.inc",
+          "src/event_runtime/src/trace_harness.cpp",
+          "src/event_runtime/tools/eventscript_harness_cli.cpp",
+          "src/gameplay/CMakeLists.txt",
+          "src/gameplay/bar_rules.cpp",
+          "src/gameplay/bar_rules.h",
+          "src/gameplay/bar_rules_data.inc",
+          "src/gameplay/bar_runtime.cpp",
+          "src/gameplay/bar_runtime.h",
+          "src/gameplay/data/model.h",
+          "src/gameplay/fam_asset_catalog.h",
+          "src/gameplay/fam_manifest.cpp",
+          "src/gameplay/fam_render_bridge.h",
+          "src/gameplay/fam_runtime.cpp",
+          "src/gameplay/fam_runtime.h",
+          "src/gameplay/fam_runtime_host.cpp",
+          "src/gameplay/fam_runtime_host.h"
+        ],
+        "all_diff_count": 1512,
+        "glsl": {
+          "tag": 9,
+          "src_5ad3": 11,
+          "missing_in_tag": [
+            "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+            "src/render/ps4/shaders/dg_scene3d.vert.glsl"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pipeline.capability_matrix",
+      "status": "MISMATCH",
+      "detail": "clean package_full.py blob=fb33f1ba (75874 B, sha256=e2059985c8c48bd7) is identical at 5ad3/d8/tag/p95tip/main; tokens --extra-file-list=False, extra_file_list=False, analysis/data prefix literals=False, ALLOWED_EXTRA_STAGE_PREFIXES=['assets/', 'movies/']; d8/tag build script PS4_EXTRA_FILE_LIST=True PS4_EXTRA_FILES=True --extra-file-list=True PS4_REPO_COMMIT=True PS4_RENDER_PS4_GNM=True NEED_BUILD=True; 5ad3 build script PS4_EXTRA_FILE_LIST=False PS4_REPO_COMMIT=False; d8/tag write_reproduce --extra-file-list=True; 5ad3 write_reproduce --extra-file-list=False; committed hotfix 327885d2 blob=ecc0ec54 76868 B sha256=ad441057537d769d00744ed4ca051eced790c95796eec3eda8b2f90f4a8cafc9 adds --extra-file-list + prefixes ['assets/', 'movies/', 'analysis/', 'data/']; diff-vs-tag numstat=24\t5\tscripts/ps4/package_full.py; a41_blob_identical=True; hotfix merged into tag=False d8=False main=False; owner-reported tree variant 76855 B/954026b3 vs committed hotfix 76868 B (diff +13 B) is not independently verifiable (tree gone, not on any ref)",
+      "data": {
+        "matrix": {
+          "src_5ad3c14a": {
+            "package_full.py": {
+              "present": true,
+              "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+              "bytes": 75874,
+              "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+              "tokens": {
+                "--extra-file-list": false,
+                "extra_file_list": false,
+                "\"analysis/\"": false,
+                "\"data/\"": false,
+                "ALLOWED_EXTRA_STAGE_PREFIXES": true,
+                "--extra-file": true
+              },
+              "allowed_extra_stage_prefixes": [
+                "assets/",
+                "movies/"
+              ]
+            },
+            "ci/build-ps4-full-package.sh": {
+              "present": true,
+              "blob": "08e312982c34ecbd747f77ec144eba9573e6b336",
+              "bytes": 30208,
+              "sha256": "9c3ac2e83720eb74a6fb6a7520b65632c1813d9160c11d0c9327d7e56de0c30c",
+              "tokens": {
+                "PS4_EXTRA_FILE_LIST": false,
+                "PS4_EXTRA_FILES": true,
+                "--extra-file-list": false,
+                "PS4_REPO_COMMIT": false,
+                "PS4_RENDER_PS4_GNM": true,
+                "NEED_BUILD": true
+              },
+              "allowed_extra_stage_prefixes": null
+            },
+            "ci/write_reproduce.py": {
+              "present": true,
+              "blob": "27e13ad675b3eac16ca614b00c866a0137406e54",
+              "bytes": 13930,
+              "sha256": "cf54e1c9d045c74534db50e6abf879e5bd74a103a1f22bac2881556751cc8001",
+              "tokens": {
+                "--extra-file-list": false,
+                "extra_file_list": false,
+                "PS4_EXTRA_FILES": true,
+                "PS4_EXTRA_FILE_LIST": false,
+                "PS4_REPO_COMMIT": false
+              },
+              "allowed_extra_stage_prefixes": null
+            }
+          },
+          "p93_d8d0a25f": {
+            "package_full.py": {
+              "present": true,
+              "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+              "bytes": 75874,
+              "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+              "tokens": {
+                "--extra-file-list": false,
+                "extra_file_list": false,
+                "\"analysis/\"": false,
+                "\"data/\"": false,
+                "ALLOWED_EXTRA_STAGE_PREFIXES": true,
+                "--extra-file": true
+              },
+              "allowed_extra_stage_prefixes": [
+                "assets/",
+                "movies/"
+              ]
+            },
+            "ci/build-ps4-full-package.sh": {
+              "present": true,
+              "blob": "f59d6afb6c2078d291be706abcb112ba08167fd0",
+              "bytes": 31408,
+              "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+              "tokens": {
+                "PS4_EXTRA_FILE_LIST": true,
+                "PS4_EXTRA_FILES": true,
+                "--extra-file-list": true,
+                "PS4_REPO_COMMIT": true,
+                "PS4_RENDER_PS4_GNM": true,
+                "NEED_BUILD": true
+              },
+              "allowed_extra_stage_prefixes": null
+            },
+            "ci/write_reproduce.py": {
+              "present": true,
+              "blob": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062",
+              "bytes": 14454,
+              "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+              "tokens": {
+                "--extra-file-list": true,
+                "extra_file_list": true,
+                "PS4_EXTRA_FILES": true,
+                "PS4_EXTRA_FILE_LIST": false,
+                "PS4_REPO_COMMIT": false
+              },
+              "allowed_extra_stage_prefixes": null
+            }
+          },
+          "tag_35e15dee": {
+            "package_full.py": {
+              "present": true,
+              "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+              "bytes": 75874,
+              "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+              "tokens": {
+                "--extra-file-list": false,
+                "extra_file_list": false,
+                "\"analysis/\"": false,
+                "\"data/\"": false,
+                "ALLOWED_EXTRA_STAGE_PREFIXES": true,
+                "--extra-file": true
+              },
+              "allowed_extra_stage_prefixes": [
+                "assets/",
+                "movies/"
+              ]
+            },
+            "ci/build-ps4-full-package.sh": {
+              "present": true,
+              "blob": "f59d6afb6c2078d291be706abcb112ba08167fd0",
+              "bytes": 31408,
+              "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+              "tokens": {
+                "PS4_EXTRA_FILE_LIST": true,
+                "PS4_EXTRA_FILES": true,
+                "--extra-file-list": true,
+                "PS4_REPO_COMMIT": true,
+                "PS4_RENDER_PS4_GNM": true,
+                "NEED_BUILD": true
+              },
+              "allowed_extra_stage_prefixes": null
+            },
+            "ci/write_reproduce.py": {
+              "present": true,
+              "blob": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062",
+              "bytes": 14454,
+              "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+              "tokens": {
+                "--extra-file-list": true,
+                "extra_file_list": true,
+                "PS4_EXTRA_FILES": true,
+                "PS4_EXTRA_FILE_LIST": false,
+                "PS4_REPO_COMMIT": false
+              },
+              "allowed_extra_stage_prefixes": null
+            }
+          },
+          "p95_tip_a520f1f1": {
+            "package_full.py": {
+              "present": true,
+              "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+              "bytes": 75874,
+              "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+              "tokens": {
+                "--extra-file-list": false,
+                "extra_file_list": false,
+                "\"analysis/\"": false,
+                "\"data/\"": false,
+                "ALLOWED_EXTRA_STAGE_PREFIXES": true,
+                "--extra-file": true
+              },
+              "allowed_extra_stage_prefixes": [
+                "assets/",
+                "movies/"
+              ]
+            },
+            "ci/build-ps4-full-package.sh": {
+              "present": true,
+              "blob": "f59d6afb6c2078d291be706abcb112ba08167fd0",
+              "bytes": 31408,
+              "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+              "tokens": {
+                "PS4_EXTRA_FILE_LIST": true,
+                "PS4_EXTRA_FILES": true,
+                "--extra-file-list": true,
+                "PS4_REPO_COMMIT": true,
+                "PS4_RENDER_PS4_GNM": true,
+                "NEED_BUILD": true
+              },
+              "allowed_extra_stage_prefixes": null
+            },
+            "ci/write_reproduce.py": {
+              "present": true,
+              "blob": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062",
+              "bytes": 14454,
+              "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+              "tokens": {
+                "--extra-file-list": true,
+                "extra_file_list": true,
+                "PS4_EXTRA_FILES": true,
+                "PS4_EXTRA_FILE_LIST": false,
+                "PS4_REPO_COMMIT": false
+              },
+              "allowed_extra_stage_prefixes": null
+            }
+          },
+          "main_b2ebf335": {
+            "package_full.py": {
+              "present": true,
+              "blob": "8cceb0a5bb14aa140f5b14c9323ade310e45a091",
+              "bytes": 59951,
+              "sha256": "db35049deb756f7a23a2bc135e415b1a06051826c2d88f2e6010137007806e49",
+              "tokens": {
+                "--extra-file-list": false,
+                "extra_file_list": false,
+                "\"analysis/\"": false,
+                "\"data/\"": false,
+                "ALLOWED_EXTRA_STAGE_PREFIXES": false,
+                "--extra-file": false
+              },
+              "allowed_extra_stage_prefixes": null
+            },
+            "ci/build-ps4-full-package.sh": {
+              "present": true,
+              "blob": "d26dc07f0c3502bd50b5614f65b21171c862a973",
+              "bytes": 23007,
+              "sha256": "28a2c494c909d7a2797e22d744c0fe3496a867be8a7ba6bdf9272f62cf75543b",
+              "tokens": {
+                "PS4_EXTRA_FILE_LIST": false,
+                "PS4_EXTRA_FILES": false,
+                "--extra-file-list": false,
+                "PS4_REPO_COMMIT": false,
+                "PS4_RENDER_PS4_GNM": true,
+                "NEED_BUILD": true
+              },
+              "allowed_extra_stage_prefixes": null
+            },
+            "ci/write_reproduce.py": {
+              "present": false
+            }
+          }
+        },
+        "hotfix": {
+          "commit_a30": "327885d25d1b2cb16d2cc2852abacc0d2c242a04",
+          "blob": "ecc0ec54d468e9efb32a1283e812dc52c1cfc011",
+          "bytes": 76868,
+          "sha256": "ad441057537d769d00744ed4ca051eced790c95796eec3eda8b2f90f4a8cafc9",
+          "a41_blob": "ecc0ec54d468e9efb32a1283e812dc52c1cfc011",
+          "a41_blob_identical": true,
+          "diff_numstat_vs_tag": "24\t5\tscripts/ps4/package_full.py",
+          "tokens": {
+            "--extra-file-list": true,
+            "extra_file_list": true,
+            "\"analysis/\"": true,
+            "\"data/\"": true,
+            "ALLOWED_EXTRA_STAGE_PREFIXES": true,
+            "--extra-file": true
+          },
+          "allowed_extra_stage_prefixes": [
+            "assets/",
+            "movies/",
+            "analysis/",
+            "data/"
+          ],
+          "merged_into_tag": false,
+          "merged_into_d8": false,
+          "merged_into_main": false
+        },
+        "owner_reported_tree_hotfix": {
+          "reported_bytes": 76855,
+          "reported_sha256_prefix": "954026b3",
+          "reported_diff": "+22/-3",
+          "independently_verifiable": false,
+          "note": "packaging tree C:/dgps4-a30/work/p93_a44_final_p95p87/tree is absent on this RDP and on agent-30; tree variant not on any git ref; only committed helper blobs can be hashed"
+        }
+      }
+    },
+    {
+      "id": "pipeline.clean_tag_live_test",
+      "status": "PASS",
+      "detail": "clean tag package_full.py --extra-file-list -> rc=2 unrecognized=True; clean tag allowed prefixes=['assets/', 'movies/'] analysis/ ok=False data/ ok=False assets/ ok=True; committed hotfix allowed prefixes=['assets/', 'movies/', 'analysis/', 'data/'] analysis/ ok=True hotfix --help has --extra-file-list=True CLI rc=1 unrecognized=False stderr_tail=['error: OO_PS4_TOOLCHAIN is not set (or pass --toolchain <PS4Toolchain dir>)']; tag write_reproduce --help has --extra-file-list=True; 5ad3 write_reproduce --help has --extra-file-list=False",
+      "data": {
+        "tag_package_full_extra_file_list_cli": {
+          "rc": 2,
+          "stderr_tail": [
+            "                       [--download-data-size DOWNLOAD_DATA_SIZE]",
+            "                       [--toolchain TOOLCHAIN]",
+            "package_full.py: error: unrecognized arguments: --extra-file-list C:\\Users\\RDP\\AppData\\Local\\Temp\\p02e_agent3_jqgm5vcq\\dummy.tsv"
+          ],
+          "unrecognized": true
+        },
+        "tag_validate_extra_stage_path": {
+          "analysis/fonts/atlas/font_atlas_000.r8": {
+            "ok": false,
+            "error": "PackageError: --extra-file staged path must be under assets/ or movies/ (got 'analysis/fonts/atlas/font_atlas_000.r8')"
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "ok": false,
+            "error": "PackageError: --extra-file staged path must be under assets/ or movies/ (got 'analysis/video/prepared_movies_manifest.json')"
+          },
+          "data/gameplay/scoring.json": {
+            "ok": false,
+            "error": "PackageError: --extra-file staged path must be under assets/ or movies/ (got 'data/gameplay/scoring.json')"
+          },
+          "assets/shaders/clear.frag.sb": {
+            "ok": true,
+            "normalized": "assets/shaders/clear.frag.sb"
+          },
+          "movies/movie_00.mp4": {
+            "ok": true,
+            "normalized": "movies/movie_00.mp4"
+          }
+        },
+        "tag_allowed_extra_stage_prefixes": [
+          "assets/",
+          "movies/"
+        ],
+        "tag_write_reproduce_help_has_extra_file_list": true,
+        "tag_write_reproduce_help_rc": 0,
+        "src5ad_write_reproduce_help_has_extra_file_list": false,
+        "src5ad_write_reproduce_help_rc": 0,
+        "hotfix_package_full_extra_file_list_cli": {
+          "rc": 1,
+          "unrecognized": false,
+          "stderr_tail": [
+            "error: OO_PS4_TOOLCHAIN is not set (or pass --toolchain <PS4Toolchain dir>)"
+          ]
+        },
+        "hotfix_validate_extra_stage_path": {
+          "analysis/fonts/atlas/font_atlas_000.r8": {
+            "ok": true,
+            "normalized": "analysis/fonts/atlas/font_atlas_000.r8"
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "ok": true,
+            "normalized": "analysis/video/prepared_movies_manifest.json"
+          },
+          "data/gameplay/scoring.json": {
+            "ok": true,
+            "normalized": "data/gameplay/scoring.json"
+          },
+          "assets/shaders/clear.frag.sb": {
+            "ok": true,
+            "normalized": "assets/shaders/clear.frag.sb"
+          },
+          "movies/movie_00.mp4": {
+            "ok": true,
+            "normalized": "movies/movie_00.mp4"
+          }
+        },
+        "hotfix_allowed_extra_stage_prefixes": [
+          "assets/",
+          "movies/",
+          "analysis/",
+          "data/"
+        ],
+        "hotfix_help_has_extra_file_list": true
+      }
+    },
+    {
+      "id": "release.metadata_hashes",
+      "status": "PASS",
+      "detail": "reproduce.sh 96268 B sha=7f539d3abfed; build-info 2776 B sha=2f973fc08064; package-report 272190 B sha=acecfb6f088d; final_delivery source_commit=5ad3c14a package_report_sha256=acecfb6f088d embedded_elf=a1b86d9f9535; incoming/a44 local copies match tag={'build-info.txt': True, 'package-report.json': True, 'drunken_goddess.elf': True}",
+      "data": {
+        "reproduce_sh": {
+          "bytes": 96268,
+          "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+        },
+        "build_info": {
+          "bytes": 2776,
+          "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+        },
+        "package_report": {
+          "bytes": 272190,
+          "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+        },
+        "final_delivery_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "sha256sums_mentions": {
+          "reproduce": true,
+          "package_report": true,
+          "build_info": true
+        },
+        "incoming_a44_local_copies": {
+          "build-info.txt": {
+            "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+            "bytes": 2776,
+            "matches_tag": true
+          },
+          "package-report.json": {
+            "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+            "bytes": 272190,
+            "matches_tag": true
+          },
+          "drunken_goddess.elf": {
+            "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+            "bytes": 8561560,
+            "matches_elf_pin": true
+          }
+        }
+      }
+    },
+    {
+      "id": "release.build_info_fields",
+      "status": "MISMATCH",
+      "detail": "build-info pkg_report_sha256=c1d9a22a29b8 equals PKG sha (c1d9a22a29b8)=True but actual package-report.json sha256=acecfb6f088d (mislabeled field: it is the PKG hash, not report hash); compiler/linker/cmake=unused/unused/unused; cmake_generator=n/a; render_ps4_gnm=ON; app_fself=created-from-elf; packaging=ok; elf=a1b86d9f9535 (8561560 B); pkg_extract=421/421; extra_file_count=321 extra_file_list_count=313 extra_asset_file_count=321; bundle_total_bytes=2563189791 extra_asset_total_bytes=191388946; host-absolute build-info fields=6 (['bundle_dir', 'bundle_manifest_validator', 'extra_file_list', 'prepared_movies_manifest', 'shader_dir', 'toolchain_root'])",
+      "data": {
+        "pkg_report_sha256_field": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "actual_package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "field_equals_pkg_sha": true,
+        "compiler": "unused",
+        "linker": "unused",
+        "cmake": "unused",
+        "cmake_generator": "n/a",
+        "cmake_target": "drunken_goddess",
+        "render_ps4_gnm": "ON",
+        "packaging": "ok",
+        "app_fself": "created-from-elf",
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "elf_bytes": "8561560",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+        "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "pkg_extract_checked_files": "421",
+        "pkg_extract_matched_files": "421",
+        "extra_file_count": "321",
+        "extra_file_list_count": "313",
+        "extra_asset_file_count": "321",
+        "extra_asset_total_bytes": "191388946",
+        "bundle_total_bytes": "2563189791",
+        "shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+        "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+        "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+        "toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+        "host": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+        "python": "Python 3.12.10",
+        "host_absolute_fields": {
+          "toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+          "bundle_dir": "/c/dgps4-a30/work/p93/bundle_v2",
+          "shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+          "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+          "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+          "bundle_manifest_validator": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified"
+        },
+        "all_field_names": [
+          "app_eboot_sha256",
+          "app_fself",
+          "bundle_budget_bytes",
+          "bundle_budget_compliant",
+          "bundle_budget_headroom",
+          "bundle_build_id",
+          "bundle_dir",
+          "bundle_entries",
+          "bundle_loose_bytes",
+          "bundle_loose_entries",
+          "bundle_loose_hashes_verified",
+          "bundle_manifest_sha256",
+          "bundle_manifest_validator",
+          "bundle_pack_bytes",
+          "bundle_packs",
+          "bundle_reference_kind",
+          "bundle_reference_label",
+          "bundle_reference_verified",
+          "bundle_total_bytes",
+          "cmake",
+          "cmake_generator",
+          "cmake_target",
+          "compiler",
+          "content_id",
+          "dotnet_globalization_invariant",
+          "dotnet_roll_forward",
+          "eboot_bytes",
+          "eboot_sha256",
+          "elf_bytes",
+          "elf_sha256",
+          "extra_asset_file_count",
+          "extra_asset_total_bytes",
+          "extra_file_count",
+          "extra_file_list",
+          "extra_file_list_count",
+          "host",
+          "linker",
+          "oelf_bytes",
+          "oelf_sha256",
+          "openorbis_sha256",
+          "openorbis_version",
+          "package_dry_run",
+          "package_mode",
+          "packaging",
+          "pkg_bytes",
+          "pkg_extract_checked_files",
+          "pkg_extract_matched_files",
+          "pkg_listentries_entries",
+          "pkg_magic",
+          "pkg_name",
+          "pkg_report_sha256",
+          "pkg_sha256",
+          "pkg_validate_fail_checks",
+          "pkg_validate_ok_checks",
+          "pkgtool_compat_libdir",
+          "platform_tools",
+          "prepared_movies_manifest",
+          "prepared_movies_manifest_sha256",
+          "python",
+          "render_ps4_gnm",
+          "report_status",
+          "reproduce_script",
+          "shader_dir",
+          "split_chunk_bytes",
+          "split_release",
+          "title",
+          "title_id",
+          "toolchain_root",
+          "version"
+        ]
+      }
+    },
+    {
+      "id": "release.compile_flags_provenance",
+      "status": "MISMATCH",
+      "detail": "build-info records packaging only: compiler=unused linker=unused cmake=unused cmake_generator=n/a cmake_target=drunken_goddess render_ps4_gnm=ON app_fself=created-from-elf elf_sha256=a1b86d9f9535 (8561560 B). Release metadata contains no compiler version/CMAKE flags/defines/build command for the shipped ELF; p93.md residual gap #1 attributes DG_VIDEO_ENABLE_OPENH264=OFF to 'a1b86d9f' but no flag record is in release_metadata. Compile-flag reproducibility of ELF a1b86d9f is therefore NOT established by the released pipeline metadata (independent ELF rebuild is row P02-B).",
+      "data": {
+        "compiler": "unused",
+        "linker": "unused",
+        "cmake": "unused",
+        "cmake_generator": "n/a",
+        "cmake_target": "drunken_goddess",
+        "render_ps4_gnm": "ON",
+        "app_fself": "created-from-elf",
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "elf_bytes": "8561560",
+        "fields_not_present": [
+          "compiler_version/clang_version",
+          "cxx_flags/ld_flags",
+          "cmake_defines (e.g. DG_VIDEO_ENABLE_OPENH264)",
+          "elf_build_command"
+        ],
+        "p93_gap1_states": "DG_VIDEO_ENABLE_OPENH264=OFF in final ELF a1b86d9f"
+      }
+    },
+    {
+      "id": "pipeline.reproduce_elf_and_flags",
+      "status": "MISMATCH",
+      "detail": "build-info app_fself=created-from-elf elf_sha256=a1b86d9f9535 compiler/linker/cmake=unused/unused/unused render_ps4_gnm=ON; package-report app.elf.path=C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf app.elf.sha256=a1b86d9f9535; reproduce.sh exports PS4_ELF/PS4_EBOOT=False PS4_RENDER_PS4_GNM=False contains elf sha prefix a1b86d9f=False; build script defaults: RENDER_GNM=OFF (line 89), NEED_BUILD=1 when PS4_ELF/PS4_EBOOT unset (lines 234-237). Replay from reproduce.sh defaults would not use the prebuilt ELF a1b86d9f nor GNM=ON.",
+      "data": {
+        "reproduce_exports_elf_or_eboot": false,
+        "reproduce_exports_render_ps4_gnm": false,
+        "reproduce_contains_elf_sha": false,
+        "build_info_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "build_info_render_ps4_gnm": "ON",
+        "build_info_compiler_linker_cmake": [
+          "unused",
+          "unused",
+          "unused"
+        ],
+        "package_report_elf_path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+        "package_report_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "build_script_defaults": {
+          "RENDER_GNM_line89": "RENDER_GNM=\"${PS4_RENDER_PS4_GNM:-OFF}\"",
+          "NEED_BUILD_lines234_237": [
+            "NEED_BUILD=0",
+            "if [[ -z \"$EBOOT_INPUT\" && -z \"$ELF_INPUT\" ]]; then",
+            "    NEED_BUILD=1",
+            "fi"
+          ],
+          "PKG_ARGS_extra_file_list_line457": "    PKG_ARGS+=(--extra-file-list \"$(native \"$EXTRA_FILE_LIST\")\")"
+        }
+      }
+    },
+    {
+      "id": "release.reproduce_sh_audit",
+      "status": "MISMATCH",
+      "detail": "reproduce.sh repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967 repo_root_at_build=C:/dgps4-a30/work/p93_a44_final_p95p87/tree generated_utc=2027-01-01T00:31:31Z; extra comment lines=313 inline PS4_EXTRA_FILES rows=313 comment_pairs=313 comment==inline=True; inline stage prefixes={'analysis': 184, 'data': 43, 'movies': 86}; host roots={'C:/dgps4-a30/work/p93/runtime_inputs': 223, 'C:/dgps4-a30/work/p93/bundle_v2': 85, 'C:/dgps4-a30/work/p93_a48/tree': 3, 'C:/dgps4-a30/work/p93/final_inputs': 2}; all 313 rows use absolute C:/dgps4-a30 host paths=True; exported keys=['OO_PS4_TOOLCHAIN', 'OPENORBIS_SHA256', 'OPENORBIS_VERSION', 'PS4_BUILD_ROOT', 'PS4_CONTENT_ID', 'PS4_EXTRA_FILES', 'PS4_OUT_DIR', 'PS4_PACKAGE_DRY_RUN', 'PS4_PACKAGE_MODE', 'PS4_PREPARED_MOVIES_MANIFEST', 'PS4_REFERENCE_DIR', 'PS4_SHADER_DIR', 'PS4_SPLIT_CHUNK_BYTES', 'PS4_SPLIT_RELEASE', 'PS4_TITLE', 'PS4_TITLE_ID', 'PS4_VERSION', 'PYTHON']; key presence={'PS4_ELF': False, 'PS4_EBOOT': False, 'PS4_RENDER_PS4_GNM': False, 'PS4_REPO_COMMIT': False, 'PS4_EXTRA_FILE_LIST': False, 'PS4_EXTRA_FILES': True, 'PS4_PREPARED_MOVIES_MANIFEST': True, 'PS4_SHADER_DIR': True, 'PS4_REFERENCE_DIR': True, 'PS4_BUNDLE_DIR': False, 'PS4_PACKAGE_KEEP_EXTRACT': False}; host-path lines={'other_comment': 5, 'extra_comment': 313, 'other': 2, 'export': 6} ([(11, 'other_comment'), (15, 'other_comment'), (16, 'other_comment'), (17, 'other_comment'), (18, 'other_comment'), (355, 'other'), (360, 'other'), (370, 'export'), (375, 'export'), (379, 'export'), (381, 'export'), (382, 'export'), (384, 'export')]); PS4_BUNDLE_DIR lines=['L378: : \"${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}\"']; staged extras reconciliation: staged kind=extra=314, TSV=313, extra_not_in_tsv=['assets/prepared_movies_manifest.json'] (assets manifest added via build script --extra-file from PS4_PREPARED_MOVIES_MANIFEST line 449), tsv_not_staged=[], 7 shader .sb staged via --shader-dir (in TSV=0); problems=['313 PS4_EXTRA_FILES rows reference absolute C:/dgps4-a30 host paths absent outside agent-30', 'PS4_ELF/PS4_EBOOT not exported and ELF a1b86d9f not pinned', 'PS4_RENDER_PS4_GNM not exported; build-script default is OFF', 'PS4_EXTRA_FILE_LIST not exported (inline PS4_EXTRA_FILES used)', \"13 non-TSV host-path lines {'other_comment': 5, 'other': 2, 'export': 6} default to agent-30/hostedtoolcache paths\", 'build script consumes PS4_BUNDLE_DIR (L378: : \"${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}\") but reproduce.sh does not export it']",
+      "data": {
+        "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "repo_root_at_build": "C:/dgps4-a30/work/p93_a44_final_p95p87/tree",
+        "generated_utc": "2027-01-01T00:31:31Z",
+        "extra_file_comment_lines": 313,
+        "ps4_extra_files_tsv_rows": 313,
+        "comment_tsv_matches_export_tsv": true,
+        "tsv_stage_prefix_counts": {
+          "analysis": 184,
+          "data": 43,
+          "movies": 86
+        },
+        "tsv_host_roots": {
+          "C:/dgps4-a30/work/p93/runtime_inputs": 223,
+          "C:/dgps4-a30/work/p93/bundle_v2": 85,
+          "C:/dgps4-a30/work/p93_a48/tree": 3,
+          "C:/dgps4-a30/work/p93/final_inputs": 2
+        },
+        "tsv_rows_all_a30_absolute": true,
+        "exported_env_keys": [
+          "OO_PS4_TOOLCHAIN",
+          "OPENORBIS_SHA256",
+          "OPENORBIS_VERSION",
+          "PS4_BUILD_ROOT",
+          "PS4_CONTENT_ID",
+          "PS4_EXTRA_FILES",
+          "PS4_OUT_DIR",
+          "PS4_PACKAGE_DRY_RUN",
+          "PS4_PACKAGE_MODE",
+          "PS4_PREPARED_MOVIES_MANIFEST",
+          "PS4_REFERENCE_DIR",
+          "PS4_SHADER_DIR",
+          "PS4_SPLIT_CHUNK_BYTES",
+          "PS4_SPLIT_RELEASE",
+          "PS4_TITLE",
+          "PS4_TITLE_ID",
+          "PS4_VERSION",
+          "PYTHON"
+        ],
+        "exported_key_presence": {
+          "PS4_ELF": false,
+          "PS4_EBOOT": false,
+          "PS4_RENDER_PS4_GNM": false,
+          "PS4_REPO_COMMIT": false,
+          "PS4_EXTRA_FILE_LIST": false,
+          "PS4_EXTRA_FILES": true,
+          "PS4_PREPARED_MOVIES_MANIFEST": true,
+          "PS4_SHADER_DIR": true,
+          "PS4_REFERENCE_DIR": true,
+          "PS4_BUNDLE_DIR": false,
+          "PS4_PACKAGE_KEEP_EXTRACT": false
+        },
+        "host_path_line_counts": {
+          "other_comment": 5,
+          "extra_comment": 313,
+          "other": 2,
+          "export": 6
+        },
+        "non_tsv_host_path_line_counts": {
+          "other_comment": 5,
+          "other": 2,
+          "export": 6
+        },
+        "host_path_lines_detail": [
+          {
+            "line": 11,
+            "category": "other_comment",
+            "text": "# repo_root_at_build='C:/dgps4-a30/work/p93_a44_final_p95p87/tree'"
+          },
+          {
+            "line": 15,
+            "category": "other_comment",
+            "text": "# bundle_dir_at_build='C:/dgps4-a30/work/p93/bundle_v2'"
+          },
+          {
+            "line": 16,
+            "category": "other_comment",
+            "text": "# reference_dir_at_build='C:/dgps4-a30/work/p93_a44_final_p95p87/tree/analysis/bundle_v2'"
+          },
+          {
+            "line": 17,
+            "category": "other_comment",
+            "text": "# shader_dir_at_build='C:/dgps4-a30/work/p93_a48/shaders'"
+          },
+          {
+            "line": 18,
+            "category": "other_comment",
+            "text": "# prepared_movies_manifest_at_build='C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json'"
+          },
+          {
+            "line": 355,
+            "category": "other",
+            "text": "REPO_ROOT=\"${DG_REPO_ROOT:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree}\""
+          },
+          {
+            "line": 360,
+            "category": "other",
+            "text": "PYTHON_BIN=\"${PYTHON:-C:/hostedtoolcache/windows/Python/3.12.10/x64/python}\""
+          },
+          {
+            "line": 370,
+            "category": "export",
+            "text": "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain}\""
+          },
+          {
+            "line": 375,
+            "category": "export",
+            "text": "export PYTHON=\"${PYTHON:-C:/hostedtoolcache/windows/Python/3.12.10/x64/python}\""
+          },
+          {
+            "line": 379,
+            "category": "export",
+            "text": "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree/analysis/bundle_v2}\""
+          },
+          {
+            "line": 381,
+            "category": "export",
+            "text": "export PS4_SHADER_DIR=\"${PS4_SHADER_DIR:-C:/dgps4-a30/work/p93_a48/shaders}\""
+          },
+          {
+            "line": 382,
+            "category": "export",
+            "text": "export PS4_PREPARED_MOVIES_MANIFEST=\"${PS4_PREPARED_MOVIES_MANIFEST:-C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json}\""
+          },
+          {
+            "line": 384,
+            "category": "export",
+            "text": "export PS4_EXTRA_FILES=$'C:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_000.r8\\tanalysis/fonts/atlas/font_atlas_000.r8\\nC:/dgps4-a30/work/p93/runtime_inputs/analysis/fonts/atlas/font_atlas_001.r8\\ta"
+          }
+        ],
+        "ps4_bundle_dir_lines": [
+          "L378: : \"${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}\""
+        ],
+        "host_paths_inside_inline_export": 313,
+        "staged_extra_paths_count": 314,
+        "staged_shader_paths": [
+          "assets/shaders/clear.frag.sb",
+          "assets/shaders/dg_2d.frag.sb",
+          "assets/shaders/dg_2d.vert.sb",
+          "assets/shaders/dg_scene3d.frag.sb",
+          "assets/shaders/dg_scene3d.vert.sb",
+          "assets/shaders/tri_static.frag.sb",
+          "assets/shaders/tri_static.vert.sb"
+        ],
+        "extra_not_in_tsv": [
+          "assets/prepared_movies_manifest.json"
+        ],
+        "tsv_not_staged": [],
+        "shaders_in_tsv": [],
+        "script_hermetic": false,
+        "problems": [
+          "313 PS4_EXTRA_FILES rows reference absolute C:/dgps4-a30 host paths absent outside agent-30",
+          "PS4_ELF/PS4_EBOOT not exported and ELF a1b86d9f not pinned",
+          "PS4_RENDER_PS4_GNM not exported; build-script default is OFF",
+          "PS4_EXTRA_FILE_LIST not exported (inline PS4_EXTRA_FILES used)",
+          "13 non-TSV host-path lines {'other_comment': 5, 'other': 2, 'export': 6} default to agent-30/hostedtoolcache paths",
+          "build script consumes PS4_BUNDLE_DIR (L378: : \"${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}\") but reproduce.sh does not export it"
+        ]
+      }
+    },
+    {
+      "id": "pipeline.clean_replay_extra_files",
+      "status": "MISMATCH",
+      "detail": "reproduce.sh exports inline PS4_EXTRA_FILES (313 rows: analysis 184, data 43, movies 86) and never exports PS4_EXTRA_FILE_LIST; tag build script iterates PS4_EXTRA_FILES (['L453: PKG_ARGS+=(--extra-file \"$(native \"${EXTRA_HOSTS[$i]}\")\" \"${EXTRA_STAGES[$i]}\")']) with hard host-file guard (['L128: [[ -f \"$extra_host\" ]] || die \"PS4_EXTRA_FILES host file not found: $extra_host\"']); 313/313 host paths are missing on this RDP (C:/dgps4-a30 exists=False); if hosts were supplied, 227 analysis/data rows would be rejected by clean package_full.py (ALLOWED_EXTRA_STAGE_PREFIXES=['assets/', 'movies/']; only 86 movies rows allowed); PS4_EXTRA_FILE_LIST branch exists (['L457: PKG_ARGS+=(--extra-file-list \"$(native \"$EXTRA_FILE_LIST\")\")']) but is unused by reproduce.sh and clean package_full.py rejects --extra-file-list (rc=2); build-script doc scope lines=['L60: #                                      entries staged via --extra-file (assets/ or movies/)']",
+      "data": {
+        "inline_rows": 313,
+        "inline_stage_prefix_counts": {
+          "analysis": 184,
+          "data": 43,
+          "movies": 86
+        },
+        "missing_local_host_paths": 313,
+        "a30_root_present_locally": false,
+        "rows_rejected_by_clean_package_full": 227,
+        "rows_allowed_by_clean_package_full": 86,
+        "tag_build_script_host_guard": [
+          "L128: [[ -f \"$extra_host\" ]] || die \"PS4_EXTRA_FILES host file not found: $extra_host\""
+        ],
+        "tag_build_script_extra_file_loop": [
+          "L453: PKG_ARGS+=(--extra-file \"$(native \"${EXTRA_HOSTS[$i]}\")\" \"${EXTRA_STAGES[$i]}\")"
+        ],
+        "tag_build_script_extra_file_list": [
+          "L457: PKG_ARGS+=(--extra-file-list \"$(native \"$EXTRA_FILE_LIST\")\")"
+        ],
+        "tag_build_script_doc_scope": [
+          "L60: #                                      entries staged via --extra-file (assets/ or movies/)"
+        ],
+        "ps4_extra_file_list_exported_by_reproduce": false
+      }
+    },
+    {
+      "id": "staging.extract_vs_report",
+      "status": "PASS",
+      "detail": "package-report staged files=423 = inner-PFS expected 421 + header-only 2 ([('sce_sys/icon0.png', 'icon', 38221), ('sce_sys/param.sfo', 'generated-sfo', 504)]); local uroot files=422 = 421/421 inner-PFS files matched by size+sha256 + extra uroot file(s) ['sce_sys/keystone'] ({'sha256': 'd09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac', 'bytes': 96}); report pkg_extract checked/matched=421/421; extras=321 bytes=191388946. Owner-noted 421 vs 422 uroot difference is explained by 2 PKG header entries (param.sfo/icon0.png) not extracted by pkg_extract plus 96 B sce_sys/keystone header file; not a missing staged payload.",
+      "data": {
+        "staged_file_count": 423,
+        "staged_total_bytes": 2762861862,
+        "extras_count": 321,
+        "extras_bytes": 191388946,
+        "expected_inner_pfs_count": 421,
+        "header_only_excluded": [
+          {
+            "path": "sce_sys/icon0.png",
+            "kind": "icon",
+            "bytes": 38221,
+            "sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e"
+          },
+          {
+            "path": "sce_sys/param.sfo",
+            "kind": "generated-sfo",
+            "bytes": 504,
+            "sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a"
+          }
+        ],
+        "matched_expected_count": 421,
+        "staged_mismatch": [],
+        "missing_in_uroot": [],
+        "missing_expected_in_uroot": [],
+        "uroot_file_count": 422,
+        "uroot_files_not_expected": [
+          "sce_sys/keystone"
+        ],
+        "keystone": {
+          "sha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+          "bytes": 96
+        },
+        "report_pkg_extract": {
+          "checked_files": 421,
+          "exit_code": 0,
+          "extract_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract",
+          "extract_removed": false,
+          "log": "pkg-extract.log",
+          "log_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+          "matched_files": 421,
+          "mismatches": [],
+          "root": "uroot"
+        }
+      }
+    },
+    {
+      "id": "source.extras_accounting",
+      "status": "PASS",
+      "detail": "extras total=321 = kind extra 314 + shader 7; kind=extra: identical to 5ad3 tree=179, diff=1 (['analysis/video/prepared_movies_manifest.json']), absent=134 = 47 font .r8 + 85 movies/movie_*.mp4 + 2 prepared_movies_manifest.json copies (assets/, movies/) + 0 other; 47 .r8 shards all file/sha256/bytes-pinned by tracked analysis/fonts/font_atlas_manifest.json (blob d757bd13, sha256 85f200d7a74f, staged==tracked=True, records_ok=True, file_set_equal=True, total_bytes_matches=True, .r8 in tag tree=0); manifest copies sha=370f53cf05af x2 ok=True; 3 boot pins match 5ad3+tag+staged+TSV=True; 7 external shader .sb local handoff match staged=True; separate checks flag stale tracked manifest, missing GLSL sources and external host dependencies",
+      "data": {
+        "extras_kind_counts": {
+          "shader": 7,
+          "extra": 314
+        },
+        "kind_extra_total": 314,
+        "tree_identical": 179,
+        "tree_diff": [
+          {
+            "path": "analysis/video/prepared_movies_manifest.json",
+            "staged_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "staged_bytes": 292017,
+            "src_5ad3_blob": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+            "staged_blob_sha1": "b0aee9926df8e0eebdf9ef9ce69de7bea8661c15"
+          }
+        ],
+        "absent_font_r8": {
+          "count": 47,
+          "bytes": 49283072,
+          "pinned_by_tracked_manifest": true,
+          "records_ok": true,
+          "file_set_equal": true,
+          "total_bytes_matches": true,
+          "in_tag_tree": 0
+        },
+        "absent_movies": {
+          "count": 85,
+          "note": "outputs verified against prepared manifest in original.media_lineage"
+        },
+        "absent_manifest_copies": [
+          {
+            "path": "assets/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          {
+            "path": "movies/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          }
+        ],
+        "manifest_copies_ok": true,
+        "absent_other": [],
+        "font_atlas_manifest": {
+          "src_5ad3_blob": "d757bd132b2c24a5405dfe1ed3a1e5fbea875fc7",
+          "tag_blob": "d757bd132b2c24a5405dfe1ed3a1e5fbea875fc7",
+          "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+          "staged_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+          "shard_records": 47,
+          "staged_r8": 47,
+          "sha_set_equal": true,
+          "records_ok": true,
+          "file_set_equal": true,
+          "total_bytes_matches": true
+        },
+        "boot_pins": {
+          "analysis/gameplay/blueprint_probe.json": {
+            "staged_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+            "staged_bytes": 119926,
+            "pin": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+            "in_5ad3_tree": true,
+            "5ad3_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+            "5ad3_matches_pin": true,
+            "in_tag_tree": true,
+            "tag_matches_pin": true,
+            "in_ps4_extra_files_tsv": true,
+            "staged_matches_pin": true
+          },
+          "analysis/gameplay/extracted/event_scripts/title.json": {
+            "staged_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+            "staged_bytes": 8457,
+            "pin": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+            "in_5ad3_tree": true,
+            "5ad3_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+            "5ad3_matches_pin": true,
+            "in_tag_tree": true,
+            "tag_matches_pin": true,
+            "in_ps4_extra_files_tsv": true,
+            "staged_matches_pin": true
+          },
+          "analysis/video/video_inventory.json": {
+            "staged_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+            "staged_bytes": 491557,
+            "pin": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+            "in_5ad3_tree": true,
+            "5ad3_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+            "5ad3_matches_pin": true,
+            "in_tag_tree": true,
+            "tag_matches_pin": true,
+            "in_ps4_extra_files_tsv": true,
+            "staged_matches_pin": true
+          }
+        },
+        "shaders": {
+          "local_dir": "C:\\dgps4-a3\\work\\incoming\\a30\\shaders",
+          "files": {
+            "clear.frag.sb": {
+              "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+              "bytes": 240,
+              "matches_staged": true
+            },
+            "dg_2d.frag.sb": {
+              "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+              "bytes": 340,
+              "matches_staged": true
+            },
+            "dg_2d.vert.sb": {
+              "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+              "bytes": 228,
+              "matches_staged": true
+            },
+            "dg_scene3d.frag.sb": {
+              "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+              "bytes": 384,
+              "matches_staged": true
+            },
+            "dg_scene3d.vert.sb": {
+              "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+              "bytes": 308,
+              "matches_staged": true
+            },
+            "tri_static.frag.sb": {
+              "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+              "bytes": 248,
+              "matches_staged": true
+            },
+            "tri_static.vert.sb": {
+              "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+              "bytes": 304,
+              "matches_staged": true
+            }
+          },
+          "all_match": true
+        }
+      }
+    },
+    {
+      "id": "source.tracked_manifest_stale",
+      "status": "MISMATCH",
+      "detail": "tracked repo default analysis/video/prepared_movies_manifest.json at 5ad3c14a sha256=1df0c1441440 (165744 B, policy='action', summary actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66}, output_bytes=376766973); tag keeps same stale blob=1df0c1441440; canonical package stages external override 370f53cf05af (292017 B, policy='uniform720', output_bytes=118386369) at movies/, assets/, analysis/video/. A repo-default rebuild would embed the stale 1df0c144 manifest (p93.md residual gap #4 admits this).",
+      "data": {
+        "tracked_5ad3": {
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744,
+          "policy": "action",
+          "summary": {
+            "inputs": 85,
+            "outputs": 85,
+            "passed": 85,
+            "failed": 0,
+            "actions": {
+              "copy": 18,
+              "remux_faststart": 1,
+              "transcode": 66
+            },
+            "escalated": 0,
+            "input_audio_tracks": 84,
+            "input_bytes": 484012981,
+            "output_bytes": 376766973,
+            "output_ratio": 0.778423,
+            "input_duration_seconds": 354.18329,
+            "output_duration_seconds": 354.183332,
+            "output_resolutions": {
+              "1280x720": 66,
+              "1320x600": 1,
+              "1920x1080": 18
+            },
+            "output_video_profiles": {
+              "High@L4.0": 66,
+              "High@L4.2": 17,
+              "Main@L3.1": 1,
+              "Main@L4.2": 1
+            },
+            "checks": {
+              "probe_ok": 85,
+              "faststart_ok": 85,
+              "decode_ok": 85,
+              "frames_ok": 85,
+              "fps_ok": 85,
+              "duration_ok": 85,
+              "audio_ok": 85,
+              "no_ctts_ok": 66
+            },
+            "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+            "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+            "wall_seconds": 38.762
+          }
+        },
+        "tracked_tag": {
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "bytes": 165744
+        },
+        "staged": {
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "bytes": 292017,
+          "policy": "uniform720",
+          "summary": {
+            "inputs": 85,
+            "outputs": 85,
+            "passed": 85,
+            "failed": 0,
+            "actions": {
+              "transcode": 85
+            },
+            "escalated": 0,
+            "input_audio_tracks": 84,
+            "input_bytes": 484012981,
+            "output_bytes": 118386369,
+            "output_ratio": 0.244593,
+            "input_duration_seconds": 354.18329,
+            "output_duration_seconds": 354.183332,
+            "output_resolutions": {
+              "1280x720": 85
+            },
+            "output_video_profiles": {
+              "High@L4.0": 85
+            },
+            "checks": {
+              "probe_ok": 85,
+              "faststart_ok": 85,
+              "decode_ok": 85,
+              "frames_ok": 85,
+              "fps_ok": 85,
+              "duration_ok": 85,
+              "audio_ok": 85,
+              "no_ctts_ok": 85
+            },
+            "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+            "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+            "wall_seconds": 14.341
+          }
+        }
+      }
+    },
+    {
+      "id": "source.shaders_tag_glsl_gap",
+      "status": "MISMATCH",
+      "detail": "tag tree has 9 .glsl files vs 5ad3 11; missing in tag: ['src/render/ps4/shaders/dg_scene3d.frag.glsl', 'src/render/ps4/shaders/dg_scene3d.vert.glsl']; tag and 5ad3 each track 0 .sb binaries (0/0); package extras include 7 external .sb shaders (['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']) from external --shader-dir C:/dgps4-a30/work/p93_a48/shaders; 5/7 have matching <name>.glsl in tag (['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']); ['dg_scene3d.frag.sb', 'dg_scene3d.vert.sb'] have no GLSL source in the release tag (dg_scene3d.frag.sb=3bde9545, dg_scene3d.vert.sb=78423400). A clean tag checkout cannot rebuild these two shader binaries.",
+      "data": {
+        "tag_glsl": [
+          "src/render/ps4/shaders/clear.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.vert.glsl",
+          "src/render/ps4/shaders/tri_static.frag.glsl",
+          "src/render/ps4/shaders/tri_static.vert.glsl",
+          "src/render/ps4/shaders/triangle.frag.glsl",
+          "src/render/ps4/shaders/triangle.vert.glsl",
+          "src/render/ps4/shaders/ui.frag.glsl",
+          "src/render/ps4/shaders/ui.vert.glsl"
+        ],
+        "src_5ad3_glsl": [
+          "src/render/ps4/shaders/clear.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.vert.glsl",
+          "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+          "src/render/ps4/shaders/dg_scene3d.vert.glsl",
+          "src/render/ps4/shaders/tri_static.frag.glsl",
+          "src/render/ps4/shaders/tri_static.vert.glsl",
+          "src/render/ps4/shaders/triangle.frag.glsl",
+          "src/render/ps4/shaders/triangle.vert.glsl",
+          "src/render/ps4/shaders/ui.frag.glsl",
+          "src/render/ps4/shaders/ui.vert.glsl"
+        ],
+        "missing_in_tag": [
+          "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+          "src/render/ps4/shaders/dg_scene3d.vert.glsl"
+        ],
+        "tag_sb_count": 0,
+        "src_5ad3_sb_count": 0,
+        "shader_names": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "mapped_to_tag_glsl": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "unmapped_in_tag": [
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb"
+        ],
+        "shader_entries": [
+          {
+            "path": "assets/shaders/clear.frag.sb",
+            "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+            "bytes": 240
+          },
+          {
+            "path": "assets/shaders/dg_2d.frag.sb",
+            "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+            "bytes": 340
+          },
+          {
+            "path": "assets/shaders/dg_2d.vert.sb",
+            "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+            "bytes": 228
+          },
+          {
+            "path": "assets/shaders/dg_scene3d.frag.sb",
+            "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+            "bytes": 384
+          },
+          {
+            "path": "assets/shaders/dg_scene3d.vert.sb",
+            "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+            "bytes": 308
+          },
+          {
+            "path": "assets/shaders/tri_static.frag.sb",
+            "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+            "bytes": 248
+          },
+          {
+            "path": "assets/shaders/tri_static.vert.sb",
+            "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+            "bytes": 304
+          }
+        ]
+      }
+    },
+    {
+      "id": "source.p16_delta",
+      "status": "MISMATCH",
+      "detail": "merge 7fbce423 (parents=['52582249', 'b713d4ef']) subject='p93 helper a19: integrate p16 post-closure delta (b713d4ef) onto canonical p95+p87 tree (U10 overflow fix per exe 0x144e08170, U11/U18/U19 native search rules, agent-6 1284-check parity, agent-15 provenance)'; 5ad3c14a ancestor of p16=True, p16 ancestor of 5ad3c14a=False tag=False p95 tip=False; src/cmake diff 5ad3..p16=['M\\tsrc/gameplay/CMakeLists.txt', 'M\\tsrc/gameplay/search_collection.cpp', 'A\\tsrc/gameplay/search_native_rules.cpp', 'A\\tsrc/gameplay/search_native_rules.h']; search_native_rules files in 5ad3 tree=[]; d8 p93 report admits p16 gap=True (snippet='2. **p16 post-closure delta not in `5ad3c14a`:** agent-19 confirmed the final | source lacks `origin/agent-28/help-p16@b713d4ef` changes | (`search_collection.cpp` U10 overflow fix per exe 0x144e08170/0x144e08212..39, | `search_native_rules.{h,cpp}` U11/U18/U19); merged branch `7fbce423` was'). Canonical ELF a1b86d9f / PKG c1d9a22a were built from declared source 5ad3c14a (final_delivery source_commit), so the U10 overflow fix + U11/U18/U19 native search rules in 7fbce423 are not in the shipped source/binary.",
+      "data": {
+        "p16": "7fbce423",
+        "subject": "p93 helper a19: integrate p16 post-closure delta (b713d4ef) onto canonical p95+p87 tree (U10 overflow fix per exe 0x144e08170, U11/U18/U19 native search rules, agent-6 1284-check parity, agent-15 provenance)",
+        "parents": [
+          "525822495dbf3dfd8df1c592bace589232f43139",
+          "b713d4efb9eb3b3c185477444c264138dae6fd9a"
+        ],
+        "5ad3_ancestor_of_p16": true,
+        "p16_ancestor_of_5ad3": false,
+        "p16_ancestor_of_tag": false,
+        "p16_ancestor_of_p95tip": false,
+        "p16_src_cmake_diff": [
+          "M\tsrc/gameplay/CMakeLists.txt",
+          "M\tsrc/gameplay/search_collection.cpp",
+          "A\tsrc/gameplay/search_native_rules.cpp",
+          "A\tsrc/gameplay/search_native_rules.h"
+        ],
+        "search_native_rules_in_5ad3": [],
+        "p93_report_admits_p16_gap": true,
+        "p93_p16_snippet": "2. **p16 post-closure delta not in `5ad3c14a`:** agent-19 confirmed the final | source lacks `origin/agent-28/help-p16@b713d4ef` changes | (`search_collection.cpp` U10 overflow fix per exe 0x144e08170/0x144e08212..39, | `search_native_rules.{h,cpp}` U11/U18/U19); merged branch `7fbce423` was"
+      }
+    },
+    {
+      "id": "eboot.host_paths",
+      "status": "MISMATCH",
+      "detail": "eboot.bin embeds build-host path at offset 6668713 ('C:/dgps4-a30' at 6668713); /app0/assets/shaders @5526261; /app0/movies @5295986; host shader path C:/Program Files/Git present=False; incoming/a44 ELF host-string offsets={'C:/dgps4-a30': -1, 'dgps4-a30': -1, 'p93_a44_final_p95p87': -1, 'drunken_goddess.elf': -1, '/app0/assets/shaders': 5527989} (host-path strings ['C:/dgps4-a30', 'dgps4-a30', 'p93_a44_final_p95p87', 'drunken_goddess.elf'] all absent=True; expected runtime /app0/assets/shaders @5527989); non-hermetic build path is embedded by create-fself into the fSELF/PKG (benign for runtime, breaks path independence).",
+      "data": {
+        "offsets": {
+          "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf": 6668713,
+          "dgps4-a30": 6668716,
+          "/app0/assets/shaders": 5526261,
+          "/app0/movies": 5295986,
+          "C:/Program Files/Git": -1
+        },
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "eboot_bytes": 6904240,
+        "incoming_elf_offsets": {
+          "C:/dgps4-a30": -1,
+          "dgps4-a30": -1,
+          "p93_a44_final_p95p87": -1,
+          "drunken_goddess.elf": -1,
+          "/app0/assets/shaders": 5527989
+        },
+        "incoming_elf_host_path_strings_absent": true
+      }
+    },
+    {
+      "id": "original.media_lineage",
+      "status": "PASS",
+      "detail": "original exe=9c657b7870bd (151393064 B pin 9c657b7870bd); original pak=5ce71aed856d (592471391 B pin 5ce71aed856d); video_inventory.source.pak.sha256=5ce71aed856d size=592471391; 85 movie input slices read from original pak at video_inventory offsets sha-match=85/85; inventory==uniform720 manifest input=85/85; packaged uroot/movies/movie_XX.mp4==manifest output=85/85; packaged assets/video/movie_XX.mp4==manifest output=85/85; input_bytes=484012981 output_bytes=118386369; pack_digest=a670e0887376326a expected=a670e0887376326a",
+      "data": {
+        "original_exe": {
+          "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "bytes": 151393064,
+          "pin": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+        },
+        "original_pak": {
+          "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+          "bytes": 592471391,
+          "pin": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+        },
+        "video_inventory_source_pak": {
+          "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+          "size_bytes": 592471391
+        },
+        "movies_total": 85,
+        "pak_slice_sha_ok": 85,
+        "inventory_manifest_input_ok": 85,
+        "packaged_loose_output_ok": 85,
+        "packaged_asset_video_output_ok": 85,
+        "input_bytes_sum": 484012981,
+        "output_bytes_sum": 118386369,
+        "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "pack_digest_expected": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "error_rows": []
+      }
+    },
+    {
+      "id": "pipeline.a30_build_scripts",
+      "status": "MISMATCH",
+      "detail": "agent-30 handoff scripts present=['run_final_a13.sh', 'run_final_a50.sh', 'run.sh'] (closest surviving build-command copies; these target a48 independent builds with comment 'GNM-ON ELF be81fbd2', NOT the canonical a44 build): run_final_a13.sh exports PS4_ELF=\"$MY/elf/drunken_goddess.elf\" PS4_RENDER_PS4_GNM=\"ON\" PS4_EXTRA_FILE_LIST=\"$BASE/final_inputs/extra_files_313.tsv\" PS4_PREPARED_MOVIES_MANIFEST=\"$BASE/final_inputs/prepared_movies_manifest.uniform720.json\" PS4_PACKAGE_KEEP_EXTRACT=\"1\"; exports in run_final_a13.sh absent from reproduce.sh=['PS4_RENDER_PS4_GNM', 'PS4_PACKAGE_KEEP_EXTRACT', 'PS4_ELF', 'PS4_BUNDLE_DIR', 'PS4_EXTRA_FILE_LIST']; a30 ELFs={'elf/drunken_goddess.elf': ('be81fbd26f89', 8424520, False), 'elf_fixed/drunken_goddess.elf': ('f5f288edf3b9', 8424520, False)} (canonical ELF pin a1b86d9f 8561560 B); canonical a44 build script in tag tree=[]; manifest variants={'prepared_movies_manifest.uniform720.json': ('1251bc9d2c71', 292017, False), 'prepared_movies_manifest.uniform720.agent12-370f53cf.json': ('370f53cf05af', 292017, True)}; extra_files_313.agent12.tsv sha=235801ac2d1d bytes=40661 rows=313 equals reproduce inline=True pin_ok=True; plain extra_files_313.tsv sha=190d87308f92 bytes=40940 rows=313 pin_ok=True diff rows vs agent12=[181, 310] (host filename plain uniform720 vs agent12 uniform720.agent12-370f53cf, stage columns identical); handoff script paths use /c/dgps4-a30/work/p93_a48/tree while canonical build-info/package-report record p93_a44_final_p95p87 (path drift); incoming/a44 build-info/package-report/ELF match tag pins in release.metadata_hashes.",
+      "data": {
+        "a30_scripts": {
+          "run_final_a13.sh": {
+            "sha256": "b3ab1bf95bb757e624a9db5e08ec132ca374245cb9d2ccb242bcd61deaadd681",
+            "bytes": 1529,
+            "exports": {
+              "OO_PS4_TOOLCHAIN": "\"$TOOLCHAIN\"",
+              "OPENORBIS_VERSION": "\"v0.5.4\"",
+              "OPENORBIS_SHA256": "\"3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526\"",
+              "PS4_PACKAGE_MODE": "\"full\"",
+              "PS4_PACKAGE_DRY_RUN": "\"0\"",
+              "PS4_RENDER_PS4_GNM": "\"ON\"",
+              "PS4_PACKAGE_KEEP_EXTRACT": "\"1\"",
+              "PS4_CONTENT_ID": "\"IV0000-DGOD00001_00-DRUNKENGODDESS00\"",
+              "PS4_TITLE_ID": "\"DGOD00001\"",
+              "PS4_TITLE": "\"Drunken Goddess Reflux\"",
+              "PS4_VERSION": "\"1.00\"",
+              "PS4_SPLIT_RELEASE": "\"0\"",
+              "PS4_SPLIT_CHUNK_BYTES": "\"1992294400\"",
+              "PS4_ELF": "\"$MY/elf/drunken_goddess.elf\"",
+              "PS4_BUNDLE_DIR": "\"$BASE/bundle_v2\"",
+              "PS4_REFERENCE_DIR": "\"$TREE/analysis/bundle_v2\"",
+              "PS4_SHADER_DIR": "\"$MY/shaders\"",
+              "PS4_PREPARED_MOVIES_MANIFEST": "\"$BASE/final_inputs/prepared_movies_manifest.uniform720.json\"",
+              "PS4_EXTRA_FILE_LIST": "\"$BASE/final_inputs/extra_files_313.tsv\"",
+              "PS4_OUT_DIR": "\"$OUT\"",
+              "PS4_BUILD_ROOT": "\"$WORK\"",
+              "PYTHON": "\"python\""
+            },
+            "comments": [
+              "#!/usr/bin/env bash",
+              "# Agent-48 independent RUNTIME-COMPLETE staged PKG build with the FINAL integrated",
+              "# GNM-ON ELF be81fbd2 (ef7b95f4 + exact 5 p28 GNM files) using a30's staging patch.",
+              "# FINAL v2.1 321-extra single-file build (agent-13 prep, agent-30 RDP), run at 2027-01-01T00:00:34Z"
+            ]
+          },
+          "run_final_a50.sh": {
+            "sha256": "383931e418f1baedcf3899ceb765c111f9e30dd14eca187ad32c76ca34a7bf68",
+            "bytes": 1529,
+            "exports": {
+              "OO_PS4_TOOLCHAIN": "\"$TOOLCHAIN\"",
+              "OPENORBIS_VERSION": "\"v0.5.4\"",
+              "OPENORBIS_SHA256": "\"3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526\"",
+              "PS4_PACKAGE_MODE": "\"full\"",
+              "PS4_PACKAGE_DRY_RUN": "\"0\"",
+              "PS4_RENDER_PS4_GNM": "\"ON\"",
+              "PS4_PACKAGE_KEEP_EXTRACT": "\"1\"",
+              "PS4_CONTENT_ID": "\"IV0000-DGOD00001_00-DRUNKENGODDESS00\"",
+              "PS4_TITLE_ID": "\"DGOD00001\"",
+              "PS4_TITLE": "\"Drunken Goddess Reflux\"",
+              "PS4_VERSION": "\"1.00\"",
+              "PS4_SPLIT_RELEASE": "\"0\"",
+              "PS4_SPLIT_CHUNK_BYTES": "\"1992294400\"",
+              "PS4_ELF": "\"$MY/elf/drunken_goddess.elf\"",
+              "PS4_BUNDLE_DIR": "\"$BASE/bundle_v2\"",
+              "PS4_REFERENCE_DIR": "\"$TREE/analysis/bundle_v2\"",
+              "PS4_SHADER_DIR": "\"$MY/shaders\"",
+              "PS4_PREPARED_MOVIES_MANIFEST": "\"$BASE/final_inputs/prepared_movies_manifest.uniform720.json\"",
+              "PS4_EXTRA_FILE_LIST": "\"$BASE/final_inputs/extra_files_313.tsv\"",
+              "PS4_OUT_DIR": "\"$OUT\"",
+              "PS4_BUILD_ROOT": "\"$WORK\"",
+              "PYTHON": "\"python\""
+            },
+            "comments": [
+              "#!/usr/bin/env bash",
+              "# Agent-48 independent RUNTIME-COMPLETE staged PKG build with the FINAL integrated",
+              "# GNM-ON ELF be81fbd2 (ef7b95f4 + exact 5 p28 GNM files) using a30's staging patch.",
+              "# FINAL v2.1 321-extra single-file build (agent-13 prep, agent-30 RDP), run at 2027-01-01T00:00:34Z"
+            ]
+          },
+          "run.sh": {
+            "sha256": "57ef295a74917e081115ccea24e17dcd051d8ec4ed25ce83f79934f1d44c7a53",
+            "bytes": 1460,
+            "exports": {
+              "OO_PS4_TOOLCHAIN": "\"$TOOLCHAIN\"",
+              "OPENORBIS_VERSION": "\"v0.5.4\"",
+              "OPENORBIS_SHA256": "\"3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526\"",
+              "PS4_PACKAGE_MODE": "\"full\"",
+              "PS4_PACKAGE_DRY_RUN": "\"0\"",
+              "PS4_RENDER_PS4_GNM": "\"ON\"",
+              "PS4_PACKAGE_KEEP_EXTRACT": "\"1\"",
+              "PS4_CONTENT_ID": "\"IV0000-DGOD00001_00-DRUNKENGODDESS00\"",
+              "PS4_TITLE_ID": "\"DGOD00001\"",
+              "PS4_TITLE": "\"Drunken Goddess Reflux\"",
+              "PS4_VERSION": "\"1.00\"",
+              "PS4_SPLIT_RELEASE": "\"1\"",
+              "PS4_SPLIT_CHUNK_BYTES": "\"1992294400\"",
+              "PS4_ELF": "\"$MY/elf/drunken_goddess.elf\"",
+              "PS4_BUNDLE_DIR": "\"$BASE/bundle_v2\"",
+              "PS4_REFERENCE_DIR": "\"$TREE/analysis/bundle_v2\"",
+              "PS4_SHADER_DIR": "\"$MY/shaders\"",
+              "PS4_PREPARED_MOVIES_MANIFEST": "\"$TREE/analysis/video/prepared_movies_manifest.json\"",
+              "PS4_EXTRA_FILE_LIST": "\"$BASE/interim_extra_files.tsv\"",
+              "PS4_OUT_DIR": "\"$OUT\"",
+              "PS4_BUILD_ROOT": "\"$WORK\"",
+              "PYTHON": "\"python\""
+            },
+            "comments": [
+              "#!/usr/bin/env bash",
+              "# Agent-48 independent RUNTIME-COMPLETE staged PKG build with the FINAL integrated",
+              "# GNM-ON ELF be81fbd2 (ef7b95f4 + exact 5 p28 GNM files) using a30's staging patch.",
+              "# TEST/CANDIDATE artifact; not an official release and not uploaded."
+            ]
+          }
+        },
+        "a30_elves": {
+          "elf/drunken_goddess.elf": {
+            "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+            "bytes": 8424520,
+            "matches_canonical_elf_pin": false
+          },
+          "elf_fixed/drunken_goddess.elf": {
+            "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+            "bytes": 8424520,
+            "matches_canonical_elf_pin": false
+          }
+        },
+        "canonical_elf_pin": {
+          "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+          "bytes": 8561560
+        },
+        "a44_build_scripts_in_tag": [],
+        "manifest_variants": {
+          "prepared_movies_manifest.uniform720.json": {
+            "sha256": "1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9",
+            "bytes": 292017,
+            "matches_staged_manifest": false
+          },
+          "prepared_movies_manifest.uniform720.agent12-370f53cf.json": {
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017,
+            "matches_staged_manifest": true
+          }
+        },
+        "extra_files_tsv": {
+          "agent12": {
+            "sha256": "235801ac2d1d903fec488544516365f499b36a6d5a4cc4448a3ddea96d3ee52d",
+            "bytes": 40661,
+            "rows": 313,
+            "equals_reproduce_inline": true,
+            "matches_pin": true
+          },
+          "plain": {
+            "sha256": "190d87308f92813cafe42704a112ac21ed4e7e5e0e1bd44d90d94b69bc52d865",
+            "bytes": 40940,
+            "rows": 313,
+            "equals_reproduce_inline": false,
+            "matches_pin": true,
+            "diff_rows_vs_agent12": [
+              {
+                "row": 181,
+                "plain": [
+                  "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.json",
+                  "analysis/video/prepared_movies_manifest.json"
+                ],
+                "agent12": [
+                  "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+                  "analysis/video/prepared_movies_manifest.json"
+                ]
+              },
+              {
+                "row": 310,
+                "plain": [
+                  "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.json",
+                  "movies/prepared_movies_manifest.json"
+                ],
+                "agent12": [
+                  "C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+                  "movies/prepared_movies_manifest.json"
+                ]
+              }
+            ]
+          }
+        },
+        "run_final_a13_exports_absent_from_reproduce": [
+          "PS4_RENDER_PS4_GNM",
+          "PS4_PACKAGE_KEEP_EXTRACT",
+          "PS4_ELF",
+          "PS4_BUNDLE_DIR",
+          "PS4_EXTRA_FILE_LIST"
+        ]
+      }
+    }
+  ]
+}
