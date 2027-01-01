@@ -91,7 +91,10 @@ inline constexpr dg::core::EventType kReroll = 1021;
 // @2078 -> Result @3628). The Kismet asset has no local caller of Start
 // CoinFlip (@3275), so the host delivers the widget press as an explicit
 // session event; the 2.0 s WaitDelay is driven by StateMachine ticks/elapsed.
-inline constexpr dg::core::EventType kCoinFlipPressed = 1022;
+// ID 1023: 1022 is the F5 GameOver SkipGrowth event (agent-18 8898db4e
+// kGameOverSkipGrowth = 1022); reusing 1022 here would alias the coin-flip
+// press with SkipGrowth once F3/F4 and F5 are merged into one candidate.
+inline constexpr dg::core::EventType kCoinFlipPressed = 1023;
 
 // Core menu events reused so d07/r01 keep one mapping (d08 event.h).
 inline constexpr dg::core::EventType kConfirm = dg::core::event_type::kMenuConfirm;
