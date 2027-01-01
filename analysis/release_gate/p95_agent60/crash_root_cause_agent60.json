@@ -1,0 +1,137 @@
+{
+  "schema": "dgps4.p95.crash-root-cause.agent60/1",
+  "generated_utc": "2027-01-01T00:12:01Z",
+  "user_report": {
+    "download_page": "https://gofile.io/d/izfkEH6A",
+    "package_name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "symptom": "PS4 crash error when testing the interim TEST-ONLY package on console"
+  },
+  "interim_package_evidence": {
+    "source": "origin/agent-30/help-p93 report + analysis/release_gate/p93_agent30_interim_staging_manifest.json (318 extras, label TEST-INCOMPLETE-NOT-RELEASE, source_commit origin/agent-23/p91@6d4211a6)",
+    "extras_count": 318,
+    "extras_bytes": 190390187,
+    "by_category": {
+      "analysis": 181,
+      "assets": 1,
+      "shaders": 7,
+      "data": 43,
+      "movies": 86
+    },
+    "interim_elf": {
+      "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+      "bytes": 7950664,
+      "note": "p92 old p28-chain ELF, not final integrated ELF"
+    },
+    "staged_manifest_copies": {
+      "movies/prepared_movies_manifest.json": {
+        "present_in_interim": true,
+        "staged_bytes": 165744,
+        "staged_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "assets/prepared_movies_manifest.json": {
+        "present_in_interim": true,
+        "staged_bytes": 165744,
+        "staged_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "analysis/video/prepared_movies_manifest.json": {
+        "present_in_interim": true,
+        "staged_bytes": 165744,
+        "staged_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      }
+    },
+    "shaders_staged": [
+      "assets/shaders/clear.frag.sb",
+      "assets/shaders/dg_2d.frag.sb",
+      "assets/shaders/dg_2d.vert.sb",
+      "assets/shaders/dg_scene3d.frag.sb",
+      "assets/shaders/dg_scene3d.vert.sb",
+      "assets/shaders/tri_static.frag.sb",
+      "assets/shaders/tri_static.vert.sb"
+    ]
+  },
+  "root_cause_missing_boot_inputs": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "present_in_candidate": true,
+      "candidate_bytes": 119926,
+      "candidate_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "matches_pin": true,
+      "pin_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "pin_bytes": 119926,
+      "present_in_interim_318_staging": false
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "present_in_candidate": true,
+      "candidate_bytes": 8457,
+      "candidate_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "matches_pin": true,
+      "pin_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "pin_bytes": 8457,
+      "present_in_interim_318_staging": false
+    },
+    "analysis/video/video_inventory.json": {
+      "present_in_candidate": true,
+      "candidate_bytes": 491557,
+      "candidate_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "matches_pin": true,
+      "pin_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "pin_bytes": 491557,
+      "present_in_interim_318_staging": false
+    }
+  },
+  "candidate_repo_stale_manifest": {
+    "path": "analysis/video/prepared_movies_manifest.json",
+    "bytes": 165744,
+    "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "stale_action_policy_1df0c144": true
+  },
+  "required_final_package_pins": {
+    "expected_extras_count": 321,
+    "formula": "318 interim extras + 3 missing boot-required files",
+    "final_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "final_elf_bytes": 8424520,
+    "regenerated_uniform720_prepared_manifest_sha256": "4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+    "regenerated_manifest_bytes": 292017,
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "shader_manifest_bytes": 3059,
+    "shader_sb_count": 7,
+    "shader_dir": "/app0/assets/shaders",
+    "boot_files": [
+      "analysis/gameplay/blueprint_probe.json",
+      "analysis/gameplay/extracted/event_scripts/title.json",
+      "analysis/video/video_inventory.json"
+    ],
+    "single_file_no_split_parts": true
+  },
+  "stale_p93_committed_evidence": {
+    "source": "reports/evidence/p93/release_metadata/build-info.txt + verify_p30_release_v21_artifact.json",
+    "pkg_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+    "pkg_bytes": 2578644992,
+    "split_release": 1,
+    "extra_asset_file_count": 8,
+    "pkg_extract_checked_files": 108,
+    "verifier_pass": "161/161 (mode=release on stale split 8-extra candidate, not a delivered final single-file package)"
+  },
+  "host_boot_failure_evidence": {
+    "source": "origin/agent-13/help-p93 report (empirical host dg_boot_slice_cli run) and committed agent-21 crash gate JSON (origin/agent-21/help-p95 analysis/release_gate/p95_round4_crash_gate_agent21.json, 12/15 PASS, 3 final-pkg checks pending)",
+    "interim_318_closure": "fails AssetMissing: Boot.umap (ticks=1, assets 0/12)",
+    "fixed_321_closure": "ok=true, reached_title=true, assets 12/12; agent-21 fixed-root closure 50/50",
+    "controls": "no-title fails AssetMissing: CS_Title_NewGame; no-video-inventory fails MediaPlaybackFailed Movie/Logo/T_PRERENDER_OP_EN.mp4"
+  },
+  "verdict": {
+    "root_cause": "Interim TEST package /app0 staging is missing exactly three boot-required analysis files (blueprint_probe.json, extracted/event_scripts/title.json, video_inventory.json) and stages the stale action-policy prepared_movies_manifest 1df0c144 instead of the regenerated uniform720 manifest 4525faa9; RuntimeEngine/BootSlice is fail-closed (allow_missing_assets=false), so boot fails at Boot.umap/asset load on host and no title/game flow is reached.",
+    "root_cause_confidence": "confirmed_by_package_staging_manifest_pin_audit_and_host_boot_slice_empirical_tests",
+    "ps4_console_log_captured": false,
+    "ps4_console_note": "No PS4 device logcat/crash dump was available to this helper; console crash text is user-reported and consistent with the fail-closed boot path but not independently captured on console.",
+    "final_package_fix_verified": false,
+    "verified_on_ps4": false,
+    "final_package_status": "ABSENT: no ps4-fake-pkg-v2.1 tag/release or final single-file artifact exists as of generated_utc",
+    "remaining_verification": [
+      "Build and publish the final single-file v2.1 PKG with 321 extras, the 3 boot pins, regenerated uniform720 manifest 4525faa9 (292,017 B), 7 shaders manifest 8cfd506e (3,059 B), final ELF be81fbd2.",
+      "Run independent live download verifier + verify_p30_release artifact/live + extract-root audit (3 boot hashes, uniform720 manifest, shaders, no stale 1df0c144).",
+      "Run tools/ps4/p95/agent60/rerun_final_gate.py with --final-delivery-json/--final-extract-root/--require-final-package.",
+      "Install on PS4 (GoldHEN) and verify boot reaches title / no crash; record 12 hardware gates only from real console evidence."
+    ]
+  }
+}

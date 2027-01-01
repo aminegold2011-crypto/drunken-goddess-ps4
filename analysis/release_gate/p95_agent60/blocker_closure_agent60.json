@@ -1,0 +1,142 @@
+{
+  "schema": "dgps4.p95.blocker-closure.agent60/1",
+  "generated_utc": "2027-01-01T00:12:01Z",
+  "candidate_head": "a900566a502579624460917ada274978ec62195b",
+  "candidate_branch": "origin/agent-2/p95",
+  "baseline": {
+    "source": "p85 final verdict (15 blockers)",
+    "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+  },
+  "summary": {
+    "total": 15,
+    "closed_on_candidate": 6,
+    "remaining": 9,
+    "closed_ids": [
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09"
+    ],
+    "remaining_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15"
+    ],
+    "note": "B13 is reconciled on the p95 candidate tree but origin/main still lacks it and fresh doc_claim_audit_agent8 --strict exits 2 (wave5_deliverables_merged_on_tree false because root RELEASE_NOTES.md is absent while docs/RELEASE_NOTES.md exists); counted REMAINING conservatively."
+  },
+  "blockers": [
+    {
+      "id": "B01",
+      "component": "release_artifacts",
+      "status": "REMAINING",
+      "prior": "published PKG v2 embeds p21 ELF 796913c1; v2.1 repack required",
+      "fresh_evidence": "GitHub API releases: only ps4-fake-pkg-v2.0 (7 assets, prerelease) etc.; no ps4-fake-pkg-v2.1 tag/release. p93 committed verify 161/161 is for stale split 8-extra PKG 50899a05 (2,578,644,992 B, split_release=1, extra_asset_file_count=8). No final single-file v2.1 artifact found."
+    },
+    {
+      "id": "B02",
+      "component": "release_artifacts",
+      "status": "REMAINING",
+      "prior": "0/12 console hardware sign-off gates PASS (all PENDING)",
+      "fresh_evidence": "docs/ps4/release_signoff.md 12/12 PENDING; release_truth_gate rc3 PENDING (0 verified PASS, 0 truth errors, device selftest 116/116); no console run dir."
+    },
+    {
+      "id": "B03",
+      "component": "parity_original",
+      "status": "REMAINING",
+      "prior": "0 original golden traces / 0 real original-vs-port screenshot pairs",
+      "fresh_evidence": "Partially addressed: analysis/parity/p89_live_original_capture_a34.json has real original capture (66 original screenshots) and p89 has 3 source=original goldens; but p89_port_vs_original verdict ORIGINAL_PARITY_GAP: exact 0/6, runtime 0/6, semantic 0/6, port screenshots 0 vs original 66."
+    },
+    {
+      "id": "B04",
+      "component": "parity_original",
+      "status": "CLOSED",
+      "prior": "p14 parity tool not merged; original game cache absent",
+      "fresh_evidence": "tools/parity/ merged (capture.py, diff.py, goldens.py, imgdiff.py, import_original_capture.py, make_fixtures.py, etc.) with tools/parity/goldens/manifest.json; p89_gate_report coverage_ok true, entries_total 9, gate_entries_passed 6, loaded_only 3; p89 original capture evidence committed. Original cache is not needed on agent-60 host for gate; capture evidence is in repo."
+    },
+    {
+      "id": "B05",
+      "component": "no_placeholder",
+      "status": "CLOSED_ON_CANDIDATE_BUNDLE_REFRESH_REQUIRED",
+      "prior": "44 blocker + 41 warning findings remain (85 total)",
+      "fresh_evidence": "Fresh check_wave5_no_placeholders.py --root . --strict rc0 PASS: 0 blockers, 0 warnings, 0 findings, 0/10 rules triggered, 290 files scanned (analysis/release_gate/p95_agent60/wave5_no_placeholders.json). Committed p85 evidence bundle still records FAIL 85 findings; p95 must regenerate bundle/components."
+    },
+    {
+      "id": "B06",
+      "component": "p28_runtime",
+      "status": "CLOSED",
+      "prior": "origin/agent-13/p28 WIP with no reports/tasks/p28.md",
+      "fresh_evidence": "reports/tasks/p28.md present (11,758 B) on candidate; p28 runtime modules integrated."
+    },
+    {
+      "id": "B07",
+      "component": "p28_runtime",
+      "status": "CLOSED",
+      "prior": "ps4_entry.cpp does not wire RuntimeEngine; entry audit 2/10",
+      "fresh_evidence": "src/ps4_app/ps4_entry.cpp includes ps4_app/runtime_engine.h (line 49), holds RuntimeEngine* (line 197), configures RuntimeEngineConfig (line 443), constructs RuntimeEngine (line 476), binds bridge.engine (line 477); dg_ps4_runtime_engine_tests, dg_ps4_entry_real_flow_tests, dg_ps4_runtime_entry_flow_tests, dg_runtime_app_tests all pass in 197/197 ctest."
+    },
+    {
+      "id": "B08",
+      "component": "p28_runtime",
+      "status": "CLOSED",
+      "prior": "RuntimeStateTelemetry, bcs_runtime, scene3d, bcs_save absent from candidate",
+      "fresh_evidence": "src/ps4_app/runtime_state_telemetry.{h,cpp}, src/runtime/bcs_runtime.cpp, src/save/src/bcs_save.cpp, src/render/ps4/gnm_scene3d*.{h,cpp} present in candidate tree."
+    },
+    {
+      "id": "B09",
+      "component": "p28_runtime",
+      "status": "CLOSED",
+      "prior": "no runtime_engine.* or docs/ps4/runtime_entry_v2.md; agent-9 host test not integrated",
+      "fresh_evidence": "src/ps4_app/runtime_engine.{h,cpp}, docs/ps4/runtime_entry_v2.md, tests/ps4_app/test_runtime_real_flow.cpp, test_entry_real_flow.cpp, test_runtime_engine.cpp, test_runtime_entry_flow.cpp present; 197/197 ctest PASS."
+    },
+    {
+      "id": "B10",
+      "component": "p30_release",
+      "status": "REMAINING",
+      "prior": "v2.1 repack with final p29+p28 runtime required",
+      "fresh_evidence": "Same as B01: no final single-file v2.1 release/tag/artifact; committed p93 split candidate is stale (8 extras, pkg 50899a05); verify_p30_release --reference-dir analysis/bundle_v2 PASS 37/37 only validates reference metadata."
+    },
+    {
+      "id": "B11",
+      "component": "p30_release",
+      "status": "REMAINING",
+      "prior": "agent-4/p30 @75e5882 unmerged into main",
+      "fresh_evidence": "origin/agent-4/p30 @75e58829 is not an ancestor of candidate a900566a or origin/main c695d93; its report blob and tooling/reference content are present on candidate (reports/tasks/p30.md, analysis/bundle_v2/reference.json+manifest.json, scripts/ps4/bundle_reference.py; reference verify 37/37 PASS). Final integration merge into main + ancestry record still required."
+    },
+    {
+      "id": "B12",
+      "component": "docs_claims",
+      "status": "REMAINING",
+      "prior": "0/12 console gates PASS; 12 PENDING with no PS4 hardware evidence",
+      "fresh_evidence": "Same as B02: 12/12 PENDING, truth gate rc3 PENDING, no console evidence."
+    },
+    {
+      "id": "B13",
+      "component": "docs_claims",
+      "status": "REMAINING",
+      "prior": "docs/register reconciliation branch-local; origin/main retains stale wave-4 claims",
+      "fresh_evidence": "Candidate has docs/RELEASE_NOTES.md, docs/ps4/runtime_entry_v2.md, reports/tasks/p94.md; origin/main c695d93 lacks them (git cat-file exit 128). Fresh doc_claim_audit_agent8 --strict rc2: stale_claims 0, links 405/405, register artifacts 15/15, but hard check wave5_deliverables_merged_on_tree FAILS because it expects root RELEASE_NOTES.md (candidate added docs/RELEASE_NOTES.md). 12 signoff rows PENDING and OPEN_GAPS_ON_MAIN also blockers."
+    },
+    {
+      "id": "B14",
+      "component": "docs_claims",
+      "status": "REMAINING",
+      "prior": "66-items dispositions: 37 partially addressed, 7 still open, 9 resolved on branch only, 6 hardware pending",
+      "fresh_evidence": "analysis/release_gaps.json still has 66 placeholder/unknown items (13 placeholder, 26 unknown, 5 assumption, 9 unwired, 5 limitation, 4 missing, 4 drift), 11/15 subsystems partial, 0/12 hardware gates pass; fresh doc_claim_audit reports OPEN_GAPS_ON_MAIN."
+    },
+    {
+      "id": "B15",
+      "component": "docs_claims",
+      "status": "REMAINING",
+      "prior": "wave-5 parity vs original and no-placeholder criteria unmet",
+      "fresh_evidence": "No-placeholder half now passes live strict scan (0/290 files); parity half remains ORIGINAL_PARITY_GAP (0/6 exact/runtime/semantic, 0 port screenshots vs 66 original); release_gaps register still 66 open items."
+    }
+  ]
+}

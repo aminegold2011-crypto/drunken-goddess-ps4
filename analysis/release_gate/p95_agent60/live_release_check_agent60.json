@@ -1,0 +1,80 @@
+{
+  "schema": "dgps4.p95.live-release-check.agent60/1",
+  "generated_utc": "2027-01-01T00:12:01Z",
+  "github_releases": [
+    {
+      "tag": "ps4-fake-pkg-v2.0",
+      "name": "ps4-fake-pkg-v2.0 (full-asset unsigned fake PKG)",
+      "published": "2026-12-30T14:24:03Z",
+      "assets": 7,
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag": "bundle-uniform720-v2",
+      "name": "bundle-uniform720-v2 (uniform720 x13 asset bundle)",
+      "published": "2026-12-30T14:44:14Z",
+      "assets": 102,
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag": "ps4-fake-pkg-v1.0",
+      "name": "ps4-fake-pkg-v1.0 (full-asset unsigned fake PKG)",
+      "published": "2026-12-29T22:36:33Z",
+      "assets": 5,
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag": "originals",
+      "name": "Original UE5 core archive (canonical input)",
+      "published": "2026-12-29T09:35:22Z",
+      "assets": 1,
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag": "bundle-uniform720-v1",
+      "name": "bundle-uniform720-v1 (uniform720 x12 asset bundle)",
+      "published": "2026-12-29T22:31:25Z",
+      "assets": 102,
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag": "agent-state",
+      "name": "Agent state checkpoints",
+      "published": "2026-12-29T10:18:58Z",
+      "assets": 285,
+      "prerelease": true,
+      "draft": false
+    }
+  ],
+  "release_tags": [
+    "agent-state",
+    "bundle-uniform720-v1",
+    "bundle-uniform720-v2",
+    "originals",
+    "ps4-fake-pkg-v1.0",
+    "ps4-fake-pkg-v2.0"
+  ],
+  "git_tags": [
+    "agent-state",
+    "bundle-uniform720-v1",
+    "bundle-uniform720-v2",
+    "originals",
+    "ps4-fake-pkg-v1.0",
+    "ps4-fake-pkg-v2.0"
+  ],
+  "has_ps4_fake_pkg_v21_tag": false,
+  "has_ps4_fake_pkg_v21_release": false,
+  "branch_heads": {
+    "agent-2/p95": "a900566a502579624460917ada274978ec62195b",
+    "agent-4/p30": "75e58829e1b0ba9230b0bef297bdadaef59a6fe2",
+    "agent-51/p93": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+    "main": "c695d93cfa1d169a58234315fee9f743e4204e69"
+  },
+  "final_v21_single_file_artifact_found": false,
+  "conclusion": "No ps4-fake-pkg-v2.1 tag/release exists (latest PKG release is ps4-fake-pkg-v2.0, prerelease, 7 assets); final single-file v2.1 PKG is absent. p95 stays BLOCKED."
+}

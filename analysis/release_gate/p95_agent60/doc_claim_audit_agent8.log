@@ -1,0 +1,19 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe C:\dgps4-a60\work\p95-agent60\tools\ps4\release_gate\doc_claim_audit_agent8.py --repo-root . --out C:\dgps4-a60\repo\analysis\release_gate\p95_agent60\doc_audit_agent8.json --strict
+[exit 2] 2027-01-01T00:11:16Z -> 2027-01-01T00:11:17Z
+DOC CLAIM AUDIT (agent-8, p85 S5b) tree=a900566 docs=7
+verdict=BLOCKED_NOT_RELEASE_READY release_ready=False
+stale_claims=0 by_severity={'high': 0, 'medium': 0, 'low': 0} archived_ignored=2
+release_gaps_archive detected=True range=[3, 797]
+doc_64hex occ=74 matched_repo=27 historical_archive=0 historical_artifact=0 external_or_drift=47 unresolved=0
+register_artifacts_match=15/15 release_gaps_md_table_match=15/15
+links checked=405 missing=0
+signoff rows=12 statuses={'PENDING': 12} device_testing_rows=10 non_pending=0
+gap_register_checks=True base_commit_distance=271
+p_task_reports_on_tree=51 p_done_refs=93/95 missing=['p93', 'p95']
+checks: all_audited_docs_present=PASS no_unresolved_64hex_hashes=PASS register_artifacts_all_match=PASS all_markdown_links_resolve=PASS signoff_12_gates_all_pending_consistent=PASS device_testing_on_console_all_pending=PASS gap_register_internally_consistent=PASS wave5_deliverables_merged_on_tree=FAIL
+blockers:
+  - WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (a900566); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.
+  - OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.
+  - HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence).
+wrote C:\dgps4-a60\repo\analysis\release_gate\p95_agent60\doc_audit_agent8.json (44551 bytes sha256=ce84324eef0eb246abf3ca8e8a4b2106edf3fd54816969192a862ded861e5105)
+

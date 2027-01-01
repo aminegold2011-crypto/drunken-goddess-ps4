@@ -1,0 +1,31 @@
+{
+  "schema": "dgps4.p95.host-build-ctest.agent60/1",
+  "generated_utc": "2027-01-01T00:12:01Z",
+  "candidate_head": "a900566a502579624460917ada274978ec62195b",
+  "command": "pwsh -NoProfile -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a60\\work\\build-a60-p95",
+  "exit_code": 0,
+  "elapsed_seconds": 593.8,
+  "compiler": "GNU 14.2.0",
+  "configure_seconds": 8.8,
+  "build_steps_total": 655,
+  "ctest": {
+    "percent_passed": 100,
+    "failed": 0,
+    "total": 197
+  },
+  "ctest_seconds": 52.06,
+  "log": {
+    "file": "host_build_ctest.log",
+    "bytes": 127270,
+    "sha256": "69993d759b0fe6372eae35b5ce8e304324f865268d7b6e829affc10964c0d212"
+  },
+  "build_dir_external": "C:\\dgps4-a60\\work\\build-a60-p95",
+  "test_names_include": [
+    "dg_ps4_runtime_engine_tests",
+    "dg_ps4_entry_real_flow_tests",
+    "dg_ps4_runtime_entry_flow_tests",
+    "dg_runtime_app_tests"
+  ],
+  "build_steps_last_numbered": 654,
+  "ninja_exit_code": 0
+}

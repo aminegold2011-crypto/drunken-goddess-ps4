@@ -1,0 +1,1163 @@
+== configure ==
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/mingw64/bin/c++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a60/work/p95-agent60/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API - Success
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (8.8s)
+-- Generating done (1.1s)
+-- Build files have been written to: C:/dgps4-a60/work/build-a60-p95
+== build ==
+[0/2] Re-checking globbed directories...
+[1/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_ffmpeg_hook.cpp.obj
+[2/655] Building CXX object src/video/CMakeFiles/dg_video.dir/audio_clock.cpp.obj
+[3/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_audio_clock.cpp.obj
+[4/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_openh264_hook.cpp.obj
+[5/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_decode_hook.cpp.obj
+[6/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_frame_pacer.cpp.obj
+[7/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_timing.cpp.obj
+[8/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_video_decoder_selection.cpp.obj
+[9/655] Building CXX object src/video/CMakeFiles/dg_video.dir/mp4_demuxer.cpp.obj
+[10/655] Building CXX object src/video/CMakeFiles/dg_video.dir/video_convert.cpp.obj
+[11/655] Building CXX object src/video/CMakeFiles/dg_video.dir/host_sources.cpp.obj
+[12/655] Building CXX object src/video/CMakeFiles/dg_video.dir/video_types.cpp.obj
+[13/655] Building CXX object src/video/CMakeFiles/dg_video.dir/video_uploader.cpp.obj
+[14/655] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout.cpp.obj
+[15/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/crc32.cpp.obj
+[16/655] Building CXX object src/video/CMakeFiles/dg_video.dir/video_player.cpp.obj
+[17/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/inflate.cpp.obj
+[18/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/sha256.cpp.obj
+[19/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/manifest_json.cpp.obj
+[20/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/dgpack.cpp.obj
+[21/655] Building CXX object src/render/CMakeFiles/dg_render.dir/renderer.cpp.obj
+[22/655] Building CXX object src/video/CMakeFiles/dg_video.dir/host_mp4_source.cpp.obj
+[23/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_registry.cpp.obj
+[24/655] Building CXX object src/render/CMakeFiles/dg_render.dir/image_io.cpp.obj
+In file included from C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/x86_64-w64-mingw32/bits/c++allocator.h:33,
+                 from C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/allocator.h:46,
+                 from C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/string:43,
+                 from C:/dgps4-a60/work/p95-agent60/src/render/image_io.h:6,
+                 from C:/dgps4-a60/work/p95-agent60/src/render/image_io.cpp:1:
+In member function 'void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = unsigned char]',
+    inlined from 'constexpr void std::allocator< <template-parameter-1-1> >::deallocate(_Tp*, std::size_t) [with _Tp = unsigned char]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/allocator.h:208:35,
+    inlined from 'static constexpr void std::allocator_traits<std::allocator<_CharT> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = unsigned char]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/alloc_traits.h:513:23,
+    inlined from 'constexpr std::vector<_Tp, _Alloc>::_M_realloc_append(_Args&& ...)::_Guard::~_Guard() [with _Args = {unsigned char}; _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/vector.tcc:616:18,
+    inlined from 'constexpr void std::vector<_Tp, _Alloc>::_M_realloc_append(_Args&& ...) [with _Args = {unsigned char}; _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/vector.tcc:688:7,
+    inlined from 'constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {unsigned char}; _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/vector.tcc:123:21,
+    inlined from 'constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/stl_vector.h:1301:21,
+    inlined from 'std::vector<unsigned char> dg::render::encode_png(const uint8_t*, uint32_t, uint32_t)' at C:/dgps4-a60/work/p95-agent60/src/render/image_io.cpp:131:17:
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/new_allocator.h:172:33: warning: 'void operator delete(void*, std::size_t)' called on pointer '<unknown>' with nonzero offset [1, 9223372036854775807] [-Wfree-nonheap-object]
+  172 |         _GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+      |                                 ^
+In member function '_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = unsigned char]',
+    inlined from 'constexpr _Tp* std::allocator< <template-parameter-1-1> >::allocate(std::size_t) [with _Tp = unsigned char]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/allocator.h:196:40,
+    inlined from 'static constexpr _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = unsigned char]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/alloc_traits.h:478:28,
+    inlined from 'constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/stl_vector.h:380:33,
+    inlined from 'constexpr void std::vector<_Tp, _Alloc>::reserve(size_type) [with _Tp = unsigned char; _Alloc = std::allocator<unsigned char>]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/vector.tcc:79:33,
+    inlined from 'std::vector<unsigned char> dg::render::encode_png(const uint8_t*, uint32_t, uint32_t)' at C:/dgps4-a60/work/p95-agent60/src/render/image_io.cpp:130:15:
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/new_allocator.h:151:55: note: returned from 'void* operator new(std::size_t)'
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                       ^
+[25/655] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_manifest.cpp.obj
+[26/655] Linking CXX static library lib\libdg_video.a
+[27/655] Building CXX object src/render/CMakeFiles/dg_render.dir/null_backend.cpp.obj
+[28/655] Building CXX object src/render/CMakeFiles/dg_render.dir/texture_decode.cpp.obj
+[29/655] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_device_ps4.cpp.obj
+[30/655] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_vulkan_hooks.cpp.obj
+[31/655] Linking CXX static library lib\libdgpack.a
+[32/655] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gcm_hooks.cpp.obj
+[33/655] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_backend.cpp.obj
+[34/655] Building CXX object src/text/CMakeFiles/dg_text.dir/utf8.cpp.obj
+[35/655] Building CXX object src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj
+[36/655] Building CXX object src/text/CMakeFiles/dg_text.dir/unicode.cpp.obj
+[37/655] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_video_presenter.cpp.obj
+[38/655] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_error.cpp.obj
+[39/655] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_language.cpp.obj
+[40/655] Building CXX object src/text/CMakeFiles/dg_text.dir/json_lite.cpp.obj
+[41/655] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_validation.cpp.obj
+[42/655] Building CXX object src/CMakeFiles/dg_core_state.dir/core/event_queue.cpp.obj
+[43/655] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_formatter.cpp.obj
+[44/655] Building CXX object src/text/CMakeFiles/dg_text.dir/line_wrap.cpp.obj
+[45/655] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_runtime.cpp.obj
+[46/655] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_table.cpp.obj
+[47/655] Building CXX object src/CMakeFiles/dg_core_state.dir/core/game_loop.cpp.obj
+[48/655] Building CXX object src/CMakeFiles/dg_core_state.dir/core/placeholder_states.cpp.obj
+[49/655] Building CXX object src/CMakeFiles/dg_core_state.dir/core/state_machine.cpp.obj
+[50/655] Building CXX object src/CMakeFiles/dg_core_state.dir/core/headless_host.cpp.obj
+[51/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/utf8.cpp.obj
+[52/655] Linking CXX static library lib\libdg_render.a
+[53/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_stack.cpp.obj
+[54/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/glyph_atlas.cpp.obj
+[55/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/software_quad_sink.cpp.obj
+[56/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/text_renderer.cpp.obj
+[57/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_json.cpp.obj
+[58/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_parse.cpp.obj
+[59/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_face.cpp.obj
+[60/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_model.cpp.obj
+[61/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_native_overkill_bonus.cpp.obj
+[62/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_catalog.cpp.obj
+[63/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_layout_engine.cpp.obj
+[64/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_extracted.cpp.obj
+[65/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_renderer.cpp.obj
+[66/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_title_state_agent12.cpp.obj
+[67/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_runtime.cpp.obj
+[68/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_navigation.cpp.obj
+[69/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_animation.cpp.obj
+[70/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_runtime_content.cpp.obj
+[71/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/x07_bundle.cpp.obj
+[72/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_flow_runtime.cpp.obj
+[73/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/system_fonts.cpp.obj
+[74/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/d04_render_sink.cpp.obj
+[75/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/ui_bindings.cpp.obj
+[76/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/ui2d_scene.cpp.obj
+[77/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/ui_texture_index.cpp.obj
+[78/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/dg_texture_library.cpp.obj
+[79/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/screen_manager.cpp.obj
+[80/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file.cpp.obj
+[81/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/real_screen_renderer.cpp.obj
+[82/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform.cpp.obj
+[83/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_manifest.cpp.obj
+[84/655] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_runtime.cpp.obj
+[85/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library.cpp.obj
+[86/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal.cpp.obj
+[87/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer.cpp.obj
+[88/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths.cpp.obj
+[89/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window.cpp.obj
+[90/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform_win32.cpp.obj
+[91/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file_win32.cpp.obj
+[92/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths_win32.cpp.obj
+[93/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer_win32.cpp.obj
+[94/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library_win32.cpp.obj
+[95/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_types.cpp.obj
+[96/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal_win32.cpp.obj
+[97/655] Linking CXX static library lib\libdg_text.a
+[98/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/thread_win32.cpp.obj
+[99/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_clip.cpp.obj
+[100/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_stream.cpp.obj
+[101/655] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window_win32.cpp.obj
+[102/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/mixer.cpp.obj
+[103/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_backend.cpp.obj
+[104/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_io.cpp.obj
+[105/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out.cpp.obj
+[106/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out_fake.cpp.obj
+[107/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_runtime.cpp.obj
+[108/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_manifest.cpp.obj
+[109/655] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_controller.cpp.obj
+[110/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/json.cpp.obj
+In file included from C:/dgps4-a60/work/p95-agent60/src/save/include/dg/save/json.hpp:11,
+                 from C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp:1:
+In lambda function,
+    inlined from 'constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = __detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Args = {std::nullptr_t&, integral_constant<long long unsigned int, 0>}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/invoke.h:61:36,
+    inlined from 'constexpr typename std::__invoke_result<_Functor, _ArgTypes>::type std::__invoke(_Callable&&, _Args&& ...) [with _Callable = __detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Args = {std::nullptr_t&, integral_constant<long long unsigned int, 0>}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/invoke.h:96:40,
+    inlined from 'static constexpr decltype(auto) std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<_Result_type (*)(_Visitor, _Variants ...)>, std::integer_sequence<long long unsigned int, __indices ...> >::__visit_invoke(_Visitor&&, _Variants ...) [with _Result_type = std::__detail::__variant::__variant_idx_cookie; _Visitor = std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>&&; _Variants = {std::variant<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&}; long long unsigned int ...__indices = {0}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:1049:17,
+    inlined from 'constexpr decltype(auto) std::__do_visit(_Visitor&&, _Variants&& ...) [with _Result_type = __detail::__variant::__variant_idx_cookie; _Visitor = __detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Variants = {variant<std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >&}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:1816:5,
+    inlined from 'constexpr void std::__detail::__variant::__raw_idx_visit(_Visitor&&, _Variants&& ...) [with _Visitor = _Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Variants = {std::variant<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:184:44,
+    inlined from 'constexpr std::__detail::__variant::_Move_assign_base<<anonymous>, _Types>& std::__detail::__variant::_Move_assign_base<<anonymous>, _Types>::operator=(std::__detail::__variant::_Move_assign_base<<anonymous>, _Types>&&) [with bool <anonymous> = false; _Types = {std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > >}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:718:28,
+    inlined from 'constexpr std::__detail::__variant::_Variant_base<_Types>& std::__detail::__variant::_Variant_base<_Types>::operator=(std::__detail::__variant::_Variant_base<_Types>&&) [with _Types = {std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > >}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:779:22,
+    inlined from 'constexpr std::variant<_Types>& std::variant<_Types>::operator=(std::variant<_Types>&&) [with _Types = {std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > >}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:1434:16,
+    inlined from 'constexpr dg::save::Json& dg::save::Json::operator=(dg::save::Json&&)' at C:/dgps4-a60/work/p95-agent60/src/save/include/dg/save/json.hpp:19:7,
+    inlined from 'static dg::save::Result<T> dg::save::Result<T>::success(T) [with T = dg::save::Json]' at C:/dgps4-a60/work/p95-agent60/src/save/include/dg/save/error.hpp:70:18,
+    inlined from 'dg::save::Result<dg::save::Json> dg::save::{anonymous}::Parser::parse.constprop()' at C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp:141:54:
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:725:48: warning: '*(std::nullptr_t*)((char*)&<unnamed> + offsetof(dg::save::Json, dg::save::Json::data_.std::variant<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Variant_base<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Copy_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Move_ctor_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Copy_ctor_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Variant_storage<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::_M_u))' may be used uninitialized [-Wmaybe-uninitialized]
+  725 |                   __variant::__get<__j>(*this) = std::move(__rhs_mem);
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp: In member function 'dg::save::Result<dg::save::Json> dg::save::{anonymous}::Parser::parse.constprop()':
+C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp:141:37: note: '<anonymous>' declared here
+  141 |         return Result<Json>::success(std::move(value));
+      |                ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+[111/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/save_io.cpp.obj
+[112/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/codec.cpp.obj
+[113/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/dgrs.cpp.obj
+[114/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings.cpp.obj
+[115/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/game_user_settings.cpp.obj
+[116/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings_store.cpp.obj
+[117/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/paths.cpp.obj
+[118/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/store.cpp.obj
+[119/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_paths.cpp.obj
+[120/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gameplay.cpp.obj
+[121/655] Linking CXX static library lib\libdg_core_state.a
+[122/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gvas.cpp.obj
+[123/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_settings_ini.cpp.obj
+[124/655] Linking CXX static library lib\libdg_ui.a
+[125/655] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_save.cpp.obj
+[126/655] Building CXX object src/CMakeFiles/dg_boot_sequence.dir/gameplay/boot_sequence.cpp.obj
+[127/655] Linking CXX static library lib\libdg_platform.a
+[128/655] Linking CXX static library lib\libdg_audio.a
+[129/655] Linking CXX static library lib\libdg_save.a
+[130/655] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_atlas_reader.cpp.obj
+[131/655] Linking CXX static library lib\libdg_boot_sequence.a
+[132/655] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/audio_master_clock.cpp.obj
+[133/655] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_catalog.cpp.obj
+[134/655] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/video_clock_bridge.cpp.obj
+[135/655] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/platform_timer.cpp.obj
+[136/655] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/renderer_video_uploader.cpp.obj
+[137/655] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/runtime_integration.cpp.obj
+[138/655] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/presentation_scheduler.cpp.obj
+[139/655] Building CXX object src/gameplay/CMakeFiles/dg_search_p16_agent39.dir/p16_agent39_level_data.cpp.obj
+[140/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/json.cpp.obj
+[141/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/model.cpp.obj
+[142/655] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/loc_ui_runtime.cpp.obj
+[143/655] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/paths.cpp.obj
+[144/655] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/language.cpp.obj
+[145/655] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui_boot.dir/loc_ui_boot.cpp.obj
+[146/655] Linking CXX static library lib\libdg_loc_ui.a
+[147/655] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/boot_adapter.cpp.obj
+[148/655] Building CXX object src/input/CMakeFiles/dg_input.dir/actions.cpp.obj
+[149/655] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/slot.cpp.obj
+[150/655] Building CXX object src/input/CMakeFiles/dg_input.dir/deadzone.cpp.obj
+[151/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/loader.cpp.obj
+[152/655] Building CXX object src/input/CMakeFiles/dg_input.dir/input_manager.cpp.obj
+[153/655] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_core.cpp.obj
+[154/655] Building CXX object src/input/CMakeFiles/dg_input.dir/mappings.cpp.obj
+[155/655] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_integration.cpp.obj
+[156/655] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_pad_hook.cpp.obj
+[157/655] Building CXX object src/input/CMakeFiles/dg_input.dir/raw_input.cpp.obj
+[158/655] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service.cpp.obj
+[159/655] Building CXX object src/input/CMakeFiles/dg_input.dir/scripted_backend.cpp.obj
+[160/655] Building CXX object src/CMakeFiles/dg_core.dir/core/version.cpp.obj
+[161/655] Building CXX object src/gameplay/CMakeFiles/dg_search_collection.dir/search_collection.cpp.obj
+[162/655] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/service.cpp.obj
+[163/655] Building CXX object src/CMakeFiles/dg_core.dir/core/log.cpp.obj
+[164/655] Building CXX object src/CMakeFiles/dg_core.dir/core/cli.cpp.obj
+[165/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/command_table.cpp.obj
+[166/655] Building CXX object src/CMakeFiles/dg_core.dir/core/selftest.cpp.obj
+[167/655] Building CXX object src/CMakeFiles/dg_core.dir/core/app_telemetry.cpp.obj
+[168/655] Building CXX object src/CMakeFiles/dg_core.dir/core/telemetry.cpp.obj
+[169/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/script.cpp.obj
+[170/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_condition_classes.cpp.obj
+[171/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_core_handlers.cpp.obj
+[172/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/vm.cpp.obj
+[173/655] Building CXX object src/CMakeFiles/dg_bar_rules.dir/gameplay/bar_rules.cpp.obj
+[174/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_handlers.cpp.obj
+[175/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_state_handlers.cpp.obj
+[176/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_cbs_control.cpp.obj
+[177/655] Linking CXX static library lib\libdg_gameplay_data.a
+[178/655] Linking CXX static library lib\libdg_avsync.a
+[179/655] Linking CXX static library lib\libdg_search_collection.a
+[180/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_vm.cpp.obj
+[181/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_rules.dir/rules/rules.cpp.obj
+[182/655] Linking CXX static library lib\libdg_search_p16_agent39.a
+[183/655] Building CXX object src/gameplay/CMakeFiles/dg_search_native_placement.dir/search_native_placement.cpp.obj
+[184/655] Building CXX object src/story/CMakeFiles/dg_story.dir/src/bundle.cpp.obj
+[185/655] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_vector_runner.cpp.obj
+[186/655] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_recovered.cpp.obj
+[187/655] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_runtime.cpp.obj
+[188/655] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_manifest.cpp.obj
+[189/655] Linking CXX static library lib\libdg_persistence.a
+[190/655] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring.cpp.obj
+[191/655] Linking CXX static library lib\libdg_loc_ui_boot.a
+[192/655] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_skill_runtime.cpp.obj
+[193/655] Building CXX object src/settings_ui/CMakeFiles/dg_settings_ui.dir/src/pause_menu_controller.cpp.obj
+[194/655] Building CXX object src/settings_ui/CMakeFiles/dg_settings_ui.dir/src/settings_ui_controller.cpp.obj
+[195/655] Building CXX object src/settings_ui/CMakeFiles/dg_settings_ui.dir/src/settings_ui_screens.cpp.obj
+[196/655] Building CXX object src/settings_ui/CMakeFiles/dg_settings_ui.dir/src/settings_options.cpp.obj
+[197/655] Building CXX object src/audio/CMakeFiles/dg_audio_service.dir/src/asset_registry_audio_provider.cpp.obj
+[198/655] Linking CXX static library lib\libdg_input.a
+[199/655] Linking CXX static library lib\libdg_core.a
+[200/655] Linking CXX static library lib\libdg_bar_rules.a
+[201/655] Linking CXX static library lib\libdg_story.a
+[202/655] Building CXX object src/audio/CMakeFiles/dg_audio_service.dir/src/audio_catalog.cpp.obj
+[203/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/player.cpp.obj
+[204/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/harness.cpp.obj
+[205/655] Building CXX object src/audio/CMakeFiles/dg_audio_service.dir/src/audio_service.cpp.obj
+[206/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/recorder.cpp.obj
+[207/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_types.cpp.obj
+[208/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/sha256.cpp.obj
+[209/655] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj
+[210/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/shell_adapter.cpp.obj
+[211/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/regression.cpp.obj
+[212/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_codec.cpp.obj
+[213/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime.cpp.obj
+[214/655] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/trace.cpp.obj
+[215/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_compare.cpp.obj
+[216/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse.cpp.obj
+[217/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse2.cpp.obj
+[218/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_loader.cpp.obj
+[219/655] Linking CXX static library lib\libdg_gameplay_rules.a
+[220/655] Linking CXX static library lib\libdg_scoring.a
+[221/655] Linking CXX static library lib\libdg_search_native_placement.a
+[222/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse3.cpp.obj
+[223/655] Building CXX object src/gameplay/CMakeFiles/dg_bar_runtime.dir/bar_runtime_parse_util.cpp.obj
+[224/655] Linking CXX static library lib\libdg_fam_runtime.a
+[225/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent12_fam_session.cpp.obj
+[226/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent37_fam_session.cpp.obj
+[227/655] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/runtime_adapter.cpp.obj
+[228/655] Building CXX object src/gameplay/CMakeFiles/dg_search_runtime.dir/search_runtime.cpp.obj
+[229/655] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/event_router.cpp.obj
+[230/655] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/condition_providers.cpp.obj
+[231/655] Building CXX object src/scoring_ui/CMakeFiles/dg_scoring_ui.dir/recovered_result_composition.cpp.obj
+[232/655] Linking CXX static library lib\libdg_settings_ui.a
+[233/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[234/655] Linking CXX static library lib\libdg_boot_slice.a
+[235/655] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/trace_harness.cpp.obj
+[236/655] Building CXX object src/scoring_ui/CMakeFiles/dg_scoring_ui.dir/scoring_ui.cpp.obj
+[237/655] Building CXX object src/boot_harness/CMakeFiles/dg_boot_harness.dir/trace_json.cpp.obj
+[238/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[239/655] Building CXX object src/boot_harness/CMakeFiles/dg_boot_harness.dir/scenarios.cpp.obj
+[240/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[241/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[242/655] Building CXX object src/perf/CMakeFiles/dg_perf.dir/perf_harness.cpp.obj
+[243/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[244/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[245/655] Building CXX object src/boot_harness/CMakeFiles/dg_boot_harness.dir/boot_harness.cpp.obj
+[246/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[247/655] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[248/655] Building CXX object tests/platform/CMakeFiles/dg_platform_testplugin.dir/test_plugin.cpp.obj
+[249/655] Linking CXX static library lib\libdg_audio_service.a
+[250/655] Generating regenerated dgpack fixture packs (Python packer)
+[251/655] Building CXX object CMakeFiles/dg_fam_integration.dir/src/gameplay/fam_render_bridge.cpp.obj
+[252/655] Generating r20 synthetic audio service fixture (build dir only)
+[253/655] Generating synthetic multi-pack AssetRegistry fixture
+[254/655] Building CXX object CMakeFiles/dg_fam_integration.dir/src/gameplay/fam_runtime_host.cpp.obj
+[255/655] Building CXX object CMakeFiles/dg_fam_integration.dir/src/gameplay/fam_asset_catalog.cpp.obj
+C:/dgps4-a60/work/p95-agent60/src/gameplay/fam_asset_catalog.cpp: In function 'dg::gameplay::fam::integration::FamFlipbookDescriptor dg::gameplay::fam::integration::{anonymous}::parse_descriptor(const dg::text::JsonValue&, std::size_t)':
+C:/dgps4-a60/work/p95-agent60/src/gameplay/fam_asset_catalog.cpp:334:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  334 |   const JsonValue& pages = need_field(atlas, "pages", ctx + ".atlas");
+      |                    ^~~~~
+C:/dgps4-a60/work/p95-agent60/src/gameplay/fam_asset_catalog.cpp:334:38: note: the temporary was destroyed at the end of the full expression 'dg::gameplay::fam::integration::{anonymous}::need_field((* & atlas), ((const char*)"pages"), std::operator+(const __cxx11::basic_string<_CharT, _Traits, _Allocator>&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>](((const char*)".atlas")))'
+  334 |   const JsonValue& pages = need_field(atlas, "pages", ctx + ".atlas");
+      |                            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/dgps4-a60/work/p95-agent60/src/gameplay/fam_asset_catalog.cpp: In function 'std::vector<dg::gameplay::fam::integration::FamAudioCue> dg::gameplay::fam::integration::{anonymous}::parse_audio_metadata(const std::string&, const std::string&)':
+C:/dgps4-a60/work/p95-agent60/src/gameplay/fam_asset_catalog.cpp:524:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  524 |   const JsonValue& cues = need_field(data, "cues", ctx + ".data");
+      |                    ^~~~
+C:/dgps4-a60/work/p95-agent60/src/gameplay/fam_asset_catalog.cpp:524:37: note: the temporary was destroyed at the end of the full expression 'dg::gameplay::fam::integration::{anonymous}::need_field((* & data), ((const char*)"cues"), std::operator+(const __cxx11::basic_string<_CharT, _Traits, _Allocator>&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>](((const char*)".data")))'
+  524 |   const JsonValue& cues = need_field(data, "cues", ctx + ".data");
+      |                           ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[256/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/json.cpp.obj
+In file included from C:/dgps4-a60/work/p95-agent60/src/save/include/dg/save/json.hpp:11,
+                 from C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp:1:
+In lambda function,
+    inlined from 'constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = __detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Args = {std::nullptr_t&, integral_constant<long long unsigned int, 0>}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/invoke.h:61:36,
+    inlined from 'constexpr typename std::__invoke_result<_Functor, _ArgTypes>::type std::__invoke(_Callable&&, _Args&& ...) [with _Callable = __detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Args = {std::nullptr_t&, integral_constant<long long unsigned int, 0>}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/bits/invoke.h:96:40,
+    inlined from 'static constexpr decltype(auto) std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<_Result_type (*)(_Visitor, _Variants ...)>, std::integer_sequence<long long unsigned int, __indices ...> >::__visit_invoke(_Visitor&&, _Variants ...) [with _Result_type = std::__detail::__variant::__variant_idx_cookie; _Visitor = std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>&&; _Variants = {std::variant<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&}; long long unsigned int ...__indices = {0}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:1049:17,
+    inlined from 'constexpr decltype(auto) std::__do_visit(_Visitor&&, _Variants&& ...) [with _Result_type = __detail::__variant::__variant_idx_cookie; _Visitor = __detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Variants = {variant<std::nullptr_t, bool, long long int, double, __cxx11::basic_string<char, char_traits<char>, allocator<char> >, vector<dg::save::Json, allocator<dg::save::Json> >, map<__cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json, less<void>, allocator<pair<const __cxx11::basic_string<char, char_traits<char>, allocator<char> >, dg::save::Json> > > >&}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:1816:5,
+    inlined from 'constexpr void std::__detail::__variant::__raw_idx_visit(_Visitor&&, _Variants&& ...) [with _Visitor = _Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::operator=(std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&&)::<lambda(auto:13&&, auto:14)>; _Variants = {std::variant<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >&}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:184:44,
+    inlined from 'constexpr std::__detail::__variant::_Move_assign_base<<anonymous>, _Types>& std::__detail::__variant::_Move_assign_base<<anonymous>, _Types>::operator=(std::__detail::__variant::_Move_assign_base<<anonymous>, _Types>&&) [with bool <anonymous> = false; _Types = {std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > >}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:718:28,
+    inlined from 'constexpr std::__detail::__variant::_Variant_base<_Types>& std::__detail::__variant::_Variant_base<_Types>::operator=(std::__detail::__variant::_Variant_base<_Types>&&) [with _Types = {std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > >}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:779:22,
+    inlined from 'constexpr std::variant<_Types>& std::variant<_Types>::operator=(std::variant<_Types>&&) [with _Types = {std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > >}]' at C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:1434:16,
+    inlined from 'constexpr dg::save::Json& dg::save::Json::operator=(dg::save::Json&&)' at C:/dgps4-a60/work/p95-agent60/src/save/include/dg/save/json.hpp:19:7,
+    inlined from 'static dg::save::Result<T> dg::save::Result<T>::success(T) [with T = dg::save::Json]' at C:/dgps4-a60/work/p95-agent60/src/save/include/dg/save/error.hpp:70:18,
+    inlined from 'dg::save::Result<dg::save::Json> dg::save::{anonymous}::Parser::parse.constprop()' at C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp:141:54:
+C:/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/c++/variant:725:48: warning: '*(std::nullptr_t*)((char*)&<unnamed> + offsetof(dg::save::Json, dg::save::Json::data_.std::variant<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Variant_base<std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Move_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Copy_assign_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Move_ctor_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Copy_ctor_base<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::<unnamed>.std::__detail::__variant::_Variant_storage<false, std::nullptr_t, bool, long long int, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::vector<dg::save::Json, std::allocator<dg::save::Json> >, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json, std::less<void>, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, dg::save::Json> > > >::_M_u))' may be used uninitialized [-Wmaybe-uninitialized]
+  725 |                   __variant::__get<__j>(*this) = std::move(__rhs_mem);
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp: In member function 'dg::save::Result<dg::save::Json> dg::save::{anonymous}::Parser::parse.constprop()':
+C:/dgps4-a60/work/p95-agent60/src/save/src/json.cpp:141:37: note: '<anonymous>' declared here
+  141 |         return Result<Json>::success(std::move(value));
+      |                ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+[257/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/save_io.cpp.obj
+[258/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/codec.cpp.obj
+[259/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/settings.cpp.obj
+[260/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/dgrs.cpp.obj
+[261/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/paths.cpp.obj
+[262/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/game_user_settings.cpp.obj
+[263/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/store.cpp.obj
+[264/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/settings_store.cpp.obj
+[265/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/bcs_paths.cpp.obj
+[266/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/gameplay.cpp.obj
+[267/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/gvas.cpp.obj
+[268/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/json_lite.cpp.obj
+[269/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/math.cpp.obj
+[270/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/bcs_settings_ini.cpp.obj
+[271/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/scene_manifest.cpp.obj
+[272/655] Building CXX object src/save/CMakeFiles/dg_save_ps4sim.dir/src/bcs_save.cpp.obj
+[273/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/scene_build.cpp.obj
+[274/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/glb.cpp.obj
+C:/dgps4-a60/work/p95-agent60/src/render/scene3d/glb.cpp: In function 'bool dg::render::scene3d::{anonymous}::read_accessor_indices(const GltfDoc&, std::size_t, std::vector<unsigned int>*, std::string*)':
+C:/dgps4-a60/work/p95-agent60/src/render/scene3d/glb.cpp:310:21: warning: unused variable 'csize' [-Wunused-variable]
+  310 |   const std::size_t csize = component_size(a.component_type);
+      |                     ^~~~~
+[275/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/flipbook.cpp.obj
+[276/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/ps4/gnm_scene3d_ps4.cpp.obj
+[277/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/software_renderer.cpp.obj
+[278/655] Linking CXX static library lib\libdg_replay.a
+[279/655] Building CXX object src/gameplay/CMakeFiles/dg_game_menu_flow.dir/game_menu_flow.cpp.obj
+[280/655] Linking CXX static library lib\libdg_bar_runtime.a
+[281/655] Linking CXX static library lib\libdg_gameplay_session.a
+[282/655] Linking CXX static library lib\libdg_search_runtime.a
+[283/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/ps4/gnm_scene3d.cpp.obj
+[284/655] Linking CXX static library lib\libdg_event_runtime.a
+[285/655] Building CXX object src/gameplay/CMakeFiles/dg_native_script_effects.dir/native_script_effects.cpp.obj
+[286/655] Linking CXX static library lib\libdg_scoring_ui.a
+[287/655] Building CXX object src/slice/CMakeFiles/dg_slice.dir/golden.cpp.obj
+[288/655] Linking CXX static library lib\libdg_boot_harness.a
+[289/655] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui_report.dir/loc_ui_report.cpp.obj
+[290/655] Building CXX object src/slice/CMakeFiles/dg_slice.dir/vertical_slice.cpp.obj
+[291/655] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_entry_flow.cpp.obj
+[292/655] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj
+[293/655] Building CXX object src/render/CMakeFiles/dg_scene3d.dir/scene3d/image_io.cpp.obj
+[294/655] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj
+[295/655] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj
+[296/655] Linking CXX static library lib\libdg_perf.a
+[297/655] Linking CXX static library lib\libdg_video_runtime.a
+[298/655] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj
+[299/655] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj
+[300/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/input_script.cpp.obj
+[301/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_assets.cpp.obj
+[302/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_window.cpp.obj
+[303/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_options.cpp.obj
+[304/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_scene.cpp.obj
+[305/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_audio.cpp.obj
+[306/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/bcs_runtime.cpp.obj
+[307/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/app_selftest.cpp.obj
+[308/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/parity_trace.cpp.obj
+[309/655] Building CXX object src/host_av/CMakeFiles/dg_host_av.dir/host_movie_audio.cpp.obj
+[310/655] Linking CXX static library lib\libdg_fam_integration.a
+[311/655] Linking CXX shared library bin\libdg_platform_testplugin.dll
+[312/655] Building CXX object tests/platform/CMakeFiles/dg_test_paths.dir/test_paths.cpp.obj
+[313/655] Building CXX object src/host_av/CMakeFiles/dg_host_av.dir/host_av_player.cpp.obj
+[314/655] Building CXX object tests/platform/CMakeFiles/dg_test_file.dir/test_file.cpp.obj
+[315/655] Building CXX object tests/platform/CMakeFiles/dg_test_timer.dir/test_timer.cpp.obj
+[316/655] Building CXX object tests/platform/CMakeFiles/dg_test_thread.dir/test_thread.cpp.obj
+[317/655] Building CXX object tests/platform/CMakeFiles/dg_test_library.dir/test_library.cpp.obj
+[318/655] Building CXX object src/runtime/CMakeFiles/dg_runtime_app.dir/runtime_app.cpp.obj
+[319/655] Building CXX object src/assets/CMakeFiles/dgpack_probe.dir/__/__/tests/assets/dgpack_probe.cpp.obj
+[320/655] Building CXX object tests/platform/CMakeFiles/dg_test_platform.dir/test_platform.cpp.obj
+[321/655] Building CXX object tests/platform/CMakeFiles/dg_test_window.dir/test_window.cpp.obj
+[322/655] Building CXX object src/playthrough/CMakeFiles/dg_playthrough_core.dir/playthrough.cpp.obj
+[323/655] Building CXX object src/assets/CMakeFiles/dgpack_tests.dir/__/__/tests/assets/test_dgpack.cpp.obj
+[324/655] Building CXX object src/audio/CMakeFiles/dg_ps4_audio_out_tests.dir/tests/test_ps4_audio_out.cpp.obj
+[325/655] Building CXX object src/audio/CMakeFiles/dg_audio_tests.dir/tests/test_audio.cpp.obj
+[326/655] Building CXX object src/assets/CMakeFiles/asset_registry_tests.dir/__/__/tests/assets/test_asset_registry.cpp.obj
+[327/655] Building CXX object src/audio/CMakeFiles/dg_ps4_audio_runtime_tests.dir/tests/test_ps4_audio_runtime.cpp.obj
+[328/655] Linking CXX static library lib\libdg_save_ps4sim.a
+[329/655] Building CXX object src/audio/CMakeFiles/dg_audio_cue_tests.dir/tests/test_cue_controller.cpp.obj
+[330/655] Building CXX object src/save/CMakeFiles/dg_save_bcs_tests.dir/tests/test_bcs_save.cpp.obj
+[331/655] Building CXX object src/audio/CMakeFiles/dg_audio_service_tests.dir/tests/test_audio_service.cpp.obj
+[332/655] Building CXX object src/CMakeFiles/drunken_goddess.dir/main.cpp.obj
+[333/655] Building CXX object src/CMakeFiles/dg_headless_loop.dir/host/headless_main.cpp.obj
+[334/655] Building CXX object src/save/CMakeFiles/dg_save_bcs_tests_ps4sim.dir/tests/test_bcs_save.cpp.obj
+[335/655] Building CXX object src/CMakeFiles/dg_telemetry_demo.dir/host/telemetry_demo_main.cpp.obj
+[336/655] Linking CXX static library lib\libdg_scene3d.a
+[337/655] Building CXX object src/save/CMakeFiles/dg_save_tests_ps4sim.dir/tests/test_save.cpp.obj
+[338/655] Building CXX object src/save/CMakeFiles/dg_save_tests.dir/tests/test_save.cpp.obj
+[339/655] Building CXX object src/story/CMakeFiles/dg_story_bundle_cli.dir/tools/story_bundle_cli.cpp.obj
+[340/655] Building CXX object src/probe/CMakeFiles/dg_ps4_probe.dir/probe_main.cpp.obj
+[341/655] Building CXX object src/render/CMakeFiles/dg_ps4_video_smoke_host.dir/ps4/ps4_video_smoke_main.cpp.obj
+[342/655] Building CXX object src/replay/CMakeFiles/dg_replay_cli.dir/src/cli_main.cpp.obj
+[343/655] Building CXX object src/render/CMakeFiles/dg_scene3d_cli.dir/scene3d/scene3d_cli.cpp.obj
+[344/655] Linking CXX static library lib\libdg_game_menu_flow.a
+[345/655] Linking CXX static library lib\libdg_native_script_effects.a
+[346/655] Building CXX object src/probe/CMakeFiles/dg_ps4_probe.dir/ps4_probe_core.cpp.obj
+[347/655] Building CXX object src/probe/CMakeFiles/dg_ps4_probe.dir/ps4_probe_host_fakes.cpp.obj
+[348/655] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session_trace.dir/main_game_trace_main.cpp.obj
+[349/655] Building CXX object src/replay/CMakeFiles/dg_regression_runner.dir/src/regression_main.cpp.obj
+[350/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_utf8.cpp.obj
+[351/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/ui_tests_main.cpp.obj
+[352/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_font_face.cpp.obj
+[353/655] Building CXX object src/event_runtime/CMakeFiles/dg_eventscript_harness.dir/tools/eventscript_harness_cli.cpp.obj
+[354/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_font_stack.cpp.obj
+[355/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_unicode_coverage.cpp.obj
+[356/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_glyph_atlas.cpp.obj
+[357/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_text_renderer.cpp.obj
+[358/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_extracted_screen.cpp.obj
+[359/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_runtime.cpp.obj
+[360/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_real_sprite.cpp.obj
+[361/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_native_overkill_bonus.cpp.obj
+[362/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_real_renderer.cpp.obj
+[363/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_animation.cpp.obj
+[364/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_p88_runtime_content.cpp.obj
+[365/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_navigation.cpp.obj
+[366/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_p18_agent43_preconstruct.cpp.obj
+[367/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_runtime_content.cpp.obj
+[368/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_flow_runtime.cpp.obj
+[369/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_d04_render_sink.cpp.obj
+[370/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_text_demo.dir/__/demo/text_demo.cpp.obj
+[371/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_screens.cpp.obj
+[372/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui2d_scene.cpp.obj
+[373/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_tests.dir/test_ui_p18_agent12_title_state.cpp.obj
+[374/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_screen_demo.dir/__/demo/screen_demo.cpp.obj
+[375/655] Linking CXX static library lib\libdg_loc_ui_report.a
+[376/655] Building CXX object src/loc_ui/CMakeFiles/loc_ui_audit.dir/audit_main.cpp.obj
+[377/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_real_demo.dir/__/demo/real_screen_demo.cpp.obj
+[378/655] Linking CXX static library lib\libdg_slice.a
+[379/655] Building CXX object src/slice/CMakeFiles/dg_vertical_slice.dir/slice_main.cpp.obj
+[380/655] Linking CXX static library lib\libdg_ps4_app.a
+[381/655] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice_cli.dir/boot_slice_main.cpp.obj
+[382/655] Building CXX object src/boot_harness/CMakeFiles/dg_boot_harness_cli.dir/harness_main.cpp.obj
+[383/655] Linking CXX static library lib\libdg_runtime_app.a
+[384/655] Linking CXX static library lib\libdg_host_av.a
+[385/655] Building CXX object src/ui/tests/CMakeFiles/dg_ui_real_flow_demo.dir/__/demo/real_flow_demo.cpp.obj
+[386/655] Building CXX object src/runtime/CMakeFiles/dg_runtime.dir/app_main.cpp.obj
+[387/655] Linking CXX static library lib\libdg_playthrough_core.a
+[388/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_main.cpp.obj
+[389/655] Building CXX object src/playthrough/CMakeFiles/dg_playthrough.dir/playthrough_main.cpp.obj
+[390/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_framework.cpp.obj
+[391/655] Building CXX object src/perf/CMakeFiles/dg_perf_harness.dir/perf_harness_main.cpp.obj
+[392/655] Building CXX object src/host_av/CMakeFiles/dg_host_av_cli.dir/host_av_cli.cpp.obj
+[393/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_version.cpp.obj
+[394/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_selftest.cpp.obj
+[395/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_log.cpp.obj
+[396/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_cli.cpp.obj
+[397/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_app_telemetry.cpp.obj
+[398/655] Building CXX object tests/CMakeFiles/dg_story_tests.dir/test_main.cpp.obj
+[399/655] Building CXX object tests/CMakeFiles/dg_tests.dir/test_telemetry.cpp.obj
+[400/655] Building CXX object tests/CMakeFiles/dg_story_tests.dir/test_framework.cpp.obj
+[401/655] Building CXX object tests/CMakeFiles/dg_core_state_tests.dir/test_state_machine.cpp.obj
+[402/655] Building CXX object tests/CMakeFiles/dg_bar_rules_tests.dir/test_bar_rule_vectors.cpp.obj
+[403/655] Building CXX object tests/CMakeFiles/dg_boot_sequence_tests.dir/test_boot_sequence.cpp.obj
+[404/655] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_media.cpp.obj
+[405/655] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_runtime.cpp.obj
+[406/655] Building CXX object tests/CMakeFiles/dg_bar_runtime_tests.dir/test_bar_runtime.cpp.obj
+[407/655] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_framework.cpp.obj
+[408/655] Building CXX object tests/CMakeFiles/dg_story_tests.dir/test_story.cpp.obj
+[409/655] Building CXX object tests/CMakeFiles/dg_fam_integration_tests.dir/test_framework.cpp.obj
+[410/655] Building CXX object tests/CMakeFiles/dg_p16_agent59_fam_conformance.dir/gameplay/p16_agent59/p16_agent59_fam_conformance.cpp.obj
+[411/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/__/__/src/input/ps4_input.cpp.obj
+[412/655] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_skill_runtime.cpp.obj
+[413/655] Building CXX object tests/CMakeFiles/dg_fam_runtime_tests.dir/test_fam_sequence.cpp.obj
+[414/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/fake_sce_pad.cpp.obj
+[415/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/fake_sce_user_service.cpp.obj
+[416/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/__/__/src/input/ps4_runtime_input_sce.cpp.obj
+[417/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/__/__/src/input/ps4_user_service_sce.cpp.obj
+[418/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_main.cpp.obj
+[419/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_gamepad.cpp.obj
+[420/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_deadzone.cpp.obj
+[421/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_keyboard.cpp.obj
+[422/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_ps4_hook.cpp.obj
+[423/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_manifest.cpp.obj
+[424/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_scripted.cpp.obj
+[425/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_ps4_input.cpp.obj
+[426/655] Building CXX object tests/CMakeFiles/dg_fam_integration_tests.dir/test_fam_integration.cpp.obj
+[427/655] Building CXX object tests/input/CMakeFiles/dg_input_tests.dir/test_ps4_integration.cpp.obj
+[428/655] Building CXX object tests/render/CMakeFiles/dg_software_backend_parity_tests.dir/test_software_backend_parity.cpp.obj
+[429/655] Building CXX object tests/render/CMakeFiles/dg_ps4_gnm_tests.dir/test_ps4_gnm_backend.cpp.obj
+[430/655] Building CXX object tests/video/CMakeFiles/dg_video_ps4_tests.dir/ps4_test_main.cpp.obj
+[431/655] Building CXX object tests/render/CMakeFiles/dg_render_tests.dir/test_renderer.cpp.obj
+[432/655] Building CXX object tests/CMakeFiles/dg_bar_rules_tests.dir/test_bar_rules.cpp.obj
+[433/655] Building CXX object tests/render/CMakeFiles/dg_ps4_video_presenter_tests.dir/test_ps4_video_presenter.cpp.obj
+[434/655] Building CXX object tests/video/CMakeFiles/dg_video_ps4_tests.dir/ps4_core_tests.cpp.obj
+[435/655] Building CXX object tests/video/CMakeFiles/dg_video_tests.dir/video_tests.cpp.obj
+[436/655] Building CXX object tests/video/CMakeFiles/dg_video_ps4_tests.dir/video_convert_tests.cpp.obj
+[437/655] Building CXX object tests/video/CMakeFiles/dg_video_ps4_tests.dir/ps4_videoout_tests.cpp.obj
+[438/655] Building CXX object tests/video/CMakeFiles/dg_video_ps4_tests.dir/ps4_backend_tests.cpp.obj
+[439/655] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/runtime_tests.cpp.obj
+[440/655] Building CXX object tests/slice/CMakeFiles/dg_vertical_slice_tests.dir/vertical_slice_tests.cpp.obj
+[441/655] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/audio_tests.cpp.obj
+[442/655] Building CXX object tests/runtime/CMakeFiles/dg_ps4_video_presentation_tests.dir/ps4_video_presentation_tests.cpp.obj
+[443/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_json_tests.dir/test_json.cpp.obj
+[444/655] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/service_tests.cpp.obj
+[445/655] Building CXX object tests/runtime/CMakeFiles/dg_runtime_tests.dir/av_runtime_tests.cpp.obj
+[446/655] Building CXX object tests/gameplay/CMakeFiles/dg_game_menu_flow_tests.dir/test_game_menu_flow.cpp.obj
+[447/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_rules_tests.dir/test_rules.cpp.obj
+[448/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_loader_tests.dir/test_loader.cpp.obj
+[449/655] Building CXX object tests/gameplay/CMakeFiles/dg_native_script_effects_tests.dir/test_native_script_effects.cpp.obj
+[450/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_collection_tests.dir/test_search_collection.cpp.obj
+[451/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_p06_vectors_tests.dir/test_p06_native_vectors.cpp.obj
+[452/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_collection_tests.dir/test_search_collection_flows.cpp.obj
+[453/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_p16_agent46_vectors_tests.dir/p16_agent46_c02_c09.cpp.obj
+[454/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_collection_tests.dir/test_search_collection_rules.cpp.obj
+[455/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_p16_agent17_tests.dir/test_p16_agent17_search_catalog.cpp.obj
+[456/655] Building CXX object tests/gameplay/CMakeFiles/dg_scoring_recovered_tests.dir/test_scoring_recovered_vectors.cpp.obj
+[457/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent5_scoring_conformance.dir/p16_agent5_scoring_conformance.cpp.obj
+[458/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_collection_tests.dir/test_search_collection_interactions.cpp.obj
+[459/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent32_fam_conformance.dir/p16_agent32_fam_conformance.cpp.obj
+[460/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_main_game_session_evidence.cpp.obj
+[461/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent47_scoring_facade_tests.dir/test_p16_agent47_scoring_facade.cpp.obj
+[462/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_main_game_session_flow.cpp.obj
+[463/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_main_game_session_results.cpp.obj
+[464/655] Building CXX object tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_main_game_session_scenario.cpp.obj
+[465/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent51_search_conformance.dir/p16_agent51_search_conformance.cpp.obj
+[466/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent12_fam_session_test.dir/p16_agent12_fam_session_test.cpp.obj
+[467/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_runtime_tests.dir/test_search_runtime.cpp.obj
+[468/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent37_fam_session_test.dir/p16_agent37_fam_session_test.cpp.obj
+[469/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent29_search_exe_conformance.dir/p16_agent29_search_exe_conformance.cpp.obj
+[470/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent53_count_drinks_conformance.dir/p16_agent53_count_drinks_conformance.cpp.obj
+[471/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent53_count_drinks_tests.dir/p16_agent53_count_drinks_tests.cpp.obj
+[472/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_owner_recovered_placement_integration.dir/test_p16_owner_recovered_placement_integration.cpp.obj
+[473/655] Building CXX object tests/gameplay/CMakeFiles/dg_p16_agent39_level_data_tests.dir/p16_agent39_level_data_tests.cpp.obj
+[474/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_p16_agent2_placement_tests.dir/test_p16_agent2_native_placement.cpp.obj
+[475/655] Building CXX object tests/gameplay/CMakeFiles/dg_scoring_tests.dir/test_scoring.cpp.obj
+[476/655] Building CXX object tests/gameplay/CMakeFiles/dg_search_p16_agent28_rebind_tests.dir/test_p16_agent28_search_runtime_rebind.cpp.obj
+[477/655] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_p16_agent7_crosscheck.dir/test_p16_agent7_result_ui_crosscheck.cpp.obj
+[478/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/__/test_main.cpp.obj
+[479/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/__/test_framework.cpp.obj
+[480/655] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_recovered_tests.dir/test_p16_agent48_result_composition.cpp.obj
+[481/655] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_tests.dir/test_scoring_ui.cpp.obj
+[482/655] Building CXX object tests/scoring_ui/CMakeFiles/dg_scoring_ui_p16_agent29_tests.dir/test_p16_agent29_scoring_ui_conformance.cpp.obj
+[483/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_router.cpp.obj
+[484/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_runtime_vm.cpp.obj
+[485/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_conditions.cpp.obj
+[486/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_event_host_harness.cpp.obj
+[487/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_recovered_bcs_handlers.cpp.obj
+[488/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_p17_agent29_vectors.cpp.obj
+[489/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_recovered_core_handlers.cpp.obj
+[490/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_recovered_cbs_control.cpp.obj
+[491/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_bcs_state_tests.dir/__/test_main.cpp.obj
+[492/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_bcs_state_tests.dir/__/test_framework.cpp.obj
+[493/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_p17_agent24_bp.cpp.obj
+[494/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_p17_agent38_conformance.cpp.obj
+[495/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_bcs_state_tests.dir/test_p17_agent36_bcs_state_handlers.cpp.obj
+[496/655] Building CXX object tests/event_runtime/CMakeFiles/dg_event_runtime_tests.dir/test_recovered_vm_agent29.cpp.obj
+[497/655] Building CXX object tests/avsync/CMakeFiles/dg_avsync_tests.dir/avsync_tests.cpp.obj
+[498/655] Building CXX object tests/replay/CMakeFiles/dg_replay_tests.dir/test_replay.cpp.obj
+[499/655] Building CXX object tests/replay/CMakeFiles/dg_regression_tests.dir/test_regression.cpp.obj
+[500/655] Building CXX object tests/avsync/CMakeFiles/dg_avsync_tests.dir/clock_tests.cpp.obj
+[501/655] Building CXX object tests/loc_ui/CMakeFiles/test_loc_ui.dir/test_loc_ui.cpp.obj
+[502/655] Building CXX object tests/avsync/CMakeFiles/dg_avsync_tests.dir/scheduler_tests.cpp.obj
+[503/655] Building CXX object tests/avsync/CMakeFiles/dg_avsync_tests.dir/timeline_tests.cpp.obj
+[504/655] Building CXX object tests/text/CMakeFiles/test_text.dir/test_text.cpp.obj
+[505/655] Building CXX object tests/avsync/CMakeFiles/dg_avsync_tests.dir/integration_tests.cpp.obj
+[506/655] Building CXX object tests/probe/CMakeFiles/dg_ps4_probe_tests.dir/test_ps4_probe.cpp.obj
+[507/655] Building CXX object tests/avsync/CMakeFiles/dg_avsync_tests.dir/r01_scenario_tests.cpp.obj
+[508/655] Building CXX object tests/host_av/CMakeFiles/dg_host_av_tests.dir/host_av_tests.cpp.obj
+[509/655] Building CXX object tests/probe/CMakeFiles/dg_ps4_probe_tests.dir/__/__/src/probe/ps4_probe_core.cpp.obj
+[510/655] Building CXX object tests/probe/CMakeFiles/dg_ps4_probe_tests.dir/__/__/src/probe/ps4_probe_host_fakes.cpp.obj
+[511/655] Building CXX object tests/bootslice/CMakeFiles/dg_boot_slice_tests.dir/__/test_framework.cpp.obj
+[512/655] Building CXX object tests/boot_harness/CMakeFiles/dg_boot_harness_tests.dir/__/test_framework.cpp.obj
+[513/655] Building CXX object tests/boot_harness/CMakeFiles/dg_boot_harness_tests.dir/__/test_main.cpp.obj
+[514/655] Building CXX object tests/bootslice/CMakeFiles/dg_boot_slice_tests.dir/test_boot_slice.cpp.obj
+[515/655] Building CXX object tests/boot_harness/CMakeFiles/dg_boot_harness_tests.dir/test_boot_harness.cpp.obj
+[516/655] Building CXX object tests/ps4_app/CMakeFiles/dg_device_markers_tests.dir/test_device_markers.cpp.obj
+[517/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_app_tests.dir/test_runtime_facade.cpp.obj
+[518/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_state_telemetry_tests.dir/test_runtime_state_telemetry.cpp.obj
+[519/655] Building CXX object tests/ps4_app/CMakeFiles/dg_replay_runtime_input_tests.dir/test_replay_runtime_input.cpp.obj
+[520/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_runtime_engine_tests.dir/test_runtime_engine.cpp.obj
+[521/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_window_fallback_tests.dir/test_ps4_window_fallback.cpp.obj
+[522/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_entry_real_flow_tests.dir/test_entry_real_flow.cpp.obj
+[523/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_runtime_entry_flow_tests.dir/test_runtime_entry_flow.cpp.obj
+[524/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_runtime_real_flow_tests.dir/test_runtime_real_flow.cpp.obj
+[525/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_window_fallback_tests.dir/__/__/src/platform/window.cpp.obj
+[526/655] Building CXX object tests/ps4_app/CMakeFiles/dg_ps4_window_fallback_tests.dir/__/__/src/platform/window_ps4.cpp.obj
+[527/655] Building CXX object tests/settings_ui/CMakeFiles/dg_settings_ui_tests.dir/test_settings_ui.cpp.obj
+[528/655] Building CXX object tests/playthrough/CMakeFiles/dg_playthrough_tests.dir/__/test_framework.cpp.obj
+[529/655] Building CXX object tests/perf/CMakeFiles/dg_perf_tests.dir/test_perf_harness.cpp.obj
+[530/655] Building CXX object tests/playthrough/CMakeFiles/dg_playthrough_tests.dir/test_playthrough.cpp.obj
+[531/655] Building CXX object tests/playthrough/CMakeFiles/dg_playthrough_tests.dir/__/test_main.cpp.obj
+[532/655] Building CXX object tests/p20_edge_flows/CMakeFiles/dg_p20_edge_flows_tests.dir/__/test_framework.cpp.obj
+[533/655] Building CXX object tests/persistence/CMakeFiles/dg_persistence_tests.dir/test_persistence.cpp.obj
+[534/655] Linking CXX executable bin\dg_test_file.exe
+[535/655] Linking CXX executable bin\dg_test_paths.exe
+[536/655] Linking CXX executable bin\dg_test_timer.exe
+[537/655] Linking CXX executable bin\dg_test_thread.exe
+[538/655] Linking CXX executable bin\dg_test_library.exe
+[539/655] Linking CXX executable bin\dg_test_window.exe
+[540/655] Linking CXX executable bin\dg_test_platform.exe
+[541/655] Linking CXX executable bin\dgpack_tests.exe
+[542/655] Linking CXX executable bin\dgpack_probe.exe
+[543/655] Linking CXX executable bin\dg_audio_tests.exe
+[544/655] Linking CXX executable bin\dg_ps4_audio_out_tests.exe
+[545/655] Linking CXX executable bin\asset_registry_tests.exe
+[546/655] Building CXX object tests/p20_edge_flows/CMakeFiles/dg_p20_edge_flows_tests.dir/__/test_main.cpp.obj
+[547/655] Linking CXX executable bin\dg_ps4_audio_runtime_tests.exe
+[548/655] Linking CXX executable bin\dg_audio_cue_tests.exe
+[549/655] Linking CXX executable bin\dg_save_tests.exe
+[550/655] Linking CXX executable bin\dg_audio_service_tests.exe
+[551/655] Linking CXX executable bin\dg_save_bcs_tests.exe
+[552/655] Linking CXX executable bin\dg_save_tests_ps4sim.exe
+[553/655] Linking CXX executable bin\dg_save_bcs_tests_ps4sim.exe
+[554/655] Linking CXX executable bin\dg_headless_loop.exe
+[555/655] Linking CXX executable bin\dg_telemetry_demo.exe
+[556/655] Linking CXX executable bin\dg_story_bundle_cli.exe
+[557/655] Linking CXX executable bin\drunken_goddess.exe
+[558/655] Linking CXX executable bin\dg_scene3d_cli.exe
+[559/655] Linking CXX executable bin\dg_ps4_video_smoke_host.exe
+[560/655] Linking CXX executable bin\dg_ps4_probe.exe
+[561/655] Linking CXX executable bin\dg_replay.exe
+[562/655] Linking CXX executable bin\dg_regression_runner.exe
+[563/655] Linking CXX executable bin\dg_gameplay_session_trace.exe
+[564/655] Linking CXX executable bin\dg_eventscript_harness.exe
+[565/655] Linking CXX executable bin\dg_ui_text_demo.exe
+[566/655] Linking CXX executable bin\dg_ui_screen_demo.exe
+[567/655] Linking CXX executable bin\dg_ui_tests.exe
+[568/655] Linking CXX executable bin\dg_ui_real_demo.exe
+[569/655] Linking CXX executable bin\dg_ui_real_flow_demo.exe
+[570/655] Linking CXX executable bin\loc_ui_audit.exe
+[571/655] Linking CXX executable bin\dg_vertical_slice.exe
+[572/655] Linking CXX executable bin\dg_boot_slice_cli.exe
+[573/655] Linking CXX executable bin\dg_perf_harness.exe
+[574/655] Linking CXX executable bin\dg_boot_harness_cli.exe
+[575/655] Linking CXX executable bin\dg_host_av_cli.exe
+[576/655] Linking CXX executable bin\dg_runtime.exe
+[577/655] Linking CXX executable bin\dg_tests.exe
+[578/655] Linking CXX executable bin\dg_playthrough.exe
+[579/655] Linking CXX executable bin\dg_core_state_tests.exe
+[580/655] Linking CXX executable bin\dg_boot_sequence_tests.exe
+[581/655] Linking CXX executable bin\dg_story_tests.exe
+[582/655] Linking CXX executable bin\dg_bar_runtime_tests.exe
+[583/655] Linking CXX executable bin\dg_bar_rules_tests.exe
+[584/655] Linking CXX executable bin\dg_fam_runtime_tests.exe
+[585/655] Linking CXX executable bin\dg_fam_integration_tests.exe
+[586/655] Linking CXX executable bin\dg_p16_agent59_fam_conformance.exe
+[587/655] Linking CXX executable bin\dg_input_tests.exe
+[588/655] Linking CXX executable bin\dg_render_tests.exe
+[589/655] Linking CXX executable bin\dg_ps4_gnm_tests.exe
+[590/655] Linking CXX executable bin\dg_ps4_video_presenter_tests.exe
+[591/655] Linking CXX executable bin\dg_software_backend_parity_tests.exe
+[592/655] Linking CXX executable bin\dg_video_tests.exe
+[593/655] Linking CXX executable bin\dg_video_ps4_tests.exe
+[594/655] Linking CXX executable bin\dg_runtime_tests.exe
+[595/655] Linking CXX executable bin\dg_ps4_video_presentation_tests.exe
+[596/655] Linking CXX executable bin\dg_gameplay_json_tests.exe
+[597/655] Linking CXX executable bin\dg_vertical_slice_tests.exe
+[598/655] Linking CXX executable bin\dg_gameplay_loader_tests.exe
+[599/655] Linking CXX executable bin\dg_game_menu_flow_tests.exe
+[600/655] Linking CXX executable bin\dg_gameplay_rules_tests.exe
+[601/655] Linking CXX executable bin\dg_native_script_effects_tests.exe
+[602/655] Linking CXX executable bin\dg_search_collection_tests.exe
+[603/655] Linking CXX executable bin\dg_search_p06_vectors_tests.exe
+[604/655] Linking CXX executable bin\dg_search_p16_agent46_vectors_tests.exe
+[605/655] Linking CXX executable bin\dg_search_p16_agent17_tests.exe
+[606/655] Linking CXX executable bin\dg_search_runtime_tests.exe
+[607/655] Linking CXX executable bin\dg_scoring_tests.exe
+[608/655] Linking CXX executable bin\dg_scoring_recovered_tests.exe
+[609/655] Linking CXX executable bin\dg_p16_agent47_scoring_facade_tests.exe
+[610/655] Linking CXX executable bin\dg_p16_agent5_scoring_conformance.exe
+[611/655] Linking CXX executable bin\dg_p16_agent32_fam_conformance.exe
+[612/655] Linking CXX executable bin\dg_gameplay_session_tests.exe
+[613/655] Linking CXX executable bin\dg_p16_agent12_fam_session_test.exe
+[614/655] Linking CXX executable bin\dg_p16_agent37_fam_session_test.exe
+[615/655] Linking CXX executable bin\dg_p16_agent51_search_conformance.exe
+[616/655] Linking CXX executable bin\dg_p16_agent29_search_exe_conformance.exe
+[617/655] Linking CXX executable bin\dg_p16_agent53_count_drinks_tests.exe
+[618/655] Linking CXX executable bin\dg_p16_agent53_count_drinks_conformance.exe
+[619/655] Linking CXX executable bin\dg_search_p16_agent2_placement_tests.exe
+[620/655] Linking CXX executable bin\dg_p16_agent39_level_data_tests.exe
+[621/655] Linking CXX executable bin\dg_p16_owner_recovered_placement_integration.exe
+[622/655] Linking CXX executable bin\dg_search_p16_agent28_rebind_tests.exe
+[623/655] Linking CXX executable bin\dg_scoring_ui_tests.exe
+[624/655] Linking CXX executable bin\dg_scoring_ui_recovered_tests.exe
+[625/655] Linking CXX executable bin\dg_scoring_ui_p16_agent7_crosscheck.exe
+[626/655] Linking CXX executable bin\dg_scoring_ui_p16_agent29_tests.exe
+[627/655] Linking CXX executable bin\test_text.exe
+[628/655] Linking CXX executable bin\dg_event_bcs_state_tests.exe
+[629/655] Linking CXX executable bin\dg_event_runtime_tests.exe
+[630/655] Linking CXX executable bin\test_loc_ui.exe
+[631/655] Linking CXX executable bin\dg_regression_tests.exe
+[632/655] Linking CXX executable bin\dg_replay_tests.exe
+[633/655] Linking CXX executable bin\dg_avsync_tests.exe
+[634/655] Linking CXX executable bin\dg_host_av_tests.exe
+[635/655] Linking CXX executable bin\dg_ps4_probe_tests.exe
+[636/655] Linking CXX executable bin\dg_persistence_tests.exe
+[637/655] Linking CXX executable bin\dg_settings_ui_tests.exe
+[638/655] Linking CXX executable bin\dg_boot_slice_tests.exe
+[639/655] Linking CXX executable bin\dg_boot_harness_tests.exe
+[640/655] Linking CXX executable bin\dg_ps4_app_tests.exe
+[641/655] Linking CXX executable bin\dg_device_markers_tests.exe
+[642/655] Linking CXX executable bin\dg_replay_runtime_input_tests.exe
+[643/655] Linking CXX executable bin\dg_ps4_state_telemetry_tests.exe
+[644/655] Linking CXX executable bin\dg_ps4_runtime_real_flow_tests.exe
+[645/655] Linking CXX executable bin\dg_ps4_runtime_engine_tests.exe
+[646/655] Building CXX object tests/p20_edge_flows/CMakeFiles/dg_p20_edge_flows_tests.dir/test_p20_edge_flows.cpp.obj
+[647/655] Linking CXX executable bin\dg_ps4_entry_real_flow_tests.exe
+[648/655] Linking CXX executable bin\dg_ps4_window_fallback_tests.exe
+[649/655] Linking CXX executable bin\dg_perf_tests.exe
+[650/655] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
+[651/655] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
+[652/655] Linking CXX executable bin\dg_playthrough_tests.exe
+[653/655] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
+[654/655] Linking CXX executable bin\dg_runtime_app_tests.exe
+== test ==
+Internal ctest changing into directory: C:/dgps4-a60/work/build-a60-p95
+Test project C:/dgps4-a60/work/build-a60-p95
+        Start   1: dg_test_paths
+  1/197 Test   #1: dg_test_paths ....................................................   Passed    0.16 sec
+        Start   2: dg_test_file
+  2/197 Test   #2: dg_test_file .....................................................   Passed    0.01 sec
+        Start   3: dg_test_timer
+  3/197 Test   #3: dg_test_timer ....................................................   Passed    0.25 sec
+        Start   4: dg_test_thread
+  4/197 Test   #4: dg_test_thread ...................................................   Passed    0.12 sec
+        Start   5: dg_test_library
+  5/197 Test   #5: dg_test_library ..................................................   Passed    0.01 sec
+        Start   6: dg_test_window
+  6/197 Test   #6: dg_test_window ...................................................   Passed    0.05 sec
+        Start   7: dg_test_platform
+  7/197 Test   #7: dg_test_platform .................................................   Passed    0.30 sec
+        Start   8: dgpack_cpp_probe_fixture
+  8/197 Test   #8: dgpack_cpp_probe_fixture .........................................   Passed    0.01 sec
+        Start   9: dgpack_cpp_tests
+  9/197 Test   #9: dgpack_cpp_tests .................................................   Passed    0.03 sec
+        Start  10: dgpack_python_tests
+ 10/197 Test  #10: dgpack_python_tests ..............................................   Passed    0.98 sec
+        Start  11: dgpack_cli_verify_fixture
+ 11/197 Test  #11: dgpack_cli_verify_fixture ........................................   Passed    0.09 sec
+        Start  12: dgpack_cli_list_fixture
+ 12/197 Test  #12: dgpack_cli_list_fixture ..........................................   Passed    0.08 sec
+        Start  13: asset_registry_cpp_tests
+ 13/197 Test  #13: asset_registry_cpp_tests .........................................   Passed    0.16 sec
+        Start  14: asset_registry_fixture_validator
+ 14/197 Test  #14: asset_registry_fixture_validator .................................   Passed    0.09 sec
+        Start  15: dg_audio_tests
+ 15/197 Test  #15: dg_audio_tests ...................................................   Passed    0.03 sec
+        Start  16: dg_ps4_audio_out_tests
+ 16/197 Test  #16: dg_ps4_audio_out_tests ...........................................   Passed    0.01 sec
+        Start  17: dg_ps4_audio_runtime_tests
+ 17/197 Test  #17: dg_ps4_audio_runtime_tests .......................................   Passed    0.07 sec
+        Start  18: dg_audio_cue_tests
+ 18/197 Test  #18: dg_audio_cue_tests ...............................................   Passed    0.05 sec
+        Start  19: dg_audio_service_tests
+ 19/197 Test  #19: dg_audio_service_tests ...........................................   Passed    0.08 sec
+        Start  20: dg_save_tests
+ 20/197 Test  #20: dg_save_tests ....................................................   Passed    0.89 sec
+        Start  21: dg_save_tests_ps4sim
+ 21/197 Test  #21: dg_save_tests_ps4sim .............................................   Passed    1.14 sec
+        Start  22: dg_save_bcs_tests
+ 22/197 Test  #22: dg_save_bcs_tests ................................................   Passed    0.01 sec
+        Start  23: dg_save_bcs_tests_ps4sim
+ 23/197 Test  #23: dg_save_bcs_tests_ps4sim .........................................   Passed    0.01 sec
+        Start  24: dg_ui_tests
+ 24/197 Test  #24: dg_ui_tests ......................................................   Passed    4.67 sec
+        Start  25: dg_ui_render_sample
+ 25/197 Test  #25: dg_ui_render_sample ..............................................   Passed    0.08 sec
+        Start  26: dg_ui_sample_ppm_check
+ 26/197 Test  #26: dg_ui_sample_ppm_check ...........................................   Passed    0.03 sec
+        Start  27: dg_ui_title_golden_ppm_check
+ 27/197 Test  #27: dg_ui_title_golden_ppm_check .....................................   Passed    0.03 sec
+        Start  28: dg_ui_render_sample_d04
+ 28/197 Test  #28: dg_ui_render_sample_d04 ..........................................   Passed    0.06 sec
+        Start  29: dg_ui_sample_d04_ppm_check
+ 29/197 Test  #29: dg_ui_sample_d04_ppm_check .......................................   Passed    0.02 sec
+        Start  30: version.format_and_parse
+ 30/197 Test  #30: version.format_and_parse .........................................   Passed    0.01 sec
+        Start  31: version.build_metadata
+ 31/197 Test  #31: version.build_metadata ...........................................   Passed    0.00 sec
+        Start  32: log.level_names_and_parsing
+ 32/197 Test  #32: log.level_names_and_parsing ......................................   Passed    0.00 sec
+        Start  33: log.timestamp_and_record_format
+ 33/197 Test  #33: log.timestamp_and_record_format ..................................   Passed    0.00 sec
+        Start  34: log.logger_filtering_and_sinks
+ 34/197 Test  #34: log.logger_filtering_and_sinks ...................................   Passed    0.01 sec
+        Start  35: log.stream_sink
+ 35/197 Test  #35: log.stream_sink ..................................................   Passed    0.00 sec
+        Start  36: log.default_logger_roundtrip
+ 36/197 Test  #36: log.default_logger_roundtrip .....................................   Passed    0.01 sec
+        Start  37: cli.defaults
+ 37/197 Test  #37: cli.defaults .....................................................   Passed    0.01 sec
+        Start  38: cli.actions
+ 38/197 Test  #38: cli.actions ......................................................   Passed    0.00 sec
+        Start  39: cli.log_options
+ 39/197 Test  #39: cli.log_options ..................................................   Passed    0.00 sec
+        Start  40: cli.telemetry_options
+ 40/197 Test  #40: cli.telemetry_options ............................................   Passed    0.00 sec
+        Start  41: cli.errors_and_passthrough
+ 41/197 Test  #41: cli.errors_and_passthrough .......................................   Passed    0.00 sec
+        Start  42: cli.usage_text
+ 42/197 Test  #42: cli.usage_text ...................................................   Passed    0.01 sec
+        Start  43: selftest.builtin_checks_pass
+ 43/197 Test  #43: selftest.builtin_checks_pass .....................................   Passed    0.00 sec
+        Start  44: telemetry.milestone_names_and_budgets
+ 44/197 Test  #44: telemetry.milestone_names_and_budgets ............................   Passed    0.00 sec
+        Start  45: telemetry.milestone_clock_and_format
+ 45/197 Test  #45: telemetry.milestone_clock_and_format .............................   Passed    0.00 sec
+        Start  46: telemetry.milestone_delta_matches_t_ms
+ 46/197 Test  #46: telemetry.milestone_delta_matches_t_ms ...........................   Passed    0.01 sec
+        Start  47: telemetry.frame_stats_and_percentiles
+ 47/197 Test  #47: telemetry.frame_stats_and_percentiles ............................   Passed    0.00 sec
+        Start  48: telemetry.memory_counters_and_peaks
+ 48/197 Test  #48: telemetry.memory_counters_and_peaks ..............................   Passed    0.01 sec
+        Start  49: telemetry.ring_buffer_rollover
+ 49/197 Test  #49: telemetry.ring_buffer_rollover ...................................   Passed    0.00 sec
+        Start  50: telemetry.log_file_crash_safe
+ 50/197 Test  #50: telemetry.log_file_crash_safe ....................................   Passed    0.01 sec
+        Start  51: telemetry.logger_hook_and_echo
+ 51/197 Test  #51: telemetry.logger_hook_and_echo ...................................   Passed    0.01 sec
+        Start  52: telemetry.thread_safety
+ 52/197 Test  #52: telemetry.thread_safety ..........................................   Passed    0.01 sec
+        Start  53: telemetry.fatal_handler_and_flush
+ 53/197 Test  #53: telemetry.fatal_handler_and_flush ................................   Passed    0.01 sec
+        Start  54: telemetry.default_path_and_summary
+ 54/197 Test  #54: telemetry.default_path_and_summary ...............................   Passed    0.00 sec
+        Start  55: app_telemetry.initialize_attaches_logger_and_echo
+ 55/197 Test  #55: app_telemetry.initialize_attaches_logger_and_echo ................   Passed    0.01 sec
+        Start  56: app_telemetry.disabled_is_noop
+ 56/197 Test  #56: app_telemetry.disabled_is_noop ...................................   Passed    0.01 sec
+        Start  57: app_telemetry.fatal_handler_conflict_and_crash_record
+ 57/197 Test  #57: app_telemetry.fatal_handler_conflict_and_crash_record ............   Passed    0.01 sec
+        Start  58: app_telemetry.frame_memory_and_log_forwarders
+ 58/197 Test  #58: app_telemetry.frame_memory_and_log_forwarders ....................   Passed    0.01 sec
+        Start  59: dg_tests.all
+ 59/197 Test  #59: dg_tests.all .....................................................   Passed    0.02 sec
+        Start  60: executable.version
+ 60/197 Test  #60: executable.version ...............................................   Passed    0.01 sec
+        Start  61: executable.help
+ 61/197 Test  #61: executable.help ..................................................   Passed    0.01 sec
+        Start  62: executable.self_test
+ 62/197 Test  #62: executable.self_test .............................................   Passed    0.01 sec
+        Start  63: executable.default_run
+ 63/197 Test  #63: executable.default_run ...........................................   Passed    0.20 sec
+        Start  64: executable.unknown_option
+ 64/197 Test  #64: executable.unknown_option ........................................   Passed    0.01 sec
+        Start  65: executable.telemetry_demo
+ 65/197 Test  #65: executable.telemetry_demo ........................................   Passed    0.01 sec
+        Start  66: executable.telemetry_verify
+ 66/197 Test  #66: executable.telemetry_verify ......................................   Passed    0.46 sec
+        Start  67: headless_loop.smoke
+ 67/197 Test  #67: headless_loop.smoke ..............................................   Passed    0.01 sec
+        Start  68: executable.headless_telemetry_verify
+ 68/197 Test  #68: executable.headless_telemetry_verify .............................   Passed    0.21 sec
+        Start  69: dg_core_state_tests
+ 69/197 Test  #69: dg_core_state_tests ..............................................   Passed    0.01 sec
+        Start  70: dg_boot_sequence_tests
+ 70/197 Test  #70: dg_boot_sequence_tests ...........................................   Passed    0.01 sec
+        Start  71: story.script_library_parses_decoded_library
+ 71/197 Test  #71: story.script_library_parses_decoded_library ......................   Passed    0.06 sec
+        Start  72: story.control_flow_if_switch
+ 72/197 Test  #72: story.control_flow_if_switch .....................................   Passed    0.01 sec
+        Start  73: story.random_weighted_and_uniform_deterministic
+ 73/197 Test  #73: story.random_weighted_and_uniform_deterministic ..................   Passed    0.01 sec
+        Start  74: story.run_script_nested_and_missing
+ 74/197 Test  #74: story.run_script_nested_and_missing ..............................   Passed    0.01 sec
+        Start  75: story.jump_and_label
+ 75/197 Test  #75: story.jump_and_label .............................................   Passed    0.01 sec
+        Start  76: story.waits_timer_and_advance
+ 76/197 Test  #76: story.waits_timer_and_advance ....................................   Passed    0.00 sec
+        Start  77: story.choice_and_result_index
+ 77/197 Test  #77: story.choice_and_result_index ....................................   Passed    0.01 sec
+        Start  78: story.wait_event_external
+ 78/197 Test  #78: story.wait_event_external ........................................   Passed    0.01 sec
+        Start  79: story.conditions_core_and_chobi
+ 79/197 Test  #79: story.conditions_core_and_chobi ..................................   Passed    0.01 sec
+        Start  80: story.command_events_and_generic_dispatch
+ 80/197 Test  #80: story.command_events_and_generic_dispatch ........................   Passed    0.00 sec
+        Start  81: story.all_decoded_classes_dispatch_coverage
+ 81/197 Test  #81: story.all_decoded_classes_dispatch_coverage ......................   Passed    0.07 sec
+        Start  82: story.typed_command_catalog_and_descriptor_table
+ 82/197 Test  #82: story.typed_command_catalog_and_descriptor_table .................   Passed    0.01 sec
+        Start  83: story.typed_commands_synthetic_per_class
+ 83/197 Test  #83: story.typed_commands_synthetic_per_class .........................   Passed    0.01 sec
+        Start  84: story.typed_commands_replay_decoded_exports_per_class
+ 84/197 Test  #84: story.typed_commands_replay_decoded_exports_per_class ............   Passed    0.06 sec
+        Start  85: story.typed_command_waits_unknown_generic_and_real_wait_export
+ 85/197 Test  #85: story.typed_command_waits_unknown_generic_and_real_wait_export ...   Passed    0.08 sec
+        Start  86: story.decoded_library_smoke_executes_all_scripts
+ 86/197 Test  #86: story.decoded_library_smoke_executes_all_scripts .................   Passed    0.10 sec
+        Start  87: story.determinism_same_seed
+ 87/197 Test  #87: story.determinism_same_seed ......................................   Passed    0.01 sec
+        Start  88: story.bundle_verifies_packaged_scripts
+ 88/197 Test  #88: story.bundle_verifies_packaged_scripts ...........................   Passed    0.83 sec
+        Start  89: story.bundle_rejects_missing_and_malformed_scripts
+ 89/197 Test  #89: story.bundle_rejects_missing_and_malformed_scripts ...............   Passed    1.76 sec
+        Start  90: story_bundle_cli.default
+ 90/197 Test  #90: story_bundle_cli.default .........................................   Passed    0.21 sec
+        Start  91: story_bundle_cli.json
+ 91/197 Test  #91: story_bundle_cli.json ............................................   Passed    0.21 sec
+        Start  92: story_bundle_cli.script_id
+ 92/197 Test  #92: story_bundle_cli.script_id .......................................   Passed    0.07 sec
+        Start  93: dg_story_tests.all
+ 93/197 Test  #93: dg_story_tests.all ...............................................   Passed    2.32 sec
+        Start  94: dg_bar_rules_tests
+ 94/197 Test  #94: dg_bar_rules_tests ...............................................   Passed    0.01 sec
+        Start  95: dg_bar_runtime_tests
+ 95/197 Test  #95: dg_bar_runtime_tests .............................................   Passed    0.27 sec
+        Start  96: dg_fam_runtime_tests
+ 96/197 Test  #96: dg_fam_runtime_tests .............................................   Passed    0.03 sec
+        Start  97: dg_fam_integration_tests
+ 97/197 Test  #97: dg_fam_integration_tests .........................................   Passed    0.33 sec
+        Start  98: gameplay.p16_agent59_fam_conformance
+ 98/197 Test  #98: gameplay.p16_agent59_fam_conformance .............................   Passed    0.01 sec
+        Start  99: dg_input_tests
+ 99/197 Test  #99: dg_input_tests ...................................................   Passed    0.01 sec
+        Start 100: renderer_host
+100/197 Test #100: renderer_host ....................................................   Passed    0.01 sec
+        Start 101: ps4_gnm_backend_host
+101/197 Test #101: ps4_gnm_backend_host .............................................   Passed    0.01 sec
+        Start 102: ps4_video_presenter_host
+102/197 Test #102: ps4_video_presenter_host .........................................   Passed    0.01 sec
+        Start 103: software_backend_parity_host
+103/197 Test #103: software_backend_parity_host .....................................   Passed    0.02 sec
+        Start 104: dg_video_tests
+104/197 Test #104: dg_video_tests ...................................................   Passed    0.33 sec
+        Start 105: dg_video_ps4_tests
+105/197 Test #105: dg_video_ps4_tests ...............................................   Passed    0.01 sec
+        Start 106: dg_runtime_tests
+106/197 Test #106: dg_runtime_tests .................................................   Passed    0.18 sec
+        Start 107: dg_ps4_video_presentation_tests
+107/197 Test #107: dg_ps4_video_presentation_tests ..................................   Passed    0.02 sec
+        Start 108: dg_vertical_slice_tests
+108/197 Test #108: dg_vertical_slice_tests ..........................................   Passed    0.54 sec
+        Start 109: vertical_slice_cli_golden
+109/197 Test #109: vertical_slice_cli_golden ........................................   Passed    0.12 sec
+        Start 110: vertical_slice_cli_null_backend
+110/197 Test #110: vertical_slice_cli_null_backend ..................................   Passed    0.03 sec
+        Start 111: vertical_slice_cli_null_audio
+111/197 Test #111: vertical_slice_cli_null_audio ....................................   Passed    0.11 sec
+        Start 112: gameplay.json
+112/197 Test #112: gameplay.json ....................................................   Passed    0.01 sec
+        Start 113: gameplay.loader
+113/197 Test #113: gameplay.loader ..................................................   Passed    0.08 sec
+        Start 114: gameplay.rules
+114/197 Test #114: gameplay.rules ...................................................   Passed    0.04 sec
+        Start 115: gameplay.menu_flow
+115/197 Test #115: gameplay.menu_flow ...............................................   Passed    0.01 sec
+        Start 116: gameplay.native_script_effects
+116/197 Test #116: gameplay.native_script_effects ...................................   Passed    0.01 sec
+        Start 117: gameplay.search_collection
+117/197 Test #117: gameplay.search_collection .......................................   Passed    0.01 sec
+        Start 118: gameplay.search_p06_vectors
+118/197 Test #118: gameplay.search_p06_vectors ......................................   Passed    0.01 sec
+        Start 119: gameplay.search_p16_agent46_vectors
+119/197 Test #119: gameplay.search_p16_agent46_vectors ..............................   Passed    0.01 sec
+        Start 120: gameplay.p16_agent17_search_catalog
+120/197 Test #120: gameplay.p16_agent17_search_catalog ..............................   Passed    0.01 sec
+        Start 121: gameplay.p16_agent53_count_drinks_tests
+121/197 Test #121: gameplay.p16_agent53_count_drinks_tests ..........................   Passed    0.02 sec
+        Start 122: gameplay.search_p16_agent2_placement
+122/197 Test #122: gameplay.search_p16_agent2_placement .............................   Passed    0.03 sec
+        Start 123: gameplay.p16_agent39_level_data_tests
+123/197 Test #123: gameplay.p16_agent39_level_data_tests ............................   Passed    0.01 sec
+        Start 124: gameplay.p16_owner_recovered_placement_integration
+124/197 Test #124: gameplay.p16_owner_recovered_placement_integration ...............   Passed    0.01 sec
+        Start 125: gameplay.search_runtime
+125/197 Test #125: gameplay.search_runtime ..........................................   Passed    0.07 sec
+        Start 126: gameplay.search_p16_agent28_rebind
+126/197 Test #126: gameplay.search_p16_agent28_rebind ...............................   Passed    0.01 sec
+        Start 127: gameplay.scoring
+127/197 Test #127: gameplay.scoring .................................................   Passed    0.01 sec
+        Start 128: gameplay.scoring_recovered
+128/197 Test #128: gameplay.scoring_recovered .......................................   Passed    0.01 sec
+        Start 129: gameplay.p16_agent47_scoring_facade
+129/197 Test #129: gameplay.p16_agent47_scoring_facade ..............................   Passed    0.01 sec
+        Start 130: gameplay.p16_agent5_scoring_conformance
+130/197 Test #130: gameplay.p16_agent5_scoring_conformance ..........................   Passed    0.12 sec
+        Start 131: gameplay.p16_agent51_search_conformance
+131/197 Test #131: gameplay.p16_agent51_search_conformance ..........................   Passed    0.12 sec
+        Start 132: gameplay.p16_agent29_search_exe_conformance
+132/197 Test #132: gameplay.p16_agent29_search_exe_conformance ......................   Passed    0.09 sec
+        Start 133: gameplay.p16_agent53_count_drinks_conformance
+133/197 Test #133: gameplay.p16_agent53_count_drinks_conformance ....................   Passed    0.09 sec
+        Start 134: gameplay.p16_agent45_signed_number
+134/197 Test #134: gameplay.p16_agent45_signed_number ...............................   Passed    0.13 sec
+        Start 135: gameplay.p16_agent20_p89_search_trace
+135/197 Test #135: gameplay.p16_agent20_p89_search_trace ............................   Passed    0.19 sec
+        Start 136: gameplay.p16_agent32_fam_exe_conformance
+136/197 Test #136: gameplay.p16_agent32_fam_exe_conformance .........................   Passed    0.02 sec
+        Start 137: gameplay.session_controller
+137/197 Test #137: gameplay.session_controller ......................................   Passed    0.02 sec
+        Start 138: gameplay.p16_agent12_fam_session
+138/197 Test #138: gameplay.p16_agent12_fam_session .................................   Passed    0.02 sec
+        Start 139: gameplay.p16_agent37_fam_session
+139/197 Test #139: gameplay.p16_agent37_fam_session .................................   Passed    0.01 sec
+        Start 140: gameplay.scoring_ui
+140/197 Test #140: gameplay.scoring_ui ..............................................   Passed    0.93 sec
+        Start 141: gameplay.scoring_ui_recovered
+141/197 Test #141: gameplay.scoring_ui_recovered ....................................   Passed    0.01 sec
+        Start 142: gameplay.scoring_ui_p16_agent7_crosscheck
+142/197 Test #142: gameplay.scoring_ui_p16_agent7_crosscheck ........................   Passed    0.01 sec
+        Start 143: gameplay.scoring_ui_p16_agent29
+143/197 Test #143: gameplay.scoring_ui_p16_agent29 ..................................   Passed    0.07 sec
+        Start 144: event_runtime.conditions
+144/197 Test #144: event_runtime.conditions .........................................   Passed    0.01 sec
+        Start 145: event_runtime.router
+145/197 Test #145: event_runtime.router .............................................   Passed    0.01 sec
+        Start 146: event_runtime.vm
+146/197 Test #146: event_runtime.vm .................................................   Passed    0.33 sec
+        Start 147: event_runtime.harness
+147/197 Test #147: event_runtime.harness ............................................   Passed    0.33 sec
+        Start 148: event_runtime.recovered_core
+148/197 Test #148: event_runtime.recovered_core .....................................   Passed    0.06 sec
+        Start 149: event_runtime.recovered_vm_agent29
+149/197 Test #149: event_runtime.recovered_vm_agent29 ...............................   Passed    0.14 sec
+        Start 150: event_runtime.p17_agent29_vectors
+150/197 Test #150: event_runtime.p17_agent29_vectors ................................   Passed    0.25 sec
+        Start 151: event_runtime.p17_agent24_bp
+151/197 Test #151: event_runtime.p17_agent24_bp .....................................   Passed    0.06 sec
+        Start 152: event_runtime.p17_agent38
+152/197 Test #152: event_runtime.p17_agent38 ........................................   Passed    0.43 sec
+        Start 153: event_runtime.harness_cli_smoke
+153/197 Test #153: event_runtime.harness_cli_smoke ..................................   Passed    0.09 sec
+        Start 154: event_runtime.harness_cli_full
+154/197 Test #154: event_runtime.harness_cli_full ...................................   Passed    0.13 sec
+        Start 155: event_runtime.recovered_cbs_control
+155/197 Test #155: event_runtime.recovered_cbs_control ..............................   Passed    0.07 sec
+        Start 156: dg_event_runtime_tests.all
+156/197 Test #156: dg_event_runtime_tests.all .......................................   Passed    1.78 sec
+        Start 157: event_bcs_state.recovered
+157/197 Test #157: event_bcs_state.recovered ........................................   Passed    0.02 sec
+        Start 158: event_bcs_state.all
+158/197 Test #158: event_bcs_state.all ..............................................   Passed    0.02 sec
+        Start 159: text_runtime
+159/197 Test #159: text_runtime .....................................................   Passed    0.02 sec
+        Start 160: loc_ui_runtime
+160/197 Test #160: loc_ui_runtime ...................................................   Passed    2.26 sec
+        Start 161: loc_ui_audit_check
+161/197 Test #161: loc_ui_audit_check ...............................................   Passed    0.43 sec
+        Start 162: dg_replay_tests
+162/197 Test #162: dg_replay_tests ..................................................   Passed    0.03 sec
+        Start 163: dg_replay_cli_e2e
+163/197 Test #163: dg_replay_cli_e2e ................................................   Passed    0.12 sec
+        Start 164: dg_regression_tests
+164/197 Test #164: dg_regression_tests ..............................................   Passed    0.06 sec
+        Start 165: dg_regression_runner_verify
+165/197 Test #165: dg_regression_runner_verify ......................................   Passed    0.01 sec
+        Start 166: dg_regression_cli_e2e
+166/197 Test #166: dg_regression_cli_e2e ............................................   Passed    0.17 sec
+        Start 167: dg_avsync_tests
+167/197 Test #167: dg_avsync_tests ..................................................   Passed    0.02 sec
+        Start 168: dg_host_av_tests
+168/197 Test #168: dg_host_av_tests .................................................   Passed    0.01 sec
+        Start 169: dg_ps4_probe_tests
+169/197 Test #169: dg_ps4_probe_tests ...............................................   Passed    0.04 sec
+        Start 170: dg_persistence_tests
+170/197 Test #170: dg_persistence_tests .............................................   Passed    4.48 sec
+        Start 171: dg_settings_ui_tests
+171/197 Test #171: dg_settings_ui_tests .............................................   Passed    1.86 sec
+        Start 172: dg_boot_slice_tests
+172/197 Test #172: dg_boot_slice_tests ..............................................   Passed    4.02 sec
+        Start 173: boot_slice_cli_golden
+173/197 Test #173: boot_slice_cli_golden ............................................   Passed    0.19 sec
+        Start 174: dg_boot_harness_tests
+174/197 Test #174: dg_boot_harness_tests ............................................   Passed    1.93 sec
+        Start 175: boot_harness_cli_first_run_golden
+175/197 Test #175: boot_harness_cli_first_run_golden ................................   Passed    0.20 sec
+        Start 176: boot_harness_cli_replay_boot_flow_golden
+176/197 Test #176: boot_harness_cli_replay_boot_flow_golden .........................   Passed    0.18 sec
+        Start 177: boot_harness_cli_returning_player_golden
+177/197 Test #177: boot_harness_cli_returning_player_golden .........................   Passed    0.24 sec
+        Start 178: dg_ps4_app_tests
+178/197 Test #178: dg_ps4_app_tests .................................................   Passed    0.01 sec
+        Start 179: dg_device_markers_tests
+179/197 Test #179: dg_device_markers_tests ..........................................   Passed    0.05 sec
+        Start 180: dg_replay_runtime_input_tests
+180/197 Test #180: dg_replay_runtime_input_tests ....................................   Passed    0.01 sec
+        Start 181: dg_ps4_state_telemetry_tests
+181/197 Test #181: dg_ps4_state_telemetry_tests .....................................   Passed    0.01 sec
+        Start 182: dg_ps4_runtime_real_flow_tests
+182/197 Test #182: dg_ps4_runtime_real_flow_tests ...................................   Passed    0.58 sec
+        Start 183: dg_ps4_runtime_engine_tests
+183/197 Test #183: dg_ps4_runtime_engine_tests ......................................   Passed    0.57 sec
+        Start 184: dg_ps4_entry_real_flow_tests
+184/197 Test #184: dg_ps4_entry_real_flow_tests .....................................   Passed    0.39 sec
+        Start 185: dg_ps4_runtime_entry_flow_tests
+185/197 Test #185: dg_ps4_runtime_entry_flow_tests ..................................   Passed    0.41 sec
+        Start 186: dg_ps4_window_fallback_tests
+186/197 Test #186: dg_ps4_window_fallback_tests .....................................   Passed    0.01 sec
+        Start 187: dg_runtime_app_tests
+187/197 Test #187: dg_runtime_app_tests .............................................   Passed    6.48 sec
+        Start 188: dg_runtime_cli_help
+188/197 Test #188: dg_runtime_cli_help ..............................................   Passed    0.01 sec
+        Start 189: dg_runtime_cli_version
+189/197 Test #189: dg_runtime_cli_version ...........................................   Passed    0.01 sec
+        Start 190: dg_runtime_cli_self_test
+190/197 Test #190: dg_runtime_cli_self_test .........................................   Passed    0.35 sec
+        Start 191: dg_runtime_cli_replay_golden
+191/197 Test #191: dg_runtime_cli_replay_golden .....................................   Passed    0.01 sec
+        Start 192: dg_runtime_cli_bad_flag
+192/197 Test #192: dg_runtime_cli_bad_flag ..........................................   Passed    0.01 sec
+        Start 193: dg_runtime_parity_trace_python_tests
+193/197 Test #193: dg_runtime_parity_trace_python_tests .............................   Passed    0.51 sec
+        Start 194: dg_perf_tests
+194/197 Test #194: dg_perf_tests ....................................................   Passed    0.02 sec
+        Start 195: dg_playthrough_tests
+195/197 Test #195: dg_playthrough_tests .............................................   Passed    0.57 sec
+        Start 196: dg_playthrough_cli
+196/197 Test #196: dg_playthrough_cli ...............................................   Passed    0.24 sec
+        Start 197: dg_p20_edge_flows_tests
+197/197 Test #197: dg_p20_edge_flows_tests ..........................................   Passed    0.92 sec
+
+100% tests passed, 0 tests failed out of 197
+
+Label Time Summary:
+platform    =   0.92 sec*proc (7 tests)
+unit        =   0.92 sec*proc (7 tests)
+
+Total Test time (real) =  52.06 sec
+host build complete: C:\dgps4-a60\work\build-a60-p95 (Release, C++20)
