@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-33",
   "branch": "agent-33/session-log",
-  "latest": "20270101T035447Z-sesd30b5",
-  "updated_at": "2027-01-01T03:54:49Z",
+  "latest": "20270101T042151Z-sesd309b",
+  "updated_at": "2027-01-01T04:21:52Z",
   "seasons": [
     {
       "id": "20261231T134317Z-sesd33a8",
@@ -102,6 +102,20 @@
       "json": "history/20270101T035447Z-sesd30b5.json",
       "md_bytes": 650488,
       "json_bytes": 695493
+    },
+    {
+      "id": "20270101T042151Z-sesd309b",
+      "archived_at": "2027-01-01T04:21:51Z",
+      "session_id": "ses_d309b4cb2ffeygnoOeuOvM7Kv0",
+      "title": "fix10 PS4 DGRS vs BCS codec mismatch",
+      "reason": "task_complete:fix10",
+      "run_id": "53078368321",
+      "session_updated": "2027-01-01T04:17:25Z",
+      "message_count": 82,
+      "md": "history/20270101T042151Z-sesd309b.md",
+      "json": "history/20270101T042151Z-sesd309b.json",
+      "md_bytes": 490940,
+      "json_bytes": 524649
     }
   ]
 }
