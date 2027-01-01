@@ -356,6 +356,72 @@ class BuildScriptFix11Tests(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
+    def test_create_fself_relative_in_is_path_free_when_available(self) -> None:
+        """Real OpenOrbis create-fself regression (opt-in via env).
+
+        Set DG_TEST_OPENORBIS_TOOLCHAIN=<.../PS4Toolchain> and
+        DG_TEST_PS4_ELF=<built ELF> (canonical 5ad3c14a ELF a1b86d9f... ideally).
+        Verifies the literal -in argument is the only thing that leaks into
+        eboot/oelf: relative -in=drunken_goddess.elf -> path-free 438d8177 /
+        a4e1caf3 for the canonical ELF.
+        """
+        toolchain = os.environ.get("DG_TEST_OPENORBIS_TOOLCHAIN")
+        elf_src = os.environ.get("DG_TEST_PS4_ELF")
+        if not toolchain or not elf_src:
+            self.skipTest("DG_TEST_OPENORBIS_TOOLCHAIN/DG_TEST_PS4_ELF not set")
+        if sys.platform.startswith("win"):
+            create_fself = Path(toolchain) / "bin" / "windows" / "create-fself.exe"
+        elif sys.platform == "darwin":
+            create_fself = Path(toolchain) / "bin" / "macos" / "create-fself-macos"
+        else:
+            create_fself = Path(toolchain) / "bin" / "linux" / "create-fself"
+        if not create_fself.is_file() or not Path(elf_src).is_file():
+            self.skipTest("create-fself or test ELF not found")
+        import hashlib
+
+        with tempfile.TemporaryDirectory(prefix="dg-fix11-fself-") as td:
+            tmp = Path(td)
+            shutil.copyfile(elf_src, tmp / "drunken_goddess.elf")
+            env = dict(os.environ)
+            env["OO_PS4_TOOLCHAIN"] = str(toolchain)
+            proc = subprocess.run(
+                [
+                    str(create_fself),
+                    "-in=drunken_goddess.elf",
+                    "-out=drunken_goddess.oelf",
+                    "-eboot=drunken_goddess.eboot.bin",
+                    "--paid",
+                    "0x3800000000000011",
+                ],
+                cwd=str(tmp),
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            eboot = (tmp / "drunken_goddess.eboot.bin").read_bytes()
+            oelf = (tmp / "drunken_goddess.oelf").read_bytes()
+            self.assertEqual(eboot[:4].hex(), "4f153d1d")
+            self.assertEqual(oelf[:4].hex(), "7f454c46")
+            for blob in (eboot, oelf):
+                self.assertIn(b"drunken_goddess.elf", blob)
+                for token in (b"C:/", b"C:\\", b"/c/", b"dgps4-a", b"/Users/", b"\\Users\\"):
+                    self.assertNotIn(token, blob)
+            elf_sha = hashlib.sha256(Path(elf_src).read_bytes()).hexdigest()
+            if elf_sha == "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7":
+                self.assertEqual(len(eboot), 6904208)
+                self.assertEqual(
+                    hashlib.sha256(eboot).hexdigest(),
+                    "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+                )
+                self.assertEqual(len(oelf), 8797288)
+                self.assertEqual(
+                    hashlib.sha256(oelf).hexdigest(),
+                    "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+                )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

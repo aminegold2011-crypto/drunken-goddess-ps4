@@ -1,0 +1,132 @@
+{
+  "schema": "dg.fix11.provenance-verification/1",
+  "agent": "agent-23",
+  "generated_utc": "2027-01-01T04:31:47Z",
+  "repo": "C:\\dgps4-a23\\repo",
+  "declared_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "refs": [
+    {
+      "ref": "agent-23/help-fix11",
+      "commit": "d122ac344d2373de373321fedade4de28744c6ae",
+      "subject": "fix11 helper a23: portable provenance code fixes (path-free create-fself relative -in, pkg_report_sha256=sha256(package-report.json), host-path-free write_reproduce defaults) + regression tests + verifier tool + baseline/fixture evidence",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": true,
+      "runtime_engine": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ],
+        "src_ps4_app_files": 16
+      },
+      "package_full": {
+        "blob": "ecc0ec54d468e9efb32a1283e812dc52c1cfc011",
+        "bytes": 76868,
+        "sha256": "ad441057537d769d00744ed4ca051eced790c95796eec3eda8b2f90f4a8cafc9",
+        "has_extra_file_list": true,
+        "has_analysis_data_prefixes": true
+      },
+      "prepared_movies_manifest": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "build_script": {
+        "bytes": 32433,
+        "sha256": "0407fea13630a997fdc86b7ec019bef484a521e65b6a54c9aacbc55a265718c9",
+        "create_fself_relative_in": true,
+        "create_fself_host_in": false,
+        "pkg_report_sha256_fixed": true
+      },
+      "write_reproduce": {
+        "bytes": 18928,
+        "sha256": "aabecf51a440ba4216c9107bbb696e83186e06ae633e40867f1b54d9da841276",
+        "portable_defaults": true
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "ref:agent-23/help-fix11:declared_ancestor",
+      "status": "PASS",
+      "detail": "declared 5ad3c14af199 ancestor of agent-23/help-fix11 (d122ac344d23): yes"
+    },
+    {
+      "id": "ref:agent-23/help-fix11:runtime_engine_present",
+      "status": "PASS",
+      "detail": "2 runtime_engine file(s), 7 src file(s) referencing RuntimeEngine, 16 src/ps4_app file(s) on agent-23/help-fix11",
+      "data": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ]
+      }
+    },
+    {
+      "id": "ref:agent-23/help-fix11:package_full_extra_file_list",
+      "status": "PASS",
+      "detail": "blob ecc0ec54d4 76868B sha256=ad441057537d --extra-file-list=True analysis/data prefixes=True"
+    },
+    {
+      "id": "ref:agent-23/help-fix11:uniform720_manifest",
+      "status": "PASS",
+      "detail": "prepared_movies_manifest sha256=370f53cf05af bytes=292017 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:agent-23/help-fix11:create_fself_path_free",
+      "status": "PASS",
+      "detail": "path-free relative -in fix: True, legacy host -in present: False"
+    },
+    {
+      "id": "ref:agent-23/help-fix11:pkg_report_sha256_fixed",
+      "status": "PASS",
+      "detail": "pkg_report_sha256 hashes package-report.json: True"
+    },
+    {
+      "id": "ref:agent-23/help-fix11:write_reproduce_portable",
+      "status": "PASS",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): True"
+    },
+    {
+      "id": "artifact:eboot:host_path_scan",
+      "status": "SKIP",
+      "detail": "no --eboot provided"
+    },
+    {
+      "id": "artifact:oelf:host_path_scan",
+      "status": "SKIP",
+      "detail": "no --oelf provided"
+    },
+    {
+      "id": "artifact:elf:host_path_scan",
+      "status": "SKIP",
+      "detail": "no --elf provided"
+    },
+    {
+      "id": "create_fself:path_free_outputs",
+      "status": "SKIP",
+      "detail": "no --create-fself provided"
+    }
+  ],
+  "counts": {
+    "PASS": 7,
+    "SKIP": 4
+  },
+  "overall": "PASS"
+}
