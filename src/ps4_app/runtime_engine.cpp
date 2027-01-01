@@ -926,12 +926,21 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       }
       // RuntimeHooks::persist_profile -> PersistenceService::save_profile
       // -> profile.sav; returns true (no-op) when persistence is disabled,
-      // sets status.last_error and returns false on a save failure.
-      (void)search_runtime->persist();
+      // sets status.last_error and returns false on a save failure. The
+      // in-memory mirror above is updated either way, but only report the
+      // write-back as persisted (and truthful persisted_* fields) when the
+      // save actually succeeded; a failed save fails launch_gameplay just
+      // like begin_new_game's profile save.
+      const bool persisted = search_runtime->persist();
       if (persistence) {
         status.has_game_save = persistence->has_game_save();
       }
-      status.gameplay_progress_written_back = true;
+      status.gameplay_progress_written_back = persisted;
+      if (!persisted) {
+        return fail(error, status.last_error.empty()
+                               ? std::string("gameplay profile persist failed")
+                               : status.last_error);
+      }
       status.gameplay_persisted_has_won_against_fam =
           merged.has_won_against_fam;
       status.gameplay_persisted_achieved_ending_count =

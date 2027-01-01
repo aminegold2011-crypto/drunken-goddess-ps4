@@ -38,6 +38,34 @@ bool parse_uint_token(const std::string& token, int& out) {
   return true;
 }
 
+// AchievedEndingIDs is an int32 array (BCS_SaveGame +0x168): the original
+// AchieveEnding 0x144e051a0 dedup-appends the raw int32 EndingID without a
+// non-negative range check, and the fix12 saved-progress bridge
+// (parse_saved_ending_token) accepts the full int32 range. Parse ending
+// tokens with the same int32 contract so negative / >kMaxCounter ids survive
+// SearchRuntime import/export/dedupe instead of being dropped on reload.
+bool parse_int32_token(const std::string& token, int& out) {
+  if (token.empty()) return false;
+  std::size_t i = 0;
+  bool negative = false;
+  if (token[0] == '-') {
+    negative = true;
+    i = 1;
+    if (i == token.size()) return false;
+  }
+  long long value = 0;
+  for (; i < token.size(); ++i) {
+    const char c = token[i];
+    if (c < '0' || c > '9') return false;
+    value = value * 10 + (c - '0');
+    if (value > 2147483648LL) return false;
+  }
+  if (negative) value = -value;
+  if (value < -2147483648LL || value > 2147483647LL) return false;
+  out = static_cast<int>(value);
+  return true;
+}
+
 bool contains_view(const std::vector<std::string_view>& values, std::string_view needle) {
   return std::find(values.begin(), values.end(), needle) != values.end();
 }
@@ -379,7 +407,7 @@ void SearchRuntime::apply_round_progress_to_saved_profile(
         break;
       }
       int parsed = 0;
-      if (parse_uint_token(existing, parsed) && parsed == id) {
+      if (parse_int32_token(existing, parsed) && parsed == id) {
         present = true;
         break;
       }
@@ -637,11 +665,11 @@ ImportReport SearchRuntime::import_profile(const dg::save::ProfileSave& profile)
     }
   }
 
-  // ---- endings (decimal ids) ----
+  // ---- endings (decimal int32 ids, matching AchieveEnding +0x168) ----
   state_.endings_achieved.clear();
   for (const auto& token : sanitized.achieved_ending_ids) {
     int id = 0;
-    if (!parse_uint_token(token, id)) {
+    if (!parse_int32_token(token, id)) {
       ++report.invalid_ending_tokens;
       continue;
     }
