@@ -1,0 +1,43 @@
+{
+ "name": "owner_obedience",
+ "targets": [
+  {
+   "path": "Reception/UI/ObedienceLevelHint.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\Reception\\UI\\ObedienceLevelHint.cs",
+   "override_sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+   "baseline_file_sha256": "2c8a2cce7eda6c70a4760562219d3ee0cc20e8f72e667ce9834bd74b5c211d2c",
+   "baseline_file_markers": 200,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 9197,
+   "before_errors": 83,
+   "after_errors": 0,
+   "before_markers": 200,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -83,
+   "markers_delta": -200
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12766,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23296,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
