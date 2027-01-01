@@ -370,16 +370,16 @@ int main() {
   const dg::gameplay::session::ScenarioResult round_again =
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
-  // a13 fix12 BustPlayer F3/F4 async coin flip (Start CoinFlip -> press ->
-  // Result/RandomBool + WaitDelay(2.0) -> OnFinish): 32 -> 153 ticks.
-  CHECK(round.ticks == 153);
-  // Combined fix12 golden (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25 P03-C
-  // overkill wiring + a49 R2-1/R2-2 condition defaults + a13 BustPlayer async
-  // coin flip / explicit K2_EndAbility): 576 trace entries, 153 ticks, hash
-  // 59cf0e5d7ee1cf6e (pre-a13 568 / 32 ticks / aa251774ca587d40; a13 adds
-  // end_ability@368, coin_flip_start, coin_flip_finish, 3x restart_glass,
-  // end_ability@3260 and end_ability@290 rows).
+  CHECK(round.ticks == 32);
+  // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
+  // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
+  // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
+  // gate): 576 trace entries, 32 ticks, hash 3a80607ffc002bcb. fix12 F1/F2
+  // rebuilds T26/T27 from the original
+  // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
+  // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
+  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
+  // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
   CHECK(round.trace.size() == 576);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));

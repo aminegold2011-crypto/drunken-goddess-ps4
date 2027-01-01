@@ -1284,6 +1284,9 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(win.runs_add_coin_battle_win);
   DG_CHECK(win.runs_hide_coin_ui);
   DG_CHECK(win.runs_show_overkill_bonus);
+  // ShowOverkillBonus is nested behind the decoded FamOverkill If; the
+  // top-level HideOverkillBonus command (authentic export 54) is separate.
+  DG_CHECK(win.runs_hide_overkill_bonus);
   DG_CHECK(win.runs_show_level_up);
   DG_CHECK(win.runs_start_search_mode);
   DG_CHECK(win.start_search_mode_win);
@@ -1295,6 +1298,8 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(draw.runs_add_coin_battle_win);
   DG_CHECK(draw.runs_hide_coin_ui);
   DG_CHECK(draw.runs_restart_main_game);
+  DG_CHECK(!draw.runs_show_overkill_bonus);
+  DG_CHECK(!draw.runs_hide_overkill_bonus);
   DG_CHECK(draw.coin_award_unresolved);
 
   BattleCoinFlowPlan lose = plan_battle_coin_flow("CS_Battle_Lose");
@@ -1309,6 +1314,8 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(event010.runs_add_coin_battle_win);
   DG_CHECK(event010.runs_hide_coin_ui);
   DG_CHECK(event010.runs_show_overkill_bonus);
+  // CS_EVENT_010_00 export order has HideOverkillBonus at index 21.
+  DG_CHECK(event010.runs_hide_overkill_bonus);
   DG_CHECK(event010.runs_show_level_up);
   DG_CHECK(event010.runs_start_search_mode);
   DG_CHECK(event010.start_search_mode_win);
@@ -1318,6 +1325,9 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(event110.known_script);
   DG_CHECK(event110.runs_add_coin_battle_win);
   DG_CHECK(event110.runs_show_overkill_bonus);
+  // CS_EVENT_110_00 decoded order has ShowOverkillBonus_0 but no
+  // HideOverkillBonus export, so the hide flag must stay false.
+  DG_CHECK(!event110.runs_hide_overkill_bonus);
   DG_CHECK(event110.coin_award_unresolved);
 
   BattleCoinFlowPlan event000 = plan_battle_coin_flow("CS_EVENT_000_00");

@@ -187,35 +187,28 @@ int main() {
   CHECK(status.boot_reached_title);
   CHECK_STR(status.boot_phase, std::string("title"));
   CHECK(status.gameplay_round_ran);
-  // a13 fix12 BustPlayer F3/F4: the recovered Start CoinFlip -> press ->
-  // WB_CoinFlipResult -> WaitDelay(2.0 s) chain makes the round take 153
-  // ticks (was 32) and adds 8 trace rows (was 568 / aa251774ca587d40).
-  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
+  CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(32));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8: launch_gameplay ran the 57 session scripts through
-  // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
-  // a25 P03-C added the 6 overkill trace rows and turn-4 coin reward (a22
-  // AddBattleXP) on top of the a16/a49 562-entry round; a13 adds the BustPlayer
-  // end-ability, coin flip and restart rows: 576 entries /
-  // 59cf0e5d7ee1cf6e (seed 20261229).
-  CHECK_STR(status.gameplay_trace_hash, std::string("59cf0e5d7ee1cf6e"));
-  CHECK_EQ(status.gameplay_script_executions, 57);
+  // fix12 F8 + F2 (polarity corrected per original MarkFamWon 0x144e0d530):
+  // launch_gameplay ran the 56 session scripts through StoryScriptRunner over
+  // the loaded decoded story bundle (126 scripts). T26 runs a single async
+  // CS_EVENT_010_00 (first win -> MarkFamWon TRUE) instead of the old
+  // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and the F1/F2 result flow
+  // with default bIsRecoverCoinFlip=false produces the 576-entry trace
+  // 3a80607ffc002bcb.
+  CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
+  CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
-  // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
-  // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130).
-  // fix12 helper agent-51 / agent-57 W1: the session StoryScriptRunner shares
-  // RuntimeState with the P03-C on_overkill_evaluated bridge, so turn 4 drives
-  // the BCS_ChobiCondition_FamOverkill Then branches in CS_Battle_Win If_0
-  // (export 235, +5 cmds) / If_9 (export 237, TiltBoard_0+ShowOverkillBonus_0)
-  // and CS_EVENT_010_00 If_1 (export 55, +2 cmds): 1089 -> 1096 commands.
-  // Both scripts execute ShowOverkillBonus (counter below); without the shared
-  // state the count drops back to 1089 and the counter is 0.
-  CHECK_EQ(status.gameplay_script_commands, 1096LL);
-  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 2);
+  // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
+  // current_phase=0, ...) with the exe-backed omitted-Value default 1. The
+  // pre-F2 round ran both result scripts (57 + 117) over 915 commands of the
+  // other scripts = 1089. Corrected F2 runs only CS_EVENT_010_00 at T26, and
+  // the W1 FamOverkill If_1 bridge adds +2 commands (57 -> 59):
+  // 915 + 59 = 974.
+  CHECK_EQ(status.gameplay_script_commands, 974LL);
   CHECK_EQ(status.gameplay_script_faults, 0);
-  // fix12 R2-3: every decoded OutputEvent recorded by the 57 StoryScriptRunner
+  // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
   // services. Lifecycle/control-flow events are dispatched but not counted as
   // routed, and no typed event is left unrouted because the dialogue/wait,

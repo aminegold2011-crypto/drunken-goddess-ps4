@@ -487,6 +487,13 @@ public:
     // virtual Out Coin UI(), not a generic widget hide. Keep it a distinct
     // sink call so the host implements WB_MainGame_C::Out Coin UI() exactly.
     virtual void out_coin_ui(std::string_view widget) = 0;
+    // Invoke a Blueprint function on an existing widget (e.g. HideCoinUI ->
+    // BP_ChobiCommand_HideCoinUI_C -> WB_MainGame_C.OutCoinUI()). Unlike
+    // hide_widget this does not change the widget's visibility. Both sinks
+    // record the same decoded command: out_coin_ui (agent-4) and
+    // call_widget_function (agent-20 integration).
+    virtual void call_widget_function(std::string_view widget,
+                                      std::string_view function) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
@@ -507,6 +514,8 @@ public:
     void show_widget(std::string_view widget) override;
     void hide_widget(std::string_view widget) override;
     void out_coin_ui(std::string_view widget) override;
+    void call_widget_function(std::string_view widget,
+                              std::string_view function) override;
     void set_text(std::string_view target, std::string_view value) override;
     void play_audio(std::string_view cue) override;
     void play_sequence(std::string_view sequence) override;
@@ -682,6 +691,13 @@ struct SessionContext {
     int current_turn = 0;
     bool b_is_finished_1st_cheer = false;
     bool b_is_reverse_glass_select = false;
+    // F2: BCS_MainGameSubsystem.bIsRecoverCoinFlip (BoolProperty on the
+    // subsystem; original live snapshot analysis/rev/snapshots/bar_round.jsonl
+    // shows false). GA_MainGameState_BustBartender @6117 JumpIfNot
+    // bIsRecoverCoinFlip: true -> Start CoinFlip @6153 (WB_CoinFlip @4963),
+    // false -> Bust @6168 -> @6909 MarkFamWon() @4349 -> RunScriptAsync @4546
+    // -> PopExecutionFlow @4962 (no WB_CoinFlip on the Bust path).
+    bool b_is_recover_coin_flip = false;
     bool b_is_event_scene = false;
     int fam_rule_gauge = 0;
     int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
@@ -827,6 +843,11 @@ struct SessionContext {
     // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
     int coin_flip_rand_result = 6;
     bool coin_flip_fix_result_front = false;
+    // F2 recover-CoinFlip path (b_is_recover_coin_flip == true):
+    // WB_CoinFlipResult IsFront = RandomBool() @6919 drawn from ctx.rng unless
+    // a host test fixes the outcome here.
+    bool recover_coin_flip_result = false;
+    bool recover_coin_flip_fix_result = false;
     // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> Start CoinFlip
     // (WB_CoinFlip) -> kCoinFlipPressed -> Result (RandomBool + WaitDelay
     // 2.0 s) -> OnFinish_37D1. By default the host draws from ctx.rng
