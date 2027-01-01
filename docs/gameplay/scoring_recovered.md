@@ -56,8 +56,8 @@ Latest run result (observed):
 
 ```text
 [data]     hashes 5/5 PASS
-[vectors]  474/474 PASS units=30
-[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=474 PASS
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
 [constants] 111/111 PASS
 [exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
 OVERALL PASS
@@ -112,13 +112,17 @@ Vectors: `H2_U02_001..031` (31).
 * Difficulty is the uint8 low byte (`movzx ebx, dl` at `0x144e07f17`): Hard iff
   `(difficulty & 0xFF) == 1` and `rule != null`.
 * Normal: `max(0, int32(total_xp+0x250))`.
-* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). The guard is
-  `xorpd xmm0,xmm0; comiss xmm6,xmm0; jae` (`0x144e07f61`), i.e. every ordered
-  value `>= 0` is kept, including `+inf` and `-0.0`; only NaN, negative and `-inf`
-  fall back to `1.0f`.
+* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). The exe calls
+  `_finite` via `call qword ptr [rip+0x1aea9b3]` at `0x144e07f57` -> IAT
+  `0x1468f2910` (`api-ms-win-crt-math-l1-1-0.dll!_finite` on `cvtps2pd(m)`):
+  `test eax,eax; je 0x144e07f69` replaces non-finite `+inf`/`-inf`/NaN with
+  `1.0f` (`0x146926338`). Otherwise `xorps xmm0,xmm0; comiss xmm6,xmm0; jae`
+  (`0x144e07f61`) keeps finite values `>= 0` (including `-0.0`); negative finite
+  values fall back to `1.0f`.
 * `floor(double(max(0,total_xp)) * double(m))` with `minsd(_, 2147483647.0)` then
-  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` (including `0 * +inf`) and values
-  above `INT_MAX` saturate to `INT_MAX` (fix03: exe `hard_posinf_37/0/-5` = 2147483647).
+  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` from finite-multiplier overflow and
+  values above `INT_MAX` saturate to `INT_MAX` (fix03: a `+inf` XPMultiplier is
+  caught by `_finite` first, so exe `hard_posinf_37/0/-5` = 37/0/0).
 * Shipped `main_game_rule.json` omits `XPMultiplier`, so CDO default `1.0f` applies
   (`GetDefaultDifficultyModifiers` `0x144de61c0` → rodata `0x14874f600`: 3 empty TArrays
   + 7 float fields `1.0f`). Shipped Hard therefore grants the same XP as Normal.
@@ -265,10 +269,11 @@ Vectors: `H7_U08_001..021` (21).
 ### H8 — DrinkDeckBonus / "+28" resolution (resolved; U09)
 
 `CalcDrinkDeckBonus` `0x144decde0` iterates played drink components
-(`+0x4c` alcohol int32, `+0x48` isSpecial byte ≠ 0):
+(`+0x4c` alcohol int32, `+0x48` isSpecial byte tested with `cmp byte ptr [rsi+0x48],0`
+at `0x144deceb6`; only the low 8 bits count: 256/512/0x10000 -> 0, 257 -> 1):
 
 ```text
-sum = Σ alcohol; special = count(isSpecial); same = max multiplicity of an alcohol value
+sum = Σ alcohol; special = count(isSpecial & 0xFF != 0); same = max multiplicity of an alcohol value
 base = sum + 5 * special
 base2 = trunc_i32(double(base) * 1.5) if same == 2
         int32(base * 2)               if same == 3
@@ -287,7 +292,7 @@ CDO placeholder `+28` is overwritten by `MakeSignedNumberText(OutBonusResult)`.
 Challenge bonus SE plays only when `OutSameAlcoholCount == 3`; open-panel SE always.
 Labels: `SYS_05BTN_ING_010..013`.
 
-Vectors: `H8_U09_001..013` (13) + shared H8 vectors (14 total).
+Vectors: `H8_U09_001..015` (15) + shared H8 vectors (16 total).
 
 ### H9 — Overkill predicate and `WB_OverkillBonus` (partial; blocker `B_OVERKILL_RUNTIME`)
 
@@ -343,8 +348,9 @@ SSE/double translation values).
   `sum64 = signext(coin+delta)` clamped int32 `[INT_MIN,INT_MAX]`; helper clamps to
   `[0, rule+0xe4 MaxCoins or INT_MAX]`. Equal value → no-op. Else store `+0x238`,
   broadcast `+0x40 {old,new}`; `old>0 && new==0` emits `FName COIN_ZERO`
-  (`0x14793cbd8`); gain-broadcast && `new>old` emits `COIN_EARNED` (`0x14793cbf0`) with
-  delta; one-shot `+0x41a`/`+0xb0` once.
+  (`0x14793cbd8`) with AddSaveStat value `1` (`mov r8d,1` at `0x144e128c6`; `SetCoin`
+  wrapper `mov r8b,1` at `0x144e12810`); gain-broadcast && `new>old` emits
+  `COIN_EARNED` (`0x14793cbf0`) with delta; one-shot `+0x41a`/`+0xb0` once.
 * `SetCoin` thunk `0x144d28010` calls same helper with `r8b=1` and raw value as `edx`.
 * Scripts: `CS_Battle_Win` exec `[26,53,54,60]` = AddCoinBattleWin, HideCoinUI,
   HideOverkillBonus, ShowLevelUp. `CS_Battle_Draw` exec `[26,30]` = AddCoinBattleWin,

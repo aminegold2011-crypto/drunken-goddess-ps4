@@ -7,6 +7,7 @@ candidate port reference model.  No original binary content is committed.
 """
 from __future__ import annotations
 
+import math
 import struct
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ from unicorn.x86_const import (
     UC_X86_REG_RSI, UC_X86_REG_RDI, UC_X86_REG_RBP, UC_X86_REG_RSP,
     UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_R10, UC_X86_REG_R11,
     UC_X86_REG_R12, UC_X86_REG_R13, UC_X86_REG_R14, UC_X86_REG_R15,
-    UC_X86_REG_RIP, UC_X86_REG_EFLAGS,
+    UC_X86_REG_RIP, UC_X86_REG_EFLAGS, UC_X86_REG_XMM0,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,7 +51,9 @@ V_CALC_CACHED = 0x144E07E80
 V_PROGRESS_LOOKUP = 0x144E0B870  # external BCS progress-object lookup (returns ptr or null)
 V_MAKE_PARAM_DIFF = 0x144E03BF0
 V_ARRAY_FREE = 0x144D0D7D0
-V_SSE_CALL = 0x144E07F57  # call qword ptr [rip+...] - patched to mov eax,2;nop
+V_SSE_CALL = 0x144E07F57  # call qword ptr [rip+0x1aea9b3] -> IAT _finite
+V_FINITE_IAT = 0x1468F2910  # api-ms-win-crt-math-l1-1-0.dll!_finite
+FINITE_STUB = 0x61000000  # hooked `ret` stub installed into the IAT slot
 
 # function ranges (start, length covering body)
 FUNCS = {
@@ -119,9 +122,13 @@ class Emu:
         self._install_hook(V_PROGRESS_LOOKUP, self._h_progress_lookup)
         self._install_hook(V_MAKE_PARAM_DIFF, self._h_make_param_diff)
         self._install_hook(V_ARRAY_FREE, self._h_array_free)
-        # patch indirect SSE-level call site to mov eax,2; nop (x64 SSE2 always present)
-        self._map_page(V_SSE_CALL)
-        self.uc.mem_write(V_SSE_CALL, bytes.fromhex("b80200000090"))
+        # real _finite(double) hook: leave 0x144E07F57 unmodified and point the
+        # IAT slot 0x1468F2910 at a `ret` stub handled by _h_finite.
+        self._map_page(V_FINITE_IAT)
+        self._map_page(FINITE_STUB)
+        self.uc.mem_write(FINITE_STUB, b"\xc3")
+        self.w64(V_FINITE_IAT, FINITE_STUB)
+        self.hooked[FINITE_STUB] = self._h_finite
 
         self.uc.hook_add(UC_HOOK_CODE, self._code_hook)
         self.uc.hook_add(UC_HOOK_MEM_UNMAPPED, self._unmapped_hook)
@@ -215,6 +222,12 @@ class Emu:
         return struct.unpack("<Q", self.uc.mem_read(addr, 8))[0]
 
     # ---- helper hooks ---------------------------------------------------
+    def _h_finite(self, uc):
+        """api-ms-win-crt-math-l1-1-0.dll!_finite(double xmm0) -> eax 0/1."""
+        bits = uc.reg_read(UC_X86_REG_XMM0)
+        d = struct.unpack("<d", struct.pack("<Q", bits & 0xFFFFFFFFFFFFFFFF))[0]
+        uc.reg_write(UC_X86_REG_RAX, 1 if math.isfinite(d) else 0)
+
     def _h_shipping_demo(self, uc):
         uc.reg_write(UC_X86_REG_RAX, 0)
 

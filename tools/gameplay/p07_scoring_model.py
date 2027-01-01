@@ -482,21 +482,17 @@ def _divss(a: float, b: float) -> float:
 
 
 def _f32_finite_nonneg_or_one(x: float) -> float:
-    v = f32(x)
-    if not math.isfinite(v) or v < 0.0:
-        return 1.0
-    return v
+    """Real _finite gate at 0x144e07f57 / 0x144e07f5d / 0x144e07f61.
 
-
-def _f32_keep_nonneg_or_one(x: float) -> float:
-    """GetEffectiveTotalXP_impl 0x144e07f61-0x144e07f69 predicate.
-
-    ``xorps xmm0, xmm0; comiss xmm6, xmm0; jae keep`` keeps every ordered value
-    >= 0.0 (including +inf and -0.0); only NaN, negative values and -inf fall
-    through to ``movss xmm6, 1.0f``.
+    ``call qword ptr [rip+0x1aea9b3]`` -> IAT 0x1468f2910
+    ``api-ms-win-crt-math-l1-1-0.dll!_finite`` on cvtps2pd(m): ``test eax,eax;
+    je fallback`` replaces non-finite (+inf, -inf, NaN) with 1.0f at
+    0x146926338; otherwise ``xorps xmm0,xmm0; comiss xmm6,xmm0; jae keep``
+    keeps every finite value >= 0.0 (including -0.0), and negative finite
+    values fall through to 1.0f.
     """
     v = f32(x)
-    if math.isnan(v) or v < 0.0:
+    if not math.isfinite(v) or v < 0.0:
         return 1.0
     return v
 
@@ -921,18 +917,21 @@ def effective_total_xp(total_xp: int, difficulty: int, rule: Optional[Rule]) -> 
 
     exe 0x144e07f17 ``movzx ebx, dl`` (uint8 difficulty) -> Hard when low
     byte == 1 and rule != null, multiplier = f32[rule+0x84], else default 1.0f.
-    0x144e07f61 ``xorps xmm0,xmm0; comiss xmm6,xmm0; jae`` keeps +inf/-0.0 and
-    replaces only NaN/negative/-inf with 1.0f.  Product is double(raw) * double(m)
-    (so 0 * +inf = NaN).  0x144e07f97 ``minsd xmm3, 2147483647.0`` returns the
-    source INT_MAX for NaN and caps +inf/>INT_MAX; ``maxsd xmm3, 0.0`` floors
-    negatives at 0; ``cvttsd2si`` truncates.
+    0x144e07f57 ``call qword ptr [rip+0x1aea9b3]`` -> IAT 0x1468f2910
+    ``_finite``; ``test eax,eax; je 0x144e07f69`` replaces non-finite (+inf,
+    -inf, NaN) with 1.0f (0x146926338); otherwise ``xorps xmm0,xmm0; comiss
+    xmm6,xmm0; jae`` keeps finite values >= 0.0 (including -0.0) and replaces
+    negative finite values with 1.0f.  Product is double(raw) * double(m).
+    0x144e07f97 ``minsd xmm3, 2147483647.0`` returns the source INT_MAX for
+    NaN and caps <=INT_MAX; ``maxsd xmm3, 0.0`` floors negatives at 0;
+    ``cvttsd2si`` truncates.
     """
     diff = int(difficulty) & 0xFF
     if diff == DIFFICULTY_HARD and rule is not None:
         m = rule.xp_multiplier  # HardModifiers.XPMultiplier (rule+0x84)
     else:
         m = 1.0  # GetDefaultDifficultyModifiers() +0x44 == 1.0f
-    m = _f32_keep_nonneg_or_one(m)
+    m = _f32_finite_nonneg_or_one(m)
     raw = total_xp if total_xp >= 0 else 0
     prod = float(raw) * float(m)
     if math.isnan(prod) or math.isinf(prod) or prod >= float(INT_MAX):
@@ -1259,7 +1258,9 @@ def _add_coin_helper(state: PlayerState, edx: int, rule: Optional[Rule], broadca
     state.coin = new
     state.events.append(("coin_changed_0x40", (old, new)))
     if old > 0 and new == 0:
-        state.events.append(("COIN_ZERO", {"fname_va": 0x14793CBD8, "value": 0}))
+        # 0x144e128c6 mov r8d, 1 (AddSaveStat value); SetCoin wrapper
+        # 0x144e12810 also sets r8b=1.
+        state.events.append(("COIN_ZERO", {"fname_va": 0x14793CBD8, "value": 1}))
     if broadcast_gain and new > old:
         state.events.append(("COIN_EARNED", {
             "fname_va": 0x14793CBF0, "amount": new - old}))
@@ -1393,7 +1394,9 @@ def calc_drink_deck_bonus(
 ) -> Dict[str, int]:
     """CalcDrinkDeckBonus 0x144decde0.
 
-    components[i] exposes +0x4c alcohol (int) and +0x48 isSpecial (byte != 0).
+    components[i] exposes +0x4c alcohol (int) and +0x48 isSpecial (byte != 0;
+    exe 0x144deceb6 ``cmp byte ptr [rsi+0x48], 0``, so only the low 8 bits
+    count: 256/512/0x10000 -> 0, 257 -> 1).
     sum = sum(alcohol); special = count(isSpecial); same = max multiplicity of
     an alcohol value.  base = sum + 5*special; if same==2 base2 =
     trunc_to_i32(double(base)*1.5); if same==3 base2 = int32(base*2); else base.
@@ -1408,7 +1411,7 @@ def calc_drink_deck_bonus(
             continue
         alc = s32(int(comp["alcohol"]))
         total = s32(total + alc)
-        if int(comp.get("is_special", 0)) != 0:
+        if int(comp.get("is_special", 0)) & 0xFF:
             special += 1
         counts[alc] = counts.get(alc, 0) + 1
     same = max(counts.values()) if counts else 0

@@ -194,11 +194,16 @@ class Probe:
         for label, inputs, emu, port in cases:
             note = ""
             if label.startswith("hard_posinf"):
-                note = ("exe: comiss xmm6,0; jae keeps +inf -> double(total)*inf -> "
-                        "roundpd/min(max?) -> INT_MAX (NaN for total=0 clamped to INT_MAX by minsd); "
-                        "port f32_finite_nonneg_or_one replaces +inf with 1.0")
+                note = ("exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 "
+                        "_finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; "
+                        "port f32_finite_nonneg_or_one also replaces +inf with 1.0f")
+            elif label.startswith("hard_nan") or label.startswith("hard_neginf"):
+                note = ("exe _finite(NaN/-inf)=0 -> fallback 1.0f; port f32_finite_nonneg_or_one -> 1.0f")
+            elif label.startswith("hard_negzero"):
+                note = ("exe _finite(-0.0)=1 then comiss/jae keeps -0.0; product floors to 0; "
+                        "port isfinite && >=0 keeps -0.0")
             elif label.startswith("difficulty_0x"):
-                note = "exe reads uint8 difficulty (dl / r8b); port compares full integer == 1"
+                note = "exe reads uint8 difficulty (dl / r8b); port masks & 0xFF"
             self.add("effective_total_xp", label, inputs, emu, port, note=note)
 
     def probe_calc_level(self):
@@ -400,7 +405,7 @@ class Probe:
             if label.startswith("difficulty_0x"):
                 note = "exe truncates difficulty to r8b (low byte); port model masks & 0xFF"
             if label.startswith("posinf_mult"):
-                note = "+inf XPMultiplier: effective_total_xp saturation propagated into preview"
+                note = "+inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview"
             self.add("get_difficulty_preview", label, {"difficulty": diff, "state": state_d, "rule": ov}, emu, port, note=note)
 
     def set_progress(self, p2b0=0, p248=0):
