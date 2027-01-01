@@ -1,0 +1,15 @@
+agent-5 p95 helper: p20 host playthrough trace vs committed golden (candidate a900566a, build C:\dgps4-a5\work\build-p95-a5)
+$ build\bin\dg_playthrough.exe --repo-root . --out C:\dgps4-a5\work\a5-gate\playthrough --trace C:\dgps4-a5\work\a5-gate\playthrough\trace.jsonl --summary C:\dgps4-a5\work\a5-gate\playthrough\summary.json
+ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 trace=C:\dgps4-a5\work\a5-gate\playthrough\trace.jsonl
+exit_code=0
+trace_jsonl_bytes=99102 trace_jsonl_sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708
+
+$ python tools\parity\p20_trace_tool.py validate --trace C:\dgps4-a5\work\a5-gate\playthrough\trace.jsonl
+PASS trace=trace.jsonl sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 bytes=99102 records=732 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load
+exit_code=0
+
+$ python tools\parity\p20_trace_tool.py check-golden --trace C:\dgps4-a5\work\a5-gate\playthrough\trace.jsonl --golden analysis\parity\p20_trace_golden.json
+FAIL golden=p20.full_playthrough trace_sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 bytes=99102 records=732
+  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708'
+  ERROR save_load: digest/matches differ from golden
+exit_code=1

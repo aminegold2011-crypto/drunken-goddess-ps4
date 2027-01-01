@@ -1,0 +1,3 @@
+FAIL golden=p20.full_playthrough trace_sha256=3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708 bytes=99102 records=732
+  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708'
+  ERROR save_load: digest/matches differ from golden

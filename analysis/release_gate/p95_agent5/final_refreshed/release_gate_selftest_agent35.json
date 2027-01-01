@@ -1,0 +1,4333 @@
+{
+  "schema": "dgps4.p85.release_gate_verify_agent35.v1",
+  "generated_utc": "2027-01-01T00:19:41Z",
+  "scope": "offline adversarial verification of the p85 release-gate orchestrator; synthetic fixtures are not hardware evidence",
+  "tool": {
+    "path": "tools/ps4/release_gate/verify_release_gate_agent35.py",
+    "sha256": "4f3efb040714b8568a29ecab157221509b319b9f348b0e337d38c01e13452aed",
+    "bytes": 69900
+  },
+  "gate": {
+    "source": "git",
+    "ref": "origin/agent-2/p85",
+    "commit": "f32138b4f01e1ce838db38ff289ba395c95d1103",
+    "path": "tools/ps4/release_gate/release_gate.py",
+    "sha256": "ed806a66007abdd20c0c13560d137b9e1782371e8110bc5c3e500d6370d4adcc",
+    "bytes": 63255,
+    "matches_baseline_sha256_21941ba": false,
+    "builtin_selftest": {
+      "exit_code": 0,
+      "passed": 27,
+      "total": 27,
+      "fail_lines": 0,
+      "ok": true
+    }
+  },
+  "summary": {
+    "controls_total": 31,
+    "controls_passed": 31,
+    "controls_failed": 0,
+    "hardening_probes_total": 9,
+    "hardening_probes_fail_closed": 9,
+    "hardening_gaps_total": 5,
+    "hardening_gaps_open": 0,
+    "hardening_gaps_closed": 5,
+    "observations_total": 1,
+    "baseline_ok": true,
+    "controls_ok": true
+  },
+  "verdict": {
+    "status": "PASS",
+    "strict_exit_code": 0,
+    "allow_open_gaps_exit_code": 0,
+    "exit_code": 0,
+    "release_ready": false,
+    "note": "Offline verification only. No PS4 hardware evidence exists; the 12 hardware sign-off gates remain PENDING and the release is not release-ready. Open hardening gaps are fail-closed defects in the orchestrator to fix before any real PASS run is signed off."
+  },
+  "hardening_gaps": [
+    {
+      "id": "G1_EMPTY_HASH_ANCHOR",
+      "severity": "medium",
+      "title": "Empty evidence_files list/dict or empty evidence_manifest is accepted as a valid hash anchor",
+      "affected": "release_gate.py verify_evidence_bundle() / evaluate() host_checks_passed",
+      "recommendation": "Require at least one verified anchored evidence file (non-empty files/evidence_files and len(verified_files) > 0) before anchored/host_checks_passed can be true; reject empty anchors as 'no evidence hash anchoring' (BLOCKED exit 2).",
+      "status": "CLOSED",
+      "probes": [
+        {
+          "id": "probe_empty_evidence_files_list",
+          "description": "components.json evidence_files=[] (no separate manifest) with 13 PASS components and unhashed evidence paths",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
+            "verified_files_count": 0,
+            "run_manifest_checked": 0,
+            "record_complete": false
+          },
+          "fail_closed": true
+        },
+        {
+          "id": "probe_empty_evidence_files_dict",
+          "description": "components.json evidence_files={} (no separate manifest) with 13 PASS components and unhashed evidence paths",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
+            "verified_files_count": 0,
+            "run_manifest_checked": 0,
+            "record_complete": false
+          },
+          "fail_closed": true
+        },
+        {
+          "id": "probe_empty_evidence_manifest",
+          "description": "evidence_manifest.json with file_count=0 / files=[] and no evidence_files anchor, 13 PASS components",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
+            "verified_files_count": 0,
+            "run_manifest_checked": 0,
+            "record_complete": false
+          },
+          "fail_closed": true
+        }
+      ]
+    },
+    {
+      "id": "G2_ZERO_FILE_DEVICE_RUN",
+      "severity": "high",
+      "title": "Zero-file device run directory + hand-written run_record.json yields RELEASE_READY (exit 0)",
+      "affected": "release_gate.py verify_device_run()",
+      "recommendation": "Fail verify_device_run when manifest_checked == 0 (no evidence file hashed) and require record.manifest.sha256 to be present and equal to the on-disk manifest hash; optionally cross-check run_record against a fresh device_run.py evaluate --json and require the expected logs/captures listed in release_signoff.md.",
+      "status": "CLOSED",
+      "probes": [
+        {
+          "id": "probe_zero_file_device_run_release_ready",
+          "description": "12 PASS gates + complete record + --run-dir whose manifest lists 0 files and run_record claims 10/10 pass, full_startup and matching manifest sha256",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "PASS",
+            "anchored": true,
+            "verified_files_count": 13,
+            "run_manifest_checked": 0,
+            "record_complete": true
+          },
+          "fail_closed": true
+        },
+        {
+          "id": "probe_zero_file_run_manifest_sha_absent",
+          "description": "same zero-file device run but run_record.manifest.sha256 omitted (gate should require it)",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "PASS",
+            "anchored": true,
+            "verified_files_count": 13,
+            "run_manifest_checked": 0,
+            "record_complete": true
+          },
+          "fail_closed": true
+        }
+      ]
+    },
+    {
+      "id": "G3_UNVALIDATED_COMPONENT_EVIDENCE_PATHS",
+      "severity": "medium",
+      "title": "Per-component evidence paths are not checked for containment/existence unless they carry a sha256",
+      "affected": "release_gate.py verify_evidence_bundle() component evidence loop",
+      "recommendation": "Run every component evidence entry (string, dict or evidence_sha256 key) through contained_path + is_file and require it to be covered by the evidence hash anchor; record any unsafe/missing path as an integrity error (BLOCKED exit 2).",
+      "status": "CLOSED",
+      "probes": [
+        {
+          "id": "probe_unsafe_plain_component_evidence_paths",
+          "description": "valid host bundle where one component cites ['../../outside.txt', 'components/does-not-exist.json'] as plain-string evidence",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": true,
+            "verified_files_count": 13,
+            "run_manifest_checked": 0,
+            "record_complete": false
+          },
+          "fail_closed": true
+        },
+        {
+          "id": "probe_dict_evidence_without_sha_missing_file",
+          "description": "valid host bundle where one component cites {'path': '../ghost.json'} (dict without sha256) as evidence",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": true,
+            "verified_files_count": 13,
+            "run_manifest_checked": 0,
+            "record_complete": false
+          },
+          "fail_closed": true
+        }
+      ]
+    },
+    {
+      "id": "G4_EVIDENCE_MANIFEST_SCHEMA_UNCHECKED",
+      "severity": "low",
+      "title": "evidence_manifest.json schema is never validated (wrong schema accepted)",
+      "affected": "release_gate.py verify_evidence_bundle() Anchor 2",
+      "recommendation": "Require mdata.get('schema') == 'dgps4.p85.evidence-manifest.v1' (as documented in tools/ps4/release_gate/README.md), otherwise BLOCKED.",
+      "status": "CLOSED",
+      "probes": [
+        {
+          "id": "probe_evidence_manifest_wrong_schema",
+          "description": "valid host bundle anchored only by evidence_manifest.json with schema 'wrong.schema/1'",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "BLOCKED",
+            "anchored": false,
+            "verified_files_count": 13,
+            "run_manifest_checked": 0,
+            "record_complete": false
+          },
+          "fail_closed": true
+        }
+      ]
+    },
+    {
+      "id": "G5_RECORD_COMPLETENESS_OMITS_DOCUMENTED_FIELDS",
+      "severity": "medium",
+      "title": "Sign-off record completeness ignores 4 documented fields (artifact PKG/ELF SHA-256, evaluate, signoff)",
+      "affected": "release_gate.py RECORD_FIELD_EXPECTED / parse_signoff()",
+      "recommendation": "Add all 12 fields from docs/ps4/release_signoff.md to RECORD_FIELD_EXPECTED and validate the two artifact SHA-256 fields as 64-hex values and the evaluate/signoff fields as PASS/exit 0 before RELEASE_READY.",
+      "status": "CLOSED",
+      "probes": [
+        {
+          "id": "probe_record_omits_documented_fields",
+          "description": "12 PASS + valid run-dir, sign-off record supplies only the 8 gate-required fields and omits the two artifact SHA-256 rows, evaluate overall and signoff rows",
+          "expected": {
+            "exit_code": 2,
+            "status": "BLOCKED"
+          },
+          "observed": {
+            "exit_code": 2,
+            "status": "BLOCKED",
+            "release_ready": false,
+            "host_checks_passed": false,
+            "evidence_integrity": "PASS",
+            "anchored": true,
+            "verified_files_count": 13,
+            "run_manifest_checked": 1,
+            "record_complete": false
+          },
+          "fail_closed": true
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs_forged_run_record_one_file",
+      "description": "12 PASS + complete record + one synthetic telemetry file + hand-written run_record.json (no device_run.py evaluate call) - documents that run_record.json is an unhashed trust anchor",
+      "expected_per_documented_design": {
+        "exit_code": 0,
+        "status": "RELEASE_READY"
+      },
+      "observed": {
+        "exit_code": 0,
+        "status": "RELEASE_READY",
+        "release_ready": true,
+        "run_manifest_checked": 1
+      },
+      "note": "The gate trusts run_record.json (an unhashed control file) and does not re-run device_run.py evaluate. This matches the owner gate's own selftest release_ready_fixture and README contract; residual risk for real sign-off."
+    }
+  ],
+  "checks": [
+    {
+      "id": "builtin_selftest",
+      "kind": "control",
+      "description": "owner gate built-in --selftest passes all checks (>=14)",
+      "expected": {
+        "exit_code": 0,
+        "status": "SELFTEST_PASS"
+      },
+      "observed": {
+        "process_exit": 0,
+        "exit_code": 0,
+        "status": "SELFTEST_PASS",
+        "selftest_passed": 27,
+        "selftest_total": 27,
+        "selftest_fail_lines": 0
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "host_pass_12_pending",
+      "kind": "control",
+      "description": "13 PASS host components with both anchors and 12 PENDING console gates",
+      "expected": {
+        "exit_code": 3,
+        "status": "PENDING_CONSOLE"
+      },
+      "observed": {
+        "process_exit": 3,
+        "exit_code": 3,
+        "status": "PENDING_CONSOLE",
+        "release_ready": false,
+        "host_checks_passed": true,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 0,
+        "blockers": [],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "partial_verified_pass",
+      "kind": "control",
+      "description": "gate 1 PASS verified by a run dir, 11 gates PENDING -> PARTIAL, not release-ready",
+      "expected": {
+        "exit_code": 3,
+        "status": "PENDING_CONSOLE"
+      },
+      "observed": {
+        "process_exit": 3,
+        "exit_code": 3,
+        "status": "PENDING_CONSOLE",
+        "release_ready": false,
+        "host_checks_passed": true,
+        "gates_pass": 1,
+        "gates_pending": 11,
+        "gates_fail": 0,
+        "console_status": "PARTIAL",
+        "record_complete": false,
+        "run_dir_verified": true,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 0,
+        "blockers": [],
+        "truth_errors": [],
+        "advisory_count": 1,
+        "advisories": [
+          "verified passing run-dir present but 11 sign-off row(s) remain PENDING"
+        ]
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "release_ready_valid",
+      "kind": "control",
+      "description": "12 PASS gates, complete 12-field record and valid run dir -> RELEASE_READY",
+      "expected": {
+        "exit_code": 0,
+        "status": "RELEASE_READY"
+      },
+      "observed": {
+        "process_exit": 0,
+        "exit_code": 0,
+        "status": "RELEASE_READY",
+        "release_ready": true,
+        "host_checks_passed": true,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "PASS",
+        "record_complete": true,
+        "run_dir_verified": true,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 0,
+        "blockers": [],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "missing_evidence_dir",
+      "kind": "control",
+      "description": "evidence directory missing",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "MISSING"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "MISSING"
+          },
+          {
+            "id": "parity_original",
+            "status": "MISSING"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "MISSING"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "MISSING"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "MISSING"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "MISSING"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "MISSING"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "MISSING"
+          },
+          {
+            "id": "p30_release",
+            "status": "MISSING"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "MISSING"
+          },
+          {
+            "id": "p34_performance",
+            "status": "MISSING"
+          },
+          {
+            "id": "docs_claims",
+            "status": "MISSING"
+          }
+        ],
+        "blocker_count": 14,
+        "blockers": [
+          "[evidence_integrity] evidence directory not found: <WORK>\\cases\\missing_evidence_dir\\does_not_exist_evidence_dir",
+          "[host_build_tests] required component 'host_build_tests' missing from evidence bundle",
+          "[release_artifacts] required component 'release_artifacts' missing from evidence bundle",
+          "[parity_original] required component 'parity_original' missing from evidence bundle",
+          "[no_placeholder] required component 'no_placeholder' missing from evidence bundle",
+          "[device_evaluator_machinery] required component 'device_evaluator_machinery' missing from evidence bundle"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "missing_components_json",
+      "kind": "control",
+      "description": "evidence dir exists but components.json missing",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "MISSING"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "MISSING"
+          },
+          {
+            "id": "parity_original",
+            "status": "MISSING"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "MISSING"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "MISSING"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "MISSING"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "MISSING"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "MISSING"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "MISSING"
+          },
+          {
+            "id": "p30_release",
+            "status": "MISSING"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "MISSING"
+          },
+          {
+            "id": "p34_performance",
+            "status": "MISSING"
+          },
+          {
+            "id": "docs_claims",
+            "status": "MISSING"
+          }
+        ],
+        "blocker_count": 14,
+        "blockers": [
+          "[evidence_integrity] components.json: not found: components.json",
+          "[host_build_tests] required component 'host_build_tests' missing from evidence bundle",
+          "[release_artifacts] required component 'release_artifacts' missing from evidence bundle",
+          "[parity_original] required component 'parity_original' missing from evidence bundle",
+          "[no_placeholder] required component 'no_placeholder' missing from evidence bundle",
+          "[device_evaluator_machinery] required component 'device_evaluator_machinery' missing from evidence bundle"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "bad_components_schema",
+      "kind": "control",
+      "description": "components.json wrong schema",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "MISSING"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "MISSING"
+          },
+          {
+            "id": "parity_original",
+            "status": "MISSING"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "MISSING"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "MISSING"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "MISSING"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "MISSING"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "MISSING"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "MISSING"
+          },
+          {
+            "id": "p30_release",
+            "status": "MISSING"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "MISSING"
+          },
+          {
+            "id": "p34_performance",
+            "status": "MISSING"
+          },
+          {
+            "id": "docs_claims",
+            "status": "MISSING"
+          }
+        ],
+        "blocker_count": 14,
+        "blockers": [
+          "[evidence_integrity] components.json schema must be dgps4.p85.release-gate-components.v1",
+          "[host_build_tests] required component 'host_build_tests' missing from evidence bundle",
+          "[release_artifacts] required component 'release_artifacts' missing from evidence bundle",
+          "[parity_original] required component 'parity_original' missing from evidence bundle",
+          "[no_placeholder] required component 'no_placeholder' missing from evidence bundle",
+          "[device_evaluator_machinery] required component 'device_evaluator_machinery' missing from evidence bundle"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "no_hash_anchor",
+      "kind": "control",
+      "description": "no evidence_manifest.json and no evidence_files anchor",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 14,
+        "blockers": [
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json",
+          "[evidence_integrity] component device_evaluator_machinery evidence path not covered by hash anchor: components/device_evaluator_machinery.json"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "tampered_evidence_file",
+      "kind": "control",
+      "description": "anchored evidence file modified after hashing",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 5,
+        "blockers": [
+          "[evidence_integrity] evidence_files: sha256 mismatch for components/host_build_tests.json: expected ee05e230b707156ea50944c06ac129575ae56a981496f49d0b5486f44be93637, actual 6f72f0a6b61019f7f96bc034acb09b75f8492db0024ab8fa22cd54779ed6f215",
+          "[evidence_integrity] evidence_files: size mismatch for components/host_build_tests.json: expected 76, actual 82",
+          "[evidence_integrity] evidence_manifest.json: sha256 mismatch for components/host_build_tests.json: expected ee05e230b707156ea50944c06ac129575ae56a981496f49d0b5486f44be93637, actual 6f72f0a6b61019f7f96bc034acb09b75f8492db0024ab8fa22cd54779ed6f215",
+          "[evidence_integrity] evidence_manifest.json: size mismatch for components/host_build_tests.json: expected 76, actual 82",
+          "[evidence_integrity] component host_build_tests evidence sha256 mismatch for components/host_build_tests.json: expected ee05e230b707156ea50944c06ac129575ae56a981496f49d0b5486f44be93637, actual 6f72f0a6b61019f7f96bc034acb09b75f8492db0024ab8fa22cd54779ed6f215"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "traversal_evidence_files",
+      "kind": "control",
+      "description": "components.json evidence_files entry escapes the evidence directory (../outside.txt)",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[evidence_integrity] evidence_files: unsafe manifest path rejected: '../outside.txt'"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "absolute_evidence_path",
+      "kind": "control",
+      "description": "components.json evidence_files entry is an absolute path with matching hash",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[evidence_integrity] evidence_files: unsafe manifest path rejected: '<WORK>/cases/absolute_evidence_path/absolute.txt'"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "missing_required_component",
+      "kind": "control",
+      "description": "required component docs_claims omitted",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 12,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "MISSING"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[docs_claims] required component 'docs_claims' missing from evidence bundle"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "failing_component",
+      "kind": "control",
+      "description": "one host component status FAIL",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "FAIL"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[no_placeholder] fixture failure"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "unknown_component_status",
+      "kind": "control",
+      "description": "component status 'OK' is not in the allowed enum",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 2,
+        "blockers": [
+          "[evidence_integrity] component no_placeholder has invalid status 'OK'",
+          "[no_placeholder] component status BLOCKED"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "duplicate_component_id",
+      "kind": "control",
+      "description": "duplicate component id docs_claims",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "BLOCKED"
+          }
+        ],
+        "blocker_count": 2,
+        "blockers": [
+          "[evidence_integrity] duplicate component id: docs_claims",
+          "[docs_claims] component status BLOCKED"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "tampered_component_sha_pin",
+      "kind": "control",
+      "description": "per-component evidence sha256 pin mismatch (anchors still valid)",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[evidence_integrity] component host_build_tests evidence sha256 mismatch for components/host_build_tests.json: expected 0000000000000000000000000000000000000000000000000000000000000000, actual ee05e230b707156ea50944c06ac129575ae56a981496f49d0b5486f44be93637"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "fabricated_pass_no_run",
+      "kind": "control",
+      "description": "12 PASS rows + complete record but no --run-dir",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "pass_with_pending_run",
+      "kind": "control",
+      "description": "12 PASS rows but run_record overall=pending",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "pass_run_telemetry_tampered",
+      "kind": "control",
+      "description": "12 PASS rows but a run file was modified after manifest hashing",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "pass_run_manifest_traversal",
+      "kind": "control",
+      "description": "12 PASS rows but run evidence_manifest.json lists ../outside.txt",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "pass_run_extra_file",
+      "kind": "control",
+      "description": "12 PASS rows but the run dir contains an unlisted extra file",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "pass_incomplete_record",
+      "kind": "control",
+      "description": "12 PASS rows with verified run but placeholder sign-off record",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": false,
+        "run_dir_verified": true,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 25,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "fail_gate_row",
+      "kind": "control",
+      "description": "gate row 1 status FAIL",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": true,
+        "gates_pass": 0,
+        "gates_pending": 11,
+        "gates_fail": 1,
+        "console_status": "FAIL",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[console] 1 sign-off gate(s) FAILED"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "invalid_gate_status",
+      "kind": "control",
+      "description": "gate row 1 status SKIPPED (invalid)",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 11,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[signoff] gate 1 (boot) has invalid status 'SKIPPED'"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) has invalid status 'SKIPPED'"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "missing_gate_row",
+      "kind": "control",
+      "description": "sign-off table has only 11 rows",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 11,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[signoff] 12-gate table must contain numbered rows 1..12 exactly once (found [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])"
+        ],
+        "truth_errors": [
+          "12-gate table must contain numbered rows 1..12 exactly once (found [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "missing_signoff_file",
+      "kind": "control",
+      "description": "docs/ps4/release_signoff.md missing",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[signoff] sign-off table missing: release_signoff.md"
+        ],
+        "truth_errors": [
+          "sign-off table missing: release_signoff.md"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "missing_artifact_dir",
+      "kind": "control",
+      "description": "supplied --artifact-dir does not exist",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "supplied --artifact-dir does not exist: <WORK>\\cases\\missing_artifact_dir\\no_such_artifacts"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "run_no_full_startup",
+      "kind": "control",
+      "description": "12 PASS rows but run_record full_startup=false",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "run_manifest_sha_mismatch",
+      "kind": "control",
+      "description": "12 PASS rows but run_record.manifest.sha256 != on-disk manifest hash",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "run_file_count_mismatch",
+      "kind": "control",
+      "description": "12 PASS rows but run manifest file_count=2 while files lists 1 entry",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "run_bad_manifest_json",
+      "kind": "control",
+      "description": "12 PASS rows but run evidence_manifest.json is malformed JSON",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_empty_evidence_files_list",
+      "kind": "hardening_probe",
+      "description": "components.json evidence_files=[] (no separate manifest) with 13 PASS components and unhashed evidence paths",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 15,
+        "blockers": [
+          "[evidence_integrity] components.json evidence_files is empty (no hashed files)",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_empty_evidence_files_dict",
+      "kind": "hardening_probe",
+      "description": "components.json evidence_files={} (no separate manifest) with 13 PASS components and unhashed evidence paths",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 15,
+        "blockers": [
+          "[evidence_integrity] components.json evidence_files is empty (no hashed files)",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_empty_evidence_manifest",
+      "kind": "hardening_probe",
+      "description": "evidence_manifest.json with file_count=0 / files=[] and no evidence_files anchor, 13 PASS components",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 0,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 15,
+        "blockers": [
+          "[evidence_integrity] evidence_manifest.json has no files (empty hash anchor)",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed",
+          "[evidence_integrity] component host_build_tests evidence path not covered by hash anchor: components/host_build_tests.json",
+          "[evidence_integrity] component release_artifacts evidence path not covered by hash anchor: components/release_artifacts.json",
+          "[evidence_integrity] component parity_original evidence path not covered by hash anchor: components/parity_original.json",
+          "[evidence_integrity] component no_placeholder evidence path not covered by hash anchor: components/no_placeholder.json"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_zero_file_device_run_release_ready",
+      "kind": "hardening_probe",
+      "description": "12 PASS gates + complete record + --run-dir whose manifest lists 0 files and run_record claims 10/10 pass, full_startup and matching manifest sha256",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_zero_file_run_manifest_sha_absent",
+      "kind": "hardening_probe",
+      "description": "same zero-file device run but run_record.manifest.sha256 omitted (gate should require it)",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": true,
+        "run_dir_verified": false,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 13,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_unsafe_plain_component_evidence_paths",
+      "kind": "hardening_probe",
+      "description": "valid host bundle where one component cites ['../../outside.txt', 'components/does-not-exist.json'] as plain-string evidence",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 2,
+        "blockers": [
+          "[evidence_integrity] component host_build_tests evidence missing/unsafe: ../../outside.txt",
+          "[evidence_integrity] component host_build_tests evidence missing/unsafe: components/does-not-exist.json"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_dict_evidence_without_sha_missing_file",
+      "kind": "hardening_probe",
+      "description": "valid host bundle where one component cites {'path': '../ghost.json'} (dict without sha256) as evidence",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 1,
+        "blockers": [
+          "[evidence_integrity] component host_build_tests evidence missing/unsafe: ../ghost.json"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_evidence_manifest_wrong_schema",
+      "kind": "hardening_probe",
+      "description": "valid host bundle anchored only by evidence_manifest.json with schema 'wrong.schema/1'",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 0,
+        "gates_pending": 12,
+        "gates_fail": 0,
+        "console_status": "PENDING",
+        "record_complete": false,
+        "run_dir_verified": false,
+        "evidence_integrity": "BLOCKED",
+        "anchored": false,
+        "verified_files_count": 13,
+        "run_manifest_checked": 0,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "BLOCKED"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 2,
+        "blockers": [
+          "[evidence_integrity] evidence_manifest.json schema must be dgps4.p85.evidence-manifest.v1",
+          "[evidence_integrity] no evidence hash anchoring found (need evidence_manifest.json or components.json evidence_files); fail-closed"
+        ],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "probe_record_omits_documented_fields",
+      "kind": "hardening_probe",
+      "description": "12 PASS + valid run-dir, sign-off record supplies only the 8 gate-required fields and omits the two artifact SHA-256 rows, evaluate overall and signoff rows",
+      "expected": {
+        "exit_code": 2,
+        "status": "BLOCKED"
+      },
+      "observed": {
+        "process_exit": 2,
+        "exit_code": 2,
+        "status": "BLOCKED",
+        "release_ready": false,
+        "host_checks_passed": false,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "BLOCKED",
+        "record_complete": false,
+        "run_dir_verified": true,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 27,
+        "blockers": [
+          "[signoff] gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "[signoff] gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "truth_errors": [
+          "gate 1 (boot) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 2 (gnm_firstlight) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 3 (ui_2d) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 4 (audio) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 5 (video) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder",
+          "gate 6 (pad) is PASS but its 'Verified run / manifest SHA-256' column is empty/placeholder"
+        ],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    },
+    {
+      "id": "obs_forged_run_record_one_file",
+      "kind": "observation",
+      "description": "12 PASS + complete record + one synthetic telemetry file + hand-written run_record.json (no device_run.py evaluate call) - documents that run_record.json is an unhashed trust anchor",
+      "expected": {
+        "exit_code": 0,
+        "status": "RELEASE_READY"
+      },
+      "observed": {
+        "process_exit": 0,
+        "exit_code": 0,
+        "status": "RELEASE_READY",
+        "release_ready": true,
+        "host_checks_passed": true,
+        "gates_pass": 12,
+        "gates_pending": 0,
+        "gates_fail": 0,
+        "console_status": "PASS",
+        "record_complete": true,
+        "run_dir_verified": true,
+        "evidence_integrity": "PASS",
+        "anchored": true,
+        "verified_files_count": 13,
+        "run_manifest_checked": 1,
+        "components": [
+          {
+            "id": "evidence_integrity",
+            "status": "PASS"
+          },
+          {
+            "id": "host_build_tests",
+            "status": "PASS"
+          },
+          {
+            "id": "release_artifacts",
+            "status": "PASS"
+          },
+          {
+            "id": "parity_original",
+            "status": "PASS"
+          },
+          {
+            "id": "no_placeholder",
+            "status": "PASS"
+          },
+          {
+            "id": "device_evaluator_machinery",
+            "status": "PASS"
+          },
+          {
+            "id": "signoff_truth",
+            "status": "PASS"
+          },
+          {
+            "id": "release_pipeline",
+            "status": "PASS"
+          },
+          {
+            "id": "p28_runtime",
+            "status": "PASS"
+          },
+          {
+            "id": "p29_device_markers",
+            "status": "PASS"
+          },
+          {
+            "id": "p30_release",
+            "status": "PASS"
+          },
+          {
+            "id": "p31_hardware_attempt",
+            "status": "PASS"
+          },
+          {
+            "id": "p34_performance",
+            "status": "PASS"
+          },
+          {
+            "id": "docs_claims",
+            "status": "PASS"
+          }
+        ],
+        "blocker_count": 0,
+        "blockers": [],
+        "truth_errors": [],
+        "advisory_count": 0,
+        "advisories": []
+      },
+      "ok": true,
+      "assertion_failures": []
+    }
+  ],
+  "real_tree_baseline": {
+    "signoff_source": "origin/agent-2/p85:docs/ps4/release_signoff.md",
+    "signoff_sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+    "ok": true,
+    "note": "clean temp root with the real release_signoff.md and no evidence bundle; must report BLOCKED (never PASS)",
+    "observed": {
+      "process_exit": 2,
+      "exit_code": 2,
+      "status": "BLOCKED",
+      "release_ready": false,
+      "host_checks_passed": false,
+      "gates_pass": 0,
+      "gates_pending": 12,
+      "gates_fail": 0,
+      "console_status": "PENDING",
+      "record_complete": false,
+      "run_dir_verified": false,
+      "evidence_integrity": "BLOCKED",
+      "anchored": false,
+      "verified_files_count": 0,
+      "run_manifest_checked": 0,
+      "components": [
+        {
+          "id": "evidence_integrity",
+          "status": "BLOCKED"
+        },
+        {
+          "id": "host_build_tests",
+          "status": "MISSING"
+        },
+        {
+          "id": "release_artifacts",
+          "status": "MISSING"
+        },
+        {
+          "id": "parity_original",
+          "status": "MISSING"
+        },
+        {
+          "id": "no_placeholder",
+          "status": "MISSING"
+        },
+        {
+          "id": "device_evaluator_machinery",
+          "status": "MISSING"
+        },
+        {
+          "id": "signoff_truth",
+          "status": "MISSING"
+        },
+        {
+          "id": "release_pipeline",
+          "status": "MISSING"
+        },
+        {
+          "id": "p28_runtime",
+          "status": "MISSING"
+        },
+        {
+          "id": "p29_device_markers",
+          "status": "MISSING"
+        },
+        {
+          "id": "p30_release",
+          "status": "MISSING"
+        },
+        {
+          "id": "p31_hardware_attempt",
+          "status": "MISSING"
+        },
+        {
+          "id": "p34_performance",
+          "status": "MISSING"
+        },
+        {
+          "id": "docs_claims",
+          "status": "MISSING"
+        }
+      ],
+      "blocker_count": 14,
+      "blockers": [
+        "[evidence_integrity] evidence directory not found: <WORK>\\real_baseline\\root\\analysis\\release_gate\\final",
+        "[host_build_tests] required component 'host_build_tests' missing from evidence bundle",
+        "[release_artifacts] required component 'release_artifacts' missing from evidence bundle",
+        "[parity_original] required component 'parity_original' missing from evidence bundle",
+        "[no_placeholder] required component 'no_placeholder' missing from evidence bundle",
+        "[device_evaluator_machinery] required component 'device_evaluator_machinery' missing from evidence bundle"
+      ],
+      "truth_errors": [],
+      "advisory_count": 0,
+      "advisories": []
+    }
+  }
+}

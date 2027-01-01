@@ -1,0 +1,70 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe test_release_gate_independent_agent41.py --gate release_gate.py --json-out release_gate_audit_agent41.json
+[PASS] selftest  gate_selftest: expected exit=0 SELFTEST n/n; got exit=0 SELFTEST 27/27 checks passed
+[PASS] selftest  gate_help_cli: expected exit=0 with --evidence-dir in help; got exit=0
+[PASS] selftest  cli_human_summary_and_json_out: expected exit=3 human verdict line + json file; got exit=3 human_line=True json_file=True
+[PASS] contract  missing_evidence_dir: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  missing_components_json: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  malformed_components_json: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  wrong_components_schema: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  missing_required_component: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  failing_host_component: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  pending_host_component: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  no_hash_anchor: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  tampered_evidence_file: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  host_path_traversal_dotdot: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  host_path_absolute_rejected: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  host_path_backslash_traversal: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  host_path_drive_prefix: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  duplicate_manifest_entry: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  component_evidence_sha_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  manifest_size_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  host_pass_12_pending: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  extra_unlisted_host_file_allowed: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  anchor_components_only: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  anchor_manifest_only: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  anchor_components_mapping: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  console_fail_row: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  console_invalid_status: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  console_gate_key_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  signoff_table_11_rows: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  signoff_doc_missing: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  fabricated_pass_no_run_dir: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  pass_row_missing_run_dir_path: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  partial_pass_verified_run: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  run_tampered_file_rejected: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_extra_unlisted_file_rejected: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_manifest_traversal_rejected: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_record_overall_not_pass: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_record_full_startup_false: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_record_one_subsystem_pending: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_record_summary_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_record_manifest_bad_status: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_record_manifest_sha_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_manifest_file_count_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  release_ready_fixture: expected exit=0 status=RELEASE_READY; got exit=0 status=RELEASE_READY
+[PASS] contract  release_ready_control_files_allowed: expected exit=0 status=RELEASE_READY; got exit=0 status=RELEASE_READY
+[PASS] contract  pass_incomplete_record_placeholder: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  pass_record_missing_expected_field: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  artifact_dir_missing_blocked: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  bundle_dir_missing_blocked: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  artifact_and_bundle_dirs_recorded: expected exit=3 status=PENDING_CONSOLE; got exit=3 status=PENDING_CONSOLE
+[PASS] contract  duplicate_component_id: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  invalid_component_status: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  host_evidence_file_missing: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_dir_not_a_directory: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] contract  run_manifest_missing: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h01_empty_components_evidence_files_anchor: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h02_empty_manifest_anchor: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h03_component_evidence_path_missing_unverified: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h04_run_record_manifest_sha_absent_accepted: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h05_record_manifest_sha_not_cross_checked: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h06_record_run_id_not_cross_checked: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h07_record_missing_4_canonical_fields: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h08_run_record_extra_failing_subsystem: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h09_run_record_summary_total_ignored: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h10_manifest_record_run_id_mismatch: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+[PASS] hardening h11_pass_rows_without_manifest_sha_column: expected exit=2 status=BLOCKED; got exit=2 status=BLOCKED
+SUMMARY selftest=3/3 contract=51/51 hardening_gaps=0/11
+WROTE .\analysis\release_gate\final.refresh_staging\release_gate_audit_agent41.json
+
+[exit_code=0]
