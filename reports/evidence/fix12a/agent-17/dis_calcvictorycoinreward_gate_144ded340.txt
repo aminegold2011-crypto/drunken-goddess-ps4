@@ -1,0 +1,37 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144ded340 <.text+0x4dec340>:
+   144ded340:	48 63 e8             	movslq %eax,%rbp
+   144ded343:	8d 04 37             	lea    (%rdi,%rsi,1),%eax
+   144ded346:	48 63 c8             	movslq %eax,%rcx
+   144ded349:	48 0f af e9          	imul   %rcx,%rbp
+   144ded34d:	48 8b cb             	mov    %rbx,%rcx
+   144ded350:	e8 5b 53 00 00       	call   0x144df26b0
+   144ded355:	84 c0                	test   %al,%al
+   144ded357:	74 48                	je     0x144ded3a1
+   144ded359:	48 8b 8b b8 00 00 00 	mov    0xb8(%rbx),%rcx
+   144ded360:	48 8b 89 40 03 00 00 	mov    0x340(%rcx),%rcx
+   144ded367:	e8 64 d1 fb ff       	call   0x144daa4d0
+   144ded36c:	48 8b 8b d0 02 00 00 	mov    0x2d0(%rbx),%rcx
+   144ded373:	48 85 c9             	test   %rcx,%rcx
+   144ded376:	74 0e                	je     0x144ded386
+   144ded378:	8b 89 f0 00 00 00    	mov    0xf0(%rcx),%ecx
+   144ded37e:	85 c9                	test   %ecx,%ecx
+   144ded380:	41 0f 48 ce          	cmovs  %r14d,%ecx
+   144ded384:	eb 05                	jmp    0x144ded38b
+   144ded386:	b9 05 00 00 00       	mov    $0x5,%ecx
+   144ded38b:	48 63 c9             	movslq %ecx,%rcx
+   144ded38e:	0f 57 c0             	xorps  %xmm0,%xmm0
+   144ded391:	48 98                	cltq
+   144ded393:	48 0f af c8          	imul   %rax,%rcx
+   144ded397:	48 03 cd             	add    %rbp,%rcx
+   144ded39a:	f2 48 0f 2a c1       	cvtsi2sd %rcx,%xmm0
+   144ded39f:	eb 08                	jmp    0x144ded3a9
+   144ded3a1:	0f 57 c0             	xorps  %xmm0,%xmm0
+   144ded3a4:	f2 48 0f 2a c5       	cvtsi2sd %rbp,%xmm0
+   144ded3a9:	66 0f 3a 09 d0 01    	roundpd $0x1,%xmm0,%xmm2
+   144ded3af:	f2                   	repnz

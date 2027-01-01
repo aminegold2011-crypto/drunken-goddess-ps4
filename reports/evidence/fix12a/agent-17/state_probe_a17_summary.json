@@ -1,0 +1,41 @@
+{
+  "purpose": "Fresh original-Kismet state_probe (agent-17 RDP) on shipping paks; 5-asset probe for a47 digest, plus CS_EVENT_110_00 included in a 6-asset probe",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "probe_5_assets": {
+    "file_bytes": 541462,
+    "sha256": "8f53290c025558b668f1f49caf4f09140d47edbb3c6d33f974a725201bfb608f",
+    "loaded_count": 5,
+    "failed_count": 0,
+    "matches_agent47_committed": true
+  },
+  "probe_6_assets": {
+    "file_bytes": 592188,
+    "sha256": "812bb752123b43b3ec1c569043cd247a935375fb3cab3513594b0804561f6ec0",
+    "loaded_count": 6,
+    "failed_count": 0,
+    "assets": [
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+      "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+      "Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.uasset",
+      "Bacchus/EventScript/Battle/CS_Battle_Win.uasset",
+      "Bacchus/EventScript/Battle/CS_Battle_Draw.uasset",
+      "Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00.uasset"
+    ],
+    "CS_EVENT_110_00_export_count": 90,
+    "CS_EVENT_110_00_first_exports": [
+      "BCS_ChobiCommand_Dialogue_5",
+      "BCS_ChobiCommand_Dialogue_6",
+      "BCS_ChobiCommand_Dialogue_7",
+      "BCS_ChobiCommand_Dialogue_8",
+      "BCS_ChobiCommand_Dialogue_9",
+      "BCS_ChobiCommand_PlayFamAnim_2",
+      "BCS_ChobiCommand_PlayFamAnim_3",
+      "BCS_ChobiCommand_PlayFamAnimNoVoice_1",
+      "BCS_ChobiCommand_PlaySE_2",
+      "BCS_ChobiCommand_PlaySE_3",
+      "BCS_ChobiCommand_PlaySE_0",
+      "BCS_ChobiCommand_PlaySE_0"
+    ]
+  },
+  "dotnet_sdk": "10.0.405 at C:\\dotnet10 (installed for this verification)"
+}

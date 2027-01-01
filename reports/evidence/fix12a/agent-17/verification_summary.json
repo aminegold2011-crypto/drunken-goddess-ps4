@@ -1,0 +1,397 @@
+{
+  "schema": "fix12a-agent-17-independent-verification-v1",
+  "task": "fix12a",
+  "helper": "agent-17",
+  "base_owner_commit": "91579662 (origin/agent-25/fix12a)",
+  "reviewed_fix_commit": "1a51af47 (origin/agent-16/help-fix12a: IsFamOverkill player-busted byte[+0x120] gating)",
+  "verified_tree": "1a51af47 unchanged (local branch a17-verify-a16); before/after audit also run on 91579662 detached worktree",
+  "exe": {
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "bytes": 151393064
+  },
+  "build": {
+    "dir": "C:\\dgps4-a17\\work\\build-a17",
+    "generator": "Ninja",
+    "config": "Release",
+    "compiler": "MinGW g++ 14.2.0",
+    "owner_head_91579662": "clean configure + full build ok",
+    "tree_1a51af47": "incremental rebuild 76 targets ok (header changes rebuilt all dependents)"
+  },
+  "ctest_on_1a51af47": {
+    "passed": 205,
+    "failed": 0,
+    "total": 205,
+    "time_sec": 20.46
+  },
+  "direct_binaries_on_1a51af47": {
+    "dg_scoring_tests": "18/18",
+    "dg_gameplay_session_tests": "63/63",
+    "dg_event_runtime_tests": "96/96",
+    "dg_scoring_ui_tests": "11/11",
+    "dg_scoring_ui_p16_agent29_tests": "10/10",
+    "dg_fix12_agent51_overkill_bridge_tests": "exit 0",
+    "dg_fix12_agent9_saved_progress_bridge_tests": "exit 0",
+    "dg_playthrough_tests": "2/2",
+    "dg_runtime_app_tests": "26/26",
+    "dg_ps4_runtime_engine_tests": "exit 0"
+  },
+  "a16_audit_before_after": {
+    "on_owner_91579662": {
+      "passed": 26,
+      "checks": 40,
+      "failed": 14
+    },
+    "on_tree_1a51af47": {
+      "passed": 40,
+      "checks": 40,
+      "failed": 0
+    }
+  },
+  "audits_on_1a51af47": {
+    "a9_save_load": {
+      "pass": true,
+      "checks": {
+        "evidence": {
+          "checks": [
+            {
+              "detail": "committed a53 original-exe audit: MarkFamWon 0x144e0d530 true iff +0x1b8 0->1, reset 0x144e106f0 clears 0x144e1075a, Kismet true->CS_EVENT_010_00 / false->CS_Battle_Win",
+              "id": "evidence.a53_markfamwon_polarity",
+              "pass": true
+            },
+            {
+              "detail": "p16 pseudocode: StartNewGameWithDifficulty_impl_0x144e13350 calls ResetOrTransitionCore_0x144e106f0 which allocates a fresh save object",
+              "id": "evidence.p16_newgame_reset_path",
+              "pass": true
+            },
+            {
+              "detail": "b20 token evidence lists BCS_SaveGame.AchievedEndingIDs (ArrayProperty int32) and bHasWonAgainstFam (BoolProperty)",
+              "id": "evidence.b20_savegame_schema",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "pass": true
+        },
+        "executables": {
+          "checks": [
+            {
+              "actual": {
+                "returncode": 0,
+                "stderr_tail": [],
+                "stdout_tail": [
+                  "dg_fix12_agent9_saved_progress_bridge_tests: all passed"
+                ]
+              },
+              "detail": "saved-progress bridge regression test exits 0 with 'all passed'",
+              "id": "exe.bridge_tests",
+              "pass": true
+            },
+            {
+              "actual": "hash=84d8b725fc947348",
+              "detail": "dg_gameplay_session_trace full_round --seed 20261229 -> hash=84d8b725fc947348",
+              "expected": "hash=84d8b725fc947348",
+              "id": "exe.session_trace_fresh",
+              "pass": true
+            },
+            {
+              "actual": "hash=e8295db5d337a882",
+              "detail": "dg_gameplay_session_trace full_round --seed 12345 -> hash=e8295db5d337a882",
+              "expected": "hash=e8295db5d337a882",
+              "id": "exe.session_trace_12345",
+              "pass": true
+            },
+            {
+              "actual": {
+                "returncode": 0,
+                "stderr_tail": [],
+                "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=<work>/playthrough\\trace.jsonl"
+              },
+              "detail": "dg_playthrough host full playthrough (770/768 records incl. boot harness, final_screen=load, sha256 a079ce1b51189c0b...)",
+              "expected": "sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+              "id": "exe.playthrough",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "pass": true,
+          "skipped": false
+        },
+        "source": {
+          "checks": [
+            {
+              "detail": "MemoryProgressService::restore_saved_progress(bool, const vector<int>&) declared",
+              "id": "source.restore_declared",
+              "pass": true
+            },
+            {
+              "detail": "MemoryProgressService::restore_saved_progress definition found",
+              "id": "source.restore_impl_found",
+              "pass": true
+            },
+            {
+              "detail": "restore assigns fam_won and rebuilds achieved_endings with first-seen dedupe",
+              "id": "source.restore_impl_semantics",
+              "pass": true
+            },
+            {
+              "detail": "run_full_round_scenario(rng_seed, script_runner, policies, progress) declared",
+              "id": "source.scenario_overload_declared",
+              "pass": true
+            },
+            {
+              "detail": "3-arg run_full_round_scenario delegates with a null progress (fresh behavior)",
+              "id": "source.scenario_3arg_delegates",
+              "pass": true
+            },
+            {
+              "detail": "4-arg scenario builds fresh progress only when null and keeps LP=1 host setup",
+              "id": "source.scenario_4arg_uses_injected_progress",
+              "pass": true
+            },
+            {
+              "detail": "reset_progress_for_new_game clears fam_won and leaves achieved_endings",
+              "id": "source.reset_clears_fam_won_only",
+              "pass": true
+            },
+            {
+              "detail": "start_new_game_with_difficulty clears fam_won and leaves achieved_endings",
+              "id": "source.newgame_clears_fam_won_only",
+              "pass": true
+            },
+            {
+              "detail": "prepare_normal_continue_from_title leaves fam_won / achieved_endings untouched",
+              "id": "source.continue_preserves_saved_fields",
+              "pass": true
+            },
+            {
+              "detail": "SavedProgressBridge maps BCS_SaveGame + ProfileSave F2/F7 fields into restore_saved_progress",
+              "id": "source.bridge_header_contract",
+              "pass": true
+            },
+            {
+              "detail": "RuntimeEngine launch_gameplay seeds session progress from export_profile() and passes it to the 4-arg scenario",
+              "id": "source.runtime_launch_seeds_progress",
+              "pass": true
+            },
+            {
+              "detail": "RuntimeEngineStatus exposes seeded-progress diagnostics",
+              "id": "source.runtime_status_fields",
+              "pass": true
+            },
+            {
+              "detail": "begin_new_game resets saved bHasWonAgainstFam (search mirror + story_state) before saving the profile",
+              "id": "source.runtime_newgame_resets_before_save",
+              "pass": true
+            },
+            {
+              "detail": "SearchRuntime::reset_saved_fam_won_for_new_game declared",
+              "id": "source.search_reset_helper_declared",
+              "pass": true
+            },
+            {
+              "detail": "SearchRuntime reset clears base_profile_.has_won_against_fam only (endings persist)",
+              "id": "source.search_reset_helper_impl",
+              "pass": true
+            },
+            {
+              "detail": "BCS_SaveGame model carries AchievedEndingIDs + bHasWonAgainstFam",
+              "id": "source.bcs_savegame_fields",
+              "pass": true
+            },
+            {
+              "detail": "playthrough.cpp maps ProfileSave.has_won_against_fam / achieved_ending_ids into BCS_SaveGame",
+              "id": "source.playthrough_gvas_mapping",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "pass": true
+        },
+        "tests": {
+          "checks": [
+            {
+              "detail": "tests/ps4_app/CMakeLists.txt registers the bridge regression test",
+              "id": "test.target_registered",
+              "pass": true
+            },
+            {
+              "detail": "regression test pins GVAS roundtrip, seeded CS_Battle_Win vs fresh CS_EVENT_010_00, fresh trace 84d8b725fc947348 and the RuntimeEngine Continue/New Game paths",
+              "id": "test.assertions_pin_f2_f7_bridge",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "pass": true
+        }
+      },
+      "errors": []
+    },
+    "a19_result_command": {
+      "checks": 7,
+      "mismatches": 0,
+      "trace_hash": "84d8b725fc947348"
+    },
+    "a28_abort": {
+      "passed": 45,
+      "total": 45
+    },
+    "a52_polarity_bridge": {
+      "checks_total": 42,
+      "checks_passed": 42,
+      "checks_failed": 0,
+      "pass": true
+    },
+    "a53_polarity": {
+      "checked": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASS"
+    },
+    "a56_restart": {
+      "checks": 26,
+      "passed": 26,
+      "failed": 0
+    },
+    "a57_overkill_branch": {
+      "checks_passed": 17,
+      "checks_total": 17,
+      "verdict": "PASS"
+    },
+    "a57_overkill_exe": {
+      "checks_passed": 8,
+      "checks_total": 8,
+      "verdict": "PASS",
+      "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "a6_coin_flow": {},
+    "p20_scoring_flow": {
+      "checks_passed": 79,
+      "checks_total": 79,
+      "ok": true,
+      "audit": "p20-agent47-scoring-flow-v1"
+    },
+    "script_command_spec": {
+      "script_checks": "81/81",
+      "exe_checks": "7/7",
+      "canonical_sha256": "9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3"
+    },
+    "condition_default_probe": {
+      "offline_checks": "11/11",
+      "exe_checks": "7/7",
+      "canonical_sha256": "4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44"
+    },
+    "a47_original_kismet_digest": {
+      "summary": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "result": "PASS"
+      }
+    }
+  },
+  "pins_on_1a51af47": {
+    "verdict": "PASS",
+    "total": 40,
+    "mismatches": [],
+    "refresh": false,
+    "p20_deterministic": true,
+    "r15": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "84d8b725fc947348"
+    },
+    "r15_seed12345": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "e8295db5d337a882"
+    },
+    "p20": {
+      "records": 770,
+      "body_records": 768,
+      "bytes": 106429,
+      "final_screen": "load",
+      "final_tick": 2795,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+    },
+    "reference_flow_stale": 0,
+    "note": "a16 fix changes no r15/p20/reference-flow pin; values identical to owner 91579662 pins"
+  },
+  "fresh_original_state_probe": {
+    "purpose": "Fresh original-Kismet state_probe (agent-17 RDP) on shipping paks; 5-asset probe for a47 digest, plus CS_EVENT_110_00 included in a 6-asset probe",
+    "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "probe_5_assets": {
+      "file_bytes": 541462,
+      "sha256": "8f53290c025558b668f1f49caf4f09140d47edbb3c6d33f974a725201bfb608f",
+      "loaded_count": 5,
+      "failed_count": 0,
+      "matches_agent47_committed": true
+    },
+    "probe_6_assets": {
+      "file_bytes": 592188,
+      "sha256": "812bb752123b43b3ec1c569043cd247a935375fb3cab3513594b0804561f6ec0",
+      "loaded_count": 6,
+      "failed_count": 0,
+      "assets": [
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+        "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+        "Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.uasset",
+        "Bacchus/EventScript/Battle/CS_Battle_Win.uasset",
+        "Bacchus/EventScript/Battle/CS_Battle_Draw.uasset",
+        "Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00.uasset"
+      ],
+      "CS_EVENT_110_00_export_count": 90,
+      "CS_EVENT_110_00_first_exports": [
+        "BCS_ChobiCommand_Dialogue_5",
+        "BCS_ChobiCommand_Dialogue_6",
+        "BCS_ChobiCommand_Dialogue_7",
+        "BCS_ChobiCommand_Dialogue_8",
+        "BCS_ChobiCommand_Dialogue_9",
+        "BCS_ChobiCommand_PlayFamAnim_2",
+        "BCS_ChobiCommand_PlayFamAnim_3",
+        "BCS_ChobiCommand_PlayFamAnimNoVoice_1",
+        "BCS_ChobiCommand_PlaySE_2",
+        "BCS_ChobiCommand_PlaySE_3",
+        "BCS_ChobiCommand_PlaySE_0",
+        "BCS_ChobiCommand_PlaySE_0"
+      ]
+    },
+    "dotnet_sdk": "10.0.405 at C:\\dotnet10 (installed for this verification)"
+  },
+  "task_provenance_note": "agent-17 made no source edits; this branch contains agent-16's reviewed commit 1a51af47 plus this report and evidence only.",
+  "file_sha256": {
+    "a16_audit_on_a16_tree.json": "d325d4acff728a908e4dd17d783ae872a883c8feb22914b8fdab1809ab16a5f2",
+    "a16_audit_on_owner_91579662.json": "6c1ccd47b88920c52dd74d7f0129b023ab4be4610a4b66ab419c06de6f6af5da",
+    "a19_result_command_a16.json": "3a72ccea6d7d3e9e03b691b1d84e26758c8e9a9531f3ae80a77884e7d2e7c7c9",
+    "a28_abort_a16.json": "427bf9759e346af889bb663b5c04f9ea1cb5710d11c49be12e2c8ae6f8d5827e",
+    "a47_kismet_digest_a17.json": "15adb18f8735832a6a34ff997c3e4371f42470614b7609bf9082fce81251df40",
+    "a52_polarity_bridge_a16.json": "566ba360db7ac91b246af2c8f16f6ce521a5c3318ad97ef58cbf24439861b16a",
+    "a53_polarity_a16.json": "714dce29d4e0d8e2ad1e52be87818725901c5dc06dff6eccdb83a60d0060ee50",
+    "a56_restart_a16.json": "7dfa58323caf62fc293c0236e51faad8b6eccc96168780c2ddbc0aacb8ea02fb",
+    "a57_overkill_branch_a16.json": "539755931f9f7aa752be826739401ce558227075ec1935e6c2001118703f3629",
+    "a57_overkill_exe_a16.json": "b2f9ac0cd8e1c0303e18e1822bdf5be17f4864464f6937a9ec95c004d57c60b3",
+    "a6_coin_flow_a16.json": "e03d4959028f83e13af9ae97115388363af603f24087068c50ed02f47558b3ee",
+    "a9_save_load_a16.json": "38c64306234ce08888fc812e9da1638d3e344bb55f49d074f020e7304570d93d",
+    "condition_probe_a16.txt": "0c673eab56b21bc23bdae61c66bdd50671fa591e706bcba16386c4bf18c86375",
+    "ctest_a16_summary.txt": "b099c72446f0bc1646cb55f67ec58ee23002debbf712155f1a4590da65ed4ede",
+    "direct_test_binaries_a16.txt": "5a24f0549caf93aa9907d7ac4810589db3e4420fe98abb3bf2f74b6ca8e44e61",
+    "dis_bust_helper_144da9860.txt": "814193c53944440d1b5e7120d14ee5793305ce7b82543750d7b5edf77ac3a6e6",
+    "dis_calcvictorycoinreward_gate_144ded340.txt": "90d75255bdf1cc5921c513a247a9c8e1ed3f27f4ecb43ed0c47c0b2b9530ac9d",
+    "dis_drink_bust_flag_144daa3a2.txt": "32b23217939e6c60d9ea5fc15a8480cad1b313cb14699420388541f1eaec7640",
+    "dis_isfamoverkill_144df26b0.txt": "678941d929e8fa983161d5a4b61a5281758142a18e0c5cd489c92024d448024e",
+    "p20_scoring_a16.json": "c98a0b60109b67953a6fa16ab351e30c93518665f976347afcf94b21de952710",
+    "parity_unittests_a16.txt": "2f309b95a54c42fd8016dfbf3308efde48a02588d5a81fd635883eb7f8601fdd",
+    "pins_a16.json": "95b332287def0f54599a3c62742cf21500d17f8eeb5c1d4f18a0918ef42669fd",
+    "script_spec_a16.txt": "07b2097bcf9d933534a42715da9a9e584f63800ecda61f0df81651136e15a9db",
+    "state_probe_a17_summary.json": "f92206a36bc66f98b2df86af90f62e202ec1eb51e58126a6ecd048c53072196e"
+  },
+  "parity_unittests_on_1a51af47": {
+    "ran": 423,
+    "result": "OK",
+    "skipped": 3,
+    "seconds": 153.991,
+    "rc": 0,
+    "env": "DG_P20_21_BUILD_DIR=work/build-a17",
+    "file": "parity_unittests_a16.txt"
+  }
+}
