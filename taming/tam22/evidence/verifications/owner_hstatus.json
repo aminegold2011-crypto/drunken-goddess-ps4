@@ -1,0 +1,43 @@
+{
+ "name": "owner_hstatus",
+ "targets": [
+  {
+   "path": "WRMY/Lobby/HStatus.cs",
+   "override_file": "C:\\dgps4-a57\\repo\\taming\\tam22\\overrides\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Lobby\\HStatus.cs",
+   "override_sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+   "baseline_file_sha256": "4f071f5a003cc7ecc8db79d346635ca6c2e3656334f54f8e15ae21ca7d282775",
+   "baseline_file_markers": 196,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 17213,
+   "before_errors": 67,
+   "after_errors": 0,
+   "before_markers": 196,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -67,
+   "markers_delta": -196
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12782,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23300,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
