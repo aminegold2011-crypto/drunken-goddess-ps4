@@ -1,0 +1,726 @@
+{
+  "schema": "dgps4.par02.p02d.embed-verify/1",
+  "generated_utc": "2027-01-01T02:33:05Z",
+  "row": "P02-D",
+  "agent": 59,
+  "pins": {
+    "candidate_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "candidate_pkg_bytes": 2784952320,
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": 8797320,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "shader_manifest_pin_crlf": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "shader_manifest_sha256_lf": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "p95_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "main_base": "eb38eb2d671d5b76367386ca4295f88bed61cb78"
+  },
+  "inputs": {
+    "pkg": "C:\\dgps4-a59\\work\\p95_a59\\p30_stage\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "elf": "C:\\dgps4-a59\\work\\p93\\local_verify\\drunken_goddess.elf",
+    "manifest": "C:\\dgps4-a59\\work\\par02_a59\\inputs\\shader-manifest.json",
+    "package_report": "C:\\dgps4-a59\\work\\par02_a59\\inputs\\package-report.json",
+    "pkgtool": "C:\\dgps4-a59\\work\\p93\\openorbis\\OpenOrbis\\PS4Toolchain\\bin\\windows\\PkgTool.Core.exe",
+    "create_fself": "C:\\dgps4-a59\\work\\p93\\openorbis\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+    "validate_sb": "C:\\dgps4-a59\\work\\par02_a59\\inputs\\validate_sb.py"
+  },
+  "checks": [
+    {
+      "name": "input.pkg.pin",
+      "ok": true,
+      "detail": {
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "bytes": 2784952320
+      }
+    },
+    {
+      "name": "input.elf.pin",
+      "ok": true,
+      "detail": {
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "bytes": 8561560
+      }
+    },
+    {
+      "name": "input.manifest.lf_blob_pin",
+      "ok": true,
+      "detail": {
+        "raw_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "bytes": 2954
+      }
+    },
+    {
+      "name": "input.manifest.declared_crlf_pin",
+      "ok": true,
+      "detail": {
+        "raw_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "crlf_bytes": 3059,
+        "note": "declared 8cfd506e pin equals CRLF-normalised bytes; committed git blob is LF 456d857f"
+      }
+    },
+    {
+      "name": "input.package_report.project_pins",
+      "ok": true,
+      "detail": {
+        "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "elf_pin_ok": true,
+        "eboot_pin_ok": true,
+        "fself": "created-from-elf",
+        "shader_extras_count": 7,
+        "shader_extras_pin_ok": true
+      }
+    },
+    {
+      "name": "pkgtool.version",
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "lines": [
+          "PkgTool (c) 2020 Maxton",
+          "LibOrbisPkg version 0.2.231.0",
+          "PkgTool version 0.2.231.0"
+        ]
+      }
+    },
+    {
+      "name": "pkgtool.validate",
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "ok_lines": 28,
+        "fail_lines": 0,
+        "tail": [
+          "[OK]    (Hash) SC Entries Hash 2 @ 0x120",
+          "[OK]    (Hash) PKG Header Digest @ 0xFE0",
+          "[OK]    (Signature) PKG Header Signature @ 0x1000",
+          "[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+        ],
+        "elapsed_s": 3.157
+      }
+    },
+    {
+      "name": "pkgtool.listentries",
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "entry_count": 14,
+        "has_param_sfo": true,
+        "has_icon0_png": true
+      }
+    },
+    {
+      "name": "pkgtool.extract",
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "elapsed_s": 31.406,
+        "tail": [
+          "Extracting in parallel..."
+        ],
+        "file_count": 422
+      }
+    },
+    {
+      "name": "extract.eboot.pin",
+      "ok": true,
+      "detail": {
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "bytes": 6904240,
+        "magic": "4f153d1d"
+      }
+    },
+    {
+      "name": "extract.shaders.manifest_pins_7_of_7",
+      "ok": true,
+      "detail": {
+        "expected_count": 7,
+        "present_count": 7,
+        "missing": [],
+        "extra": [],
+        "mismatches": [],
+        "pin_ok": true,
+        "matched_count": 7
+      }
+    },
+    {
+      "name": "extract.shaders.package_report_extras_7_of_7",
+      "ok": true,
+      "detail": {
+        "package_report_shader_extras": 7,
+        "extracted_shader_files": 7
+      }
+    },
+    {
+      "name": "extract.shaders.validate_sb_structural",
+      "ok": true,
+      "detail": {
+        "rc": 0,
+        "ok_count": 7,
+        "fail_lines": [],
+        "summary": [
+          "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+          "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+          "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+          "validate_sb: wrote manifest C:\\dgps4-a59\\work\\par02_a59\\run\\regen_shader_manifest.json"
+        ],
+        "elapsed_s": 0.063
+      }
+    },
+    {
+      "name": "extract.shaders.regen_manifest_pin",
+      "ok": true,
+      "detail": {
+        "raw_bytes": 3059,
+        "raw_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "lf_bytes": 2954,
+        "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+        "crlf_bytes": 3059,
+        "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "matches_declared_crlf_pin": true,
+        "matches_committed_lf_pin": true
+      }
+    },
+    {
+      "name": "extract.staging_files_rehash",
+      "ok": true,
+      "detail": {
+        "declared_staging_files": 423,
+        "extracted_files": 422,
+        "matched": 421,
+        "mismatched": [],
+        "staging_missing_from_extract": [
+          "sce_sys/icon0.png",
+          "sce_sys/param.sfo"
+        ],
+        "extracted_not_staged": [
+          "sce_sys/keystone"
+        ]
+      }
+    },
+    {
+      "name": "elf.token_scan",
+      "ok": true,
+      "detail": {
+        "mangled_host_path_count": 0,
+        "shader_literal_count": 1,
+        "shader_literal_nul_terminated_count": 1,
+        "shader_literal_offset": 5527989,
+        "shader_literal_context": "BC7 | /app0/assets/shaders | ps4 gnm device resi"
+      }
+    },
+    {
+      "name": "fself.reproduce.oelf_pin",
+      "ok": true,
+      "detail": {
+        "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+        "bytes": 8797320,
+        "rc": 0
+      }
+    },
+    {
+      "name": "fself.reproduce.eboot_pin",
+      "ok": true,
+      "detail": {
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "bytes": 6904240,
+        "byte_identical_to_extracted_eboot": true
+      }
+    },
+    {
+      "name": "fself.chain.exinfo_and_embedded_elf",
+      "ok": true,
+      "detail": {
+        "exinfo_digest_equals_oelf_sha256": true,
+        "embedded_elf_header_equals_oelf_header_phdrs": true,
+        "fields_ok": true
+      }
+    },
+    {
+      "name": "fself.chain.segments",
+      "ok": true,
+      "detail": [
+        {
+          "fself_entry": 1,
+          "fself_offset": 14656,
+          "fself_filesz": 6504448,
+          "oelf_phdr_index": 0,
+          "oelf_segment_offset": 16384,
+          "oelf_segment_filesz": 6504448,
+          "fself_entry_equals_oelf_segment": true,
+          "equals_candidate_elf_range": true,
+          "candidate_elf_in_range": true
+        },
+        {
+          "fself_entry": 3,
+          "fself_offset": 6519392,
+          "fself_filesz": 147456,
+          "oelf_phdr_index": 1,
+          "oelf_segment_offset": 6520832,
+          "oelf_segment_filesz": 147456,
+          "fself_entry_equals_oelf_segment": true,
+          "equals_candidate_elf_range": true,
+          "candidate_elf_in_range": true
+        },
+        {
+          "fself_entry": 5,
+          "fself_offset": 6666880,
+          "fself_filesz": 1112,
+          "oelf_phdr_index": 2,
+          "oelf_segment_offset": 6668288,
+          "oelf_segment_filesz": 1112,
+          "fself_entry_equals_oelf_segment": true,
+          "equals_candidate_elf_range": false,
+          "candidate_elf_in_range": true
+        },
+        {
+          "fself_entry": 7,
+          "fself_offset": 6668480,
+          "fself_filesz": 235760,
+          "oelf_phdr_index": 8,
+          "oelf_segment_offset": 8561560,
+          "oelf_segment_filesz": 235760,
+          "fself_entry_equals_oelf_segment": true,
+          "equals_candidate_elf_range": false,
+          "candidate_elf_in_range": false
+        }
+      ]
+    },
+    {
+      "name": "negative_controls.all_rejected",
+      "ok": true,
+      "detail": {
+        "controls": [
+          {
+            "name": "stale_elf_be81fbd2",
+            "rejected": true
+          },
+          {
+            "name": "stale_elf_d6942f9a",
+            "rejected": true
+          },
+          {
+            "name": "stale_elf_f5f288ed",
+            "rejected": true
+          },
+          {
+            "name": "shader_tamper_clear_byte",
+            "rejected": true
+          },
+          {
+            "name": "shader_swap_valid_dg_scene3d_frag",
+            "rejected": true
+          },
+          {
+            "name": "shader_missing_dg_scene3d_frag",
+            "rejected": true
+          },
+          {
+            "name": "shader_missing_clear_frag",
+            "rejected": true
+          },
+          {
+            "name": "manifest_tampered_clear_entry",
+            "rejected": true
+          }
+        ]
+      }
+    }
+  ],
+  "manifest_pin": {
+    "raw_bytes": 2954,
+    "raw_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+    "lf_bytes": 2954,
+    "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+    "crlf_bytes": 3059,
+    "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "matches_declared_crlf_pin": true,
+    "matches_committed_lf_pin": true
+  },
+  "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+  "pkgtool_version": {
+    "rc": 0,
+    "lines": [
+      "PkgTool (c) 2020 Maxton",
+      "LibOrbisPkg version 0.2.231.0",
+      "PkgTool version 0.2.231.0"
+    ]
+  },
+  "pkg_validate": {
+    "rc": 0,
+    "ok_lines": 28,
+    "fail_lines": 0,
+    "tail": [
+      "[OK]    (Hash) SC Entries Hash 2 @ 0x120",
+      "[OK]    (Hash) PKG Header Digest @ 0xFE0",
+      "[OK]    (Signature) PKG Header Signature @ 0x1000",
+      "[OK]    (Signature) Debug RIF Signature @ 0x2CC70"
+    ],
+    "elapsed_s": 3.157
+  },
+  "pkg_listentries": {
+    "rc": 0,
+    "entry_count": 14,
+    "has_param_sfo": true,
+    "has_icon0_png": true,
+    "entries": [
+      "0x2C40      0x1C0     40000000   0          DIGESTS",
+      "0x2000      0x800     60000000   1          ENTRY_KEYS",
+      "0x2800      0x100     E0000000   2     3    IMAGE_KEY",
+      "0x2900      0x180     60000000   3          GENERAL_DIGESTS",
+      "0x2A80      0x1C0     60000000   4          METAS",
+      "0x2E00      0x4B      40000000   5          ENTRY_NAMES",
+      "0x2C970     0x400     80000000   6     3    LICENSE_DAT",
+      "0x2CD70     0x200     80000000   7     2    LICENSE_INFO",
+      "0x2D3B0     0x2000    00000000   8          PSRESERVED_DAT",
+      "0x2CF70     0x434     00000000   9          PARAM_SFO",
+      "0x2E50      0x1A0     00000000   10         PLAYGO_CHUNK_DAT",
+      "0x2FF0      0x297FC   00000000   11         PLAYGO_CHUNK_SHA",
+      "0x2C800     0x170     00000000   12         PLAYGO_MANIFEST_XML",
+      "0x2F3B0     0x954D    00000000   13         ICON0_PNG"
+    ]
+  },
+  "pkg_extract": {
+    "rc": 0,
+    "elapsed_s": 31.406,
+    "tail": [
+      "Extracting in parallel..."
+    ],
+    "file_count": 422
+  },
+  "extracted_eboot": {
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "bytes": 6904240,
+    "magic": "4f153d1d"
+  },
+  "shader_blob_pins": {
+    "expected_count": 7,
+    "present_count": 7,
+    "matched": [
+      "clear.frag.sb",
+      "dg_2d.frag.sb",
+      "dg_2d.vert.sb",
+      "dg_scene3d.frag.sb",
+      "dg_scene3d.vert.sb",
+      "tri_static.frag.sb",
+      "tri_static.vert.sb"
+    ],
+    "missing": [],
+    "extra": [],
+    "mismatches": [],
+    "pin_ok": true
+  },
+  "validate_sb": {
+    "rc": 0,
+    "ok_count": 7,
+    "fail_lines": [],
+    "summary": [
+      "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+      "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+      "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+      "validate_sb: wrote manifest C:\\dgps4-a59\\work\\par02_a59\\run\\regen_shader_manifest.json"
+    ],
+    "elapsed_s": 0.063,
+    "regen_manifest": {
+      "raw_bytes": 3059,
+      "raw_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "lf_bytes": 2954,
+      "lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "crlf_bytes": 3059,
+      "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "matches_declared_crlf_pin": true,
+      "matches_committed_lf_pin": true
+    }
+  },
+  "staging_pin_audit": {
+    "declared_staging_files": 423,
+    "extracted_files": 422,
+    "matched": 421,
+    "mismatched": [],
+    "staging_missing_from_extract": [
+      "sce_sys/icon0.png",
+      "sce_sys/param.sfo"
+    ],
+    "extracted_not_staged": [
+      "sce_sys/keystone"
+    ],
+    "note": "param.sfo/icon0.png are PKG header entries (PARAM_SFO/ICON0_PNG), not extracted as files; sce_sys/keystone is extracted-only"
+  },
+  "elf_token_scan": {
+    "mangled_host_path_count": 0,
+    "shader_literal_count": 1,
+    "shader_literal_nul_terminated_count": 1,
+    "shader_literal_offset": 5527989,
+    "shader_literal_context": "BC7 | /app0/assets/shaders | ps4 gnm device resi"
+  },
+  "fself_reproduction": {
+    "tag": "exact",
+    "input_elf": "C:\\dgps4-a59\\work\\p93\\local_verify\\drunken_goddess.elf",
+    "input_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "staged_input_arg": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+    "rc": 0,
+    "stdout_tail": [],
+    "stderr_tail": [],
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": 8797320,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240
+  },
+  "fself_chain": {
+    "fself": {
+      "magic_hex": "4f153d1d",
+      "num_entries": 8,
+      "file_size": 6904240,
+      "embedded_elf_offset": 288,
+      "exinfo_offset": 864
+    },
+    "exinfo_digest_equals_oelf_sha256": true,
+    "embedded_elf_header_equals_oelf_header_phdrs": true,
+    "embedded_header_fields": {
+      "e_entry": 760728,
+      "e_phoff": 64,
+      "e_shoff": 8525592,
+      "e_phnum": 9,
+      "e_shnum": 562,
+      "candidate_elf_e_entry": 760728,
+      "candidate_elf_e_phoff": 64,
+      "candidate_elf_e_shoff": 8525592,
+      "candidate_elf_e_phnum": 9,
+      "candidate_elf_e_shnum": 562
+    },
+    "segments": [
+      {
+        "fself_entry": 1,
+        "fself_offset": 14656,
+        "fself_filesz": 6504448,
+        "oelf_phdr_index": 0,
+        "oelf_segment_offset": 16384,
+        "oelf_segment_filesz": 6504448,
+        "fself_entry_equals_oelf_segment": true,
+        "equals_candidate_elf_range": true,
+        "candidate_elf_in_range": true
+      },
+      {
+        "fself_entry": 3,
+        "fself_offset": 6519392,
+        "fself_filesz": 147456,
+        "oelf_phdr_index": 1,
+        "oelf_segment_offset": 6520832,
+        "oelf_segment_filesz": 147456,
+        "fself_entry_equals_oelf_segment": true,
+        "equals_candidate_elf_range": true,
+        "candidate_elf_in_range": true
+      },
+      {
+        "fself_entry": 5,
+        "fself_offset": 6666880,
+        "fself_filesz": 1112,
+        "oelf_phdr_index": 2,
+        "oelf_segment_offset": 6668288,
+        "oelf_segment_filesz": 1112,
+        "fself_entry_equals_oelf_segment": true,
+        "equals_candidate_elf_range": false,
+        "candidate_elf_in_range": true
+      },
+      {
+        "fself_entry": 7,
+        "fself_offset": 6668480,
+        "fself_filesz": 235760,
+        "oelf_phdr_index": 8,
+        "oelf_segment_offset": 8561560,
+        "oelf_segment_filesz": 235760,
+        "fself_entry_equals_oelf_segment": true,
+        "equals_candidate_elf_range": false,
+        "candidate_elf_in_range": false
+      }
+    ],
+    "segments_ok": true,
+    "fields_ok": true
+  },
+  "negative_controls": {
+    "enabled": true,
+    "controls": [
+      {
+        "name": "stale_elf_be81fbd2",
+        "kind": "stale_elf",
+        "input": "C:\\dgps4-a59\\work\\p93\\elf\\drunken_goddess.elf",
+        "expected": "reject",
+        "rejected": true,
+        "pin_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "pin_bytes": 8424520,
+        "pin_rejected": true,
+        "token_scan": {
+          "mangled_host_path_count": 1,
+          "shader_literal_count": 1,
+          "shader_literal_nul_terminated_count": 1,
+          "shader_literal_offset": 5443652,
+          "shader_literal_context": "ero | C:/Program Files/Git/app0/assets/shaders | ps4 gnm device: sce"
+        },
+        "derived_oelf_sha256": "dea66b7b0b8b4a8c08bcebf36c11c1209489e238b2e78131e1467ad6de1d56c9",
+        "derived_eboot_sha256": "103a20ad89cdd0fa5c6e77e08aa32ccdff199bf08d3a3724d71c734b425ca92c",
+        "derived_eboot_equals_canonical": false,
+        "derived_create_fself_rc": 0,
+        "derived_rejected": true
+      },
+      {
+        "name": "stale_elf_d6942f9a",
+        "kind": "stale_elf",
+        "input": "C:\\dgps4-a59\\work\\p93\\ellf_a45\\p92_final.elf",
+        "expected": "reject",
+        "rejected": true,
+        "pin_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "pin_bytes": 7950664,
+        "pin_rejected": true,
+        "token_scan": {
+          "mangled_host_path_count": 1,
+          "shader_literal_count": 1,
+          "shader_literal_nul_terminated_count": 1,
+          "shader_literal_offset": 5081407,
+          "shader_literal_context": "ero | C:/Program Files/Git/app0/assets/shaders | ps4 gnm device: sce"
+        },
+        "derived_oelf_sha256": "c67af17f3d7f8081dbbaab62bcfa2eba0532b7edff835861aed7350eac88021d",
+        "derived_eboot_sha256": "dfe20412e55ae1169404619fd6063580c06ab12715bb7717e463e6a4adfecef9",
+        "derived_eboot_equals_canonical": false,
+        "derived_create_fself_rc": 0,
+        "derived_rejected": true
+      },
+      {
+        "name": "stale_elf_f5f288ed",
+        "kind": "stale_elf",
+        "input": "C:\\dgps4-a59\\work\\p93\\ellf_a45\\drunken_goddess_f5f288ed.elf",
+        "expected": "reject",
+        "rejected": true,
+        "pin_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+        "pin_bytes": 8424520,
+        "pin_rejected": true,
+        "token_scan": {
+          "mangled_host_path_count": 0,
+          "shader_literal_count": 1,
+          "shader_literal_nul_terminated_count": 1,
+          "shader_literal_offset": 5454434,
+          "shader_literal_context": "BC7 | /app0/assets/shaders | ps4 gnm device resi"
+        },
+        "derived_oelf_sha256": "f95106b737c0fbf8172e6c42900afbe3c34187aeef41a0742214e59efaaa1119",
+        "derived_eboot_sha256": "da88e6825e1ef36c6394179d08656343d200172db225ad22baf8809e97d50f42",
+        "derived_eboot_equals_canonical": false,
+        "derived_create_fself_rc": 0,
+        "derived_rejected": true
+      },
+      {
+        "name": "shader_tamper_clear_byte",
+        "kind": "tampered_shader",
+        "expected": "reject",
+        "rejected": true,
+        "mutation": "clear.frag.sb byte[120] 0x00 -> 0xff",
+        "manifest_pin_ok": false,
+        "manifest_mismatches": [
+          {
+            "file": "clear.frag.sb",
+            "expected_size": 240,
+            "actual_size": 240,
+            "expected_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+            "actual_sha256": "8b1ad1ce77275d97a9f33ec25b201817a9472025bae62dd675586070c01957ff"
+          }
+        ],
+        "validate_sb_rc": 1,
+        "validate_sb_fail_lines": [
+          "FAIL clear.frag.sb: PS4 CRC32 mismatch (stored 0xeb175efc, computed 0xff68cae0)"
+        ],
+        "validate_sb_summary": [
+          "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+          "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+          "validate_sb: 1 failure(s)",
+          "  FAIL clear.frag.sb: PS4 CRC32 mismatch (stored 0xeb175efc, computed 0xff68cae0)"
+        ]
+      },
+      {
+        "name": "shader_swap_valid_dg_scene3d_frag",
+        "kind": "valid_but_wrong_shader",
+        "expected": "reject",
+        "rejected": true,
+        "mutation": "dg_scene3d.frag.sb replaced with tri_static.frag.sb bytes",
+        "manifest_pin_ok": false,
+        "manifest_mismatches": [
+          {
+            "file": "dg_scene3d.frag.sb",
+            "expected_size": 384,
+            "actual_size": 248,
+            "expected_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+            "actual_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f"
+          }
+        ],
+        "validate_sb_rc": 0,
+        "validate_sb_fail_lines": [],
+        "note": "validate_sb.py alone returns rc0 (format/CRC valid); manifest per-file pins reject"
+      },
+      {
+        "name": "shader_missing_dg_scene3d_frag",
+        "kind": "missing_optional_to_validator",
+        "expected": "reject",
+        "rejected": true,
+        "mutation": "dg_scene3d.frag.sb removed",
+        "manifest_pin_ok": false,
+        "manifest_missing": [
+          "dg_scene3d.frag.sb"
+        ],
+        "validate_sb_rc": 0,
+        "validate_sb_ok_count": 6,
+        "note": "validate_sb.py alone returns rc0 (REQUIRED_SHADERS lists 5); manifest 7-name coverage rejects"
+      },
+      {
+        "name": "shader_missing_clear_frag",
+        "kind": "missing_required_shader",
+        "expected": "reject",
+        "rejected": true,
+        "mutation": "clear.frag.sb removed",
+        "manifest_pin_ok": false,
+        "manifest_missing": [
+          "clear.frag.sb"
+        ],
+        "validate_sb_rc": 1,
+        "validate_sb_summary": [
+          "validate_sb: missing required shader(s): clear.frag.sb"
+        ]
+      },
+      {
+        "name": "manifest_tampered_clear_entry",
+        "kind": "tampered_manifest",
+        "expected": "reject",
+        "rejected": true,
+        "mutation": "clear.frag.sb manifest sha256 be391a2b... -> 0e391a2b...",
+        "manifest_pin": {
+          "raw_bytes": 3059,
+          "raw_sha256": "43ba4ae9c767ea098bc730f511efe5e18a43a27aab283fce613ce908800dc378",
+          "lf_bytes": 2954,
+          "lf_sha256": "6786e710a77b4efe80161060cd3f0175784a63c06bfdccfc10c36843a87b8c8f",
+          "crlf_bytes": 3059,
+          "crlf_sha256": "43ba4ae9c767ea098bc730f511efe5e18a43a27aab283fce613ce908800dc378",
+          "matches_declared_crlf_pin": false,
+          "matches_committed_lf_pin": false
+        },
+        "shader_set_pin_ok": false,
+        "shader_set_mismatches": [
+          {
+            "file": "clear.frag.sb",
+            "expected_size": 240,
+            "actual_size": 240,
+            "expected_sha256": "0e391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+            "actual_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630"
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "checks_total": 21,
+    "checks_passed": 21,
+    "checks_failed": 0,
+    "failed_checks": []
+  },
+  "verdict": "PASS"
+}

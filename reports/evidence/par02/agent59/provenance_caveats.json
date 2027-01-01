@@ -1,0 +1,75 @@
+{
+  "schema": "dgps4.par02.p02d.provenance-caveats/1",
+  "generated_utc": "2027-01-01T02:35:00Z",
+  "agent": 59,
+  "row": "P02-D",
+  "candidate_pins": {
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "p95_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "p93_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "p93_release_metadata_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "main_base": "eb38eb2d671d5b76367386ca4295f88bed61cb78"
+  },
+  "original_game_scope": {
+    "cache_root": "C:/dgps4-cache/original",
+    "total_files": 108,
+    "shipping_exe": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "shipping_pak": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "ps4_elf_sb_eboot_file_count": 0,
+    "note": "Original Win64 UE5.8 shipping build ships no PS4 ELF/fSELF or GNM .sb shader blobs; P02-D is a package/ELF/shader embedding pin audit against declared port source pins, not a behavioral parity claim."
+  },
+  "declared_pin_sources": [
+    {
+      "pin": "pkg sha256 c1d9a22a / bytes 2784952320",
+      "source": "origin/agent-51/p93:reports/evidence/p93/release_metadata/SHA256SUMS.txt, release-manifest.json, build-info.txt; origin/agent-51/p93:reports/evidence/p93/final_delivery.json"
+    },
+    {
+      "pin": "ELF a1b86d9f / 8561560 B, oelf 8314eaea / 8797320 B, eboot 38ff5b9e / 6904240 B",
+      "source": "origin/agent-51/p93:reports/evidence/p93/release_metadata/build-info.txt; package-report.json app.elf/app.eboot (sha256 acecfb6f); final_delivery.json"
+    },
+    {
+      "pin": "shader manifest 8cfd506e...",
+      "source": "origin/agent-51/p93:reports/evidence/p93/final_delivery.json (shader_manifest_sha256); origin/agent-2/p95:reports/evidence/p92/SHA256SUMS.txt; origin/agent-2/p95:reports/evidence/p93/final_elf_build_info.json (shaders.manifest_sha256); origin/agent-2/p95:analysis/release_gate/p95_owner/README.md"
+    },
+    {
+      "pin": "7 per-shader sha256/size entries",
+      "source": "origin/agent-2/p95:reports/evidence/p92/shader-manifest.json (raw LF blob 2954 B sha256 456d857f...); origin/agent-51/p93:reports/evidence/p93/release_metadata/package-report.json staging.extras (kind=shader, 7 entries)"
+    }
+  ],
+  "caveats": [
+    {
+      "id": "M1",
+      "severity": "medium",
+      "title": "Declared shader manifest pin 8cfd506e is line-ending-normalised (CRLF); committed git blob is LF 456d857f",
+      "detail": "The committed shader-manifest.json in git is 2954 bytes with 105 LF line endings and sha256 456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073. Replacing each LF with CRLF yields 3059 bytes with sha256 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2, which is the declared pin. Running scripts/ps4/opengnm/validate_sb.py --manifest on Windows against the 7 extracted shaders regenerates a 3059-byte CRLF file with sha256 8cfd506e... whose LF-normalised content is byte-identical to the committed manifest. No committed blob has raw sha256 8cfd506e; the pin is reproducible only as CRLF-normalised bytes. Both the LF blob pin and the CRLF declared pin were verified; this is a pin-convention mismatch, not a shader content mismatch."
+    },
+    {
+      "id": "M2",
+      "severity": "low",
+      "title": "reports/evidence/p92/SHA256SUMS.txt is stale metadata from an earlier build and lists only 5 of the 7 shaders",
+      "detail": "File sha256 171c107c630611246b8caf0bad93c53ba02f2e96427f9a6be2d6f5f94a60b24a (1944 B) pins old package d5df89cdebe8cc91e88715b9d876dd730ca267d97b2a1b9f1fb4fc5e65111c93, old ELF d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35 and old eboot 9c01f334..., and lists only 5 shader hashes (clear.frag, dg_2d.vert, dg_2d.frag, tri_static.vert, tri_static.frag; omits dg_scene3d.frag.sb and dg_scene3d.vert.sb). It must not be used as canonical per-blob evidence for c1d9a22a. Canonical 7/7 coverage is in the shader manifest and p93 package-report staging.extras (7 shader entries), both verified."
+    },
+    {
+      "id": "M3",
+      "severity": "medium",
+      "title": "Shader GLSL sources dg_scene3d.frag.glsl / dg_scene3d.vert.glsl are absent on origin/main and origin/agent-51/p93 but present on 5ad3c14a and origin/agent-2/p95",
+      "detail": "src/render/ps4/shaders contains 9 .glsl files on origin/main (eb38eb2d), p93 release-metadata commit 35e15dee and p93 tip d8d0a25f (missing dg_scene3d.frag.glsl and dg_scene3d.vert.glsl), versus 11 .glsl files on 5ad3c14a and p95 tip 2c594d42 (which include both dg_scene3d sources). The 7-blob manifest includes dg_scene3d.frag.sb and dg_scene3d.vert.sb, so the canonical 7-shader manifest cannot be rebuilt from origin/main or the p93 release branch tree; it is reconstructible only from the p95 tip / 5ad3c14a source tree. This is a source-tree provenance gap for the release branch, not a byte mismatch in the PKG (all 7 blobs validate and match the manifest)."
+    },
+    {
+      "id": "M4",
+      "severity": "medium",
+      "title": "origin/agent-2/p95:reports/evidence/p93/final_elf_build_info.json is stale relative to canonical c1d9a22a (pins be81fbd2, not a1b86d9f)",
+      "detail": "File sha256 18d316b92d6e76ceb6e58452e4313b419042f4ecfb6685a12c319b82299bad0f (3283 B) on p95 tip 2c594d42 records ELF be81fbd2... (8,424,520 B, old v21 path) while still carrying shaders.manifest_sha256 8cfd506e... and 7 shader names. It is not the canonical ELF pin evidence for c1d9a22a; canonical pins are p93 build-info.txt/package-report.json/final_delivery.json and p95_owner README (a1b86d9f / 38ff5b9e / 8314eaea)."
+    }
+  ]
+}
