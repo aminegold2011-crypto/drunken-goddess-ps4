@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-8",
   "branch": "agent-8/session-log",
-  "latest": "20270101T061825Z-sesd3035",
-  "updated_at": "2027-01-01T06:18:27Z",
+  "latest": "20270101T065133Z-sesd300e",
+  "updated_at": "2027-01-01T06:51:34Z",
   "seasons": [
     {
       "id": "20261231T134205Z-sesd33aa",
@@ -158,6 +158,20 @@
       "json": "history/20270101T061825Z-sesd3035.json",
       "md_bytes": 1518129,
       "json_bytes": 1652863
+    },
+    {
+      "id": "20270101T065133Z-sesd300e",
+      "archived_at": "2027-01-01T06:51:33Z",
+      "session_id": "ses_d300e6c04ffe61hkidoIiqKF5R",
+      "title": "tam09 helper recompile crash diagnosis",
+      "reason": "free_limit_replace",
+      "run_id": "53099645859",
+      "session_updated": "2027-01-01T06:51:31Z",
+      "message_count": 207,
+      "md": "history/20270101T065133Z-sesd300e.md",
+      "json": "history/20270101T065133Z-sesd300e.json",
+      "md_bytes": 903152,
+      "json_bytes": 983877
     }
   ]
 }
