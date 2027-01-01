@@ -1,0 +1,75 @@
+=== Ending_01 Retry ===
+  tick=1 presentation show_widget | WB_Ending_Kari
+  tick=1 presentation set_text | WB_Ending_Kari.EndingID=1
+  tick=1 presentation set_text | WB_Ending_Kari.Message=πéóπâÅπâÅπâÅπâÅ∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üπÇÇµ¡╗πü»µòæπüä∩╝ü
+
+πü╛πüúπüƒπüÅπééπüúπüªπÇüµ¡╗πü»µòæπüäπüáπü¡πüê∩╝ü
+  tick=1 presentation show_widget | WB_Ending
+  tick=1 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 presentation set_text | WB_Ending.Name=END_000
+  tick=1 presentation audio | END_000_VOICE
+  tick=1 presentation camera_fade | 0.50
+  tick=1 presentation bgm_volume | 0.30
+  tick=1 presentation set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 1
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation hide_widget | WB_Ending_Kari
+  tick=3 after Retry: depth=0 level_exited=1 navigation_requests=1 reset_count=1 save_count=1 lp=0 b_start_new_game=1 fam_won=0
+  next run ticks 4..164: top=PlayDrinkToBoard depth=1 presentation_events_after_retry=2 hide_widget_WB_Ending_after_nav=0 (pre_next=13)
+    after-nav presentation camera_fade | 0.60
+    after-nav presentation show_widget | WB_MainGame
+=== Ending_01 Title ===
+  tick=1 presentation show_widget | WB_Ending_Kari
+  tick=1 presentation set_text | WB_Ending_Kari.EndingID=1
+  tick=1 presentation set_text | WB_Ending_Kari.Message=πéóπâÅπâÅπâÅπâÅ∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üπÇÇµ¡╗πü»µòæπüä∩╝ü
+
+πü╛πüúπüƒπüÅπééπüúπüªπÇüµ¡╗πü»µòæπüäπüáπü¡πüê∩╝ü
+  tick=1 presentation show_widget | WB_Ending
+  tick=1 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 presentation set_text | WB_Ending.Name=END_000
+  tick=1 presentation audio | END_000_VOICE
+  tick=1 presentation camera_fade | 0.50
+  tick=1 presentation bgm_volume | 0.30
+  tick=1 presentation set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 1
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation hide_widget | WB_Ending_Kari
+  tick=3 after Title: depth=0 level_exited=1 navigation_requests=1 reset_count=0 save_count=0 lp=0 b_start_new_game=0 fam_won=0
+  next run ticks 4..164: top=PlayDrinkToBoard depth=1 presentation_events_after_retry=2 hide_widget_WB_Ending_after_nav=0 (pre_next=13)
+    after-nav presentation camera_fade | 0.60
+    after-nav presentation show_widget | WB_MainGame
+=== Ending_02 Retry ===
+  tick=1 presentation show_widget | WB_Ending_Kari
+  tick=1 presentation set_text | WB_Ending_Kari.EndingID=2
+  tick=1 presentation set_text | WB_Ending_Kari.Message=Ending ID 2
+  tick=1 presentation set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 2
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation hide_widget | WB_Ending_Kari
+  tick=3 after Retry: depth=0 level_exited=1 navigation_requests=1 reset_count=1 save_count=1 lp=0 b_start_new_game=1 fam_won=0
+  next run ticks 4..164: top=PlayDrinkToBoard depth=1 presentation_events_after_retry=2 hide_widget_WB_Ending_after_nav=0 (pre_next=7)
+    after-nav presentation camera_fade | 0.60
+    after-nav presentation show_widget | WB_MainGame
+=== GameOver Retry ===
+  tick=1 presentation show_widget | WB_Ending
+  tick=1 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 presentation set_text | WB_Ending.Name=END_000
+  tick=1 presentation audio | END_000_VOICE
+  tick=1 presentation camera_fade | 0.50
+  tick=1 presentation bgm_volume | 0.30
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation choice_dialog | left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+  tick=3 after Retry: depth=0 level_exited=1 navigation_requests=1 reset_count=1 save_count=2 lp=0 b_start_new_game=1 fam_won=0
+  next run ticks 4..164: top=PlayDrinkToBoard depth=1 presentation_events_after_retry=2 hide_widget_WB_Ending_after_nav=0 (pre_next=9)
+    after-nav presentation camera_fade | 0.60
+    after-nav presentation show_widget | WB_MainGame
+=== GameOver Title ===
+  tick=1 presentation show_widget | WB_Ending
+  tick=1 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 presentation set_text | WB_Ending.Name=END_000
+  tick=1 presentation audio | END_000_VOICE
+  tick=1 presentation camera_fade | 0.50
+  tick=1 presentation bgm_volume | 0.30
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation choice_dialog | left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+  tick=3 after Title: depth=0 level_exited=1 navigation_requests=1 reset_count=0 save_count=1 lp=0 b_start_new_game=0 fam_won=0
+  next run ticks 4..164: top=PlayDrinkToBoard depth=1 presentation_events_after_retry=2 hide_widget_WB_Ending_after_nav=0 (pre_next=9)
+    after-nav presentation camera_fade | 0.60
+    after-nav presentation show_widget | WB_MainGame

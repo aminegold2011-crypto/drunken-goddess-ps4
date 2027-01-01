@@ -1,0 +1,29 @@
+Test project C:/dgps4-a33/work/build_base9447
+    Start 139: gameplay.session_controller
+1/6 Test #139: gameplay.session_controller ..............***Failed    0.09 sec
+    Start 188: dg_ps4_runtime_real_flow_tests
+2/6 Test #188: dg_ps4_runtime_real_flow_tests ...........***Failed    0.53 sec
+    Start 189: dg_ps4_runtime_engine_tests
+3/6 Test #189: dg_ps4_runtime_engine_tests ..............***Failed    0.64 sec
+    Start 193: dg_fix12_agent51_overkill_bridge_tests
+4/6 Test #193: dg_fix12_agent51_overkill_bridge_tests ...***Failed    0.74 sec
+    Start 202: dg_playthrough_tests
+5/6 Test #202: dg_playthrough_tests .....................***Failed    0.63 sec
+    Start 203: dg_playthrough_cli
+6/6 Test #203: dg_playthrough_cli .......................***Failed  Required regular expression not found. Regex=[ok=1 records=769 body_records=767 .* final_screen=load
+]  0.36 sec
+
+0% tests passed, 6 tests failed out of 6
+
+Total Test time (real) =   3.02 sec
+
+The following tests FAILED:
+	139 - gameplay.session_controller (Failed)
+	188 - dg_ps4_runtime_real_flow_tests (Failed)
+	189 - dg_ps4_runtime_engine_tests (Failed)
+	193 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+	202 - dg_playthrough_tests (Failed)
+	203 - dg_playthrough_cli (Failed)
+Errors while running CTest
+Output from these tests are in: C:/dgps4-a33/work/build_base9447/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
