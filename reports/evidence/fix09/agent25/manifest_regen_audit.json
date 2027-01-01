@@ -1,0 +1,90 @@
+{
+  "agent": "agent-25",
+  "task": "fix09",
+  "tools": {
+    "python": "3.12.10",
+    "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+    "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+    "ffmpeg_version": "9.1-essentials_build-www.gyan.dev"
+  },
+  "original_extract": {
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "videos": 85,
+    "bytes": 484012981,
+    "extract_rerun_manifest_sha256": "aad6005476c06468bbdcdc4b27e7231ef33861d25aec2da86354c952b652eee6",
+    "committed_extracted_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+    "extract_manifest_diff": "only generated_utc (2026-12-29T10:36:36Z vs 2027-01-01T04:20:26Z); all video entries and hashes identical"
+  },
+  "canonical_manifest": {
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "bytes": 292017,
+    "crlf_lines": 10923,
+    "summary_wall_seconds": 14.341,
+    "generated_utc": "2026-12-31T23:57:58Z",
+    "output_out_dir": "C:/dgps4-cache/analysis/video_prepared_720",
+    "p93_generator_blob": "4d71da456eb3667a398428ec7433976c2170c8fa",
+    "provenance_note": "370f53cf is the p93 evidence generator manifest (gen_uniform720_manifest.py writes indent=2 JSON in Windows text mode -> CRLF; embeds utc_now() and generator wall_seconds=14.341); it is not produced by a raw main prepare_movies.py run unless generated_utc and wall_seconds are pinned"
+  },
+  "main_prepare_uniform720": {
+    "outputs_identical_to_canonical": "85/85",
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "output_bytes": 118386369,
+    "manifest_bytes": 180475,
+    "manifest_sha256": "0fa37f3f25e686424d46d97927dd88d9e014e2c206ccb34f4880fa18fadcc2bb",
+    "line_endings": "LF compact (separators=(,,:))",
+    "summary_escalated": 19,
+    "recipe_missing_keys": [
+      "regenerated_from",
+      "uniform720_escalated_contract"
+    ],
+    "output_out_dir": "C:\\dgps4-a25\\work\\fix09\\prep_main",
+    "owner_validator_errors": [
+      "output.out_dir 'C:\\\\dgps4-a25\\\\work\\\\fix09\\\\prep_main' must be a non-empty POSIX-style path label",
+      "summary.escalated 19 != 0",
+      "recipe.uniform720_escalated_contract missing/empty for uniform720 policy",
+      "recipe.regenerated_from missing/empty for uniform720 policy"
+    ]
+  },
+  "owner_prepare_uniform720": {
+    "commit": "28aa3efddec47b59c20b23cf1b5eea4e3e058ede",
+    "payloads_identical_to_canonical": "85/85",
+    "manifest_bytes": 292018,
+    "manifest_sha256": "64dbe61a93c16612449c4df584b9d657f46eb0d203d043c3c0152af89b7943a1",
+    "generated_utc_arg": "2026-12-31T23:57:58Z",
+    "manifest_diff_vs_canonical": [
+      "summary.wall_seconds: canonical=14.341 owner_regen=204.624"
+    ],
+    "summary_wall_seconds": 204.624,
+    "wall_seconds_cli_override_present": false,
+    "pinned_wall_seconds_manifest_bytes": 292017,
+    "pinned_wall_seconds_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "pinned_wall_seconds_matches_canonical_bytes": true
+  },
+  "logo_audio_pcm": {
+    "EN": {
+      "orig_pcm_bytes": 7784000,
+      "orig_pcm_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "port_pcm_bytes": 7784000,
+      "port_pcm_sha256": "47bc16ebf0511e97142ab8a88466c56d91244e847799e3f763ac81e30a86b815"
+    },
+    "JP": {
+      "orig_pcm_bytes": 7784000,
+      "orig_pcm_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "port_pcm_bytes": 7784000,
+      "port_pcm_sha256": "47bc16ebf0511e97142ab8a88466c56d91244e847799e3f763ac81e30a86b815"
+    },
+    "SC": {
+      "orig_pcm_bytes": 7784000,
+      "orig_pcm_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+      "port_pcm_bytes": 7784000,
+      "port_pcm_sha256": "47bc16ebf0511e97142ab8a88466c56d91244e847799e3f763ac81e30a86b815"
+    }
+  },
+  "owner_branch_tests": {
+    "python_test_build_movie_pack": "15/15 OK with real payloads (C:/dgps4-cache/analysis/video_prepared_720), including RealPayloadsTest",
+    "python_test_build_game_bundle": "8/8 OK",
+    "owner_build_movie_pack_verify_only": "PASS 85/85 checks errors=0 manifest 370f53cf fragment b6801f6b mode=verify-only",
+    "cpp_dg_runtime_tests": "FAIL exit=1 checks=6694 failures=73 (64 FAIL lines + 9 FATAL mutation fixtures); foundation_failures=73",
+    "cpp_dg_fam_integration_tests": "FAIL exit=1 16 tests, 1 failed (4 checks: lines 384,390,391,406)"
+  }
+}

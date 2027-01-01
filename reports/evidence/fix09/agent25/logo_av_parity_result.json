@@ -1,0 +1,555 @@
+{
+  "agent": "agent-25",
+  "task": "fix09",
+  "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+  "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+  "orig_dir": "work\\fix09\\video_src\\Logo",
+  "port_dir": "work\\fix09\\prep_main\\movies",
+  "scale_filter": "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2:black",
+  "logos": {
+    "EN": {
+      "index": 68,
+      "orig_path": "work\\fix09\\video_src\\Logo\\T_PRERENDER_OP_EN.mp4",
+      "port_path": "work\\fix09\\prep_main\\movies\\movie_68.mp4",
+      "orig_bytes": 83715183,
+      "orig_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "port_bytes": 20567661,
+      "port_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+      "probe_orig": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "83715183",
+          "bit_rate": "16519337",
+          "start_time": "0.000000"
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "level": 42,
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "973",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "16196683",
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "color_space": null,
+          "color_range": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "nb_frames": "1902",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "317240"
+        }
+      },
+      "probe_port": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "20567661",
+          "bit_rate": "4058572",
+          "start_time": "0.000000"
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "level": 40,
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "973",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "3927574",
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "color_space": null,
+          "color_range": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "nb_frames": "1902",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "126537"
+        }
+      },
+      "decode_orig": {
+        "returncode": 0,
+        "error_lines": 0,
+        "first_errors": []
+      },
+      "decode_port": {
+        "returncode": 0,
+        "error_lines": 0,
+        "first_errors": []
+      },
+      "ssim": {
+        "returncode": 0,
+        "summary": {
+          "Y": 0.981998,
+          "U": 0.981144,
+          "V": 0.982325,
+          "All": 0.98191,
+          "All_dB": 17.425657
+        },
+        "frames": 973,
+        "frames_infinite": null,
+        "frame_mean_finite": 0.9819101829393627,
+        "frame_min_finite": 0.943701,
+        "frame_max_finite": 1.0,
+        "frames_below_30db": null,
+        "tail": [
+          "[Parsed_ssim_3 @ 000001c15a103ec0] SSIM Y:0.981998 (17.446817) U:0.981144 (17.245487) V:0.982325 (17.526339) All:0.981910 (17.425657)",
+          "[out#0/null @ 000001c158a179c0] video:403KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+          "frame=  973 fps= 84 q=-0.0 Lsize=N/A time=00:00:40.50 bitrate=N/A speed= 3.5x elapsed=0:00:11.57    "
+        ]
+      },
+      "psnr": {
+        "returncode": 0,
+        "summary": {
+          "y": 40.665512,
+          "u": 45.756383,
+          "v": 42.972298,
+          "average": 41.547188,
+          "min": 34.418136,
+          "max": Infinity
+        },
+        "frames": 973,
+        "frames_infinite": 12,
+        "frame_mean_finite": 42.39124869927159,
+        "frame_min_finite": 34.42,
+        "frame_max_finite": 53.98,
+        "frames_below_30db": 0,
+        "tail": [
+          "[Parsed_psnr_3 @ 000001a7c62ce9c0] PSNR y:40.665512 u:45.756383 v:42.972298 average:41.547188 min:34.418136 max:inf",
+          "[out#0/null @ 000001a7c4c878c0] video:403KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+          "frame=  973 fps= 85 q=-0.0 Lsize=N/A time=00:00:40.50 bitrate=N/A speed=3.55x elapsed=0:00:11.40    "
+        ]
+      },
+      "audio": {
+        "orig_samples": 1946000,
+        "port_samples": 1946000,
+        "channels": 2,
+        "sample_rate": 48000,
+        "orig_duration_s": 40.541666666666664,
+        "port_duration_s": 40.541666666666664,
+        "channels_detail": [
+          {
+            "channel": 0,
+            "rms_orig": 13440.929640458444,
+            "rms_port": 13364.6807054673,
+            "corr_lag0": 0.995112288656048,
+            "snr_db_lag0": 20.10899597930073,
+            "best_lag_samples": 0,
+            "best_lag_ms": 0.0,
+            "corr_best": 0.9951122886560527,
+            "snr_db_best": 20.10899597930073,
+            "max_abs_diff_best": 14668.0,
+            "rms_diff_best": 1327.3318288751368,
+            "orig_peak": 32768.0,
+            "port_peak": 32768.0
+          },
+          {
+            "channel": 1,
+            "rms_orig": 13482.956148906804,
+            "rms_port": 13405.665908311805,
+            "corr_lag0": 0.9951665743662029,
+            "snr_db_lag0": 20.157293605149587,
+            "best_lag_samples": 0,
+            "best_lag_ms": 0.0,
+            "corr_best": 0.9951665743662024,
+            "snr_db_best": 20.157293605149587,
+            "max_abs_diff_best": 15879.0,
+            "rms_diff_best": 1324.0989518989265,
+            "orig_peak": 32768.0,
+            "port_peak": 32768.0
+          }
+        ]
+      },
+      "parity_checks_ok": true
+    },
+    "JP": {
+      "index": 69,
+      "orig_path": "work\\fix09\\video_src\\Logo\\T_PRERENDER_OP_JP.mp4",
+      "port_path": "work\\fix09\\prep_main\\movies\\movie_69.mp4",
+      "orig_bytes": 83685215,
+      "orig_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "port_bytes": 20693764,
+      "port_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+      "probe_orig": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "83685215",
+          "bit_rate": "16513423",
+          "start_time": "0.000000"
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "level": 42,
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "973",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "16190769",
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "color_space": null,
+          "color_range": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "nb_frames": "1902",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "317240"
+        }
+      },
+      "probe_port": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "20693764",
+          "bit_rate": "4083455",
+          "start_time": "0.000000"
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "level": 40,
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "973",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "3952456",
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "color_space": null,
+          "color_range": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "nb_frames": "1902",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "126537"
+        }
+      },
+      "decode_orig": {
+        "returncode": 0,
+        "error_lines": 0,
+        "first_errors": []
+      },
+      "decode_port": {
+        "returncode": 0,
+        "error_lines": 0,
+        "first_errors": []
+      },
+      "ssim": {
+        "returncode": 0,
+        "summary": {
+          "Y": 0.982128,
+          "U": 0.981178,
+          "V": 0.982334,
+          "All": 0.982004,
+          "All_dB": 17.44818
+        },
+        "frames": 973,
+        "frames_infinite": null,
+        "frame_mean_finite": 0.9820037492291882,
+        "frame_min_finite": 0.94413,
+        "frame_max_finite": 1.0,
+        "frames_below_30db": null,
+        "tail": [
+          "[Parsed_ssim_3 @ 000001ce0b1aa940] SSIM Y:0.982128 (17.478163) U:0.981178 (17.253291) V:0.982334 (17.528733) All:0.982004 (17.448180)",
+          "[out#0/null @ 000001ce094d8580] video:403KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+          "frame=  973 fps= 63 q=-0.0 Lsize=N/A time=00:00:40.50 bitrate=N/A speed=2.64x elapsed=0:00:15.36    "
+        ]
+      },
+      "psnr": {
+        "returncode": 0,
+        "summary": {
+          "y": 40.648946,
+          "u": 45.762,
+          "v": 42.945831,
+          "average": 41.530831,
+          "min": 34.410446,
+          "max": Infinity
+        },
+        "frames": 973,
+        "frames_infinite": 12,
+        "frame_mean_finite": 42.366732570239336,
+        "frame_min_finite": 34.41,
+        "frame_max_finite": 53.73,
+        "frames_below_30db": 0,
+        "tail": [
+          "[Parsed_psnr_3 @ 000002c471741340] PSNR y:40.648946 u:45.762000 v:42.945831 average:41.530831 min:34.410446 max:inf",
+          "[out#0/null @ 000002c46fc38140] video:403KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+          "frame=  973 fps= 57 q=-0.0 Lsize=N/A time=00:00:40.50 bitrate=N/A speed=2.39x elapsed=0:00:16.95    "
+        ]
+      },
+      "audio": {
+        "orig_samples": 1946000,
+        "port_samples": 1946000,
+        "channels": 2,
+        "sample_rate": 48000,
+        "orig_duration_s": 40.541666666666664,
+        "port_duration_s": 40.541666666666664,
+        "channels_detail": [
+          {
+            "channel": 0,
+            "rms_orig": 13440.929640458444,
+            "rms_port": 13364.6807054673,
+            "corr_lag0": 0.995112288656048,
+            "snr_db_lag0": 20.10899597930073,
+            "best_lag_samples": 0,
+            "best_lag_ms": 0.0,
+            "corr_best": 0.9951122886560527,
+            "snr_db_best": 20.10899597930073,
+            "max_abs_diff_best": 14668.0,
+            "rms_diff_best": 1327.3318288751368,
+            "orig_peak": 32768.0,
+            "port_peak": 32768.0
+          },
+          {
+            "channel": 1,
+            "rms_orig": 13482.956148906804,
+            "rms_port": 13405.665908311805,
+            "corr_lag0": 0.9951665743662029,
+            "snr_db_lag0": 20.157293605149587,
+            "best_lag_samples": 0,
+            "best_lag_ms": 0.0,
+            "corr_best": 0.9951665743662024,
+            "snr_db_best": 20.157293605149587,
+            "max_abs_diff_best": 15879.0,
+            "rms_diff_best": 1324.0989518989265,
+            "orig_peak": 32768.0,
+            "port_peak": 32768.0
+          }
+        ]
+      },
+      "parity_checks_ok": true
+    },
+    "SC": {
+      "index": 70,
+      "orig_path": "work\\fix09\\video_src\\Logo\\T_PRERENDER_OP_SC.mp4",
+      "port_path": "work\\fix09\\prep_main\\movies\\movie_70.mp4",
+      "orig_bytes": 53918832,
+      "orig_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "port_bytes": 20171956,
+      "port_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+      "probe_orig": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "53918832",
+          "bit_rate": "10639687",
+          "start_time": "0.000000"
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "level": 42,
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "973",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "10317033",
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "color_space": null,
+          "color_range": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "nb_frames": "1902",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "317240"
+        }
+      },
+      "probe_port": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "20171956",
+          "bit_rate": "3980488",
+          "start_time": "0.000000"
+        },
+        "video": {
+          "codec_name": "h264",
+          "profile": "High",
+          "level": 40,
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "nb_frames": "973",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "3849489",
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "color_space": null,
+          "color_range": null
+        },
+        "audio": {
+          "codec_name": "aac",
+          "profile": "LC",
+          "sample_rate": "48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "nb_frames": "1902",
+          "duration": "40.541667",
+          "start_time": "0.000000",
+          "bit_rate": "126537"
+        }
+      },
+      "decode_orig": {
+        "returncode": 0,
+        "error_lines": 0,
+        "first_errors": []
+      },
+      "decode_port": {
+        "returncode": 0,
+        "error_lines": 0,
+        "first_errors": []
+      },
+      "ssim": {
+        "returncode": 0,
+        "summary": {
+          "Y": 0.98461,
+          "U": 0.983631,
+          "V": 0.98379,
+          "All": 0.98431,
+          "All_dB": 18.043808
+        },
+        "frames": 973,
+        "frames_infinite": null,
+        "frame_mean_finite": 0.9843101377183967,
+        "frame_min_finite": 0.945326,
+        "frame_max_finite": 1.0,
+        "frames_below_30db": null,
+        "tail": [
+          "[Parsed_ssim_3 @ 00000226f66d9dc0] SSIM Y:0.984610 (18.127617) U:0.983631 (17.859751) V:0.983790 (17.902134) All:0.984310 (18.043808)",
+          "[out#0/null @ 00000226f4b57d00] video:403KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+          "frame=  973 fps=111 q=-0.0 Lsize=N/A time=00:00:40.50 bitrate=N/A speed= 4.6x elapsed=0:00:08.80    "
+        ]
+      },
+      "psnr": {
+        "returncode": 0,
+        "summary": {
+          "y": 40.873823,
+          "u": 46.334532,
+          "v": 43.306958,
+          "average": 41.793026,
+          "min": 34.43709,
+          "max": Infinity
+        },
+        "frames": 973,
+        "frames_infinite": 12,
+        "frame_mean_finite": 42.677700312174814,
+        "frame_min_finite": 34.44,
+        "frame_max_finite": 53.65,
+        "frames_below_30db": 0,
+        "tail": [
+          "[Parsed_psnr_3 @ 000001f73d70fec0] PSNR y:40.873823 u:46.334532 v:43.306958 average:41.793026 min:34.437090 max:inf",
+          "[out#0/null @ 000001f73bfc7ac0] video:403KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown",
+          "frame=  973 fps=103 q=-0.0 Lsize=N/A time=00:00:40.50 bitrate=N/A speed=4.29x elapsed=0:00:09.42    "
+        ]
+      },
+      "audio": {
+        "orig_samples": 1946000,
+        "port_samples": 1946000,
+        "channels": 2,
+        "sample_rate": 48000,
+        "orig_duration_s": 40.541666666666664,
+        "port_duration_s": 40.541666666666664,
+        "channels_detail": [
+          {
+            "channel": 0,
+            "rms_orig": 13440.929640458444,
+            "rms_port": 13364.6807054673,
+            "corr_lag0": 0.995112288656048,
+            "snr_db_lag0": 20.10899597930073,
+            "best_lag_samples": 0,
+            "best_lag_ms": 0.0,
+            "corr_best": 0.9951122886560527,
+            "snr_db_best": 20.10899597930073,
+            "max_abs_diff_best": 14668.0,
+            "rms_diff_best": 1327.3318288751368,
+            "orig_peak": 32768.0,
+            "port_peak": 32768.0
+          },
+          {
+            "channel": 1,
+            "rms_orig": 13482.956148906804,
+            "rms_port": 13405.665908311805,
+            "corr_lag0": 0.9951665743662029,
+            "snr_db_lag0": 20.157293605149587,
+            "best_lag_samples": 0,
+            "best_lag_ms": 0.0,
+            "corr_best": 0.9951665743662024,
+            "snr_db_best": 20.157293605149587,
+            "max_abs_diff_best": 15879.0,
+            "rms_diff_best": 1324.0989518989265,
+            "orig_peak": 32768.0,
+            "port_peak": 32768.0
+          }
+        ]
+      },
+      "parity_checks_ok": true
+    }
+  },
+  "all_parity_checks_ok": true
+}

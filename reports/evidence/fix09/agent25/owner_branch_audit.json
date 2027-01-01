@@ -1,0 +1,456 @@
+{
+  "agent": "agent-25",
+  "task": "fix09",
+  "repo": "C:\\dgps4-a25\\repo\\work\\wt_a1_fix09",
+  "base_ref": "origin/main",
+  "manifest": {
+    "path": "C:\\dgps4-a25\\repo\\work\\wt_a1_fix09\\analysis\\video\\prepared_movies_manifest.json",
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "crlf_lines": 10923,
+    "bare_lf": 0,
+    "canonical_bytes_match": true,
+    "reserializes_byte_exact": true,
+    "videos": 85,
+    "summary_wall_seconds": 14.341,
+    "generated_utc": "2026-12-31T23:57:58Z",
+    "output_out_dir": "C:/dgps4-cache/analysis/video_prepared_720",
+    "escalated": 0,
+    "actions": {
+      "transcode": 85
+    },
+    "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "pack_digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "bad_video_entries": [],
+    "bad_video_count": 0
+  },
+  "fragments": {
+    "analysis/video/video_fragment.json": {
+      "bytes": 58168,
+      "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+      "entries": 85,
+      "entry_mismatches": 0,
+      "example_mismatches": [],
+      "source_root": "C:/dgps4-cache/analysis/video_prepared_720",
+      "notes_mentions_app0_movies": true,
+      "notes_mentions_negated_duplicate": true,
+      "notes_affirmative_duplicate_mapping": false
+    },
+    "analysis/video/video_fragment_uniform720.json": {
+      "bytes": 58168,
+      "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+      "entries": 85,
+      "entry_mismatches": 0,
+      "example_mismatches": [],
+      "source_root": "C:/dgps4-cache/analysis/video_prepared_720",
+      "notes_mentions_app0_movies": true,
+      "notes_mentions_negated_duplicate": true,
+      "notes_affirmative_duplicate_mapping": false
+    }
+  },
+  "gitattributes": {
+    "pin_line": "analysis/video/prepared_movies_manifest.json -text"
+  },
+  "manifest_contract_errors": [],
+  "fragment_contract_errors": [],
+  "notes": [
+    "canonical manifest embeds generated_utc=2026-12-31T23:57:58Z and summary.wall_seconds=14.341 (p93 generator wall time; a full 85-movie x264 transcode takes ~200s on a 4-core RDP)"
+  ],
+  "stale_pin_hits": 39,
+  "stale_pin_files": {
+    "tests/runtime/runtime_tests.cpp": 11,
+    "docs/RELEASE_GAPS.md": 5,
+    "docs/architecture/video_runtime.md": 3,
+    "docs/ps4/movie_preparation.md": 13,
+    "analysis/bundle/budget_report.json": 1,
+    "analysis/bundle/budget_report.md": 1,
+    "analysis/bundle/bundle_lock.json": 1,
+    "analysis/bundle/bundle_report.json": 1,
+    "analysis/release_gaps.json": 3
+  },
+  "stale_pins_sample": [
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 77,
+      "token": "165744",
+      "why": "stale compact manifest size",
+      "text": "CHECK(json.size() == 165744);"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 79,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 100,
+      "token": "165744",
+      "why": "stale compact manifest size",
+      "text": "CHECK(report.manifestBytes == 165744);"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 102,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 114,
+      "token": "376766973",
+      "why": "stale action-policy output bytes",
+      "text": "CHECK(report.totalOutputBytes == 376766973);"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 120,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "\"0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d\");"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 219,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "\"0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d\");"
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 312,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "replaceFirstOrDie(base, \"\\\"pack_digest_sha256\\\":\\\"0ad3fad8\","
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 356,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "base, \"\\\"pack_digest_sha256\\\":\\\"0ad3fad8\","
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 1049,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "<< \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+    },
+    {
+      "file": "tests/runtime/runtime_tests.cpp",
+      "line": 1052,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "<< \"0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d\""
+    },
+    {
+      "file": "docs/RELEASE_GAPS.md",
+      "line": 526,
+      "token": "326d39c7",
+      "why": "stale pre-fix uniform720 fragment sha256",
+      "text": "| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs"
+    },
+    {
+      "file": "docs/RELEASE_GAPS.md",
+      "line": 526,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "| `PKG-02` | `packaging` | `drift` | bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs"
+    },
+    {
+      "file": "docs/RELEASE_GAPS.md",
+      "line": 549,
+      "token": "326d39c7",
+      "why": "stale pre-fix uniform720 fragment sha256",
+      "text": "| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` "
+    },
+    {
+      "file": "docs/RELEASE_GAPS.md",
+      "line": 562,
+      "token": "326d39c7",
+      "why": "stale pre-fix uniform720 fragment sha256",
+      "text": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the commi"
+    },
+    {
+      "file": "docs/RELEASE_GAPS.md",
+      "line": 562,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the commi"
+    },
+    {
+      "file": "docs/architecture/video_runtime.md",
+      "line": 50,
+      "token": "165744",
+      "why": "stale compact manifest size",
+      "text": "- 85 movies, schema `dgps4.prepared-movies.v1`, 165744 bytes,"
+    },
+    {
+      "file": "docs/architecture/video_runtime.md",
+      "line": 51,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`."
+    },
+    {
+      "file": "docs/architecture/video_runtime.md",
+      "line": 52,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "- Pack digest `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d`."
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 87,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "| `pack_digest_sha256` | `0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d` | `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa` |"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 88,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "| Manifest bytes / SHA-256 | 165,744 / `1df0c144...a7fab` | 180,483 / `5ffc4d59...db92b` (temp run) |"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 124,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`):"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 283,
+      "token": "376766973",
+      "why": "stale action-policy output bytes",
+      "text": "bytes: input=484012981 (461.59 MiB) output=376766973 (359.31 MiB) ratio=0.7784"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 285,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d wall_seconds=38.762"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 286,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 286,
+      "token": "165744",
+      "why": "stale compact manifest size",
+      "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 306,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "same `pack_digest_sha256` (`0ad3fad8...`) and an identical manifest after"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 347,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "`pack_digest_sha256=0ad3fad8...` in 58.024 s wall; the regenerated manifest is"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 354,
+      "token": "376766973",
+      "why": "stale action-policy output bytes",
+      "text": "bytes: input=484012981 (461.59 MiB) output=376766973 (359.31 MiB) ratio=0.7784"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 355,
+      "token": "0ad3fad8",
+      "why": "stale action-policy pack digest",
+      "text": "pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66}"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 356,
+      "token": "1df0c144",
+      "why": "stale compact manifest sha256 (pre-canonical)",
+      "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "file": "docs/ps4/movie_preparation.md",
+      "line": 356,
+      "token": "165744",
+      "why": "stale compact manifest size",
+      "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    {
+      "file": "analysis/bundle/budget_report.json",
+      "line": 142,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "\"fragment_sha256\": \"7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32\","
+    },
+    {
+      "file": "analysis/bundle/budget_report.md",
+      "line": 134,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "| x10 | video | `analysis/video/video_fragment_uniform720.json` | registry | yes | 85/85 | 0 | 60170 | `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` |"
+    },
+    {
+      "file": "analysis/bundle/bundle_lock.json",
+      "line": 113,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "\"sha256\": \"7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32\""
+    },
+    {
+      "file": "analysis/bundle/bundle_report.json",
+      "line": 645,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "\"fragment_sha256\": \"7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32\","
+    },
+    {
+      "file": "analysis/release_gaps.json",
+      "line": 79,
+      "token": "376766973",
+      "why": "stale action-policy output bytes",
+      "text": "\"raw_video_bytes\": 376766973,"
+    },
+    {
+      "file": "analysis/release_gaps.json",
+      "line": 1068,
+      "token": "326d39c7",
+      "why": "stale pre-fix uniform720 fragment sha256",
+      "text": "\"item\": \"bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget"
+    },
+    {
+      "file": "analysis/release_gaps.json",
+      "line": 1068,
+      "token": "7feb5f94",
+      "why": "stale CRLF uniform720 fragment sha256 in bundle lock",
+      "text": "\"item\": \"bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget"
+    }
+  ],
+  "scope": {
+    "changed_files": [
+      ".gitattributes",
+      "analysis/release_gaps.json",
+      "analysis/video/prepared_movies_manifest.json",
+      "analysis/video/video_fragment.json",
+      "analysis/video/video_fragment_uniform720.json",
+      "tests/assets/test_build_movie_pack.py",
+      "tools/ps4/build_movie_pack.py",
+      "tools/ps4/prepare_movies.py"
+    ],
+    "src_changes": [],
+    "boot_logo_changes": [],
+    "packaging_changes": [],
+    "package_full_head": [
+      "#!/usr/bin/env python3",
+      "\"\"\"Build the full PS4 app + converted asset bundle into a fake PKG and verify it.",
+      "",
+      "Task s14 extends the verified c04 packaging chain (see docs/ps4/packaging.md",
+      "and scripts/ps4/build_pkg.py) from the tiny runtime-only stage to the complete",
+      "runtime layout expected by the port:",
+      "",
+      "    <staging>/",
+      "      eboot.bin                       # fSELF (provided, or create-fself from ELF)",
+      "      sce_sys/param.sfo               # generated by build_pkg.py",
+      "      sce_sys/icon0.png               # clean-room make_ps4_icon.py (or --icon)",
+      "      sce_sys/about/right.sprx        # OpenOrbis sample legal notice",
+      "      sce_module/libc.prx             # OpenOrbis sample stubs",
+      "      sce_module/libSceFios2.prx",
+      "      assets/manifest.json            # x12 dg.asset-manifest/1",
+      "      assets/packs/*.dgpack           # every manifest pack",
+      "      assets/video/*.mp4              # every manifest loose entry",
+      "      pkg.gp4                         # GP4 project (copied to --out for evidence)",
+      "",
+      "Modes"
+    ],
+    "package_full_mentions_assets_video": true,
+    "package_full_has_extra_file_list": false,
+    "package_full_has_prepared_manifest": false,
+    "app_assets_validate_loose_on_mount_true": true
+  },
+  "scope_gaps": [
+    "no src/ changes: boot logo decoding/playback parity (P01-E) not implemented in this branch",
+    "no scripts/ps4 changes: duplicate /app0/assets/video layout and staged manifest copies (M6) not removed",
+    "scripts/ps4/package_full.py still mirrors bundle loose entries under <staging>/assets/ (assets/video/movie_XX.mp4)",
+    "scripts/ps4/package_full.py lacks --extra-file-list (needed to stage /app0/movies + data/analysis extras)",
+    "scripts/ps4/package_full.py never stages prepared_movies_manifest.json",
+    "src/runtime/app_assets.cpp still sets options.validate_loose_on_mount = true; dropping /app0/assets/video loose files makes AssetRegistry::mount fail (a22 H3 hazard)"
+  ],
+  "logo_av_parity": {
+    "EN": {
+      "port_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+      "orig_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "ssim_all": 0.98191,
+      "ssim_frames": 973,
+      "psnr_average": 41.547188,
+      "psnr_min": 34.418136,
+      "psnr_frames": 973,
+      "decode_errors": [
+        0,
+        0
+      ],
+      "audio_corr_lag0": 0.995112288656048,
+      "audio_best_lag_samples": 0,
+      "audio_snr_db": 20.10899597930073
+    },
+    "JP": {
+      "port_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+      "orig_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "ssim_all": 0.982004,
+      "ssim_frames": 973,
+      "psnr_average": 41.530831,
+      "psnr_min": 34.410446,
+      "psnr_frames": 973,
+      "decode_errors": [
+        0,
+        0
+      ],
+      "audio_corr_lag0": 0.995112288656048,
+      "audio_best_lag_samples": 0,
+      "audio_snr_db": 20.10899597930073
+    },
+    "SC": {
+      "port_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+      "orig_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "ssim_all": 0.98431,
+      "ssim_frames": 973,
+      "psnr_average": 41.793026,
+      "psnr_min": 34.43709,
+      "psnr_frames": 973,
+      "decode_errors": [
+        0,
+        0
+      ],
+      "audio_corr_lag0": 0.995112288656048,
+      "audio_best_lag_samples": 0,
+      "audio_snr_db": 20.10899597930073
+    }
+  },
+  "logo_av_parity_all_ok": true,
+  "blocking_findings": [
+    "39 stale pin references remain in active tests/docs/bundle metadata",
+    "no src/ changes: boot logo decoding/playback parity (P01-E) not implemented in this branch",
+    "no scripts/ps4 changes: duplicate /app0/assets/video layout and staged manifest copies (M6) not removed",
+    "scripts/ps4/package_full.py still mirrors bundle loose entries under <staging>/assets/ (assets/video/movie_XX.mp4)",
+    "scripts/ps4/package_full.py lacks --extra-file-list (needed to stage /app0/movies + data/analysis extras)",
+    "scripts/ps4/package_full.py never stages prepared_movies_manifest.json",
+    "src/runtime/app_assets.cpp still sets options.validate_loose_on_mount = true; dropping /app0/assets/video loose files makes AssetRegistry::mount fail (a22 H3 hazard)"
+  ],
+  "verdict": "FAIL"
+}
