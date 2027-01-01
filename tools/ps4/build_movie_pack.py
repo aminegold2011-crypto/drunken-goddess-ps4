@@ -76,6 +76,11 @@ FRAGMENT_SCHEMA = "dg.asset-fragment/1"
 FRAGMENT_PRODUCER = "x10-video/1.0"
 EXPECTED_VIDEOS = 85
 VIDEO_SUBDIR = "movies"
+# Single canonical /app0/movies layout stages the prepared manifest once
+# beside the 85 payloads at movies/prepared_movies_manifest.json. It is the
+# only non-payload file allowed in movies/ and must equal the manifest under
+# validation (stale or malformed staged copies are rejected).
+STAGED_MANIFEST_NAME = "prepared_movies_manifest.json"
 FRAGMENT_PATH_PREFIX = "video"
 FRAGMENT_PRIORITY = 128
 FRAGMENT_ALIGN = 4096
@@ -642,12 +647,26 @@ def validate_prepared_manifest(
     if movies_dir.is_dir():
         expected_names = {f"movie_{i:02d}.mp4" for i in range(EXPECTED_VIDEOS)}
         actual_names = {p.name for p in movies_dir.iterdir() if p.is_file()}
-        extra = sorted(actual_names - expected_names)
+        extra = sorted(actual_names - expected_names - {STAGED_MANIFEST_NAME})
         if extra:
             errs.append(f"unexpected files in {movies_dir}: {extra[:10]}")
         stray_dirs = sorted(p.name for p in movies_dir.iterdir() if p.is_dir())
         if stray_dirs:
             errs.append(f"unexpected directories in {movies_dir}: {stray_dirs[:10]}")
+        staged_manifest = movies_dir / STAGED_MANIFEST_NAME
+        if staged_manifest.exists():
+            if not staged_manifest.is_file():
+                errs.append(f"{staged_manifest} is not a regular file")
+            else:
+                try:
+                    staged_doc = json.loads(staged_manifest.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as exc:
+                    errs.append(f"{staged_manifest} is not valid JSON: {exc}")
+                else:
+                    if staged_doc != manifest:
+                        errs.append(
+                            f"{staged_manifest} differs from the prepared manifest under validation"
+                        )
     else:
         errs.append(f"movies directory missing: {movies_dir}")
     return errs
@@ -1167,6 +1186,24 @@ def compare_fragments(existing: dict[str, Any], expected: dict[str, Any]) -> lis
     return errs
 
 
+def fragment_verify_source_root(manifest: dict[str, Any], out_dir: Path) -> str:
+    """Canonical fragment ``source_root`` label expected in ``--verify-only``.
+
+    The committed fragment records the prepared manifest's ``output.out_dir``
+    label (e.g. ``C:/dgps4-cache/analysis/video_prepared_720``). Verify-only
+    may validate a staged/copied package tree at an arbitrary ``--out-dir``
+    (for example ``<staging>`` with ``movies/{85 mp4, prepared_movies_manifest.json}``),
+    so the expected fragment must use the manifest's recorded label instead of
+    the CLI path; otherwise a clean staged tree always reports a stale
+    ``source_root``. Falls back to ``out_dir`` when the manifest has no label.
+    """
+    output_meta = manifest.get("output")
+    label = output_meta.get("out_dir") if isinstance(output_meta, dict) else None
+    if isinstance(label, str) and label.strip():
+        return label
+    return str(out_dir)
+
+
 def write_json_atomic(path: Path, doc: dict[str, Any], *, indent: int = 2) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(doc, indent=indent, ensure_ascii=True) + "\n"
@@ -1347,7 +1384,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     generated_utc = args.generated_utc or utc_now()
-    doc = build_fragment_doc(manifest, out_dir, generated_utc)
+    fragment_root: Path | str = out_dir
+    if args.verify_only:
+        fragment_root = fragment_verify_source_root(manifest, out_dir)
+    doc = build_fragment_doc(manifest, fragment_root, generated_utc)
     frag_errors = validate_fragment_doc(doc, manifest, out_dir, check_payloads=True)
     if frag_errors:
         print(f"FAILED: generated fragment validation found {len(frag_errors)} error(s)", file=sys.stderr)

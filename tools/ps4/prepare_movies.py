@@ -26,13 +26,15 @@ Pipeline (docs/ps4/video_playback.md section 5.1 + analysis/video/extracted_mani
 Every output is verified with ffprobe, a pure-Python ISO-BMFF box scan
 (faststart: moov before mdat; ctts absent on transcodes) and a full strict
 decode (``ffmpeg -v error -xerror -i out -f null -``).  Outputs live in a
-cache directory (default ``C:\\dgps4-cache\\analysis\\video_prepared\\movies\\movie_XX.mp4``);
-never commit movie payloads.  The compact manifest is committed at
+cache directory (default ``C:\\dgps4-cache\\analysis\\video_prepared_720\\movies\\movie_XX.mp4``);
+never commit movie payloads.  The canonical manifest is committed at
 ``analysis/video/prepared_movies_manifest.json``.
 
-Alternative policy ``--policy uniform720`` transcodes all 85 movies with the
-same section 5.1 recipe (pillarboxing index 0, ``-an`` for index 51), matching
-c09's uniform 720p derived-pack measurement.
+Default ``--policy uniform720`` transcodes all 85 movies with the same
+section 5.1 recipe (pillarboxing index 0, ``-an`` for index 51), matching the
+canonical uniform 720p derived-pack measurement and the defaults of
+``tools/ps4/build_movie_pack.py``.  Legacy policy ``--policy action`` follows
+the e04 per-clip copy/remux/transcode plan.
 
 Usage
 -----
@@ -41,6 +43,8 @@ Usage
     python tools/ps4/prepare_movies.py --policy uniform720 \\
         --out-dir C:/dgps4-cache/analysis/video_prepared_720 \\
         --output-manifest C:/Users/.../prepared_movies_720_manifest.json
+    python tools/ps4/prepare_movies.py --policy action \\
+        --out-dir C:/dgps4-cache/analysis/video_prepared
 
 Only the Python standard library plus host ``ffmpeg``/``ffprobe`` are needed.
 """
@@ -78,7 +82,7 @@ DEFAULT_CACHE = Path(os.environ.get("DGPS4_CACHE", r"C:\dgps4-cache"))
 DEFAULT_SOURCE_MANIFEST = REPO_ROOT / "analysis" / "video" / "extracted_manifest.json"
 DEFAULT_OUTPUT_MANIFEST = REPO_ROOT / "analysis" / "video" / "prepared_movies_manifest.json"
 DEFAULT_SOURCE_DIR = DEFAULT_CACHE / "analysis" / "video"
-DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared"
+DEFAULT_OUT_DIR = DEFAULT_CACHE / "analysis" / "video_prepared_720"
 MOVIES_SUBDIR = "movies"
 APP0_PREFIX = "/app0/movies"
 
@@ -1158,6 +1162,91 @@ def build_manifest(
 # Verify-only mode
 # ---------------------------------------------------------------------------
 
+def verify_contract_errors(manifest: dict[str, Any], expected_policy: str | None = None) -> list[str]:
+    """Contract checks that ``--verify-only`` must enforce alongside per-file hashes.
+
+    Mirrors ``build_movie_pack.validate_prepared_manifest`` and the PS4 runtime
+    ``validatePreparedMovieManifest`` (src/runtime/video_manifest.cpp). Before
+    these checks, verify_manifest accepted a manifest mutated to
+    ``summary.escalated=19`` or with the uniform720 recipe keys removed, and its
+    defaults targeted the legacy action policy / video_prepared cache instead
+    of the canonical uniform720 contract.
+    """
+    errors: list[str] = []
+    policy = manifest.get("policy")
+    if policy not in POLICIES:
+        errors.append(f"policy {policy!r} != one of {POLICIES}")
+    if expected_policy is not None and policy != expected_policy:
+        errors.append(f"policy {policy!r} != requested {expected_policy!r}")
+    output_meta = manifest.get("output")
+    if not isinstance(output_meta, dict):
+        errors.append("output metadata missing")
+    else:
+        out_dir_label = output_meta.get("out_dir")
+        if not isinstance(out_dir_label, str) or not out_dir_label or "\\" in out_dir_label:
+            errors.append(f"output.out_dir {out_dir_label!r} must be a non-empty POSIX-style path label")
+    tools = manifest.get("tools")
+    if not isinstance(tools, dict):
+        errors.append("tools metadata missing")
+    elif tools.get("x264_threads") != 1:
+        errors.append(f"tools.x264_threads {tools.get('x264_threads')!r} != 1 (reproducibility pin)")
+    summary = manifest.get("summary") or {}
+    # Runtime validatePreparedMovieManifest rejects summary.escalated != 0.
+    if summary.get("escalated") != 0:
+        errors.append(f"summary.escalated {summary.get('escalated')!r} != 0")
+    videos = manifest.get("videos") or []
+    if not isinstance(videos, list):
+        videos = []
+    if policy == "uniform720":
+        for v in videos:
+            if not isinstance(v, dict):
+                continue
+            idx = v.get("index")
+            if v.get("action") != "transcode":
+                errors.append(f"videos[{idx}].action {v.get('action')!r} != 'transcode' for uniform720")
+            out = v.get("output") or {}
+            if (out.get("width"), out.get("height")) != (TARGET_W, TARGET_H):
+                errors.append(
+                    f"videos[{idx}].output resolution {out.get('width')}x{out.get('height')} != 1280x720 for uniform720"
+                )
+            if (out.get("profile"), out.get("level")) != (TARGET_PROFILE, TARGET_LEVEL):
+                errors.append(
+                    f"videos[{idx}].output profile {out.get('profile')}@L{out.get('level')} != High@L40 for uniform720"
+                )
+    resolutions = Counter(
+        f"{(v.get('output') or {}).get('width')}x{(v.get('output') or {}).get('height')}"
+        for v in videos if isinstance(v, dict) and v.get("output")
+    )
+    expected_resolutions = dict(sorted(resolutions.items()))
+    if summary.get("output_resolutions") != expected_resolutions:
+        errors.append(
+            f"summary.output_resolutions {summary.get('output_resolutions')!r} != {expected_resolutions}"
+        )
+    profiles = Counter(
+        f"{(v.get('output') or {}).get('profile')}@L{int((v.get('output') or {}).get('level', 0)) / 10:.1f}"
+        for v in videos if isinstance(v, dict) and v.get("output")
+    )
+    expected_profiles = dict(sorted(profiles.items()))
+    if summary.get("output_video_profiles") != expected_profiles:
+        errors.append(
+            f"summary.output_video_profiles {summary.get('output_video_profiles')!r} != {expected_profiles}"
+        )
+    if policy == "uniform720":
+        if expected_resolutions != {"1280x720": 85}:
+            errors.append(f"uniform720 resolutions {expected_resolutions} != {{'1280x720': 85}}")
+        if expected_profiles != {"High@L4.0": 85}:
+            errors.append(f"uniform720 profiles {expected_profiles} != {{'High@L4.0': 85}}")
+    recipe = manifest.get("recipe")
+    if not isinstance(recipe, dict):
+        errors.append("prepared recipe missing")
+    elif policy == "uniform720":
+        for key in ("uniform720_escalated_contract", "regenerated_from"):
+            val = recipe.get(key)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f"recipe.{key} missing/empty for uniform720 policy")
+    return errors
+
+
 def verify_manifest(
     manifest_path: Path,
     args: argparse.Namespace,
@@ -1165,6 +1254,7 @@ def verify_manifest(
     ffprobe: str,
     source_dir: Path,
     out_dir: Path,
+    source_manifest_path: Path | None = None,
 ) -> int:
     if not manifest_path.is_file():
         print(f"manifest not found: {manifest_path}", file=sys.stderr)
@@ -1178,6 +1268,18 @@ def verify_manifest(
         errors.append(f"expected 85 video entries, got {len(videos)}")
     if [v.get("index") for v in videos] != list(range(len(videos))):
         errors.append("video indices are not contiguous 0..N-1")
+    errors.extend(verify_contract_errors(manifest, getattr(args, "policy", None)))
+    if source_manifest_path is not None:
+        src = manifest.get("source_manifest") or {}
+        actual_src_sha = sha256_file(source_manifest_path) if source_manifest_path.is_file() else ""
+        if src.get("sha256") != actual_src_sha:
+            errors.append(
+                f"source_manifest.sha256 {src.get('sha256')!r} != current extraction manifest {actual_src_sha!r}"
+            )
+        if src.get("schema") != SOURCE_SCHEMA:
+            errors.append(f"source_manifest.schema {src.get('schema')!r} != {SOURCE_SCHEMA}")
+        if src.get("videos") != 85:
+            errors.append(f"source_manifest.videos {src.get('videos')!r} != 85")
 
     # summary self-consistency
     summary = manifest.get("summary") or {}
@@ -1294,11 +1396,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--source-dir", default=None,
                     help="directory holding the extracted movies (default: manifest extraction.out_dir)")
     ap.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR),
-                    help="prepared output root (default: C:\\dgps4-cache\\analysis\\video_prepared)")
+                    help="prepared output root (default: C:\\dgps4-cache\\analysis\\video_prepared_720)")
     ap.add_argument("--output-manifest", default=str(DEFAULT_OUTPUT_MANIFEST),
                     help="manifest JSON to write (or read with --verify-only)")
-    ap.add_argument("--policy", choices=POLICIES, default="action",
-                    help="action: follow e04 ps4.action (copy/remux/transcode); uniform720: transcode all 85")
+    ap.add_argument("--policy", choices=POLICIES, default="uniform720",
+                    help="uniform720: transcode all 85 (canonical); action: follow e04 ps4.action (copy/remux/transcode)")
     ap.add_argument("--ffmpeg", default=None, help="ffmpeg executable path")
     ap.add_argument("--ffprobe", default=None, help="ffprobe executable path")
     ap.add_argument("--x264-threads", type=int, default=1,
@@ -1336,7 +1438,10 @@ def main(argv: list[str] | None = None) -> int:
             if args.source_dir
             else Path(source_manifest.get("extraction", {}).get("out_dir") or DEFAULT_SOURCE_DIR)
         )
-        return verify_manifest(output_manifest_path, args, ffmpeg, ffprobe, source_dir, out_dir)
+        return verify_manifest(
+            output_manifest_path, args, ffmpeg, ffprobe, source_dir, out_dir,
+            source_manifest_path=source_manifest_path,
+        )
 
     if not source_manifest_path.is_file():
         print(f"source manifest not found: {source_manifest_path}", file=sys.stderr)
