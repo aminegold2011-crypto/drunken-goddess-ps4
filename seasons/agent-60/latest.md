@@ -4,8 +4,8 @@
 - Title: tam16 wave-3 cluster B helper
 - Directory: `C:/dgps4-a60`
 - Session updated: 2027-01-01T18:13:18Z
-- Exported: 2027-01-01T18:15:06Z
-- Reason: task_complete:tam16
+- Exported: 2027-01-01T18:19:09Z
+- Reason: no_assignable_work
 - Run: 53172479652
 - Messages: 203 (assistant=194, compaction=3, idle=1, synthetic=4, user=1)
 - Repo archive: `seasons/agent-60/latest.md` + `seasons/agent-60/history/` (previous seasons; branch `agent-60/session-log`)
