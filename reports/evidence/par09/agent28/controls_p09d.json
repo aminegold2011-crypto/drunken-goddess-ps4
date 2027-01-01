@@ -1,0 +1,439 @@
+{
+  "schema": "dgps4.par09.agent28.p09d-controls/1",
+  "generated_utc": "2027-01-01T02:47:59Z",
+  "tool": "tools/ps4/par09/agent28/run_controls_p09d_agent28.py",
+  "inputs": {
+    "uroot": "C:\\dgps4-a28\\work\\par09\\extract_c1d9a22a\\uroot",
+    "stale_manifest": "C:\\dgps4-a28\\repo\\analysis\\video\\prepared_movies_manifest.json",
+    "stale_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "stale_manifest_bytes": 165744,
+    "original_video_dir": "C:\\dgps4-a28\\work\\par09\\original_video",
+    "original_manifest_fresh": "C:\\dgps4-a28\\work\\par09\\extracted_manifest_fresh.json",
+    "committed_extracted_manifest": "C:\\dgps4-a28\\repo\\analysis\\video\\extracted_manifest.json"
+  },
+  "controls_total": 22,
+  "controls_detected_ok": 22,
+  "verdict": "PASS",
+  "source_tree_canary_ok": true,
+  "source_tree_canary": {
+    "before": {
+      "file_count": 422
+    },
+    "after": {
+      "file_count": 422
+    }
+  },
+  "controls": [
+    {
+      "name": "POS_clone_unmodified",
+      "setup": "",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "failed_ids": [],
+      "detected_ok": true,
+      "errors_sample": {}
+    },
+    {
+      "name": "NC-01_stale_manifest_all_three",
+      "setup": "all 3 copies := stale 1df0c14414401366 (165744 B)",
+      "expected": "FAIL:manifest_copies,manifest_semantics,payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics",
+        "payload_staging",
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "policy != uniform720 ('action')",
+          "summary.actions != {transcode:85}",
+          "summary.output_bytes != 118386369",
+          "summary.pack_digest_sha256 != a670e088"
+        ],
+        "payload_staging": [
+          "movies/movie_00.mp4 bytes 129552 != manifest 1265876",
+          "movies/movie_00.mp4 sha256 2d677fa41f4a842f != manifest 6a3a400293abac59",
+          "movies/movie_02.mp4 bytes 452830 != manifest 6482153",
+          "movies/movie_02.mp4 sha256 6e5286eee1592012 != manifest 748f7bb746c95422"
+        ],
+        "bundle_manifest_movies": [
+          "bundle entry video/movie_00.mp4 sha256 != uniform720 manifest output",
+          "bundle entry video/movie_00.mp4 size/raw_size != manifest output bytes",
+          "bundle entry video/movie_02.mp4 sha256 != uniform720 manifest output",
+          "bundle entry video/movie_02.mp4 size/raw_size != manifest output bytes"
+        ]
+      }
+    },
+    {
+      "name": "NC-02_stale_manifest_only_movies",
+      "setup": "movies/prepared_movies_manifest.json := stale 1df0c14414401366",
+      "expected": "FAIL:manifest_copies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics",
+        "payload_staging",
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "policy != uniform720 ('action')",
+          "summary.actions != {transcode:85}",
+          "summary.output_bytes != 118386369",
+          "summary.pack_digest_sha256 != a670e088"
+        ],
+        "payload_staging": [
+          "movies/movie_00.mp4 bytes 129552 != manifest 1265876",
+          "movies/movie_00.mp4 sha256 2d677fa41f4a842f != manifest 6a3a400293abac59",
+          "movies/movie_02.mp4 bytes 452830 != manifest 6482153",
+          "movies/movie_02.mp4 sha256 6e5286eee1592012 != manifest 748f7bb746c95422"
+        ],
+        "bundle_manifest_movies": [
+          "bundle entry video/movie_00.mp4 sha256 != uniform720 manifest output",
+          "bundle entry video/movie_00.mp4 size/raw_size != manifest output bytes",
+          "bundle entry video/movie_02.mp4 sha256 != uniform720 manifest output",
+          "bundle entry video/movie_02.mp4 size/raw_size != manifest output bytes"
+        ]
+      }
+    },
+    {
+      "name": "NC-03_stale_manifest_only_assets",
+      "setup": "assets/prepared_movies_manifest.json := stale 1df0c14414401366",
+      "expected": "FAIL:manifest_copies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": []
+      }
+    },
+    {
+      "name": "NC-04_stale_manifest_only_analysis",
+      "setup": "analysis/video/prepared_movies_manifest.json := stale 1df0c14414401366",
+      "expected": "FAIL:manifest_copies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": []
+      }
+    },
+    {
+      "name": "NC-05_missing_manifest_movies",
+      "setup": "movies/prepared_movies_manifest.json deleted",
+      "expected": "FAIL:manifest_copies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": []
+      }
+    },
+    {
+      "name": "NC-06_missing_manifest_assets",
+      "setup": "assets/prepared_movies_manifest.json deleted",
+      "expected": "FAIL:manifest_copies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": []
+      }
+    },
+    {
+      "name": "NC-07_missing_manifest_analysis",
+      "setup": "analysis/video/prepared_movies_manifest.json deleted",
+      "expected": "FAIL:manifest_copies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": []
+      }
+    },
+    {
+      "name": "NC-08_tamper_movies_payload",
+      "setup": "flip 1 bit movies/movie_42.mp4",
+      "expected": "FAIL:payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "payload_staging"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "payload_staging": [
+          "movies/movie_42.mp4 sha256 791f7f0ea2345e9b != manifest 58bcbdda9e0ae5c3",
+          "pack_digest recomputed from extracted movies/ = 9d055b2cd988cba07c1476f2375c4b5f144b4b43c49e1e981df7b37d580375d7 != a670e088",
+          "movies/movie_42.mp4 != assets/video/movie_42.mp4"
+        ]
+      }
+    },
+    {
+      "name": "NC-09_tamper_assets_video_payload",
+      "setup": "flip 1 bit assets/video/movie_42.mp4",
+      "expected": "FAIL:payload_staging,bundle_manifest_movies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "payload_staging",
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "payload_staging": [
+          "assets/video/movie_42.mp4 sha256 791f7f0ea2345e9b != manifest 58bcbdda9e0ae5c3",
+          "movies/movie_42.mp4 != assets/video/movie_42.mp4"
+        ],
+        "bundle_manifest_movies": [
+          "bundle entry video/movie_42.mp4 sha256 != disk 791f7f0ea2345e9b"
+        ]
+      }
+    },
+    {
+      "name": "NC-10_movies_payload_replaced_with_original_source",
+      "setup": "movies/movie_10.mp4 := original source (ca2b81125e81fe4c)",
+      "expected": "FAIL:payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "payload_staging"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "payload_staging": [
+          "movies/movie_10.mp4 bytes 6974345 != manifest 2892366",
+          "movies/movie_10.mp4 sha256 ca2b81125e81fe4c != manifest 2444f0655b2c3b4c",
+          "pack_digest recomputed from extracted movies/ = e4c448fc827badaa3bd794467d767bdc2ac8b84e2998b16768f3998f6518e7a4 != a670e088",
+          "movies: total bytes 122468348 != 118386369"
+        ]
+      }
+    },
+    {
+      "name": "NC-11_movies_payload_swapped_between_movies",
+      "setup": "movies/movie_11.mp4 := copy of movie_12.mp4",
+      "expected": "FAIL:payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "payload_staging"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "payload_staging": [
+          "movies/movie_11.mp4 bytes 2658101 != manifest 3106015",
+          "movies/movie_11.mp4 sha256 247bd7ece15b2788 != manifest f467b5d12e614c3b",
+          "pack_digest recomputed from extracted movies/ = 01b480afcdfc2cbc72c2281170d8bbe7b03fe16bd9a46e74dc60b3facb58cff8 != a670e088",
+          "movies: total bytes 117938455 != 118386369"
+        ]
+      }
+    },
+    {
+      "name": "NC-12_manifest_output_sha_tamper_all_copies",
+      "setup": "videos[5].output.sha256 flipped in all 3 copies",
+      "expected": "FAIL:manifest_copies,manifest_semantics,payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics",
+        "payload_staging",
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "recomputed pack_digest e695a1f5cdfd0bca != a670e088"
+        ],
+        "payload_staging": [
+          "movies/movie_05.mp4 sha256 cecd59f28f7b3da5 != manifest 0ecd59f28f7b3da5",
+          "assets/video/movie_05.mp4 sha256 cecd59f28f7b3da5 != manifest 0ecd59f28f7b3da5"
+        ],
+        "bundle_manifest_movies": [
+          "bundle entry video/movie_05.mp4 sha256 != uniform720 manifest output"
+        ]
+      }
+    },
+    {
+      "name": "NC-13_manifest_summary_bytes_tamper_all_copies",
+      "setup": "summary.output_bytes := 1 in all 3 copies",
+      "expected": "FAIL:manifest_copies,manifest_semantics",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "summary.output_bytes != 118386369"
+        ]
+      }
+    },
+    {
+      "name": "NC-14_manifest_policy_label_action",
+      "setup": "policy := 'action' in all 3 copies",
+      "expected": "FAIL:manifest_copies,manifest_semantics",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "policy != uniform720 ('action')"
+        ]
+      }
+    },
+    {
+      "name": "NC-15_manifest_84_videos",
+      "setup": "videos truncated to 84 in all 3 copies",
+      "expected": "FAIL:manifest_semantics",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics",
+        "payload_staging",
+        "original_inventory_parity"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "videos len != 85",
+          "video index sequence != 0..84",
+          "sum(output.bytes)=114970550 != 118386369",
+          "sum(input.bytes)=472035720 != 484012981"
+        ],
+        "payload_staging": [
+          "movies: no manifest video record for index 84",
+          "pack_digest recomputed from extracted movies/ = 07f856ed4692ecca3f277f0bfac9c4b1f41d9d96c3368dee430b72530ef278c9 != a670e088",
+          "assets/video: no manifest video record for index 84"
+        ],
+        "original_inventory_parity": [
+          "manifest missing index 84",
+          "index 84: not in original video_inventory",
+          "original inventory has extra movies not in manifest: ['PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT.mp4']"
+        ]
+      }
+    },
+    {
+      "name": "NC-16_manifest_non_transcode_action",
+      "setup": "videos[3].action := 'copy' in all 3 copies",
+      "expected": "FAIL:manifest_copies,manifest_semantics,payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "manifest_copies",
+        "manifest_semantics",
+        "payload_staging"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "manifest_copies": [],
+        "manifest_semantics": [
+          "videos[3].action != transcode ('copy')",
+          "recomputed pack_digest 1acbffb8980cecc9 != a670e088"
+        ],
+        "payload_staging": [
+          "pack_digest recomputed from extracted movies/ = 1acbffb8980cecc905eb4ae64f142df996294cab5cf7ae9721955422c6ffa134 != a670e088"
+        ]
+      }
+    },
+    {
+      "name": "NC-17_extra_stray_movie_file",
+      "setup": "added movies/movie_99.mp4",
+      "expected": "FAIL:payload_staging",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "payload_staging"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "payload_staging": [
+          "movies: extra mp4 ['movie_99.mp4']"
+        ]
+      }
+    },
+    {
+      "name": "NC-18_bundle_manifest_movie_sha_tamper",
+      "setup": "assets/manifest.json video/movie_20.mp4 sha256 := 0*64",
+      "expected": "FAIL:bundle_manifest_movies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "bundle_manifest_movies": [
+          "bundle entry video/movie_20.mp4 sha256 != disk 71536685b95dbd9e",
+          "bundle entry video/movie_20.mp4 sha256 != uniform720 manifest output"
+        ]
+      }
+    },
+    {
+      "name": "NC-19_bundle_manifest_movie_entry_removed",
+      "setup": "assets/manifest.json entry video/movie_84.mp4 removed",
+      "expected": "FAIL:bundle_manifest_movies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "bundle_manifest_movies": [
+          "video entries 84 != 85",
+          "bundle video names diff missing=['movie_84.mp4'] extra=[]"
+        ]
+      }
+    },
+    {
+      "name": "NC-20_staged_video_inventory_tamper",
+      "setup": "flip 1 bit analysis/video/video_inventory.json",
+      "expected": "FAIL:staged_original_artifacts",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "staged_original_artifacts"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "staged_original_artifacts": [
+          "analysis/video/video_inventory.json sha256 09b0ced90981b07e != a706f8b9012a70c7"
+        ]
+      }
+    },
+    {
+      "name": "NC-21_assets_video_missing_payload",
+      "setup": "deleted assets/video/movie_84.mp4",
+      "expected": "FAIL:payload_staging,bundle_manifest_movies",
+      "verdict": "FAIL",
+      "failed_ids": [
+        "payload_staging",
+        "bundle_manifest_movies"
+      ],
+      "detected_ok": true,
+      "errors_sample": {
+        "payload_staging": [
+          "assets/video: missing ['movie_84.mp4']",
+          "assets/video: total bytes 114970550 != 118386369"
+        ],
+        "bundle_manifest_movies": [
+          "bundle entry video/movie_84.mp4 missing on disk"
+        ]
+      }
+    }
+  ]
+}

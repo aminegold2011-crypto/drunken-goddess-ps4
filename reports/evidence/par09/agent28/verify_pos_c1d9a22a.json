@@ -1,0 +1,203 @@
+{
+  "schema": "dgps4.par09.agent28.p09d-freshness/1",
+  "tool": "tools/ps4/par09/agent28/verify_p09d_agent28.py",
+  "generated_utc": "2027-01-01T02:50:00Z",
+  "inputs": {
+    "uroot": "C:\\dgps4-a28\\work\\par09\\extract_c1d9a22a\\uroot",
+    "original_video_dir": "C:\\dgps4-a28\\work\\par09\\original_video",
+    "original_manifest_fresh": "C:\\dgps4-a28\\work\\par09\\extracted_manifest_fresh.json",
+    "committed_extracted_manifest": "C:\\dgps4-a28\\repo\\analysis\\video\\extracted_manifest.json",
+    "stale_manifest": "C:\\dgps4-a28\\repo\\analysis\\video\\prepared_movies_manifest.json",
+    "pkg": "C:\\dgps4-a28\\work\\par09\\pkg\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg"
+  },
+  "verdict": "PASS",
+  "summary": {
+    "checks_total": 9,
+    "checks_passed": 9,
+    "checks_failed": 0,
+    "failed_ids": []
+  },
+  "checks": [
+    {
+      "id": "pkg_identity",
+      "ok": true,
+      "detail": {
+        "path": "C:\\dgps4-a28\\work\\par09\\pkg\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "expected_bytes": 2784952320,
+        "expected_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+      }
+    },
+    {
+      "id": "manifest_copies",
+      "ok": true,
+      "detail": {
+        "copies": [
+          {
+            "rel": "movies/prepared_movies_manifest.json",
+            "present": true,
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "is_canonical_uniform720": true,
+            "is_stale_1df0c144": false
+          },
+          {
+            "rel": "assets/prepared_movies_manifest.json",
+            "present": true,
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "is_canonical_uniform720": true,
+            "is_stale_1df0c144": false
+          },
+          {
+            "rel": "analysis/video/prepared_movies_manifest.json",
+            "present": true,
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "is_canonical_uniform720": true,
+            "is_stale_1df0c144": false
+          }
+        ],
+        "expected_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "expected_bytes": 292017,
+        "stale_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+        "alt_root_copy_present": false
+      }
+    },
+    {
+      "id": "manifest_semantics",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "error_count": 0,
+        "manifest_path": "C:\\dgps4-a28\\work\\par09\\extract_c1d9a22a\\uroot\\movies\\prepared_movies_manifest.json",
+        "schema": "dgps4.prepared-movies.v1",
+        "policy": "uniform720",
+        "videos": 85,
+        "summary_escalated": 0,
+        "summary_output_bytes": 118386369,
+        "summary_input_bytes": 484012981,
+        "recomputed_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+        "source_manifest": {
+          "schema": "dgps4.video-extraction.v1",
+          "path": "analysis/video/extracted_manifest.json",
+          "sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+          "videos": 85
+        },
+        "generated_utc": "2026-12-31T23:57:58Z"
+      }
+    },
+    {
+      "id": "payload_staging",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "error_count": 0,
+        "movies": {
+          "mp4_count": 85,
+          "total_bytes": 118386369,
+          "missing": [],
+          "extra": []
+        },
+        "assets/video": {
+          "mp4_count": 85,
+          "total_bytes": 118386369,
+          "missing": [],
+          "extra": []
+        },
+        "movies_vs_assets_video_mismatch": 0,
+        "pack_digest_from_extracted_disk": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
+      }
+    },
+    {
+      "id": "bundle_manifest_movies",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "error_count": 0,
+        "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "total_entries": 2681,
+        "video_entries": 85
+      }
+    },
+    {
+      "id": "staged_original_artifacts",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "artifacts": [
+          {
+            "rel": "analysis/video/video_inventory.json",
+            "present": true,
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+            "bytes": 491557,
+            "matches_pin": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "eboot_elf_manifest_refs",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "eboot": {
+          "path": "C:\\dgps4-a28\\work\\par09\\extract_c1d9a22a\\uroot\\eboot.bin",
+          "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+          "bytes": 6904240,
+          "ref_counts": {
+            "/app0/movies/prepared_movies_manifest.json": 1,
+            "/app0/assets/prepared_movies_manifest.json": 1,
+            "analysis/video/prepared_movies_manifest.json": 2
+          },
+          "matches_pin": true
+        },
+        "elf": {
+          "path": "C:\\dgps4-a28\\work\\par09\\elf\\drunken_goddess.elf",
+          "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+          "bytes": 8561560,
+          "ref_counts": {
+            "/app0/movies/prepared_movies_manifest.json": 1,
+            "/app0/assets/prepared_movies_manifest.json": 1,
+            "analysis/video/prepared_movies_manifest.json": 2
+          },
+          "matches_pin": true
+        },
+        "elf_checked": true
+      }
+    },
+    {
+      "id": "original_inventory_parity",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "error_count": 0,
+        "fresh_extracted_manifest_sha256": "0b72750b02f66c4b7ecdf8fec965c313038b1d88537574e57b68d0da4839b825",
+        "fresh_extracted_manifest_videos": 85,
+        "fresh_total_bytes": 484012981,
+        "fresh_original_disk_mismatches": 0,
+        "committed_extracted_manifest_sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b",
+        "committed_vs_fresh_manifest_semantic_equal": true,
+        "video_inventory_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "video_inventory_movies": 85,
+        "video_inventory_missing": 0
+      }
+    },
+    {
+      "id": "payload_decode_probe",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "error_count": 0,
+        "resolution_counts": {
+          "1280x720": 85
+        },
+        "profile_counts": {
+          "High@L4.0": 85
+        }
+      }
+    }
+  ],
+  "wall_seconds": 19.5
+}
