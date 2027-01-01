@@ -1,0 +1,51 @@
+# r14 condition provider, event router and ScriptVm adapter tests (C++17).
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(dg_event_runtime_tests LANGUAGES CXX)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
+  enable_testing()
+  add_library(dg_warnings INTERFACE)
+  target_compile_options(dg_warnings INTERFACE
+    "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/W4>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wall>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wextra>"
+    "$<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wpedantic>"
+  )
+  if(NOT TARGET dg_event_runtime)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/save
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_save_build)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/story
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_story_build)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/gameplay
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_gameplay_build)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../src/event_runtime
+                     ${CMAKE_CURRENT_BINARY_DIR}/dg_event_runtime_build)
+  endif()
+endif()
+
+get_filename_component(DG_EVENT_RUNTIME_REPO_ROOT
+                       "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+
+add_executable(dg_event_runtime_tests
+  ../test_main.cpp
+  ../test_framework.cpp
+  test_event_conditions.cpp
+  test_event_router.cpp
+  test_event_runtime_vm.cpp
+)
+target_include_directories(dg_event_runtime_tests PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_link_libraries(dg_event_runtime_tests PRIVATE dg_event_runtime dg_warnings)
+target_compile_definitions(dg_event_runtime_tests PRIVATE
+  "DG_EVENT_RUNTIME_SOURCE_DIR=\"${DG_EVENT_RUNTIME_REPO_ROOT}\"")
+
+add_test(NAME event_runtime.conditions
+         COMMAND dg_event_runtime_tests "--filter=event_conditions")
+add_test(NAME event_runtime.router
+         COMMAND dg_event_runtime_tests "--filter=event_router")
+add_test(NAME event_runtime.vm
+         COMMAND dg_event_runtime_tests "--filter=event_vm")
+add_test(NAME dg_event_runtime_tests.all COMMAND dg_event_runtime_tests)
