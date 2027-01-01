@@ -2500,11 +2500,29 @@ public:
                              " completion (MarkFamWon @4349 -> RunScriptAsync @4546; "
                              "port result continuation)");
         };
-        // Original OnCompleted/OnAborted/OnFailed callbacks are no-op pops;
-        // the port routes all three to the same continuation so a
-        // faulted/missing script cannot stall the turn.
+        // Original GA_MainGameState_BustBartender Kismet (re-probed on the
+        // shipping uasset by fix12a helper agent-28, probe sha256
+        // 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
+        // OnCompleted @4279, OnAborted @4259, OnFailed @4239 and OnStarted
+        // @4299 are identical stubs: EX_LetObj stores Instance then
+        // EX_PopExecutionFlow. None of them runs decoded script commands,
+        // awards a coin, hides coin UI, sends Turn.End or transitions. Those
+        // effects belong to the CBS_ScriptAsset / widget continuation, so an
+        // aborted or faulted result script (which never completes its decoded
+        // command list) must leave the state active and run no continuation.
+        auto on_script_aborted = [self, machine, fired, script_id]() {
+            if (*fired || self->active_state != StateIndex::BustBartender) {
+                return;
+            }
+            *fired = true;
+            SessionContext& c = *self;
+            c.record("script_abort_handler", "BustBartender", machine->tick_index(),
+                     script_id +
+                         " OnAborted @4259/OnFailed @4239 -> store Instance + "
+                         "PopExecutionFlow (no continuation)");
+        };
         ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{},
-                       on_script_finished);
+                       on_script_aborted);
     }
 };
 
@@ -2566,11 +2584,27 @@ public:
                              "GA_MainGameState_Start");
             }
         };
-        // OnCompleted/OnAborted/OnFailed all reach K2_EndAbility @10; the
-        // decoded CS_Battle_Draw commands are what drive the coin award,
-        // HideCoinUI and RestartMainGame.
+        // Original GA_MainGameState_BustBoth Kismet (re-probed on the
+        // shipping uasset by fix12a helper agent-28, probe sha256
+        // 8754a7e9012fe6b40cf592df92e971afd7b9c71e38cdd2e40416954d4e58935c):
+        // OnCompleted @556 -> @575 -> jump @10 K2_EndAbility, but OnAborted
+        // @532 -> @551 -> jump @10 and OnFailed @508 -> @527 -> jump @10 only
+        // store Instance and end the ability. Only a completed CS_Battle_Draw
+        // can let its decoded commands (AddCoinBattleWin @26 -> HideCoinUI @30
+        // -> RestartMainGame @45) take effect; abort/failure must not award a
+        // coin, hide the coin UI, restart or transition.
+        auto on_script_aborted = [self, machine, fired]() {
+            if (*fired || self->active_state != StateIndex::BustBoth) {
+                return;
+            }
+            *fired = true;
+            SessionContext& c = *self;
+            c.record("script_abort_handler", "BustBoth", machine->tick_index(),
+                     "CS_Battle_Draw OnAborted @532/OnFailed @508 -> "
+                     "K2_EndAbility @10 (no script commands)");
+        };
         ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{},
-                       on_script_finished);
+                       on_script_aborted);
     }
 };
 

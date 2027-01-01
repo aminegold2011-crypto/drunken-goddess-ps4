@@ -2005,8 +2005,10 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
     // fix12 F1 (agent-25): original GA_MainGameState_BustBoth K2_ActivateAbility
     // @604 -> @127 RunScriptAsync(CS_Battle_Draw); the decoded CS_Battle_Draw
     // commands (AddCoinBattleWin @26 -> HideCoinUI @30 -> RestartMainGame @45)
-    // run only from the completion callback (OnCompleted/OnAborted/OnFailed
-    // @556/@532/@508 -> K2_EndAbility @10).
+    // run only on OnCompleted @556 -> @575 -> K2_EndAbility @10. Original
+    // OnAborted @532 and OnFailed @508 only store Instance and jump to
+    // K2_EndAbility @10, so abort/failure must not run the commands
+    // (fix12a helper agent-28 re-probe, probe sha256 8754a7e9...).
     {
         Rig rig({}, false);  // deferred MemoryScriptRunner: async waits for pump
         rig.progress->set_coin(5);
@@ -2084,9 +2086,14 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
     }
     {
-        // OnAborted drives the same continuation (original BustBoth OnAborted
-        // @532 -> K2_EndAbility @10); an aborted script cannot strand the turn.
+        // fix12a helper agent-28 (original GA_MainGameState_BustBoth Kismet):
+        // OnAborted @532 -> @551 jump @10 / OnFailed @508 -> @527 jump @10
+        // only store Instance and call K2_EndAbility @10. The decoded
+        // CS_Battle_Draw commands belong to script execution, so an
+        // aborted/faulted script never awards a coin, runs HideCoinUI or
+        // RestartMainGame, and never transitions.
         Rig rig({}, false);
+        rig.progress->set_coin(5);
         rig.ctx().player_intoxication = 8;
         rig.ctx().fam_intoxication = 8;
         rig.ctx().player_drink_id = 40;
@@ -2097,12 +2104,44 @@ DG_TEST(fix12_bust_both_draw_coin_flow_deferred) {
         DG_CHECK(trace_has(rig.ctx(), "script", "BustBoth", "CS_Battle_Draw async"));
         DG_CHECK(rig.scripts->has_pending());
         DG_CHECK(rig.scripts->has_call("CS_Battle_Draw"));
+        const int coin_before_abort = rig.progress->coin();
+        const std::size_t trace_before_abort = rig.ctx().trace.size();
+        const std::size_t completed_before_abort = rig.scripts->completed().size();
         rig.scripts->abort_pending();
         rig.step(3);
         const SessionContext& done = rig.ctx();
-        DG_CHECK(trace_has(done, "script_command", "BustBoth", "RestartMainGame"));
-        DG_CHECK(trace_has(done, "transition", "Start", "to=PlayDrinkToBoard T01"));
-        DG_CHECK_EQ(top_name(rig), std::string("PlayDrinkToBoard"));
+        DG_CHECK_EQ(top_name(rig), std::string("BustBoth"));
+        DG_CHECK(done.active_state == StateIndex::BustBoth);
+        DG_CHECK(trace_has(done, "script_aborted", "BustBoth", "CS_Battle_Draw"));
+        DG_CHECK(trace_has(done, "script_abort_handler", "BustBoth", "K2_EndAbility @10"));
+        DG_CHECK_EQ(trace_count(done, "script_completed", "BustBoth"), 0);
+        DG_CHECK(!trace_has(done, "script_command", "BustBoth"));
+        DG_CHECK(!trace_has(done, "victory_coin", "BustBoth"));
+        DG_CHECK(!trace_has(done, "add_coin", "BustBoth"));
+        DG_CHECK(!trace_has(done, "restart_main_game", "BustBoth"));
+        DG_CHECK(!trace_has(done, "start_game_phase", "BustBoth"));
+        DG_CHECK(!trace_has(done, "transition", "BustBoth"));
+        DG_CHECK_EQ(rig.progress->coin(), coin_before_abort);
+        DG_CHECK_EQ(rig.progress->coin(), 5);
+        DG_CHECK_EQ(done.last_coin_delta, 0);
+        DG_CHECK_EQ(done.running_scripts, 0);
+        DG_CHECK(done.last_bust_transition.empty());
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("coin_display", "old=5 new=1605"));
+        DG_CHECK_EQ(rig.scripts->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(rig.scripts->aborted().front(), std::string("CS_Battle_Draw"));
+        DG_CHECK_EQ(rig.scripts->completed().size(), completed_before_abort);
+        bool draw_completed = false;
+        for (const std::string& script : rig.scripts->completed()) {
+            if (script == "CS_Battle_Draw") {
+                draw_completed = true;
+            }
+        }
+        DG_CHECK(!draw_completed);
+        DG_CHECK(!rig.scripts->has_pending());
+        // Only the abort path rows may have been appended: no completion row.
+        DG_CHECK(done.trace.size() >= trace_before_abort);
     }
     // Decoded script flow used by the session (never host guesses).
     const scoring::BattleCoinFlowPlan draw =
@@ -2363,27 +2402,46 @@ DG_TEST(fix12_bustbartender_result_lifecycle_and_script_choice) {
         }
     }
     {
-        // OnAborted shares the same continuation: aborting the deferred
-        // CS_EVENT_010_00 still runs the decoded commands and reaches T26;
-        // overkill_excess==0 skips ShowOverkillBonus (decoded FamOverkill If).
+        // fix12a helper agent-28 (original GA_MainGameState_BustBartender
+        // Kismet probe): OnAborted @4259 -> @4278 / OnFailed @4239 -> @4258
+        // only store Instance then EX_PopExecutionFlow, identical to
+        // OnCompleted @4279 / OnStarted @4299. The decoded script commands
+        // belong to the CBS_ScriptAsset, so an aborted/faulted result script
+        // never awards a coin, hides UI, sends Turn.End or reaches T26.
         Rig rig({}, false);
         rig.progress->set_coin(5);
         rig.ctx().overkill_excess = 0;
         rig.enter(StateIndex::BustBartender);
         DG_CHECK(rig.scripts->has_pending());
+        DG_CHECK_EQ(rig.scripts->calls().size(), static_cast<std::size_t>(1));
+        const std::string aborted_script = rig.scripts->calls().front().script;
+        DG_CHECK_EQ(aborted_script, std::string("CS_EVENT_010_00"));
         rig.scripts->abort_pending();
         rig.step(2);
         const SessionContext& done = rig.ctx();
-        DG_CHECK_EQ(top_name(rig), std::string("ChoiseSkillItem"));
+        DG_CHECK_EQ(top_name(rig), std::string("BustBartender"));
+        DG_CHECK(done.active_state == StateIndex::BustBartender);
+        DG_CHECK(trace_has(done, "script_aborted", "BustBartender", aborted_script));
+        DG_CHECK(trace_has(done, "script_abort_handler", "BustBartender",
+                           "PopExecutionFlow"));
+        DG_CHECK_EQ(trace_count(done, "script_completed", "BustBartender"), 0);
+        DG_CHECK(!trace_has(done, "script_command", "BustBartender"));
+        DG_CHECK_EQ(trace_count(done, "victory_coin", "BustBartender"), 0);
+        DG_CHECK_EQ(trace_count(done, "add_coin", "BustBartender"), 0);
+        DG_CHECK(!trace_has(done, "wait_delay", "BustBartender"));
+        DG_CHECK(!trace_has(done, "coin_ui", "BustBartender"));
+        DG_CHECK(!trace_has(done, "send_event", "BustBartender", "Turn.End"));
+        DG_CHECK(!trace_has(done, "transition", "BustBartender"));
         DG_CHECK_EQ(rig.progress->coin(), 5);
-        DG_CHECK_EQ(trace_count(done, "victory_coin", "BustBartender"), 1);
-        DG_CHECK(!trace_has(done, "script_command", "BustBartender", "ShowOverkillBonus"));
-        DG_CHECK(trace_has(done, "script_command", "BustBartender", "HideOverkillBonus"));
+        DG_CHECK_EQ(done.last_coin_delta, 0);
+        DG_CHECK_EQ(done.running_scripts, 0);
+        DG_CHECK(done.last_bust_transition.empty());
+        DG_CHECK(!rig.presentation->has("out_coin_ui", "WB_MainGame"));
+        DG_CHECK(!rig.presentation->has("hide_widget", "WB_MainGame"));
         DG_CHECK(!rig.presentation->has("show_widget", "WB_OverkillBonus"));
-        DG_CHECK(rig.presentation->has("hide_widget", "WB_OverkillBonus"));
-        DG_CHECK(trace_has(done, "transition", "BustBartender",
-                           "to=ChoiseSkillItem T26"));
         DG_CHECK_EQ(rig.scripts->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK_EQ(rig.scripts->aborted().front(), aborted_script);
         DG_CHECK(rig.scripts->completed().empty());
+        DG_CHECK(!rig.scripts->has_pending());
     }
 }
