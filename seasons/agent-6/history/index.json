@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-6",
   "branch": "agent-6/session-log",
-  "latest": "20270101T103644Z-sesd2f50",
-  "updated_at": "2027-01-01T10:36:46Z",
+  "latest": "20270101T110935Z-sesd2f2b",
+  "updated_at": "2027-01-01T11:09:38Z",
   "seasons": [
     {
       "id": "20261231T134212Z-sesd33a9",
@@ -256,6 +256,20 @@
       "json": "history/20270101T103644Z-sesd2f50.json",
       "md_bytes": 566218,
       "json_bytes": 615380
+    },
+    {
+      "id": "20270101T110935Z-sesd2f2b",
+      "archived_at": "2027-01-01T11:09:35Z",
+      "session_id": "ses_d2f2b035cffe6Lrq4PyS0UT17F",
+      "title": "fix12a coin flow wiring",
+      "reason": "free_limit_replace",
+      "run_id": "53121505242",
+      "session_updated": "2027-01-01T11:09:32Z",
+      "message_count": 89,
+      "md": "history/20270101T110935Z-sesd2f2b.md",
+      "json": "history/20270101T110935Z-sesd2f2b.json",
+      "md_bytes": 575418,
+      "json_bytes": 607015
     }
   ]
 }
