@@ -2500,14 +2500,18 @@ DG_TEST(fix12_f7_ending_wb_gameover_retry_title_navigation) {
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
         DG_CHECK(ctx.level_exited);
         DG_CHECK(rig.progress->b_start_new_game());
-        DG_CHECK_EQ(rig.progress->get_lp(), 3);
+        // fix12d rebase on f6a226f7: recovered ResetProgressForNewGame
+        // (0x144d273e0 -> 0x144e106f0) recomputes level 1 from XP<30 and
+        // ApplyLevelRow 0x144e05e50 sets LP=MaxLP=DT row 1 LP=0 (was host 3).
+        DG_CHECK_EQ(rig.progress->get_lp(), 0);
+        DG_CHECK_EQ(rig.progress->max_lp(), 0);
         DG_CHECK_EQ(rig.progress->get_run_alcohol_consumed(), 0);
         DG_CHECK_EQ(rig.progress->reset_count(), 1);
         DG_CHECK_EQ(rig.progress->save_count(), 1);
         DG_CHECK(trace_has(ctx, "gameover_retry", "Ending_01",
                            "On Retry WB_Choise right button fade_out_delay=0.600000"));
         DG_CHECK(trace_has(ctx, "reset_progress_for_new_game", "Ending_01",
-                           "K[40] @1252 lp=3"));
+                           "K[40] @1252 lp=0"));
         DG_CHECK(trace_has(ctx, "async_save_data", "Ending_01",
                            "K[42] @1324 AsyncSaveData"));
         DG_CHECK(trace_has(ctx, "set_b_start_new_game", "Ending_01",

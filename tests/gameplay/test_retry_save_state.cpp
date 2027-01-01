@@ -910,6 +910,91 @@ DG_TEST(fix12_agent6_gameover_retry_applies_reset_progress_state) {
     }
 }
 
+DG_TEST(fix12d_agent48_ending_retry_applies_retry_state_projection) {
+    // fix12d rebase on f6a226f7 (fix12 agent-6 retry-save state machine):
+    // WB_GameOver On Retry in Ending_01/Ending_02 is the same widget handler
+    // (UMG bytecode entries 3956/4116) as GameOverState and must execute the
+    // recovered ResetProgressForNewGame 0x144e106f0 transition and project
+    // its subsystem bytes (+1b7/+1d4/+1b5) into the SessionContext mirrors
+    // read by GetRetryOpenLevelOptions 0x144e65a70.
+    {
+        // Ending_01 RetryFromSearch(true) -> ConsumedContinue -> +1b7=1 ->
+        // From=Continue?.
+        Rig rig;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        rig.step();
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(
+            ctx, "gameover_retry", "Ending_01",
+            "On Retry WB_Choise right button fade_out_delay=0.600000 "
+            "fade_out_choice=0.500000 K@3956 FadeOut K@4276 "
+            "WB_Choise.FadeOut K@4312 Delay"));
+        DG_CHECK(trace_has(
+            ctx, "retry_reset_state", "Ending_01",
+            "ResetProgressForNewGame 0x144e106f0 branch=ConsumedContinue "
+            "returned=true continue_1b7=true block_1d4=false "
+            "block_1b5=false"));
+        DG_CHECK(ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_block_flag_1d4);
+        DG_CHECK(!ctx.retry_block_flag_1b5);
+        DG_CHECK_EQ(rig.navigation->requests().size(),
+                    static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                        std::string("From=Continue?"));
+        }
+    }
+    {
+        // Ending_02 RetryFromLastBattle -> RestoredLastBattle -> +1b5=1 ->
+        // GetRetryOpenLevelOptions returns "" (no start-new-game shortcut).
+        Rig rig;
+        rig.ctx().retry_state->retry_from_last_battle_on_retry();
+        rig.session.enter_state(rig.machine, StateIndex::Ending_02);
+        rig.step();
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(
+            ctx, "retry_reset_state", "Ending_02",
+            "ResetProgressForNewGame 0x144e106f0 branch=RestoredLastBattle "
+            "returned=true continue_1b7=false block_1d4=false "
+            "block_1b5=true"));
+        DG_CHECK(ctx.retry_block_flag_1b5);
+        DG_CHECK(!ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_block_flag_1d4);
+        DG_CHECK_EQ(rig.navigation->requests().size(),
+                    static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK(rig.navigation->requests()[0].options.empty());
+        }
+    }
+    {
+        // Ending_01 Title does not reset/save or touch the retry-state bytes
+        // (WB_GameOver On Title @4116 -> OpenLevel(Boot, "From=Menu?")).
+        Rig rig;
+        rig.ctx().retry_state->retry_from_search_on_retry(true);
+        rig.session.enter_state(rig.machine, StateIndex::Ending_01);
+        rig.step();
+        rig.push(session_events::kGameOverTitle);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(!trace_has(ctx, "retry_reset_state", "Ending_01", ""));
+        DG_CHECK(!trace_has(ctx, "reset_progress_for_new_game", "Ending_01", ""));
+        DG_CHECK(ctx.retry_state->engaged);
+        DG_CHECK(ctx.retry_state->byte_1b6);
+        DG_CHECK_EQ(rig.progress->reset_count(), 0);
+        DG_CHECK_EQ(rig.navigation->requests().size(),
+                    static_cast<std::size_t>(1));
+        if (!rig.navigation->requests().empty()) {
+            DG_CHECK_EQ(rig.navigation->requests()[0].options,
+                        std::string("From=Menu?"));
+        }
+    }
+}
+
 DG_TEST(fix12_agent6_end_to_end_runner_state_shared_with_session) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);

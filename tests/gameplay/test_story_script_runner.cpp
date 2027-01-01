@@ -1368,7 +1368,11 @@ DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
         DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
         DG_CHECK(rig.ctx().level_exited);
         DG_CHECK_EQ(rig.progress->reset_count(), c.retry ? 1 : 0);
-        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 3 : 1);
+        // fix12d rebase on f6a226f7: ResetProgressForNewGame 0x144d273e0 ->
+        // ResetOrTransitionCore 0x144e106f0 recomputes level 1 from XP<30 and
+        // ApplyLevelRow 0x144e05e50 sets LP=MaxLP=DT row 1 LP=0 (was host 3);
+        // Title (no reset) preserves LP=1.
+        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 0 : 1);
         // Next run reuses the same MainGameSession/SessionContext after the
         // navigation request; no stale HideEnding may fire in the new run.
         rig.session.enter_state(rig.machine, StateIndex::Start);
