@@ -114,7 +114,7 @@ TARGET_NOTES: dict[str, str] = {
     "dg_video": "DG_VIDEO_PS4_ORBIS=ON; ps4_videoout_orbis.cpp compiled",
     "dg_audio": "PS4 sceAudioOut + UserService backend",
     "dg_input": "PS4 scePad + sceUserService backend",
-    "drunken_goddess": "clean-room runtime entry",
+    "drunken_goddess": "PS4 runtime ELF entry",
     "dg_telemetry_demo": "telemetry demo",
     "dg_vertical_slice": "full runtime slice (audio/video/input/render/save)",
     "dg_ps4_firstlight": "skipped: requires OpenGNM headers + libopengnm.a",
@@ -154,7 +154,7 @@ GAPS = [
             "Same OpenGNM/OpenOrbis dependency as dg_ps4_firstlight; this "
             "DG_RENDER_PS4_GNM=OFF matrix does not ship OpenGNM. The ps4-gnm "
             "CI job cross-compiles, ELF-verifies and packages it as "
-            "DGOD00004 (video-smoke: RESULT PASS marker; console run pending)."
+            "DGOD00004 (video: RESULT PASS marker; console run pending)."
         ),
         "unblock": (
             "Run the ps4-gnm workflow job or build locally with pinned "

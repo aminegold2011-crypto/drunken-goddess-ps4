@@ -1,0 +1,19 @@
+{"capture_tool":"synthetic-vector-producer","description":"SYNTHETIC fixture (not game evidence): boot/title/menu screen transition and focus fixture.","evidence":"harness self-test vector; values are chosen fixtures, not captured from the original game or the port","provenance":"synthetic-unit-vector","scenario":"boot_title_menu","schema":"dg-parity-trace-v1","screens":["boot","title","menu"],"session":"synthetic.boot_title_menu","source":"synthetic","tick_rate":60,"type":"header"}
+{"phase":"enter","raw":"boot_checks","screen":"boot","stack_depth":1,"tick":0,"type":"state"}
+{"data":{"sequence":1,"state":"boot_checks"},"name":"boot.checks.started","tick":6,"type":"event"}
+{"data":{"sequence":2,"state":"splash"},"name":"boot.splash.shown","tick":18,"type":"event"}
+{"phase":"exit","raw":"splash","screen":"boot","tick":30,"type":"state"}
+{"from":"boot","phase":"enter","raw":"title","screen":"title","stack_depth":1,"tick":30,"type":"state"}
+{"action":"Confirm","action_set":"GameControls","device":"action","state":"press","tick":36,"type":"input"}
+{"screen":"title","tick":37,"type":"ui","visible":true,"widget":"TitleLogo"}
+{"focus":true,"screen":"title","tick":38,"type":"ui","visible":true,"widget":"MainMenuButton"}
+{"height":1080,"id":"title","screen":"title","sha256":"32c9e829ea978ec8bffe64c2362edd98a2b491bde0985f9067ac171414bf341f","tick":40,"type":"screenshot","width":1920}
+{"phase":"exit","raw":"title","screen":"title","tick":48,"type":"state"}
+{"from":"title","phase":"enter","raw":"main_menu","screen":"menu","stack_depth":2,"tick":48,"type":"state"}
+{"screen":"menu","tick":54,"type":"ui","visible":true,"widget":"MainMenuPanel"}
+{"focus":true,"screen":"menu","tick":55,"type":"ui","visible":true,"widget":"StartButton"}
+{"focus":false,"screen":"menu","tick":56,"type":"ui","visible":true,"widget":"SettingsButton"}
+{"action":"MoveDown","action_set":"MenuControls","device":"action","state":"press","tick":60,"type":"input"}
+{"focus":true,"screen":"menu","tick":62,"type":"ui","value":"settings","widget":"ItemList"}
+{"data":{"item":"settings"},"name":"menu.item_focused","tick":70,"type":"event"}
+{"counters":{"synthetic":true,"ticks":90,"transitions":2},"final_screen":"menu","result":"ok","tick":89,"type":"summary"}

@@ -1,0 +1,3848 @@
+{
+ "builder": "tools/gameplay/gen_bcs_handler_vectors.py",
+ "counts": {
+  "handler_vectors": 135,
+  "handlers_covered": 29,
+  "wait_op_vectors": 9,
+  "wait_skip_vectors": 4
+ },
+ "defaults_note": "All BcsCommandState and BcsHostContext fields start false/0 except widget_delegate_bind_ok, audio_handle_ok, active_dialogue_class_valid, confirm_world_bind_ok, placement_handler_present, placement_class_valid and timer_callback_registered which default true. Each vector lists only explicit non-default inputs plus required positives.",
+ "handler_vectors": [
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "guard_missing",
+    "path": "WaitScriptTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitScriptTime",
+   "name": "wst_guard_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "notify_wait"
+    ],
+    "decision": "time_remaining",
+    "path": "WaitScriptTime",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitScriptTime",
+   "name": "wst_time_remaining",
+   "state": {
+    "context_time_seconds": 7.0,
+    "seconds": 5.0,
+    "world_time_seconds": 10.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "time_elapsed",
+    "path": "WaitScriptTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitScriptTime",
+   "name": "wst_time_elapsed_equal",
+   "state": {
+    "context_time_seconds": 7.0,
+    "seconds": 3.0,
+    "world_time_seconds": 10.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "skip_requested": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R"
+    ],
+    "decision": "skipped",
+    "path": "WaitNext",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitNext",
+   "name": "wn_skip",
+   "state": {
+    "event_payload_ready": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R"
+    ],
+    "decision": "guard_missing",
+    "path": "WaitNext",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitNext",
+   "name": "wn_guard_world_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_delegate_bind_ok": false,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "subscribe:W"
+    ],
+    "decision": "bind_failed",
+    "path": "WaitNext",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitNext",
+   "name": "wn_bind_failed",
+   "state": {
+    "event_payload_ready": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "subscribe:W"
+    ],
+    "decision": "payload_empty",
+    "path": "WaitNext",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitNext",
+   "name": "wn_payload_empty",
+   "state": {
+    "event_payload_ready": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "subscribe:W",
+     "arm_wait",
+     "resolve_target"
+    ],
+    "decision": "armed",
+    "path": "WaitNext",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitNext",
+   "name": "wn_armed",
+   "state": {
+    "event_payload_ready": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:WaitEvent"
+    ],
+    "decision": "context_missing",
+    "path": "WaitEvent",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitEvent",
+   "name": "we_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitEvent"
+    ],
+    "decision": "no_tag",
+    "path": "WaitEvent",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitEvent",
+   "name": "we_no_tag",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitEvent"
+    ],
+    "decision": "no_event_object",
+    "path": "WaitEvent",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitEvent",
+   "name": "we_no_event_object",
+   "state": {
+    "has_tag": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "event_object_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitEvent",
+     "subscribe:W"
+    ],
+    "decision": "no_event",
+    "path": "WaitEvent",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitEvent",
+   "name": "we_no_event",
+   "state": {
+    "event_received": false,
+    "has_tag": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "event_object_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitEvent",
+     "subscribe:W",
+     "arm_wait"
+    ],
+    "decision": "armed",
+    "path": "WaitEvent",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 5.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitEvent",
+   "name": "we_armed",
+   "state": {
+    "event_received": true,
+    "has_tag": true,
+    "max_wait_seconds": 5.0
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:WaitChoice"
+    ],
+    "decision": "context_missing",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitChoice",
+   "name": "wc_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice"
+    ],
+    "decision": "world_missing",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitChoice",
+   "name": "wc_world_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice"
+    ],
+    "decision": "no_choices",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitChoice",
+   "name": "wc_no_choices",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice"
+    ],
+    "decision": "widget_missing",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitChoice",
+   "name": "wc_widget_missing",
+   "state": {
+    "choices_count": 2
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice"
+    ],
+    "decision": "widget_invalid",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitChoice",
+   "name": "wc_widget_invalid",
+   "state": {
+    "choices_count": 2
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_delegate_bind_ok": false,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "bind_widget_event"
+    ],
+    "decision": "bind_failed",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitChoice",
+   "name": "wc_bind_failed",
+   "state": {
+    "choices_count": 2
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "skip_requested": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "select_skip_index",
+     "bind_widget_event",
+     "arm_wait",
+     "widget_call",
+     "cleanup:selected"
+    ],
+    "decision": "selected",
+    "path": "WaitChoice",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitChoice",
+   "name": "wc_selected_skip",
+   "state": {
+    "choices_count": 2,
+    "choices_selected": true,
+    "max_wait_seconds": 5.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "select_default",
+     "bind_widget_event",
+     "arm_wait",
+     "widget_call",
+     "notify_cancel_reason",
+     "complete_wait"
+    ],
+    "decision": "canceled",
+    "path": "WaitChoice",
+    "return_value": true,
+    "wait": {
+     "completion_flag": true,
+     "completion_notified": true,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitChoice",
+   "name": "wc_canceled",
+   "state": {
+    "cancel_reason": 3,
+    "choice_canceled": true,
+    "choices_count": 2,
+    "max_wait_seconds": 5.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "bind_widget_event",
+     "arm_wait",
+     "widget_call"
+    ],
+    "decision": "widget_result",
+    "path": "WaitChoice",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 5.0,
+     "world_bound": true
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitChoice",
+   "name": "wc_widget_result_timer",
+   "state": {
+    "choices_count": 1,
+    "max_wait_seconds": 5.0,
+    "wait_timer_fired": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_context_present": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "select_default",
+     "bind_widget_event",
+     "arm_wait",
+     "widget_call"
+    ],
+    "decision": "widget_result",
+    "path": "WaitChoice",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitChoice",
+   "name": "wc_widget_result_bool",
+   "state": {
+    "choices_count": 1,
+    "widget_call_true": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "bind_widget_event",
+     "arm_wait",
+     "widget_call",
+     "cancel_wait",
+     "notify_owner"
+    ],
+    "decision": "waiting",
+    "path": "WaitChoice",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitChoice",
+   "name": "wc_waiting",
+   "state": {
+    "choices_count": 1,
+    "max_wait_seconds": 2.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "widget_class_valid": true,
+    "widget_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitChoice",
+     "bind_widget_event",
+     "arm_wait",
+     "widget_call",
+     "cleanup:selected"
+    ],
+    "decision": "selected",
+    "path": "WaitChoice",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitChoiceWithHelp",
+   "name": "wch_selected_same_handler",
+   "state": {
+    "choices_count": 1,
+    "choices_selected": true,
+    "max_wait_seconds": 1.0
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm"
+    ],
+    "decision": "context_missing",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm"
+    ],
+    "decision": "world_missing",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_world_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm"
+    ],
+    "decision": "no_active_dialogue",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_no_active_dialogue",
+   "state": {}
+  },
+  {
+   "context": {
+    "active_dialogue_class_valid": false,
+    "active_dialogue_widget_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm"
+    ],
+    "decision": "class_invalid",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_class_invalid",
+   "state": {}
+  },
+  {
+   "context": {
+    "active_dialogue_class_valid": true,
+    "active_dialogue_widget_present": true,
+    "confirm_world_bind_ok": false,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm"
+    ],
+    "decision": "world_bind_failed",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_world_bind_failed",
+   "state": {}
+  },
+  {
+   "context": {
+    "active_dialogue_class_valid": true,
+    "active_dialogue_widget_present": true,
+    "context_present": true,
+    "widget_delegate_bind_ok": false,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm",
+     "set_widget_flag",
+     "update_dialogs",
+     "bind_delegate"
+    ],
+    "decision": "bind_failed",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_bind_failed",
+   "state": {}
+  },
+  {
+   "context": {
+    "active_dialogue_class_valid": true,
+    "active_dialogue_widget_present": true,
+    "confirm_optional_owner_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm",
+     "set_widget_flag",
+     "update_dialogs",
+     "bind_delegate",
+     "bind_owner",
+     "arm_wait",
+     "confirm_show"
+    ],
+    "decision": "pending",
+    "path": "WaitConfirm",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_pending",
+   "state": {}
+  },
+  {
+   "context": {
+    "active_dialogue_class_valid": true,
+    "active_dialogue_widget_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm",
+     "set_widget_flag",
+     "update_dialogs",
+     "bind_delegate",
+     "arm_wait",
+     "confirm_show",
+     "complete_wait"
+    ],
+    "decision": "confirmed",
+    "path": "WaitConfirm",
+    "return_value": true,
+    "wait": {
+     "completion_flag": true,
+     "completion_notified": true,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_confirmed",
+   "state": {
+    "confirm_success": true
+   }
+  },
+  {
+   "context": {
+    "active_dialogue_class_valid": true,
+    "active_dialogue_widget_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitConfirm",
+     "set_widget_flag",
+     "update_dialogs",
+     "bind_delegate",
+     "arm_wait",
+     "confirm_show",
+     "notify_cancel_reason",
+     "complete_wait"
+    ],
+    "decision": "canceled",
+    "path": "WaitConfirm",
+    "return_value": true,
+    "wait": {
+     "completion_flag": true,
+     "completion_notified": true,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    },
+    "widget_event_subscribed": true
+   },
+   "handler": "WaitConfirm",
+   "name": "wcf_canceled",
+   "state": {
+    "confirm_cancel": true,
+    "confirm_cancel_reason": 2
+   }
+  },
+  {
+   "context": {
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime"
+    ],
+    "decision": "skipped",
+    "path": "WaitMovieTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_skipped",
+   "state": {}
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime"
+    ],
+    "decision": "movie_missing",
+    "path": "WaitMovieTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_movie_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "movie_object_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime"
+    ],
+    "decision": "player_missing",
+    "path": "WaitMovieTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_player_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "movie_object_present": true,
+    "movie_player_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime"
+    ],
+    "decision": "not_ticking",
+    "path": "WaitMovieTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_not_ticking",
+   "state": {}
+  },
+  {
+   "context": {
+    "movie_object_present": true,
+    "movie_player_present": true,
+    "movie_ticking": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime"
+    ],
+    "decision": "elapsed",
+    "path": "WaitMovieTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_elapsed_equal",
+   "state": {
+    "movie_elapsed_ticks": 10000000,
+    "seconds": 1.0
+   }
+  },
+  {
+   "context": {
+    "movie_object_present": true,
+    "movie_player_present": true,
+    "movie_ticking": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime"
+    ],
+    "decision": "world_missing",
+    "path": "WaitMovieTime",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_world_missing",
+   "state": {
+    "movie_elapsed_ticks": 1000000,
+    "seconds": 1.0
+   }
+  },
+  {
+   "context": {
+    "movie_object_present": true,
+    "movie_player_present": true,
+    "movie_ticking": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitMovieTime",
+     "bind_timer"
+    ],
+    "decision": "armed",
+    "path": "WaitMovieTime",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 5.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitMovieTime",
+   "name": "wmt_armed",
+   "state": {
+    "max_wait_seconds": 5.0,
+    "movie_elapsed_ticks": 5000000,
+    "seconds": 2.0
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "clear_fields"
+    ],
+    "decision": "world_missing",
+    "path": "WaitFullscreenMovie",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitFullscreenMovie",
+   "name": "wfm_world_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "clear_fields"
+    ],
+    "decision": "movie_missing",
+    "path": "WaitFullscreenMovie",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitFullscreenMovie",
+   "name": "wfm_movie_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "fullscreen_movie_object_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "clear_fields"
+    ],
+    "decision": "movie_id_zero",
+    "path": "WaitFullscreenMovie",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitFullscreenMovie",
+   "name": "wfm_movie_id_zero",
+   "state": {
+    "movie_id": 0
+   }
+  },
+  {
+   "context": {
+    "fullscreen_movie_object_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "clear_fields",
+     "bind_delegate"
+    ],
+    "decision": "armed",
+    "path": "WaitFullscreenMovie",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 5.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitFullscreenMovie",
+   "name": "wfm_armed",
+   "state": {
+    "max_wait_seconds": 5.0,
+    "movie_id": 42
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:WaitPickKeyItems"
+    ],
+    "decision": "guard_missing",
+    "path": "WaitPickKeyItems",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitPickKeyItems",
+   "name": "wpki_guard_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitPickKeyItems"
+    ],
+    "decision": "selection_missing",
+    "path": "WaitPickKeyItems",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitPickKeyItems",
+   "name": "wpki_selection_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitPickKeyItems"
+    ],
+    "decision": "no_items",
+    "path": "WaitPickKeyItems",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitPickKeyItems",
+   "name": "wpki_no_items",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitPickKeyItems"
+    ],
+    "decision": "no_resolved_items",
+    "path": "WaitPickKeyItems",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitPickKeyItems",
+   "name": "wpki_no_resolved_items",
+   "state": {
+    "items_count": 2,
+    "resolved_item_count": 0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "widget_delegate_bind_ok": false,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitPickKeyItems",
+     "resolve_items"
+    ],
+    "decision": "bind_failed",
+    "path": "WaitPickKeyItems",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitPickKeyItems",
+   "name": "wpki_bind_failed",
+   "state": {
+    "items_count": 2,
+    "resolved_item_count": 2
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitPickKeyItems",
+     "resolve_items",
+     "arm_wait"
+    ],
+    "decision": "armed",
+    "path": "WaitPickKeyItems",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 4.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitPickKeyItems",
+   "name": "wpki_armed",
+   "state": {
+    "items_count": 2,
+    "max_wait_seconds": 4.0,
+    "resolved_item_count": 2
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass"
+    ],
+    "decision": "context_missing",
+    "path": "WaitSelectGlass",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass"
+    ],
+    "decision": "selection_missing",
+    "path": "WaitSelectGlass",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_selection_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass",
+     "setup_selection"
+    ],
+    "decision": "placement_missing",
+    "path": "WaitSelectGlass",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_placement_missing",
+   "state": {
+    "placement_handler_present": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass",
+     "setup_selection"
+    ],
+    "decision": "placement_invalid",
+    "path": "WaitSelectGlass",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_placement_invalid",
+   "state": {
+    "placement_class_valid": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass",
+     "setup_selection",
+     "arm_wait"
+    ],
+    "decision": "no_candidates",
+    "path": "WaitSelectGlass",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_no_candidates",
+   "state": {
+    "max_wait_seconds": 2.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass",
+     "setup_selection",
+     "arm_wait"
+    ],
+    "decision": "rejected",
+    "path": "WaitSelectGlass",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_rejected",
+   "state": {
+    "candidate_glasses_present": true,
+    "max_wait_seconds": 2.0,
+    "selection_rejected": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass",
+     "setup_selection",
+     "arm_wait",
+     "select_active"
+    ],
+    "decision": "matched",
+    "path": "WaitSelectGlass",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 2.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_matched",
+   "state": {
+    "active_glass_match": true,
+    "candidate_glasses_present": true,
+    "max_wait_seconds": 2.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "selection_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:WaitSelectGlass",
+     "setup_selection",
+     "arm_wait",
+     "request_select"
+    ],
+    "decision": "requested",
+    "path": "WaitSelectGlass",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 2.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitSelectGlass",
+   "name": "wsg_requested",
+   "state": {
+    "active_glass_match": false,
+    "candidate_glasses_present": true,
+    "max_wait_seconds": 2.0
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "viewport_missing",
+    "path": "WaitCameraFade",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitCameraFade",
+   "name": "wcfd_viewport_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "skip_requested": true,
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "skipped",
+    "path": "WaitCameraFade",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitCameraFade",
+   "name": "wcfd_skipped",
+   "state": {}
+  },
+  {
+   "context": {
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "fade_layer_disabled",
+    "path": "WaitCameraFade",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitCameraFade",
+   "name": "wcfd_layer_disabled",
+   "state": {}
+  },
+  {
+   "context": {
+    "viewport_fade_layer_enabled": true,
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "fade_inactive",
+    "path": "WaitCameraFade",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitCameraFade",
+   "name": "wcfd_inactive",
+   "state": {}
+  },
+  {
+   "context": {
+    "viewport_fade_active": true,
+    "viewport_fade_layer_enabled": true,
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [
+     "complete_no_world"
+    ],
+    "decision": "no_world",
+    "path": "WaitCameraFade",
+    "return_value": true,
+    "wait": {
+     "completion_flag": true,
+     "completion_notified": true,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "WaitCameraFade",
+   "name": "wcfd_no_world",
+   "state": {
+    "max_wait_seconds": 3.0
+   }
+  },
+  {
+   "context": {
+    "viewport_fade_active": true,
+    "viewport_fade_layer_enabled": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "bind_timer"
+    ],
+    "decision": "armed",
+    "path": "WaitCameraFade",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 3.0,
+     "world_bound": true
+    }
+   },
+   "handler": "WaitCameraFade",
+   "name": "wcfd_armed",
+   "state": {
+    "max_wait_seconds": 3.0
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_existing_active": true,
+    "skip_requested": false
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "cleanup_existing"
+    ],
+    "decision": "existing_active",
+    "path": "Dialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_cleanup_existing_active",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_existing_active": false,
+    "skip_requested": false
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "cleanup_existing",
+     "finish_other_dialogue"
+    ],
+    "decision": "context_missing",
+    "path": "Dialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_cleanup_then_ctx_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R"
+    ],
+    "decision": "context_missing",
+    "path": "Dialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R"
+    ],
+    "decision": "widget_context_missing",
+    "path": "Dialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_widget_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_callbacks_bind_ok": false,
+    "dialogue_context_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "setup_speech"
+    ],
+    "decision": "bind_failed",
+    "path": "Dialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_bind_failed",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_text_object_present": false,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "setup_speech",
+     "reset:N"
+    ],
+    "decision": "text_missing",
+    "path": "Dialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_text_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_text_object_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "setup_speech",
+     "start_text"
+    ],
+    "decision": "started",
+    "path": "Dialogue",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_started",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_existing_active": false,
+    "dialogue_global_active": true,
+    "dialogue_text_object_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "cleanup_existing",
+     "finish_other_dialogue",
+     "setup_speech",
+     "start_text"
+    ],
+    "decision": "started",
+    "path": "Dialogue",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "Dialogue",
+   "name": "dlg_global_cleanup_started",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_text_object_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "setup_speech",
+     "start_text"
+    ],
+    "decision": "started",
+    "path": "Dialogue",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "DialogueNoVoice",
+   "name": "dlnv_started_shared",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_text_object_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "reset:R",
+     "setup_speech",
+     "start_text"
+    ],
+    "decision": "started",
+    "path": "Dialogue",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "VoiceSyncDialogue",
+   "name": "vsd_started_shared",
+   "state": {}
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "context_missing",
+    "path": "ChoiceDialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "ChoiceDialogue",
+   "name": "cd_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "dialogue_context_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "target_missing",
+    "path": "ChoiceDialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "ChoiceDialogue",
+   "name": "cd_target_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "dialogue_context_present": true,
+    "dialogue_target_present": true,
+    "dialogue_target_rejected": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "target_rejected",
+    "path": "ChoiceDialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "ChoiceDialogue",
+   "name": "cd_target_rejected",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_target_present": true,
+    "dialogue_text_object_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "acquire_target",
+     "reset:R",
+     "setup_speech",
+     "start_text"
+    ],
+    "decision": "tail_started",
+    "path": "ChoiceDialogue",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "ChoiceDialogue",
+   "name": "cd_tail_started",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_target_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "acquire_target",
+     "reset:R"
+    ],
+    "decision": "tail_widget_context_missing",
+    "path": "ChoiceDialogue",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "ChoiceDialogue",
+   "name": "cd_tail_widget_ctx_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "dialogue_context_present": true,
+    "dialogue_target_present": true,
+    "dialogue_text_object_present": true,
+    "dialogue_widget_context_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "acquire_target",
+     "reset:R",
+     "setup_speech",
+     "start_text"
+    ],
+    "decision": "tail_started",
+    "path": "ChoiceDialogue",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "AcceptDialogue",
+   "name": "ad_tail_started_shared",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "sound_unresolved",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_sound_unresolved",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound"
+    ],
+    "decision": "skip_noop",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_skip_noop",
+   "state": {
+    "sound_resolved": true
+   }
+  },
+  {
+   "context": {
+    "audio_present": false
+   },
+   "expected": {
+    "calls": [
+     "query_sound"
+    ],
+    "decision": "audio_missing",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_audio_missing",
+   "state": {
+    "sound_resolved": true
+   }
+  },
+  {
+   "context": {
+    "audio_handle_ok": false,
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound"
+    ],
+    "decision": "handle_missing",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_handle_missing",
+   "state": {
+    "sound_resolved": true
+   }
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound",
+     "acquire_handle",
+     "play_simple",
+     "attach_handle_cleanup"
+    ],
+    "decision": "issued",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_play_simple",
+   "state": {
+    "sound_resolved": true,
+    "volume": 0.0
+   }
+  },
+  {
+   "context": {
+    "audio_handle_ok": false,
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound",
+     "play_advanced"
+    ],
+    "decision": "issued",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_play_advanced_keep",
+   "state": {
+    "has_name": true,
+    "keep_after_script_end": true,
+    "sound_resolved": true,
+    "volume": 1.0
+   }
+  },
+  {
+   "context": {
+    "audio_present": true,
+    "skip_requested": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound",
+     "acquire_handle",
+     "play_advanced",
+     "attach_handle_cleanup"
+    ],
+    "decision": "issued",
+    "path": "PlaySE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySE",
+   "name": "pse_skip_playing_advanced",
+   "state": {
+    "sound_is_playing": true,
+    "sound_resolved": true,
+    "volume": 0.0
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "audio_missing",
+    "path": "StopSE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StopSE",
+   "name": "sse_audio_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "stop_se"
+    ],
+    "decision": "issued",
+    "path": "StopSE",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StopSE",
+   "name": "sse_issued",
+   "state": {}
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "audio_missing",
+    "path": "PlayBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayBGM",
+   "name": "pbgm_audio_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "sound_unresolved",
+    "path": "PlayBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayBGM",
+   "name": "pbgm_sound_unresolved",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_handle_ok": false,
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound"
+    ],
+    "decision": "handle_missing",
+    "path": "PlayBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayBGM",
+   "name": "pbgm_handle_missing",
+   "state": {
+    "sound_resolved": true
+   }
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound",
+     "play_bgm"
+    ],
+    "decision": "issued",
+    "path": "PlayBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayBGM",
+   "name": "pbgm_issued",
+   "state": {
+    "bgm_fade_in_time": 2.0,
+    "bgm_fade_out_time": 1.0,
+    "sound_resolved": true
+   }
+  },
+  {
+   "context": {
+    "audio_handle_ok": false,
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "query_sound",
+     "play_bgm"
+    ],
+    "decision": "issued",
+    "path": "PlayBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayBGM",
+   "name": "pbgm_issued_keep",
+   "state": {
+    "bgm_keep_after_script_end": true,
+    "sound_resolved": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "audio_missing",
+    "path": "StopBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StopBGM",
+   "name": "sbgm_audio_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "stop_bgm"
+    ],
+    "decision": "issued",
+    "path": "StopBGM",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StopBGM",
+   "name": "sbgm_issued",
+   "state": {}
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "audio_missing",
+    "path": "SetBGMVolume",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "SetBGMVolume",
+   "name": "sbv_audio_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_handle_ok": false,
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "handle_missing",
+    "path": "SetBGMVolume",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "SetBGMVolume",
+   "name": "sbv_handle_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "audio_present": true
+   },
+   "expected": {
+    "calls": [
+     "acquire_handle",
+     "set_volume"
+    ],
+    "decision": "applied",
+    "path": "SetBGMVolume",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "SetBGMVolume",
+   "name": "sbv_applied",
+   "state": {
+    "duration": 1.0,
+    "volume": 0.5,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "audio_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "acquire_handle",
+     "set_volume"
+    ],
+    "decision": "armed",
+    "path": "SetBGMVolume",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 1.0,
+     "world_bound": true
+    }
+   },
+   "handler": "SetBGMVolume",
+   "name": "sbv_armed",
+   "state": {
+    "duration": 1.0,
+    "volume": 0.5,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "audio_present": true,
+    "skip_requested": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "acquire_handle",
+     "set_volume"
+    ],
+    "decision": "applied",
+    "path": "SetBGMVolume",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "SetBGMVolume",
+   "name": "sbv_skip_duration_zero",
+   "state": {
+    "duration": 1.0,
+    "volume": 0.5,
+    "wait": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim"
+    ],
+    "decision": "context_missing",
+    "path": "PlayFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayFamAnim",
+   "name": "pfa_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim"
+    ],
+    "decision": "anim_context_missing",
+    "path": "PlayFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayFamAnim",
+   "name": "pfa_anim_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim"
+    ],
+    "decision": "anim_unresolved",
+    "path": "PlayFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayFamAnim",
+   "name": "pfa_anim_unresolved",
+   "state": {}
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim",
+     "setup_class_anim"
+    ],
+    "decision": "handle_missing",
+    "path": "PlayFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlayFamAnim",
+   "name": "pfa_handle_missing",
+   "state": {
+    "anim_handle_valid": false,
+    "anim_resolved": true
+   }
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim",
+     "setup_special_anim",
+     "bind_anim_callbacks",
+     "play_anim"
+    ],
+    "decision": "armed",
+    "path": "PlayFamAnim",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 30.0,
+     "world_bound": true
+    }
+   },
+   "handler": "PlayFamAnim",
+   "name": "pfa_armed_wait_false_special",
+   "state": {
+    "anim_resolved": true,
+    "anim_type_special": true,
+    "max_wait_seconds": 30.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim",
+     "setup_class_anim",
+     "bind_anim_callbacks",
+     "play_anim"
+    ],
+    "decision": "armed",
+    "path": "PlayFamAnim",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 32.0,
+     "world_bound": true
+    }
+   },
+   "handler": "PlayFamAnim",
+   "name": "pfa_armed_wait_true_hold",
+   "state": {
+    "anim_resolved": true,
+    "hold_first_frame": 2.0,
+    "max_wait_seconds": 30.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim",
+     "setup_class_anim",
+     "bind_anim_callbacks",
+     "play_anim"
+    ],
+    "decision": "armed",
+    "path": "PlayFamAnim",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 5.0,
+     "world_bound": true
+    }
+   },
+   "handler": "PlayFamAnimNoVoice",
+   "name": "pfanv_armed_shared",
+   "state": {
+    "anim_resolved": true,
+    "max_wait_seconds": 5.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim",
+     "setup_class_anim",
+     "bind_anim_callbacks",
+     "play_anim"
+    ],
+    "decision": "armed",
+    "path": "PlayFamAnim",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 5.0,
+     "world_bound": true
+    }
+   },
+   "handler": "PlayFamAnimKeepCamera",
+   "name": "pfakc_armed_shared",
+   "state": {
+    "anim_resolved": true,
+    "max_wait_seconds": 5.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "context_missing",
+    "path": "PlaySearchFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySearchFamAnim",
+   "name": "psfa_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "search_anim_unavailable",
+    "path": "PlaySearchFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySearchFamAnim",
+   "name": "psfa_subsystem_unavailable",
+   "state": {}
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true,
+    "search_anim_subsystem_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim"
+    ],
+    "decision": "tail_anim_unresolved",
+    "path": "PlaySearchFamAnim",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "PlaySearchFamAnim",
+   "name": "psfa_tail_anim_unresolved",
+   "state": {
+    "anim_resolved": false
+   }
+  },
+  {
+   "context": {
+    "anim_context_present": true,
+    "context_present": true,
+    "search_anim_subsystem_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "reset:PlayFamAnim",
+     "setup_class_anim",
+     "bind_anim_callbacks",
+     "play_anim"
+    ],
+    "decision": "tail_armed",
+    "path": "PlaySearchFamAnim",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 6.5,
+     "world_bound": true
+    }
+   },
+   "handler": "PlaySearchFamAnim",
+   "name": "psfa_tail_armed",
+   "state": {
+    "anim_resolved": true,
+    "hold_first_frame": 1.5,
+    "max_wait_seconds": 5.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "context_missing",
+    "path": "FadeIn",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "viewport_missing",
+    "path": "FadeIn",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_viewport_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_fade_layer_enabled": true,
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [
+     "immediate_fade"
+    ],
+    "decision": "immediate",
+    "path": "FadeIn",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_layer_immediate",
+   "state": {
+    "duration": 0.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_fade_layer_enabled": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_start",
+     "notify_owner"
+    ],
+    "decision": "applied",
+    "path": "FadeIn",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_layer_not_wait",
+   "state": {
+    "duration": 2.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "fade_object_present": true,
+    "fade_object_valid": true,
+    "viewport_fade_layer_enabled": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_object_update",
+     "fade_start"
+    ],
+    "decision": "armed",
+    "path": "FadeIn",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 2.0,
+     "world_bound": true
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_layer_armed",
+   "state": {
+    "duration": 2.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [
+     "immediate_fade"
+    ],
+    "decision": "immediate",
+    "path": "FadeIn",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_no_layer_immediate",
+   "state": {
+    "duration": 0.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "not_waiting",
+    "path": "FadeIn",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_no_layer_not_waiting",
+   "state": {
+    "duration": 2.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "armed",
+    "path": "FadeIn",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 2.0,
+     "world_bound": true
+    }
+   },
+   "handler": "FadeIn",
+   "name": "fi_no_layer_armed",
+   "state": {
+    "duration": 2.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "context_missing",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_context_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "viewport_missing",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_viewport_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [],
+    "decision": "fade_object_missing",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_nonblack_missing_fadeobj",
+   "state": {
+    "color": 16711680,
+    "duration": 1.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "fade_object_present": true,
+    "fade_object_valid": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_object_nonblack"
+    ],
+    "decision": "armed",
+    "path": "FadeOut",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 2.0,
+     "world_bound": true
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_nonblack_armed",
+   "state": {
+    "color": 16711680,
+    "duration": 2.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "fade_object_present": true,
+    "fade_object_valid": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_object_nonblack"
+    ],
+    "decision": "applied",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_nonblack_not_wait",
+   "state": {
+    "color": 16711680,
+    "duration": 2.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_start_black",
+     "notify_owner",
+     "immediate_fade"
+    ],
+    "decision": "immediate",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_black_immediate",
+   "state": {
+    "color": 4278190080,
+    "duration": 0.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_start_black",
+     "notify_owner"
+    ],
+    "decision": "applied",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_black_applied_not_wait",
+   "state": {
+    "color": 4278190080,
+    "duration": 2.0,
+    "wait": false
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "fade_object_present": true,
+    "fade_object_valid": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_object_update",
+     "fade_start_black"
+    ],
+    "decision": "armed",
+    "path": "FadeOut",
+    "return_value": true,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": true,
+     "timer_seconds": 2.0,
+     "world_bound": true
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_black_armed",
+   "state": {
+    "color": 4278190080,
+    "duration": 2.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {
+    "context_present": true,
+    "skip_requested": true,
+    "viewport_present": true,
+    "world_present": true
+   },
+   "expected": {
+    "calls": [
+     "fade_start_black",
+     "notify_owner",
+     "immediate_fade"
+    ],
+    "decision": "immediate",
+    "path": "FadeOut",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "FadeOut",
+   "name": "fo_skip_duration_zero",
+   "state": {
+    "color": 4278190080,
+    "duration": 2.0,
+    "wait": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "subsystem_missing",
+    "path": "StartMainGame",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StartMainGame",
+   "name": "smg_subsystem_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "main_game_subsystem_present": true
+   },
+   "expected": {
+    "calls": [
+     "start_main_game"
+    ],
+    "decision": "issued",
+    "path": "StartMainGame",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StartMainGame",
+   "name": "smg_issued",
+   "state": {
+    "event_scene": true
+   }
+  },
+  {
+   "context": {},
+   "expected": {
+    "calls": [],
+    "decision": "subsystem_missing",
+    "path": "StartSearchMode",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StartSearchMode",
+   "name": "ssm_subsystem_missing",
+   "state": {}
+  },
+  {
+   "context": {
+    "context_present": true,
+    "search_subsystem_present": true
+   },
+   "expected": {
+    "calls": [
+     "start_search_mode"
+    ],
+    "decision": "issued",
+    "path": "StartSearchMode",
+    "return_value": false,
+    "wait": {
+     "completion_flag": false,
+     "completion_notified": false,
+     "timer_armed": false,
+     "timer_seconds": 0.0,
+     "world_bound": false
+    }
+   },
+   "handler": "StartSearchMode",
+   "name": "ssm_issued",
+   "state": {
+    "event_scene": false,
+    "win_flag": true
+   }
+  }
+ ],
+ "schema": "dgps4.bcs_handler_vectors/1",
+ "source_hashes": {
+  "algorithm": "sha256",
+  "builder": {
+   "bytes": 73668,
+   "path": "tools/gameplay/gen_bcs_handler_vectors.py",
+   "sha256": "3be8bd7b1989f4f15d3de7c262dfc480a843cb3054e2d156e970259cf9ebe3ff"
+  },
+  "committed_inputs": {
+   "analysis/gameplay/event_scripts_decoded.json": {
+    "bytes": 3447156,
+    "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c"
+   },
+   "analysis/gameplay/eventscript_vm_recovered.json": {
+    "bytes": 2510589,
+    "sha256": "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642"
+   }
+  }
+ },
+ "task": "p17",
+ "wait_operations": [
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": false,
+    "timer_armed": true,
+    "timer_seconds": 5.0,
+    "world_bound": true
+   },
+   "name": "arm_positive_with_world",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 5.0,
+     "world_valid": true
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": false,
+    "timer_armed": false,
+    "timer_seconds": 0.0,
+    "world_bound": false
+   },
+   "name": "arm_zero_clears_timer",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 0.0,
+     "world_valid": true
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": false,
+    "timer_armed": false,
+    "timer_seconds": 0.0,
+    "world_bound": false
+   },
+   "name": "arm_negative_clears_timer",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": -1.0,
+     "world_valid": true
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": false,
+    "timer_armed": false,
+    "timer_seconds": 0.0,
+    "world_bound": false
+   },
+   "name": "arm_positive_without_world",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 5.0,
+     "world_valid": false
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": false,
+    "timer_armed": false,
+    "timer_seconds": 0.0,
+    "world_bound": false
+   },
+   "name": "arm_then_cancel",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 5.0,
+     "world_valid": true
+    },
+    {
+     "op": "cancel"
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": true,
+    "completion_notified": true,
+    "timer_armed": false,
+    "timer_seconds": 0.0,
+    "world_bound": false
+   },
+   "name": "arm_then_complete_twice",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 5.0,
+     "world_valid": true
+    },
+    {
+     "op": "complete"
+    },
+    {
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": true,
+    "completion_notified": true,
+    "timer_armed": false,
+    "timer_seconds": 0.0,
+    "world_bound": false
+   },
+   "name": "complete_twice_without_arm",
+   "ops": [
+    {
+     "op": "complete"
+    },
+    {
+     "op": "complete"
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": false,
+    "timer_armed": true,
+    "timer_seconds": 2.0,
+    "world_bound": true
+   },
+   "name": "arm_then_rearm",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 5.0,
+     "world_valid": true
+    },
+    {
+     "op": "arm",
+     "seconds": 2.0,
+     "world_valid": true
+    }
+   ]
+  },
+  {
+   "expected": {
+    "completion_flag": false,
+    "completion_notified": true,
+    "timer_armed": true,
+    "timer_seconds": 3.0,
+    "world_bound": true
+   },
+   "name": "arm_complete_rearm",
+   "ops": [
+    {
+     "op": "arm",
+     "seconds": 5.0,
+     "world_valid": true
+    },
+    {
+     "op": "complete"
+    },
+    {
+     "op": "arm",
+     "seconds": 3.0,
+     "world_valid": true
+    }
+   ]
+  }
+ ],
+ "wait_skip": [
+  {
+   "context": {
+    "context_present": true,
+    "skip_requested": true
+   },
+   "expected": true,
+   "name": "skip_context_present"
+  },
+  {
+   "context": {
+    "context_present": false,
+    "skip_requested": true
+   },
+   "expected": false,
+   "name": "skip_context_missing"
+  },
+  {
+   "context": {
+    "context_present": true,
+    "skip_requested": false
+   },
+   "expected": false,
+   "name": "skip_flag_clear"
+  },
+  {
+   "context": {
+    "context_present": false,
+    "skip_requested": false
+   },
+   "expected": false,
+   "name": "skip_both_false"
+  }
+ ]
+}

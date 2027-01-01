@@ -2,8 +2,10 @@
 //
 // AppScene owns the d04 renderer presentation helpers for the host shell:
 //   * a dg::ui::D04RenderSink (alpha-blended pixel-space quads)
-//   * a dg::ui::TextRenderer with an empty FontStack (deterministic embedded
-//     bitmap fallback font; no game font binaries are required)
+//   * a dg::ui::TextRenderer backed by real TrueType/OpenType faces loaded
+//     from the host font stack (discover_system_fonts / DG_UI_FONT_*); there
+//     is no substitute bitmap font, so initialization fails explicitly when
+//     no real face can be loaded
 //   * solid-rect + text helpers and a state-colored card used for boot states
 //     (via the state-machine render observer) and app states (owned render()).
 //
@@ -41,7 +43,8 @@ struct SceneFrameStats {
 class AppScene {
  public:
   AppScene(dg::render::Renderer& renderer, std::uint32_t width,
-           std::uint32_t height);
+           std::uint32_t height,
+           const std::vector<std::string>& font_specs = {});
   ~AppScene();
 
   AppScene(const AppScene&) = delete;

@@ -51,3 +51,15 @@ else()
 endif()
 
 add_test(NAME ps4_video_presenter_host COMMAND dg_ps4_video_presenter_tests)
+
+# Task p34: randomized bit-exact parity test for the optimized software
+# rasterizer against a scalar reference implementation.
+add_executable(dg_software_backend_parity_tests test_software_backend_parity.cpp)
+target_link_libraries(dg_software_backend_parity_tests PRIVATE dg_render)
+if(MSVC)
+  target_compile_options(dg_software_backend_parity_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_software_backend_parity_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(NAME software_backend_parity_host COMMAND dg_software_backend_parity_tests)

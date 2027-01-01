@@ -1,9 +1,28 @@
 # PS4 packaging and launch path (unsigned homebrew)
 
-Status: research complete and host-verified (2026-12-29, agent-47, task `c04`).
-This document describes the current **unsigned / fake-PKG** PS4 path for our clean-room port:
-compiled OpenOrbis ELF -> fSELF/OELF -> `eboot.bin` -> GP4 project -> fake `.pkg` -> install and
-launch on a GoldHEN-enabled PS4.
+> **Scope note (wave 5, reconciled by p94 on 2026-12-30T17:15Z).** `main` still
+> carries the historical wave-4 packaging pipeline described here. Wave-5
+> packaging tooling (`bundle_reference.py`, `release_split.py`, versioned
+> references), the bundle-v2 build and the full-mode PKG repack live on unmerged
+> branches `agent-31/p66`, `agent-46/p84`, `agent-4/p30` and `agent-51/p93`.
+> Two wave-5 **v2.0 prereleases are published and artifact-verified**:
+> `bundle-uniform720-v2` (102 assets, 2,564,463,802 B) and `ps4-fake-pkg-v2.0`
+> (7 assets, 2,574,936,406 B; joined PKG 2,574,843,904 B sha256
+> `9fa31ab5...`, magic `7f434e54`, validate 28/0, extract 106/106). However the
+> published PKG embeds the p21 GNM-ON ELF `796913c1...` without p29 device
+> markers or p28 runtime, so a **v2.1 repack (`p93`) is required**; the p85
+> final gate returned **BLOCKED** (15 blockers) and no final release exists.
+> See [RELEASE_NOTES.md](../RELEASE_NOTES.md) for exact hashes/commands and
+> [project_status.md](../project_status.md) for canonical status.
+
+Status: research complete and host-verified (2026-12-29, agent-47, task `c04`);
+reconciled to wave-5 v2.0/v2.1 packaging state by `p94`. This document
+describes the **unsigned / fake-PKG** PS4 path: compiled OpenOrbis ELF ->
+fSELF/OELF -> `eboot.bin` -> GP4 project -> fake `.pkg` -> install and launch
+on a GoldHEN-enabled PS4. The wave-5 package carries converted original assets
+(`.dgpack` packs + loose movies), the GNM runtime ELF, `.sb` shaders and the
+original-derived runtime metadata; raw original `.pak/.ucas/.utoc`/media stay
+in the RDP cache and are never committed.
 
 Evidence labels used below:
 
@@ -273,8 +292,17 @@ OpenOrbis `Building Homebrew.md` states: `icon0` must be a **512x512 PNG without
 24-bit PNG (not 32-bit). The upstream `samples/hello_world/sce_sys/icon0.png` measured here (Confirmed):
 83,082 bytes, PNG signature `89 50 4e 47 0d 0a 1a 0a`, IHDR width=512, height=512, bit depth=8, color type=2
 (truecolor RGB, no alpha), SHA-256 `f05a2231d10ac03296af14f1554788380e900a04242fa9215bb1cae2631dbf7d`.
-Use `color type 2` / 8-bit RGB for our clean-room icon. `pic0.png`, `pic1.png`, `snd0.at9` are optional
+Use `color type 2` / 8-bit RGB for the game icon. `pic0.png`, `pic1.png`, `snd0.at9` are optional
 recognized entries and were not exercised.
+
+**Wave-5 icon status (p94 audit, honest gap):** the published `ps4-fake-pkg-v2.0`
+`icon0.png` is 38,221 B, SHA-256
+`594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e`; it is
+generated procedurally by `scripts/ps4/ci/make_ps4_icon.py` unless `--icon`
+is supplied and is **not** final original-game branding. Supplying a real
+512x512 24-bit RGB `icon0` derived from original art is an explicit PENDING
+gap (tracked in the wave-5 gap reconciliation), not a claim of final
+branding.
 
 ### 2.3 Staging layout for Drunken Goddess Reflux (proposed)
 
@@ -472,12 +500,17 @@ These exist for payload development and should not be confused with the OpenOrbi
 - **SFO validation is shallow:** `Gp4Validator` only checks CONTENT_ID/TITLE_ID/CATEGORY basics; it does not
   verify `icon0.png` dimensions/format, presence of `eboot.bin`, presence of `sce_module` stubs, or
   `right.sprx`. The helper script adds icon/eboot checks and warnings.
-- **No original UE5 assets in package:** the package must contain only clean-room/redistributable runtime
-  assets. Original `.pak/.ucas/.utoc` and media remain in `C:\dgps4-cache\original` and are never staged or
-  committed. `.gitignore` excludes binary media extensions, so keep staging in an untracked build directory.
+- **Original UE5 files never staged raw:** raw original `.pak/.ucas/.utoc`, `.exe`, the shipping executable
+  and raw extracted media remain in `C:\dgps4-cache\original` and are never staged, committed or shipped.
+  Wave-5 packages contain only the port's converted payloads (`.dgpack` packs, loose MP4 movies converted from
+  the original videos, derived manifests) and the compiled runtime/shaders; historical wave-4 packages
+  contained prototype assets. `.gitignore` excludes binary media extensions, so keep staging in an untracked
+  build directory.
 - **Icon asset ownership:** `sce_sys/icon0.png` must be a real 512x512 24-bit RGB PNG without alpha; the
-  upstream sample icon is fine as a temporary smoke-test placeholder only, not as final branding. Final
-  clean-room art is an open supply item.
+  upstream sample icon is fine as a temporary smoke-test placeholder only, not as final branding. PKG v2.0's
+  icon is procedurally generated (`38,221 B`, sha256 `594aa72c...`) and is an explicit PENDING gap until a
+  real 512x512 RGB icon derived from original art is supplied; never claim final branding for the procedural
+  icon.
 - **Open questions for testers/integrators:**
   1. What exact PS4 model/firmware can testers provide, and is it within GoldHEN 2.4b18 support (<=11.00)?
   2. Which install route works on that console (Debug Settings Package Installer from USB vs Remote Package
@@ -486,8 +519,10 @@ These exist for payload development and should not be confused with the OpenOrbi
      (or the integrator-approved metadata)?
   4. Is `/App0/` (exact case) the correct runtime prefix for assets, and do open/read calls work under
      GoldHEN for our runtime libraries?
-  5. Does the clean-room runtime fit PS4 memory/GPU limits with the planned UE5-derived asset set? (Large
-     package and runtime performance remain unverified; coordinate with `c01`/`c02`/`c03`/`c05` etc.)
+  5. Does the wave-5 GNM runtime fit PS4 memory/GPU limits with the real converted UE5-derived asset set
+     (2,681 entries / 2,563,189,791 B payload in bundle v2)? Large-package runtime performance remains
+     unverified on console (p34 software-rasterizer parity only; console metrics PENDING; coordinate with
+     `p31`/`p34`/`p95`).
 
 ---
 

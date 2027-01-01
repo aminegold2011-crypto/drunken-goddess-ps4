@@ -1,0 +1,696 @@
+{
+  "schema": "dgps4.p29_verify/1",
+  "task": "p29",
+  "title": "p29 device markers, telemetry and 12-gate signoff wiring - independent verification",
+  "verified_by": "agent-19 (p85 S6)",
+  "generated_utc": "2026-12-30T13:56:04Z",
+  "repo": "C:\\dgps4-a19\\repo",
+  "git": {
+    "requested_ref": null,
+    "resolved_ref": null,
+    "head_sha": "b4cdd43c996259a14821763893b747446bc8d85f",
+    "branch": "agent-19/help-p85",
+    "commits_ahead_of_origin_main": 0,
+    "changed_files_vs_origin_main": [],
+    "available": true
+  },
+  "overall": "BLOCKED",
+  "exit_code": 3,
+  "summary": {
+    "PASS": 3,
+    "FAIL": 2,
+    "PENDING": 0,
+    "SKIP": 0,
+    "BLOCKED": 1
+  },
+  "checks": [
+    {
+      "id": "p29_report",
+      "title": "p29 task report deliverable exists and is well formed",
+      "status": "BLOCKED",
+      "path": "reports/tasks/p29.md",
+      "detail": "reports/tasks/p29.md is missing in the verified tree: p29 branch has not landed (or has not delivered its task report)."
+    },
+    {
+      "id": "selftests",
+      "title": "Offline device/marker/telemetry selftests pass",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "entries": [
+        {
+          "id": "device_selftest",
+          "script": "scripts/ps4/device/selftest.py",
+          "required": true,
+          "rc": 0,
+          "elapsed_s": 9.054,
+          "summary": "SELFTEST 90/90 checks passed",
+          "output_tail": "PASS probe_run:ingest_device_pass\nPASS probe_run:ingest_refuses_overwrite_without_force\nPASS probe_run:ingested_evidence_evaluates\nPASS static:ascii_and_syntax\nPASS static:no_secret_literals\nSELFTEST 90/90 checks passed",
+          "passed": 90,
+          "total": 90,
+          "status": "PASS"
+        },
+        {
+          "id": "marker_selftest",
+          "script": "scripts/ps4/device/marker_selftest.py",
+          "required": false,
+          "status": "SKIP",
+          "detail": "script absent from tree (p82 not merged)"
+        },
+        {
+          "id": "device_markers_validate_spec",
+          "script": "scripts/ps4/device/device_markers.py",
+          "required": false,
+          "status": "SKIP",
+          "detail": "script absent from tree (p82 not merged)"
+        },
+        {
+          "id": "probe_run_selftest",
+          "script": "scripts/ps4/device/probe_run.py",
+          "required": false,
+          "rc": 0,
+          "elapsed_s": 0.089,
+          "summary": "probe_run selftest: 18/18 checks passed",
+          "output_tail": "PASS parse.json_tamper_invalid\nPASS parse.garbage_invalid\nPASS plan.elf_validation\nPASS plan.elf_rejects_non_elf_and_missing\nPASS plan.deterministic_dry_run\nprobe_run selftest: 18/18 checks passed",
+          "passed": 18,
+          "total": 18,
+          "status": "PASS"
+        }
+      ],
+      "detail": "2 passed, 0 failed, 2 skipped"
+    },
+    {
+      "id": "evaluator_truth",
+      "title": "Frozen device evaluator honest pending/fail/tamper semantics",
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 1,
+      "cases": [
+        {
+          "id": "empty_run_is_pending_exit3",
+          "status": "PASS",
+          "expected": "rc=3 overall=pending pass=0 pending=10 manifest=missing",
+          "actual": "rc=3 overall=pending summary={'pass': 0, 'fail': 0, 'pending': 10, 'total': 10}"
+        },
+        {
+          "id": "require_manifest_missing_fails_exit2",
+          "status": "PASS",
+          "expected": "rc=2 overall=fail",
+          "actual": "rc=2 overall=fail manifest=missing"
+        },
+        {
+          "id": "signoff_strict_pending_exit3",
+          "status": "PASS",
+          "expected": "rc=3 PENDING in output",
+          "actual": "rc=3 pending_in_output=True"
+        },
+        {
+          "id": "evidence_manifest_roundtrip_and_tamper",
+          "status": "PASS",
+          "expected": "create rc=0; verify rc=0 ok=true; tamper rc=2 ok=false mismatched=1",
+          "actual": "create_rc=0 verify_rc=0 verify_ok=True tamper_rc=2 tamper_ok=False mismatched=1"
+        },
+        {
+          "id": "p82_synthetic_markers_evaluate_pass",
+          "status": "SKIP",
+          "expected": "device_markers.py present (p82 merged) and synthetic run evaluates pass",
+          "actual": "scripts/ps4/device/device_markers.py absent from candidate tree"
+        }
+      ],
+      "detail": "4 passed, 0 failed, 1 skipped"
+    },
+    {
+      "id": "emitter_contract",
+      "title": "Device marker emitters exist for every gate in PS4-reachable sources",
+      "status": "FAIL",
+      "passed": 7,
+      "failed": 5,
+      "requirements": [
+        {
+          "id": "boot_six_milestones",
+          "gate": 1,
+          "title": "PS4 entry emits all six startup milestones via RuntimeFacade -> telemetry",
+          "status": "PASS",
+          "detail": "six milestones wired",
+          "problems": []
+        },
+        {
+          "id": "gnm_firstlight_markers",
+          "gate": 2,
+          "title": "dg_ps4_firstlight emits RESULT PASS/FAIL + frame presented line",
+          "status": "PASS",
+          "detail": "pass=src/render/ps4/ps4_firstlight_main.cpp; fail=src/render/ps4/ps4_firstlight_main.cpp; frame_line=yes",
+          "pass_hits": [
+            {
+              "file": "src/render/ps4/ps4_firstlight_main.cpp",
+              "line": 142,
+              "text": "std::printf(\"first-light: RESULT PASS\\n\");"
+            }
+          ],
+          "fail_hits": [
+            {
+              "file": "src/render/ps4/ps4_firstlight_main.cpp",
+              "line": 78,
+              "text": "std::printf(\"first-light: Renderer::initialize(Ps4Gcm %ux%u) failed: %s\\n\", width, height,"
+            },
+            {
+              "file": "src/render/ps4/ps4_firstlight_main.cpp",
+              "line": 92,
+              "text": "std::printf(\"first-light: createPipeline failed: %s\\n\", error.c_str());"
+            },
+            {
+              "file": "src/render/ps4/ps4_firstlight_main.cpp",
+              "line": 107,
+              "text": "std::printf(\"first-light: beginFrame(%d) failed: %s\\n\", frame, error.c_str());"
+            }
+          ]
+        },
+        {
+          "id": "ui_2d_canonical_markers",
+          "gate": 3,
+          "title": "Canonical ui_2d: RESULT PASS/FAIL emitters exist (not just ui2d:)",
+          "status": "FAIL",
+          "detail": "pass_emitter=none; pass marker not found in source emitters; failure marker not found in source emitters",
+          "pass_hits": [],
+          "fail_hits": [],
+          "notes": [
+            "legacy 'ui2d: RESULT' still present in src/ui/ps4/ps4_ui2d_main.cpp"
+          ]
+        },
+        {
+          "id": "audio_canonical_keys",
+          "gate": 4,
+          "title": "Canonical audio key line (open/running/sampleRate/channels/deviceErrors) emitted by a PS4 emitter",
+          "status": "PASS",
+          "detail": "emitters=src/probe/ps4_probe_core.cpp",
+          "emitters": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "hits": [
+                {
+                  "file": "src/probe/ps4_probe_core.cpp",
+                  "line": 763,
+                  "text": "line = \"audio: open=true running=true sampleRate=48000 channels=2 \""
+                },
+                {
+                  "file": "src/probe/ps4_probe_core.cpp",
+                  "line": 764,
+                  "text": "\"deviceErrors=0\";"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "canonical audio keys exist only outside src/ps4_app (probe emitter): src/probe/ps4_probe_core.cpp; main runtime entry must either emit the keys or the runbook must ingest genuine probe output"
+          ]
+        },
+        {
+          "id": "video_canonical_markers",
+          "gate": 5,
+          "title": "Canonical video: RESULT PASS/FAIL emitters exist",
+          "status": "PASS",
+          "detail": "pass_emitter=src/probe/ps4_probe_core.cpp; fail_emitter=src/probe/ps4_probe_core.cpp",
+          "pass_hits": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "line": 808,
+              "text": "std::string line = \"video: RESULT PASS\";"
+            }
+          ],
+          "fail_hits": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "line": 818,
+              "text": "\"video: RESULT FAIL reason=\" + sanitizeReason(video.reason);"
+            }
+          ],
+          "notes": [
+            "legacy namespace still present in src/render/ps4/ps4_video_smoke_main.cpp"
+          ]
+        },
+        {
+          "id": "pad_canonical_markers",
+          "gate": 6,
+          "title": "Canonical pad: RESULT PASS/FAIL emitters exist",
+          "status": "PASS",
+          "detail": "pass_emitter=src/probe/ps4_probe_core.cpp; fail_emitter=src/probe/ps4_probe_core.cpp",
+          "pass_hits": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "line": 785,
+              "text": "\"pad: RESULT PASS mapping=automated physical_mapping=manual\";"
+            }
+          ],
+          "fail_hits": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "line": 795,
+              "text": "\"pad: RESULT FAIL reason=\" + sanitizeReason(pad.reason);"
+            }
+          ]
+        },
+        {
+          "id": "saves_canonical_markers",
+          "gate": 7,
+          "title": "Canonical save(s): RESULT PASS/FAIL emitters exist",
+          "status": "FAIL",
+          "detail": "pass_emitter=none; pass marker not found in source emitters; failure marker not found in source emitters",
+          "pass_hits": [],
+          "fail_hits": []
+        },
+        {
+          "id": "console_commands_canonical_markers",
+          "gate": 9,
+          "title": "Canonical console_commands: RESULT PASS/FAIL emitters exist",
+          "status": "FAIL",
+          "detail": "pass_emitter=none; pass marker not found in source emitters; failure marker not found in source emitters",
+          "pass_hits": [],
+          "fail_hits": []
+        },
+        {
+          "id": "cleanup_canonical_markers",
+          "gate": 10,
+          "title": "Canonical cleanup: RESULT PASS/FAIL emitters exist",
+          "status": "PASS",
+          "detail": "pass_emitter=src/probe/ps4_probe_core.cpp; fail_emitter=src/probe/ps4_probe_core.cpp",
+          "pass_hits": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "line": 829,
+              "text": "std::string line = \"cleanup: RESULT PASS\";"
+            }
+          ],
+          "fail_hits": [
+            {
+              "file": "src/probe/ps4_probe_core.cpp",
+              "line": 838,
+              "text": "\"cleanup: RESULT FAIL reason=\" + sanitizeReason(\"teardown-incomplete\");"
+            }
+          ]
+        },
+        {
+          "id": "telemetry_memory_scheduled",
+          "gate": 8,
+          "title": "PS4 entry/runtime schedules MEMORY_TOTAL/MEMORY snapshots",
+          "status": "FAIL",
+          "detail": "no memory snapshot call in src/ps4_app/ (core helper exists: yes)",
+          "hits": []
+        },
+        {
+          "id": "telemetry_fatal_ps4_elf_path",
+          "gate": 8,
+          "title": "PS4 ELF/runtime exposes a fatal path/injection that writes '[FATAL] crash: FATAL message='",
+          "status": "FAIL",
+          "detail": "no fatal handling/injection reference in src/ps4_app/ (core writer exists: yes; host dg_telemetry_demo is not console evidence)",
+          "hits": []
+        },
+        {
+          "id": "evaluator_contract_frozen",
+          "gate": "all",
+          "title": "Frozen evaluator marker/token contract literals unchanged in device_run.py",
+          "status": "PASS",
+          "detail": "all 23 contract literals present",
+          "missing_literals": []
+        }
+      ],
+      "detail": "7 passed, 5 failed"
+    },
+    {
+      "id": "docs_stale_contract",
+      "title": "Stale wave 1-4 docs/runbook anchors reconciled (p82 stale_wave1_4)",
+      "status": "FAIL",
+      "resolved": 0,
+      "p29_failures": 13,
+      "shared_pending": 3,
+      "items": [
+        {
+          "id": "STALE-01",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "PS4 ELF emits all six milestones via RuntimeFacade; host src/main.cpp stays 3-milestone skeleton",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_testing.md:152 (owners p29)",
+          "hit": {
+            "line": 152,
+            "text": "| Boot/telemetry skeleton | `drunken_goddess` emits 3 milestones; `dg_telemetry_demo` emits all 6 + fatal demo; host CTests exist | **PENDING**: install PKG, run on console, capture Klog/telemetry.log |"
+          }
+        },
+        {
+          "id": "STALE-02",
+          "file": "docs/architecture/telemetry.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "distinguish host skeleton (src/main.cpp) from PS4 entry (six milestones)",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/architecture/telemetry.md:139 (owners p29)",
+          "hit": {
+            "line": 139,
+            "text": "`drunken_goddess` still emits `process_start`, `platform_ready` (after"
+          }
+        },
+        {
+          "id": "STALE-03",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "document dg_ps4_ui2d and the ui2d:/ui_2d: namespace fix",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_testing.md:154 (owners p29)",
+          "hit": {
+            "line": 154,
+            "text": "| UI 2D render/text | Host implementations/tests (`docs/architecture/ui_text.md`, d04/d05) | **PENDING**: device UI harness/wiring + marker/capture |"
+          }
+        },
+        {
+          "id": "STALE-04",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "document canonical video: emitters and capture requirement",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_testing.md:156 (owners p29)",
+          "hit": {
+            "line": 156,
+            "text": "| Video (FFmpeg + `sceVideoOut`) | Host backend building blocks (`docs/ps4/video_backend.md`); needs real Orbis FFmpeg build and integration | **PENDING**: section 7 checklist in `video_backend.md` |"
+          }
+        },
+        {
+          "id": "STALE-05",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "use the PS4 ELF fatal path and logs/fatal_injection.log",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_testing.md:377 (owners p29)",
+          "hit": {
+            "line": 377,
+            "text": "**Fatal path** (PENDING on console): run `dg_telemetry_demo --fatal --out <path>` (or trigger the"
+          }
+        },
+        {
+          "id": "STALE-06",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p27",
+            "p28",
+            "p29"
+          ],
+          "expected": "settle one canonical PS4 save root and document the save/save quirk",
+          "status": "PENDING",
+          "detail": "stale text still present at docs/ps4/device_testing.md:52 (owners p27,p28,p29)",
+          "hit": {
+            "line": 52,
+            "text": "| 21 | Save directory writability | Proposed fallback save roots `/data/DGR-PS4` and legacy `/data/drunken-goddess-reflux` | `ps4_ftp.py mkdir`/`ls` after first run; confirm `sceSaveData` availability |"
+          }
+        },
+        {
+          "id": "STALE-07",
+          "file": "docs/ps4/device_run_checklist.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "update checklist to the canonical save root",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_run_checklist.md:30 (owners p29)",
+          "hit": {
+            "line": 30,
+            "text": "| Save root verified | `/data/DGR-PS4` / `/data/drunken-goddess-reflux` / `$DG_SAVE_DIR` |"
+          }
+        },
+        {
+          "id": "STALE-08",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "wave-5 real faithful port wording",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_testing.md:82 (owners p29)",
+          "hit": {
+            "line": 82,
+            "text": "`scripts/ps4/ci/build-ps4-runtime.sh`) builds the clean-room runtime with OpenOrbis v0.5.4, LLVM"
+          }
+        },
+        {
+          "id": "STALE-09",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "retitle to wave-5 real faithful port",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:4 (owners p29)",
+          "hit": {
+            "line": 4,
+            "text": "(fresh clean-room PS4 port). It is filled from a verified `device_run.py` run record and"
+          }
+        },
+        {
+          "id": "STALE-10",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "reference src/ps4_app/ps4_entry.cpp and --full-startup",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:42 (owners p29)",
+          "hit": {
+            "line": 42,
+            "text": "`startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The"
+          }
+        },
+        {
+          "id": "STALE-11",
+          "file": "docs/ps4/release_signoff.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "--full-startup is required for release sign-off; skeleton is bring-up only",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/release_signoff.md:21 (owners p29)",
+          "hit": {
+            "line": 21,
+            "text": "| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |"
+          }
+        },
+        {
+          "id": "STALE-12",
+          "file": "docs/ps4/runtime_entry.md",
+          "owners": [
+            "p28",
+            "p29"
+          ],
+          "expected": "p28 replaces the shell; docs describe the real GNM runtime flow",
+          "status": "PENDING",
+          "detail": "stale text still present at docs/ps4/runtime_entry.md:62 (owners p28,p29)",
+          "hit": {
+            "line": 62,
+            "text": "| `prepareTitle` | Initializes `Renderer` (`Software` 1280x720 default, `Null` when `software_renderer=false`; failure aborts). Opens PS4 audio (`Ps4AudioRuntime::openWithMixer`, 48000 Hz stereo, `Mixer` 48000/64 voices) and starts it (warn"
+          }
+        },
+        {
+          "id": "STALE-13",
+          "file": "docs/ps4/runtime_constraints.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "original UE 5.8 shipping build, faithful reconstruction",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/runtime_constraints.md:3 (owners p29)",
+          "hit": {
+            "line": 3,
+            "text": "Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.5.x build,"
+          }
+        },
+        {
+          "id": "STALE-14",
+          "file": "docs/ps4/device_testing.md",
+          "owners": [
+            "p29"
+          ],
+          "expected": "PS4 entry emits all six milestones; caps remain [ASSUMED] pending console timing",
+          "status": "FAIL",
+          "detail": "stale text still present at docs/ps4/device_testing.md:448 (owners p29)",
+          "hit": {
+            "line": 448,
+            "text": "already does); until then a full-profile run is expected to fail boot with missing milestones."
+          }
+        },
+        {
+          "id": "STALE-15",
+          "file": "scripts/ps4/device/device_run.py",
+          "owners": [
+            "p29"
+          ],
+          "expected": "list exact canonical markers per subsystem",
+          "status": "FAIL",
+          "detail": "stale text still present at scripts/ps4/device/device_run.py:588 (owners p29)",
+          "hit": {
+            "line": 588,
+            "text": "\"- [ ] UI 2D, audio, video, pad, saves markers recorded (pending harness wiring).\","
+          }
+        },
+        {
+          "id": "STALE-16",
+          "file": "scripts/ps4/device/device_run.py",
+          "owners": [
+            "p29",
+            "p30",
+            "p31"
+          ],
+          "expected": "confirm title/content IDs and staging with p30 artifacts",
+          "status": "PENDING",
+          "detail": "stale text still present at scripts/ps4/device/device_run.py:57 (owners p29,p30,p31)",
+          "hit": {
+            "line": 57,
+            "text": "DEFAULT_TITLE_ID = \"DGOD00001\""
+          }
+        }
+      ],
+      "clean_room_residual_hits": [
+        {
+          "file": "docs/ps4/device_testing.md",
+          "line": 82,
+          "text": "`scripts/ps4/ci/build-ps4-runtime.sh`) builds the clean-room runtime with OpenOrbis v0.5.4, LLVM"
+        },
+        {
+          "file": "docs/ps4/release_signoff.md",
+          "line": 4,
+          "text": "(fresh clean-room PS4 port). It is filled from a verified `device_run.py` run record and"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 3,
+          "text": "Target: clean-room PS4 port of **Drunken Goddess Reflux** (original Windows UE 5.5.x build,"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 5,
+          "text": "runtime, the media/memory/CPU/IO budgets we design against, and the rules the clean-room C++"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 79,
+          "text": "the clean-room options are OpenOrbis/OpenGNM and the ps4-kit RADV (Vulkan) path."
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 85,
+          "text": "| Native GNM via OpenGNM + OpenOrbis | Clean-room `sceGnm*` / `sceGpa*` drop-in API compatibility with Sony's PS4 SDK; 207 functions; `orbis` backend delegates to firmware `libSceGnmDriver`/`libSceVideoOut`; `generic` pure-software PM4 back"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 87,
+          "text": "| vkd3d D3D12 on ps4-kit | D3D12 translated through vkd3d with DXGI swapchain on VideoOut and D3DCompile via Microsoft compiler bytecode; experimental D3D9 subset | `[VERIFIED-PUBLIC]` ps4-kit README | Could reuse D3D12-oriented code; HLSL "
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 111,
+          "text": "clean-room core (task `d04`), with:"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 131,
+          "text": "| Executable, code, static data | 96 MiB | 160 MiB | Clean-room C++ binary; the original Windows shipping exe is 144.38 MiB `[VERIFIED-LOCAL]` but is not shipped in the port. |"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 228,
+          "text": "firmware is the main open question for `c09`; the clean-room `VideoPlayback` interface (`d11`)"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 388,
+          "text": "## 8. Architecture implications and design rules for the clean-room C++ runtime"
+        },
+        {
+          "file": "docs/ps4/runtime_constraints.md",
+          "line": 448,
+          "text": "17. **Clean-room hygiene.** No iOS-port code/assets/reports; no Sony proprietary SDK headers or"
+        }
+      ],
+      "clean_room_residual_count": 12,
+      "detail": "0 resolved, 13 p29-owned staleness failures, 3 shared-owner pending"
+    },
+    {
+      "id": "signoff_truth",
+      "title": "release_signoff.md 12-gate table is truthful (all PENDING while no console run exists)",
+      "status": "PASS",
+      "file": "docs/ps4/release_signoff.md",
+      "rows": [
+        {
+          "order": 1,
+          "gate": "Boot / startup milestones (`boot`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 2,
+          "gate": "GNM first-light (`gnm_firstlight`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 3,
+          "gate": "2D UI first render (`ui_2d`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 4,
+          "gate": "Audio output (`audio`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 5,
+          "gate": "Video playback (`video`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 6,
+          "gate": "DualShock 4 input (`pad`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 7,
+          "gate": "Saves (`saves`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 8,
+          "gate": "Telemetry and fatal path (`telemetry_fatal`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 9,
+          "gate": "On-console CLI commands (`console_commands`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 10,
+          "gate": "Console and workstation cleanup (`cleanup`)",
+          "status": "PENDING"
+        },
+        {
+          "order": 11,
+          "gate": "Evidence manifest",
+          "status": "PENDING"
+        },
+        {
+          "order": 12,
+          "gate": "Workflow evaluation",
+          "status": "PENDING"
+        }
+      ],
+      "detail": "12 gate rows present and all PENDING; sign-off record remains an unfilled template"
+    }
+  ],
+  "notes": [
+    "Static emitter checks are conservative source scans; final proof is the shipped ELF marker scan + on-console evidence.",
+    "No PS4 console is available in the fleet: hardware gates must remain PENDING; synthetic fixtures are never evidence."
+  ]
+}

@@ -1,0 +1,7359 @@
+{
+ "schema": "dgps4.p16-agent59-fam-edge-vectors.v1",
+ "generator": "tools/gameplay/p16_agent59_fam_edge_vectors.py",
+ "oracle": "tools/gameplay/p16_agent59_fam_oracle.py",
+ "counts": {
+  "total": 275,
+  "by_kind": {
+   "alcohol_max": 31,
+   "bless_drink": 18,
+   "blessed_alcohol": 13,
+   "catalog": 1,
+   "change_cost": 12,
+   "combine_categories": 26,
+   "compare_op": 22,
+   "cost_scaler": 23,
+   "cutin_branch": 3,
+   "eligibility": 10,
+   "eligibility_inner": 10,
+   "gauge": 16,
+   "reroll_cost": 13,
+   "rng_next": 6,
+   "selector": 35,
+   "table_level_eval": 2,
+   "trick_cutin_eval": 2,
+   "weight_scaling": 13,
+   "weighted_pick": 19
+  },
+  "known_open": 29,
+  "hand_literal_assertions": 264
+ },
+ "known_open_ids": [
+  "cost_scaler.c_0p9_double_width_open",
+  "cost_scaler.c_negative_fallback_open",
+  "cost_scaler.c_nan_fallback_open",
+  "cost_scaler.c_inf_fallback_open",
+  "cost_scaler.cap_1e9_open",
+  "cost_scaler.cap_600000001_open",
+  "cost_scaler.cap_3e9_open",
+  "cost_scaler.cap_1e12_open",
+  "cost_scaler.b2_c0p9_double_open",
+  "cost_scaler.huge_double_becomes_f32_inf_open",
+  "alcohol_max.7_x_1p5_open",
+  "alcohol_max.9_x_1p5_open",
+  "alcohol_max.11_x_1p5_open",
+  "alcohol_max.13_x_1p5_open",
+  "alcohol_max.23_x_1p5_open",
+  "alcohol_max.25_x_1p5_open",
+  "alcohol_max.1_x_1p5_open",
+  "alcohol_max.5_x_1p5_open",
+  "alcohol_max.3_x_1p5_open",
+  "alcohol_max.258_x_1p1f_open",
+  "alcohol_max.15_x_1p1f_open",
+  "alcohol_max.14_x_0p75f_open",
+  "alcohol_max.5_x_0p75f_open",
+  "alcohol_max.2_x_0p75f_open",
+  "alcohol_max.7_x_neg1_open",
+  "alcohol_max.7_x_nan_open",
+  "alcohol_max.7_x_posinf_open",
+  "alcohol_max.7_x_neginf_open",
+  "alcohol_max.19_x_0p1f_open"
+ ],
+ "selfcheck": {
+  "oracle_self_checks": {
+   "passed": 14,
+   "total": 14
+  },
+  "negative_controls": {
+   "rejected": 7,
+   "total": 7
+  },
+  "hand_literal_assertions": 264
+ },
+ "vectors": [
+  {
+   "id": "eligibility_inner.no_requirements_empty_drinks",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": []
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.one_special_no_drinks",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": []
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.one_special_disabled_drink",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 50,
+      "enabled": false,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.one_special_draw_only_transform",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 120,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": true
+     }
+    ]
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.one_special_non_special_drink",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 10,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.duplicate_special_ids_count_once",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 2,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.two_distinct_special_drinks",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 2,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 60,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.required_id_present_even_disabled",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [
+      77
+     ],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 77,
+      "enabled": false,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": "inner hard list checks DrinkID presence regardless of flags"
+  },
+  {
+   "id": "eligibility_inner.required_id_missing",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [
+      77
+     ],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 10,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility_inner.special_and_required_ids",
+   "kind": "eligibility_inner",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [
+      77
+     ],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     },
+     {
+      "drink_id": 77,
+      "enabled": true,
+      "is_special": false,
+      "draw_only_by_transform": false
+     }
+    ]
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility_inner",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.no_req_low_alcohol",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [],
+    "alcohol": 0,
+    "alcohol_max": 0,
+    "ignore": false
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.pct_50_exact_5_of_10",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "drinks": [],
+    "alcohol": 5,
+    "alcohol_max": 10,
+    "ignore": false
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.pct_50_4_of_10",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "drinks": [],
+    "alcohol": 4,
+    "alcohol_max": 10,
+    "ignore": false
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.pct_50_zero_max",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "drinks": [],
+    "alcohol": 5,
+    "alcohol_max": 0,
+    "ignore": false
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.pct_50_negative_max",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "drinks": [],
+    "alcohol": 5,
+    "alcohol_max": -10,
+    "ignore": false
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.ignore_alcohol_bypasses_pct",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 90
+    },
+    "drinks": [],
+    "alcohol": 0,
+    "alcohol_max": 10,
+    "ignore": true
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.ignore_does_not_bypass_inner",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 1,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 90
+    },
+    "drinks": [],
+    "alcohol": 0,
+    "alcohol_max": 10,
+    "ignore": true
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.pct_zero_always_passes_inner",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 0
+    },
+    "drinks": [],
+    "alcohol": -5,
+    "alcohol_max": -1,
+    "ignore": false
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.int64_product_edge_7_of_14",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "drinks": [],
+    "alcohol": 7,
+    "alcohol_max": 14,
+    "ignore": false
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "eligibility.int64_product_edge_3_of_14",
+   "kind": "eligibility",
+   "args": {
+    "item": {
+     "required_unlocked_special_drink_count": 0,
+     "required_unlocked_drink_ids": [],
+     "required_fam_alcohol_percent": 50
+    },
+    "drinks": [],
+    "alcohol": 3,
+    "alcohol_max": 14,
+    "ignore": false
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "eligibility",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode0",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 0,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode256_masks_zero",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 256,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode1_half",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 1,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f000000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode1_clamp_high",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 1,
+    "fam_alcohol": 15,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode1_clamp_low",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 1,
+    "fam_alcohol": -5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x00000000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode1_max_zero",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 1,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 0
+   },
+   "expect": {
+    "f32_bits": "0x00000000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode1_max_negative",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 1,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": -10
+   },
+   "expect": {
+    "f32_bits": "0x00000000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode2_half_threshold",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 2,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x40000000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode2_below_threshold",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 2,
+    "fam_alcohol": 4,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode2_max_zero",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 2,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 0
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode3_default",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 3,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode_neg1_default",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": -1,
+    "fam_alcohol": 5,
+    "fam_alcohol_max": 10
+   },
+   "expect": {
+    "f32_bits": "0x3f800000"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "weight_scaling.mode1_one_third_bits",
+   "kind": "weight_scaling",
+   "args": {
+    "mode": 1,
+    "fam_alcohol": 1,
+    "fam_alcohol_max": 3
+   },
+   "expect": {
+    "f32_bits": "0x3eaaaaab"
+   },
+   "known_open": false,
+   "group": "weight_scaling",
+   "notes": ""
+  },
+  {
+   "id": "rng_next.state_0",
+   "kind": "rng_next",
+   "args": {
+    "state": 0
+   },
+   "expect": {
+    "state": 907633515,
+    "unit_bits": "0x3e586588"
+   },
+   "known_open": false,
+   "group": "rng_next",
+   "notes": ""
+  },
+  {
+   "id": "rng_next.state_1",
+   "kind": "rng_next",
+   "args": {
+    "state": 1
+   },
+   "expect": {
+    "state": 1103947680,
+    "unit_bits": "0x3e8399cc"
+   },
+   "known_open": false,
+   "group": "rng_next",
+   "notes": ""
+  },
+  {
+   "id": "rng_next.state_-1",
+   "kind": "rng_next",
+   "args": {
+    "state": -1
+   },
+   "expect": {
+    "state": 711319350,
+    "unit_bits": "0x3e299778"
+   },
+   "known_open": false,
+   "group": "rng_next",
+   "notes": ""
+  },
+  {
+   "id": "rng_next.state_2147483647",
+   "kind": "rng_next",
+   "args": {
+    "state": 2147483647
+   },
+   "expect": {
+    "state": -1436164298,
+    "unit_bits": "0x3f2a65de"
+   },
+   "known_open": false,
+   "group": "rng_next",
+   "notes": ""
+  },
+  {
+   "id": "rng_next.state_-2147483648",
+   "kind": "rng_next",
+   "args": {
+    "state": -2147483648
+   },
+   "expect": {
+    "state": -1239850133,
+    "unit_bits": "0x3f361962"
+   },
+   "known_open": false,
+   "group": "rng_next",
+   "notes": ""
+  },
+  {
+   "id": "rng_next.state_zero_literal",
+   "kind": "rng_next",
+   "args": {
+    "state": 0
+   },
+   "expect": {
+    "state": 907633515,
+    "unit_bits": "0x3e586588"
+   },
+   "known_open": false,
+   "group": "rng_next",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.empty",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": null
+   },
+   "expect": {
+    "found": false,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.zero_total",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x00000000",
+     "0x00000000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 0
+   },
+   "expect": {
+    "found": false,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.equal_weights_rand0_picks_first",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 0
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.boundary_rand16384_inclusive",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 16384
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.boundary_rand16385_second",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 16385
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.rand32767_last",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 32767
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.rand_neg1_masks_32767",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": -1
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.rand32768_masks_zero",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 32768
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.scaled_mult_first",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [
+     "0x40000000",
+     "0x00000000"
+    ],
+    "rng_state": null,
+    "rand15": 16384
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.scaled_mult_zero_skips",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [
+     "0x00000000",
+     "0x40000000"
+    ],
+    "rng_state": null,
+    "rand15": 0
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.scaled_all_zero_falls_back_raw",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x40000000",
+     "0x3f800000"
+    ],
+    "mult_bits": [
+     "0x00000000",
+     "0x00000000"
+    ],
+    "rng_state": null,
+    "rand15": 32767
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.negative_raw_negative_mult_fallback_scaled",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0xc1200000",
+     "0xc1200000"
+    ],
+    "mult_bits": [
+     "0xbf800000",
+     "0xbf800000"
+    ],
+    "rng_state": null,
+    "rand15": 16384
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.missing_mult_defaults_one",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x40000000",
+     "0x3f800000"
+    ],
+    "mult_bits": [
+     "0x3f800000"
+    ],
+    "rng_state": null,
+    "rand15": 32767
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.nan_raw_weight_no_pick",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x7fc00000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 0
+   },
+   "expect": {
+    "found": false,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.nan_mult_falls_back_raw",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [
+     "0x7fc00000"
+    ],
+    "rng_state": null,
+    "rand15": 16384
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.zero_weight_first_skipped",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x00000000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": null,
+    "rand15": 0
+   },
+   "expect": {
+    "found": true,
+    "index": 1,
+    "rng_state": 0
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.rng_state_advances",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": 0,
+    "rand15": 0
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 907633515
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.rng_state_ignores_rand15",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [
+     "0x3f800000",
+     "0x3f800000"
+    ],
+    "mult_bits": [],
+    "rng_state": 1,
+    "rand15": 32767
+   },
+   "expect": {
+    "found": true,
+    "index": 0,
+    "rng_state": 1103947680
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "weighted_pick.rng_state_not_advanced_when_total_zero",
+   "kind": "weighted_pick",
+   "args": {
+    "raw_bits": [],
+    "mult_bits": [],
+    "rng_state": 123,
+    "rand15": 0
+   },
+   "expect": {
+    "found": false,
+    "index": 0,
+    "rng_state": 123
+   },
+   "known_open": false,
+   "group": "weighted_pick",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.empty",
+   "kind": "combine_categories",
+   "args": {
+    "categories": []
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.only_null",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.single_0",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     0
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.single_1",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     1
+    ]
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.single_2",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     2
+    ]
+   },
+   "expect": {
+    "value": 2
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.single_3",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     3
+    ]
+   },
+   "expect": {
+    "value": 3
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.single_4_out_of_range",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     4
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.null_then_1",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null,
+     1
+    ]
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.two_nulls_then_2",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null,
+     null,
+     2
+    ]
+   },
+   "expect": {
+    "value": 2
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.zero_and_one_mixed_is_null",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     0,
+     1
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.null_zero_one_mixed_is_null",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null,
+     0,
+     1
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.zero_then_nulls",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     0,
+     null,
+     null
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.bottle_rule",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     1,
+     2
+    ]
+   },
+   "expect": {
+    "value": 5
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.rule_bottle_sorted",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     2,
+     1
+    ]
+   },
+   "expect": {
+    "value": 5
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.bottle_bottle",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     1,
+     1
+    ]
+   },
+   "expect": {
+    "value": 4
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.bottle_card",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     1,
+     3
+    ]
+   },
+   "expect": {
+    "value": 6
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.rule_rule",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     2,
+     2
+    ]
+   },
+   "expect": {
+    "value": 7
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.rule_card",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     2,
+     3
+    ]
+   },
+   "expect": {
+    "value": 8
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.card_card",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     3,
+     3
+    ]
+   },
+   "expect": {
+    "value": 9
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.third_category_ignored",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     3,
+     1,
+     2
+    ]
+   },
+   "expect": {
+    "value": 6
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.null_skipped_then_pair",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null,
+     1,
+     2
+    ]
+   },
+   "expect": {
+    "value": 5
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.null_zero_zero",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null,
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.uint8_wrap_256",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     256,
+     1
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.uint8_wrap_257",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     257,
+     1
+    ]
+   },
+   "expect": {
+    "value": 4
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.negative_wraps_255",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     -1,
+     1
+    ]
+   },
+   "expect": {
+    "value": 6
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "combine_categories.null_one_zero_mixed",
+   "kind": "combine_categories",
+   "args": {
+    "categories": [
+     null,
+     1,
+     0
+    ]
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "combine_categories",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op0_5_5",
+   "kind": "compare_op",
+   "args": {
+    "op": 0,
+    "lhs": "5",
+    "rhs": "5"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op0_5_6",
+   "kind": "compare_op",
+   "args": {
+    "op": 0,
+    "lhs": "5",
+    "rhs": "6"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op1_5_6",
+   "kind": "compare_op",
+   "args": {
+    "op": 1,
+    "lhs": "5",
+    "rhs": "6"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op1_5_5",
+   "kind": "compare_op",
+   "args": {
+    "op": 1,
+    "lhs": "5",
+    "rhs": "5"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op2_-1_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 2,
+    "lhs": "-1",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op2_0_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 2,
+    "lhs": "0",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op3_0_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 3,
+    "lhs": "0",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op3_1_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 3,
+    "lhs": "1",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op4_1_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 4,
+    "lhs": "1",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op4_0_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 4,
+    "lhs": "0",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op5_0_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 5,
+    "lhs": "0",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op5_-1_0",
+   "kind": "compare_op",
+   "args": {
+    "op": 5,
+    "lhs": "-1",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op6_1_1",
+   "kind": "compare_op",
+   "args": {
+    "op": 6,
+    "lhs": "1",
+    "rhs": "1"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op7_1_1",
+   "kind": "compare_op",
+   "args": {
+    "op": 7,
+    "lhs": "1",
+    "rhs": "1"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op255_1_1",
+   "kind": "compare_op",
+   "args": {
+    "op": 255,
+    "lhs": "1",
+    "rhs": "1"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op256_5_5",
+   "kind": "compare_op",
+   "args": {
+    "op": 256,
+    "lhs": "5",
+    "rhs": "5"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op257_5_6",
+   "kind": "compare_op",
+   "args": {
+    "op": 257,
+    "lhs": "5",
+    "rhs": "6"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.op-1_1_1",
+   "kind": "compare_op",
+   "args": {
+    "op": -1,
+    "lhs": "1",
+    "rhs": "1"
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.int64_max_gt_min",
+   "kind": "compare_op",
+   "args": {
+    "op": 4,
+    "lhs": "9223372036854775807",
+    "rhs": "-9223372036854775808"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.int64_min_lt_max",
+   "kind": "compare_op",
+   "args": {
+    "op": 2,
+    "lhs": "-9223372036854775808",
+    "rhs": "9223372036854775807"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.int64_eq_large",
+   "kind": "compare_op",
+   "args": {
+    "op": 0,
+    "lhs": "4294967296",
+    "rhs": "4294967296"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "compare_op.int64_ne_2pow32",
+   "kind": "compare_op",
+   "args": {
+    "op": 1,
+    "lhs": "4294967296",
+    "rhs": "0"
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "compare_op",
+   "notes": ""
+  },
+  {
+   "id": "trick_cutin_eval.none_eq_none_fullscreen",
+   "kind": "trick_cutin_eval",
+   "args": {
+    "computed_category": 0,
+    "op": 0,
+    "rhs": 0
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "trick_cutin_eval",
+   "notes": ""
+  },
+  {
+   "id": "trick_cutin_eval.bottle_ne_none",
+   "kind": "trick_cutin_eval",
+   "args": {
+    "computed_category": 1,
+    "op": 0,
+    "rhs": 0
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "trick_cutin_eval",
+   "notes": ""
+  },
+  {
+   "id": "table_level_eval.level5_ge_5",
+   "kind": "table_level_eval",
+   "args": {
+    "table_level": 5,
+    "op": 5,
+    "rhs": 5
+   },
+   "expect": {
+    "bool": true
+   },
+   "known_open": false,
+   "group": "table_level_eval",
+   "notes": ""
+  },
+  {
+   "id": "table_level_eval.invalid_op_false",
+   "kind": "table_level_eval",
+   "args": {
+    "table_level": 5,
+    "op": 9,
+    "rhs": 5
+   },
+   "expect": {
+    "bool": false
+   },
+   "known_open": false,
+   "group": "table_level_eval",
+   "notes": ""
+  },
+  {
+   "id": "cutin_branch.category0",
+   "kind": "cutin_branch",
+   "args": {
+    "computed_category": 0
+   },
+   "expect": {
+    "branch": "fullscreen_movie"
+   },
+   "known_open": false,
+   "group": "cutin_branch",
+   "notes": ""
+  },
+  {
+   "id": "cutin_branch.category1",
+   "kind": "cutin_branch",
+   "args": {
+    "computed_category": 1
+   },
+   "expect": {
+    "branch": "in_scene_cutin"
+   },
+   "known_open": false,
+   "group": "cutin_branch",
+   "notes": ""
+  },
+  {
+   "id": "cutin_branch.category4",
+   "kind": "cutin_branch",
+   "args": {
+    "computed_category": 4
+   },
+   "expect": {
+    "branch": "in_scene_cutin"
+   },
+   "known_open": false,
+   "group": "cutin_branch",
+   "notes": ""
+  },
+  {
+   "id": "gauge.set2",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "set",
+      "value": 2
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 2,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.set_same_no_broadcast",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "set",
+      "value": 2
+     },
+     {
+      "op": "set",
+      "value": 2
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 2,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      2,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.set_high_clamps_full",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "set",
+      "value": 9
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 3,
+    "overflow": 0,
+    "max": 3,
+    "is_full": true,
+    "broadcasts": [
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.max_field_zero_means_one",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 0
+    },
+    "ops": [
+     {
+      "op": "set",
+      "value": 5
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 1,
+    "overflow": 0,
+    "max": 1,
+    "is_full": true,
+    "broadcasts": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.max_field_negative_means_one",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": -5
+    },
+    "ops": [
+     {
+      "op": "set",
+      "value": 5
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 1,
+    "overflow": 0,
+    "max": 1,
+    "is_full": true,
+    "broadcasts": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.set_negative_clamps_zero",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 2,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "set",
+      "value": -1
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 0,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.add_zero_and_negative_ignored",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 1,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "add",
+      "value": 0
+     },
+     {
+      "op": "add",
+      "value": -2
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 1,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": []
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.add1",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "add",
+      "value": 1
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 1,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.add_chain_overflow",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "add",
+      "value": 2
+     },
+     {
+      "op": "add",
+      "value": 2
+     },
+     {
+      "op": "add",
+      "value": 2
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 3,
+    "overflow": 3,
+    "max": 3,
+    "is_full": true,
+    "broadcasts": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.reset_carries_partial_overflow",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 3,
+     "overflow": 1,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "reset"
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 1,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.reset_full_no_overflow",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 3,
+     "overflow": 0,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "reset"
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 0,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.reset_not_full_drops_overflow",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 1,
+     "overflow": 2,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "reset"
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 0,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.negative_overflow_cleared_on_add",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 1,
+     "overflow": -5,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "add",
+      "value": 2
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 0,
+    "overflow": 0,
+    "max": 3,
+    "is_full": false,
+    "broadcasts": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.add_clamps_overflow_int32_max",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 3,
+     "overflow": 2147483647,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "add",
+      "value": 1
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 3,
+    "overflow": 2147483647,
+    "max": 3,
+    "is_full": true,
+    "broadcasts": []
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.reset_carry_from_huge_overflow",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 3,
+     "overflow": 2147483647,
+     "max_field": 3
+    },
+    "ops": [
+     {
+      "op": "reset"
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 3,
+    "overflow": 2147483644,
+    "max": 3,
+    "is_full": true,
+    "broadcasts": []
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "gauge.max5_add3_then_add3",
+   "kind": "gauge",
+   "args": {
+    "init": {
+     "gauge": 0,
+     "overflow": 0,
+     "max_field": 5
+    },
+    "ops": [
+     {
+      "op": "add",
+      "value": 3
+     },
+     {
+      "op": "add",
+      "value": 3
+     }
+    ]
+   },
+   "expect": {
+    "gauge": 5,
+    "overflow": 1,
+    "max": 5,
+    "is_full": true,
+    "broadcasts": [
+     [
+      3,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "gauge",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.missing_count",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 10
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count3_applied1_shift2",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      3
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 1,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 40
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count16_applied0_shift16",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      16
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 655360
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count20_capped16",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      20
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 655360
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count5_applied5_no_shift",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      5
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 5,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 10
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count5_applied7_negative_clamped0",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      5
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 7,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 10
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count2_applied_neg2_shift4",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      2
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": -2,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 160
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count1_alcohol80_no_99_clamp",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 80,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 160
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.wrap_i32_to_zero",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      2
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 1073741824,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.negative_alcohol",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": -5,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": -10
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.negative_count_clamps_shift0",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      -3
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 0,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 10
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.applied_neg20_clamps_shift16",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": -20,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 655360
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "blessed_alcohol.count2_applied1_shift1",
+   "kind": "blessed_alcohol",
+   "args": {
+    "counts": [
+     [
+      10,
+      2
+     ]
+    ],
+    "drink": {
+     "drink_id": 10,
+     "alcohol": 10,
+     "applied": 1,
+     "flags": 0,
+     "skip_applied": false,
+     "owner_id": 7
+    }
+   },
+   "expect": {
+    "value": 20
+   },
+   "known_open": false,
+   "group": "blessed_alcohol",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.first_blessing_doubles",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 10,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      20,
+      1,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.count4_applied2_three_steps",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [
+     [
+      10,
+      4
+     ]
+    ],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 10,
+      "applied": 2,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 5,
+    "counts": [
+     [
+      10,
+      5
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      80,
+      5,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.positive_clamp_99",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 60,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      99,
+      1,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.negative_clamp_neg99",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": -60,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      -99,
+      1,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.cap16_from15_clamps_to_99",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [
+     [
+      10,
+      15
+     ]
+    ],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 1,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 16,
+    "counts": [
+     [
+      10,
+      16
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      99,
+      16,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.already_cap16_noop",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [
+     [
+      10,
+      16
+     ]
+    ],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 16,
+    "counts": [
+     [
+      10,
+      16
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.already_count20_noop",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [
+     [
+      10,
+      20
+     ]
+    ],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 20,
+    "counts": [
+     [
+      10,
+      20
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.wrong_drink_id_skipped",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 11,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      11,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.wrong_owner_skipped",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 8
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      8
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.skip_flag_10200000",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 270532608,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.skip_flag_10000000",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 268435456,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.skip_flag_00200000",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 2097152,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.unrelated_flag_not_skipped",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 1,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      24,
+      1,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.skip_applied_true",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": true,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.old_applied_at_cap_skipped",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 12,
+      "applied": 1,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      12,
+      1,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.negative_applied_two_steps",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 10,
+      "applied": -1,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      40,
+      1,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.multiple_one_skipped_updated1",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 10,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     },
+     {
+      "drink_id": 20,
+      "alcohol": 10,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     },
+     {
+      "drink_id": 10,
+      "alcohol": 10,
+      "applied": 0,
+      "flags": 270532608,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 1,
+    "new_count": 1,
+    "counts": [
+     [
+      10,
+      1
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      20,
+      1,
+      7
+     ],
+     [
+      20,
+      10,
+      0,
+      7
+     ],
+     [
+      10,
+      10,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "bless_drink.negative_old_count_edge",
+   "kind": "bless_drink",
+   "args": {
+    "counts": [
+     [
+      10,
+      -1
+     ]
+    ],
+    "drink_id": 10,
+    "drinks": [
+     {
+      "drink_id": 10,
+      "alcohol": 10,
+      "applied": 0,
+      "flags": 0,
+      "skip_applied": false,
+      "owner_id": 7
+     }
+    ],
+    "owner_id": 7
+   },
+   "expect": {
+    "updated": 0,
+    "new_count": 0,
+    "counts": [
+     [
+      10,
+      0
+     ]
+    ],
+    "drinks": [
+     [
+      10,
+      10,
+      0,
+      7
+     ]
+    ]
+   },
+   "known_open": false,
+   "group": "bless_drink",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.100_1_0p5f",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3fe0000000000000"
+   },
+   "expect": {
+    "value": 50
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.100_1_0p9f_widened",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3fecccccc0000000"
+   },
+   "expect": {
+    "value": 89
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": "float32 0.9f widened; both floor to 89"
+  },
+  {
+   "id": "cost_scaler.100_1_1",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.0_1_1",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "0",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.1_0p5_0p5",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "1",
+    "b_bits": "0x3fe0000000000000",
+    "c_bits": "0x3fe0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.3_1p5_1",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "3",
+    "b_bits": "0x3ff8000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 4
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.7_0p3f_0p5",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "7",
+    "b_bits": "0x3fd3333340000000",
+    "c_bits": "0x3fe0000000000000"
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.negative_value_clamps_0",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "-5",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.nan_b_fallback_1",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x7ff8000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.inf_b_fallback_1",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x7ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.negative_b_fallback_1",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0xbff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.negative_zero_c",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x8000000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "cost_scaler.c_0p9_double_width_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3feccccccccccccd"
+   },
+   "expect": {
+    "value": 90
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "double 0.9 -> current 90, native f32 -> 89",
+   "native_expect": {
+    "value": 89
+   }
+  },
+  {
+   "id": "cost_scaler.c_negative_fallback_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0xbff0000000000000"
+   },
+   "expect": {
+    "value": 90
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "native fallback 1.0f -> 100",
+   "native_expect": {
+    "value": 100
+   }
+  },
+  {
+   "id": "cost_scaler.c_nan_fallback_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x7ff8000000000000"
+   },
+   "expect": {
+    "value": 90
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "native fallback 1.0f -> 100",
+   "native_expect": {
+    "value": 100
+   }
+  },
+  {
+   "id": "cost_scaler.c_inf_fallback_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x7ff0000000000000"
+   },
+   "expect": {
+    "value": 90
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "native fallback 1.0f -> 100",
+   "native_expect": {
+    "value": 100
+   }
+  },
+  {
+   "id": "cost_scaler.cap_1e9_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "1000000000",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 600000000
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "native clamp 2147483647",
+   "native_expect": {
+    "value": 1000000000
+   }
+  },
+  {
+   "id": "cost_scaler.cap_600000001_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "600000001",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 600000000
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "",
+   "native_expect": {
+    "value": 600000001
+   }
+  },
+  {
+   "id": "cost_scaler.cap_3e9_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "3000000000",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 600000000
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "",
+   "native_expect": {
+    "value": 2147483647
+   }
+  },
+  {
+   "id": "cost_scaler.cap_1e12_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "1000000000000",
+    "b_bits": "0x3ff0000000000000",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 600000000
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "",
+   "native_expect": {
+    "value": 2147483647
+   }
+  },
+  {
+   "id": "cost_scaler.b2_c0p9_double_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x4000000000000000",
+    "c_bits": "0x3feccccccccccccd"
+   },
+   "expect": {
+    "value": 180
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "current 180, native 179",
+   "native_expect": {
+    "value": 179
+   }
+  },
+  {
+   "id": "cost_scaler.huge_double_becomes_f32_inf_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "1000000000",
+    "b_bits": "0x7fe1ccf385ebc8a0",
+    "c_bits": "0x7fe1ccf385ebc8a0"
+   },
+   "expect": {
+    "value": 600000000
+   },
+   "known_open": true,
+   "group": "cost_scaler",
+   "notes": "current prod inf cap 6e8; native casts to f32 inf -> 1.0",
+   "native_expect": {
+    "value": 1000000000
+   }
+  },
+  {
+   "id": "cost_scaler.precision_0p29_double_open",
+   "kind": "cost_scaler",
+   "args": {
+    "value": "100",
+    "b_bits": "0x3fd28f5c28f5c28f",
+    "c_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 28
+   },
+   "known_open": false,
+   "group": "cost_scaler",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.missing_round_default_12",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": null,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 12
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.7_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 11
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "current llround 11; native floor 10",
+   "native_expect": {
+    "value": 10
+   }
+  },
+  {
+   "id": "alcohol_max.9_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 9,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 14
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 13
+   }
+  },
+  {
+   "id": "alcohol_max.11_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 11,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 17
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 16
+   }
+  },
+  {
+   "id": "alcohol_max.13_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 13,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 20
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 19
+   }
+  },
+  {
+   "id": "alcohol_max.23_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 23,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 35
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 34
+   }
+  },
+  {
+   "id": "alcohol_max.25_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 25,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 38
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 37
+   }
+  },
+  {
+   "id": "alcohol_max.1_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 1,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 2
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native max(1,1)=1",
+   "native_expect": {
+    "value": 1
+   }
+  },
+  {
+   "id": "alcohol_max.5_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 5,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 8
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 7
+   }
+  },
+  {
+   "id": "alcohol_max.3_x_1p5_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 3,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 5
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native 4",
+   "native_expect": {
+    "value": 4
+   }
+  },
+  {
+   "id": "alcohol_max.2_x_1p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 2,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 3
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.6_x_1p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 6,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 9
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.258_x_1p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 258,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 387
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.258_x_1p1f_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 258,
+    "mult_bits": "0x3f8ccccd"
+   },
+   "expect": {
+    "value": 284
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native 283",
+   "native_expect": {
+    "value": 283
+   }
+  },
+  {
+   "id": "alcohol_max.10_x_1p1f_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 10,
+    "mult_bits": "0x3f8ccccd"
+   },
+   "expect": {
+    "value": 11
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.15_x_1p1f_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 15,
+    "mult_bits": "0x3f8ccccd"
+   },
+   "expect": {
+    "value": 17
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native 16",
+   "native_expect": {
+    "value": 16
+   }
+  },
+  {
+   "id": "alcohol_max.14_x_0p75f_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 14,
+    "mult_bits": "0x3f400000"
+   },
+   "expect": {
+    "value": 11
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native 10",
+   "native_expect": {
+    "value": 10
+   }
+  },
+  {
+   "id": "alcohol_max.5_x_0p75f_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 5,
+    "mult_bits": "0x3f400000"
+   },
+   "expect": {
+    "value": 4
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native 3",
+   "native_expect": {
+    "value": 3
+   }
+  },
+  {
+   "id": "alcohol_max.2_x_0p75f_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 2,
+    "mult_bits": "0x3f400000"
+   },
+   "expect": {
+    "value": 2
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native 1",
+   "native_expect": {
+    "value": 1
+   }
+  },
+  {
+   "id": "alcohol_max.7_x_0_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0x00000000"
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.7_x_1_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0x3f800000"
+   },
+   "expect": {
+    "value": 7
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.7_x_neg1_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0xbf800000"
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "current llround(-7) clamps 1; native sanitizes mult to 1.0",
+   "native_expect": {
+    "value": 7
+   }
+  },
+  {
+   "id": "alcohol_max.7_x_nan_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0x7fc00000"
+   },
+   "expect": null,
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "current std::llround(NaN) unspecified; native 7",
+   "native_expect": {
+    "value": 7
+   }
+  },
+  {
+   "id": "alcohol_max.7_x_posinf_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0x7f800000"
+   },
+   "expect": null,
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 7
+   }
+  },
+  {
+   "id": "alcohol_max.7_x_neginf_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 7,
+    "mult_bits": "0xff800000"
+   },
+   "expect": null,
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "",
+   "native_expect": {
+    "value": 7
+   }
+  },
+  {
+   "id": "alcohol_max.0_x_1p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 0,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.neg3_x_1p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": -3,
+    "mult_bits": "0x3fc00000"
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.intmax_x_1_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 2147483647,
+    "mult_bits": "0x3f800000"
+   },
+   "expect": {
+    "value": 2147483647
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.2_x_0p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 2,
+    "mult_bits": "0x3f000000"
+   },
+   "expect": {
+    "value": 1
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.14_x_0p5_match",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 14,
+    "mult_bits": "0x3f000000"
+   },
+   "expect": {
+    "value": 7
+   },
+   "known_open": false,
+   "group": "alcohol_max",
+   "notes": ""
+  },
+  {
+   "id": "alcohol_max.19_x_0p1f_open",
+   "kind": "alcohol_max",
+   "args": {
+    "round_max": 19,
+    "mult_bits": "0x3dcccccd"
+   },
+   "expect": {
+    "value": 2
+   },
+   "known_open": true,
+   "group": "alcohol_max",
+   "notes": "native floor 1",
+   "native_expect": {
+    "value": 1
+   }
+  },
+  {
+   "id": "change_cost.base100_count0",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": false,
+    "combo_cost_lookup": -1,
+    "change_count": 0,
+    "base_change_cost": 100,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.base100_count2",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": false,
+    "combo_cost_lookup": -1,
+    "change_count": 2,
+    "base_change_cost": 100,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 300
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.count_neg1_gives_zero_multiplier",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": false,
+    "combo_cost_lookup": -1,
+    "change_count": -1,
+    "base_change_cost": 100,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.count_neg5_clamped_zero",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": false,
+    "combo_cost_lookup": -1,
+    "change_count": -5,
+    "base_change_cost": 100,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.negative_base_clamped_zero",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": false,
+    "combo_cost_lookup": -1,
+    "change_count": 2,
+    "base_change_cost": -50,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.combo_cached_wins",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": 200,
+    "level_has_combos": true,
+    "combo_cost_lookup": 999,
+    "change_count": 0,
+    "base_change_cost": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 200
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.combo_cached_minus1_uses_lookup",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": -1,
+    "level_has_combos": true,
+    "combo_cost_lookup": 300,
+    "change_count": 0,
+    "base_change_cost": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 300
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.combo_negative_lookup_clamped",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": -1,
+    "level_has_combos": true,
+    "combo_cost_lookup": -5,
+    "change_count": 0,
+    "base_change_cost": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.combo_without_level_combos_falls_back",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": 200,
+    "level_has_combos": false,
+    "combo_cost_lookup": 999,
+    "change_count": 0,
+    "base_change_cost": 100,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.no_combo_ignores_combo_fields",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": 200,
+    "level_has_combos": true,
+    "combo_cost_lookup": 999,
+    "change_count": 0,
+    "base_change_cost": 100,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 100
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.price_half_rounds_down",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": false,
+    "combo_cost_cached": -1,
+    "level_has_combos": false,
+    "combo_cost_lookup": -1,
+    "change_count": 0,
+    "base_change_cost": 101,
+    "price_scale_bits": "0x3fe0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 50
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "change_cost.combo_cached_zero",
+   "kind": "change_cost",
+   "args": {
+    "has_combo_or_partner": true,
+    "combo_cost_cached": 0,
+    "level_has_combos": true,
+    "combo_cost_lookup": 999,
+    "change_count": 0,
+    "base_change_cost": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "fam_rule_change_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "value": 0
+   },
+   "known_open": false,
+   "group": "change_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.first_reroll_no_cache_cost0",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 0,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 0,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 0,
+    "cached_max": 0
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.epoch_mismatch_resets_delta",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 4,
+    "cache_epoch": 1,
+    "current_epoch": 2,
+    "cached_max": 1,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 2,
+    "cached_max": 4
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.same_epoch_delta2",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 1,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 20,
+    "cached_epoch": 0,
+    "cached_max": 1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.same_epoch_below_cached_max",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 5,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 0,
+    "cached_max": 3
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.same_epoch_equal_cached_max",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 3,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 0,
+    "cached_max": 3
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.free_count_covers_delta",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 1,
+    "free_count": 2,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 0,
+    "cached_max": 1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.free_count_partial",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 1,
+    "free_count": 1,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 10,
+    "cached_epoch": 0,
+    "cached_max": 1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.negative_free_count_clamped0",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 1,
+    "free_count": -5,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 20,
+    "cached_epoch": 0,
+    "cached_max": 1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.negative_base_clamped0",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": -10,
+    "change_count": 3,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 1,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 0,
+    "cached_max": 1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.cached_max_minus1_delta1",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 0,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": -1,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 10,
+    "cached_epoch": 0,
+    "cached_max": -1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.epoch_mismatch_negative_cached",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 0,
+    "cache_epoch": 0,
+    "current_epoch": 2,
+    "cached_max": -50,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 2,
+    "cached_max": 0
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.change_count_neg2_clamped0",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": -2,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": -1,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 10,
+    "cached_epoch": 0,
+    "cached_max": -1
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "reroll_cost.change_equal_cached5",
+   "kind": "reroll_cost",
+   "args": {
+    "base_cost": 10,
+    "change_count": 5,
+    "cache_epoch": 0,
+    "current_epoch": 0,
+    "cached_max": 5,
+    "free_count": 0,
+    "price_scale_bits": "0x3ff0000000000000",
+    "reroll_mult_bits": "0x3ff0000000000000"
+   },
+   "expect": {
+    "cost": 0,
+    "cached_epoch": 0,
+    "cached_max": 5
+   },
+   "known_open": false,
+   "group": "reroll_cost",
+   "notes": ""
+  },
+  {
+   "id": "selector.force_explicit_pair",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 250
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 250
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.force_partnerless_combo_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": -1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 250
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.partner_same_as_item_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 0,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.item_disabled_combo_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": false,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 2,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.partner_ineligible_combo_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 90,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.ignore_ids_allows_partner_combo",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 90,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [
+      2
+     ],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 5
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.combo_pick_boundary_first",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 4,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x40000000",
+      "weight_scaling": 0,
+      "change_cost": 10
+     },
+     {
+      "b_random_pair": false,
+      "item_index": 2,
+      "partner_index": 3,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "change_cost": 20
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 10
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.combo_pick_boundary_second",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 4,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x40000000",
+      "weight_scaling": 0,
+      "change_cost": 10
+     },
+     {
+      "b_random_pair": false,
+      "item_index": 2,
+      "partner_index": 3,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "change_cost": 20
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 16384,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 3,
+    "partner_id": 4,
+    "is_combo": true,
+    "combo_cost": 20
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.combo_multipliers_change_winner",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 4,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x40000000",
+      "weight_scaling": 0,
+      "change_cost": 10
+     },
+     {
+      "b_random_pair": false,
+      "item_index": 2,
+      "partner_index": 3,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "change_cost": 20
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [
+      [
+       1,
+       "0x40400000"
+      ]
+     ],
+     "combo_weight_mult": [
+      [
+       2,
+       "0x40000000"
+      ]
+     ],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 16384,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 10
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.item_mult_not_partner_and_combo_mult",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 4,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x40000000",
+      "weight_scaling": 0,
+      "change_cost": 10
+     },
+     {
+      "b_random_pair": false,
+      "item_index": 2,
+      "partner_index": 3,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "change_cost": 20
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [
+      [
+       2,
+       "0x40400000"
+      ]
+     ],
+     "combo_weight_mult": [
+      [
+       1,
+       "0x40000000"
+      ]
+     ],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 16384,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 3,
+    "partner_id": 4,
+    "is_combo": true,
+    "combo_cost": 20
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.combo_rand_neg1_masks_to_32767",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 4,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x40000000",
+      "weight_scaling": 0,
+      "change_cost": 10
+     },
+     {
+      "b_random_pair": false,
+      "item_index": 2,
+      "partner_index": 3,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "change_cost": 20
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": -1,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 3,
+    "partner_id": 4,
+    "is_combo": true,
+    "combo_cost": 20
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_equal_roll_strict_single",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.5
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 8192,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_just_above_roll_combo",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.5
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 8191,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 5
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_ratio_zero_when_max0",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 0,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 1.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_ratio_zero_when_alcohol_negative",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": -5,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 1.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_ratio_clamped_one_below",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 200,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.2
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 6553,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 5
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_ratio_clamped_one_equal",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 5
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 200,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.2
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 6554,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.chance_zero_no_combo",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.force_bypasses_zero_chance",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 9
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": 9
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.partnerless_combo_allowed_when_not_forced",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": -1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": 77
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 100,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 1.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": true,
+    "combo_cost": 77
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.random_pair_same_picks_falls_back_single",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": true,
+      "item_index": -1,
+      "partner_index": -1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.random_pair_different_picks_combo",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": true,
+      "item_index": -1,
+      "partner_index": -1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 16384
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.random_pair_three_items_boundary",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": true,
+      "item_index": -1,
+      "partner_index": -1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 10922
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": 2,
+    "is_combo": true,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.random_pair_requires_two_singles",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": true,
+      "item_index": -1,
+      "partner_index": -1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.weight_scaling_mode2_doubles_to_win",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x40400000",
+      "weight_scaling": 2,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 16384
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.weight_scaling_mode0_baseline",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x40400000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x40800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 16384
+    }
+   },
+   "expect": {
+    "item_id": 2,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.weight_scaling_mode1_zero_at_alcohol0_all_zero",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x40a00000",
+      "weight_scaling": 1,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x40a00000",
+      "weight_scaling": 1,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": null,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.negative_and_nan_weights_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0xbf800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x7fc00000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x40000000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 3,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.zero_and_nan_weights_return_null",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x00000000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x7fc00000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": null,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.disabled_and_ineligible_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": false,
+      "weight_bits": "0x41200000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x41200000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 90,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 3,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 3,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.special_drink_requirement_missing",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 1,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": [
+       50
+      ]
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 20,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": null,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.special_drink_requirement_satisfied",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 1,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": [
+       50
+      ]
+     }
+    ],
+    "combos": [],
+    "drinks": [
+     {
+      "drink_id": 50,
+      "enabled": true,
+      "is_special": true,
+      "draw_only_by_transform": false
+     }
+    ],
+    "fam_alcohol": 20,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.combo_scaling_mode1_alcohol0_skipped",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 1,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 0,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.combo_inner_nan_falls_back_single",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [
+     {
+      "b_random_pair": false,
+      "item_index": 0,
+      "partner_index": 1,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "change_cost": -1
+     }
+    ],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [
+      [
+       1,
+       "0x7fc00000"
+      ]
+     ],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": true,
+     "rand15_combo": 0,
+     "rand15_single": 0
+    }
+   },
+   "expect": {
+    "item_id": 1,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "selector.single_rand15_negative_masks_to_last",
+   "kind": "selector",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     },
+     {
+      "id": 2,
+      "enabled": true,
+      "weight_bits": "0x3f800000",
+      "weight_scaling": 0,
+      "required_fam_alcohol_percent": 0,
+      "required_unlocked_special_drink_count": 0,
+      "required_unlocked_drink_ids": []
+     }
+    ],
+    "combos": [],
+    "drinks": [],
+    "fam_alcohol": 50,
+    "fam_alcohol_max": 100,
+    "diff": {
+     "ignore_ids": [],
+     "item_weight_mult": [],
+     "combo_weight_mult": [],
+     "combo_chance": 0.0
+    },
+    "params": {
+     "force_combo_attempt": false,
+     "rand15_combo": 0,
+     "rand15_single": -1
+    }
+   },
+   "expect": {
+    "item_id": 2,
+    "partner_id": null,
+    "is_combo": false,
+    "combo_cost": -1
+   },
+   "known_open": false,
+   "group": "selector",
+   "notes": ""
+  },
+  {
+   "id": "catalog.cooked_catalog",
+   "kind": "catalog",
+   "args": {},
+   "expect": {
+    "skill_count": 19,
+    "drink_count": 12,
+    "cutin_count": 9,
+    "deck_slots": 20,
+    "deck_null_slots": 20,
+    "level_count": 5,
+    "level_round_counts": [
+     3,
+     3,
+     3,
+     3,
+     99
+    ],
+    "enabled_false_ids": [
+     5,
+     10,
+     16
+    ],
+    "not_in_main_rule_ids": [
+     10
+    ],
+    "not_in_suggest_ids": [
+     10
+    ],
+    "suggest_ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "fam_skill_item_ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "ignore_ids": [
+     6
+    ],
+    "combo_weight_multipliers": [
+     [
+      6,
+      "0x40000000"
+     ]
+    ],
+    "fam_alcohol_max_multiplier_bits": "0x3fc00000",
+    "initial_alcohol_max": 14,
+    "level2": {
+     "name": "DA_GameLevel_02",
+     "level_index": 2,
+     "reroll_cost_base": 20,
+     "combo_chance_bits": "0x3fd999999999999a",
+     "items_count": 7,
+     "combos_count": 6,
+     "random_pair_combos": 1,
+     "random_pair_cost_percent": 100
+    },
+    "missing_skill": true,
+    "missing_drink": true,
+    "missing_level": true,
+    "drink_10_alcohol": 1,
+    "drink_120_draw_only": true
+   },
+   "known_open": false,
+   "group": "catalog",
+   "notes": ""
+  }
+ ]
+}

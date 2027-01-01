@@ -1,6 +1,7 @@
 // r11 unified host runtime app shell tests (unit + CLI contract).
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <filesystem>
@@ -11,8 +12,13 @@
 #include <system_error>
 #include <vector>
 
+#include "dg/audio/wav_io.hpp"
+#include "dg/replay/replay_codec.hpp"
+#include "dg/save/bcs_save.hpp"
+#include "dg/save/gvas.hpp"
 #include "runtime/app_audio.h"
 #include "runtime/app_options.h"
+#include "runtime/bcs_runtime.h"
 #include "runtime/input_script.h"
 #include "runtime/runtime_app.h"
 #include "runtime/sha256.h"
@@ -60,6 +66,115 @@ bool write_text(const std::string& path, const std::string& text) {
   }
   out.write(text.data(), static_cast<std::streamsize>(text.size()));
   return out.good();
+}
+
+dg::save::GvasProperty make_gvas_int_prop(const std::string& name,
+                                         int32_t value) {
+  dg::save::GvasProperty p;
+  p.name = dg::save::GvasFString::from_text(name);
+  p.type_tree.name = "IntProperty";
+  p.value.kind = dg::save::GvasKind::Int;
+  p.value.int_value = value;
+  return p;
+}
+
+dg::save::GvasProperty make_gvas_str_prop(const std::string& name,
+                                         const std::string& value) {
+  dg::save::GvasProperty p;
+  p.name = dg::save::GvasFString::from_text(name);
+  p.type_tree.name = "StrProperty";
+  p.value.kind = dg::save::GvasKind::Str;
+  p.value.string_value = dg::save::GvasFString::from_text(value);
+  return p;
+}
+
+// Raw GVAS bytes for a BCS_SystemSaveGame.  Used to build forward/newer
+// SaveDataVersion fixtures, which the typed writer deliberately refuses to
+// serialize (ErrorCode::UnsupportedVersion).
+std::string make_system_gvas_bytes(int32_t version, const std::string& culture) {
+  dg::save::GvasDocument doc =
+      dg::save::make_gvas_document("/Script/Bacchus.BCS_SystemSaveGame");
+  doc.properties.push_back(make_gvas_int_prop("SaveDataVersion", version));
+  if (!culture.empty()) {
+    doc.properties.push_back(make_gvas_str_prop("CultureName", culture));
+  }
+  dg::save::Result<std::string> bytes = dg::save::serialize_gvas(doc);
+  return bytes.ok() ? bytes.value() : std::string();
+}
+
+void ensure_parent_dir(const std::string& path) {
+  std::error_code ec;
+  const std::filesystem::path parent = std::filesystem::path(path).parent_path();
+  if (!parent.empty()) {
+    std::filesystem::create_directories(parent, ec);
+  }
+}
+
+std::string fixture_path(const std::string& name) {
+  return repo_root() + "/src/save/tests/fixtures/" + name;
+}
+
+bool write_tone_wav(const std::string& path, double frequency_hz,
+                    float amplitude = 0.5f, std::uint64_t frames = 4800,
+                    std::uint32_t sample_rate = 48000) {
+  ensure_parent_dir(path);
+  const std::uint16_t channels = 2;
+  std::vector<float> interleaved(static_cast<std::size_t>(frames) * channels);
+  const double two_pi = 6.28318530717958647692;
+  for (std::uint64_t i = 0; i < frames; ++i) {
+    const float sample = static_cast<float>(
+        amplitude * std::sin(two_pi * frequency_hz *
+                             static_cast<double>(i) /
+                             static_cast<double>(sample_rate)));
+    interleaved[static_cast<std::size_t>(i * channels)] = sample;
+    interleaved[static_cast<std::size_t>(i * channels + 1)] = sample;
+  }
+  std::string error;
+  return dg::audio::writeWavPcm16FromFloat(path, interleaved.data(), frames,
+                                           sample_rate, channels, &error);
+}
+
+bool write_flow_script(const std::string& path) {
+  return write_text(path,
+                    "idle 4\n"
+                    "press confirm\n"
+                    "press confirm\n"
+                    "press confirm\n"
+                    "press menu\n"
+                    "press down\n"
+                    "press confirm\n"
+                    "press down\n"
+                    "press confirm\n"
+                    "press cancel\n"
+                    "press confirm\n"
+                    "idle 2\n");
+}
+
+bool write_boot_script(const std::string& path) {
+  std::string script = "idle 52\n";
+  for (int i = 0; i < 22; ++i) {
+    script += "press confirm\n";
+  }
+  return write_text(path, script);
+}
+
+std::string strip_config_line(const std::string& trace) {
+  std::string out;
+  std::size_t start = 0;
+  while (start < trace.size()) {
+    const std::size_t end = trace.find('\n', start);
+    const std::size_t stop =
+        end == std::string::npos ? trace.size() : end + 1;
+    const std::string line = trace.substr(start, stop - start);
+    if (line.compare(0, 7, "config ") != 0) {
+      out += line;
+    }
+    if (end == std::string::npos) {
+      break;
+    }
+    start = stop;
+  }
+  return out;
 }
 
 class TempDir {
@@ -130,6 +245,25 @@ std::size_t count_occurrences(const std::string& text,
   return count;
 }
 
+std::string line_starting_with(const std::string& text,
+                               const std::string& prefix) {
+  std::size_t start = 0;
+  while (start <= text.size()) {
+    const std::size_t end = text.find('\n', start);
+    const std::string line =
+        end == std::string::npos ? text.substr(start)
+                                 : text.substr(start, end - start);
+    if (!line.empty() && line.compare(0, prefix.size(), prefix) == 0) {
+      return line;
+    }
+    if (end == std::string::npos) {
+      break;
+    }
+    start = end + 1;
+  }
+  return std::string();
+}
+
 std::size_t count_lines_starting_with(const std::string& text,
                                       const std::string& prefix) {
   std::size_t count = 0;
@@ -198,6 +332,10 @@ DG_TEST(options_defaults_and_help_version) {
   DG_CHECK_EQ(help.code, 0);
   DG_CHECK(help.out.find("usage: dg_runtime") != std::string::npos);
   DG_CHECK(help.out.find("--fixed-dt") != std::string::npos);
+  DG_CHECK(help.out.find("--config-dir") != std::string::npos);
+  DG_CHECK(help.out.find("--audio-assets") != std::string::npos);
+  DG_CHECK(help.out.find("--record-replay") != std::string::npos);
+  DG_CHECK(help.out.find("--replay") != std::string::npos);
   DG_CHECK(help.out.find("exit codes: 0 ok") != std::string::npos);
   DG_CHECK(help.err.empty());
 
@@ -244,6 +382,16 @@ DG_TEST(options_full_parse_contract) {
       "saves",
       "--cache-dir",
       "cache",
+      "--config-dir",
+      "cfg",
+      "--local-app-data",
+      "lad",
+      "--audio-manifest",
+      "cues.json",
+      "--audio-assets",
+      "wavs",
+      "--record-replay",
+      "rec.dgrp",
       "--video-manifest",
       "video.json",
       "--video-root",
@@ -258,6 +406,12 @@ DG_TEST(options_full_parse_contract) {
       "Hello",
       "--skip-splash",
       "--replay-boot-flow",
+      "--jsonl-trace",
+      "parity.jsonl",
+      "--scenario=parity_full",
+      "--seed",
+      "1234567890123456789",
+      "--rng-probe=7",
       "--system-language",
       "ja",
       "--log-level",
@@ -284,6 +438,12 @@ DG_TEST(options_full_parse_contract) {
     DG_CHECK_EQ(o.asset_probe, std::string("audio/se/click"));
     DG_CHECK_EQ(o.save_dir, std::string("saves"));
     DG_CHECK_EQ(o.cache_dir, std::string("cache"));
+    DG_CHECK_EQ(o.config_dir, std::string("cfg"));
+    DG_CHECK_EQ(o.local_app_data, std::string("lad"));
+    DG_CHECK_EQ(o.audio_manifest, std::string("cues.json"));
+    DG_CHECK_EQ(o.audio_assets, std::string("wavs"));
+    DG_CHECK_EQ(o.record_replay_path, std::string("rec.dgrp"));
+    DG_CHECK(o.replay_path.empty());
     DG_CHECK_EQ(o.video_manifest, std::string("video.json"));
     DG_CHECK_EQ(o.video_root, std::string("vr"));
     DG_CHECK(o.backend == AppBackend::Null);
@@ -293,6 +453,10 @@ DG_TEST(options_full_parse_contract) {
     DG_CHECK_EQ(o.window_title, std::string("Hello"));
     DG_CHECK(o.skip_splash);
     DG_CHECK(o.replay_boot_flow);
+    DG_CHECK_EQ(o.jsonl_trace_path, std::string("parity.jsonl"));
+    DG_CHECK_EQ(o.scenario, std::string("parity_full"));
+    DG_CHECK_EQ(o.seed, std::uint64_t{1234567890123456789ull});
+    DG_CHECK_EQ(o.rng_probe, std::uint64_t{7});
     DG_CHECK_EQ(o.system_language, std::string("ja"));
     DG_CHECK_EQ(o.log_level, std::string("warn"));
     DG_CHECK_EQ(o.log_file, std::string("app.log"));
@@ -309,7 +473,7 @@ DG_TEST(options_full_parse_contract) {
   }
 
   const AppParseResult replay = parse_app_options(std::vector<std::string>{
-      "--verify-replay-golden=placeholder_demo",
+      "--verify-replay-golden=boot_flow",
       "--replay-golden-manifest",
       "custom.json",
   });
@@ -317,12 +481,20 @@ DG_TEST(options_full_parse_contract) {
   if (replay.ok) {
     DG_CHECK(replay.options.action == AppAction::VerifyReplayGolden);
     DG_CHECK_EQ(replay.options.replay_golden_entry,
-                std::string("placeholder_demo"));
+                std::string("boot_flow"));
     DG_CHECK_EQ(replay.options.replay_golden_manifest,
                 std::string("custom.json"));
   }
   DG_CHECK(parse_app_options(std::vector<std::string>{"--verify-replay-golden"})
                .options.action == AppAction::VerifyReplayGolden);
+
+  const AppParseResult replay_input = parse_app_options(std::vector<std::string>{
+      "--replay=run.json", "--skip-boot-flow"});
+  DG_CHECK(replay_input.ok);
+  if (replay_input.ok) {
+    DG_CHECK_EQ(replay_input.options.replay_path, std::string("run.json"));
+    DG_CHECK(replay_input.options.record_replay_path.empty());
+  }
 }
 
 DG_TEST(options_reject_invalid_combinations) {
@@ -337,6 +509,10 @@ DG_TEST(options_reject_invalid_combinations) {
       {{"--fixed-dt", "0"}, "invalid --fixed-dt"},
       {{"--fixed-dt", "nan"}, "invalid --fixed-dt"},
       {{"--fixed-dt", "1.5"}, "invalid --fixed-dt"},
+      {{"--scenario", ""}, "--scenario must be"},
+      {{"--scenario", "bad scenario"}, "--scenario may only contain"},
+      {{"--seed", "not-a-number"}, "invalid --seed"},
+      {{"--rng-probe", "100001"}, "invalid --rng-probe"},
       {{"--backend", "vulkan"}, "--backend must be"},
       {{"--width", "0"}, "invalid --width"},
       {{"--width", "20000"}, "invalid --width"},
@@ -346,10 +522,25 @@ DG_TEST(options_reject_invalid_combinations) {
       {{"--strict-assets=yes"}, "does not take a value"},
       {{"--skip-boot-flow", "--save-dir", "x"},
        "cannot be combined with --save-dir"},
+      {{"--skip-boot-flow", "--local-app-data", "x"},
+       "cannot be combined with --save-dir or --local-app-data"},
+      {{"--record-replay", "r.dgrp", "--replay", "p.dgrp"},
+       "cannot be combined"},
+      {{"--replay", "p.dgrp", "--script", "s.txt"},
+       "cannot be combined with --script"},
+      {{"--record-replay", "   "}, "must not be empty"},
+      {{"--replay", "   "}, "must not be empty"},
+      {{"--record-replay"}, "missing value"},
+      {{"--replay"}, "missing value"},
+      {{"--config-dir"}, "missing value"},
+      {{"--audio-manifest"}, "missing value"},
+      {{"--audio-assets"}, "missing value"},
       {{"--backend", "null", "--framebuffer", "f.ppm"},
        "requires --backend software"},
       {{"--verify-replay-golden", "--trace", "t.txt"},
        "cannot be combined with --trace"},
+      {{"--verify-replay-golden", "--jsonl-trace", "t.jsonl"},
+       "cannot be combined with --jsonl-trace"},
       {{"--asset-probe", "id"}, "requires --assets"},
       {{"--strict-assets"}, "requires --assets"},
       {{"--cache-dir", "c"}, "requires --save-dir"},
@@ -419,6 +610,97 @@ DG_TEST(input_script_dsl) {
   DG_CHECK(*script_key_from_name("ESCAPE") == dg::input::Key::Escape);
   DG_CHECK(*script_key_from_name("z") == dg::input::Key::Z);
   DG_CHECK(!script_key_from_name("nope").has_value());
+}
+
+DG_TEST(input_script_pad_dsl) {
+  const InputScriptResult parsed = parse_input_script_text(
+      "# DS4 controls and mixed keyboard/pad lines\n"
+      "idle\n"
+      "pad cross dpad_right\n"
+      "pad none\n"
+      "keys left cross\n"
+      "padhold options 2\n"
+      "padpress circle\n"
+      "press Up\n"
+      "press triangle\n"
+      "stick left 0.5 -0.25 2\n"
+      "stick right -1 1\n"
+      "trigger l2 0.25 2\n"
+      "trigger r2 1\n"
+      "hold l1 2\n");
+  DG_CHECK(parsed.ok);
+  if (!parsed.ok) {
+    std::fprintf(stderr, "    script error: %s\n", parsed.error.c_str());
+    return;
+  }
+  DG_CHECK_EQ(parsed.frames.size(), std::size_t{20});
+  const auto cross_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::ButtonA);
+  const auto dpad_right_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::DpadEast);
+  DG_CHECK(!parsed.frames[0].gamepad.connected);
+  DG_CHECK(parsed.frames[1].gamepad.connected);
+  DG_CHECK_EQ(parsed.frames[1].gamepad.buttons,
+              cross_mask | dpad_right_mask);
+  DG_CHECK(!parsed.frames[2].gamepad.connected);
+  DG_CHECK_EQ(parsed.frames[3].keyboard.bits,
+              dg::input::key_bit(dg::input::Key::Left));
+  DG_CHECK_EQ(parsed.frames[3].gamepad.buttons, cross_mask);
+  // padhold options 2 -> frames 4,5 (ButtonEscape).
+  const auto options_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::ButtonEscape);
+  DG_CHECK_EQ(parsed.frames[4].gamepad.buttons, options_mask);
+  DG_CHECK_EQ(parsed.frames[5].gamepad.buttons, options_mask);
+  // padpress circle -> down frame then neutral.
+  DG_CHECK_EQ(parsed.frames[6].gamepad.buttons,
+              dg::input::pad_button_mask(dg::input::PadButton::ButtonB));
+  DG_CHECK(!parsed.frames[7].gamepad.connected);
+  // press Up (keyboard) then press triangle (pad).
+  DG_CHECK_EQ(parsed.frames[8].keyboard.bits,
+              dg::input::key_bit(dg::input::Key::Up));
+  DG_CHECK(!parsed.frames[8].gamepad.connected);
+  DG_CHECK_EQ(parsed.frames[10].gamepad.buttons,
+              dg::input::pad_button_mask(dg::input::PadButton::ButtonY));
+  // stick left 0.5 -0.25 2 -> frames 12,13.
+  DG_CHECK(parsed.frames[12].gamepad.connected);
+  DG_CHECK_NEAR(parsed.frames[12].gamepad.left_stick.x, 0.5f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[12].gamepad.left_stick.y, -0.25f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[13].gamepad.left_stick.x, 0.5f, 1e-6f);
+  // stick right -1 1 -> frame 14.
+  DG_CHECK_NEAR(parsed.frames[14].gamepad.right_stick.x, -1.0f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[14].gamepad.right_stick.y, 1.0f, 1e-6f);
+  // trigger l2 0.25 2 -> frames 15,16; r2 1 -> frame 17.
+  DG_CHECK_NEAR(parsed.frames[15].gamepad.left_trigger, 0.25f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[16].gamepad.left_trigger, 0.25f, 1e-6f);
+  DG_CHECK_NEAR(parsed.frames[17].gamepad.right_trigger, 1.0f, 1e-6f);
+  // hold l1 2 -> frames 18,19.
+  const auto l1_mask =
+      dg::input::pad_button_mask(dg::input::PadButton::LeftBumper);
+  DG_CHECK_EQ(parsed.frames[18].gamepad.buttons, l1_mask);
+  DG_CHECK_EQ(parsed.frames[19].gamepad.buttons, l1_mask);
+
+  DG_CHECK(*script_pad_control_from_name("CROSS") ==
+           ScriptPadControl::Cross);
+  DG_CHECK(*script_pad_control_from_name("dpad-up") ==
+           ScriptPadControl::DpadUp);
+  DG_CHECK(!script_pad_control_from_name("touchpad").has_value());
+  DG_CHECK(!script_pad_control_from_name("share").has_value());
+  DG_CHECK_EQ(std::string(script_pad_control_name(ScriptPadControl::Options)),
+              std::string("options"));
+
+  DG_CHECK(!parse_input_script_text("pad touchpad\n").ok);
+  DG_CHECK(!parse_input_script_text("press share\n").ok);
+  DG_CHECK(!parse_input_script_text("pad Up\n").ok);
+  DG_CHECK(!parse_input_script_text("padhold options 0\n").ok);
+  DG_CHECK(!parse_input_script_text("padpress\n").ok);
+  DG_CHECK(!parse_input_script_text("stick middle 0 0\n").ok);
+  DG_CHECK(!parse_input_script_text("stick left 2 0\n").ok);
+  DG_CHECK(!parse_input_script_text("stick left nan 0\n").ok);
+  DG_CHECK(!parse_input_script_text("stick left 0 0 0\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger l2 1.5\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger l2 -0.1\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger l3 0.5\n").ok);
+  DG_CHECK(!parse_input_script_text("trigger r2 0.5 0\n").ok);
 }
 
 // ---------------------------------------------------------------------------
@@ -642,9 +924,17 @@ DG_TEST(script_drives_boot_gameplay_pause_settings) {
   DG_CHECK(res.gameplay_ticks > 0);
   DG_CHECK_EQ(res.audio_blocks, std::uint64_t{30});
   DG_CHECK_EQ(res.audio_frames, std::uint64_t{30 * 800});
-  DG_CHECK_EQ(res.audio_one_shots, std::uint64_t{7});  // 6 confirm + 1 cancel
-  DG_CHECK(res.audio_nonzero_blocks > 0);
-  DG_CHECK(res.audio_peak > 0.0);
+  // The recovered cue manifest is loaded, but no converted WAV assets are
+  // supplied: 6 confirm + 1 cancel cues truthfully report AssetUnavailable and
+  // no audio is synthesized.
+  DG_CHECK(res.audio_manifest_loaded);
+  DG_CHECK_EQ(res.audio_cue_requests, std::uint64_t{7});
+  DG_CHECK_EQ(res.audio_missing_assets, std::uint64_t{7});
+  DG_CHECK_EQ(res.audio_one_shots, std::uint64_t{0});
+  DG_CHECK_EQ(res.audio_nonzero_blocks, std::uint64_t{0});
+  DG_CHECK_NEAR(res.audio_peak, 0.0, 1e-9);
+  DG_CHECK_EQ(res.audio_last_cue, std::string("se/ClickButton"));
+  DG_CHECK_EQ(res.audio_last_status, std::string("AssetUnavailable"));
   DG_CHECK_EQ(res.render_frames, std::uint64_t{30});
   DG_CHECK(res.scene_frames == 30);
   DG_CHECK(res.framebuffer_sha256.size() == 64);
@@ -654,10 +944,15 @@ DG_TEST(script_drives_boot_gameplay_pause_settings) {
   DG_CHECK(res.trace_text.find("action=NewGame") != std::string::npos);
   DG_CHECK(res.trace_text.find("state=pause") != std::string::npos);
   DG_CHECK(res.trace_text.find("state=settings") != std::string::npos);
-  DG_CHECK(res.trace_text.find("audio_nz=1") != std::string::npos);
+  DG_CHECK(res.trace_text.find("audio_nz=0") != std::string::npos);
+  DG_CHECK(res.trace_text.find("audio_nz=1") == std::string::npos);
   DG_CHECK(count_lines_starting_with(res.trace_text, "tick=") == 30);
   DG_CHECK(res.trace_text.find("summary_audio blocks=30") != std::string::npos);
-  DG_CHECK(res.trace_text.find("one_shots=7") != std::string::npos);
+  DG_CHECK(res.trace_text.find("one_shots=0") != std::string::npos);
+  DG_CHECK(res.trace_text.find("cue_requests=7 missing_assets=7") !=
+           std::string::npos);
+  DG_CHECK(res.trace_text.find("last_status=AssetUnavailable") !=
+           std::string::npos);
 
   std::string value;
   DG_CHECK(golden_has_key(res.golden_text, "score", &value));
@@ -667,7 +962,7 @@ DG_TEST(script_drives_boot_gameplay_pause_settings) {
   DG_CHECK(golden_has_key(res.golden_text, "settings_opens", &value));
   DG_CHECK_EQ(value, std::string("1"));
   DG_CHECK(golden_has_key(res.golden_text, "audio_one_shots", &value));
-  DG_CHECK_EQ(value, std::string("7"));
+  DG_CHECK_EQ(value, std::string("0"));
   DG_CHECK(file_exists(options.trace_path));
   DG_CHECK_EQ(read_text(options.trace_path), res.trace_text);
 
@@ -683,6 +978,125 @@ DG_TEST(script_drives_boot_gameplay_pause_settings) {
   DG_CHECK_EQ(res2.score, std::uint64_t{40});
   DG_CHECK(res2.trace_sha256 != res.trace_sha256);
   DG_CHECK_EQ(res2.framebuffer_sha256 != res.framebuffer_sha256, true);
+}
+
+DG_TEST(parity_jsonl_trace_contract_and_rng_probe) {
+  const TempDir tmp("parity");
+  const std::string script_path = tmp.file("ds4.script");
+  const std::string script =
+      "idle 3\n"
+      "padpress cross\n"     // tick 5: title -> gameplay
+      "idle 1\n"
+      "stick left 0.5 -0.25 2\n"
+      "trigger r2 0.75 2\n"
+      "padhold l1 2\n"
+      "press cross\n"        // tick 13: gameplay confirm -> score 10
+      "padpress options\n"   // tick 15: gameplay -> pause
+      "padpress circle\n"    // tick 17: pause cancel -> gameplay
+      "padpress cross\n"     // tick 19: gameplay confirm -> score 20
+      "idle 20\n";
+  DG_CHECK(write_text(script_path, script));
+
+  AppOptions options = fast_session_options();
+  options.ticks = 30;
+  options.script_path = script_path;
+  options.jsonl_trace_path = tmp.file("trace.jsonl");
+  options.scenario = "parity_jsonl_contract";
+  options.seed = 42;
+  options.rng_probe = 3;
+  const RuntimeRunResult first = run_runtime_session(options);
+  DG_CHECK(first.ok);
+  if (!first.ok) {
+    std::fprintf(stderr, "    session error: %s\n", first.error.c_str());
+    return;
+  }
+  DG_CHECK(first.jsonl_trace_written);
+  DG_CHECK_EQ(read_text(options.jsonl_trace_path), first.jsonl_trace_text);
+  DG_CHECK_EQ(first.jsonl_trace_sha256,
+              dg::runtime::sha256Hex(first.jsonl_trace_text));
+  DG_CHECK_EQ(count_occurrences(first.jsonl_trace_text, "\n"),
+              first.jsonl_records);
+  DG_CHECK(first.jsonl_records > 40);
+  DG_CHECK(first.jsonl_trace_text.rfind(
+               "{\"backend\":\"software\",\"fixed_dt\":0.016667,\"height\":90,"
+               "\"input_script_frames\":40,",
+               0) == 0);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"input_script_sha256\":\"-\"") == std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"scenario\":\"parity_jsonl_contract\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"seed\":42") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"source\":\"host\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"synthetic\":true") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "{\"draw\":1,\"schema\":\"dg-parity-trace-v1\",\"seq\":1,"
+               "\"stream\":\"parity_probe\",\"tick\":0,\"type\":\"rng\","
+               "\"value\":\"13679457532755275413\"}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "{\"draw\":2,\"schema\":\"dg-parity-trace-v1\",\"seq\":2,"
+               "\"stream\":\"parity_probe\",\"tick\":0,\"type\":\"rng\","
+               "\"value\":\"2949826092126892291\"}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "{\"draw\":3,\"schema\":\"dg-parity-trace-v1\",\"seq\":3,"
+               "\"stream\":\"parity_probe\",\"tick\":0,\"type\":\"rng\","
+               "\"value\":\"5139283748462763858\"}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"pad_buttons\":[\"cross\"],\"repeated\":[]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"left_stick\":[0.5,-0.25]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"triggers\":[0,0.75]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"pad_buttons\":[\"l1\"]") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"cue\":\"ui_confirm\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"cue\":\"ui_cancel\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"type\":\"state_transition\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"type\":\"screen\"") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"type\":\"score\",\"value\":10}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"type\":\"score\",\"value\":20}") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find(
+               "\"final_state\":\"gameplay\"") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"type\":\"summary\"") !=
+           std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"rng_draws\":3") != std::string::npos);
+  DG_CHECK(first.jsonl_trace_text.find("\"record_counts\":{\"audio_cue\":") !=
+           std::string::npos);
+
+  // Same options produce byte-identical JSONL; a different seed changes the
+  // probe draws and therefore the hash.
+  AppOptions again = options;
+  again.jsonl_trace_path = tmp.file("trace2.jsonl");
+  const RuntimeRunResult second = run_runtime_session(again);
+  DG_CHECK(second.ok);
+  DG_CHECK(second.jsonl_trace_written);
+  DG_CHECK_EQ(read_text(again.jsonl_trace_path), first.jsonl_trace_text);
+  DG_CHECK_EQ(second.jsonl_trace_text, first.jsonl_trace_text);
+  DG_CHECK_EQ(second.jsonl_trace_sha256, first.jsonl_trace_sha256);
+
+  AppOptions reseeded = options;
+  reseeded.jsonl_trace_path = tmp.file("trace3.jsonl");
+  reseeded.seed = 43;
+  const RuntimeRunResult third = run_runtime_session(reseeded);
+  DG_CHECK(third.ok);
+  DG_CHECK(third.jsonl_trace_written);
+  DG_CHECK(third.jsonl_trace_sha256 != first.jsonl_trace_sha256);
+  DG_CHECK(third.jsonl_trace_text.find("13679457532755275413") ==
+           std::string::npos);
+
+  // Without --jsonl-trace no JSONL document is produced.
+  AppOptions disabled = fast_session_options();
+  disabled.ticks = 2;
+  const RuntimeRunResult none = run_runtime_session(disabled);
+  DG_CHECK(none.ok);
+  DG_CHECK(none.jsonl_trace_text.empty());
+  DG_CHECK_EQ(none.jsonl_records, std::uint64_t{0});
 }
 
 DG_TEST(software_vs_null_backend_and_framebuffer) {
@@ -793,9 +1207,38 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(first.save_store_saves >= 2);
   DG_CHECK(first.boot_save_writes == first.save_store_saves);
   DG_CHECK(!first.boot_active_language.empty());
-  DG_CHECK(file_exists(save_dir + "/save/system.sav"));
-  DG_CHECK(file_exists(save_dir + "/config/settings.sav"));
-  DG_CHECK(first.trace_text.find("summary_save kind=disk loads=1") !=
+  // Recovered BCS layout: raw GVAS SystemData.sav + GameUserSettings.ini at
+  // the save root; the legacy r28 save/system.sav + config/settings.sav layout
+  // is no longer written.
+  DG_CHECK(file_exists(save_dir + "/SystemData.sav"));
+  DG_CHECK(file_exists(save_dir + "/GameUserSettings.ini"));
+  DG_CHECK(!file_exists(save_dir + "/save/system.sav"));
+  DG_CHECK(!file_exists(save_dir + "/config/settings.sav"));
+  DG_CHECK(first.bcs_system_present);
+  DG_CHECK_EQ(first.bcs_system_version, 3);
+  DG_CHECK(!first.bcs_refused_overwrite_newer);
+  DG_CHECK(!first.bcs_settings_file_found);
+  DG_CHECK(!first.bcs_settings_parse_ok);
+  DG_CHECK(first.bcs_settings_written);
+  DG_CHECK_EQ(first.settings_sound_volume_master, 100);
+  DG_CHECK_EQ(first.settings_move_key_preset, std::string("WASD"));
+  DG_CHECK_EQ(first.last_save_detail,
+              std::string("bcs:SystemData.sav version=3 culture=") +
+                  first.boot_active_language);
+  const std::string sav_bytes = read_text(save_dir + "/SystemData.sav");
+  DG_CHECK(sav_bytes.size() > 100);
+  DG_CHECK(sav_bytes.compare(0, 4, "GVAS") == 0);
+  const std::string ini_text = read_text(save_dir + "/GameUserSettings.ini");
+  DG_CHECK(ini_text.find("[/Script/Bacchus.BCS_GameUserSettings]") !=
+           std::string::npos);
+  DG_CHECK(ini_text.find("SoundVolumeMaster=100") != std::string::npos);
+  DG_CHECK(ini_text.find("MoveKeyPreset=WASD") != std::string::npos);
+  DG_CHECK(first.trace_text.find("summary_save kind=disk loads=1 saves=") !=
+           std::string::npos);
+  DG_CHECK(first.trace_text.find("system_present=1 system_version=3 "
+                                 "refused_newer=0 settings_found=0 "
+                                 "settings_parse_ok=0 settings_recovered=0 "
+                                 "settings_written=1 settings_unknown=0") !=
            std::string::npos);
   DG_CHECK(first.trace_text.find("state=language_select") != std::string::npos);
   DG_CHECK(first.trace_text.find("boot ") != std::string::npos);
@@ -819,11 +1262,21 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK_EQ(second.boot_error_code, std::string("None"));
   DG_CHECK_EQ(second.boot_active_language, first.boot_active_language);
   DG_CHECK_EQ(second.initial_boot_language, first.initial_boot_language);
+  DG_CHECK(second.bcs_system_present);
+  DG_CHECK_EQ(second.bcs_system_version, 3);
+  DG_CHECK(second.bcs_settings_file_found);
+  DG_CHECK(second.bcs_settings_parse_ok);
+  DG_CHECK(!second.bcs_settings_written);
   DG_CHECK(second.trace_text.find("state=language_select") ==
            std::string::npos);
   DG_CHECK(second.trace_text.find("state=loading") != std::string::npos);
   DG_CHECK(second.trace_text.find("state=title") != std::string::npos);
   DG_CHECK(second.trace_text.find("summary_save kind=disk loads=1 saves=0") !=
+           std::string::npos);
+  DG_CHECK(second.trace_text.find("system_present=1 system_version=3 "
+                                  "refused_newer=0 settings_found=1 "
+                                  "settings_parse_ok=1 settings_recovered=0 "
+                                  "settings_written=0 settings_unknown=0") !=
            std::string::npos);
   // Subsequent runs are deterministic against the same saved state.
   const RuntimeRunResult third = run_runtime_session(second_opts);
@@ -948,12 +1401,12 @@ DG_TEST(replay_golden_verification) {
   DG_CHECK_EQ(full.code, 0);
   DG_CHECK(full.out.find("replay-golden: total=2 checked=2 passed=2 failed=0 ok=1") !=
            std::string::npos);
-  DG_CHECK(full.out.find("entry=placeholder_demo passed=1") != std::string::npos);
+  DG_CHECK(full.out.find("entry=boot_flow passed=1") != std::string::npos);
   DG_CHECK(full.out.find("entry=avsync_manual_scheduler passed=1") !=
            std::string::npos);
 
   std::vector<std::string> one = base;
-  one.push_back("--verify-replay-golden=placeholder_demo");
+  one.push_back("--verify-replay-golden=boot_flow");
   const AppRun single = run_app(one);
   DG_CHECK_EQ(single.code, 0);
   DG_CHECK(single.out.find(
@@ -1100,6 +1553,948 @@ DG_TEST(windowed_path_optional) {
     DG_CHECK(res.error.find(tmp.str()) != std::string::npos ||
              res.error.find("window") != std::string::npos);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Wave-5 p19 wiring: recovered BCS save/settings, cue audio, input repeat,
+// and DGRP runtime replay.
+// ---------------------------------------------------------------------------
+
+DG_TEST(recovered_bcs_settings_ini_roundtrip_and_unknowns) {
+  const TempDir tmp("bcs_settings");
+  const std::string fixture = fixture_path("game_user_settings.ini");
+  DG_CHECK(file_exists(fixture));
+  const std::string cfg_dir = tmp.file("cfg");
+  const std::string ini_path = cfg_dir + "/GameUserSettings.ini";
+  ensure_parent_dir(ini_path);
+  const std::string original = read_text(fixture);
+  DG_CHECK(!original.empty());
+  DG_CHECK(write_text(ini_path, original));
+
+  const BcsSettingsLoadResult loaded = load_bcs_settings(ini_path);
+  DG_CHECK(loaded.file_found);
+  DG_CHECK(loaded.parse_ok);
+  DG_CHECK(!loaded.recovered);
+  DG_CHECK(loaded.settings.text_speed_type == dg::save::BcsTextSpeedType::Fast);
+  DG_CHECK_EQ(loaded.settings.sound_volume_master, 80);
+  DG_CHECK_EQ(loaded.settings.sound_volume_bgm, 70);
+  DG_CHECK_EQ(loaded.settings.sound_volume_se, 60);
+  DG_CHECK_EQ(loaded.settings.sound_volume_voice, 90);
+  DG_CHECK_EQ(loaded.settings.look_sensitivity_mouse, 4);
+  DG_CHECK_EQ(loaded.settings.look_sensitivity_gamepad, 5);
+  DG_CHECK(!loaded.settings.special_screen_effect);
+  DG_CHECK_EQ(loaded.settings.search_field_of_view, 95);
+  DG_CHECK_EQ(loaded.settings.search_move_speed_percent, 120);
+  DG_CHECK(loaded.settings.invert_look_y_mouse);
+  DG_CHECK(loaded.settings.invert_look_y_gamepad);
+  DG_CHECK_EQ(loaded.settings.move_key_preset, std::string("IJKL"));
+  DG_CHECK_EQ(loaded.settings.borderless_render_resolution_x, 1280);
+  DG_CHECK_EQ(loaded.settings.borderless_render_resolution_y, 720);
+  DG_CHECK(loaded.settings.bacchus_defaults_applied);
+  DG_CHECK(loaded.settings.move_key_preset_initialized);
+  DG_CHECK_EQ(loaded.unknown_keys.size(), std::size_t{11});
+  bool saw_vsync = false;
+  bool saw_hdr_nits = false;
+  for (const std::string& key : loaded.unknown_keys) {
+    if (key == "bUseVSync") saw_vsync = true;
+    if (key == "HDRDisplayOutputNits") saw_hdr_nits = true;
+  }
+  DG_CHECK(saw_vsync);
+  DG_CHECK(saw_hdr_nits);
+
+  // Runtime loads the same INI, maps BCS sliders onto the audio cue buses, and
+  // leaves valid files (including unknown keys) untouched.
+  AppOptions options = fast_session_options();
+  options.ticks = 4;
+  options.config_dir = cfg_dir;
+  const RuntimeRunResult res = run_runtime_session(options);
+  DG_CHECK(res.ok);
+  if (res.ok) {
+    DG_CHECK(res.bcs_settings_file_found);
+    DG_CHECK(res.bcs_settings_parse_ok);
+    DG_CHECK(!res.bcs_settings_recovered);
+    DG_CHECK(!res.bcs_settings_written);
+    DG_CHECK_EQ(res.bcs_settings_unknown_keys, std::uint64_t{11});
+    DG_CHECK_EQ(res.settings_sound_volume_master, 80);
+    DG_CHECK_EQ(res.settings_sound_volume_bgm, 70);
+    DG_CHECK_EQ(res.settings_sound_volume_se, 60);
+    DG_CHECK_EQ(res.settings_sound_volume_voice, 90);
+    DG_CHECK_EQ(res.settings_move_key_preset, std::string("IJKL"));
+    DG_CHECK_NEAR(res.audio_bus_master, 0.80, 1e-9);
+    DG_CHECK_NEAR(res.audio_bus_bgm, 0.70, 1e-9);
+    DG_CHECK_NEAR(res.audio_bus_sfx, 0.60, 1e-9);
+    DG_CHECK_NEAR(res.audio_bus_voice, 0.90, 1e-9);
+    DG_CHECK(res.trace_text.find("settings_found=1 settings_parse_ok=1 "
+                                 "settings_recovered=0 settings_written=0 "
+                                 "settings_unknown=11") != std::string::npos);
+    DG_CHECK(res.trace_text.find("bus_master=0.8000 bus_bgm=0.7000 "
+                                 "bus_sfx=0.6000 bus_voice=0.9000") !=
+             std::string::npos);
+  }
+  DG_CHECK_EQ(read_text(ini_path), original);
+
+  // Applying edits preserves comments, other sections and unknown keys.
+  dg::save::BcsGameUserSettings updated = loaded.settings;
+  updated.sound_volume_master = 65;
+  updated.sound_volume_bgm = 42;
+  updated.sound_volume_se = 37;
+  updated.sound_volume_voice = 55;
+  std::string save_error;
+  DG_CHECK(save_bcs_settings(ini_path, updated, &save_error));
+  DG_CHECK(save_error.empty());
+  const std::string rewritten = read_text(ini_path);
+  DG_CHECK(rewritten.find("SoundVolumeMaster=65") != std::string::npos);
+  DG_CHECK(rewritten.find("SoundVolumeBGM=42") != std::string::npos);
+  DG_CHECK(rewritten.find("SoundVolumeSE=37") != std::string::npos);
+  DG_CHECK(rewritten.find("SoundVolumeVoice=55") != std::string::npos);
+  DG_CHECK(rewritten.find("MoveKeyPreset=IJKL") != std::string::npos);
+  DG_CHECK(rewritten.find("bUseVSync=True") != std::string::npos);
+  DG_CHECK(rewritten.find("HDRDisplayOutputNits=1000") != std::string::npos);
+  DG_CHECK(rewritten.find("[/Script/Engine.GameUserSettings]") !=
+           std::string::npos);
+  DG_CHECK(rewritten.find("[ScalabilityGroups]") != std::string::npos);
+  DG_CHECK(rewritten.find("; Synthetic fixture") != std::string::npos);
+  const BcsSettingsLoadResult reloaded = load_bcs_settings(ini_path);
+  DG_CHECK(reloaded.file_found);
+  DG_CHECK(reloaded.parse_ok);
+  DG_CHECK(!reloaded.recovered);
+  DG_CHECK_EQ(reloaded.settings.sound_volume_master, 65);
+  DG_CHECK_EQ(reloaded.settings.sound_volume_bgm, 42);
+  DG_CHECK_EQ(reloaded.settings.sound_volume_se, 37);
+  DG_CHECK_EQ(reloaded.settings.sound_volume_voice, 55);
+  DG_CHECK_EQ(reloaded.settings.move_key_preset, std::string("IJKL"));
+  DG_CHECK_EQ(reloaded.unknown_keys.size(), std::size_t{11});
+}
+
+DG_TEST(recovered_bcs_settings_missing_corrupt_and_paths) {
+  const TempDir tmp("bcs_settings_recover");
+
+  // Recovered path layout: slot files directly under save_root, INI in the
+  // config dir (or next to the slots for a self-contained --save-dir run).
+  const dg::save::BcsPaths p_save_cfg =
+      bcs_runtime_paths("", "S", "C");
+  DG_CHECK_EQ(p_save_cfg.system_data_path(), std::string("S/SystemData.sav"));
+  DG_CHECK_EQ(p_save_cfg.game_data_path(), std::string("S/GameData.sav"));
+  DG_CHECK_EQ(p_save_cfg.challenge_data_path(),
+              std::string("S/ChallengeData.sav"));
+  DG_CHECK_EQ(p_save_cfg.game_user_settings_ini,
+              std::string("C/GameUserSettings.ini"));
+  const dg::save::BcsPaths p_save_only =
+      bcs_runtime_paths("", "S", "");
+  DG_CHECK_EQ(p_save_only.game_user_settings_ini,
+              std::string("S/GameUserSettings.ini"));
+  const dg::save::BcsPaths p_lad = bcs_runtime_paths("L", "", "");
+  DG_CHECK_EQ(p_lad.save_root,
+              std::string("L/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRI"
+                          "CK"));
+  DG_CHECK_EQ(p_lad.game_user_settings_ini,
+              std::string("L/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/"
+                          "GameUserSettings.ini"));
+
+  // Missing INI: recovered class defaults are loaded and persisted as a clean
+  // document; the second run parses it normally.
+  const std::string missing_cfg = tmp.file("cfg_missing");
+  AppOptions options = fast_session_options();
+  options.ticks = 4;
+  options.config_dir = missing_cfg;
+  const RuntimeRunResult first = run_runtime_session(options);
+  DG_CHECK(first.ok);
+  const std::string missing_ini = missing_cfg + "/GameUserSettings.ini";
+  if (first.ok) {
+    DG_CHECK(!first.bcs_settings_file_found);
+    DG_CHECK(!first.bcs_settings_parse_ok);
+    DG_CHECK(!first.bcs_settings_recovered);
+    DG_CHECK(first.bcs_settings_written);
+    DG_CHECK_EQ(first.settings_sound_volume_master, 100);
+    DG_CHECK_EQ(first.settings_sound_volume_bgm, 100);
+    DG_CHECK_EQ(first.settings_sound_volume_se, 100);
+    DG_CHECK_EQ(first.settings_sound_volume_voice, 100);
+    DG_CHECK_EQ(first.settings_move_key_preset, std::string("WASD"));
+    DG_CHECK(first.trace_text.find("settings_found=0 settings_parse_ok=0 "
+                                   "settings_recovered=0 settings_written=1 "
+                                   "settings_unknown=0") != std::string::npos);
+  }
+  DG_CHECK(file_exists(missing_ini));
+  const std::string written_ini = read_text(missing_ini);
+  DG_CHECK(written_ini.find("[/Script/Bacchus.BCS_GameUserSettings]") !=
+           std::string::npos);
+  DG_CHECK(written_ini.find("TextSpeedType=EBCS_TextSpeedType_Normal") !=
+           std::string::npos);
+  DG_CHECK(written_ini.find("MoveKeyPreset=WASD") != std::string::npos);
+  const RuntimeRunResult second = run_runtime_session(options);
+  DG_CHECK(second.ok);
+  if (second.ok) {
+    DG_CHECK(second.bcs_settings_file_found);
+    DG_CHECK(second.bcs_settings_parse_ok);
+    DG_CHECK(!second.bcs_settings_recovered);
+    DG_CHECK(!second.bcs_settings_written);
+    DG_CHECK_EQ(second.settings_sound_volume_master, 100);
+  }
+
+  // Corrupt INI: defaults recovered, clean document rewritten, next load OK.
+  const std::string corrupt_cfg = tmp.file("cfg_corrupt");
+  const std::string corrupt_ini = corrupt_cfg + "/GameUserSettings.ini";
+  ensure_parent_dir(corrupt_ini);
+  DG_CHECK(write_text(corrupt_ini,
+                      read_text(fixture_path("game_user_settings_corrupt.ini"))));
+  AppOptions corrupt_options = fast_session_options();
+  corrupt_options.ticks = 2;
+  corrupt_options.config_dir = corrupt_cfg;
+  const RuntimeRunResult corrupt = run_runtime_session(corrupt_options);
+  DG_CHECK(corrupt.ok);
+  if (corrupt.ok) {
+    DG_CHECK(corrupt.bcs_settings_file_found);
+    DG_CHECK(!corrupt.bcs_settings_parse_ok);
+    DG_CHECK(corrupt.bcs_settings_recovered);
+    DG_CHECK(corrupt.bcs_settings_written);
+    DG_CHECK_EQ(corrupt.settings_sound_volume_master, 100);
+    DG_CHECK_EQ(corrupt.settings_move_key_preset, std::string("WASD"));
+    DG_CHECK(corrupt.trace_text.find("settings_found=1 settings_parse_ok=0 "
+                                     "settings_recovered=1 settings_written=1") !=
+             std::string::npos);
+  }
+  const BcsSettingsLoadResult after_corrupt =
+      load_bcs_settings(corrupt_ini);
+  DG_CHECK(after_corrupt.file_found);
+  DG_CHECK(after_corrupt.parse_ok);
+  DG_CHECK(!after_corrupt.recovered);
+  DG_CHECK_EQ(after_corrupt.settings.sound_volume_master, 100);
+  const RuntimeRunResult corrupt_next = run_runtime_session(corrupt_options);
+  DG_CHECK(corrupt_next.ok);
+  DG_CHECK(!corrupt_next.bcs_settings_recovered);
+  DG_CHECK(!corrupt_next.bcs_settings_written);
+
+  // Minimal real fixture: non-default values + defaults for omitted keys; the
+  // file is left byte-identical.
+  const std::string minimal_cfg = tmp.file("cfg_minimal");
+  const std::string minimal_ini = minimal_cfg + "/GameUserSettings.ini";
+  ensure_parent_dir(minimal_ini);
+  const std::string minimal_text =
+      read_text(fixture_path("game_user_settings_minimal.ini"));
+  DG_CHECK(write_text(minimal_ini, minimal_text));
+  AppOptions minimal_options = fast_session_options();
+  minimal_options.ticks = 2;
+  minimal_options.config_dir = minimal_cfg;
+  const RuntimeRunResult minimal = run_runtime_session(minimal_options);
+  DG_CHECK(minimal.ok);
+  if (minimal.ok) {
+    DG_CHECK(minimal.bcs_settings_file_found);
+    DG_CHECK(minimal.bcs_settings_parse_ok);
+    DG_CHECK(!minimal.bcs_settings_written);
+    DG_CHECK_EQ(minimal.settings_sound_volume_master, 55);
+    DG_CHECK_EQ(minimal.settings_sound_volume_bgm, 100);
+    DG_CHECK_EQ(minimal.settings_sound_volume_se, 100);
+    DG_CHECK_EQ(minimal.settings_sound_volume_voice, 100);
+    DG_CHECK_EQ(minimal.settings_move_key_preset, std::string("WASD"));
+    DG_CHECK_NEAR(minimal.audio_bus_master, 0.55, 1e-9);
+    DG_CHECK_NEAR(minimal.audio_bus_sfx, 1.0, 1e-9);
+  }
+  DG_CHECK_EQ(read_text(minimal_ini), minimal_text);
+}
+
+DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
+  const TempDir tmp("bcs_system");
+  const dg::save::GvasProperty future_field = [] {
+    dg::save::GvasProperty p;
+    p.name = dg::save::GvasFString::from_text("FutureField");
+    p.type_tree.name = "IntProperty";
+    p.value.kind = dg::save::GvasKind::Int;
+    p.value.int_value = 4242;
+    return p;
+  }();
+
+  // 1. Round-trip Version=3 + CultureName through BcsBootSaveStore.
+  const std::string save_dir = tmp.file("save_root");
+  const dg::save::BcsPaths paths = bcs_runtime_paths("", save_dir, "");
+  const std::string sav_path = paths.system_data_path();
+  DG_CHECK_EQ(sav_path, save_dir + "/SystemData.sav");
+  BcsBootSaveStore store(paths);
+  const auto empty_load = store.load();
+  DG_CHECK(empty_load.status == dg::gameplay::boot::BootSaveStatus::NotFound);
+  DG_CHECK_EQ(store.load_calls(), 1);
+  DG_CHECK(!store.system_file_present());
+  DG_CHECK_EQ(store.loaded_version(), 0);
+
+  dg::gameplay::boot::BootSystemData data;
+  data.has_played_boot_flow = true;
+  data.has_saved_language = true;
+  data.language_code = "ja";
+  std::string error;
+  ensure_parent_dir(sav_path);
+  DG_CHECK(store.save(data, &error));
+  DG_CHECK(error.empty());
+  DG_CHECK_EQ(store.save_calls(), 1);
+  DG_CHECK_EQ(store.loaded_version(), 3);
+  DG_CHECK_EQ(store.last_save_detail(),
+              std::string("bcs:SystemData.sav version=3 culture=ja"));
+  DG_CHECK(file_exists(sav_path));
+  const std::string bytes = read_text(sav_path);
+  DG_CHECK(bytes.size() > 100);
+  DG_CHECK(bytes.compare(0, 4, "GVAS") == 0);
+  dg::save::Result<dg::save::BcsSystemSaveFile> parsed =
+      dg::save::load_bcs_system_save_file(bytes);
+  DG_CHECK(parsed.ok());
+  if (parsed.ok()) {
+    DG_CHECK_EQ(parsed.value().data.save_data_version, 3);
+    DG_CHECK_EQ(parsed.value().data.culture_name, std::string("ja"));
+  }
+
+  BcsBootSaveStore reopened(paths);
+  const auto loaded = reopened.load();
+  DG_CHECK(loaded.status == dg::gameplay::boot::BootSaveStatus::Ok);
+  DG_CHECK(loaded.data.has_played_boot_flow);
+  DG_CHECK(loaded.data.has_saved_language);
+  DG_CHECK_EQ(loaded.data.language_code, std::string("ja"));
+  DG_CHECK(reopened.system_file_present());
+  DG_CHECK_EQ(reopened.loaded_version(), 3);
+  DG_CHECK_EQ(reopened.unknown_property_count(), std::size_t{0});
+  DG_CHECK(reopened.save(data, &error));
+  DG_CHECK_EQ(read_text(sav_path), bytes);
+
+  // 2. Forward/unknown properties survive load -> edit culture -> save.
+  const std::string save_dir2 = tmp.file("save_unknown");
+  const dg::save::BcsPaths paths2 = bcs_runtime_paths("", save_dir2, "");
+  dg::save::BcsSystemSaveFile with_unknown;
+  with_unknown.data.save_data_version = 3;
+  with_unknown.data.culture_name = "fr";
+  with_unknown.unknown_properties.push_back(future_field);
+  dg::save::Result<std::string> encoded =
+      dg::save::save_bcs_system_save_file(with_unknown);
+  DG_CHECK(encoded.ok());
+  if (encoded.ok()) {
+    ensure_parent_dir(paths2.system_data_path());
+    DG_CHECK(write_text(paths2.system_data_path(), encoded.value()));
+  }
+  BcsBootSaveStore unknown_store(paths2);
+  const auto unknown_loaded = unknown_store.load();
+  DG_CHECK(unknown_loaded.status == dg::gameplay::boot::BootSaveStatus::Ok);
+  DG_CHECK_EQ(unknown_store.loaded_version(), 3);
+  DG_CHECK_EQ(unknown_store.unknown_property_count(), std::size_t{1});
+  DG_CHECK_EQ(unknown_loaded.data.language_code, std::string("fr"));
+  dg::gameplay::boot::BootSystemData de_data = data;
+  de_data.language_code = "de";
+  ensure_parent_dir(paths2.system_data_path());
+  DG_CHECK(unknown_store.save(de_data, &error));
+  dg::save::Result<dg::save::BcsSystemSaveFile> preserved =
+      dg::save::load_bcs_system_save_file(
+          read_text(paths2.system_data_path()));
+  DG_CHECK(preserved.ok());
+  if (preserved.ok()) {
+    DG_CHECK_EQ(preserved.value().data.save_data_version, 3);
+    DG_CHECK_EQ(preserved.value().data.culture_name, std::string("de"));
+    DG_CHECK_EQ(preserved.value().unknown_properties.size(), std::size_t{1});
+    if (!preserved.value().unknown_properties.empty()) {
+      const dg::save::GvasProperty& p =
+          preserved.value().unknown_properties[0];
+      DG_CHECK_EQ(p.name_text(), std::string("FutureField"));
+      DG_CHECK_EQ(p.type_name(), std::string("IntProperty"));
+      DG_CHECK(p.value.kind == dg::save::GvasKind::Int);
+      DG_CHECK_EQ(p.value.int_value, 4242);
+    }
+    DG_CHECK(preserved.value().header == with_unknown.header);
+  }
+
+  // 3. Newer SaveDataVersion (>3): load reports corrupt + refuses overwrite.
+  const std::string save_dir3 = tmp.file("save_newer");
+  const dg::save::BcsPaths paths3 = bcs_runtime_paths("", save_dir3, "");
+  const std::string newer_bytes = make_system_gvas_bytes(9, "en");
+  DG_CHECK(newer_bytes.size() > 100);
+  ensure_parent_dir(paths3.system_data_path());
+  DG_CHECK(write_text(paths3.system_data_path(), newer_bytes));
+  BcsBootSaveStore newer_store(paths3);
+  const auto newer_load = newer_store.load();
+  DG_CHECK(newer_load.status == dg::gameplay::boot::BootSaveStatus::Corrupt);
+  DG_CHECK(newer_store.refuse_overwrite_newer());
+  DG_CHECK(newer_store.system_file_present());
+  DG_CHECK_EQ(newer_store.loaded_version(), 0);
+  DG_CHECK(newer_store.last_load_error().find("newer") != std::string::npos);
+  std::string newer_error;
+  DG_CHECK(!newer_store.save(data, &newer_error));
+  DG_CHECK(newer_error.find("refusing to overwrite newer") !=
+           std::string::npos);
+  DG_CHECK_EQ(newer_store.save_calls(), 1);
+  DG_CHECK_EQ(read_text(paths3.system_data_path()), newer_bytes);
+
+  // 4. Corrupt garbage: recovered with defaults and overwritten on save.
+  const std::string save_dir4 = tmp.file("save_corrupt");
+  const dg::save::BcsPaths paths4 = bcs_runtime_paths("", save_dir4, "");
+  ensure_parent_dir(paths4.system_data_path());
+  DG_CHECK(write_text(paths4.system_data_path(), "not a gvas file"));
+  BcsBootSaveStore corrupt_store(paths4);
+  const auto corrupt_load = corrupt_store.load();
+  DG_CHECK(corrupt_load.status == dg::gameplay::boot::BootSaveStatus::Corrupt);
+  DG_CHECK(!corrupt_store.refuse_overwrite_newer());
+  DG_CHECK_EQ(corrupt_store.loaded_version(), 0);
+  DG_CHECK(corrupt_store.last_load_error().find("InvalidEnvelope") !=
+           std::string::npos);
+  DG_CHECK(corrupt_store.save(de_data, &error));
+  DG_CHECK_EQ(corrupt_store.loaded_version(), 3);
+  const std::string recovered = read_text(paths4.system_data_path());
+  DG_CHECK(recovered.compare(0, 4, "GVAS") == 0);
+  dg::save::Result<dg::save::BcsSystemSaveFile> recovered_file =
+      dg::save::load_bcs_system_save_file(recovered);
+  DG_CHECK(recovered_file.ok());
+  if (recovered_file.ok()) {
+    DG_CHECK_EQ(recovered_file.value().data.culture_name, std::string("de"));
+  }
+}
+
+DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
+  const TempDir tmp("runtime_save");
+  const std::string script_path = tmp.file("boot_flow.script");
+  DG_CHECK(write_boot_script(script_path));
+
+  dg::gameplay::boot::BootSystemData save_data;
+  save_data.has_played_boot_flow = true;
+  save_data.has_saved_language = true;
+  save_data.language_code = "en";
+
+  // Newer SaveDataVersion: runtime must surface the refusal and preserve the
+  // newer file untouched (BootFlow reports SaveWriteFailed).
+  const std::string newer_dir = tmp.file("newer_root");
+  ensure_parent_dir(newer_dir + "/SystemData.sav");
+  const std::string newer_bytes = make_system_gvas_bytes(7, "en");
+  DG_CHECK(newer_bytes.size() > 100);
+  DG_CHECK(write_text(newer_dir + "/SystemData.sav", newer_bytes));
+  AppOptions newer_opts;
+  newer_opts.ticks = 100;
+  newer_opts.width = 64;
+  newer_opts.height = 36;
+  newer_opts.data_root = repo_root();
+  newer_opts.save_dir = newer_dir;
+  newer_opts.script_path = script_path;
+  newer_opts.backend = AppBackend::Software;
+  const RuntimeRunResult newer_run = run_runtime_session(newer_opts);
+  DG_CHECK(newer_run.ok);
+  if (newer_run.ok) {
+    DG_CHECK(newer_run.persistence_disk);
+    // BootFlow retries after SaveWriteFailed (loads/runs boot checks again),
+    // so the store observes at least the initial load and the retry load.
+    DG_CHECK(newer_run.save_store_loads >= 1);
+    DG_CHECK(newer_run.save_store_saves >= 1);
+    DG_CHECK(newer_run.bcs_refused_overwrite_newer);
+    DG_CHECK(newer_run.bcs_system_present);
+    DG_CHECK_EQ(newer_run.bcs_system_version, 0);
+    // The save attempt fails with SaveWriteFailed; BootFlow's automatic retry
+    // clears the current error code, so the refusal is asserted via the boot
+    // trace and summary rather than the final boot_error field.
+    DG_CHECK(!newer_run.entered_gameplay);
+    DG_CHECK(newer_run.last_save_detail.find("refusing to overwrite newer") !=
+             std::string::npos);
+    DG_CHECK(newer_run.trace_text.find("refused_newer=1") !=
+             std::string::npos);
+    DG_CHECK(newer_run.trace_text.find("refusing to overwrite newer") !=
+             std::string::npos);
+    DG_CHECK(newer_run.trace_text.find("retry|error|SaveWriteFailed") !=
+             std::string::npos);
+  }
+  DG_CHECK_EQ(read_text(newer_dir + "/SystemData.sav"), newer_bytes);
+  DG_CHECK(file_exists(newer_dir + "/GameUserSettings.ini"));
+
+  // Corrupt garbage slot: BootFlow recovers defaults, rewrites valid Version=3
+  // SystemData.sav + GameUserSettings.ini, and reaches gameplay.
+  const std::string corrupt_dir = tmp.file("corrupt_root");
+  ensure_parent_dir(corrupt_dir + "/SystemData.sav");
+  DG_CHECK(write_text(corrupt_dir + "/SystemData.sav", "not a gvas file"));
+  AppOptions corrupt_opts = newer_opts;
+  corrupt_opts.save_dir = corrupt_dir;
+  const RuntimeRunResult corrupt_run = run_runtime_session(corrupt_opts);
+  DG_CHECK(corrupt_run.ok);
+  if (corrupt_run.ok) {
+    DG_CHECK(corrupt_run.persistence_disk);
+    DG_CHECK_EQ(corrupt_run.save_store_loads, std::uint64_t{1});
+    DG_CHECK(corrupt_run.save_store_saves >= 2);
+    DG_CHECK(!corrupt_run.bcs_refused_overwrite_newer);
+    DG_CHECK(corrupt_run.bcs_system_present);
+    DG_CHECK_EQ(corrupt_run.bcs_system_version, 3);
+    DG_CHECK_EQ(corrupt_run.boot_error_code, std::string("None"));
+    DG_CHECK(corrupt_run.entered_gameplay);
+    DG_CHECK(corrupt_run.bcs_settings_written);
+    DG_CHECK(corrupt_run.trace_text.find("recovered_corrupt") !=
+             std::string::npos);
+    DG_CHECK(corrupt_run.trace_text.find("refused_newer=0") !=
+             std::string::npos);
+    DG_CHECK(corrupt_run.trace_text.find("system_present=1 system_version=3") !=
+             std::string::npos);
+    DG_CHECK_EQ(corrupt_run.last_save_detail,
+                std::string("bcs:SystemData.sav version=3 culture=") +
+                    corrupt_run.boot_active_language);
+  }
+  const std::string rewritten =
+      read_text(corrupt_dir + "/SystemData.sav");
+  DG_CHECK(rewritten.size() > 100);
+  DG_CHECK(rewritten.compare(0, 4, "GVAS") == 0);
+  dg::save::Result<dg::save::BcsSystemSaveFile> parsed =
+      dg::save::load_bcs_system_save_file(rewritten);
+  DG_CHECK(parsed.ok());
+  if (parsed.ok()) {
+    DG_CHECK_EQ(parsed.value().data.save_data_version, 3);
+    DG_CHECK(!parsed.value().data.culture_name.empty());
+  }
+  const std::string boot_ini =
+      read_text(corrupt_dir + "/GameUserSettings.ini");
+  DG_CHECK(boot_ini.find("[/Script/Bacchus.BCS_GameUserSettings]") !=
+           std::string::npos);
+}
+
+DG_TEST(recovered_audio_cues_wav_assets_and_volumes) {
+  const TempDir tmp("audio_cues");
+  const std::string manifest =
+      repo_root() + "/data/audio/audio_cue_manifest.json";
+  DG_CHECK(file_exists(manifest));
+  const std::string wav_root = tmp.file("wav");
+  DG_CHECK(write_tone_wav(wav_root + "/se/ClickButton.wav", 440.0, 0.5f));
+  DG_CHECK(write_tone_wav(wav_root + "/se/CancelSelected.wav", 660.0, 0.5f));
+
+  // Direct AppAudio cue sequence: Confirm -> se/ClickButton, Cancel ->
+  // se/CancelSelected with real WAV playback and BCS bus gain scaling.
+  AppAudio audio;
+  DG_CHECK(audio.loadManifestFile(manifest, wav_root));
+  DG_CHECK(audio.ready());
+  DG_CHECK_EQ(audio.sampleRate(), std::uint32_t{48000});
+  const dg::audio::PlayResult confirm = audio.playUiConfirm();
+  DG_CHECK(confirm.status == dg::audio::CueStatus::Ok);
+  DG_CHECK_EQ(confirm.resolvedAssetId, std::string("se/ClickButton"));
+  const AudioTickResult tick1 = audio.renderTick(0.2);
+  DG_CHECK_EQ(tick1.frames, std::uint64_t{9600});
+  DG_CHECK(tick1.nonzero);
+  DG_CHECK_NEAR(tick1.peak, 0.5, 0.02);
+  const std::vector<dg::audio::CueEvent> events1 = audio.takeCueEvents();
+  bool click_started = false;
+  bool click_finished = false;
+  for (const dg::audio::CueEvent& ev : events1) {
+    if (ev.type == dg::audio::CueEventType::SeStarted &&
+        ev.assetId == "se/ClickButton") {
+      click_started = true;
+    }
+    if (ev.type == dg::audio::CueEventType::SeFinished &&
+        ev.assetId == "se/ClickButton") {
+      click_finished = true;
+    }
+  }
+  DG_CHECK(click_started);
+  DG_CHECK(click_finished);
+
+  const dg::audio::PlayResult cancel = audio.playUiCancel();
+  DG_CHECK(cancel.status == dg::audio::CueStatus::Ok);
+  DG_CHECK_EQ(cancel.resolvedAssetId, std::string("se/CancelSelected"));
+  const AudioTickResult tick2 = audio.renderTick(0.2);
+  DG_CHECK(tick2.nonzero);
+  DG_CHECK_NEAR(tick2.peak, 0.5, 0.02);
+  const std::vector<dg::audio::CueEvent> events2 = audio.takeCueEvents();
+  bool cancel_started = false;
+  for (const dg::audio::CueEvent& ev : events2) {
+    if (ev.type == dg::audio::CueEventType::SeStarted &&
+        ev.assetId == "se/CancelSelected") {
+      cancel_started = true;
+    }
+  }
+  DG_CHECK(cancel_started);
+  DG_CHECK_EQ(audio.oneShotsTriggered(), std::uint64_t{2});
+  DG_CHECK_EQ(audio.missingAssets(), std::uint64_t{0});
+  DG_CHECK_EQ(audio.provider().missingRequests(), std::size_t{0});
+  DG_CHECK(audio.provider().clipsLoaded() >= 2);
+
+  // BCS sliders 50/50 on Master/SFX attenuate a 0.5 clip to 0.125 peak.
+  dg::save::BcsGameUserSettings settings;
+  settings.sound_volume_master = 50;
+  settings.sound_volume_bgm = 25;
+  settings.sound_volume_se = 50;
+  settings.sound_volume_voice = 75;
+  audio.applyBcsVolumes(settings);
+  DG_CHECK_EQ(audio.volumePercent("Master"), 50);
+  DG_CHECK_EQ(audio.volumePercent("BGM"), 25);
+  DG_CHECK_EQ(audio.volumePercent("SFX"), 50);
+  DG_CHECK_EQ(audio.volumePercent("Voice"), 75);
+  const dg::audio::PlayResult scaled = audio.playUiConfirm();
+  DG_CHECK(scaled.status == dg::audio::CueStatus::Ok);
+  const AudioTickResult tick3 = audio.renderTick(0.2);
+  DG_CHECK(tick3.nonzero);
+  DG_CHECK_NEAR(tick3.peak, 0.125, 0.012);
+  const std::vector<dg::audio::CueEvent> events3 = audio.takeCueEvents();
+  bool scaled_started = false;
+  for (const dg::audio::CueEvent& ev : events3) {
+    if (ev.type == dg::audio::CueEventType::SeStarted &&
+        ev.assetId == "se/ClickButton") {
+      scaled_started = true;
+    }
+  }
+  DG_CHECK(scaled_started);
+
+  // Missing converted WAV root: truthful AssetUnavailable, no synthesis.
+  AppAudio missing_audio;
+  DG_CHECK(missing_audio.loadManifestFile(manifest, tmp.file("no_wavs")));
+  const dg::audio::PlayResult missing = missing_audio.playUiConfirm();
+  DG_CHECK(missing.status == dg::audio::CueStatus::AssetUnavailable);
+  DG_CHECK_EQ(missing_audio.missingAssets(), std::uint64_t{1});
+  DG_CHECK_EQ(missing_audio.oneShotsTriggered(), std::uint64_t{0});
+  const AudioTickResult silent_tick = missing_audio.renderTick(0.05);
+  DG_CHECK(!silent_tick.nonzero);
+  DG_CHECK_NEAR(silent_tick.peak, 0.0, 1e-9);
+
+  // Runtime scripted confirm/cancel with fixture INI volumes (Master=80,
+  // SE=60 => 0.5 * 0.8 * 0.6 = 0.24 peak) and non-overlapping 100 ms clips.
+  const std::string script_path = tmp.file("audio.script");
+  DG_CHECK(write_text(script_path,
+                      "idle 2\n"
+                      "press confirm\n"
+                      "idle 8\n"
+                      "press cancel\n"
+                      "idle 8\n"));
+  const std::string cfg_dir = tmp.file("cfg");
+  ensure_parent_dir(cfg_dir + "/GameUserSettings.ini");
+  DG_CHECK(write_text(cfg_dir + "/GameUserSettings.ini",
+                      read_text(fixture_path("game_user_settings.ini"))));
+  AppOptions options = fast_session_options();
+  options.ticks = 20;
+  options.script_path = script_path;
+  options.config_dir = cfg_dir;
+  options.audio_assets = wav_root;
+  options.trace_path = tmp.file("audio_wav.trace");
+  const RuntimeRunResult res = run_runtime_session(options);
+  DG_CHECK(res.ok);
+  if (res.ok) {
+    DG_CHECK(res.audio_manifest_loaded);
+    DG_CHECK_EQ(res.audio_cue_requests, std::uint64_t{2});
+    DG_CHECK_EQ(res.audio_missing_assets, std::uint64_t{0});
+    DG_CHECK_EQ(res.audio_one_shots, std::uint64_t{2});
+    DG_CHECK(res.audio_nonzero_blocks >= 10);
+    DG_CHECK(res.audio_nonzero_blocks <= 14);
+    DG_CHECK_NEAR(res.audio_peak, 0.24, 0.015);
+    DG_CHECK_EQ(res.audio_last_cue, std::string("se/CancelSelected"));
+    DG_CHECK_EQ(res.audio_last_status, std::string("Ok"));
+    DG_CHECK_NEAR(res.audio_bus_master, 0.80, 1e-9);
+    DG_CHECK_NEAR(res.audio_bus_sfx, 0.60, 1e-9);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000003 ")
+                 .find("audio_nz=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000013 ")
+                 .find("audio_nz=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000012 ")
+                 .find("audio_nz=0") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000004 ")
+                 .find("audio_nz=1") != std::string::npos);
+    DG_CHECK(res.trace_text.find("manifest=loaded cue_requests=2 "
+                                 "missing_assets=0") != std::string::npos);
+    DG_CHECK(res.trace_text.find("one_shots=2") != std::string::npos);
+    DG_CHECK(res.trace_text.find("last_cue=se/CancelSelected "
+                                 "last_status=Ok") != std::string::npos);
+    DG_CHECK(res.trace_text.find("bus_master=0.8000") != std::string::npos);
+    DG_CHECK(res.trace_text.find("bus_sfx=0.6000") != std::string::npos);
+  }
+
+  // Same runtime script without converted WAVs: silent, missing countable.
+  AppOptions silent_options = options;
+  silent_options.audio_assets.clear();
+  silent_options.trace_path.clear();
+  const RuntimeRunResult silent = run_runtime_session(silent_options);
+  DG_CHECK(silent.ok);
+  if (silent.ok) {
+    DG_CHECK(silent.audio_manifest_loaded);
+    DG_CHECK_EQ(silent.audio_cue_requests, std::uint64_t{2});
+    DG_CHECK_EQ(silent.audio_missing_assets, std::uint64_t{2});
+    DG_CHECK_EQ(silent.audio_one_shots, std::uint64_t{0});
+    DG_CHECK_EQ(silent.audio_nonzero_blocks, std::uint64_t{0});
+    DG_CHECK_NEAR(silent.audio_peak, 0.0, 1e-9);
+    DG_CHECK_EQ(silent.audio_last_cue, std::string("se/CancelSelected"));
+    DG_CHECK_EQ(silent.audio_last_status, std::string("AssetUnavailable"));
+    DG_CHECK(silent.trace_text.find("audio_nz=1") == std::string::npos);
+    DG_CHECK(silent.trace_text.find("missing_assets=2") !=
+             std::string::npos);
+    DG_CHECK(silent.trace_text.find("last_status=AssetUnavailable") !=
+             std::string::npos);
+  }
+}
+
+DG_TEST(runtime_uinav_timed_repeat_matches_recovered_timing) {
+  const TempDir tmp("uinav_repeat");
+  const std::string script_path = tmp.file("repeat.script");
+  DG_CHECK(write_text(script_path, "idle 4\npress menu\nhold down 60\nidle 10\n"));
+
+  // 60 Hz: Down just pressed at tick 7; repeats after the recovered 0.5 s hold
+  // wait and every 0.15 s chain interval (9 ticks) -> ticks 36, 45, 54, 63.
+  AppOptions options = fast_session_options();
+  options.ticks = 80;
+  options.width = 64;
+  options.height = 36;
+  options.script_path = script_path;
+  const RuntimeRunResult res = run_runtime_session(options);
+  DG_CHECK(res.ok);
+  if (res.ok) {
+    DG_CHECK_EQ(count_occurrences(res.trace_text, "input=Down pushes=1"),
+                std::size_t{5});
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000007 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000035 ")
+                 .find("input=Down pushes=0") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000036 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000045 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000054 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000063 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res.trace_text, "tick=000064 ")
+                 .find("input=Down pushes=0") != std::string::npos);
+  }
+
+  // 50 Hz (dt=0.02): the same 60-frame hold covers 1.2 s and repeats at
+  // ticks 31, 39, 46, 54, 62 (seconds-based, not frame-based).
+  AppOptions options20 = options;
+  options20.fixed_dt = 0.02;
+  options20.trace_path = tmp.file("repeat20.trace");
+  const RuntimeRunResult res20 = run_runtime_session(options20);
+  DG_CHECK(res20.ok);
+  if (res20.ok) {
+    DG_CHECK_EQ(count_occurrences(res20.trace_text, "input=Down pushes=1"),
+                std::size_t{6});
+    DG_CHECK(line_starting_with(res20.trace_text, "tick=000007 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res20.trace_text, "tick=000031 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res20.trace_text, "tick=000039 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res20.trace_text, "tick=000046 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res20.trace_text, "tick=000054 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+    DG_CHECK(line_starting_with(res20.trace_text, "tick=000062 ")
+                 .find("input=Down pushes=1") != std::string::npos);
+  }
+}
+
+DG_TEST(runtime_replay_record_verify_determinism_and_tamper) {
+  const TempDir tmp("dgrp_replay");
+  const std::string script_path = tmp.file("flow.script");
+  DG_CHECK(write_flow_script(script_path));
+
+  AppOptions record_opts = fast_session_options();
+  record_opts.ticks = 30;
+  record_opts.script_path = script_path;
+  record_opts.record_replay_path = tmp.file("run.dgrp");
+  record_opts.trace_path = tmp.file("record.trace");
+  const RuntimeRunResult record = run_runtime_session(record_opts);
+  DG_CHECK(record.ok);
+  if (!record.ok) {
+    std::fprintf(stderr, "    record error: %s\n", record.error.c_str());
+    return;
+  }
+  DG_CHECK_EQ(record.exit_code, 0);
+  DG_CHECK(record.replay_recorded);
+  DG_CHECK(record.replay_written);
+  DG_CHECK(!record.replay_loaded);
+  DG_CHECK(record.replay_hash_matches);
+  DG_CHECK_EQ(record.replay_format, std::string("binary"));
+  DG_CHECK_EQ(record.replay_frames, std::uint64_t{30});
+  DG_CHECK_EQ(record.replay_events, std::uint64_t{48});
+  DG_CHECK_EQ(record.replay_expected_hash, record.replay_actual_hash);
+  DG_CHECK_EQ(record.replay_expected_hash.size(), std::size_t{64});
+  DG_CHECK_EQ(record.replay_scenario, std::string("flow"));
+  const std::vector<std::uint8_t> binary_bytes =
+      read_bytes(record_opts.record_replay_path);
+  DG_CHECK(binary_bytes.size() > 100);
+  DG_CHECK(binary_bytes.size() >= 4 && binary_bytes[0] == 'D' &&
+           binary_bytes[1] == 'G' && binary_bytes[2] == 'R' &&
+           binary_bytes[3] == 'P');
+
+  // Deterministic re-record produces byte-identical DGRP output and traces.
+  AppOptions record_again_opts = record_opts;
+  record_again_opts.record_replay_path = tmp.file("again.dgrp");
+  record_again_opts.trace_path = tmp.file("record_again.trace");
+  const RuntimeRunResult record_again =
+      run_runtime_session(record_again_opts);
+  DG_CHECK(record_again.ok);
+  if (record_again.ok) {
+    DG_CHECK_EQ(record_again.trace_sha256, record.trace_sha256);
+    DG_CHECK_EQ(record_again.replay_expected_hash,
+                record.replay_expected_hash);
+    DG_CHECK(read_bytes(record_again_opts.record_replay_path) ==
+             binary_bytes);
+  }
+
+  // JSON record carries the same replay model and expected trace digest.
+  AppOptions json_record_opts = record_opts;
+  json_record_opts.record_replay_path = tmp.file("run.json");
+  json_record_opts.trace_path = tmp.file("json_record.trace");
+  const RuntimeRunResult json_record = run_runtime_session(json_record_opts);
+  DG_CHECK(json_record.ok);
+  if (!json_record.ok) {
+    std::fprintf(stderr, "    json record error: %s\n",
+                 json_record.error.c_str());
+    return;
+  }
+  DG_CHECK_EQ(json_record.replay_format, std::string("json"));
+  DG_CHECK_EQ(json_record.replay_frames, std::uint64_t{30});
+  DG_CHECK_EQ(json_record.replay_events, record.replay_events);
+  DG_CHECK_EQ(json_record.replay_expected_hash, record.replay_expected_hash);
+  DG_CHECK_EQ(json_record.trace_sha256, record.trace_sha256);
+  const std::string json_text = read_text(json_record_opts.record_replay_path);
+  DG_CHECK(!json_text.empty() && json_text[0] == '{');
+  {
+    const dg::replay::ReplayLoadResult bin_loaded =
+        dg::replay::load_replay_file(record_opts.record_replay_path);
+    DG_CHECK(bin_loaded.ok);
+    DG_CHECK_EQ(bin_loaded.data.header.scenario, std::string("flow"));
+    DG_CHECK_EQ(bin_loaded.data.frames.size(), std::size_t{30});
+    DG_CHECK_EQ(bin_loaded.data.event_count(), std::size_t{48});
+    DG_CHECK_EQ(bin_loaded.data.header.expected_trace_hash,
+                record.replay_expected_hash);
+    std::string validation;
+    DG_CHECK(dg::replay::validate_replay(bin_loaded.data, &validation));
+    const dg::replay::ReplayLoadResult json_loaded =
+        dg::replay::load_replay_file(json_record_opts.record_replay_path);
+    DG_CHECK(json_loaded.ok);
+    DG_CHECK_EQ(json_loaded.data.frames.size(), std::size_t{30});
+    DG_CHECK_EQ(json_loaded.data.event_count(), std::size_t{48});
+    DG_CHECK_EQ(json_loaded.data.header.expected_trace_hash,
+                record.replay_expected_hash);
+  }
+
+  // Binary replay: frame count overrides --ticks, per-frame logical state and
+  // trace digest verify, and all non-config trace lines match the recording.
+  AppOptions replay_opts = fast_session_options();
+  replay_opts.ticks = 7;
+  replay_opts.replay_path = record_opts.record_replay_path;
+  replay_opts.trace_path = tmp.file("replay.trace");
+  const RuntimeRunResult replay = run_runtime_session(replay_opts);
+  DG_CHECK(replay.ok);
+  if (!replay.ok) {
+    std::fprintf(stderr, "    replay error: %s\n", replay.error.c_str());
+    return;
+  }
+  DG_CHECK_EQ(replay.exit_code, 0);
+  DG_CHECK(replay.replay_loaded);
+  DG_CHECK(!replay.replay_recorded);
+  DG_CHECK(replay.replay_hash_matches);
+  DG_CHECK_EQ(replay.replay_format, std::string("binary"));
+  DG_CHECK_EQ(replay.replay_frames, std::uint64_t{30});
+  DG_CHECK_EQ(replay.replay_events, record.replay_events);
+  DG_CHECK_EQ(replay.ticks_requested, std::uint64_t{30});
+  DG_CHECK_EQ(replay.ticks_run, std::uint64_t{30});
+  DG_CHECK_EQ(replay.final_state, std::string("gameplay"));
+  DG_CHECK_EQ(replay.score, std::uint64_t{30});
+  DG_CHECK_EQ(replay.audio_cue_requests, std::uint64_t{7});
+  DG_CHECK_EQ(replay.replay_expected_hash, record.replay_expected_hash);
+  DG_CHECK_EQ(replay.replay_actual_hash, record.replay_expected_hash);
+  DG_CHECK_EQ(strip_config_line(read_text(record_opts.trace_path)),
+             strip_config_line(read_text(replay_opts.trace_path)));
+  DG_CHECK_EQ(strip_config_line(replay.trace_text),
+             strip_config_line(record.trace_text));
+  DG_CHECK_EQ(count_lines_starting_with(replay.trace_text, "tick="),
+              std::size_t{30});
+  // Replaying again with identical inputs is deterministic.
+  AppOptions replay_again_opts = replay_opts;
+  replay_again_opts.trace_path.clear();
+  const RuntimeRunResult replay_again =
+      run_runtime_session(replay_again_opts);
+  DG_CHECK(replay_again.ok);
+  DG_CHECK_EQ(replay_again.trace_sha256, replay.trace_sha256);
+  DG_CHECK_EQ(replay_again.replay_actual_hash, replay.replay_actual_hash);
+
+  // JSON replay verifies the same digest and trace.
+  AppOptions json_replay_opts = replay_opts;
+  json_replay_opts.replay_path = json_record_opts.record_replay_path;
+  json_replay_opts.trace_path = tmp.file("json_replay.trace");
+  const RuntimeRunResult json_replay = run_runtime_session(json_replay_opts);
+  DG_CHECK(json_replay.ok);
+  if (json_replay.ok) {
+    DG_CHECK(json_replay.replay_loaded);
+    DG_CHECK(json_replay.replay_hash_matches);
+    DG_CHECK_EQ(json_replay.replay_format, std::string("json"));
+    DG_CHECK_EQ(json_replay.ticks_run, std::uint64_t{30});
+    DG_CHECK_EQ(json_replay.score, std::uint64_t{30});
+    DG_CHECK_EQ(json_replay.replay_expected_hash,
+                record.replay_expected_hash);
+    DG_CHECK_EQ(strip_config_line(json_replay.trace_text),
+                strip_config_line(record.trace_text));
+  }
+
+  // Tampered expected digest -> exit code 6 with replay mismatch detail.
+  const dg::replay::ReplayLoadResult json_loaded =
+      dg::replay::load_replay_file(json_record_opts.record_replay_path);
+  DG_CHECK(json_loaded.ok);
+  if (json_loaded.ok) {
+    dg::replay::ReplayData tampered = json_loaded.data;
+    DG_CHECK(!tampered.header.expected_trace_hash.empty());
+    if (!tampered.header.expected_trace_hash.empty()) {
+      tampered.header.expected_trace_hash[0] =
+          tampered.header.expected_trace_hash[0] == '0' ? '1' : '0';
+    }
+    std::string save_error;
+    DG_CHECK(dg::replay::save_replay_file(
+        tampered, tmp.file("tampered_hash.json"), dg::replay::ReplayFormat::Json,
+        &save_error));
+    AppOptions tamper_opts = replay_opts;
+    tamper_opts.replay_path = tmp.file("tampered_hash.json");
+    tamper_opts.trace_path.clear();
+    const RuntimeRunResult tampered_run = run_runtime_session(tamper_opts);
+    DG_CHECK(!tampered_run.ok);
+    DG_CHECK_EQ(tampered_run.exit_code, 6);
+    DG_CHECK(tampered_run.replay_loaded);
+    DG_CHECK(!tampered_run.replay_hash_matches);
+    DG_CHECK(tampered_run.error.find("replay trace mismatch") !=
+             std::string::npos);
+    const AppRun cli_tamper = run_app({
+        "--no-telemetry", "--data-root", repo_root(), "--skip-boot-flow",
+        "--skip-splash", "--width", "160", "--height", "90", "--replay",
+        tmp.file("tampered_hash.json"),
+    });
+    DG_CHECK_EQ(cli_tamper.code, 6);
+    DG_CHECK(cli_tamper.out.find("replay=mismatch") != std::string::npos);
+    DG_CHECK(cli_tamper.err.find("replay verification failed") !=
+             std::string::npos);
+  }
+
+  // Tampered raw input (press state cleared while logical event remains):
+  // per-frame derived logical state check fails with exit code 6.
+  const dg::replay::ReplayLoadResult bin_loaded =
+      dg::replay::load_replay_file(record_opts.record_replay_path);
+  DG_CHECK(bin_loaded.ok);
+  if (bin_loaded.ok) {
+    dg::replay::ReplayData tampered = bin_loaded.data;
+    bool mutated = false;
+    for (dg::replay::ReplayFrame& frame : tampered.frames) {
+      for (dg::replay::InputEvent& event : frame.events) {
+        if (event.kind == dg::replay::InputEventKind::RawKeyboard &&
+            event.keyboard_bits != 0) {
+          event.keyboard_bits = 0;
+          mutated = true;
+          break;
+        }
+      }
+      if (mutated) break;
+    }
+    DG_CHECK(mutated);
+    std::string save_error;
+    DG_CHECK(dg::replay::save_replay_file(
+        tampered, tmp.file("tampered_input.dgrp"),
+        dg::replay::ReplayFormat::Binary, &save_error));
+    AppOptions tamper_opts = replay_opts;
+    tamper_opts.replay_path = tmp.file("tampered_input.dgrp");
+    tamper_opts.trace_path.clear();
+    const RuntimeRunResult tampered_run = run_runtime_session(tamper_opts);
+    DG_CHECK(!tampered_run.ok);
+    DG_CHECK_EQ(tampered_run.exit_code, 6);
+    DG_CHECK(tampered_run.error.find("logical input mismatch") !=
+             std::string::npos);
+    const AppRun cli_tamper = run_app({
+        "--no-telemetry", "--data-root", repo_root(), "--skip-boot-flow",
+        "--skip-splash", "--width", "160", "--height", "90", "--replay",
+        tmp.file("tampered_input.dgrp"),
+    });
+    DG_CHECK_EQ(cli_tamper.code, 6);
+    DG_CHECK(cli_tamper.err.find("logical input mismatch") !=
+             std::string::npos);
+  }
+
+  // Missing replay file is a runtime error (exit 1).
+  AppOptions missing_opts = replay_opts;
+  missing_opts.replay_path = tmp.file("does_not_exist.dgrp");
+  missing_opts.trace_path.clear();
+  const RuntimeRunResult missing_run = run_runtime_session(missing_opts);
+  DG_CHECK(!missing_run.ok);
+  DG_CHECK_EQ(missing_run.exit_code, 1);
+  DG_CHECK(missing_run.error.find("replay load error") != std::string::npos);
 }
 
 }  // namespace

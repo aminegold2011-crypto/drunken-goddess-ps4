@@ -1,0 +1,1952 @@
+{
+ "capstone": {
+  "available": true,
+  "bad": [],
+  "disasm_anchors_ok": 37,
+  "disasm_anchors_total": 37,
+  "instructions_in_tick": 84,
+  "tick_end_ret_seen": true,
+  "version": "5.0.7"
+ },
+ "checks": {
+  "emulate_errors": [],
+  "emulate_ok": true,
+  "static_errors": [],
+  "static_ok": true
+ },
+ "descriptor_table": {
+  "entries": [
+   {
+    "fallback_text": "酔い度上限",
+    "fallback_va": 5495835200,
+    "index": 0,
+    "key_text": "SYS_05BTN_MNU_020",
+    "key_va": 5495835216,
+    "pad": 0,
+    "row_offset": 16
+   },
+   {
+    "fallback_text": "初期トリック使用可能数",
+    "fallback_va": 5495835256,
+    "index": 1,
+    "key_text": "SYS_05BTN_MNU_022",
+    "key_va": 5495835280,
+    "pad": 0,
+    "row_offset": 20
+   },
+   {
+    "fallback_text": "手札上限",
+    "fallback_va": 5495835320,
+    "index": 2,
+    "key_text": "SYS_05BTN_MNU_023",
+    "key_va": 5495835336,
+    "pad": 0,
+    "row_offset": 24
+   },
+   {
+    "fallback_text": "残機（ロウソクの数）",
+    "fallback_va": 5495835376,
+    "index": 3,
+    "key_text": "SYS_05BTN_MNU_021",
+    "key_va": 5495835400,
+    "pad": 0,
+    "row_offset": 28
+   }
+  ],
+  "hex": "40ca93470100000050ca934701000000100000000000000078ca93470100000090ca9347010000001400000000000000b8ca934701000000c8ca9347010000001800000000000000f0ca93470100000008cb9347010000001c00000000000000",
+  "lp_key_va_plus_0x18": "0x14793cae0",
+  "va": "0x14793c9e0",
+  "wrong_lp_va_0x14793cae0_text": "U_023"
+ },
+ "errors": [],
+ "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "exe_size_bytes": 151393064,
+ "fingerprints": {
+  "GetRenderOpacity": "40534883ec40488d5424200f29742430",
+  "GetRenderTransform": "488d8190000000c3cccccccccccccccc",
+  "Overkill_Hide": "40534883ec20488bd966c781a0040000",
+  "Overkill_SetText": "48895c2410574883ec30488b99800400",
+  "Overkill_ShowStart": "40534883ec300f57c966c781a0040000",
+  "Overkill_Tick": "40534883ec500f29742440488bd90f29",
+  "SetRenderOpacity": "4883ec480f29742430488d5424200f28",
+  "SetRenderTranslation": "0f10020f118190000000e9719d0000cc",
+  "helper_0x143dd2680": "4c8bdc53554881ecc8000000410f2973"
+ },
+ "image_base": "0x140000000",
+ "ok": true,
+ "tick_byte_anchors": {
+  "passed": 46,
+  "total": 46
+ },
+ "tool": "p16_agent47_scoring_exe_probe",
+ "unicorn": {
+  "available": true,
+  "failed_ops": 0,
+  "ops": 33,
+  "results": [
+   {
+    "name": "slide_complete",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.3333333134651184
+       ],
+       [
+        "translation",
+        [
+         -80.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.05000000074505806,
+       "opacity": 0.3333333134651184,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -80.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.05
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.6666666269302368
+       ],
+       [
+        "translation",
+        [
+         -40.00000762939453,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.6666666269302368,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -40.00000762939453,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.10000000149011612,
+       "opacity": 0.6666666269302368,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -40.00000762939453,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.05
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.15000000596046448,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.05
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "slide_non_dyadic_x",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.6666666269302368
+       ],
+       [
+        "translation",
+        [
+         -40.00000762939453,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.6666666269302368,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -40.00000762939453,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.10000000149011612,
+       "opacity": 0.6666666269302368,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -40.00000762939453,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.1
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "slide_nan_duration",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.10000000149011612,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.1
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "slide_nan_dt",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": "nan",
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": "nan",
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       "nan"
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "slide_negative_dt_then_complete",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": -0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": -0.05000000074505806,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       -0.05
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.15000000596046448,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.15000000596046448,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.2
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "fade_non_dyadic_from_zero",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.20000000298023224,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.2
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 1.0,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "hide"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.6499999761581421
+       ],
+       [
+        "translation",
+        [
+         -41.99999928474426,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.07000000029802322,
+       "fade_active": true,
+       "opacity": 0.6499999761581421,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -41.99999928474426,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.07000000029802322,
+       "opacity": 0.6499999761581421,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": -41.99999928474426,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.07
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "fade_non_dyadic_from_slide",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.3333333134651184
+       ],
+       [
+        "translation",
+        [
+         -80.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.05000000074505806,
+       "fade_active": false,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.05000000074505806,
+       "opacity": 0.3333333134651184,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -80.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.05
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.3333333134651184,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -80.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.3333333134651184,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": -80.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "hide"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.21666665375232697
+       ],
+       [
+        "translation",
+        [
+         -93.99999976158142,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.07000000029802322,
+       "fade_active": true,
+       "opacity": 0.21666665375232697,
+       "removed": false,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": -93.99999976158142,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.07000000029802322,
+       "opacity": 0.21666665375232697,
+       "saved_opacity": 0.3333333134651184,
+       "saved_x": -80.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": -93.99999976158142,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.07
+      ],
+      "remove_calls": 0
+     }
+    ]
+   },
+   {
+    "name": "fade_nan_duration",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.20000000298023224,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.2
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 1.0,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "hide"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.10000000149011612,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.10000000149011612,
+       "opacity": 0.0,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.1
+      ],
+      "remove_calls": 1
+     }
+    ]
+   },
+   {
+    "name": "fade_nan_dt",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.20000000298023224,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.20000000298023224,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.2
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 1.0,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "hide"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": "nan",
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": "nan",
+       "opacity": 0.0,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       "nan"
+      ],
+      "remove_calls": 1
+     }
+    ]
+   },
+   {
+    "name": "zero_durations",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        0.0
+       ],
+       [
+        "translation",
+        [
+         -120.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": true,
+       "state_word": 1,
+       "translation_x": -120.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 1,
+       "x": -120.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "show_start"
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "event_shape": true,
+       "helper_calls": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [
+       [
+        "opacity",
+        1.0
+       ],
+       [
+        "translation",
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      "helper_calls": 1,
+      "model": {
+       "elapsed": 0.01600000075995922,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.01600000075995922,
+       "opacity": 1.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "tick",
+       0.016
+      ],
+      "remove_calls": 0
+     },
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": false,
+       "opacity": 1.0,
+       "removed": true,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 0,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 1.0,
+       "saved_opacity": 1.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 0,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "hide"
+      ],
+      "remove_calls": 1
+     }
+    ]
+   },
+   {
+    "name": "hide_before_show_default_fade",
+    "ok": true,
+    "ops": [
+     {
+      "checks": {
+       "elapsed": true,
+       "remove_calls": true,
+       "render_opacity": true,
+       "render_x": true,
+       "render_y": true,
+       "saved_opacity": true,
+       "saved_x": true,
+       "saved_y": true,
+       "state_word": true
+      },
+      "events": [],
+      "helper_calls": 0,
+      "model": {
+       "elapsed": 0.0,
+       "fade_active": true,
+       "opacity": 0.0,
+       "removed": false,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "slide_active": false,
+       "state_word": 256,
+       "translation_x": 0.0,
+       "translation_y": 0.0
+      },
+      "native": {
+       "elapsed": 0.0,
+       "opacity": 0.0,
+       "saved_opacity": 0.0,
+       "saved_x": 0.0,
+       "saved_y": 0.0,
+       "state_word": 256,
+       "x": 0.0,
+       "y": 0.0
+      },
+      "ok": true,
+      "op": [
+       "hide"
+      ],
+      "remove_calls": 0
+     }
+    ]
+   }
+  ],
+  "scenarios": 11,
+  "version": "2.1.4"
+ }
+}
