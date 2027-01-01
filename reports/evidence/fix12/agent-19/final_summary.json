@@ -1,0 +1,154 @@
+{
+  "schema": "dgps4.fix12.agent19.final_integration_verification/1",
+  "helper": "agent-19",
+  "task": "fix12",
+  "owner_head_verified": {
+    "branch": "origin/agent-20/fix12",
+    "commit": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+    "tree": "ea4d2abfeed4e7d6c842b36bc09b8ebced4362a8",
+    "base_worktree_commit": "12d6192b (merge of af2ddd78 into agent-19/help-fix12; only prior helper evidence/report files differ)"
+  },
+  "helper_branch": {
+    "name": "agent-19/help-fix12",
+    "source_tree_commit_before_evidence": "17f21cb2",
+    "source_tree_tree": "8b11d9de4598186320f360bb108634eff1410a2e",
+    "commits_after_owner_af2ddd78": [
+      {
+        "commit": "2ba03a0e",
+        "what": "cherry-pick of agent-21 9480e9de src+tests only: IsFamOverkill player-busted +0x120 gate (VictoryCoinInput::player_busted, evaluate_overkill(..., player_busted), CheerState ordering, evaluate_session_victory_coin, apply_fam_overkill/apply_battle_overkill, RuntimeEngine, scoring_ui bind_overkill, regressions)"
+      },
+      {
+        "commit": "6b8fc620",
+        "what": "cherry-pick of agent-14 5c0b84ec: SearchRuntime int32 ending-token round-trip/dedupe + launch_gameplay persist-failure truthfulness + bridge regressions + a52 audit update"
+      },
+      {
+        "commit": "cee124c2",
+        "what": "from agent-6 6c9f9af7: fix12a_agent28_abort_callback_audit.py accepts merged 6-arg GameOver CS_Battle_GameOver failed=on_done (45/45) + 3 parity tests"
+      },
+      {
+        "commit": "80684e91",
+        "what": "adapt fix12_lifecycle_probe v2 to final tree (ProgressSnapshot.initial_lp removed, enter_ending -> enter_state, pop_coin_ui virtual sink)"
+      },
+      {
+        "commit": "17f21cb2",
+        "what": "add agent-16-named overkill/bust-both regressions + tools/parity/fix12a_agent16_overkill_busted_audit.py; update lifecycle probe stale ordering expectations to final result-script semantics (commands before script_completed) -> probe 61/61"
+      }
+    ]
+  },
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "anchors": {
+      "IsFamOverkill": "0x144df26b0; 0x144df273c cmp byte ptr [rdx+0x120],0 -> 0x144df2745 mov dl,1 -> 0x144df2763 test dl,dl; jne false",
+      "CalcVictoryCoinReward": "0x144ded2b0; 0x144ded350 call IsFamOverkill; test al,al; je skip overkill +OverkillCoinPerAlcohol(+0xf0 default 5)*excess"
+    }
+  },
+  "baseline_af2ddd78_findings": {
+    "confirmed_defect_is_fam_overkill_player_busted_gate_missing": {
+      "evidence": [
+        "reports/evidence/fix12/agent-19/baseline/a16_audit.txt: agent-16 original-exe audit script on af2ddd78 = 26/40 passed, 14 failed",
+        "scoring.cpp:1887,2152 hardcode status_obj[byte_0x120]=0; CheerState evaluates overkill before computing player_busted",
+        "A/B probe baseline: BustBoth (player 17/14, Fam 17/6, excess 11>=10) -> overkill=true excess=11 victory_coin base=123 coins=123 coin 5->128; original exe requires player_status.byte[0x120]==0 -> overkill false, base 2*34=68"
+      ],
+      "verdict": "CONFIRMED original-vs-port mismatch, FIXED in 2ba03a0e"
+    },
+    "confirmed_defect_a14": {
+      "evidence": "agent-14 5c0b84ec: launch_gameplay ignored persist() failure while reporting written_back=true; SearchRuntime ending token parse dropped int32 negatives/large ids unlike bridge/ArrayProperty int32; A/B regressions in test_fix12_agent9_saved_progress_bridge.cpp",
+      "verdict": "applied in 6b8fc620, verified bridge test + a52 42/42 + a9 26/26"
+    },
+    "stale_tool_a28": {
+      "evidence": "fix12a_agent28_abort_callback_audit.py on af2ddd78 = 44/45 (expects 5-arg GameOver; merged fix12b F5 uses 6-arg failed=on_done matching Kismet)",
+      "verdict": "FIXED in cee124c2 -> 45/45"
+    },
+    "stale_probe_v2": {
+      "evidence": "tools/gameplay/fix12_lifecycle_probe did not compile on final tree (initial_lp, enter_ending removed, pop_coin_ui pure virtual); after compile adaptation 6 checks expected old post-completion result-command ordering",
+      "verdict": "FIXED in 80684e91+17f21cb2 -> 61/61"
+    },
+    "baseline_green_matrix": {
+      "build": "fresh Release Ninja EXIT=0 (673/673)",
+      "ctest": "205/205 passed",
+      "dg_gameplay_session_tests": "69/69",
+      "pin_audit": "PASS 40 checked, 0 stale/missing; r15 598/153/84d8b725fc947348 sha256 4417b1ab...; seed12345 598/153/e8295db5d337a882; p20 770/768/106429 sha256 a079ce1b... deterministic",
+      "p07_validate_exe": "OVERALL PASS (476/476 vectors, 111/111 constants, 88/88+14/14 exe)",
+      "par03_boundary": "171/171 pass, 7/7 defect probes, BOUNDARY_PASS",
+      "par03_independent_exe_audit": "216/216 PASS",
+      "script_command_spec": "81 script + 7 exe PASS",
+      "condition_default_probe": "11 offline + 7 exe PASS",
+      "p20_validate_golden_determinism": "PASS 770 records/106429 B/a079ce1b...",
+      "p20_agent47": "79/79 PASS",
+      "p20_agent35": "PASS",
+      "p20_agent31": "PASS 2 runs identical",
+      "p20_agent9_host_integration": "PASS checks=10 skipped=['linkage']",
+      "a53": "36/36 PASS",
+      "a49": "22/22 PASS",
+      "a57_overkill_exe": "8/8 PASS (already asserted player_status_byte_0x120 rule on exe)",
+      "a57_event_id": "PASS",
+      "a6_retry_state": "23/23 PASS",
+      "a22": "PASS",
+      "a40": "7/7,115/115,19/19,9/9,10/10 writer_scan CHECKED PASS",
+      "a19_result_command_audit": "PASS 7 checks, seq 363-372 before script_completed 373, hash 84d8b725fc947348",
+      "a6_coin_flow_order": "93/93 PASS",
+      "a52_polarity_bridge": "42/42 PASS",
+      "a56_restart_audit": "26/26 PASS",
+      "a9_save_load_audit": "26/26 PASS",
+      "p95_crossreview": "PASS pass=14 warn=2 fail=0",
+      "parity_unittest": "407 tests OK (skipped=4)",
+      "reference_flow": "818 records/146463 B/e11f4bbe.../63 checks",
+      "av_cue_table": "OK sha256 5c38fa85..."
+    }
+  },
+  "fixed_tree_verification": {
+    "build": "cmake --build build-a19-fix12-final -j 8 EXIT=0 (incremental 81 targets then 5 targets)",
+    "ctest": "205/205 passed (exit 0)",
+    "dg_gameplay_session_tests": "71/71 passed, 0 failed checks",
+    "dg_scoring_tests": "19/19 passed, 0 failed checks",
+    "dg_event_runtime_tests": "98 test(s) run, 0 failed",
+    "dg_scoring_ui_tests": "11/11 passed, 0 failed checks",
+    "dg_fix12_agent9_saved_progress_bridge_tests": "all passed",
+    "dg_fix12_agent51_overkill_bridge_tests": "PASS",
+    "a16_overkill_busted_audit": "40/40 PASS on fixed tree (26/40 on af2ddd78)",
+    "a28_abort_callback_audit": "45/45 PASS (exit 0; GameOverState 6-arg complete=aborted=failed=on_done)",
+    "pin_audit": "PASS 40 checked, 0 stale/missing; r15 598/153/84d8b725fc947348 sha256 4417b1ab...; seed12345 598/153/e8295db5d337a882; p20 770/768/106429 sha256 a079ce1b... final_tick 2795 deterministic=True; artifacts OK (pins unchanged, no refresh)",
+    "p07_validate_exe": "EXIT 0 OVERALL PASS (476/476 vectors, 111/111 constants, 88/88+14/14 exe)",
+    "par03_boundary": "171/171 pass, 7/7 defect probes, BOUNDARY_PASS",
+    "par03_independent_exe_audit": "216/216 PASS",
+    "script_command_spec": "81 script + 7 exe PASS",
+    "condition_default_probe": "11 offline + 7 exe PASS",
+    "p20_playthrough": "x2 runs; validate/check-golden/determinism PASS 770 records/768 body/106429 B/sha256 a079ce1b...; a47 79/79; a35 PASS; a31 PASS 2 runs identical; a9 host integration PASS checks=10 skipped=['linkage']",
+    "a53": "36/36 PASS",
+    "a49": "22/22 PASS",
+    "a57_overkill_exe": "8/8 PASS",
+    "a57_event_id": "PASS",
+    "a6_retry_state": "23/23 PASS verdict PASS",
+    "a22": "PASS",
+    "a40": "PASS named=7/7 anchors=115/115 calls=19/19 pdata=9/9 xrefs=10/10 writer_scan CHECKED",
+    "a19_result_command_audit": "PASS 7 checks 0 mismatches hash 84d8b725fc947348",
+    "a6_coin_flow_order": "93/93 PASS",
+    "a52_polarity_bridge": "42/42 PASS",
+    "a56_restart_audit": "26/26 PASS",
+    "a9_save_load_audit": "26/26 PASS",
+    "p95_crossreview": "PASS pass=14 warn=2 fail=0",
+    "parity_unittest": "410 tests OK (skipped=4)",
+    "reference_flow": "818 records/146463 B/e11f4bbe.../63 checks",
+    "av_cue_table": "OK sha256 5c38fa85...",
+    "fix12_lifecycle_probe_v2": "61/61 checks passed (exit 0)",
+    "ab_probe_bustboth": "overkill=false excess=0 score=34 victory_coin base=68 coins=68 last_coin_delta=68 progress_coin 5->73; matches original exe",
+    "ab_probe_bustbartender_control": "overkill=true excess=11 score=18 base=91 coins=91 progress_coin 5->96 (unchanged)"
+  },
+  "blocked_not_claimed": [
+    "PS4 console/hardware execution 0/12 (no console evidence available)",
+    "B_RUNTIME_CAPTURE live original runtime capture",
+    "B_BP_BYTECODE full K2 bytecode cross-check",
+    "B_RETRY_OPTION_BYTES per-result retry option bytes",
+    "B_SHOW_GROWTH_LEFT residual documented by owner"
+  ],
+  "owner_documented_open_residuals_not_regressed": [
+    "Ending_02 CS_EVENT_100_00 suppression vs optional follow-up",
+    "WB_Ending_Kari Delay(5.0) collapsed to tick 1",
+    "WaitNext 0.1s step",
+    "ShowGrowthScreen/growth_is_level_up_only",
+    "HideEnding/SetBGMVolume durations",
+    "B_SHOW_GROWTH_LEFT"
+  ]
+}

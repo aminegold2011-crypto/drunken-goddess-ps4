@@ -190,3 +190,162 @@ fresh CLI output against `analysis/gameplay/r15_full_round_trace.txt`
   runtime capture; Unicorn dynamic probe re-run was not repeated here (original
   exe static audits + fresh extraction were run directly).  a46/a48 WARNs
   close only when their wiring lands and the crossreview is re-run.
+
+---
+
+## Round 3 - final integration verification on owner `af2ddd78` + confirmed original-vs-port fixes applied
+
+### Summary
+
+Independently verified the final owner integration head `origin/agent-20/fix12`
+at `af2ddd78458ae5eb3d7feb75f4518c10e05eeb44` (tree
+`ea4d2abfeed4e7d6c842b36bc09b8ebced4362a8`) on a fresh detached worktree +
+fresh MinGW/Ninja Release build, then reproduced the confirmed remaining
+original-vs-port mismatch and applied the reviewed fixes on this helper branch
+`agent-19/help-fix12` (source tree before evidence commit `17f21cb2`, tree
+`8b11d9de4598186320f360bb108634eff1410a2e`). Original exe:
+`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
+151,393,064 B sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+
+Owner `af2ddd78` is green for the existing matrix and fixes all Round-1 gaps
+on `a44c4bd2` (result-script commands execute before `script_completed`:
+p20 seq 363-372 before 373; two `HideCoinUI` with `HideOverkillBonus` between;
+abort/fail routing no-op with explicit 6th arg `ScriptDone{}`). It still has
+one **confirmed behavioral original-vs-port defect** (plus one smaller
+integrity pair and two stale tools):
+
+1. **IsFamOverkill player-busted (`+0x120`) gate missing (behavioral, FIXED):**
+   original `IsFamOverkill 0x144df26b0` executes `cmp byte ptr [rdx+0x120],0`
+   at `0x144df273c`; nonzero sets `dl=1` and `0x144df2763 test dl,dl; jne`
+   returns false. `CalcVictoryCoinReward 0x144ded2b0` calls it at
+   `0x144ded350`; `test al,al; je` skips the `+OverkillCoinPerAlcohol(+0xf0,
+   default 5) * excess` term. On `af2ddd78` `src/gameplay/scoring.cpp:1887,
+   2152` hardcode `byte_0x120 = 0` and `CheerState` (`main_game_session.cpp`
+   ~2203) evaluates overkill before computing `player_busted` (~2242). My
+   independent A/B probe (`reports/evidence/fix12/agent-19/final/ab_probe_*`)
+   on `af2ddd78` shows BustBoth (player 17/14, Fam 17/6, excess 11 >= margin
+   10): `overkill=true excess=11`, `victory_coin base=123 coins=123`, coin
+   5->128, while the original pays `2*34 = 68` coins (no +5*11). The agent-16
+   original-exe audit on `af2ddd78` reports **26/40 passed, 14 failed**.
+2. **a14 persist-failure truthfulness + int32 ending-token round-trip (FIXED):**
+   `launch_gameplay` cast `(void)search_runtime->persist()` and still set
+   `gameplay_progress_written_back=true` on failure; `SearchRuntime` ended
+   tokens dropped negative/>1e9 int32 ids that the bridge/ArrayProperty int32
+   accepts and did not dedupe. Applied agent-14 `5c0b84ec` (source + bridge
+   regressions + a52 audit update).
+3. **Stale `fix12a_agent28_abort_callback_audit.py` (FIXED):** 44/45 on
+   `af2ddd78` because it still expected the 5-arg `CS_Battle_GameOver` call;
+   merged fix12b F5 uses 6 args with explicit `failed=on_done` (matches Kismet
+   all callbacks -> shared `@508`). Accepts legacy 5-arg or 6-arg
+   `failed==on_done` now (from agent-6 `6c9f9af7`) -> 45/45 + 3 parity tests.
+4. **Stale lifecycle probe v2 (FIXED):** did not compile on the final tree
+   (`ProgressSnapshot::initial_lp` removed, `enter_ending` removed, new pure
+   virtual `PresentationService::pop_coin_ui`), and 6 ordering checks still
+   expected the old post-`script_completed` result-command order. Adapted to
+   final tree (`enter_state`, `pop_coin_ui` sink) and corrected expectations
+   to the verified final ordering (decoded result-script commands before
+   `script_completed`), and added the `a16`-named regression tests +
+   `tools/parity/fix12a_agent16_overkill_busted_audit.py` -> probe **61/61**,
+   audit **40/40**.
+
+### Changes
+
+Branch `agent-19/help-fix12` commits on top of merged owner `af2ddd78`
+(`12d6192b` merge, only Round-1 helper evidence/report files differ from
+owner tree):
+
+- `2ba03a0e` - cherry-pick of agent-21 `9480e9de` **source+tests only**
+  (excluded agent-21 report/evidence paths): `VictoryCoinInput::player_busted`,
+  `evaluate_overkill(..., bool player_busted=false)`, `evaluate_victory_coin_
+  reward` feeding `player_status.byte_0x120`, `CheerState` computing
+  `player_busted`/`fam_busted` before overkill and passing it,
+  `evaluate_session_victory_coin` forwarding `ctx.last_player_busted`,
+  `apply_fam_overkill`/`apply_battle_overkill`/P03-C bridge/`RuntimeEngine`/
+  `scoring_ui::bind_overkill` threading, plus regressions in `test_scoring.cpp`,
+  `test_main_game_session_results.cpp`, `test_event_conditions.cpp`,
+  `test_event_router.cpp`, `test_fix12_agent51_overkill_bridge.cpp`,
+  `test_scoring_ui.cpp`.
+- `6b8fc620` - cherry-pick of agent-14 `5c0b84ec`:
+  `src/gameplay/search_runtime.cpp` int32 ending-token parse/dedupe,
+  `src/ps4_app/runtime_engine.cpp` checked persist result in `launch_gameplay`,
+  `tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp` A/B regressions,
+  `tools/parity/fix12a_agent52_polarity_bridge_audit.py` updated to require
+  checked persist.
+- `cee124c2` - from agent-6 `6c9f9af7`: `tools/gameplay/fix12a_agent28_abort_
+  callback_audit.py` accepts merged 6-arg GameOver `failed=on_done` (still
+  accepts legacy 5-arg) + `tests/parity/test_fix12a_agent28_abort_callback_
+  audit_final.py` (3 tests).
+- `80684e91` - adapt `tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_
+  probe.cpp` + `run_probe.ps1` to final tree (`ProgressSnapshot.initial_lp`
+  removed, `enter_ending` -> `enter_state`, `pop_coin_ui` virtual sink).
+- `17f21cb2` - add agent-16-named regressions
+  (`fix12a_agent16_is_fam_overkill_excludes_busted_player`,
+  `fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player`),
+  `tools/parity/fix12a_agent16_overkill_busted_audit.py` (from agent-16
+  `bc878e70`), and correct lifecycle-probe stale result ordering checks to the
+  final verified commands-before-`script_completed` semantics (probe 61/61).
+- Evidence under `reports/evidence/fix12/agent-19/baseline/` (owner
+  `af2ddd78` baseline logs), `reports/evidence/fix12/agent-19/final/` (fixed
+  tree logs including exact commands/results), and
+  `reports/evidence/fix12/agent-19/final_summary.json`.
+
+### Verification
+
+Fresh Release configure/build (`cmake -S . -B ... -G Ninja
+-DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+-DG_BUILD_TESTS=ON`; build exit 0).
+
+| Check | Baseline `af2ddd78` | Fixed helper tree `17f21cb2` |
+|---|---|---|
+| ctest | 205/205 passed | **205/205 passed** |
+| `dg_gameplay_session_tests` | 69/69 | **71/71** |
+| `dg_scoring_tests` | 18/18 | **19/19** |
+| `dg_event_runtime_tests` | - | **98/0 failed** |
+| `dg_scoring_ui_tests` | - | **11/11** |
+| a9 bridge / a51 bridge tests | - | **all passed / PASS** |
+| agent-16 overkill-busted exe audit | 26/40 (14 FAIL) | **40/40 PASS** |
+| a28 abort callback audit | 44/45 (stale 5-arg) | **45/45 PASS** |
+| pin consistency audit | PASS 40/0, r15 `84d8b725fc947348`, seed12345 `e8295db5d337a882`, p20 `a079ce1b...` | **PASS 40/0, identical pins/traces (no refresh)** |
+| r15 committed artifact | hash `84d8b725fc947348`, sha256 `4417b1ab...`, 37,580 B | **OK unchanged** |
+| p20 playthrough | 770/768/106,429 B/`a079ce1b...` | **x2 deterministic, validate/golden/determinism PASS** |
+| p20 a47 / a35 / a31 / a9 host | 79/79 / PASS / PASS / PASS(10) | **79/79 / PASS / PASS(2 identical) / PASS(10, skip linkage)** |
+| p07_validate --exe | OVERALL PASS (476/476, 111/111, 88+14) | **OVERALL PASS** |
+| par03 boundary / exe audit | 171/171+7/7 / 216/216 | **171/171+7/7 / 216/216** |
+| script spec / condition probe | 81+7 / 11+7 | **81+7 / 11+7** |
+| a53 / a49 / a57o / a57e | 36/36 / 22/22 / 8/8 / PASS | **36/36 / 22/22 / 8/8 / PASS** |
+| a6r / a22 / a40 / a19 / a6c / a52 / a56 / a9 | PASS / PASS / PASS / 7/7 / 93/93 / 42/42 / 26/26 / 26/26 | **PASS / PASS / PASS / 7/7 / 93/93 / 42/42 / 26/26 / 26/26** |
+| p95 crossreview | PASS 14/2W/0F | **PASS 14/2W/0F** |
+| parity unittest | 407 OK (skip 4) | **410 OK (skip 4)** |
+| reference flow | 818 rec / 146,463 B / `e11f4bbe...` / 63 checks | **same 63/63 deterministic** |
+| AV cue table | OK `5c38fa85...` | **OK unchanged** |
+| lifecycle probe v2 | not compilable (stale) | **61/61 PASS** |
+| A/B probe BustBoth | overkill=true excess=11 **base/coins=123**, coin 5->128 | **overkill=false excess=0, base/coins=68**, coin 5->73 |
+| A/B probe BustBartender control | overkill=true excess=11 base/coins=91, coin 5->96 | **overkill=true excess=11 base/coins=91, coin 5->96** |
+
+All command outputs are copied compactly under
+`reports/evidence/fix12/agent-19/baseline/` and `.../final/`; full
+machine-readable summary in `.../final_summary.json`. No original game
+files or large traces were committed.
+
+### Handoff / Next steps
+
+- **Owner a20 / integrator:** on `af2ddd78`, cherry-pick/merge the
+  player-busted gate fix (`2ba03a0e`, equivalent to agent-21 `9480e9de` or
+  agent-16 `1a51af47`), the a14 integrity fix (`6b8fc620` = `5c0b84ec`), and
+  the a28 audit fix (`cee124c2`), plus the lifecycle-probe adaptation if tools
+  should run on the final tree. Pins/traces do not change (traces are
+  byte-identical across the fix). The one confirmed open behavioral mismatch
+  on `af2ddd78` is closed on this helper branch.
+- **Templates for final evidence:** run the matrix in
+  `final_summary.json` on the new final head after merging; keep
+  `analysis/parity/p20_trace_golden.json`, `analysis/gameplay/r15_full_round_
+  trace.txt` and `analysis/parity/p20_full_playthrough.trace.jsonl` unchanged.
+- **Still OPEN residuals from owner report (not regressed, not claimed fixed):**
+  Ending_02 `CS_EVENT_100_00` suppression vs optional follow-up,
+  `WB_Ending_Kari Delay(5.0)` collapsed to tick 1, `WaitNext` 0.1 s step,
+  `ShowGrowthScreen`/`growth_is_level_up_only`, `HideEnding`/`SetBGMVolume`
+  durations, `B_SHOW_GROWTH_LEFT`.
+- **Blocked (never claimed):** PS4 console/hardware verification 0/12, live
+  original runtime capture `B_RUNTIME_CAPTURE`, full K2 bytecode cross-check
+  `B_BP_BYTECODE`, per-result retry option bytes `B_RETRY_OPTION_BYTES`.

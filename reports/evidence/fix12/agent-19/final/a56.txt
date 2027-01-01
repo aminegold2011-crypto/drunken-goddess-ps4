@@ -1,0 +1,114 @@
+{
+  "tool": "fix12a_agent56_restart_audit",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256_expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "checks": 26,
+  "passed": 26,
+  "failed": 0,
+  "results": [
+    {
+      "ok": true,
+      "detail": "exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (expected 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)"
+    },
+    {
+      "ok": true,
+      "detail": "image base 0x140000000 (expected 0x140000000)"
+    },
+    {
+      "ok": true,
+      "detail": "RestartMainGame prologue (guard [rcx+0x58], mov rdi,rcx) @ 0x144df5ed0: matched"
+    },
+    {
+      "ok": true,
+      "detail": "RestartMainGame [rcx+0x458] guard @ 0x144df5ee3: matched"
+    },
+    {
+      "ok": true,
+      "detail": "RestartMainGame sets [rcx+0x459]=1 before vtable+0x2f8 @ 0x144df5ef8: matched"
+    },
+    {
+      "ok": true,
+      "detail": "RestartMainGame clears [rdi+0x458]=0, calls vtable+0x2f0, clears [rdi+0x459]=0 @ 0x144df5f75: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase [rdi+0x459] check (cmp byte [rdi+0x459], r13b) @ 0x144df831b: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase skipped block: mov esi,[rax+0x274]; inc esi @ 0x144df836c: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase call TryAdvanceGameLevelOnRoundStart 0x144e35b20 @ 0x144df8428: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase second [rdi+0x459] check before 0x144e06a30 reset @ 0x144df8608: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase third [rdi+0x459] check before 0x144e0bd50 path @ 0x144df8a6f: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase alternate call 0x144debb90 @ 0x144df8ab1: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase common base call 0x144dd6b90 @ 0x144df8b07: matched"
+    },
+    {
+      "ok": true,
+      "detail": "StartGamePhase fourth [rdi+0x459] check before post-base path @ 0x144df8b18: matched"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df8322 jne 0x144df8600 skips 0x144df8328..0x144df85dc @ 0x144df8322: 0f 85 d8 02 00 00 -> target 0x144df8600"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df860f jne 0x144df8658 skips 0x144e06a30/[0x644] reset @ 0x144df860f: 75 47 -> target 0x144df8658"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df8a76 je 0x144df8ab1 skips 0x144e0bd50, calls 0x144debb90 @ 0x144df8a76: 74 39 -> target 0x144df8ab1"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df8b1f jne 0x144df8bb0 skips post-base extra path @ 0x144df8b1f: 0f 85 8b 00 00 00 -> target 0x144df8bb0"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df8428 call 0x144e35b20 TryAdvanceGameLevelOnRoundStart @ 0x144df8428: e8 f3 d6 03 00 -> target 0x144e35b20"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df8ab1 call 0x144debb90 @ 0x144df8ab1: e8 da 30 ff ff -> target 0x144debb90"
+    },
+    {
+      "ok": true,
+      "detail": "0x144df8b07 call 0x144dd6b90 base StartGamePhase @ 0x144df8b07: e8 84 e0 fd ff -> target 0x144dd6b90"
+    },
+    {
+      "ok": true,
+      "detail": "SessionContext restart flag mirrors native [0x459]: found 'bool start_game_phase_restart = false;' in main_game_session.h"
+    },
+    {
+      "ok": true,
+      "detail": "StartState consumes restart flag: found 'const bool restart_main_game = ctx.start_game_phase_restart;' in main_game_session.cpp"
+    },
+    {
+      "ok": true,
+      "detail": "BustBoth T27 sets restart flag: found 'c.start_game_phase_restart = true;' in main_game_session.cpp"
+    },
+    {
+      "ok": true,
+      "detail": "restart trace witness action: found 'start_game_phase_restart' in main_game_session.cpp"
+    },
+    {
+      "ok": true,
+      "detail": "regression test present: found 'fix12a_bust_both_restart_keeps_round_and_level_runtime' in test_main_game_session_results.cpp"
+    }
+  ]
+}
