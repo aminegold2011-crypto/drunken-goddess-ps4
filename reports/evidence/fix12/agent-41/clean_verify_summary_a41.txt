@@ -1,7 +1,7 @@
 clean verification summary - agent-41 fix12 helper - branch agent-41/help-fix12 (base b8ea82f7 + test commit)
 clean build dir: work/build_a41_fix12b (generator Ninja, CMAKE_BUILD_TYPE=Release, CXX=C:/mingw64/bin/g++.exe, DG_BUILD_TESTS=ON)
-configure: rc=0 (clean_build_a41b_configure.log, 1083 B)
-build: rc=0, steps logged [1/667]..[666/667] (clean_build_a41b_build.log, 96325 B)
+configure: rc=0 (clean_build_a41b_configure.txt, 1083 B)
+build: rc=0, steps logged [1/667]..[666/667] (clean_build_a41b_build.txt, 96325 B)
 session tests: rc=1 | Summary: 51/53 tests passed, 12 failed checks | FAIL lines=12 (all stale r15/p20 pins)
 f7 tests OK: fix12_f7_ending_flow_decoded_script_effects_applied_once; fix12_f7_ending_02_story_runner_matches_memory_runner; fix12_f7_gameover_state_decoded_ending_effects_use_clock; fix12_f7_event_100_ending_script_effects_timed (new, agent-41)
 ctest: rc=8 | 97% tests passed, 6 tests failed out of 201 (195/201) | 137 gameplay.session_controller; 185 dg_ps4_runtime_real_flow_tests; 186 dg_ps4_runtime_engine_tests; 190 dg_fix12_agent51_overkill_bridge_tests; 199 dg_playthrough_tests; 200 dg_playthrough_cli
