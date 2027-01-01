@@ -1,5 +1,7 @@
 # par01-agent-24 — P01-C boot-file pins and 321-extra staging vs original cache (+ negative controls)
 
+## Summary
+
 Row: **P01-C** of `docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md` (par01 owner: agent-3; helper: agent-24).
 Branch: `agent-24/help-par01` off `origin/main` `eb38eb2d`.
 Candidate audited: canonical published package `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg`,
