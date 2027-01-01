@@ -109,6 +109,20 @@ struct RuntimeEngineStatus {
   int gameplay_script_executions = 0;
   long long gameplay_script_commands = 0;
   int gameplay_script_faults = 0;
+  // fix12 R2-3: decoded OutputEvents emitted by those StoryScriptRunner
+  // executions and replayed through the EventRouter into the bound services
+  // (RuntimeAudio/Presentation/Gameplay/SaveService) over RuntimeState.
+  long long gameplay_script_events = 0;
+  long long gameplay_script_events_routed = 0;
+  long long gameplay_script_events_unrouted = 0;
+  int gameplay_endings_recorded = 0;
+  int gameplay_ending_shows = 0;
+  int gameplay_ending_hides = 0;
+  int gameplay_bgm_plays = 0;
+  int gameplay_bgm_stops = 0;
+  int gameplay_se_plays = 0;
+  int gameplay_dialogue_events = 0;
+  int gameplay_wait_events = 0;
   // P03-C: recovered g02/p07 overkill pushed into RuntimeState.battle through
   // RuntimeGameplayService::apply_battle_overkill on every Cheer evaluation.
   std::uint64_t gameplay_overkill_evaluations = 0;
