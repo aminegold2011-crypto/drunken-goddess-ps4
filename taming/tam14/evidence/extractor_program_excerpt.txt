@@ -1,0 +1,58 @@
+# Decompiled ApiUpdater.MovedFromOptimizer.Program (ilspycmd 11.3.0.10298) from
+# Unity 6000.0.85f1 Edu/Pro Editor/Data/Tools/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll
+# (extractor sha256 38033113cc291633a85d26261e481675b5ae90556653dd86e3cf6b246f1c42df)
+
+  38: 		{
+  39: 			if (text.EndsWith("dll"))
+  40: 			{
+  41: 				CollectMovedFromTypeNamesFromAssembly(text, outputFile, logger);
+  42: 			}
+  43: 			else
+  44: 			{
+  45: 				CollectMovedFromTypeNamesFromPreviouslyWrittenOutputFile(text, outputFile);
+...
+  70:
+  71: 	private static void CollectMovedFromTypeNamesFromAssembly(string assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger)
+  72: 	{
+  73: 		logger.Log(LogLevel.Info, "Processing " + assemblyPath);
+  74: 		Stopwatch stopwatch = Stopwatch.StartNew();
+  75: 		using AssemblyDefinition assemblyDefinition = AssemblyDefinition.ReadAssembly(assemblyPath, new ReaderParameters(ReadingMode.Deferred));
+  76: 		int num = 0;
+  77: 		HashSet<string> hashSet = new HashSet<string>();
+  78: 		foreach (TypeDefinition type in assemblyDefinition.MainModule.Types)
+  79: 		{
+  80: 			CustomAttribute customAttribute = type.CustomAttributes.SingleOrDefault((CustomAttribute ca) => ca.Constructor.FullName.Contains("UnityEngine.Scripting.APIUpdating.MovedFromAttribute"));
+  81: 			if (customAttribute == null || !ShouldUpdate(customAttribute, type, out var sourceNamespace, out var sourceTypeName))
+  82: 			{
+  83: 				continue;
+  84: 			}
+  85: 			if (hashSet.Add(sourceTypeName))
+  86: 			{
+  87: 				outputFile.WriteLine(sourceTypeName);
+  88: 			}
+  89: 			string[] array = sourceNamespace.Split('.');
+  90: 			foreach (string text in array)
+  91: 			{
+  92: 				if (hashSet.Add(text))
+  93: 				{
+  94: 					outputFile.WriteLine(text);
+  95: 				}
+  96: 			}
+  97: 			num++;
+  98: 		}
+  99: 		stopwatch.Stop();
+ 100: 		logger.Log(LogLevel.Info, $"Found {num} types in {stopwatch.ElapsedMilliseconds}ms.");
+ 101: 	}
+ 102:
+ 103: 	private static bool ShouldUpdate(CustomAttribute movedFromAttr, TypeDefinition movedType, out string sourceNamespace, out string sourceTypeName)
+ 104: 	{
+ 105: 		sourceTypeName = movedType.AsUnqualifiedCSharpTypeReferenceName(includeTypeParameterNames: false);
+ 106: 		if (movedFromAttr.Constructor.Parameters.Count == 1)
+ 107: 		{
+ 108: 			sourceNamespace = (string)movedFromAttr.ConstructorArguments[0].Value;
+ 109: 			return true;
+ 110: 		}
+ 111: 		sourceNamespace = (string)movedFromAttr.ConstructorArguments[1].Value;
+ 112: 		return (bool)movedFromAttr.ConstructorArguments[0].Value;
+ 113: 	}
+ 114: }

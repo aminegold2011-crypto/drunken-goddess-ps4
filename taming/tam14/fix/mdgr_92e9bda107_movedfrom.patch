@@ -1,0 +1,110 @@
+diff --git a/scripts/taming/prepare_project.py b/scripts/taming/prepare_project.py
+index 8652fd0..0022960 100644
+--- a/scripts/taming/prepare_project.py
++++ b/scripts/taming/prepare_project.py
+@@ -12,6 +12,7 @@ UnityEngine.UI / TextMeshPro / Spine / DOTween / URP types from the compiler),
+ duplicate AssemblyInfo files are dropped, and the batch-mode iOSBuild editor
+ script is installed.
+ """
++import hashlib
+ import os
+ import re
+ import shutil
+@@ -50,6 +51,21 @@ EXPECTED_UNITY_VERSION = "6000.0.85f1"
+ EDITOR_SCRIPT_SOURCE = "iOSBuild.cs"
+ EDITOR_SCRIPT_TARGET = "Assets/Editor/iOSBuild.cs"
+ 
++# AssetRipper/Cpp2IL empty-attribute-text bug (metadata 29+): the original URP
++# assembly has [MovedFrom("")] (empty namespace) on FullScreenPassRendererFeature
++# but the export serializes the string as null (CustomAttribute blob 0xFF).
++# Unity 6000.0.85f1's MovedFromExtractor calls sourceNamespace.Split('.') on it
++# (ApiUpdater.MovedFromExtractor Program.cs:85) and throws NullReferenceException,
++# aborting Bee script compilation before Roslyn/csc runs. Restore the serialized
++# empty string (one byte in the blob: 0xFF null -> 0x00 empty) in the extracted
++# copy; the export artifact is immutable. Strict SHA-256 guards make a different
++# or updated export fail loudly instead of silently corrupting the assembly.
++MOVEDFROM_DLL = "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll"
++MOVEDFROM_DLL_SHA256 = "061dd3dce9c5f406048034d25ec60278f72066a643ed09ff459e37aea609c8a0"
++MOVEDFROM_DLL_PATCHED_SHA256 = "de625845260fed4d16fce27ef65e3893d90c20252c79e504e49d5b23801cfe87"
++MOVEDFROM_NULL_BLOB = bytes.fromhex("050100ff0000")
++MOVEDFROM_EMPTY_BLOB = bytes.fromhex("050100000000")
++
+ 
+ class PrepareError(RuntimeError):
+     """Input or post-condition failure reported as a clean ERROR line."""
+@@ -145,6 +161,31 @@ def enable_editor_for_plugins(project, min_patched=20):
+     return patched
+ 
+ 
++def repair_empty_movedfrom_attribute(project):
++    """Fix [MovedFrom(null)] -> [MovedFrom("")] in the exported URP DLL."""
++    path = os.path.join(project, *MOVEDFROM_DLL.split("/"))
++    if not os.path.isfile(path):
++        raise PrepareError("missing plugin DLL: " + MOVEDFROM_DLL)
++    with open(path, "rb") as handle:
++        data = bytearray(handle.read())
++    digest = hashlib.sha256(data).hexdigest()
++    if digest == MOVEDFROM_DLL_PATCHED_SHA256:
++        return path
++    if digest != MOVEDFROM_DLL_SHA256:
++        raise PrepareError("unexpected sha256 for %s: %s" % (MOVEDFROM_DLL, digest))
++    if data.count(MOVEDFROM_NULL_BLOB) != 1:
++        raise PrepareError("expected exactly one MovedFrom null blob in " + MOVEDFROM_DLL)
++    offset = data.find(MOVEDFROM_NULL_BLOB)
++    data[offset:offset + len(MOVEDFROM_EMPTY_BLOB)] = MOVEDFROM_EMPTY_BLOB
++    if hashlib.sha256(data).hexdigest() != MOVEDFROM_DLL_PATCHED_SHA256:
++        raise PrepareError("patched DLL sha256 mismatch for " + MOVEDFROM_DLL)
++    tmp = path + ".movedfrom.tmp"
++    with open(tmp, "wb") as handle:
++        handle.write(data)
++    os.replace(tmp, path)
++    return path
++
++
+ def install_editor_script(project):
+     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), EDITOR_SCRIPT_SOURCE)
+     if not os.path.isfile(src):
+@@ -201,6 +242,13 @@ def validate(project, min_scripts=300, min_plugins=20):
+         for suffix in ("", ".meta"):
+             if os.path.exists(os.path.join(project, *rel.split("/")) + suffix):
+                 raise PrepareError("duplicate exported file was not dropped: " + rel + suffix)
++    movedfrom_dll = os.path.join(project, *MOVEDFROM_DLL.split("/"))
++    if os.path.isfile(movedfrom_dll):
++        with open(movedfrom_dll, "rb") as handle:
++            digest = hashlib.sha256(handle.read()).hexdigest()
++        if digest != MOVEDFROM_DLL_PATCHED_SHA256:
++            raise PrepareError("MovedFrom empty-attribute repair missing for %s: %s"
++                               % (MOVEDFROM_DLL, digest))
+     print("Prepared UnityProject: %d scripts, %d plugin DLLs, %d scenes, Unity %s"
+           % (len(scripts), len(plugin_dlls), len(EXPECTED_SCENES), version))
+     return {"scripts": len(scripts), "plugin_dlls": len(plugin_dlls), "scenes": len(EXPECTED_SCENES)}
+@@ -223,6 +271,7 @@ def prepare(zip_path, project):
+         extracted = extract_export(zip_path, project)
+         removed = drop_files(project)
+         patched = enable_editor_for_plugins(project)
++        repair_empty_movedfrom_attribute(project)
+         install_editor_script(project)
+         stats = validate(project)
+     finally:
+diff --git a/.github/workflows/taming-ios.yml b/.github/workflows/taming-ios.yml
+index 2c6ebbf..f7cbfdb 100644
+--- a/.github/workflows/taming-ios.yml
++++ b/.github/workflows/taming-ios.yml
+@@ -18,7 +18,7 @@ on:
+       overlay_revision:
+         description: "Bump when taming-overrides/ changes to invalidate the Unity Library cache"
+         required: false
+-        default: "4"
++        default: "5"
+       bundle_id:
+         description: Bundle identifier
+         required: false
+@@ -63,7 +63,7 @@ jobs:
+       IOS_TARGET_OS: "15.0"
+       IOS_PRODUCT_NAME: "The Taming Massage Parlor - Arin Demo"
+       OVERLAY_DIR: "taming-overrides"
+-      OVERLAY_REVISION: ${{ inputs.overlay_revision || '4' }}
++      OVERLAY_REVISION: ${{ inputs.overlay_revision || '5' }}
+ 
+     steps:
+ 

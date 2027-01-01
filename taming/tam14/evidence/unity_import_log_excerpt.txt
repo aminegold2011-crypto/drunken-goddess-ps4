@@ -1,0 +1,102 @@
+# Excerpt from CI run 53132963988 artifact 18399391750 taming-unity-diagnostics-logs-1:_temp/unity-import.log
+# full file: 46025 bytes, 474 lines, sha256 see verification.json
+
+ 225:     com.unity.modules.vr@1.0.0 (location: /Users/runner/work/MyDystopianRobotGirlfriend-Unity-iOS/MyDystopianRobotGirlfriend-Unity-iOS/UnityProject/Library/PackageCache/com.unity.modules.vr)
+ 226:     com.unity.modules.wind@1.0.0 (location: /Users/runner/work/MyDystopianRobotGirlfriend-Unity-iOS/MyDystopianRobotGirlfriend-Unity-iOS/UnityProject/Library/PackageCache/com.unity.modules.wind)
+ 227:     com.unity.modules.xr@1.0.0 (location: /Users/runner/work/MyDystopianRobotGirlfriend-Unity-iOS/MyDystopianRobotGirlfriend-Unity-iOS/UnityProject/Library/PackageCache/com.unity.modules.xr)
+ 228: [Subsystems] No new subsystems found in resolved package list.
+ 229: [Package Manager] Done registering packages in 0.00 seconds
+ 230: [ScriptCompilation] Requested script compilation because: InitialRefresh: Force Refresh Recompile flag enabled
+ 231: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/__Generated.dll as requested by command line parameter.
+ 232: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.Collections.dll as requested by command line parameter.
+ 233: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.Burst.dll as requested by command line parameter.
+ 234: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.InputSystem.ForUI.dll as requested by command line parameter.
+ 235: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.2D.Animation.Runtime.dll as requested by command line parameter.
+ 236: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.TextMeshPro.dll as requested by command line parameter.
+ 237: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.RenderPipelines.GPUDriven.Runtime.dll as requested by command line parameter.
+ 238: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.RenderPipelines.Core.Runtime.Shared.dll as requested by command line parameter.
+ 239: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.2D.SpriteShape.Runtime.dll as requested by command line parameter.
+ 240: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/System.Runtime.CompilerServices.Unsafe.dll as requested by command line parameter.
+ 241: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.InputSystem.dll as requested by command line parameter.
+ 242: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.RenderPipeline.Universal.ShaderLibrary.dll as requested by command line parameter.
+ 243: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/spine-unity.dll as requested by command line parameter.
+ 244: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.RenderPipelines.Universal.2D.Runtime.dll as requested by command line parameter.
+ 245: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.2D.Common.Runtime.dll as requested by command line parameter.
+ 246: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.RenderPipelines.Core.Runtime.dll as requested by command line parameter.
+ 247: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll as requested by command line parameter.
+ 248: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/UnityEngine.UI.dll as requested by command line parameter.
+ 249: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/DOTween.dll as requested by command line parameter.
+ 250: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.Burst.Unsafe.dll as requested by command line parameter.
+ 251: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll as requested by command line parameter.
+ 252: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/spine-csharp.dll as requested by command line parameter.
+ 253: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.Mathematics.dll as requested by command line parameter.
+ 254: [Assembly Updater] warning: Ignoring assembly Assets/Plugins/Unity.Collections.LowLevel.ILSupport.dll as requested by command line parameter.
+ 255: Assembly Updater Post Process Assets time: 0.000641s
+ 256: [ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+ 257: [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[14]
+ 258:       Now listening on: http://unix:/tmp/ilpp.sock-c6fd8a0a6df8b6cb011c794514fc0b8d
+ 259: [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+ 260:       Application started. Press Ctrl+C to shut down.
+ 261: [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+...
+ 270:       Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+ 271: [40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+ 272:       Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 118.9460ms
+ 273: Starting: /Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+ 274: WorkingDir: /Users/runner/work/MyDystopianRobotGirlfriend-Unity-iOS/MyDystopianRobotGirlfriend-Unity-iOS/UnityProject
+ 275: ExitCode: 4 Duration: 0s71ms
+ 276: [             ] Require frontend run.  Library/Bee/900b0aE.dag couldn't be loaded
+ 277: DisplayProgressbar: Compiling Scripts
+ 278: Starting: /Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/netcorerun/netcorerun "/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/900b0aE.dag.json" "Library/Bee/900b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+ 279: WorkingDir: /Users/runner/work/MyDystopianRobotGirlfriend-Unity-iOS/MyDystopianRobotGirlfriend-Unity-iOS/UnityProject
+ 280: ExitCode: 0 Duration: 1s67ms
+ 281: Starting: /Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/900b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+...
+ 315: [ 31/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.dll_4618CF68F6610257.mvfrm
+ 316: [ 32/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Collections.LowLevel.ILSupport.dll_D4FAFC648A4D4D21.mvfrm
+ 317: [ 33/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.InputSystem.dll_5E2943686566B70B.mvfrm
+ 318: [ 34/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Unsafe.dll_D829874A144C2E6E.mvfrm
+ 319: [ 35/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.dll_A5C32B803F8BB492.mvfrm
+ 320: [ 36/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.2D.SpriteShape.Runtime.dll_305CCED0D50957C4.mvfrm
+ 321: [ 37/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.iOS.Extensions.Xcode.dll_2441696361DEAEA1.mvfrm
+ 322: [ 38/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.dll_008DD75BF2250C1D.mvfrm
+ 323: [ 39/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.2D.Common.Runtime.dll_CE8F45EBC5BA8613.mvfrm
+ 324: [ 40/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_0526C5D47E8A5A61.mvfrm
+...
+ 438: [154/173    0s] WriteText Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp-Editor.rsp2
+ 439: [155/173    0s] WriteText Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm.rsp
+ 440: [156/173    0s] WriteText Library/Bee/artifacts/900b0aE.dag/Assembly-CSharp-Editor.rsp
+ 441: [157/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClusterRendererModule.dll_86A35566B3C07F08.mvfrm
+ 442: [158/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.NVIDIAModule.dll_9C72B7A429EABF64.mvfrm
+ 443: [159/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.OSXStandalone.Extensions.dll_BADDE5D079D636CE.mvfrm
+ 444: [160/173    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Universal.Runtime.dll_F857119572CB24D4.mvfrm
+ 445: ##### CommandLine
+ 446: "/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/netcorerun/netcorerun" "/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll" "Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Universal.Runtime.dll_F857119572CB24D4.mvfrm" "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll"
+ 447: ##### ExitCode
+ 448: 1
+ 449: ##### Output
+ 450: System.NullReferenceException: Object reference not set to an instance of an object.
+ 451:    at ApiUpdater.MovedFromOptimizer.Program.CollectMovedFromTypeNamesFromAssembly(String assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 85
+ 452:    at ApiUpdater.MovedFromOptimizer.Program.RealMain(String[] args) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 41
+ 453:    at ApiUpdater.MovedFromOptimizer.Program.Main(String[] args) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 17
+ 454: *** Tundra build failed (10.19 seconds), 160 items updated, 173 evaluated
+ 455: ## Script Compilation Error for: MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Universal.Runtime.dll_F857119572CB24D4.mvfrm
+ 456: ## CmdLine: "/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/netcorerun/netcorerun" "/Applications/Unity/Hub/Editor/6000.0.85f1/Unity.app/Contents/Tools/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll" "Library/Bee/artifacts/mvdfrm/Unity.RenderPipelines.Universal.Runtime.dll_F857119572CB24D4.mvfrm" "Assets/Plugins/Unity.RenderPipelines.Universal.Runtime.dll"
+ 457: ## Output:
+ 458: System.NullReferenceException: Object reference not set to an instance of an object.
+ 459:    at ApiUpdater.MovedFromOptimizer.Program.CollectMovedFromTypeNamesFromAssembly(String assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 85
+ 460:    at ApiUpdater.MovedFromOptimizer.Program.RealMain(String[] args) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 41
+ 461:    at ApiUpdater.MovedFromOptimizer.Program.Main(String[] args) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 17
+ 462:
+ 463: System.NullReferenceException: Object reference not set to an instance of an object.
+ 464:    at ApiUpdater.MovedFromOptimizer.Program.CollectMovedFromTypeNamesFromAssembly(String assemblyPath, StreamWriter outputFile, IAPIUpdaterListener logger) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 85
+ 465:    at ApiUpdater.MovedFromOptimizer.Program.RealMain(String[] args) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 41
+ 466:    at ApiUpdater.MovedFromOptimizer.Program.Main(String[] args) in /Users/bokken/build/output/unity/Unity.Compiler/src/Unity.APIUpdater/ApiUpdater.MovedFromExtractor/Program.cs:line 17
+ 467: AssetDatabase: script compilation time: 13.581139s
+ 468: Total cache size 0
+ 469: Total cache size after purge 0, took 00:00:00.0214039
+ 470: Scripts have compiler errors.
+ 471: [Package Manager] Server process was shutdown
+ 472: AcceleratorClientConnectionCallback - disconnected - :0
+ 473: [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+ 474:       Application is shutting down...

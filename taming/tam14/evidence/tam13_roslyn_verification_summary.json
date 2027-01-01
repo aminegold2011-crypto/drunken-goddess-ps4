@@ -1,0 +1,57 @@
+{
+  "source": "origin/agent-59/tam13:taming/tam13/evidence/roslyn/verification.json",
+  "source_branch_head": "d25b476cd938dda4d7cf0a745922eca7babb7ee5",
+  "before": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 13389,
+    "files_with_errors": 122,
+    "files_zero_error": 266,
+    "files_zero_error_zero_markers": 249,
+    "markers_total": 24393,
+    "hard_markers_total": 0,
+    "hard_marker_files": [],
+    "per_code_top": {
+      "CS0030": 7107,
+      "CS1061": 1517,
+      "CS0019": 1286,
+      "CS0266": 803,
+      "CS0037": 718,
+      "CS0122": 691,
+      "CS0029": 320,
+      "CS0023": 218,
+      "CS0104": 169,
+      "CS0117": 148,
+      "CS1503": 77,
+      "CS1510": 72
+    }
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12849,
+    "files_with_errors": 111,
+    "files_zero_error": 277,
+    "files_zero_error_zero_markers": 275,
+    "markers_total": 23496,
+    "hard_markers_total": 0,
+    "hard_marker_files": [],
+    "per_code_top": {
+      "CS0030": 6795,
+      "CS1061": 1463,
+      "CS0019": 1235,
+      "CS0266": 769,
+      "CS0037": 685,
+      "CS0122": 680,
+      "CS0029": 294,
+      "CS0023": 211,
+      "CS0104": 169,
+      "CS0117": 147,
+      "CS1503": 77,
+      "CS1510": 67
+    }
+  },
+  "note": "Roslyn harness compile_real.py counts over 388 exported Assembly-CSharp .cs sources with 271 refs; this is NOT Unity 6000.0.85f1 compilation output. Run 53132963988 produced 0 error CS lines because csc never ran (MovedFromExtractor failed at Bee item 160)."
+}
