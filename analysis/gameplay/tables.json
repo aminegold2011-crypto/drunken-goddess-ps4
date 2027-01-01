@@ -1,0 +1,3489 @@
+{
+  "schema": "dgps4-gameplay-tables-v1",
+  "tool": {
+    "name": "tools/ue5/table_probe.py",
+    "version": "1.0.0"
+  },
+  "source": {
+    "extraction": {
+      "format": "UE5 legacy cooked packages (.uasset/.uexp/.umap/.ubulk) produced by retoc 0.1.5 to-legacy",
+      "producer_note": "Original shipping packages are UE5.8 Zen/IoStore; retoc 0.1.5 'to-legacy --no-shaders' converts them outside the repo. No original game file is committed.",
+      "legacy_file_versions": {
+        "-9": 4201
+      },
+      "roots": {
+        "Engine": 358,
+        "PUKEY_GODDESS_SHOT_TRICK": 3843
+      },
+      "package_count": 4201,
+      "package_files_scanned": 4201,
+      "package_extensions": {
+        ".uasset": 4179,
+        ".umap": 22
+      },
+      "sidecar_file_counts": {
+        ".ubulk": 1162,
+        ".uexp": 4201
+      },
+      "package_name_unique": true,
+      "parse_failures": []
+    },
+    "pak": {
+      "status": "scanned",
+      "file": "PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "size_bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "pak_version": 12,
+      "footer_magic": "0x5A6F12E1",
+      "entry_count": 4633,
+      "mount_point": "../../../",
+      "primary_index_sha1_verified": true,
+      "path_hash_index_sha1_verified": true,
+      "full_directory_index_sha1_verified": true,
+      "index_checks": {
+        "footer_magic_ok": true,
+        "index_sha1_ok": true,
+        "primary_index_parsed_exact": true,
+        "path_hash_index_sha1_ok": true,
+        "path_hash_index_parsed_exact": true,
+        "full_directory_index_sha1_ok": true,
+        "full_directory_index_parsed_exact": true,
+        "local_headers_matched": 4633,
+        "entries_total": 4633
+      },
+      "extension_counts": {
+        ".bin": 2,
+        ".brk": 12,
+        ".cfu": 1,
+        ".dict": 5,
+        ".icu": 4,
+        ".ini": 70,
+        ".locmeta": 4,
+        ".locres": 49,
+        ".mp4": 85,
+        ".nrm": 3,
+        ".png": 429,
+        ".res": 3438,
+        ".stinfo": 2,
+        ".svg": 345,
+        ".tps": 3,
+        ".ttf": 15,
+        ".ufont": 32,
+        ".uplugin": 132,
+        ".upluginmanifest": 1,
+        ".uproject": 1
+      },
+      "cooked_package_entries": 0,
+      "cooked_package_entries_sample": [],
+      "table_or_stringtable_named_entries": [],
+      "locres_count": 49,
+      "locmeta_count": 4,
+      "locres_sample": [
+        "Engine/Content/Localization/Engine/de/Engine.locres",
+        "Engine/Content/Localization/Engine/en/Engine.locres",
+        "Engine/Content/Localization/Engine/es-419/Engine.locres",
+        "Engine/Content/Localization/Engine/es/Engine.locres",
+        "Engine/Content/Localization/Engine/fr/Engine.locres"
+      ],
+      "note": "Legacy .pak holds loose Engine content/config/plugins/fonts/media and Engine .locres/.locmeta localization; it contains zero cooked packages (.uasset/.umap/.uexp/.ubulk). All DataTables and LocalizeTextData assets live in the IoStore .utoc/.ucas container."
+    }
+  },
+  "summary": {
+    "probe_ok": true,
+    "datatables_found": 3,
+    "datatable_rows_total": 1384,
+    "datatable_decode_errors": 0,
+    "stringtables_found": 0,
+    "localize_text_data_assets_found": 17,
+    "localize_text_entries_total": 1447,
+    "localize_text_decode_errors": 0,
+    "languages_per_asset": 15,
+    "lookalike_dt_prefix_non_datatable": 1,
+    "table_like_non_datatable_assets": 3,
+    "filename_table_named_non_datatables": 9,
+    "referenced_packages_union": 237,
+    "decode_failures": [],
+    "missing_uexp_count": 0
+  },
+  "datatables": [
+    {
+      "name": "DT_StaffRoll",
+      "asset_path": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll",
+      "file": "Bacchus/EventScript/StaffRoll/DT_StaffRoll.uasset",
+      "export_class": "DataTable",
+      "export_name": "DT_StaffRoll",
+      "export_serial_size": 51111,
+      "uexp_bytes": 51115,
+      "row_struct": "BCS_StaffRollRow",
+      "row_struct_class_path": "/Script/Bacchus.BCS_StaffRollRow",
+      "row_count": 1181,
+      "columns": [
+        "Left:StrProperty",
+        "Center:StrProperty",
+        "Right:StrProperty"
+      ],
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned UDataTable export (.uexp)",
+        "schema_source": "analysis/gameplay/asset_probe.json asset_families.data_tables columns for DT_StaffRoll/DT_StaffRoll_Ending (Left/Center/Right StrProperty; usmap RowStruct BCS_StaffRollRow)",
+        "export_payload_bytes": 51111,
+        "parsed_bytes": 51111,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "row_struct_fname_index": -5,
+        "row_struct_fname_number": 0,
+        "row_count_check": true,
+        "unique_row_keys": 1181,
+        "duplicate_row_keys": [],
+        "row_header_variants": 1
+      },
+      "row_key_range": {
+        "first": "R0001",
+        "last": "R1181"
+      },
+      "row_keys_sample": [
+        "R0001",
+        "R0002",
+        "R0003",
+        "R0004",
+        "R0005",
+        "R1179",
+        "R1180",
+        "R1181"
+      ],
+      "sample_rows_complete": false,
+      "sample_rows": [
+        {
+          "row_key": "R0001",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0002",
+          "Left": "",
+          "Center": "CAST",
+          "Right": ""
+        },
+        {
+          "row_key": "R0003",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0004",
+          "Left": "Femme Soule",
+          "Center": "",
+          "Right": "Nanahira"
+        },
+        {
+          "row_key": "R0005",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0006",
+          "Left": "Sound Director",
+          "Center": "",
+          "Right": "WHO YOU(Fuyuki Hayashi)"
+        },
+        {
+          "row_key": "R0007",
+          "Left": "Recording Studio",
+          "Center": "",
+          "Right": "StudioKSP"
+        },
+        {
+          "row_key": "R0008",
+          "Left": "Recording Engineer",
+          "Center": "",
+          "Right": "Kensaku Hirota"
+        },
+        {
+          "row_key": "R0009",
+          "Left": "Assistant Engineer",
+          "Center": "",
+          "Right": "Ayumu Okao"
+        },
+        {
+          "row_key": "R0010",
+          "Left": "",
+          "Center": "",
+          "Right": "Nariho Nishimura"
+        },
+        {
+          "row_key": "R1172",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R1173",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R1174",
+          "Left": "",
+          "Center": "PRODUCER & DIRECTOR",
+          "Right": ""
+        },
+        {
+          "row_key": "R1175",
+          "Left": "",
+          "Center": "WHO YOU(Fuyuki Hayashi)",
+          "Right": ""
+        },
+        {
+          "row_key": "R1176",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R1177",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R1178",
+          "Left": "",
+          "Center": "アライアンス・アーツのロゴ",
+          "Right": ""
+        },
+        {
+          "row_key": "R1179",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R1180",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R1181",
+          "Left": "",
+          "Center": "CHEERS, DARLING!",
+          "Right": ""
+        }
+      ]
+    },
+    {
+      "name": "DT_StaffRoll_Ending",
+      "asset_path": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending",
+      "file": "Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending.uasset",
+      "export_class": "DataTable",
+      "export_name": "DT_StaffRoll_Ending",
+      "export_serial_size": 6574,
+      "uexp_bytes": 6578,
+      "row_struct": "BCS_StaffRollRow",
+      "row_struct_class_path": "/Script/Bacchus.BCS_StaffRollRow",
+      "row_count": 183,
+      "columns": [
+        "Left:StrProperty",
+        "Center:StrProperty",
+        "Right:StrProperty"
+      ],
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned UDataTable export (.uexp)",
+        "schema_source": "analysis/gameplay/asset_probe.json asset_families.data_tables columns for DT_StaffRoll/DT_StaffRoll_Ending (Left/Center/Right StrProperty; usmap RowStruct BCS_StaffRollRow)",
+        "export_payload_bytes": 6574,
+        "parsed_bytes": 6574,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "row_struct_fname_index": -5,
+        "row_struct_fname_number": 0,
+        "row_count_check": true,
+        "unique_row_keys": 183,
+        "duplicate_row_keys": [],
+        "row_header_variants": 1
+      },
+      "row_key_range": {
+        "first": "R0001",
+        "last": "R0183"
+      },
+      "row_keys_sample": [
+        "R0001",
+        "R0002",
+        "R0003",
+        "R0004",
+        "R0005",
+        "R0181",
+        "R0182",
+        "R0183"
+      ],
+      "sample_rows_complete": false,
+      "sample_rows": [
+        {
+          "row_key": "R0001",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0002",
+          "Left": "",
+          "Center": "CAST",
+          "Right": ""
+        },
+        {
+          "row_key": "R0003",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0004",
+          "Left": "Femme Soule",
+          "Center": "",
+          "Right": "Nanahira"
+        },
+        {
+          "row_key": "R0005",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0006",
+          "Left": "Sound Director",
+          "Center": "",
+          "Right": "WHO YOU(Fuyuki Hayashi)"
+        },
+        {
+          "row_key": "R0007",
+          "Left": "Recording Studio",
+          "Center": "",
+          "Right": "StudioKSP"
+        },
+        {
+          "row_key": "R0008",
+          "Left": "Recording Engineer",
+          "Center": "",
+          "Right": "Kensaku Hirota"
+        },
+        {
+          "row_key": "R0009",
+          "Left": "Assistant Engineer",
+          "Center": "",
+          "Right": "Ayumu Okao"
+        },
+        {
+          "row_key": "R0010",
+          "Left": "",
+          "Center": "",
+          "Right": "Nariho Nishimura"
+        },
+        {
+          "row_key": "R0174",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0175",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0176",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0177",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0178",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0179",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0180",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0181",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0182",
+          "Left": "",
+          "Center": "",
+          "Right": ""
+        },
+        {
+          "row_key": "R0183",
+          "Left": "",
+          "Center": "CHEERS, DARLING!",
+          "Right": ""
+        }
+      ]
+    },
+    {
+      "name": "DT_PlayerLevelStatus",
+      "asset_path": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+      "file": "Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus.uasset",
+      "export_class": "DataTable",
+      "export_name": "DT_PlayerLevelStatus",
+      "export_serial_size": 823,
+      "uexp_bytes": 827,
+      "row_struct": "BCS_PlayerLevelTableRow",
+      "row_struct_class_path": "/Script/Bacchus.BCS_PlayerLevelTableRow",
+      "row_count": 20,
+      "columns": [
+        "XPToThisLevel:IntProperty",
+        "XPToThisLevelHard:IntProperty",
+        "AlcoholMax:IntProperty",
+        "TrickCount:IntProperty",
+        "HandLimit:IntProperty",
+        "LP:IntProperty",
+        "SoulCapacity:IntProperty",
+        "SoulVariety:IntProperty"
+      ],
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned UDataTable export (.uexp)",
+        "schema_source": "analysis/gameplay/asset_probe.json mappings.key_struct_definitions.BCS_PlayerLevelTableRow (8 own properties; usmap generated from the shipping executable by a07)",
+        "export_payload_bytes": 823,
+        "parsed_bytes": 823,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "row_struct_fname_index": -5,
+        "row_struct_fname_number": 0,
+        "row_count_check": true,
+        "unique_row_keys": 20,
+        "duplicate_row_keys": [],
+        "row_header_variants": 2
+      },
+      "row_key_range": {
+        "first": "1",
+        "last": "20"
+      },
+      "row_keys_sample": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "18",
+        "19",
+        "20"
+      ],
+      "sample_rows_complete": true,
+      "sample_rows": [
+        {
+          "row_key": "1",
+          "XPToThisLevel": 0,
+          "XPToThisLevelHard": 0,
+          "AlcoholMax": 15,
+          "TrickCount": 0,
+          "HandLimit": 2,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "2",
+          "XPToThisLevel": 30,
+          "XPToThisLevelHard": 33,
+          "AlcoholMax": 16,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 0,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "3",
+          "XPToThisLevel": 33,
+          "XPToThisLevelHard": 38,
+          "AlcoholMax": 17,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 1,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "4",
+          "XPToThisLevel": 37,
+          "XPToThisLevelHard": 44,
+          "AlcoholMax": 18,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 1,
+          "SoulCapacity": 3,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "5",
+          "XPToThisLevel": 41,
+          "XPToThisLevelHard": 50,
+          "AlcoholMax": 19,
+          "TrickCount": 0,
+          "HandLimit": 3,
+          "LP": 1,
+          "SoulCapacity": 4,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "6",
+          "XPToThisLevel": 45,
+          "XPToThisLevelHard": 57,
+          "AlcoholMax": 20,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "7",
+          "XPToThisLevel": 50,
+          "XPToThisLevelHard": 64,
+          "AlcoholMax": 21,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 7
+        },
+        {
+          "row_key": "8",
+          "XPToThisLevel": 54,
+          "XPToThisLevelHard": 71,
+          "AlcoholMax": 22,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "9",
+          "XPToThisLevel": 59,
+          "XPToThisLevelHard": 79,
+          "AlcoholMax": 23,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 2,
+          "SoulCapacity": 4,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "10",
+          "XPToThisLevel": 64,
+          "XPToThisLevelHard": 87,
+          "AlcoholMax": 24,
+          "TrickCount": 1,
+          "HandLimit": 4,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "11",
+          "XPToThisLevel": 69,
+          "XPToThisLevelHard": 96,
+          "AlcoholMax": 25,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "12",
+          "XPToThisLevel": 75,
+          "XPToThisLevelHard": 105,
+          "AlcoholMax": 26,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "13",
+          "XPToThisLevel": 80,
+          "XPToThisLevelHard": 114,
+          "AlcoholMax": 27,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "14",
+          "XPToThisLevel": 86,
+          "XPToThisLevelHard": 124,
+          "AlcoholMax": 28,
+          "TrickCount": 1,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 5,
+          "SoulVariety": 10
+        },
+        {
+          "row_key": "15",
+          "XPToThisLevel": 92,
+          "XPToThisLevelHard": 134,
+          "AlcoholMax": 29,
+          "TrickCount": 2,
+          "HandLimit": 5,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        {
+          "row_key": "16",
+          "XPToThisLevel": 98,
+          "XPToThisLevelHard": 145,
+          "AlcoholMax": 30,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        {
+          "row_key": "17",
+          "XPToThisLevel": 105,
+          "XPToThisLevelHard": 156,
+          "AlcoholMax": 31,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        {
+          "row_key": "18",
+          "XPToThisLevel": 111,
+          "XPToThisLevelHard": 167,
+          "AlcoholMax": 32,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        {
+          "row_key": "19",
+          "XPToThisLevel": 118,
+          "XPToThisLevelHard": 179,
+          "AlcoholMax": 33,
+          "TrickCount": 2,
+          "HandLimit": 6,
+          "LP": 3,
+          "SoulCapacity": 6,
+          "SoulVariety": 13
+        },
+        {
+          "row_key": "20",
+          "XPToThisLevel": 125,
+          "XPToThisLevelHard": 191,
+          "AlcoholMax": 34,
+          "TrickCount": 2,
+          "HandLimit": 7,
+          "LP": 3,
+          "SoulCapacity": 7,
+          "SoulVariety": 13
+        }
+      ]
+    }
+  ],
+  "string_tables": [],
+  "string_table_search_evidence": {
+    "packages_scanned": 4201,
+    "packages_with_export_class_StringTable": 0,
+    "packages_with_import_StringTable": 0,
+    "packages_with_name_table_token_containing_StringTable": 0,
+    "packages_with_filename_prefix_ST_": 0,
+    "packages_with_filename_containing_StringTable": 0,
+    "packages_with_raw_bytes_StringTable_in_uasset": 0,
+    "packages_with_raw_bytes_StringTable_in_uexp": 0,
+    "packages_with_raw_bytes_StringTable_total": 0,
+    "evidence_summary": "Zero UStringTable assets exist in this build: no package exports or imports class StringTable, no name-table token or raw package byte contains 'StringTable', and no package filename starts with ST_. Localized text is carried by the 17 /Script/LocalizeSystem LocalizeTextData DataAssets listed under localization_assets."
+  },
+  "localization_assets": [
+    {
+      "name": "DA_LocalizeTextData_BarTalk",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_BarTalk",
+      "file": "Bacchus/Text/DA_LocalizeTextData_BarTalk.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_BarTalk",
+      "export_serial_size": 301085,
+      "uexp_bytes": 301089,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 200,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 301085,
+        "parsed_bytes": 301081,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "BAR_TALK_PHASE000_000_000",
+      "sample_entries": [
+        {
+          "entry_key": "BAR_TALK_PHASE000_000_000",
+          "texts": {
+            "ja": "ダーリンは、パンデモニウムでうさぎを見たことある？\nあのうさぎって……。",
+            "en": "Darling, have you ever seen a bunny in Pandemonium?\nThat bunny...",
+            "zh-hans": "亲爱的，你在万魔殿见过兔子吗？\n那只兔子……",
+            "zh-hant": "達令有在群魔殿看過兔子嗎？\n那隻兔子啊……",
+            "ko": "달링은 팬더모니엄에서 토끼를 본 적 있어?\n그 토끼는......",
+            "fr": "Mon amour, tu as déjà vu le lapin du Pandémonium ?\nCe lapin...",
+            "de": "Mein Schatz, hast du im Pandämonium schon mal einen Hasen gesehen?\nDieser Hase...",
+            "pl": "Kochanie, widziałeś kiedyś królika w Pandemonium?\nTen królik...",
+            "ru": "Милый, ты видел кролика в Пандемониуме?\nЭтот кролик...",
+            "pt-br": "Meu amor, você já viu um coelho no Pandemonium?\nAquele coelho...",
+            "es": "Cari, ¿has visto alguna vez al conejo de Pandemónium?\n Ese conejo...",
+            "es-419": "Mi amor, ¿alguna vez has visto un conejo en el Pandemónium?\nEse conejo...",
+            "it": "Tesoro, hai mai visto un coniglio nel Pandemonium?\nQuel coniglio...",
+            "tr": "Sevgilim, Pandemonium'da hiç tavşan gördün mü?\nO tavşan acaba...",
+            "th": "ที่รักเคยเห็นกระต่ายใน Pandemonium มั้ย?\nเจ้ากระต่ายตัวนั้น..."
+          }
+        },
+        {
+          "entry_key": "BAR_TALK_PHASE000_000_010",
+          "texts": {
+            "ja": "一体、なんなんだろうね？",
+            "en": "What on earth is it, anyway?",
+            "zh-hans": "到底是什么来头呢？",
+            "zh-hant": "到底是什麼呢？",
+            "ko": "대체 뭘까?",
+            "fr": "Qu'est-ce que s'est, exactement ?",
+            "de": "Was ist das bloß für einer?",
+            "pl": "Ciekawe, czym on właściwie jest?",
+            "ru": "Что же это вообще такое?",
+            "pt-br": "O que será que ele é, afinal?",
+            "es": "¿Qué será en realidad?",
+            "es-419": "¿Qué será en realidad?",
+            "it": "Chissà che cosa sarà mai?",
+            "tr": "Neyin nesi ki?",
+            "th": "ตกลงมันคืออะไรกันแน่?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Bar_Femme",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Bar_Femme",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Bar_Femme.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Bar_Femme",
+      "export_serial_size": 55718,
+      "uexp_bytes": 55722,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 36,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 55718,
+        "parsed_bytes": 55714,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "BAR_F_START000_PHASE000_000",
+      "sample_entries": [
+        {
+          "entry_key": "BAR_F_START000_PHASE000_000",
+          "texts": {
+            "ja": "……ダーリン。刺激的なラウンドだったね……。\n次もたくさん愉しもうね……。",
+            "en": "Darling, what a thrilling round that was.\nLet's have lots of fun next time too...",
+            "zh-hans": "……亲爱的，刚才那一轮可真刺激呢……\n下一轮咱们也要玩得尽兴哦……",
+            "zh-hant": "……達令，這一局真是刺激……\n下一局也要好好享受喔……",
+            "ko": "......달링. 자극적인 한판이었어.....\n다음엔 더 즐기자......",
+            "fr": "Mon amour... Quelle manche excitante...\nAmusons-nous bien aussi pendant la prochaine...",
+            "de": "... Mein Schatz. Das war eine prickelnde Runde...\nNächstes Mal genießen wir's wieder in vollen Zügen, ja...",
+            "pl": "Kochanie. To była ekscytująca runda...\nNastępnym razem też zabawmy się na całego...",
+            "ru": "...Милый. Острый вышел раунд...\nВ следующий раз тоже повеселимся вволю...",
+            "pt-br": "Meu amor. Que rodada excitante...\nVamos curtir muito a próxima também...",
+            "es": "Cari, qué ronda tan caliente...\nLa próxima también vamos a disfrutarla un montón...",
+            "es-419": "Mi amor... qué ronda tan picante.\nEn la próxima también vamos a disfrutar un montón...",
+            "it": "...Tesoro. È stato un round eccitante...\nDivertiamoci tanto anche al prossimo...",
+            "tr": "...Sevgilim. Ateşli bir raunttu, değil mi...\nBir dahakinde de doyasıya eğlenelim, olur mu...",
+            "th": "...ที่รัก รอบเมื่อกี้รุนแรงเร้าใจดีจัง...\nรอบหน้าเราสนุกกันให้สุดเหวี่ยงอีกนะ..."
+          }
+        },
+        {
+          "entry_key": "BAR_F_START000_PHASE000_010",
+          "texts": {
+            "ja": "……負けちゃったぁ……。でもダーリンとなら、\nまだまだ何回だって、できちゃうかも……？",
+            "en": "I lost... But with you, Darling,\nI could probably go again and again... as many times as you want?",
+            "zh-hans": "……居然输掉了……不过只要是和亲爱的一起，\n不管多少次，感觉我都还能继续呢……",
+            "zh-hant": "……我輸了……不過如果對手是達令，\n我或許還能再戰好幾次呢……？",
+            "ko": "......졌네...... 하지만 달링이랑 하는 거라면\n몇 번이고 계속할 수 있을 거 같아......",
+            "fr": "J'ai perdu... Mais avec toi, mon amour,\nje pourrais bien remettre ça encore et encore, tu sais ?",
+            "de": "... Ich hab verloren... Aber mit dir, mein Schatz,\nkönnte ich das noch so oft machen, immer wieder...?",
+            "pl": "Przegrałaaam... Ale z tobą, kochanie,\nchyba dałabym radę zrobić to jeszcze wiele, wiele razy...",
+            "ru": "...Проиграла-а... Но с тобой, милый,\nя, наверное, смогу ещё сколько угодно...",
+            "pt-br": "Eu perdiii... Mas com você, meu amor,\nacho que dá pra fazer mais um monte de vezes, não?",
+            "es": "He perdido, pero contigo\nquiero repetir todas las veces que hagan falta.",
+            "es-419": "Perdí... Pero contigo, mi amor,\nquizás pueda seguir una y otra vez...",
+            "it": "...Ho peeerso... Ma con te, tesoro,\npotrei rifarlo ancora, chissà quante volte...?",
+            "tr": "...Kaybettiiim... Ama seninleyken, sevgilim,\ndaha kaç kez olursa olsun yapabilirim belki...?",
+            "th": "...ฉันแพ้ซะแล้ววว... แต่ถ้าเป็นกับที่รักล่ะก็\nจะอีกสักกี่รอบ ฉันก็น่าจะรับไหว...?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Bar_Souls",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Bar_Souls",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Bar_Souls.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Bar_Souls",
+      "export_serial_size": 260343,
+      "uexp_bytes": 260347,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 162,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 260343,
+        "parsed_bytes": 260339,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SOULS_SPECIAL_SILVER01_000",
+      "sample_entries": [
+        {
+          "entry_key": "SOULS_SPECIAL_SILVER01_000",
+          "texts": {
+            "ja": "白銀の魂",
+            "en": "Silver Soul",
+            "zh-hans": "白银之魂",
+            "zh-hant": "白銀之魂",
+            "ko": "백은의 영혼",
+            "fr": "Âme d'argent",
+            "de": "Silberne Seele",
+            "pl": "Srebrna Dusza",
+            "ru": "Серебряная душа",
+            "pt-br": "Alma Prateada",
+            "es": "Alma plateada",
+            "es-419": "Alma plateada",
+            "it": "Anima d’argento",
+            "tr": "Gümüş Ruh",
+            "th": "วิญญาณสีเงิน"
+          }
+        },
+        {
+          "entry_key": "SOULS_SPECIAL_SILVER01_010",
+          "texts": {
+            "ja": "ワタシはオマエの一部。オマエが忘れた罪の欠片。\n飲み込む勇気があるならば、『鍵』を与えよう。",
+            "en": "I am a part of you. A fragment of a sin you forgot.\nIf you have the courage to swallow me, I shall grant you the Key.",
+            "zh-hans": "我是你的一部分，是你遗忘的罪之碎片。\n若有吞下的勇气，便赐你“钥匙”。",
+            "zh-hant": "吾是汝的一部分。是汝遺忘的罪之碎片。\n若有吞下的勇氣，便賜予汝「鑰匙」吧。",
+            "ko": "나는 너의 일부. 네가 잊어 버린 죄의 파편.\n삼킬 용기가 있다면 \"열쇠\"를 주도록 하지.",
+            "fr": "Je suis une part de toi. Le fragment d'un péché que tu as oublié.\nSi tu as le courage de m'avaler, je t'octroierai une clé.",
+            "de": "Ich bin ein Teil von dir. Ein Splitter der Sünde, die du vergessen hast.\nHast du den Mut, ihn zu schlucken, so gebe ich dir den „Schlüssel“.",
+            "pl": "Jestem częścią ciebie; fragmentem grzechu, o którym zapomniałeś.\nJeśli masz odwagę mnie łyknąć, dam ci „klucz”.",
+            "ru": "Я часть тебя. Осколок греха, который ты забыл.\nЕсли хватит смелости проглотить его, я дам тебе «ключ».",
+            "pt-br": "Sou parte de você. Um fragmento de um pecado que você esqueceu.\nSe tiver coragem de me engolir, eu lhe darei a Chave.",
+            "es": "Soy parte de ti. Un fragmento del pecado que olvidaste.\nSi tienes el valor de tragarme, te daré la «llave».",
+            "es-419": "Soy parte de ti. Un fragmento del pecado que olvidaste.\nSi tienes el valor de tragarlo, te daré la \"llave\".",
+            "it": "Io sono una parte di te. Il frammento di un peccato che hai dimenticato.\nSe hai il coraggio di ingoiarlo, ti darò la “chiave”.",
+            "tr": "Ben senin bir parçanım. Unuttuğun günahın kırıntısı.\nOnu yutacak cesaretin varsa, sana \"Anahtar\"ı vereceğim.",
+            "th": "ข้าคือส่วนหนึ่งของเจ้า เศษเสี้ยวแห่งบาปที่เจ้าหลงลืม\nหากเจ้ามีความกล้าที่จะกลืนมันลงไป ข้าจะมอบ \"กุญแจ\" ให้"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Battle",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Battle",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Battle.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Battle",
+      "export_serial_size": 147944,
+      "uexp_bytes": 147948,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 235,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 147944,
+        "parsed_bytes": 147940,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "BATTLE_BOTTLE_PHASE000_000",
+      "sample_entries": [
+        {
+          "entry_key": "BATTLE_BOTTLE_PHASE000_000",
+          "texts": {
+            "ja": "地獄のお酒でロシアンルーレット。",
+            "en": "Russian roulette, with Hell's liquor.",
+            "zh-hans": "用地狱之酒玩俄罗斯轮盘。",
+            "zh-hant": "用地獄之酒玩俄羅斯輪盤。",
+            "ko": "지옥의 술로 러시안룰렛.",
+            "fr": "C'est une roulette russe à l'alcool de l'Enfer.",
+            "de": "Russisches Roulette mit Höllenschnaps.",
+            "pl": "To rosyjska ruletka na piekielne trunki.",
+            "ru": "Русская рулетка на адском алкоголе.",
+            "pt-br": "Roleta-russa com a bebida do Inferno.",
+            "es": "Ruleta rusa con bebida del Infierno.",
+            "es-419": "Ruleta rusa con trago del Infierno.",
+            "it": "Roulette russa con l'alcol dell'Inferno.",
+            "tr": "Cehennem içkisiyle Rus ruleti.",
+            "th": "รัสเซียนรูเล็ตเหล้านรก"
+          }
+        },
+        {
+          "entry_key": "BATTLE_BOTTLE_PHASE000_010",
+          "texts": {
+            "ja": "ダーリン。こういうの、キライ？",
+            "en": "Darling, not a fan of this sort of thing?",
+            "zh-hans": "亲爱的，不喜欢这种吗？",
+            "zh-hant": "達令，你會討厭這類遊戲嗎？",
+            "ko": "달링, 이런 거 싫어?",
+            "fr": "Mon amour. Tu n'aimes pas ce genre de chose ?",
+            "de": "Mein Schatz. Magst du so was etwa nicht?",
+            "pl": "Kochanie. Nie lubisz takich rzeczy?",
+            "ru": "Милый. Тебе такое не по вкусу?",
+            "pt-br": "Meu amor. Não curte isso?",
+            "es": "Cari, ¿no te gusta esto?",
+            "es-419": "Mi amor, ¿esto no te gusta?",
+            "it": "Tesoro. Non ti piacciono queste cose?",
+            "tr": "Sevgilim. Böyle şeylerden hoşlanmaz mısın?",
+            "th": "ที่รัก ไม่ชอบอะไรแบบนี้เหรอ?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_DEMO",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_DEMO",
+      "file": "Bacchus/Text/DA_LocalizeTextData_DEMO.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_DEMO",
+      "export_serial_size": 4875,
+      "uexp_bytes": 4879,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 5,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 4875,
+        "parsed_bytes": 4871,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "DEMO_LAST_SERIF",
+      "sample_entries": [
+        {
+          "entry_key": "DEMO_LAST_SERIF",
+          "texts": {
+            "ja": "たくさん愛して",
+            "en": "Love me down to the last drop.",
+            "zh-hans": "请狠狠溺爱我",
+            "zh-hant": "盡情地愛我吧",
+            "ko": "마지막 한 방울까지 사랑해 줘",
+            "fr": "Aime-moi... jusqu'à la dernière goutte.",
+            "de": "Lieb mich... bis zum letzten Tropfen.",
+            "pl": "Kochaj mnie... do ostatniej kropli.",
+            "ru": "Люби меня... до последней капли.",
+            "pt-br": "Me ama... até a última gota.",
+            "es": "Quiéreme, quiéreme mucho.",
+            "es-419": "Ámame... hasta la última gota.",
+            "it": "Amami... fino all'ultima goccia.",
+            "tr": "Beni çok sev.",
+            "th": "รักฉันเยอะๆ นะ"
+          }
+        },
+        {
+          "entry_key": "DEMO_LAST_HEADLINE",
+          "texts": {
+            "ja": "THANK YOU FOR PLAYING",
+            "en": "THANK YOU FOR PLAYING",
+            "zh-hans": "感谢游玩",
+            "zh-hant": "感謝您的遊玩",
+            "ko": "플레이해 주셔서 감사합니다",
+            "fr": "MERCI D'AVOIR JOUÉ",
+            "de": "DANKE FÜRS SPIELEN",
+            "pl": "DZIĘKUJEMY ZA GRĘ",
+            "ru": "СПАСИБО ЗА ИГРУ",
+            "pt-br": "OBRIGADO POR JOGAR",
+            "es": "GRACIAS POR JUGAR",
+            "es-419": "GRACIAS POR JUGAR",
+            "it": "GRAZIE PER AVER GIOCATO",
+            "tr": "OYNADIĞINIZ İÇİN TEŞEKKÜRLER",
+            "th": "ขอบคุณที่เล่นเกมนี้"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Drink",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Drink",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Drink.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Drink",
+      "export_serial_size": 3622,
+      "uexp_bytes": 3626,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 12,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 3622,
+        "parsed_bytes": 3618,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SYS_02BOT_10_00",
+      "sample_entries": [
+        {
+          "entry_key": "SYS_02BOT_10_00",
+          "texts": {
+            "ja": "ヘルモット",
+            "en": "Hellmouth",
+            "zh-hans": "地狱味美思",
+            "zh-hant": "地獄香艾酒",
+            "ko": "헬무트",
+            "fr": "Enfermout",
+            "de": "Hellmouth",
+            "pl": "Piekielny Wermut",
+            "ru": "Хеллмот",
+            "pt-br": "Vermuferno",
+            "es": "Infermut",
+            "es-419": "Hellmouth",
+            "it": "Vermouth infernale",
+            "tr": "Helmot",
+            "th": "เฮลมอตต์"
+          }
+        },
+        {
+          "entry_key": "SYS_02BOT_20_00",
+          "texts": {
+            "ja": "ヘルテキーラ",
+            "en": "Hellquila",
+            "zh-hans": "地狱龙舌兰",
+            "zh-hant": "地獄龍舌蘭",
+            "ko": "헬테킬라",
+            "fr": "Enfequila",
+            "de": "Höllentequila",
+            "pl": "Piekielna Tequila",
+            "ru": "Хеллтекила",
+            "pt-br": "Tequilferno",
+            "es": "Infequila",
+            "es-419": "Helltequila",
+            "it": "Tequila infernale",
+            "tr": "Heltekila",
+            "th": "เฮลเตกีลา"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_EndingCall",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_EndingCall",
+      "file": "Bacchus/Text/DA_LocalizeTextData_EndingCall.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_EndingCall",
+      "export_serial_size": 15519,
+      "uexp_bytes": 15523,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 26,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 15519,
+        "parsed_bytes": 15515,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "END_000",
+      "sample_entries": [
+        {
+          "entry_key": "END_000",
+          "texts": {
+            "ja": "PERDITION",
+            "en": "PERDITION",
+            "zh-hans": "永劫沉沦",
+            "zh-hant": "沉淪",
+            "ko": "PERDITION",
+            "fr": "PERDITION",
+            "de": "VERDAMMNIS",
+            "pl": "ZATRACENIE",
+            "ru": "ПОГИБЕЛЬ",
+            "pt-br": "PERDIÇÃO",
+            "es": "PERDITION",
+            "es-419": "PERDICIÓN",
+            "it": "PERDIZIONE",
+            "tr": "LANETLENME",
+            "th": "PERDITION"
+          }
+        },
+        {
+          "entry_key": "END_000_VOICE",
+          "texts": {
+            "ja": "「これで永遠に一緒だね？」",
+            "en": "Now we're together forever, aren't we?",
+            "zh-hans": "“这样就能永远在一起了吧？”",
+            "zh-hant": "「這樣就能永遠在一起了，對吧？」",
+            "ko": "이제 영원히 함께하는 거지?",
+            "fr": "« Maintenant, on est ensemble pour l'éternité, pas vrai ? »",
+            "de": "„Ab jetzt sind wir für immer zusammen, ja?“",
+            "pl": "„Teraz już będziemy razem na wieczność, prawda?”",
+            "ru": "«Теперь мы вместе навеки, да?»",
+            "pt-br": "Agora a gente fica junto pra sempre, né?",
+            "es": "«Ahora estaremos juntitos para siempre»",
+            "es-419": "[Con esto, tú y yo... para siempre, ¿eh?]",
+            "it": "«Adesso staremo insieme per l'eternità, vero?»",
+            "tr": "Artık sonsuza dek birlikteyiz, değil mi?",
+            "th": "ในที่สุดเราก็ได้อยู่ด้วยกันตลอดไปแล้วเนอะ?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Event",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Event",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Event.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Event",
+      "export_serial_size": 262311,
+      "uexp_bytes": 262315,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 200,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 262311,
+        "parsed_bytes": 262307,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "EVE_000_000",
+      "sample_entries": [
+        {
+          "entry_key": "EVE_000_000",
+          "texts": {
+            "ja": "うれしい！　ダーリン！\nわたしず〜っと、あなたを待ってた！",
+            "en": "Oh, I'm so happy, Darling!\nI've been waiting for you for so, so long!",
+            "zh-hans": "太高兴了！亲爱的！\n我一直〜都在等着你呢！",
+            "zh-hant": "好開心喔！達令！\n我等你等了好～久呢！",
+            "ko": "반가워, 달링!\n나 계~속 달링을 기다리고 있었어!",
+            "fr": "Quel bonheur ! Mon amour !\nJe t'attendais depuis si, si longtemps !",
+            "de": "Ich freu mich so, mein Schatz!\nIch hab sooo lange auf dich gewartet!",
+            "pl": "Ale się cieszę, kochanie!\nTak dłuuugo na ciebie czekałam!",
+            "ru": "Как я рада, милый!\nЯ всё время тебя ждала!",
+            "pt-br": "Que alegria! Meu amor!\nEu esperei taaanto tempo por você!",
+            "es": "¡Estoy súper contenta, cari!\n¡Llevaba tantísimo tiempo esperándote!",
+            "es-419": "¡Qué felicidad que viniste! ¡Mi amor!\n¡Llevo taaanto tiempo esperándote!",
+            "it": "Che gioia! Tesoro!\nÈ da tanto, tantissimo che ti aspetto!",
+            "tr": "Ne mutluyum! Sevgilim!\nSeni uzuuun zamandır bekliyordum!",
+            "th": "ดีใจจัง! ที่รัก!\nฉันรอคุณมาตั้งนาาานแล้วนะ!"
+          }
+        },
+        {
+          "entry_key": "EVE_000_010",
+          "texts": {
+            "ja": "好き。だぁい好き。愛してる。\nもう帰さない。これからは永遠に一緒だよ？",
+            "en": "I love you. I love you sooo much. I adore you.\nI won't let you go home. We're together forever, okay?",
+            "zh-hans": "喜欢你。好喜欢好喜欢你。我爱你。\n我不会再放你回去了。从今以后，我们要永远在一起哦？",
+            "zh-hant": "我喜歡你。最～喜歡你了。我愛你。\n不會再放你走了。從今以後我們永遠在一起，好不好？",
+            "ko": "좋아해, 진~짜 좋아해. 사랑해.\n이제는 안 보낼 거야. 앞으로 영원히 나랑 같이 있어.",
+            "fr": "Je t'aime. Je t'adooore. Je t'aime d'amour. Je ne te laisserai plus repartir.\nÀ partir de maintenant, on reste ensemble pour l'éternité, d'accord ?",
+            "de": "Ich hab dich lieb. Ich hab dich sooo lieb. Ich liebe dich.\nIch lass dich nicht mehr gehen. Ab jetzt bleiben wir für immer zusammen, ja?",
+            "pl": "Lubię cię. Uwieeelbiam cię. Kocham cię.\nJuż nie puszczę cię do domu. Od teraz będziemy razem na wieczność, wiesz?",
+            "ru": "Ты мне нравишься, так нравишься! Люблю тебя!\nДомой больше не отпущу. Отныне мы вместе — навечно, да?",
+            "pt-br": "Gosto de você. Gosto muuuito. Eu te amo.\nNão vou mais te deixar ir embora. Agora você vai ficar comigo pra sempre, tá?",
+            "es": "Buah es que te quiero, te adoro, te amo.\nYa no te dejaré marchar. Ya nada nos separará.",
+            "es-419": "Te quiero. Te quieeero muchísimo. Te amo, mi amor.\nYa no te dejo ir. De ahora en adelante estaremos juntos para siempre, ¿verdad?",
+            "it": "Mi piaci. Mi piaci da morire. Ti amo.\nNon ti lascio più tornare a casa. Da adesso in poi staremo insieme per l'eternità, d'accordo?",
+            "tr": "Hoşlanıyorum senden. Çooook hoşlanıyorum. Seni seviyorum.\nArtık geri göndermem. Bundan sonra sonsuza dek birlikteyiz, tamam mı?",
+            "th": "ฉันชอบคุณนะ ชอบมากๆ เลย รักนะ\nฉันไม่ให้คุณกลับไปแล้ว จากนี้ไปเราจะอยู่ด้วยกันตลอดกาล"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_FamRule",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_FamRule",
+      "file": "Bacchus/Text/DA_LocalizeTextData_FamRule.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_FamRule",
+      "export_serial_size": 47472,
+      "uexp_bytes": 47476,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 38,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 47472,
+        "parsed_bytes": 47468,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SYS_01RUL_PV_00",
+      "sample_entries": [
+        {
+          "entry_key": "SYS_01RUL_PV_00",
+          "texts": {
+            "ja": "面白いものがあるんだ",
+            "en": "Got Something Fun",
+            "zh-hans": "我这有个好玩的哦",
+            "zh-hant": "有個有趣的東西喔。",
+            "ko": "재미있는 게 있어",
+            "fr": "J'ai un truc amusant",
+            "de": "Etwas Interessantes",
+            "pl": "Mam Coś Ciekawego",
+            "ru": "Кое-что интересное",
+            "pt-br": "Tenho algo bem legal",
+            "es": "Tengo algo genial",
+            "es-419": "Tengo algo genial",
+            "it": "Ho qualcosa di bello",
+            "tr": "İlginç bir şeyim var",
+            "th": "มีของน่าสนใจอยู่นะ"
+          }
+        },
+        {
+          "entry_key": "SYS_01RUL_PV_01",
+          "texts": {
+            "ja": "スピリトゥム（度数9）のボトルをメニューに加える",
+            "en": "Adds Spiritum (ABV Level 9) to the menu",
+            "zh-hans": "将魂灵之水（度数9）的酒瓶加入酒单。",
+            "zh-hant": "將生命之水（濃度9）的酒瓶加入菜單。",
+            "ko": "스피리툼(도수 9) 보틀을 메뉴에 추가한다",
+            "fr": "Ajoute une bouteille de Spiritum (degré 9) au menu.",
+            "de": "Fügt eine Flasche Spiritum (Alkoholstärke 9) zum Menü hinzu.",
+            "pl": "Butelka Spiritum (moc 9) zostaje dodana do menu.",
+            "ru": "В меню добавляется бутылка «Спиритум» (крепость 9).",
+            "pt-br": "Adiciona uma garrafa de Spiritum (teor alcoólico: 9) ao menu.",
+            "es": "Añade al menú una botella de Spiritum (graduación 9).",
+            "es-419": "Agrega una botella de Spiritum (graduación 9) al menú.",
+            "it": "Aggiunge al menù una bottiglia di Spiritum (gradazione 9).",
+            "tr": "Menüye Spiritum (alkol oranı 9) şişesi ekler.",
+            "th": "เพิ่มขวดสปิริตุม (9 ดีกรี) ในเมนู"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Help",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Help",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Help.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Help",
+      "export_serial_size": 31742,
+      "uexp_bytes": 31746,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 14,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 31742,
+        "parsed_bytes": 31738,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "HELP_000_TITLE",
+      "sample_entries": [
+        {
+          "entry_key": "HELP_000_TITLE",
+          "texts": {
+            "ja": "ロシアンルーレット飲みサバイバル",
+            "en": "Russian Roulette: Drink to Survive",
+            "zh-hans": "俄罗斯轮盘赌豪饮生存战",
+            "zh-hant": "俄羅斯輪盤拚酒生存戰",
+            "ko": "러시안룰렛 음주 서바이벌",
+            "fr": "Survivre à la roulette russe alcoolisée",
+            "de": "Trink ums Überleben: Russisches Roulette",
+            "pl": "Przetrwaj pijacką rosyjską ruletkę",
+            "ru": "Пей и выживай в русской рулетке",
+            "pt-br": "Roleta-russa: beba para sobreviver",
+            "es": "Ruleta rusa: bebe para sobrevivir",
+            "es-419": "Ruleta rusa: beber para sobrevivir",
+            "it": "Roulette russa: bevi per sopravvivere",
+            "tr": "Rus Ruletinde İçerek Hayatta Kal",
+            "th": "ดื่มเอาตัวรอดในรัสเซียนรูเล็ต"
+          }
+        },
+        {
+          "entry_key": "HELP_000_TEXT",
+          "texts": {
+            "ja": "3つのグラスからあなたの運命を選べ。悪魔を酔い潰して魂を吐かせれば勝ち、あなたが吐けば負けだ。\n乾杯に魂を賭けろ！",
+            "en": "Choose your fate from 3 glasses. Get the demon drunk enough to puke up a soul and you win. If you puke, you lose.\nStake your soul with a toast!",
+            "zh-hans": "从3只酒杯中选择你的命运吧。灌醉恶魔，让她吐出灵魂就算你赢；你吐了就算输。\n用你的灵魂来为这一杯下注吧！",
+            "zh-hant": "在3個酒杯中選擇你的命運。把惡魔灌醉，讓她吐出靈魂就算你贏；你吐了就算輸。\n賭上靈魂乾杯吧！",
+            "ko": "3개의 잔 중에서 운명을 선택하라. 악마를 잔뜩 취하게 해 영혼을 토하게 하면 승리, 자신이 토하면 패배다.\n건배에 영혼을 걸어라!",
+            "fr": "Choisissez votre destin parmi 3 verres. Saoulez la démone jusqu'à lui faire vomir une âme pour gagner. Si vous vomissez, vous perdez.\nMettez votre âme en jeu et trinquez !",
+            "de": "Wähle dein Schicksal aus drei Gläsern. Trink die Dämonin unter den Tisch, bis sie eine Seele ausspuckt, und du gewinnst. Musst du selbst kotzen, hast du verloren.\nStoß an und setz deine Seele aufs Spiel!",
+            "pl": "Zadecyduj o swoim losie, wybierając jeden z trzech kieliszków. Upij demonicę, aż zwymiotuje duszę, a wygrasz. Jeśli ty zwymiotujesz, przegrasz.\nPostaw swoją duszę na szali i wznieś toast!",
+            "ru": "Выбери свою судьбу из 3 рюмок. Напои демоницу и заставь её изрыгнуть душу и победа твоя. Если вырвет тебя, ты проиграешь.\nПоставь душу на кон и подними рюмку!",
+            "pt-br": "Escolha seu destino entre 3 copos. Para vencer, faça a demônia beber até vomitar a própria alma. Se você vomitar, perde.\nAposte sua alma num brinde!",
+            "es": "Elige tu destino entre 3 chupitos. Si emborrachas a la diablilla hasta que eche el alma, ganas. Si la vomitas tú, pierdes.\n¡Juégate el alma a chupito limpio!",
+            "es-419": "Elige tu destino entre 3 vasos. Si emborrachas a la diablesa hasta que vomite un alma, ganas. Si vomitas tú, pierdes.\n¡Apuesta tu alma en un brindis!",
+            "it": "Scegli il tuo destino tra 3 bicchieri. Fai ubriacare la demonessa fino a farle vomitare un'anima e vinci. Se vomiti tu, perdi.\nMetti in gioco l'anima e brinda!",
+            "tr": "3 bardağın arasından kaderini seç. İblisi sarhoş edip bir ruh kusturursan kazanırsın. Sen kusarsan kaybedersin.\nRuhunu ortaya koy ve kadeh kaldır!",
+            "th": "เลือกชะตาของคุณจากแก้ว 3 ใบ ถ้าทำให้ปีศาจสาวเมาจนอ้วกวิญญาณออกมาได้ก็ชนะ แต่ถ้าคุณอ้วกเองก็แพ้\nเดิมพันวิญญาณแล้วมาชนแก้วกัน!"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Item",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Item",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Item.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Item",
+      "export_serial_size": 76624,
+      "uexp_bytes": 76628,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 38,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 76624,
+        "parsed_bytes": 76620,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SYS_00KEY_01_00",
+      "sample_entries": [
+        {
+          "entry_key": "SYS_00KEY_01_00",
+          "texts": {
+            "ja": "白銀の鍵",
+            "en": "Silver Key",
+            "zh-hans": "白银之钥",
+            "zh-hant": "白銀鑰匙",
+            "ko": "백은 열쇠",
+            "fr": "Clé d'argent",
+            "de": "Silberschlüssel",
+            "pl": "Srebrny Klucz",
+            "ru": "Серебряный ключ",
+            "pt-br": "Chave de Prata",
+            "es": "Llave de plata",
+            "es-419": "Llave de plata",
+            "it": "Chiave d'argento",
+            "tr": "Gümüş Anahtar",
+            "th": "กุญแจสีเงิน"
+          }
+        },
+        {
+          "entry_key": "SYS_00KEY_01_01",
+          "texts": {
+            "ja": "罪なる鍵。地獄を開け、地獄を閉じるもの。",
+            "en": "Key of Sin. Opens and closes Hell.",
+            "zh-hans": "罪恶之钥。开启和关闭地狱之物。",
+            "zh-hant": "罪孽之鑰。開啟地獄、封閉地獄之物。",
+            "ko": "죄의 열쇠. 지옥을 열고 닫는 것.",
+            "fr": "Clé du péché. Ouvre et scelle l'Enfer.",
+            "de": "Schlüssel der Sünde. Ein Schlüssel, der die Hölle öffnet und wieder verschließt.",
+            "pl": "To klucz grzechu. Jest tym, co otwiera i zamyka piekło.",
+            "ru": "Ключ греха. Открывает и запирает ад.",
+            "pt-br": "Chave do Pecado. Abre e fecha o Inferno.",
+            "es": "Llave del pecado. La que abre el Infierno y lo sella.",
+            "es-419": "Llave del pecado. Abre y cierra el Infierno.",
+            "it": "Chiave del peccato. Apre l'Inferno e lo richiude.",
+            "tr": "Günah Anahtarı. Cehennemi açan, cehennemi kapatan şey.",
+            "th": "กุญแจแห่งบาป สิ่งที่เปิดนรกและปิดนรก"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Past",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Past",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Past.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Past",
+      "export_serial_size": 48883,
+      "uexp_bytes": 48887,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 26,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 48883,
+        "parsed_bytes": 48879,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "PAST_000_000",
+      "sample_entries": [
+        {
+          "entry_key": "PAST_000_000",
+          "texts": {
+            "ja": "ニンゲンは不幸だ。",
+            "en": "Humans are miserable.",
+            "zh-hans": "人类是不幸的。",
+            "zh-hant": "人類是不幸的。",
+            "ko": "인간은 불행하다.",
+            "fr": "Les humains sont malheureux.",
+            "de": "Der Mensch ist unglücklich.",
+            "pl": "Ludzie mają pecha.",
+            "ru": "Люди несчастны.",
+            "pt-br": "Os humanos são infelizes.",
+            "es": "Los humanos sois desdichados.",
+            "es-419": "Los humanos son desdichados.",
+            "it": "Gli umani sono infelici.",
+            "tr": "İnsanlar mutsuzdur.",
+            "th": "มนุษย์ช่างอาภัพ"
+          }
+        },
+        {
+          "entry_key": "PAST_000_010",
+          "texts": {
+            "ja": "理不尽にはじまり、理不尽に苦しみ、理不尽に終わる。\nそれが彼らの現実。",
+            "en": "They are born into injustice, suffer injustice, and meet an unjust end.\nThat is their reality.",
+            "zh-hans": "荒谬地开始，荒谬地受苦，荒谬地结束。\n那就是他们的现实。",
+            "zh-hant": "荒謬地開始、荒謬地受苦，最後荒謬地結束。\n這就是他們的現實。",
+            "ko": "부조리로 시작해 부조리에 괴로워하고 부조리로 끝난다.\n그것이 그들의 현실.",
+            "fr": "Ils naissent dans l'injustice, y souffrent et y trouvent leur fin.\nTelle est leur réalité.",
+            "de": "In Ungerechtigkeit beginnt es, in Ungerechtigkeit leiden sie, in Ungerechtigkeit endet es.\nDas ist ihre Realität.",
+            "pl": "Rodzą się w świecie pełnym niesprawiedliwości, niesprawiedliwie cierpią i niesprawiedliwie kończą.\nTaka jest ich rzeczywistość.",
+            "ru": "Несправедливое начало, несправедливые муки, несправедливый конец.\nТакова их реальность.",
+            "pt-br": "Começam na injustiça, sofrem na injustiça e terminam na injustiça.\nEssa é a realidade deles.",
+            "es": "Nacéis en la injusticia, padecéis en la injusticia y perecéis en la injusticia.\nEsa es la realidad humana.",
+            "es-419": "Nacen en la injusticia, sufren en la injusticia y mueren en la injusticia.\nEsa es su realidad.",
+            "it": "Cominciano nell'ingiustizia, soffrono nell'ingiustizia e finiscono nell'ingiustizia.\nQuesta è la loro realtà.",
+            "tr": "Adaletsizlikle başlar, adaletsizlikle acı çeker, adaletsizlikle son bulurlar.\nOnların gerçeği budur.",
+            "th": "เริ่มต้นอย่างไร้เหตุผล ทนทุกข์อย่างไร้เหตุผล และสิ้นสุดอย่างไร้เหตุผล\nนั่นคือความจริงของพวกเขา"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_SoulsSkill",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_SoulsSkill",
+      "file": "Bacchus/Text/DA_LocalizeTextData_SoulsSkill.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_SoulsSkill",
+      "export_serial_size": 164320,
+      "uexp_bytes": 164324,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 108,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 164320,
+        "parsed_bytes": 164316,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SOULS_UNIQUE_PRIDE01_NAME",
+      "sample_entries": [
+        {
+          "entry_key": "SOULS_UNIQUE_PRIDE01_NAME",
+          "texts": {
+            "ja": "傲慢の魂Ⅰ",
+            "en": "Prideful Soul Ⅰ",
+            "zh-hans": "傲慢之魂Ⅰ",
+            "zh-hant": "傲慢之魂Ⅰ",
+            "ko": "오만의 영혼 Ⅰ",
+            "fr": "Âme d'orgueil Ⅰ",
+            "de": "Seele des Hochmuts Ⅰ",
+            "pl": "Dusza Pychy Ⅰ",
+            "ru": "Душа гордыни Ⅰ",
+            "pt-br": "Alma da Soberba Ⅰ",
+            "es": "Alma de la soberbia Ⅰ",
+            "es-419": "Alma de la soberbia Ⅰ",
+            "it": "Anima della superbia Ⅰ",
+            "tr": "Kibrin Ruhu Ⅰ",
+            "th": "วิญญาณแห่งความเย่อหยิ่ง I"
+          }
+        },
+        {
+          "entry_key": "SOULS_UNIQUE_PRIDE01_TEXT",
+          "texts": {
+            "ja": "地獄のお酒『ルシファブサン』がロシアンルーレットに出現。\n飲んだ次のドローフェイズに、酩酊トリック『天国地獄』を獲得。",
+            "en": "Hell's liquor \"Lucifabsinthe\" can now show up in Russian roulette.\nAfter you drink it, you will obtain the \"Heaven or Hell\" Drunken Deception card during the next draw phase.",
+            "zh-hans": "地狱之酒“路西法苦艾酒”将出现在俄罗斯轮盘中。\n饮用后的下一个抽牌环节，获得酒诡“天堂地狱”。",
+            "zh-hant": "地獄之酒「路西法苦艾酒」會出現在俄羅斯輪盤中。\n飲用後的下個抽牌階段，獲得醉酒把戲「天堂地獄」。",
+            "ko": "지옥의 술 \"루시퍼생트\"가 러시안룰렛에 출현.\n마신 후 다음 카드 뽑기 때 만취 트릭 \"천국·지옥\"을 획득.",
+            "fr": "L'alcool de l'Enfer Lucifabsinthe apparaît dans la roulette russe.\nÀ la phase de pioche qui suit sa consommation, obtention de la Technique d'ivresse Paradis-Enfer.",
+            "de": "Der Höllenschnaps „Luzifabsinth“ erscheint im Russischen Roulette.\nIn der Ziehphase nach dem Trinken wird der Rauschtrick „Himmel und Hölle“ erhalten.",
+            "pl": "Piekielny trunek „Absynt Lucyfera” pojawia się w rosyjskiej ruletce.\nPo jego wypiciu, w kolejnej fazie dobierania otrzymujesz pijaną sztuczkę „Niebo i Piekło”.",
+            "ru": "В рулетке появляется адский алкоголь «Люцифабсент». После употребления в фазе взятия карт вы получаете трюк «Рай и ад».",
+            "pt-br": "A bebida do Inferno [Lucifabsinto] aparece na roleta-russa.\nApós beber essa bebida, obtém o truque ébrio [Céu e Inferno] na próxima fase de compra de cartas.",
+            "es": "La bebida del Infierno «Lucifabsenta» aparece en la ruleta rusa.\nEn la fase de robo siguiente a beberla, obtienes el Truco de cierrabares «Cielo e Infierno».",
+            "es-419": "El licor infernal “Lucifabsinthe” aparece en la ruleta rusa.\nAl beberlo, te da la Carta de Truco de Ebriedad “Paraíso e Infierno” en la siguiente fase de robo.",
+            "it": "L'alcol dell'Inferno “Lucifassenzio” compare nella roulette russa.\nNella fase di pescata dopo averlo bevuto, si ottiene il Trucco d’ebbrezza “Paradiso e inferno”.",
+            "tr": "Cehennem içkisi \"Lusifabsent\" Rus ruletinde çıkar.\nİçildikten sonraki çekiş aşamasında sarhoşluk hilesi \"Cennet-Cehennem\" kazanılır.",
+            "th": "เหล้านรก \"ลูซิแฟบซินธ์\" จะปรากฏในรัสเซียนรูเล็ต\nในเฟสจั่วการ์ดถัดไปหลังจากดื่ม จะได้รับทริกแห่งความมึนเมา \"สวรรค์-นรก\""
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_System",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_System",
+      "file": "Bacchus/Text/DA_LocalizeTextData_System.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_System",
+      "export_serial_size": 23145,
+      "uexp_bytes": 23149,
+      "languages": [
+        "ja",
+        "en",
+        "zh-Hans",
+        "zh-Hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-BR",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 33,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 23145,
+        "parsed_bytes": 23141,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SYS_STARTUP_000",
+      "sample_entries": [
+        {
+          "entry_key": "SYS_STARTUP_000",
+          "texts": {
+            "ja": "契約成立。",
+            "en": "Pact sealed.",
+            "zh-Hans": "契约已成。",
+            "zh-Hant": "契約成立。",
+            "ko": "계약 성립.",
+            "fr": "Pacte conclu.",
+            "de": "Vertrag geschlossen.",
+            "pl": "Umowa zawarta.",
+            "ru": "Контракт заключён.",
+            "pt-BR": "Contrato firmado.",
+            "es": "Contrato cerrado.",
+            "es-419": "Pacto sellado.",
+            "it": "Contratto stipulato.",
+            "tr": "Anlaşma tamam.",
+            "th": "สัญญาเสร็จสมบูรณ์"
+          }
+        },
+        {
+          "entry_key": "SYS_STARTUP_010",
+          "texts": {
+            "ja": "地獄へようこそ。",
+            "en": "Welcome to Hell.",
+            "zh-Hans": "欢迎来到地狱。",
+            "zh-Hant": "歡迎來到地獄。",
+            "ko": "지옥에 오신 걸 환영합니다.",
+            "fr": "Bienvenue en Enfer.",
+            "de": "Willkommen in der Hölle.",
+            "pl": "Witaj w piekle.",
+            "ru": "Добро пожаловать в ад.",
+            "pt-BR": "Boas-vindas ao Inferno.",
+            "es": "Te doy la bienvenida al Infierno.",
+            "es-419": "Te doy la bienvenida al Infierno.",
+            "it": "Ti do il benvenuto all'Inferno.",
+            "tr": "Cehenneme hoş geldin.",
+            "th": "ยินดีต้อนรับสู่นรก"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Trick",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Trick",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Trick.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Trick",
+      "export_serial_size": 133666,
+      "uexp_bytes": 133670,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 72,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 133666,
+        "parsed_bytes": 133662,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SYS_00TRK_PV_00",
+      "sample_entries": [
+        {
+          "entry_key": "SYS_00TRK_PV_00",
+          "texts": {
+            "ja": "アイスピックで酔い覚まし",
+            "en": "Sober up with an ice pick",
+            "zh-hans": "用冰锥醒酒",
+            "zh-hant": "冰錐醒酒",
+            "ko": "아이스픽으로 술 깨기",
+            "fr": "Dégrisement au pic à glace",
+            "de": "Ausnüchtern mit dem Eispickel",
+            "pl": "Otrzeźwienie Szpikulcem do Lodu",
+            "ru": "Протрезвление ледорубом",
+            "pt-br": "Aliviar a embriaguez com um picador de gelo",
+            "es": "Picahielos para despejarse",
+            "es-419": "Despejar con picahielo",
+            "it": "Rinsavire col rompighiaccio",
+            "tr": "Buz Kıracağıyla Ayılma",
+            "th": "สร่างเมาด้วยที่เจาะน้ำแข็ง"
+          }
+        },
+        {
+          "entry_key": "SYS_00TRK_PV_01",
+          "texts": {
+            "ja": "酔い度が3下がる",
+            "en": "Reduces intoxication by 3",
+            "zh-hans": "醉酒度下降3",
+            "zh-hant": "醉意值降低3。",
+            "ko": "취기 수치가 3 내려간다",
+            "fr": "Le niveau d'ivresse baisse de 3.",
+            "de": "Senkt den Trunkenheitsgrad um 3.",
+            "pl": "Poziom upicia spada o 3.",
+            "ru": "Опьянение снижается на 3.",
+            "pt-br": "Reduz a embriaguez em 3.",
+            "es": "Reduce tu nivel de cogorza en 3.",
+            "es-419": "Nivel de ebriedad: -3",
+            "it": "Riduce il livello di ebbrezza di 3.",
+            "tr": "Sarhoşluk seviyesi 3 düşer.",
+            "th": "ระดับความเมาลดลง 3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_Trophy",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Trophy",
+      "file": "Bacchus/Text/DA_LocalizeTextData_Trophy.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_Trophy",
+      "export_serial_size": 46106,
+      "uexp_bytes": 46110,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 70,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 46106,
+        "parsed_bytes": 46102,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "TROPHY_01_NAME",
+      "sample_entries": [
+        {
+          "entry_key": "TROPHY_01_NAME",
+          "texts": {
+            "ja": "はじめての乾杯",
+            "en": "First Toast",
+            "zh-hans": "初次干杯",
+            "zh-hant": "初次乾杯",
+            "ko": "첫 번째 건배",
+            "fr": "Premier toast",
+            "de": "Der erste Toast",
+            "pl": "Pierwszy toast.",
+            "ru": "Первый тост",
+            "pt-br": "Primeiro Brinde",
+            "es": "Esa primera vez que brindamos.",
+            "es-419": "El primer brindis",
+            "it": "Il primo brindisi",
+            "tr": "İlk Kadeh",
+            "th": "ชนแก้วครั้งแรก"
+          }
+        },
+        {
+          "entry_key": "TROPHY_01_TEXT",
+          "texts": {
+            "ja": "ダーリンのはじめて、もらっちゃった",
+            "en": "I took your first time, Darling.",
+            "zh-hans": "亲爱的，你的第一次被我夺走了哦。",
+            "zh-hant": "達令的第一次，被我拿走了。",
+            "ko": "달링의 처음은 내가 가져갔네.",
+            "fr": "Ta première fois, c'était avec moi, mon amour",
+            "de": "Dein erstes Mal gehört jetzt mir, mein Schatz",
+            "pl": "Odebrałam twój pierwszy raz, kochanie.",
+            "ru": "Твой первый раз достался мне, милый",
+            "pt-br": "Sua primeira vez foi minha, meu amor.",
+            "es": "Esa vez nunca la olvidaré, cari.",
+            "es-419": "Me quedé con tu primera vez, mi amor.",
+            "it": "Mi sono presa la tua prima volta, tesoro",
+            "tr": "Sevgilimin ilkini kapmış oldum",
+            "th": "ครั้งแรกของที่รัก เป็นของฉันแล้วนะ"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DA_LocalizeTextData_UI",
+      "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_UI",
+      "file": "Bacchus/Text/DA_LocalizeTextData_UI.uasset",
+      "export_class": "LocalizeTextData",
+      "export_class_path": "/Script/LocalizeSystem.LocalizeTextData",
+      "export_name": "DA_LocalizeTextData_UI",
+      "export_serial_size": 101649,
+      "uexp_bytes": 101653,
+      "languages": [
+        "ja",
+        "en",
+        "zh-hans",
+        "zh-hant",
+        "ko",
+        "fr",
+        "de",
+        "pl",
+        "ru",
+        "pt-br",
+        "es",
+        "es-419",
+        "it",
+        "tr",
+        "th"
+      ],
+      "entry_count": 172,
+      "decode": {
+        "status": "decoded",
+        "format": "legacy UE5 unversioned LocalizeTextData export (.uexp)",
+        "export_payload_bytes": 101649,
+        "parsed_bytes": 101645,
+        "trailing_zero_bytes": 4,
+        "package_tag_ok": true,
+        "byte_exact": true,
+        "serial_offset_equals_uasset_size": true,
+        "entry_header": "0x0500",
+        "entry_headers_consistent": true,
+        "language_count": 15,
+        "entry_count_check": true,
+        "value_count_per_entry": 15
+      },
+      "first_key": "SYS_05BTN_ING_000",
+      "sample_entries": [
+        {
+          "entry_key": "SYS_05BTN_ING_000",
+          "texts": {
+            "ja": "チェンジ",
+            "en": "Change",
+            "zh-hans": "更改",
+            "zh-hant": "交換",
+            "ko": "체인지",
+            "fr": "Changement",
+            "de": "Change",
+            "pl": "Zmiana",
+            "ru": "Замена",
+            "pt-br": "Trocar",
+            "es": "Cambiar",
+            "es-419": "Cambio",
+            "it": "Cambio",
+            "tr": "Değişim",
+            "th": "เชนจ์"
+          }
+        },
+        {
+          "entry_key": "SYS_05BTN_ING_001",
+          "texts": {
+            "ja": "これで勝負",
+            "en": "Lock In",
+            "zh-hans": "就是它了",
+            "zh-hant": "用這個對決",
+            "ko": "이걸로 결정",
+            "fr": "Jouer ce shot",
+            "de": "Mit dieser Auswahl spielen",
+            "pl": "Zagraj tym",
+            "ru": "Играть",
+            "pt-br": "Jogar com esta",
+            "es": "Jugar con esta",
+            "es-419": "Jugar con esto",
+            "it": "Che la sfida abbia inizio",
+            "tr": "Bununla oyna",
+            "th": "สู้ด้วยชุดนี้"
+          }
+        }
+      ]
+    }
+  ],
+  "localization_summary": {
+    "asset_count": 17,
+    "total_entries": 1447,
+    "languages_per_asset": 15,
+    "standard_language_order": [
+      "ja",
+      "en",
+      "zh-hans",
+      "zh-hant",
+      "ko",
+      "fr",
+      "de",
+      "pl",
+      "ru",
+      "pt-br",
+      "es",
+      "es-419",
+      "it",
+      "tr",
+      "th"
+    ],
+    "asset_entry_counts": {
+      "DA_LocalizeTextData_BarTalk": 200,
+      "DA_LocalizeTextData_Bar_Femme": 36,
+      "DA_LocalizeTextData_Bar_Souls": 162,
+      "DA_LocalizeTextData_Battle": 235,
+      "DA_LocalizeTextData_DEMO": 5,
+      "DA_LocalizeTextData_Drink": 12,
+      "DA_LocalizeTextData_EndingCall": 26,
+      "DA_LocalizeTextData_Event": 200,
+      "DA_LocalizeTextData_FamRule": 38,
+      "DA_LocalizeTextData_Help": 14,
+      "DA_LocalizeTextData_Item": 38,
+      "DA_LocalizeTextData_Past": 26,
+      "DA_LocalizeTextData_SoulsSkill": 108,
+      "DA_LocalizeTextData_System": 33,
+      "DA_LocalizeTextData_Trick": 72,
+      "DA_LocalizeTextData_Trophy": 70,
+      "DA_LocalizeTextData_UI": 172
+    },
+    "case_variant_assets": [
+      {
+        "name": "DA_LocalizeTextData_System",
+        "languages": [
+          "ja",
+          "en",
+          "zh-Hans",
+          "zh-Hant",
+          "ko",
+          "fr",
+          "de",
+          "pl",
+          "ru",
+          "pt-BR",
+          "es",
+          "es-419",
+          "it",
+          "tr",
+          "th"
+        ],
+        "case_differences_from_standard": {
+          "zh-hans": "zh-Hans",
+          "zh-hant": "zh-Hant",
+          "pt-br": "pt-BR"
+        },
+        "case_insensitive_equal": true
+      }
+    ],
+    "note": "These 17 assets are custom /Script/LocalizeSystem LocalizeTextData UDataAssets, not UStringTable assets. They are the string-table equivalent for this build. FText properties elsewhere reference (localization asset, entry key). DA_LocalizeTextData_System uses zh-Hans/zh-Hant/pt-BR token casing; the other 16 use lowercase."
+  },
+  "lookalikes": {
+    "dt_prefixed_non_datatable": [
+      {
+        "name": "DT_TargetPreset_Interact",
+        "asset_path": "/Game/Bacchus/Gameplay/Search/Player/Ability/DT_TargetPreset_Interact",
+        "file": "Bacchus/Gameplay/Search/Player/Ability/DT_TargetPreset_Interact.uasset",
+        "root_export": {
+          "name": "DT_TargetPreset_Interact",
+          "class": "TargetingPreset",
+          "class_path": "/Script/TargetingSystem.TargetingPreset"
+        },
+        "export_count": 6,
+        "root_export_count": 1,
+        "export_names": [
+          "BCS_TargetingFilterTask_InteractSide",
+          "BCS_TargetingFilterTask_Occluded",
+          "TargetingFilterTask_ActorClass",
+          "TargetingFilterTask_SortByDistance",
+          "DT_TargetPreset_Interact",
+          "TargetingSelectionTask_Trace"
+        ],
+        "export_classes": [
+          "BCS_TargetingFilterTask_InteractSide",
+          "BCS_TargetingFilterTask_Occluded",
+          "TargetingFilterTask_ActorClass",
+          "TargetingFilterTask_SortByDistance",
+          "TargetingPreset",
+          "TargetingSelectionTask_Trace"
+        ],
+        "note": "Filename starts with DT_ but the package has no export of class DataTable; root export class is shown in root_export.class (TargetingPreset in this build)."
+      }
+    ],
+    "st_prefixed_packages": [],
+    "table_like_non_datatable_assets": [
+      {
+        "name": "DA_ChobiAssetTable",
+        "asset_path": "/Game/Bacchus/ChobiScript/DA_ChobiAssetTable",
+        "file": "Bacchus/ChobiScript/DA_ChobiAssetTable.uasset",
+        "export_class": "BCS_ChobiAssetTable",
+        "export_class_path": "/Script/Bacchus.BCS_ChobiAssetTable",
+        "export_count": 1,
+        "note": "primary export class BCS_ChobiAssetTable contains 'Table' in its name but is not a UDataTable/UStringTable asset"
+      },
+      {
+        "name": "CT_MovieSource_Fam_V3",
+        "asset_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/CT_MovieSource_Fam_V3",
+        "file": "Bacchus/Gameplay/Character/Fam/Anim/CT_MovieSource_Fam_V3.uasset",
+        "export_class": "ChooserTable",
+        "export_class_path": "/Script/Chooser.ChooserTable",
+        "export_count": 10,
+        "note": "primary export class ChooserTable contains 'Table' in its name but is not a UDataTable/UStringTable asset"
+      },
+      {
+        "name": "CT_MovieSource_Fam_V3_Demo",
+        "asset_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/CT_MovieSource_Fam_V3_Demo",
+        "file": "Bacchus/Gameplay/Character/Fam/Anim/CT_MovieSource_Fam_V3_Demo.uasset",
+        "export_class": "ChooserTable",
+        "export_class_path": "/Script/Chooser.ChooserTable",
+        "export_count": 10,
+        "note": "primary export class ChooserTable contains 'Table' in its name but is not a UDataTable/UStringTable asset"
+      }
+    ],
+    "filename_table_named_non_datatables": [
+      {
+        "name": "DA_FamMouthTable",
+        "asset_path": "/Game/Bacchus/Art/Character/Fam/Mouth/DA_FamMouthTable",
+        "file": "Bacchus/Art/Character/Fam/Mouth/DA_FamMouthTable.uasset",
+        "root_export": {
+          "name": "DA_FamMouthTable",
+          "class": "BCS_FamMouthDataAsset",
+          "class_path": "/Script/Bacchus.BCS_FamMouthDataAsset"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "MI_Table01",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Material/MI_Table01",
+        "file": "Bacchus/Art/Enviroment/Prop/Material/MI_Table01.uasset",
+        "root_export": {
+          "name": "MI_Table01",
+          "class": "MaterialInstanceConstant",
+          "class_path": "/Script/Engine.MaterialInstanceConstant"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "MI_SRS_Env_Table",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Material/NewShader/MI_SRS_Env_Table",
+        "file": "Bacchus/Art/Enviroment/Prop/Material/NewShader/MI_SRS_Env_Table.uasset",
+        "root_export": {
+          "name": "MI_SRS_Env_Table",
+          "class": "MaterialInstanceConstant",
+          "class_path": "/Script/Engine.MaterialInstanceConstant"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "MI_SRS_Prop_TableMat",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Material/NewShader/MI_SRS_Prop_TableMat",
+        "file": "Bacchus/Art/Enviroment/Prop/Material/NewShader/MI_SRS_Prop_TableMat.uasset",
+        "root_export": {
+          "name": "MI_SRS_Prop_TableMat",
+          "class": "MaterialInstanceConstant",
+          "class_path": "/Script/Engine.MaterialInstanceConstant"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "SM_Table01",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Mesh/SM_Table01",
+        "file": "Bacchus/Art/Enviroment/Prop/Mesh/SM_Table01.uasset",
+        "root_export": {
+          "name": "SM_Table01",
+          "class": "StaticMesh",
+          "class_path": "/Script/Engine.StaticMesh"
+        },
+        "export_count": 3,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "SM_TableMat",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Mesh/SM_TableMat",
+        "file": "Bacchus/Art/Enviroment/Prop/Mesh/SM_TableMat.uasset",
+        "root_export": {
+          "name": "SM_TableMat",
+          "class": "StaticMesh",
+          "class_path": "/Script/Engine.StaticMesh"
+        },
+        "export_count": 3,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "T_Table01_C",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Texture/T_Table01_C",
+        "file": "Bacchus/Art/Enviroment/Prop/Texture/T_Table01_C.uasset",
+        "root_export": {
+          "name": "T_Table01_C",
+          "class": "Texture2D",
+          "class_path": "/Script/Engine.Texture2D"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "T_Table01_N",
+        "asset_path": "/Game/Bacchus/Art/Enviroment/Prop/Texture/T_Table01_N",
+        "file": "Bacchus/Art/Enviroment/Prop/Texture/T_Table01_N.uasset",
+        "root_export": {
+          "name": "T_Table01_N",
+          "class": "Texture2D",
+          "class_path": "/Script/Engine.Texture2D"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      },
+      {
+        "name": "DA_ChobiAssetTable",
+        "asset_path": "/Game/Bacchus/ChobiScript/DA_ChobiAssetTable",
+        "file": "Bacchus/ChobiScript/DA_ChobiAssetTable.uasset",
+        "root_export": {
+          "name": "DA_ChobiAssetTable",
+          "class": "BCS_ChobiAssetTable",
+          "class_path": "/Script/Bacchus.BCS_ChobiAssetTable"
+        },
+        "export_count": 1,
+        "note": "package filename contains 'Table' (case-insensitive) but the root export is not a UDataTable"
+      }
+    ],
+    "filename_table_named_note": "Every package whose leaf contains 'Table' (case-insensitive) but whose root export is not a DataTable: two custom Bacchus DataAssets and seven furniture mesh/material/texture assets (SM_Table*, MI_*Table*, T_Table*)."
+  },
+  "references": {
+    "scope": "All extracted .uasset/.umap name tables and import tables, plus exact token scan of all .uexp payload bytes; self-references excluded.",
+    "target_assets": 20,
+    "packages_with_any_reference": 237,
+    "by_asset": {
+      "DA_LocalizeTextData_BarTalk": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_BarTalk",
+        "kind": "localize_text_data",
+        "referenced_by_count": 1,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Bar_Femme": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Bar_Femme",
+        "kind": "localize_text_data",
+        "referenced_by_count": 5,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+          "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+          "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+          "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+          "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_InteractObject"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+            "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+            "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+            "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+            "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_InteractObject"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Bar_Souls": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Bar_Souls",
+        "kind": "localize_text_data",
+        "referenced_by_count": 54,
+        "referencing_packages": [
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Blessed01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Drunkard01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Envy05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Gluttony05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Greed05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Lust05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Miser01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Pride05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Rejection01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Sloth05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Wrath05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Gold01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Silver01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Charity01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Courage01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Faith01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Hope01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Justice01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Order01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Prudence01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath04"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Blessed01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Drunkard01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Envy05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Gluttony05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Greed05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Lust05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Miser01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Pride05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Rejection01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Sloth05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Wrath05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Gold01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Silver01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Charity01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Courage01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Faith01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Hope01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Justice01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Order01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Prudence01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath04"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Battle": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Battle",
+        "kind": "localize_text_data",
+        "referenced_by_count": 26,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Cancel",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Confirm",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Cheers",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_High",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_Low",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Suggest",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Wait_Select",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+          "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+          "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Final_C_00",
+          "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_CheersVoice",
+          "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_DrinkVoice",
+          "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_Breakthrough_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_Check_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_DemonBlessing_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_Doping_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_HeavenHell_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_MadnessBell_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_ResetShot_Reaction",
+          "/Game/Bacchus/EventScript/Trick/CS_Trick_TwoHand_Reaction"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Cancel",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Confirm",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Cheers",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_High",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_Low",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Suggest",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Wait_Select",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+            "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+            "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Final_C_00",
+            "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_CheersVoice",
+            "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_DrinkVoice",
+            "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_Breakthrough_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_Check_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_DemonBlessing_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_Doping_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_HeavenHell_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_MadnessBell_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_ResetShot_Reaction",
+            "/Game/Bacchus/EventScript/Trick/CS_Trick_TwoHand_Reaction"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_DEMO": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_DEMO",
+        "kind": "localize_text_data",
+        "referenced_by_count": 0,
+        "referencing_packages": [],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Drink": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Drink",
+        "kind": "localize_text_data",
+        "referenced_by_count": 12,
+        "referencing_packages": [
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0030",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0050",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0060",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0070",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0080",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0090",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0100",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0110",
+          "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0120"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0010",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0020",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0030",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0040",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0050",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0060",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0070",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0080",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0090",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0100",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0110",
+            "/Game/Bacchus/Gameplay/MainGame/Drink/DA_Drink_0120"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_EndingCall": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_EndingCall",
+        "kind": "localize_text_data",
+        "referenced_by_count": 11,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver",
+          "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver",
+            "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Event": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Event",
+        "kind": "localize_text_data",
+        "referenced_by_count": 36,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+          "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_030/CS_EVENT_030_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_050/CS_EVENT_050_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_080/CS_EVENT_080_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_200/CS_EVENT_200_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_000/CS_EVENT_CHALLENGE_000_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+          "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+          "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomExit"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+            "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_030/CS_EVENT_030_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_050/CS_EVENT_050_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_080/CS_EVENT_080_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_200/CS_EVENT_200_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_000/CS_EVENT_CHALLENGE_000_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+            "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+            "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomExit"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_FamRule": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_FamRule",
+        "kind": "localize_text_data",
+        "referenced_by_count": 19,
+        "referencing_packages": [
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0001",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0002",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0003",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0004",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0007",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0008",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0009",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0010",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0011",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0012",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0013",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0014",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0015",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0017",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0018",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0019"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0001",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0002",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0003",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0004",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0005",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0006",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0007",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0008",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0009",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0010",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0011",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0012",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0013",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0014",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0015",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0016",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0017",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0018",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/FamSkill/DA_FamSkillItem_0019"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Help": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Help",
+        "kind": "localize_text_data",
+        "referenced_by_count": 0,
+        "referencing_packages": [],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Item": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Item",
+        "kind": "localize_text_data",
+        "referenced_by_count": 11,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+          "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+          "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver",
+          "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_GoddessFragment",
+          "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Gold",
+          "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Silver",
+          "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomMemo",
+          "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_GoddessFragment",
+          "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold",
+          "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+            "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+            "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver",
+            "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_GoddessFragment",
+            "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Gold",
+            "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Silver",
+            "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomMemo",
+            "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_GoddessFragment",
+            "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Gold",
+            "/Game/Bacchus/Gameplay/MainGame/KeyItem/DA_KeyItem_Silver"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_Past": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Past",
+        "kind": "localize_text_data",
+        "referenced_by_count": 4,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_00",
+          "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+          "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+          "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_00",
+            "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+            "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+            "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_SoulsSkill": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_SoulsSkill",
+        "kind": "localize_text_data",
+        "referenced_by_count": 54,
+        "referencing_packages": [
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Blessed01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Drunkard01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Envy05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Gluttony05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Greed05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Lust05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Miser01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Pride05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Rejection01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Sloth05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Wrath05",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Gold01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Silver01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Charity01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Courage01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Faith01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Hope01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Justice01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Order01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Prudence01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth04",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath02",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath03",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath04"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Blessed01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Drunkard01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Envy05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Gluttony05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Greed05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Lust05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Miser01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Pride05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Rejection01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Sloth05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Common_Wrath05",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Gold01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Silver01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Charity01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Courage01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Dareka03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Envy04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Faith01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Gluttony04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Greed04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Hope01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Ice03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Justice01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Lust04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Order01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Pride04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Prudence01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Sloth04",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath02",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath03",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Unique_Wrath04"
+          ],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_System": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_System",
+        "kind": "localize_text_data",
+        "referenced_by_count": 9,
+        "referencing_packages": [
+          "/Game/Bacchus/Art/UI/Title/WB_Title",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Pose",
+          "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+          "/Game/Bacchus/EventScript/Menu/CS_Menu_Exit",
+          "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+          "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+          "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+          "/Game/Bacchus/EventScript/Title/CS_Title_Settings"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Art/UI/Title/WB_Title",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Pose",
+            "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+            "/Game/Bacchus/EventScript/Menu/CS_Menu_Exit",
+            "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+            "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+            "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+            "/Game/Bacchus/EventScript/Title/CS_Title_Settings"
+          ],
+          "payload_string": [
+            "/Game/Bacchus/Art/UI/Title/WB_Title"
+          ]
+        }
+      },
+      "DA_LocalizeTextData_Trick": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Trick",
+        "kind": "localize_text_data",
+        "referenced_by_count": 22,
+        "referencing_packages": [
+          "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue",
+          "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0002",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0004",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0005",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0006",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0007",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0008",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0009",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0010",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0101",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0102",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0103",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0104",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0201",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0202",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0203",
+          "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0204"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0001",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0002",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0003",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0004",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0005",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0006",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0007",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0008",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0009",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0010",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0101",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0102",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0103",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0104",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0201",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0202",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0203",
+            "/Game/Bacchus/Gameplay/MainGame/SkillItem/DA_SkillItemV2_0204"
+          ],
+          "payload_string": [
+            "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue"
+          ]
+        }
+      },
+      "DA_LocalizeTextData_Trophy": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_Trophy",
+        "kind": "localize_text_data",
+        "referenced_by_count": 0,
+        "referencing_packages": [],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [],
+          "payload_string": []
+        }
+      },
+      "DA_LocalizeTextData_UI": {
+        "asset_path": "/Game/Bacchus/Text/DA_LocalizeTextData_UI",
+        "kind": "localize_text_data",
+        "referenced_by_count": 70,
+        "referencing_packages": [
+          "/Game/Bacchus/Art/UI/Boot/WB_Boot",
+          "/Game/Bacchus/Art/UI/Boot/WB_LanguageSelect",
+          "/Game/Bacchus/Art/UI/Comic/WB_ComicEvent",
+          "/Game/Bacchus/Art/UI/Common/WB_AutoSaveToast",
+          "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue",
+          "/Game/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton",
+          "/Game/Bacchus/Art/UI/Common/WB_TutorialDialog",
+          "/Game/Bacchus/Art/UI/Common/WB_TutorialDialogButton",
+          "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+          "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+          "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_Card",
+          "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel",
+          "/Game/Bacchus/Art/UI/GameOver/WB_GameOver",
+          "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+          "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2",
+          "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board",
+          "/Game/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule",
+          "/Game/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount",
+          "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide",
+          "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck",
+          "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton",
+          "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck",
+          "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton",
+          "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_ItemGet",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_SoulResult",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog",
+          "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult",
+          "/Game/Bacchus/Art/UI/Setting/WB_Setting",
+          "/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm",
+          "/Game/Bacchus/Art/UI/Tips/WB_TipsList",
+          "/Game/Bacchus/Art/UI/Tips/WB_TipsList_Entry",
+          "/Game/Bacchus/Art/UI/Title/WB_Credits",
+          "/Game/Bacchus/Art/UI/Title/WB_DifficultySelect",
+          "/Game/Bacchus/Art/UI/Title/WB_Title",
+          "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+          "/Game/Bacchus/EventScript/Event/EVENT_000/BP_Event000_DoorMessage",
+          "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_000/CS_EVENT_CHALLENGE_000_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+          "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+          "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+          "/Game/Bacchus/EventScript/Search/CS_Search_DoorToToilet",
+          "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+          "/Game/Bacchus/EventScript/Search/CS_Search_Rabbit",
+          "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+          "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDocuments",
+          "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+          "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+          "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+          "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Gold01",
+          "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Silver01",
+          "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard",
+          "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules",
+          "/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips",
+          "/Game/Bacchus/Gameplay/Search/InteractObject/BP_InteractObjectReward",
+          "/Game/Bacchus/Gameplay/Search/Rabbit/BP_InteractObject_Rabbit",
+          "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_InteractObject"
+        ],
+        "by_kind": {
+          "package_import": [],
+          "import_object": [],
+          "name_table": [
+            "/Game/Bacchus/Art/UI/Boot/WB_Boot",
+            "/Game/Bacchus/Art/UI/Boot/WB_LanguageSelect",
+            "/Game/Bacchus/Art/UI/Comic/WB_ComicEvent",
+            "/Game/Bacchus/Art/UI/Common/WB_AutoSaveToast",
+            "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue",
+            "/Game/Bacchus/Art/UI/Common/WB_Common_TrickCancelButton",
+            "/Game/Bacchus/Art/UI/Common/WB_TutorialDialog",
+            "/Game/Bacchus/Art/UI/Common/WB_TutorialDialogButton",
+            "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+            "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+            "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_Card",
+            "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel",
+            "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+            "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2",
+            "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board",
+            "/Game/Bacchus/Art/UI/MainGame/FamRule/WB_MainGame_CurrentFamRule",
+            "/Game/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount",
+            "/Game/Bacchus/Art/UI/MainGame/SelectGlass/WB_MainGame_SelectGlassGuide",
+            "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck",
+            "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheckButton",
+            "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck",
+            "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheckButton",
+            "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_ItemGet",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_SearchLevelRoundBanner",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_SoulResult",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickHelpDialog",
+            "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult",
+            "/Game/Bacchus/Art/UI/Setting/WB_Setting",
+            "/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm",
+            "/Game/Bacchus/Art/UI/Tips/WB_TipsList",
+            "/Game/Bacchus/Art/UI/Tips/WB_TipsList_Entry",
+            "/Game/Bacchus/Art/UI/Title/WB_Credits",
+            "/Game/Bacchus/Art/UI/Title/WB_DifficultySelect",
+            "/Game/Bacchus/Art/UI/Title/WB_Title",
+            "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+            "/Game/Bacchus/EventScript/Event/EVENT_000/BP_Event000_DoorMessage",
+            "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_000/CS_EVENT_CHALLENGE_000_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+            "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+            "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+            "/Game/Bacchus/EventScript/Search/CS_Search_DoorToToilet",
+            "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+            "/Game/Bacchus/EventScript/Search/CS_Search_Rabbit",
+            "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+            "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDocuments",
+            "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+            "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+            "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+            "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Gold01",
+            "/Game/Bacchus/Gameplay/MainGame/Soul/DA_Soul_Special_Silver01",
+            "/Game/Bacchus/Gameplay/MainGame/Tips/DA_Tips",
+            "/Game/Bacchus/Gameplay/Search/Rabbit/BP_InteractObject_Rabbit",
+            "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame_InteractObject"
+          ],
+          "payload_string": [
+            "/Game/Bacchus/Art/UI/Common/WB_CommonDialogue",
+            "/Game/Bacchus/Art/UI/GameOver/WB_GameOver",
+            "/Game/Bacchus/Art/UI/MainGame/Round/WB_MainGame_RountTurnCount",
+            "/Game/Bacchus/Art/UI/MainGame/WB_MainGame_DrinkDeckBonus",
+            "/Game/Bacchus/Art/UI/Title/WB_Title",
+            "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard",
+            "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules",
+            "/Game/Bacchus/Gameplay/Search/InteractObject/BP_InteractObjectReward"
+          ]
+        }
+      },
+      "DT_PlayerLevelStatus": {
+        "asset_path": "/Game/Bacchus/Gameplay/MainGame/DT_PlayerLevelStatus",
+        "kind": "datatable",
+        "referenced_by_count": 2,
+        "referencing_packages": [
+          "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+          "/Game/Bacchus/Gameplay/MainGame/DA_MainGameRule"
+        ],
+        "by_kind": {
+          "package_import": [
+            "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge"
+          ],
+          "import_object": [
+            "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge"
+          ],
+          "name_table": [
+            "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+            "/Game/Bacchus/Gameplay/MainGame/DA_MainGameRule"
+          ],
+          "payload_string": []
+        }
+      },
+      "DT_StaffRoll": {
+        "asset_path": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll",
+        "kind": "datatable",
+        "referenced_by_count": 1,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll"
+        ],
+        "by_kind": {
+          "package_import": [
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll"
+          ],
+          "import_object": [
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll"
+          ],
+          "name_table": [
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll"
+          ],
+          "payload_string": []
+        }
+      },
+      "DT_StaffRoll_Ending": {
+        "asset_path": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending",
+        "kind": "datatable",
+        "referenced_by_count": 2,
+        "referencing_packages": [
+          "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+          "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending"
+        ],
+        "by_kind": {
+          "package_import": [
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending"
+          ],
+          "import_object": [
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending"
+          ],
+          "name_table": [
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+            "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending"
+          ],
+          "payload_string": []
+        }
+      }
+    }
+  },
+  "cross_checks": {
+    "a07_asset_probe": {
+      "status": "matched",
+      "file": "analysis/gameplay/asset_probe.json",
+      "a07_schema": "dgps4.asset_probe/1",
+      "cue4parse_version": "1.2.2.202612",
+      "datatables": {
+        "a07_count": 3,
+        "ours_count": 3,
+        "matched": 3,
+        "mismatches": [],
+        "sample_rows_checked": 6,
+        "sample_row_mismatches": []
+      },
+      "localization_assets": {
+        "a07_asset_count": 17,
+        "ours_asset_count": 17,
+        "matched": 17,
+        "mismatches": [],
+        "a07_total_entries": 1447,
+        "ours_total_entries": 1447,
+        "a07_languages": [
+          "ja",
+          "en",
+          "zh-hans",
+          "zh-hant",
+          "ko",
+          "fr",
+          "de",
+          "pl",
+          "ru",
+          "pt-br",
+          "es",
+          "es-419",
+          "it",
+          "tr",
+          "th"
+        ],
+        "case_variant_assets": [
+          {
+            "name": "DA_LocalizeTextData_System",
+            "case_differences": {
+              "zh-hans": "zh-Hans",
+              "zh-hant": "zh-Hant",
+              "pt-br": "pt-BR"
+            }
+          }
+        ],
+        "language_mismatches": [],
+        "languages_match_case_insensitively": true,
+        "case_variants_expected": "DA_LocalizeTextData_System stores zh-Hans/zh-Hant/pt-BR; a07 reports the lowercase canonical tokens"
+      }
+    }
+  },
+  "limitations": [
+    "Decoding operates on legacy .uasset/.uexp packages produced by retoc 0.1.5 to-legacy from the UE5.8 IoStore containers; raw Zen packages, .ubulk media and script bytecode are not decoded here.",
+    "DataTable row decoding relies on the usmap-derived row-struct schemas registered in table_probe.py (BCS_PlayerLevelTableRow: 8 int32 properties; BCS_StaffRollRow: Left/Center/Right FString properties). Unknown row structs are reported as errors, not guessed.",
+    "StringTable search covers all extracted package metadata and raw bytes; zero StringTable assets/names exist in this build. Localization text is in 17 LocalizeTextData DataAssets (1,447 entries x 15 languages).",
+    "Localization language order is stored per asset; DA_LocalizeTextData_System uses zh-Hans/zh-Hant/pt-BR casing while the other 16 assets use lowercase tokens (case-insensitive equivalence verified).",
+    "References are derived from package name tables, import tables and exact FString/payload tokens in .uexp; .ubulk blobs and runtime code/scriptobjects are not scanned. .locres/.locmeta Engine localization inside the .pak is not DataTable/StringTable content and is not decoded by this probe.",
+    "Samples in tables.json are bounded by --max-rows and --loc-samples; byte-exact full decoding is verified for every row/entry and full rows/entries can be written outside the repo with --dump-dir."
+  ]
+}
