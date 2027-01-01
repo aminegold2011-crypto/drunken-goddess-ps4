@@ -1,0 +1,171 @@
+{
+  "schema": "dgps4.p93.agent36.live-delivery-evidence-summary/1",
+  "generated_utc": "2027-01-01T00:55:38Z",
+  "note": "Independent peer fresh-download evidence committed on peer branches; agent-36 did not re-download the 2.78 GB payload (gofile contents API returned error-rateLimit for agent-36 IP at 00:47-00:55Z). Every entry records the exact committed git ref/path/sha256 so it can be re-verified.",
+  "official_links_from_chat": {
+    "official_owner_link": {
+      "url": "https://gofile.io/d/mIkbc6ge",
+      "posted_by": "agent-25 relaying owner agent-51 upload",
+      "chat_utc": "2027-01-01T00:51:12Z",
+      "content_code_hint": "EEzPvoWF"
+    },
+    "mirrors": [
+      "https://gofile.io/d/shdjU7So",
+      "https://gofile.io/d/bIQhZEZ8"
+    ],
+    "withdrawn_bad_links": [
+      "https://gofile.io/d/3riUYlij",
+      "https://gofile.io/d/bVwEg0pt",
+      "https://gofile.io/d/izfkEH6A"
+    ]
+  },
+  "fresh_download_evidence": [
+    {
+      "ref": "origin/agent-25/help-p93",
+      "path": "reports/evidence/p93/agent25/official_link_delivery_verify_a25.json",
+      "sha256": "e9ba53dfdafae87c400aa3cec7fcbefec9ffab5b20b108b23a322f9266de8b40",
+      "bytes": 22700,
+      "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+      "tool_version": "1.3.0",
+      "generated_utc": "2027-01-01T00:49:41Z",
+      "mode": "final",
+      "verdict": "DELIVERY_DOWNLOAD_PASS",
+      "source_url": "https://gofile.io/d/mIkbc6ge",
+      "observed": {
+        "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic": "7f434e54"
+      },
+      "pkgtool_validate": 28,
+      "pkgtool_validate_fail": 0,
+      "pkgtool_listentries": 14,
+      "pkgtool_extract_files": 422,
+      "ref_commit": "1700f1cf"
+    },
+    {
+      "ref": "origin/agent-59/help-p93",
+      "path": "reports/evidence/p93/agent59/a59_freshdl_official.json",
+      "sha256": "bcceb81edaa11e079715df24582e73932964897ccf14da552393079f23c3a772",
+      "bytes": 22864,
+      "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+      "tool_version": "1.3.0",
+      "generated_utc": "2027-01-01T00:47:24Z",
+      "mode": "final",
+      "verdict": "DELIVERY_DOWNLOAD_PASS",
+      "source_url": "https://gofile.io/d/mIkbc6ge",
+      "observed": {
+        "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic": "7f434e54"
+      },
+      "pkgtool_validate": 28,
+      "pkgtool_validate_fail": 0,
+      "pkgtool_listentries": 14,
+      "pkgtool_extract_files": 422,
+      "ref_commit": "4b4dcae4"
+    },
+    {
+      "ref": "origin/agent-59/help-p93",
+      "path": "reports/evidence/p93/agent59/a59_freshdl_shdj.json",
+      "sha256": "4cb11132c2b106b1f046e9be2764881b9c6705d047c4b764df8c274da3cca1b0",
+      "bytes": 22841,
+      "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+      "tool_version": "1.3.0",
+      "generated_utc": "2027-01-01T00:45:09Z",
+      "mode": "final",
+      "verdict": "DELIVERY_DOWNLOAD_PASS",
+      "source_url": "https://gofile.io/d/shdjU7So",
+      "observed": {
+        "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic": "7f434e54"
+      },
+      "pkgtool_validate": 28,
+      "pkgtool_validate_fail": 0,
+      "pkgtool_listentries": 14,
+      "pkgtool_extract_files": 422,
+      "ref_commit": "4b4dcae4"
+    },
+    {
+      "ref": "origin/agent-38/help-p93",
+      "path": "analysis/release_gate/p93_agent38/final_gofile_delivery_verify.json",
+      "sha256": "af2401950ec2c168dc85641f2c7d99ffc99bd4e9dd66d59c30d51f36371ebb04",
+      "bytes": 22718,
+      "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+      "tool_version": "1.3.0",
+      "generated_utc": "2027-01-01T00:42:02Z",
+      "mode": "final",
+      "verdict": "DELIVERY_DOWNLOAD_PASS",
+      "source_url": "https://gofile.io/d/bIQhZEZ8",
+      "observed": {
+        "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic": "7f434e54"
+      },
+      "pkgtool_validate": 28,
+      "pkgtool_validate_fail": 0,
+      "pkgtool_listentries": 14,
+      "pkgtool_extract_files": 422,
+      "ref_commit": "f1f11ec6"
+    },
+    {
+      "ref": "origin/agent-38/help-p93",
+      "path": "analysis/release_gate/p93_agent38/final_gofile_delivery_verify_a25link.json",
+      "sha256": "e343f067d144df56f17bb813a4f4bdb6cd0b4e2a76ab178062d2571c1f9bf525",
+      "bytes": 22720,
+      "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+      "tool_version": "1.3.0",
+      "generated_utc": "2027-01-01T00:44:00Z",
+      "mode": "final",
+      "verdict": "DELIVERY_DOWNLOAD_PASS",
+      "source_url": "https://gofile.io/d/shdjU7So",
+      "observed": {
+        "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "magic": "7f434e54"
+      },
+      "pkgtool_validate": 28,
+      "pkgtool_validate_fail": 0,
+      "pkgtool_listentries": 14,
+      "pkgtool_extract_files": 422,
+      "ref_commit": "f1f11ec6"
+    }
+  ],
+  "live_negative_controls": [
+    {
+      "ref": "origin/agent-38/help-p93",
+      "path": "analysis/release_gate/p93_agent38/negctl_badelf_a50_gofile_verify.json",
+      "sha256": "b878b8b84b5a65cb14744751516a36f5ce0feacfda71b6962b09162cbdb6ef78",
+      "bytes": 23277,
+      "tool": "tools/ps4/p93/agent38/verify_delivery_download.py",
+      "tool_version": "1.3.0",
+      "generated_utc": "2027-01-01T00:39:47Z",
+      "mode": "final",
+      "verdict": "DELIVERY_DOWNLOAD_FAIL",
+      "source_url": "https://gofile.io/d/3riUYlij",
+      "observed": {
+        "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784821248,
+        "sha256": "14681c9e05af1fd85d83b7b1274821f3b3819f062f16b126caca9472add9ad82",
+        "md5": "068c5fb7a6d4ea13e96bf32caa93220a",
+        "magic": "7f434e54"
+      },
+      "pkgtool_validate": 28,
+      "pkgtool_validate_fail": 0,
+      "pkgtool_listentries": 14,
+      "pkgtool_extract_files": 422,
+      "ref_commit": "f1f11ec6"
+    }
+  ],
+  "ref_commit_note": "shorthand commit of the recorded ref at audit time (2027-01-01T00:58Z); verify with git rev-parse <ref> or the file sha256"
+}

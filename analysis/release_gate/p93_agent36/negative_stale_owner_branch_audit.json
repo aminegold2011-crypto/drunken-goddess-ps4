@@ -1,0 +1,39 @@
+{
+  "tool": "verify_release_delivery_agent36",
+  "schema": "dg.ps4-p93.agent36.release-delivery-audit/1",
+  "generated_utc": "2027-01-01T00:55:14Z",
+  "mode": "artifact",
+  "verdict": "FAIL",
+  "exit_code": 1,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 1,
+    "WARN": 0,
+    "PENDING": 0
+  },
+  "checks": [
+    {
+      "id": "metadata.file.package-report.json.present",
+      "status": "FAIL",
+      "detail": "C:\\dgps4-a36\\work\\p93-a36\\stale_owner_meta\\package-report.json"
+    },
+    {
+      "id": "metadata.file.build-info.txt.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a36\\work\\p93-a36\\stale_owner_meta\\build-info.txt"
+    },
+    {
+      "id": "metadata.file.reproduce.sh.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a36\\work\\p93-a36\\stale_owner_meta\\reproduce.sh"
+    },
+    {
+      "id": "metadata.file.SHA256SUMS.txt.present",
+      "status": "PASS",
+      "detail": "C:\\dgps4-a36\\work\\p93-a36\\stale_owner_meta\\SHA256SUMS.txt"
+    }
+  ],
+  "facts": {
+    "metadata_dir": "C:\\dgps4-a36\\work\\p93-a36\\stale_owner_meta"
+  }
+}
