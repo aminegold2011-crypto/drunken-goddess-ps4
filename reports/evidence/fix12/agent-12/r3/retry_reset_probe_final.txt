@@ -1,0 +1,21 @@
+
+RETRY_PROBE BLOCKED_418 before_resets=0 resets=1 saves=2 lp=0 max_lp=0 alc=0 coin=77 fam_won=0
+RETRY_PROBE BLOCKED_418 | reset_progress_for_new_game | K[40] @1252 lp=0
+RETRY_PROBE BLOCKED_418 | retry_reset_state | ResetProgressForNewGame 0x144e106f0 branch=Blocked returned=false continue_1b7=false block_1d4=false block_1b5=false
+RETRY_PROBE PENDING_TOKEN_1B0 before_resets=0 resets=1 saves=2 lp=0 max_lp=0 alc=0 coin=77 fam_won=0
+RETRY_PROBE PENDING_TOKEN_1B0 | reset_progress_for_new_game | K[40] @1252 lp=0
+RETRY_PROBE PENDING_TOKEN_1B0 | retry_reset_state | ResetProgressForNewGame 0x144e106f0 branch=PendingToken1b0 returned=true continue_1b7=false block_1d4=false block_1b5=false
+RETRY_PROBE RESTORED_LAST_BATTLE before_resets=0 resets=1 saves=2 lp=0 max_lp=0 alc=0 coin=77 fam_won=0
+RETRY_PROBE RESTORED_LAST_BATTLE | reset_progress_for_new_game | K[40] @1252 lp=0
+RETRY_PROBE RESTORED_LAST_BATTLE | retry_reset_state | ResetProgressForNewGame 0x144e106f0 branch=RestoredLastBattle returned=true continue_1b7=false block_1d4=false block_1b5=true
+RETRY_PROBE CONSUMED_CONTINUE before_resets=0 resets=1 saves=2 lp=0 max_lp=0 alc=0 coin=77 fam_won=0
+RETRY_PROBE CONSUMED_CONTINUE | reset_progress_for_new_game | K[40] @1252 lp=0
+RETRY_PROBE CONSUMED_CONTINUE | retry_reset_state | ResetProgressForNewGame 0x144e106f0 branch=ConsumedContinue returned=true continue_1b7=true block_1d4=false block_1b5=false
+RETRY_PROBE CHALLENGE_3F0 before_resets=0 resets=1 saves=2 lp=0 max_lp=0 alc=0 coin=77 fam_won=0
+RETRY_PROBE CHALLENGE_3F0 | reset_progress_for_new_game | K[40] @1252 lp=0
+RETRY_PROBE CHALLENGE_3F0 | retry_reset_state | ResetProgressForNewGame 0x144e106f0 branch=Challenge returned=true continue_1b7=false block_1d4=true block_1b5=false
+RETRY_PROBE CLEARED_NEW_GAME before_resets=0 resets=1 saves=2 lp=0 max_lp=0 alc=0 coin=77 fam_won=0
+RETRY_PROBE CLEARED_NEW_GAME | reset_progress_for_new_game | K[40] @1252 lp=0
+RETRY_PROBE CLEARED_NEW_GAME | retry_reset_state | ResetProgressForNewGame 0x144e106f0 branch=ClearedToNewGame returned=true continue_1b7=false block_1d4=false block_1b5=false
+Summary: 70/70 tests passed, 0 failed checks
+

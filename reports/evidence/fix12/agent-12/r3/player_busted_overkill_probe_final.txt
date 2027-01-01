@@ -1,0 +1,15 @@
+
+[ RUN  ] a12_local_probe_player_busted_overkill_gate
+PROBE BOTH_BUST_17_6 coin=128
+PROBE BOTH_BUST_17_6 | overkill | Cheer | player=17/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=34
+PROBE BOTH_BUST_17_6 | busted_select | Cheer | isBustedPlayer=true isBustedBartender=true
+PROBE BOTH_BUST_17_6 | victory_coin | BustBoth | base=123 coins=123 resolved=true unresolved=
+PROBE BOTH_BUST_17_6 | add_coin | BustBoth | amount=123 coin=5->128
+PROBE FAM_ONLY_BUSTED coin=110
+PROBE FAM_ONLY_BUSTED | overkill | Cheer | player=8/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=25
+PROBE FAM_ONLY_BUSTED | busted_select | Cheer | isBustedPlayer=false isBustedBartender=true
+PROBE FAM_ONLY_BUSTED | victory_coin | BustBartender | base=105 coins=105 resolved=true unresolved=
+PROBE FAM_ONLY_BUSTED | add_coin | BustBartender | amount=105 coin=5->110
+[  OK  ] a12_local_probe_player_busted_overkill_gate
+Summary: 70/70 tests passed, 0 failed checks
+
