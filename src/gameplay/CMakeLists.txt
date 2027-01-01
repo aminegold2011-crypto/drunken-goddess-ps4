@@ -157,6 +157,7 @@ if(TARGET dg_core_state AND TARGET dg_bar_rules AND TARGET dg_scoring
   add_library(dg_gameplay_session STATIC
     main_game_session.cpp
     story_script_runner.cpp
+    story_event_bridge.cpp
     p16_agent12_fam_session.cpp
     p16_agent37_fam_session.cpp
   )

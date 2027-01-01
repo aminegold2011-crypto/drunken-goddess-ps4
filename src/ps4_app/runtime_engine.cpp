@@ -28,6 +28,7 @@
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
 #include "gameplay/search_runtime.h"
+#include "gameplay/story_event_bridge.h"
 #include "gameplay/story_script_runner.h"
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
@@ -801,6 +802,26 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
       status.gameplay_script_faults = faults;
       status.gameplay_script_show_overkill_bonus_commands =
           show_overkill_commands;
+      // fix12 R2-3: route the decoded OutputEvents recorded by every
+      // execution through the EventRouter so the bound RuntimeDialogue/
+      // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
+      // (instead of the events being stored only as per-execution data).
+      if (event_router && story_state) {
+        const dg::gameplay::session::StoryEventRouteSummary routed =
+            dg::gameplay::session::route_script_events(
+                script_runner->executions(), *event_router);
+        status.gameplay_script_events = routed.events_dispatched;
+        status.gameplay_script_events_routed = routed.routed_events;
+        status.gameplay_script_events_unrouted = routed.unrouted_events;
+        status.gameplay_endings_recorded = routed.count_kind("achieve_ending");
+        status.gameplay_ending_shows = routed.count_kind("show_ending");
+        status.gameplay_ending_hides = routed.count_kind("hide_ending");
+        status.gameplay_bgm_plays = routed.count_kind("play_bgm");
+        status.gameplay_bgm_stops = routed.count_kind("stop_bgm");
+        status.gameplay_se_plays = routed.count_kind("play_se");
+        status.gameplay_dialogue_events = routed.count_category("dialogue");
+        status.gameplay_wait_events = routed.count_category("wait");
+      }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
           20261229, std::move(session_policies));
