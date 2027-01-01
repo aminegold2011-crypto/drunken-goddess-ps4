@@ -1,0 +1,116 @@
+{
+  "schema": "dg-par14-agent31-spot-rechecks-v1",
+  "agent": 31,
+  "task": "par14",
+  "candidate": {"ref": "origin/agent-2/p95", "commit": "a520f1f10b4615923f5560f90e2937974afea171", "worktree_dirty": false},
+  "note": "Independent spot re-checks of repo-tip claims on candidate a520f1f1; complementary to a59 P14-D items (par04 enum/levels pins, par06/p20 drift, par03 scoring) and fix08 (agent-2 @ adf1a649 stale-pin list).",
+  "checks": [
+    {
+      "id": "p87_levels_json_pin_drift",
+      "tool": "python tools/gameplay/p87_fam_level_conformance.py",
+      "exit_code": 1,
+      "expected_levels_json_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+      "actual_levels_json_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+      "actual_levels_json_bytes": 31352,
+      "output": "p87_fam_level_conformance: FAIL: source hash changed for data/gameplay/levels.json: expected a5c8bc3e..., got 51dc316c...",
+      "related": {
+        "tool": "python tools/gameplay/p87_agent43_level_state_vectors.py",
+        "exit_code": 1,
+        "output": "data/gameplay/levels.json hash changed: 51dc316c... != a5c8bc3e..."
+      },
+      "cause": "commit 393df311 p95 owner refreshed data/gameplay source pins (content unchanged); p87 python tools still pin old hash"
+    },
+    {
+      "id": "p87_agent1_wiring_pins",
+      "tool": "python tools/gameplay/p87_agent1_state_contract_verify.py",
+      "exit_code": 1,
+      "catalog_checks": 998, "catalog_mismatches": 0,
+      "dossier_checks": 837, "dossier_mismatches": 0,
+      "invariant_checks": 3800, "invariant_mismatches": 0,
+      "model_parity_checks": 4948, "model_parity_mismatches": 0,
+      "wiring_ok": false,
+      "stale_wiring_pins": [
+        {"file": "CMakeLists.txt", "expected": "a461781d529fb384468823855ca3d94adeebc9043c2a9403e69acc0a5c6e92a6", "actual": "53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327"},
+        {"file": "src/gameplay/CMakeLists.txt", "expected": "e119dd2390582e520f8a122bec178bf5da53ab8386654a49b7e4d2aab03f2bd6", "actual": "6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018"},
+        {"file": "src/gameplay/main_game_session.cpp", "expected": "fc8a2f4f406a6a07bcd93946a017392570573e3b88d2d659a64a98885ac0a34c", "actual": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f"},
+        {"file": "src/gameplay/main_game_session.h", "expected": "e155387b71150bee04b319f27213854d416d43be131a89c129488c1110938bca", "actual": "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024"},
+        {"file": "tests/gameplay/CMakeLists.txt", "expected": "11968dbe05e28fc39adc2744654c3e1b9316f5e2bf029ec095ae0c07ded9e85b", "actual": "f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71"}
+      ],
+      "note": "p87_agent41_verify.py was also invoked without --build-dir and reported only 'native.build_dir no --build-dir supplied' (not counted as a stale pin)."
+    },
+    {
+      "id": "p34_ps4_build_evidence_source_pin",
+      "evidence": "analysis/perf/p34_ps4_build_evidence.json",
+      "evidence_source": {"path": "src/render/software_backend.cpp", "bytes": 33475, "sha256": "80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc"},
+      "actual_source": {"path": "src/render/software_backend.cpp", "bytes": 33526, "sha256": "7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8"},
+      "match": false,
+      "note": "p95 report states p34 python tests are 46/47 due to this stale source pin; pytest is not installed on this RDP so the suite was not re-run, the underlying pin mismatch was verified directly."
+    },
+    {
+      "id": "compile_story_check",
+      "command": "python tools/assets/compile_story.py --check",
+      "exit_code": 1,
+      "mismatches": [
+        {"file": "analysis/gameplay/story_bundle.json", "expected": {"bytes": 3475630, "sha256": "1292aaaacbbabaf3e603d487d46e1733ceef5126f79f1679a396d8a8879f8257"}, "actual": {"bytes": 3475630, "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"}},
+        {"file": "analysis/gameplay/story_index.json", "expected": {"bytes": 262850, "sha256": "b90cff5c3375bf5ba866f3840e73c236c0176d93fbc6d0fade897971c6e59d4a"}, "actual": {"bytes": 262850, "sha256": "b587603b503f92cd66dabf75470ac3494784f61a11828e56a2deffaf665be7f8"}}
+      ]
+    },
+    {
+      "id": "bom_run_config",
+      "path": "analysis/parity/p89_live_capture_a34/run_config.json",
+      "bytes": 963,
+      "sha256": "f3fb2af3d8afb51584ae950ce4797e1f2172ac5a8367810c996efd824076b562",
+      "first4_hex": "efbbbf7b",
+      "strict_utf8_json": "FAIL JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "utf8_sig_json": "OK",
+      "match_claim": true
+    },
+    {
+      "id": "repo_tip_prepared_movies_manifest",
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "bytes": 165744,
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "p95_report_claim": "repo tip is 1df0c144... (165,744 B) vs canonical PKG 370f53cf... (292,017 B)",
+      "local_verification": "repo-tip hash verified; canonical PKG copy not present on this RDP so 370f53cf could not be re-hashed locally (covered by agent-5 P14-C with fresh PKG download)"
+    },
+    {
+      "id": "tag_ancestry",
+      "tag": "ps4-fake-pkg-v2.1",
+      "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "is_ancestor_of_5ad3c14a": false,
+      "is_ancestor_of_d8d0a25f": true,
+      "5ad3c14a_is_ancestor_of_candidate_HEAD": true,
+      "commands": ["git merge-base --is-ancestor ps4-fake-pkg-v2.1 5ad3c14a -> exit 1", "git merge-base --is-ancestor ps4-fake-pkg-v2.1 d8d0a25f -> exit 0", "git merge-base --is-ancestor 5ad3c14a HEAD -> exit 0"]
+    },
+    {
+      "id": "release_gate_evidence_staleness",
+      "final_verdict": {"path": "analysis/release_gate/final_verdict.json", "last_commit": "f32138b4", "last_commit_date": "2026-12-30 15:44:04 +0000", "generated_utc": "2026-12-30T15:41:38Z", "verdict_status": "BLOCKED"},
+      "components": {"path": "analysis/release_gate/final/components.json", "tree_label": "p95-owner-4bf6eace", "candidate_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49", "generated_utc": "2027-01-01T01:17:33Z", "total": 13, "status_counts": {"PASS": 4, "FAIL": 4, "BLOCKED": 5}},
+      "truth_gate": {"path": "analysis/release_gate/final/truth_gate.json", "generated_utc": "2027-01-01T01:40:52Z", "tree_head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49", "dirty": true},
+      "signoff_at_candidate": {"path": "docs/ps4/release_signoff.md", "sha256": "fa7b77aa500b231d5324a66973d1498fa477dbea9bfdad4605510ae73662219d"},
+      "claim_match": "final_verdict/components/truth_gate are not from candidate tip a520f1f1; truth_gate tree head is 4bf6eace09bed2e67c4a5e47717a58f98bb63a49 with dirty=true"
+    },
+    {
+      "id": "docs_parity_playthrough_stale_pins",
+      "path": "docs/parity_playthrough.md",
+      "pattern": "8b579471|99102|\\b732\\b|5752|7a3a1ba2|f142f4|559",
+      "matching_lines": 20,
+      "note": "matches fix08 agent-2 count of 23 lines including other stale tokens; count above uses this narrower pattern"
+    },
+    {
+      "id": "hardcoded_559_literal",
+      "path": "src/playthrough/playthrough.cpp",
+      "line": 1449,
+      "code_fragment": "\" (559-entry reference trace hash \" + session_trace_hash +",
+      "fresh_trace_header_text": "bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash be9a6e1aeb039f74)",
+      "fresh_summary_session_entries": 560,
+      "note": "stale hardcoded count in trace header evidence; fix08 agent-2 flagged that fixing this literal changes trace sha and must happen before regenerating goldens"
+    }
+  ],
+  "coverage_limitations": [
+    "No canonical/interim PKG, eboot.bin or extracted payload present on this RDP (recursive *.pkg search under C:/dgps4-cache found none), so P14-C package/extract/eboot claims were not re-run locally; agent-5 P14-C covers fresh PKG verification.",
+    "Decoded audio WAV tree and ffmpeg/OpenH264 tooling are not present on this RDP; audio check is limited to cue-table regeneration (--check OK) and fresh 14 audio trace records being identical to committed trace (both sourced from the same regenerated cue table).",
+    "pytest is not installed; p34 unit suite not re-run (source-pin mismatch verified directly instead).",
+    "No Orbis toolchain and no PS4 console; PS4 hardware gates remain PENDING."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "dg-par14-agent31-p20-fresh-evidence-v1",
+  "agent": 31,
+  "task": "par14",
+  "rows": ["P95-22", "P93-40 p20 acceptance/regression verifier slice"],
+  "candidate": {
+    "ref": "origin/agent-2/p95",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+    "worktree": "C:/dgps4-a31/work/par14-cand",
+    "dirty": false,
+    "merged": ["p93 d8d0a25f/agent-51/p93", "p95 assembly incl. p16 search ed674676 and p87 168298e0 (merge 534cdf28)"],
+    "canonical_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "canonical_pkg_bytes": 2784952320
+  },
+  "toolchain": {
+    "compiler": "MinGW g++ 14.2.0 (C:/mingw64/bin)",
+    "cmake": "3.31.6",
+    "generator": "Ninja",
+    "configure": "cmake -S C:/dgps4-a31/work/par14-cand -B C:/dgps4-a31/work/par14-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON",
+    "build": "cmake --build C:/dgps4-a31/work/par14-build --parallel 8 (658 steps, rc 0)",
+    "ctest": "ctest --test-dir C:/dgps4-a31/work/par14-build --parallel 8 --output-on-failure",
+    "ctest_result": {"rc": 0, "passed": 198, "failed": 0, "total": 198, "seconds": 19.54}
+  },
+  "fresh_binary": {
+    "path": "C:/dgps4-a31/work/par14-build/bin/dg_playthrough.exe",
+    "bytes": 5894406,
+    "sha256": "3fdc9528ab0371b9dd266a433156dfd61734e58c65bc30af94514b11a1c76561"
+  },
+  "fresh_runs": {
+    "command": "dg_playthrough.exe --repo-root C:/dgps4-a31/work/par14-cand --out <run-dir> --trace <run-dir>/trace.jsonl --summary <run-dir>/summary.json",
+    "runs": [
+      {
+        "run": 1,
+        "exit_code": 0,
+        "stdout": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 trace=...trace.jsonl",
+        "trace_bytes": 99258,
+        "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+        "summary_bytes": 2189,
+        "summary_sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+      },
+      {
+        "run": 2,
+        "exit_code": 0,
+        "stdout": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 trace=...trace.jsonl",
+        "trace_bytes": 99258,
+        "trace_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+      }
+    ],
+    "identical_runs": true,
+    "record_counts": {"header": 1, "state": 74, "save": 8, "event": 558, "video": 2, "input": 39, "ui": 32, "audio": 14, "score": 4, "summary": 1},
+    "summary_counters_fresh": {
+      "records": 733,
+      "body_records": 731,
+      "final_tick": 2674,
+      "session_entries": 560,
+      "session_trace_hash": "be9a6e1aeb039f74",
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "save_system_bytes": 1869,
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "save_settings_bytes": 464,
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "audio_cue_records": 14,
+      "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+    },
+    "save_files_on_disk": {
+      "save_state/GameData.sav": {"bytes": 4623, "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"},
+      "save_state/SystemData.sav": {"bytes": 1869, "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"},
+      "save_state/GameUserSettings.ini": {"bytes": 464, "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"}
+    }
+  },
+  "committed_reference_on_candidate": {
+    "reference_trace": {"path": "analysis/parity/p20_full_playthrough.trace.jsonl", "bytes": 99102, "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8", "records": 732},
+    "trace_golden": {"path": "analysis/parity/p20_trace_golden.json", "bytes": 2595, "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"},
+    "acceptance_run": {"path": "analysis/parity/p20_agent31_full_run_acceptance.json", "bytes": 10041, "sha256": "aa63b97d10e0d95f175103c128e7c185b82aeb801c5e25514936123f1bd1c133"}
+  },
+  "fresh_vs_committed_drift": {
+    "ops": 11,
+    "differences": [
+      {"kind": "header", "detail": "header evidence text hash changes (session trace hash f142f4eacaa64e57 -> be9a6e1aeb039f74); hardcoded '559-entry' literal remains at src/playthrough/playthrough.cpp:1449 while summary session_entries=560"},
+      {"kind": "event_insert", "detail": "new level_runtime event tick=2571 detail='level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false' (from p87 wiring 168298e0); event count 557 -> 558"},
+      {"kind": "event_change", "detail": "6 Fam drink events at ticks 2575,2580,2585,2590,2596,2601 now show intoxication denominator 6 instead of 14 (per-round FamAlcoholMax; Busted 118/6 at tick 2590)"},
+      {"kind": "save_digest", "detail": "GameData save tick 2651 and load tick 2671: 5752 B 7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7 -> 4623 B 7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851; SystemData and settings digests unchanged"},
+      {"kind": "summary", "detail": "records 732->733, body_records 730->731, session_entries 559->560, session_trace_hash f142f4eacaa64e57->be9a6e1aeb039f74, save_profile_bytes/sha changed"}
+    ],
+    "audio_records_old_vs_fresh": {"count": 14, "identical": true},
+    "attribution": "p16 search merge ed674676 (search_runtime/collection) + p87 runtime wiring 168298e0 (merge 534cdf28) changed profile/session output since commit 48388701; agent-2 fix08 (agent-2/help-fix08 @ adf1a649) and agent-59 P14-D item (2) also cover the stale p20 pins"
+  },
+  "tool_results": [
+    {"command": "python tools/parity/p20_trace_tool.py validate --trace <fresh>", "exit_code": 0, "result": "PASS trace=trace.jsonl sha256=47417b66... bytes=99258 records=733 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"},
+    {"command": "python tools/parity/p20_trace_tool.py determinism --trace <run1> --trace <run2>", "exit_code": 0, "result": "PASS determinism runs=2 identical=true sha256=47417b66... bytes=99258 records=733"},
+    {"command": "python tools/parity/p20_trace_tool.py check-golden --trace <fresh> --golden analysis/parity/p20_trace_golden.json", "exit_code": 1, "result": "FAIL: trace_sha256/trace_bytes/records/record_counts/cues/save_load differ from golden 8b579471... (732 rec, 99102 B)"},
+    {"command": "python tools/parity/p20_agent31_acceptance.py check --trace <fresh>", "exit_code": 0, "result": "PASS (dg-p20-acceptance-check-v1): schema, canonical_bytes, source_port, summary_ok, header_screens_all, state_screens_all, first_state_boot, cues_all, save_load_roundtrip all ok"},
+    {"command": "python tools/parity/p20_agent31_acceptance.py check-golden --trace <fresh> --golden <embedded baseline from p20_agent31_full_run_acceptance.json>", "exit_code": 1, "result": "FAIL: trace_sha256, trace_bytes, record_count, record_counts(event), cues_present(event), save_load_pairs (GameData changed)"},
+    {"command": "python tools/parity/p20_agent31_acceptance.py run --runner-cmd [dg_playthrough ...] --runs 2", "exit_code": 0, "result": "PASS 2 runs identical=true sha256=47417b66... bytes=99258"},
+    {"command": "python tools/parity/p20_agent31_acceptance.py golden --trace <fresh> --out reports/evidence/par14/agent-31/p20_candidate_a520f1f1_acceptance_golden.json", "exit_code": 0, "result": "golden written sha256=47417b66... bytes=99258 records=733 (evidence only; owner refresh required)"},
+    {"command": "python tools/parity/p20_trace_tool.py golden --trace <fresh> --out-golden reports/evidence/par14/agent-31/p20_candidate_a520f1f1_trace_golden.json", "exit_code": 0, "result": "golden written label=trace.jsonl sha256=47417b66... bytes=99258 records=733 (evidence only)"},
+    {"command": "python tools/parity/p20_agent9_host_integration_check.py --repo ... --playthrough-exe ... --boot-harness-exe ... --work-dir ... --build-dir ... --out ...", "exit_code": 0, "result": "PASS checks=10 failed=[] skipped=[] gaps=[] trace_sha256=47417b66... records=733"},
+    {"command": "python tools/qa/p20_agent35_acceptance_audit.py --repo-root ... --binary ... --work-dir ... --out ... --json", "exit_code": 2, "result": "verdict=FAIL; hard_checks 19/20 ok; sole failure deliverables.reference_trace_and_golden: reference_trace_sha=8b579471... trace_sha=47417b66... golden_sha=8b579471...; run.deterministic ok; recovered.module_linkage ok (missing_libs=[] forbidden=[]); save_format.recovered_p73_gvas_ini=true; gaps unchanged (eventscript_vm_not_linked high, post_title_stages_have_no_input_records medium, hand_authored_stage_transitions medium, ...)"},
+    {"command": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace <fresh> --session-trace-hash be9a6e1aeb039f74", "exit_code": 1, "result": "checks passed 78/79; FAIL session.entries expected 559 got 560"},
+    {"command": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace <fresh> --session-trace-hash f142f4eacaa64e57", "exit_code": 1, "result": "checks passed 77/79; FAIL session.entries expected 559 got 560; FAIL session.trace_hash expected f142f4eacaa64e57 got be9a6e1aeb039f74"},
+    {"command": "python tools/parity/p20_build_av_cue_table.py --check", "exit_code": 0, "result": "OK analysis/parity/p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"}
+  ],
+  "save_format_vs_original_fixture": {
+    "fresh_GameData_sav": {"bytes": 4623, "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851", "codec_roundtrip": "ROUNDTRIP_OK generic + TYPED_ROUNDTRIP_OK class=/Script/Bacchus.BCS_SaveGame unknown=0"},
+    "fresh_SystemData_sav": {"bytes": 1869, "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071", "codec_roundtrip": "ROUNDTRIP_OK generic + TYPED_ROUNDTRIP_OK class=/Script/Bacchus.BCS_SystemSaveGame unknown=0"},
+    "original_fixture": {"path": "tests/gameplay/save_vectors/bcs_savegame_default.sav", "bytes": 1763, "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2", "codec_roundtrip": "ROUNDTRIP_OK generic + TYPED_ROUNDTRIP_OK class=/Script/Bacchus.BCS_SaveGame unknown=0"},
+    "header_equal": true,
+    "header": {"file_version": 3, "ue4_version": 522, "ue5_version": 1018, "engine_major": 5, "engine_minor": 8, "engine_patch": 4, "engine_changelist": 58902052, "engine_branch": "++UE5+Release-5.8", "custom_version_format": 3, "custom_version_count": 83, "class_name": "/Script/Bacchus.BCS_SaveGame"},
+    "class_leading_byte": 0,
+    "trailer_hex": "00000000",
+    "value_key_count": {"original": 46, "fresh": 46, "same_set": true},
+    "value_order_same": false,
+    "value_order_note": "fresh GameData.sav serializes same 46 property names in a different order than the shipped default fixture (fresh begins SaveDataVersion, UnlockedDrinkIDs, Coins, ...; fixture begins SaveDataVersion, ClearRoundIndex, GameLevel, ...); UE property tags are name-keyed, codec round-trips byte-exact",
+    "fresh_SaveDataVersion": 3,
+    "original_default_SaveDataVersion": 0
+  },
+  "original_vs_port": {
+    "original_exe": {"path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe", "bytes": 151393064, "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"},
+    "original_launcher": {"path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK.exe", "bytes": 736048, "sha256": "dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a"},
+    "original_paks": {
+      "utoc": {"bytes": 849459, "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"},
+      "ucas": {"bytes": 390163568, "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"}
+    },
+    "original_reference_captures": {
+      "p02.full_flow": {"records": 178, "types": {"header": 1, "state": 15, "screenshot": 32, "input": 24, "event": 105, "summary": 1}, "screens": ["bar_round", "boot", "cutscene", "load", "menu", "pause", "result", "search", "settings", "title"], "gate": false},
+      "p49.boot_title": {"records": 32, "types": {"header": 1, "state": 6, "screenshot": 13, "event": 9, "input": 2, "summary": 1}, "screens": ["boot", "cutscene", "menu", "settings", "title"], "gate": false},
+      "p49.late_flow": {"records": 106, "types": {"header": 1, "input": 8, "event": 65, "state": 10, "screenshot": 21, "summary": 1}, "screens": ["bar_round", "cutscene", "menu", "pause", "result", "search", "settings", "title"], "gate": false}
+    },
+    "port_trace": {"screens_header": ["boot", "title", "menu", "bar_round", "gameplay", "search", "result", "save", "load", "settings", "pause", "video"], "state_screens": ["bar_round", "boot", "gameplay", "load", "menu", "pause", "result", "save", "search", "settings", "title", "video"], "types": {"header": 1, "state": 74, "save": 8, "event": 558, "video": 2, "input": 39, "ui": 32, "audio": 14, "score": 4, "summary": 1}},
+    "screen_comparison": {
+      "original_union_screens": ["bar_round", "boot", "cutscene", "load", "menu", "pause", "result", "search", "settings", "title"],
+      "missing_in_port": ["cutscene"],
+      "port_only_screens": ["gameplay", "save", "video"],
+      "note": "port trace has zero cutscene screen states; video is modelled as play/end video cues at ticks 56 and 2489 (T_PRERENDER_OP_EN, duration_ticks 2433). Original captures carry screenshot records (32/13/21); port emits no pixels/screenshot records and projects audio cues instead (14 audio records) from original recovered cue table."
+    },
+    "input_comparison": {
+      "original_p02_input_records": 24,
+      "original_p02_note": "interactive inputs span full flow (keyboard ENTER/W etc. over boot/title/menu/bar_round/search; capture ended in search)",
+      "port_input_records": 39,
+      "port_note": "all 39 port input records are in tick < 2550 boot_harness prefix; menu/bar_round/search/result/save/load stages have no input records (agent35 gap post_title_stages_have_no_input_records)"
+    },
+    "cue_table": {"path": "analysis/parity/p20_av_cue_table.json", "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052", "bytes": 25213, "scripts": 50, "entries": 109, "play_bgm": 27, "play_se": 82, "regenerates_byte_identically": true},
+    "original_crossreview": {"command": "python tools/gameplay/p95_agent1_original_crossreview.py", "exit_code": 0, "summary": "PASS pass=14 warn=2 fail=0 total=16", "highlights": ["exe.identity size=151393064 sha256=9c657b78...", "exe.real_body_pins 8/8", "exe.function_entry_bytes 5/5", "cooked.fam_skills_vs_dossier 19/19 issues=0", "cooked.game_levels_vs_dossier_runtime levels=5 rounds=111 items=51 combos=30 issues=0", "data_repro.source_pins stale-pin datasets=0", "data_repro.compile_semantics fresh compile rc=0 diffs=0", "code.no_synthetic_victory_coin_hook", "code.session_recovered_wiring 8/8"], "warns": ["code.level_advance_and_rule_change_cost_wiring (game_level_index stays 1; rule-change cost never charged)", "code.reroll_cost_rule_multiplier_layer (MultiplyCostCoin layered after native GetRerollCost; price_scale stays 1.0)"]}
+  },
+  "verdict": {
+    "p20_host_acceptance_fresh": "PASS (deterministic, 10/10 required screens, 6/6 cue types, 3/3 save/load digest pairs, 198/198 ctest)",
+    "committed_p20_reference_and_audits": "STALE/FAIL on candidate a520f1f1 (trace golden, agent31 baseline, agent35 audit 19/20, agent47 audit 78/79) - owner/fix08 refresh required",
+    "original_parity": "PARTIAL: header/format/cue-table/exe pins match original evidence; cutscene screen + interactive post-title inputs + EventScript VM linkage + pixels remain gaps (reference captures gate=false)",
+    "release_verdict": "BLOCKED (host-only; canonical PKG not re-verified on this RDP; 0/12 console gates pending)"
+  }
+}
