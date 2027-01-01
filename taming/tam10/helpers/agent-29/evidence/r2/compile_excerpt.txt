@@ -1,0 +1,35 @@
+tam10 agent-29 round-2 independent verification (2027-01-01)
+verified branch: origin/agent-9/tam10 @ 9666764192ece8a4a756bc25f46fcdb88ac0b04e
+helper branch: agent-29/help-tam10 @ f5370204ff7786730235e310db60a1ab26ff5075
+
+# baseline (raw pass5 combined, 388 sources, 167 refs)
+python C:\taming\tools\compile_real.py --src C:\taming\combined --log C:\taming\r2\r2_before.log --json C:\taming\r2\r2_before.json
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13968, "files_with_errors": 139, "files_zero_error": 249, "files_zero_error_zero_markers": 226}
+markers_total: 27540
+
+# owner branch overlay (combined + 12 overrides from origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e)
+python C:\taming\tools\compile_real.py --src C:\taming\ver29_r2_owner --log C:\taming\r2\r2_owner_after.log --json C:\taming\r2\r2_owner_after.json
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13127, "files_with_errors": 128, "files_zero_error": 260, "files_zero_error_zero_markers": 238}
+markers_total: 26122
+delta: errors -841, markers -1418, files_with_errors -11, zero_error +11, zero_error_zero_markers +12
+changed files: 12 (exactly the 12 targets; non-target diffs: 0)
+all 12 targets 0 errors / 0 markers: True
+
+# a11 AOM variant (optional IL-fidelity follow-up)
+override sha256 1d8bf4f8a465b684eb966c04a46d76144e6bed50653cafe7b687a9fac6e0a13a (54201 B / 2090 lines)
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13127, "files_with_errors": 128, "files_zero_error": 260, "files_zero_error_zero_markers": 238}
+markers_total: 26122; per-file maps identical to owner branch: True
+
+# per-file target delta (combined baseline -> owner branch overlay)
+  ActionOrderManager.cs                                err  264->0    mk  400->0   
+  ArinIdleTalk.cs                                      err    5->0    mk   34->0   
+  CharacterInteractionMenu.cs                          err   71->0    mk  103->0   
+  ConfirmWindowManager.cs                              err    8->0    mk    6->0   
+  LockerMiniGame/WomenRoomGate.cs                      err   42->0    mk   77->0   
+  MTimingBar.cs                                        err  278->0    mk  357->0   
+  Reception/Controllers/CommandRegistry.cs             err   46->0    mk  186->0   
+  Reception/Controllers/DanaController.cs              err   45->0    mk   57->0   
+  Reception/Controllers/OrderMenuBuilder.cs            err    3->0    mk   29->0   
+  Reception/Data/CommandDefinition.cs                  err    0->0    mk    2->0   
+  Reception/UI/CommandBox.cs                           err   70->0    mk  144->0   
+  Reception/Utils/DanaVoiceManager.cs                  err    9->0    mk   23->0   

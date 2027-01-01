@@ -1,0 +1,142 @@
+{
+ "schema": "tam10-agent29-round2-manifest-v1",
+ "helper": "agent-29",
+ "helper_branch": "agent-29/help-tam10",
+ "helper_base_commit": "f5370204ff7786730235e310db60a1ab26ff5075",
+ "verified_branch": "origin/agent-9/tam10",
+ "verified_commit": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+ "previous_owner_commit": "7a5a3db55ab6c4f941974713b37442d4bf30f78a",
+ "overlay_files": [
+  {
+   "rel": "ActionOrderManager.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "bytes": 53313,
+   "lines": 2078,
+   "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927"
+  },
+  {
+   "rel": "ArinIdleTalk.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+   "bytes": 2571,
+   "lines": 125,
+   "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac"
+  },
+  {
+   "rel": "CharacterInteractionMenu.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "bytes": 12098,
+   "lines": 511,
+   "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923"
+  },
+  {
+   "rel": "ConfirmWindowManager.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+   "bytes": 4872,
+   "lines": 181,
+   "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2"
+  },
+  {
+   "rel": "LockerMiniGame/WomenRoomGate.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+   "bytes": 16878,
+   "lines": 634,
+   "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679"
+  },
+  {
+   "rel": "MTimingBar.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+   "bytes": 11032,
+   "lines": 400,
+   "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271"
+  },
+  {
+   "rel": "Reception/Controllers/CommandRegistry.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+   "bytes": 10365,
+   "lines": 219,
+   "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361"
+  },
+  {
+   "rel": "Reception/Controllers/DanaController.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+   "bytes": 25651,
+   "lines": 1114,
+   "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f"
+  },
+  {
+   "rel": "Reception/Controllers/OrderMenuBuilder.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+   "bytes": 9524,
+   "lines": 317,
+   "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9"
+  },
+  {
+   "rel": "Reception/Data/CommandDefinition.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+   "bytes": 796,
+   "lines": 43,
+   "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40"
+  },
+  {
+   "rel": "Reception/UI/CommandBox.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/CommandBox.cs",
+   "bytes": 19701,
+   "lines": 791,
+   "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c"
+  },
+  {
+   "rel": "Reception/Utils/DanaVoiceManager.cs",
+   "source_ref": "origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+   "source_path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+   "bytes": 3767,
+   "lines": 178,
+   "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e"
+  }
+ ],
+ "artifacts": {
+  "audit_redflags.md": {
+   "bytes": 9813,
+   "sha256": "b71d2056c430e5f5ce6ae38a5f142001f3b5231c61ee2b433db558c28b8cd7bf"
+  },
+  "compile_after_a11_variant.json": {
+   "bytes": 19544,
+   "sha256": "d0baa3fedf3dfcc40fe8ae188d9ba5d7d5baf1694c3ebcacb37120c9fbbed4a1"
+  },
+  "compile_after_owner_branch.json": {
+   "bytes": 19544,
+   "sha256": "5e85510b4f9bc86ce6bb924f397388c002f9f9297889d01cd5114fcc7207e2f7"
+  },
+  "compile_before_combined.json": {
+   "bytes": 20021,
+   "sha256": "9a174778bd1007032823e536dccf658c41a8db9d9dc8537e9d903cdd8ed5fef7"
+  },
+  "compile_excerpt.txt": {
+   "bytes": 2694,
+   "sha256": "711aa8a92b69adc38bf3344308ebcc266a7563d4db05c796839fe399d8c18160"
+  },
+  "NOTES.md": {
+   "bytes": 5381,
+   "sha256": "2311396e9cef9a66c1a5725b52d49d669c9c134ca4fc8a4fc53c376b5b8f1030"
+  },
+  "overlay_manifest.json": {
+   "bytes": 4182,
+   "sha256": "f19d18afa54badcd9352ca9d59abb4f0eeb63a172a7ab7ad0225664677fceef6"
+  },
+  "verification.json": {
+   "bytes": 6769,
+   "sha256": "da3dfa849a352c9b9fbf2f042010fce4d872725464f538ac1a2d8b3303558f4e"
+  }
+ },
+ "notes": "overlay_manifest.json lists the 12 files extracted from origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e; compile_*.json are raw compile_real.py JSON outputs; verification.json cross-checks owner evidence/verify.json vs independent compile"
+}

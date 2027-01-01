@@ -1,0 +1,238 @@
+{
+ "schema": "tam10-agent29-round2-verification-v1",
+ "helper": "agent-29",
+ "helper_branch": "agent-29/help-tam10",
+ "helper_base_commit": "f5370204ff7786730235e310db60a1ab26ff5075",
+ "verified_branch": "origin/agent-9/tam10",
+ "verified_commit": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+ "previous_owner_commit": "7a5a3db55ab6c4f941974713b37442d4bf30f78a",
+ "method": "fresh overlay C:/taming/ver29_r2_owner = raw pass5 C:/taming/combined (388 .cs) + all 12 taming/overrides files extracted from origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e; compiled with python C:/taming/tools/compile_real.py --src C:/taming/ver29_r2_owner --log ... --json ...",
+ "baseline": {
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "zero_error_zero_markers": 226,
+  "markers_total": 27540,
+  "sources": 388,
+  "refs": 167
+ },
+ "after_owner_branch": {
+  "errors": 13127,
+  "files_with_errors": 128,
+  "files_zero_error": 260,
+  "files_zero_error_zero_markers": 238,
+  "markers_total": 26122,
+  "sources": 388,
+  "refs": 167
+ },
+ "delta": {
+  "errors": -841,
+  "files_with_errors": -11,
+  "files_zero_error": 11,
+  "zero_error_zero_markers": 12,
+  "markers_total": -1418
+ },
+ "changed_files": [
+  {
+   "file": "ActionOrderManager.cs",
+   "before_errors": 264,
+   "after_errors": 0,
+   "before_markers": 400,
+   "after_markers": 0
+  },
+  {
+   "file": "ArinIdleTalk.cs",
+   "before_errors": 5,
+   "after_errors": 0,
+   "before_markers": 34,
+   "after_markers": 0
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "before_errors": 71,
+   "after_errors": 0,
+   "before_markers": 103,
+   "after_markers": 0
+  },
+  {
+   "file": "ConfirmWindowManager.cs",
+   "before_errors": 8,
+   "after_errors": 0,
+   "before_markers": 6,
+   "after_markers": 0
+  },
+  {
+   "file": "LockerMiniGame/WomenRoomGate.cs",
+   "before_errors": 42,
+   "after_errors": 0,
+   "before_markers": 77,
+   "after_markers": 0
+  },
+  {
+   "file": "MTimingBar.cs",
+   "before_errors": 278,
+   "after_errors": 0,
+   "before_markers": 357,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/CommandRegistry.cs",
+   "before_errors": 46,
+   "after_errors": 0,
+   "before_markers": 186,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/DanaController.cs",
+   "before_errors": 45,
+   "after_errors": 0,
+   "before_markers": 57,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/OrderMenuBuilder.cs",
+   "before_errors": 3,
+   "after_errors": 0,
+   "before_markers": 29,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Data/CommandDefinition.cs",
+   "before_errors": 0,
+   "after_errors": 0,
+   "before_markers": 2,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/UI/CommandBox.cs",
+   "before_errors": 70,
+   "after_errors": 0,
+   "before_markers": 144,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Utils/DanaVoiceManager.cs",
+   "before_errors": 9,
+   "after_errors": 0,
+   "before_markers": 23,
+   "after_markers": 0
+  }
+ ],
+ "targets": [
+  {
+   "file": "ArinIdleTalk.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "ConfirmWindowManager.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "MTimingBar.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "LockerMiniGame/WomenRoomGate.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "Reception/Controllers/CommandRegistry.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "Reception/Controllers/DanaController.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "Reception/Controllers/OrderMenuBuilder.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "Reception/Data/CommandDefinition.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "Reception/UI/CommandBox.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "Reception/Utils/DanaVoiceManager.cs",
+   "errors": 0,
+   "markers": 0
+  },
+  {
+   "file": "ActionOrderManager.cs",
+   "errors": 0,
+   "markers": 0
+  }
+ ],
+ "non_target_changed": [],
+ "all_targets_zero": true,
+ "conservation": {
+  "target_errors_before_sum": 841,
+  "target_markers_before_sum": 1418,
+  "error_delta_equals_target_sum": true,
+  "marker_delta_equals_target_sum": true
+ },
+ "cross_checks": {
+  "owner_overlay_equals_helper_independent_overlay_388_files": true,
+  "owner_compile_equals_helper_previous_overlay_compile_per_file": true,
+  "matches_owner_work_o8_shape": true,
+  "action_order_manager_override_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+  "action_order_manager_override_sha256_matches_agent29_round1": true,
+  "owner_verify_json_baseline": {
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "zero_error_zero_markers": 226,
+   "markers_total": 27540
+  },
+  "owner_verify_json_after": {
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "zero_error_zero_markers": 238,
+   "markers_total": 26122
+  },
+  "owner_verify_json_matches_independent_compile": true,
+  "owner_verify_json_regression_check": {
+   "other_files_compared": 376,
+   "other_file_error_or_marker_diffs": 0,
+   "passed": true
+  }
+ },
+ "a11_variant": {
+  "description": "Owner overlay with ActionOrderManager.cs replaced by agent-11/help-tam10 override (1D8BF4F8...) = agent-29 CB1C89C8 + 2 IL-backed fixes in GetOrderText/GetOrderBackground (null array must throw NRE at IL_0077, not return null) + HYPOTHESIS comment in GetSelectedParts",
+  "override_sha256": "1d8bf4f8a465b684eb966c04a46d76144e6bed50653cafe7b687a9fac6e0a13a",
+  "override_bytes": 54201,
+  "override_lines": 2090,
+  "compile": {
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238,
+   "markers_total": 26122
+  },
+  "per_file_identical_to_owner_branch": true,
+  "recommendation": "non-blocking IL-fidelity follow-up; owner branch CB1C89C8 satisfies tam10 gate (0/0); agent-11 override is strictly closer to recovered IL on the two array-null branches"
+ },
+ "limitations": [
+  "No original Taming GameAssembly.dll/global-metadata.dat/APK exists on this RDP; IL dumps come from the Cpp2IL-recovered C:/taming/dll/Assembly-CSharp.dll (sha256 2B28D301...).",
+  "No Unity PlayMode or PS4 runtime executed; fixes/audit are static compile + IL analysis only.",
+  "OrderMenuBuilder AddPoseTransitions/AddIfAllowed/IsPoseAllowed switch arms remain unrecoverable from recovered IL (lost jump tables 0x47FBE4/0x47F69C/0x4803A8) -> remains PARTIAL/HYPOTHESIS blocker."
+ ]
+}

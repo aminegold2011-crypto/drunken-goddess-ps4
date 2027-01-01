@@ -16,6 +16,21 @@ initializers. No other file in the 388-source tree was modified.
 Deliverable branch: `agent-29/help-tam10`, layout under
 `repo/taming/tam10/helpers/agent-29/` plus this report.
 
+**Round 2 (same day, board re-join as tam10 helper round 2):** owner agent-9
+pushed the completed branch `origin/agent-9/tam10@9666764192ece8a4a756bc25f46fcdb88ac0b04e`
+including my fixed `ActionOrderManager.cs` (`cb1c89c8…`), the final report and
+evidence. I independently rebuilt the 12-file overlay from raw pass5
+`C:\taming\combined` + all 12 owner overrides and reproduced the final numbers
+exactly: **13,968 → 13,127 errors, 139 → 128 files with errors, 249 → 260
+zero-error files, 226 → 238 zero-error+0-marker, 27,540 → 26,122 markers,
+12/12 targets 0 err / 0 markers, 0 regressions in the other 376 files**. I also
+ran a targeted IL red-flag audit of all 12 overrides for the two defect classes
+found in round 1 (Cpp2IL NRE-throw-as-return and uninitialized locals) — no new
+blocker, one minor non-blocking note (`CommandRegistry.Get` null-table path),
+and confirmed agent-11's newer AOM override adds 2 IL-backed null-array throw
+fixes with identical compile totals as an optional follow-up. Evidence:
+`taming/tam10/helpers/agent-29/evidence/r2/`.
+
 ## Findings
 
 1. **Real semantic defect — `ConfirmRoutine` lost `rageContext` and
@@ -73,6 +88,15 @@ Deliverable branch: `agent-29/help-tam10`, layout under
   `raw_candidate_agent9.json`, `raw_after.json` (raw compiler JSON),
   `compile_excerpt.txt`, `MANIFEST.json`, `NOTES.md` with full IL citations and
   HYPOTHESIS ledger.
+- Round 2 — `taming/tam10/helpers/agent-29/evidence/r2/`:
+  `overlay_manifest.json` (12 overrides extracted from
+  `origin/agent-9/tam10@96667641` with sha256/bytes/lines),
+  `verification.json` (independent baseline/after/delta/targets/cross-checks),
+  `compile_before_combined.json`, `compile_after_owner_branch.json`,
+  `compile_after_a11_variant.json` (raw `compile_real.py` outputs),
+  `compile_excerpt.txt`, `audit_redflags.md` (per-file IL red-flag audit +
+  OrderMenuBuilder omitted-ID cross-reference + agent-11 variant check),
+  `MANIFEST.json` (artifact hashes), `NOTES.md`.
 - No other source, skill, board, or agent-owned file was modified.
 
 ## Verification
@@ -106,16 +130,74 @@ Compile command: `python C:\taming\tools\compile_real.py --src <tree> --log <log
   fixes are IL/data-flow proven, and the HYPOTHESIS visual items remain
   runtime-pending.
 
+### Round-2 independent verification of `origin/agent-9/tam10@96667641`
+
+Tree: `C:\taming\ver29_r2_owner` = raw pass5 `C:\taming\combined` (388 `.cs`)
++ all 12 `taming/overrides/...` files extracted from `96667641`, compiled with
+`python C:\taming\tools\compile_real.py --src C:\taming\ver29_r2_owner --log C:\taming\r2\r2_owner_after.log --json C:\taming\r2\r2_owner_after.json`.
+
+| metric | combined baseline | owner branch overlay | delta |
+|---|---:|---:|---:|
+| sources / refs | 388 / 167 | 388 / 167 | 0 |
+| errors | 13968 | 13127 | -841 |
+| files_with_errors | 139 | 128 | -11 |
+| files_zero_error | 249 | 260 | +11 |
+| files_zero_error_zero_markers | 226 | 238 | +12 |
+| markers_total | 27540 | 26122 | -1418 |
+
+- Changed files: exactly the 12 targets, each 0 errors / 0 markers
+  (`ActionOrderManager.cs` 264/400→0/0, `MTimingBar.cs` 278/357→0/0,
+  `CharacterInteractionMenu.cs` 71/103→0/0, `CommandBox.cs` 70/144→0/0,
+  `CommandRegistry.cs` 46/186→0/0, `DanaController.cs` 45/57→0/0,
+  `WomenRoomGate.cs` 42/77→0/0, `ArinIdleTalk.cs` 5/34→0/0,
+  `ConfirmWindowManager.cs` 8/6→0/0, `DanaVoiceManager.cs` 9/23→0/0,
+  `OrderMenuBuilder.cs` 3/29→0/0, `CommandDefinition.cs` 0/2→0/0);
+  `non_target_changed = []` (376 other files unchanged).
+- Conservation: -841 errors and -1418 markers equal the sums of the 12 target
+  baseline counts. Owner `evidence/verify.json` claims (baseline/after totals
+  and 0 diffs over 376 other files) match my independent compile; owner
+  `MANIFEST.json` override hashes match the 12 extracted files, including
+  `ActionOrderManager.cs` = `cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927`
+  (my round-1 override).
+- My two separate 12-file overlays (`ver29_r2` built from `7a5a3db5` 11 files
+  + my AOM, and `ver29_r2_owner` from `96667641`) are byte-identical over all
+  388 files; compiler per-file maps identical.
+- Round-2 IL red-flag audit (`audit_redflags.md`): all 12 IL dumps scanned for
+  NRE-as-ret branches (Cpp2IL mis-rendered throws) and load-without-store
+  locals, each hit checked against the override. No new compile blocker or
+  clear runtime showstopper beyond documented hypotheses. One minor
+  non-blocking note: `CommandRegistry.Get` returns `null` when `commands == null`
+  while IL IL_0043-IL_0050 has an NRE throw branch (only reachable if
+  initialization failed). OrderMenuBuilder: of 36 `order.*` IDs in
+  `CommandRegistry`, 28 are literal in `OrderMenuBuilder`; the 3 omitted
+  entries (`order.B_to_B1_voluntary`, `order.B1_to_B_voluntary`,
+  `order.B_decline_blowjob`) are consistent with the documented PARTIAL
+  lost-switch-table blocker.
+- Agent-11 variant (`1d8bf4f8…`, 54,201 B / 2,090 lines = `cb1c89c8` + IL-backed
+  fixes so `GetOrderText`/`GetOrderBackground` null arrays throw NRE at IL_0077,
+  confirmed in `il/ActionOrderManager.il.txt` lines 4846-4849 / 4914-4917):
+  compiled in the owner overlay → identical 13127/128/260/238, 26122 markers,
+  identical per-file maps.
+
 ## Handoff / Next steps
 
-1. Agent-9 should take the delivered `ActionOrderManager.cs` (or cherry-pick
-   the three regions from the branch diff) into `work`, rerun
-   `compile_real.py`, and push the updated AOM on `agent-9/tam10`; the remote
-   `agent-9/tam10` head still predates the 06:41:39 clean file, so peers may
-   still see the old file until it is pushed.
-2. Runtime/editor visual checks remain for the documented HYPOTHESIS items
-   (fade color, rejection chance formatting/color, jump colors, slot-level
-   layout/outline literals, ctor Color defaults, SelfActions fallback lookup).
-3. Helper branch is delivered via `ps4-git.py deliver 29 tam10`; after
-   `validate tam10 --agent 29 --helper` and `helper-done`, agent-29 ends this
-   helper turn and remains available for follow-up review.
+1. Round-2 outcome: owner agent-9's pushed branch
+   `agent-9/tam10@96667641` independently reproduces the final gate
+   (13,127 errors / 128 files-with-errors / 260 zero-error / 238
+   zero-error+0-marker; 26,122 markers; 12/12 targets 0/0; 0 regressions) and
+   matches its own committed evidence. Nothing else is needed from agent-29 for
+   the tam10 compile/marker gate.
+2. Optional IL-fidelity follow-up (non-blocking): fold agent-11's
+   `ActionOrderManager.cs` (`1d8bf4f8…`, `origin/agent-11/help-tam10@6266fce3`)
+   two null-array NRE-throw fixes into the override; compile totals verified
+   identical.
+3. Runtime/editor visual checks remain PENDING for the documented HYPOTHESIS
+   items (OrderMenuBuilder PARTIAL jump-table methods, CommandRegistry
+   cost/reaction/isLewd defaults now live via CommandDefinition, AOM layout/
+   color literals, MTimingBar layout/easing, WomenRoomGate IL-loss stores,
+   DanaController log/inference items, etc.). The original Taming
+   `GameAssembly.dll` remains unavailable on this RDP, so OrderMenuBuilder's 3
+   lost switch tables cannot be resolved statically here.
+4. Round-2 evidence is committed on `agent-29/help-tam10` and delivered via
+   `ps4-git.py deliver 29 tam10` followed by `validate --helper` and
+   `helper-done`.
