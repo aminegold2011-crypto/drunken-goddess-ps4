@@ -379,6 +379,29 @@ void RuntimePresentationService::on_presentation_event(
       }
       board.tilted = true;  // +0x6ad = 1
     }
+  } else if (event.kind == "show_board" || event.kind == "hide_board") {
+    // BCS_ChobiCommand_ShowBoard Execute 0x144d74790 / HideBoard Execute
+    // 0x144d72f90: ctors 0x144d74760 / 0x144d72f60 set float Speed (+0x98)
+    // to 1.0f; Execute resolves the board actor [ctx+0x2a8] and calls its
+    // ChobiShowBoard / ChobiHideBoard function (0x144ccbfe0 / 0x144ccbfa0)
+    // with that float. The VM serializes "speed" only when the decoded
+    // export carries the Speed property (e.g. CS_EVENT_END08 uses 10.0), so
+    // an absent key uses the ctor default 1.0f.
+    RuntimeBoardState& board = state_.board;
+    double speed = 1.0;
+    if (!payload_number(payload, "speed", &speed)) {
+      speed = 1.0;
+    }
+    if (event.kind == "show_board") {
+      board.show_board_commands += 1;
+      board.last_show_board_speed = speed;
+      board.visible = true;
+    } else {
+      board.hide_board_commands += 1;
+      board.last_hide_board_speed = speed;
+      board.visible = false;
+    }
+    board.visibility_known = true;
   }
 }
 

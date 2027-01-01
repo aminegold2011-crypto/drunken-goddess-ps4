@@ -255,10 +255,20 @@ int main() {
   CHECK(status.gameplay_board_tilt_baseline_saves <=
         status.gameplay_board_tilt_commands);
   CHECK(status.gameplay_remove_all_glasses_commands >= 1);
+  // ShowBoard 0x144d74790 / HideBoard 0x144d72f90 state: both commands occur
+  // in the decoded full-round scripts (CS_Battle_Start ShowBoard_0 default
+  // Speed 1.0f; CS_EVENT_000_01 HideBoard_0 Speed 10.0; CS_EVENT_END08
+  // ShowBoard_0/HideBoard_0 Speed 10.0; CS_EVENT_020_00 HideBoard_0 default).
+  CHECK(status.gameplay_board_show_commands >= 1);
+  CHECK(status.gameplay_board_hide_commands >= 1);
+  CHECK(status.gameplay_board_visibility_known);
+  CHECK(status.gameplay_board_last_show_speed > 0.0);
+  CHECK(status.gameplay_board_last_hide_speed > 0.0);
   std::printf(
       "runtime engine board state: tilt_cmds=%d baseline_saves=%d "
       "reset_cmds=%d restored=%d noops=%d baseline_saved=%d tilted=%d "
-      "remove_all_glasses=%d\n",
+      "remove_all_glasses=%d show=%d hide=%d visible=%d last_show_speed=%.3f "
+      "last_hide_speed=%.3f\n",
       status.gameplay_board_tilt_commands,
       status.gameplay_board_tilt_baseline_saves,
       status.gameplay_board_tilt_reset_commands,
@@ -266,7 +276,12 @@ int main() {
       status.gameplay_board_tilt_reset_noops,
       status.gameplay_board_baseline_saved ? 1 : 0,
       status.gameplay_board_tilted ? 1 : 0,
-      status.gameplay_remove_all_glasses_commands);
+      status.gameplay_remove_all_glasses_commands,
+      status.gameplay_board_show_commands,
+      status.gameplay_board_hide_commands,
+      status.gameplay_board_visible ? 1 : 0,
+      status.gameplay_board_last_show_speed,
+      status.gameplay_board_last_hide_speed);
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));
   CHECK(status.search_events > 0);

@@ -145,6 +145,13 @@ struct RuntimeEngineStatus {
   bool gameplay_board_baseline_saved = false;
   bool gameplay_board_tilted = false;
   int gameplay_remove_all_glasses_commands = 0;
+  // ShowBoard 0x144d74790 / HideBoard 0x144d72f90 (ctors default Speed 1.0f).
+  int gameplay_board_show_commands = 0;
+  int gameplay_board_hide_commands = 0;
+  bool gameplay_board_visibility_known = false;
+  bool gameplay_board_visible = false;
+  double gameplay_board_last_show_speed = 0.0;
+  double gameplay_board_last_hide_speed = 0.0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

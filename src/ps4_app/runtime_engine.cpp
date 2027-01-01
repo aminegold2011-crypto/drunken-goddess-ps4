@@ -834,6 +834,12 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_board_tilted = board.tilted;
         status.gameplay_remove_all_glasses_commands =
             board.remove_all_glasses_commands;
+        status.gameplay_board_show_commands = board.show_board_commands;
+        status.gameplay_board_hide_commands = board.hide_board_commands;
+        status.gameplay_board_visibility_known = board.visibility_known;
+        status.gameplay_board_visible = board.visible;
+        status.gameplay_board_last_show_speed = board.last_show_board_speed;
+        status.gameplay_board_last_hide_speed = board.last_hide_board_speed;
       }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
