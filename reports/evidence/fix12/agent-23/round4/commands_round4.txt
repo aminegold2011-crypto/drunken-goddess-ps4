@@ -1,0 +1,58 @@
+Round 4 commands (all run on this RDP, 2027-01-01 ~09:58-10:20 UTC)
+=====================================================================
+RDP original cache check:
+  Test-Path C:\dgps4-cache\original -> False
+
+Worktree (detached at origin/agent-20/fix12 40da1a69):
+  git -C C:\dgps4-a23\repo worktree add --detach C:\dgps4-a23\work\wt-a23-r4 40da1a69
+  copy tools/gameplay/fix12_lifecycle_probe from agent-23/help-fix12 into worktree (untracked; not committed)
+
+Configure/build:
+  cmake -G Ninja -S C:\dgps4-a23\work\wt-a23-r4 -B C:\dgps4-a23\work\build-a23-r4 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+  PATH=C:\mingw64\bin;C:\ProgramData\chocolatey\bin;...; ninja -C C:\dgps4-a23\work\build-a23-r4 -j 8
+  -> 669/669 build steps completed
+
+Baseline ctest on 40da1a69:
+  ctest -j 4 --output-on-failure (in build dir) -> 198/204 passed, 6 failed:
+    #139 gameplay.session_controller
+    #188 dg_ps4_runtime_real_flow_tests
+    #189 dg_ps4_runtime_engine_tests
+    #193 dg_fix12_agent51_overkill_bridge_tests
+    #202 dg_playthrough_tests
+    #203 dg_playthrough_cli
+
+Probe v2:
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools\gameplay\fix12_lifecycle_probe\run_probe.ps1
+    -BuildDir C:\dgps4-a23\work\build-a23-r4 -CandidateRoot C:\dgps4-a23\work\wt-a23-r4
+    -OutJson C:\dgps4-a23\work\a23_r4\probe_40da1a69.json -WorkDir C:\dgps4-a23\work\a23_r4\probe_build
+  -> 61/61 PASS (f5_gameover 8/8, f7_ending_01 6/6, f1_f7_bustboth_t27 11/11,
+     f2_bustbartender_t26 18/18, f2_bustbartender_t26_fam_already_won 18/18)
+
+Fresh outputs baseline:
+  dg_gameplay_session_trace.exe full_round --seed 20261229 -> 597 entries / 153 ticks / d4693f732f73531a (601 lines incl scenario/ticks/states/hash; LF bytes 37533 sha256 162868c6...)
+  dg_gameplay_session_trace.exe full_round --seed 12345    -> 597 entries / d0bde3b8aeb579cc
+  dg_playthrough.exe --repo-root <wt> --out <out1> -> ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5...
+  dg_playthrough.exe ... --out <out2> -> byte-identical sha256 a419bbc5... (106311 B)
+  p20_trace_tool.py validate --trace <trace> -> PASS
+  p20_trace_tool.py check-golden --trace <trace> --golden <40da1a69 golden> -> FAIL (golden 748 records/102233 B/b4422c30 vs actual 769/106311/a419bbc5)
+  p20_agent47_scoring_flow_audit.py --trace <trace> --session-trace-hash d4693f732f73531a -> 78/79, FAIL session.entries expected 589 got 597
+  p20_agent47_scoring_flow_audit.py --trace <trace> (default 571eb) -> also FAIL session.trace_hash + session.entries
+  par03_boundary_audit.py --harness <build>/dg_p16_agent5_scoring_conformance.exe --vectors analysis/parity/par03_boundary_vectors.json -> boundary 171/171, defect 7/7, BOUNDARY_PASS
+  p07_validate.py (offline) -> data 5/5, vectors 476/476, dossier 30/30, constants 111/111, OVERALL PASS
+  par03_independent_exe_audit.py / p07_validate.py --exe -> BLOCKED (original exe absent)
+
+Pin refresh verification (worktree-local edits only; no src change; reverted after evidence collection):
+  python C:\dgps4-a23\work\a23_r4\apply_pin_refresh.py
+    - patches 8 text pin files under tests/
+    - copies a44c4bd2 blobs for analysis/gameplay/r15_full_round_trace.txt, analysis/parity/p20_full_playthrough.trace.jsonl,
+      analysis/parity/p20_trace_golden.json, tools/parity/p20_agent47_scoring_flow_audit.py
+  ninja -C build-a23-r4 -j 8 -> incremental build OK (tests linked)
+  ctest -j 4 --output-on-failure -> 100% tests passed, 0 tests failed out of 204
+  p20_trace_tool.py validate/check-golden -> PASS both
+  p20_agent47_scoring_flow_audit.py --trace <trace> --json-out ... -> 79/79 RESULT PASS
+  python -m unittest tests.parity.test_p20_agent47_scoring_flow_audit -v -> Ran 9 tests OK
+  git diff (worktree, tests+tools only) saved as pin_refresh_text.patch
+
+Fresh-vs-a44 comparison:
+  r15 normalized LF output == git show a44c4bd2:analysis/gameplay/r15_full_round_trace.txt -> True (37533 B, sha256 162868c6...)
+  p20 output == git show a44c4bd2:analysis/parity/p20_full_playthrough.trace.jsonl -> True (106311 B, sha256 a419bbc5...)

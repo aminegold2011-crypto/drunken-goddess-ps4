@@ -1,0 +1,67 @@
+Round 4 residual verification on owner head 40da1a69 (source lines, fresh trace, decoded script)
+==========================================================================================
+
+1) Stale pins / committed goldens on 40da1a69 (6/204 CTest failures)
+   - Fresh r15: 597 entries / 153 ticks / hash d4693f732f73531a (seed 12345 d0bde3b8aeb579cc)
+     equals a44c4bd2 committed golden (37533 B LF sha256 162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c).
+   - Committed 40da1a69 r15 golden: 34823 B, 580 lines, last line 'hash=3a80607ffc002bcb' (576/32).
+   - Fresh p20: 769 records / 106311 B / sha256 a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 (2 runs identical)
+     equals a44c4bd2 committed golden.
+   - Committed 40da1a69 p20 trace: 102233 B, 748 lines. check-golden errors: records 748 vs 769, bytes 102233 vs 106311,
+     trace_sha256 b4422c30... vs a419bbc5...
+   - Committed tools/parity/p20_agent47_scoring_flow_audit.py on 40da1a69 pins 589/571eb369dfbe3c52/0d71289b94f44938;
+     fresh trace actual 597/d4693f732f73531a -> audit 78/79 (session.entries expected 589 got 597 even with
+     --session-trace-hash d4693f732f73531a).
+   - a26 evidence files committed by 40da1a69 (p20_agent47_scoring_flow_audit.json expected 597, parity_trace_verification.txt
+     'fresh bytes 37533 ... committed 37533 equal True') were produced on a tree containing a44c4bd2 (origin/agent-26/help-fix12
+     contains a44c4bd2 then d510d989), NOT reproducible from the 40da1a69 tree (tool/golden blobs differ).
+   - Remediation verified: apply a44c4bd2 pin files (text patch + 4 blobs) -> ctest 204/204, p20 validate/check-golden PASS,
+     p20 audit 79/79, unit tests 9/9. No src/gameplay change needed for the 6 failures.
+
+2) Decoded result commands still after script_completed (a34 e604718c not merged)
+   - Fresh r15 rows:
+     362|20|script|BustBartender|CS_EVENT_010_00 async
+     363|20|script_completed|BustBartender|CS_EVENT_010_00
+     364|20|script_command|BustBartender|ShowOverkillBonus
+     365..372 script_command/victory_coin/add_coin/HideCoinUI/.../search_mode_start
+   - src/gameplay/main_game_session.cpp:2486 and :2550 apply decoded/planned result commands inside on_script_finished
+     (called after the script_completed record), not before OnCompleted.
+
+3) Abort/fail routing shares the completion continuation (a28 8d488152 not merged)
+   - src/gameplay/main_game_session.cpp:2506-2507
+       ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{}, on_script_finished);
+     (BustBartender: OnAborted/OnFailed receive on_script_finished, which applies commands/coin/UI/Turn.End/transition)
+   - src/gameplay/main_game_session.cpp:2572-2573
+       ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{}, on_script_finished);
+     (BustBoth: abort/fail would still award coin, HideCoinUI, RestartMainGame, transition to Start)
+   - Comment at :2503-2505 and :2569-2571 acknowledges host routing of all callbacks to the same continuation.
+
+4) HideCoinUI decoded twice, trace/effects once (a44 17c0c097 not merged)
+   - analysis/gameplay/event_scripts_decoded.json CS_EVENT_010_00 execution_order_names contains:
+     BP_ChobiCommand_HideCoinUI_C_2 and BP_ChobiCommand_HideCoinUI_C_3 (2 occurrences).
+   - Fresh r15 trace row 368 has a single 'script_command|BustBartender|HideCoinUI' and no hide_coin_ui_count field.
+   - src/gameplay/main_game_session.cpp:2341-2348 emits one HideCoinUI row + one presentation->out_coin_ui call from
+     plan.runs_hide_coin_ui bool.
+
+5) Ending_02 / ending-effects timeline unresolved (a11 bb4b8fa6/853bae1e not merged)
+   - src/gameplay/main_game_session.cpp:3044-3113 run_ending_family is shared by Ending_01 and Ending_02
+     (Ending02State :3136-3143 calls it with ending_id=2).
+   - It unconditionally runs CS_Battle_GameOver synchronously at :3081 (which decodes AchieveEnding(1)/ShowEnding for
+     Ending_01) and shows WB_Ending_Kari + WB_GameOver directly for both IDs.
+   - apply_script_execution_effects :683-731 flattens decoded achieve_ending/show_ending/hide_ending/fade_in/fade_out
+     at completion with no Wait/WaitNext timeline and no set_bgm_volume handling (grep set_bgm_volume in
+     main_game_session.cpp = 0 hits). handle_wb_gameover_navigation absent in src/.
+
+6) Board state (a12 a861d7f4/69bb5482) and bp_* routing (a5 46f3c99a) are present and pass on 40da1a69
+   - ctest #189 runtime_engine output: tilt_cmds=1 baseline_saves=1 reset_cmds=1 restored=1 noops=0 baseline_saved=0
+     tilted=0 remove_all_glasses=3 show=2 hide=3 visible=0 last_show_speed=1.000 last_hide_speed=10.000
+     (all board-state assertions pass; only stale hash assertion failed before pin refresh).
+   - Probe 61/61 and event_runtime/story_event_bridge tests pass; a5 report still lists bp_addcoinbattlewin
+     model/telemetry-only (no real reward widget effect in event router) as residual.
+
+7) Level-advance wiring still absent (a46/a48 WARN; confirmed source-level)
+   - src/gameplay/main_game_session.h:704 initializes game_level_index=1; main_game_session.cpp writes are only
+     copies/reads at :978 input.game_level_index=ctx.game_level_index, :1023 st.game_level_index=..., :2263 input copy;
+     no assignment advances ctx.game_level_index. Full-round level_runtime row remains level=1 round=1.
+
+8) PS4 console / live original runtime capture remain BLOCKED (no console hardware; original cache absent locally).

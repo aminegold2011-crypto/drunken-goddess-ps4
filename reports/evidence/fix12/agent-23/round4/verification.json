@@ -1,0 +1,181 @@
+{
+  "schema": "fix12-agent23-round4-verification-v1",
+  "agent": 23,
+  "task": "fix12",
+  "role": "helper",
+  "owner_head": "40da1a69ff747ada78e5dd89283cf4ba66cf17f0",
+  "owner_branch": "origin/agent-20/fix12",
+  "build": {
+    "worktree": "C:\\dgps4-a23\\work\\wt-a23-r4",
+    "build_dir": "C:\\dgps4-a23\\work\\build-a23-r4",
+    "generator": "Ninja",
+    "config": "Release",
+    "compiler": "C:/mingw64/bin/g++.exe",
+    "targets_built": "669/669 link actions completed (fresh full build)",
+    "ctest_baseline": {
+      "total": 204,
+      "passed": 198,
+      "failed": 6,
+      "failed_tests": [
+        "gameplay.session_controller",
+        "dg_ps4_runtime_real_flow_tests",
+        "dg_ps4_runtime_engine_tests",
+        "dg_fix12_agent51_overkill_bridge_tests",
+        "dg_playthrough_tests",
+        "dg_playthrough_cli"
+      ],
+      "failure_assertions": [
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_story_script_runner.cpp:638: with_runner.ticks == 32ULL (got 153 vs 32)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_story_script_runner.cpp:639: with_runner.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_story_script_runner.cpp:640: with_runner.trace_hash == std::string(\"3a80607ffc002bcb\") (got d4693f732f73531a vs 3a80607ffc002bcb)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:86: first.ticks == 32ULL (got 153 vs 32)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:87: second.ticks == 32ULL (got 153 vs 32)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:103: first.trace_hash == std::string(\"3a80607ffc002bcb\") (got d4693f732f73531a vs 3a80607ffc002bcb)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:116: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:213: other_seed.ticks == 32ULL (got 153 vs 32)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:214: other_seed.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace_hash == std::string(\"4e4b5d9d06901372\") (got d0bde3b8aeb579cc vs 4e4b5d9d06901372)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_runtime_engine.cpp:203: status.gameplay_trace_hash == std::string(\"3a80607ffc002bcb\")",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string(\"3a80607ffc002bcb\")",
+        "FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string(\"3a80607ffc002bcb\")"
+      ]
+    },
+    "ctest_after_pin_refresh": {
+      "total": 204,
+      "passed": 204,
+      "failed": 0
+    }
+  },
+  "probe_v2": {
+    "summary": {
+      "checks": 61,
+      "passed": 61,
+      "failed": 0
+    },
+    "scenarios": {
+      "f5_gameover": {
+        "checks": 8,
+        "passed": 8
+      },
+      "f7_ending_01": {
+        "checks": 6,
+        "passed": 6
+      },
+      "f1_f7_bustboth_t27": {
+        "checks": 11,
+        "passed": 11
+      },
+      "f2_bustbartender_t26": {
+        "checks": 18,
+        "passed": 18
+      },
+      "f2_bustbartender_t26_fam_already_won": {
+        "checks": 18,
+        "passed": 18
+      }
+    },
+    "source": "reports/evidence/fix12/agent-23/round4/probe_40da1a69.json"
+  },
+  "fresh_outputs_on_40da1a69": {
+    "r15_seed20261229": {
+      "entries": 597,
+      "lines_including_metadata": 601,
+      "ticks": 153,
+      "hash_line": "hash=d4693f732f73531a",
+      "lf_bytes": 37533,
+      "lf_sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "byte_equals_a44c4bd2_committed_golden": true,
+      "owner_committed_golden_40da1a69": {
+        "bytes": 34823,
+        "sha256": "081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e",
+        "lines": 580,
+        "last_line": "hash=3a80607ffc002bcb"
+      }
+    },
+    "r15_seed12345": {
+      "entries": 597,
+      "hash_line": "hash=d0bde3b8aeb579cc"
+    },
+    "p20_playthrough_run1": {
+      "bytes": 106311,
+      "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "records": 769,
+      "body_records": 767,
+      "final_screen": "load",
+      "session_entries": 597,
+      "session_ticks": 153,
+      "session_trace_hash": "d4693f732f73531a",
+      "byte_equals_a44c4bd2_committed_golden": true
+    },
+    "p20_playthrough_run2": {
+      "bytes": 106311,
+      "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "byte_identical_to_run1": true
+    },
+    "owner_committed_p20_golden_40da1a69": {
+      "bytes": 102233,
+      "sha256": "b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc",
+      "lines": 748
+    }
+  },
+  "gates_on_40da1a69_baseline": {
+    "p20_validate": "PASS trace=trace.jsonl sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 bytes=106311 records=769 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load",
+    "p20_audit_committed_tool_after_hash_override": {
+      "ok": false,
+      "passed": 78,
+      "total": 79,
+      "failures": [
+        {
+          "detail": "expected 589, got 597",
+          "id": "session.entries",
+          "ok": false
+        }
+      ]
+    },
+    "p07_offline_overall": "OVERALL PASS",
+    "par03_boundary_audit": "vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS",
+    "par03_independent_exe_audit": "BLOCKED locally: C:/dgps4-cache/original absent (exe sha256 9c657b78...)"
+  },
+  "pin_refresh_verification": {
+    "method": "Apply the pin-only changes from a44c4bd2 on top of 40da1a69 in the detached worktree; 8 text pin files + 4 committed trace/golden/tool blobs copied byte-exact from a44c4bd2; no src/ change.",
+    "text_pin_files": [
+      "tests/gameplay/test_main_game_session_scenario.cpp",
+      "tests/gameplay/test_story_script_runner.cpp",
+      "tests/playthrough/test_playthrough.cpp",
+      "tests/playthrough/CMakeLists.txt",
+      "tests/ps4_app/test_runtime_real_flow.cpp",
+      "tests/ps4_app/test_runtime_engine.cpp",
+      "tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
+      "tests/parity/test_p20_agent47_scoring_flow_audit.py"
+    ],
+    "a44c4bd2_blobs": [
+      "analysis/gameplay/r15_full_round_trace.txt",
+      "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "analysis/parity/p20_trace_golden.json",
+      "tools/parity/p20_agent47_scoring_flow_audit.py"
+    ],
+    "after": {
+      "ctest": "100% tests passed, 0 tests failed out of 204",
+      "p20_trace_tool_validate": "PASS",
+      "p20_trace_tool_check_golden": "PASS",
+      "p20_audit_after_refresh": {
+        "ok": true,
+        "passed": 79,
+        "total": 79
+      },
+      "p20_audit_unit_tests": "Ran 9 tests OK"
+    },
+    "patch_text": "reports/evidence/fix12/agent-23/round4/pin_refresh_text.patch",
+    "a44c4bd2_branch_refs": [
+      "origin/agent-16/help-fix12",
+      "origin/agent-26/help-fix12"
+    ]
+  },
+  "original_cache_present": false
+}

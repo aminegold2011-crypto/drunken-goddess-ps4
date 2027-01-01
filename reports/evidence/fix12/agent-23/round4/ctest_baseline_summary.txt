@@ -1,0 +1,27 @@
+139/204 Test #139: gameplay.session_controller ......................................***Failed    0.52 sec
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_story_script_runner.cpp:638: with_runner.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_story_script_runner.cpp:639: with_runner.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_story_script_runner.cpp:640: with_runner.trace_hash == std::string("3a80607ffc002bcb") (got d4693f732f73531a vs 3a80607ffc002bcb)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:86: first.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:87: second.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:103: first.trace_hash == std::string("3a80607ffc002bcb") (got d4693f732f73531a vs 3a80607ffc002bcb)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:116: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:213: other_seed.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:214: other_seed.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace_hash == std::string("4e4b5d9d06901372") (got d0bde3b8aeb579cc vs 4e4b5d9d06901372)
+Summary: 48/50 tests passed, 12 failed checks
+188/204 Test #188: dg_ps4_runtime_real_flow_tests ...................................***Failed    1.73 sec
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576
+189/204 Test #189: dg_ps4_runtime_engine_tests ......................................***Failed    1.63 sec
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_runtime_engine.cpp:203: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+197/204 Test #193: dg_fix12_agent51_overkill_bridge_tests ...........................***Failed    1.59 sec
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string("3a80607ffc002bcb")
+FAIL C:/dgps4-a23/work/wt-a23-r4/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+201/204 Test #203: dg_playthrough_cli ...............................................***Failed  Required regular expression not found. Regex=[ok=1 records=748 body_records=746 .* final_screen=load
+202/204 Test #202: dg_playthrough_tests .............................................***Failed    1.61 sec
+97% tests passed, 6 tests failed out of 204

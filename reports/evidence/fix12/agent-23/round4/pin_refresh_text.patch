@@ -1,0 +1,190 @@
+diff --git a/tests/gameplay/test_main_game_session_scenario.cpp b/tests/gameplay/test_main_game_session_scenario.cpp
+index 7333eda2..3a544a7a 100644
+--- a/tests/gameplay/test_main_game_session_scenario.cpp
++++ b/tests/gameplay/test_main_game_session_scenario.cpp
+@@ -81,10 +81,10 @@ DG_TEST(r15_full_round_scenario_golden) {
+     const ScenarioResult second = run_full_round_scenario();
+ 
+     DG_CHECK_EQ(first.name, std::string("full_round"));
+-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(576));
+-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(576));
+-    DG_CHECK_EQ(first.ticks, 32ULL);
+-    DG_CHECK_EQ(second.ticks, 32ULL);
++    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(597));
++    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(597));
++    DG_CHECK_EQ(first.ticks, 153ULL);
++    DG_CHECK_EQ(second.ticks, 153ULL);
+     // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
+     // rebind + p87 level runtime + fix12 P03-C overkill wiring) was 568 trace
+     // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25,
+@@ -100,7 +100,7 @@ DG_TEST(r15_full_round_scenario_golden) {
+     // The T26 reward comes from the decoded AddCoinBattleWin command: turn-4
+     // Fam 118/6, excess 112, alcohol score 120, rule 1 x2 => base=800
+     // coins=1600 (coin 0->1600), matching the recovered p07/p86 model.
+-    DG_CHECK_EQ(first.trace_hash, std::string("3a80607ffc002bcb"));
++    DG_CHECK_EQ(first.trace_hash, std::string("d4693f732f73531a"));
+     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
+     DG_CHECK_EQ(first.trace_text, second.trace_text);
+     DG_CHECK_EQ(first.visited_states, second.visited_states);
+@@ -111,7 +111,7 @@ DG_TEST(r15_full_round_scenario_golden) {
+     DG_CHECK(first.trace_text.rfind(
+                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
+     const std::string last_line =
+-        "576|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
++        "597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+     DG_CHECK(first.trace_text.size() > last_line.size());
+     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
+                                       last_line.size(), last_line) == 0);
+@@ -210,11 +210,11 @@ DG_TEST(r15_full_round_scenario_golden) {
+ 
+     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
+     const ScenarioResult other_seed = run_full_round_scenario(12345);
+-    DG_CHECK_EQ(other_seed.ticks, 32ULL);
+-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(576));
++    DG_CHECK_EQ(other_seed.ticks, 153ULL);
++    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(597));
+     // Seed 12345 golden refreshed on the corrected-polarity + gate tree
+     // (576 entries, hash 4e4b5d9d06901372).
+-    DG_CHECK_EQ(other_seed.trace_hash, std::string("4e4b5d9d06901372"));
++    DG_CHECK_EQ(other_seed.trace_hash, std::string("d0bde3b8aeb579cc"));
+     DG_CHECK(other_seed.trace_hash != first.trace_hash);
+     DG_CHECK(other_seed.trace_text != first.trace_text);
+     const ScenarioResult other_seed_again = run_full_round_scenario(12345);
+diff --git a/tests/gameplay/test_story_script_runner.cpp b/tests/gameplay/test_story_script_runner.cpp
+index 461ad8bb..7135e6c2 100644
+--- a/tests/gameplay/test_story_script_runner.cpp
++++ b/tests/gameplay/test_story_script_runner.cpp
+@@ -635,9 +635,9 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
+     auto runner = std::make_shared<StoryScriptRunner>(library);
+     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
+     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
+-    DG_CHECK_EQ(with_runner.ticks, 32ULL);
+-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
+-    DG_CHECK_EQ(with_runner.trace_hash, std::string("3a80607ffc002bcb"));
++    DG_CHECK_EQ(with_runner.ticks, 153ULL);
++    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
++    DG_CHECK_EQ(with_runner.trace_hash, std::string("d4693f732f73531a"));
+     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
+     // The decoded runner does not alter the observed session trace, while the
+     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
+diff --git a/tests/parity/test_p20_agent47_scoring_flow_audit.py b/tests/parity/test_p20_agent47_scoring_flow_audit.py
+index 4f18532f..169f6c89 100644
+--- a/tests/parity/test_p20_agent47_scoring_flow_audit.py
++++ b/tests/parity/test_p20_agent47_scoring_flow_audit.py
+@@ -107,8 +107,8 @@ def make_valid_trace():
+     summary = {
+         "type": "summary", "result": "ok", "tick": 2673, "final_screen": "load",
+         "counters": {
+-            "session_entries": 589, "session_ticks": 153,
+-            "session_trace_hash": "571eb369dfbe3c52",
++            "session_entries": 597, "session_ticks": 153,
++            "session_trace_hash": "d4693f732f73531a",
+             "result_status_rows": 4, "result_bound": 41,
+         },
+     }
+diff --git a/tests/playthrough/CMakeLists.txt b/tests/playthrough/CMakeLists.txt
+index 0a447515..b1be1a19 100644
+--- a/tests/playthrough/CMakeLists.txt
++++ b/tests/playthrough/CMakeLists.txt
+@@ -26,6 +26,6 @@ if(NOT DG_TARGET_PS4)
+             --summary "${CMAKE_CURRENT_BINARY_DIR}/cli_out/summary.json"
+   )
+   set_tests_properties(dg_playthrough_cli PROPERTIES
+-    PASS_REGULAR_EXPRESSION "ok=1 records=748 body_records=746 .* final_screen=load"
++    PASS_REGULAR_EXPRESSION "ok=1 records=769 body_records=767 .* final_screen=load"
+   )
+ endif()
+diff --git a/tests/playthrough/test_playthrough.cpp b/tests/playthrough/test_playthrough.cpp
+index 5bcf1388..b8e0ee9a 100644
+--- a/tests/playthrough/test_playthrough.cpp
++++ b/tests/playthrough/test_playthrough.cpp
+@@ -148,7 +148,7 @@ TEST_CASE("playthrough.compose_full_flow") {
+                         CHECK_EQ(counters->get_number("script_commands_executed", 0),
+                                  974.0);
+                         CHECK_EQ(counters->get_number("script_faults", 0), 0.0);
+-                        CHECK_EQ(counters->get_number("session_entries", 0), 576.0);
++                        CHECK_EQ(counters->get_number("session_entries", 0), 597.0);
+                     }
+                 }
+             } else if (type == "save") {
+diff --git a/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp b/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp
+index 56d71e4a..15ac958e 100644
+--- a/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp
++++ b/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp
+@@ -243,9 +243,9 @@ int main() {
+     auto runner = std::make_shared<StoryScriptRunner>(library);
+     const ScenarioResult round =
+         dg::gameplay::session::run_full_round_scenario(20261229, runner);
+-    CHECK_EQ(round.ticks, std::uint64_t(32));
+-    CHECK_EQ(round.trace.size(), std::size_t(576));
+-    CHECK_STR(round.trace_hash, std::string("3a80607ffc002bcb"));
++    CHECK_EQ(round.ticks, std::uint64_t(153));
++    CHECK_EQ(round.trace.size(), std::size_t(597));
++    CHECK_STR(round.trace_hash, std::string("d4693f732f73531a"));
+     CHECK_EQ(runner->executions().size(), std::size_t(56));
+     CHECK_EQ(runner->completed().size(), std::size_t(56));
+     CHECK_EQ(runner->aborted().size(), std::size_t(0));
+@@ -329,7 +329,7 @@ int main() {
+       }
+       const RuntimeEngineStatus& status = engine.status();
+       CHECK(status.gameplay_round_ran);
+-      CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
++      CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+       CHECK_EQ(status.gameplay_script_executions, 56);
+       CHECK_EQ(status.gameplay_script_commands, 974LL);
+       CHECK_EQ(status.gameplay_script_faults, 0);
+diff --git a/tests/ps4_app/test_runtime_engine.cpp b/tests/ps4_app/test_runtime_engine.cpp
+index 0d846527..ad426750 100644
+--- a/tests/ps4_app/test_runtime_engine.cpp
++++ b/tests/ps4_app/test_runtime_engine.cpp
+@@ -200,7 +200,7 @@ int main() {
+   // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and the F1/F2 result flow
+   // with default bIsRecoverCoinFlip=false produces the 576-entry trace
+   // 3a80607ffc002bcb.
+-  CHECK_STR(status.gameplay_trace_hash, std::string("3a80607ffc002bcb"));
++  CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+   CHECK_EQ(status.gameplay_script_executions, 56);
+   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
+   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
+diff --git a/tests/ps4_app/test_runtime_real_flow.cpp b/tests/ps4_app/test_runtime_real_flow.cpp
+index db5ab6dc..0e204d7f 100644
+--- a/tests/ps4_app/test_runtime_real_flow.cpp
++++ b/tests/ps4_app/test_runtime_real_flow.cpp
+@@ -370,7 +370,7 @@ int main() {
+   const dg::gameplay::session::ScenarioResult round_again =
+       dg::gameplay::session::run_full_round_scenario();
+   CHECK_STR(round.name, std::string("full_round"));
+-  CHECK(round.ticks == 32);
++  CHECK(round.ticks == 153);
+   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
+   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
+   // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
+@@ -380,7 +380,7 @@ int main() {
+   // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
+   // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
+   // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
+-  CHECK(round.trace.size() == 576);
++  CHECK(round.trace.size() == 597);
+   CHECK(round.visited_states.size() == 15);
+   CHECK(round.visited_states.front() == std::string("MapEntry"));
+   CHECK(round.visited_states.back() == std::string("GameOver"));
+diff --git a/tools/parity/p20_agent47_scoring_flow_audit.py b/tools/parity/p20_agent47_scoring_flow_audit.py
+index b3e44726..774ffab5 100644
+--- a/tools/parity/p20_agent47_scoring_flow_audit.py
++++ b/tools/parity/p20_agent47_scoring_flow_audit.py
+@@ -71,11 +71,11 @@ AUDIT_VERSION = "p20-agent47-scoring-flow-v1"
+ #  * tests/scoring_ui/test_scoring_ui.cpp (bind_game_over status_rows == 4)
+ #  * tests/gameplay/test_main_game_session_scenario.cpp (589 entries, 153 ticks,
+ #    trace_hash 571eb369dfbe3c52; seed 12345 -> 589 / 0d71289b94f44938)
+-P86_SESSION_TRACE_HASH = "571eb369dfbe3c52"
+-P86_SESSION_ENTRIES = 589
++P86_SESSION_TRACE_HASH = "d4693f732f73531a"
++P86_SESSION_ENTRIES = 597
+ P86_SESSION_TICKS = 153
+-P86_SEED12345_HASH = "0d71289b94f44938"
+-P86_SEED12345_ENTRIES = 589
++P86_SEED12345_HASH = "d0bde3b8aeb579cc"
++P86_SEED12345_ENTRIES = 597
+ 
+ DIFFICULTY_SELECTED = {
+     "difficulty": "normal",
