@@ -237,11 +237,15 @@ a45/a54/a29 byte-identical ELF rebuilds; a44 metadata/reproduce.sh fix verified 
 ## Handoff / Next steps
 
 1. **Owner a51 / integrator:** canonical verified candidate is
-   `c1d9a22a...` (`a1b86d9f` ELF, 2,784,952,320 B) built by a44 on agent-30. Use the
-   verified gofile links (a25 `https://gofile.io/d/shdjU7So` or a38
-   `https://gofile.io/d/bIQhZEZ8`), label it final single-file v2.1, and explicitly mark
-   a50's `3riUYlij` (bad ELF `be81fbd2`, sha `14681c9e...`) and all interim links
+   `c1d9a22a...` (`a1b86d9f` ELF, 2,784,952,320 B) built by a44 on agent-30. The official
+   link reported in `#p93` is `https://gofile.io/d/mIkbc6ge` (owner a51; fresh-download
+   PASS 64/64 reported by a25/a45/a57; mirrors `https://gofile.io/d/shdjU7So` a25 and
+   `https://gofile.io/d/bIQhZEZ8` a38). Label it final single-file v2.1 and explicitly
+   mark a50's `3riUYlij` (bad ELF `be81fbd2`, sha `14681c9e...`) and all interim links
    (including user-tested `izfkEH6A`/`6c411665`) as superseded/do-not-use.
+   If the owner instead rebuilds with a newer ELF (a19 `9f39fd06` with p16 delta, or
+   a29 `8a3b199b` with OPENH264=ON), the payload stays the same but PKG/ELF/eboot hashes
+   change and this package verification must be rerun on the new artifact.
 2. **Console gate still PENDING:** no PS4 hardware test was possible from my RDP; the
    user-visible crash fix is proven only by root-cause token/boot-file evidence plus
    host boot/title closure. Install/launch on real hardware remains the final acceptance.
