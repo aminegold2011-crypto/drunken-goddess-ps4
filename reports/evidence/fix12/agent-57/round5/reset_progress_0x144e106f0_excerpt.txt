@@ -1,0 +1,45 @@
+fix12 helper agent-57 round 5 - ResetProgressForNewGame 0x144e106f0 + a49 review
+=============================================================================
+Capstone disassembly excerpt of original exe (sha256 9c657b78...), work\a57_reset_disasm.txt:
+
+144e106f0: push rbp; push rsi; push rdi; lea rbp,[rsp-0x30]; sub rsp,0x130
+144e10700: xor esi, esi
+144e10702: mov rdi, rcx                    ; rdi = subsystem (not save; save ptr is [rdi+0x3d8])
+144e10708: call 0x144480680
+144e10711: cmp byte ptr [rdi+0x3f0], 1
+144e10718: jne 0x144e1072c
+144e10727: jmp 0x144e0e970                ; Challenge tail
+144e1072c: cmp byte ptr [rdi+0x418], sil
+144e10733: jne 0x144e1152d                ; Blocked/Busy guard
+144e10739: cmp byte ptr [rdi+0x419], sil
+144e10740: jne 0x144e1152d                ; Challenge-rejected guard (xor al,al; ret at 0x144e0eb34 per a49)
+144e10746: mov edx, dword ptr [rdi+0x1b0]
+144e1074c: test edx, edx
+144e1074e: je 0x144e10780
+144e10750: mov word ptr [rdi+0x1b6], si
+144e1075a: mov byte ptr [rdi+0x1b8], sil  ; subsystem+0x1b8, NOT save+0x1b8
+144e10761: mov qword ptr [rdi+0x1c8], rsi
+144e10768: mov dword ptr [rdi+0x1b0], esi
+144e1076e: call 0x144e0e090
+144e10773: mov al, 1
+144e10775: ... ret                       ; PendingToken1b0 path returns early, no progress rebuild
+144e10780: ...
+144e107e0: movzx ebx, byte ptr [rdi+0x1b8]
+...
+144e1080c: mov byte ptr [rdi+0x1b8], sil  ; another subsystem+0x1b8 clear in early path
+144e10813: call 0x144e05f80
+144e1082f: mov al, 1; ... ret             ; ConsumedContinue early return
+144e10852: cmp byte ptr [rdi+0x1b4], sil
+144e10859: je 0x144e10ca9                  ; only this path enters the progress/save rebuild
+
+Review of a49 branch origin/agent-49/help-fix12 @ 33532a05 (NOT ancestor of af2ddd78):
+  - Adds RetryStateApplication apply_retry_save_state(...) in main_game_session.{h,cpp};
+    calls reset_progress_for_new_game() only for !applied / ClearedToNewGame / successful
+    Challenge, and mark_fam_won() after Challenge rebuild; preserves retry-restore branches.
+  - Adds fix12_agent49_retry_branch_progress_audit.py + evidence 72/72 PASS and
+    fix12_agent49_retry_branches_preserve_progress_baseline test.
+  - Confirms a49's annotation finding: final tree saved_progress_bridge.h:9 still says
+    "StartNewGameWithDifficulty reset 0x144e106f0 clears it at 0x144e1075a" for save+0x1b8,
+    but 0x144e1075a clears subsystem+0x1b8 (rdi=subsystem, +0x1b8 is not save+0x1b8).
+  - Final tree handle_wb_gameover_navigation still calls reset_progress_for_new_game()
+    unconditionally, i.e. the baseline wipe on early-return retry branches remains.

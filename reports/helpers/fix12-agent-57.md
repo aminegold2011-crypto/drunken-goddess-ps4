@@ -531,3 +531,168 @@ All commands run from `C:\dgps4-a57\repo` (or the build dir noted), build
   original runtime capture). All evidence above is host build/test plus
   static original-exe disassembly and decoded cooked data; console parity
   stays PENDING, never claimed PASS.
+
+---
+
+# Round 5 addendum — independent verification of owner final `af2ddd78` (agent-57, 2027-01-01)
+
+## Summary
+
+Independent HELPER verification of the owner final tree
+`origin/agent-20/fix12` = **`af2ddd78`** (`5cb71c28` content tree, 673-target
+Release build). Re-fetched after all runs: owner head still `af2ddd78`;
+`done/fix12` absent. Original cache fetched and verified on this RDP
+(`python bin\ps4-fetch.py ensure` -> 107 files;
+`PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 B, sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+
+Fresh detached worktree `work\wt_a57_fix12` + fresh MinGW g++ Release Ninja
+build `work\a57_build_fix12` (config rc0, build rc0, 673/673 targets, 124
+executables). **Core final-tree reproducibility: PASS** — ctest 205/205,
+session tests 69/69, pin audit 40/40 (r15 598/153/`84d8b725fc947348`, seed
+12345 `e8295db5d337a882`, p20 770 records/768 body/106,429 B/`a079ce1b...`
+deterministic, golden match), p20 reference flow/acceptance/host check, and
+the full original-exe audit battery (par03 216/216, a53 polarity 36/36, p07,
+script spec, condition probe, overkill audits, a6 93/93, a9 26/26, parity
+unittests 407 OK skipped=4). All commands/results are in
+`reports/evidence/fix12/agent-57/round5/verification_summary_round5.txt`.
+
+**Verdict: do NOT request `done/fix12` yet.** Confirmed open items on
+`af2ddd78`:
+
+1. **IsFamOverkill player-busted runtime mismatch (open, fix not merged).**
+   Original `IsFamOverkill 0x144df26b0` at `0x144df273c` checks
+   `cmp byte ptr [rdx+0x120], 0` on the Player status and returns false when
+   busted; `CalcVictoryCoinReward 0x144ded2b0` calls it at `0x144ded350`
+   (`je 0x144ded3a1` skips the overkill coin term). Recovered vector V128 in
+   `analysis/gameplay/bar_rule_vectors.json` expects false with
+   `target_busted=true`. Port `af2ddd78` still hardcodes
+   `status_obj["byte_0x120"] = 0.0` at `src/gameplay/scoring.cpp:1887` and
+   `:2152`, and `CheerState` calls `evaluate_overkill` at
+   `src/gameplay/main_game_session.cpp:2203` before computing `player_busted`
+   at `:2242`. Fix branches `origin/agent-16/help-fix12a` @ `1a51af47`
+   (`VictoryCoinInput.player_busted` + plumbing, reported 40/40 audit and
+   ctest 205/205), `origin/agent-21/help-fix12` @ `82620512` and
+   `origin/agent-47/help-fix12a` are **not ancestors** of `af2ddd78`
+   (`merge-base --is-ancestor` exit 1). Without the fix a BustBoth case with
+   Fam overflow >= margin still pays the overkill coin term in the port
+   (a31 runtime probe on final build: port `overkill=true excess=112`,
+   `base=826 coins=1652` vs original semantics `base=266 coins=532`; a53 r3
+   reproduced independently). Evidence:
+   `round5/overkill_mismatch_round5.txt` and `work\a57_overkill_disasm.txt`.
+
+2. **a28 committed abort/callback tool + evidence stale on final tree.**
+   Running `tools/gameplay/fix12a_agent28_abort_callback_audit.py` on
+   `af2ddd78` (with original exe) -> **44/45 FAIL**,
+   `gameover_callbacks_shared_completion` expects 5 args while the source is
+   the correct F5 6-arg call at `main_game_session.cpp:3095-3096`
+   (`on_done` for complete/aborted/failed). The committed
+   `reports/evidence/fix12a/agent-25/a28_abort_audit.json` still records line
+   `2825`/`n_args 5`. Verified fix: a53 commit `8b66e48d` adapts the check to
+   len 6 -> **45/45 PASS** on clean `af2ddd78`; refresh the committed
+   evidence/merge the tool patch. Evidence: `round5/a28_committed_on_final.json`
+   and `round5/a28_fixed_tool_on_final.json`.
+
+3. **a49 `ResetProgressForNewGame` retry-branch reset mismatch (open, fix not
+   merged).** Final `handle_wb_gameover_navigation` still calls
+   `ctx.progress->reset_progress_for_new_game()` unconditionally on every
+   engaged retry save state. My own capstone disassembly of original
+   `0x144e106f0` confirms the early-return control flow: Blocked/guard checks
+   at `0x144e1072c/0x144e10739` jump to `0x144e1152d`, Challenge branch jumps
+   to `0x144e0e970` at `0x144e10727`, PendingToken1b0 path clears
+   subsystem state (`0x144e1075a`) and returns at `0x144e10773`, and only
+   `0x144e10852/0x144e10859` (`[rdi+0x1b4]==0` -> `0x144e10ca9`) enters the
+   progress/save rebuild. `origin/agent-49/help-fix12` @ `33532a05`
+   (`RetryStateApplication apply_retry_save_state`, rebuild only for
+   ClearedToNewGame or successful Challenge + `mark_fam_won()` after
+   Challenge, + exe audit 72/72 and regression test) is **not an ancestor** of
+   `af2ddd78`. Also confirms the a9 annotation error still present in
+   `saved_progress_bridge.h:9`: `0x144e1075a` writes subsystem+0x1b8
+   (`rdi`=subsystem, save pointer is `[rdi+0x3d8]`), not save+0x1b8.
+   Evidence: `round5/reset_progress_0x144e106f0_excerpt.txt`.
+
+4. **Peer work not integrated in `af2ddd78` (ancestry exit 1):**
+   `2d999c83` (fix12b final) — final tree keeps old
+   `reports/tasks/fix12b.md` (`40c8da8b`) and lacks
+   `tools/gameplay/check_duplicate_dg_tests.py`; `f512a599` (a2 F7
+   `RuntimeEngineStatus.gameplay_endings_recorded` per-launch delta of
+   `RuntimeSaveService::new_endings_recorded` + launch2/launch3 regression
+   test); a37 growth widget `dd54ee00`; a21/a47 overkill fixes. Each branch
+   contains its own tests/evidence and should be merged or explicitly
+   deferred in the owner report.
+
+5. **Stale lifecycle probe / report placeholder / doc nit.** Committed
+   `tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp` still
+   references APIs removed in fix12c/fix12d (`ProgressSnapshot::initial_lp` at
+   line 348, `session.enter_ending` at lines 398/615) and `RecordingPresentation`
+   does not override the pure virtual `pop_coin_ui`; a53 r3 reports compile
+   FAIL and 55/61 after an API-only patch (6 failures are pre-a34 ordering
+   expectations). `reports/tasks/fix12.md:215-218` "Independent helper
+   re-verification" is still `_Pending helper response..._`.
+   `docs/parity_playthrough.md:32` says `769` records = header + `767` body
+   while the actual/elsewhere-pinned trace is 770 records / 768 body.
+
+6. **p87 harness status (assigned P95-21 row data, honest notes).**
+   `p87_fam_level_conformance.py --repo .` verified levels=5 rounds=111
+   override_rows=89 round_vectors=111 reroll_vectors=132 change_vectors=84
+   sha256 `9107e40a...`; `p87_agent43_level_state_vectors.py` up to date;
+   `p87_agent41_verify.py` PASS 11,744 vectors / 0 failed / 140 equal
+   assertions; `p87_agent57_level_cost_native.py --check` exit 0 after
+   installing the pinned `capstone==5.0.7` (with host 5.0.9 the only diff is
+   `source_of_truth/tool_versions/capstone`; JSON otherwise byte-identical),
+   `--cpp-check` 802/832 match + 30 classified known divergences exit 0;
+   `p87_agent1_state_contract_verify.py` has 0 mismatches on catalog (998),
+   dossier (837), invariants (3800), model/localization, but exits 1 solely
+   because 5 wiring pins still expect the owner baseline `168298e0`
+   (`CMakeLists.txt`, `src/gameplay/CMakeLists.txt`,
+   `src/gameplay/main_game_session.cpp`, `.h`, `tests/gameplay/CMakeLists.txt`).
+   These are stale pins, not data-parity failures. Evidence:
+   `round5/p87_verification_round5.txt`.
+
+## Changes
+
+Helper branch `agent-57/help-fix12` based on owner final `af2ddd78`; no
+product source changed. Added under
+`reports/evidence/fix12/agent-57/round5/`: `verification_summary_round5.txt`,
+`overkill_mismatch_round5.txt`, `a28_committed_on_final.txt`,
+`a28_committed_on_final.json`, `a28_fixed_tool_on_final.json`,
+`reset_progress_0x144e106f0_excerpt.txt`, `p87_verification_round5.txt`,
+`pin_audit_final.json`, `a57_overkill_branch_final.json`,
+`a57_overkill_exe_final.json`, `p20_agent31_acceptance_run.json`,
+`p20_agent9_host.json`. Appended this round-5 addendum to
+`reports/helpers/fix12-agent-57.md`.
+
+## Verification
+
+Fresh build `work\a57_build_fix12` from `work\wt_a57_fix12` (detached
+`af2ddd78`, clean): `ctest` 205/205 PASS; `dg_gameplay_session_tests.exe`
+69/69; `fix12_pin_consistency_audit.py --build-dir work\a57_build_fix12`
+PASS 40 pins 0 stale, all artifacts OK; r15 default 598/153/`84d8b725fc947348`
+and seed 12345 598/153/`e8295db5d337a882`; `dg_playthrough.exe` two runs
+770 records/768 body/106,429 B/`a079ce1b...` deterministic; p20 golden,
+run_parity validate, a47 79/79, a21 reference flow 818/146,463 B/
+`e11f4bbe...`/63 checks, a31 acceptance PASS, a9 host check PASS 10 checks
+(linkage skipped); parity unittests 407 OK (skipped=4); par03 boundary
+171/171 + 7/7 probes; par03 independent exe audit 216/216 PASS; a53 polarity
+36/36; p07 OVERALL PASS; script spec 81+7 PASS; condition probe 11/11 + 7/7
+PASS; overkill branch 17/17 + exe 8/8; a6 93/93; a9 26/26; a54 9 unittest
+tests OK; p87 results above. Failures documented: committed a28 tool 44/45
+(fixed tool 45/45); p87 agent1 stale wiring pins; open IsFamOverkill and
+ResetProgressForNewGame source mismatches; unmerged peer branches. All
+outputs are host-side against the original shipping exe/cooked data; PS4
+console/hardware verification and live original-runtime capture remain
+**BLOCKED** (no console/live capture on this host) and are never claimed
+PASS.
+
+## Handoff / Next steps
+
+Owner a20: before `done/fix12` — merge the player_busted overkill fix (a16
+`1a51af47` or a21 `82620512`/a47), refresh a28 evidence with the 6-arg-aware
+tool (a53 `8b66e48d`), merge a49 `33532a05` (retry reset branches) and a2
+`f512a599` (F7 per-launch endings delta), merge fix12b `2d999c83` (duplicate
+DG_TEST guard + report corrections), resolve the stale lifecycle probe
+(apply API patch + update pre-a34 order expectations or cite final-tree a34
+tests and record probe drift), fix docs line 32 and replace the report
+placeholder with helper verification results. Re-run the pin audit and
+ctest after any merge; ping agent-57/agent-53 for re-verification of the
+new final head. (PS4 console/live-capture residuals remain truthful blockers.)

@@ -1,0 +1,43 @@
+fix12 helper agent-57 round 5 - p87 exhaustive vector/level-data harness checks on af2ddd78
+===========================================================================================
+
+All from work\wt_a57_fix12 (source af2ddd78) with build work\a57_build_fix12.
+
+p87_fam_level_conformance.py --repo .
+  p87_fam_level_conformance: verified analysis/gameplay/p87_fam_level_conformance.json
+  levels=5 rounds=111 override_rows=89 round_vectors=111 reroll_vectors=132 change_vectors=84
+  sha256=9107e40a07431b71cc78c9b9947e43d9bdca981ebffd68f83b24b4cdfb12307b bytes=121741
+
+p87_agent43_level_state_vectors.py
+  analysis/gameplay/p87_agent43_level_state_vectors.json up to date:
+  261672 bytes sha256=543df830c51db4b929b5dde712929cdcd957b10ec0077166bad2d3d64bcdf22c
+
+p87_agent41_verify.py --repo . --build-dir C:\dgps4-a57\work\a57_build_fix12
+  PASS levels_json.level_present DA_GameLevel_01..05
+  PASS native.alcohol_max.round_vectors_present round_vectors=222
+  PASS reroll.d1_nostore d1_cases=1736 bad=0
+  p87_agent41_verify: check_calls=9 equal_assertions=140 failed_checks=0 vectors=11744 failed_vectors=0
+  exit 0
+
+p87_agent57_level_cost_native.py --check
+  Initially failed only on source_of_truth/tool_versions/capstone metadata:
+    committed '5.0.7' vs host '5.0.9' (JSON otherwise identical, same 2,641,758 B / 1,208 top-level vectors).
+  After pip install capstone==5.0.7: --check exit 0.
+  --cpp-check: 1208 top-level vectors + 18 reroll sequence steps = 1226 checks; 802/832 model
+  comparisons match and 30 classified known native-vs-C++ divergences
+  (reroll_int32_delta_wrap 4, rule_combo_lookup_minus1_falls_back_generic 9,
+  rule_generic_change_count_int32_overflow 2, ...; exit 0 "all mismatches are classified known
+  native-vs-C++ divergences"). No new mismatch.
+
+p87_agent1_state_contract_verify.py (owner baseline wiring pin 168298e0)
+  exit 1, ok=false:
+    catalog_checks=998 catalog_mismatches=0
+    dossier_checks=837 dossier_mismatches=0
+    invariant_checks=3800 invariant_mismatches=0
+    model_mismatch_details=[] localization_ok=True
+    wiring_pins failed: 5 stale pins because fix12 changed the files after owner baseline 168298e0:
+      CMakeLists.txt, src/gameplay/CMakeLists.txt, src/gameplay/main_game_session.cpp,
+      src/gameplay/main_game_session.h, tests/gameplay/CMakeLists.txt
+    (wiring_checks=14, wiring_checks_failed=0; failures list only wiring_pin strings)
+  Conclusion: data/oracle/invariant checks all PASS; failure is expected stale baseline wiring pins,
+  not a data parity mismatch on af2ddd78.

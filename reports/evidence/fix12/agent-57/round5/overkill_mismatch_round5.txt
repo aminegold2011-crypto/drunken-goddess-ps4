@@ -1,0 +1,46 @@
+fix12 helper agent-57 round 5 - IsFamOverkill player_busted mismatch (final tree af2ddd78)
+=======================================================================================
+
+Original shipping exe:
+  path   C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  bytes  151393064
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  image_base 0x140000000
+Tooling: python pefile 2024.8.26 + capstone 5.0.7 (raw PE section mapping, no original binary committed)
+
+Disassembly (work\a57_overkill_disasm.txt, extracted with capstone):
+  ===== IsFamOverkill 0x144df26b0
+  144df26b0: mov      qword ptr [rsp + 8], rbx
+  144df26f5: call     0x144daa4d0            ; GetExcessAlcohol(famStatus) = max(0, +0x124 - +0x12c)
+  144df273c: cmp      byte ptr [rdx + 0x120], 0   ; Player status [subsys+0xb0]->+0x340 byte +0x120 (busted)
+  144df2743: je       0x144df2749
+  144df275f: cmp      esi, eax             ; excess >= margin
+  144df2763: test     dl, dl               ; !player_busted
+  ===== CalcVictoryCoinReward 0x144ded2b0
+  144ded350: call     0x144df26b0
+  144ded355: test     al, al
+  144ded357: je       0x144ded3a1          ; busted player -> skip overkill coin term
+  144ded367: call     0x144daa4d0          ; overkill term adds rule[+0xf0] * excess
+  144ded3a1: xorps    xmm0, xmm0           ; base-only path
+
+Recovered vector: analysis/gameplay/bar_rule_vectors.json
+  V128 fn=is_fam_overkill args=[10, true, true, true, true, false, 0] expect=false
+  note: "0x144df26b0: overflow(famStatus)>= (item?max([item+0xec],1):10) && famStatus && [subsys+0xb0] && [subsys+0xb0]->+0x340 && !busted"
+
+Port on af2ddd78 (still wrong):
+  src/gameplay/scoring.cpp:1887  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+  src/gameplay/scoring.cpp:2152  status_obj["byte_0x120"] = JsonValue::make_number(0.0);
+  src/gameplay/main_game_session.cpp:2203  const scoring::OverkillEvaluation overkill = scoring::evaluate_overkill(...);
+  src/gameplay/main_game_session.cpp:2242  const bool player_busted = is_bust_outcome(player_app.outcome);
+  src/gameplay/main_game_session.cpp:2244  ctx.last_player_busted = player_busted;
+  => evaluate_overkill runs before player_busted is computed and hardcodes non-busted.
+
+Ancestry check (git merge-base --is-ancestor <ref> af2ddd78):
+  origin/agent-16/help-fix12a @ 1a51af47  ancestor=False  (adds VictoryCoinInput.player_busted + plumbing)
+  origin/agent-21/help-fix12 @ 82620512  ancestor=False
+  origin/agent-47/help-fix12a            ancestor/not merged on af2ddd78
+  => fix is NOT integrated in af2ddd78.
+
+Tool cross-check on final tree (separate from defect):
+  fix12_agent57_overkill_exe_audit.py --json-out ... -> 8/8 PASS (only checks IsFamOverkill bytes, not port call sites)
+  fix12_agent57_overkill_branch_audit.py --json-out ... -> 17/17 PASS (decoded scripts branch inventory)

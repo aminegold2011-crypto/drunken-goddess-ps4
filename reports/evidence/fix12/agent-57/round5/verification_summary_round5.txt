@@ -1,0 +1,95 @@
+fix12 helper agent-57 round 5 - verification summary on owner final af2ddd78
+=========================================================================
+Date: 2027-01-01. Host: C:\dgps4-a57 (Windows, MinGW g++ C:/mingw64/bin/g++.exe,
+CMake/Ninja Release, Python 3.12.10 x64, pefile 2024.8.26, capstone 5.0.7).
+Owner head: origin/agent-20/fix12 = af2ddd78458ae5eb3d7feb75f4518c10e05eeb44
+(content tree 5cb71c28). Re-fetched after all runs: still af2ddd78; done/fix12 absent.
+Detached worktree: work\wt_a57_fix12 (clean). Fresh build dir: work\a57_build_fix12.
+
+ORIGINAL GAME CACHE
+  python bin\ps4-fetch.py ensure
+  -> C:\dgps4-cache\original, 107 files.
+  Exe: PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+       151,393,064 B, sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+FRESH BUILD
+  cmake -S work\wt_a57_fix12 -B work\a57_build_fix12 -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+  cmake --build work\a57_build_fix12 -j 8
+  -> config rc0, build rc0, 673/673 targets, 124 executables.
+
+PASSING CHECKS (exact results)
+  ctest --test-dir work\a57_build_fix12 --output-on-failure -j 8
+    -> 100% tests passed, 0 failed out of 205 (21.73 s)
+  work\a57_build_fix12\bin\dg_gameplay_session_tests.exe
+    -> Summary: 69/69 tests passed, 0 failed checks
+  fix12_pin_consistency_audit.py --repo-root . --build-dir work\a57_build_fix12
+    -> verdict PASS; pins: 40 checked, 0 stale/missing; advisory legacy 10
+    -> artifacts OK:
+       analysis/gameplay/r15_full_round_trace.txt: 598 entries / 153 ticks / hash 84d8b725fc947348
+         37580 B sha256 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+       r15 --seed 12345: 598 entries / 153 ticks / hash e8295db5d337a882
+       analysis/parity/p20_full_playthrough.trace.jsonl: 770 records (768 body) / 106429 B
+         sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+         final_tick=2795 deterministic=True
+       p20 counters: session_entries=598, session_ticks=153, session_trace_hash=84d8b725fc947348,
+         script_executions=56, script_commands_executed=974, audio_cue_records=13 (bgm 4, one-shot 9, scripts 4)
+  dg_playthrough.exe two fresh runs (C:\dgps4-a57\work\a57_p20_run1):
+    -> ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+       sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+  p20_trace_tool.py validate -> PASS 770 records sha256 a079ce1b...
+  p20_trace_tool.py check-golden --golden analysis/parity/p20_trace_golden.json -> PASS
+  run_parity.py validate -> VALID, 770 records
+  p20_agent47_scoring_flow_audit.py -> 79/79 checks PASS
+  p20_agent21_reference_flow\run_reference_flow.py
+    -> 818 records / 146463 B / sha256 e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219
+       runs=2 deterministic=true checks=63 passed
+  p20_agent31_acceptance.py check --trace ... -> ok (pass)
+  p20_agent31_acceptance.py run --runner-cmd '[... dg_playthrough ... {out} ...]' --runs 2
+    -> PASS, traces identical=True, both 106429 B, sha256 a079ce1b...
+  p20_agent9_host_integration_check.py --boot-harness-exe ...\dg_boot_harness_cli.exe
+    -> PASS checks=10 failed=[] skipped=['linkage'] gaps=[] trace_sha256=a079ce1b... records=770
+  par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\gameplay\extracted\data
+    -> checks=216 passed=216 failed=0 verdict=PASS
+  par03_boundary_audit.py --vectors analysis\parity\par03_boundary_vectors.json --harness ...dg_p16_agent5_scoring_conformance.exe
+    -> vectors=171 checks=178 boundary=171/171 pass (0 fail) defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS
+  p07_validate.py --exe <orig>
+    -> data hashes 5/5, vectors 476/476, dossier 30/30, constants 111/111,
+       exe 88/88 + data 14/14 PASS, OVERALL PASS
+  fix12_script_command_spec.py --repo . --exe <orig> --json-out ...
+    -> PASS: 81 script checks, 7 exe checks; JSON 386,660 B sha256 c8fca01ea3700adcdd0fce3654a292f392524a62d7c49844ae10a0364b96cf97
+  fix12_condition_default_probe.py --repo . --exe <orig>
+    -> PASS: 11/11 offline checks, 7/7 exe checks; probe canonical sha256 4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44
+  fix12_agent53_f2_markfamwon_polarity_audit.py --repo . --exe <orig>
+    -> checked=36 passed=36 failed=0 (19 exe checks) PASS
+  fix12_agent57_overkill_branch_audit.py -> 17/17 PASS
+  fix12_agent57_overkill_exe_audit.py -> 8/8 PASS
+  fix12_agent6_coin_flow_order_audit.py --repo . -> PASS 93/93, decoded_sha256 4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c
+  fix12_agent9_save_load_f2_f7_audit.py --repo-root . --build-dir work\a57_build_fix12
+    -> pass=1 checks=26/26 skipped=0 errors=0
+  python -m unittest discover -s tests\parity -p "test_*.py"
+    -> Ran 407 tests in 138.133s, OK (skipped=4)
+  test_fix12_agent54_bust_player_cfg.py
+    -> Ran 9 tests, OK
+  p87 checks -> see p87_verification_round5.txt
+    (p87_fam_level_conformance verified 5/111/89 sha 9107e40a...; a43 up to date sha 543df830...;
+     a41 11744 vectors / 0 failed; a57 --check exit 0 with capstone 5.0.7, --cpp-check 802/832 match
+     + 30 classified known divergences exit 0; a1 data/oracle/invariant 998/837/3800 checks 0 mismatches,
+     only 5 stale wiring pins vs owner baseline 168298e0)
+
+FAILING / OPEN CHECKS (details in report addendum and sibling files)
+  fix12a_agent28_abort_callback_audit.py (committed tool) -> 44/45 FAIL
+    (gameover_callbacks_shared_completion expects 5 args, source is fixed 6-arg call at line 3095)
+  patched a28 tool (a53 8b66e48d) -> 45/45 PASS
+  src/gameplay/scoring.cpp:1887,2152 hardcode byte_0x120=0; main_game_session.cpp:2203 evaluates
+    overkill before player_busted (line 2242); original IsFamOverkill 0x144df26b3c checks player
+    status +0x120==0; a16 fix 1a51af47 not ancestor of af2ddd78.
+  Unmerged branches (merge-base --is-ancestor <ref> af2ddd78 => False):
+    1a51af47 (a16 overkill player_busted), 33532a05 (a49 retry reset branches),
+    f512a599 (a2 F7 per-launch endings counter), 2d999c83 (fix12b final),
+    origin/agent-37/help-fix12, origin/agent-21/help-fix12.
+  docs/parity_playthrough.md:32 says 769 records = header + 767 body (actual 770/768).
+  reports/tasks/fix12.md:215-218 "Independent helper re-verification" still placeholder.
+  tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp references removed APIs
+    (ProgressSnapshot::initial_lp, MainGameSession::enter_ending) and RecordingPresentation
+    lacks pop_coin_ui override; report still cites old 61/61 lifecycle evidence.

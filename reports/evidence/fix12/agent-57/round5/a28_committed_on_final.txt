@@ -1,0 +1,27 @@
+fix12 helper agent-57 round 5 - a28 abort/callback audit on owner final af2ddd78
+================================================================================
+
+Committed tool on af2ddd78: tools/gameplay/fix12a_agent28_abort_callback_audit.py
+Command: python tools\gameplay\fix12a_agent28_abort_callback_audit.py --repo . \
+  --exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe \
+  --json C:\dgps4-a57\work\a57_a28_final.json
+Result: 44/45 passed, 1 failed
+
+Committed tool claims (GameOverState):
+  line 2813 GameOverState: script="CS_Battle_GameOver" args=5 complete=on_done aborted=on_done failed=
+  expected len(args)==5
+
+Final source src/gameplay/main_game_session.cpp:3095-3096:
+  ctx.run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done,
+                 on_done);
+  => 6 args, complete/aborted/failed all on_done (F5 fix is in source).
+
+Committed evidence reports/evidence/fix12a/agent-25/a28_abort_audit.json on af2ddd78 still records:
+  "gameover_call_found": detail "1 ctx.run_script call(s) with CS_Battle_GameOver at lines [2825]"
+  (pre-fix 5-arg line 2825).
+
+Patched tool (agent-53 commit 8b66e48d, extracted to work and run against clean wt_a57_fix12):
+  python tools/gameplay/_a57_tmp_a28_fixed.py --json C:\dgps4-a57\work\a57_a28_fixed_final.json
+  line 3095 GameOverState: script="CS_Battle_GameOver" args=6 complete=on_done aborted=on_done failed=on_done ...
+  Result: 45/45 passed (JSON: a28_fixed_tool_on_final.json in this directory).
+  (Temp copy removed; wt_a57_fix12 clean.)
