@@ -1,0 +1,213 @@
+{
+ "schema": "tam22-agent-47-roslyn-verification/1",
+ "task": "tam22",
+ "helper": "agent-47",
+ "branch": "agent-47/help-tam22",
+ "date_utc": "2027-01-01",
+ "target": "WRMY/Lobby/HStatus.cs",
+ "harness": {
+  "compile_script": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- with tam13 warning suppressions",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "baseline_tree": "wave-3 merged 388-source baseline (raw388 + fixtures + tam02/09/10/11/12/13 overrides)",
+  "after_tree": "baseline + agent-47 HStatus.cs override (only WRMY/Lobby/HStatus.cs differs; all other 387 sources byte-identical)",
+  "parse_error_codes_checked": [
+   "CS1002",
+   "CS1003",
+   "CS1010",
+   "CS1012",
+   "CS1022",
+   "CS1026",
+   "CS1031",
+   "CS1513",
+   "CS1519",
+   "CS1520",
+   "CS1525",
+   "CS8025"
+  ],
+  "parse_error_diags_before": 0,
+  "parse_error_diags_after": 0,
+  "tree_diff_differing_files": [
+   "WRMY/Lobby/HStatus.cs"
+  ],
+  "other_387_sources_byte_identical": true
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "before_per_code_top": {
+  "CS0030": 6795,
+  "CS1061": 1463,
+  "CS0019": 1235,
+  "CS0266": 769,
+  "CS0037": 685,
+  "CS0122": 680,
+  "CS0029": 294,
+  "CS0023": 211,
+  "CS0104": 169,
+  "CS0117": 147,
+  "CS1503": 77,
+  "CS1510": 67
+ },
+ "before_target": {
+  "file": "WRMY/Lobby/HStatus.cs",
+  "errors": 67,
+  "active_markers": 196,
+  "error_codes": {
+   "CS0019": 5,
+   "CS0023": 3,
+   "CS0029": 4,
+   "CS0030": 34,
+   "CS0037": 1,
+   "CS0104": 4,
+   "CS0122": 4,
+   "CS0266": 6,
+   "CS1061": 6
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12782,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23300,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_per_code_top": {
+  "CS0030": 6761,
+  "CS1061": 1457,
+  "CS0019": 1230,
+  "CS0266": 763,
+  "CS0037": 684,
+  "CS0122": 676,
+  "CS0029": 290,
+  "CS0023": 208,
+  "CS0104": 165,
+  "CS0117": 147,
+  "CS1503": 77,
+  "CS1510": 67
+ },
+ "after_target": {
+  "file": "WRMY/Lobby/HStatus.cs",
+  "errors": 0,
+  "active_markers": 0,
+  "hard_markers": 0,
+  "log_diagnostics": 0
+ },
+ "delta": {
+  "errors": -67,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -196,
+  "hard_markers": 0,
+  "target_errors": -67,
+  "target_markers": -196
+ },
+ "per_code_delta": {
+  "CS0019": -5,
+  "CS0023": -3,
+  "CS0029": -4,
+  "CS0030": -34,
+  "CS0037": -1,
+  "CS0104": -4,
+  "CS0122": -4,
+  "CS0266": -6,
+  "CS1061": -6
+ },
+ "per_code_delta_matches_target_before_codes": true,
+ "error_decreases": [
+  [
+   "WRMY/Lobby/HStatus.cs",
+   67,
+   0
+  ]
+ ],
+ "marker_decreases": [
+  [
+   "WRMY/Lobby/HStatus.cs",
+   196,
+   0
+  ]
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "cs0079_diagnostics": {
+  "before_count": 16,
+  "after_count": 16,
+  "sets_equal": true,
+  "hstatus_changed_expected_preserved": true,
+  "after_hstatus_changed_lines": [
+   "EroUnlocks.cs(516,30): The event 'HStatus.Changed' can only appear on the left hand side of += or -=",
+   "EroUnlocks.cs(517,17): The event 'HStatus.Changed' can only appear on the left hand side of += or -=",
+   "HStatusPage.cs(162,27): The event 'HStatus.Changed' can only appear on the left hand side of += or -=",
+   "HStatusPage.cs(247,27): The event 'HStatus.Changed' can only appear on the left hand side of += or -="
+  ]
+ },
+ "zero_error_zero_marker_reconciliation": {
+  "normalized_map_baseline_zero_error_zero_markers": 271,
+  "normalized_map_after_zero_error_zero_markers": 272,
+  "owner_ledger_baseline_scalar": 275,
+  "owner_ledger_after_scalar": 276,
+  "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys (csc cwd-relative paths when the source tree is under the invocation cwd) against per_file_markers keys (tree-relative posix); on mismatch it counts every zero-marker file, including 4 baseline error files with zero markers, giving 275/276. The normalized maps give the strict zero-error+zero-marker count 271 -> 272 (+1 for HStatus.cs)."
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "target_zero_errors": true,
+   "target_zero_log_diagnostics": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true,
+   "no_parse_error_diags_before": true,
+   "no_parse_error_diags_after": true,
+   "only_target_source_differs_between_trees": true,
+   "override_matches_after_tree_target": true,
+   "cs0079_diagnostics_unchanged": true,
+   "hstatus_changed_cs0079_preserved": true
+  },
+  "all_ok": true
+ },
+ "override": {
+  "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatus.cs",
+  "bytes": 17213,
+  "lines": 620,
+  "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+  "hypothesis_labels": 5,
+  "active_marker_scan": {},
+  "hard_marker_scan": {}
+ }
+}

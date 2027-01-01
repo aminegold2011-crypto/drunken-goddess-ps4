@@ -1,0 +1,71 @@
+Baseline compiler errors for WRMY/Lobby/HStatus.cs from C:\dgps4-a47\work\tam22\baseline.log
+total lines: 67
+per code: CS0019=5, CS0023=3, CS0029=4, CS0030=34, CS0037=1, CS0104=4, CS0122=4, CS0266=6, CS1061=6
+
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(509,19): error CS0030: Cannot convert type 'WRMY.Lobby.HStatus.Contact*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(538,18): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(558,20): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(568,26): error CS0030: Cannot convert type 'WRMY.Lobby.HStatus.Contact*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(624,28): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(631,17): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(722,19): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(764,26): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(770,56): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(773,19): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<WRMY.Lobby.HStatus.LifeEvent>'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(777,27): error CS0030: Cannot convert type 'object*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(827,17): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(856,21): error CS0019: Operator '+' cannot be applied to operands of type 'HStatus.LifeEvent' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(861,49): error CS0019: Operator '+' cannot be applied to operands of type 'HStatus.LifeEvent' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(863,43): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(873,33): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(914,25): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(972,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1010,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1081,11): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1183,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1184,19): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1185,18): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1244,46): error CS1061: 'Delegate' does not contain a definition for 'invoke_impl' and no accessible extension method 'invoke_impl' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1245,41): error CS1061: 'Delegate' does not contain a definition for 'method' and no accessible extension method 'method' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1246,46): error CS1061: 'Delegate' does not contain a definition for 'method_code' and no accessible extension method 'method_code' accepting a first argument of type 'Delegate' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(345,16): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(354,19): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(111,6): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(125,18): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(137,16): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(150,33): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(153,19): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(154,12): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(165,19): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1395,16): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1397,39): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1401,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1583,44): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1590,21): error CS0030: Cannot convert type 'System.Collections.Generic.List<object>.Enumerator*' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1600,22): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1606,22): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1624,23): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1642,32): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1643,12): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1645,19): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1648,19): error CS0030: Cannot convert type 'PlayerData' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1655,24): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1665,25): error CS0030: Cannot convert type 'object[]' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1689,26): error CS0030: Cannot convert type 'object[]' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1703,20): error CS0029: Cannot implicitly convert type 'int' to 'System.Exception'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1709,77): error CS0019: Operator '+' cannot be applied to operands of type 'object[]' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1715,27): error CS0030: Cannot convert type 'object[]' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1721,28): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1731,21): error CS0029: Cannot implicitly convert type 'System.Collections.Generic.List<object>.Enumerator' to 'System.Exception'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1739,28): error CS0030: Cannot convert type 'int' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1741,18): error CS0019: Operator '!=' cannot be applied to operands of type 'List<object>.Enumerator' and 'List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1743,28): error CS0030: Cannot convert type 'object[]' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1753,22): error CS0029: Cannot implicitly convert type 'System.Collections.Generic.List<object>.Enumerator' to 'System.Exception'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1760,15): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1761,28): error CS0030: Cannot convert type 'float' to 'System.Collections.Generic.List<object>.Enumerator'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1762,32): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1799,10): error CS0029: Cannot implicitly convert type 'int' to 'System.Exception'
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1807,8): error CS0122: 'HStatus._003CReadCsv_003Ed__38._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1809,8): error CS0122: 'HStatus._003CReadCsv_003Ed__38._003C_003El__initialThreadId' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1819,8): error CS0122: 'HStatus._003CSplitList_003Ed__39._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\HStatus.cs(1821,8): error CS0122: 'HStatus._003CSplitList_003Ed__39._003C_003El__initialThreadId' is inaccessible due to its protection level
