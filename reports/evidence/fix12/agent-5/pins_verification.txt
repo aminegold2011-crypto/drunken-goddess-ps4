@@ -1,0 +1,35 @@
+fix12 helper agent-5 (B_BP_BYTECODE) verification evidence
+repo head base: e3669f6b (fix12 helper agent-50 F2 polarity fix); branch agent-5/help-fix12
+work build dir: C:\dgps4-a5\work\a5_fix12\build (outside repo)
+
+Toolchain:
+  cmake version 3.31.6
+  1.13.2
+  g++ (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+  configure: cmake -S repo -B work\a5_fix12\build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON
+  build: cmake --build work\a5_fix12\build -j 8 (515 steps, exit 0; 5 warnings all in pre-existing unrelated files)
+
+ctest:
+  cmd: cd work\a5_fix12\build; ctest -j 8 --output-on-failure
+  result: 100% tests passed, 0 tests failed out of 201 (25.21 sec)
+
+EventScript trace pins (dg_gameplay_session_trace.exe full_round --seed N):
+  seed=20261229 -> ticks=32 hash=52befc0c2a90a8c3 ; sha256=ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc ; bytes=34858
+  seed=12345 -> ticks=32 hash=8f675a2b03515ec6 ; sha256=a7cf7596993cab25794da226e74d90876f42d0a3ee65132678c01aebe8371072 ; bytes=34858
+  full-round committed analysis/gameplay/r15_full_round_trace.txt sha256=ceb59d58d71acb8029039272a8944883a7418204572f1dbb7caf683ba3d920dc (byte-identical to seed 20261229 output)
+
+Playthrough (dg_playthrough.exe --repo-root C:\dgps4-a5\repo --out ptN --trace ptN/trace.jsonl --summary ptN/summary.json):
+  playthrough_run1_stdout.txt: ok=1 records=749 body_records=747 final_tick=2674 final_screen=load sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676 trace=work\a5_fix12\pt1\trace.jsonl
+  playthrough_run2_stdout.txt: ok=1 records=749 body_records=747 final_tick=2674 final_screen=load sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676 trace=work\a5_fix12\pt2\trace.jsonl
+  work\a5_fix12\pt1\trace.jsonl bytes=102339 sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676
+  work\a5_fix12\pt2\trace.jsonl bytes=102339 sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676
+  committed analysis/parity/p20_full_playthrough.trace.jsonl sha256=a2638651e7c9124de1bb8977eba960c1d2d7f27efe30e58ea1f6bfa610bfc676 bytes=102339
+  p20_trace_tool.py validate: PASS sha256=a2638651... bytes=102339 records=749 (see p20_validate.txt)
+  p20_trace_tool.py check-golden: PASS golden=p20.full_playthrough (see p20_check_golden.txt)
+  p20_agent47_scoring_flow_audit.py: checks passed 79/79 RESULT PASS (see p20_audit47.txt)
+  counters: script_executions=56 script_commands_executed=974 script_faults=0 script_events_unrouted=0 script_events_routed=333 session_entries=577 session_trace_hash=52befc0c2a90a8c3
+
+New/updated unit+integration tests:
+  dg_event_runtime_tests.exe: 96 test(s) run, 0 failed (includes new event_router.runtime_presentation_bp_commands)
+  dg_story_event_bridge_tests.exe: 5/5 passed, 0 failed checks (includes new fix12_bridge_routes_bp_commands_to_presentation_state)
+  full ctest: 201/201 passed

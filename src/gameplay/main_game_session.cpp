@@ -451,19 +451,68 @@ void MemoryProgressService::achieve_ending(int ending_id) {
     }
 }
 
+void MemoryProgressService::reset_recovered_progress_baseline() {
+    // Recovered BCS_PlayerProgressSubsystem::ResetOrTransitionCore 0x144e106f0
+    // reset path (@0x144e10cb7..0x144e111ff, p16_agent10_lp_start_evidence.json;
+    // re-verified disassembly in reports/evidence/fix12/agent48/):
+    //   saved = {level +0x24c, xp +0x250, diff +0x254}; DeleteOldSave 0x144e11540;
+    //   diff = saved.diff; xp = max(0, saved.xp);
+    //   threshold = GetEffectiveTotalXP(xp, effective difficulty) 0x144e0ad70;
+    //   candidate = CalcLevelForXP(threshold, effective difficulty) 0x144e07fb0
+    //               (row XPToThisLevelHard if Hard else XPToThisLevel);
+    //   level = clamp(candidate, 1, GetMaxPlayerLevel 0x144e0b670);
+    //   row = GetLevelRow(level); ApplyLevelRow 0x144e05e50 ->
+    //   MaxLP (+0x248) = LP (+0x244) = row.LP raw (row 1 = 0; bands
+    //   1-2:0, 3-5:1, 6-9:2, 10-20:3 from DT_PlayerLevelStatus).
+    // The host's old initial_lp=3 restore did not model this recompute.
+    const rec_scoring::Rule rule;
+    const std::vector<rec_scoring::PlayerLevelRow>& rows =
+        rec_scoring::default_level_rows();
+    rec_scoring::PlayerState probe;
+    probe.difficulty =
+        snapshot_.difficulty == scoring::Difficulty::Hard ? 1LL : 0LL;
+    probe.current_game_level = snapshot_.current_game_level;
+    // GetDifficulty (scoring_recovered::get_difficulty): demo flag false in
+    // Shipping; final game level hard override when rule GameLevelCount (>1)
+    // matches; else the difficulty byte.
+    const long long difficulty =
+        rec_scoring::get_difficulty(probe, &rule, false);
+    const long long xp =
+        static_cast<long long>(std::max(0, snapshot_.total_xp));
+    const long long threshold =
+        rec_scoring::effective_total_xp(xp, difficulty, &rule);
+    const long long candidate =
+        rec_scoring::calc_level_for_xp(threshold, difficulty, &rows, &rule);
+    const long long max_level = rec_scoring::max_player_level(&rows, &rule);
+    const long long level = std::max(1LL, std::min(max_level, candidate));
+    snapshot_.total_xp = static_cast<int>(xp);
+    snapshot_.player_level = static_cast<int>(level);
+    if (const rec_scoring::PlayerLevelRow* row =
+            rec_scoring::get_level_row(&rows, level)) {
+        snapshot_.max_lp = static_cast<int>(row->lp);
+        snapshot_.lp = static_cast<int>(row->lp);
+    }
+}
+
 void MemoryProgressService::reset_progress_for_new_game() {
-    snapshot_.lp = snapshot_.initial_lp;
-    snapshot_.max_lp = snapshot_.initial_lp;
+    // Recovered ResetProgressForNewGame 0x144d273e0 -> ResetOrTransitionCore
+    // 0x144e106f0 reset path.  LP/MaxLP come from the level row recomputed
+    // from saved XP/difficulty, not from a host initial_lp constant.
+    reset_recovered_progress_baseline();
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++reset_count_;
 }
 
 void MemoryProgressService::start_new_game_with_difficulty(scoring::Difficulty difficulty) {
+    // Recovered StartNewGameWithDifficulty impl 0x144e13350: guard bytes
+    // +0x418/+0x419, optional Precheck only when +0x3f0==1, clear +0x1b0/
+    // +0x1d4, write difficulty byte +0x254 (Shipping demo flag 0x144480680 is
+    // false, so the argument is kept), then ResetOrTransitionCore 0x144e106f0.
+    // On success only NotifyHelper 0x144e124c0 runs - no extra LP write.
     snapshot_.difficulty = difficulty;
     snapshot_.start_new_game = true;
-    snapshot_.lp = snapshot_.initial_lp;
-    snapshot_.max_lp = snapshot_.initial_lp;
+    reset_recovered_progress_baseline();
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++new_game_count_;
@@ -590,6 +639,18 @@ SessionPolicies default_session_policies() {
     policies.retry_open_level_options = [](const SessionContext& ctx) {
         const long long challenge_flag =
             ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+        if (ctx.retry_state && ctx.retry_state->engaged) {
+            // fix12 agent-6: a RetryFrom*OnRetry command drove the recovered
+            // state machine; GetRetryOpenLevelOptions 0x144e65a70 reads the
+            // subsystem bytes +0x1b7/+0x1d4/+0x1b5 (+0x3f0) live.
+            const RetrySaveState& rs = *ctx.retry_state;
+            const long long state_challenge =
+                ctx.challenge_choice_only ? 1 : (rs.challenge_flag_3f0 & 0xFF);
+            return rec_scoring::get_retry_open_level_options(
+                ctx.retry_has_game_instance, ctx.retry_subsystem_present,
+                state_challenge, rs.byte_1b7 ? 1 : 0, rs.byte_1d4 ? 1 : 0,
+                rs.byte_1b5 ? 1 : 0, ctx.retry_demo_build);
+        }
         return rec_scoring::get_retry_open_level_options(
             ctx.retry_has_game_instance, ctx.retry_subsystem_present,
             challenge_flag, ctx.retry_continue_flag_1b7 ? 1 : 0,
@@ -620,7 +681,9 @@ std::string_view active_trace_name(const SessionContext& ctx) {
 
 } // namespace
 
-SessionContext::SessionContext() : rng(rng_seed) {}
+SessionContext::SessionContext() : rng(rng_seed) {
+    retry_state = std::make_shared<RetrySaveState>();
+}
 
 const bar::RulesCatalog& SessionContext::rules_catalog() const {
     return bar_catalog_override != nullptr ? *bar_catalog_override : bar::default_catalog();
@@ -734,7 +797,7 @@ void SessionContext::apply_script_execution_effects() {
 
 void SessionContext::run_script(std::string_view script_id, bool async, ScriptDone on_complete,
                                 const ScriptRunArgs& args, ScriptDone on_aborted,
-                                ScriptDone on_failed) {
+                                ScriptDone on_failed, ScriptDone on_executed) {
     last_script = std::string(script_id);
     ++running_scripts;
     std::string detail = std::string(script_id) + (async ? " async" : " sync");
@@ -744,7 +807,14 @@ void SessionContext::run_script(std::string_view script_id, bool async, ScriptDo
     }
     record("script", active_trace_name(*this), current_tick, detail);
     std::string script_copy(script_id);
-    auto finish = [this, script_copy, cb = std::move(on_complete)]() {
+    auto finish = [this, script_copy, body = std::move(on_executed),
+                   cb = std::move(on_complete)]() {
+        // Original semantics (RunScriptAsync): the script's decoded commands
+        // execute inside the script body and OnCompleted fires only after the
+        // script finishes, so body effects record before script_completed.
+        if (body) {
+            body();
+        }
         if (running_scripts > 0) {
             --running_scripts;
         }
@@ -1194,10 +1264,27 @@ public:
         SessionContext& ctx = *ctx_;
         ctx.current_tick = sm.tick_index();
         begin_gameplay_state(ctx, StateIndex::Start, sm);
-        ctx.round_index += 1;
-        // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
-        // current level and 1-based round (DA_GameLevel_01..05).
-        refresh_recovered_level_state(ctx);
+        // fix12a helper agent-56: original RestartMainGame 0x144df5ed0 sets
+        // +0x459=1 (0x144df5ef8) before calling StartGamePhase override
+        // 0x144df8240. StartGamePhase branches at 0x144df831b (cmp byte
+        // [rdi+0x459],r13b) / 0x144df8322 (jne 0x144df8600), skipping
+        // 0x144df8328..0x144df85dc: no round/level parameter recompute
+        // (progress+0x274+1 at 0x144df836c, 0x144e35b20 at 0x144df8428) and
+        // no 0x144e06a30/[0x644] reset. Keep the same round and runtime
+        // mirrors on the T27 restart; only a normal Start advances 0->1.
+        const bool restart_main_game = ctx.start_game_phase_restart;
+        ctx.start_game_phase_restart = false;
+        if (restart_main_game) {
+            ctx.record("start_game_phase_restart", name(), sm.tick_index(),
+                       "RestartMainGame [0x459]=1 -> skip round_index advance/level refresh "
+                       "(0x144df831b/0x144df8322 jne 0x144df8600) round_index=" +
+                           std::to_string(ctx.round_index));
+        } else {
+            ctx.round_index += 1;
+            // p87: recovered GetCurrentFamAlcoholMax / GetRoundCostBase for the
+            // current level and 1-based round (DA_GameLevel_01..05).
+            refresh_recovered_level_state(ctx);
+        }
         if (ctx.presentation) {
             ctx.presentation->show_widget("WB_MainGame");
         }
@@ -2338,19 +2425,40 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
                    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
         award_victory_coin(ctx, state, tick);
     }
-    if (plan.runs_hide_coin_ui) {
+    // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
+    // and export 36 @41); Win/Draw run it once. Run the decoded occurrence
+    // count AND placement: occurrences decoded before HideOverkillBonus run
+    // here (Win export 126 @53 -> HideOverkillBonus @54; EVENT_010_00 export
+    // 35 @20 -> HideOverkillBonus @21), and occurrences decoded after
+    // HideOverkillBonus run below (EVENT_010_00 export 36 @41 sits between
+    // HideOverkillBonus @21 and ShowLevelUp @44).
+    auto emit_hide_coin_ui = [&ctx, state, tick]() {
         ctx.record("script_command", state, tick, "HideCoinUI");
         if (ctx.presentation) {
             // BP_ChobiCommand_HideCoinUI_C: enumerate WB_MainGame_C widgets
             // (non-empty guard) and call their local virtual OutCoinUI().
             ctx.presentation->out_coin_ui("WB_MainGame");
         }
+    };
+    const int hide_coin_ui_total =
+        plan.hide_coin_ui_count > 0
+            ? plan.hide_coin_ui_count
+            : (plan.runs_hide_coin_ui ? 1 : 0);
+    const int hide_coin_ui_after =
+        std::max(0, std::min(plan.hide_coin_ui_after_overkill_count,
+                             hide_coin_ui_total));
+    const int hide_coin_ui_before = hide_coin_ui_total - hide_coin_ui_after;
+    for (int i = 0; i < hide_coin_ui_before; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_hide_overkill_bonus) {
         ctx.record("script_command", state, tick, "HideOverkillBonus");
         if (ctx.presentation) {
             ctx.presentation->hide_widget("WB_OverkillBonus");
         }
+    }
+    for (int i = 0; i < hide_coin_ui_after; ++i) {
+        emit_hide_coin_ui();
     }
     if (plan.runs_show_level_up) {
         ctx.record("script_command", state, tick, "ShowLevelUp");
@@ -2474,20 +2582,31 @@ public:
                    "MarkFamWon=" + bool_text(mark_fam_won_result) + " -> " +
                        script_id + " (SwitchValue @4546)");
         auto fired = std::make_shared<bool>(false);
-        auto on_script_finished = [self, machine, fired, script_id]() {
+        const scoring::BattleCoinFlowPlan plan =
+            scoring::plan_battle_coin_flow(script_id, ctx.scoring_hooks);
+        // Decoded CS_EVENT_010_00 / CS_Battle_Win commands execute inside the
+        // script (RunScriptAsync @4546) before OnCompleted: run_script calls
+        // this body before recording script_completed.
+        auto execute_script_body = [self, machine, script_id, plan]() {
+            if (self->active_state != StateIndex::BustBartender) {
+                return;
+            }
+            SessionContext& c = *self;
+            apply_battle_result_script_commands(c, "BustBartender",
+                                                machine->tick_index(), script_id, plan);
+        };
+        // OnCompleted continuation: PopCoin coin-UI host model -> Delay(3.0)
+        // @1687 (SkipOffset=1367) -> WB_MainGame Out Coin UI @1485 ->
+        // OnPressedAccept @1521 -> fade -> Turn.End @875 -> ChoiseSkillItem
+        // (T26). Host model: statically unlinked from the @6117 Bust path
+        // (see above).
+        auto on_script_completed = [self, machine, fired, script_id]() {
             if (*fired || self->active_state != StateIndex::BustBartender) {
                 return;
             }
             *fired = true;
             SessionContext& c = *self;
             const std::uint64_t tick = machine->tick_index();
-            const scoring::BattleCoinFlowPlan plan =
-                scoring::plan_battle_coin_flow(script_id, c.scoring_hooks);
-            apply_battle_result_script_commands(c, "BustBartender", tick, script_id, plan);
-            // PopCoin coin-UI continuation: Delay(3.0) @1687 (SkipOffset=1367)
-            // -> WB_MainGame Out Coin UI @1485 -> OnPressedAccept @1521 ->
-            // fade -> Turn.End @875 -> ChoiseSkillItem (T26). Host model:
-            // statically unlinked from the @6117 Bust path (see above).
             c.record("wait_delay", "BustBartender", tick,
                      "Delay=3.000000 SkipOffset=1367");
             c.record("coin_ui", "BustBartender", tick,
@@ -2521,8 +2640,8 @@ public:
                          " OnAborted @4259/OnFailed @4239 -> store Instance + "
                          "PopExecutionFlow (no continuation)");
         };
-        ctx.run_script(script_id, true, on_script_finished, ScriptRunArgs{},
-                       on_script_aborted);
+        ctx.run_script(script_id, true, on_script_completed, ScriptRunArgs{},
+                       on_script_aborted, {}, execute_script_body);
     }
 };
 
@@ -2556,15 +2675,18 @@ public:
         StateMachine* machine = &sm;
         const std::shared_ptr<SessionContext> self = ctx_;
         auto fired = std::make_shared<bool>(false);
-        auto on_script_finished = [self, machine, fired]() {
-            if (*fired || self->active_state != StateIndex::BustBoth) {
+        const scoring::BattleCoinFlowPlan plan =
+            scoring::plan_battle_coin_flow("CS_Battle_Draw", ctx.scoring_hooks);
+        // Decoded CS_Battle_Draw commands (orders 26 AddCoinBattleWin, 30
+        // HideCoinUI, 45 RestartMainGame) execute inside the script
+        // (RunScriptAsync @127) before OnCompleted: run_script calls this body
+        // before recording script_completed.
+        auto execute_script_body = [self, machine, plan]() {
+            if (self->active_state != StateIndex::BustBoth) {
                 return;
             }
-            *fired = true;
             SessionContext& c = *self;
             const std::uint64_t tick = machine->tick_index();
-            const scoring::BattleCoinFlowPlan plan =
-                scoring::plan_battle_coin_flow("CS_Battle_Draw", c.scoring_hooks);
             apply_battle_result_script_commands(c, "BustBoth", tick, "CS_Battle_Draw", plan);
             if (plan.runs_restart_main_game) {
                 c.record("script_command", "BustBoth", tick, "RestartMainGame");
@@ -2577,8 +2699,22 @@ public:
                 c.both_glass_slot = -1;
                 c.fam_glass_selected = false;
                 c.start_game_phase_finished_opening = true;
+                // Native RestartMainGame 0x144df5ed0 sets +0x459=1 at
+                // 0x144df5ef8 around the StartGamePhase override; T27's
+                // Start consumes the flag and skips round recompute.
+                c.start_game_phase_restart = true;
                 c.record("start_game_phase", "BustBoth", tick,
                          "StartGamePhase 0x144df8240 -> GA_MainGameState_Start");
+            }
+        };
+        // OnCompleted continuation: RestartMainGame -> StartGamePhase ->
+        // GA_MainGameState_Start (T27).
+        auto on_script_completed = [self, machine, fired, plan]() {
+            if (*fired || self->active_state != StateIndex::BustBoth) {
+                return;
+            }
+            *fired = true;
+            if (plan.runs_restart_main_game) {
                 replace_with(*machine, self, StateIndex::BustBoth, StateIndex::Start, "T27",
                              "CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> "
                              "GA_MainGameState_Start");
@@ -2603,8 +2739,8 @@ public:
                      "CS_Battle_Draw OnAborted @532/OnFailed @508 -> "
                      "K2_EndAbility @10 (no script commands)");
         };
-        ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{},
-                       on_script_aborted);
+        ctx.run_script("CS_Battle_Draw", true, on_script_completed, ScriptRunArgs{},
+                       on_script_aborted, {}, execute_script_body);
     }
 };
 
@@ -2742,6 +2878,28 @@ protected:
             ctx.progress->reset_progress_for_new_game();
             ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
                        "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+            if (ctx.retry_state && ctx.retry_state->engaged) {
+                // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
+                // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
+                // then project the subsystem bytes read by
+                // GetRetryOpenLevelOptions into the SessionContext mirrors.
+                RetrySaveState& rs = *ctx.retry_state;
+                rs.challenge_flag_3f0 =
+                    ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+                rs.demo_build = ctx.retry_demo_build;
+                const RetryResetResult retry_reset =
+                    rs.reset_progress_for_new_game();
+                ctx.retry_continue_flag_1b7 = rs.byte_1b7;
+                ctx.retry_block_flag_1d4 = rs.byte_1d4;
+                ctx.retry_block_flag_1b5 = rs.byte_1b5;
+                ctx.record("retry_reset_state", name(), sm.tick_index(),
+                           std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
+                               retry_reset_branch_name(retry_reset.branch) +
+                               " returned=" + bool_text(retry_reset.returned_true) +
+                               " continue_1b7=" + bool_text(rs.byte_1b7) +
+                               " block_1d4=" + bool_text(rs.byte_1d4) +
+                               " block_1b5=" + bool_text(rs.byte_1b5));
+            }
             ctx.progress->async_save_data();
             ctx.record("async_save_data", name(), sm.tick_index(), "K[42] @1324 AsyncSaveData");
             // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
@@ -3488,6 +3646,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     auto progress = std::make_shared<MemoryProgressService>();
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
+    std::shared_ptr<StoryScriptRunner> story_retry_runner =
+        std::dynamic_pointer_cast<StoryScriptRunner>(script_runner);
     if (script_runner) {
         deps.scripts = std::move(script_runner);
     } else {
@@ -3538,6 +3698,12 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     ScenarioDriver driver(rng_seed, std::move(deps));
     MainGameSession& session = driver.session();
     SessionContext& ctx = driver.ctx();
+    if (story_retry_runner) {
+        // fix12 agent-6: RetryFrom*OnRetry commands executed by the script
+        // runner update the same recovered retry-save state the session's
+        // GameOver Retry handler consumes.
+        story_retry_runner->set_retry_state(ctx.retry_state);
+    }
     auto accept_bottles = [&]() {
         driver.push(kConfirm); // PlayDrinkToBoard Accept -> Shuffle -> SelectTrickCard
         driver.step();

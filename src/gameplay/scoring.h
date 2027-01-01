@@ -810,6 +810,19 @@ struct BattleCoinFlowPlan {
   bool known_script = false;
   bool runs_add_coin_battle_win = false; // unresolved BP_ChobiCommand_AddCoinBattleWin_C
   bool runs_hide_coin_ui = false;
+  // Decoded HideCoinUI command occurrence count. CS_EVENT_010_00 executes
+  // BP_ChobiCommand_HideCoinUI_C twice on its top-level path (export 35 at
+  // event_scripts exec index 20 and export 36 at index 41); CS_Battle_Win
+  // (export 126 @53), CS_Battle_Draw (export 27 @30) and the search key
+  // scripts execute it once. The boolean above stays for legacy callers.
+  int hide_coin_ui_count = 0;
+  // Decoded HideCoinUI occurrences that run AFTER HideOverkillBonus in the
+  // original top-level execution order. CS_EVENT_010_00: HideCoinUI @20 ->
+  // HideOverkillBonus @21 -> HideCoinUI @41 (export 36), so 1 of its 2
+  // occurrences follows HideOverkillBonus; CS_Battle_Win (@53 -> @54),
+  // CS_Battle_Draw (@30; no HideOverkillBonus) and the search key scripts
+  // keep 0. The remaining occurrences run before HideOverkillBonus.
+  int hide_coin_ui_after_overkill_count = 0;
   bool runs_restart_main_game = false;
   bool runs_start_search_mode = false;
   bool start_search_mode_win = false;

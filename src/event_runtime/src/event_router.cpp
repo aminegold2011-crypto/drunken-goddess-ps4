@@ -349,6 +349,138 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
+  } else if (event.kind == "tilt_board") {
+    // BCS_ChobiCommand_TiltBoard Execute 0x144d74c60: cmd byte +0x98 (Reset)
+    // chooses actor effect 0x144e42f40 (Reset=true) or 0x144e428b0
+    // (Reset=false). The VM only serializes the payload key when the decoded
+    // export carries the property (TiltBoard_0 has no Reset property and uses
+    // the ctor default 0), so an absent key is Reset=false.
+    RuntimeBoardState& board = state_.board;
+    const bool reset = payload_bool(payload, "reset", false);
+    if (reset) {
+      board.reset_commands += 1;
+      if (board.baseline_saved) {
+        // 0x144e42f40: restore the saved transform and clear the word at
+        // actor+0x6ac (+0x6ac saved flag and +0x6ad tilted flag).
+        board.baseline_saved = false;
+        board.tilted = false;
+        board.resets_applied += 1;
+      } else {
+        // 0x144e42f40 returns immediately when actor+0x6ac == 0.
+        board.reset_noops += 1;
+      }
+    } else {
+      board.tilt_commands += 1;
+      if (!board.baseline_saved) {
+        // 0x144e428b0 saves the baseline transform only once per tilt
+        // lifecycle (+0x6ac 0 -> 1); repeated tilts keep the first baseline.
+        board.baseline_saved = true;
+        board.baseline_saves += 1;
+      }
+      board.tilted = true;  // +0x6ad = 1
+    }
+  } else if (event.kind == "show_board" || event.kind == "hide_board") {
+    // BCS_ChobiCommand_ShowBoard Execute 0x144d74790 / HideBoard Execute
+    // 0x144d72f90: ctors 0x144d74760 / 0x144d72f60 set float Speed (+0x98)
+    // to 1.0f; Execute resolves the board actor [ctx+0x2a8] and calls its
+    // ChobiShowBoard / ChobiHideBoard function (0x144ccbfe0 / 0x144ccbfa0)
+    // with that float. The VM serializes "speed" only when the decoded
+    // export carries the Speed property (e.g. CS_EVENT_END08 uses 10.0), so
+    // an absent key uses the ctor default 1.0f.
+    RuntimeBoardState& board = state_.board;
+    double speed = 1.0;
+    if (!payload_number(payload, "speed", &speed)) {
+      speed = 1.0;
+    }
+    if (event.kind == "show_board") {
+      board.show_board_commands += 1;
+      board.last_show_board_speed = speed;
+      board.visible = true;
+    } else {
+      board.hide_board_commands += 1;
+      board.last_hide_board_speed = speed;
+      board.visible = false;
+    }
+    board.visibility_known = true;
+  } else if (event.kind == "bp_addcoinbattlewin") {
+    // Decoded BP_ChobiCommand_AddCoinBattleWin_C ubergraph: the synchronous
+    // Execute path pops the coin UI when a WB_MainGame_C widget exists
+    // (pc 310) and schedules KismetSystemLibrary:Delay(0.5) at pc 346; the
+    // latent resume (latent_resume_ran=true, pc 26..136) resolves the world
+    // and game-instance subsystems, runs CalcVictoryCoinReward and invokes
+    // PlayerProgress::AddCoin(reward). The resume event re-serializes the
+    // whole result (including widget_action_invoked), so the Pop action is
+    // only applied on the synchronous event; the resume event only resolves
+    // the pending delay and records the reward/add-coin call.
+    if (payload_bool(payload, "latent_resume_ran", false)) {
+      state_.presentation.victory_coin_pending = false;
+      state_.presentation.victory_coin_resumes += 1;
+      if (payload_bool(payload, "reward_computed", false)) {
+        state_.presentation.victory_coin_reward_computes += 1;
+        state_.presentation.last_victory_coin_reward =
+            payload_int(payload, "reward", 0);
+      }
+      if (payload_bool(payload, "add_coin_invoked", false)) {
+        const int64_t delta =
+            payload_int(payload, "coin_balance_delta",
+                        payload_int(payload, "reward", 0));
+        state_.presentation.victory_coin_add_invocations += 1;
+        state_.presentation.victory_coin_reward_total += delta;
+        state_.presentation.last_victory_coin_reward =
+            payload_int(payload, "reward", delta);
+      }
+    } else {
+      const bool pop_invoked =
+          payload_bool(payload, "widget_action_invoked", false) &&
+          payload_string(payload, "widget_action") == "Pop Coin UI";
+      if (pop_invoked) {
+        state_.presentation.coin_ui_visible = true;
+        state_.presentation.coin_ui_pops += 1;
+      } else {
+        state_.presentation.coin_ui_pop_skips += 1;
+      }
+      if (payload_bool(payload, "latent_delay_scheduled", false)) {
+        state_.presentation.victory_coin_pending = true;
+        double delay_seconds = 0.0;
+        if (payload_number(payload, "delay_seconds", &delay_seconds)) {
+          state_.presentation.victory_coin_delay_seconds = delay_seconds;
+        }
+      }
+    }
+  } else if (event.kind == "bp_hidecoinui") {
+    // Decoded BP_ChobiCommand_HideCoinUI_C: Array_IsNotEmpty(FoundWidgets)
+    // guard (pc 88/139) then Item.Out Coin UI() at pc 208; the empty path
+    // skips the widget call and only calls FinishExecute.
+    const bool out_invoked =
+        payload_bool(payload, "widget_action_invoked", false) &&
+        payload_string(payload, "widget_action") == "Out Coin UI";
+    if (out_invoked) {
+      state_.presentation.coin_ui_visible = false;
+      state_.presentation.coin_ui_outs += 1;
+    } else {
+      state_.presentation.coin_ui_out_skips += 1;
+    }
+  } else if (event.kind == "bp_showselectglassguide" ||
+             event.kind == "bp_hideselectglassguide") {
+    // Decoded BP_ChobiCommand_Show/HideSelectGlassGuide_C: same
+    // Array_IsNotEmpty guard then SelectGlassGuide.StartIn()/StartOut() at
+    // pc 208 when the SelectGlassGuide property is valid; a null property or
+    // missing WB_MainGame_C widget skips the call.
+    const bool show = event.kind == "bp_showselectglassguide";
+    const std::string expected_action = show ? "StartIn" : "StartOut";
+    const bool invoked =
+        payload_bool(payload, "widget_action_invoked", false) &&
+        payload_string(payload, "widget_action") == expected_action;
+    if (invoked) {
+      state_.presentation.select_glass_guide_visible = show;
+      if (show) {
+        state_.presentation.select_glass_guide_shows += 1;
+      } else {
+        state_.presentation.select_glass_guide_hides += 1;
+      }
+    } else {
+      state_.presentation.select_glass_guide_skips += 1;
+    }
   }
 }
 
@@ -454,6 +586,12 @@ void RuntimeGameplayService::on_gameplay_event(
     state_.battle.after_retry = false;
     state_.battle.fam_overkill = false;
     state_.battle.fam_retreat_on_win = false;
+  } else if (event.kind == "remove_all_glasses") {
+    // BCS_ChobiCommand_RemoveAllGlasses Execute 0x144d6d3d0 resolves the
+    // board glass container ([ctx+0x1e8]+0x310/+0x318) and destroys every
+    // valid entry through 0x144dc6a40, emptying the live array. RuntimeState
+    // has no glass list; record the executed clear command.
+    state_.board.remove_all_glasses_commands += 1;
   }
   // Remaining typed gameplay/level/glass/flow events are presentation,
   // location, camera/board preview or sub-level requests without a persistent

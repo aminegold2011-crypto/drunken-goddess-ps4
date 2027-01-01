@@ -821,6 +821,25 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_se_plays = routed.count_kind("play_se");
         status.gameplay_dialogue_events = routed.count_category("dialogue");
         status.gameplay_wait_events = routed.count_category("wait");
+        // fix12 helper agent-12: expose the routed decoded result-command
+        // bar-board state (TiltBoard 0x144d74c60/0x144e428b0/0x144e42f40,
+        // RemoveAllGlasses 0x144d6d3d0) applied over RuntimeState.board.
+        const dg::event_runtime::RuntimeBoardState& board = story_state->board;
+        status.gameplay_board_tilt_commands = board.tilt_commands;
+        status.gameplay_board_tilt_baseline_saves = board.baseline_saves;
+        status.gameplay_board_tilt_reset_commands = board.reset_commands;
+        status.gameplay_board_tilt_resets_applied = board.resets_applied;
+        status.gameplay_board_tilt_reset_noops = board.reset_noops;
+        status.gameplay_board_baseline_saved = board.baseline_saved;
+        status.gameplay_board_tilted = board.tilted;
+        status.gameplay_remove_all_glasses_commands =
+            board.remove_all_glasses_commands;
+        status.gameplay_board_show_commands = board.show_board_commands;
+        status.gameplay_board_hide_commands = board.hide_board_commands;
+        status.gameplay_board_visibility_known = board.visibility_known;
+        status.gameplay_board_visible = board.visible;
+        status.gameplay_board_last_show_speed = board.last_show_board_speed;
+        status.gameplay_board_last_hide_speed = board.last_hide_board_speed;
       }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(

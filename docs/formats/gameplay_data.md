@@ -86,36 +86,36 @@ python tools\ps4\validate_asset_manifest.py `
 
 ## 3. Outputs
 
-25 datasets plus `data/gameplay/index.json` (26 JSON files, 4,028,315 bytes)
+25 datasets plus `data/gameplay/index.json` (26 JSON files, 4,010,315 bytes)
 and `analysis/gameplay/gameplay_fragment.json`:
 
 | Name | Payload | Schema | Residency | Priority | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- |
-| `asset_census` | `data/gameplay/asset_census.json` | `dgps4.gameplay.asset_census/1` | preload | 50 | 450339 | `d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5` |
-| `audio_metadata` | `data/gameplay/audio_metadata.json` | `dgps4.gameplay.audio_metadata/1` | preload | 34 | 578734 | `c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2` |
-| `bar_rules` | `data/gameplay/bar_rules.json` | `dgps4.gameplay.bar_rules/1` | preload | 26 | 5404 | `d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e` |
-| `chobi_assets` | `data/gameplay/chobi_assets.json` | `dgps4.gameplay.chobi_assets/1` | preload | 36 | 1506 | `c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db` |
-| `config` | `data/gameplay/config.json` | `dgps4.gameplay.config/1` | resident | 4 | 8675 | `6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019` |
-| `curves` | `data/gameplay/curves.json` | `dgps4.gameplay.curves/1` | preload | 36 | 4320 | `7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3` |
-| `decks` | `data/gameplay/decks.json` | `dgps4.gameplay.decks/1` | preload | 22 | 1624 | `606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b` |
-| `diagnostics` | `data/gameplay/diagnostics.json` | `dgps4.gameplay.diagnostics/1` | preload | 50 | 142805 | `baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b` |
-| `drinks` | `data/gameplay/drinks.json` | `dgps4.gameplay.drinks/1` | preload | 20 | 9456 | `597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821` |
-| `fam_animations` | `data/gameplay/fam_animations.json` | `dgps4.gameplay.fam_animations/1` | preload | 36 | 67610 | `ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2` |
-| `fam_mouth_table` | `data/gameplay/fam_mouth_table.json` | `dgps4.gameplay.fam_mouth_table/1` | preload | 36 | 13822 | `7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c` |
-| `fam_rules` | `data/gameplay/fam_rules.json` | `dgps4.gameplay.fam_rules/1` | preload | 20 | 30122 | `8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9` |
-| `level_looks` | `data/gameplay/level_looks.json` | `dgps4.gameplay.level_looks/1` | preload | 36 | 2491 | `84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215` |
-| `levels` | `data/gameplay/levels.json` | `dgps4.gameplay.levels/1` | preload | 24 | 31352 | `a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c` |
-| `localization_keys` | `data/gameplay/localization_keys.json` | `dgps4.gameplay.localization_keys/1` | preload | 30 | 101397 | `b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714` |
-| `nega_pulse` | `data/gameplay/nega_pulse.json` | `dgps4.gameplay.nega_pulse/1` | preload | 36 | 1004 | `dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe` |
+| `asset_census` | `data/gameplay/asset_census.json` | `dgps4.gameplay.asset_census/1` | preload | 50 | 450339 | `d820d367651c8b48e87d5490a348012c2bcd676b7474bf398209fe4da7f10f03` |
+| `audio_metadata` | `data/gameplay/audio_metadata.json` | `dgps4.gameplay.audio_metadata/1` | preload | 34 | 578734 | `3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c` |
+| `bar_rules` | `data/gameplay/bar_rules.json` | `dgps4.gameplay.bar_rules/1` | preload | 26 | 5404 | `6aff4d195c52da6c9f4acfe831de08839cbaffcef4cc3dc67896c9b5013b7ac0` |
+| `chobi_assets` | `data/gameplay/chobi_assets.json` | `dgps4.gameplay.chobi_assets/1` | preload | 36 | 1506 | `6dd580ea00a184f08c597c9ae061443936633036cc64c6ef06033b524a364b13` |
+| `config` | `data/gameplay/config.json` | `dgps4.gameplay.config/1` | resident | 4 | 8675 | `175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77` |
+| `curves` | `data/gameplay/curves.json` | `dgps4.gameplay.curves/1` | preload | 36 | 4320 | `5aeab4cc6b004861b7a99cd1cd9ad1adde5e289d19758f0bba68ae94e258dc68` |
+| `decks` | `data/gameplay/decks.json` | `dgps4.gameplay.decks/1` | preload | 22 | 1624 | `4235a0908931cb46c23fa70c31dccb985200c1a9478e0ea82d86d53cba746a9d` |
+| `diagnostics` | `data/gameplay/diagnostics.json` | `dgps4.gameplay.diagnostics/1` | preload | 50 | 142805 | `53eb49515c208fa2303df89abd03228bf1c7ae6e31fa1da1da8f5a798eea993c` |
+| `drinks` | `data/gameplay/drinks.json` | `dgps4.gameplay.drinks/1` | preload | 20 | 9456 | `74ac566c4dfbe72fbf27ddc221b168359735837d934b905aa46b3b7382f591ef` |
+| `fam_animations` | `data/gameplay/fam_animations.json` | `dgps4.gameplay.fam_animations/1` | preload | 36 | 67610 | `36dde1345a0e6d7804ed42e747b7de2383e4443e6b6645fc20072ce719bd49a5` |
+| `fam_mouth_table` | `data/gameplay/fam_mouth_table.json` | `dgps4.gameplay.fam_mouth_table/1` | preload | 36 | 13822 | `04f2f4088a92c7c5a173cf065bf22918a3d4d0ac8063ef726cd8bf276beb2229` |
+| `fam_rules` | `data/gameplay/fam_rules.json` | `dgps4.gameplay.fam_rules/1` | preload | 20 | 30122 | `debe67f115d1c5cb738c7dd8c6730e3b79c8945dea39db61f287e0e64d235e6d` |
+| `level_looks` | `data/gameplay/level_looks.json` | `dgps4.gameplay.level_looks/1` | preload | 36 | 2491 | `0fd9d2ef710c2806582e3f2f3d6e5fa9b0975a2a2f32c853d6ea0819f9a9d831` |
+| `levels` | `data/gameplay/levels.json` | `dgps4.gameplay.levels/1` | preload | 24 | 31352 | `51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e` |
+| `localization_keys` | `data/gameplay/localization_keys.json` | `dgps4.gameplay.localization_keys/1` | preload | 30 | 101397 | `1aec737600fa8c6d374f23cc4cfac3292c941c1f954d89098815d329e9759fdf` |
+| `nega_pulse` | `data/gameplay/nega_pulse.json` | `dgps4.gameplay.nega_pulse/1` | preload | 36 | 1004 | `a4a01fff123bf6644fe1e8349cfc2791379131f7455b2d0f6cbfff45aae1a482` |
 | `r03_bundle` | `data/gameplay/r03_bundle.json` | `dgps4.gameplay.r03_bundle/1` | preload | 60 | 364372 | `ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8` |
-| `scoring` | `data/gameplay/scoring.json` | `dgps4.gameplay.scoring/1` | preload | 22 | 4235 | `5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea` |
-| `script_metadata` | `data/gameplay/script_metadata.json` | `dgps4.gameplay.script_metadata/1` | preload | 32 | 379214 | `95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b` |
-| `search_mode` | `data/gameplay/search_mode.json` | `dgps4.gameplay.search_mode/1` | preload | 26 | 13958 | `ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd` |
-| `skill_items` | `data/gameplay/skill_items.json` | `dgps4.gameplay.skill_items/1` | preload | 20 | 55156 | `d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2` |
-| `souls` | `data/gameplay/souls.json` | `dgps4.gameplay.souls/1` | preload | 24 | 72380 | `4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6` |
-| `text` | `data/gameplay/text.json` | `dgps4.gameplay.text/1` | preload | 30 | 1500726 | `10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f` |
-| `tips` | `data/gameplay/tips.json` | `dgps4.gameplay.tips/1` | preload | 36 | 4329 | `4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d` |
-| `ui_metadata` | `data/gameplay/ui_metadata.json` | `dgps4.gameplay.ui_metadata/1` | preload | 34 | 151490 | `e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862` |
+| `scoring` | `data/gameplay/scoring.json` | `dgps4.gameplay.scoring/1` | preload | 22 | 4235 | `128103c91b5f4e9450a6f858da82164295a06af2b65ddd7378f93b7613c4d884` |
+| `script_metadata` | `data/gameplay/script_metadata.json` | `dgps4.gameplay.script_metadata/1` | preload | 32 | 379214 | `d61284d3809d052d57c6eeac11cf62a8cdd6a7a4fc97e0c2e18a59dbc135c6f3` |
+| `search_mode` | `data/gameplay/search_mode.json` | `dgps4.gameplay.search_mode/1` | preload | 26 | 13958 | `89096382f248bb7c0df4d7cb0c6f7d52cfd801fc7dd6d822685c70f1bc66169b` |
+| `skill_items` | `data/gameplay/skill_items.json` | `dgps4.gameplay.skill_items/1` | preload | 20 | 55156 | `88aff2304b2a3ae2a0506b6016aa5c9295ffa22eeb9f6c6728830f33c1cdb1c3` |
+| `souls` | `data/gameplay/souls.json` | `dgps4.gameplay.souls/1` | preload | 24 | 72380 | `d31ebaa49c56775cb40f829901070149d5d734b78b9d3df963f99b5baba7af6c` |
+| `text` | `data/gameplay/text.json` | `dgps4.gameplay.text/1` | preload | 30 | 1500726 | `fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c` |
+| `tips` | `data/gameplay/tips.json` | `dgps4.gameplay.tips/1` | preload | 36 | 4329 | `b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96` |
+| `ui_metadata` | `data/gameplay/ui_metadata.json` | `dgps4.gameplay.ui_metadata/1` | preload | 34 | 151490 | `771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf` |
 
 Total dataset payload: **3,996,521 bytes**. `data/gameplay/index.json` is
 13,794 bytes, SHA-256
