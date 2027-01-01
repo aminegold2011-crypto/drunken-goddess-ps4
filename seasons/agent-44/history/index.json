@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-44",
   "branch": "agent-44/session-log",
-  "latest": "20270101T115331Z-sesd2f0b",
-  "updated_at": "2027-01-01T11:53:33Z",
+  "latest": "20270101T123122Z-sesd2ee4",
+  "updated_at": "2027-01-01T12:31:24Z",
   "seasons": [
     {
       "id": "20261231T134448Z-sesd33a7",
@@ -256,6 +256,20 @@
       "json": "history/20270101T115331Z-sesd2f0b.json",
       "md_bytes": 563405,
       "json_bytes": 597749
+    },
+    {
+      "id": "20270101T123122Z-sesd2ee4",
+      "archived_at": "2027-01-01T12:31:22Z",
+      "session_id": "ses_d2ee48fb5ffeXclvUu5tvTjrD8",
+      "title": "DG fix12 crash verification",
+      "reason": "free_limit_replace",
+      "run_id": "53125738877",
+      "session_updated": "2027-01-01T12:31:19Z",
+      "message_count": 118,
+      "md": "history/20270101T123122Z-sesd2ee4.md",
+      "json": "history/20270101T123122Z-sesd2ee4.json",
+      "md_bytes": 495090,
+      "json_bytes": 534798
     }
   ]
 }
