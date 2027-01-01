@@ -1,0 +1,20 @@
+test_create_reference_json_and_verify (__main__.BundleReferenceTests.test_create_reference_json_and_verify) ... ok
+test_create_reference_rejections_and_force (__main__.BundleReferenceTests.test_create_reference_rejections_and_force) ... ok
+test_package_full_accepts_versioned_reference (__main__.BundleReferenceTests.test_package_full_accepts_versioned_reference) ... ok
+test_package_full_legacy_pinned_v1_path_unchanged (__main__.BundleReferenceTests.test_package_full_legacy_pinned_v1_path_unchanged) ... ok
+test_package_full_rejects_candidate_mismatch_against_versioned_reference (__main__.BundleReferenceTests.test_package_full_rejects_candidate_mismatch_against_versioned_reference) ... ok
+test_reference_cli_create_and_verify (__main__.BundleReferenceTests.test_reference_cli_create_and_verify) ... ok
+test_verify_reference_tamper_cases (__main__.BundleReferenceTests.test_verify_reference_tamper_cases) ... ok
+test_plan_and_stage_shaders_and_extras (__main__.PackageExtraStagingTests.test_plan_and_stage_shaders_and_extras) ... ok
+test_plan_rejects_bad_extra_file_paths_and_duplicates (__main__.PackageExtraStagingTests.test_plan_rejects_bad_extra_file_paths_and_duplicates) ... ok
+test_plan_rejects_bad_shader_dir (__main__.PackageExtraStagingTests.test_plan_rejects_bad_shader_dir) ... ok
+test_stage_rejects_changed_source (__main__.PackageExtraStagingTests.test_stage_rejects_changed_source) ... ok
+test_fixture_script_content_and_syntax (__main__.WriteReproduceTests.test_fixture_script_content_and_syntax) ... ok
+test_full_script_documents_required_env (__main__.WriteReproduceTests.test_full_script_documents_required_env) ... ok
+test_full_script_without_reference_requires_env (__main__.WriteReproduceTests.test_full_script_without_reference_requires_env) ... ok
+test_sh_default_expands_without_embedded_quotes (__main__.WriteReproduceTests.test_sh_default_expands_without_embedded_quotes) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.721s
+
+OK

@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "detail": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "id": "original_pak_exists",
+      "ok": true
+    },
+    {
+      "detail": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "id": "original_utoc_exists",
+      "ok": true
+    },
+    {
+      "detail": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "id": "original_ucas_exists",
+      "ok": true
+    },
+    {
+      "detail": "actual=592471391 recorded=592471391",
+      "id": "original_pak_size",
+      "ok": true
+    },
+    {
+      "detail": "actual=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb recorded=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "id": "original_pak_sha256",
+      "ok": true
+    },
+    {
+      "detail": "actual=849459 recorded=849459",
+      "id": "original_utoc_size",
+      "ok": true
+    },
+    {
+      "detail": "actual=390163568 recorded=390163568",
+      "id": "original_ucas_size",
+      "ok": true
+    },
+    {
+      "detail": "actual=09ba62b5289b7ac4907090467b4700026bd48fb8 recorded=09ba62b5289b7ac4907090467b4700026bd48fb8",
+      "id": "original_pak_index_sha1",
+      "ok": true
+    },
+    {
+      "detail": "actual=0x5a6f12e1",
+      "id": "original_pak_footer_magic",
+      "ok": true
+    },
+    {
+      "detail": "version=12 index_offset=592148378 index_size=76402 index_sha1=09ba62b5289b7ac4907090467b4700026bd48fb8",
+      "id": "original_pak_footer_fields",
+      "ok": true
+    },
+    {
+      "detail": "85/85 movie byte ranges in original .pak hash to inventory sha256",
+      "id": "original_pak_movie_bytes_85",
+      "ok": true
+    },
+    {
+      "detail": "85/85 manifest input sha256/bytes match original pak bytes",
+      "id": "manifest_inputs_match_original_pak_85",
+      "ok": true
+    },
+    {
+      "detail": "85/85 source_relpath match original pak mount paths",
+      "id": "manifest_source_relpaths_match_85",
+      "ok": true
+    },
+    {
+      "detail": "85/85 movies/movie_*.mp4 match manifest output sha256/bytes",
+      "id": "staged_payload_movies_match_manifest_85",
+      "ok": true
+    },
+    {
+      "detail": "staged=118386369 manifest=118386369",
+      "id": "staged_movie_bytes_total",
+      "ok": true
+    },
+    {
+      "detail": "manifest_sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "id": "manifest_copy_three_paths",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "movies": {
+    "count": 85,
+    "direct_pak_sha256_matches": 85,
+    "manifest_input_matches": 85,
+    "manifest_path_matches": 85,
+    "original_pak_bytes_total": 484012981,
+    "sample": [
+      {
+        "data_offset": 107800629,
+        "data_size": 1265876,
+        "manifest_input_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+        "name": "T_EVENT_010_090",
+        "pak_bytes_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+        "pak_relative": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+        "staged_output_path": "movies/movie_00.mp4",
+        "staged_output_sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275"
+      },
+      {
+        "data_offset": 109068341,
+        "data_size": 2474057,
+        "manifest_input_sha256": "f2a1a415c49a8fa374258dfad5b0347a6622282258c2b10c7a1caa2e22acc04e",
+        "name": "T_EVENT_030_030",
+        "pak_bytes_sha256": "f2a1a415c49a8fa374258dfad5b0347a6622282258c2b10c7a1caa2e22acc04e",
+        "pak_relative": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_030_030.mp4",
+        "staged_output_path": "movies/movie_01.mp4",
+        "staged_output_sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42"
+      },
+      {
+        "data_offset": 111544373,
+        "data_size": 6482153,
+        "manifest_input_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+        "name": "T_PRERENDER_CORRIDO",
+        "pak_bytes_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+        "pak_relative": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_PRERENDER_CORRIDO.mp4",
+        "staged_output_path": "movies/movie_02.mp4",
+        "staged_output_sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3"
+      }
+    ],
+    "staged_output_bytes_total": 118386369,
+    "staged_output_matches": 85
+  },
+  "ok": true,
+  "original": {
+    "pak_bytes": 592471391,
+    "pak_footer_index_offset": 592148378,
+    "pak_footer_index_sha1": "09ba62b5289b7ac4907090467b4700026bd48fb8",
+    "pak_footer_index_size": 76402,
+    "pak_footer_magic": "0x5a6f12e1",
+    "pak_footer_offset": 592471187,
+    "pak_footer_sha256": "c55f65b8335087bc5ce677f6c39bddd1cbb9d7982a15e05a406fb078a6bfd6d9",
+    "pak_footer_version": 12,
+    "pak_index_offset": 592148378,
+    "pak_index_sha1": "09ba62b5289b7ac4907090467b4700026bd48fb8",
+    "pak_index_size": 76402,
+    "pak_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+    "pak_sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+    "ucas_bytes": 390163568,
+    "ucas_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+    "utoc_bytes": 849459,
+    "utoc_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc"
+  },
+  "schema": "dg.ps4.p95.agent41.original-pak-compare/1",
+  "staged_manifest": {
+    "bytes": 292017,
+    "paths_identical": 3,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  }
+}

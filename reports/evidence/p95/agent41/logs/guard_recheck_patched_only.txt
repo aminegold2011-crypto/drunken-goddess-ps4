@@ -1,0 +1,20 @@
+[OK  ] schema: got 'dg.ps4-package-report/1'
+[OK  ] mode_full: got 'full'
+[OK  ] dry_run_false: got False
+[OK  ] extras_count_field_matches_list: extra_asset_file_count=321 len(extras)=321
+[OK  ] extras_min_count: extra_asset_file_count=321 required>=321
+[OK  ] extras_unique_paths: duplicate staged paths: []
+[OK  ] boot_pin:analysis/gameplay/blueprint_probe.json: sha256='f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9' expected=f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9
+[OK  ] boot_pin:analysis/gameplay/extracted/event_scripts/title.json: sha256='f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d' expected=f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d
+[OK  ] boot_pin:analysis/video/video_inventory.json: sha256='a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817' expected=a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817
+[OK  ] manifest:analysis/video/prepared_movies_manifest.json: sha256='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' expected=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+[OK  ] manifest:assets/prepared_movies_manifest.json: sha256='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' expected=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+[OK  ] manifest:movies/prepared_movies_manifest.json: sha256='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' expected=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+[OK  ] shader:assets/shaders/clear.frag.sb: sha256='be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630' expected=be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630
+[OK  ] shader:assets/shaders/dg_2d.frag.sb: sha256='411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192' expected=411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192
+[OK  ] shader:assets/shaders/dg_2d.vert.sb: sha256='7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d' expected=7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d
+[OK  ] shader:assets/shaders/dg_scene3d.frag.sb: sha256='3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb' expected=3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb
+[OK  ] shader:assets/shaders/dg_scene3d.vert.sb: sha256='7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3' expected=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3
+[OK  ] shader:assets/shaders/tri_static.frag.sb: sha256='a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f' expected=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f
+[OK  ] shader:assets/shaders/tri_static.vert.sb: sha256='dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c' expected=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c
+[release-payload-guard] PASS: extras=321 boot_pins=3/3 manifest_copies=3 shaders=7 checks=19

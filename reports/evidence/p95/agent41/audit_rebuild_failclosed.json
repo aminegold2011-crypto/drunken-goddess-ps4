@@ -1,0 +1,468 @@
+{
+  "candidate_tree_vs_canonical_payload": {
+    "bytes": 23007146,
+    "diff_paths": [
+      "analysis/video/prepared_movies_manifest.json",
+      "data/gameplay/asset_census.json",
+      "data/gameplay/audio_metadata.json",
+      "data/gameplay/bar_rules.json",
+      "data/gameplay/chobi_assets.json",
+      "data/gameplay/config.json",
+      "data/gameplay/curves.json",
+      "data/gameplay/decks.json",
+      "data/gameplay/diagnostics.json",
+      "data/gameplay/drinks.json",
+      "data/gameplay/fam_animations.json",
+      "data/gameplay/fam_mouth_table.json",
+      "data/gameplay/fam_rules.json",
+      "data/gameplay/index.json",
+      "data/gameplay/level_looks.json",
+      "data/gameplay/levels.json",
+      "data/gameplay/localization_keys.json",
+      "data/gameplay/nega_pulse.json",
+      "data/gameplay/scoring.json",
+      "data/gameplay/script_metadata.json"
+    ],
+    "diff_vs_canonical": 26,
+    "files": 180,
+    "missing_by_group": {
+      "analysis/fonts/atlas": 47,
+      "assets/other": 2,
+      "assets/packs": 10,
+      "assets/shaders": 7,
+      "assets/video": 85,
+      "eboot.bin": 1,
+      "movies": 86,
+      "sce_module": 2,
+      "sce_sys": 2
+    },
+    "missing_from_other": 242,
+    "missing_sample": [
+      "analysis/fonts/atlas/font_atlas_000.r8",
+      "analysis/fonts/atlas/font_atlas_001.r8",
+      "analysis/fonts/atlas/font_atlas_002.r8",
+      "analysis/fonts/atlas/font_atlas_003.r8",
+      "analysis/fonts/atlas/font_atlas_004.r8",
+      "analysis/fonts/atlas/font_atlas_005.r8",
+      "analysis/fonts/atlas/font_atlas_006.r8",
+      "analysis/fonts/atlas/font_atlas_007.r8",
+      "analysis/fonts/atlas/font_atlas_008.r8",
+      "analysis/fonts/atlas/font_atlas_009.r8",
+      "analysis/fonts/atlas/font_atlas_010.r8",
+      "analysis/fonts/atlas/font_atlas_011.r8",
+      "analysis/fonts/atlas/font_atlas_012.r8",
+      "analysis/fonts/atlas/font_atlas_013.r8",
+      "analysis/fonts/atlas/font_atlas_014.r8",
+      "analysis/fonts/atlas/font_atlas_015.r8",
+      "analysis/fonts/atlas/font_atlas_016.r8",
+      "analysis/fonts/atlas/font_atlas_017.r8",
+      "analysis/fonts/atlas/font_atlas_018.r8",
+      "analysis/fonts/atlas/font_atlas_019.r8"
+    ],
+    "only_in_other": 0,
+    "only_in_other_paths": [],
+    "same_as_canonical": 154
+  },
+  "canonical_payload": {
+    "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "source_pkg_bytes": 2784952320,
+    "source_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "uroot_bytes": 2762823233,
+    "uroot_files": 422
+  },
+  "guard_tests": {
+    "exit_code": 0,
+    "file": "tests/ps4/test_release_payload_guard.py",
+    "ok": true,
+    "ran": 12
+  },
+  "probe1_canonical_inputs_unfixed_tree": {
+    "exit_code": 2,
+    "log": "C:\\dgps4-a41\\work\\a41_p95\\direct_probe1.log",
+    "log_present": true,
+    "stderr_tail": "package_full.py: error: unrecognized arguments: --extra-file-list C:/dgps4-a41/work/a41_p95/extras_313_local.tsv",
+    "unrecognized_extra_file_list": true
+  },
+  "probe2_default_full_build_unfixed_tree": {
+    "dry_run": false,
+    "extract_compare": {
+      "bytes": 2571434287,
+      "diff_paths": [],
+      "diff_vs_canonical": 0,
+      "files": 101,
+      "missing_by_group": {
+        "analysis/fonts/atlas": 47,
+        "analysis/other": 137,
+        "assets/other": 1,
+        "assets/shaders": 7,
+        "data": 43,
+        "movies": 86
+      },
+      "missing_from_other": 321,
+      "missing_sample": [
+        "analysis/fonts/atlas/font_atlas_000.r8",
+        "analysis/fonts/atlas/font_atlas_001.r8",
+        "analysis/fonts/atlas/font_atlas_002.r8",
+        "analysis/fonts/atlas/font_atlas_003.r8",
+        "analysis/fonts/atlas/font_atlas_004.r8",
+        "analysis/fonts/atlas/font_atlas_005.r8",
+        "analysis/fonts/atlas/font_atlas_006.r8",
+        "analysis/fonts/atlas/font_atlas_007.r8",
+        "analysis/fonts/atlas/font_atlas_008.r8",
+        "analysis/fonts/atlas/font_atlas_009.r8",
+        "analysis/fonts/atlas/font_atlas_010.r8",
+        "analysis/fonts/atlas/font_atlas_011.r8",
+        "analysis/fonts/atlas/font_atlas_012.r8",
+        "analysis/fonts/atlas/font_atlas_013.r8",
+        "analysis/fonts/atlas/font_atlas_014.r8",
+        "analysis/fonts/atlas/font_atlas_015.r8",
+        "analysis/fonts/atlas/font_atlas_016.r8",
+        "analysis/fonts/atlas/font_atlas_017.r8",
+        "analysis/fonts/atlas/font_atlas_018.r8",
+        "analysis/fonts/atlas/font_atlas_019.r8"
+      ],
+      "only_in_other": 0,
+      "only_in_other_paths": [],
+      "same_as_canonical": 101
+    },
+    "extract_root": "C:\\dgps4-a41\\work\\a41_p95\\work_default_full\\extract\\uroot",
+    "fail_closed_guard_would_fail": true,
+    "mode": "full",
+    "pkg": {
+      "bytes": 2578055168,
+      "magic": "7f434e54",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "84891400baed237c55b4368e1abc3a1beb1bf480e0c5c6a17fdb308f5e344c81"
+    },
+    "report": "C:\\dgps4-a41\\work\\a41_p95\\out_default_full\\package-report.json",
+    "staging": {
+      "asset_file_count": 96,
+      "boot_pin_count": 0,
+      "boot_pins_staged": {
+        "analysis/gameplay/blueprint_probe.json": false,
+        "analysis/gameplay/extracted/event_scripts/title.json": false,
+        "analysis/video/video_inventory.json": false
+      },
+      "extra_asset_file_count": 0,
+      "extra_asset_total_bytes": 0,
+      "file_count": 102,
+      "manifest_canonical_copies": 0,
+      "manifest_copies": {},
+      "shader_count": 0,
+      "staging_dir": "C:\\dgps4-a41\\work\\a41_p95\\work_default_full\\stage"
+    },
+    "status": "ok",
+    "validation": {
+      "pkg_extract_checked": 100,
+      "pkg_listentries": 14,
+      "pkg_validate_fail": 0,
+      "pkg_validate_ok": 28,
+      "reference_verified": true
+    },
+    "verdict": "FAIL_OPEN_CRASH_CLASS"
+  },
+  "probe3_package_full_patch_only_full_build": {
+    "dry_run": false,
+    "extract_compare": {
+      "bytes": 2762823233,
+      "diff_paths": [],
+      "diff_vs_canonical": 0,
+      "files": 422,
+      "missing_from_other": 0,
+      "missing_sample": [],
+      "only_in_other": 0,
+      "only_in_other_paths": [],
+      "same_as_canonical": 422
+    },
+    "extract_root": "C:\\dgps4-a41\\work\\a41_p95\\work_patched_full\\extract\\uroot",
+    "mode": "full",
+    "pkg": {
+      "bytes": 2784952320,
+      "magic": "7f434e54",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "5a053a1f2489afb645623826118efb4385975a5a45a3efaab30579e8d3251ce1"
+    },
+    "pkg_byte_diff_vs_canonical": {
+      "available": true,
+      "bytes": 2784952320,
+      "diff_bytes_total": 21028,
+      "diff_ranges": 589,
+      "first_ranges": [
+        [
+          "0x100",
+          "0x111"
+        ],
+        [
+          "0x113",
+          "0x17f"
+        ],
+        [
+          "0x440",
+          "0x47f"
+        ],
+        [
+          "0xfe0",
+          "0x10ff"
+        ],
+        [
+          "0x2920",
+          "0x297f"
+        ],
+        [
+          "0x2ca0",
+          "0x2cbf"
+        ],
+        [
+          "0x2da0",
+          "0x2dbf"
+        ],
+        [
+          "0x3010",
+          "0x3017"
+        ],
+        [
+          "0x30a4",
+          "0x30af"
+        ],
+        [
+          "0x80068",
+          "0x8006a"
+        ],
+        [
+          "0x80070",
+          "0x80072"
+        ],
+        [
+          "0x80078",
+          "0x8007a"
+        ]
+      ]
+    },
+    "report": "C:\\dgps4-a41\\work\\a41_p95\\out_patched_full\\package-report.json",
+    "staging": {
+      "asset_file_count": 96,
+      "boot_pin_count": 3,
+      "boot_pins_staged": {
+        "analysis/gameplay/blueprint_probe.json": true,
+        "analysis/gameplay/extracted/event_scripts/title.json": true,
+        "analysis/video/video_inventory.json": true
+      },
+      "extra_asset_file_count": 321,
+      "extra_asset_total_bytes": 191388946,
+      "file_count": 423,
+      "manifest_canonical_copies": 3,
+      "manifest_copies": {
+        "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "shader_count": 7,
+      "staging_dir": "C:\\dgps4-a41\\work\\a41_p95\\work_patched_full\\stage"
+    },
+    "status": "ok",
+    "validation": {
+      "pkg_extract_checked": 421,
+      "pkg_listentries": 14,
+      "pkg_validate_fail": 0,
+      "pkg_validate_ok": 28,
+      "reference_verified": true
+    },
+    "verdict": "CANONICAL_PAYLOAD_422_OF_422_IDENTICAL"
+  },
+  "probe4_build_script_with_fix_canonical_env": {
+    "build_info_lines": [
+      "package_mode=full",
+      "package_dry_run=0",
+      "shader_dir=C:/dgps4-a41/work/p93/shaders",
+      "prepared_movies_manifest_sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "extra_file_count=321",
+      "extra_file_list=C:/dgps4-a41/work/a41_p95/extras_313_local.tsv",
+      "extra_file_list_count=313"
+    ],
+    "dry_run": false,
+    "exit_code": 0,
+    "guard_log_pass": true,
+    "guard_summary_tail": "[release-payload-guard] PASS: extras=321 boot_pins=3/3 manifest_copies=3 shaders=7 checks=19",
+    "log": "C:\\dgps4-a41\\work\\a41_p95\\probe4_script_canonical.log",
+    "mode": "full",
+    "pkg": {
+      "bytes": 2784952320,
+      "magic": "7f434e54",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "ba33da5ebc60bf26dd50a1fe6ee89b0c4eee6fdf32489cc3629be4cba51a69c1"
+    },
+    "report": "C:\\dgps4-a41\\work\\a41_p95\\out_script_canonical\\package-report.json",
+    "reproduce_repo_commit": "# repo_commit_at_build='76cd65e1ab7dfed4c823f90b5cf5c0694ffb566f'",
+    "staging": {
+      "asset_file_count": 96,
+      "boot_pin_count": 3,
+      "boot_pins_staged": {
+        "analysis/gameplay/blueprint_probe.json": true,
+        "analysis/gameplay/extracted/event_scripts/title.json": true,
+        "analysis/video/video_inventory.json": true
+      },
+      "extra_asset_file_count": 321,
+      "extra_asset_total_bytes": 191388946,
+      "file_count": 423,
+      "manifest_canonical_copies": 3,
+      "manifest_copies": {
+        "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "shader_count": 7,
+      "staging_dir": "C:\\dgps4-a41\\work\\a41_p95\\build_script_canonical\\package-work\\stage"
+    },
+    "status": "ok",
+    "validation": {
+      "pkg_extract_checked": 421,
+      "pkg_listentries": 14,
+      "pkg_validate_fail": 0,
+      "pkg_validate_ok": 28,
+      "reference_verified": true
+    }
+  },
+  "probe5_build_script_with_fix_default_env": {
+    "dry_run": false,
+    "exit_code": 1,
+    "failed_release_payload_shape": true,
+    "guard_failure_summary": "[release-payload-guard] FAIL: 14 failed check(s); extras=0 (pass PS4_ALLOW_INCOMPLETE_PAYLOAD=1 only for non-release builds)",
+    "guard_log_failed_checks": 14,
+    "log": "C:\\dgps4-a41\\work\\a41_p95\\probe5_script_default.log",
+    "mode": "full",
+    "pkg": {
+      "bytes": 2578055168,
+      "magic": "7f434e54",
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "sha256": "2fe0cc934a5680496c30e3872df9557bec72e5833e5f7f5dacc883efa32e2679"
+    },
+    "report": "C:\\dgps4-a41\\work\\a41_p95\\out_script_default\\package-report.json",
+    "staging": {
+      "asset_file_count": 96,
+      "boot_pin_count": 0,
+      "boot_pins_staged": {
+        "analysis/gameplay/blueprint_probe.json": false,
+        "analysis/gameplay/extracted/event_scripts/title.json": false,
+        "analysis/video/video_inventory.json": false
+      },
+      "extra_asset_file_count": 0,
+      "extra_asset_total_bytes": 0,
+      "file_count": 102,
+      "manifest_canonical_copies": 0,
+      "manifest_copies": {},
+      "shader_count": 0,
+      "staging_dir": "C:\\dgps4-a41\\work\\a41_p95\\build_script_default\\package-work\\stage"
+    },
+    "status": "ok",
+    "validation": {
+      "pkg_extract_checked": 100,
+      "pkg_listentries": 14,
+      "pkg_validate_fail": 0,
+      "pkg_validate_ok": 28,
+      "reference_verified": true
+    }
+  },
+  "schema": "dg.ps4.p95.agent41.rebuild-failclosed-audit/1",
+  "static_checks": {
+    "blobs": {
+      "4bf6eace:analysis/video/prepared_movies_manifest.json": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "4bf6eace:scripts/ps4/ci/build-ps4-full-package.sh": "08e312982c34ecbd747f77ec144eba9573e6b336",
+      "4bf6eace:scripts/ps4/ci/write_reproduce.py": "27e13ad675b3eac16ca614b00c866a0137406e54",
+      "4bf6eace:scripts/ps4/package_full.py": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+      "HEAD:analysis/video/prepared_movies_manifest.json": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "HEAD:scripts/ps4/ci/build-ps4-full-package.sh": "a7da7eec190192c3c58f7b63ce3578b02537daff",
+      "HEAD:scripts/ps4/ci/write_reproduce.py": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062",
+      "HEAD:scripts/ps4/package_full.py": "44abb8064b66d52a226b7d5b56b8f5f381295330",
+      "d8d0a25f:analysis/video/prepared_movies_manifest.json": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "d8d0a25f:scripts/ps4/ci/build-ps4-full-package.sh": "f59d6afb6c2078d291be706abcb112ba08167fd0",
+      "d8d0a25f:scripts/ps4/ci/write_reproduce.py": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062",
+      "d8d0a25f:scripts/ps4/package_full.py": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+      "f00aeddf:analysis/video/prepared_movies_manifest.json": "99087cb22172597373e300e9ca11b9c0bb2d3f65",
+      "f00aeddf:scripts/ps4/ci/build-ps4-full-package.sh": "f59d6afb6c2078d291be706abcb112ba08167fd0",
+      "f00aeddf:scripts/ps4/ci/write_reproduce.py": "0e8e99b7640d817db3a6fc860ed896ee7d8ee062",
+      "f00aeddf:scripts/ps4/package_full.py": "fb33f1ba826254fd0409f1415faffddf1af26d3e"
+    },
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "canonical_bytes": 119926,
+        "canonical_sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+        "in_tree_same_bytes": true
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "canonical_bytes": 8457,
+        "canonical_sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+        "in_tree_same_bytes": true
+      },
+      "analysis/video/video_inventory.json": {
+        "canonical_bytes": 491557,
+        "canonical_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+        "in_tree_same_bytes": true
+      }
+    },
+    "commits": {
+      "owner_p95_tip": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+      "p93_final_delivery_tip": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "unfixed_merged_candidate": "f00aeddff2b74c872c84c0a344a5a430d49f9e29"
+    },
+    "extras_tsv": {
+      "analysis_or_data_entries": 227,
+      "lines": 313,
+      "movie_entries": 86,
+      "prefix_groups": {
+        "analysis_or_data": 227,
+        "movies": 86
+      }
+    },
+    "fix_head_build_script": {
+      "has_allow_incomplete_escape_hatch": true,
+      "invokes_release_payload_guard": true
+    },
+    "fix_head_package_full": {
+      "allows_analysis_data_prefixes": true,
+      "has_extra_file_list_flag": true
+    },
+    "in_tree_manifest": {
+      "bytes": 165744,
+      "expected_canonical_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "is_stale_action_policy_1df0c144": true,
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+    },
+    "pre_fix_build_script": {
+      "has_extra_file_list_env": true,
+      "passes_extra_file_list_flag": true
+    },
+    "pre_fix_package_full": {
+      "allowed_extra_prefixes_decl": "ALLOWED_EXTRA_STAGE_PREFIXES = (\"assets/\", \"movies/\")",
+      "has_extra_file_list_flag": false,
+      "rejects_analysis_data_prefixes": true
+    },
+    "pre_fix_write_reproduce": {
+      "has_extra_file_list_arg": true
+    },
+    "repo_head": "76cd65e1ab7dfed4c823f90b5cf5c0694ffb566f",
+    "repo_head_log": "76cd65e1ab7dfed4c823f90b5cf5c0694ffb566f p95 helper a41: fail-closed release payload-shape guard for full-mode builds",
+    "repo_status_porcelain": "?? tools/ps4/p95/",
+    "uncommitted_staging_patch": {
+      "blob": "32d28da7e21e784288caa5316da3ac2aef4a49cd",
+      "bytes": 5884,
+      "mentions_analysis_data_prefixes": true,
+      "mentions_extra_file_list": true,
+      "path": "tools/ps4/p93/agent30/runtime_staging_agent30.patch",
+      "source_commit": "b9c0eec5"
+    }
+  },
+  "verdict": {
+    "console_gates_pass": 0,
+    "console_gates_pending": 12,
+    "crash_class_rebuild_gap": "DIAGNOSED_AND_FIXED_ON_HELPER_BRANCH_PENDING_OWNER_INTEGRATION",
+    "notes": [
+      "Canonical payload is NOT rebuildable from merged candidate f00aeddf: package_full.py lacks --extra-file-list and rejects analysis//data/ extra prefixes (227/313 canonical TSV extras, including all 3 boot pins).",
+      "Repo-default full build is fail-open: green pkg_validate 28/0 with 0 extras, 0/3 boot pins, no manifest, no shaders.",
+      "Missing package_full.py hunks + canonical external inputs reproduce the canonical 422-file payload byte-for-byte.",
+      "Fix branch adds missing hunks + fail-closed payload-shape guard; PS4 console hardware evidence remains 0/12 PENDING."
+    ],
+    "release_ready": false,
+    "status": "BLOCKED"
+  }
+}

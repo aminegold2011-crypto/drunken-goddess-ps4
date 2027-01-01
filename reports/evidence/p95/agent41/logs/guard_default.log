@@ -1,0 +1,34 @@
+[guard-error] extras_min_count: extra_asset_file_count=0 required>=321
+[guard-error] boot_pin:analysis/gameplay/blueprint_probe.json: missing from staging.extras
+[guard-error] boot_pin:analysis/gameplay/extracted/event_scripts/title.json: missing from staging.extras
+[guard-error] boot_pin:analysis/video/video_inventory.json: missing from staging.extras
+[guard-error] manifest:analysis/video/prepared_movies_manifest.json: missing from staging.extras
+[guard-error] manifest:assets/prepared_movies_manifest.json: missing from staging.extras
+[guard-error] manifest:movies/prepared_movies_manifest.json: missing from staging.extras
+[guard-error] shader:assets/shaders/clear.frag.sb: missing from staging.extras
+[guard-error] shader:assets/shaders/dg_2d.frag.sb: missing from staging.extras
+[guard-error] shader:assets/shaders/dg_2d.vert.sb: missing from staging.extras
+[guard-error] shader:assets/shaders/dg_scene3d.frag.sb: missing from staging.extras
+[guard-error] shader:assets/shaders/dg_scene3d.vert.sb: missing from staging.extras
+[guard-error] shader:assets/shaders/tri_static.frag.sb: missing from staging.extras
+[guard-error] shader:assets/shaders/tri_static.vert.sb: missing from staging.extras
+[release-payload-guard] FAIL: 14 failed check(s); extras=0 (pass PS4_ALLOW_INCOMPLETE_PAYLOAD=1 only for non-release builds)
+[OK  ] schema: got 'dg.ps4-package-report/1'
+[OK  ] mode_full: got 'full'
+[OK  ] dry_run_false: got False
+[OK  ] extras_count_field_matches_list: extra_asset_file_count=0 len(extras)=0
+[FAIL] extras_min_count: extra_asset_file_count=0 required>=321
+[OK  ] extras_unique_paths: duplicate staged paths: []
+[FAIL] boot_pin:analysis/gameplay/blueprint_probe.json: missing from staging.extras
+[FAIL] boot_pin:analysis/gameplay/extracted/event_scripts/title.json: missing from staging.extras
+[FAIL] boot_pin:analysis/video/video_inventory.json: missing from staging.extras
+[FAIL] manifest:analysis/video/prepared_movies_manifest.json: missing from staging.extras
+[FAIL] manifest:assets/prepared_movies_manifest.json: missing from staging.extras
+[FAIL] manifest:movies/prepared_movies_manifest.json: missing from staging.extras
+[FAIL] shader:assets/shaders/clear.frag.sb: missing from staging.extras
+[FAIL] shader:assets/shaders/dg_2d.frag.sb: missing from staging.extras
+[FAIL] shader:assets/shaders/dg_2d.vert.sb: missing from staging.extras
+[FAIL] shader:assets/shaders/dg_scene3d.frag.sb: missing from staging.extras
+[FAIL] shader:assets/shaders/dg_scene3d.vert.sb: missing from staging.extras
+[FAIL] shader:assets/shaders/tri_static.frag.sb: missing from staging.extras
+[FAIL] shader:assets/shaders/tri_static.vert.sb: missing from staging.extras

@@ -1,0 +1,79 @@
++ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe C:\dgps4-a41\work\a41_p95\tree_default\scripts\ps4\build_pkg.py package --staging C:\dgps4-a41\work\a41_p95\work_default_full\stage --out C:\dgps4-a41\work\a41_p95\work_default_full\pkg-out --toolchain C:\dgps4-a41\work\p93_agent41\toolchain --title-id DGOD00001 --content-id IV0000-DGOD00001_00-DRUNKENGODDESS00 --title "Drunken Goddess Reflux" --version 1.00 --category gd --app-type 1 --attribute 0 --system-ver 0 --download-data-size 0
+sce_sys/param.sfo missing; generating it
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_new sce_sys/param.sfo
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo APP_TYPE --type Integer --maxsize 4 --value 1
+APP_TYPE : Integer(4/4) = 0x00000001
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo APP_VER --type Utf8 --maxsize 8 --value 1.00
+APP_VER : Utf8(5/8) = 1.00
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo ATTRIBUTE --type Integer --maxsize 4 --value 0
+ATTRIBUTE : Integer(4/4) = 0x00000000
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo CATEGORY --type Utf8 --maxsize 4 --value gd
+CATEGORY : Utf8(3/4) = gd
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo CONTENT_ID --type Utf8 --maxsize 48 --value IV0000-DGOD00001_00-DRUNKENGODDESS00
+CONTENT_ID : Utf8(37/48) = IV0000-DGOD00001_00-DRUNKENGODDESS00
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
+DOWNLOAD_DATA_SIZE : Integer(4/4) = 0x00000000
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo SYSTEM_VER --type Integer --maxsize 4 --value 0
+SYSTEM_VER : Integer(4/4) = 0x00000000
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo TITLE --type Utf8 --maxsize 128 --value "Drunken Goddess Reflux"
+TITLE : Utf8(23/128) = Drunken Goddess Reflux
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo TITLE_ID --type Utf8 --maxsize 12 --value DGOD00001
+TITLE_ID : Utf8(10/12) = DGOD00001
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo VERSION --type Utf8 --maxsize 8 --value 1.00
+VERSION : Utf8(5/8) = 1.00
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\create-gp4.exe -out C:\dgps4-a41\work\a41_p95\work_default_full\stage\pkg.gp4 --content-id=IV0000-DGOD00001_00-DRUNKENGODDESS00 --files "assets/manifest.json assets/packs/audio.dgpack assets/packs/audio_bgm.dgpack assets/packs/audio_se.dgpack assets/packs/audio_voice.dgpack assets/packs/core.dgpack assets/packs/data.dgpack assets/packs/fonts.dgpack assets/packs/misc.dgpack assets/packs/textures.dgpack assets/packs/ui.dgpack assets/video/movie_00.mp4 assets/video/movie_01.mp4 assets/video/movie_02.mp4 assets/video/movie_03.mp4 assets/video/movie_04.mp4 assets/video/movie_05.mp4 assets/video/movie_06.mp4 assets/video/movie_07.mp4 assets/video/movie_08.mp4 assets/video/movie_09.mp4 assets/video/movie_10.mp4 assets/video/movie_11.mp4 assets/video/movie_12.mp4 assets/video/movie_13.mp4 assets/video/movie_14.mp4 assets/video/movie_15.mp4 assets/video/movie_16.mp4 assets/video/movie_17.mp4 assets/video/movie_18.mp4 assets/video/movie_19.mp4 assets/video/movie_20.mp4 assets/video/movie_21.mp4 assets/video/movie_22.mp4 assets/video/movie_23.mp4 assets/video/movie_24.mp4 assets/video/movie_25.mp4 assets/video/movie_26.mp4 assets/video/movie_27.mp4 assets/video/movie_28.mp4 assets/video/movie_29.mp4 assets/video/movie_30.mp4 assets/video/movie_31.mp4 assets/video/movie_32.mp4 assets/video/movie_33.mp4 assets/video/movie_34.mp4 assets/video/movie_35.mp4 assets/video/movie_36.mp4 assets/video/movie_37.mp4 assets/video/movie_38.mp4 assets/video/movie_39.mp4 assets/video/movie_40.mp4 assets/video/movie_41.mp4 assets/video/movie_42.mp4 assets/video/movie_43.mp4 assets/video/movie_44.mp4 assets/video/movie_45.mp4 assets/video/movie_46.mp4 assets/video/movie_47.mp4 assets/video/movie_48.mp4 assets/video/movie_49.mp4 assets/video/movie_50.mp4 assets/video/movie_51.mp4 assets/video/movie_52.mp4 assets/video/movie_53.mp4 assets/video/movie_54.mp4 assets/video/movie_55.mp4 assets/video/movie_56.mp4 assets/video/movie_57.mp4 assets/video/movie_58.mp4 assets/video/movie_59.mp4 assets/video/movie_60.mp4 assets/video/movie_61.mp4 assets/video/movie_62.mp4 assets/video/movie_63.mp4 assets/video/movie_64.mp4 assets/video/movie_65.mp4 assets/video/movie_66.mp4 assets/video/movie_67.mp4 assets/video/movie_68.mp4 assets/video/movie_69.mp4 assets/video/movie_70.mp4 assets/video/movie_71.mp4 assets/video/movie_72.mp4 assets/video/movie_73.mp4 assets/video/movie_74.mp4 assets/video/movie_75.mp4 assets/video/movie_76.mp4 assets/video/movie_77.mp4 assets/video/movie_78.mp4 assets/video/movie_79.mp4 assets/video/movie_80.mp4 assets/video/movie_81.mp4 assets/video/movie_82.mp4 assets/video/movie_83.mp4 assets/video/movie_84.mp4 eboot.bin sce_module/libSceFios2.prx sce_module/libc.prx sce_sys/about/right.sprx sce_sys/icon0.png sce_sys/param.sfo"
+Patched C:\dgps4-a41\work\a41_p95\work_default_full\stage\pkg.gp4 <rootdir> with missing directory entries: assets/packs, assets/video
+Wrote C:\dgps4-a41\work\a41_p95\work_default_full\stage\pkg.gp4 (102 files)
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe pkg_build C:\dgps4-a41\work\a41_p95\work_default_full\stage\pkg.gp4 C:\dgps4-a41\work\a41_p95\work_default_full\pkg-out
+Preparing inner PFS...
+ [innerpfs] Setting up filesystem structure...
+ [innerpfs] Creating inodes (6 dirs and 101 files)...
+ [innerpfs] Calculating data block layout...
+Preparing outer PFS...
+ [outerpfs] Setting up filesystem structure...
+ [outerpfs] Creating inodes (0 dirs and 1 files)...
+ [outerpfs] Calculating data block layout...
+Preparing PKG header and body...
+ [outerpfs] Writing data...
+ [innerpfs] Writing data...
+ [outerpfs] Signing in parallel...
+ [outerpfs] Encrypting in parallel...
+Calculating PlayGo digests in parallel...
+Calculating SHA256 of finished outer PFS...
+Built C:\dgps4-a41\work\a41_p95\work_default_full\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg (2578055168 bytes)
++ C:\dgps4-a41\work\p93_agent41\toolchain\bin\windows\PkgTool.Core.exe pkg_validate C:\dgps4-a41\work\a41_p95\work_default_full\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+[OK]    (Limit) PKG Size @ 0x418
+[OK]    (Hash) Content Digest @ 0x2920
+[OK]    (Hash) Game Digest @ 0x2940
+[OK]    (Hash) Header Digest @ 0x2960
+[OK]    (Hash) Major Param Digest @ 0x29A0
+[OK]    (Hash) Param Digest @ 0x29C0
+[OK]    (Hash) ENTRY_KEYS digest @ 0x2C60
+[OK]    (Hash) IMAGE_KEY digest @ 0x2C80
+[OK]    (Hash) GENERAL_DIGESTS digest @ 0x2CA0
+[OK]    (Hash) METAS digest @ 0x2CC0
+[OK]    (Hash) ENTRY_NAMES digest @ 0x2CE0
+[OK]    (Hash) LICENSE_DAT digest @ 0x2D00
+[OK]    (Hash) LICENSE_INFO digest @ 0x2D20
+[OK]    (Hash) PSRESERVED_DAT digest @ 0x2D40
+[OK]    (Hash) PARAM_SFO digest @ 0x2D60
+[OK]    (Hash) PLAYGO_CHUNK_DAT digest @ 0x2D80
+[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0
+[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0
+[OK]    (Hash) ICON0_PNG digest @ 0x2DE0
+[OK]    (Hash) PFS Signed Digest @ 0x460
+[OK]    (Hash) PFS Image Digest @ 0x440
+[OK]    (Hash) Body Digest @ 0x160
+[OK]    (Hash) Digest Table Hash @ 0x140
+[OK]    (Hash) SC Entries Hash 1 @ 0x100
+[OK]    (Hash) SC Entries Hash 2 @ 0x120
+[OK]    (Hash) PKG Header Digest @ 0xFE0
+[OK]    (Signature) PKG Header Signature @ 0x1000
+[OK]    (Signature) Debug RIF Signature @ 0x29B10
+[package-full] mode=full dry_run=false status=ok
+[package-full] bundle: packs=10 entries=2681 loose=85 total_bytes=2563189791 budget_compliant=True reference_verified=True
+[package-full] app: elf=none eboot=sha256:38ff5b9ef7352b13 fself=provided-eboot
+[package-full] pkg: IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=2578055168 sha256=84891400baed237c55b4368e1abc3a1beb1bf480e0c5c6a17fdb308f5e344c81 magic=7f434e54
+[package-full] pkg_validate: 28 [OK] ({'Limit': 1, 'Hash': 25, 'Signature': 2}), 0 [FAIL]
+[package-full] pkg_extract: verified 100/100 staged inner-PFS files under uroot/
+[package-full] report: C:\dgps4-a41\work\a41_p95\out_default_full\package-report.json
