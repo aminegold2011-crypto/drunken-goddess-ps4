@@ -4,6 +4,7 @@
 # target dg_runtime (below, r11) is the unified host runtime app shell.
 add_library(dg_video_runtime STATIC
   sha256.cpp
+  movie_audio_playback.cpp
   video_catalog.cpp
   video_manifest.cpp
   video_service.cpp

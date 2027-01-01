@@ -1,0 +1,15 @@
+[ OK ] movie_audio_clock_legacy
+[ OK ] movie_audio_clock_concurrent
+[ OK ] movie_audio_feeder_grain_trim
+[ OK ] movie_audio_feeder_repayment
+[ OK ] movie_audio_feeder_pause_float
+  [real] logo_en.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+  [real] logo_jp.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+  [real] logo_sc.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+  [real] movie0.s16le frames=52000 grains=204 hw=52224 media_s=1.088000 sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+  [trim] logo_en trimmed 1024 -> frames=1944976 sha256=c180e6ef7065b548bfa4c08c23067e952cf7ff0dd414089b01ea540c3304e6d7
+[ OK ] movie_audio_real_pcm
+  [avsync] ticks=2433 updates=2433 audio_driven=2433 wall_driven=0 fallback=0 stall_fallbacks=0 frames_presented=973 max_drift_s=0.006000 clock_s=40.544000 pcm_frames=1946000
+[ OK ] movie_audio_avsync_player
+[ OK ] movie_audio_no_audio_wall
+PASS 2755 checks, 0 failures

@@ -304,7 +304,9 @@ if(DG_BUILD_TESTS)
     dg_video_tests
     dg_video_ps4_tests
     dg_movie_audio_tests
+    dg_movie_audio_source_tests
     dg_movie_audio_runtime_tests
+    dg_movie_audio_playback_tests
     dg_vertical_slice_tests
     dg_gameplay_json_tests
     dg_gameplay_loader_tests

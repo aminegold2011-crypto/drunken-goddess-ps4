@@ -80,6 +80,19 @@ else()
 endif()
 add_test(NAME dg_movie_audio_tests COMMAND dg_movie_audio_tests)
 
+# fix05 agent-43: production MovieAudioPcmSource over Mp4Demuxer + AacDecoder.
+# Real-media checks are env-gated (DG_VIDEO_ORIGINAL_DIR, DG_VIDEO_MOVIE_DIR);
+# without a decoder build the binary still runs the fail-closed contract.
+add_executable(dg_movie_audio_source_tests mp4_movie_audio_source_tests.cpp)
+target_link_libraries(dg_movie_audio_source_tests PRIVATE dg_video)
+target_compile_features(dg_movie_audio_source_tests PRIVATE cxx_std_17)
+if (MSVC)
+  target_compile_options(dg_movie_audio_source_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_movie_audio_source_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+add_test(NAME dg_movie_audio_source_tests COMMAND dg_movie_audio_source_tests)
+
 # Production audio-runtime callback integration test (fix05, agent-10): only
 # when the root build has already defined dg_audio (tests/video is added after
 # src/audio in the root CMakeLists). Standalone tests/video builds skip it.
