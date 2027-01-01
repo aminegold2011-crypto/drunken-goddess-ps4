@@ -1,0 +1,486 @@
+{
+  "schema": "dgps4.par02.agent54.negative-controls-pkg/v1",
+  "task": "par02",
+  "agent": 54,
+  "generated_utc": "2027-01-01T02:40:40Z",
+  "command": "tools\\ps4\\par02\\agent54\\negative_controls_pkg_par02.py --json reports\\evidence\\par02\\agent54\\p02d_negative_controls_pkg.json",
+  "inputs": {
+    "uroot": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot",
+    "staged_sfo": "C:\\dgps4-a54\\work\\p93_agent54\\a50_stage_small\\sce_sys\\param.sfo",
+    "staged_icon": "C:\\dgps4-a54\\work\\p93_agent54\\a50_stage_small\\sce_sys\\icon0.png",
+    "canonical_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+    "stale_self": "C:\\dgps4-a54\\work\\p93_agent54\\fself_test\\repro_fixed.eboot.bin",
+    "toolchain_bin": "C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows",
+    "build_info": "C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\build-info.txt",
+    "package_report": "C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\package-report.json",
+    "audit_script": "C:\\dgps4-a54\\repo\\tools\\ps4\\par02\\agent54\\audit_embedded_elf_shaders_agent54.py"
+  },
+  "input_hashes": {
+    "uroot_files": 422,
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "stale_self_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+    "staged_sfo_sha256": "f8b6ad254decbdbdddb9cf96baa23f2a96b72efa62ca31181c2f80a991a5925a",
+    "staged_icon_sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e",
+    "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "pkgtool_sha256": "0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65",
+    "create_gp4_sha256": "0e55f19221599db0f3456f0e15d5c6e484778a62cc590ff3099af7e90b035001",
+    "create_fself_sha256": "fb3cfbe5883e5a0827600d9cee24bfe019894c8897cd0a33fe71bbbc50f65718",
+    "stale_movie_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+  },
+  "expectations": {
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "canonical_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "stale_self_f5f288ed_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+    "staging_file_count": 423,
+    "pkg_non_determinism_note": "create-gp4/PkgTool embed timestamps so rebuilt PKG bytes/hashes differ across runs; each mutated PKG passes PkgTool pkg_validate 28/0 and is rejected on embedded ELF/shader/identity gates, not on its own container checks (each control supplies its own mutated pkg sha256/bytes to --expect-pkg-sha256/--expect-pkg-bytes)."
+  },
+  "controls": [
+    {
+      "id": "pkg_stale_elf_f5f288ed_self",
+      "description": "valid rebuilt PKG whose eboot.bin is the stale f5f288ed create-fself SELF (clean token, wrong ELF identity)",
+      "mutation": {
+        "replace_eboot_from": "C:\\dgps4-a54\\work\\p93_agent54\\fself_test\\repro_fixed.eboot.bin",
+        "stale_self_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71"
+      },
+      "extra_audit_args": [],
+      "expect_fail": [
+        "eboot.embedded_elf.main_blobs_exact",
+        "eboot.embedded_elf.all_pt_load_covered",
+        "eboot.embedded_elf.entry_matches",
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.build_info.pkg_sha_matches",
+        "metadata.build_info.pkg_bytes_matches",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "must_pass_groups": [
+        "pkg",
+        "elf",
+        "shaders",
+        "movies",
+        "boot",
+        "labels",
+        "tree"
+      ],
+      "must_pass_names": [
+        "eboot.fself_parse",
+        "eboot.fself_file_size_matches",
+        "eboot.fself_entries_sane",
+        "eboot.shader_token.clean_exactly_one",
+        "eboot.shader_token.no_host_mangled",
+        "eboot.shader_token.raw_occurrences_one"
+      ],
+      "staging_files": 423,
+      "mutation_applied": {
+        "eboot.bin": {
+          "sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+          "bytes": 6786192
+        }
+      },
+      "build_seconds": 145.6,
+      "pkg": {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784821248,
+        "sha256": "98c740c7fbb98aaa5741b5c27eddcd619b404cd2ef2ef39b947a8835487fd6be",
+        "build_seconds": 145.6
+      },
+      "audit_command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a54\\repo\\tools\\ps4\\par02\\agent54\\audit_embedded_elf_shaders_agent54.py --pkg C:\\dgps4-a54\\work\\par02_agent54\\neg_pkg\\out_pkg_stale_elf_f5f288ed_self\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --pkgtool C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\PkgTool.Core.exe --elf C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf --build-info C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\build-info.txt --package-report C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\package-report.json --expect-pkg-sha256 98c740c7fbb98aaa5741b5c27eddcd619b404cd2ef2ef39b947a8835487fd6be --expect-pkg-bytes 2784821248 --expect-elf-sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 --extract-dir C:\\dgps4-a54\\work\\par02_agent54\\neg_pkg\\extract_pkg_stale_elf_f5f288ed_self --json C:\\dgps4-a54\\repo\\reports\\evidence\\par02\\agent54\\p02d_pkg_neg_pkg_stale_elf_f5f288ed_self.json",
+      "audit_exit_code": 1,
+      "audit_stdout_tail": "    FAIL[eboot.embedded_elf.entry_matches]: self e_entry=0xb9658 elf e_entry=0xb9b98\n  [shaders] 10/10 ok\n  [movies] 17/17 ok\n  [boot] 3/3 ok\n  [labels] 11/11 ok\n  [tree] 10/10 ok\n  [metadata] 10/14 ok FAIL=4\n    FAIL[metadata.build_info.eboot_sha_matches_embedded]: build-info=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71\n    FAIL[metadata.build_info.pkg_sha_matches]: build-info=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 actual=98c740c7fbb98aaa5741b5c27eddcd619b404cd2ef2ef39b947a8835487fd6be\n    FAIL[metadata.build_info.pkg_bytes_matches]: build-info=2784952320 actual=2784821248\n    FAIL[metadata.report.eboot_sha_matches_embedded]: report=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71\nwrote C:\\dgps4-a54\\repo\\reports\\evidence\\par02\\agent54\\p02d_pkg_neg_pkg_stale_elf_f5f288ed_self.json",
+      "audit_summary": {
+        "passed": 102,
+        "failed": 7,
+        "warnings": 0,
+        "verdict": "FAIL"
+      },
+      "audit_pkg_validate": {
+        "exit_code": 0,
+        "ok": 28,
+        "fail": 0,
+        "tail": "O_CHUNK_SHA digest @ 0x2DA0\n[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0\n[OK]    (Hash) ICON0_PNG digest @ 0x2DE0\n[OK]    (Hash) PFS Signed Digest @ 0x460\n[OK]    (Hash) PFS Image Digest @ 0x440\n[OK]    (Hash) Body Digest @ 0x160\n[OK]    (Hash) Digest Table Hash @ 0x140\n[OK]    (Hash) SC Entries Hash 1 @ 0x100\n[OK]    (Hash) SC Entries Hash 2 @ 0x120\n[OK]    (Hash) PKG Header Digest @ 0xFE0\n[OK]    (Signature) PKG Header Signature @ 0x1000\n[OK]    (Signature) Debug RIF Signature @ 0x2CC60\n"
+      },
+      "audit_pkg_listentries": {
+        "entries": 14,
+        "names": [
+          "DIGESTS",
+          "ENTRY_KEYS",
+          "IMAGE_KEY",
+          "GENERAL_DIGESTS",
+          "METAS",
+          "ENTRY_NAMES",
+          "LICENSE_DAT",
+          "LICENSE_INFO",
+          "PSRESERVED_DAT",
+          "PARAM_SFO",
+          "PLAYGO_CHUNK_DAT",
+          "PLAYGO_CHUNK_SHA",
+          "PLAYGO_MANIFEST_XML",
+          "ICON0_PNG"
+        ]
+      },
+      "failed_count": 7,
+      "failed_names": [
+        "eboot.embedded_elf.main_blobs_exact",
+        "eboot.embedded_elf.all_pt_load_covered",
+        "eboot.embedded_elf.entry_matches",
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.build_info.pkg_sha_matches",
+        "metadata.build_info.pkg_bytes_matches",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "failed_checks": [
+        {
+          "name": "eboot.embedded_elf.main_blobs_exact",
+          "detail": "exact_blobs=0 matched_bytes=0 largest=None (None)"
+        },
+        {
+          "name": "eboot.embedded_elf.all_pt_load_covered",
+          "detail": "PT_LOAD total=6626432 covered=0 uncovered=6626432 non_last_uncovered=6608936 last_uncovered=17496 (<=4096 tolerated only in the final segment for the create-fself-patched metadata tail)"
+        },
+        {
+          "name": "eboot.embedded_elf.entry_matches",
+          "detail": "self e_entry=0xb9658 elf e_entry=0xb9b98"
+        },
+        {
+          "name": "metadata.build_info.eboot_sha_matches_embedded",
+          "detail": "build-info=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71"
+        },
+        {
+          "name": "metadata.build_info.pkg_sha_matches",
+          "detail": "build-info=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 actual=98c740c7fbb98aaa5741b5c27eddcd619b404cd2ef2ef39b947a8835487fd6be"
+        },
+        {
+          "name": "metadata.build_info.pkg_bytes_matches",
+          "detail": "build-info=2784952320 actual=2784821248"
+        },
+        {
+          "name": "metadata.report.eboot_sha_matches_embedded",
+          "detail": "report=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71"
+        }
+      ],
+      "expected_hits": [
+        "eboot.embedded_elf.main_blobs_exact",
+        "eboot.embedded_elf.all_pt_load_covered",
+        "eboot.embedded_elf.entry_matches",
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.build_info.pkg_sha_matches",
+        "metadata.build_info.pkg_bytes_matches",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "expected_missing": [],
+      "unexpected_failures": [],
+      "must_pass_failed": [],
+      "pkg_container_valid_28_0": true,
+      "control_ok": true,
+      "elapsed_seconds": 198.3,
+      "scratch_cleaned": true,
+      "disk_free_bytes_after": 11707453440
+    },
+    {
+      "id": "pkg_stale_shader_legacy5",
+      "description": "valid rebuilt PKG with pre-p23 legacy 5-shader set (dg_scene3d.vert.sb + dg_scene3d.frag.sb deleted)",
+      "mutation": {
+        "delete": [
+          "assets/shaders/dg_scene3d.vert.sb",
+          "assets/shaders/dg_scene3d.frag.sb"
+        ]
+      },
+      "extra_audit_args": [
+        "--create-fself",
+        "C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\create-fself.exe",
+        "--repro-mirror"
+      ],
+      "expect_fail": [
+        "tree.file_count_uroot",
+        "tree.required_count_421",
+        "tree.extras_count_321",
+        "tree.extras_buckets",
+        "tree.assets_total_104_base_96",
+        "tree.shaders_7_in_extras",
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "metadata.build_info.pkg_sha_matches",
+        "metadata.build_info.pkg_bytes_matches"
+      ],
+      "must_pass_groups": [
+        "pkg",
+        "elf",
+        "eboot",
+        "movies",
+        "boot",
+        "labels"
+      ],
+      "must_pass_names": [
+        "shaders.pin.clear.frag.sb",
+        "shaders.pin.dg_2d.frag.sb",
+        "shaders.pin.dg_2d.vert.sb",
+        "shaders.pin.tri_static.frag.sb",
+        "shaders.pin.tri_static.vert.sb"
+      ],
+      "staging_files": 423,
+      "mutation_applied": {
+        "assets/shaders/dg_scene3d.vert.sb": {
+          "deleted": true,
+          "old_sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3"
+        },
+        "assets/shaders/dg_scene3d.frag.sb": {
+          "deleted": true,
+          "old_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+        }
+      },
+      "build_seconds": 142.9,
+      "pkg": {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784821248,
+        "sha256": "509b7037a967842b671e9efe4c3b420723d470de9dd5b3655804d048c1a8bab4",
+        "build_seconds": 142.9
+      },
+      "audit_command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a54\\repo\\tools\\ps4\\par02\\agent54\\audit_embedded_elf_shaders_agent54.py --pkg C:\\dgps4-a54\\work\\par02_agent54\\neg_pkg\\out_pkg_stale_shader_legacy5\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --pkgtool C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\PkgTool.Core.exe --elf C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf --build-info C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\build-info.txt --package-report C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\package-report.json --expect-pkg-sha256 509b7037a967842b671e9efe4c3b420723d470de9dd5b3655804d048c1a8bab4 --expect-pkg-bytes 2784821248 --expect-elf-sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 --extract-dir C:\\dgps4-a54\\work\\par02_agent54\\neg_pkg\\extract_pkg_stale_shader_legacy5 --json C:\\dgps4-a54\\repo\\reports\\evidence\\par02\\agent54\\p02d_pkg_neg_pkg_stale_shader_legacy5.json --create-fself C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\create-fself.exe --repro-mirror",
+      "audit_exit_code": 1,
+      "audit_stdout_tail": "  [labels] 11/11 ok\n  [tree] 4/10 ok FAIL=6\n    FAIL[tree.file_count_uroot]: uroot files=420 want=422 (421 required + keystone)\n    FAIL[tree.required_count_421]: required=419 want=421 (423 staged - param.sfo - icon0.png)\n    FAIL[tree.extras_count_321]: extras=319 want=321 buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 6}\n    FAIL[tree.extras_buckets]: buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 6} want={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8}\n    FAIL[tree.assets_total_104_base_96]: assets=102 base=96 want 104/96\n    FAIL[tree.shaders_7_in_extras]: shader files=5\n  [metadata] 12/14 ok FAIL=2\n    FAIL[metadata.build_info.pkg_sha_matches]: build-info=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 actual=509b7037a967842b671e9efe4c3b420723d470de9dd5b3655804d048c1a8bab4\n    FAIL[metadata.build_info.pkg_bytes_matches]: build-info=2784952320 actual=2784821248\nwrote C:\\dgps4-a54\\repo\\reports\\evidence\\par02\\agent54\\p02d_pkg_neg_pkg_stale_shader_legacy5.json",
+      "audit_summary": {
+        "passed": 97,
+        "failed": 11,
+        "warnings": 0,
+        "verdict": "FAIL"
+      },
+      "audit_pkg_validate": {
+        "exit_code": 0,
+        "ok": 28,
+        "fail": 0,
+        "tail": "O_CHUNK_SHA digest @ 0x2DA0\n[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0\n[OK]    (Hash) ICON0_PNG digest @ 0x2DE0\n[OK]    (Hash) PFS Signed Digest @ 0x460\n[OK]    (Hash) PFS Image Digest @ 0x440\n[OK]    (Hash) Body Digest @ 0x160\n[OK]    (Hash) Digest Table Hash @ 0x140\n[OK]    (Hash) SC Entries Hash 1 @ 0x100\n[OK]    (Hash) SC Entries Hash 2 @ 0x120\n[OK]    (Hash) PKG Header Digest @ 0xFE0\n[OK]    (Signature) PKG Header Signature @ 0x1000\n[OK]    (Signature) Debug RIF Signature @ 0x2CC60\n"
+      },
+      "audit_pkg_listentries": {
+        "entries": 14,
+        "names": [
+          "DIGESTS",
+          "ENTRY_KEYS",
+          "IMAGE_KEY",
+          "GENERAL_DIGESTS",
+          "METAS",
+          "ENTRY_NAMES",
+          "LICENSE_DAT",
+          "LICENSE_INFO",
+          "PSRESERVED_DAT",
+          "PARAM_SFO",
+          "PLAYGO_CHUNK_DAT",
+          "PLAYGO_CHUNK_SHA",
+          "PLAYGO_MANIFEST_XML",
+          "ICON0_PNG"
+        ]
+      },
+      "failed_count": 11,
+      "failed_names": [
+        "tree.file_count_uroot",
+        "tree.required_count_421",
+        "tree.extras_count_321",
+        "tree.extras_buckets",
+        "tree.assets_total_104_base_96",
+        "tree.shaders_7_in_extras",
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "metadata.build_info.pkg_sha_matches",
+        "metadata.build_info.pkg_bytes_matches"
+      ],
+      "failed_checks": [
+        {
+          "name": "tree.file_count_uroot",
+          "detail": "uroot files=420 want=422 (421 required + keystone)"
+        },
+        {
+          "name": "tree.required_count_421",
+          "detail": "required=419 want=421 (423 staged - param.sfo - icon0.png)"
+        },
+        {
+          "name": "tree.extras_count_321",
+          "detail": "extras=319 want=321 buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 6}"
+        },
+        {
+          "name": "tree.extras_buckets",
+          "detail": "buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 6} want={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8}"
+        },
+        {
+          "name": "tree.assets_total_104_base_96",
+          "detail": "assets=102 base=96 want 104/96"
+        },
+        {
+          "name": "tree.shaders_7_in_extras",
+          "detail": "shader files=5"
+        },
+        {
+          "name": "shaders.exact_set",
+          "detail": "present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] expected=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+        },
+        {
+          "name": "shaders.validate_sb_7_of_7",
+          "detail": "valid=5/7 errors=['missing shader dg_scene3d.frag.sb', 'missing shader dg_scene3d.vert.sb']"
+        },
+        {
+          "name": "shaders.manifest_sha_8cfd506e",
+          "detail": "bytes=2205 (want 3059) sha=604c4ca89e5b971cc2f485aea58580ab4a712ac14f82412fb706db6766322da2 (want 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2)"
+        },
+        {
+          "name": "metadata.build_info.pkg_sha_matches",
+          "detail": "build-info=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 actual=509b7037a967842b671e9efe4c3b420723d470de9dd5b3655804d048c1a8bab4"
+        },
+        {
+          "name": "metadata.build_info.pkg_bytes_matches",
+          "detail": "build-info=2784952320 actual=2784821248"
+        }
+      ],
+      "expected_hits": [
+        "tree.file_count_uroot",
+        "tree.required_count_421",
+        "tree.extras_count_321",
+        "tree.extras_buckets",
+        "tree.assets_total_104_base_96",
+        "tree.shaders_7_in_extras",
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "metadata.build_info.pkg_sha_matches",
+        "metadata.build_info.pkg_bytes_matches"
+      ],
+      "expected_missing": [],
+      "unexpected_failures": [],
+      "must_pass_failed": [],
+      "pkg_container_valid_28_0": true,
+      "control_ok": true,
+      "elapsed_seconds": 200.5,
+      "scratch_cleaned": true,
+      "disk_free_bytes_after": 11705602048
+    },
+    {
+      "id": "pkg_tampered_shader_clear_frag_byte",
+      "description": "valid rebuilt PKG with one byte flipped at the end of assets/shaders/clear.frag.sb",
+      "mutation": {
+        "tamper_shader": [
+          "assets/shaders/clear.frag.sb",
+          -1,
+          1
+        ]
+      },
+      "extra_audit_args": [
+        "--create-fself",
+        "C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\create-fself.exe",
+        "--repro-mirror"
+      ],
+      "expect_fail": [
+        "shaders.pin.clear.frag.sb",
+        "shaders.manifest_sha_8cfd506e",
+        "metadata.build_info.pkg_sha_matches"
+      ],
+      "must_pass_groups": [
+        "pkg",
+        "elf",
+        "eboot",
+        "tree",
+        "movies",
+        "boot",
+        "labels"
+      ],
+      "must_pass_names": [
+        "shaders.validate_sb_7_of_7",
+        "shaders.exact_set",
+        "shaders.pin.dg_2d.frag.sb",
+        "shaders.pin.dg_2d.vert.sb",
+        "shaders.pin.dg_scene3d.frag.sb",
+        "shaders.pin.dg_scene3d.vert.sb",
+        "shaders.pin.tri_static.frag.sb",
+        "shaders.pin.tri_static.vert.sb",
+        "metadata.build_info.pkg_bytes_matches"
+      ],
+      "staging_files": 423,
+      "mutation_applied": {
+        "assets/shaders/clear.frag.sb": {
+          "old_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+          "new_sha256": "39dc4708fa06019fff09f44ef3127c1a44c97eda0c85b7a08eee6d7ff580ce05",
+          "bytes": 240
+        }
+      },
+      "build_seconds": 60.5,
+      "pkg": {
+        "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+        "bytes": 2784952320,
+        "sha256": "de3e61bf67c401f757dbf3e3756a384a04b27a12b4236c663d0a4d2f9218342c",
+        "build_seconds": 60.5
+      },
+      "audit_command": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a54\\repo\\tools\\ps4\\par02\\agent54\\audit_embedded_elf_shaders_agent54.py --pkg C:\\dgps4-a54\\work\\par02_agent54\\neg_pkg\\out_pkg_tampered_shader_clear_frag_byte\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --pkgtool C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\PkgTool.Core.exe --elf C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf --build-info C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\build-info.txt --package-report C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\package-report.json --expect-pkg-sha256 de3e61bf67c401f757dbf3e3756a384a04b27a12b4236c663d0a4d2f9218342c --expect-pkg-bytes 2784952320 --expect-elf-sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 --extract-dir C:\\dgps4-a54\\work\\par02_agent54\\neg_pkg\\extract_pkg_tampered_shader_clear_frag_byte --json C:\\dgps4-a54\\repo\\reports\\evidence\\par02\\agent54\\p02d_pkg_neg_pkg_tampered_shader_clear_frag_byte.json --create-fself C:\\dgps4-a54\\work\\p93_agent54\\toolchain\\windows\\create-fself.exe --repro-mirror",
+      "audit_exit_code": 1,
+      "audit_stdout_tail": "  [elf] 14/14 ok\n  [eboot] 17/17 ok\n  [shaders] 8/10 ok FAIL=2\n    FAIL[shaders.pin.clear.frag.sb]: bytes=240 (want 240) sha=39dc4708fa06019fff09f44ef3127c1a44c97eda0c85b7a08eee6d7ff580ce05 (want be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630)\n    FAIL[shaders.manifest_sha_8cfd506e]: bytes=3059 (want 3059) sha=3eec98b8fb9cebdc3a896a988048362fc7488e07f3a5b7d34825781f568cbaea (want 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2)\n  [movies] 17/17 ok\n  [boot] 3/3 ok\n  [labels] 11/11 ok\n  [tree] 10/10 ok\n  [metadata] 13/14 ok FAIL=1\n    FAIL[metadata.build_info.pkg_sha_matches]: build-info=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 actual=de3e61bf67c401f757dbf3e3756a384a04b27a12b4236c663d0a4d2f9218342c\nwrote C:\\dgps4-a54\\repo\\reports\\evidence\\par02\\agent54\\p02d_pkg_neg_pkg_tampered_shader_clear_frag_byte.json",
+      "audit_summary": {
+        "passed": 107,
+        "failed": 3,
+        "warnings": 0,
+        "verdict": "FAIL"
+      },
+      "audit_pkg_validate": {
+        "exit_code": 0,
+        "ok": 28,
+        "fail": 0,
+        "tail": "O_CHUNK_SHA digest @ 0x2DA0\n[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0\n[OK]    (Hash) ICON0_PNG digest @ 0x2DE0\n[OK]    (Hash) PFS Signed Digest @ 0x460\n[OK]    (Hash) PFS Image Digest @ 0x440\n[OK]    (Hash) Body Digest @ 0x160\n[OK]    (Hash) Digest Table Hash @ 0x140\n[OK]    (Hash) SC Entries Hash 1 @ 0x100\n[OK]    (Hash) SC Entries Hash 2 @ 0x120\n[OK]    (Hash) PKG Header Digest @ 0xFE0\n[OK]    (Signature) PKG Header Signature @ 0x1000\n[OK]    (Signature) Debug RIF Signature @ 0x2CC70\n"
+      },
+      "audit_pkg_listentries": {
+        "entries": 14,
+        "names": [
+          "DIGESTS",
+          "ENTRY_KEYS",
+          "IMAGE_KEY",
+          "GENERAL_DIGESTS",
+          "METAS",
+          "ENTRY_NAMES",
+          "LICENSE_DAT",
+          "LICENSE_INFO",
+          "PSRESERVED_DAT",
+          "PARAM_SFO",
+          "PLAYGO_CHUNK_DAT",
+          "PLAYGO_CHUNK_SHA",
+          "PLAYGO_MANIFEST_XML",
+          "ICON0_PNG"
+        ]
+      },
+      "failed_count": 3,
+      "failed_names": [
+        "shaders.pin.clear.frag.sb",
+        "shaders.manifest_sha_8cfd506e",
+        "metadata.build_info.pkg_sha_matches"
+      ],
+      "failed_checks": [
+        {
+          "name": "shaders.pin.clear.frag.sb",
+          "detail": "bytes=240 (want 240) sha=39dc4708fa06019fff09f44ef3127c1a44c97eda0c85b7a08eee6d7ff580ce05 (want be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630)"
+        },
+        {
+          "name": "shaders.manifest_sha_8cfd506e",
+          "detail": "bytes=3059 (want 3059) sha=3eec98b8fb9cebdc3a896a988048362fc7488e07f3a5b7d34825781f568cbaea (want 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2)"
+        },
+        {
+          "name": "metadata.build_info.pkg_sha_matches",
+          "detail": "build-info=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 actual=de3e61bf67c401f757dbf3e3756a384a04b27a12b4236c663d0a4d2f9218342c"
+        }
+      ],
+      "expected_hits": [
+        "shaders.pin.clear.frag.sb",
+        "shaders.manifest_sha_8cfd506e",
+        "metadata.build_info.pkg_sha_matches"
+      ],
+      "expected_missing": [],
+      "unexpected_failures": [],
+      "must_pass_failed": [],
+      "pkg_container_valid_28_0": true,
+      "control_ok": true,
+      "elapsed_seconds": 88.7,
+      "scratch_cleaned": true,
+      "disk_free_bytes_after": 11704918016
+    }
+  ],
+  "summary": {
+    "verdict": "PASS",
+    "controls": 3,
+    "controls_ok": 3,
+    "controls_valid_pkg_28_0": 3,
+    "all_rejected_with_expected_gates": true
+  }
+}

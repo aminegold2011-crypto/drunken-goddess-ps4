@@ -1,0 +1,554 @@
+{
+  "schema": "dgps4.par02.agent54.original-shader-comparison/v1",
+  "task": "par02",
+  "agent": 54,
+  "generated_utc": "2027-01-01T02:39:44Z",
+  "command": "tools\\ps4\\par02\\agent54\\compare_original_shaders_agent54.py --json reports\\evidence\\par02\\agent54\\p02d_original_comparison_shaders.json",
+  "inputs": {
+    "repo": "C:\\dgps4-a54\\repo",
+    "original_root": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+    "original_exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "uroot": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot"
+  },
+  "scope": {
+    "verified_from_original_bytes": [
+      "6 original container files (exe/pak/ucas/utoc/global.*)",
+      "3 PCD3D_SM5 shader cache/type-info files Oodle-decompressed from original .pak",
+      "2 PCD3D_SM5 ShaderCodeLibrary files read raw from original .ucas",
+      "7 PS4 GNM PSBC/PSSL0.4 .sb shaders extracted from canonical PKG c1d9a22a"
+    ],
+    "not_byte_comparable": "original UE5 Windows PCD3D_SM5 (D3D11 SM5) shader data vs PS4 Orbis GNM PSBC PSSL 0.4 .sb: different GPU ISA and engine renderer",
+    "console_pending": "PS4 GNM shader execution and rendered-output parity vs original Windows game are PENDING (no PS4 hardware); no visual parity claimed"
+  },
+  "original_files": {
+    "Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+      "bytes": 592471391,
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+      "bytes": 390163568,
+      "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+    },
+    "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+      "bytes": 849459,
+      "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+    },
+    "Content/Paks/global.ucas": {
+      "bytes": 3485872,
+      "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+    },
+    "Content/Paks/global.utoc": {
+      "bytes": 842,
+      "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+    }
+  },
+  "repo_pins": {
+    "render_sources_sha256": "b9b673a738823a4937634abfaa0a0e04d06ef0ee867c2474ba3f247ed60e106b",
+    "shader_archives_count": 5,
+    "shader_archives_paths": [
+      "Engine/GlobalShaderCache-PCD3D_SM5.bin",
+      "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo"
+    ],
+    "renderer_settings": {
+      "r.AllowStaticLighting": "False",
+      "r.AntiAliasingMethod": "1",
+      "r.CustomDepth": "3",
+      "r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange": "True",
+      "r.DefaultFeature.AutoExposure.Method": "0",
+      "r.DefaultFeature.LocalExposure.HighlightContrastScale": "0.8",
+      "r.DefaultFeature.LocalExposure.ShadowContrastScale": "0.8",
+      "r.DefaultFeature.MotionBlur": "False",
+      "r.DynamicGlobalIlluminationMethod": "0",
+      "r.GenerateMeshDistanceFields": "False",
+      "r.Nanite": "False",
+      "r.Nanite.ProjectEnabled": "False",
+      "r.RayTracing.RayTracingProxies.ProjectEnabled": "False",
+      "r.ReflectionMethod": "0",
+      "r.Shadow.Virtual.Enable": "0",
+      "r.SkinCache.CompileShaders": "False",
+      "r.Substrate": "True",
+      "r.Substrate.ProjectGBufferFormat": "0"
+    },
+    "pak_files": [
+      {
+        "name": "PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+        "bytes": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      {
+        "name": "PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+        "bytes": 390163568,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+      },
+      {
+        "name": "PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+        "bytes": 849459,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+      },
+      {
+        "name": "global.ucas",
+        "bytes": 3485872,
+        "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+      },
+      {
+        "name": "global.utoc",
+        "bytes": 842,
+        "sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada"
+      }
+    ]
+  },
+  "original_iostore_shaders": {
+    "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode": {
+      "ucas_offset": 0,
+      "bytes": 107656,
+      "sha256": "86b94f982a189e1b6be218d05f1315665333a02990acb3263f581f1906b059fe",
+      "sha1": "bb401374c8f28cb55a274296f8cfa6e36df65a95",
+      "first16_hex": "01000000340100006495cf7a322f2900",
+      "matches_pin": true
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode": {
+      "ucas_offset": 108544,
+      "bytes": 37528,
+      "sha256": "c48f1a8558f92865fca2b9fcc9f407bb18ab83cf4bea32c22b1f9896bdd0befb",
+      "sha1": "3f259b62336b9e920ca7e22897cfc095626cff8e",
+      "first16_hex": "01000000b30000000415e2d94ee13301",
+      "matches_pin": true
+    }
+  },
+  "original_pak_shaders": {
+    "Engine/GlobalShaderCache-PCD3D_SM5.bin": {
+      "entry_offset": 44417024,
+      "data_offset": 44417561,
+      "bytes": 1931865,
+      "sha256": "a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b",
+      "sha1": "421d48d236057417fcbe06ebafe613e162b765c9",
+      "stored_size": 230358,
+      "nblocks": 30,
+      "first16_hex": "340100000800000005000000f0450000",
+      "manifest_source_matches": true,
+      "matches_pin": true
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo": {
+      "entry_offset": 591910912,
+      "data_offset": 591910985,
+      "bytes": 47360,
+      "sha256": "98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513",
+      "sha1": "33dbbeb57d1993c5980b3e1e5eb0248462e7aff4",
+      "stored_size": 11226,
+      "nblocks": 1,
+      "first16_hex": "3d0f000001000000b29235abc2304932",
+      "manifest_source_matches": true,
+      "matches_pin": true
+    },
+    "PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo": {
+      "entry_offset": 591923200,
+      "data_offset": 591923273,
+      "bytes": 13824,
+      "sha256": "bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc",
+      "sha1": "a132bba25323a4cf22e8cff22fba06176e99b253",
+      "stored_size": 1712,
+      "nblocks": 1,
+      "first16_hex": "3304000001000000ed4aa505baac0deb",
+      "manifest_source_matches": true,
+      "matches_pin": true
+    }
+  },
+  "port_shaders": {
+    "dir": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot\\assets\\shaders",
+    "files": {
+      "clear.frag.sb": {
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+        "first16_hex": "00040000000000000000000001010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "gcn_code_size": 68,
+        "shader_hash": "16e03e8c383d5214",
+        "crc32": "0xeb175efc",
+        "stage": "fragment"
+      },
+      "dg_2d.frag.sb": {
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+        "first16_hex": "00040000000000000000000001010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "gcn_code_size": 164,
+        "shader_hash": "8bf38db5495caf35",
+        "crc32": "0x1fd77411",
+        "stage": "fragment"
+      },
+      "dg_2d.vert.sb": {
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+        "first16_hex": "00040000000000000000000000010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 1,
+        "gnm_target": 1,
+        "gcn_code_size": 60,
+        "shader_hash": "0653987e8a64f2ac",
+        "crc32": "0xe5383e57",
+        "stage": "vertex"
+      },
+      "dg_scene3d.frag.sb": {
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+        "first16_hex": "00040000000000000000000001010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "gcn_code_size": 208,
+        "shader_hash": "748066a31dcc64d2",
+        "crc32": "0x169ca031",
+        "stage": "fragment"
+      },
+      "dg_scene3d.vert.sb": {
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+        "first16_hex": "00040000000000000000000000010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 1,
+        "gnm_target": 1,
+        "gcn_code_size": 116,
+        "shader_hash": "5adff09a4e03aae2",
+        "crc32": "0x6fd7c30e",
+        "stage": "vertex"
+      },
+      "tri_static.frag.sb": {
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+        "first16_hex": "00040000000000000000000001010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 2,
+        "gnm_target": 1,
+        "gcn_code_size": 76,
+        "shader_hash": "c9073741bde58f9b",
+        "crc32": "0x05ed0bb7",
+        "stage": "fragment"
+      },
+      "tri_static.vert.sb": {
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+        "first16_hex": "00040000000000000000000000010000",
+        "format": "PSBC PSSL 0.4",
+        "pssl_version": "0.4",
+        "gnm_type": 1,
+        "gnm_target": 1,
+        "gcn_code_size": 152,
+        "shader_hash": "5cad813525cc96d8",
+        "crc32": "0x95bb75e0",
+        "stage": "vertex"
+      }
+    },
+    "manifest_bytes": 3059,
+    "manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "manifest_entries": 7,
+    "manifest_errors": []
+  },
+  "cross_comparison": {
+    "original_shader_files": 5,
+    "original_shader_total_bytes": 2138233,
+    "port_shader_files": 7,
+    "port_shader_total_bytes": 2052,
+    "sha256_intersection": [],
+    "original_format": "UE5.8 Windows PCD3D_SM5 (D3D11 SM5) shader cache/type-info + ShaderCodeLibrary archives",
+    "port_format": "PS4 Orbis GNM PSBC PSSL 0.4 .sb (7 shaders: clear.frag, dg_2d.vert/frag, dg_scene3d.vert/frag, tri_static.vert/frag)",
+    "byte_comparable": false,
+    "byte_comparability_reason": "different GPU ISA/engine renderer (Windows D3D11 SM5 vs PS4 GNM PSBC PSSL 0.4); the port does not and cannot embed the original Windows shader binaries",
+    "gpu_behavioral_parity": "PENDING console verification (no PS4 hardware)",
+    "pkg_tree_scan": {
+      "files_scanned": 422,
+      "original_hash_pins_checked": 11,
+      "embedded_original_matches": [],
+      "forbidden_extension_files": []
+    }
+  },
+  "checks": [
+    {
+      "group": "original_pins",
+      "name": "original.file.Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "ok": true,
+      "detail": "bytes=151393064 (want 151393064) sha=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (want 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)"
+    },
+    {
+      "group": "original_pins",
+      "name": "original.file.Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "ok": true,
+      "detail": "bytes=592471391 (want 592471391) sha=5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb (want 5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb)"
+    },
+    {
+      "group": "original_pins",
+      "name": "original.file.Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+      "ok": true,
+      "detail": "bytes=390163568 (want 390163568) sha=03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b (want 03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b)"
+    },
+    {
+      "group": "original_pins",
+      "name": "original.file.Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+      "ok": true,
+      "detail": "bytes=849459 (want 849459) sha=6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0 (want 6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0)"
+    },
+    {
+      "group": "original_pins",
+      "name": "original.file.Content/Paks/global.ucas",
+      "ok": true,
+      "detail": "bytes=3485872 (want 3485872) sha=40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412 (want 40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412)"
+    },
+    {
+      "group": "original_pins",
+      "name": "original.file.Content/Paks/global.utoc",
+      "ok": true,
+      "detail": "bytes=842 (want 842) sha=df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada (want df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "render_sources.shader_archives_exact_5",
+      "ok": true,
+      "detail": "paths=['Engine/GlobalShaderCache-PCD3D_SM5.bin', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo']"
+    },
+    {
+      "group": "repo_pins",
+      "name": "render_sources.pin.GlobalShaderCache-PCD3D_SM5.bin",
+      "ok": true,
+      "detail": "render_sources=(1931865,a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b,global_shader_cache) pin=(1931865,a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b,global_shader_cache)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "render_sources.pin.ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "render_sources=(107656,86b94f982a189e1b6be218d05f1315665333a02990acb3263f581f1906b059fe,shader_archive) pin=(107656,86b94f982a189e1b6be218d05f1315665333a02990acb3263f581f1906b059fe,shader_archive)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "render_sources.pin.ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "render_sources=(37528,c48f1a8558f92865fca2b9fcc9f407bb18ab83cf4bea32c22b1f9896bdd0befb,shader_archive) pin=(37528,c48f1a8558f92865fca2b9fcc9f407bb18ab83cf4bea32c22b1f9896bdd0befb,shader_archive)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "render_sources.pin.ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "render_sources=(47360,98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513,shader_type_info) pin=(47360,98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513,shader_type_info)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "render_sources.pin.ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "render_sources=(13824,bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc,shader_type_info) pin=(13824,bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc,shader_type_info)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "shipped_files.pin.GlobalShaderCache-PCD3D_SM5.bin",
+      "ok": true,
+      "detail": "shipped_files=(size=1931865,sha=a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b,stored=230358,off=44417024,data=44417561,blocks=30)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "shipped_files.windows_only.GlobalShaderCache-PCD3D_SM5.bin",
+      "ok": true,
+      "detail": "ps4_relevance='windows-only' category='engine-shader-cache'"
+    },
+    {
+      "group": "repo_pins",
+      "name": "shipped_files.pin.ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "shipped_files=(size=47360,sha=98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513,stored=11226,off=591910912,data=591910985,blocks=1)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "shipped_files.windows_only.ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "ps4_relevance='windows-only' category='game-shader-type-info'"
+    },
+    {
+      "group": "repo_pins",
+      "name": "shipped_files.pin.ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "shipped_files=(size=13824,sha=bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc,stored=1712,off=591923200,data=591923273,blocks=1)"
+    },
+    {
+      "group": "repo_pins",
+      "name": "shipped_files.windows_only.ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "ps4_relevance='windows-only' category='game-shader-type-info'"
+    },
+    {
+      "group": "repo_pins",
+      "name": "extraction_manifest.records_5_of_5",
+      "ok": true,
+      "detail": "found=['Engine/GlobalShaderCache-PCD3D_SM5.bin', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo', 'PUKEY_GODDESS_SHOT_TRICK/Content/ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo']"
+    },
+    {
+      "group": "repo_pins",
+      "name": "extraction_manifest.pin.GlobalShaderCache-PCD3D_SM5.bin",
+      "ok": true,
+      "detail": "manifest=(1931865,a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b,421d48d236057417fcbe06ebafe613e162b765c9) manifest_file=analysis/extraction/manifest.part-002.jsonl"
+    },
+    {
+      "group": "repo_pins",
+      "name": "extraction_manifest.pin.ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "manifest=(47360,98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513,33dbbeb57d1993c5980b3e1e5eb0248462e7aff4) manifest_file=analysis/extraction/manifest.part-002.jsonl"
+    },
+    {
+      "group": "repo_pins",
+      "name": "extraction_manifest.pin.ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "manifest=(13824,bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc,a132bba25323a4cf22e8cff22fba06176e99b253) manifest_file=analysis/extraction/manifest.part-002.jsonl"
+    },
+    {
+      "group": "repo_pins",
+      "name": "extraction_manifest.pin.ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "manifest=(107656,86b94f982a189e1b6be218d05f1315665333a02990acb3263f581f1906b059fe,bb401374c8f28cb55a274296f8cfa6e36df65a95) manifest_file=analysis/extraction/manifest.part-001.jsonl"
+    },
+    {
+      "group": "repo_pins",
+      "name": "extraction_manifest.pin.ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "manifest=(37528,c48f1a8558f92865fca2b9fcc9f407bb18ab83cf4bea32c22b1f9896bdd0befb,3f259b62336b9e920ca7e22897cfc095626cff8e) manifest_file=analysis/extraction/manifest.part-001.jsonl"
+    },
+    {
+      "group": "repo_pins",
+      "name": "iostore_summary.pin.ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "iostore=(107656,c3fad98e7ca0cc3100000008,0) manifest_blocks=[[0, 65536, 65536, 0], [65536, 42120, 42120, 0]] pin_ucas_offset=0"
+    },
+    {
+      "group": "repo_pins",
+      "name": "iostore_summary.pin.ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "iostore=(37528,7f54c7f801d8ddcf00000008,131072) manifest_blocks=[[108544, 37528, 37528, 0]] pin_ucas_offset=108544"
+    },
+    {
+      "group": "original_iostore",
+      "name": "ucas.ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "offset=0 bytes=107656 sha256=86b94f982a189e1b6be218d05f1315665333a02990acb3263f581f1906b059fe sha1=bb401374c8f28cb55a274296f8cfa6e36df65a95 first16=01000000340100006495cf7a322f2900"
+    },
+    {
+      "group": "original_iostore",
+      "name": "ucas.ShaderArchive-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.ushaderbytecode",
+      "ok": true,
+      "detail": "offset=108544 bytes=37528 sha256=c48f1a8558f92865fca2b9fcc9f407bb18ab83cf4bea32c22b1f9896bdd0befb sha1=3f259b62336b9e920ca7e22897cfc095626cff8e first16=01000000b30000000415e2d94ee13301"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.GlobalShaderCache-PCD3D_SM5.bin",
+      "ok": true,
+      "detail": "entry=0x2a5c000 decompressed=1931865 (stored 230358, blocks 30) sha256=a50bf3ce8c56df13867e60ed1b6af4fc4e1b7b755ffbd991357a167dc6bc481b sha1=421d48d236057417fcbe06ebafe613e162b765c9 first16=340100000800000005000000f0450000"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.ShaderTypeInfo-Global-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "entry=0x2347d800 decompressed=47360 (stored 11226, blocks 1) sha256=98ebe9a2f0b25d32fdf8173b92380deaf035fac50ea08db18248ada83047f513 sha1=33dbbeb57d1993c5980b3e1e5eb0248462e7aff4 first16=3d0f000001000000b29235abc2304932"
+    },
+    {
+      "group": "original_pak",
+      "name": "pak.ShaderTypeInfo-PUKEY_GODDESS_SHOT_TRICK-PCD3D_SM5-PCD3D_SM5.stinfo",
+      "ok": true,
+      "detail": "entry=0x23480800 decompressed=13824 (stored 1712, blocks 1) sha256=bbc245ac1da2519f672de0fe053d579407b46373f0c5916739bd801abefe09bc sha1=a132bba25323a4cf22e8cff22fba06176e99b253 first16=3304000001000000ed4aa505baac0deb"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.exact_7_files",
+      "ok": true,
+      "detail": "present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.clear.frag.sb",
+      "ok": true,
+      "detail": "bytes=240 sha=be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 pssl=0.4 gnm_type=2 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.dg_2d.frag.sb",
+      "ok": true,
+      "detail": "bytes=340 sha=411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192 pssl=0.4 gnm_type=2 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.dg_2d.vert.sb",
+      "ok": true,
+      "detail": "bytes=228 sha=7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d pssl=0.4 gnm_type=1 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.dg_scene3d.frag.sb",
+      "ok": true,
+      "detail": "bytes=384 sha=3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb pssl=0.4 gnm_type=2 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.dg_scene3d.vert.sb",
+      "ok": true,
+      "detail": "bytes=308 sha=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 pssl=0.4 gnm_type=1 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.tri_static.frag.sb",
+      "ok": true,
+      "detail": "bytes=248 sha=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f pssl=0.4 gnm_type=2 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.pin.tri_static.vert.sb",
+      "ok": true,
+      "detail": "bytes=304 sha=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c pssl=0.4 gnm_type=1 target=1"
+    },
+    {
+      "group": "port_shaders",
+      "name": "port.manifest_8cfd506e_7_entries",
+      "ok": true,
+      "detail": "bytes=3059 sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 entries=7 errors=[]"
+    },
+    {
+      "group": "cross_comparison",
+      "name": "cross.no_original_shader_sha_in_port_set",
+      "ok": true,
+      "detail": "original=5 port=7 overlap=[]"
+    },
+    {
+      "group": "cross_comparison",
+      "name": "cross.no_port_shader_sha_in_original_set",
+      "ok": true,
+      "detail": "bidirectional SHA-256 set intersection is empty"
+    },
+    {
+      "group": "cross_comparison",
+      "name": "cross.pkg_tree_no_original_container_or_shader_hashes",
+      "ok": true,
+      "detail": "scanned 422 files against 11 original SHA-256 pins; matches=[]"
+    },
+    {
+      "group": "cross_comparison",
+      "name": "cross.pkg_tree_no_windows_binary_extensions",
+      "ok": true,
+      "detail": "forbidden ext ['.dll', '.exe', '.lib', '.pak', '.pdb', '.stinfo', '.ucas', '.ushaderbytecode', '.utoc'] files=[]"
+    }
+  ],
+  "failed_checks": [],
+  "summary": {
+    "passed": 44,
+    "failed": 0,
+    "verdict": "PASS",
+    "console_pending": true
+  }
+}

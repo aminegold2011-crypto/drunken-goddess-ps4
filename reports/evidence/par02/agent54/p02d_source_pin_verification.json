@@ -1,0 +1,1163 @@
+{
+  "schema": "dgps4.par02.agent54.source-pin-verification/v1",
+  "task": "par02",
+  "agent": 54,
+  "generated_utc": "2027-01-01T02:41:22Z",
+  "command": "tools\\ps4\\par02\\agent54\\source_pin_verify_agent54.py --json reports\\evidence\\par02\\agent54\\p02d_source_pin_verification.json",
+  "inputs": {
+    "repo": "C:\\dgps4-a54\\repo",
+    "uroot": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot",
+    "canonical_pkg": "C:\\dgps4-a54\\work\\p95_agent54\\gofile_dl\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+    "canonical_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+    "release_dir": "C:\\dgps4-a54\\work\\p95_agent54\\release_assets"
+  },
+  "declared_pins": {
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "shader_manifest_bytes": 3059,
+    "stored_manifest_lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+    "movie_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "package_report_file_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "psbc_sha256": "24ff398d99f24110d55515a1d7b020943a8cc3d525c9ac53a435422674abcfd6",
+    "shader_file_count": 7
+  },
+  "source_commit": {
+    "resolved": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "refs": {
+      "origin/main": {
+        "sha": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+        "contains_source_commit": false
+      },
+      "origin/agent-2/p95": {
+        "sha": "2c594d427ecd8ce812937b0572227aa940326d69",
+        "contains_source_commit": true
+      },
+      "origin/agent-30/help-p95": {
+        "sha": "c36300114485cf1ad792fda2ec7eca527e2cc92a",
+        "contains_source_commit": true
+      }
+    }
+  },
+  "glsl_sources": {
+    "tree_glsl_files": [
+      "clear.frag",
+      "dg_2d.frag",
+      "dg_2d.vert",
+      "dg_scene3d.frag",
+      "dg_scene3d.vert",
+      "tri_static.frag",
+      "tri_static.vert",
+      "triangle.frag",
+      "triangle.vert",
+      "ui.frag",
+      "ui.vert"
+    ],
+    "gnm_stems": [
+      "clear.frag",
+      "dg_2d.frag",
+      "dg_2d.vert",
+      "dg_scene3d.frag",
+      "dg_scene3d.vert",
+      "tri_static.frag",
+      "tri_static.vert"
+    ],
+    "non_gnm_stems": [
+      "triangle.frag",
+      "triangle.vert",
+      "ui.frag",
+      "ui.vert"
+    ],
+    "files": {
+      "clear.frag": {
+        "bytes": 430,
+        "sha256": "21318695330b5be840d8c48c210bd877220857bd79eacf1664134ef4173c5791",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "dg_2d.vert": {
+        "bytes": 1092,
+        "sha256": "fe2a40fd20e6a204af387342cf9b294f917e73a26cb11f6cf93e350b620a1c01",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "dg_2d.frag": {
+        "bytes": 615,
+        "sha256": "79e1135d7c657cac4a9824df34bcedaba9a6fcefef1951a0cac2db0cb33d63e4",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "dg_scene3d.vert": {
+        "bytes": 2478,
+        "sha256": "7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "dg_scene3d.frag": {
+        "bytes": 1496,
+        "sha256": "92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "tri_static.vert": {
+        "bytes": 712,
+        "sha256": "540a38e574f6a728dd76feab6a5b5d1ff60cebf9c9bd1bdf28505b2e4c1a58bd",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "tri_static.frag": {
+        "bytes": 262,
+        "sha256": "8f9c2464aa5da4270e5dd228b87f030cd5ba769f49321532a5f316962951d3f0",
+        "first_line": "#version 450",
+        "role": "gnm"
+      },
+      "triangle.vert": {
+        "bytes": 462,
+        "sha256": "4d3630cc2d8bae4659f1778901d3fdc920aa02e6497b6fa8d65dac2ff9f98b25",
+        "first_line": "#version 450",
+        "role": "non_gnm_radv"
+      },
+      "triangle.frag": {
+        "bytes": 287,
+        "sha256": "f97b7f82b7c6158f948b848548facc1520132d91e9e6f8d4eb4a66739d44971d",
+        "first_line": "#version 450",
+        "role": "non_gnm_radv"
+      },
+      "ui.vert": {
+        "bytes": 903,
+        "sha256": "5d7aebd79eec0f8818357252d0ffdda0752621fd12569159be1ad5199ed47c91",
+        "first_line": "#version 450",
+        "role": "non_gnm_radv"
+      },
+      "ui.frag": {
+        "bytes": 380,
+        "sha256": "5e73ba11874be1709c5f03f14b2d5e6fa7060ddd5bf49a59e24af2f8c0166ad5",
+        "first_line": "#version 450",
+        "role": "non_gnm_radv"
+      }
+    },
+    "diff_vs_worktree_head": [
+      "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+      "src/render/ps4/shaders/dg_scene3d.vert.glsl"
+    ]
+  },
+  "extracted_blobs": {
+    "dir": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot\\assets\\shaders",
+    "present": [
+      "clear.frag.sb",
+      "dg_2d.frag.sb",
+      "dg_2d.vert.sb",
+      "dg_scene3d.frag.sb",
+      "dg_scene3d.vert.sb",
+      "tri_static.frag.sb",
+      "tri_static.vert.sb"
+    ],
+    "per_file": {
+      "clear.frag.sb": {
+        "bytes": 240,
+        "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+        "validated": {
+          "file": "clear.frag.sb",
+          "size": 240,
+          "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+          "pssl_version": "0.4",
+          "pssl_codesize": 176,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 68,
+          "orbshdr_offset": 184,
+          "num_input_usage_slots": 1,
+          "shader_hash": "16e03e8c383d5214",
+          "crc32": "0xeb175efc"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      },
+      "dg_2d.frag.sb": {
+        "bytes": 340,
+        "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+        "validated": {
+          "file": "dg_2d.frag.sb",
+          "size": 340,
+          "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+          "pssl_version": "0.4",
+          "pssl_codesize": 276,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 164,
+          "orbshdr_offset": 284,
+          "num_input_usage_slots": 1,
+          "shader_hash": "8bf38db5495caf35",
+          "crc32": "0x1fd77411"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      },
+      "dg_2d.vert.sb": {
+        "bytes": 228,
+        "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+        "validated": {
+          "file": "dg_2d.vert.sb",
+          "size": 228,
+          "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+          "pssl_version": "0.4",
+          "pssl_codesize": 164,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 60,
+          "orbshdr_offset": 172,
+          "num_input_usage_slots": 1,
+          "shader_hash": "0653987e8a64f2ac",
+          "crc32": "0xe5383e57"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      },
+      "dg_scene3d.frag.sb": {
+        "bytes": 384,
+        "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+        "validated": {
+          "file": "dg_scene3d.frag.sb",
+          "size": 384,
+          "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+          "pssl_version": "0.4",
+          "pssl_codesize": 320,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 208,
+          "orbshdr_offset": 328,
+          "num_input_usage_slots": 1,
+          "shader_hash": "748066a31dcc64d2",
+          "crc32": "0x169ca031"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      },
+      "dg_scene3d.vert.sb": {
+        "bytes": 308,
+        "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+        "validated": {
+          "file": "dg_scene3d.vert.sb",
+          "size": 308,
+          "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+          "pssl_version": "0.4",
+          "pssl_codesize": 244,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 116,
+          "orbshdr_offset": 252,
+          "num_input_usage_slots": 2,
+          "shader_hash": "5adff09a4e03aae2",
+          "crc32": "0x6fd7c30e"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      },
+      "tri_static.frag.sb": {
+        "bytes": 248,
+        "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+        "validated": {
+          "file": "tri_static.frag.sb",
+          "size": 248,
+          "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+          "pssl_version": "0.4",
+          "pssl_codesize": 184,
+          "gnm_type": 2,
+          "gnm_target": 1,
+          "gcn_code_size": 76,
+          "orbshdr_offset": 192,
+          "num_input_usage_slots": 0,
+          "shader_hash": "c9073741bde58f9b",
+          "crc32": "0x05ed0bb7"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      },
+      "tri_static.vert.sb": {
+        "bytes": 304,
+        "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+        "validated": {
+          "file": "tri_static.vert.sb",
+          "size": 304,
+          "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+          "pssl_version": "0.4",
+          "pssl_codesize": 240,
+          "gnm_type": 1,
+          "gnm_target": 1,
+          "gcn_code_size": 152,
+          "orbshdr_offset": 248,
+          "num_input_usage_slots": 0,
+          "shader_hash": "5cad813525cc96d8",
+          "crc32": "0x95bb75e0"
+        },
+        "stage_type_ok": true,
+        "target_base_ok": true,
+        "stored_manifest_entry_present": true,
+        "stored_manifest_all_fields_equal": true
+      }
+    },
+    "regenerated_manifest": {
+      "bytes": 3059,
+      "sha256_crlf": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "sha256_lf": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "entries": 7,
+      "errors": [],
+      "json_equal_to_stored_manifest": true,
+      "crlf_lines": 105
+    }
+  },
+  "runtime_refs": {
+    "per_file": {
+      "src/render/ps4/gnm_backend.cpp": [
+        "clear.frag.sb",
+        "tri_static.frag.sb",
+        "tri_static.vert.sb"
+      ],
+      "src/render/ps4/gnm_scene3d_ps4.cpp": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb",
+        "dg_scene3d.frag.sb",
+        "dg_scene3d.vert.sb"
+      ],
+      "src/render/ps4/gnm_scene3d_ps4.h": [
+        "clear.frag.sb"
+      ],
+      "src/render/ps4/ps4_firstlight_main.cpp": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb"
+      ],
+      "src/render/ps4/ps4_gnm_device.h": [
+        "clear.frag.sb"
+      ],
+      "src/render/ps4/ps4_gnm_device_ps4.cpp": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb"
+      ],
+      "src/render/ps4/ps4_video_smoke_main.cpp": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb"
+      ]
+    },
+    "name_to_files": {
+      "clear.frag.sb": [
+        "src/render/ps4/gnm_backend.cpp",
+        "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "src/render/ps4/gnm_scene3d_ps4.h",
+        "src/render/ps4/ps4_firstlight_main.cpp",
+        "src/render/ps4/ps4_gnm_device.h",
+        "src/render/ps4/ps4_gnm_device_ps4.cpp",
+        "src/render/ps4/ps4_video_smoke_main.cpp"
+      ],
+      "dg_2d.frag.sb": [
+        "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "src/render/ps4/ps4_firstlight_main.cpp",
+        "src/render/ps4/ps4_gnm_device_ps4.cpp",
+        "src/render/ps4/ps4_video_smoke_main.cpp"
+      ],
+      "dg_2d.vert.sb": [
+        "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "src/render/ps4/ps4_firstlight_main.cpp",
+        "src/render/ps4/ps4_gnm_device_ps4.cpp",
+        "src/render/ps4/ps4_video_smoke_main.cpp"
+      ],
+      "dg_scene3d.frag.sb": [
+        "src/render/ps4/gnm_scene3d_ps4.cpp"
+      ],
+      "dg_scene3d.vert.sb": [
+        "src/render/ps4/gnm_scene3d_ps4.cpp"
+      ],
+      "tri_static.frag.sb": [
+        "src/render/ps4/gnm_backend.cpp"
+      ],
+      "tri_static.vert.sb": [
+        "src/render/ps4/gnm_backend.cpp"
+      ]
+    },
+    "compile_shaders_gnm_list": [
+      "clear.frag.sb",
+      "dg_2d.frag.sb",
+      "dg_2d.vert.sb",
+      "dg_scene3d.frag.sb",
+      "dg_scene3d.vert.sb",
+      "tri_static.frag.sb",
+      "tri_static.vert.sb"
+    ],
+    "gnm_prepare_set": [
+      "clear.frag.sb",
+      "dg_2d.frag.sb",
+      "dg_2d.vert.sb",
+      "dg_scene3d.frag.sb",
+      "dg_scene3d.vert.sb",
+      "tri_static.frag.sb",
+      "tri_static.vert.sb"
+    ],
+    "validate_sb_explicit_required": [
+      "clear.frag.sb",
+      "dg_2d.frag.sb",
+      "dg_2d.vert.sb",
+      "tri_static.frag.sb",
+      "tri_static.vert.sb"
+    ],
+    "validate_sb_suffix_map": [
+      ".frag.sb",
+      ".vert.sb"
+    ],
+    "load_stage_lines": [
+      {
+        "path": "src/render/ps4/gnm_backend.cpp",
+        "line": 281,
+        "text": "if (!load_stage((dir + \"/clear.frag.sb\").c_str(), false, &clear_ps_, err, err_size) ||"
+      },
+      {
+        "path": "src/render/ps4/gnm_backend.cpp",
+        "line": 282,
+        "text": "!load_stage((dir + \"/tri_static.vert.sb\").c_str(), true, &tri_vs_, err, err_size) ||"
+      },
+      {
+        "path": "src/render/ps4/gnm_backend.cpp",
+        "line": 283,
+        "text": "!load_stage((dir + \"/tri_static.frag.sb\").c_str(), false, &tri_ps_, err, err_size)) {"
+      },
+      {
+        "path": "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "line": 566,
+        "text": "if (!load_stage(dir + \"/clear.frag.sb\", false, &clear_ps_, error) ||"
+      },
+      {
+        "path": "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "line": 567,
+        "text": "!load_stage(dir + \"/dg_scene3d.vert.sb\", true, &scene_vs_, error) ||"
+      },
+      {
+        "path": "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "line": 568,
+        "text": "!load_stage(dir + \"/dg_scene3d.frag.sb\", false, &scene_ps_, error) ||"
+      },
+      {
+        "path": "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "line": 569,
+        "text": "!load_stage(dir + \"/dg_2d.vert.sb\", true, &ui_vs_, error) ||"
+      },
+      {
+        "path": "src/render/ps4/gnm_scene3d_ps4.cpp",
+        "line": 570,
+        "text": "!load_stage(dir + \"/dg_2d.frag.sb\", false, &ui_ps_, error) ||"
+      },
+      {
+        "path": "src/render/ps4/ps4_gnm_device_ps4.cpp",
+        "line": 425,
+        "text": "if (!load_stage(config.shader_dir + \"/clear.frag.sb\", false, &clear_ps_, &stage_error) ||"
+      },
+      {
+        "path": "src/render/ps4/ps4_gnm_device_ps4.cpp",
+        "line": 426,
+        "text": "!load_stage(config.shader_dir + \"/dg_2d.vert.sb\", true, &vs_, &stage_error) ||"
+      },
+      {
+        "path": "src/render/ps4/ps4_gnm_device_ps4.cpp",
+        "line": 427,
+        "text": "!load_stage(config.shader_dir + \"/dg_2d.frag.sb\", false, &ps_, &stage_error) ||"
+      }
+    ],
+    "compile_shaders_sha256": "81b016a38cc20746ae2e746110fea2e7811e3c057de9d5e752b5b5119ce786cc",
+    "validate_sb_sha256": "7ebb240104cd99f3bb412f2d5a0025042bafe485f2622ad7b7af06458c9a7b15"
+  },
+  "final_delivery_metadata": {
+    "final_delivery_sha256": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+    "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "package_report_file_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "canonical_artifacts": {
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_bytes": 2784952320,
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "elf_bytes": 8561560,
+      "uroot_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "uroot_movie_manifest_copies_sha256": [
+        "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      ],
+      "uroot_movie_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "final_delivery_fields": {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "size": 2784952320,
+      "bytes": 2784952320,
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "embedded_elf_bytes": 8561560,
+      "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "embedded_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "release_tag": "ps4-fake-pkg-v2.1",
+      "single_file": true,
+      "split_release": "0",
+      "extra_asset_file_count": 321
+    },
+    "build_info_fields": {
+      "elf_bytes": "8561560",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "eboot_bytes": "6904240",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "oelf_bytes": "8797320",
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "pkg_bytes": "2784952320",
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "packaging": "ok",
+      "split_release": "0",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "extra_asset_file_count": "321",
+      "package_mode": "full",
+      "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00"
+    },
+    "package_report_summary": {
+      "status": "ok",
+      "mode": "full",
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_bytes": 2784952320,
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "elf_bytes": 8561560,
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "staging": {
+        "file_count": 423,
+        "asset_file_count": 96,
+        "extra_asset_file_count": 321,
+        "extra_asset_total_bytes": 191388946
+      },
+      "validation": {
+        "budget": {
+          "budget_bytes": 2684354560,
+          "compliant": true,
+          "headroom_bytes": 121164769,
+          "total_bytes": 2563189791
+        },
+        "bundle_manifest": {
+          "exit_code": 0,
+          "line": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+          "script": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\tree\\tools\\ps4\\validate_asset_manifest.py",
+          "verify_payloads": true
+        },
+        "pkg_extract": {
+          "checked_files": 421,
+          "exit_code": 0,
+          "extract_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract",
+          "extract_removed": false,
+          "log": "pkg-extract.log",
+          "log_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+          "matched_files": 421,
+          "mismatches": [],
+          "root": "uroot"
+        },
+        "pkg_listentries": {
+          "entries": 14,
+          "has_icon0_png": true,
+          "has_param_sfo": true,
+          "log": "pkg-listentries.txt",
+          "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+        },
+        "pkg_validate": {
+          "exit_code": 0,
+          "fail_checks": 0,
+          "log": "full-package.pkg-build.txt",
+          "log_sha256": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+          "ok_checks": 28,
+          "ok_types": {
+            "Hash": 25,
+            "Limit": 1,
+            "Signature": 2
+          }
+        },
+        "reference_verified": true
+      }
+    }
+  },
+  "manifest_pins": {
+    "stored_manifest": {
+      "path": "reports/evidence/p92-agent54/final/shader-manifest.json",
+      "git_blob_bytes": 2954,
+      "git_blob_lf_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "crlf_bytes": 3059,
+      "crlf_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "entries": 7,
+      "files": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb",
+        "dg_scene3d.frag.sb",
+        "dg_scene3d.vert.sb",
+        "tri_static.frag.sb",
+        "tri_static.vert.sb"
+      ],
+      "target": "base",
+      "gnm_target_mode": 1
+    },
+    "p92_build_info": {
+      "psbc_sha256": "24ff398d99f24110d55515a1d7b020943a8cc3d525c9ac53a435422674abcfd6",
+      "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "shader_sb_count": "7",
+      "shaders_console_path": "/app0/assets/shaders"
+    },
+    "p92_sha256sums": {
+      "manifest_line": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "sb_lines": 5,
+      "sb_line_names": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb",
+        "tri_static.frag.sb",
+        "tri_static.vert.sb"
+      ],
+      "sb_line_matches_pins": false
+    },
+    "p92_delivery_json": {
+      "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "shader_sb_count": "7",
+      "artifacts": {
+        "elf": [
+          "931aa31a926ac65d4461beb297b683c83830df1f5095d34d13603bd21edb12db",
+          8424032
+        ],
+        "oelf": [
+          "e45738b84533c6bbd9795ede48050720a7a604640e47f158b7b729bf932dbc0a",
+          8656640
+        ],
+        "eboot": [
+          "c16a428f3f400321878b2f2628f776313645183a78b8d6b274a22b4b9428a1b7",
+          6786176
+        ],
+        "pkg": [
+          "4240d15de7014938be46ac960b80ad2d5ec61e6bc87c7e10469c6a2afc96e39b",
+          9371648
+        ]
+      },
+      "shaders": {
+        "manifest_entries": 7,
+        "staged_sb": 7,
+        "errors": []
+      }
+    },
+    "p93_final_elf_build_info": {
+      "shaders_count": 7,
+      "manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "files": [
+        "clear.frag.sb",
+        "dg_2d.frag.sb",
+        "dg_2d.vert.sb",
+        "dg_scene3d.frag.sb",
+        "dg_scene3d.vert.sb",
+        "tri_static.frag.sb",
+        "tri_static.vert.sb"
+      ],
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "elf_bytes": 8424520
+    },
+    "p93_release_metadata_build_info": {
+      "pkg_sha256": "50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e",
+      "pkg_bytes": "2578644992",
+      "split_release": "1",
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "eboot_sha256": "d79edd0e434aeba251a3a7f7706263c04d2b60009867d9717c261ba4b5773b0d",
+      "oelf_sha256": "418b2e5b89725f7688b9ba927cf9275ee73d3a353e3cb411ad06982bbcac59b5",
+      "shader_manifest_sha256": null,
+      "shader_sb_count": null
+    },
+    "docs_ps4_shaders_md": {
+      "source_pin": {
+        "present": true,
+        "bytes": 19618,
+        "sha256": "384b371f00c677533af7638164f215f3e31d6af388bb78aa9c7819bfacf4a42f",
+        "claims_9_glsl": true,
+        "claims_five_gnm": true,
+        "mentions_dg_scene3d_glsl": false,
+        "gnm_set_line": "to PSBC) and emits the 5 GNM `.sb` binaries. The GNM set is"
+      },
+      "origin_main": {
+        "present": true,
+        "bytes": 18330,
+        "sha256": "c2834327527cac90586749e01eceaf4c675d900b7b820ed250de302f3004b8f5",
+        "claims_9_glsl": true,
+        "claims_five_gnm": true,
+        "mentions_dg_scene3d_glsl": false,
+        "gnm_set_line": "to PSBC) and emits the 5 GNM `.sb` binaries. The GNM set is"
+      }
+    },
+    "legacy_5_refs": {
+      "build_ps4_gnm_sh": {
+        "sha256": "e81114a78df2beb9db9f53dde0858cfdd0b0c2d62ef1658ad648b6e60fe64f6b",
+        "sb_loops": [
+          {
+            "line": 303,
+            "sb_names": [
+              "clear.frag.sb",
+              "dg_2d.vert.sb",
+              "dg_2d.frag.sb",
+              "tri_static.vert.sb",
+              "tri_static.frag.sb"
+            ],
+            "is_legacy_5": true
+          },
+          {
+            "line": 634,
+            "sb_names": [
+              "clear.frag.sb",
+              "dg_2d.frag.sb",
+              "dg_2d.vert.sb",
+              "tri_static.frag.sb",
+              "tri_static.vert.sb"
+            ],
+            "is_legacy_5": true
+          }
+        ],
+        "legacy_5_loops": [
+          {
+            "line": 303,
+            "sb_names": [
+              "clear.frag.sb",
+              "dg_2d.vert.sb",
+              "dg_2d.frag.sb",
+              "tri_static.vert.sb",
+              "tri_static.frag.sb"
+            ],
+            "is_legacy_5": true
+          },
+          {
+            "line": 634,
+            "sb_names": [
+              "clear.frag.sb",
+              "dg_2d.frag.sb",
+              "dg_2d.vert.sb",
+              "tri_static.frag.sb",
+              "tri_static.vert.sb"
+            ],
+            "is_legacy_5": true
+          }
+        ]
+      },
+      "validate_sb_required_shaders": {
+        "explicit_required": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "is_legacy_5": true,
+        "note": "REQUIRED_SHADERS requires only the legacy 5; dg_scene3d.vert/frag.sb are validated only because they are present (STAGE_BY_SUFFIX)"
+      },
+      "readme_md": {
+        "sha256": "89f02c94b4832a576344035dbdc42c0f22dc445c2605adfa7f3a9b0d3e6978e0",
+        "stale_5_claims": [
+          {
+            "line": 13,
+            "text": "`s08` adds the reproducible `opengnm-psbc` build, the 5 validated GNM `.sb`"
+          },
+          {
+            "line": 185,
+            "text": "and `compile_shaders.py --require-psbc --ps4-target base` emits all 5 GNM"
+          },
+          {
+            "line": 196,
+            "text": "`/app0/assets/shaders`); the CI fake PKGs stage the same five files under"
+          }
+        ]
+      }
+    }
+  },
+  "mismatches": [
+    {
+      "id": "source_commit_not_on_main",
+      "path": "5ad3c14af19980e608cbaf7f840f82773c52d967 vs origin/main",
+      "declared": "origin/main=eb38eb2d671d5b76367386ca4295f88bed61cb78",
+      "observed": "source commit 5ad3c14af19980e608cbaf7f840f82773c52d967 is not an ancestor of origin/main; it is contained in origin/agent-2/p95 and origin/agent-30/help-p95",
+      "impact": "canonical final package provenance is anchored on agent-2/p95 / agent-30/help-p95 plus work release_assets final_delivery.json, not merged to main"
+    },
+    {
+      "id": "p92_sha256sums_missing_2_sb_lines",
+      "path": "5ad3c14af19980e608cbaf7f840f82773c52d967:reports/evidence/p92/SHA256SUMS.txt",
+      "declared": "manifest line pins 8cfd506e (7 shaders, 7 files); SHA256SUMS lists only 5 .sb lines",
+      "observed": "missing lines for ['dg_scene3d.frag.sb', 'dg_scene3d.vert.sb']; the 5 listed .sb hashes match the pins",
+      "impact": "evidence bundle checksum list is stale relative to the 7-shader manifest; actual PKG shaders and stored manifest agree (7/7)"
+    },
+    {
+      "id": "p93_final_elf_build_info_stale_elf_be81fbd2",
+      "path": "5ad3c14af19980e608cbaf7f840f82773c52d967:reports/evidence/p93/final_elf_build_info.json",
+      "declared": "elf.sha256=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 bytes=8424520 (be81fbd2, MSYS-mangled shader dir /app0 host token)",
+      "observed": "canonical final ELF sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 bytes=8561560 (a1b86d9f, embedded in PKG c1d9a22a)",
+      "impact": "obsolete ELF identity in the p93 final_elf_build_info.json at the source pin; shader count/manifest fields (7 / 8cfd506e) still match; final_delivery.json and build-info.txt carry the canonical a1b86d9f identity"
+    },
+    {
+      "id": "p93_release_metadata_stale_split_pkg_50899a05",
+      "path": "5ad3c14af19980e608cbaf7f840f82773c52d967:reports/evidence/p93/release_metadata/*",
+      "declared": "pkg_sha256=50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e pkg_bytes=2578644992 split_release=1 elf_sha256=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 eboot_sha256=d79edd0e434aeba251a3a7f7706263c04d2b60009867d9717c261ba4b5773b0d oelf_sha256=418b2e5b89725f7688b9ba927cf9275ee73d3a353e3cb411ad06982bbcac59b5",
+      "observed": "canonical single-file PKG sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 bytes=2784952320 split_release=0 elf_sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 eboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 oelf_sha256=8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "impact": "reports/evidence/p93/release_metadata at 5ad3c14a documents an older split package (50899a05 / be81fbd2); canonical final metadata lives in work release_assets (final_delivery.json, build-info.txt, package-report.json)"
+    },
+    {
+      "id": "docs_ps4_shaders_md_stale_5_shaders_9_glsl",
+      "path": "5ad3c14af19980e608cbaf7f840f82773c52d967:docs/ps4/shaders.md (and origin/main copy)",
+      "declared": "doc says 'compiles all 9 GLSL sources ... emits the 5 GNM .sb binaries' and GNM set = clear.frag, dg_2d.vert, dg_2d.frag, tri_static.vert, tri_static.frag",
+      "observed": "actual tree has 11 GLSL sources (7 GNM + triangle.*/ui.* non-GNM) and 7 GNM .sb shaders (adds dg_scene3d.vert.sb + dg_scene3d.frag.sb); manifest 8cfd506e lists 7; GNM backend loads dg_scene3d.vert/frag.sb",
+      "impact": "documentation stale; not a shader/manifest mismatch (actual 7 blobs and manifest 8cfd506e agree with final delivery)"
+    },
+    {
+      "id": "stale_legacy_5_shader_scripts_and_readme",
+      "path": "5ad3c14af19980e608cbaf7f840f82773c52d967:scripts/ps4/ci/build-ps4-gnm.sh, scripts/ps4/opengnm/validate_sb.py, src/render/ps4/README.md",
+      "declared": "scripts/ps4/ci/build-ps4-gnm.sh loops over only the legacy 5 .sb; scripts/ps4/opengnm/validate_sb.py REQUIRED_SHADERS lists only the legacy 5; src/render/ps4/README.md still documents 5 GNM .sb files",
+      "observed": "actual tree/PKG carries 7 GNM .sb (adds dg_scene3d.vert.sb + dg_scene3d.frag.sb); scripts/ps4/ci/gnm_prepare.sh GNM_SHADER_SET and src/render/ps4/scripts/compile_shaders.py list all 7, and the PKG manifest 8cfd506e has 7 entries",
+      "impact": "stale auxiliary script/README references only; gnm_prepare.sh and compile_shaders.py (the paths that produce the canonical build) are 7/7"
+    }
+  ],
+  "checks": [
+    {
+      "group": "commit",
+      "name": "commit.resolves_exact_pin",
+      "ok": true,
+      "detail": "resolved='5ad3c14af19980e608cbaf7f840f82773c52d967' pin=5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    {
+      "group": "commit",
+      "name": "commit.on_p95_integration_branches",
+      "ok": true,
+      "detail": "agent-2/p95=True agent-30/help-p95=True"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.tree_set_11_files",
+      "ok": true,
+      "detail": "tree=['clear.frag', 'dg_2d.frag', 'dg_2d.vert', 'dg_scene3d.frag', 'dg_scene3d.vert', 'tri_static.frag', 'tri_static.vert', 'triangle.frag', 'triangle.vert', 'ui.frag', 'ui.vert'] expected=['clear.frag', 'dg_2d.frag', 'dg_2d.vert', 'dg_scene3d.frag', 'dg_scene3d.vert', 'tri_static.frag', 'tri_static.vert', 'triangle.frag', 'triangle.vert', 'ui.frag', 'ui.vert']"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.clear.frag",
+      "ok": true,
+      "detail": "bytes=430 (want 430) sha=21318695330b5be840d8c48c210bd877220857bd79eacf1664134ef4173c5791 (want 21318695330b5be840d8c48c210bd877220857bd79eacf1664134ef4173c5791) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.dg_2d.vert",
+      "ok": true,
+      "detail": "bytes=1092 (want 1092) sha=fe2a40fd20e6a204af387342cf9b294f917e73a26cb11f6cf93e350b620a1c01 (want fe2a40fd20e6a204af387342cf9b294f917e73a26cb11f6cf93e350b620a1c01) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.dg_2d.frag",
+      "ok": true,
+      "detail": "bytes=615 (want 615) sha=79e1135d7c657cac4a9824df34bcedaba9a6fcefef1951a0cac2db0cb33d63e4 (want 79e1135d7c657cac4a9824df34bcedaba9a6fcefef1951a0cac2db0cb33d63e4) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.dg_scene3d.vert",
+      "ok": true,
+      "detail": "bytes=2478 (want 2478) sha=7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c (want 7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.dg_scene3d.frag",
+      "ok": true,
+      "detail": "bytes=1496 (want 1496) sha=92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e (want 92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.tri_static.vert",
+      "ok": true,
+      "detail": "bytes=712 (want 712) sha=540a38e574f6a728dd76feab6a5b5d1ff60cebf9c9bd1bdf28505b2e4c1a58bd (want 540a38e574f6a728dd76feab6a5b5d1ff60cebf9c9bd1bdf28505b2e4c1a58bd) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.tri_static.frag",
+      "ok": true,
+      "detail": "bytes=262 (want 262) sha=8f9c2464aa5da4270e5dd228b87f030cd5ba769f49321532a5f316962951d3f0 (want 8f9c2464aa5da4270e5dd228b87f030cd5ba769f49321532a5f316962951d3f0) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.triangle.vert",
+      "ok": true,
+      "detail": "bytes=462 (want 462) sha=4d3630cc2d8bae4659f1778901d3fdc920aa02e6497b6fa8d65dac2ff9f98b25 (want 4d3630cc2d8bae4659f1778901d3fdc920aa02e6497b6fa8d65dac2ff9f98b25) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.triangle.frag",
+      "ok": true,
+      "detail": "bytes=287 (want 287) sha=f97b7f82b7c6158f948b848548facc1520132d91e9e6f8d4eb4a66739d44971d (want f97b7f82b7c6158f948b848548facc1520132d91e9e6f8d4eb4a66739d44971d) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.ui.vert",
+      "ok": true,
+      "detail": "bytes=903 (want 903) sha=5d7aebd79eec0f8818357252d0ffdda0752621fd12569159be1ad5199ed47c91 (want 5d7aebd79eec0f8818357252d0ffdda0752621fd12569159be1ad5199ed47c91) first_line='#version 450'"
+    },
+    {
+      "group": "glsl_source",
+      "name": "glsl.pin.ui.frag",
+      "ok": true,
+      "detail": "bytes=380 (want 380) sha=5e73ba11874be1709c5f03f14b2d5e6fa7060ddd5bf49a59e24af2f8c0166ad5 (want 5e73ba11874be1709c5f03f14b2d5e6fa7060ddd5bf49a59e24af2f8c0166ad5) first_line='#version 450'"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.stored_lf_sha_456d857f",
+      "ok": true,
+      "detail": "sha=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.stored_crlf_reproduces_8cfd506e",
+      "ok": true,
+      "detail": "bytes=3059 sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.stored_entries_7_exact_set",
+      "ok": true,
+      "detail": "entries=7 files=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] target=base"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.p92_build_info_pin_8cfd506e",
+      "ok": true,
+      "detail": "manifest=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 count=7 path=/app0/assets/shaders psbc=24ff398d99f24110d55515a1d7b020943a8cc3d525c9ac53a435422674abcfd6"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.p92_sha256sums_manifest_line_8cfd506e",
+      "ok": true,
+      "detail": "manifest_line=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.p92_delivery_pins_8cfd506e",
+      "ok": true,
+      "detail": "manifest=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 count=7"
+    },
+    {
+      "group": "manifest_pin",
+      "name": "manifest.p93_final_elf_build_info_pins_8cfd506e_7",
+      "ok": true,
+      "detail": "count=7 manifest=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 files=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.dir_exact_7_files",
+      "ok": true,
+      "detail": "present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] expected=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.clear.frag.sb",
+      "ok": true,
+      "detail": "bytes=240 (want 240) sha=be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 (want be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.clear.frag.sb",
+      "ok": true,
+      "detail": "validated={'file': 'clear.frag.sb', 'size': 240, 'sha256': 'be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630', 'pssl_version': '0.4', 'pssl_codesize': 176, 'gnm_type': 2, 'gnm_target': 1, 'gcn_code_size': 68, 'orbshdr_offset': 184, 'num_input_usage_slots': 1, 'shader_hash': '16e03e8c383d5214', 'crc32': '0xeb175efc'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.dg_2d.frag.sb",
+      "ok": true,
+      "detail": "bytes=340 (want 340) sha=411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192 (want 411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.dg_2d.frag.sb",
+      "ok": true,
+      "detail": "validated={'file': 'dg_2d.frag.sb', 'size': 340, 'sha256': '411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192', 'pssl_version': '0.4', 'pssl_codesize': 276, 'gnm_type': 2, 'gnm_target': 1, 'gcn_code_size': 164, 'orbshdr_offset': 284, 'num_input_usage_slots': 1, 'shader_hash': '8bf38db5495caf35', 'crc32': '0x1fd77411'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.dg_2d.vert.sb",
+      "ok": true,
+      "detail": "bytes=228 (want 228) sha=7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d (want 7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.dg_2d.vert.sb",
+      "ok": true,
+      "detail": "validated={'file': 'dg_2d.vert.sb', 'size': 228, 'sha256': '7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d', 'pssl_version': '0.4', 'pssl_codesize': 164, 'gnm_type': 1, 'gnm_target': 1, 'gcn_code_size': 60, 'orbshdr_offset': 172, 'num_input_usage_slots': 1, 'shader_hash': '0653987e8a64f2ac', 'crc32': '0xe5383e57'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.dg_scene3d.frag.sb",
+      "ok": true,
+      "detail": "bytes=384 (want 384) sha=3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb (want 3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.dg_scene3d.frag.sb",
+      "ok": true,
+      "detail": "validated={'file': 'dg_scene3d.frag.sb', 'size': 384, 'sha256': '3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb', 'pssl_version': '0.4', 'pssl_codesize': 320, 'gnm_type': 2, 'gnm_target': 1, 'gcn_code_size': 208, 'orbshdr_offset': 328, 'num_input_usage_slots': 1, 'shader_hash': '748066a31dcc64d2', 'crc32': '0x169ca031'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.dg_scene3d.vert.sb",
+      "ok": true,
+      "detail": "bytes=308 (want 308) sha=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 (want 7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.dg_scene3d.vert.sb",
+      "ok": true,
+      "detail": "validated={'file': 'dg_scene3d.vert.sb', 'size': 308, 'sha256': '7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3', 'pssl_version': '0.4', 'pssl_codesize': 244, 'gnm_type': 1, 'gnm_target': 1, 'gcn_code_size': 116, 'orbshdr_offset': 252, 'num_input_usage_slots': 2, 'shader_hash': '5adff09a4e03aae2', 'crc32': '0x6fd7c30e'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.tri_static.frag.sb",
+      "ok": true,
+      "detail": "bytes=248 (want 248) sha=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f (want a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.tri_static.frag.sb",
+      "ok": true,
+      "detail": "validated={'file': 'tri_static.frag.sb', 'size': 248, 'sha256': 'a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f', 'pssl_version': '0.4', 'pssl_codesize': 184, 'gnm_type': 2, 'gnm_target': 1, 'gcn_code_size': 76, 'orbshdr_offset': 192, 'num_input_usage_slots': 0, 'shader_hash': 'c9073741bde58f9b', 'crc32': '0x05ed0bb7'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.pin.tri_static.vert.sb",
+      "ok": true,
+      "detail": "bytes=304 (want 304) sha=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c (want dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c)"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.manifest_fields.tri_static.vert.sb",
+      "ok": true,
+      "detail": "validated={'file': 'tri_static.vert.sb', 'size': 304, 'sha256': 'dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c', 'pssl_version': '0.4', 'pssl_codesize': 240, 'gnm_type': 1, 'gnm_target': 1, 'gcn_code_size': 152, 'orbshdr_offset': 248, 'num_input_usage_slots': 0, 'shader_hash': '5cad813525cc96d8', 'crc32': '0x95bb75e0'} stored_equal=True"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.regenerated_manifest_8cfd506e",
+      "ok": true,
+      "detail": "bytes=3059 sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 entries=7 errors=[]"
+    },
+    {
+      "group": "blobs",
+      "name": "blobs.regenerated_equals_stored_manifest_json",
+      "ok": true,
+      "detail": "json_equal=True regen_lf_sha=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+    },
+    {
+      "group": "runtime_refs",
+      "name": "refs.cpp_literals_exact_7_names",
+      "ok": true,
+      "detail": "names=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "runtime_refs",
+      "name": "refs.scene3d_loader_5_and_m1_loader_3",
+      "ok": true,
+      "detail": "gnm_scene3d_ps4.cpp=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb'] gnm_backend.cpp=['clear.frag.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "runtime_refs",
+      "name": "refs.load_stage_sites_present",
+      "ok": true,
+      "detail": "load_stage .sb sites=11"
+    },
+    {
+      "group": "runtime_refs",
+      "name": "refs.compile_shaders_gnm_list_7_exact",
+      "ok": true,
+      "detail": "gnm_list=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "runtime_refs",
+      "name": "refs.gnm_prepare_shader_set_7_exact",
+      "ok": true,
+      "detail": "GNM_SHADER_SET=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+    },
+    {
+      "group": "runtime_refs",
+      "name": "refs.validate_sb_5_explicit_plus_suffix_fallback",
+      "ok": true,
+      "detail": "explicit=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] suffix_map=['.frag.sb', '.vert.sb'] (dg_scene3d.* validated via suffix mapping; manifest has all 7)"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.source_commit_pin",
+      "ok": true,
+      "detail": "source_commit=5ad3c14af19980e608cbaf7f840f82773c52d967"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.pkg_sha_bytes_match_canonical_pkg",
+      "ok": true,
+      "detail": "disk=(2784952320,c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755) fd=(2784952320,c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755) bi=(2784952320,c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755)"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.elf_sha_bytes_match_canonical_elf",
+      "ok": true,
+      "detail": "disk=(8561560,a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7) fd=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 bi=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.eboot_oelf_pins",
+      "ok": true,
+      "detail": "eboot_disk=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 fd_eboot=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 bi_oelf=8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.shader_manifest_pin_8cfd506e",
+      "ok": true,
+      "detail": "shader_manifest_sha256=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.movie_manifest_pin_370f53cf",
+      "ok": true,
+      "detail": "fd=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f copies=['370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f', '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f']"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.package_report_file_sha_acecfb6f",
+      "ok": true,
+      "detail": "fd=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51 disk=acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.pkg_report_field_naming_note",
+      "ok": true,
+      "detail": "build-info pkg_report_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 equals package sha256 (by design in scripts/ps4/ci/build-ps4-full-package.sh; final_delivery.package_report_sha256 is the package-report.json file hash)"
+    },
+    {
+      "group": "final_delivery",
+      "name": "fd.package_report_ok_full_28_0",
+      "ok": true,
+      "detail": "status=ok mode=full tag=ps4-fake-pkg-v2.1"
+    }
+  ],
+  "failed_checks": [],
+  "summary": {
+    "passed": 53,
+    "failed": 0,
+    "verdict": "PASS",
+    "mismatch_ledger_count": 6
+  }
+}

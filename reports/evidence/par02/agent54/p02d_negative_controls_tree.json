@@ -1,0 +1,1173 @@
+{
+  "schema": "dgps4.par02.agent54.negative-controls-tree/v1",
+  "task": "par02",
+  "agent": 54,
+  "generated_utc": "2027-01-01T02:25:09Z",
+  "command": "tools\\ps4\\par02\\agent54\\negative_controls_par02.py --json reports\\evidence\\par02\\agent54\\p02d_negative_controls_tree.json",
+  "inputs": {
+    "uroot": "C:\\dgps4-a54\\work\\par02_agent54\\extract_c1d9a22a\\uroot",
+    "canonical_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+    "be81fbd2_elf": "C:\\dgps4-a54\\work\\p93_agent54\\be81fbd2.elf",
+    "f5f288ed_elf": "C:\\dgps4-a54\\work\\p93_agent54\\f5f288ed.elf",
+    "a50_stage_eboot": "C:\\dgps4-a54\\work\\p93_agent54\\a50_stage_eboot.bin",
+    "a24_fixed_eboot": "C:\\dgps4-a54\\work\\p93_agent54\\a24_fixed_out\\drunken_goddess.eboot.bin",
+    "stale_movie_manifest": "C:\\dgps4-a54\\work\\p95_agent54\\cand4bf\\analysis\\video\\prepared_movies_manifest.json",
+    "build_info": "C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\build-info.txt",
+    "package_report": "C:\\dgps4-a54\\work\\p95_agent54\\release_assets\\package-report.json"
+  },
+  "input_hashes": {
+    "uroot_files": 422,
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "be81fbd2_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "f5f288ed_elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+    "a50_stage_eboot_sha256": "ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4",
+    "a24_fixed_eboot_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+    "stale_movie_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  "expectations": {
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "stale_candidate_elf_be81fbd2": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "stale_candidate_elf_f5f288ed": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+    "stale_eboot_a50": "ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4",
+    "stale_eboot_a24": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+    "stale_movie_manifest": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "tree_mode_note": "audit_tree(mode=extract) + audit_build_metadata with no pkg_info; matches canonical PKG audit minus the 14 pkg container checks + 2 create_fself/pkg-conditioned checks"
+  },
+  "controls": [
+    {
+      "id": "pristine_extract",
+      "description": "unmodified extracted uroot (positive tree control)",
+      "mutation": {
+        "mutation": "none"
+      },
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [],
+      "expected_hits": [],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 93,
+        "failed": 0,
+        "warnings": 0,
+        "failed_checks": [],
+        "failed_names": [],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 16,
+            "fail": 0,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 12,
+            "fail": 0,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "stale_candidate_elf_be81fbd2",
+      "description": "candidate ELF replaced by obsolete be81fbd2 (MSYS-mangled shader dir)",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\be81fbd2.elf",
+      "candidate_elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+      "expected_fail": [
+        "elf.declared_identity",
+        "elf.shader_token.no_host_mangled",
+        "elf.shader_token.clean_exactly_one",
+        "elf.no_windows_drive_paths"
+      ],
+      "expected_hits": [
+        "elf.declared_identity",
+        "elf.shader_token.no_host_mangled",
+        "elf.shader_token.clean_exactly_one",
+        "elf.no_windows_drive_paths"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 81,
+        "failed": 12,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "elf.not_forbidden",
+            "detail": "sha=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 prefix=be81fbd2 reason=p92 final ELF with MSYS-mangled shader dir C:/Program Files/Git/app0/assets/shaders"
+          },
+          {
+            "name": "elf.declared_identity",
+            "detail": "sha=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8 expected=['a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7']"
+          },
+          {
+            "name": "elf.shader_token.clean_exactly_one",
+            "detail": "clean=[] raw=['0x531044']"
+          },
+          {
+            "name": "elf.shader_token.no_host_mangled",
+            "detail": "Program Files=[5443635] git_app0=[5443649]"
+          },
+          {
+            "name": "elf.no_windows_drive_paths",
+            "detail": "drive offsets=['0x2131d3', '0x531030']"
+          },
+          {
+            "name": "elf.machine_code.refs_clean_shader_token",
+            "detail": "func@0x44df10 size=235 clean_va=None refs=[]"
+          },
+          {
+            "name": "elf.machine_code.no_refs_to_host_token",
+            "detail": "host refs=['0x81', '0x8c']"
+          },
+          {
+            "name": "eboot.embedded_elf.main_blobs_exact",
+            "detail": "exact_blobs=0 matched_bytes=0 largest=None (None)"
+          },
+          {
+            "name": "eboot.embedded_elf.all_pt_load_covered",
+            "detail": "PT_LOAD total=6521664 covered=0 uncovered=6521664 non_last_uncovered=6504168 last_uncovered=17496 (<=4096 tolerated only in the final segment for the create-fself-patched metadata tail)"
+          },
+          {
+            "name": "eboot.embedded_elf.entry_matches",
+            "detail": "self e_entry=0xb9b98 elf e_entry=0xb9658"
+          },
+          {
+            "name": "metadata.build_info.elf_sha_matches_embedded",
+            "detail": "build-info=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 actual=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+          },
+          {
+            "name": "metadata.report.elf_sha_matches_embedded",
+            "detail": "report=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 actual=be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+          }
+        ],
+        "failed_names": [
+          "elf.not_forbidden",
+          "elf.declared_identity",
+          "elf.shader_token.clean_exactly_one",
+          "elf.shader_token.no_host_mangled",
+          "elf.no_windows_drive_paths",
+          "elf.machine_code.refs_clean_shader_token",
+          "elf.machine_code.no_refs_to_host_token",
+          "eboot.embedded_elf.main_blobs_exact",
+          "eboot.embedded_elf.all_pt_load_covered",
+          "eboot.embedded_elf.entry_matches",
+          "metadata.build_info.elf_sha_matches_embedded",
+          "metadata.report.elf_sha_matches_embedded"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 7,
+            "fail": 7,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 13,
+            "fail": 3,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 10,
+            "fail": 2,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\be81fbd2.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "stale_candidate_elf_f5f288ed",
+      "description": "candidate ELF replaced by superseded f5f288ed (clean token, non-canonical identity)",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\f5f288ed.elf",
+      "candidate_elf_sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+      "expected_fail": [
+        "elf.declared_identity"
+      ],
+      "expected_hits": [
+        "elf.declared_identity"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [
+        "elf.shader_token.clean_exactly_one",
+        "elf.shader_token.no_host_mangled",
+        "elf.no_windows_drive_paths"
+      ],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 87,
+        "failed": 6,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "elf.declared_identity",
+            "detail": "sha=f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208 expected=['a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7']"
+          },
+          {
+            "name": "eboot.embedded_elf.main_blobs_exact",
+            "detail": "exact_blobs=0 matched_bytes=0 largest=None (None)"
+          },
+          {
+            "name": "eboot.embedded_elf.all_pt_load_covered",
+            "detail": "PT_LOAD total=6521844 covered=0 uncovered=6521844 non_last_uncovered=6504348 last_uncovered=17496 (<=4096 tolerated only in the final segment for the create-fself-patched metadata tail)"
+          },
+          {
+            "name": "eboot.embedded_elf.entry_matches",
+            "detail": "self e_entry=0xb9b98 elf e_entry=0xb9658"
+          },
+          {
+            "name": "metadata.build_info.elf_sha_matches_embedded",
+            "detail": "build-info=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 actual=f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208"
+          },
+          {
+            "name": "metadata.report.elf_sha_matches_embedded",
+            "detail": "report=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 actual=f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208"
+          }
+        ],
+        "failed_names": [
+          "elf.declared_identity",
+          "eboot.embedded_elf.main_blobs_exact",
+          "eboot.embedded_elf.all_pt_load_covered",
+          "eboot.embedded_elf.entry_matches",
+          "metadata.build_info.elf_sha_matches_embedded",
+          "metadata.report.elf_sha_matches_embedded"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 13,
+            "fail": 1,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 13,
+            "fail": 3,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 10,
+            "fail": 2,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\f5f288ed.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "stale_embedded_eboot_a50_mangled",
+      "description": "eboot.bin replaced by ccda518a (a50 SELF, host-mangled shader dir)",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [
+        "eboot.shader_token.no_host_mangled",
+        "eboot.shader_token.clean_exactly_one",
+        "eboot.embedded_elf.main_blobs_exact",
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "expected_hits": [
+        "eboot.shader_token.no_host_mangled",
+        "eboot.shader_token.clean_exactly_one",
+        "eboot.embedded_elf.main_blobs_exact",
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 84,
+        "failed": 9,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "eboot.not_forbidden",
+            "detail": "sha=ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4 reason=a50 eboot built from bad be81fbd2"
+          },
+          {
+            "name": "eboot.shader_token.clean_exactly_one",
+            "detail": "clean=[] raw=['0x5308c4']"
+          },
+          {
+            "name": "eboot.shader_token.no_host_mangled",
+            "detail": "Program Files=[5441715] git_app0=[5441729]"
+          },
+          {
+            "name": "eboot.windows_paths_only_in_input_path",
+            "detail": "drive offsets outside -in path=['0x212a53', '0x5308b0'] path_span=[('0x6400c9', '0x640104')]"
+          },
+          {
+            "name": "eboot.embedded_elf.main_blobs_exact",
+            "detail": "exact_blobs=0 matched_bytes=0 largest=None (None)"
+          },
+          {
+            "name": "eboot.embedded_elf.all_pt_load_covered",
+            "detail": "PT_LOAD total=6626432 covered=0 uncovered=6626432 non_last_uncovered=6608936 last_uncovered=17496 (<=4096 tolerated only in the final segment for the create-fself-patched metadata tail)"
+          },
+          {
+            "name": "eboot.embedded_elf.entry_matches",
+            "detail": "self e_entry=0xb9658 elf e_entry=0xb9b98"
+          },
+          {
+            "name": "metadata.build_info.eboot_sha_matches_embedded",
+            "detail": "build-info=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4"
+          },
+          {
+            "name": "metadata.report.eboot_sha_matches_embedded",
+            "detail": "report=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4"
+          }
+        ],
+        "failed_names": [
+          "eboot.not_forbidden",
+          "eboot.shader_token.clean_exactly_one",
+          "eboot.shader_token.no_host_mangled",
+          "eboot.windows_paths_only_in_input_path",
+          "eboot.embedded_elf.main_blobs_exact",
+          "eboot.embedded_elf.all_pt_load_covered",
+          "eboot.embedded_elf.entry_matches",
+          "metadata.build_info.eboot_sha_matches_embedded",
+          "metadata.report.eboot_sha_matches_embedded"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 9,
+            "fail": 7,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 10,
+            "fail": 2,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "ccda518aa22c0c279c39e8d8fc048f33a89804c1296c87b1debc376fd2889cb4",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "stale_embedded_eboot_a24_clean_old_elf",
+      "description": "eboot.bin replaced by 5f8b231a (a24-fixed SELF, clean token, old ELF bytes)",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "expected_hits": [
+        "metadata.build_info.eboot_sha_matches_embedded",
+        "metadata.report.eboot_sha_matches_embedded"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [
+        "eboot.shader_token.clean_exactly_one",
+        "eboot.shader_token.no_host_mangled"
+      ],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 88,
+        "failed": 5,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "eboot.embedded_elf.main_blobs_exact",
+            "detail": "exact_blobs=0 matched_bytes=0 largest=None (None)"
+          },
+          {
+            "name": "eboot.embedded_elf.all_pt_load_covered",
+            "detail": "PT_LOAD total=6626432 covered=0 uncovered=6626432 non_last_uncovered=6608936 last_uncovered=17496 (<=4096 tolerated only in the final segment for the create-fself-patched metadata tail)"
+          },
+          {
+            "name": "eboot.embedded_elf.entry_matches",
+            "detail": "self e_entry=0xb9658 elf e_entry=0xb9b98"
+          },
+          {
+            "name": "metadata.build_info.eboot_sha_matches_embedded",
+            "detail": "build-info=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71"
+          },
+          {
+            "name": "metadata.report.eboot_sha_matches_embedded",
+            "detail": "report=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70 actual=5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71"
+          }
+        ],
+        "failed_names": [
+          "eboot.embedded_elf.main_blobs_exact",
+          "eboot.embedded_elf.all_pt_load_covered",
+          "eboot.embedded_elf.entry_matches",
+          "metadata.build_info.eboot_sha_matches_embedded",
+          "metadata.report.eboot_sha_matches_embedded"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 13,
+            "fail": 3,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 10,
+            "fail": 2,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "5f8b231a956cf839bc745dfd49f6dc66ca99fa8718e5bf9fb9f47ef34c06ec71",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "legacy_5_shader_set",
+      "description": "remove dg_scene3d.vert.sb and dg_scene3d.frag.sb (pre-p23 5-shader set)",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "tree.shaders_7_in_extras",
+        "tree.extras_count_321"
+      ],
+      "expected_hits": [
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "tree.shaders_7_in_extras",
+        "tree.extras_count_321"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 91,
+        "passed": 82,
+        "failed": 9,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "tree.file_count_uroot",
+            "detail": "uroot files=420 want=422 (421 required + keystone)"
+          },
+          {
+            "name": "tree.required_count_421",
+            "detail": "required=419 want=421 (423 staged - param.sfo - icon0.png)"
+          },
+          {
+            "name": "tree.extras_count_321",
+            "detail": "extras=319 want=321 buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 6}"
+          },
+          {
+            "name": "tree.extras_buckets",
+            "detail": "buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 6} want={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8}"
+          },
+          {
+            "name": "tree.assets_total_104_base_96",
+            "detail": "assets=102 base=96 want 104/96"
+          },
+          {
+            "name": "tree.shaders_7_in_extras",
+            "detail": "shader files=5"
+          },
+          {
+            "name": "shaders.exact_set",
+            "detail": "present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] expected=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+          },
+          {
+            "name": "shaders.validate_sb_7_of_7",
+            "detail": "valid=5/7 errors=['missing shader dg_scene3d.frag.sb', 'missing shader dg_scene3d.vert.sb']"
+          },
+          {
+            "name": "shaders.manifest_sha_8cfd506e",
+            "detail": "bytes=2205 (want 3059) sha=604c4ca89e5b971cc2f485aea58580ab4a712ac14f82412fb706db6766322da2 (want 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2)"
+          }
+        ],
+        "failed_names": [
+          "tree.file_count_uroot",
+          "tree.required_count_421",
+          "tree.extras_count_321",
+          "tree.extras_buckets",
+          "tree.assets_total_104_base_96",
+          "tree.shaders_7_in_extras",
+          "shaders.exact_set",
+          "shaders.validate_sb_7_of_7",
+          "shaders.manifest_sha_8cfd506e"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 4,
+            "fail": 6,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 5,
+            "fail": 3,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 16,
+            "fail": 0,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 12,
+            "fail": 0,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 2205,
+          "sha256": "604c4ca89e5b971cc2f485aea58580ab4a712ac14f82412fb706db6766322da2",
+          "shaders": 5,
+          "errors": [
+            "missing shader dg_scene3d.frag.sb",
+            "missing shader dg_scene3d.vert.sb"
+          ]
+        }
+      }
+    },
+    {
+      "id": "missing_shader_dg_scene3d_frag",
+      "description": "remove assets/shaders/dg_scene3d.frag.sb",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "tree.shaders_7_in_extras"
+      ],
+      "expected_hits": [
+        "shaders.exact_set",
+        "shaders.validate_sb_7_of_7",
+        "shaders.manifest_sha_8cfd506e",
+        "tree.shaders_7_in_extras"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 92,
+        "passed": 83,
+        "failed": 9,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "tree.file_count_uroot",
+            "detail": "uroot files=421 want=422 (421 required + keystone)"
+          },
+          {
+            "name": "tree.required_count_421",
+            "detail": "required=420 want=421 (423 staged - param.sfo - icon0.png)"
+          },
+          {
+            "name": "tree.extras_count_321",
+            "detail": "extras=320 want=321 buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 7}"
+          },
+          {
+            "name": "tree.extras_buckets",
+            "detail": "buckets={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 7} want={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8}"
+          },
+          {
+            "name": "tree.assets_total_104_base_96",
+            "detail": "assets=103 base=96 want 104/96"
+          },
+          {
+            "name": "tree.shaders_7_in_extras",
+            "detail": "shader files=6"
+          },
+          {
+            "name": "shaders.exact_set",
+            "detail": "present=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb'] expected=['clear.frag.sb', 'dg_2d.frag.sb', 'dg_2d.vert.sb', 'dg_scene3d.frag.sb', 'dg_scene3d.vert.sb', 'tri_static.frag.sb', 'tri_static.vert.sb']"
+          },
+          {
+            "name": "shaders.validate_sb_7_of_7",
+            "detail": "valid=6/7 errors=['missing shader dg_scene3d.frag.sb']"
+          },
+          {
+            "name": "shaders.manifest_sha_8cfd506e",
+            "detail": "bytes=2632 (want 3059) sha=f8d0e2e259f988980ccf6dc0c2ed8ff8fe55b6440ac8e601748cf60e950ed063 (want 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2)"
+          }
+        ],
+        "failed_names": [
+          "tree.file_count_uroot",
+          "tree.required_count_421",
+          "tree.extras_count_321",
+          "tree.extras_buckets",
+          "tree.assets_total_104_base_96",
+          "tree.shaders_7_in_extras",
+          "shaders.exact_set",
+          "shaders.validate_sb_7_of_7",
+          "shaders.manifest_sha_8cfd506e"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 4,
+            "fail": 6,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 6,
+            "fail": 3,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 16,
+            "fail": 0,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 12,
+            "fail": 0,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 2632,
+          "sha256": "f8d0e2e259f988980ccf6dc0c2ed8ff8fe55b6440ac8e601748cf60e950ed063",
+          "shaders": 6,
+          "errors": [
+            "missing shader dg_scene3d.frag.sb"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tampered_shader_clear_frag_byte",
+      "description": "flip the last byte of assets/shaders/clear.frag.sb",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [
+        "shaders.pin.clear.frag.sb",
+        "shaders.manifest_sha_8cfd506e"
+      ],
+      "expected_hits": [
+        "shaders.pin.clear.frag.sb",
+        "shaders.manifest_sha_8cfd506e"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 91,
+        "failed": 2,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "shaders.pin.clear.frag.sb",
+            "detail": "bytes=240 (want 240) sha=39dc4708fa06019fff09f44ef3127c1a44c97eda0c85b7a08eee6d7ff580ce05 (want be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630)"
+          },
+          {
+            "name": "shaders.manifest_sha_8cfd506e",
+            "detail": "bytes=3059 (want 3059) sha=3eec98b8fb9cebdc3a896a988048362fc7488e07f3a5b7d34825781f568cbaea (want 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2)"
+          }
+        ],
+        "failed_names": [
+          "shaders.pin.clear.frag.sb",
+          "shaders.manifest_sha_8cfd506e"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 17,
+            "fail": 0,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 8,
+            "fail": 2,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 16,
+            "fail": 0,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 12,
+            "fail": 0,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "3eec98b8fb9cebdc3a896a988048362fc7488e07f3a5b7d34825781f568cbaea",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "stale_action_movie_manifest_1df0c144",
+      "description": "replace all 3 prepared_movies_manifest.json copies with stale 1df0c144 (165744 B)",
+      "mutation": {},
+      "candidate_elf": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+      "candidate_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_fail": [
+        "movies.manifest.not_stale_action_1df0c144",
+        "movies.manifest.sha_valid_variant",
+        "metadata.build_info.manifest_sha_matches_staged"
+      ],
+      "expected_hits": [
+        "movies.manifest.not_stale_action_1df0c144",
+        "movies.manifest.sha_valid_variant",
+        "metadata.build_info.manifest_sha_matches_staged"
+      ],
+      "expected_missing": [],
+      "expect_pass_gates": [],
+      "control_ok": true,
+      "audit": {
+        "total_checks": 93,
+        "passed": 81,
+        "failed": 12,
+        "warnings": 0,
+        "failed_checks": [
+          {
+            "name": "movies.manifest.not_stale_action_1df0c144",
+            "detail": "sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          {
+            "name": "movies.manifest.sha_valid_variant",
+            "detail": "sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab accepted=['1251bc9d2c718f0ff4e4684568d8d506799031661c1c7e9576852391f98925e9', '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f']"
+          },
+          {
+            "name": "movies.manifest.policy_uniform720",
+            "detail": "policy='action'"
+          },
+          {
+            "name": "movies.manifest.actions_transcode_85",
+            "detail": "actions={'copy': 18, 'remux_faststart': 1, 'transcode': 66}"
+          },
+          {
+            "name": "movies.manifest.output_bytes",
+            "detail": "output_bytes=376766973 want=118386369"
+          },
+          {
+            "name": "movies.manifest.resolutions_1280x720",
+            "detail": "output_resolutions={'1280x720': 66, '1320x600': 1, '1920x1080': 18}"
+          },
+          {
+            "name": "movies.manifest.pack_digest_a670e088",
+            "detail": "pack_digest_sha256=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+          },
+          {
+            "name": "movies.manifest.videos_85_transcoded_1280x720",
+            "detail": "videos=85 bad=19"
+          },
+          {
+            "name": "movies.payload.85_bytes_sha",
+            "detail": "verified=66/85 bad=[{'index': 0, 'rel': 'movies/movie_00.mp4', 'exists': True, 'bytes': 129552, 'want_bytes': 1265876}, {'index': 2, 'rel': 'movies/movie_02.mp4', 'exists': True, 'bytes': 452830, 'want_bytes': 6482153}, {'index': 3, 'rel': 'movies/movie_03.mp4', 'exists': True, 'bytes': 424254, 'want_bytes': 3223201}]"
+          },
+          {
+            "name": "movies.payload.bundle_85_bytes_sha",
+            "detail": "verified=66/85 bad=[{'index': 0, 'rel': 'assets/video/movie_00.mp4', 'exists': True, 'bytes': 129552, 'want_bytes': 1265876}, {'index': 2, 'rel': 'assets/video/movie_02.mp4', 'exists': True, 'bytes': 452830, 'want_bytes': 6482153}, {'index': 3, 'rel': 'assets/video/movie_03.mp4', 'exists': True, 'bytes': 424254, 'want_bytes': 3223201}]"
+          },
+          {
+            "name": "movies.payload.total_bytes_118386369",
+            "detail": "total=376766973 want=118386369"
+          },
+          {
+            "name": "metadata.build_info.manifest_sha_matches_staged",
+            "detail": "build-info=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f staged=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          }
+        ],
+        "failed_names": [
+          "movies.manifest.not_stale_action_1df0c144",
+          "movies.manifest.sha_valid_variant",
+          "movies.manifest.policy_uniform720",
+          "movies.manifest.actions_transcode_85",
+          "movies.manifest.output_bytes",
+          "movies.manifest.resolutions_1280x720",
+          "movies.manifest.pack_digest_a670e088",
+          "movies.manifest.videos_85_transcoded_1280x720",
+          "movies.payload.85_bytes_sha",
+          "movies.payload.bundle_85_bytes_sha",
+          "movies.payload.total_bytes_118386369",
+          "metadata.build_info.manifest_sha_matches_staged"
+        ],
+        "groups": {
+          "tree": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "boot": {
+            "pass": 3,
+            "fail": 0,
+            "warn": 0
+          },
+          "movies": {
+            "pass": 6,
+            "fail": 11,
+            "warn": 0
+          },
+          "shaders": {
+            "pass": 10,
+            "fail": 0,
+            "warn": 0
+          },
+          "elf": {
+            "pass": 14,
+            "fail": 0,
+            "warn": 0
+          },
+          "eboot": {
+            "pass": 16,
+            "fail": 0,
+            "warn": 0
+          },
+          "labels": {
+            "pass": 11,
+            "fail": 0,
+            "warn": 0
+          },
+          "metadata": {
+            "pass": 11,
+            "fail": 1,
+            "warn": 0
+          }
+        },
+        "candidate_elf_source": "C:\\dgps4-a54\\work\\p93_agent54\\a44_canonical_small\\drunken_goddess.elf",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "shader_files": [
+          "clear.frag.sb",
+          "dg_2d.frag.sb",
+          "dg_2d.vert.sb",
+          "dg_scene3d.frag.sb",
+          "dg_scene3d.vert.sb",
+          "tri_static.frag.sb",
+          "tri_static.vert.sb"
+        ],
+        "shader_manifest": {
+          "bytes": 3059,
+          "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+          "shaders": 7,
+          "errors": []
+        }
+      }
+    }
+  ],
+  "summary": {
+    "verdict": "PASS",
+    "controls": 9,
+    "controls_ok": 9,
+    "rejected_controls": 8
+  }
+}
