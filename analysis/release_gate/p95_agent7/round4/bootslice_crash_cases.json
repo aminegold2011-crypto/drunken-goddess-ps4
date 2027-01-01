@@ -1,0 +1,93 @@
+{
+  "binary_sha256": "b39aab4fa5c47c3c79cbfa7ffbb19b6c54e4e39183b702425e0c621301665ac8",
+  "cases": [
+    {
+      "assets_loaded": "12/12",
+      "case": "full_repo_root_reference",
+      "description": "full candidate tree including analysis/gameplay/blueprint_probe.json, analysis/gameplay/extracted/event_scripts/title.json, analysis/video/video_inventory.json",
+      "error": "",
+      "error_code": "",
+      "exit_code": 0,
+      "final_phase": "title",
+      "ok": "true",
+      "reached_title": "true",
+      "repo_root": "C:/dgps4-a7/wt/p95r4",
+      "ticks": "2482",
+      "trace_hash": "f476557f2ade1144"
+    },
+    {
+      "assets_loaded": "0/12",
+      "case": "missing_all_3_boot_pins",
+      "description": "copied repo runtime tree with blueprint_probe.json + title.json + video_inventory.json removed (interim 6c411665 staging shape: 318 extras)",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_code": "AssetMissing",
+      "exit_code": 1,
+      "final_phase": "error",
+      "ok": "false",
+      "reached_title": "false",
+      "repo_root": "C:/dgps4-a7/crashsim_root",
+      "ticks": "1",
+      "trace_hash": "8aa089cfd8f274bd"
+    },
+    {
+      "assets_loaded": "0/12",
+      "case": "step1_add_blueprint_only",
+      "description": "restored analysis/gameplay/blueprint_probe.json only",
+      "error": "AssetMissing: missing asset: CS_Title_NewGame",
+      "error_code": "AssetMissing",
+      "exit_code": 1,
+      "final_phase": "error",
+      "ok": "false",
+      "reached_title": "false",
+      "repo_root": "C:/dgps4-a7/crashsim_root",
+      "ticks": "1",
+      "trace_hash": "7a16c07247bdba74"
+    },
+    {
+      "assets_loaded": "12/12",
+      "case": "step2_add_title",
+      "description": "restored blueprint_probe.json + analysis/gameplay/extracted/event_scripts/title.json",
+      "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a7/crashsim_root/analysis/video/video_inventory.json",
+      "error_code": "MediaPlaybackFailed",
+      "exit_code": 1,
+      "final_phase": "error",
+      "ok": "false",
+      "reached_title": "false",
+      "repo_root": "C:/dgps4-a7/crashsim_root",
+      "ticks": "48",
+      "trace_hash": "0634d5057451951a"
+    },
+    {
+      "assets_loaded": "12/12",
+      "case": "step3_add_video_inventory",
+      "description": "restored all 3 boot pins (blueprint_probe.json + title.json + video_inventory.json)",
+      "error": "",
+      "error_code": "",
+      "exit_code": 0,
+      "final_phase": "title",
+      "ok": "true",
+      "reached_title": "true",
+      "repo_root": "C:/dgps4-a7/crashsim_root",
+      "ticks": "2482",
+      "trace_hash": "f476557f2ade1144"
+    }
+  ],
+  "command_template": "dg_boot_slice_cli.exe --repo-root <root> --output-dir <dir> --fresh",
+  "generated_utc": "2027-01-01T00:19:18Z",
+  "schema": "dgps4.p95_agent7.bootslice_crash_cases.v1",
+  "source_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "tool": "host Release build C:/dgps4-a7/build_a7_r4/bin/dg_boot_slice_cli.exe (candidate a900566a, g++ 14.2.0 MinGW, Ninja)"
+}

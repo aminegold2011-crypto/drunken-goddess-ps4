@@ -1,0 +1,160 @@
+{
+  "generated_utc": "2027-01-01T00:01:23Z",
+  "releases": [
+    {
+      "asset_count": 1,
+      "assets": [
+        {
+          "digest": "sha256:21026ceb931951de6de29a451c4962aa90eccdc11ffdc0e5048e390a54d917e4",
+          "name": "build-info.txt",
+          "size": 2575,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T18:39:25Z"
+        }
+      ],
+      "created_at": "2026-12-30T18:39:17Z",
+      "draft": true,
+      "id": 504364633,
+      "name": "ps4-fake-pkg-v2.1 (final p29+p28+p91 GNM-ON runtime ELF)",
+      "prerelease": true,
+      "published_at": null,
+      "tag_name": "ps4-fake-pkg-v2.1",
+      "target_commitish": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+      "updated_at": "2026-12-30T19:40:19Z"
+    },
+    {
+      "asset_count": 7,
+      "assets": [
+        {
+          "digest": "sha256:be70f050a2b2e36d831d43dc3ab23559642fb3327057abe48584dd5db5fd793c",
+          "name": "build-info.txt",
+          "size": 2614,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:24:04Z"
+        },
+        {
+          "digest": "sha256:56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74",
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "size": 1992294400,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:42:55Z"
+        },
+        {
+          "digest": "sha256:2f583690f22cd24525cc0c0f60b66e6cd889c9dc385aaca33ddb24109196d6ab",
+          "name": "SHA256SUMS.txt",
+          "size": 800,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:42:45Z"
+        },
+        {
+          "digest": "sha256:350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7",
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "size": 582549504,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:43:56Z"
+        },
+        {
+          "digest": "sha256:948fb418ab2d6b4c3d71688d4cf99a7bf9fa4ada912dc8185298f9799029b996",
+          "name": "package-report.json",
+          "size": 82266,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:44:00Z"
+        },
+        {
+          "digest": "sha256:c1408dc7a789063d19b47a0977a3c145a8404d2e8b4e8977640359aff2358203",
+          "name": "release-manifest.json",
+          "size": 1758,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:44:01Z"
+        },
+        {
+          "digest": "sha256:38c18d39a33616eb1bcb8e341b0b7341922d6253d25673aa694239a2591a5f33",
+          "name": "reproduce.sh",
+          "size": 5064,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:44:01Z"
+        }
+      ],
+      "created_at": "2026-12-30T14:07:27Z",
+      "draft": false,
+      "id": 504042956,
+      "name": "ps4-fake-pkg-v2.0 (full-asset unsigned fake PKG)",
+      "prerelease": true,
+      "published_at": "2026-12-30T14:24:03Z",
+      "tag_name": "ps4-fake-pkg-v2.0",
+      "target_commitish": "744040a64907f18900d57cb252c30f858677607b",
+      "updated_at": "2026-12-30T14:44:01Z"
+    },
+    {
+      "asset_count": 102,
+      "created_at": "2026-12-30T14:07:27Z",
+      "draft": false,
+      "id": 504069780,
+      "name": "bundle-uniform720-v2 (uniform720 x13 asset bundle)",
+      "prerelease": true,
+      "published_at": "2026-12-30T14:44:14Z",
+      "tag_name": "bundle-uniform720-v2",
+      "target_commitish": "744040a64907f18900d57cb252c30f858677607b",
+      "updated_at": "2026-12-30T14:50:26Z"
+    },
+    {
+      "asset_count": 5,
+      "created_at": "2026-12-29T20:34:56Z",
+      "draft": false,
+      "id": 503120779,
+      "name": "ps4-fake-pkg-v1.0 (full-asset unsigned fake PKG)",
+      "prerelease": true,
+      "published_at": "2026-12-29T22:36:33Z",
+      "tag_name": "ps4-fake-pkg-v1.0",
+      "target_commitish": "main",
+      "updated_at": "2026-12-29T22:36:33Z"
+    },
+    {
+      "asset_count": 1,
+      "created_at": "2026-12-29T09:34:52Z",
+      "draft": false,
+      "id": 502156281,
+      "name": "Original UE5 core archive (canonical input)",
+      "prerelease": true,
+      "published_at": "2026-12-29T09:35:22Z",
+      "tag_name": "originals",
+      "target_commitish": "main",
+      "updated_at": "2026-12-29T09:41:22Z"
+    },
+    {
+      "asset_count": 102,
+      "created_at": "2026-12-29T20:34:56Z",
+      "draft": false,
+      "id": 503116286,
+      "name": "bundle-uniform720-v1 (uniform720 x12 asset bundle)",
+      "prerelease": true,
+      "published_at": "2026-12-29T22:31:25Z",
+      "tag_name": "bundle-uniform720-v1",
+      "target_commitish": "main",
+      "updated_at": "2026-12-29T22:31:25Z"
+    },
+    {
+      "asset_count": 261,
+      "created_at": "2026-12-29T10:01:27Z",
+      "draft": false,
+      "id": 502207801,
+      "name": "Agent state checkpoints",
+      "prerelease": true,
+      "published_at": "2026-12-29T10:18:58Z",
+      "tag_name": "agent-state",
+      "target_commitish": "main",
+      "updated_at": "2027-01-01T00:01:22Z"
+    }
+  ],
+  "remote_tags": [
+    "agent-state",
+    "bundle-uniform720-v1",
+    "bundle-uniform720-v2",
+    "originals",
+    "ps4-fake-pkg-v1.0",
+    "ps4-fake-pkg-v2.0"
+  ],
+  "schema": "dgps4.p95_agent7.gh_release_snapshot_compact.v1",
+  "source": "GitHub REST /releases?per_page=30 (read-only) + git ls-remote --tags origin",
+  "v21_tag_present": false
+}
