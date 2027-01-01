@@ -1,0 +1,43 @@
+{
+ "name": "owner_fertilityicon",
+ "targets": [
+  {
+   "path": "WRMY/Lobby/FertilityIcon.cs",
+   "override_file": "C:\\dgps4-a57\\repo\\taming\\tam22\\overrides\\Assets\\Scripts\\Assembly-CSharp\\WRMY\\Lobby\\FertilityIcon.cs",
+   "override_sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+   "baseline_file_sha256": "0ce84368af6d21b2282531ebc58a8b735aa9cc4c65705389e828244720875b1d",
+   "baseline_file_markers": 105,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 6094,
+   "before_errors": 48,
+   "after_errors": 0,
+   "before_markers": 105,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -48,
+   "markers_delta": -105
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12801,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23391,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
