@@ -1,0 +1,6 @@
+committed evidence: C:\dgps4-a48\work\wt_a48_fix12\reports\evidence\fix12a\agent-25\a28_abort_audit.json
+  passed/total: 45 / 45
+  gameover check: {"name": "gameover_callbacks_shared_completion", "ok": true, "detail": "complete=on_done aborted=on_done (Kismet all callbacks -> @508)"}
+  gameover_call_found: [{"name": "gameover_call_found", "ok": true, "detail": "1 ctx.run_script call(s) with CS_Battle_GameOver at lines [2825]"}]
+fresh run on af2ddd78: 44 / 45
+  gameover check: {"name": "gameover_callbacks_shared_completion", "ok": false, "detail": "complete=on_done aborted=on_done (Kismet all callbacks -> @508)"}

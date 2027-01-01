@@ -1,0 +1,90 @@
+144ded2b0: 48895c2408               mov qword ptr [rsp + 8], rbx
+144ded2b5: 48896c2410               mov qword ptr [rsp + 0x10], rbp
+144ded2ba: 4889742418               mov qword ptr [rsp + 0x18], rsi
+144ded2bf: 48897c2420               mov qword ptr [rsp + 0x20], rdi
+144ded2c4: 4156                     push r14
+144ded2c6: 4883ec20                 sub rsp, 0x20
+144ded2ca: 488b81b8000000           mov rax, qword ptr [rcx + 0xb8]
+144ded2d1: 4533f6                   xor r14d, r14d
+144ded2d4: 488bd9                   mov rbx, rcx
+144ded2d7: 4885c0                   test rax, rax
+144ded2da: 7414                     je 0x144ded2f0
+144ded2dc: 488b8040030000           mov rax, qword ptr [rax + 0x340]
+144ded2e3: 4885c0                   test rax, rax
+144ded2e6: 7408                     je 0x144ded2f0
+144ded2e8: 8bb024010000             mov esi, dword ptr [rax + 0x124]
+144ded2ee: eb03                     jmp 0x144ded2f3
+144ded2f0: 418bf6                   mov esi, r14d
+144ded2f3: 488b81b0000000           mov rax, qword ptr [rcx + 0xb0]
+144ded2fa: 4885c0                   test rax, rax
+144ded2fd: 7414                     je 0x144ded313
+144ded2ff: 488b8840030000           mov rcx, qword ptr [rax + 0x340]
+144ded306: 4885c9                   test rcx, rcx
+144ded309: 7408                     je 0x144ded313
+144ded30b: 8bb924010000             mov edi, dword ptr [rcx + 0x124]
+144ded311: eb03                     jmp 0x144ded316
+144ded313: 418bfe                   mov edi, r14d
+144ded316: 488bcb                   mov rcx, rbx
+144ded319: e8c2440000               call 0x144df17e0
+144ded31e: 4885c0                   test rax, rax
+144ded321: 7412                     je 0x144ded335
+144ded323: 488bc8                   mov rcx, rax
+144ded326: e855d50100               call 0x144e0a880
+144ded32b: 4885c0                   test rax, rax
+144ded32e: 7405                     je 0x144ded335
+144ded330: 8b4054                   mov eax, dword ptr [rax + 0x54]
+144ded333: eb05                     jmp 0x144ded33a
+144ded335: b802000000               mov eax, 2
+144ded33a: 85c0                     test eax, eax
+144ded33c: 410f48c6                 cmovs eax, r14d
+144ded340: 4863e8                   movsxd rbp, eax
+144ded343: 8d0437                   lea eax, [rdi + rsi]
+144ded346: 4863c8                   movsxd rcx, eax
+144ded349: 480fafe9                 imul rbp, rcx
+144ded34d: 488bcb                   mov rcx, rbx
+144ded350: e85b530000               call 0x144df26b0
+144ded355: 84c0                     test al, al
+144ded357: 7448                     je 0x144ded3a1
+144ded359: 488b8bb8000000           mov rcx, qword ptr [rbx + 0xb8]
+144ded360: 488b8940030000           mov rcx, qword ptr [rcx + 0x340]
+144ded367: e864d1fbff               call 0x144daa4d0
+144ded36c: 488b8bd0020000           mov rcx, qword ptr [rbx + 0x2d0]
+144ded373: 4885c9                   test rcx, rcx
+144ded376: 740e                     je 0x144ded386
+144ded378: 8b89f0000000             mov ecx, dword ptr [rcx + 0xf0]
+144ded37e: 85c9                     test ecx, ecx
+144ded380: 410f48ce                 cmovs ecx, r14d
+144ded384: eb05                     jmp 0x144ded38b
+144ded386: b905000000               mov ecx, 5
+144ded38b: 4863c9                   movsxd rcx, ecx
+144ded38e: 0f57c0                   xorps xmm0, xmm0
+144ded391: 4898                     cdqe 
+144ded393: 480fafc8                 imul rcx, rax
+144ded397: 4803cd                   add rcx, rbp
+144ded39a: f2480f2ac1               cvtsi2sd xmm0, rcx
+144ded39f: eb08                     jmp 0x144ded3a9
+144ded3a1: 0f57c0                   xorps xmm0, xmm0
+144ded3a4: f2480f2ac5               cvtsi2sd xmm0, rbp
+144ded3a9: 660f3a09d001             roundpd xmm2, xmm0, 1
+144ded3af: f20f5d15d9cdb601         minsd xmm2, qword ptr [rip + 0x1b6cdd9]
+144ded3b7: 0f57c0                   xorps xmm0, xmm0
+144ded3ba: 488bcb                   mov rcx, rbx
+144ded3bd: f20f5fd0                 maxsd xmm2, xmm0
+144ded3c1: f20f2cd2                 cvttsd2si edx, xmm2
+144ded3c5: 488b5c2430               mov rbx, qword ptr [rsp + 0x30]
+144ded3ca: 488b6c2438               mov rbp, qword ptr [rsp + 0x38]
+144ded3cf: 488b742440               mov rsi, qword ptr [rsp + 0x40]
+144ded3d4: 488b7c2448               mov rdi, qword ptr [rsp + 0x48]
+144ded3d9: 4883c420                 add rsp, 0x20
+144ded3dd: 415e                     pop r14
+144ded3df: e90ce2ffff               jmp 0x144deb5f0
+144ded3e4: cc                       int3 
+144ded3e5: cc                       int3 
+144ded3e6: cc                       int3 
+144ded3e7: cc                       int3 
+144ded3e8: cc                       int3 
+144ded3e9: cc                       int3 
+144ded3ea: cc                       int3 
+144ded3eb: cc                       int3 
+144ded3ec: cc                       int3 
+144ded3ed: cc                       int3 

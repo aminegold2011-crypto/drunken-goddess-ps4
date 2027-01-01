@@ -1,0 +1,78 @@
+commit f512a59929f4f7a6cb4f3a04642ae1190711db48
+Author: agent-2 <agent-2@fleet.local>
+Date:   Fri Jan 1 11:19:28 2027 +0000
+
+    fix12 helper agent-2 r4: make RuntimeEngineStatus.gameplay_endings_recorded a per-launch delta of RuntimeSaveService::new_endings_recorded (lifetime counter on shared EventRouter reported cumulative 1/2 on second/third launchGameplay; original AchieveEnding 0x144e051a0 dedups ids already in profile); regression test for launch2/launch3
+
+diff --git a/src/ps4_app/runtime_engine.cpp b/src/ps4_app/runtime_engine.cpp
+index f0c4cbfe..cfc4d5f0 100644
+--- a/src/ps4_app/runtime_engine.cpp
++++ b/src/ps4_app/runtime_engine.cpp
+@@ -807,6 +807,19 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
+       // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
+       // (instead of the events being stored only as per-execution data).
+       if (event_router && story_state) {
++        // fix12 helper agent-2 r4: RuntimeSaveService lives on the shared
++        // EventRouter for the whole engine session, so new_endings_recorded()
++        // is a lifetime counter. Snapshot it before routing THIS launch's
++        // script events so gameplay_endings_recorded is a per-launch delta
++        // (consistent with the other per-launch gameplay_* status fields).
++        // A retry/new round in the same process re-dispatches achieve_ending
++        // for an id already in the profile; original AchieveEnding impl
++        // 0x144e051a0 dedup-skips it, so this launch records 0 new endings and
++        // the lifetime read would wrongly repeat/grow the count.
++        const dg::event_runtime::RuntimeSaveService* runtime_save =
++            event_router->runtime_save();
++        const int endings_recorded_before =
++            runtime_save != nullptr ? runtime_save->new_endings_recorded() : 0;
+         const dg::gameplay::session::StoryEventRouteSummary routed =
+             dg::gameplay::session::route_script_events(
+                 script_runner->executions(), *event_router);
+@@ -817,11 +830,9 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
+         // (repeated achieve_ending ids / ids already in the loaded save are
+         // not counted again; routed.count_kind("achieve_ending") is the raw
+         // dispatched event count).
+-        const dg::event_runtime::RuntimeSaveService* runtime_save =
+-            event_router->runtime_save();
+         status.gameplay_endings_recorded =
+             runtime_save != nullptr
+-                ? runtime_save->new_endings_recorded()
++                ? runtime_save->new_endings_recorded() - endings_recorded_before
+                 : routed.count_kind("achieve_ending");
+         status.gameplay_ending_shows = routed.count_kind("show_ending");
+         status.gameplay_ending_hides = routed.count_kind("hide_ending");
+diff --git a/tests/ps4_app/test_runtime_engine.cpp b/tests/ps4_app/test_runtime_engine.cpp
+index 78d9017c..b1c1ad65 100644
+--- a/tests/ps4_app/test_runtime_engine.cpp
++++ b/tests/ps4_app/test_runtime_engine.cpp
+@@ -346,6 +346,30 @@ int main() {
+     CHECK(error.find("overlay render unavailable") != std::string::npos);
+   }
+ 
++  // fix12 helper agent-2 r4: gameplay_endings_recorded must be a per-launch
++  // count, not the lifetime counter of the EventRouter-owned RuntimeSaveService
++  // that lives for the whole engine session. Every launchGameplay in the same
++  // engine re-dispatches CS_Battle_GameOver's achieve_ending(1); the original
++  // AchieveEnding impl 0x144e051a0 deduplicates ids already present in the
++  // save. Launch 2 may legitimately record 0 (ending 1 persisted in the loaded
++  // profile, e.g. with the fix12a a17 write-back) or 1 (profile roundtrip
++  // dropped it), so it must stay in [0, 1]; the old lifetime read reported the
++  // cumulative 1/2. Launch 3 runs immediately after launch 2 with no profile
++  // reload in between, so ending 1 is guaranteed present in story_state's
++  // profile and the only correct per-launch delta is 0 (lifetime read: 1/2).
++  error.clear();
++  CHECK(engine.launchGameplay(&error));
++  const int second_launch_endings = engine.status().gameplay_endings_recorded;
++  std::printf("second launch gameplay_endings_recorded=%d\n",
++              second_launch_endings);
++  CHECK(second_launch_endings >= 0);
++  CHECK(second_launch_endings <= 1);
++  error.clear();
++  CHECK(engine.launchGameplay(&error));
++  std::printf("third launch gameplay_endings_recorded=%d\n",
++              engine.status().gameplay_endings_recorded);
++  CHECK_EQ(engine.status().gameplay_endings_recorded, 0);
++
+   // Shutdown finishes state telemetry once and is idempotent.
+   engine.shutdown();
+   CHECK(!engine.initialized());

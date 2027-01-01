@@ -1,0 +1,29 @@
+33532a05a6146bfaae43ca2db1b493ed20a1f9c5 fix12 helper a49 round 5: gate retry progress reset on ResetProgressForNewGame branches (preserve baseline/fam_won on early returns, mark_fam_won after Challenge rebuild) + exe audit tool/evidence + a9 0x144e1075a attribution fix + merge-preview pins
+
+ analysis/gameplay/r15_full_round_trace.txt         | 467 +++++++++----------
+ .../parity/p20_agent31_full_run_acceptance.json    |  50 +--
+ analysis/parity/p20_agent9_host_integration.json   | 111 ++---
+ analysis/parity/p20_full_playthrough.trace.jsonl   | 427 +++++++++---------
+ analysis/parity/p20_trace_golden.json              |  10 +-
+ docs/parity_playthrough.md                         |  47 +-
+ .../agent-49/retry_branch_progress_audit.json      | 499 +++++++++++++++++++++
+ reports/helpers/fix12-agent-49.md                  | 291 ++++++++++++
+ src/gameplay/main_game_session.cpp                 |  63 ++-
+ src/gameplay/main_game_session.h                   |  17 +-
+ src/gameplay/saved_progress_bridge.h               |  13 +-
+ tests/gameplay/test_main_game_session_results.cpp  | 182 +++++++-
+ tests/gameplay/test_main_game_session_scenario.cpp |  12 +-
+ tests/gameplay/test_story_script_runner.cpp        |  15 +-
+ tests/parity/test_p20_agent21_reference_flow.py    |  18 +-
+ .../parity/test_p20_agent47_scoring_flow_audit.py  |   4 +-
+ tests/playthrough/CMakeLists.txt                   |   2 +-
+ tests/playthrough/test_playthrough.cpp             |  11 +-
+ .../ps4_app/test_fix12_agent51_overkill_bridge.cpp |   6 +-
+ .../test_fix12_agent9_saved_progress_bridge.cpp    |  44 +-
+ tests/ps4_app/test_runtime_engine.cpp              |   8 +-
+ tests/ps4_app/test_runtime_real_flow.cpp           |   2 +-
+ tools/parity/README.md                             |   1 +
+ .../fix12_agent49_retry_branch_progress_audit.py   | 424 +++++++++++++++++
+ .../run_reference_flow.py                          |  10 +-
+ tools/parity/p20_agent47_scoring_flow_audit.py     |   8 +-
+ 26 files changed, 2093 insertions(+), 649 deletions(-)

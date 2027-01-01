@@ -1,0 +1,5 @@
+2d999c83975e515d1347e8ab9c3c07e83e239575 fix12b owner a13: add duplicate-DG_TEST guard (a42), correct report IsLevelUpOnly exe evidence summary (a45/a42 discrepancy noted, do-not-wire stands), document F5 audit static-list limitation (a44) and pre-existing ShowLevelUp/ShowGrowthScreen/generated-data residuals, record a39/a42/a44 exact-fix-tree verification
+
+ reports/tasks/fix12b.md                    | 211 ++++++++++++++++++++++-------
+ tools/gameplay/check_duplicate_dg_tests.py |  94 +++++++++++++
+ 2 files changed, 254 insertions(+), 51 deletions(-)

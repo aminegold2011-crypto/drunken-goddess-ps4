@@ -1,0 +1,5 @@
+f512a59929f4f7a6cb4f3a04642ae1190711db48 fix12 helper agent-2 r4: make RuntimeEngineStatus.gameplay_endings_recorded a per-launch delta of RuntimeSaveService::new_endings_recorded (lifetime counter on shared EventRouter reported cumulative 1/2 on second/third launchGameplay; original AchieveEnding 0x144e051a0 dedups ids already in profile); regression test for launch2/launch3
+
+ src/ps4_app/runtime_engine.cpp        | 17 ++++++++++++++---
+ tests/ps4_app/test_runtime_engine.cpp | 24 ++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+), 3 deletions(-)

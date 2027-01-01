@@ -1,0 +1,10 @@
+144e0eb30: 8be3                     mov esp, ebx
+144e0eb32: 5d                       pop rbp
+144e0eb33: c3                       ret 
+144e0eb34: 4c8d5c2470               lea r11, [rsp + 0x70]
+144e0eb39: 32c0                     xor al, al
+144e0eb3b: 498b5b10                 mov rbx, qword ptr [r11 + 0x10]
+144e0eb3f: 498b7b20                 mov rdi, qword ptr [r11 + 0x20]
+144e0eb43: 498be3                   mov rsp, r11
+144e0eb46: 5d                       pop rbp
+144e0eb47: c3                       ret 
