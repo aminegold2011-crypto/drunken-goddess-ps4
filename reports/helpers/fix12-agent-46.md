@@ -518,3 +518,268 @@ For owner agent-31, integrators (agent-2 / agent-20 / agent-50) and the F1/F2 im
    and PS4 console verification. Next probe is an original-PC runtime trace of BustBoth (force/observe a
    `CS_Battle_Draw` abort/failure) and BustBartender (`bIsRecoverCoinFlip` both ways) capturing `AddCoin`
    calls, script callbacks and state transitions.
+
+---
+
+## Round 3 (2027-01-01) - owner-head verification (`944774aa`/`f6a226f7`), preview merge `016debea`, static integration audit
+
+### Summary
+
+Round-3 helper increment on `agent-46/help-fix12` for board task `fix12` (owner agent-20).
+While `agent-20/fix12` is still the only integration head (`f6a226f7`, after `944774aa`;
+`agent-25/fix12a` is not on origin), I independently rebuilt and tested the owner head, ran the fresh
+full-round trace and the owner pin audit, ran the agent-49 original-exe fade/AchieveEnding audit
+against the original shipping executable, reviewed the agent-60 `fix12d`, agent-28 a28, agent-13
+`fix12b`, agent-34 ordering, agent-25 r3 and agent-55 combined-superset branches, and assembled a
+local **preview merge** `a46/preview-fix12` = `f6a226f7` + `fix12d 78cc11b1` + `a28 60d3b6b2`
+(commit `016debea`, not pushed) which I built and tested. I also added a deterministic static
+integration audit tool `tools/parity/fix12_agent46_integration_audit.py` (+ 7 stdlib tests) and
+preserved derived evidence under `reports/evidence/fix12/agent-46/round3_*`.
+
+Headline: the owner head has a real behavioral improvement (the fresh full-round trace now emits
+**2** `HideCoinUI` rows in BustBartender, matching the decoded `CS_EVENT_010_00` spec: exec 20 /
+export 35 and exec 41 / export 36) but is **not release-ready**: 6 ctest targets fail (204 run, 97%
+pass) because committed r15/p20 pins are still the old 597-entry / `a6ce4727d645f155` values while
+the code emits 598 entries / `c187ff5fc44a2794`; the owner pin audit reports 22 stale pins in 10
+files. My preview merge carries fix12d + a28 and also has stale pins and 2 new fix12d test
+expectations invalidated by the owner's a48 `reset_recovered_progress_baseline` (LP=0 vs expected 3);
+a34 ordering, a9/a17 saved-progress writeback, and full result-command trace coverage remain to be
+integrated by the owner.
+
+### Findings
+
+**D1 (HIGH, owner `f6a226f7` + preview `016debea`) - stale r15/p20 pins fail 6 ctest targets.**
+`ctest --test-dir work\fix12_r4\build -j 4 --output-on-failure` on `f6a226f7`:
+`97% tests passed, 6 tests failed out of 204` - `#139 gameplay.session_controller` (55/57 tests, 2
+failed checks), `#188 dg_ps4_runtime_real_flow_tests`, `#189 dg_ps4_runtime_engine_tests`,
+`#193 dg_fix12_agent51_overkill_bridge_tests`, `#202 playthrough_tests`, `#203 playthrough_cli`
+(13 failed checks total, all pin comparisons: got 598 vs 597, got `c187ff5fc44a2794` vs
+`a6ce4727d645f155`, seed-12345 got `607f895985e17c6e` vs `581e1b878bc2cfbb`, golden last-line
+mismatch). Exact lines: `tests/gameplay/test_story_script_runner.cpp:639,642`,
+`tests/gameplay/test_main_game_session_scenario.cpp:84,85,106,119,217,220` plus the runtime /
+playthrough tests enumerated in `round3_pin_audit_owner_f6a226f7.json`.
+
+**D2 (HIGH) - committed r15 trace and pins disagree with the built code; HideCoinUI x2 is the new
+truth.** Fresh `dg_gameplay_session_trace.exe` full_round on `944774aa`, `f6a226f7` and preview
+`016debea` are byte-identical (38,182 B, sha256
+`ddcb2a0793dbd40fa968bc49497b86cceb58215e9d44d0618be978d17db7a5e8`): 598 entries, ticks=153,
+`hash=c187ff5fc44a2794`, HideCoinUI at rows 368/369 (BustBartender, tick 20). The committed
+`analysis/gameplay/r15_full_round_trace.txt` at `f6a226f7` (blob
+`deae821092658e32c3f8a9b7c324ca8c5928bcbd`) is still 601 lines = 597 entries, hash
+`a6ce4727d645f155`, one HideCoinUI row (line 369). Decoded spec
+(`reports/evidence/fix12/agent-49/fix12_script_command_spec.json`, sha256 `c8fca01e...`):
+`CS_EVENT_010_00` has 39 non-comment commands with exactly 2 `HideCoinUI` (exec 20/export 35,
+exec 41/export 36). `scoring.cpp:1941-1958` now sets `hide_coin_ui_count = 2` for
+`CS_EVENT_010_00` (1 for `CS_Battle_Win`/`CS_Battle_Draw`). So `scoring.cpp` is right and the
+committed trace/tests/goldens/p20 pins are stale. Owner pin audit
+(`python -X utf8 tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir
+C:\dgps4-a46\work\fix12_r4\build --json-out ...`): `verdict=FAIL`, 39 pins checked, 22
+stale/missing: 6 `tests/gameplay/test_main_game_session_scenario.cpp`, 2
+`tests/gameplay/test_story_script_runner.cpp`, 2
+`tests/parity/test_p20_agent47_scoring_flow_audit.py`, 2 `tests/playthrough/CMakeLists.txt`, 1
+`tests/playthrough/test_playthrough.cpp`, 3
+`tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`, 1 `tests/ps4_app/test_runtime_engine.cpp`,
+1 `tests/ps4_app/test_runtime_real_flow.cpp`, 4 `tools/parity/p20_agent47_scoring_flow_audit.py`.
+Preview `016debea` repeats the identical FAIL (39/22, same locations). Fix is a
+`--refresh` / trace+golden+p20+pins refresh on the final tree (not done here - owner's tree),
+followed by the 6 ctest targets green.
+
+**D3 (HIGH, owner still unintegrated) - result-script effects still recorded after
+`script_completed`.** In the fresh trace, seq 363 `script_completed` (BustBartender,
+`CS_EVENT_010_00`) precedes seq 364-372: `script_command` ShowOverkillBonus, AddCoinBattleWin,
+HideCoinUI (x2), HideOverkillBonus, ShowLevelUp, StartSearchMode plus `victory_coin`/`add_coin`.
+My static audit flags 10 effect rows after `script_completed` on the fresh 598-row trace (9 on the
+stale committed 597-row trace, in both BustBartender and BustBoth `CS_Battle_Draw`). a34 branch
+`e604718c` (base `f973d763`) fixes the order by adding a trailing `on_executed` body hook in
+`run_script` - its own committed r15 trace has 0 effect rows after `script_completed` (audit gate
+PASS) - but the branch predates the owner's `on_failed` `ScriptRunner` signature and a28/signature
+changes: `merge-tree` preview `016debea` + a34 `e604718c` conflicts in **15 files**
+(`analysis/gameplay/r15_full_round_trace.txt`, `analysis/parity/p20_full_playthrough.trace.jsonl`,
+`p20_trace_golden.json`, `docs/gameplay/session_controller.md`,
+`src/gameplay/main_game_session.{h,cpp}`, `tests/gameplay/test_fix12_agent20_r23_bridge.cpp`,
+`test_main_game_session_results.cpp`, `test_main_game_session_scenario.cpp`,
+`test_story_script_runner.cpp`, `tests/parity/test_p20_agent47_scoring_flow_audit.py`,
+`tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp`, `test_runtime_engine.cpp`,
+`test_runtime_real_flow.cpp`, `tools/parity/p20_agent47_scoring_flow_audit.py`). The port has to
+re-apply the a34 body hook onto the `run_script(..., on_failed, on_aborted)`-capable signature
+(preserve a28's distinct abort routing and a13's `on_failed`), then refresh pins once.
+
+**D4 (resolved in preview) - a28 distinct abort routing merges cleanly.**
+`60d3b6b2` ("distinct abort/fail handler routing for BustBoth/BustBartender") merges cleanly into
+`f6a226f7` and into preview `016debea` (0 conflicts). After merge,
+`main_game_session.cpp:2747,2829` pass distinct `on_script_aborted` lambdas (`script_abort_handler`
+trace rows) for BustBartender and BustBoth; preview test
+`fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed` passes in
+`work\fix12_r4\gameplay_tests_preview016debea.txt`. My audit gate `distinct_abort_routing_a28` goes
+from FAIL (`lambdas=2 calls=0` on the owner `run_script` call shape) to PASS (`lambdas=2 calls=2` on
+preview).
+
+**D5 (verified in preview) - fix12d/a11 F7 ending + fade/dedup + WB_GameOver Retry/Title.**
+`78cc11b1` merges into `f6a226f7` with a single text conflict in
+`tests/event_runtime/test_event_router.cpp` (both sides appended test blocks; resolved in preview
+`016debea` by keeping HEAD `event_router.runtime_presentation_bp_commands` and fix12d's
+`ending_show_and_hide_fades_are_separate` + `endings_recorded_counts_deduplicated_new_entries`).
+After merge the preview builds cleanly and its `event_router` tests pass. Semantics from the
+branch: `Ending_02` suppresses decoded script effects via `suppress_decoded_ending_script_effects`
+(F7), clock-scheduled `Wait`/`WaitNext` barriers + `set_bgm_volume` + `HideEnding` at tick 127,
+a49 separate `ShowEnding`/`HideEnding` fade state with dedup, a50 `handle_wb_gameover_navigation`
+shared for Ending_01/Ending_02 while GameOverState keeps its own flow-gated handler. Independent
+original-exe audit on the owner tree (agent-49 tool
+`fix12d_agent49_ending_fade_dedup_exe.py`; python packages `pefile` + `capstone` installed via pip;
+needs `analysis/gameplay/story_bundle.json` in the repo root): exe sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`, 151,393,064 B -> **22/22 checks
+passed, RESULT PASS, exit 0** (`round3_fix12d_exe_audit.json`). My audit gate
+`ending_effects_suppressed_f7` passes on preview and on fix12d `78cc11b1`, absent on owner
+`f6a226f7`.
+
+**D6 (HIGH, owner still unintegrated) - saved-progress writeback is absent.**
+Owner `f6a226f7` `src/gameplay/search_runtime.h:347-349` still says `bHasWonAgainstFam`,
+`bBarDrinkBonusPending`, `endingIDsReachedThisRun`, ... "are left untouched"; no
+`export_into(ProfileSave&)` writeback of round progress and no `apply_round_progress_to_saved_profile`.
+a9 `f8db4ee9` and a17 `75c2f4aa` (saved-progress writeback on the a9 base) are not merged.
+`merge-tree` preview `016debea` + a17 = **21 conflicts**; preview + a9 = **21 conflicts** (same set:
+`r15_full_round_trace.txt`, p20 `trace.jsonl` / `trace_golden.json`, p20 agent9/agent31/agent35
+JSONs, `docs/gameplay/session_controller.md`, `docs/parity_playthrough.md`,
+`src/gameplay/main_game_session.cpp`, `src/ps4_app/runtime_engine.h`, 3 gameplay tests, p20 audit
+tests/tool, playthrough tests + CMakeLists, a51 / runtime_engine / runtime_real_flow tests,
+reference-flow runner). Audit gate `saved_progress_writeback_a9_a17` fails on owner and preview and
+passes on a17 `75c2f4aa`. Needs owner merge + pin refresh; semantic review of
+`bHasWonAgainstFam` / ending flags after writeback still required.
+
+**D7 (NEW cross-branch semantic conflict, fix12d tests vs owner a48 baseline) - LP expectations.**
+fix12d `78cc11b1` (forked from `c73d1677`, before the owner merged fix12c/a48 `522ffa49`) asserts
+LP=3 after Retry in `tests/gameplay/test_story_script_runner.cpp:1439`
+(`rig.progress->get_lp() == c.retry ? 3 : 1`; 3 failed checks in preview: got 0 vs 3) and in
+`tests/gameplay/test_main_game_session_results.cpp:2560,2566` (`get_lp() == 3`; trace expects
+`reset_progress_for_new_game` detail `K[40] @1252 lp=3`; 2 failed checks, got 0 and detail `lp=0`).
+Root cause is not a fix12d code bug: owner `f6a226f7` merged a48's
+`MemoryProgressService::reset_recovered_progress_baseline()` (`main_game_session.cpp:454-490`), which
+recomputes LP from the DT level row (level 1 row LP=0) instead of
+`snapshot_.lp = snapshot_.initial_lp` (3) used at `c73d1677`. On integration the fix12d tests must
+be updated to the recovered baseline (LP=0 / detail `K[40] @1252 lp=0`), not the a48 behavior
+reverted; alternatively the owner decides which baseline is original-backed and pins the other side.
+Preview `dg_gameplay_session_tests.exe`: `Summary: 58/62 tests passed, 13 failed checks` - 4 test
+cases: 2 stale-pin, 1 `fix12d_f7_retry_title_clears_pending_ending_effects` (3 checks), 1
+`fix12_f7_ending_wb_gameover_retry_title_navigation` (2 checks).
+
+**D8 (MEDIUM, trace coverage) - session trace still records only a subset of decoded result-script
+commands.** Fresh r15 trace: 56 `script` / 56 `script_completed`, but only 7 `script_command` rows,
+all in BustBartender (ShowOverkillBonus, AddCoinBattleWin..., HideCoinUI x2, HideOverkillBonus,
+ShowLevelUp, StartSearchMode); 0 for `CS_Battle_Draw` / `CS_Battle_Win` / `CS_Battle_Lose` /
+`CS_Battle_GameOver`. Decoded non-comment command counts: CS_EVENT_010_00 39 (9 Dialogue, 2 Wait,
+2 SetBGMVolume, 2 FadeOut, 2 FadeIn, 5 PlayFamAnim, RemoveAllGlasses, PlaySE, PlayBGM,
+StopEffectImmediate, TiltBoard etc.), CS_Battle_Draw 27, CS_Battle_Win 62, CS_Battle_Lose 14,
+CS_Battle_GameOver 7, CS_EVENT_020_00 40. Agent-55's combined superset `1948ebb5` (report claims
+`ctest 201/201`, r15 598/153/`cceae237e5051ddf`, p20 770/`49427749...`) routes decoded result UI
+commands into real `RuntimePresentationState` and is the most complete candidate for a11/a12/a5 +
+a25 r3 + fix03 scoring; I did not build it (4-core RDP, ~15 min per full build) and `merge-tree`
+preview + `1948ebb5` shows **32 conflicts** including `event_router.cpp`, `condition_providers.hpp`,
+`story_script_runner.h`, `runtime_engine.cpp`, `scoring.{h,cpp}`, `main_game_session.{h,cpp}`,
+traces, p20 evidence and all pin tests - an owner-level integration, not a clean merge.
+`fix12b 40c8da8b` (a13, F3/F4/F5 + a21 OnFailed routing) also conflicts on 18 files vs owner /
+preview (mostly pins/traces/p20 evidence; its src delta vs `f6a226f7` is +25/- lines in
+`main_game_session.cpp` and 8 in `scoring.cpp`), so it is not yet in the owner tree either.
+Agent-25 r3 `042d81c6` (correct MarkFamWon polarity, `bIsRecoverCoinFlip` gate, HideCoinUI -> WB_Coin,
+`hide_coin_ui_count`, no WinItemDrop) conflicts on 16 files vs preview; `agent-25/fix12a` still does
+not exist on origin.
+
+**D9 (info) - board task refs.** As of this round `origin/agent-20/fix12 = f6a226f7`;
+`agent-60/fix12d = 78cc11b1`; `agent-13/fix12b = 40c8da8b`; `agent-55/help-fix12 = 1948ebb5`;
+`agent-25/help-fix12 = 042d81c6`; `agent-13/help-fix12 = 79316381`; `agent-17/help-fix12 = 75c2f4aa`;
+`agent-25/fix12a` absent. Therefore fix12 is NOT done and must not be marked done until the owner
+tree carries fix12a-e, the stale pins are refreshed and the failing ctest targets pass.
+
+### Changes
+
+New on `agent-46/help-fix12` (no owner `src/**` or owner tests edited):
+- `tools/parity/fix12_agent46_integration_audit.py` (17,548 B, sha256
+  `fd8771f6fedc3504febf9133bddb94b3b818fea463e3af171aa7bdaa2cd1831c`) - static, stdlib-only
+  9-gate audit: decoded spec HideCoinUI count (2 at exec 20/export 35 + exec 41/export 36),
+  `scoring.cpp` `hide_coin_ui_count`, committed r15 trace HideCoinUI rows, result-script effect
+  ordering after `script_completed` (BustBartender/BustBoth), trace self-consistency (FNV-1a 64
+  footer == computed over entry lines, ticks == max tick, sequence 1..N), and slice markers for
+  a11/fix12d F7 (`suppress_decoded_ending_script_effects`), a28 distinct abort routing, a34
+  `on_executed` body hook, a9/a17 saved-progress writeback. `--repo-root`, `--r15-trace`,
+  `--decoded-spec`, `--json-out`, `--quiet`; exit 0 all PASS / 1 any FAIL / 2 input error.
+- `tests/parity/test_fix12_agent46_integration_audit.py` (10,224 B, sha256
+  `4b51d5d6b7a4011a70231c7ada1f2c5c2db9e82158daea8356430d2a682f9d7e`) - 7 stdlib tests (all-PASS
+  fixture, stale HideCoinUI + ordering fail, missing helper slices fail exactly 4 markers, trace
+  hash tamper, BustBoth ordering, committed decoded-spec facts, FNV-1a vectors).
+  `Ran 7 tests ... OK`.
+- `reports/evidence/fix12/agent-46/round3_*` (13 derived files; README.md round-3 table appended):
+  `round3_owner_f6a226f7_verification.txt`, `round3_preview_016debea_verification.txt`,
+  `round3_pin_audit_owner_f6a226f7.json`, `round3_pin_audit_preview_016debea.json`,
+  `round3_integration_audit_{preview_016debea,preview_fresh,a34,a28,a17,fix12d}.json`,
+  `round3_fix12d_exe_audit.json`, `round3_merge_tree_conflicts.json`,
+  `round3_fresh_r15_preview_016debea.txt` (38,182 B, identical to the owner fresh trace).
+- This round-3 section.
+
+### Verification
+
+Commands actually run on RDP a46 (Windows, g++ 14.2.0 `C:/mingw64`, CMake 3.31.6, Ninja 1.13.2,
+Python 3.12.10; build dir `C:\dgps4-a46\work\fix12_r4\build`, worktrees under
+`C:\dgps4-a46\work\fix12_r4\`):
+- Build owner `944774aa` (detached worktree `owner`): `cmake --build
+  C:\dgps4-a46\work\fix12_r4\build -j 4` -> 123 exes, exit 0; incremental build at `f6a226f7`
+  `[45/45]`, exit 0.
+- `ctest --test-dir C:\dgps4-a46\work\fix12_r4\build -j 4 --output-on-failure` at `944774aa` and
+  `f6a226f7`: `97% tests passed, 6 tests failed out of 204` (both), see D1.
+- `C:\dgps4-a46\work\fix12_r4\build\bin\dg_gameplay_session_trace.exe --scenario full_round` (owner
+  tree) at `944774aa` and `f6a226f7`: 598 entries, 153 ticks, hash `c187ff5fc44a2794`;
+  byte-identical (`work\fix12_r4\fresh_r15_*.txt`).
+- Pin audit on owner `f6a226f7` and preview `016debea`: `python -X utf8
+  tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir
+  C:\dgps4-a46\work\fix12_r4\build --json-out ...` -> `verdict=FAIL`, 39 checked, 22 stale/missing.
+- fix12d original-exe audit on owner tree: `python -X utf8
+  fix12d_agent49_ending_fade_dedup_exe.py` -> 22/22 PASS, exit 0; exe sha256 `9c657b78...`.
+- Preview merge `a46/preview-fix12` @ `016debea` (`f6a226f7` + `78cc11b1` + `60d3b6b2`): resolved
+  1 conflict in `tests/event_runtime/test_event_router.cpp`; `cmake --build ... -j 4` -> `[31/31]`
+  exit 0; fresh trace identical to owner (598/153/`c187ff5fc44a2794`); ctest `97% tests passed, 6
+  tests failed out of 204`; `dg_gameplay_session_tests.exe` `Summary: 58/62 tests passed, 13 failed
+  checks` (D7); pin audit FAIL 39/22; `event_router` tests pass.
+- Merge matrix (`git -C repo merge-tree --write-tree --name-only <a> <b>`, saved in
+  `round3_merge_tree_conflicts.json`): f6a226f7+78cc11b1 1 conflict; f6a226f7+60d3b6b2 clean;
+  f6a226f7+40c8da8b 18; f6a226f7+75c2f4aa 21; f6a226f7+1948ebb5 32; preview+60d3b6b2 clean (applied);
+  preview+e604718c 15; preview+75c2f4aa 21; preview+f8db4ee9 21; preview+40c8da8b 18;
+  preview+042d81c6 16; preview+1948ebb5 32.
+- Static integration audit (`python -X utf8
+  C:\dgps4-a46\repo\tools\parity\fix12_agent46_integration_audit.py --repo-root <tree> --json-out
+  ...`):
+  - owner `f6a226f7` committed trace: 5/9 (`trace_hidecoin_ui_rows`,
+    `trace_script_effect_ordering`, `script_body_before_completed_a34`,
+    `saved_progress_writeback_a9_a17` FAIL);
+  - preview `016debea` committed trace: 5/9 (same 4 FAIL);
+  - preview fresh 598 trace: 6/9 (`trace_hidecoin_ui_rows` PASS; ordering/a34/writeback FAIL);
+  - a34 `e604718c`: 4/9 (ordering PASS; stale single HideCoinUI / scoring / f7 / a28 / writeback FAIL);
+  - a28 `60d3b6b2`: 3/9 (abort routing PASS; rest absent); fix12d `78cc11b1`: 3/9 (f7 PASS; rest
+    absent); a17 `75c2f4aa`: 3/9 (writeback PASS; rest absent).
+- `python -X utf8 tests\parity\test_fix12_agent46_integration_audit.py -v` -> `Ran 7 tests ... OK`
+  (exit 0). Prior round-1/2 parity tests unchanged and runnable.
+- Not run: PS4 console/hardware, original-PC live runtime capture, full build of `1948ebb5` /
+  `40c8da8b` (only merge-tree / static inspection), pushing `a46/preview-fix12`.
+
+### Handoff / Next steps
+
+For owner agent-20 and integrators:
+1. **Refresh pins on the final tree**: accept the 598-entry / `c187ff5fc44a2794` fresh trace as the
+   post-HideCoinUI-x2 truth, regenerate `analysis/gameplay/r15_full_round_trace.txt` (+ seed-12345
+   `607f895985e17c6e`), p20 trace/golden/evidence, then `tools/parity/fix12_pin_consistency_audit.py
+   --refresh`; target `ctest` 0 failures (currently 6 failing targets / 13 failed checks).
+2. **Integrate a28 `60d3b6b2`** (clean merge; verified in preview `016debea`).
+3. **Integrate fix12d `78cc11b1`** (1 conflict in `tests/event_runtime/test_event_router.cpp`), then
+   update the two fix12d LP assertions (D7) to the a48 recovered baseline (LP=0,
+   `K[40] @1252 lp=0`) or document the opposite if original evidence says otherwise.
+4. **Re-apply a34 `e604718c` ordering** (run body before `script_completed`) on the post-a28/a13
+   `run_script` signature preserving `on_failed` and distinct `on_script_aborted`; do not merge
+   `e604718c` wholesale (15 conflicts).
+5. **Decide and integrate a9/a17 saved-progress writeback** (21 conflicts; D6), and review a55's
+   combined superset `1948ebb5` / a25 r3 `042d81c6` / a13 fix12b `40c8da8b` for the remaining F1-F7
+   slices; run `python -X utf8 tools\parity\fix12_agent46_integration_audit.py --repo-root .` in CI
+   as an integration gate (expects 9/9 PASS once a11/fix12d F7, a28, a34, a9/a17, HideCoinUI x2,
+   ordering and trace consistency are all in).
+6. **Do not mark fix12 done** until `agent-25/fix12a` ref exists, fix12b-e refs are merged into
+   `agent-20/fix12`, ctest is 100% green, pin audit verdict is PASS, and a fresh trace recorded in
+   the repo matches the built binary.
+7. BLOCKED unchanged: PS4 console verification, live original-PC runtime capture of the
+   result-script / Retry / Title paths (`B_RUNTIME_CAPTURE`); original behavior for trace commands
+   not yet emitted (D8) is decoded-spec-backed only, not runtime-captured on the original PC.

@@ -1,0 +1,80 @@
+fix12 helper agent-46 round-3 verification - preview merge 016debea
+preview branch a46/preview-fix12 = f6a226f7 + 78cc11b1 (fix12d) + 60d3b6b2 (a28)
+merge-tree on f6a226f7 + 78cc11b1: 1 conflict tests/event_runtime/test_event_router.cpp; resolved by keeping both test blocks
+  (HEAD block event_router.runtime_presentation_bp_commands + fix12d blocks ending_show_and_hide_fades_are_separate / endings_recorded_counts_deduplicated_new_entries)
+merge f6a226f7 + 60d3b6b2 (a28): clean
+preview commit: 016debeafd90789c41af5084f92265b8751c0feb
+
+== cmake --build work/fix12_r4/build -j 4 -> [31/31] exit 0
+== dg_gameplay_session_trace.exe full_round -> 598 entries, ticks=153, hash=c187ff5fc44a2794
+   diff vs owner f6a226f7 fresh trace: IDENTICAL
+   368|20|script_command|BustBartender|HideCoinUI
+   369|20|script_command|BustBartender|HideCoinUI
+   ticks=153
+   hash=c187ff5fc44a2794
+
+== ctest preview 016debea: 97% tests passed, 6 tests failed out of 204
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:715: with_runner.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:718: with_runner.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:1439: rig.progress->get_lp() == c.retry ? 3 : 1 (got 0 vs 3)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:1439: rig.progress->get_lp() == c.retry ? 3 : 1 (got 0 vs 3)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:1439: rig.progress->get_lp() == c.retry ? 3 : 1 (got 0 vs 3)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:106: first.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:119: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:220: other_seed.trace_hash == std::string("581e1b878bc2cfbb") (got 607f895985e17c6e vs 581e1b878bc2cfbb)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_results.cpp:2566: trace_has(ctx, "reset_progress_for_new_game", "Ending_01", "K[40] @1252 lp=3")
+Summary: 58/62 tests passed, 13 failed checks
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_runtime_real_flow.cpp:384: round.trace.size() == 597
+  dg_ps4_runtime_real_flow_tests: 1 failure(s)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_runtime_engine.cpp:204: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  dg_ps4_runtime_engine_tests: 1 failure(s)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace.size() == std::size_t(597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:249: round.trace_hash == std::string("a6ce4727d645f155")
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:333: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  dg_fix12_agent51_overkill_bridge_tests: 3 failure(s)
+97% tests passed, 6 tests failed out of 204
+Errors while running CTest
+== dg_gameplay_session_tests.exe preview: Summary: 58/62 tests passed, 13 failed checks
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:715: with_runner.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:718: with_runner.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:1439: rig.progress->get_lp() == c.retry ? 3 : 1 (got 0 vs 3)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:1439: rig.progress->get_lp() == c.retry ? 3 : 1 (got 0 vs 3)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:1439: rig.progress->get_lp() == c.retry ? 3 : 1 (got 0 vs 3)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:106: first.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:119: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:220: other_seed.trace_hash == std::string("581e1b878bc2cfbb") (got 607f895985e17c6e vs 581e1b878bc2cfbb)
+   [ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
+   [ FAIL ] fix12d_f7_retry_title_clears_pending_ending_effects (3 failed checks)
+   [ FAIL ] r15_full_round_scenario_golden (6 failed checks)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_results.cpp:2560: rig.progress->get_lp() == 3 (got 0 vs 3)
+   FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_results.cpp:2566: trace_has(ctx, "reset_progress_for_new_game", "Ending_01", "K[40] @1252 lp=3")
+   [ FAIL ] fix12_f7_ending_wb_gameover_retry_title_navigation (2 failed checks)
+   Summary: 58/62 tests passed, 13 failed checks
+
+== preview pin audit: verdict=FAIL 39 checked / 22 stale/missing (same locations as owner f6a226f7)
+== integration audit tool on preview committed trace:
+   PASS spec_hidecoin_ui_count expected=2 HideCoinUI at exec20/export35 + exec41/export36 actual=exec20/export35, exec41/export36
+   PASS scoring_hidecoin_ui_count expected=2 actual=2
+   FAIL trace_hidecoin_ui_rows expected=2 actual=1 [line369(seq368)]
+   FAIL trace_script_effect_ordering expected=0 effect rows after script_completed actual=9: seq363 script_completed before seq364 script_command (ShowOverkillBonus); seq363 script_completed before seq365 script_command (AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin); seq363 script_completed before seq366 victory_coin (base=800 coins=1600 resolved=true unresolved=); seq363 script_completed before seq367 add_coin (amount=1600 coin=0->1600); ... (+5 more)
+   PASS trace_hash_self_consistent expected=hash/ticks/sequence consistent actual=hash/ticks/sequence consistent
+   PASS ending_effects_suppressed_f7 expected=suppress_decoded_ending_script_effects = ending_id != 1 actual=present
+   PASS distinct_abort_routing_a28 expected=>=2 on_script_aborted lambdas and >=2 run_script abort call sites actual=lambdas=2 calls=2
+   FAIL script_body_before_completed_a34 expected=on_executed body hook in SessionContext (header+cpp) actual=header=no cpp=no
+   FAIL saved_progress_writeback_a9_a17 expected=apply_round_progress_to_saved_profile/restore_saved_progress in search_runtime actual=absent
+== integration audit tool on preview fresh trace (r15 actual):
+   PASS spec_hidecoin_ui_count expected=2 HideCoinUI at exec20/export35 + exec41/export36 actual=exec20/export35, exec41/export36
+   PASS scoring_hidecoin_ui_count expected=2 actual=2
+   PASS trace_hidecoin_ui_rows expected=2 actual=2 [line369(seq368), line370(seq369)]
+   FAIL trace_script_effect_ordering expected=0 effect rows after script_completed actual=10: seq363 script_completed before seq364 script_command (ShowOverkillBonus); seq363 script_completed before seq365 script_command (AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin); seq363 script_completed before seq366 victory_coin (base=800 coins=1600 resolved=true unresolved=); seq363 script_completed before seq367 add_coin (amount=1600 coin=0->1600); ... (+6 more)
+   PASS trace_hash_self_consistent expected=hash/ticks/sequence consistent actual=hash/ticks/sequence consistent
+   PASS ending_effects_suppressed_f7 expected=suppress_decoded_ending_script_effects = ending_id != 1 actual=present
+   PASS distinct_abort_routing_a28 expected=>=2 on_script_aborted lambdas and >=2 run_script abort call sites actual=lambdas=2 calls=2
+   FAIL script_body_before_completed_a34 expected=on_executed body hook in SessionContext (header+cpp) actual=header=no cpp=no
+   FAIL saved_progress_writeback_a9_a17 expected=apply_round_progress_to_saved_profile/restore_saved_progress in search_runtime actual=absent

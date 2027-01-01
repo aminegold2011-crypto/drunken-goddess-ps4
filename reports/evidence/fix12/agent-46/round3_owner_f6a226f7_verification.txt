@@ -1,0 +1,83 @@
+fix12 helper agent-46 round-3 verification - owner head 944774aa + f6a226f7
+host: Windows RDP a46, g++ 14.2.0 (C:/mingw64), CMake+Ninja Release, DG_BUILD_TESTS=ON
+build dir: work/fix12_r4/build (detached worktree work/fix12_r4/owner)
+
+== build 944774aa: cmake --build work/fix12_r4/build -j 4 -> 123 exes, exit 0
+== build f6a226f7 (owner head merged a6 retry-save state machine): incremental [45/45], exit 0
+
+== ctest 944774aa: 97% tests passed, 6 tests failed out of 204
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:639: with_runner.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:642: with_runner.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:106: first.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:119: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:220: other_seed.trace_hash == std::string("581e1b878bc2cfbb") (got 607f895985e17c6e vs 581e1b878bc2cfbb)
+Summary: 49/51 tests passed, 8 failed checks
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_runtime_engine.cpp:204: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  dg_ps4_runtime_engine_tests: 1 failure(s)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_runtime_real_flow.cpp:384: round.trace.size() == 597
+  dg_ps4_runtime_real_flow_tests: 1 failure(s)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace.size() == std::size_t(597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:249: round.trace_hash == std::string("a6ce4727d645f155")
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:333: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  dg_fix12_agent51_overkill_bridge_tests: 3 failure(s)
+97% tests passed, 6 tests failed out of 204
+Errors while running CTest
+
+== ctest f6a226f7: 97% tests passed, 6 tests failed out of 204
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:639: with_runner.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_story_script_runner.cpp:642: with_runner.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:106: first.trace_hash == std::string("a6ce4727d645f155") (got c187ff5fc44a2794 vs a6ce4727d645f155)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:119: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/gameplay/test_main_game_session_scenario.cpp:220: other_seed.trace_hash == std::string("581e1b878bc2cfbb") (got 607f895985e17c6e vs 581e1b878bc2cfbb)
+Summary: 55/57 tests passed, 8 failed checks
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_runtime_engine.cpp:204: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  dg_ps4_runtime_engine_tests: 1 failure(s)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_runtime_real_flow.cpp:384: round.trace.size() == 597
+  dg_ps4_runtime_real_flow_tests: 1 failure(s)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace.size() == std::size_t(597)
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:249: round.trace_hash == std::string("a6ce4727d645f155")
+  FAIL C:/dgps4-a46/work/fix12_r4/owner/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:333: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  dg_fix12_agent51_overkill_bridge_tests: 3 failure(s)
+97% tests passed, 6 tests failed out of 204
+Errors while running CTest
+
+== fresh dg_gameplay_session_trace.exe full_round on 944774aa and f6a226f7
+944774aa: entries=598 last=598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+944774aa: ['ticks=153', 'hash=c187ff5fc44a2794']
+944774aa: HideCoinUI rows=['368|20|script_command|BustBartender|HideCoinUI', '369|20|script_command|BustBartender|HideCoinUI']
+944774aa: rows 360-376: ['360|20|mark_fam_won|BustBartender|MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)', '361|20|script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)', '362|20|script|BustBartender|CS_EVENT_010_00 async', '363|20|script_completed|BustBartender|CS_EVENT_010_00', '364|20|script_command|BustBartender|ShowOverkillBonus', '365|20|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin', '366|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=', '367|20|add_coin|BustBartender|amount=1600 coin=0->1600', '368|20|script_command|BustBartender|HideCoinUI', '369|20|script_command|BustBartender|HideCoinUI', '370|20|script_command|BustBartender|HideOverkillBonus', '371|20|script_command|BustBartender|ShowLevelUp', '372|20|script_command|BustBartender|StartSearchMode win=true', '373|20|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode', '374|20|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367', '375|20|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept', '376|20|send_event|BustBartender|Turn.End']
+f6a226f7: entries=598 last=598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+f6a226f7: ['ticks=153', 'hash=c187ff5fc44a2794']
+f6a226f7: HideCoinUI rows=['368|20|script_command|BustBartender|HideCoinUI', '369|20|script_command|BustBartender|HideCoinUI']
+f6a226f7: rows 360-376: ['360|20|mark_fam_won|BustBartender|MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)', '361|20|script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)', '362|20|script|BustBartender|CS_EVENT_010_00 async', '363|20|script_completed|BustBartender|CS_EVENT_010_00', '364|20|script_command|BustBartender|ShowOverkillBonus', '365|20|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin', '366|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=', '367|20|add_coin|BustBartender|amount=1600 coin=0->1600', '368|20|script_command|BustBartender|HideCoinUI', '369|20|script_command|BustBartender|HideCoinUI', '370|20|script_command|BustBartender|HideOverkillBonus', '371|20|script_command|BustBartender|ShowLevelUp', '372|20|script_command|BustBartender|StartSearchMode win=true', '373|20|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode', '374|20|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367', '375|20|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept', '376|20|send_event|BustBartender|Turn.End']
+944774aa vs f6a226f7 fresh trace diff: IDENTICAL (Compare-Object empty)
+
+== pin audit 944774aa / f6a226f7: tools/parity/fix12_pin_consistency_audit.py --repo-root . --build-dir work/fix12_r4/build
+verdict=FAIL pins: 39 checked, 22 stale/missing
+  r15: entries=598 ticks=153 hash=c187ff5fc44a2794 bytes=37580 sha256=2791dec3a3edcf854ee04bccd9aeecc5eaca9dc3e6d97d5486ee05b2df0a3766
+  r15_seed12345: entries=598 ticks=153 hash=607f895985e17c6e bytes=37580 sha256=04fa197db80f2e0dddeb8dded07db9689999c49b26a2e278d05b30f8cc4dd5d0
+  p20: records=770 body=768 bytes=106429 sha256=bedc572fca28e4a4699008bdecaed336174f25def9463efdc2b0bd3694b12ed2 deterministic=True
+  stale pin locations:
+     6 tests/gameplay/test_main_game_session_scenario.cpp
+     2 tests/gameplay/test_story_script_runner.cpp
+     2 tests/parity/test_p20_agent47_scoring_flow_audit.py
+     2 tests/playthrough/CMakeLists.txt
+     1 tests/playthrough/test_playthrough.cpp
+     3 tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp
+     1 tests/ps4_app/test_runtime_engine.cpp
+     1 tests/ps4_app/test_runtime_real_flow.cpp
+     4 tools/parity/p20_agent47_scoring_flow_audit.py
+
+== fix12d original-exe fade/AchieveEnding audit on owner tree (agent-49 tool, capstone+pefile installed)
+exe sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064
+checks: 22/22 passed, 0 failed; RESULT: PASS (see round3_fix12d_exe_audit.json)
+
+== committed r15 trace on owner f6a226f7 (analysis/gameplay/r15_full_round_trace.txt, blob deae821092658e32c3f8a9b7c324ca8c5928bcbd)
+601 lines = 597 entries + scenario/ticks/states/hash; hash a6ce4727d645f155; 1 HideCoinUI row; script_completed before 8 result-effect rows
+=> stale vs fresh 598 entries / hash c187ff5fc44a2794 / 2 HideCoinUI rows (decoded CS_EVENT_010_00 count=2)

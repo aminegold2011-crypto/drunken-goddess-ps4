@@ -1,0 +1,212 @@
+{
+  "checks": [
+    {
+      "actual": "exec20/export35, exec41/export36",
+      "detail": "agent-49 decoded command spec",
+      "expected": "2 HideCoinUI at exec20/export35 + exec41/export36",
+      "id": "spec_hidecoin_ui_count",
+      "ok": true
+    },
+    {
+      "actual": "2",
+      "detail": "scoring.cpp plan_battle_coin_flow",
+      "expected": "2",
+      "id": "scoring_hidecoin_ui_count",
+      "ok": true
+    },
+    {
+      "actual": "1 [line369(seq368)]",
+      "detail": "committed r15 trace BustBartender HideCoinUI rows",
+      "expected": "2",
+      "id": "trace_hidecoin_ui_rows",
+      "ok": false
+    },
+    {
+      "actual": "9: seq363 script_completed before seq364 script_command (ShowOverkillBonus); seq363 script_completed before seq365 script_command (AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin); seq363 script_completed before seq366 victory_coin (base=800 coins=1600 resolved=true unresolved=); seq363 script_completed before seq367 add_coin (amount=1600 coin=0->1600); ... (+5 more)",
+      "detail": "result-script effects must precede script_completed",
+      "expected": "0 effect rows after script_completed",
+      "id": "trace_script_effect_ordering",
+      "ok": false
+    },
+    {
+      "actual": "hash/ticks/sequence consistent",
+      "detail": "FNV-1a 64 over entry lines",
+      "expected": "hash/ticks/sequence consistent",
+      "id": "trace_hash_self_consistent",
+      "ok": true
+    },
+    {
+      "actual": "present",
+      "detail": "",
+      "expected": "suppress_decoded_ending_script_effects = ending_id != 1",
+      "id": "ending_effects_suppressed_f7",
+      "ok": true
+    },
+    {
+      "actual": "lambdas=2 calls=2",
+      "detail": "",
+      "expected": ">=2 on_script_aborted lambdas and >=2 run_script abort call sites",
+      "id": "distinct_abort_routing_a28",
+      "ok": true
+    },
+    {
+      "actual": "header=no cpp=no",
+      "detail": "",
+      "expected": "on_executed body hook in SessionContext (header+cpp)",
+      "id": "script_body_before_completed_a34",
+      "ok": false
+    },
+    {
+      "actual": "absent",
+      "detail": "",
+      "expected": "apply_round_progress_to_saved_profile/restore_saved_progress in search_runtime",
+      "id": "saved_progress_writeback_a9_a17",
+      "ok": false
+    }
+  ],
+  "decoded_spec": {
+    "bytes": 386660,
+    "canonical_sha256": "9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3",
+    "path": "C:\\dgps4-a46\\work\\fix12_r4\\owner\\reports\\evidence\\fix12\\agent-49\\fix12_script_command_spec.json",
+    "scripts": {
+      "CS_Battle_Draw": {
+        "exec_total": 48,
+        "hide_coin_ui": [
+          {
+            "exec_index": 30,
+            "export_index": 27
+          }
+        ],
+        "key_counts": {
+          "AddCoinBattleWin": 1,
+          "Dialogue": 2,
+          "FadeIn": 2,
+          "FadeOut": 2,
+          "HideCoinUI": 1,
+          "PlayFamAnim": 3,
+          "RemoveAllGlasses": 1,
+          "RestartMainGame": 1,
+          "SetBGMVolume": 1,
+          "Wait": 5
+        },
+        "non_comment": 27
+      },
+      "CS_Battle_GameOver": {
+        "exec_total": 19,
+        "hide_coin_ui": [],
+        "key_counts": {
+          "AchieveEnding": 1,
+          "FadeIn": 1,
+          "HideEnding": 1,
+          "SetBGMVolume": 1,
+          "ShowEnding": 1,
+          "Wait": 1
+        },
+        "non_comment": 7
+      },
+      "CS_Battle_Lose": {
+        "exec_total": 19,
+        "hide_coin_ui": [],
+        "key_counts": {
+          "Dialogue": 1,
+          "FadeOut": 1,
+          "PlayFamAnim": 1,
+          "RemoveAllGlasses": 1,
+          "SetBGMVolume": 2,
+          "StartSearchMode": 1,
+          "Wait": 1
+        },
+        "non_comment": 14
+      },
+      "CS_Battle_Win": {
+        "exec_total": 103,
+        "hide_coin_ui": [
+          {
+            "exec_index": 53,
+            "export_index": 126
+          }
+        ],
+        "key_counts": {
+          "AddCoinBattleWin": 1,
+          "Dialogue": 2,
+          "FadeIn": 4,
+          "FadeOut": 2,
+          "HideCoinUI": 1,
+          "HideOverkillBonus": 1,
+          "If": 6,
+          "PlayFamAnim": 1,
+          "RemoveAllGlasses": 1,
+          "SetBGMVolume": 5,
+          "ShowLevelUp": 1,
+          "StartSearchMode": 3,
+          "StopEffectImmediate": 1,
+          "TiltBoard": 1,
+          "Wait": 6
+        },
+        "non_comment": 62
+      },
+      "CS_EVENT_010_00": {
+        "exec_total": 57,
+        "hide_coin_ui": [
+          {
+            "exec_index": 20,
+            "export_index": 35
+          },
+          {
+            "exec_index": 41,
+            "export_index": 36
+          }
+        ],
+        "key_counts": {
+          "AddCoinBattleWin": 1,
+          "Dialogue": 9,
+          "FadeIn": 2,
+          "FadeOut": 2,
+          "HideCoinUI": 2,
+          "HideOverkillBonus": 1,
+          "If": 1,
+          "PlayFamAnim": 5,
+          "RemoveAllGlasses": 1,
+          "SetBGMVolume": 2,
+          "ShowLevelUp": 1,
+          "StartSearchMode": 1,
+          "StopEffectImmediate": 1,
+          "TiltBoard": 1,
+          "Wait": 4
+        },
+        "non_comment": 39
+      },
+      "CS_EVENT_020_00": {
+        "exec_total": 63,
+        "hide_coin_ui": [],
+        "key_counts": {
+          "Dialogue": 7,
+          "FadeOut": 1,
+          "PlayFamAnim": 1,
+          "SetBGMVolume": 2,
+          "Wait": 6
+        },
+        "non_comment": 40
+      }
+    },
+    "sha256": "c8fca01ea3700adcdd0fce3654a292f392524a62d7c49844ae10a0364b96cf97"
+  },
+  "passed": 5,
+  "r15_trace": {
+    "bytes": 37533,
+    "computed_hash": "a6ce4727d645f155",
+    "declared_hash": "a6ce4727d645f155",
+    "entries": 597,
+    "hash_ok": true,
+    "path": "C:\\dgps4-a46\\work\\fix12_r4\\owner\\analysis\\gameplay\\r15_full_round_trace.txt",
+    "sequence_ok": true,
+    "sha256": "c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606",
+    "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+    "ticks": "153",
+    "ticks_ok": true
+  },
+  "repo_root": "C:\\dgps4-a46\\work\\fix12_r4\\owner",
+  "schema": "dgps4.fix12.agent46.integration_audit/1",
+  "total": 9,
+  "verdict": "FAIL"
+}

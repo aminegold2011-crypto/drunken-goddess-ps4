@@ -164,3 +164,32 @@ Blueprint variable values / persistent frame state / latent stack restoration, a
   timeline / `PopCoin` chain) are invoked at runtime by a mechanism not visible in package NameMaps or the exe
   (e.g. a dynamic/native dispatch outside these artifacts) is **unresolved**; no static caller was found.
 - No PS4 hardware or live original-game capture was used. Nothing here is a console PASS.
+
+## Round 3 (2027-01-01) - owner-head verification (`944774aa`/`f6a226f7`), preview merge `016debea`, static integration audit
+
+Derived verification artifacts only (no original game bytes). Host: Windows RDP a46, g++ 14.2.0 (C:/mingw64),
+CMake + Ninja Release, `DG_BUILD_TESTS=ON`. Owner head `agent-20/fix12` `f6a226f7` (merged a6 retry-save state
+machine on top of `944774aa` fix12c merge). Preview branch `a46/preview-fix12` `016debea` = `f6a226f7` +
+`78cc11b1` (fix12d) + `60d3b6b2` (a28), resolving the single `tests/event_runtime/test_event_router.cpp`
+conflict by keeping both test blocks. See the round-3 section of `reports/helpers/fix12-agent-46.md` for
+defects D1-D7, the merge matrix and BLOCKED items.
+
+| file | bytes | sha256 |
+|---|---:|---|
+| `round3_fix12d_exe_audit.json` | 14404 | `7340231d32b21ea9c679fb7884c82fd0bcd25a3bdf9563e6a01c3b78caad85aa` |
+| `round3_fresh_r15_preview_016debea.txt` | 38182 | `ddcb2a0793dbd40fa968bc49497b86cceb58215e9d44d0618be978d17db7a5e8` |
+| `round3_integration_audit_a17.json` | 6580 | `6f8967845eb5659d0a756c5a9f919453568ea472fb796236eaba0c4732703eab` |
+| `round3_integration_audit_a28.json` | 6579 | `edca40f6a2f5076ccf48602dc65a5f9367a352a0b61ea075b7ac8b32d6744898` |
+| `round3_integration_audit_a34.json` | 6183 | `8e2c19ba934b798ff033f6813d9435355129e69a9c28b41021ebfb05c6d769d8` |
+| `round3_integration_audit_fix12d.json` | 6589 | `59a60333fc55bead0c2adc91707473b76da9f8c0c236d19f1adc072eb181057c` |
+| `round3_integration_audit_preview_016debea.json` | 6545 | `6ec0cc938fc5b7ae4dcd0aca46d49573e76c3d8563c80f5b956baf695a9abd92` |
+| `round3_integration_audit_preview_fresh.json` | 6540 | `cd159019c8a3c6e1f19e725cfadaf3570a7774b5d27964544f55e5e1a3eaff9b` |
+| `round3_merge_tree_conflicts.json` | 12963 | `de1fcd1432657e59cf11195021cfde86e0a17f381bd2b980137c3f327a56252c` |
+| `round3_owner_f6a226f7_verification.txt` | 10279 | `f69f22e21637da149be1e8601850253d17c5585556b42c4448b759c8bd1d5f68` |
+| `round3_pin_audit_owner_f6a226f7.json` | 20561 | `3fde8a99d099c3fef317ac54c3c572e59bc9a4c048406e2c0fbbcf28a4caad8d` |
+| `round3_pin_audit_preview_016debea.json` | 20561 | `b914f7bb38f2336aeeb15e0a1adfeda92b8e0fd8a2b5af2e1d523488c89e7d5d` |
+| `round3_preview_016debea_verification.txt` | 9694 | `4f700f15fb13cb9d9342afc069c1af897065c8ee4f16c406e03af8d723e3dd71` |
+
+Tool and test (on `agent-46/help-fix12`):
+- `tools/parity/fix12_agent46_integration_audit.py` 17548 B sha256 `fd8771f6fedc3504febf9133bddb94b3b818fea463e3af171aa7bdaa2cd1831c`
+- `tests/parity/test_fix12_agent46_integration_audit.py` 10224 B sha256 `4b51d5d6b7a4011a70231c7ada1f2c5c2db9e82158daea8356430d2a682f9d7e`
