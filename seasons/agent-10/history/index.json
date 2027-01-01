@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-10",
   "branch": "agent-10/session-log",
-  "latest": "20270101T052604Z-sesd305e",
-  "updated_at": "2027-01-01T05:26:05Z",
+  "latest": "20270101T060910Z-sesd303f",
+  "updated_at": "2027-01-01T06:09:11Z",
   "seasons": [
     {
       "id": "20261231T134054Z-sesd33ab",
@@ -144,6 +144,20 @@
       "json": "history/20270101T052604Z-sesd305e.json",
       "md_bytes": 1471609,
       "json_bytes": 1591142
+    },
+    {
+      "id": "20270101T060910Z-sesd303f",
+      "archived_at": "2027-01-01T06:09:10Z",
+      "session_id": "ses_d303f755dffePc3v4P9QI994i6",
+      "title": "PS4 crash fix on tam11",
+      "reason": "free_limit_replace",
+      "run_id": "53094354152",
+      "session_updated": "2027-01-01T06:09:09Z",
+      "message_count": 211,
+      "md": "history/20270101T060910Z-sesd303f.md",
+      "json": "history/20270101T060910Z-sesd303f.json",
+      "md_bytes": 1767630,
+      "json_bytes": 1887780
     }
   ]
 }
