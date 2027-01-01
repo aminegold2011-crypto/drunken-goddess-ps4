@@ -15,6 +15,11 @@
 #   2. readelf checks -> drunken_goddess.elf + readelf-header.txt +
 #      drunken_goddess.imports.txt (DT_NEEDED + undefined imports; asserts the
 #      s12 entry `main` and PS4 service imports are present).
+#   2b. fix06 PS4 closure/no-mock gate (scripts/ps4/ci/fix06_ps4_closure_gate.sh):
+#      runs the independent ELF symbol audit, CMake link-closure audit and
+#      default-gameplay-path audit; fails the build if Memory*/Synthetic*/
+#      Mock*/run_full_round_scenario code or host-only harness code remains in
+#      the PS4 closure, and writes fix06-ps4-closure-audit.{json,md}.
 #   3. create-fself -> drunken_goddess.oelf + drunken_goddess.eboot.bin
 #      (fSELF magic 4f 15 3d 1d) with readoelf header capture.
 #   4. Stage eboot.bin + sce_sys/param.sfo + clean-room icon0.png +
@@ -319,6 +324,15 @@ if [[ "$RENDER_GNM" == ON ]]; then
         || die "$elf does not import sceGnmSubmitAndFlipCommandBuffers (GNM backend missing)"
 fi
 
+log "running fix06 PS4 closure / no-mock gate"
+bash "$SCRIPT_DIR/fix06_ps4_closure_gate.sh" \
+    --repo "$(native "$REPO_ROOT")" \
+    --elf "$(native "$elf")" \
+    --build-dir "$(native "$CMAKE_BUILD_DIR")" \
+    --out-dir "$(native "$OUT_DIR")" \
+    --python "$PYTHON_BIN" \
+    || die "fix06 PS4 closure/no-mock gate failed (see $OUT_DIR/fix06-ps4-closure-audit.md)"
+
 oelf_tmp="$BUILD_ROOT/drunken_goddess.oelf"
 eboot_tmp="$BUILD_ROOT/eboot.bin"
 create_fself="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
@@ -485,6 +499,9 @@ checksum_files=(
     drunken_goddess.readelf-header.txt
     drunken_goddess.oelf-header.txt
     drunken_goddess.imports.txt
+    fix06-ps4-closure-audit.json
+    fix06-ps4-closure-audit.md
+    fix06-audit-tests.log
     drunken_goddess.pkg-build.txt
     build-info.txt
 )
