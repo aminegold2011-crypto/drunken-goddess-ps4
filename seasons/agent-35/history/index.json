@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-35",
   "branch": "agent-35/session-log",
-  "latest": "20270101T043920Z-sesd308e",
-  "updated_at": "2027-01-01T04:39:21Z",
+  "latest": "20270101T051953Z-sesd3069",
+  "updated_at": "2027-01-01T05:19:55Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -130,6 +130,20 @@
       "json": "history/20270101T043920Z-sesd308e.json",
       "md_bytes": 1455900,
       "json_bytes": 1535057
+    },
+    {
+      "id": "20270101T051953Z-sesd3069",
+      "archived_at": "2027-01-01T05:19:53Z",
+      "session_id": "ses_d306999beffepFhZ8ndaUxka5o",
+      "title": "PS4 crash and DGRS/BCS parity",
+      "reason": "task_complete:fix10",
+      "run_id": "53089662830",
+      "session_updated": "2027-01-01T05:18:48Z",
+      "message_count": 197,
+      "md": "history/20270101T051953Z-sesd3069.md",
+      "json": "history/20270101T051953Z-sesd3069.json",
+      "md_bytes": 1034341,
+      "json_bytes": 1112033
     }
   ]
 }
