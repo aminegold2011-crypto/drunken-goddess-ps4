@@ -1,0 +1,87 @@
+{
+  "helper": "agent-35",
+  "task": "fix12d",
+  "round": 2,
+  "generated_utc": "2027-01-01T10:42:09Z",
+  "reviewed_commits": {
+    "agent-50/help-fix12d_1cd37630": "1cd37630d48b46493ce258a077dc7e6c8223f1ca",
+    "agent-60/fix12d_44e5afe3_identical_src_tests": true,
+    "agent-60/fix12d_78cc11b1": "78cc11b119aa4f264c32bc23896a5927ba70bac7",
+    "owner_head_agent-20/fix12": "f6a226f79b36752053781daa6dfc04982862a1cf"
+  },
+  "verified_resolution_stack_on_f6a226f7": {
+    "worktree": "work/fix12d-a35-r2-src",
+    "commits": [
+      "d2ca26b3 a50 r2 dc30afe6 cherry-pick",
+      "77e4ca7b a11 bb4b8fa6 cherry-pick",
+      "e863c98d a49 r4 38df488e cherry-pick (test_event_router.cpp conflict resolved as union)",
+      "5cc53d9f a49 72ea8a2f tick-agnostic bridge dedup pin (round.ticks > 0)",
+      "6d240cf7 a50 1cd37630 cherry-pick",
+      "6fdc603b unify handle_wb_gameover_navigation (superset F5 trace + a6 retry_state projection + 1cd37630 pending_script_effects clear) and delegate GameOverState",
+      "251e99a0 LP assertions 3->0 + fix12_pin_consistency_audit --refresh + playthrough session_trace_hash -> c187ff5fc44a2794"
+    ],
+    "tip": "251e99a0",
+    "results": {
+      "session_tests": "61/61 passed, 0 failed checks",
+      "ctest": "204/204 passed",
+      "a23_probe_v2": {"checks": 61, "passed": 61, "failed": 0},
+      "full_round_trace": {"entries": 598, "ticks": 153, "hash": "c187ff5fc44a2794", "file_sha256": "ddcb2a0793dbd40fa968bc49497b86cceb58215e9d44d0618be978d17db7a5e8", "byte_identical_to_f6a226f7_base": true},
+      "full_round_seed12345": {"hash": "607f895985e17c6e", "file_sha256": "18d1e3493efb8af6f7a5a2b9df64e5a2b7b221c315410a67c04291d75a1f495b", "byte_identical_to_f6a226f7_base": true},
+      "playthrough_cli": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load",
+      "p15_ending_closure_check": "check OK self_digest=sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540 states=22 next_links=10 imports=54 ending_scripts=11 exe=verified"
+    }
+  },
+  "owner_head_f6a226f7_base": {
+    "session_tests": "55/57 passed, 8 failed checks (stale pins 597/a6ce4727d645f155/581e1b878bc2cfbb vs actual 598/c187ff5fc44a2794/607f895985e17c6e)",
+    "trace": {"entries": 598, "ticks": 153, "hash": "c187ff5fc44a2794", "seed12345_hash": "607f895985e17c6e"}
+  },
+  "naive_merge_simulation_f6a226f7_x_78cc11b1": {
+    "worktree": "work/fix12d-a35-merge60",
+    "merge_commit": "f14e9c7b",
+    "conflict": "tests/event_runtime/test_event_router.cpp (both branches appended tests at EOF; resolved as union)",
+    "session_tests": "57/61 passed, 13 failed checks",
+    "failures": {
+      "lp_3_vs_0": 5,
+      "stale_pins": 8
+    },
+    "semantic_defect": "auto-merged handle_wb_gameover_navigation (used by Ending_01/Ending_02 Retry) lacks a6 retry_state->reset_progress_for_new_game projection present only in GameOverState inline block (merge60 main_game_session.cpp:3012-3031)"
+  },
+  "mutation_test_1cd37630_clear": {
+    "mutation": "remove the 2 ctx.pending_script_effects.clear(); lines in handle_wb_gameover_navigation (r2-src lines 2890/2910)",
+    "result_unmutated_restored": "61/61 passed, 0 failed checks",
+    "result_mutated": "60/61 passed, 7 failed checks (fix12d_f7_retry_title_clears_pending_ending_effects: 4x stale hide_widget WB_Ending got 1 vs 0; later-ending checks got 1 vs 0 hide during new run and 2 vs 1 after second ending)"
+  },
+  "completeness_audit": {
+    "open_level_by_soft_object_ptr_sites_in_src": 2,
+    "both_in_handle_wb_gameover_navigation": true,
+    "decoded_scripts_total": 126,
+    "scripts_with_ending_effect_commands": 46,
+    "scripts_with_ending_achieve_show_hide_pattern": 11,
+    "ending_scripts": [
+      "Battle/CS_Battle_GameOver",
+      "Event/EVENT_100/CS_EVENT_100_00",
+      "Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+      "Event/EVENT_END03/CS_EVENT_END03_00",
+      "Event/EVENT_END05/CS_EVENT_END05_00",
+      "Event/EVENT_END06/CS_EVENT_END06_00",
+      "Event/EVENT_END07/CS_EVENT_END07_01",
+      "Event/EVENT_END08/CS_EVENT_END08_00",
+      "Event/EVENT_END09/CS_EVENT_END09_00",
+      "Event/EVENT_END10/CS_EVENT_END10_00"
+    ],
+    "original_umg_evidence": {
+      "WB_GameOver.On Retry ubergraph entry": 3956,
+      "WB_GameOver.On Title ubergraph entry": 4116,
+      "OpenLevelBySoftObjectPtr count in WB_GameOver lift": 2,
+      "retry_level": "LV_Sandbox_MainGame (absolute=true) @L1494",
+      "title_level": "Boot (absolute=true, From=Menu?) @L1594"
+    }
+  },
+  "pin_refresh": {
+    "pins_checked": 39,
+    "stale_before": 22,
+    "stale_after": 0,
+    "values": {"r15_entries": 598, "r15_hash": "c187ff5fc44a2794", "seed12345_hash": "607f895985e17c6e", "playthrough_session_trace_hash": "c187ff5fc44a2794", "cli_records": 770, "cli_body_records": 768},
+    "advisory_agent21_reference_flow_stale": 5
+  }
+}

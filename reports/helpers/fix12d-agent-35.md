@@ -342,3 +342,262 @@ Python 3.12.10. Preview build dir `work/fix12d-a35-build`.
   (PENDING); PS4 console execution/rendering and live original runtime capture
   of ending visuals/audio remain BLOCKED (no hardware/capture harness). No
   console PASS is claimed.
+
+## Round 2 (resumed helper 2027-01-01 ~10:10Z-10:45Z) — adversarial cross-review of a50 `1cd37630` + merge check against owner head `f6a226f7`
+
+### Summary (round 2)
+
+Resumed as fix12d helper (watchdog auto-offered help). During this round
+`origin/agent-60/fix12d` appeared at `78cc11b1` (rebased on `c73d1677`) while
+the owner integration head `origin/agent-20/fix12` is at `f6a226f7`
+(fix12c/a48 LP recompute + a6 retry-save state machine). I did not duplicate
+a33/a55's integrated-preview work; instead I independently cross-reviewed
+a50's new commit `1cd37630` (byte-identical to owner-branch `44e5afe3`),
+simulated the naive merge `f6a226f7 x 78cc11b1`, mutation-tested the new
+fix, audited pending-effect clearing across every exit and decoded ending
+script, and verified a clean resolution stack on `f6a226f7` (worktree
+`work/fix12d-a35-r2-src` @ `251e99a0`): session 61/61, ctest 204/204, a23
+probe v2 61/61, full-round traces byte-identical to `f6a226f7` base,
+p15 original-exe check OK. The naive merge is RED (13 failed checks) and
+silently drops a6's retry_state projection on Ending_01/Ending_02 Retry.
+
+### Findings (round 2)
+
+#### R2-1. Owner head `f6a226f7` itself is RED on stale pins (CONFIRMED)
+
+Base worktree `work/fix12d-a35-r2-base` @ `f6a226f7` built cleanly
+(`work/fix12d-a35-r2-base-build`), `dg_gameplay_session_tests.exe`:
+`Summary: 55/57 tests passed, 8 failed checks`:
+- `test_story_script_runner.cpp:639/642`: expects 597 / `a6ce4727d645f155`,
+  actual 598 / `c187ff5fc44a2794`.
+- `test_main_game_session_scenario.cpp:84/85/106/119/217/220`: expects
+  597 / `a6ce4727d645f155` / last line / 597 / `581e1b878bc2cfbb`, actual
+  598 / `c187ff5fc44a2794` / new last line / 598 / `607f895985e17c6e`.
+- Fresh `dg_gameplay_session_trace.exe full_round`: ticks=153, 598 entries,
+  `hash=c187ff5fc44a2794`; `--seed 12345` -> `hash=607f895985e17c6e`.
+- `fix12_pin_consistency_audit.py` on base stack: 39 pins checked, 22
+  stale/missing; after `--refresh`: 39 checked, 0 stale, 5 advisory
+  agent-21 reference-flow pins remain stale (non-blocking; ctest passes).
+Evidence: `reports/evidence/fix12d/agent-35/round2/base_session_tests_f6a226f7.txt`,
+`pin_audit_before_refresh.json`, `pin_audit_after_refresh.json`.
+
+#### R2-2. `origin/agent-60/fix12d` @ `78cc11b1` is based on `c73d1677`, not `f6a226f7` (CONFIRMED)
+
+`78cc11b1` history: `c73d1677` -> `dfe93b3e` (a50 r2 `dc30afe6`) ->
+`a3e4b39f` (a11 `bb4b8fa6`) -> `85e0c238` (a49 r4 `38df488e`) ->
+`44e5afe3` (a50 `1cd37630`) -> `78cc11b1` (a49 tick-agnostic bridge pin
+`72ea8a2f` equivalent + tool/evidence/report). It lacks all of `f6a226f7`:
+a6 retry-save state machine (`retry_save_state.{h,cpp}`, retry_state
+projection in GameOverState, story_runner retry commands, tests/evidence),
+fix12c/a48 LP recompute (`MemoryProgressService::reset_progress_for_new_game`
+now sets LP=MaxLP from the DT level row; XP 0 -> LP 0) and fix12c evidence.
+`44e5afe3` src/tests diff vs `1cd37630` is empty (identical content).
+
+#### R2-3. Naive merge `f6a226f7 x 78cc11b1` compiles but fails 13 checks (CONFIRMED)
+
+Merge simulation in `work/fix12d-a35-merge60` (merge commit `f14e9c7b`):
+only content conflict is `tests/event_runtime/test_event_router.cpp` (both
+branches append tests at EOF; resolved as union: close HEAD's last TEST_CASE
+with `}` then keep a49's ending fade/dedup tests). Build OK;
+`dg_gameplay_session_tests.exe`: `Summary: 57/61 tests passed, 13 failed checks`:
+- 3x LP `3` vs `0` at `test_story_script_runner.cpp:1363` inside the new
+  `fix12d_f7_retry_title_clears_pending_ending_effects` (Retry cases
+  Ending_01/Ending_02/GameOver; base a6 ResetProgressForNewGame recomputes
+  LP=0, matching base `test_main_game_session_results.cpp:709`).
+- 2x LP at `test_main_game_session_results.cpp:2502/2508`
+  (`get_lp()==3` got 0; trace `reset_progress_for_new_game ... lp=3` not
+  found, actual `lp=0`).
+- 8 stale pin checks as in R2-1.
+Evidence: `merge60_session_tests.txt`.
+
+#### R2-4. Naive merge silently drops a6 retry_state projection on Ending_01/Ending_02 Retry (CONFIRMED by code audit)
+
+Auto-merge leaves a50's `handle_wb_gameover_navigation` (used by
+Ending01State/Ending02State `handle_game_event`) WITHOUT the a6 block
+`if (ctx.retry_state && ctx.retry_state->engaged) { ... rs.reset_progress_for_new_game();
+ctx.retry_continue_flag_1b7 = rs.byte_1b7; ctx.retry_block_flag_1d4 = rs.byte_1d4;
+ctx.retry_block_flag_1b5 = rs.byte_1b5; ctx.record("retry_reset_state", ...) }`
+which exists only in GameOverState's inline retry block
+(`work/fix12d-a35-merge60/src/gameplay/main_game_session.cpp:3012-3031`).
+So Ending_01/02 Retry skips the recovered retry-state projection and trace
+while existing tests (a6's GameOver test, a50's nav test) still pass.
+Resolution in my verified stack: single shared handler with superset F5
+trace strings + a6 projection (helper lines 2842-2869) + `1cd37630`
+`pending_script_effects.clear()` (lines 2890/2910); GameOverState keeps F5
+script/choice gating and delegates at line 3031 (`6fdc603b`).
+
+#### R2-5. Verified resolution stack on `f6a226f7` (`work/fix12d-a35-r2-src` @ `251e99a0`)
+
+Commits on top of `f6a226f7`: `d2ca26b3` (dc30afe6) -> `77e4ca7b`
+(bb4b8fa6) -> `e863c98d` (38df488e; test_event_router.cpp conflict resolved
+as union) -> `5cc53d9f` (72ea8a2f tick-agnostic bridge pin) -> `6d240cf7`
+(1cd37630) -> `6fdc603b` (unify WB_GameOver nav handler with a6 projection
++ clear; delegate GameOverState) -> `251e99a0` (LP 3->0 test rebase + pin
+refresh + playthrough session hash pin).
+Verified results (`work/fix12d-a35-r2-build`):
+- `dg_gameplay_session_tests.exe`: `Summary: 61/61 tests passed, 0 failed checks`
+  (`restored_session_tests.txt`, which is the post-restore run after the
+  mutation test).
+- `ctest --output-on-failure -j 4`: `100% tests passed, 0 tests failed out of 204`
+  (`ctest_r2_after_refresh.txt`).
+- `fix12_pin_consistency_audit.py --refresh`: 39 checked, 0 stale; refreshed
+  r15/p20 to 598 / `c187ff5fc44a2794` / seed `607f895985e17c6e`; manual
+  playthrough `session_trace_hash` pin -> `c187ff5fc44a2794`
+  (`tests/playthrough/test_playthrough.cpp:153`; not covered by the audit
+  tool) and CLI regex `records=770 body_records=768` -> ctest 204/204.
+  Playthrough CLI actual: `ok=1 records=770 body_records=768 final_tick=2795
+  final_screen=load`.
+- `dg_gameplay_session_trace.exe full_round` and `--seed 12345`: byte-identical
+  to `f6a226f7` base (line diff empty); sha256
+  `ddcb2a0793dbd40fa968bc49497b86cceb58215e9d44d0618be978d17db7a5e8`
+  (full_round) and `18d1e3493efb8af6f7a5a2b9df64e5a2b7b221c315410a67c04291d75a1f495b`
+  (seed 12345); 598 entries / ticks=153 / `c187ff5fc44a2794` and `607f895985e17c6e`.
+- a23 lifecycle probe v2 against r2 build (probe copy in temp with removed
+  `ProgressSnapshot::initial_lp`, which a48/fix12c removed from the API):
+  `summary {"checks": 61, "passed": 61, "failed": 0}`; log has 6 F7 PASS and
+  8 F5 PASS lines (`a23_probe_v2_r2.json`, `a23_probe_v2_r2.log`).
+- `python tools/gameplay/p15_agent34_ending_closure.py --check --exe
+  C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  --verify-exe`: `[p15-a34] check OK self_digest=sha256:d6fdbdba3e3d554d89018107840971a2ecc85a9705d660f49ab50e74d85fe540
+  states=22 next_links=10 imports=54 ending_scripts=11 exe=verified`
+  (`p15_ending_closure_r2.txt`). Original exe: 151,393,064 B, sha256
+  `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+
+#### R2-6. Mutation test proves `1cd37630` clear is real and covered (CONFIRMED)
+
+In `work/fix12d-a35-r2-src` I removed the two
+`ctx.pending_script_effects.clear();` lines in
+`handle_wb_gameover_navigation` (lines 2890/2910), rebuilt only
+`dg_gameplay_session_tests`, and ran it: `Summary: 60/61 tests passed, 7
+failed checks` — `fix12d_f7_retry_title_clears_pending_ending_effects` fails
+with stale `hide_widget WB_Ending` got 1 vs 0 at
+`test_story_script_runner.cpp:1370` x4 (Ending_01 Retry/Title, GameOver
+Retry/Title; Ending_02 queues nothing because decoded effects are
+suppressed), plus later-ending checks `:1388` got 1 vs 0, `:1392` got 1 vs 0,
+`:1394` got 2 vs 1 (`mutation_no_clears_session.txt`). Restored
+(`git checkout -- src/gameplay/main_game_session.cpp`), rebuilt -> 61/61, 0
+failed checks (`restored_session_tests.txt`). This matches a50's probe claim
+(1 stale hide before -> 0 after).
+
+#### R2-7. Completeness audit: pending-effect clearing across exits and scripts (CONFIRMED, with forward-looking note)
+
+- `git grep` over `src` in r2 stack: the only two
+  `open_level_by_soft_object_ptr` calls are the retry and title branches of
+  `handle_wb_gameover_navigation` (both set `ctx.level_exited = true` then
+  `ctx.pending_script_effects.clear()` then `sm.request_clear()`). Other
+  `request_clear()` sites (core placeholder states, boot_sequence, CheerState
+  bust transition `main_game_session.cpp:2231`) are same-level transitions,
+  not level exits. `ctx.level_exited` is set only at those two nav sites and
+  reset in `MapEntryState::on_enter` (`:1345`).
+- `apply_script_effects_due()` is called at the end of
+  `SessionContext::apply_script_execution_effects` (`:932`) and reached every
+  tick via `MainGameSession::pump` (`current_seconds = machine.elapsed()`)
+  and the enter/run paths; `pending_script_effects` is also cleared when the
+  script runner is null/replaced (`:804/:810`). The original UE semantics
+  support dropping old-run queued effects on nav: `analysis/ui/umg_bytecode_lift.json`
+  WB_GameOver `On Retry` (ubergraph entry 3956) -> L1252 ResetProgressForNewGame
+  -> L1324 AsyncSaveData -> L1466 GetRetryOpenLevelOptions -> L1494
+  `OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame, true, options)`; `On Title`
+  (entry 4116) -> L1594 `OpenLevelBySoftObjectPtr(Boot, true, "From=Menu?")`;
+  lift count `OpenLevelBySoftObjectPtr: 2`. Absolute travel tears down the old
+  level's WB_Ending/WB_GameOver widgets and latent script actions, so the
+  queued CS_Battle_GameOver HideEnding (Wait(2.0)+WaitNext auto-advance) from
+  the old run must not fire in the new run. Confidence: bytecode call
+  confirmed; engine teardown semantics inferred; live capture BLOCKED.
+- Decoded script audit (`analysis/gameplay/event_scripts_decoded.json`, 126
+  scripts): 46 scripts contain ending-effect command classes; 11 carry the
+  AchieveEnding/ShowEnding/.../HideEnding pattern, all with
+  `AchieveEnding -> ShowEnding -> FadeIn -> SetBGMVolume -> Wait -> WaitNext
+  -> HideEnding`: `Battle/CS_Battle_GameOver` (orders 5/7/8/11/13(Wait 2.0)/15(WaitNext)/18(HideEnding))
+  plus `CS_EVENT_100_00`, `CS_EVENT_CHALLENGE_100_00`, `CS_EVENT_END03_00`,
+  `CS_EVENT_END05_00`, `CS_EVENT_END06_00`, `CS_EVENT_END07_01`,
+  `CS_EVENT_END08_00`, `CS_EVENT_END09_00`, `CS_EVENT_END10_00`. Current
+  MainGameSession only runs `CS_Battle_GameOver` (Ending_01 sync; Ending_02
+  suppressed), so the other 10 are not yet wired (round-1 Q2 residual). When
+  they are wired, the same single chokepoint (`handle_wb_gameover_navigation`)
+  covers their queued HideEnding **if** the exit goes through WB_GameOver
+  Retry/Title or the same helper; if a future growth-screen/event-script flow
+  exits the level through another path, that path must clear
+  `pending_script_effects` too (forward-looking audit note, not a current
+  defect). Also note CS_Battle_Win/Draw and event scripts queue FadeIn/Out and
+  SetBGMVolume behind waits; those are meant to stay on the session clock
+  within the level and are not cleared by same-level transitions.
+- Evidence: `decoded_ending_effects_audit.txt`.
+
+### Changes (round 2)
+
+- Appended this round-2 section to `reports/helpers/fix12d-agent-35.md`.
+- Added derived evidence under `reports/evidence/fix12d/agent-35/round2/`
+  (17 files, ~380 KB): `round2_summary.json`, base/merge/mutation/restored
+  session test logs, ctest before/after logs, pin audit before/after JSON,
+  full-round and seed-12345 traces for base and r2 stack, a23 probe v2
+  JSON/log, p15 check output, decoded ending-effects audit.
+- No product code was changed on this branch. Preview/verification worktrees
+  (local only): `work/fix12d-a35-r2-src` @ `251e99a0`,
+  `work/fix12d-a35-r2-base` @ `f6a226f7`, `work/fix12d-a35-merge60` @
+  `f14e9c7b`; builds `work/fix12d-a35-r2-build`, `-r2-base-build`,
+  `-merge60-build`.
+- Updated `.agent/progress/fix12d-agent-35.md`.
+
+### Verification (round 2)
+
+All commands run from `C:\dgps4-a35` with MinGW g++ 14.2.0 / CMake / Ninja,
+`-DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DDG_CXX_STANDARD=20`:
+- `cmake --build work\fix12d-a35-r2-build -j 8` -> OK.
+- `ctest --test-dir work\fix12d-a35-r2-build --output-on-failure -j 4` ->
+  `100% tests passed, 0 tests failed out of 204` (after pin refresh).
+- `work\fix12d-a35-r2-build\bin\dg_gameplay_session_tests.exe` -> 61/61, 0
+  failed checks; mutation run -> 60/61, 7 failed checks.
+- `work\fix12d-a35-r2-base-build\bin\dg_gameplay_session_tests.exe` -> 55/57,
+  8 failed checks (stale pins on `f6a226f7` itself).
+- `work\fix12d-a35-merge60-build\bin\dg_gameplay_session_tests.exe` -> 57/61,
+  13 failed checks (naive f6a226f7 x 78cc11b1 merge).
+- `python work\fix12d-a35-r2-src\tools\parity\fix12_pin_consistency_audit.py
+  --repo-root work\fix12d-a35-r2-src --build-dir work\fix12d-a35-r2-build
+  --refresh` -> 39 checked, 0 stale/missing; 5 advisory agent-21 pins stale.
+- `python work\fix12d-a35-r2-src\tools\gameplay\p15_agent34_ending_closure.py
+  --check --exe <original exe> --verify-exe` -> check OK ... exe=verified.
+- a23 probe v2 via `run_probe.ps1` (temp copy, `ProgressSnapshot::initial_lp`
+  line removed) -> 61/61 checks passed.
+- `git ls-remote origin refs/heads/agent-60/fix12d ...` -> `78cc11b1`
+  (appeared during this round); `origin/agent-20/fix12` still `f6a226f7`;
+  `agent-50/help-fix12d` still `4eb2e871`.
+- `#fix12d`: posted plan, R2-1..R2-7 findings; background `read --to-me`
+  timed out after 200 s (slow fleet-talk), so no incoming DM was read this
+  round; no unresolved DM known.
+
+### Handoff / Next steps (round 2)
+
+- **Owner agent-60 / integrators (a33, a55)**: land fix12d on the CURRENT
+  owner head `f6a226f7` (do not ship `78cc11b1` as-is; it is `c73d1677`-based):
+  1. Cherry-pick/apply `dc30afe6` (a50 r2), `bb4b8fa6` (a11), `38df488e` (a49
+     r4), `72ea8a2f`/`78cc11b1` bridge tick-agnostic pin, `1cd37630`/`44e5afe3`
+     (a50 pending-effects clear + F2 polarity checks); resolve
+     `tests/event_runtime/test_event_router.cpp` as union (bp commands test +
+     ending fade/dedup tests).
+  2. Unify WB_GameOver nav: one `handle_wb_gameover_navigation` shared by
+     GameOverState (after F5 script/choice gating) and Ending01/Ending02,
+     keeping the superset F5 trace strings, adding a6's `retry_state` engaged
+     projection (`reset_progress_for_new_game` + `retry_*` mirrors +
+     `retry_reset_state` trace) and `ctx.pending_script_effects.clear()`
+     before `sm.request_clear()` in both retry and title branches; remove the
+     inline duplicate (my r2 commit `6fdc603b` is the exact reference).
+  3. Rebase a50 test LP assertions 3 -> 0: `test_story_script_runner.cpp`
+     `c.retry ? 0 : 1`; `test_main_game_session_results.cpp` `get_lp()==0`
+     and trace detail `K[40] @1252 lp=0`.
+  4. Refresh pins: `fix12_pin_consistency_audit.py --refresh` ->
+     598 / `c187ff5fc44a2794` / seed `607f895985e17c6e`; update
+     `tests/playthrough/test_playthrough.cpp` `session_trace_hash` ->
+     `c187ff5fc44a2794`; CLI regex `records=770 body_records=768`.
+  5. Expected green: ctest 204/204, session 61/61, a23 probe 61/61,
+     full_round trace identical to `f6a226f7` base (`ddcb2a07...`), p15
+     `exe=verified`.
+- **a50**: your `1cd37630` fix and test are sound (mutation-verified); only
+  the test LP expectations and the missing a6 retry_state projection in the
+  Ending_01/02 path need the rebase above.
+- **Still open / unchanged**: removal of T29 evidence row + `enter_ending`
+  hook (a32/owner), T28 UI screen_manager legacy, Ending_02 `CS_EVENT_100_00`
+  + ShowGrowthScreen (Q2), WB_Ending_Kari `Delay(5.0)` timing collapse, future
+  ending-script exit paths must call the pending-effects clear if not via
+  WB_GameOver Retry/Title. PS4 console and live original runtime capture
+  remain BLOCKED; no console PASS claimed.
