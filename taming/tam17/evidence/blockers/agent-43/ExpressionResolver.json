@@ -1,0 +1,4115 @@
+{
+ "schema": "tam17-il-loss-blocker-audit/1",
+ "type": "Reception.Controllers.ExpressionResolver",
+ "file": "Reception/Controllers/ExpressionResolver.cs",
+ "raw388": {
+  "path": "C:\\taming\\raw388\\Reception\\Controllers\\ExpressionResolver.cs",
+  "sha256": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+  "bytes": 118755
+ },
+ "wave3_baseline_file": {
+  "path": "baseline_src\\Reception\\Controllers\\ExpressionResolver.cs",
+  "sha256": "3f6e91ed24bf85b9f41f016461a78ce8ecefe35b2ee3e2ebb786337bf0e75d3c",
+  "bytes": 118755,
+  "identical_to_raw388": true
+ },
+ "ilspy_all": {
+  "path": "C:\\taming\\ilspy_all\\Reception.Controllers\\ExpressionResolver.cs",
+  "sha256": "11c634e6cc03258ab3b01e0f3c8459ad7c1f09ef6c935e42e6fd8f31466a5fd6",
+  "bytes": 118806
+ },
+ "baseline_csharp": {
+  "path": "Reception/Controllers/ExpressionResolver.cs",
+  "lines": 3513,
+  "bytes": 118755,
+  "method_count": 43,
+  "error_total": 288,
+  "errors_by_method": {
+   "GetTokens_SpermSplashed_B2:1598-1804": 43,
+   "ResolveCurrent:2267-2930": 38,
+   "GetMasturbationRotationToken:3297-3367": 21,
+   "ExpressionResolver:3369-3511": 20,
+   "GetTokens_EroZoneTormented:648-740": 16,
+   "GetSexRotationToken:3237-3295": 10,
+   "GetSubmissionLevel:18-53": 8,
+   "GetTokens_TouchRefusal:873-942": 8,
+   "GetTokens_Refusal:3019-3113": 8,
+   "GetRotationMode:3151-3235": 8,
+   "GetTokens_GuestService:1218-1307": 7,
+   "GetTokens_GuestServiceMasturbation:1309-1468": 6,
+   "GetOutfitExpressionCategory:1092-1167": 5,
+   "GetTokens_Detected:1470-1518": 5,
+   "GetTokens_SpermSplashed:1559-1596": 5,
+   "GetTokens_WorkFocus:148-206": 4,
+   "GetTokens_OrderReceived:208-313": 4,
+   "GetTokens_ShamefulOrder:315-385": 4,
+   "GetTokens_ShamefulOrderStop:387-426": 4,
+   "GetTokens_ShamefulPose:428-481": 4,
+   "GetTokens_BodyTouched:483-564": 4,
+   "GetTokens_EroZoneTouched:566-646": 4,
+   "GetTokens_Inserted:742-811": 4,
+   "GetTokens_Removed:813-871": 4,
+   "GetTokens_UndressedHidden:944-1020": 4,
+   "GetTokens_UndressedVisible:1022-1090": 4,
+   "GetTokens_PlayerMasturbatingBehind:1520-1557": 4,
+   "GetTokens_B2_Default:2177-2237": 4,
+   "HasAnyDetectedGuest:2932-2959": 4,
+   "HasAnyGuestInStep3:2961-2988": 4,
+   "ResolveGuestServiceContextFromState:2990-3017": 4,
+   "GetTokens_OutfitExposed:1169-1198": 3,
+   "GetTokens_WorkDisturbed:1200-1216": 3,
+   "GetTokens_B2:2155-2175": 3,
+   "DetermineB2ContextFromState:2239-2265": 2,
+   "IsShamefulPoseState:3115-3149": 2,
+   "GetSubmissionLevelForGuestTouching:70-90": 1,
+   "GetArousalLevel:92-108": 1,
+   "GetOrgasmStage:110-132": 1
+  },
+  "error_codes_by_method": {
+   "GetSubmissionLevel:18-53": {
+    "CS0019": 8
+   },
+   "GetSubmissionLevelForGuestTouching:70-90": {
+    "CS0030": 1
+   },
+   "GetArousalLevel:92-108": {
+    "CS0019": 1
+   },
+   "GetOrgasmStage:110-132": {
+    "CS0019": 1
+   },
+   "GetTokens_WorkFocus:148-206": {
+    "CS0030": 4
+   },
+   "GetTokens_OrderReceived:208-313": {
+    "CS0030": 4
+   },
+   "GetTokens_ShamefulOrder:315-385": {
+    "CS0030": 4
+   },
+   "GetTokens_ShamefulOrderStop:387-426": {
+    "CS0030": 4
+   },
+   "GetTokens_ShamefulPose:428-481": {
+    "CS0030": 4
+   },
+   "GetTokens_BodyTouched:483-564": {
+    "CS0030": 4
+   },
+   "GetTokens_EroZoneTouched:566-646": {
+    "CS0030": 4
+   },
+   "GetTokens_EroZoneTormented:648-740": {
+    "CS0030": 16
+   },
+   "GetTokens_Inserted:742-811": {
+    "CS0030": 4
+   },
+   "GetTokens_Removed:813-871": {
+    "CS0030": 4
+   },
+   "GetTokens_TouchRefusal:873-942": {
+    "CS0030": 6,
+    "CS1061": 2
+   },
+   "GetTokens_UndressedHidden:944-1020": {
+    "CS0030": 4
+   },
+   "GetTokens_UndressedVisible:1022-1090": {
+    "CS0030": 4
+   },
+   "GetOutfitExpressionCategory:1092-1167": {
+    "CS0019": 2,
+    "CS0030": 3
+   },
+   "GetTokens_OutfitExposed:1169-1198": {
+    "CS0019": 1,
+    "CS1510": 1,
+    "CS1061": 1
+   },
+   "GetTokens_WorkDisturbed:1200-1216": {
+    "CS0030": 3
+   },
+   "GetTokens_GuestService:1218-1307": {
+    "CS0030": 7
+   },
+   "GetTokens_GuestServiceMasturbation:1309-1468": {
+    "CS0019": 2,
+    "CS0030": 4
+   },
+   "GetTokens_Detected:1470-1518": {
+    "CS0030": 4,
+    "CS1061": 1
+   },
+   "GetTokens_PlayerMasturbatingBehind:1520-1557": {
+    "CS0030": 4
+   },
+   "GetTokens_SpermSplashed:1559-1596": {
+    "CS0030": 5
+   },
+   "GetTokens_SpermSplashed_B2:1598-1804": {
+    "CS0030": 40,
+    "CS0019": 3
+   },
+   "GetTokens_B2:2155-2175": {
+    "CS0030": 3
+   },
+   "GetTokens_B2_Default:2177-2237": {
+    "CS0030": 4
+   },
+   "DetermineB2ContextFromState:2239-2265": {
+    "CS0019": 1,
+    "CS0030": 1
+   },
+   "ResolveCurrent:2267-2930": {
+    "CS0030": 34,
+    "CS0019": 4
+   },
+   "HasAnyDetectedGuest:2932-2959": {
+    "CS0266": 2,
+    "CS0023": 1,
+    "CS0030": 1
+   },
+   "HasAnyGuestInStep3:2961-2988": {
+    "CS0266": 2,
+    "CS0023": 1,
+    "CS0030": 1
+   },
+   "ResolveGuestServiceContextFromState:2990-3017": {
+    "CS0266": 2,
+    "CS0023": 1,
+    "CS0030": 1
+   },
+   "GetTokens_Refusal:3019-3113": {
+    "CS0030": 6,
+    "CS1061": 2
+   },
+   "IsShamefulPoseState:3115-3149": {
+    "CS0019": 1,
+    "CS0030": 1
+   },
+   "GetRotationMode:3151-3235": {
+    "CS0266": 4,
+    "CS0023": 2,
+    "CS0019": 1,
+    "CS0030": 1
+   },
+   "GetSexRotationToken:3237-3295": {
+    "CS1510": 3,
+    "CS1061": 2,
+    "CS0019": 3,
+    "CS0030": 2
+   },
+   "GetMasturbationRotationToken:3297-3367": {
+    "CS0019": 13,
+    "CS0030": 8
+   },
+   "ExpressionResolver:3369-3511": {
+    "CS0030": 20
+   }
+  },
+  "errors_unassigned": 0,
+  "markers": {
+   "il_comments": 382,
+   "ndi": 159,
+   "mnf": 2,
+   "hard": 0,
+   "notimpl": 0
+  },
+  "marker_text": {
+   "note_total": 159,
+   "note_categories": {
+    "unmanaged_memory_load": 149,
+    "not_implemented_instruction": 5,
+    "indirect_jump": 3,
+    "method_not_found_address": 2
+   },
+   "method_not_found_text_occurrences": 2,
+   "il_comment_lines": 382,
+   "ndi_text_occurrences": 159,
+   "hard_markers": 0,
+   "notimplemented": 0,
+   "throw_new": 0,
+   "todo_fixme": 0,
+   "unsafe_subtractbyteoffset": 16,
+   "unsafe_as": 33,
+   "nint_null": 0,
+   "nint_this": 0
+  }
+ },
+ "ilspy_all_csharp": {
+  "path": "C:\\taming\\ilspy_all\\Reception.Controllers\\ExpressionResolver.cs",
+  "lines": 3512,
+  "bytes": 115294,
+  "method_count": 43,
+  "error_total": 0,
+  "errors_by_method": {},
+  "error_codes_by_method": {},
+  "errors_unassigned": 0,
+  "markers": {
+   "il_comments": 382,
+   "ndi": 159,
+   "mnf": 2,
+   "hard": 0,
+   "notimpl": 0
+  },
+  "marker_text": {
+   "note_total": 159,
+   "note_categories": {
+    "unmanaged_memory_load": 149,
+    "not_implemented_instruction": 5,
+    "indirect_jump": 3,
+    "method_not_found_address": 2
+   },
+   "method_not_found_text_occurrences": 2,
+   "il_comment_lines": 382,
+   "ndi_text_occurrences": 159,
+   "hard_markers": 0,
+   "notimplemented": 0,
+   "throw_new": 0,
+   "todo_fixme": 0,
+   "unsafe_subtractbyteoffset": 16,
+   "unsafe_as": 33,
+   "nint_null": 0,
+   "nint_this": 0
+  }
+ },
+ "raw388_csharp_marker_text": {
+  "note_total": 159,
+  "note_categories": {
+   "unmanaged_memory_load": 149,
+   "not_implemented_instruction": 5,
+   "indirect_jump": 3,
+   "method_not_found_address": 2
+  },
+  "method_not_found_text_occurrences": 2,
+  "il_comment_lines": 382,
+  "ndi_text_occurrences": 159,
+  "hard_markers": 0,
+  "notimplemented": 0,
+  "throw_new": 0,
+  "todo_fixme": 0,
+  "unsafe_subtractbyteoffset": 16,
+  "unsafe_as": 33,
+  "nint_null": 0,
+  "nint_this": 0
+ },
+ "baseline_error_codes": {
+  "CS0030": 220,
+  "CS0019": 41,
+  "CS0266": 10,
+  "CS1061": 8,
+  "CS0023": 5,
+  "CS1510": 4
+ },
+ "csharp_breakdown": {
+  "methods_total_parsed": 43,
+  "il_loss_marker_methods": {
+   "count": 31,
+   "errors": 250,
+   "ndi_calls": 159,
+   "il_comments": 317
+  },
+  "type_comment_only_methods": {
+   "count": 11,
+   "errors": 38,
+   "il_comments": 65,
+   "with_errors": [
+    {
+     "name": "GetSubmissionLevelForGuestTouching",
+     "lines": [
+      70,
+      90
+     ],
+     "errors": 1,
+     "il_comments": 1
+    },
+    {
+     "name": "GetArousalLevel",
+     "lines": [
+      92,
+      108
+     ],
+     "errors": 1,
+     "il_comments": 3
+    },
+    {
+     "name": "GetOrgasmStage",
+     "lines": [
+      110,
+      132
+     ],
+     "errors": 1,
+     "il_comments": 3
+    },
+    {
+     "name": "GetOutfitExpressionCategory",
+     "lines": [
+      1092,
+      1167
+     ],
+     "errors": 5,
+     "il_comments": 14
+    },
+    {
+     "name": "GetTokens_GuestServiceMasturbation",
+     "lines": [
+      1309,
+      1468
+     ],
+     "errors": 6,
+     "il_comments": 14
+    },
+    {
+     "name": "HasAnyDetectedGuest",
+     "lines": [
+      2932,
+      2959
+     ],
+     "errors": 4,
+     "il_comments": 4
+    },
+    {
+     "name": "HasAnyGuestInStep3",
+     "lines": [
+      2961,
+      2988
+     ],
+     "errors": 4,
+     "il_comments": 4
+    },
+    {
+     "name": "ResolveGuestServiceContextFromState",
+     "lines": [
+      2990,
+      3017
+     ],
+     "errors": 4,
+     "il_comments": 4
+    },
+    {
+     "name": "IsShamefulPoseState",
+     "lines": [
+      3115,
+      3149
+     ],
+     "errors": 2,
+     "il_comments": 4
+    },
+    {
+     "name": "GetSexRotationToken",
+     "lines": [
+      3237,
+      3295
+     ],
+     "errors": 10,
+     "il_comments": 13
+    }
+   ]
+  },
+  "shape_clean_methods": {
+   "count": 1,
+   "errors": 0,
+   "with_errors": []
+  },
+  "errors_unassigned": 0
+ },
+ "csharp_unassigned_errors_detail": [],
+ "mnf_address_csharp_context": {
+  "180552BE0": {
+   "csharp_occurrences": 2,
+   "by_enclosing_method": {
+    "GetTouchExpressionCategory:1806-2051": 1,
+    "GetB2ContextForTouch:2053-2153": 1
+   }
+  }
+ },
+ "il_verdict_breakdown": {
+  "il_loss_blocked_methods": 31,
+  "warnings_only_methods": 0,
+  "no_notes_methods": 12,
+  "by_detail": {
+   "il_loss_blocked": 29,
+   "no_notes": 12,
+   "mnf_only_recoverable_with_HYPOTHESIS": 2
+  }
+ },
+ "method_not_found_address_xref": {
+  "180552BE0": {
+   "raw388_files": 6,
+   "raw388_occurrences": 12,
+   "top_files": [
+    {
+     "path": "Reception/Data/TouchPoseTable.cs",
+     "count": 5,
+     "recovered_clean_override": false,
+     "recovered_in": []
+    },
+    {
+     "path": "Reception/Controllers/CommandExecutor.cs",
+     "count": 2,
+     "recovered_clean_override": false,
+     "recovered_in": []
+    },
+    {
+     "path": "Reception/Controllers/ExpressionResolver.cs",
+     "count": 2,
+     "recovered_clean_override": false,
+     "recovered_in": []
+    },
+    {
+     "path": "Reception/Controllers/SuspicionCalc.cs",
+     "count": 1,
+     "recovered_clean_override": true,
+     "recovered_in": [
+      "Assembly-CSharp"
+     ]
+    },
+    {
+     "path": "Reception/UI/CommandBox.cs",
+     "count": 1,
+     "recovered_clean_override": false,
+     "recovered_in": []
+    },
+    {
+     "path": "WRMY/Lobby/HStatus.cs",
+     "count": 1,
+     "recovered_clean_override": false,
+     "recovered_in": []
+    }
+   ],
+   "recovered_files": [
+    {
+     "path": "Reception/Controllers/SuspicionCalc.cs",
+     "count": 1,
+     "recovered_in": [
+      "Assembly-CSharp"
+     ]
+    }
+   ]
+  }
+ },
+ "il_dump": {
+  "path": "il\\ExpressionResolver.il",
+  "sha256": "4021b1e1763b34511b44fad78e36172767c46548b05e82228727ad5f1b71f4e8",
+  "bytes": 227425,
+  "lines": 9469,
+  "methods_total": 43,
+  "methods_with_notes": 31,
+  "methods_without_notes": 12,
+  "note_calls_total": 166,
+  "note_categories_total": {
+   "unmanaged_memory_load": 149,
+   "warning_non_empty_stack_at_method_end": 7,
+   "not_implemented_instruction": 5,
+   "indirect_jump": 3,
+   "method_not_found_address": 2
+  },
+  "methods_not_matched_in_csharp_names": [
+   "ExpressionResolver::.cctor"
+  ],
+  "worst_methods": [
+   {
+    "name": "ExpressionResolver::ResolveCurrent",
+    "rva": "0x1046c0",
+    "code_size": 5069,
+    "instructions": 1386,
+    "note_calls": 79,
+    "note_categories": {
+     "unmanaged_memory_load": 78,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-198), the output could be wrong!"
+    ],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 78
+   },
+   {
+    "name": "ExpressionResolver::.cctor",
+    "rva": "0x106a78",
+    "code_size": 1277,
+    "instructions": 369,
+    "note_calls": 27,
+    "note_categories": {
+     "unmanaged_memory_load": 26,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-250), the output could be wrong!"
+    ],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 26
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_Refusal",
+    "rva": "0x105e84",
+    "code_size": 662,
+    "instructions": 177,
+    "note_calls": 9,
+    "note_categories": {
+     "unmanaged_memory_load": 8,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+    ],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 8
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_TouchRefusal",
+    "rva": "0x101fb8",
+    "code_size": 435,
+    "instructions": 127,
+    "note_calls": 9,
+    "note_categories": {
+     "unmanaged_memory_load": 8,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+    ],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 8
+   },
+   {
+    "name": "ExpressionResolver::GetMasturbationRotationToken",
+    "rva": "0x106878",
+    "code_size": 497,
+    "instructions": 133,
+    "note_calls": 7,
+    "note_categories": {
+     "unmanaged_memory_load": 4,
+     "not_implemented_instruction": 2,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+    ],
+    "not_implemented": [
+     "Not implemented instruction: \"imul edi\"",
+     "Not implemented instruction: \"imul edi\""
+    ],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 4
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_Detected",
+    "rva": "0x102f54",
+    "code_size": 319,
+    "instructions": 85,
+    "note_calls": 4,
+    "note_categories": {
+     "unmanaged_memory_load": 3,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-A0), the output could be wrong!"
+    ],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 3
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_GuestService",
+    "rva": "0x102894",
+    "code_size": 576,
+    "instructions": 145,
+    "note_calls": 3,
+    "note_categories": {
+     "unmanaged_memory_load": 2,
+     "indirect_jump": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 1,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 2
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_OutfitExposed",
+    "rva": "0x10272c",
+    "code_size": 212,
+    "instructions": 60,
+    "note_calls": 3,
+    "note_categories": {
+     "unmanaged_memory_load": 2,
+     "indirect_jump": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 1,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 2
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_B2",
+    "rva": "0x104364",
+    "code_size": 169,
+    "instructions": 39,
+    "note_calls": 2,
+    "note_categories": {
+     "unmanaged_memory_load": 1,
+     "indirect_jump": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 1,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_EroZoneTormented",
+    "rva": "0x1019cc",
+    "code_size": 598,
+    "instructions": 151,
+    "note_calls": 2,
+    "note_categories": {
+     "unmanaged_memory_load": 1,
+     "warning_non_empty_stack_at_method_end": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [
+     "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+    ],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::DetermineB2ContextFromState",
+    "rva": "0x1045b8",
+    "code_size": 249,
+    "instructions": 67,
+    "note_calls": 1,
+    "note_categories": {
+     "not_implemented_instruction": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [
+     "Not implemented instruction: \"sbb eax,eax\""
+    ],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 0
+   },
+   {
+    "name": "ExpressionResolver::GetB2ContextForTouch",
+    "rva": "0x103fe8",
+    "code_size": 878,
+    "instructions": 227,
+    "note_calls": 1,
+    "note_categories": {
+     "method_not_found_address": 1
+    },
+    "method_not_found_addresses": [
+     "180552BE0"
+    ],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 0
+   },
+   {
+    "name": "ExpressionResolver::GetRotationMode",
+    "rva": "0x1062e0",
+    "code_size": 1060,
+    "instructions": 277,
+    "note_calls": 1,
+    "note_categories": {
+     "not_implemented_instruction": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [
+     "Not implemented instruction: \"sbb eax,eax\""
+    ],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 0
+   },
+   {
+    "name": "ExpressionResolver::GetSubmissionLevel",
+    "rva": "0x10084c",
+    "code_size": 267,
+    "instructions": 76,
+    "note_calls": 1,
+    "note_categories": {
+     "not_implemented_instruction": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [
+     "Not implemented instruction: \"imul ecx\""
+    ],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 0
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_B2_Default",
+    "rva": "0x10441c",
+    "code_size": 399,
+    "instructions": 98,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_BodyTouched",
+    "rva": "0x101538",
+    "code_size": 550,
+    "instructions": 133,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_EroZoneTouched",
+    "rva": "0x10176c",
+    "code_size": 594,
+    "instructions": 143,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_Inserted",
+    "rva": "0x101c30",
+    "code_size": 446,
+    "instructions": 109,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_OrderReceived",
+    "rva": "0x100df4",
+    "code_size": 746,
+    "instructions": 182,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_PlayerMasturbatingBehind",
+    "rva": "0x1030a0",
+    "code_size": 247,
+    "instructions": 63,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_Removed",
+    "rva": "0x101dfc",
+    "code_size": 432,
+    "instructions": 106,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_ShamefulOrder",
+    "rva": "0x1010ec",
+    "code_size": 467,
+    "instructions": 117,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_ShamefulOrderStop",
+    "rva": "0x1012cc",
+    "code_size": 243,
+    "instructions": 62,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_ShamefulPose",
+    "rva": "0x1013cc",
+    "code_size": 351,
+    "instructions": 87,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_SpermSplashed",
+    "rva": "0x1031a4",
+    "code_size": 265,
+    "instructions": 68,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_SpermSplashed_B2",
+    "rva": "0x1032bc",
+    "code_size": 1334,
+    "instructions": 353,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_UndressedHidden",
+    "rva": "0x102178",
+    "code_size": 559,
+    "instructions": 135,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_UndressedVisible",
+    "rva": "0x1023b4",
+    "code_size": 451,
+    "instructions": 110,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_WorkDisturbed",
+    "rva": "0x10280c",
+    "code_size": 124,
+    "instructions": 32,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTokens_WorkFocus",
+    "rva": "0x100c54",
+    "code_size": 403,
+    "instructions": 99,
+    "note_calls": 1,
+    "note_categories": {
+     "unmanaged_memory_load": 1
+    },
+    "method_not_found_addresses": [],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 1
+   },
+   {
+    "name": "ExpressionResolver::GetTouchExpressionCategory",
+    "rva": "0x103800",
+    "code_size": 2009,
+    "instructions": 506,
+    "note_calls": 1,
+    "note_categories": {
+     "method_not_found_address": 1
+    },
+    "method_not_found_addresses": [
+     "180552BE0"
+    ],
+    "warnings": [],
+    "not_implemented": [],
+    "indirect_calls": 0,
+    "indirect_jumps": 0,
+    "unknown_call_targets": 0,
+    "unmanaged_loads": 0
+   }
+  ]
+ },
+ "il_methods": [
+  {
+   "name": "ExpressionResolver::GetSubmissionLevel",
+   "rva": "0x10084c",
+   "header_size": 12,
+   "code_size": 267,
+   "instructions": 76,
+   "note_calls": 1,
+   "note_categories": {
+    "not_implemented_instruction": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [
+    "Not implemented instruction: \"imul ecx\""
+   ],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Not implemented instruction: \"imul ecx\""
+    }
+   ],
+   "call_count": 1,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "not_implemented_instruction": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::ConvertCategory",
+   "rva": "0x100964",
+   "header_size": 12,
+   "code_size": 102,
+   "instructions": 28,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetSubmissionLevelForGuestTouching",
+   "rva": "0x1009d8",
+   "header_size": 12,
+   "code_size": 154,
+   "instructions": 41,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 1,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetArousalLevel",
+   "rva": "0x100a80",
+   "header_size": 12,
+   "code_size": 122,
+   "instructions": 35,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetOrgasmStage",
+   "rva": "0x100b08",
+   "header_size": 12,
+   "code_size": 193,
+   "instructions": 58,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetBlushLevel",
+   "rva": "0x100bd8",
+   "header_size": 12,
+   "code_size": 110,
+   "instructions": 32,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_WorkFocus",
+   "rva": "0x100c54",
+   "header_size": 12,
+   "code_size": 403,
+   "instructions": 99,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AC5]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AC5]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "3-3",
+    "1",
+    "3-1",
+    "1",
+    "3-1",
+    "4",
+    "3-1",
+    "1",
+    "3-3",
+    "1",
+    "1-1",
+    "1",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_OrderReceived",
+   "rva": "0x100df4",
+   "header_size": 12,
+   "code_size": 746,
+   "instructions": 182,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AC6]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AC6]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "Head2",
+    "2-1",
+    "3",
+    "Head1",
+    "3-3",
+    "1",
+    "5",
+    "Head1",
+    "3-2",
+    "4",
+    "Head1",
+    "3-2",
+    "2",
+    "Head1",
+    "3-2",
+    "2",
+    "1",
+    "Head2",
+    "2-1",
+    "3",
+    "Head1",
+    "3-2",
+    "5",
+    "Head1",
+    "1-2"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_ShamefulOrder",
+   "rva": "0x1010ec",
+   "header_size": 12,
+   "code_size": 467,
+   "instructions": 117,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AC7]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AC7]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "1",
+    "2-1",
+    "Head1",
+    "5",
+    "3-3",
+    "Head1",
+    "3",
+    "4",
+    "Head1",
+    "4",
+    "Close",
+    "2",
+    "1-4",
+    "Head2"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_ShamefulOrderStop",
+   "rva": "0x1012cc",
+   "header_size": 12,
+   "code_size": 243,
+   "instructions": 62,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AC8]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AC8]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "1",
+    "3-1",
+    "5",
+    "2",
+    "Head1",
+    "Close"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_ShamefulPose",
+   "rva": "0x1013cc",
+   "header_size": 12,
+   "code_size": 351,
+   "instructions": 87,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AC9]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AC9]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "1-1",
+    "1",
+    "1-3",
+    "1",
+    "3-1",
+    "3",
+    "3-3",
+    "5",
+    "4",
+    "2",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_BodyTouched",
+   "rva": "0x101538",
+   "header_size": 12,
+   "code_size": 550,
+   "instructions": 133,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6ACA]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6ACA]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "1",
+    "1-1",
+    "Head1",
+    "3",
+    "3-3",
+    "Head1",
+    "4",
+    "1-1",
+    "Head1",
+    "3",
+    "1-1",
+    "Head1",
+    "2",
+    "3-3",
+    "Head1",
+    "2",
+    "3-1",
+    "2",
+    "3-1",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_EroZoneTouched",
+   "rva": "0x10176c",
+   "header_size": 12,
+   "code_size": 594,
+   "instructions": 143,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6ACB]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6ACB]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "5",
+    "5-4",
+    "Head1",
+    "1",
+    "4",
+    "Head1",
+    "1",
+    "3-3",
+    "Head1",
+    "2-2",
+    "4",
+    "2-2",
+    "Head2",
+    "2-3",
+    "2",
+    "2-3",
+    "Head2",
+    "3",
+    "Head2",
+    "2",
+    "2-5",
+    "Head2"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_EroZoneTormented",
+   "rva": "0x1019cc",
+   "header_size": 12,
+   "code_size": 598,
+   "instructions": 151,
+   "note_calls": 2,
+   "note_categories": {
+    "unmanaged_memory_load": 1,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6ACC]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6ACC]"
+    },
+    {
+     "il": "IL_024c",
+     "text": "Warning: Method ends with non empty stack (-70), the output could be wrong!"
+    }
+   ],
+   "call_count": 4,
+   "user_strings": [
+    "Head3",
+    "4",
+    "5",
+    "Head1",
+    "5-3",
+    "1",
+    "Head1",
+    "1-4",
+    "1",
+    "1-5",
+    "1",
+    "Head2"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_Inserted",
+   "rva": "0x101c30",
+   "header_size": 12,
+   "code_size": 446,
+   "instructions": 109,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6ACD]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6ACD]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "2",
+    "3-3",
+    "1",
+    "3-2",
+    "1",
+    "1-2",
+    "3",
+    "3",
+    "3-3",
+    "3",
+    "3-2",
+    "3",
+    "5-2",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_Removed",
+   "rva": "0x101dfc",
+   "header_size": 12,
+   "code_size": 432,
+   "instructions": 106,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6ACE]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6ACE]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "3-2",
+    "5",
+    "1-2",
+    "5",
+    "3-2",
+    "1",
+    "1-2",
+    "5",
+    "Close",
+    "3",
+    "Close",
+    "3",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_TouchRefusal",
+   "rva": "0x101fb8",
+   "header_size": 12,
+   "code_size": 435,
+   "instructions": 127,
+   "note_calls": 9,
+   "note_categories": {
+    "unmanaged_memory_load": 8,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [v8 @ rbp_v1-19]",
+    "Unmanaged memory load: [v8 @ rbp_v1-1]",
+    "Unmanaged memory load: [v8 @ rbp_v1-11]",
+    "Unmanaged memory load: [v8 @ rbp_v1+F]",
+    "Unmanaged memory load: [v8 @ rbp_v1-49]",
+    "Unmanaged memory load: [v8 @ rbp_v1-39]",
+    "Unmanaged memory load: [v8 @ rbp_v1-29]",
+    "Unmanaged memory load: [v8 @ rbp_v1-19]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_0086",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-19]"
+    },
+    {
+     "il": "IL_0134",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-1]"
+    },
+    {
+     "il": "IL_0141",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-11]"
+    },
+    {
+     "il": "IL_014e",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1+F]"
+    },
+    {
+     "il": "IL_016c",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-49]"
+    },
+    {
+     "il": "IL_017d",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-39]"
+    },
+    {
+     "il": "IL_018a",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-29]"
+    },
+    {
+     "il": "IL_0197",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-19]"
+    },
+    {
+     "il": "IL_01a9",
+     "text": "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+    }
+   ],
+   "call_count": 11,
+   "user_strings": [
+    "2-5",
+    "1-5",
+    "Head2",
+    "2"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 8
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_UndressedHidden",
+   "rva": "0x102178",
+   "header_size": 12,
+   "code_size": 559,
+   "instructions": 135,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD0]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AD0]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "2-1",
+    "3",
+    "2-3",
+    "3",
+    "2-3",
+    "1",
+    "2-3",
+    "3",
+    "1-3",
+    "1",
+    "1-3",
+    "1",
+    "2-3",
+    "1",
+    "2-3",
+    "2",
+    "1-3",
+    "2",
+    "Head2"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_UndressedVisible",
+   "rva": "0x1023b4",
+   "header_size": 12,
+   "code_size": 451,
+   "instructions": 110,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD1]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AD1]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "2-1",
+    "3",
+    "1-1",
+    "3",
+    "1-2",
+    "3",
+    "2-3",
+    "1",
+    "1-2",
+    "1",
+    "1",
+    "2",
+    "Head2",
+    "1-4"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetOutfitExpressionCategory",
+   "rva": "0x102584",
+   "header_size": 12,
+   "code_size": 411,
+   "instructions": 105,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 1,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_OutfitExposed",
+   "rva": "0x10272c",
+   "header_size": 12,
+   "code_size": 212,
+   "instructions": 60,
+   "note_calls": 3,
+   "note_categories": {
+    "unmanaged_memory_load": 2,
+    "indirect_jump": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [
+    "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)"
+   ],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [v65 @ r8_v1+46FA68+v48 @ rax_v3*4]",
+    "Unmanaged memory load: [v7 @ rbp_v1-11]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0034",
+     "text": "Unmanaged memory load: [v65 @ r8_v1+46FA68+v48 @ rax_v3*4]"
+    },
+    {
+     "il": "IL_004e",
+     "text": "Indirect jump: v68 @ rcx_v3 (should have been resolved before IL gen)"
+    },
+    {
+     "il": "IL_0078",
+     "text": "Unmanaged memory load: [v7 @ rbp_v1-11]"
+    }
+   ],
+   "call_count": 3,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 2,
+    "indirect_jump": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_WorkDisturbed",
+   "rva": "0x10280c",
+   "header_size": 12,
+   "code_size": 124,
+   "instructions": 32,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD4]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AD4]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "Head3"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_GuestService",
+   "rva": "0x102894",
+   "header_size": 12,
+   "code_size": 576,
+   "instructions": 145,
+   "note_calls": 3,
+   "note_categories": {
+    "unmanaged_memory_load": 2,
+    "indirect_jump": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [
+    "Indirect jump: v107 @ rcx_v5 (should have been resolved before IL gen)"
+   ],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD5]",
+    "Unmanaged memory load: [v105 @ rdx_v3+46EEE4+context @ rdx (Reception.Data.GuestServiceContext)*4]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AD5]"
+    },
+    {
+     "il": "IL_0189",
+     "text": "Unmanaged memory load: [v105 @ rdx_v3+46EEE4+context @ rdx (Reception.Data.GuestServiceContext)*4]"
+    },
+    {
+     "il": "IL_01a3",
+     "text": "Indirect jump: v107 @ rcx_v5 (should have been resolved before IL gen)"
+    }
+   ],
+   "call_count": 4,
+   "user_strings": [
+    "5",
+    "5",
+    "3-3",
+    "Head1",
+    "3",
+    "3-3",
+    "Head1",
+    "3",
+    "3-3",
+    "Head1",
+    "3",
+    "4",
+    "Head1",
+    "1",
+    "1-1",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 2,
+    "indirect_jump": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_GuestServiceMasturbation",
+   "rva": "0x102ae0",
+   "header_size": 12,
+   "code_size": 1125,
+   "instructions": 284,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 1,
+   "user_strings": [
+    "2",
+    "5-1",
+    "5",
+    "Head1",
+    "4",
+    "3",
+    "Head1",
+    "5-4",
+    "1",
+    "Head1",
+    "5-1",
+    "3",
+    "Head1",
+    "5-5",
+    "4",
+    "5-1",
+    "5",
+    "5-4",
+    "3",
+    "Head1",
+    "4",
+    "3",
+    "Head1",
+    "5-4",
+    "1",
+    "Head1",
+    "5-4",
+    "1",
+    "Head1",
+    "1",
+    "4",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_Detected",
+   "rva": "0x102f54",
+   "header_size": 12,
+   "code_size": 319,
+   "instructions": 85,
+   "note_calls": 4,
+   "note_categories": {
+    "unmanaged_memory_load": 3,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [v6 @ rbp_v1+7]",
+    "Unmanaged memory load: [v6 @ rbp_v1-9]",
+    "Unmanaged memory load: [v6 @ rbp_v1+17]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-A0), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_00fc",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1+7]"
+    },
+    {
+     "il": "IL_0109",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-9]"
+    },
+    {
+     "il": "IL_0116",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1+17]"
+    },
+    {
+     "il": "IL_0135",
+     "text": "Warning: Method ends with non empty stack (-A0), the output could be wrong!"
+    }
+   ],
+   "call_count": 6,
+   "user_strings": [
+    "1",
+    "3-1",
+    "3",
+    "4",
+    "2",
+    "2-1",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 3
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_PlayerMasturbatingBehind",
+   "rva": "0x1030a0",
+   "header_size": 12,
+   "code_size": 247,
+   "instructions": 63,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD8]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AD8]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "1-2",
+    "1",
+    "3-2",
+    "1",
+    "5-2",
+    "2",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_SpermSplashed",
+   "rva": "0x1031a4",
+   "header_size": 12,
+   "code_size": 265,
+   "instructions": 68,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD9]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AD9]"
+    }
+   ],
+   "call_count": 3,
+   "user_strings": [
+    "1",
+    "5-2",
+    "Head1",
+    "3",
+    "5-1",
+    "2",
+    "2-1",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_SpermSplashed_B2",
+   "rva": "0x1032bc",
+   "header_size": 12,
+   "code_size": 1334,
+   "instructions": 353,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AD9]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0047",
+     "text": "Unmanaged memory load: [1829A6AD9]"
+    }
+   ],
+   "call_count": 3,
+   "user_strings": [
+    "1",
+    "1",
+    "6-3",
+    "2",
+    "6-2",
+    "1",
+    "4-4",
+    "1",
+    "5-2",
+    "1",
+    "2",
+    "5-2",
+    "1",
+    "4-4",
+    "3",
+    "5-1",
+    "4",
+    "5-2",
+    "4",
+    "4",
+    "Head1",
+    "2",
+    "2-1",
+    "6-1",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTouchExpressionCategory",
+   "rva": "0x103800",
+   "header_size": 12,
+   "code_size": 2009,
+   "instructions": 506,
+   "note_calls": 1,
+   "note_categories": {
+    "method_not_found_address": 1
+   },
+   "method_not_found_addresses": [
+    "180552BE0"
+   ],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0710",
+     "text": "Method not found @180552BE0"
+    }
+   ],
+   "call_count": 16,
+   "user_strings": [
+    "touch.finger_out",
+    "touch.ass_caress",
+    "touch.pussy_lick",
+    "touch.finger_tickle",
+    "touch.boobs_grab",
+    "touch.boobs_caress",
+    "touch.dick_back",
+    "touch.pussy_caress",
+    "touch.nipple_play",
+    "touch.dildo_torment",
+    "touch.spank",
+    "touch.finger_in",
+    "touch.neck_lick",
+    "touch.sex",
+    "touch.dildo_stop",
+    "touch.vibe_stop",
+    "touch.finger_torment",
+    "touch.face_in_ass",
+    "touch.vibe_torment",
+    "touch.dildo_in",
+    "touch.dildo_out",
+    "touch.vibe_attach",
+    "touch.smell_ass",
+    "touch.pussy_caress_c",
+    "touch.vibe_remove",
+    "touch.ass_grab"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "method_not_found_address": 1
+   },
+   "verdict_detail": "mnf_only_recoverable_with_HYPOTHESIS"
+  },
+  {
+   "name": "ExpressionResolver::GetB2ContextForTouch",
+   "rva": "0x103fe8",
+   "header_size": 12,
+   "code_size": 878,
+   "instructions": 227,
+   "note_calls": 1,
+   "note_categories": {
+    "method_not_found_address": 1
+   },
+   "method_not_found_addresses": [
+    "180552BE0"
+   ],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0344",
+     "text": "Method not found @180552BE0"
+    }
+   ],
+   "call_count": 15,
+   "user_strings": [
+    "touch.dildo_stop",
+    "touch.dildo_torment",
+    "touch.pussy_lick",
+    "touch.dildo_in",
+    "touch.vibe_stop",
+    "touch.vibe_attach",
+    "touch.vibe_torment",
+    "touch.vibe_remove",
+    "touch.dildo_out"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "method_not_found_address": 1
+   },
+   "verdict_detail": "mnf_only_recoverable_with_HYPOTHESIS"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_B2",
+   "rva": "0x104364",
+   "header_size": 12,
+   "code_size": 169,
+   "instructions": 39,
+   "note_calls": 2,
+   "note_categories": {
+    "unmanaged_memory_load": 1,
+    "indirect_jump": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [
+    "Indirect jump: v55 @ rcx_v5 (should have been resolved before IL gen)"
+   ],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [v53 @ rdx_v2+46DF30+ctx @ rdx (Reception.Data.B2Context)*4]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0012",
+     "text": "Unmanaged memory load: [v53 @ rdx_v2+46DF30+ctx @ rdx (Reception.Data.B2Context)*4]"
+    },
+    {
+     "il": "IL_002c",
+     "text": "Indirect jump: v55 @ rcx_v5 (should have been resolved before IL gen)"
+    }
+   ],
+   "call_count": 3,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1,
+    "indirect_jump": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_B2_Default",
+   "rva": "0x10441c",
+   "header_size": 12,
+   "code_size": 399,
+   "instructions": 98,
+   "note_calls": 1,
+   "note_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6ADE]"
+   ],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6ADE]"
+    }
+   ],
+   "call_count": 2,
+   "user_strings": [
+    "5-1",
+    "3",
+    "6-1",
+    "3",
+    "6-1",
+    "3",
+    "5-1",
+    "1",
+    "2",
+    "3",
+    "Head1",
+    "1-1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::DetermineB2ContextFromState",
+   "rva": "0x1045b8",
+   "header_size": 12,
+   "code_size": 249,
+   "instructions": 67,
+   "note_calls": 1,
+   "note_categories": {
+    "not_implemented_instruction": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [
+    "Not implemented instruction: \"sbb eax,eax\""
+   ],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_00bc",
+     "text": "Not implemented instruction: \"sbb eax,eax\""
+    }
+   ],
+   "call_count": 1,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "not_implemented_instruction": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::ResolveCurrent",
+   "rva": "0x1046c0",
+   "header_size": 12,
+   "code_size": 5069,
+   "instructions": 1386,
+   "note_calls": 79,
+   "note_categories": {
+    "unmanaged_memory_load": 78,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C8]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C5]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v582 @ rcx_v114 (Reception.Data.B2Context)*8]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v582 @ rcx_v114 (Reception.Data.B2Context)*8]",
+    "Unmanaged memory load: [v973 @ rdx_v51+18]",
+    "Unmanaged memory load: [v973 @ rdx_v51+2C]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+28]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v1112 @ rcx_v94 (Reception.Data.B2Context)*8]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v1112 @ rcx_v94 (Reception.Data.B2Context)*8]",
+    "Unmanaged memory load: [v1217 @ rdx_v45+18]",
+    "Unmanaged memory load: [v1217 @ rdx_v45+20]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+56]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+D0]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]",
+    "Unmanaged memory load: [v1106 @ r8_v32+18]",
+    "Unmanaged memory load: [v1106 @ r8_v32+20+v1113 @ rcx_v84 (Reception.Data.B2Context)*8]",
+    "Unmanaged memory load: [v1106 @ r8_v32+20+v1113 @ rcx_v84 (Reception.Data.B2Context)*8]",
+    "Unmanaged memory load: [v1740 @ rdx_v39+18]",
+    "Unmanaged memory load: [v1740 @ rdx_v39+2C]",
+    "Unmanaged memory load: [v6 @ rbp_v1+A0]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+54]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C6]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C6]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+64]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+E0]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+64]",
+    "Unmanaged memory load: [v2103 @ rax_v92 (System.Nullable`1<Reception.Data.ExpressionTokens>)+10]",
+    "Unmanaged memory load: [v2103 @ rax_v92 (System.Nullable`1<Reception.Data.ExpressionTokens>)+20]",
+    "Unmanaged memory load: [v2103 @ rax_v92 (System.Nullable`1<Reception.Data.ExpressionTokens>)+30]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C4]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C3]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [v6 @ rbp_v1+A8]",
+    "Unmanaged memory load: [1829A6AD5]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C8]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C7]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+84]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C2]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C3]",
+    "Unmanaged memory load: [v6 @ rbp_v1+10]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+55]",
+    "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]",
+    "Unmanaged memory load: [v6 @ rbp_v1-40]",
+    "Unmanaged memory load: [v6 @ rbp_v1-50]",
+    "Unmanaged memory load: [v6 @ rbp_v1-30]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+88]",
+    "Unmanaged memory load: [v6 @ rbp_v1-70]",
+    "Unmanaged memory load: [v6 @ rbp_v1-80]",
+    "Unmanaged memory load: [v6 @ rbp_v1-60]",
+    "Unmanaged memory load: [v6 @ rbp_v1-40]",
+    "Unmanaged memory load: [v6 @ rbp_v1-50]",
+    "Unmanaged memory load: [v6 @ rbp_v1-30]",
+    "Unmanaged memory load: [1829A6AD5]",
+    "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-198), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_005f",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]"
+    },
+    {
+     "il": "IL_0077",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]"
+    },
+    {
+     "il": "IL_00d7",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_00ff",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_0127",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_013f",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_01c2",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C8]"
+    },
+    {
+     "il": "IL_01ea",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C5]"
+    },
+    {
+     "il": "IL_0212",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]"
+    },
+    {
+     "il": "IL_023f",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]"
+    },
+    {
+     "il": "IL_026a",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]"
+    },
+    {
+     "il": "IL_028d",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v582 @ rcx_v114 (Reception.Data.B2Context)*8]"
+    },
+    {
+     "il": "IL_029d",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v582 @ rcx_v114 (Reception.Data.B2Context)*8]"
+    },
+    {
+     "il": "IL_02c2",
+     "text": "Unmanaged memory load: [v973 @ rdx_v51+18]"
+    },
+    {
+     "il": "IL_02e7",
+     "text": "Unmanaged memory load: [v973 @ rdx_v51+2C]"
+    },
+    {
+     "il": "IL_0352",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+28]"
+    },
+    {
+     "il": "IL_035e",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]"
+    },
+    {
+     "il": "IL_036a",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_042c",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]"
+    },
+    {
+     "il": "IL_0457",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]"
+    },
+    {
+     "il": "IL_047a",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v1112 @ rcx_v94 (Reception.Data.B2Context)*8]"
+    },
+    {
+     "il": "IL_048a",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+20+v1112 @ rcx_v94 (Reception.Data.B2Context)*8]"
+    },
+    {
+     "il": "IL_04af",
+     "text": "Unmanaged memory load: [v1217 @ rdx_v45+18]"
+    },
+    {
+     "il": "IL_04d4",
+     "text": "Unmanaged memory load: [v1217 @ rdx_v45+20]"
+    },
+    {
+     "il": "IL_05a4",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+56]"
+    },
+    {
+     "il": "IL_05cc",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]"
+    },
+    {
+     "il": "IL_05f1",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+D0]"
+    },
+    {
+     "il": "IL_0639",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]"
+    },
+    {
+     "il": "IL_065e",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]"
+    },
+    {
+     "il": "IL_066e",
+     "text": "Unmanaged memory load: [v1106 @ r8_v32+18]"
+    },
+    {
+     "il": "IL_06b4",
+     "text": "Unmanaged memory load: [v1106 @ r8_v32+20+v1113 @ rcx_v84 (Reception.Data.B2Context)*8]"
+    },
+    {
+     "il": "IL_06c4",
+     "text": "Unmanaged memory load: [v1106 @ r8_v32+20+v1113 @ rcx_v84 (Reception.Data.B2Context)*8]"
+    },
+    {
+     "il": "IL_06e9",
+     "text": "Unmanaged memory load: [v1740 @ rdx_v39+18]"
+    },
+    {
+     "il": "IL_070e",
+     "text": "Unmanaged memory load: [v1740 @ rdx_v39+2C]"
+    },
+    {
+     "il": "IL_0807",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1+A0]"
+    },
+    {
+     "il": "IL_0832",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+54]"
+    },
+    {
+     "il": "IL_085a",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]"
+    },
+    {
+     "il": "IL_089d",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]"
+    },
+    {
+     "il": "IL_08c5",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C6]"
+    },
+    {
+     "il": "IL_08ec",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]"
+    },
+    {
+     "il": "IL_0914",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C6]"
+    },
+    {
+     "il": "IL_093b",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+64]"
+    },
+    {
+     "il": "IL_09bb",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+E0]"
+    },
+    {
+     "il": "IL_09f9",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+64]"
+    },
+    {
+     "il": "IL_0a18",
+     "text": "Unmanaged memory load: [v2103 @ rax_v92 (System.Nullable`1<Reception.Data.ExpressionTokens>)+10]"
+    },
+    {
+     "il": "IL_0a25",
+     "text": "Unmanaged memory load: [v2103 @ rax_v92 (System.Nullable`1<Reception.Data.ExpressionTokens>)+20]"
+    },
+    {
+     "il": "IL_0a35",
+     "text": "Unmanaged memory load: [v2103 @ rax_v92 (System.Nullable`1<Reception.Data.ExpressionTokens>)+30]"
+    },
+    {
+     "il": "IL_0a72",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C4]"
+    },
+    {
+     "il": "IL_0a97",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C3]"
+    },
+    {
+     "il": "IL_0acf",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_0b06",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_0b98",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1+A8]"
+    },
+    {
+     "il": "IL_0bcd",
+     "text": "Unmanaged memory load: [1829A6AD5]"
+    },
+    {
+     "il": "IL_0d8a",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C8]"
+    },
+    {
+     "il": "IL_0db2",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C7]"
+    },
+    {
+     "il": "IL_0dda",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+84]"
+    },
+    {
+     "il": "IL_0dff",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C2]"
+    },
+    {
+     "il": "IL_0e27",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+C3]"
+    },
+    {
+     "il": "IL_0ee3",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1+10]"
+    },
+    {
+     "il": "IL_0f82",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+34]"
+    },
+    {
+     "il": "IL_0fa5",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+60]"
+    },
+    {
+     "il": "IL_0fcf",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]"
+    },
+    {
+     "il": "IL_0ff8",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]"
+    },
+    {
+     "il": "IL_101b",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+A8]"
+    },
+    {
+     "il": "IL_1040",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+55]"
+    },
+    {
+     "il": "IL_106c",
+     "text": "Unmanaged memory load: [v1590 @ r9_v22 (System.String)+18]"
+    },
+    {
+     "il": "IL_10fc",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-40]"
+    },
+    {
+     "il": "IL_1109",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-50]"
+    },
+    {
+     "il": "IL_1116",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-30]"
+    },
+    {
+     "il": "IL_11bb",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+88]"
+    },
+    {
+     "il": "IL_1207",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-70]"
+    },
+    {
+     "il": "IL_1214",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-80]"
+    },
+    {
+     "il": "IL_1221",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-60]"
+    },
+    {
+     "il": "IL_1275",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-40]"
+    },
+    {
+     "il": "IL_1282",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-50]"
+    },
+    {
+     "il": "IL_128f",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1-30]"
+    },
+    {
+     "il": "IL_1303",
+     "text": "Unmanaged memory load: [1829A6AD5]"
+    },
+    {
+     "il": "IL_1361",
+     "text": "Unmanaged memory load: [methodInfo @ rdx (Il2CppMethodInfo)+50]"
+    },
+    {
+     "il": "IL_13c3",
+     "text": "Warning: Method ends with non empty stack (-198), the output could be wrong!"
+    }
+   ],
+   "call_count": 102,
+   "user_strings": [
+    "3-1",
+    "1",
+    "4",
+    "3",
+    "2-1",
+    "2",
+    "1-3",
+    "Head1",
+    "3-3",
+    "5",
+    "Head1",
+    "3-1",
+    "3",
+    "Head1",
+    "2-2",
+    "2",
+    "Head1",
+    "3-3",
+    "3-1",
+    "1-1",
+    "3-3",
+    "Head1",
+    "1-1",
+    "5",
+    "Head1",
+    "4",
+    "2",
+    "Head1",
+    "Head3",
+    "Head1",
+    "3",
+    "Head1",
+    "1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 78
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::HasAnyDetectedGuest",
+   "rva": "0x105a9c",
+   "header_size": 12,
+   "code_size": 298,
+   "instructions": 80,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::HasAnyGuestInStep3",
+   "rva": "0x105bd4",
+   "header_size": 12,
+   "code_size": 295,
+   "instructions": 78,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::ResolveGuestServiceContextFromState",
+   "rva": "0x105d08",
+   "header_size": 12,
+   "code_size": 366,
+   "instructions": 96,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 0,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetTokens_Refusal",
+   "rva": "0x105e84",
+   "header_size": 12,
+   "code_size": 662,
+   "instructions": 177,
+   "note_calls": 9,
+   "note_categories": {
+    "unmanaged_memory_load": 8,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [v8 @ rbp_v1-19]",
+    "Unmanaged memory load: [v8 @ rbp_v1-1]",
+    "Unmanaged memory load: [v8 @ rbp_v1-11]",
+    "Unmanaged memory load: [v8 @ rbp_v1+F]",
+    "Unmanaged memory load: [v8 @ rbp_v1-49]",
+    "Unmanaged memory load: [v8 @ rbp_v1-39]",
+    "Unmanaged memory load: [v8 @ rbp_v1-29]",
+    "Unmanaged memory load: [v8 @ rbp_v1-19]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_0149",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-19]"
+    },
+    {
+     "il": "IL_0212",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-1]"
+    },
+    {
+     "il": "IL_021f",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-11]"
+    },
+    {
+     "il": "IL_022c",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1+F]"
+    },
+    {
+     "il": "IL_024a",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-49]"
+    },
+    {
+     "il": "IL_025b",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-39]"
+    },
+    {
+     "il": "IL_0268",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-29]"
+    },
+    {
+     "il": "IL_0275",
+     "text": "Unmanaged memory load: [v8 @ rbp_v1-19]"
+    },
+    {
+     "il": "IL_028c",
+     "text": "Warning: Method ends with non empty stack (-E0), the output could be wrong!"
+    }
+   ],
+   "call_count": 11,
+   "user_strings": [
+    "4",
+    "3",
+    "Head2",
+    "1-3",
+    "2",
+    "Head2",
+    "2-5",
+    "2",
+    "1-2",
+    "2",
+    "5-1",
+    "3",
+    "Head1"
+   ],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 8
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::IsShamefulPoseState",
+   "rva": "0x106128",
+   "header_size": 12,
+   "code_size": 428,
+   "instructions": 114,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 2,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetRotationMode",
+   "rva": "0x1062e0",
+   "header_size": 12,
+   "code_size": 1060,
+   "instructions": 277,
+   "note_calls": 1,
+   "note_categories": {
+    "not_implemented_instruction": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [
+    "Not implemented instruction: \"sbb eax,eax\""
+   ],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [
+    {
+     "il": "IL_038e",
+     "text": "Not implemented instruction: \"sbb eax,eax\""
+    }
+   ],
+   "call_count": 4,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "not_implemented_instruction": 1
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::GetSexRotationToken",
+   "rva": "0x106710",
+   "header_size": 12,
+   "code_size": 346,
+   "instructions": 99,
+   "note_calls": 0,
+   "note_categories": {},
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [],
+   "warnings": [],
+   "notes": [],
+   "call_count": 1,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "no_notes",
+   "loss_categories": {},
+   "verdict_detail": "no_notes"
+  },
+  {
+   "name": "ExpressionResolver::GetMasturbationRotationToken",
+   "rva": "0x106878",
+   "header_size": 12,
+   "code_size": 497,
+   "instructions": 133,
+   "note_calls": 7,
+   "note_categories": {
+    "unmanaged_memory_load": 4,
+    "not_implemented_instruction": 2,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [
+    "Not implemented instruction: \"imul edi\"",
+    "Not implemented instruction: \"imul edi\""
+   ],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [1829A6AE3]",
+    "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+30+v133 @ rax_v21*8]",
+    "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+20+v133 @ rax_v21*8]",
+    "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+40+v133 @ rax_v21*8]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_0000",
+     "text": "Unmanaged memory load: [1829A6AE3]"
+    },
+    {
+     "il": "IL_005c",
+     "text": "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+30+v133 @ rax_v21*8]"
+    },
+    {
+     "il": "IL_0070",
+     "text": "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+20+v133 @ rax_v21*8]"
+    },
+    {
+     "il": "IL_0081",
+     "text": "Unmanaged memory load: [v82 @ rcx_v8 (Reception.Data.ExpressionTokens[])+40+v133 @ rax_v21*8]"
+    },
+    {
+     "il": "IL_00dd",
+     "text": "Not implemented instruction: \"imul edi\""
+    },
+    {
+     "il": "IL_0138",
+     "text": "Not implemented instruction: \"imul edi\""
+    },
+    {
+     "il": "IL_01e7",
+     "text": "Warning: Method ends with non empty stack (-58), the output could be wrong!"
+    }
+   ],
+   "call_count": 8,
+   "user_strings": [],
+   "in_csharp_raw388": true,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 4,
+    "not_implemented_instruction": 2
+   },
+   "verdict_detail": "il_loss_blocked"
+  },
+  {
+   "name": "ExpressionResolver::.cctor",
+   "rva": "0x106a78",
+   "header_size": 12,
+   "code_size": 1277,
+   "instructions": 369,
+   "note_calls": 27,
+   "note_categories": {
+    "unmanaged_memory_load": 26,
+    "warning_non_empty_stack_at_method_end": 1
+   },
+   "method_not_found_addresses": [],
+   "not_implemented_instructions": [],
+   "indirect_calls": [],
+   "indirect_jumps": [],
+   "unknown_call_targets": [],
+   "unmanaged_loads": [
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-80]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-70]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-60]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-50]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-40]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-30]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-20]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-10]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+30]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+40]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+50]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+60]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+70]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+80]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+90]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+A0]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+B0]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+C0]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+D0]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+E0]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+F0]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+100]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+110]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+120]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+130]",
+    "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+140]"
+   ],
+   "warnings": [
+    "Warning: Method ends with non empty stack (-250), the output could be wrong!"
+   ],
+   "notes": [
+    {
+     "il": "IL_005a",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-80]"
+    },
+    {
+     "il": "IL_0067",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-70]"
+    },
+    {
+     "il": "IL_00bd",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-60]"
+    },
+    {
+     "il": "IL_00ca",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-50]"
+    },
+    {
+     "il": "IL_00d7",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-40]"
+    },
+    {
+     "il": "IL_0149",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-30]"
+    },
+    {
+     "il": "IL_0156",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-20]"
+    },
+    {
+     "il": "IL_0163",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)-10]"
+    },
+    {
+     "il": "IL_021e",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+30]"
+    },
+    {
+     "il": "IL_022b",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+40]"
+    },
+    {
+     "il": "IL_0238",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+50]"
+    },
+    {
+     "il": "IL_02aa",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+60]"
+    },
+    {
+     "il": "IL_02b7",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+70]"
+    },
+    {
+     "il": "IL_02c4",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+80]"
+    },
+    {
+     "il": "IL_031a",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+90]"
+    },
+    {
+     "il": "IL_0327",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+A0]"
+    },
+    {
+     "il": "IL_0334",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+B0]"
+    },
+    {
+     "il": "IL_038a",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+C0]"
+    },
+    {
+     "il": "IL_0397",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+D0]"
+    },
+    {
+     "il": "IL_03a4",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+E0]"
+    },
+    {
+     "il": "IL_0416",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+F0]"
+    },
+    {
+     "il": "IL_0423",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+100]"
+    },
+    {
+     "il": "IL_0430",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+110]"
+    },
+    {
+     "il": "IL_0486",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+120]"
+    },
+    {
+     "il": "IL_0493",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+130]"
+    },
+    {
+     "il": "IL_04a0",
+     "text": "Unmanaged memory load: [v6 @ rbp_v1 (Reception.Data.ExpressionTokens)+140]"
+    },
+    {
+     "il": "IL_04f3",
+     "text": "Warning: Method ends with non empty stack (-250), the output could be wrong!"
+    }
+   ],
+   "call_count": 38,
+   "user_strings": [
+    "Head1",
+    "3",
+    "1-1",
+    "Head1",
+    "3",
+    "3-1",
+    "Head1",
+    "3",
+    "3-1",
+    "Head1",
+    "3",
+    "3-1",
+    "Head1",
+    "5",
+    "3-1",
+    "Head1",
+    "3",
+    "3-3",
+    "Head1",
+    "5",
+    "3-3",
+    "Head1",
+    "1",
+    "3-3",
+    "Head1",
+    "5",
+    "5-1",
+    "Head1",
+    "3",
+    "4",
+    "Head1",
+    "3",
+    "1-1"
+   ],
+   "in_csharp_raw388": false,
+   "verdict": "il_loss_blocked",
+   "loss_categories": {
+    "unmanaged_memory_load": 26
+   },
+   "verdict_detail": "il_loss_blocked"
+  }
+ ],
+ "csharp_hot_methods": [
+  {
+   "name": "ResolveCurrent",
+   "lines": [
+    2267,
+    2930
+   ],
+   "lines_count": 664,
+   "ndi_calls": 78,
+   "il_comments": 63,
+   "mnf": 0,
+   "errors": 38,
+   "sig": "public unsafe static ExpressionTokens? ResolveCurrent(GameState state)"
+  },
+  {
+   "name": "ExpressionResolver",
+   "lines": [
+    3369,
+    3511
+   ],
+   "lines_count": 143,
+   "ndi_calls": 26,
+   "il_comments": 20,
+   "mnf": 0,
+   "errors": 20,
+   "sig": "unsafe static ExpressionResolver()"
+  },
+  {
+   "name": "GetTokens_TouchRefusal",
+   "lines": [
+    873,
+    942
+   ],
+   "lines_count": 70,
+   "ndi_calls": 8,
+   "il_comments": 7,
+   "mnf": 0,
+   "errors": 8,
+   "sig": "public unsafe static ExpressionTokens? GetTokens_TouchRefusal(ExpressionCategory cat, SubmissionLevel sub)"
+  },
+  {
+   "name": "GetTokens_Refusal",
+   "lines": [
+    3019,
+    3113
+   ],
+   "lines_count": 95,
+   "ndi_calls": 8,
+   "il_comments": 7,
+   "mnf": 0,
+   "errors": 8,
+   "sig": "public unsafe static ExpressionTokens? GetTokens_Refusal(DanaPose pose, ObedienceTier tier)"
+  },
+  {
+   "name": "GetMasturbationRotationToken",
+   "lines": [
+    3297,
+    3367
+   ],
+   "lines_count": 71,
+   "ndi_calls": 6,
+   "il_comments": 21,
+   "mnf": 0,
+   "errors": 21,
+   "sig": "public unsafe static ExpressionTokens GetMasturbationRotationToken(int index, SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_GuestService",
+   "lines": [
+    1218,
+    1307
+   ],
+   "lines_count": 90,
+   "ndi_calls": 3,
+   "il_comments": 9,
+   "mnf": 0,
+   "errors": 7,
+   "sig": "public unsafe static ExpressionTokens GetTokens_GuestService(GuestServiceContext context, SubmissionLevel sub, OrgasmStage orgasm = OrgasmStage.Low, b"
+  },
+  {
+   "name": "GetTokens_Detected",
+   "lines": [
+    1470,
+    1518
+   ],
+   "lines_count": 49,
+   "ndi_calls": 3,
+   "il_comments": 5,
+   "mnf": 0,
+   "errors": 5,
+   "sig": "public unsafe static ExpressionTokens? GetTokens_Detected(SubmissionLevel sub)"
+  },
+  {
+   "name": "GetTokens_OutfitExposed",
+   "lines": [
+    1169,
+    1198
+   ],
+   "lines_count": 30,
+   "ndi_calls": 3,
+   "il_comments": 7,
+   "mnf": 0,
+   "errors": 3,
+   "sig": "public unsafe static ExpressionTokens? GetTokens_OutfitExposed(OutfitState outfit, int stage, float arousal)"
+  },
+  {
+   "name": "GetTokens_B2",
+   "lines": [
+    2155,
+    2175
+   ],
+   "lines_count": 21,
+   "ndi_calls": 2,
+   "il_comments": 5,
+   "mnf": 0,
+   "errors": 3,
+   "sig": "public unsafe static ExpressionTokens GetTokens_B2(B2Context ctx, SubmissionLevel sub, ArousalLevel arousal, OrgasmStage orgasm)"
+  },
+  {
+   "name": "GetTokens_SpermSplashed_B2",
+   "lines": [
+    1598,
+    1804
+   ],
+   "lines_count": 207,
+   "ndi_calls": 1,
+   "il_comments": 52,
+   "mnf": 0,
+   "errors": 43,
+   "sig": "public unsafe static ExpressionTokens GetTokens_SpermSplashed_B2(int stage, float arousal, float orgasm)"
+  },
+  {
+   "name": "GetTokens_EroZoneTormented",
+   "lines": [
+    648,
+    740
+   ],
+   "lines_count": 93,
+   "ndi_calls": 1,
+   "il_comments": 16,
+   "mnf": 0,
+   "errors": 16,
+   "sig": "public unsafe static ExpressionTokens GetTokens_EroZoneTormented(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetSubmissionLevel",
+   "lines": [
+    18,
+    53
+   ],
+   "lines_count": 36,
+   "ndi_calls": 1,
+   "il_comments": 10,
+   "mnf": 0,
+   "errors": 8,
+   "sig": "public static SubmissionLevel GetSubmissionLevel(int obedienceLevel)"
+  },
+  {
+   "name": "GetRotationMode",
+   "lines": [
+    3151,
+    3235
+   ],
+   "lines_count": 85,
+   "ndi_calls": 1,
+   "il_comments": 11,
+   "mnf": 0,
+   "errors": 8,
+   "sig": "public static ExpressionRotationMode GetRotationMode(GameState state)"
+  },
+  {
+   "name": "GetTokens_SpermSplashed",
+   "lines": [
+    1559,
+    1596
+   ],
+   "lines_count": 38,
+   "ndi_calls": 1,
+   "il_comments": 5,
+   "mnf": 0,
+   "errors": 5,
+   "sig": "public unsafe static ExpressionTokens GetTokens_SpermSplashed(SubmissionLevel sub)"
+  },
+  {
+   "name": "GetTokens_WorkFocus",
+   "lines": [
+    148,
+    206
+   ],
+   "lines_count": 59,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_WorkFocus(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_OrderReceived",
+   "lines": [
+    208,
+    313
+   ],
+   "lines_count": 106,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_OrderReceived(SubmissionLevel sub, ArousalLevel arousal, bool isWorkFocused)"
+  },
+  {
+   "name": "GetTokens_ShamefulOrder",
+   "lines": [
+    315,
+    385
+   ],
+   "lines_count": 71,
+   "ndi_calls": 1,
+   "il_comments": 5,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_ShamefulOrder(SubmissionLevel sub, Reaction reaction, int submissionStage)"
+  },
+  {
+   "name": "GetTokens_ShamefulOrderStop",
+   "lines": [
+    387,
+    426
+   ],
+   "lines_count": 40,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_ShamefulOrderStop(SubmissionLevel sub)"
+  },
+  {
+   "name": "GetTokens_ShamefulPose",
+   "lines": [
+    428,
+    481
+   ],
+   "lines_count": 54,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_ShamefulPose(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_BodyTouched",
+   "lines": [
+    483,
+    564
+   ],
+   "lines_count": 82,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_BodyTouched(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_EroZoneTouched",
+   "lines": [
+    566,
+    646
+   ],
+   "lines_count": 81,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_EroZoneTouched(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_Inserted",
+   "lines": [
+    742,
+    811
+   ],
+   "lines_count": 70,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_Inserted(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_Removed",
+   "lines": [
+    813,
+    871
+   ],
+   "lines_count": 59,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_Removed(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_UndressedHidden",
+   "lines": [
+    944,
+    1020
+   ],
+   "lines_count": 77,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_UndressedHidden(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_UndressedVisible",
+   "lines": [
+    1022,
+    1090
+   ],
+   "lines_count": 69,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_UndressedVisible(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_PlayerMasturbatingBehind",
+   "lines": [
+    1520,
+    1557
+   ],
+   "lines_count": 38,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "public unsafe static ExpressionTokens GetTokens_PlayerMasturbatingBehind(SubmissionLevel sub)"
+  },
+  {
+   "name": "GetTokens_B2_Default",
+   "lines": [
+    2177,
+    2237
+   ],
+   "lines_count": 61,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "private unsafe static ExpressionTokens GetTokens_B2_Default(SubmissionLevel sub, ArousalLevel arousal)"
+  },
+  {
+   "name": "GetTokens_WorkDisturbed",
+   "lines": [
+    1200,
+    1216
+   ],
+   "lines_count": 17,
+   "ndi_calls": 1,
+   "il_comments": 3,
+   "mnf": 0,
+   "errors": 3,
+   "sig": "public unsafe static ExpressionTokens GetTokens_WorkDisturbed()"
+  },
+  {
+   "name": "DetermineB2ContextFromState",
+   "lines": [
+    2239,
+    2265
+   ],
+   "lines_count": 27,
+   "ndi_calls": 1,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 2,
+   "sig": "private static B2Context DetermineB2ContextFromState(GameState state)"
+  },
+  {
+   "name": "GetTouchExpressionCategory",
+   "lines": [
+    1806,
+    2051
+   ],
+   "lines_count": 246,
+   "ndi_calls": 1,
+   "il_comments": 10,
+   "mnf": 1,
+   "errors": 0,
+   "sig": "public static ExpressionCategory? GetTouchExpressionCategory(string touchCommandId)"
+  },
+  {
+   "name": "GetB2ContextForTouch",
+   "lines": [
+    2053,
+    2153
+   ],
+   "lines_count": 101,
+   "ndi_calls": 1,
+   "il_comments": 9,
+   "mnf": 1,
+   "errors": 0,
+   "sig": "public static B2Context? GetB2ContextForTouch(string touchCommandId)"
+  },
+  {
+   "name": "GetSexRotationToken",
+   "lines": [
+    3237,
+    3295
+   ],
+   "lines_count": 59,
+   "ndi_calls": 0,
+   "il_comments": 13,
+   "mnf": 0,
+   "errors": 10,
+   "sig": "public unsafe static ExpressionTokens? GetSexRotationToken(int index, float orgasm)"
+  },
+  {
+   "name": "GetTokens_GuestServiceMasturbation",
+   "lines": [
+    1309,
+    1468
+   ],
+   "lines_count": 160,
+   "ndi_calls": 0,
+   "il_comments": 14,
+   "mnf": 0,
+   "errors": 6,
+   "sig": "public unsafe static ExpressionTokens GetTokens_GuestServiceMasturbation(int obedienceLevel, float arousalValue, float orgasmValue, bool toggle)"
+  },
+  {
+   "name": "GetOutfitExpressionCategory",
+   "lines": [
+    1092,
+    1167
+   ],
+   "lines_count": 76,
+   "ndi_calls": 0,
+   "il_comments": 14,
+   "mnf": 0,
+   "errors": 5,
+   "sig": "public unsafe static ExpressionCategory? GetOutfitExpressionCategory(bool topOff, int botStage, DanaPose pose, bool topChanged, bool botChanged)"
+  },
+  {
+   "name": "HasAnyDetectedGuest",
+   "lines": [
+    2932,
+    2959
+   ],
+   "lines_count": 28,
+   "ndi_calls": 0,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "private static bool HasAnyDetectedGuest(GameState state)"
+  },
+  {
+   "name": "HasAnyGuestInStep3",
+   "lines": [
+    2961,
+    2988
+   ],
+   "lines_count": 28,
+   "ndi_calls": 0,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "private static bool HasAnyGuestInStep3(GameState state)"
+  },
+  {
+   "name": "ResolveGuestServiceContextFromState",
+   "lines": [
+    2990,
+    3017
+   ],
+   "lines_count": 28,
+   "ndi_calls": 0,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 4,
+   "sig": "private static GuestServiceContext ResolveGuestServiceContextFromState(GameState state)"
+  },
+  {
+   "name": "IsShamefulPoseState",
+   "lines": [
+    3115,
+    3149
+   ],
+   "lines_count": 35,
+   "ndi_calls": 0,
+   "il_comments": 4,
+   "mnf": 0,
+   "errors": 2,
+   "sig": "private static bool IsShamefulPoseState(GameState state)"
+  },
+  {
+   "name": "GetSubmissionLevelForGuestTouching",
+   "lines": [
+    70,
+    90
+   ],
+   "lines_count": 21,
+   "ndi_calls": 0,
+   "il_comments": 1,
+   "mnf": 0,
+   "errors": 1,
+   "sig": "public static SubmissionLevel GetSubmissionLevelForGuestTouching(GameState state)"
+  },
+  {
+   "name": "GetArousalLevel",
+   "lines": [
+    92,
+    108
+   ],
+   "lines_count": 17,
+   "ndi_calls": 0,
+   "il_comments": 3,
+   "mnf": 0,
+   "errors": 1,
+   "sig": "public static ArousalLevel GetArousalLevel(float arousal)"
+  },
+  {
+   "name": "GetOrgasmStage",
+   "lines": [
+    110,
+    132
+   ],
+   "lines_count": 23,
+   "ndi_calls": 0,
+   "il_comments": 3,
+   "mnf": 0,
+   "errors": 1,
+   "sig": "public static OrgasmStage GetOrgasmStage(float orgasm)"
+  },
+  {
+   "name": "ConvertCategory",
+   "lines": [
+    55,
+    68
+   ],
+   "lines_count": 14,
+   "ndi_calls": 0,
+   "il_comments": 1,
+   "mnf": 0,
+   "errors": 0,
+   "sig": "public static SubmissionLevel ConvertCategory(ObedienceCategory cat)"
+  }
+ ],
+ "variant_compiles": {
+  "ilspy11_raw": {
+   "json": "evidence\\ilspy_arer.json",
+   "errors_this_file": 0,
+   "keys": {},
+   "markers_this_file": 543,
+   "total_errors": 11,
+   "total_files_with_errors": 1
+  },
+  "ilspy11_norm": {
+   "json": "evidence\\norm_arer.json",
+   "errors_this_file": 288,
+   "keys": {
+    "cand_src/Reception/Controllers/ExpressionResolver.cs": 288
+   },
+   "markers_this_file": 161,
+   "total_errors": 12956,
+   "total_files_with_errors": 111
+  }
+ }
+}

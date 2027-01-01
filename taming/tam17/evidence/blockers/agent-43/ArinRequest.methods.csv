@@ -1,0 +1,230 @@
+name,rva,code_size,instructions,note_calls,verdict,verdict_detail,unmanaged_loads,method_not_found_count,method_not_found_addresses,not_implemented_count,indirect_calls,indirect_jumps,unknown_call_targets,warnings_count,note_categories,in_csharp_raw388
+Entry::.ctor,0x1bbbe4,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c'::.cctor,0x1bbbf8,30,8,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c'::.ctor,0x1bbc24,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c'::'<Judge>b__109_0',0x1bbc38,86,23,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c'::'<Judge>b__109_1',0x1bbc9c,89,26,2,il_loss_blocked,il_loss_blocked,2,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 2}",False
+'<>c'::'<RequestList>b__156_0',0x1bbd04,94,23,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass102_0'::.ctor,0x1bbd70,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass102_0'::'<OnActionPlayed>b__0',0x1bbd84,72,19,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass140_0'::.ctor,0x1bbdd8,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass140_0'::'<BuildTalkOptions>b__0',0x1bbdec,71,20,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass151_0'::.ctor,0x1bbe40,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass151_0'::'<Generate>b__0',0x1bbe54,112,30,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass152_0'::.ctor,0x1bbed0,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass152_0'::'<Generate>b__0',0x1bbee4,146,38,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass153_0'::.ctor,0x1bbf84,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass153_0'::'<CanRepeat>b__0',0x1bbf98,256,66,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass165_0'::.ctor,0x1bc0a4,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<>c__DisplayClass165_0'::'<HandleSelectionChanged>b__0',0x1bc0b8,82,22,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<CutRoutine>d__135'::.ctor,0x1bc118,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<CutRoutine>d__135'::MoveNext,0x1bc138,1526,377,4,il_loss_blocked,il_loss_blocked,1,1,180512670,0,0,0,2,0,"{""method_not_found_address"": 1, ""unknown_call_target_operand"": 2, ""unmanaged_memory_load"": 1}",True
+'<CutRoutine>d__135'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bc73c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<CutRoutine>d__135'::System.Collections.IEnumerator.Reset,0x1bc750,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<CutRoutine>d__135'::System.Collections.IEnumerator.get_Current,0x1bc7a0,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<DozeChoice>d__129'::.ctor,0x1bc7b4,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<DozeChoice>d__129'::MoveNext,0x1bc7d4,1231,309,3,il_loss_blocked,il_loss_blocked,1,1,180512670,0,0,0,0,0,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 1}",True
+'<DozeChoice>d__129'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bccb0,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<DozeChoice>d__129'::System.Collections.IEnumerator.Reset,0x1bccc4,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<DozeChoice>d__129'::System.Collections.IEnumerator.get_Current,0x1bcd14,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<FadeMemoRoutine>d__172'::.ctor,0x1bcd28,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<FadeMemoRoutine>d__172'::MoveNext,0x1bcd48,655,183,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<FadeMemoRoutine>d__172'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bcfe4,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<FadeMemoRoutine>d__172'::System.Collections.IEnumerator.Reset,0x1bcff8,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<FadeMemoRoutine>d__172'::System.Collections.IEnumerator.get_Current,0x1bd048,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<GreetingRoutine>d__95'::.ctor,0x1bd05c,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<GreetingRoutine>d__95'::MoveNext,0x1bd07c,1472,372,2,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,1,0,"{""unknown_call_target_operand"": 1, ""unmanaged_memory_load"": 1}",True
+'<GreetingRoutine>d__95'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bd648,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<GreetingRoutine>d__95'::System.Collections.IEnumerator.Reset,0x1bd65c,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<GreetingRoutine>d__95'::System.Collections.IEnumerator.get_Current,0x1bd6ac,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<Hush>d__139'::.ctor,0x1bd6c0,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<Hush>d__139'::MoveNext,0x1bd6e0,801,205,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<Hush>d__139'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bda10,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<Hush>d__139'::System.Collections.IEnumerator.Reset,0x1bda24,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<Hush>d__139'::System.Collections.IEnumerator.get_Current,0x1bda74,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<IssueRoutine>d__122'::.ctor,0x1bda88,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<IssueRoutine>d__122'::MoveNext,0x1bdaa8,101,25,2,il_loss_blocked,il_loss_blocked,1,0,,0,0,1,0,0,"{""indirect_jump"": 1, ""unmanaged_memory_load"": 1}",True
+'<IssueRoutine>d__122'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bdb1c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<IssueRoutine>d__122'::System.Collections.IEnumerator.Reset,0x1bdb30,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<IssueRoutine>d__122'::System.Collections.IEnumerator.get_Current,0x1bdb80,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoInAfterTip>d__173'::.ctor,0x1bdb94,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoInAfterTip>d__173'::MoveNext,0x1bdbb4,463,118,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<MemoInAfterTip>d__173'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bdd90,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoInAfterTip>d__173'::System.Collections.IEnumerator.Reset,0x1bdda4,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<MemoInAfterTip>d__173'::System.Collections.IEnumerator.get_Current,0x1bddf4,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoInRoutine>d__174'::.ctor,0x1bde08,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoInRoutine>d__174'::MoveNext,0x1bde28,771,195,1,warnings_only,warnings_only_untrusted_stack,0,0,,0,0,0,0,1,"{""warning_non_empty_stack_at_method_end"": 1}",True
+'<MemoInRoutine>d__174'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1be138,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoInRoutine>d__174'::System.Collections.IEnumerator.Reset,0x1be14c,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<MemoInRoutine>d__174'::System.Collections.IEnumerator.get_Current,0x1be19c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoOutRoutine>d__176'::.ctor,0x1be1b0,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoOutRoutine>d__176'::MoveNext,0x1be1d0,1678,464,21,il_loss_blocked,il_loss_blocked,20,1,1803B1560,0,0,0,0,0,"{""method_not_found_address"": 1, ""unmanaged_memory_load"": 20}",True
+'<MemoOutRoutine>d__176'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1be86c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoOutRoutine>d__176'::System.Collections.IEnumerator.Reset,0x1be880,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<MemoOutRoutine>d__176'::System.Collections.IEnumerator.get_Current,0x1be8d0,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoResultRoutine>d__175'::.ctor,0x1be8e4,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoResultRoutine>d__175'::MoveNext,0x1be904,971,245,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<MemoResultRoutine>d__175'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1becdc,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<MemoResultRoutine>d__175'::System.Collections.IEnumerator.Reset,0x1becf0,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<MemoResultRoutine>d__175'::System.Collections.IEnumerator.get_Current,0x1bed40,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<NagBeforeCombo>d__103'::.ctor,0x1bed54,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<NagBeforeCombo>d__103'::MoveNext,0x1bed74,456,120,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+'<NagBeforeCombo>d__103'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bef48,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<NagBeforeCombo>d__103'::System.Collections.IEnumerator.Reset,0x1bef5c,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<NagBeforeCombo>d__103'::System.Collections.IEnumerator.get_Current,0x1befac,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<PoseResumeRoutine>d__143'::.ctor,0x1befc0,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<PoseResumeRoutine>d__143'::MoveNext,0x1befe0,882,228,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<PoseResumeRoutine>d__143'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bf360,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<PoseResumeRoutine>d__143'::System.Collections.IEnumerator.Reset,0x1bf374,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<PoseResumeRoutine>d__143'::System.Collections.IEnumerator.get_Current,0x1bf3c4,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<ResumeRoutine>d__144'::.ctor,0x1bf3d8,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<ResumeRoutine>d__144'::MoveNext,0x1bf3f8,641,160,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+'<ResumeRoutine>d__144'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bf688,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<ResumeRoutine>d__144'::System.Collections.IEnumerator.Reset,0x1bf69c,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<ResumeRoutine>d__144'::System.Collections.IEnumerator.get_Current,0x1bf6ec,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<Say>d__133'::.ctor,0x1bf700,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<Say>d__133'::MoveNext,0x1bf720,606,159,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<Say>d__133'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1bf98c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<Say>d__133'::System.Collections.IEnumerator.Reset,0x1bf9a0,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<Say>d__133'::System.Collections.IEnumerator.get_Current,0x1bf9f0,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayOrder>d__134'::.ctor,0x1bfa04,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayOrder>d__134'::MoveNext,0x1bfa24,1995,512,4,il_loss_blocked,il_loss_blocked,1,1,180502650,0,0,0,0,1,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 1, ""warning_non_empty_stack_at_method_end"": 1}",True
+'<SayOrder>d__134'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1c01fc,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayOrder>d__134'::System.Collections.IEnumerator.Reset,0x1c0210,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<SayOrder>d__134'::System.Collections.IEnumerator.get_Current,0x1c0260,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayParts>d__136'::.ctor,0x1c0274,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayParts>d__136'::MoveNext,0x1c0294,613,161,1,il_loss_blocked,il_loss_blocked,0,0,,0,0,0,1,0,"{""unknown_call_target_operand"": 1}",True
+'<SayParts>d__136'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1c0508,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayParts>d__136'::System.Collections.IEnumerator.Reset,0x1c051c,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<SayParts>d__136'::System.Collections.IEnumerator.get_Current,0x1c056c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayThenIssue>d__118'::.ctor,0x1c0580,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayThenIssue>d__118'::MoveNext,0x1c05a0,348,91,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<SayThenIssue>d__118'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1c0708,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<SayThenIssue>d__118'::System.Collections.IEnumerator.Reset,0x1c071c,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<SayThenIssue>d__118'::System.Collections.IEnumerator.get_Current,0x1c076c,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<StartFace>d__93'::.ctor,0x1c0780,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<StartFace>d__93'::MoveNext,0x1c07a0,407,103,1,il_loss_blocked,mnf_only_recoverable_with_HYPOTHESIS,0,1,180512670,0,0,0,0,0,"{""method_not_found_address"": 1}",True
+'<StartFace>d__93'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1c0944,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<StartFace>d__93'::System.Collections.IEnumerator.Reset,0x1c0958,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<StartFace>d__93'::System.Collections.IEnumerator.get_Current,0x1c09a8,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<TalkRoutine>d__142'::.ctor,0x1c09bc,17,6,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<TalkRoutine>d__142'::MoveNext,0x1c09dc,1301,340,5,il_loss_blocked,il_loss_blocked,2,2,181004BF0;181007A10,0,1,0,0,0,"{""indirect_call"": 1, ""method_not_found_address"": 2, ""unmanaged_memory_load"": 2}",True
+'<TalkRoutine>d__142'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current',0x1c0f00,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<TalkRoutine>d__142'::System.Collections.IEnumerator.Reset,0x1c0f14,66,16,4,il_loss_blocked,trivial_reset_boilerplate_recoverable_with_HYPOTHESIS,0,1,18032C750,0,0,0,0,2,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1, ""warning_other"": 1}",True
+'<TalkRoutine>d__142'::System.Collections.IEnumerator.get_Current,0x1c0f64,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+'<CutRoutine>d__135'::System.IDisposable.Dispose,0x2712,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<DozeChoice>d__129'::System.IDisposable.Dispose,0x2714,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<FadeMemoRoutine>d__172'::System.IDisposable.Dispose,0x2716,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<GreetingRoutine>d__95'::System.IDisposable.Dispose,0x2718,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<Hush>d__139'::System.IDisposable.Dispose,0x271a,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<IssueRoutine>d__122'::System.IDisposable.Dispose,0x271c,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<MemoInAfterTip>d__173'::System.IDisposable.Dispose,0x271e,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<MemoInRoutine>d__174'::System.IDisposable.Dispose,0x2720,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<MemoOutRoutine>d__176'::System.IDisposable.Dispose,0x2722,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<MemoResultRoutine>d__175'::System.IDisposable.Dispose,0x2724,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<NagBeforeCombo>d__103'::System.IDisposable.Dispose,0x2726,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<PoseResumeRoutine>d__143'::System.IDisposable.Dispose,0x2728,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<ResumeRoutine>d__144'::System.IDisposable.Dispose,0x272a,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<Say>d__133'::System.IDisposable.Dispose,0x272c,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<SayOrder>d__134'::System.IDisposable.Dispose,0x272e,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<SayParts>d__136'::System.IDisposable.Dispose,0x2730,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<SayThenIssue>d__118'::System.IDisposable.Dispose,0x2732,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<StartFace>d__93'::System.IDisposable.Dispose,0x2734,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+'<TalkRoutine>d__142'::System.IDisposable.Dispose,0x2736,1,1,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::get_Instance,0x3dccc,11,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::set_Instance,0x3dce4,15,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_IsShowingResult,0x3dd00,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::set_IsShowingResult,0x3dd14,11,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_HasOrder,0x3dd2c,62,19,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_HasPoseOrder,0x3dd78,47,15,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_PoseOrderObeyed,0x3ddb4,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::set_PoseOrderObeyed,0x3ddc8,11,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_VisibleMemo,0x3dde0,262,71,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_IsBusy,0x3def4,63,18,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_IsSaying,0x3df40,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::set_IsSaying,0x3df54,11,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::SetFixedOrder,0x3df6c,11,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::get_Session,0x3df84,68,17,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::get_IsAsleep,0x3dfd4,141,36,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::Awake,0x3e070,340,88,4,il_loss_blocked,il_loss_blocked,1,2,18032B9E0;1803320F0,0,0,0,0,1,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 1, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::OnDestroy,0x3e1d0,449,117,4,il_loss_blocked,il_loss_blocked,1,2,18032B9E0;1803320F0,0,0,0,0,1,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 1, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::Start,0x3e3a0,361,87,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::StartFace,0x3e518,94,24,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::GreetingFace,0x3e584,163,43,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::GreetingRoutine,0x3e634,96,25,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::LateUpdate,0x3e6a0,2325,656,5,il_loss_blocked,il_loss_blocked,1,2,18032B9E0;18101C140,0,0,0,0,1,"{""method_not_found_address"": 3, ""unmanaged_memory_load"": 1, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::Update,0x3efc4,876,222,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+ArinRequest::TrackPose,0x3f33c,475,124,6,il_loss_blocked,il_loss_blocked,3,1,180512670,0,0,0,0,1,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 3, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::get_PoseOrderDue,0x3f524,340,99,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",False
+ArinRequest::BeginCombo,0x3f684,289,75,3,il_loss_blocked,mnf_only_recoverable_with_HYPOTHESIS,0,2,1803F2F90;18101C140,0,0,0,0,1,"{""method_not_found_address"": 2, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::OnActionPlayed,0x3f7b4,274,70,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::NagBeforeCombo,0x3f8d4,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::get_WillReactAfterCombo,0x3f930,117,29,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::WillJudge,0x3f9b4,436,111,3,il_loss_blocked,il_loss_blocked,1,1,180512670,0,0,0,0,0,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 1}",True
+ArinRequest::OnControlsRestored,0x3fb74,553,153,4,il_loss_blocked,il_loss_blocked,2,1,180512670,0,0,0,0,0,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 2}",True
+ArinRequest::OnComboFinished,0x3fdac,43,14,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::Judge,0x3fde4,807,201,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::ResetOrderLine,0x40118,81,25,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+ArinRequest::CancelForNext,0x40178,416,117,4,il_loss_blocked,il_loss_blocked,2,1,180512670,0,0,0,0,0,"{""method_not_found_address"": 2, ""unmanaged_memory_load"": 2}",True
+ArinRequest::get_CancelledOrderParts,0x40324,7,3,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::set_CancelledOrderParts,0x40338,11,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::IssueAfterPoseChange,0x40350,32,10,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::Restart,0x4037c,132,37,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::SayThenIssue,0x4040c,109,28,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::GreetingPrefix,0x40488,620,150,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::IssueRoutine,0x40700,91,24,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::get_HoldsTargets,0x40768,204,51,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::ReleaseTargets,0x40840,96,25,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::get_IsDozing,0x408ac,268,64,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::DozeChoice,0x409c4,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::OrderKey,0x40a20,140,39,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+ArinRequest::OrderFace,0x40ab8,334,84,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::CanIssue,0x40c14,879,223,12,il_loss_blocked,il_loss_blocked,4,4,180502790;1805027D0;180502850;180512670,0,0,0,0,0,"{""method_not_found_address"": 8, ""unmanaged_memory_load"": 4}",True
+ArinRequest::Say,0x40f90,96,25,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::SayOrder,0x40ffc,109,28,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::CutRoutine,0x41078,96,25,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::SayParts,0x410e4,112,28,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::PauseForChoice,0x41160,150,43,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::Hush,0x41204,96,25,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::BuildTalkOptions,0x41270,683,174,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::UpdateIdleTalkButton,0x41528,872,242,9,il_loss_blocked,il_loss_blocked,7,0,,0,1,0,0,1,"{""indirect_call"": 1, ""unmanaged_memory_load"": 7, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::TalkRoutine,0x4189c,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::PoseResumeRoutine,0x418f8,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::ResumeRoutine,0x41954,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::ShowTalkButton,0x419b0,139,38,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::HideTalkButton,0x41a48,19,7,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::FadeTalkButton,0x41a68,1443,399,3,il_loss_blocked,il_loss_blocked,2,0,,0,0,0,0,1,"{""unmanaged_memory_load"": 2, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::BuildTalkButton,0x42018,4716,1241,27,il_loss_blocked,il_loss_blocked,20,2,18032B9E0;18032C370,0,2,0,0,1,"{""indirect_call"": 2, ""method_not_found_address"": 4, ""unmanaged_memory_load"": 20, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::Cancel,0x43290,171,48,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+ArinRequest::PoseGroup,0x43348,164,44,1,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,0,0,"{""unmanaged_memory_load"": 1}",True
+ArinRequest::Generate,0x433f8,2706,709,9,il_loss_blocked,il_loss_blocked,3,2,181004BF0;18101C140,2,0,0,0,1,"{""method_not_found_address"": 3, ""not_implemented_instruction"": 2, ""unmanaged_memory_load"": 3, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::Generate,0x43e98,2707,713,15,il_loss_blocked,il_loss_blocked,10,2,180512670;18101C140,0,0,0,0,1,"{""method_not_found_address"": 4, ""unmanaged_memory_load"": 10, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::CanRepeat,0x44938,679,175,5,il_loss_blocked,il_loss_blocked,3,1,18101C140,0,0,0,0,1,"{""method_not_found_address"": 1, ""unmanaged_memory_load"": 3, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::MildestUnlocked,0x44bec,489,123,2,il_loss_blocked,mnf_only_recoverable_with_HYPOTHESIS,0,2,1803F2F90;18101C140,0,0,0,0,0,"{""method_not_found_address"": 2}",True
+ArinRequest::HasUnlockedAction,0x44de4,370,92,3,il_loss_blocked,mnf_only_recoverable_with_HYPOTHESIS,0,2,1803F2F90;18101C140,0,0,0,0,0,"{""method_not_found_address"": 3}",True
+ArinRequest::RequestList,0x44f64,455,114,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::RouteLine,0x45138,79,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::RouteKey,0x45194,331,82,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::RandomLine,0x452ec,79,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::RandomKey,0x45348,317,81,3,il_loss_blocked,il_loss_blocked,1,0,,0,0,0,2,0,"{""unknown_call_target_operand"": 2, ""unmanaged_memory_load"": 1}",True
+ArinRequest::HasText,0x45494,50,12,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::get_BodyPose,0x454d4,89,23,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::HandleSelectionChanged,0x4553c,501,126,2,il_loss_blocked,mnf_only_recoverable_with_HYPOTHESIS,0,1,18101C140,0,0,0,0,1,"{""method_not_found_address"": 1, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::BuildMemo,0x45740,4529,1144,30,il_loss_blocked,il_loss_blocked,10,4,18032B9C0;18032B9E0;18032C370;1803EDE40,0,0,0,0,1,"{""method_not_found_address"": 19, ""unmanaged_memory_load"": 10, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::CreateText,0x46900,1009,254,6,il_loss_blocked,il_loss_blocked,2,2,18032B9C0;18032C370,0,0,0,0,0,"{""method_not_found_address"": 4, ""unmanaged_memory_load"": 2}",True
+ArinRequest::ClearEntries,0x46d00,507,137,6,il_loss_blocked,il_loss_blocked,4,1,18101C140,0,0,0,0,1,"{""method_not_found_address"": 1, ""unmanaged_memory_load"": 4, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::BuildEntries,0x46f08,273,74,3,il_loss_blocked,il_loss_blocked,1,1,18101C140,0,0,0,0,1,"{""method_not_found_address"": 1, ""unmanaged_memory_load"": 1, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::RefreshMemo,0x47028,1254,334,26,il_loss_blocked,il_loss_blocked,18,1,18101C140,0,4,0,2,1,"{""indirect_call"": 4, ""method_not_found_address"": 1, ""unknown_call_target_operand"": 2, ""unmanaged_memory_load"": 18, ""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::FadeMemo,0x4751c,239,62,1,warnings_only,warnings_only_untrusted_stack,0,0,,0,0,0,0,1,"{""warning_non_empty_stack_at_method_end"": 1}",True
+ArinRequest::FadeMemoRoutine,0x47618,91,24,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::MemoInAfterTip,0x47680,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::MemoInRoutine,0x476dc,78,21,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::MemoResultRoutine,0x47738,91,24,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::MemoOutRoutine,0x477a0,91,24,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},True
+ArinRequest::.ctor,0x47808,350,93,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::'<SayOrder>b__134_0',0x47974,12,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::'<UpdateIdleTalkButton>b__141_0',0x4798c,51,14,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::'<BuildTalkButton>b__148_0',0x479cc,168,45,2,il_loss_blocked,il_loss_blocked,0,0,,0,1,0,0,1,"{""indirect_call"": 1, ""warning_non_empty_stack_at_method_end"": 1}",False
+ArinRequest::'<BuildTalkButton>b__148_1',0x47a80,12,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::'<BuildTalkButton>b__148_2',0x47a98,12,4,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
+ArinRequest::'<Generate>b__152_1',0x47ab0,166,48,0,no_notes,no_notes,0,0,,0,0,0,0,0,{},False
