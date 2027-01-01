@@ -1,0 +1,1128 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+  "file": "Bacchus/Art/UI/GameMenu/WB_TrickList.uasset",
+  "asset_name": "WB_TrickList",
+  "counts": {
+    "exports": 32,
+    "widgets": 15,
+    "widgets_reachable": 15,
+    "slot_exports": 14,
+    "widget_slots": 14,
+    "texts": 10,
+    "animations": 0,
+    "asset_refs": 7,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_TrickList_C",
+    "BCS_TrickListWidget",
+    "BCS_MenuRootWidget",
+    "UINavWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_TrickList_C",
+    "class_export_index": 30,
+    "parent_class": "BCS_TrickListWidget",
+    "class_hierarchy": [
+      "WB_TrickList_C",
+      "BCS_TrickListWidget",
+      "BCS_MenuRootWidget",
+      "UINavWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 31,
+    "root_widget_export": "Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_TrickList_C",
+    "default_class_object_export_index": 28,
+    "defaults": {
+      "CardClass": {
+        "name": "WB_TrickList_Card_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.WB_TrickList_Card_C",
+        "kind": "import"
+      },
+      "RankPanelClass": {
+        "name": "WB_TrickList_RankPanel_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.WB_TrickList_RankPanel_C",
+        "kind": "import"
+      },
+      "CardBackTexture": {
+        "path": "/Game/Bacchus/Art/Prop/Card/T_CARD_I_99_Background.T_CARD_I_99_Background"
+      },
+      "ReturnSound": {
+        "name": "CancelSelected",
+        "class": "SoundWave",
+        "path": "/Game/Bacchus/Audio/SE/CancelSelected.CancelSelected",
+        "kind": "import"
+      },
+      "RankLabels": [
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_01",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_02",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_03",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_Trick",
+          "key": "SYS_00TRK_00_04",
+          "source_string": "",
+          "localized_string": ""
+        }
+      ],
+      "UnknownText": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_MNU_050",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "RequiredAlcoholFormat": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_MNU_051",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "RequiredAlcoholLabel": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_ING_021",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Root",
+  "widgets": [
+    {
+      "path": "Root",
+      "name": "Root",
+      "export_index": 3,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/Dim",
+        "Root/PanelOverlay"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/Dim",
+      "name": "Dim",
+      "export_index": 15,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 10,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0,
+              "hex": "000000"
+            }
+          }
+        },
+        "ColorAndOpacity": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.5,
+          "hex": "7FFFFFFF"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay",
+      "name": "PanelOverlay",
+      "export_index": 18,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 11,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 1920.0,
+            "bottom": 1080.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/BackgroundBlur",
+        "Root/PanelOverlay/BackgroundImage",
+        "Root/PanelOverlay/WB_Common_Frame",
+        "Root/PanelOverlay/Content"
+      ],
+      "children_count": 4
+    },
+    {
+      "path": "Root/PanelOverlay/BackgroundBlur",
+      "name": "BackgroundBlur",
+      "export_index": 0,
+      "class": "BackgroundBlur",
+      "class_hierarchy": [
+        "BackgroundBlur",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 19,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "BlurStrength": 3.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/BackgroundImage",
+      "name": "BackgroundImage",
+      "export_index": 14,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 20,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 40.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 984.0,
+            "y": 530.0
+          },
+          "ResourceObject": {
+            "name": "DialogueBox_sub",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Setting/Texture/DialogueBox_sub.DialogueBox_sub",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/WB_Common_Frame",
+      "name": "WB_Common_Frame",
+      "export_index": 27,
+      "class": "WB_Common_Frame_C",
+      "class_hierarchy": [
+        "WB_Common_Frame_C",
+        "BCS_CommonFrameWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_4",
+        "export_index": 22,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "properties": {
+        "HeadingText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_MNU_010",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content",
+      "name": "Content",
+      "export_index": 2,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 21,
+        "class": "OverlaySlot",
+        "order": 3,
+        "padding": {
+          "left": 130.0,
+          "top": 150.0,
+          "right": 130.0,
+          "bottom": 150.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/CardArea",
+        "Root/PanelOverlay/Content/BackButton",
+        "Root/PanelOverlay/Content/BackGuideGlyph",
+        "Root/PanelOverlay/Content/RankPopupOnRight",
+        "Root/PanelOverlay/Content/RankDialogDim",
+        "Root/PanelOverlay/Content/TrickImageOnRight"
+      ],
+      "children_count": 6
+    },
+    {
+      "path": "Root/PanelOverlay/Content/CardArea",
+      "name": "CardArea",
+      "export_index": 23,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 5,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 15.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/CardArea/TopRow",
+        "Root/PanelOverlay/Content/CardArea/BottomRow"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/PanelOverlay/Content/CardArea/TopRow",
+      "name": "TopRow",
+      "export_index": 13,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/CardArea",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 25,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 20.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Left",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/CardArea/BottomRow",
+      "name": "BottomRow",
+      "export_index": 12,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/CardArea",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 26,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Left",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/BackButton",
+      "name": "BackButton",
+      "export_index": 29,
+      "class": "WB_UINavButton_Text_C",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 6,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": -12.0,
+            "top": -4.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 11
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Width Override": 310.0,
+        "In Height Override": 56.0,
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_MNU_014",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "FontOverride": {
+          "FontObject": {
+            "name": "Font_Main",
+            "class": "Font",
+            "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+            "kind": "import"
+          },
+          "TypefaceFontName": "Main"
+        },
+        "bOverride_Font": true
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/BackGuideGlyph",
+      "name": "BackGuideGlyph",
+      "export_index": 1,
+      "class": "BCS_ButtonGuideGlyph",
+      "class_hierarchy": [
+        "BCS_ButtonGuideGlyph",
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_5",
+        "export_index": 8,
+        "class": "CanvasPanelSlot",
+        "order": 2,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": -14.0,
+            "top": -27.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 1.0,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 12
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "Immutable",
+        "text": "Text Block",
+        "key": "TextBlockDefaultValue",
+        "namespace": "UMG",
+        "source_string": "Text Block",
+        "localized_string": "Text Block"
+      },
+      "font": {
+        "FontObject": {
+          "name": "promptfont_Font",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+          "kind": "import"
+        },
+        "TypefaceFontName": "None",
+        "Size": 28.0
+      },
+      "properties": {
+        "Action": "EBCS_ButtonGuideAction::Back",
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.02,
+            "g": 0.02,
+            "b": 0.02,
+            "a": 1.0,
+            "hex": "262626"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/RankPopupOnRight",
+      "name": "RankPopupOnRight",
+      "export_index": 24,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_3",
+        "export_index": 7,
+        "class": "CanvasPanelSlot",
+        "order": 3,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 10
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": 1.25,
+          "y": 1.25
+        }
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/RankDialogDim",
+      "name": "RankDialogDim",
+      "export_index": 16,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_6",
+        "export_index": 9,
+        "class": "CanvasPanelSlot",
+        "order": 4,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 9
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "TintColor": {
+            "SpecifiedColor": {
+              "r": 0.0,
+              "g": 0.0,
+              "b": 0.0,
+              "a": 1.0,
+              "hex": "000000"
+            }
+          }
+        },
+        "ColorAndOpacity": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.75,
+          "hex": "BFFFFFFF"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/TrickImageOnRight",
+      "name": "TrickImageOnRight",
+      "export_index": 17,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 5,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": -652.0,
+            "top": 32.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 10
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Root/PanelOverlay/WB_Common_Frame.HeadingText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_MNU_010",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/BackButton.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_MNU_014",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/BackGuideGlyph.Text",
+      "history_type": "Base",
+      "flags": "Immutable",
+      "text": "Text Block",
+      "key": "TextBlockDefaultValue",
+      "namespace": "UMG",
+      "source_string": "Text Block",
+      "localized_string": "Text Block"
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.RankLabels[0]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_01",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.RankLabels[1]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_02",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.RankLabels[2]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_03",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.RankLabels[3]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_Trick",
+      "key": "SYS_00TRK_00_04",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.UnknownText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_MNU_050",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.RequiredAlcoholFormat",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_MNU_051",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_TrickList_C.RequiredAlcoholLabel",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_ING_021",
+      "source_string": "",
+      "localized_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "T_CARD_I_99_Background",
+      "class": null,
+      "path": "/Game/Bacchus/Art/Prop/Card/T_CARD_I_99_Background.T_CARD_I_99_Background",
+      "kind": "soft_object",
+      "referenced_by": [
+        "default:Default__WB_TrickList_C.CardBackTexture"
+      ]
+    },
+    {
+      "name": "WB_TrickList_Card_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_Card.WB_TrickList_Card_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_TrickList_C.CardClass"
+      ]
+    },
+    {
+      "name": "WB_TrickList_RankPanel_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList_RankPanel.WB_TrickList_RankPanel_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_TrickList_C.RankPanelClass"
+      ]
+    },
+    {
+      "name": "DialogueBox_sub",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Setting/Texture/DialogueBox_sub.DialogueBox_sub",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "CancelSelected",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/CancelSelected.CancelSelected",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_TrickList_C.ReturnSound"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/BackButton.FontOverride.FontObject"
+      ]
+    },
+    {
+      "name": "promptfont_Font",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/BackGuideGlyph.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "game_menu",
+    "groups": [
+      "game_menu"
+    ]
+  }
+}

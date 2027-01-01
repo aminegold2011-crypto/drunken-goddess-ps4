@@ -1,0 +1,1174 @@
+// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
+// mechanics (task g03).
+//
+// This module turns the evidence delivered by b10 (search mode and collection
+// research) and b02 (typed DataAsset census / extraction) into executable,
+// host-testable rules:
+//   * catalog of the extracted search-relevant DataAssets (souls, interact
+//     points, map actors, key items, tips, game levels, search rules, drinks);
+//   * search-mode state model and completion tracking;
+//   * SearchControls evaluation from the IMC_Search mapping table and
+//     DT_TargetPreset_Interact targeting filters;
+//   * interact-object availability, contextual action text and script dispatch;
+//   * soul eligibility / offers / draw pool / acquisition effects / rejection;
+//   * reconstructed event-script flows (search entry, stool, fam talk, bar
+//     drink and talk-case selection, paintings, rabbits, fam room, door to bar,
+//     tips, key items, key-soul acquisition);
+//   * level progression (advance condition, key item loss/return, win counts).
+//
+// Evidence conventions:
+//   * Confirmed  - typed field values from analysis/gameplay/extracted/data/*.json
+//                  (b02/e08) or serialized commands/actors reported verbatim by b10.
+//   * High       - direct projection of verified fields/commands with a simple
+//                  derived mapping (for example fixed-spot soul -> mirror spot).
+//   * Medium     - reference semantics where a script predicate's internals are
+//                  Blueprint/native but its call sites are verified (documented in
+//                  unresolved_mechanics() and replaceable via RuleHooks).
+//   * Low/Blocked- ambiguous mechanics isolated behind hooks or reported only.
+//
+// Every emitted SearchEvent carries a rule_id documented in evidence_table();
+// tests enforce that invariant for every trace. Default data tables in
+// search_collection_data.inc are generated deterministically from the extracted
+// JSON by tools/gameplay/gen_search_collection_data.py.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+namespace dg::gameplay::search {
+
+struct RuleHooks;
+
+// ---------------------------------------------------------------------------
+// Confidence, evidence and unresolved mechanics
+// ---------------------------------------------------------------------------
+
+enum class Confidence : std::uint8_t { Confirmed = 0, High, Medium, Low, Blocked };
+const char* confidence_name(Confidence value);
+
+struct EvidenceRef {
+  std::string_view rule_id;
+  std::string_view source;
+  std::string_view locator;
+  Confidence confidence = Confidence::Medium;
+  std::string_view note;
+};
+
+const std::vector<EvidenceRef>& evidence_table();
+const EvidenceRef* find_evidence(std::string_view rule_id);
+
+struct UnresolvedMechanic {
+  std::string_view id;        // "U01"...
+  std::string_view title;
+  std::string_view unknown;   // exact missing formula/semantic
+  std::string_view handling;  // how this module isolates it
+  std::string_view follow_up; // exact next investigation
+  std::vector<std::string_view> rule_ids;
+};
+
+const std::vector<UnresolvedMechanic>& unresolved_mechanics();
+const UnresolvedMechanic* find_unresolved(std::string_view id);
+
+// ---------------------------------------------------------------------------
+// Catalog types (generated from extracted DataAssets + b10 tables)
+// ---------------------------------------------------------------------------
+
+enum class SoulCategory : std::uint8_t { Unknown = 0, Common, Special, Unique };
+const char* soul_category_name(SoulCategory value);
+
+enum class InteractActorClass : std::uint8_t { Unknown = 0, Reward, Rabbit, ApproachMessage };
+const char* interact_actor_class_name(InteractActorClass value);
+
+struct DrinkDef {
+  int drink_id = 0;
+  std::string_view name_key;
+  int alcohol = 0;
+  bool is_special = false;
+  bool draw_only_by_transform = false;
+  bool alcohol_follows_bartender = false;
+};
+
+struct WeightedSkillCandidate {
+  int skill_id = 0;
+  int weight = 0;
+};
+
+struct SpecialDrinkRateBoost {
+  int drink_id = 0;
+  double multiplier = 1.0;
+};
+
+struct SoulConditionDef {
+  bool present = false;
+  int min_game_level = 0;
+  std::vector<int> allowed_game_levels;
+  int required_level_win_count = 0;
+  std::vector<std::string_view> required_soul_ids;
+  int required_unlocked_special_drink_count = 0;
+  std::string_view required_tip_id;
+};
+
+struct SoulAcquireEffectDef {
+  bool present = false;
+  std::vector<std::string_view> grant_key_items;
+  std::vector<int> unlock_drinks;
+  std::vector<int> rank_up_skill_items;
+  int rank_up_to = 0;
+};
+
+struct SoulPassiveEffectDef {
+  bool present = false;
+  int alcohol_max_bonus = 0;
+  int hand_limit_bonus = 0;
+  int free_change_count_bonus = 0;
+};
+
+struct SoulNextRoundEffectDef {
+  bool present = false;
+  int required_alcohol_offset = 0;
+  int alcohol_max_bonus = 0;
+  bool has_coin_gained_multiplier = false;
+  double coin_gained_multiplier = 0.0;
+  int free_change_count_bonus = 0;
+  int draw_skill_item_count = 0;
+  std::vector<WeightedSkillCandidate> draw_skill_item_candidates;
+  std::vector<SpecialDrinkRateBoost> special_drink_rate_boosts;
+};
+
+struct SoulDef {
+  std::string_view asset_name;
+  std::string_view soul_id;
+  SoulCategory category = SoulCategory::Unknown;
+  std::string_view name_key;
+  std::string_view description_main_key;
+  std::string_view description_sub_key;
+  std::string_view accept_description_key;
+  bool has_required_coin = false;
+  int required_coin = 0;
+  bool guaranteed = false; // bGuaranteedWhenAvailable
+  int draw_weight = 0;     // 0 when absent (common/unfixed specials/Ice)
+  std::string_view draw_series_id;
+  std::string_view appear_on; // "", "Win", "Lose"
+  std::vector<std::string_view> fixed_spots; // spot short names
+  SoulConditionDef appear_condition;
+  SoulAcquireEffectDef acquire_effect;
+  std::string_view acquire_script; // short script name or ""
+  SoulPassiveEffectDef passive_effect;
+  SoulNextRoundEffectDef next_round_effect;
+  std::string_view accept_text_key;
+  std::string_view reject_text_key;
+};
+
+struct TipDef {
+  std::string_view id;
+  std::string_view text_key;
+  std::string_view text_table; // "" when TextTable is None
+  bool override_list_text = false;
+};
+
+struct KeyItemDef {
+  std::string_view asset_name;
+  std::string_view key_item_id;
+  std::string_view name_key;
+  std::string_view description_key;
+  std::string_view display_spot; // short spot name
+  bool has_icon = false;
+  std::vector<int> unlock_drinks_on_first_grant;
+  // Skill item id from GrantOnFamDefeatedBy; 0 when absent.
+  int grant_on_fam_defeated_by_skill = 0;
+};
+
+struct InteractPointDef {
+  std::string_view asset_name;
+  std::string_view spot_id;    // EBCS_SearchModeInteractPointID::X
+  std::string_view spot_short; // X
+  std::string_view script;     // script short name
+  bool enabled = true;         // !bIsEnabled
+  std::string_view appear_on;  // "", "Win", "Lose"
+  std::string_view hidden_painting_material;
+  std::vector<std::string_view> hidden_painting_source_materials;
+};
+
+struct InteractSpotDef {
+  std::string_view spot_short;
+  std::string_view actor_name;
+  std::string_view asset_name; // DA name or ""
+  std::string_view script;     // resolved script short name or ""
+  InteractActorClass actor_class = InteractActorClass::Unknown;
+  bool is_rabbit = false;
+  bool has_data_asset = false;
+  bool default_enabled = true;
+  std::string_view appear_on; // "", "Win", "Lose" (DA or actor flag)
+  bool can_interact_when_lose = false;
+  bool inside_fam_room = false;
+  bool only_from_front = false;
+  double front_yaw_offset = 0.0;
+  bool show_hint_outline_without_aura = false;
+  std::string_view required_key_item;
+  std::string_view focusing_text;
+  std::string_view action_text;
+  std::string_view action_text_while_fam_in_room;
+};
+
+struct LevelRoundDef {
+  int internal_level = 0;
+  int fam_table_level = 0;
+  int fam_alcohol_max = 0;
+  int reroll_cost_base_override = 0;
+};
+
+struct AdvanceConditionDef {
+  bool enabled = true;
+  bool require_script_approval = false;
+  std::vector<std::string_view> required_key_items;
+  int required_level_win_count = 0;
+};
+
+struct KeyItemsReturnedDef {
+  int level_win_count = 0;
+  std::vector<std::string_view> key_items;
+};
+
+struct GameLevelDef {
+  std::string_view asset_name;
+  int level_index = 0;
+  bool has_reroll_cost_base = false;
+  int reroll_cost_base = 0;
+  std::vector<LevelRoundDef> rounds;
+  AdvanceConditionDef advance;
+  std::vector<std::string_view> key_items_lost_on_level_start;
+  std::vector<KeyItemsReturnedDef> key_items_returned_on_win;
+  std::string_view search_bgm;
+};
+
+struct SearchRuleDef {
+  int initial_alcohol_max = 0;
+  std::vector<int> initial_unlocked_drinks;
+  int max_search_available_count = 0;
+  int search_available_count_denominator = 0;
+  std::vector<std::string_view> escape_special_soul_ids;
+  int self_destruct_trick = 0;
+  int self_destruct_use_count = 0;
+  int check_skill_item = 0;
+};
+
+struct InputMappingDef {
+  std::string_view action;
+  std::string_view key;
+  std::vector<std::string_view> modifiers;
+  std::vector<std::string_view> triggers;
+  bool inherit_settings = true; // EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction
+};
+
+struct TargetingPresetDef {
+  std::string_view package;
+  std::string_view trace_type;
+  std::string_view trace_channel;
+  std::string_view collision_profile;
+  double trace_radius = 0.0;
+  double trace_length = 0.0;
+  double source_offset[3] = {0.0, 0.0, 0.0};
+  bool complex_trace = true;
+  bool ignore_source_actor = true;
+  double occluded_source_offset[3] = {0.0, 0.0, 0.0};
+  std::vector<std::string_view> actor_class_filters;
+  std::vector<std::string_view> task_order;
+  bool sort_by_distance = true;
+  bool has_interact_side_filter = true;
+};
+
+struct PlayerSearchDefaults {
+  double max_walk_speed = 0.0;
+  double capsule_half_height = 0.0;
+  double camera_relative_z = 0.0;
+  double spotlight_outer_cone_angle = 0.0;
+  double spotlight_attenuation_radius = 0.0;
+  double spotlight_intensity = 0.0;
+  bool is_won_cdo = true; // BP_Player_Search CDO "Is Won"
+  bool data_move_speed_known = false;              // Data_PlayerSearch float not decoded
+  bool data_camera_rotation_speed_rate_known = false;
+  std::string_view ui_class;
+  std::string_view data_asset;
+};
+
+struct Catalog {
+  SearchRuleDef main;
+  std::vector<DrinkDef> drinks;
+  std::vector<GameLevelDef> levels;
+  std::vector<InteractPointDef> interact_points;
+  std::vector<InteractSpotDef> spots; // Reward + Rabbit actors
+  std::vector<std::string_view> approach_messages;
+  std::vector<KeyItemDef> key_items;
+  std::vector<TipDef> tips;
+  std::vector<SoulDef> souls;
+  std::vector<InputMappingDef> input_mappings;
+  TargetingPresetDef targeting;
+  PlayerSearchDefaults player;
+  std::vector<std::string_view> search_event_scripts;
+  std::vector<std::string_view> limitations;
+
+  const GameLevelDef* find_level(int level_index) const;
+  const InteractPointDef* find_interact_point(std::string_view spot_short_or_spot_id) const;
+  const InteractSpotDef* find_spot(std::string_view spot_short) const;
+  const KeyItemDef* find_key_item(std::string_view key_item_id) const;
+  const KeyItemDef* find_key_item_by_asset(std::string_view asset_name) const;
+  const TipDef* find_tip(std::string_view id) const;
+  const SoulDef* find_soul(std::string_view soul_id) const;
+  const SoulDef* find_soul_by_asset(std::string_view asset_name) const;
+  const DrinkDef* find_drink(int drink_id) const;
+};
+
+const Catalog& default_catalog();
+
+// ---------------------------------------------------------------------------
+// Search state model
+// ---------------------------------------------------------------------------
+
+enum class SearchResult : std::uint8_t { None = 0, Win = 1, Lose = 2 };
+const char* search_result_name(SearchResult value);
+
+struct SearchState {
+  // Search-mode session / entry predicates.
+  bool search_active = false;    // currently inside search mode
+  bool suspended_search = false; // search session suspended (CanResumeSearch reference)
+  bool search_resumed = false;   // SearchResumed() predicate used by StartFromLose
+  SearchResult last_result = SearchResult::None;
+  bool is_won = true; // BP_Player_Search CDO "Is Won" defaults true
+  bool lose_search = false; // LoseSearch()
+  bool trip_death = false;  // TripDeath()
+  bool demo_build = false;  // DemoBuild()
+
+  // Room / conversation context.
+  bool fam_in_room = false;           // FamInRoom()
+  bool player_in_fam_room = false;    // SetPlayerInFamRoom / inside LV_Sandbox_SearchMode_Fam
+  bool fam_room_morning_talk = false; // FamRoomMorningTalk()
+  bool bar_drink_used = false;        // BarDrinkUsed()
+  int bar_drink_count = 0;
+
+  // Challenge / level context.
+  bool challenge_mode = false;
+  int challenge_bgm_level = 1; // 1..5, set by SetChallengeBGMLevel
+  bool challenge_can_advance5 = false;
+  bool challenge_can_advance10 = false;
+  int challenge_rounds_advanced = 0;
+  int game_level = 1; // 1..5 (DA_GameLevel_01..05)
+  int current_round_index = 0;
+  int fam_table_level = 0; // copied from current round; free-form for Challenge mode
+  int level_win_count = 0;
+  int remain_life = 0;
+
+  // Inventory / collection.
+  int coins = 0;
+  int total_rabbit_coins = 0;
+  int search_available_count = 0; // exposed counter; semantics unresolved (U09)
+  std::vector<int> unlocked_drinks;
+  std::vector<std::string_view> owned_key_items;
+  std::vector<std::string_view> ever_acquired_key_items;
+  std::vector<std::string_view> owned_souls;
+  std::vector<std::string_view> ever_acquired_souls;
+  std::vector<std::string_view> acquired_tips;
+  std::vector<std::string_view> seen_paintings;
+  std::vector<std::string_view> enabled_spots_override;
+  std::vector<std::string_view> disabled_spots_override;
+  std::vector<std::string_view> visited_rabbits;
+  std::vector<int> script_approved_levels;
+  std::vector<int> endings_achieved;
+  std::vector<std::pair<int, int>> skill_ranks; // (skill_id, rank)
+
+  bool has_tip(std::string_view id) const;
+  bool owns_key_item(std::string_view key_item_id) const;
+  bool ever_had_key_item(std::string_view key_item_id) const;
+  bool owns_soul(std::string_view soul_id) const;
+  bool ever_had_soul(std::string_view soul_id) const;
+  bool owns_drink(int drink_id) const;
+  bool has_ending(int ending_id) const;
+  int skill_rank(int skill_id) const;
+  int count_unlocked_special_drinks(const Catalog& catalog) const;
+};
+
+SearchState make_initial_state(const Catalog& catalog);
+
+// ---------------------------------------------------------------------------
+// Events, trace hashing and RNG boundary
+// ---------------------------------------------------------------------------
+
+enum class EventType : std::uint16_t {
+  Unknown = 0,
+  // session
+  SearchModeStarted,
+  SearchModeResumed,
+  SearchModeSuspended,
+  StartMainGameRequested,
+  // targeting / interaction
+  TargetAcquired,
+  TargetCleared,
+  InteractDenied,
+  InteractResolved,
+  InteractBlueprintUnhandled,
+  // messages / tutorials / scripts
+  UiMessageShown,
+  TutorialShown,
+  EventScriptTriggered,
+  EventScriptMissing,
+  // soul discovery / acquisition
+  SoulIneligible,
+  SoulPoolBuilt,
+  SoulOffered,
+  SoulDrawn,
+  SoulAcquired,
+  SoulAcquireDenied,
+  SoulRejected,
+  // inventory / collection
+  KeyItemGranted,
+  KeyItemLost,
+  KeyItemReturned,
+  DrinkUnlocked,
+  SkillRanked,
+  TipAcquired,
+  PaintingSeen,
+  RabbitFound,
+  RabbitRewardSkipped,
+  RabbitMemoShown,
+  CoinAdded,
+  CoinSpent,
+  AchievementUnlocked,
+  ItemGetShown,
+  TipsListShown,
+  // flows
+  StoolBranchChosen,
+  FamTalkBgmSelected,
+  FamTalkChoiceMade,
+  ChallengeMoodChanged,
+  ChallengeRoundsAdvanced,
+  BarDrinkConsumed,
+  BarTalkCaseSelected,
+  FamRoomDoorLocked,
+  FamRoomDoorPrompted,
+  FamRoomDoorChoice,
+  FamRoomExitResolved,
+  FamRoomExitIgnored,
+  FamRoomDocumentsChoice,
+  DoorToBarResolved,
+  KeyAcquireFlowSelected,
+  PaintingFlowResolved,
+  // progression
+  LevelAdvanced,
+  LevelWinRecorded,
+  LevelAdvanceBlocked,
+};
+
+const char* event_type_name(EventType value);
+
+struct SearchEvent {
+  EventType type = EventType::Unknown;
+  std::string_view rule_id;
+  Confidence confidence = Confidence::Confirmed;
+  int a = 0;
+  int b = 0;
+  int c = 0;
+};
+
+SearchEvent make_event(EventType type, std::string_view rule_id, int a = 0, int b = 0, int c = 0,
+                       Confidence confidence = Confidence::Confirmed);
+std::string describe_event(const SearchEvent& event);
+std::string describe_events(const std::vector<SearchEvent>& events);
+// FNV-1a 64-bit digest over (type, rule_id bytes, a, b, c).
+std::uint64_t hash_event_log(const std::vector<SearchEvent>& events);
+
+// RNG boundary: the original game's RNG algorithm is unknown (U02); this host
+// policy (SplitMix64) is deterministic for tests/replays only.
+class RandomSource {
+ public:
+  virtual ~RandomSource() = default;
+  virtual std::uint32_t uniform(std::uint32_t bound) = 0; // [0, bound), bound > 0
+};
+
+class DeterministicRng final : public RandomSource {
+ public:
+  explicit DeterministicRng(std::uint64_t seed);
+  std::uint32_t uniform(std::uint32_t bound) override;
+  std::uint64_t next_u64();
+
+ private:
+  std::uint64_t state_;
+};
+
+// ---------------------------------------------------------------------------
+// Script references / UI message tokens
+// ---------------------------------------------------------------------------
+
+enum class ScriptRef : std::uint8_t {
+  Unknown = 0,
+  CS_Search_Continue,
+  CS_Search_StartFromLose,
+  CS_Search_StartFromWin,
+  CS_Search_InteractSoul,
+  CS_Search_AcquireSoul,
+  CS_Search_Rabbit,
+  CS_Serach_ConfirmFinishSearch,
+  CS_Search_Tips,
+  CS_Search_FamRoomDoor,
+  CS_Search_FamRoomExit,
+  CS_Search_FamRoomMemo,
+  CS_Search_FamRoomDocuments,
+  CS_Search_DoorToBar,
+  CS_Search_DoorToToilet,
+  CS_Search_BarDrink,
+  CS_Search_BarDrinkTalk,
+  CS_Search_BarDrink_CheersVoice,
+  CS_Search_BarDrink_DrinkVoice,
+  CS_Search_FamTalk_Normal,
+  CS_Search_Painting_Bar,
+  CS_Search_Painting_FamRoom,
+  CS_Search_Painting_Toilet,
+  CS_Search_GetKey_Gold,
+  CS_Search_GetKey_Silver,
+  CS_Search_KeyItem_Gold,
+  CS_Search_KeyItem_Silver,
+  CS_Search_KeyItem_GoddessFragment,
+  CS_EVENT_030_00,
+  CS_EVENT_040_00,
+  CS_EVENT_050_00,
+  CS_EVENT_060_00,
+  CS_EVENT_060_01,
+  CS_EVENT_070_00,
+  CS_EVENT_090_00,
+  CS_EVENT_090_01,
+  CS_EVENT_120_00,
+  CS_EVENT_200_00,
+  CS_EVENT_END05_00,
+  CS_EVENT_END07_00,
+  CS_EVENT_END07_01,
+};
+
+const char* script_ref_name(ScriptRef value);
+ScriptRef script_ref_from_name(std::string_view name);
+
+enum class UiMessage : std::uint8_t {
+  None = 0,
+  ToiletDoorLocked,
+  FamRoomDoorLocked,
+  FamRoomStoolBlocked,
+  RabbitMemoDiscovery,
+};
+const char* ui_message_name(UiMessage value);
+const char* ui_message_token(UiMessage value);
+
+// ---------------------------------------------------------------------------
+// SearchControls: IMC_Search evaluation and DT_TargetPreset_Interact filtering
+// ---------------------------------------------------------------------------
+
+struct Vec2 {
+  double x = 0.0;
+  double y = 0.0;
+};
+
+struct InputSnapshot {
+  bool move_w = false;
+  bool move_s = false;
+  bool move_a = false;
+  bool move_d = false;
+  bool move_up = false;
+  bool move_down = false;
+  bool move_left = false;
+  bool move_right = false;
+  double left_stick_x = 0.0;
+  double left_stick_y = 0.0;
+  double mouse_x = 0.0;
+  double mouse_y = 0.0;
+  double right_stick_x = 0.0;
+  double right_stick_y = 0.0;
+  bool interact_e = false;
+  bool interact_space = false;
+  bool interact_enter = false;
+  bool interact_gamepad_south = false;
+};
+
+struct ControlContext {
+  bool search_active = false;
+  bool ui_modal_open = false;
+};
+
+struct ControlsFrame {
+  bool controls_active = false;
+  double move_x = 0.0;
+  double move_y = 0.0;
+  double look_x = 0.0;
+  double look_y = 0.0;
+  bool interact_held = false;
+  bool interact_pressed = false; // edge vs previous_interact_held
+};
+
+// Applies the IMC mapping modifiers in serialized order. SwizzleAxis swaps X/Y;
+// Negate negates X and Y; DeadZone/Scalar/LookSettings are parameter-less in the
+// export and pass through (U07).
+Vec2 apply_mapping_modifiers(const InputMappingDef& mapping, Vec2 raw);
+ControlsFrame evaluate_controls(const Catalog& catalog, const InputSnapshot& input,
+                                const ControlContext& context, bool previous_interact_held);
+
+struct TargetCandidate {
+  std::string_view spot;        // spot short name
+  std::string_view actor_class; // BP_InteractObjectReward_C / BP_InteractObject_Rabbit_C / other
+  double distance = 0.0;
+  bool trace_hit = true;
+  bool occluded = false;
+  bool side_ok = true;
+  bool front_ok = true;
+};
+
+struct TargetSelection {
+  bool found = false;
+  std::string_view spot;
+  int candidate_index = -1;
+  int considered = 0;
+  int filtered_out = 0;
+  std::vector<std::string_view> filtered_spots; // passing candidates sorted by distance
+};
+
+// Applies DT_TargetPreset_Interact filters: actor class, trace hit, occlusion,
+// interact side, front-only spots, then nearest-distance sort (stable tie-break).
+TargetSelection select_target(const Catalog& catalog,
+                              const std::vector<TargetCandidate>& candidates,
+                              const RuleHooks& hooks);
+
+// ---------------------------------------------------------------------------
+// Rule hooks: ambiguous/Blueprint mechanics replaceable by callers/reference
+// ---------------------------------------------------------------------------
+
+struct SoulPoolEntry {
+  std::string_view soul_id;
+  double weight = 0.0;
+};
+
+struct ChallengeAdvancePolicy {
+  int rounds = 0;
+  int coin_cost = 0;
+};
+
+struct RuleHooks {
+  // U02: soul draw weight. Receives the reference weight and returns the weight to use.
+  std::function<double(const SoulDef& soul, const SearchState& state, double reference)>
+      soul_draw_weight;
+
+  // U02: weighted sampling without replacement. Receives the pool, count, rng and
+  // the reference picks; returns the picks to use.
+  std::function<std::vector<std::string_view>(const std::vector<SoulPoolEntry>& pool, int count,
+                                              RandomSource& rng,
+                                              const std::vector<std::string_view>& reference)>
+      sample_souls;
+
+  // U03/U04: extra availability predicate layered after the serialized
+  // AppearCondition checks (before affordability). Receives the reference answer.
+  std::function<bool(const SoulDef& soul, const SearchState& state, bool reference)>
+      soul_eligible;
+
+  // U04: whether a RequiredSoulIDs entry counts as satisfied. Reference = owned.
+  std::function<bool(std::string_view soul_id, bool owned, bool ever_acquired, bool reference)>
+      required_soul_satisfied;
+
+  // U05: whether a rabbit rewards coins (script-literal reference = true).
+  std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
+      rabbit_reward_allowed;
+
+  // U05: RabbitHasMemo() source is not exported; reference = false.
+  std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
+      rabbit_has_memo;
+
+  // U01/U03: CanResumeSearch() reference = state.suspended_search || state.search_active.
+  std::function<bool(const SearchState& state, bool reference)> can_resume_search;
+
+  // U10: AdvanceChallengeRounds policy. rounds_requested is 0 for "next round",
+  // 5 for the 5-ahead branch and 10 for the 10-ahead branch.
+  std::function<ChallengeAdvancePolicy(const SearchState& state, int rounds_requested,
+                                       const ChallengeAdvancePolicy& reference)>
+      challenge_advance;
+
+  // U15: Level 3 bRequireScriptApproval gate. Reference = level is listed in
+  // state.script_approved_levels.
+  std::function<bool(const SearchState& state, int level, bool reference)>
+      level_script_approved;
+
+  // U08: front-only facing test. Reference = candidate.front_ok.
+  std::function<bool(const TargetCandidate& candidate, const InteractSpotDef& spot,
+                     bool reference)>
+      front_facing_ok;
+};
+
+// ---------------------------------------------------------------------------
+// Session flows
+// ---------------------------------------------------------------------------
+
+struct ContinueSearchResult {
+  bool resumed = false;
+  bool start_main_game = false;
+  std::vector<SearchEvent> events;
+};
+ContinueSearchResult continue_search(const Catalog& catalog, SearchState& state,
+                                     const RuleHooks& hooks);
+
+struct StartSearchOutcome {
+  bool ok = false;
+  bool resumed = false;
+  bool light_swap = false;
+  bool puke_sequence = false;
+  bool level_up_banner = false;
+  bool fog_lose = false;
+  bool fade_in = false;
+  SearchResult result = SearchResult::None;
+  std::vector<SearchEvent> events;
+};
+StartSearchOutcome start_search_from_lose(const Catalog& catalog, SearchState& state);
+StartSearchOutcome start_search_from_win(const Catalog& catalog, SearchState& state);
+void suspend_search(SearchState& state);
+
+// ---------------------------------------------------------------------------
+// Interact availability, interaction dispatch and UI text resolution
+// ---------------------------------------------------------------------------
+
+enum class InteractDenyReason : std::uint8_t {
+  None = 0,
+  UnknownSpot,
+  SearchInactive,
+  DataAssetDisabled,
+  AppearOnMismatch,
+  LoseNotAllowed,
+  InsideFamRoomRequired,
+  MissingRequiredKeyItem,
+};
+const char* interact_deny_reason_name(InteractDenyReason value);
+
+struct InteractAvailability {
+  bool available = false;
+  InteractDenyReason reason = InteractDenyReason::None;
+  bool da_enabled = true;
+  bool appear_ok = true;
+  bool lose_ok = true;
+  bool room_ok = true;
+  bool key_ok = true;
+  std::string_view script;
+  std::string_view action_text; // contextual (FamInRoom override when present)
+  std::string_view focusing_text;
+};
+
+InteractAvailability evaluate_spot_availability(const Catalog& catalog, const SearchState& state,
+                                                std::string_view spot_short);
+
+// ---------------------------------------------------------------------------
+// Souls: availability, fixed-spot offers, draw pool, acquire/reject, effects
+// ---------------------------------------------------------------------------
+
+struct SoulAvailability {
+  bool eligible = false;
+  bool affordable = true;
+  bool available = false;
+  bool already_owned = false;
+  std::vector<std::string_view> reasons;
+};
+SoulAvailability evaluate_soul_availability(const Catalog& catalog, const SearchState& state,
+                                            const SoulDef& soul, const RuleHooks& hooks);
+
+struct SoulSpotOffers {
+  bool ok = false;
+  std::string_view spot;
+  std::vector<std::string_view> soul_ids; // available fixed-spot souls, catalog order
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+SoulSpotOffers souls_available_at_spot(const Catalog& catalog, const SearchState& state,
+                                       std::string_view spot_short, const RuleHooks& hooks);
+
+struct SoulPoolResult {
+  std::vector<SoulPoolEntry> entries;
+  std::vector<SearchEvent> events;
+};
+SoulPoolResult build_soul_draw_pool(const Catalog& catalog, const SearchState& state,
+                                    const RuleHooks& hooks);
+
+struct SoulDrawResult {
+  std::vector<std::string_view> picked; // soul ids
+  std::vector<SearchEvent> events;
+};
+SoulDrawResult draw_souls(const Catalog& catalog, const SearchState& state, int count,
+                          RandomSource& rng, const RuleHooks& hooks);
+
+enum class AcquireError : std::uint8_t {
+  None = 0,
+  UnknownSoul,
+  AlreadyOwned,
+  NotAvailable,
+  InsufficientCoins,
+  SpotNotAllowed,
+};
+const char* acquire_error_name(AcquireError value);
+
+struct AcquireSoulResult {
+  bool ok = false;
+  AcquireError error = AcquireError::None;
+  int coin_spent = 0;
+  std::vector<int> unlocked_drinks;
+  std::vector<std::string_view> key_items_granted;
+  bool first_key_grant = false;
+  std::string_view acquire_script;
+  std::vector<SearchEvent> events;
+};
+AcquireSoulResult acquire_soul(const Catalog& catalog, SearchState& state,
+                               std::string_view soul_id, const RuleHooks& hooks);
+
+AcquireSoulResult collect_soul_at_spot(const Catalog& catalog, SearchState& state,
+                                       std::string_view spot_short, std::string_view soul_id,
+                                       const RuleHooks& hooks);
+
+std::vector<SearchEvent> reject_soul(const Catalog& catalog, SearchState& state,
+                                     std::string_view soul_id);
+
+struct KeyGrantResult {
+  bool granted = false;
+  bool first_grant = false;
+  std::vector<std::string_view> key_items;
+  std::vector<SearchEvent> events;
+};
+KeyGrantResult grant_key_item(const Catalog& catalog, SearchState& state,
+                              std::string_view key_item_id);
+
+struct PassiveTotals {
+  int alcohol_max_bonus = 0;
+  int hand_limit_bonus = 0;
+  int free_change_count_bonus = 0;
+};
+PassiveTotals sum_passive_bonuses(const Catalog& catalog, const SearchState& state);
+
+struct NextRoundTotals {
+  int required_alcohol_offset = 0;
+  int alcohol_max_bonus = 0;
+  double coin_gained_multiplier = 1.0;
+  int free_change_count_bonus = 0;
+  int draw_skill_item_count = 0;
+  std::vector<WeightedSkillCandidate> draw_skill_item_candidates;
+  std::vector<SpecialDrinkRateBoost> special_drink_rate_boosts;
+};
+NextRoundTotals sum_next_round_effects(const Catalog& catalog, const SearchState& state);
+
+struct KeyAcquireFlowResult {
+  bool valid = false;
+  std::string_view soul_id;
+  ScriptRef script = ScriptRef::Unknown;
+  std::string_view prerender;
+  std::string_view prerender_se;
+  bool demo_branch = false;
+  bool used_demo_branch = false;
+  std::string_view key_texture;
+  double image_x = 0.0;
+  double image_y = 0.0;
+  double image_height = 0.0;
+  double image_angle = 0.0;
+  ScriptRef follow_event_script = ScriptRef::Unknown;
+  std::string_view key_item_id;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+KeyAcquireFlowResult key_acquire_flow(const Catalog& catalog, const SearchState& state,
+                                      std::string_view soul_id);
+
+// ---------------------------------------------------------------------------
+// Stool / fam talk / bar drink / paintings / rabbits / rooms / door to bar
+// ---------------------------------------------------------------------------
+
+enum class StoolBranch : std::uint8_t {
+  FamInRoomBlocked = 0,
+  Event060DemoGoldMissing = 1,
+  Event040SilverLevel1 = 2,
+  Event070GoldLevel2 = 3,
+  Event120Level3BothKeys = 4,
+  FamTalkNormal = 5,
+};
+const char* stool_branch_name(StoolBranch value);
+
+struct StoolOutcome {
+  StoolBranch branch = StoolBranch::FamTalkNormal;
+  std::string_view event_script; // empty for blocked / fam talk
+  ScriptRef script_ref = ScriptRef::Unknown;
+  bool missing_asset = false;
+  bool fam_room_blocked = false;
+  UiMessage blocking_message = UiMessage::None;
+  std::vector<SearchEvent> events;
+};
+StoolOutcome resolve_stool_flow(const Catalog& catalog, const SearchState& state);
+
+enum class FamTalkChoice : std::uint8_t {
+  None = 0,
+  ChallengeFemme,
+  ChallengeNextRound,
+  ChallengeAdvance5,
+  ChallengeAdvance10,
+  ContinueExploring,
+  OneDrinkOneChat,
+  ChangeMood,
+};
+const char* fam_talk_choice_name(FamTalkChoice value);
+
+struct FamTalkChoiceOption {
+  FamTalkChoice choice = FamTalkChoice::None;
+  std::string_view label_token;
+  bool has_help = false;
+  std::string_view help_kind;
+};
+
+std::string_view select_fam_talk_bgm(const SearchState& state);
+std::vector<FamTalkChoiceOption> build_fam_talk_choices(const SearchState& state);
+
+enum class FlowAction : std::uint8_t {
+  None = 0,
+  StartMainGame,
+  ContinueExploring,
+  RunBarDrink,
+  ChangeMoodPrompt,
+  AdvanceRounds,
+};
+const char* flow_action_name(FlowAction value);
+
+struct FamTalkChoiceResult {
+  bool ok = false;
+  FlowAction action = FlowAction::None;
+  int rounds_advanced = 0;
+  int coins_spent = 0;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+FamTalkChoiceResult execute_fam_talk_choice(const Catalog& catalog, SearchState& state,
+                                            FamTalkChoice choice, const RuleHooks& hooks);
+bool apply_challenge_mood(const Catalog& catalog, SearchState& state, int level);
+
+struct BarDrinkResult {
+  int glass_drink_id = 10;
+  bool already_used_before = false;
+  int bar_drink_count = 0;
+  std::string_view unresolved_glass_label; // Base FText placeholder token from b10
+  std::vector<SearchEvent> events;
+};
+BarDrinkResult perform_bar_drink(const Catalog& catalog, SearchState& state);
+
+struct BarTalkCase {
+  int case_index = 0; // 1..12
+  std::string_view condition_summary;
+  std::string_view dialogue_prefix;
+  int line_count = 0;
+  bool requires_lust_tip = false;
+};
+const BarTalkCase& bar_talk_case_info(int case_index); // valid 1..12; 0 returns empty entry
+int select_bar_talk_case(const Catalog& catalog, const SearchState& state);
+
+struct BarDrinkVoiceInfo {
+  int cheers_case = 3; // 1..3
+  int drink_voice_case = 3; // 1..3
+  double drink_log_delay_seconds = 1.98;
+  std::vector<std::string_view> cheers_keys;
+  std::vector<std::string_view> drink_keys;
+};
+BarDrinkVoiceInfo bar_drink_voice_info(const SearchState& state);
+
+struct PaintingResult {
+  bool ok = false;
+  std::string_view spot;
+  std::string_view comic_movie;
+  std::string_view movie;
+  int line_count = 0;
+  std::string_view tip_id;
+  bool tip_added = false;
+  bool newly_seen = false;
+  std::string_view tutorial_key; // "FEMMEART_0x" or ""
+  bool tutorial_shown = false;
+  bool event_end07 = false;
+  std::string_view end07_script;
+  bool bgm_started = false;
+  bool bgm_stopped = false;
+  std::string_view bgm;
+  std::string_view post_bgm;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+PaintingResult resolve_painting(const Catalog& catalog, SearchState& state,
+                                std::string_view spot_short);
+
+struct RabbitResult {
+  bool ok = false;
+  int rabbit_spot_index = -1; // index in Catalog::spots
+  int coin_awarded = 0;
+  int coins_after = 0;
+  bool reward_skipped = false;
+  bool memo_shown = false;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+RabbitResult resolve_rabbit(const Catalog& catalog, SearchState& state,
+                            std::string_view spot_short, const RuleHooks& hooks);
+
+struct FamRoomDoorResult {
+  bool ok = false;
+  bool locked = false;
+  bool prompted = false;
+  bool entered_room = false;
+  bool ran_event = false;
+  std::string_view event_script;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+FamRoomDoorResult interact_back_room_door(const Catalog& catalog, const SearchState& state);
+FamRoomDoorResult choose_fam_room_door(const Catalog& catalog, SearchState& state, int choice);
+
+struct FamRoomExitResult {
+  bool ok = false;
+  bool exited = false;
+  bool ran_morning_event = false;
+  std::string_view event_script;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+FamRoomExitResult choose_fam_room_exit(const Catalog& catalog, SearchState& state, int choice);
+
+struct TutorialResult {
+  bool ok = false;
+  std::string_view title_key;
+  std::string_view text_key;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+TutorialResult resolve_fam_room_memo(const Catalog& catalog, SearchState& state);
+
+std::vector<SearchEvent> resolve_fam_room_documents(const Catalog& catalog, SearchState& state,
+                                                    int choice);
+std::vector<SearchEvent> resolve_door_to_toilet(const Catalog& catalog, SearchState& state);
+std::vector<SearchEvent> resolve_tips_spot(const Catalog& catalog, SearchState& state);
+
+struct ItemGetResult {
+  bool ok = false;
+  std::string_view key_item_id;
+  std::string_view image_texture;
+  std::string_view title_key;
+  std::string_view description_key;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+ItemGetResult resolve_key_spot(const Catalog& catalog, const SearchState& state,
+                               std::string_view key_item_id);
+
+struct DoorToBarResult {
+  bool ok = false;
+  int remain_life_case = 0; // 0: ==0, 1: inferred ==1, 2: >=2
+  bool end05_script = false;
+  std::string_view end05_script_name;
+  double camera_offset_x = 90.0;
+  double camera_offset_y = -60.0;
+  double camera_offset_z = 10.0;
+  std::string_view prerender;
+  std::string_view bgm;
+  bool start_main_game = true;
+  std::vector<std::string_view> fam_anim_tags;
+  std::vector<std::string_view> dialogue_keys;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+DoorToBarResult resolve_door_to_bar(const Catalog& catalog, SearchState& state);
+
+// Generic interaction dispatch: availability check + flow for the spot's script.
+enum class InteractionFlow : std::uint8_t {
+  None = 0,
+  Stool,
+  Painting,
+  Rabbit,
+  FamRoomDoor,
+  FamRoomExit,
+  FamRoomMemo,
+  FamRoomDocuments,
+  DoorToBar,
+  DoorToToilet,
+  Tips,
+  KeySpot,
+  BlueprintOnly,
+};
+const char* interaction_flow_name(InteractionFlow value);
+
+struct InteractionOutcome {
+  bool ok = false;
+  InteractDenyReason deny = InteractDenyReason::None;
+  std::string_view spot;
+  std::string_view script;
+  InteractionFlow flow = InteractionFlow::None;
+  std::vector<SearchEvent> events;
+  std::string error;
+};
+InteractionOutcome execute_interaction(const Catalog& catalog, SearchState& state,
+                                       std::string_view spot_short, const RuleHooks& hooks);
+
+// ---------------------------------------------------------------------------
+// Level progression and completion tracking
+// ---------------------------------------------------------------------------
+
+enum class LevelAdvanceDeny : std::uint8_t {
+  None = 0,
+  UnknownLevel,
+  MaxLevel,
+  ConditionDisabled,
+  MissingKeyItem,
+  InsufficientLevelWins,
+  ScriptApprovalRequired,
+};
+const char* level_advance_deny_name(LevelAdvanceDeny value);
+
+struct LevelAdvanceCheck {
+  bool can_advance = false;
+  LevelAdvanceDeny reason = LevelAdvanceDeny::MaxLevel;
+  std::vector<std::string_view> missing_key_items;
+  int next_level = 0;
+};
+LevelAdvanceCheck check_level_advance(const Catalog& catalog, const SearchState& state,
+                                      const RuleHooks& hooks);
+
+struct LevelAdvanceResult {
+  bool ok = false;
+  LevelAdvanceDeny deny = LevelAdvanceDeny::None;
+  int from_level = 0;
+  int to_level = 0;
+  std::vector<std::string_view> lost_key_items;
+  std::vector<SearchEvent> events;
+};
+LevelAdvanceResult advance_level(const Catalog& catalog, SearchState& state,
+                                 const RuleHooks& hooks);
+
+struct LevelWinResult {
+  int level = 0;
+  int level_win_count = 0;
+  std::vector<std::string_view> returned_key_items;
+  std::vector<SearchEvent> events;
+};
+LevelWinResult record_level_win(const Catalog& catalog, SearchState& state);
+
+// Updates current_round_index and fam_table_level from a level round entry.
+bool sync_round_from_level(const Catalog& catalog, SearchState& state, int round_index);
+
+struct CompletionStatus {
+  int tips_acquired = 0;
+  int tips_total = 0;
+  int paintings_seen = 0;
+  int paintings_total = 3;
+  int souls_owned = 0;
+  int souls_total = 0;
+  int common_owned = 0;
+  int special_owned = 0;
+  int unique_owned = 0;
+  int key_items_owned = 0;
+  int key_items_ever = 0;
+  int key_items_total = 0;
+  int drinks_unlocked = 0;
+  int special_drinks_unlocked = 0;
+  int rabbits_visited = 0;
+  int rabbits_total = 0;
+};
+CompletionStatus compute_completion(const Catalog& catalog, const SearchState& state);
+
+}  // namespace dg::gameplay::search
