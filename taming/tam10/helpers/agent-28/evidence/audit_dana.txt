@@ -1,0 +1,42 @@
+
+######## DanaController methods: 55
+  ['<OutfitFadeRoutine>d__59'::.ctor] CS_MATCH:1
+      missing_calls: ['<OutfitFadeRoutine>d__59::System.IDisposable.Dispose']
+  [NO_CS] '<OutfitFadeRoutine>d__59'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'
+  ['<TemporaryExpressionCoroutine>d__44'::.ctor] CS_MATCH:1
+      missing_calls: ['<TemporaryExpressionCoroutine>d__44::System.IDisposable.Dispose']
+  [NO_CS] '<TemporaryExpressionCoroutine>d__44'::'System.Collections.Generic.IEnumerator<System.Object>.get_Current'
+  [NO_CS] DanaController::get_State
+  [NO_CS] DanaController::set_State
+  [DanaController::CollectPoseNames] CS_MATCH:1
+      missing_strings: ['[DanaController] {0}???????: {1}']
+      extra_strings: ['[DanaController] {}σÇïπü«πâ¥πâ╝πé║τÖ╗Θî▓: {}']
+      missing_fields: ['[mscorlib]System.Collections.Generic.List`1<string>::_size', '[mscorlib]System.Collections.Generic.List`1<string>::_version', '[mscorlib]System.Collections.Generic.List`1<string>::_items', '[mscorlib]System.Collections.Generic.List`1<object>::_version', '[mscorlib]System.Collections.Generic.List`1<object>::_items', '[mscorlib]System.Collections.Generic.List`1<object>::_size']
+      missing_calls: ['[mscorlib]System.Collections.Generic.List`1<object>::AddWithResize', '[mscorlib]System.String::Format']
+  [DanaController::SetPose] CS_MATCH:1
+      missing_calls: ['[mscorlib]System.String::Concat']
+  [NO_CS] DanaController::get_IsTemporaryExpressionActive
+  [NO_CS] DanaController::set_IsTemporaryExpressionActive
+  [DanaController::SetTemporaryExpression] CS_MATCH:1
+      missing_fields: ['Reception.Data.ExpressionTokens::head', 'Reception.Data.ExpressionTokens::eye', 'Reception.Data.ExpressionTokens::blush']
+  [DanaController::TemporaryExpressionCoroutine] CS_MATCH:1
+      missing_fields: ['Reception.Data.ExpressionTokens::head', 'Reception.Data.ExpressionTokens::eye', 'Reception.Data.ExpressionTokens::blush']
+  [DanaController::SetPoseClean] CS_MATCH:1
+      missing_fields: ['[mscorlib]System.Collections.Generic.List`1<string>::_size']
+      missing_calls: ['[mscorlib]System.Collections.Generic.List`1<string>::get_Item']
+  [DanaController::PlayPoseBounceEffect] CS_MATCH:1
+      missing_floats: [0.35]
+  [DanaController::BeginOutfitFadeIn] CS_MATCH:1
+      missing_calls: ['[UnityEngine.CoreModule]UnityEngine.GameObject::GetComponentsInChildren<class', 'object>::set_Item']
+  [DanaController::BeginOutfitFadeOutThenDeactivate] CS_MATCH:1
+      missing_calls: ['[UnityEngine.CoreModule]UnityEngine.GameObject::GetComponentsInChildren<class', 'object>::set_Item']
+  [DanaController::SetPoseKeepAttachments] CS_MATCH:1
+      missing_floats: [0.35]
+      missing_fields: ['[mscorlib]System.Collections.Generic.List`1<string>::_size']
+      missing_calls: ['[mscorlib]System.Collections.Generic.List`1<string>::get_Item']
+  [DanaController::.ctor] CS_MATCH:1
+      missing_strings: ['Close']
+      missing_floats: [0.12, 3.0, 5.0]
+      missing_fields: ['Reception.Controllers.DanaController::autoBlinkName', 'Reception.Controllers.DanaController::autoMinInterval', 'Reception.Controllers.DanaController::autoMaxInterval', 'Reception.Controllers.DanaController::autoBlinkDuration']
+
+methods flagged: 18

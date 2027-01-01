@@ -1,0 +1,489 @@
+{
+ "agent": 28,
+ "task": "tam10",
+ "owner_branch": "origin/agent-9/tam10",
+ "owner_head": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+ "manifest": {
+  "override_count": 12,
+  "branch_override_files": 12,
+  "extra_override_files_on_branch": [],
+  "all_hashes_bytes_lines_and_local_final_match": true,
+  "overrides": [
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+    "manifest_sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+    "branch_sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+    "sha_match": true,
+    "manifest_bytes": 2571,
+    "branch_bytes": 2571,
+    "bytes_match": true,
+    "manifest_lines": 125,
+    "branch_lines": 125,
+    "lines_match": true,
+    "local_final_sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+    "manifest_sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+    "branch_sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+    "sha_match": true,
+    "manifest_bytes": 4872,
+    "branch_bytes": 4872,
+    "bytes_match": true,
+    "manifest_lines": 181,
+    "branch_lines": 181,
+    "lines_match": true,
+    "local_final_sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+    "manifest_sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+    "branch_sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+    "sha_match": true,
+    "manifest_bytes": 3767,
+    "branch_bytes": 3767,
+    "bytes_match": true,
+    "manifest_lines": 178,
+    "branch_lines": 178,
+    "lines_match": true,
+    "local_final_sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+    "manifest_sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+    "branch_sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+    "sha_match": true,
+    "manifest_bytes": 12098,
+    "branch_bytes": 12098,
+    "bytes_match": true,
+    "manifest_lines": 511,
+    "branch_lines": 511,
+    "lines_match": true,
+    "local_final_sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+    "manifest_sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+    "branch_sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+    "sha_match": true,
+    "manifest_bytes": 11032,
+    "branch_bytes": 11032,
+    "bytes_match": true,
+    "manifest_lines": 400,
+    "branch_lines": 400,
+    "lines_match": true,
+    "local_final_sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+    "manifest_sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+    "branch_sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+    "sha_match": true,
+    "manifest_bytes": 10365,
+    "branch_bytes": 10365,
+    "bytes_match": true,
+    "manifest_lines": 219,
+    "branch_lines": 219,
+    "lines_match": true,
+    "local_final_sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+    "manifest_sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+    "branch_sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+    "sha_match": true,
+    "manifest_bytes": 16878,
+    "branch_bytes": 16878,
+    "bytes_match": true,
+    "manifest_lines": 634,
+    "branch_lines": 634,
+    "lines_match": true,
+    "local_final_sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+    "manifest_sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+    "branch_sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+    "sha_match": true,
+    "manifest_bytes": 25651,
+    "branch_bytes": 25651,
+    "bytes_match": true,
+    "manifest_lines": 1114,
+    "branch_lines": 1114,
+    "lines_match": true,
+    "local_final_sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+    "manifest_sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+    "branch_sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+    "sha_match": true,
+    "manifest_bytes": 9524,
+    "branch_bytes": 9524,
+    "bytes_match": true,
+    "manifest_lines": 317,
+    "branch_lines": 317,
+    "lines_match": true,
+    "local_final_sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/CommandBox.cs",
+    "manifest_sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+    "branch_sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+    "sha_match": true,
+    "manifest_bytes": 19701,
+    "branch_bytes": 19701,
+    "bytes_match": true,
+    "manifest_lines": 791,
+    "branch_lines": 791,
+    "lines_match": true,
+    "local_final_sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+    "manifest_sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+    "branch_sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+    "sha_match": true,
+    "manifest_bytes": 796,
+    "branch_bytes": 796,
+    "bytes_match": true,
+    "manifest_lines": 43,
+    "branch_lines": 43,
+    "lines_match": true,
+    "local_final_sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+    "local_final_match": true
+   },
+   {
+    "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+    "manifest_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+    "branch_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+    "sha_match": true,
+    "manifest_bytes": 53313,
+    "branch_bytes": 53313,
+    "bytes_match": true,
+    "manifest_lines": 2078,
+    "branch_lines": 2078,
+    "lines_match": true,
+    "local_final_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+    "local_final_match": true
+   }
+  ]
+ },
+ "compile": {
+  "my_runs": {
+   "base": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+   },
+   "base_markers_total": 27540,
+   "final": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13127,
+    "files_with_errors": 128,
+    "files_zero_error": 260,
+    "files_zero_error_zero_markers": 238
+   },
+   "final_markers_total": 26122
+  },
+  "owner_verify": {
+   "baseline": {
+    "label": "raw combined Cpp2IL tree (388 .cs, no tam10 overrides)",
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "markers_total": 27540
+   },
+   "after": {
+    "label": "raw combined tree + 12 tam10 overrides",
+    "errors": 13127,
+    "files_with_errors": 128,
+    "files_zero_error": 260,
+    "files_zero_error_zero_markers": 238,
+    "markers_total": 26122
+   },
+   "totals": {
+    "error_delta": 841,
+    "marker_delta": 1418,
+    "target_errors_before": 841,
+    "target_errors_after": 0,
+    "target_markers_before": 1418,
+    "target_markers_after": 0,
+    "error_conservation_ok": true,
+    "marker_conservation_ok": true
+   },
+   "regression_check": {
+    "other_files_compared": 376,
+    "other_file_error_or_marker_diffs": [],
+    "passed": true
+   }
+  },
+  "owner_compile_before_totals": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "owner_compile_after_totals": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238
+  },
+  "matches_owner": true,
+  "targets_zero_after": true,
+  "targets": [
+   {
+    "file": "ArinIdleTalk.cs",
+    "before_error_keys": [
+     "base\\ArinIdleTalk.cs"
+    ],
+    "before_errors": 5,
+    "before_markers": 34,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 5,
+     "markers": 34
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "ConfirmWindowManager.cs",
+    "before_error_keys": [
+     "base\\ConfirmWindowManager.cs"
+    ],
+    "before_errors": 8,
+    "before_markers": 6,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 8,
+     "markers": 6
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "Reception/Utils/DanaVoiceManager.cs",
+    "before_error_keys": [
+     "base\\Reception\\Utils\\DanaVoiceManager.cs"
+    ],
+    "before_errors": 9,
+    "before_markers": 23,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 9,
+     "markers": 23
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "CharacterInteractionMenu.cs",
+    "before_error_keys": [
+     "base\\CharacterInteractionMenu.cs"
+    ],
+    "before_errors": 71,
+    "before_markers": 103,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 71,
+     "markers": 103
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "MTimingBar.cs",
+    "before_error_keys": [
+     "base\\MTimingBar.cs"
+    ],
+    "before_errors": 278,
+    "before_markers": 357,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 278,
+     "markers": 357
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "Reception/Controllers/CommandRegistry.cs",
+    "before_error_keys": [
+     "base\\Reception\\Controllers\\CommandRegistry.cs"
+    ],
+    "before_errors": 46,
+    "before_markers": 186,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 46,
+     "markers": 186
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "LockerMiniGame/WomenRoomGate.cs",
+    "before_error_keys": [
+     "base\\LockerMiniGame\\WomenRoomGate.cs"
+    ],
+    "before_errors": 42,
+    "before_markers": 77,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 42,
+     "markers": 77
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "Reception/Controllers/DanaController.cs",
+    "before_error_keys": [
+     "base\\Reception\\Controllers\\DanaController.cs"
+    ],
+    "before_errors": 45,
+    "before_markers": 57,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 45,
+     "markers": 57
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "Reception/Controllers/OrderMenuBuilder.cs",
+    "before_error_keys": [
+     "base\\Reception\\Controllers\\OrderMenuBuilder.cs"
+    ],
+    "before_errors": 3,
+    "before_markers": 29,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 3,
+     "markers": 29
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "Reception/UI/CommandBox.cs",
+    "before_error_keys": [
+     "base\\Reception\\UI\\CommandBox.cs"
+    ],
+    "before_errors": 70,
+    "before_markers": 144,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 70,
+     "markers": 144
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "Reception/Data/CommandDefinition.cs",
+    "before_error_keys": [],
+    "before_errors": 0,
+    "before_markers": 2,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 0,
+     "markers": 2
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   },
+   {
+    "file": "ActionOrderManager.cs",
+    "before_error_keys": [
+     "base\\ActionOrderManager.cs"
+    ],
+    "before_errors": 264,
+    "before_markers": 400,
+    "after_error_keys": [],
+    "after_errors": 0,
+    "after_markers": 0,
+    "manifest_before": {
+     "errors": 264,
+     "markers": 400
+    },
+    "manifest_after": {
+     "errors": 0,
+     "markers": 0
+    }
+   }
+  ],
+  "other_files_compared": 376,
+  "other_file_diffs": []
+ }
+}

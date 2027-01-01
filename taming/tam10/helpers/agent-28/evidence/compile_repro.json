@@ -1,0 +1,47 @@
+{
+ "agent": 28,
+ "task": "tam10",
+ "purpose": "independent compile reproduction of owner tam10 branch on baseline and overlaid tree",
+ "runs": {
+  "base": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226,
+   "markers_total": 27540,
+   "log_sha256": "417170cf28a099bf06379aaaf0ddf6589a0f95fb48757ea699833f0868021048",
+   "json_sha256": "9de6260fa7ca901e7ab97bc8b5e9c71a67e5307c09ed6ce887ad31faeccadbbd"
+  },
+  "final": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238,
+   "markers_total": 26122,
+   "log_sha256": "7206d1e051312c018ab7390b82203c79c55c603ae088a7cb6048e941b3ee940b",
+   "json_sha256": "57642d250fe03eff5aee243e03a96af4167ec5cde7ef6a201419276f2aea2009"
+  }
+ },
+ "csc_candidates": [
+  "C:\\Program Files\\dotnet\\sdk\\10.0.116\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\10.0.204\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\10.0.303\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\8.0.134\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\8.0.206\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\8.0.319\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\8.0.428\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\9.0.124\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\9.0.205\\Roslyn\\bincore\\csc.dll",
+  "C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll"
+ ],
+ "unsafe_dll_sha256": "b8a7092b51965f522349ab3415f42020380165ffd7e898aa4cecfd22de24680f",
+ "refs_count": 166
+}
