@@ -510,8 +510,8 @@ def main():
                         continue
                     entries.append(f"a{sub.get('agent')} {sub.get('row')} {subtask_status(tid, sub)}")
                 if entries:
-                    prefix = f"    Squad {sq['id']} (lead a{sq['lead']}) {sq['name']}: "
-                    lines.extend(wrap_entries(prefix, entries))
+                    lines.append(f"    Squad {sq['id']} (lead a{sq['lead']}) {sq['name']}:")
+                    lines.extend(wrap_entries("      ", entries))
             extra_subs = [sub for sub in subs if sub.get("squad") not in {sq.get("id") for sq in sqs}]
             if extra_subs:
                 entries = [f"a{sub.get('agent')} {sub.get('row')} {subtask_status(tid, sub)}" for sub in extra_subs]
