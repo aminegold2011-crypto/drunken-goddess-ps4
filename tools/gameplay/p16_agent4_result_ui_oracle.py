@@ -555,7 +555,9 @@ def calc_drink_deck_bonus(
             continue
         alc = s32(int(comp["alcohol"]))
         total = s32(total + alc)
-        if int(comp.get("is_special", 0)) != 0:
+        # exe 0x144deceb6 ``cmp byte ptr [rsi+0x48], 0``: only the low 8 bits
+        # of is_special count (256/512 -> 0, 257 -> 1); fix03 M6.
+        if int(comp.get("is_special", 0)) & 0xFF:
             special += 1
         counts[alc] = counts.get(alc, 0) + 1
     same = max(counts.values()) if counts else 0

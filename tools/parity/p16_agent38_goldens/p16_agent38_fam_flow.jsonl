@@ -63,8 +63,8 @@
 {"data":{"base_change_cost":100,"case":"combo_cached_cost","change_count":0,"cost":44},"name":"fam.rule_change_cost","tick":7,"type":"event"}
 {"data":{"base_change_cost":100,"case":"combo_no_combos_falls_back_base","change_count":1,"cost":179},"name":"fam.rule_change_cost","tick":7,"type":"event"}
 {"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count0_free1","cost":0,"count":0,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":0},"name":"fam.reroll_cost","tick":7,"type":"event"}
-{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count1_free1","cost":0,"count":1,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":1},"name":"fam.reroll_cost","tick":7,"type":"event"}
-{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count2_free1","cost":44,"count":2,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":2},"name":"fam.reroll_cost","tick":7,"type":"event"}
+{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count1_free1","cost":0,"count":1,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":0},"name":"fam.reroll_cost","tick":7,"type":"event"}
+{"data":{"cache_epoch":3,"cached_max":0,"case":"epoch_match_count2_free1","cost":44,"count":2,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":0},"name":"fam.reroll_cost","tick":7,"type":"event"}
 {"data":{"cache_epoch":2,"cached_max":0,"case":"epoch_mismatch_count5_free1","cost":0,"count":5,"current_epoch":3,"free_count":1,"new_cached_epoch":3,"new_cached_max":5},"name":"fam.reroll_cost","tick":7,"type":"event"}
 {"data":{"alcohol":8,"case":"single_rand15_0","combo_cost":-1,"is_combo":false,"item_id":1,"partner_id":-1,"rand15_single":0},"name":"fam.select_skill","tick":8,"type":"event"}
 {"data":{"alcohol":8,"case":"single_rand15_29000","combo_cost":-1,"is_combo":false,"item_id":5,"partner_id":-1,"rand15_single":29000},"name":"fam.select_skill","tick":8,"type":"event"}

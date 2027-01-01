@@ -1,0 +1,37 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144e42f40 <.text+0x4e41f40>:
+   144e42f40:	40 57                	rex push %rdi
+   144e42f42:	48 83 ec 50          	sub    $0x50,%rsp
+   144e42f46:	80 b9 ac 06 00 00 00 	cmpb   $0x0,0x6ac(%rcx)
+   144e42f4d:	48 8b f9             	mov    %rcx,%rdi
+   144e42f50:	74 63                	je     0x144e42fb5
+   144e42f52:	0f 10 81 90 06 00 00 	movups 0x690(%rcx),%xmm0
+   144e42f59:	48 8d 54 24 30       	lea    0x30(%rsp),%rdx
+   144e42f5e:	45 33 c9             	xor    %r9d,%r9d
+   144e42f61:	f2 0f 10 89 a0 06 00 	movsd  0x6a0(%rcx),%xmm1
+   144e42f68:	00 
+   144e42f69:	45 33 c0             	xor    %r8d,%r8d
+   144e42f6c:	48 8b 89 b0 03 00 00 	mov    0x3b0(%rcx),%rcx
+   144e42f73:	0f 29 44 24 30       	movaps %xmm0,0x30(%rsp)
+   144e42f78:	48 89 5c 24 60       	mov    %rbx,0x60(%rsp)
+   144e42f7d:	f2 0f 11 4c 24 40    	movsd  %xmm1,0x40(%rsp)
+   144e42f83:	c6 44 24 20 00       	movb   $0x0,0x20(%rsp)
+   144e42f88:	e8 33 75 8c fd       	call   0x14270a4c0
+   144e42f8d:	48 8b 07             	mov    (%rdi),%rax
+   144e42f90:	48 8b cf             	mov    %rdi,%rcx
+   144e42f93:	66 c7 87 ac 06 00 00 	movw   $0x0,0x6ac(%rdi)
+   144e42f9a:	00 00 
+   144e42f9c:	48 8b 98 88 04 00 00 	mov    0x488(%rax),%rbx
+   144e42fa3:	e8 28 11 00 00       	call   0x144e440d0
+   144e42fa8:	0f b6 d0             	movzbl %al,%edx
+   144e42fab:	48 8b cf             	mov    %rdi,%rcx
+   144e42fae:	ff d3                	call   *%rbx
+   144e42fb0:	48 8b 5c 24 60       	mov    0x60(%rsp),%rbx
+   144e42fb5:	48 83 c4 50          	add    $0x50,%rsp
+   144e42fb9:	5f                   	pop    %rdi
+   144e42fba:	c3                   	ret

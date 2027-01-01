@@ -27,7 +27,9 @@
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
+#include "gameplay/saved_progress_bridge.h"
 #include "gameplay/search_runtime.h"
+#include "gameplay/story_event_bridge.h"
 #include "gameplay/story_script_runner.h"
 #include "input/input_manager.hpp"
 #include "input/raw_input.hpp"
@@ -124,7 +126,10 @@ struct RuntimeEngine::Impl {
   // Story / EventScript runtime.
   std::unique_ptr<dg::story::ScriptLibrary> story_library;
   std::unique_ptr<dg::story::ScriptVm> story_vm;
-  std::unique_ptr<dg::event_runtime::RuntimeState> story_state;
+  // Shared with the session StoryScriptRunner (Options::condition_state) so
+  // the P03-C on_overkill_evaluated updates (apply_battle_overkill) are read
+  // by BCS_ChobiCondition_FamOverkill when the session scripts execute.
+  std::shared_ptr<dg::event_runtime::RuntimeState> story_state;
   dg::event_runtime::ConditionEvaluator condition_evaluator;
   std::unique_ptr<dg::event_runtime::EventRouter> event_router;
   std::unique_ptr<dg::event_runtime::RuntimeAdapter> story_adapter;
@@ -435,7 +440,7 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
       story_library = std::make_unique<dg::story::ScriptLibrary>(loaded.take());
       story_vm = std::make_unique<dg::story::ScriptVm>(*story_library,
                                                        dg::story::VmConfig{});
-      story_state = std::make_unique<dg::event_runtime::RuntimeState>(
+      story_state = std::make_shared<dg::event_runtime::RuntimeState>(
           dg::event_runtime::make_runtime_state(search_catalog));
       condition_evaluator.set_state(*story_state);
       event_router = std::make_unique<dg::event_runtime::EventRouter>();
@@ -711,6 +716,17 @@ bool RuntimeEngine::Impl::begin_new_game(std::string* error) {
   if (!apply_ui_scenario("difficulty_select", error)) {
     return false;
   }
+  // fix12 helper agent-9: New Game (StartNewGameWithDifficulty 0x144e13350 ->
+  // reset 0x144e106f0) clears the saved bHasWonAgainstFam byte +0x1b8 at
+  // 0x144e1075a. Reset the profile mirror before saving so a New Game started
+  // after loading a won save behaves like a first win (CS_EVENT_010_00), while
+  // AchievedEndingIDs (+0x168) persist across the reset.
+  if (search_runtime) {
+    search_runtime->reset_saved_fam_won_for_new_game();
+  }
+  if (story_state) {
+    story_state->profile.has_won_against_fam = false;
+  }
   if (persistence) {
     const dg::save::ProfileSave profile =
         search_runtime ? search_runtime->export_profile()
@@ -734,6 +750,24 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     return false;
   }
   if (config.enable_gameplay) {
+    // fix12 helper agent-9 F2/F7 saved-progress bridge: seed the session
+    // progress from the loaded save/profile before the round (same fields
+    // playthrough maps into GameData.sav): BCS_SaveGame.bHasWonAgainstFam
+    // [save+0x1b8] -> fam_won, AchievedEndingIDs [save+0x168] ->
+    // achieved_endings. Continue from a won save must run CS_Battle_Win at
+    // T26; New Game already reset the profile flag in begin_new_game.
+    auto session_progress =
+        std::make_shared<dg::gameplay::session::MemoryProgressService>();
+    if (search_runtime) {
+      const dg::save::ProfileSave saved_profile = search_runtime->export_profile();
+      const dg::gameplay::session::SavedProgressBridge bridge =
+          dg::gameplay::session::saved_progress_from_profile_save(saved_profile);
+      dg::gameplay::session::restore_saved_progress(*session_progress, bridge);
+      status.gameplay_progress_seeded_from_save = true;
+      status.gameplay_saved_has_won_against_fam = bridge.has_won_against_fam;
+      status.gameplay_saved_achieved_ending_count =
+          static_cast<int>(bridge.achieved_ending_ids.size());
+    }
     // P03-C: forward each Cheer's recovered overkill evaluation into the
     // event-runtime RuntimeState so BCS_ChobiCondition_FamOverkill is driven
     // by real round state instead of staying permanently false.
@@ -759,26 +793,99 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (story_library) {
       std::shared_ptr<const dg::story::ScriptLibrary> library(
           story_library.get(), [](const dg::story::ScriptLibrary*) {});
+      // P03-C / W1 wiring (agent-51, cross-reviewed by agent-57): the runner
+      // must evaluate decoded BCS_ChobiCondition_* predicates over the same
+      // RuntimeState the on_overkill_evaluated handler updates
+      // (runtime_gameplay->apply_battle_overkill writes battle.fam_overkill
+      // into story_state). Without this option the runner allocates a private
+      // default state and the BCS_ChobiCondition_FamOverkill Then branches
+      // (CS_Battle_Win If_0 export 235 / If_9 export 237, CS_EVENT_010_00 If_1
+      // export 55) always see FamOverkill=false on launch_gameplay.
+      dg::gameplay::session::StoryScriptRunner::Options runner_options;
+      runner_options.condition_state = story_state;
       auto script_runner =
-          std::make_shared<dg::gameplay::session::StoryScriptRunner>(std::move(library));
+          std::make_shared<dg::gameplay::session::StoryScriptRunner>(
+              std::move(library), runner_options);
       round = dg::gameplay::session::run_full_round_scenario(
-          20261229, script_runner, std::move(session_policies));
+          20261229, script_runner, std::move(session_policies),
+          session_progress);
       status.gameplay_script_executions =
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
       long long commands = 0;
+      int show_overkill_commands = 0;
       for (const dg::gameplay::session::ScriptExecution& execution :
            script_runner->executions()) {
         commands += static_cast<long long>(execution.executed_commands);
         if (!execution.found || !execution.finished || execution.faulted) {
           ++faults;
         }
+        for (const dg::story::OutputEvent& event : execution.events) {
+          // Mapped handlers emit their own kind (show_overkill_bonus), so
+          // match the decoded class like ScriptExecution::class_count does.
+          if (event.export_index >= 0 &&
+              event.command_class == "BCS_ChobiCommand_ShowOverkillBonus") {
+            ++show_overkill_commands;
+          }
+        }
       }
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
+      status.gameplay_script_show_overkill_bonus_commands =
+          show_overkill_commands;
+      // fix12 R2-3: route the decoded OutputEvents recorded by every
+      // execution through the EventRouter so the bound RuntimeDialogue/
+      // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
+      // (instead of the events being stored only as per-execution data).
+      if (event_router && story_state) {
+        const dg::gameplay::session::StoryEventRouteSummary routed =
+            dg::gameplay::session::route_script_events(
+                script_runner->executions(), *event_router);
+        status.gameplay_script_events = routed.events_dispatched;
+        status.gameplay_script_events_routed = routed.routed_events;
+        status.gameplay_script_events_unrouted = routed.unrouted_events;
+        // Record deduplicated newly achieved endings from RuntimeSaveService
+        // (repeated achieve_ending ids / ids already in the loaded save are
+        // not counted again; routed.count_kind("achieve_ending") is the raw
+        // dispatched event count).
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        status.gameplay_endings_recorded =
+            runtime_save != nullptr
+                ? runtime_save->new_endings_recorded()
+                : routed.count_kind("achieve_ending");
+        status.gameplay_ending_shows = routed.count_kind("show_ending");
+        status.gameplay_ending_hides = routed.count_kind("hide_ending");
+        status.gameplay_bgm_plays = routed.count_kind("play_bgm");
+        status.gameplay_bgm_stops = routed.count_kind("stop_bgm");
+        status.gameplay_se_plays = routed.count_kind("play_se");
+        status.gameplay_dialogue_events = routed.count_category("dialogue");
+        status.gameplay_wait_events = routed.count_category("wait");
+        // fix12 helper agent-12: expose the routed decoded result-command
+        // bar-board state (TiltBoard 0x144d74c60/0x144e428b0/0x144e42f40,
+        // RemoveAllGlasses 0x144d6d3d0) applied over RuntimeState.board.
+        const dg::event_runtime::RuntimeBoardState& board = story_state->board;
+        status.gameplay_board_tilt_commands = board.tilt_commands;
+        status.gameplay_board_tilt_baseline_saves = board.baseline_saves;
+        status.gameplay_board_tilt_reset_commands = board.reset_commands;
+        status.gameplay_board_tilt_resets_applied = board.resets_applied;
+        status.gameplay_board_tilt_reset_noops = board.reset_noops;
+        status.gameplay_board_baseline_saved = board.baseline_saved;
+        status.gameplay_board_tilted = board.tilted;
+        status.gameplay_remove_all_glasses_commands =
+            board.remove_all_glasses_commands;
+        status.gameplay_board_show_commands = board.show_board_commands;
+        status.gameplay_board_hide_commands = board.hide_board_commands;
+        status.gameplay_board_visibility_known = board.visibility_known;
+        status.gameplay_board_visible = board.visible;
+        status.gameplay_board_last_show_speed = board.last_show_board_speed;
+        status.gameplay_board_last_hide_speed = board.last_hide_board_speed;
+      }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(
-          20261229, std::move(session_policies));
+          20261229,
+          std::shared_ptr<dg::gameplay::session::ScriptRunner>{},
+          std::move(session_policies), session_progress);
     }
     status.gameplay_round_ran = true;
     status.gameplay_round_ticks = round.ticks;
@@ -786,6 +893,48 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     status.gameplay_trace_hash = round.trace_hash;
     if (round.ticks == 0 || round.visited_states.empty()) {
       return fail(error, "main game full-round scenario produced no states");
+    }
+    // fix12 helper agent-17 (round 3): write the round's recovered persisted
+    // progress back to the save mirror/profile. Original MarkFamWon
+    // 0x144e0d530 sets BCS_SaveGame.bHasWonAgainstFam [save+0x1b8] = 1,
+    // ResetProgressForNewGame 0x144e106f0 clears the same byte at 0x144e1075a
+    // on New Game / WB_GameOver Retry, and AchieveEnding 0x144e051a0
+    // dedup-appends the EndingID to AchievedEndingIDs [save+0x168]; SaveGame
+    // persists them. The session core was seeded from the saved byte before
+    // the round, so its final fam_won is authoritative in both directions
+    // (the p20 full_round ends with GameOver -> Retry -> reset, so the saved
+    // byte must end false; a won round without a reset must end true).
+    // Without this write-back the round result was discarded and profile.sav
+    // kept its pre-round byte.
+    if (!search_runtime) {
+      // enable_gameplay creates search_runtime in initialize(); this guards
+      // against a future config split without silently dropping the result.
+      return fail(error, "gameplay runtime unavailable for round write-back");
+    }
+    {
+      const bool round_fam_won = session_progress->fam_won();
+      const std::vector<int>& round_achieved =
+          session_progress->achieved_endings();
+      search_runtime->apply_round_progress_to_saved_profile(round_fam_won,
+                                                            round_achieved);
+      const dg::save::ProfileSave merged = search_runtime->export_profile();
+      if (story_state) {
+        dg::event_runtime::import_profile_save(
+            *story_state, merged,
+            dg::event_runtime::export_challenge_save(*story_state));
+      }
+      // RuntimeHooks::persist_profile -> PersistenceService::save_profile
+      // -> profile.sav; returns true (no-op) when persistence is disabled,
+      // sets status.last_error and returns false on a save failure.
+      (void)search_runtime->persist();
+      if (persistence) {
+        status.has_game_save = persistence->has_game_save();
+      }
+      status.gameplay_progress_written_back = true;
+      status.gameplay_persisted_has_won_against_fam =
+          merged.has_won_against_fam;
+      status.gameplay_persisted_achieved_ending_count =
+          static_cast<int>(merged.achieved_ending_ids.size());
     }
   }
   return true;

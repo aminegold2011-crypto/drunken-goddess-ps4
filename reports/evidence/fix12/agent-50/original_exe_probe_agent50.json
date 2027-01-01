@@ -1,0 +1,169 @@
+{
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_size": 151393064,
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000",
+  "functions": {
+    "BCS_ChobiCondition_FamOverkill": {
+      "va": "0x144d91550",
+      "instructions": 18,
+      "first_bytes": "4883ec28e82752fcff4885c07420488bc8e83a57fcff4885c07413488bc8e83d",
+      "calls": [
+        "0x144d56780",
+        "0x144d56ca0",
+        "0x144df26b0"
+      ],
+      "mentions_124": false,
+      "mentions_12c": false,
+      "mentions_120": false,
+      "mentions_ec": false,
+      "mentions_2d0": false,
+      "mentions_3f0": false,
+      "mentions_1b7": false,
+      "mentions_1d4": false,
+      "mentions_1b5": false,
+      "has_immediate_10": false,
+      "optext_has_mov_0x38": false,
+      "optext_has_mov_0x3c_1": false
+    },
+    "IsFamOverkill": {
+      "va": "0x144df26b0",
+      "instructions": 65,
+      "first_bytes": "48895c24084889742410574883ec20488b99b800000033f6488bf94885db742e",
+      "calls": [
+        "0x14141a2a0",
+        "0x144daa4d0",
+        "0x144df2701",
+        "0x144df2724",
+        "0x144df274b"
+      ],
+      "mentions_124": false,
+      "mentions_12c": false,
+      "mentions_120": true,
+      "mentions_ec": true,
+      "mentions_2d0": true,
+      "mentions_3f0": false,
+      "mentions_1b7": false,
+      "mentions_1d4": false,
+      "mentions_1b5": false,
+      "has_immediate_10": true,
+      "optext_has_mov_0x38": false,
+      "optext_has_mov_0x3c_1": false
+    },
+    "GetExcessAlcohol": {
+      "va": "0x144daa4d0",
+      "instructions": 6,
+      "first_bytes": "8b912401000033c02b912c01000085d20f4fc2c3cccccccccccccccccccccccc",
+      "calls": [],
+      "mentions_124": true,
+      "mentions_12c": true,
+      "mentions_120": false,
+      "mentions_ec": false,
+      "mentions_2d0": false,
+      "mentions_3f0": false,
+      "mentions_1b7": false,
+      "mentions_1d4": false,
+      "mentions_1b5": false,
+      "has_immediate_10": false,
+      "optext_has_mov_0x38": false,
+      "optext_has_mov_0x3c_1": false
+    },
+    "ConditionCtor_RemainLife": {
+      "va": "0x144d92740",
+      "instructions": 15,
+      "first_bytes": "40534883ec20488bd9e8b2fb75fc488bd0488bcbe897f7f4ff488d050090b002",
+      "calls": [
+        "0x1414f2300",
+        "0x144ce1ef0"
+      ],
+      "mentions_124": false,
+      "mentions_12c": false,
+      "mentions_120": false,
+      "mentions_ec": false,
+      "mentions_2d0": false,
+      "mentions_3f0": false,
+      "mentions_1b7": false,
+      "mentions_1d4": false,
+      "mentions_1b5": false,
+      "has_immediate_10": false,
+      "optext_has_mov_0x38": true,
+      "optext_has_mov_0x3c_1": true
+    },
+    "GetRetryOpenLevelOptions": {
+      "va": "0x144e65a70",
+      "instructions": 109,
+      "first_bytes": "48895c240848896c2410565741564883ec704533f6488bfa4489b424a0000000",
+      "calls": [
+        "0x14115d520",
+        "0x14115ec10",
+        "0x1411c4430",
+        "0x143d87310",
+        "0x144da8e20",
+        "0x144e0c370",
+        "0x144e65ad9",
+        "0x144e65b45",
+        "0x144e65b73",
+        "0x144e65bc1",
+        "0x144e65bce",
+        "0x1467d6535"
+      ],
+      "mentions_124": false,
+      "mentions_12c": false,
+      "mentions_120": false,
+      "mentions_ec": false,
+      "mentions_2d0": false,
+      "mentions_3f0": false,
+      "mentions_1b7": true,
+      "mentions_1d4": true,
+      "mentions_1b5": true,
+      "has_immediate_10": true,
+      "optext_has_mov_0x38": false,
+      "optext_has_mov_0x3c_1": false
+    },
+    "ChallengeCheck": {
+      "va": "0x144e0c370",
+      "instructions": 16,
+      "first_bytes": "40534883ec20488bd9e8024367ff84c0751180bbf0030000017508b0014883c4",
+      "calls": [
+        "0x144480680"
+      ],
+      "mentions_124": false,
+      "mentions_12c": false,
+      "mentions_120": false,
+      "mentions_ec": false,
+      "mentions_2d0": false,
+      "mentions_3f0": true,
+      "mentions_1b7": false,
+      "mentions_1d4": false,
+      "mentions_1b5": false,
+      "has_immediate_10": false,
+      "optext_has_mov_0x38": false,
+      "optext_has_mov_0x3c_1": false
+    }
+  },
+  "strings": {
+    "From=Continue?": {
+      "va": "0x14793e968",
+      "encoding": "utf-16le",
+      "bytes": "460072006f006d003d0043006f006e00740069006e00750065003f00",
+      "decoded": "From=Continue?"
+    },
+    "From=NewGame?": {
+      "va": "0x14793e988",
+      "encoding": "utf-16le",
+      "bytes": "460072006f006d003d004e0065007700470061006d0065003f00",
+      "decoded": "From=NewGame?"
+    }
+  },
+  "checks": {
+    "string_From=Continue?": true,
+    "string_From=NewGame?": true,
+    "famoverkill_condition_calls_isfamoverkill_or_reads": true,
+    "getexcess_reads_124_and_12c": true,
+    "isfamoverkill_reads_120_ec_2d0": true,
+    "remainlife_ctor_default_value1": true,
+    "retry_options_calls_challengecheck_0x144e0c370": true,
+    "retry_options_mentions_1b7_1d4_1b5": true,
+    "challengecheck_reads_3f0": true
+  }
+}

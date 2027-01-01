@@ -1,0 +1,45 @@
+=== Ending_01 (StoryScriptRunner) ===
+  tick=1 presentation show_widget | WB_Ending_Kari
+  tick=1 presentation set_text | WB_Ending_Kari.EndingID=1
+  tick=1 presentation set_text | WB_Ending_Kari.Message=πéóπâÅπâÅπâÅπâÅ∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üπÇÇµ¡╗πü»µòæπüä∩╝ü
+
+πü╛πüúπüƒπüÅπééπüúπüªπÇüµ¡╗πü»µòæπüäπüáπü¡πüê∩╝ü
+  tick=1 presentation show_widget | WB_Ending
+  tick=1 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 presentation set_text | WB_Ending.Name=END_000
+  tick=1 presentation audio | END_000_VOICE
+  tick=1 presentation camera_fade | 0.50
+  tick=1 presentation bgm_volume | 0.30
+  tick=1 presentation set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 1
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation hide_widget | WB_Ending_Kari
+  tick=1 achieved=[1]
+  tick=1 top=Ending_01 depth=1 active=Ending_01
+  tick=127 presentation hide_widget | WB_Ending
+  final tick=132 top=Ending_01 depth=1
+  final presentation events=13 script_calls=1 executions=1
+=== Ending_02 (StoryScriptRunner) ===
+  tick=1 presentation show_widget | WB_Ending_Kari
+  tick=1 presentation set_text | WB_Ending_Kari.EndingID=2
+  tick=1 presentation set_text | WB_Ending_Kari.Message=Ending ID 2
+  tick=1 presentation set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 2
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation hide_widget | WB_Ending_Kari
+  tick=1 achieved=[2]
+  tick=1 top=Ending_02 depth=1 active=Ending_02
+  final tick=132 top=Ending_02 depth=1
+  final presentation events=6 script_calls=1 executions=1
+=== GameOver state (StoryScriptRunner) ===
+  tick=1 presentation show_widget | WB_Ending
+  tick=1 presentation set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 presentation set_text | WB_Ending.Name=END_000
+  tick=1 presentation audio | END_000_VOICE
+  tick=1 presentation camera_fade | 0.50
+  tick=1 presentation bgm_volume | 0.30
+  tick=1 presentation show_widget | WB_GameOver
+  tick=1 presentation choice_dialog | left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+  tick=1 achieved=[1]
+  tick=1 top=GameOver depth=1 active=GameOver
+  tick=127 presentation hide_widget | WB_Ending
+  final tick=132 top=GameOver depth=1
+  final presentation events=9 script_calls=1 executions=1

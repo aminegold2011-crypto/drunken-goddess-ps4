@@ -1,6 +1,7 @@
 // r15 evidence-table, service-adapter, policy and trace-format tests.
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <iomanip>
 #include <memory>
 #include <optional>
@@ -13,6 +14,7 @@
 #include "gameplay/data/json.h"
 #include "gameplay/main_game_session.h"
 #include "gameplay_test_runner.h"
+#include "scoring_ui/recovered_result_composition.h"
 #include "session_test_helpers.h"
 #include "test_harness.h"
 
@@ -22,6 +24,8 @@
 
 namespace bar = dg::gameplay::bar;
 namespace scoring = dg::gameplay::scoring;
+namespace rec_scoring = dg::gameplay::scoring::recovered;
+namespace ui_rec = dg::scoring_ui::recovered;
 namespace jdata = dg::gameplay::data;
 using namespace dg::gameplay::session;
 using namespace dg::test::session_helpers;
@@ -530,6 +534,51 @@ DG_TEST(r15_names_enums_and_state_factories) {
     DG_CHECK_EQ(std::string(event_type_name(session_events::kGameOverTitle)),
                 std::string("GameOver.Title"));
     DG_CHECK_EQ(std::string(event_type_name(session_events::kReroll)), std::string("Reroll"));
+    DG_CHECK_EQ(std::string(event_type_name(session_events::kCoinFlipPressed)),
+                std::string("BustPlayer.CoinFlip.Pressed"));
+    // Cross-branch event-id uniqueness guard (a57 integration review): session
+    // events must not alias each other or the reused core menu events. 1022 is
+    // intentionally unused here (reserved for F5 kGameOverSkipGrowth), so the
+    // coin-flip press lives at 1023.
+    {
+        const dg::core::EventType ids[] = {
+            session_events::kShuffleStart,
+            session_events::kShuffleEnd,
+            session_events::kSkillMovieEnd,
+            session_events::kGlassSelected,
+            session_events::kGlassSelectedFam,
+            session_events::kGlassReturnToDeck,
+            session_events::kTurnEnd,
+            session_events::kDrank,
+            session_events::kCoinFlipFinish,
+            session_events::kCoolOffFinish,
+            session_events::kSkillItemHovered,
+            session_events::kSkillItemUnHovered,
+            session_events::kSkillItemSelected,
+            session_events::kInputNext,
+            session_events::kInputDown,
+            session_events::kInputUp,
+            session_events::kInputRight,
+            session_events::kInputLeft,
+            session_events::kInputInteract,
+            session_events::kGameOverRetry,
+            session_events::kGameOverTitle,
+            session_events::kReroll,
+            session_events::kCoinFlipPressed,
+            session_events::kConfirm,
+            session_events::kCancel,
+            session_events::kPause,
+            session_events::kQuit,
+        };
+        constexpr std::size_t count = sizeof(ids) / sizeof(ids[0]);
+        for (std::size_t i = 0; i < count; ++i) {
+            for (std::size_t j = i + 1; j < count; ++j) {
+                DG_CHECK(ids[i] != ids[j]);
+            }
+        }
+        DG_CHECK_EQ(session_events::kCoinFlipPressed,
+                    static_cast<dg::core::EventType>(1023));
+    }
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kAppQuit)),
                 std::string("App.Quit"));
     DG_CHECK_EQ(std::string(event_type_name(dg::core::event_type::kMenuConfirm)),
@@ -633,10 +682,25 @@ DG_TEST(r15_memory_services) {
 
     // --- Progress / save mirrors ---
     {
+        // fix12/par03 LP residual: fresh ProgressSnapshot mirrors the original
+        // BCS_PlayerProgressSubsystem ctor 0x144d11460 @0x144d11683
+        // (qword +0x244 = LP=MaxLP=0, level=1, XP=0) and DT row 1 LP=0.
+        // p16_agent10_lp_start_evidence.json B_LP_START.
+        ProgressSnapshot defaults;
+        DG_CHECK_EQ(defaults.lp, 0);
+        DG_CHECK_EQ(defaults.max_lp, 0);
+        DG_CHECK_EQ(defaults.player_level, 1);
+        DG_CHECK_EQ(defaults.total_xp, 0);
+        {
+            MemoryProgressService fresh;
+            DG_CHECK_EQ(fresh.get_lp(), 0);
+            DG_CHECK_EQ(fresh.max_lp(), 0);
+        }
+
         ProgressSnapshot snapshot;
         snapshot.coin = 10;
         snapshot.lp = 2;
-        snapshot.initial_lp = 4;
+        snapshot.max_lp = 3;
         snapshot.run_alcohol_consumed = 7;
         snapshot.fam_won = true;
         snapshot.save_exists = true;
@@ -645,10 +709,15 @@ DG_TEST(r15_memory_services) {
         progress.add_coin(5);
         DG_CHECK_EQ(progress.coin(), 15);
 
+        // StartNewGameWithDifficulty 0x144e13350 -> ResetOrTransitionCore
+        // 0x144e106f0: XP=0 -> CalcLevelForXP(0)=1 -> ApplyLevelRow row 1
+        // LP=0 -> LP=MaxLP=0 (no extra LP write, no initial_lp=3 constant).
         progress.start_new_game_with_difficulty(scoring::Difficulty::Hard);
         DG_CHECK(progress.difficulty() == scoring::Difficulty::Hard);
         DG_CHECK(progress.b_start_new_game());
-        DG_CHECK_EQ(progress.get_lp(), 4);
+        DG_CHECK_EQ(progress.get_lp(), 0);
+        DG_CHECK_EQ(progress.max_lp(), 0);
+        DG_CHECK_EQ(progress.player_level(), 1);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
         DG_CHECK(!progress.fam_won());
         DG_CHECK_EQ(progress.new_game_count(), 1);
@@ -659,10 +728,19 @@ DG_TEST(r15_memory_services) {
         DG_CHECK_EQ(progress.continue_count(), 1);
 
         progress.set_lp(1);
+        progress.set_max_lp(3);
         progress.set_run_alcohol_consumed(9);
-        progress.mark_fam_won();
+        // Original 0x144e0d530: first MarkFamWon sets bFamWon (+0x1b8) and
+        // returns TRUE; a second call sees it set and returns FALSE.
+        DG_CHECK(progress.mark_fam_won());
+        DG_CHECK(progress.fam_won());
+        DG_CHECK(!progress.mark_fam_won());
         progress.reset_progress_for_new_game();
-        DG_CHECK_EQ(progress.get_lp(), 4);
+        // ResetProgressForNewGame 0x144d273e0 -> ResetOrTransitionCore reset
+        // path recomputes level from saved XP and applies the row LP.
+        DG_CHECK_EQ(progress.get_lp(), 0);
+        DG_CHECK_EQ(progress.max_lp(), 0);
+        DG_CHECK_EQ(progress.player_level(), 1);
         DG_CHECK_EQ(progress.get_run_alcohol_consumed(), 0);
         DG_CHECK(!progress.fam_won());
         DG_CHECK_EQ(progress.reset_count(), 1);
@@ -754,8 +832,9 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     SessionContext ctx;
     ctx.progress = progress;
     const SessionPolicies policies = default_session_policies();
-    // Only the four documented blocked seams remain (+ observer); the six
-    // recovered b05 policies were removed in p15.
+    // Three documented advisory seams remain, plus the F6-recovered G10
+    // retry_open_level_options default (still overridable) and the observer;
+    // the six recovered b05 policies were removed in p15.
     DG_CHECK(policies.suggest_rules_fast_path && !policies.suggest_rules_fast_path(ctx));
     DG_CHECK(policies.accept_fam_rule_suggestion &&
              policies.accept_fam_rule_suggestion(ctx, 1));
@@ -768,6 +847,90 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     ctx.challenge_choice_only = true;
     DG_CHECK(policies.retry_open_level_options(ctx).empty());
     ctx.challenge_choice_only = false;
+    // F6 (agent-22): full 32-row truth table from the original Shipping exe
+    // bytes (tools/parity/fix12_agent22_retry_open_level_options.py):
+    // subsystem_present, challenge(+0x3f0==1), continue(+0x1b7), +0x1d4, +0x1b5
+    // -> From=NewGame? 17, From=Continue? 4, "" 11.
+    {
+        SessionContext rctx;
+        int count_new = 0;
+        int count_continue = 0;
+        int count_empty = 0;
+        for (int mask = 0; mask < 32; ++mask) {
+            rctx.retry_has_game_instance = true;
+            rctx.retry_subsystem_present = (mask & 0x10) != 0;
+            rctx.retry_challenge_flag_3f0 = (mask & 0x08) ? 1 : 0;
+            rctx.retry_continue_flag_1b7 = (mask & 0x04) != 0;
+            rctx.retry_block_flag_1d4 = (mask & 0x02) != 0;
+            rctx.retry_block_flag_1b5 = (mask & 0x01) != 0;
+            rctx.retry_demo_build = false;
+            rctx.challenge_choice_only = false;
+            const std::string out = policies.retry_open_level_options(rctx);
+            if (out == "From=NewGame?") {
+                ++count_new;
+            } else if (out == "From=Continue?") {
+                ++count_continue;
+            } else if (out.empty()) {
+                ++count_empty;
+            } else {
+                DG_CHECK(false);
+            }
+        }
+        DG_CHECK_EQ(count_new, 17);
+        DG_CHECK_EQ(count_continue, 4);
+        DG_CHECK_EQ(count_empty, 11);
+    }
+    {
+        // F6 precedence edge cases from the original impl bytes.
+        DG_CHECK_EQ(ctx.retry_has_game_instance, true);
+        DG_CHECK_EQ(ctx.retry_subsystem_present, true);
+        DG_CHECK_EQ(ctx.retry_challenge_flag_3f0, 0);
+        DG_CHECK(!ctx.retry_continue_flag_1b7);
+        DG_CHECK(!ctx.retry_block_flag_1d4);
+        DG_CHECK(!ctx.retry_block_flag_1b5);
+        DG_CHECK(!ctx.retry_demo_build);
+        SessionContext rctx;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ChallengeCheck 0x144e0c370 cmp byte [rbx+0x3f0],1: only exactly 1.
+        rctx.retry_challenge_flag_3f0 = 2;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_challenge_flag_3f0 = 1;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Challenge beats continue (+0x1b7) and block bytes (+0x1d4/+0x1b5).
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_block_flag_1d4 = true;
+        rctx.retry_block_flag_1b5 = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        // Continue (+0x1b7) is checked before block bytes +0x1d4/+0x1b5.
+        rctx.retry_challenge_flag_3f0 = 0;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=Continue?"));
+        // Block bytes alone resolve to the empty option string.
+        rctx.retry_continue_flag_1b7 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block_flag_1d4 = false;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+        rctx.retry_block_flag_1b5 = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // Missing GI or subsystem short-circuits to From=NewGame?.
+        rctx.retry_challenge_flag_3f0 = 1;
+        rctx.retry_continue_flag_1b7 = true;
+        rctx.retry_has_game_instance = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        rctx.retry_has_game_instance = true;
+        rctx.retry_subsystem_present = false;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // ShippingDemoFlag 0x144480680 is false in Shipping; when modelled
+        // true (demo build) ChallengeCheck is bypassed -> NewGame path here.
+        rctx.retry_subsystem_present = true;
+        rctx.retry_continue_flag_1b7 = false;
+        rctx.retry_demo_build = true;
+        DG_CHECK_EQ(policies.retry_open_level_options(rctx), std::string("From=NewGame?"));
+        // bChallengeChoiceOnly forces the challenge path (+0x3f0 treated as 1).
+        rctx.retry_demo_build = false;
+        rctx.retry_challenge_flag_3f0 = 0;
+        rctx.challenge_choice_only = true;
+        DG_CHECK(policies.retry_open_level_options(rctx).empty());
+    }
     DG_CHECK(policies.retry_text_override_key && policies.retry_text_override_key(ctx).empty());
     DG_CHECK(policies.retry_text_hidden && !policies.retry_text_hidden(ctx));
     DG_CHECK(!policies.on_state_entered);
@@ -800,7 +963,8 @@ DG_TEST(r15_default_policies_and_rig_merge) {
     DG_CHECK(merged.retry_text_hidden && !merged.retry_text_hidden(rig.ctx()));
     DG_CHECK(!merged.on_state_entered);
     DG_CHECK_EQ(rig.ctx().rng_seed, 20261229ULL);
-    DG_CHECK_EQ(rig.progress->get_lp(), 3);
+    // Fresh subsystem ctor 0x144d11460 @0x144d11683: LP(+0x244)=MaxLP(+0x248)=0.
+    DG_CHECK_EQ(rig.progress->get_lp(), 0);
     DG_CHECK(!rig.ctx().unlocked_drinks.empty());
     DG_CHECK(rig.scripts != nullptr);
     DG_CHECK(rig.progress != nullptr);
@@ -863,6 +1027,179 @@ DG_TEST(r15_trace_format_and_hash) {
     std::ostringstream oss;
     oss << std::hex << std::setw(16) << std::setfill('0') << hash;
     DG_CHECK_EQ(MainGameSession::hash_trace(trace), oss.str());
+}
+
+// fix12c F6 witness table: the full GetRetryOpenLevelOptions truth table over
+// every has_gi/subsystem/challenge/continue/+0x1d4/+0x1b5 combination, plus
+// raw-byte edges (ChallengeCheck 0x144e0c370 compares byte +0x3f0 == 1;
+// continue/+0x1d4/+0x1b5 test the low byte), ShippingDemoFlag=0x144480680
+// bypass, bChallengeChoiceOnly forcing, and the rec_scoring / scoring_ui
+// duplicate implementations and SessionContext default policy agreeing on
+// every row. Anchors: impl 0x144e65a70..0x144e65be6, thunk 0x144d208e0,
+// ChallengeCheck 0x144e0c370, demo byte 0x144480680 (false in Shipping).
+DG_TEST(fix12c_f6_retry_open_level_witness_table) {
+    auto expected = [](bool has_gi, bool has_subsystem,
+                       long long challenge_flag_3f0,
+                       long long continue_flag_1b7, long long flag_1d4,
+                       long long flag_1b5,
+                       bool demo_build) -> std::string {
+        if (!has_gi || !has_subsystem) return "From=NewGame?";
+        if (!demo_build && (challenge_flag_3f0 & 0xFF) == 1) return "";
+        if ((continue_flag_1b7 & 0xFF) != 0) return "From=Continue?";
+        if ((flag_1d4 & 0xFF) != 0 || (flag_1b5 & 0xFF) != 0) return "";
+        return "From=NewGame?";
+    };
+    const SessionPolicies policies = default_session_policies();
+    DG_CHECK(static_cast<bool>(policies.retry_open_level_options));
+
+    int checked = 0;
+    int count_new = 0;
+    int count_continue = 0;
+    int count_empty = 0;
+    for (int has_gi = 0; has_gi < 2; ++has_gi) {
+        for (int mask = 0; mask < 32; ++mask) {
+            const bool subsystem = (mask & 0x10) != 0;
+            const long long challenge = (mask & 0x08) ? 1 : 0;
+            const long long cont = (mask & 0x04) ? 1 : 0;
+            const long long block1d4 = (mask & 0x02) ? 1 : 0;
+            const long long block1b5 = (mask & 0x01) ? 1 : 0;
+            const std::string want =
+                expected(has_gi != 0, subsystem, challenge, cont, block1d4,
+                         block1b5, false);
+            if (want == "From=NewGame?") {
+                ++count_new;
+            } else if (want == "From=Continue?") {
+                ++count_continue;
+            } else {
+                ++count_empty;
+            }
+            DG_CHECK_EQ(rec_scoring::get_retry_open_level_options(
+                            has_gi != 0, subsystem, challenge, cont, block1d4,
+                            block1b5, false),
+                        want);
+            DG_CHECK_EQ(ui_rec::get_retry_open_level_options(
+                            has_gi != 0, subsystem,
+                            static_cast<std::int32_t>(challenge),
+                            static_cast<std::int32_t>(cont),
+                            static_cast<std::int32_t>(block1d4),
+                            static_cast<std::int32_t>(block1b5), false),
+                        want);
+            SessionContext ctx;
+            ctx.retry_has_game_instance = has_gi != 0;
+            ctx.retry_subsystem_present = subsystem;
+            ctx.retry_challenge_flag_3f0 = static_cast<int>(challenge);
+            ctx.retry_continue_flag_1b7 = cont != 0;
+            ctx.retry_block_flag_1d4 = block1d4 != 0;
+            ctx.retry_block_flag_1b5 = block1b5 != 0;
+            ctx.retry_demo_build = false;
+            ctx.challenge_choice_only = false;
+            DG_CHECK_EQ(policies.retry_open_level_options(ctx), want);
+            // bChallengeChoiceOnly forces the challenge byte to 1; GI and
+            // subsystem short-circuits still win over it.
+            const std::string want_forced =
+                expected(has_gi != 0, subsystem, 1, cont, block1d4, block1b5,
+                         false);
+            ctx.challenge_choice_only = true;
+            DG_CHECK_EQ(policies.retry_open_level_options(ctx), want_forced);
+            ++checked;
+        }
+    }
+    DG_CHECK_EQ(checked, 64);
+    DG_CHECK_EQ(count_new, 49);
+    DG_CHECK_EQ(count_continue, 4);
+    DG_CHECK_EQ(count_empty, 11);
+
+    // Raw flag bytes: only the low byte participates, mirroring the original
+    // byte loads/cmp byte [rbx+0x3f0],1. Low byte 1 (0x101) challenges; 0x100
+    // does not; -1 (0xff) is not 1 for challenge but is non-zero for +0x1b7 /
+    // +0x1d4 / +0x1b5.
+    const long long raw_values[] = {-1LL, 0LL, 1LL, 2LL, 0xFFLL, 0x100LL, 0x101LL};
+    int raw_checked = 0;
+    for (long long v : raw_values) {
+        for (bool subsystem : {false, true}) {
+            for (bool demo : {false, true}) {
+                const bool want_challenge = !demo && subsystem && (v & 0xFF) == 1;
+                DG_CHECK_EQ(rec_scoring::challenge_check(subsystem, v, demo),
+                            want_challenge);
+                DG_CHECK_EQ(ui_rec::challenge_check(
+                                subsystem, static_cast<std::int32_t>(v), demo),
+                            want_challenge);
+                for (long long c : raw_values) {
+                    const std::string want =
+                        expected(true, subsystem, v, c, 0, 0, demo);
+                    DG_CHECK_EQ(rec_scoring::get_retry_open_level_options(
+                                    true, subsystem, v, c, 0, 0, demo),
+                                want);
+                    DG_CHECK_EQ(ui_rec::get_retry_open_level_options(
+                                    true, subsystem,
+                                    static_cast<std::int32_t>(v),
+                                    static_cast<std::int32_t>(c), 0, 0, demo),
+                                want);
+                    ++raw_checked;
+                }
+            }
+        }
+    }
+    for (long long b : raw_values) {
+        for (bool flag1b5 : {false, true}) {
+            const long long flag1d4 = flag1b5 ? 0 : b;
+            const long long flag1b5_value = flag1b5 ? b : 0;
+            const std::string want =
+                expected(true, true, 0, 0, flag1d4, flag1b5_value, false);
+            DG_CHECK_EQ(rec_scoring::get_retry_open_level_options(
+                            true, true, 0, 0, flag1d4, flag1b5_value, false),
+                        want);
+            DG_CHECK_EQ(ui_rec::get_retry_open_level_options(
+                            true, true, 0, 0,
+                            static_cast<std::int32_t>(flag1d4),
+                            static_cast<std::int32_t>(flag1b5_value), false),
+                        want);
+            ++raw_checked;
+        }
+    }
+    DG_CHECK_EQ(raw_checked, 210);
+
+    // Explicit precedence witnesses: challenge > continue > block bytes.
+    SessionContext ctx;
+    ctx.retry_challenge_flag_3f0 = 1;
+    ctx.retry_continue_flag_1b7 = true;
+    ctx.retry_block_flag_1d4 = true;
+    ctx.retry_block_flag_1b5 = true;
+    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+    ctx.retry_challenge_flag_3f0 = 0;
+    DG_CHECK_EQ(policies.retry_open_level_options(ctx),
+                std::string("From=Continue?"));
+    ctx.retry_continue_flag_1b7 = false;
+    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+    ctx.retry_block_flag_1d4 = false;
+    DG_CHECK(policies.retry_open_level_options(ctx).empty());
+    ctx.retry_block_flag_1b5 = false;
+    DG_CHECK_EQ(policies.retry_open_level_options(ctx),
+                std::string("From=NewGame?"));
+    ctx.retry_has_game_instance = false;
+    ctx.retry_challenge_flag_3f0 = 1;
+    ctx.retry_continue_flag_1b7 = true;
+    ctx.challenge_choice_only = true;
+    DG_CHECK_EQ(policies.retry_open_level_options(ctx),
+                std::string("From=NewGame?"));
+    ctx.retry_has_game_instance = true;
+    ctx.retry_subsystem_present = false;
+    DG_CHECK_EQ(policies.retry_open_level_options(ctx),
+                std::string("From=NewGame?"));
+    ctx.retry_subsystem_present = true;
+    ctx.challenge_choice_only = false;
+    ctx.retry_demo_build = true;
+    DG_CHECK_EQ(policies.retry_open_level_options(ctx),
+                std::string("From=Continue?"));
+    DG_CHECK_EQ(rec_scoring::get_retry_open_level_options(
+                    true, true, 1, 1, 0, 0, true),
+                std::string("From=Continue?"));
+    DG_CHECK(ui_rec::get_retry_open_level_options(true, true, 1, 1, 0, 0, true) ==
+             "From=Continue?");
+    std::printf(
+        "fix12c_f6_witness: base_rows=%d raw_rows=%d counts new=%d "
+        "continue=%d empty=%d\n",
+        checked, raw_checked, count_new, count_continue, count_empty);
 }
 
 }  // namespace
