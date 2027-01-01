@@ -1215,7 +1215,8 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(!file_exists(save_dir + "/save/system.sav"));
   DG_CHECK(!file_exists(save_dir + "/config/settings.sav"));
   DG_CHECK(first.bcs_system_present);
-  DG_CHECK_EQ(first.bcs_system_version, 3);
+  // Live original writer value: fresh SystemData.sav carries SaveDataVersion=1.
+  DG_CHECK_EQ(first.bcs_system_version, 1);
   DG_CHECK(!first.bcs_refused_overwrite_newer);
   DG_CHECK(!first.bcs_settings_file_found);
   DG_CHECK(!first.bcs_settings_parse_ok);
@@ -1223,7 +1224,7 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK_EQ(first.settings_sound_volume_master, 100);
   DG_CHECK_EQ(first.settings_move_key_preset, std::string("WASD"));
   DG_CHECK_EQ(first.last_save_detail,
-              std::string("bcs:SystemData.sav version=3 culture=") +
+              std::string("bcs:SystemData.sav version=1 culture=") +
                   first.boot_active_language);
   const std::string sav_bytes = read_text(save_dir + "/SystemData.sav");
   DG_CHECK(sav_bytes.size() > 100);
@@ -1235,7 +1236,7 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(ini_text.find("MoveKeyPreset=WASD") != std::string::npos);
   DG_CHECK(first.trace_text.find("summary_save kind=disk loads=1 saves=") !=
            std::string::npos);
-  DG_CHECK(first.trace_text.find("system_present=1 system_version=3 "
+  DG_CHECK(first.trace_text.find("system_present=1 system_version=1 "
                                  "refused_newer=0 settings_found=0 "
                                  "settings_parse_ok=0 settings_recovered=0 "
                                  "settings_written=1 settings_unknown=0") !=
@@ -1263,7 +1264,7 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK_EQ(second.boot_active_language, first.boot_active_language);
   DG_CHECK_EQ(second.initial_boot_language, first.initial_boot_language);
   DG_CHECK(second.bcs_system_present);
-  DG_CHECK_EQ(second.bcs_system_version, 3);
+  DG_CHECK_EQ(second.bcs_system_version, 1);
   DG_CHECK(second.bcs_settings_file_found);
   DG_CHECK(second.bcs_settings_parse_ok);
   DG_CHECK(!second.bcs_settings_written);
@@ -1273,7 +1274,7 @@ DG_TEST(disk_persistence_boot_roundtrip) {
   DG_CHECK(second.trace_text.find("state=title") != std::string::npos);
   DG_CHECK(second.trace_text.find("summary_save kind=disk loads=1 saves=0") !=
            std::string::npos);
-  DG_CHECK(second.trace_text.find("system_present=1 system_version=3 "
+  DG_CHECK(second.trace_text.find("system_present=1 system_version=1 "
                                   "refused_newer=0 settings_found=1 "
                                   "settings_parse_ok=1 settings_recovered=0 "
                                   "settings_written=0 settings_unknown=0") !=
@@ -1824,9 +1825,10 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
   DG_CHECK(store.save(data, &error));
   DG_CHECK(error.empty());
   DG_CHECK_EQ(store.save_calls(), 1);
-  DG_CHECK_EQ(store.loaded_version(), 3);
+  // Live original writer value: fresh SystemData.sav carries SaveDataVersion=1.
+  DG_CHECK_EQ(store.loaded_version(), 1);
   DG_CHECK_EQ(store.last_save_detail(),
-              std::string("bcs:SystemData.sav version=3 culture=ja"));
+              std::string("bcs:SystemData.sav version=1 culture=ja"));
   DG_CHECK(file_exists(sav_path));
   const std::string bytes = read_text(sav_path);
   DG_CHECK(bytes.size() > 100);
@@ -1835,7 +1837,7 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
       dg::save::load_bcs_system_save_file(bytes);
   DG_CHECK(parsed.ok());
   if (parsed.ok()) {
-    DG_CHECK_EQ(parsed.value().data.save_data_version, 3);
+    DG_CHECK_EQ(parsed.value().data.save_data_version, 1);
     DG_CHECK_EQ(parsed.value().data.culture_name, std::string("ja"));
   }
 
@@ -1846,7 +1848,7 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
   DG_CHECK(loaded.data.has_saved_language);
   DG_CHECK_EQ(loaded.data.language_code, std::string("ja"));
   DG_CHECK(reopened.system_file_present());
-  DG_CHECK_EQ(reopened.loaded_version(), 3);
+  DG_CHECK_EQ(reopened.loaded_version(), 1);
   DG_CHECK_EQ(reopened.unknown_property_count(), std::size_t{0});
   DG_CHECK(reopened.save(data, &error));
   DG_CHECK_EQ(read_text(sav_path), bytes);
@@ -1894,7 +1896,9 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
     DG_CHECK(preserved.value().header == with_unknown.header);
   }
 
-  // 3. Newer SaveDataVersion (>3): load reports corrupt + refuses overwrite.
+  // 3. Newer SaveDataVersion (9, no upper bound in the original loader):
+  // loads normally, preserves SaveDataVersion verbatim across save, and
+  // never refuses the overwrite (fix10 removed the host cap of 3).
   const std::string save_dir3 = tmp.file("save_newer");
   const dg::save::BcsPaths paths3 = bcs_runtime_paths("", save_dir3, "");
   const std::string newer_bytes = make_system_gvas_bytes(9, "en");
@@ -1903,17 +1907,26 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
   DG_CHECK(write_text(paths3.system_data_path(), newer_bytes));
   BcsBootSaveStore newer_store(paths3);
   const auto newer_load = newer_store.load();
-  DG_CHECK(newer_load.status == dg::gameplay::boot::BootSaveStatus::Corrupt);
-  DG_CHECK(newer_store.refuse_overwrite_newer());
+  DG_CHECK(newer_load.status == dg::gameplay::boot::BootSaveStatus::Ok);
+  DG_CHECK(!newer_store.refuse_overwrite_newer());
   DG_CHECK(newer_store.system_file_present());
-  DG_CHECK_EQ(newer_store.loaded_version(), 0);
-  DG_CHECK(newer_store.last_load_error().find("newer") != std::string::npos);
+  DG_CHECK_EQ(newer_store.loaded_version(), 9);
+  DG_CHECK(newer_load.data.has_played_boot_flow);
+  DG_CHECK_EQ(newer_load.data.language_code, std::string("en"));
+  DG_CHECK(newer_store.last_load_error().empty());
   std::string newer_error;
-  DG_CHECK(!newer_store.save(data, &newer_error));
-  DG_CHECK(newer_error.find("refusing to overwrite newer") !=
-           std::string::npos);
+  DG_CHECK(newer_store.save(data, &newer_error));
+  DG_CHECK(newer_error.empty());
   DG_CHECK_EQ(newer_store.save_calls(), 1);
-  DG_CHECK_EQ(read_text(paths3.system_data_path()), newer_bytes);
+  DG_CHECK_EQ(newer_store.loaded_version(), 9);
+  dg::save::Result<dg::save::BcsSystemSaveFile> newer_saved =
+      dg::save::load_bcs_system_save_file(
+          read_text(paths3.system_data_path()));
+  DG_CHECK(newer_saved.ok());
+  if (newer_saved.ok()) {
+    DG_CHECK_EQ(newer_saved.value().data.save_data_version, 9);
+    DG_CHECK_EQ(newer_saved.value().data.culture_name, std::string("ja"));
+  }
 
   // 4. Corrupt garbage: recovered with defaults and overwritten on save.
   const std::string save_dir4 = tmp.file("save_corrupt");
@@ -1928,7 +1941,7 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
   DG_CHECK(corrupt_store.last_load_error().find("InvalidEnvelope") !=
            std::string::npos);
   DG_CHECK(corrupt_store.save(de_data, &error));
-  DG_CHECK_EQ(corrupt_store.loaded_version(), 3);
+  DG_CHECK_EQ(corrupt_store.loaded_version(), 1);
   const std::string recovered = read_text(paths4.system_data_path());
   DG_CHECK(recovered.compare(0, 4, "GVAS") == 0);
   dg::save::Result<dg::save::BcsSystemSaveFile> recovered_file =
@@ -1939,7 +1952,7 @@ DG_TEST(recovered_bcs_system_save_roundtrip_unknowns_newer_corrupt) {
   }
 }
 
-DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
+DG_TEST(runtime_save_preserves_newer_and_recovers_corrupt) {
   const TempDir tmp("runtime_save");
   const std::string script_path = tmp.file("boot_flow.script");
   DG_CHECK(write_boot_script(script_path));
@@ -1949,8 +1962,10 @@ DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
   save_data.has_saved_language = true;
   save_data.language_code = "en";
 
-  // Newer SaveDataVersion: runtime must surface the refusal and preserve the
-  // newer file untouched (BootFlow reports SaveWriteFailed).
+  // Newer SaveDataVersion (7, no upper bound in the original loader): the
+  // runtime loads it normally, reaches gameplay without any refusal, and
+  // preserves SaveDataVersion=7 verbatim across any re-save (fix10 removed
+  // the host cap of 3 / "refuse to overwrite newer" state machine).
   const std::string newer_dir = tmp.file("newer_root");
   ensure_parent_dir(newer_dir + "/SystemData.sav");
   const std::string newer_bytes = make_system_gvas_bytes(7, "en");
@@ -1968,31 +1983,36 @@ DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
   DG_CHECK(newer_run.ok);
   if (newer_run.ok) {
     DG_CHECK(newer_run.persistence_disk);
-    // BootFlow retries after SaveWriteFailed (loads/runs boot checks again),
-    // so the store observes at least the initial load and the retry load.
     DG_CHECK(newer_run.save_store_loads >= 1);
-    DG_CHECK(newer_run.save_store_saves >= 1);
-    DG_CHECK(newer_run.bcs_refused_overwrite_newer);
+    DG_CHECK(!newer_run.bcs_refused_overwrite_newer);
     DG_CHECK(newer_run.bcs_system_present);
-    DG_CHECK_EQ(newer_run.bcs_system_version, 0);
-    // The save attempt fails with SaveWriteFailed; BootFlow's automatic retry
-    // clears the current error code, so the refusal is asserted via the boot
-    // trace and summary rather than the final boot_error field.
-    DG_CHECK(!newer_run.entered_gameplay);
-    DG_CHECK(newer_run.last_save_detail.find("refusing to overwrite newer") !=
+    DG_CHECK_EQ(newer_run.bcs_system_version, 7);
+    DG_CHECK_EQ(newer_run.boot_error_code, std::string("None"));
+    DG_CHECK(newer_run.entered_gameplay);
+    DG_CHECK(newer_run.last_save_detail.find("refusing") ==
              std::string::npos);
-    DG_CHECK(newer_run.trace_text.find("refused_newer=1") !=
+    DG_CHECK(newer_run.trace_text.find("refused_newer=0") !=
              std::string::npos);
-    DG_CHECK(newer_run.trace_text.find("refusing to overwrite newer") !=
+    DG_CHECK(newer_run.trace_text.find("system_present=1 system_version=7") !=
              std::string::npos);
-    DG_CHECK(newer_run.trace_text.find("retry|error|SaveWriteFailed") !=
+    DG_CHECK(newer_run.trace_text.find("SaveWriteFailed") ==
              std::string::npos);
   }
-  DG_CHECK_EQ(read_text(newer_dir + "/SystemData.sav"), newer_bytes);
+  // SaveDataVersion 7 survives whatever the runtime re-saved.
+  {
+    const std::string after = read_text(newer_dir + "/SystemData.sav");
+    dg::save::Result<dg::save::BcsSystemSaveFile> kept =
+        dg::save::load_bcs_system_save_file(after);
+    DG_CHECK(kept.ok());
+    if (kept.ok()) {
+      DG_CHECK_EQ(kept.value().data.save_data_version, 7);
+      DG_CHECK_EQ(kept.value().data.culture_name, std::string("en"));
+    }
+  }
   DG_CHECK(file_exists(newer_dir + "/GameUserSettings.ini"));
 
-  // Corrupt garbage slot: BootFlow recovers defaults, rewrites valid Version=3
-  // SystemData.sav + GameUserSettings.ini, and reaches gameplay.
+  // Corrupt garbage slot: BootFlow recovers defaults, rewrites valid fresh
+  // Version=1 SystemData.sav + GameUserSettings.ini, and reaches gameplay.
   const std::string corrupt_dir = tmp.file("corrupt_root");
   ensure_parent_dir(corrupt_dir + "/SystemData.sav");
   DG_CHECK(write_text(corrupt_dir + "/SystemData.sav", "not a gvas file"));
@@ -2006,7 +2026,7 @@ DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
     DG_CHECK(corrupt_run.save_store_saves >= 2);
     DG_CHECK(!corrupt_run.bcs_refused_overwrite_newer);
     DG_CHECK(corrupt_run.bcs_system_present);
-    DG_CHECK_EQ(corrupt_run.bcs_system_version, 3);
+    DG_CHECK_EQ(corrupt_run.bcs_system_version, 1);
     DG_CHECK_EQ(corrupt_run.boot_error_code, std::string("None"));
     DG_CHECK(corrupt_run.entered_gameplay);
     DG_CHECK(corrupt_run.bcs_settings_written);
@@ -2014,10 +2034,10 @@ DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
              std::string::npos);
     DG_CHECK(corrupt_run.trace_text.find("refused_newer=0") !=
              std::string::npos);
-    DG_CHECK(corrupt_run.trace_text.find("system_present=1 system_version=3") !=
+    DG_CHECK(corrupt_run.trace_text.find("system_present=1 system_version=1") !=
              std::string::npos);
     DG_CHECK_EQ(corrupt_run.last_save_detail,
-                std::string("bcs:SystemData.sav version=3 culture=") +
+                std::string("bcs:SystemData.sav version=1 culture=") +
                     corrupt_run.boot_active_language);
   }
   const std::string rewritten =
@@ -2028,7 +2048,7 @@ DG_TEST(runtime_save_refuses_newer_and_recovers_corrupt) {
       dg::save::load_bcs_system_save_file(rewritten);
   DG_CHECK(parsed.ok());
   if (parsed.ok()) {
-    DG_CHECK_EQ(parsed.value().data.save_data_version, 3);
+    DG_CHECK_EQ(parsed.value().data.save_data_version, 1);
     DG_CHECK(!parsed.value().data.culture_name.empty());
   }
   const std::string boot_ini =

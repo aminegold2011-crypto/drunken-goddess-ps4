@@ -15,7 +15,8 @@
 //                 scenario;
 //   * story     : dg::story::ScriptLibrary/ScriptVm + RuntimeState,
 //                 ConditionEvaluator, EventRouter and RuntimeAdapter;
-//   * persistence: dg::persistence::PersistenceService (profile save/load);
+//   * persistence: BcsPersistence over the recovered BCS GVAS/INI saves
+//                 (GameData.sav / SystemData.sav / GameUserSettings.ini);
 //   * assets    : dg::assets::AssetRegistry mount of the converted bundles;
 //   * audio     : dg::audio::CueManifest + CueController;
 //   * input     : dg::input::InputManager per-frame update;
@@ -138,7 +139,9 @@ struct RuntimeEngineConfig {
   // Repository root containing data/, analysis/, tests/ etc.
   std::string repo_root = ".";
   // Explicit save root; empty resolves the platform default via
-  // dg::persistence::resolve_persistence_paths.
+  // dg::save::default_bcs_paths(). A non-empty root uses
+  // <root>/GameData.sav, <root>/SystemData.sav and
+  // <root>/GameUserSettings.ini (recovered BCS layout).
   std::string save_root;
   std::string cache_root;
   // Converted asset bundle root (ui.dgpack/textures.dgpack/manifest.json).

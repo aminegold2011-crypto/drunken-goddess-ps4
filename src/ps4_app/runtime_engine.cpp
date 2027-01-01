@@ -22,8 +22,8 @@
 #include "dg/event_runtime/condition_providers.hpp"
 #include "dg/event_runtime/event_router.hpp"
 #include "dg/event_runtime/runtime_adapter.hpp"
-#include "dg/persistence/service.hpp"
 #include "dg/save/gameplay.hpp"
+#include "ps4_app/bcs_persistence.h"
 #include "dg/story/script.hpp"
 #include "dg/story/vm.hpp"
 #include "gameplay/main_game_session.h"
@@ -133,7 +133,9 @@ struct RuntimeEngine::Impl {
   std::unique_ptr<dg::gameplay::search_runtime::SearchRuntime> search_runtime;
 
   // Remaining recovered subsystems.
-  std::unique_ptr<dg::persistence::PersistenceService> persistence;
+  // PS4 runtime persistence over the recovered original BCS GVAS/INI format
+  // (fix10): GameData.sav / SystemData.sav / GameUserSettings.ini.
+  std::unique_ptr<BcsPersistence> persistence;
   std::unique_ptr<dg::assets::AssetRegistry> assets;
   dg::audio::CueManifest cue_manifest;
   dg::audio::MemoryCueAssetProvider cue_provider;
@@ -320,20 +322,19 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
     }
   }
 
-  // ---- Persistence: per-platform save root and DGRS stores ----
+  // ---- Persistence: recovered BCS GVAS/INI saves (GameData/SystemData) ----
   if (config.enable_persistence) {
-    dg::persistence::PersistencePathOptions path_options;
-    path_options.root_override = config.save_root;
-    path_options.cache_override = config.cache_root;
-    const dg::persistence::PersistencePaths paths =
-        dg::persistence::resolve_persistence_paths(path_options);
-    status.save_root = paths.root;
-    auto service = std::make_unique<dg::persistence::PersistenceService>(paths);
-    const dg::save::Result<void> directories = service->ensure_directories();
-    if (!directories.ok()) {
-      return fail(error, "persistence directories: " + directories.error().message);
+    auto bcs = std::make_unique<BcsPersistence>(
+        BcsPersistence::resolve_paths(config.save_root));
+    std::string open_detail;
+    if (!bcs->open(&open_detail)) {
+      return fail(error, "BCS persistence open failed: " + open_detail);
     }
-    persistence = std::move(service);
+    status.save_root = bcs->save_root();
+    if (!bcs->legacy_scan_detail().empty()) {
+      note("persistence: " + bcs->legacy_scan_detail());
+    }
+    persistence = std::move(bcs);
     status.persistence_ready = true;
     status.persistence_disk = true;
     status.has_game_save = persistence->has_game_save();
@@ -465,20 +466,20 @@ bool RuntimeEngine::Impl::initialize(std::string* error) {
         *search_catalog, dg::gameplay::search_runtime::RuntimeOptions{},
         std::move(hooks));
     if (persistence) {
-      const dg::persistence::ProfileLoadResult loaded = persistence->load_profile();
+      const BcsProfileLoadResult loaded = persistence->load_profile();
       ++status.persistence_loads;
-      if (loaded.usable()) {
+      if (loaded.usable) {
         const dg::gameplay::search_runtime::ImportReport imported =
             runtime->import_profile(loaded.value);
         if (!imported.ok) {
           return fail(error, "profile import failed on startup");
         }
         if (story_state) {
-          const dg::persistence::ChallengeLoadResult challenge =
+          const BcsChallengeLoadResult challenge =
               persistence->load_challenge();
           dg::event_runtime::import_profile_save(
               *story_state, loaded.value,
-              challenge.usable() ? challenge.value : dg::save::ChallengeSave{});
+              challenge.usable ? challenge.value : dg::save::ChallengeSave{});
         }
       }
     }
@@ -656,8 +657,12 @@ bool RuntimeEngine::Impl::run_boot_to_title(std::string* error) {
     options.replay_boot_flow = config.replay_boot_flow;
     options.skip_splash = config.skip_splash;
     options.use_persistence_save = false;
-    options.system_language =
+    std::string system_language =
         config.system_language.empty() ? config.language : config.system_language;
+    if (persistence && !persistence->culture_name().empty()) {
+      system_language = persistence->culture_name();
+    }
+    options.system_language = system_language;
     options.max_ticks = dg::bootslice::kBootSliceDefaultMaxTicks;
     boot_result = dg::bootslice::run_boot_slice(options);
 
@@ -845,9 +850,9 @@ bool RuntimeEngine::Impl::open_save_load(std::string* error) {
       return fail(error, "save/load profile save failed: " + saved.error().message);
     }
     ++status.persistence_saves;
-    const dg::persistence::ProfileLoadResult loaded = persistence->load_profile();
+    const BcsProfileLoadResult loaded = persistence->load_profile();
     ++status.persistence_loads;
-    if (!loaded.usable()) {
+    if (!loaded.usable) {
       return fail(error, "save/load profile reload failed: " + loaded.detail);
     }
     status.has_game_save = persistence->has_game_save();
@@ -859,11 +864,11 @@ bool RuntimeEngine::Impl::open_save_load(std::string* error) {
       }
     }
     if (story_state) {
-      const dg::persistence::ChallengeLoadResult challenge =
+      const BcsChallengeLoadResult challenge =
           persistence->load_challenge();
       dg::event_runtime::import_profile_save(
           *story_state, loaded.value,
-          challenge.usable() ? challenge.value : dg::save::ChallengeSave{});
+          challenge.usable ? challenge.value : dg::save::ChallengeSave{});
     }
     status.persistence_ready = true;
     return true;

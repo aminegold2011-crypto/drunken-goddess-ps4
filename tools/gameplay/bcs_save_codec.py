@@ -1912,6 +1912,100 @@ def _settings_ini_format_value(desc: tuple, value: Any, key: str) -> str:
     raise _validation(f"{where}: unsupported INI field type {kind}")
 
 
+# Exact lines (without EOL) of the live original Windows GameUserSettings.ini
+# capture (2,232 B, 81 CRLF lines, 4 sections, 72 key=value lines, sha256
+# 270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d).
+# Mirrors the C++ fresh_bcs_game_user_settings_ini_bytes() template in
+# src/save/src/bcs_settings_ini.cpp.
+INI_FRESH_TEMPLATE_LINES = (
+    ';METADATA=(Diff=true, UseCommands=true)',
+    '[ScalabilityGroups]',
+    'sg.ResolutionQuality=93.75',
+    'sg.ViewDistanceQuality=0',
+    'sg.AntiAliasingQuality=0',
+    'sg.ShadowQuality=0',
+    'sg.GlobalIlluminationQuality=0',
+    'sg.ReflectionQuality=0',
+    'sg.PostProcessQuality=0',
+    'sg.TextureQuality=0',
+    'sg.EffectsQuality=3',
+    'sg.FoliageQuality=0',
+    'sg.ShadingQuality=0',
+    'sg.LandscapeQuality=0',
+    '',
+    '[/Script/Bacchus.BCS_GameUserSettings]',
+    'TextSpeedType=EBCS_TextSpeedType_Normal',
+    'SoundVolumeMaster=100',
+    'SoundVolumeBGM=100',
+    'SoundVolumeSE=100',
+    'SoundVolumeVoice=100',
+    'LookSensitivityMouse=3',
+    'LookSensitivityGamepad=3',
+    'bSpecialScreenEffect=True',
+    'SearchFieldOfView=80',
+    'SearchMoveSpeedPercent=100',
+    'bInvertLookYMouse=False',
+    'bInvertLookYGamepad=False',
+    'MoveKeyPreset=WASD',
+    'BorderlessRenderResolution=(X=960,Y=720)',
+    'bBacchusDefaultsApplied=True',
+    'bMoveKeyPresetInitialized=True',
+    'bUseVSync=False',
+    'bUseDynamicResolution=False',
+    'ResolutionSizeX=960',
+    'ResolutionSizeY=540',
+    'LastUserConfirmedResolutionSizeX=960',
+    'LastUserConfirmedResolutionSizeY=540',
+    'FullscreenMode=1',
+    'LastConfirmedFullscreenMode=1',
+    'PreferredFullscreenMode=1',
+    'DisplayID=',
+    'DisplayIndex=-1',
+    'LastUserConfirmedDisplayID=',
+    'LastUserConfirmedDisplayIndex=-1',
+    'Version=5',
+    'AudioQualityLevel=0',
+    'LastConfirmedAudioQualityLevel=0',
+    'FrameRateLimit=30.000000',
+    'DynamicResolutionFrameTarget=0.000000',
+    'DesiredScreenWidth=1280',
+    'DesiredScreenHeight=720',
+    'LastUserConfirmedDesiredScreenWidth=1280',
+    'LastUserConfirmedDesiredScreenHeight=720',
+    'LastRecommendedScreenWidth=-1.000000',
+    'LastRecommendedScreenHeight=-1.000000',
+    'LastCPUBenchmarkResult=163.497223',
+    'LastGPUBenchmarkResult=3.637414',
+    'LastCPUBenchmarkSteps=166.659622',
+    'LastCPUBenchmarkSteps=161.388962',
+    'LastGPUBenchmarkSteps=1.632271',
+    'LastGPUBenchmarkSteps=1.485639',
+    'LastGPUBenchmarkSteps=1.126598',
+    'LastGPUBenchmarkSteps=2.019072',
+    'LastGPUBenchmarkSteps=10.963841',
+    'LastGPUBenchmarkSteps=6.744454',
+    'LastGPUBenchmarkSteps=10.038966',
+    'LastGPUBenchmarkMultiplier=1.000000',
+    'bUseHDRDisplayOutput=False',
+    'bUseHDRDisplayCalibration=False',
+    'HDRDisplayOutputNits=1000',
+    'HDRPaperWhiteNits=203.000000',
+    'HDRUILuminanceNits=203.000000',
+    'bIsHDRUILuminanceSeparate=False',
+    '',
+    '[/Script/Engine.GameUserSettings]',
+    'bUseDesiredScreenHeight=False',
+    '',
+    '[/Script/Bacchus.BCS_UserSettingsSubsystem]',
+    'LastWindowTitle=Drunken Goddess Reflux',
+    '',
+)
+
+
+def fresh_settings_ini_bytes() -> bytes:
+    """Fresh original-faithful GameUserSettings.ini bytes (2,232 B, CRLF)."""
+    return ("\r\n".join(INI_FRESH_TEMPLATE_LINES) + "\r\n").encode("utf-8")
+
 def settings_from_ini(doc: IniDocument) -> tuple[dict[str, Any], list[str]]:
     """Read BCS settings from an INI document.
 
@@ -1947,7 +2041,17 @@ def apply_settings_to_ini(
     Updates/adds the 16 observed keys in canonical order.  The two GVAS-only
     keys are updated only when already present (they are absent from the
     observed original INI).  All other sections/lines/keys stay untouched.
+
+    An empty document (no lines at all) is first populated with the exact
+    live original template (fresh_settings_ini_bytes(): 2,232 B, ;METADATA,
+    4 sections, 72 key=value lines, CRLF), matching the C++ fresh template in
+    fresh_bcs_game_user_settings_ini_bytes(); the typed values are then
+    applied on top.  Non-empty documents keep the document-local behavior.
     """
+    if not doc.lines:
+        if not create_if_missing:
+            return
+        doc.lines[:] = IniDocument.parse(fresh_settings_ini_bytes()).lines
     schema = SCHEMA_SETTINGS
     formatted: dict[str, str] = {}
     for name, desc, _ in schema.fields:

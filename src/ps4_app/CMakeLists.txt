@@ -8,6 +8,7 @@ cmake_minimum_required(VERSION 3.16)
 # video/render/runtime/persistence/asset services together behind RuntimePorts.
 add_library(dg_ps4_app STATIC
   runtime_engine.cpp
+  bcs_persistence.cpp
   runtime_facade.cpp
   runtime_entry_flow.cpp
   device_markers.cpp
@@ -39,6 +40,7 @@ target_link_libraries(dg_ps4_app
     dg_event_runtime
     dg_story
     dg_persistence
+    dg_save
     dg_audio
     dg_render
     dg_video_runtime

@@ -119,7 +119,7 @@ BcsBootSaveStore::BcsBootSaveStore(ds::BcsPaths paths) : paths_(std::move(paths)
 boot::BootSaveLoadResult BcsBootSaveStore::load() {
   ++load_calls_;
   boot::BootSaveLoadResult out;
-  refuse_overwrite_newer_ = false;
+  refuse_overwrite_newer_ = false;  // retained API: never refuses (no cap)
   has_loaded_file_ = false;
   loaded_file_ = ds::BcsSystemSaveFile{};
   loaded_version_ = 0;
@@ -134,10 +134,29 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
   ec.clear();
   challenge_data_present_ =
       std::filesystem::is_regular_file(paths_.challenge_data_path(), ec);
+  ec.clear();
+
+  // has_game_save only counts a GameData.sav the recovered tolerant loader
+  // accepts (original loader policy: FileVersion >= 3 and SaveDataVersion >= 0,
+  // no upper bound).  A corrupt file must not be reported as a usable save.
+  game_data_valid_ = false;
+  if (game_data_present_) {
+    std::string game_bytes;
+    std::string game_io_error;
+    if (read_file_bytes(paths_.game_data_path(), game_bytes, &game_io_error)) {
+      ds::Result<ds::BcsSaveGameFile> game_file =
+          ds::load_bcs_savegame_file(game_bytes);
+      game_data_valid_ = game_file.ok();
+      if (!game_file.ok()) {
+        last_load_error_ = "GameData.sav ignored: " +
+                           result_error_detail(game_file.error());
+      }
+    }
+  }
 
   auto base_data = [this]() {
     boot::BootSystemData data;
-    data.has_game_save = game_data_present_;
+    data.has_game_save = game_data_valid_;
     return data;
   };
 
@@ -161,17 +180,13 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
 
   ds::Result<ds::BcsSystemSaveFile> parsed = ds::load_bcs_system_save_file(bytes);
   if (!parsed.ok()) {
+    // Corrupt/unrecognised SystemData: BootFlow recovers with clean defaults
+    // and the next save rewrites a fresh original-form document.  There is no
+    // SaveDataVersion upper bound (live original writer emits 1; original
+    // loader 0x142890130 never compares SaveDataVersion).
     const ds::Error& error = parsed.error();
-    if (error.code == ds::ErrorCode::UnsupportedVersion) {
-      // BootFlow has no "newer version" status: Corrupt makes it recover with
-      // clean defaults while save() refuses to overwrite the newer file.
-      out.status = boot::BootSaveStatus::Corrupt;
-      out.error = "unsupported newer BCS_SystemSaveGame: " + result_error_detail(error);
-      refuse_overwrite_newer_ = true;
-    } else {
-      out.status = boot::BootSaveStatus::Corrupt;
-      out.error = result_error_detail(error);
-    }
+    out.status = boot::BootSaveStatus::Corrupt;
+    out.error = result_error_detail(error);
     out.data = base_data();
     last_load_error_ = out.error;
     last_load_ = out;
@@ -179,18 +194,6 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
   }
 
   ds::BcsSystemSaveFile& file = parsed.value();
-  if (file.data.save_data_version > ds::kCurrentBcsSaveDataVersion) {
-    out.status = boot::BootSaveStatus::Corrupt;
-    out.error = "unsupported newer BCS_SystemSaveGame SaveDataVersion " +
-                std::to_string(file.data.save_data_version) + " (host supports up to " +
-                std::to_string(ds::kCurrentBcsSaveDataVersion) + ")";
-    refuse_overwrite_newer_ = true;
-    out.data = base_data();
-    last_load_error_ = out.error;
-    last_load_ = out;
-    return out;
-  }
-
   loaded_file_ = file;
   has_loaded_file_ = true;
   loaded_version_ = loaded_file_.data.save_data_version;
@@ -200,7 +203,7 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
   out.data.has_played_boot_flow = true;
   out.data.has_saved_language = !loaded_file_.data.culture_name.empty();
   out.data.language_code = loaded_file_.data.culture_name;
-  out.data.has_game_save = game_data_present_;
+  out.data.has_game_save = game_data_valid_;
   last_load_ = out;
   return out;
 }
@@ -212,18 +215,23 @@ bool BcsBootSaveStore::save(const boot::BootSystemData& data, std::string* error
     if (error != nullptr) *error = detail;
     return false;
   };
-  if (refuse_overwrite_newer_) {
-    return fail("refusing to overwrite newer SystemData.sav (SaveDataVersion > " +
-                std::to_string(ds::kCurrentBcsSaveDataVersion) + ")");
-  }
-
   ds::BcsSystemSaveFile file;
-  if (has_loaded_file_) {
-    file = loaded_file_;  // preserves header + unknown properties verbatim
+  const bool fresh = !has_loaded_file_;
+  if (!fresh) {
+    file = loaded_file_;  // preserves header, SaveDataVersion + unknown fields
+  } else {
+    // Live original writer values (fix10): fresh SystemData.sav carries
+    // SaveDataVersion=1 and CultureName="en" (1,866 B live capture sha256
+    // 7f28e2308ec9...c67bcb0).
+    file.data.save_data_version = ds::kFreshBcsSystemSaveDataVersion;
+    file.data.culture_name = ds::kFreshBcsSystemCulture;
   }
-  file.data.save_data_version = ds::kCurrentBcsSaveDataVersion;
-  file.data.culture_name =
-      data.has_saved_language ? data.language_code : std::string();
+  if (data.has_saved_language && !data.language_code.empty()) {
+    file.data.culture_name = data.language_code;
+  } else if (fresh && file.data.culture_name.empty()) {
+    file.data.culture_name = ds::kFreshBcsSystemCulture;
+  }
+  // The loaded SaveDataVersion is preserved verbatim (no cap/re-stamp).
 
   ds::Result<std::string> encoded = ds::save_bcs_system_save_file(file);
   if (!encoded.ok()) {

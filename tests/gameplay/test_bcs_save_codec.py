@@ -1219,6 +1219,54 @@ class IniTests(unittest.TestCase):
         C.apply_settings_to_ini(doc, values2)
         self.assertEqual(doc.serialize(), snap)
 
+    def test_fresh_ini_template_and_apply_on_empty_document(self):
+        # fix10: the live original GameUserSettings.ini template (2,232 B,
+        # 81 CRLF lines, 4 sections, 72 key=value lines, ;METADATA) is the
+        # fresh-write layout, matching the C++ fresh template.
+        template = C.fresh_settings_ini_bytes()
+        self.assertEqual(len(template), 2232)
+        self.assertTrue(template.startswith(b";METADATA=(Diff=true, UseCommands=true)\r\n"))
+        doc = C.IniDocument.parse(template)
+        self.assertEqual(doc.serialize(), template)
+        self.assertEqual(len(doc.lines), 81)
+        self.assertEqual(
+            doc.section_names(),
+            [
+                "ScalabilityGroups",
+                C.INI_SETTINGS_SECTION_NAME,
+                "/Script/Engine.GameUserSettings",
+                "/Script/Bacchus.BCS_UserSettingsSubsystem",
+            ],
+        )
+        self.assertEqual(sum(1 for l in doc.lines if l.kind == "key"), 72)
+        self.assertTrue(all(l.eol == "\r\n" for l in doc.lines))
+
+        # Applying settings to an empty document emits the template with the
+        # typed values applied on top (document-local behavior for non-empty
+        # documents is covered above).
+        values = {name: C.clone_default(default) for name, _, default in C.SCHEMA_SETTINGS.fields}
+        values["SoundVolumeMaster"] = 55
+        values["BorderlessRenderResolution"] = (1920, 1080)
+        fresh = C.IniDocument([])
+        C.apply_settings_to_ini(fresh, values)
+        out = fresh.serialize()
+        self.assertTrue(out.startswith(b";METADATA=(Diff=true, UseCommands=true)\r\n"))
+        self.assertEqual(len(fresh.lines), 81)
+        self.assertEqual(fresh.section_names(), doc.section_names())
+        self.assertEqual(sum(1 for l in fresh.lines if l.kind == "key"), 72)
+        self.assertEqual(sum(1 for l in fresh.lines if l.eol == "\r\n"), 81)
+        typed, unknown = C.settings_from_ini(fresh)
+        self.assertIn("bUseVSync", unknown)
+        self.assertNotIn("SoundVolumeMaster", unknown)
+        self.assertEqual(typed["SoundVolumeMaster"], 55)
+        self.assertEqual(typed["BorderlessRenderResolution"], (1920, 1080))
+        self.assertEqual(typed["MoveKeyPreset"], "WASD")
+
+        # create_if_missing=False leaves an empty document untouched.
+        empty = C.IniDocument([])
+        C.apply_settings_to_ini(empty, values, create_if_missing=False)
+        self.assertEqual(empty.serialize(), b"")
+
     def test_newline_selection_and_value_injection_guard(self):
         doc = C.IniDocument.parse(b"[A]\r\nk=v\r\n")
         self.assertEqual(doc.newline(), "\r\n")

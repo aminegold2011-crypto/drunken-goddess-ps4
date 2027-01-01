@@ -4,22 +4,26 @@
 // PersistenceService boot seam (save/system.sav + config/settings.sav).
 //
 // Recovered facts used here (docs/gameplay/save_format_host.md):
-//   * BCS_SystemSaveGame only has SaveDataVersion (Int, default 0, current 3)
-//     and CultureName (Str, default ""). Unknown/forward properties are
-//     preserved verbatim across load -> save.
+//   * BCS_SystemSaveGame only has SaveDataVersion (Int, default 0) and
+//     CultureName (Str, default ""). Unknown/forward properties are preserved
+//     verbatim across load -> save.  The live original writer emits
+//     SaveDataVersion=1 / CultureName="en" for fresh SystemData.sav (fix10);
+//     loaders accept any SaveDataVersion >= 0 with no upper bound (original
+//     loader 0x142890130 has no SaveDataVersion check) and preserve the stored
+//     version verbatim on re-save.  The historical host hard cap of 3 and the
+//     "refuse to overwrite newer" state machine were port inventions removed
+//     in fix10.
 //   * Slots live as raw GVAS files directly under the save root
 //     (<save_root>/SystemData.sav etc.); Settings live in
 //     <config>/GameUserSettings.ini under
 //     [/Script/Bacchus.BCS_GameUserSettings].
-//   * SaveDataVersion > 3 is unsupported: the host refuses to load and must
-//     not overwrite the newer file.
 //
 // Host policy mapping onto g06 BootSystemData (documented, because the
 // recovered BCS_SystemSaveGame carries no boot-flow/language-selected flags):
 //   has_played_boot_flow = a valid SystemData.sav exists
 //   has_saved_language   = !CultureName.empty()
 //   language_code        = CultureName
-//   has_game_save        = GameData.sav exists
+//   has_game_save        = a valid (tolerantly parseable) GameData.sav exists
 #pragma once
 
 #include <cstdint>
@@ -64,6 +68,7 @@ class BcsBootSaveStore final : public dg::gameplay::boot::BootSaveStore {
   bool refuse_overwrite_newer() const { return refuse_overwrite_newer_; }
   bool system_file_present() const { return system_file_present_; }
   bool game_data_present() const { return game_data_present_; }
+  bool game_data_valid() const { return game_data_valid_; }
   bool challenge_data_present() const { return challenge_data_present_; }
   int loaded_version() const { return loaded_version_; }
   std::size_t unknown_property_count() const {
@@ -81,6 +86,7 @@ class BcsBootSaveStore final : public dg::gameplay::boot::BootSaveStore {
   bool refuse_overwrite_newer_ = false;
   bool system_file_present_ = false;
   bool game_data_present_ = false;
+  bool game_data_valid_ = false;
   bool challenge_data_present_ = false;
   int loaded_version_ = 0;
   bool has_loaded_file_ = false;
