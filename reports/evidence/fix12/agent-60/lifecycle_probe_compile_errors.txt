@@ -1,0 +1,23 @@
+fix12 helper agent-60: committed lifecycle probe compile errors on owner final af2ddd78
+Command (from repo root C:\dgps4-a60\work\a60-final-af2d):
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 ^
+    -BuildDir C:\dgps4-a60\work\build-a60-final-af2d -CandidateRoot . ^
+    -OutJson <ev>\lifecycle_probe.json -WorkDir <ev>\probe_work
+Result:
+  mark_fam_won_signature=bool out_coin_ui_sink=yes
+  probe compile failed rc=1 (exit 1; probe not built, not run)
+Compiler: C:\mingw64\bin\c++.exe (g++ 14.2.0), flags read from build.ninja trace target.
+5 error lines reported (3 root causes):
+1. tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:348:10:
+   error: 'struct dg::gameplay::session::ProgressSnapshot' has no member named 'initial_lp'
+   snap.initial_lp = lp;
+   (fix12c replaced initial_lp/slice LP default with lp = 0; final ProgressSnapshot has int lp, not initial_lp)
+2. tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:375:63 (instantiated at std::make_shared<RecordingPresentation>(presentation_inner, &log)):
+   error: no matching function for call to std::construct_at(RecordingPresentation*, shared_ptr<MemoryPresentationService>&, EventLog*)
+   note: abstract class type '{anonymous}::RecordingPresentation' (PresentationService interface drift on final tree)
+3. tools\gameplay\fix12_lifecycle_probe\fix12_lifecycle_probe.cpp:398:17:
+   error: 'class dg::gameplay::session::MainGameSession' has no member named 'enter_ending'
+   session.enter_ending(machine, id);
+   (fix12d removed legacy enter_ending; final API uses enter_state(machine, StateIndex::Ending_01/Ending_02))
+Consequence: tools/gameplay/fix12_lifecycle_probe is not part of CMake/ctest, so 205/205 ctest does not
+catch this; the fix12b report's "probe v2 61/61" claim cannot be reproduced on af2ddd78.

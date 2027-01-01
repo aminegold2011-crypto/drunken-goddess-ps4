@@ -1,0 +1,96 @@
+fix12 helper agent-60 round 2 — independent verification of owner final
+target: origin/agent-20/fix12 @ af2ddd78458ae5eb3d7feb75f4518c10e05eeb44
+tree:   5cb71c2865af00360b3314452c4946ae9f127a7a (committed 2027-01-01 11:18:05 +0000)
+worktree C:\dgps4-a60\work\a60-final-af2d
+build    C:\dgps4-a60\work\build-a60-final-af2d (fresh clean configure + build)
+host: Windows RDP a60, CMake 3.31.6, Ninja, g++ 14.2.0 (C:\mingw64), Python 3.12.10
+original exe: PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe sha256
+  9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size 151393064
+
+== FRESH BUILD ==
+configure: exit 0 (10.1 s); build: exit 0 (673 steps, 124 exe in bin, 0 errors, 7 warnings)
+warnings: 2x -Wdangling-reference fam_asset_catalog.cpp:334/524, libstdc++ new_allocator/variant,
+  1x unused variable glb.cpp:310, 1x multi-line comment p87_agent43_fam_level_state_test.cpp:19
+
+== OWNER MATRIX REPRODUCED (all PASS) ==
+ctest:                      100% tests passed, 0 tests failed out of 205 (exit 0)
+session tests:              69/69 tests passed, 0 failed checks (exit 0)
+r15 full_round seed 20261229: 598 entries, 153 ticks, hash 84d8b725fc947348, 37580 B,
+  sha256 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+  == committed analysis/gameplay/r15_full_round_trace.txt byte-identical (cmd.exe raw redirect)
+r15 full_round seed 12345:    598 entries, 153 ticks, hash e8295db5d337a882, 37580 B,
+  sha256 d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+p20 playthrough x2:          ok=1 records=770 body_records=768 final_tick=2795 final_screen=load,
+  106429 B, sha256 a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77,
+  both runs byte-identical
+p20 trace validate:          PASS sha256 a079ce1b..., bytes 106429, records 770
+p20 trace check-golden:      PASS sha256 a079ce1b..., records 770
+p20 trace determinism:       PASS runs=2 identical=true
+run_parity validate:         VALID records=770 all 12 screens
+pin consistency audit:       verdict=PASS repo=... build=...; 3 artifacts OK;
+  pins: 40 checked, 0 stale/missing
+par03 boundary audit:        vectors=171 checks=178 boundary=171/171 defect_probes_fixed=7/7 open=0
+  verdict=BOUNDARY_PASS; M1 1/1 M2 1/1 M3 1/1 M5 3/3 M6 1/1
+par03 independent exe audit: checks=216 passed=216 failed=0 verdict=PASS
+  (exe_identity 5/5, fresh_data_hash 24/24, instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10)
+p07_validate --exe:          constants 111/111 PASS; exe 88/88 + data_checks 14/14 PASS; OVERALL PASS
+fix12_condition_default_probe: 11/11 offline, 7/7 exe PASS
+fix12_script_command_spec:   81 script checks, 7 exe checks PASS
+a19 result-command audit:    1 result-script run, 7 checks, 0 mismatches (trace hash 84d8b725fc947348)
+a6 coin-flow order audit:    93/93 checks (decoded_sha256 4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52)
+a52 polarity bridge audit:   42/42 PASS
+a53 F2 MarkFamWon audit:     36/36 PASS (cross-exe check included)
+a57 overkill branch audit:   17/17 PASS
+a57 overkill exe audit:      8/8 PASS
+a56 restart audit:           checks 26, passed 26, failed 0
+a40 retry writers probe:     named 7/7, byte 115/115, call 19/19, pdata 9/9, xrefs 10/10,
+  writer_scan CHECKED(10/10); --check canonical sha256 bf93827b978bdce753f385891ccabf839c34c194dc2bb692143ea198e2d9e2e9
+a36 p16 corpus anchors:      status pass (corpus_checks 7, exe 5, model_checks 3)
+a57 event-id audit:          checks=7 passed=7 failed=0 verdict=PASS
+a22c retry witness ledger:   PASS with witness line from fresh session tests:
+  fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+fix12d a49 ending fades:     checks 22/22 passed, 0 failed, RESULT PASS
+p20 agent31 acceptance:      PASS (2 runs) runs_completed/determinism/acceptance_all_runs;
+  identical=True sha256 [a079ce1b..., a079ce1b...] bytes [106429, 106429]
+p20 agent9 host integration: PASS checks=10 failed=[] skipped=[] gaps=[] sha256 a079ce1b... records=770
+p20 agent35 acceptance:      verdict PASS
+p20 agent21 reference flow:  818 records, 146463 B, sha256
+  e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic checks 63 passed
+p20 AV cue table --check:    OK sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 25213 B
+parity unittest:             Ran 407 tests in 208.060s, OK (skipped=4)
+
+== DEFECTS / FAILURES REPRODUCED ON af2ddd78 ==
+a16 overkill busted audit:   26/40 passed, 14 failed (audit tool from origin/agent-16/help-fix12a @ 1a51af47;
+  evidence a16_overkill_busted_audit_final.txt)
+  fail examples: VictoryCoinInput player_busted field, evaluate_overkill player_busted param,
+  evaluate_victory_coin_reward/evaluate_overkill feed byte_0x120, RuntimeEngine forwards
+  ctx.last_player_busted, bind_overkill honours player_busted, CheerState resolves
+  player_busted before evaluate_overkill, evaluate_session_victory_coin forwards ctx.last_player_busted
+a49 retry progress audit:    66/69, 3 failed, VERDICT FAIL (tool from origin/agent-49/help-fix12 @ 33532a05;
+  evidence a49_retry_progress_audit_final.txt)
+  fail: source.apply_helper_present, source.rebuild_gate_found, source.header_comment_corrected
+a28 in-tree audit:           exit 1, 44/45, FAIL gameover_callbacks_shared_completion
+  (complete=on_done aborted=on_done; tool expects 5-arg call, source line 3095 is 6-arg)
+a28 a53-adapted audit:       45/45 PASS (temp copy of tool from origin/agent-53/help-fix12;
+  full commit 49e8d519, tool adaptation 8b66e48d)
+lifecycle probe:             exit 1, probe compile failed rc=1; 3 root causes:
+  ProgressSnapshot has no member initial_lp (line 348); RecordingPresentation abstract /
+  no matching construct_at (line 375); MainGameSession has no member enter_ending (line 398)
+overkill behavioral probe:   evaluate_overkill(60,50) overkill=1 excess=10 margin=10;
+  victory_coin(60, excess=10) base=170 coins=170; victory_coin(60, excess=0) base=120 coins=120
+  (evidence overkill_probe_output.txt)
+
+== ANCESTRY / DOCS / INTEGRATION CHECKS ==
+fix12a 91579662 ancestor=yes; fix12c 04cb1fcf yes; fix12d df3e2406 yes (via 3f252ca3); fix12e bd369576 yes
+origin/agent-13/fix12b 2d999c83 ancestor=NO (missing tools/gameplay/check_duplicate_dg_tests.py;
+  reports/tasks/fix12b.md final-tree copy is stale 329 lines; diff 247 lines)
+  a13 duplicate guard extracted and run on final tree: files_scanned=143 total_tests=459 distinct=459
+  duplicates=0 RESULT PASS (duplicate itself removed by owner 8f8587f4)
+origin/agent-16/help-fix12a 1a51af47 ancestor=NO (functional fix not merged)
+origin/agent-49/help-fix12 33532a05 ancestor=NO (functional fix not merged)
+origin/agent-53/help-fix12 49e8d519 (a28 adaptation, helper r3) not an ancestor
+docs/parity_playthrough.md line 32: "769 records = header + 767 body", table event=595
+  actual golden analysis/parity/p20_trace_golden.json: records=770, record_counts event=596
+  (audio 13, event 596, header 1, input 39, save 8, score 4, state 74, summary 1, ui 32, video 2)
+  fresh trace tick 2570-2723: 615 records (event 541, state 58, audio 13, score 1, ui 2) -> bar_round row OK
+owner head af2ddd78 unchanged before and after verification

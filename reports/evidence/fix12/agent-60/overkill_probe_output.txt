@@ -1,0 +1,37 @@
+fix12 helper agent-60: behavioral probe linked against fresh af2ddd78 libraries
+Source: C:\dgps4-a60\work\a60-probe-overkill.cpp (not committed; uses only public headers)
+Build: g++ 14.2.0 -O2 -std=c++20, includes from build-a60-final-af2d build.ninja
+       (dg_gameplay_session_tests unit), linked --start-group build-a60-final-af2d/lib/libdg_*.a
+       --end-group -lwinmm -luser32.
+
+#include <iostream>
+#include "scoring.h"
+int main(){
+  namespace sc = dg::gameplay::scoring;
+  sc::ScoringHooks hooks;
+  auto ok = sc::evaluate_overkill(60, 50, hooks);
+  std::cout << "evaluate_overkill(60,50): overkill=" << ok.overkill << " excess=" << ok.excess
+            << " margin=" << ok.reference_margin << " resolved=" << ok.resolved << "\n";
+  sc::VictoryCoinInput vin;
+  vin.alcohol_score = 60; vin.overkill_excess = 10; vin.game_level_index = 1; vin.player_level = 1;
+  auto r = sc::evaluate_victory_coin_reward(vin, hooks);
+  std::cout << "victory_coin(60, excess=10): base=" << r.coins_before_multipliers << " coins=" << r.coins
+            << " resolved=" << r.resolved << "\n";
+  vin.overkill_excess = 0;
+  auto r0 = sc::evaluate_victory_coin_reward(vin, hooks);
+  std::cout << "victory_coin(60, excess=0): base=" << r0.coins_before_multipliers << " coins=" << r0.coins << "\n";
+  return 0;
+}
+
+Observed output (2027-01-01, exit 0):
+evaluate_overkill(60,50): overkill=1 excess=10 margin=10 resolved=1
+victory_coin(60, excess=10): base=170 coins=170 resolved=1
+victory_coin(60, excess=0): base=120 coins=120
+
+Interpretation:
+- evaluate_overkill has no player-busted input at all (signature evaluate_overkill(int,int,const ScoringHooks&));
+  scoring.cpp:2152 hardcodes status byte_0x120 = 0.0, so a busted player can never suppress overkill.
+- Original exe IsFamOverkill 0x144df26b0 loads Player (+0xb0)->status+0x340 byte +0x120 and returns false
+  when it is non-zero (0x144df273c..0x144df2763); Drink apply sets [status+0x120]=1 at 0x144daa3a2.
+  CalcVictoryCoinReward 0x144ded350..0x144ded3a1 skips the OverkillCoinPerAlcohol*excess term when false.
+- The port adds 50 coins (5 * excess 10) on top of base 120 even when the player is busted; original pays 120.
