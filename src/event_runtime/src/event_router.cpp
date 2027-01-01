@@ -349,6 +349,85 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
+  } else if (event.kind == "bp_addcoinbattlewin") {
+    // Decoded BP_ChobiCommand_AddCoinBattleWin_C ubergraph: the synchronous
+    // Execute path pops the coin UI when a WB_MainGame_C widget exists
+    // (pc 310) and schedules KismetSystemLibrary:Delay(0.5) at pc 346; the
+    // latent resume (latent_resume_ran=true, pc 26..136) resolves the world
+    // and game-instance subsystems, runs CalcVictoryCoinReward and invokes
+    // PlayerProgress::AddCoin(reward). The resume event re-serializes the
+    // whole result (including widget_action_invoked), so the Pop action is
+    // only applied on the synchronous event; the resume event only resolves
+    // the pending delay and records the reward/add-coin call.
+    if (payload_bool(payload, "latent_resume_ran", false)) {
+      state_.presentation.victory_coin_pending = false;
+      state_.presentation.victory_coin_resumes += 1;
+      if (payload_bool(payload, "reward_computed", false)) {
+        state_.presentation.victory_coin_reward_computes += 1;
+        state_.presentation.last_victory_coin_reward =
+            payload_int(payload, "reward", 0);
+      }
+      if (payload_bool(payload, "add_coin_invoked", false)) {
+        const int64_t delta =
+            payload_int(payload, "coin_balance_delta",
+                        payload_int(payload, "reward", 0));
+        state_.presentation.victory_coin_add_invocations += 1;
+        state_.presentation.victory_coin_reward_total += delta;
+        state_.presentation.last_victory_coin_reward =
+            payload_int(payload, "reward", delta);
+      }
+    } else {
+      const bool pop_invoked =
+          payload_bool(payload, "widget_action_invoked", false) &&
+          payload_string(payload, "widget_action") == "Pop Coin UI";
+      if (pop_invoked) {
+        state_.presentation.coin_ui_visible = true;
+        state_.presentation.coin_ui_pops += 1;
+      } else {
+        state_.presentation.coin_ui_pop_skips += 1;
+      }
+      if (payload_bool(payload, "latent_delay_scheduled", false)) {
+        state_.presentation.victory_coin_pending = true;
+        double delay_seconds = 0.0;
+        if (payload_number(payload, "delay_seconds", &delay_seconds)) {
+          state_.presentation.victory_coin_delay_seconds = delay_seconds;
+        }
+      }
+    }
+  } else if (event.kind == "bp_hidecoinui") {
+    // Decoded BP_ChobiCommand_HideCoinUI_C: Array_IsNotEmpty(FoundWidgets)
+    // guard (pc 88/139) then Item.Out Coin UI() at pc 208; the empty path
+    // skips the widget call and only calls FinishExecute.
+    const bool out_invoked =
+        payload_bool(payload, "widget_action_invoked", false) &&
+        payload_string(payload, "widget_action") == "Out Coin UI";
+    if (out_invoked) {
+      state_.presentation.coin_ui_visible = false;
+      state_.presentation.coin_ui_outs += 1;
+    } else {
+      state_.presentation.coin_ui_out_skips += 1;
+    }
+  } else if (event.kind == "bp_showselectglassguide" ||
+             event.kind == "bp_hideselectglassguide") {
+    // Decoded BP_ChobiCommand_Show/HideSelectGlassGuide_C: same
+    // Array_IsNotEmpty guard then SelectGlassGuide.StartIn()/StartOut() at
+    // pc 208 when the SelectGlassGuide property is valid; a null property or
+    // missing WB_MainGame_C widget skips the call.
+    const bool show = event.kind == "bp_showselectglassguide";
+    const std::string expected_action = show ? "StartIn" : "StartOut";
+    const bool invoked =
+        payload_bool(payload, "widget_action_invoked", false) &&
+        payload_string(payload, "widget_action") == expected_action;
+    if (invoked) {
+      state_.presentation.select_glass_guide_visible = show;
+      if (show) {
+        state_.presentation.select_glass_guide_shows += 1;
+      } else {
+        state_.presentation.select_glass_guide_hides += 1;
+      }
+    } else {
+      state_.presentation.select_glass_guide_skips += 1;
+    }
   }
 }
 

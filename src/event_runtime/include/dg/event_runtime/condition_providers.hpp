@@ -103,8 +103,24 @@ struct RuntimeAudioState {
 // Transient presentation snapshot updated by RuntimePresentationService from
 // the decoded ShowEnding/HideEnding commands (BCS_ChobiCommand_ShowEnding
 // 0x144d86610 / HideEnding 0x144d7f010; EndingPresentation and HideEndingSpec
-// in gameplay/native_script_effects.h) and FadeIn/FadeOut events. Not part of
-// the r28 save schema.
+// in gameplay/native_script_effects.h), FadeIn/FadeOut events, and the four
+// decoded BP_ChobiCommand_*_C command classes (fix12 P03-C B_BP_BYTECODE).
+// Not part of the r28 save schema.
+//
+// BP command wiring: the typed bp_addcoinbattlewin / bp_hidecoinui /
+// bp_showselectglassguide / bp_hideselectglassguide events emitted by
+// ScriptVm::emit_bp_event carry the recovered Kismet execution result for the
+// BpExecutionContext (src/story/src/recovered_core_handlers.cpp). Widget
+// visibility changes only when widget_action_invoked is true and the action
+// name matches the decoded ubergraph call:
+//   * AddCoinBattleWin: sync path calls WB_MainGame_C[0].Pop Coin UI
+//     (pc 310) then schedules Delay(0.5) at pc 346 and suspends; the latent
+//     resume (pc 26..136) calls CalcVictoryCoinReward then AddCoin(reward).
+//     The resume event carries latent_resume_ran=true and the reward fields.
+//   * HideCoinUI: Array_IsNotEmpty guard (pc 88/139) then Out Coin UI
+//     (pc 208); empty path skips the call.
+//   * Show/HideSelectGlassGuide: same guard then SelectGlassGuide.StartIn()
+//     / StartOut() (pc 208); no widgets or null SelectGlassGuide skips it.
 struct RuntimePresentationState {
   bool ending_visible = false;
   int ending_shows = 0;
@@ -119,6 +135,30 @@ struct RuntimePresentationState {
   int fade_ins = 0;
   int fade_outs = 0;
   double last_fade_seconds = 0.0;
+
+  // BP_ChobiCommand_*_C widget command state (transient).
+  bool coin_ui_visible = false;
+  int coin_ui_pops = 0;       // Pop Coin UI invoked (pc 310)
+  int coin_ui_pop_skips = 0;  // no WB_MainGame_C widget / OOB Array_Get
+  int coin_ui_outs = 0;       // Out Coin UI invoked (pc 208)
+  int coin_ui_out_skips = 0;  // Array_IsNotEmpty false / empty path
+  bool select_glass_guide_visible = false;
+  int select_glass_guide_shows = 0;  // SelectGlassGuide.StartIn invoked
+  int select_glass_guide_hides = 0;  // SelectGlassGuide.StartOut invoked
+  int select_glass_guide_skips = 0;  // no widget or null SelectGlassGuide
+
+  // AddCoinBattleWin latent lifecycle: Delay(0.5) suspension is pending
+  // until the latent_resume_ran event runs CalcVictoryCoinReward / AddCoin.
+  // Rewards are recorded here only; search/profile coin balances are owned
+  // by RuntimeGameplayService (typed add_coin) and MainGameSession
+  // (award_victory_coin), so applying them again here would double-award.
+  bool victory_coin_pending = false;
+  double victory_coin_delay_seconds = 0.0;
+  int victory_coin_resumes = 0;
+  int victory_coin_reward_computes = 0;
+  int victory_coin_add_invocations = 0;
+  int64_t last_victory_coin_reward = 0;
+  int64_t victory_coin_reward_total = 0;
 };
 
 // Transient snapshot of decoded BCS_ChobiCommand_StartSearchMode routing.
