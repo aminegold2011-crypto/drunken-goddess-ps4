@@ -226,7 +226,7 @@
       "forced_preload_mib": 0.0,
       "headroom_to_target_bytes": 100663296,
       "needs_streaming": true,
-      "notes": "Decode surfaces only count while a movie plays. Derived 12-frame 1080p NV12 ring = 35.60 MiB, inside the 96 MiB target / 128 MiB cap. Movie files are streamed from disk; bundle manifest video sizes (112.90 MiB) disagree with prepared movie outputs (359.31 MiB) - open finding.",
+      "notes": "Decode surfaces only count while a movie plays. Derived 12-frame 1080p NV12 ring = 35.60 MiB, inside the 96 MiB target / 128 MiB cap. Movie files are streamed from disk; bundle manifest video total (112.90 MiB) matches prepared movie outputs (112.90 MiB) - consistent.",
       "prepared_movies_output_bytes": 118386369,
       "prepared_movies_output_mib": 112.902,
       "status": "within_target",
@@ -241,7 +241,7 @@
       "severity": "error"
     },
     {
-      "detail": "bundle manifest video total=118386369 B vs prepared movies output=118386369 B (delta=0 B); bundle manifest needs regenerating or an explicit source decision (owner: p34/bundle pipeline)",
+      "detail": "bundle manifest video total=118386369 B vs prepared movies output=118386369 B (delta=0 B); consistent: bundle manifest and prepared-movies manifest pins agree",
       "name": "video_bundle_matches_prepared_movies",
       "ok": true,
       "severity": "warning"
@@ -312,7 +312,7 @@
     }
   },
   "errors": [],
-  "generated_utc": "2027-01-01T04:42:55Z",
+  "generated_utc": "2027-01-01T04:56:20Z",
   "manifest_inventory": {
     "build_id": "game-bundle-v1",
     "by_residency": {

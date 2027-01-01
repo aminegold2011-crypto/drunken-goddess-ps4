@@ -185,12 +185,19 @@ scene RT) unless the render owner signs off on raising the 40 MiB target.
 - 12x 1080p NV12 ring = 37,324,800 B (35.596 MiB) of the 96 MiB video target
   (63,338,496 B headroom); max pure-frame slots within target/cap are 32/43 at
   1080p and 72/97 at 720p.
-- Prepared movies manifest: 85 files, 376,766,973 B, 354.183 s, average
-  8.510 Mbps, peak 17.725 Mbps. Peak read 2.216 MB/s = 11.08% of the 20 MB/s
-  HDD target; 2 s look-ahead buffer 4,431,185 B.
-- **Open manifest mismatch:** bundle-manifest video total is 118,386,369 B vs
-  376,766,973 B prepared outputs (+258,380,604 B). Needs a p81/media-owner
-  regeneration or explicit source decision before shipping.
+- Prepared movies manifest (wave-5 uniform720 pin `370f53cf...`, 292,017 B): 85
+  files at 1280x720 High@L4.0, 118,386,369 B (112.90 MiB), 354.183 s, average
+  2.674 Mbps; largest output 20,693,764 B (`T_PRERENDER_OP_JP.mp4`). Max
+  movie read 1.283 MB/s = 6.42% of the 20 MB/s HDD target; 2 s look-ahead
+  buffer 2,566,466 B (4 s: 5,132,931 B). `p34_agent34_resolution_budget`
+  checks report `videos=85 total_bytes=118386369 duration=354.183332 s
+  avg=2.674013 Mbps` (fix11 pin refresh; the historical 165,744 B
+  `1df0c144...` action manifest measured 376,766,973 B / 8.510 Mbps and is
+  superseded).
+- **Manifest mismatch resolved:** bundle-manifest video total is 118,386,369 B
+  and uniform720 prepared outputs total 118,386,369 B (delta 0 B);
+  `memory_footprint_model` warning `video_bundle_matches_prepared_movies` is
+  now `ok=true` and the model reports 0 warnings.
 
 ### 3.4 Texture pool and staging
 
@@ -219,12 +226,14 @@ and console GPU clocks are `[PENDING-HARDWARE]`.
   `src/render/software_backend.cpp` for
   `--target=x86_64-pc-freebsd12-elf -D__ORBIS__ -D__PS4__ -O3 -DNDEBUG
   -std=c++20`.
-- Resulting object:
-  `src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj`, ELF64 REL
-  X86-64, 67,536 B, sha256
-  `b90e5f0a13444f544a34a1b2e7326bab78f127105806fe025382c23c9d0aef64`.
-- `lib/libdg_render.a`: 282,824 B, sha256
-  `b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d`,
+- Resulting object (rebuilt 2027-01-01 from current
+  `src/render/software_backend.cpp` 33,526 B sha256
+  `7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8`, fixing the
+  stale pre-p18 pins): `src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj`,
+  ELF64 REL X86-64, 69,368 B, sha256
+  `a0806819063aac1063cd8c42b46b48485150ad3dd48132ab785995cd38a6abba`.
+- `lib/libdg_render.a`: 332,436 B, sha256
+  `52a726a248d57a51f16d3421dadebd58bd6aa1c1a95dec7bc96edffe4ebc11c0`,
   contains the object.
 - `analysis/perf/p34_ps4_build_evidence.{json,md}` records 12/12 checks,
   including the p81 sample (`dg_perf_ps4_sample` ELF 2,063,024 B sha256
@@ -249,8 +258,10 @@ and console GPU clocks are `[PENDING-HARDWARE]`.
 4. **1080p scene RT decision:** keep the 39.55 MiB base layout; only add a
    separate scene RT with documented sign-off on the 40 MiB render-target
    target overage.
-5. **Manifest mismatch:** reconcile bundle video total (118,386,369 B) with
-   prepared movie outputs (376,766,973 B) in the p81/media pipeline.
+5. **Manifest mismatch (resolved 2027-01-01, fix11):** bundle video total
+   (118,386,369 B) and uniform720 prepared movie outputs (118,386,369 B) now
+   agree (delta 0); the footprint model and p34 evidence are refreshed to the
+   `370f53cf...` manifest and report zero warnings.
 6. **Re-verify on another host build:** host timings vary with CPU state; use
    paired base/final runs and `p34_compare.py` to regenerate
    `p34_optimization.{json,md}` byte-identically.

@@ -8,14 +8,30 @@ follows the playback design in
 No movie payload is committed to git; all output `.mp4` files live only in the
 cache directory.
 
+> **Current committed manifest (2027-01-01, fix11):** the repository tracks the
+> wave-5 **uniform720** prepared manifest
+> (`analysis/video/prepared_movies_manifest.json`, 292,017 B, SHA-256
+> `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f`, policy
+> `uniform720`: 85 outputs at 1280x720 High@L4.0, 85 `transcode`, output
+> 118,386,369 B, pack digest
+> `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa`), with
+> fragment `analysis/video/video_fragment_uniform720.json` (58,122 B, SHA-256
+> `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972`, 85
+> entries). Sections 1-7 below document the historical e10/x10 `action`
+> pipeline and its 165,744 B / `1df0c144...` manifest (18 copy, 1 remux_faststart,
+> 66 transcode, 376,766,973 B output), retained for provenance; the uniform720
+> manifest/fragment are what the v2 release stages (see
+> `docs/assets/bundle_v2_plan.md`).
+
 Companion files:
 
 | File | Purpose |
 |---|---|
 | `tools/ps4/prepare_movies.py` | Host pipeline: plan action per movie, copy / remux / transcode with FFmpeg, verify with ffprobe + pure-Python ISO-BMFF scan + full strict decode, write compact manifest; `--verify-only` re-verifies an existing build. |
 | `tools/ps4/build_movie_pack.py` | x10 build hardening: optionally runs `prepare_movies.py`, independently validates the prepared manifest, re-verifies all 85 inputs/outputs (hashes, box scan, fresh ffprobe, strict full decode), and emits the video fragment; `--verify-only` checks payloads + fragment without writing. |
-| `analysis/video/prepared_movies_manifest.json` | Committed compact manifest (`dgps4.prepared-movies.v1`) for the 85 prepared outputs (input/output metadata, sizes, sha256, action, verification flags). |
-| `analysis/video/video_fragment.json` | Committed `dg.asset-fragment/1` video fragment: 85 loose `video/movie_XX.mp4` entries with real `videoMeta`, sha256 and raw_size; validated through `tools/assets/build_manifest.py` with real payloads. |
+| `analysis/video/prepared_movies_manifest.json` | Committed compact manifest (`dgps4.prepared-movies.v1`) for the 85 prepared outputs (input/output metadata, sizes, sha256, action, verification flags); current **uniform720** manifest is 292,017 B SHA-256 `370f53cf...` (historical e10 action manifest: 165,744 B `1df0c144...`). |
+| `analysis/video/video_fragment_uniform720.json` | Committed `dg.asset-fragment/1` video fragment for the current uniform720 bundle: 85 loose `video/movie_XX.mp4` entries with real `videoMeta`, sha256 and raw_size (58,122 B SHA-256 `326d39c7...`); validated through `tools/assets/build_manifest.py` with real payloads. |
+| `analysis/video/video_fragment.json` | Historical e10 action-policy video fragment (57,973 B, 85 entries), retained for provenance; the v2 release uses `video_fragment_uniform720.json`. |
 | `tests/assets/test_build_movie_pack.py` | 12 unit/integration tests for the x10 script, committed artifacts, path/meta rules, ISO-BMFF scanner, negative fragment mutations and optional synthetic-ffmpeg verifier. |
 | `reports/tasks/e10.md` | Task report for the original pipeline with commands, timings, pass counts and findings. |
 | `reports/tasks/x10.md` | Task report for the hardened pack build, uniform720 comparison, fragment validation and reproduction commands. |
