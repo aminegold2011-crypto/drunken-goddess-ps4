@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-33",
   "branch": "agent-33/session-log",
-  "latest": "20270101T100349Z-sesd2f68",
-  "updated_at": "2027-01-01T10:03:51Z",
+  "latest": "20270101T105522Z-sesd2f48",
+  "updated_at": "2027-01-01T10:55:24Z",
   "seasons": [
     {
       "id": "20261231T134317Z-sesd33a8",
@@ -228,6 +228,20 @@
       "json": "history/20270101T100349Z-sesd2f68.json",
       "md_bytes": 789838,
       "json_bytes": 845205
+    },
+    {
+      "id": "20270101T105522Z-sesd2f48",
+      "archived_at": "2027-01-01T10:55:22Z",
+      "session_id": "ses_d2f484e50ffeSZqNhEYBPsUVs2",
+      "title": "fix12d PS4 ending flows and crash",
+      "reason": "task_complete:fix12d",
+      "run_id": "53118538773",
+      "session_updated": "2027-01-01T10:52:58Z",
+      "message_count": 158,
+      "md": "history/20270101T105522Z-sesd2f48.md",
+      "json": "history/20270101T105522Z-sesd2f48.json",
+      "md_bytes": 834023,
+      "json_bytes": 887626
     }
   ]
 }
