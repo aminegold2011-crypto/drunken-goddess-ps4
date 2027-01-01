@@ -372,12 +372,18 @@ export omits `Value` (original ctors `0x144d92740`/`0x144d91930`/`0x144d90a20`/
 `0x144d90c90`/`0x144d916e0` write `Op=0`, `Value=1`), so `CS_Battle_Win`
 `Switch_0` takes `CurrentPhase==0` (case export 130) in the default scenario:
 1089 commands instead of the previous 1012 recorded when every non-RemainLife
-condition fell through to false.
+condition fell through to false. A script that is missing from the bundle,
+faults, or stops before `VmStatus::Finished` is never reported as completed:
+`StoryScriptRunner::run_script` records it in `aborted()`, fires the
+`on_aborted` callback (falling back to `done` only when no abort handler was
+supplied), and `SessionContext` writes the `script_aborted` trace row, so the
+BustPlayer T23 `RunScriptAsync(CS_EVENT_020_00)` gate distinguishes the
+original `OnAborted_8DE` path from `OnCompleted_8DE`.
 
 ## 10. Tests and verification
 
 - `ctest --test-dir build-p15 -j 8`: **143/143 passed** (full host suite).
-- Session target `dg_gameplay_session_tests`: **36/36** tests; evidence,
+- Session target `dg_gameplay_session_tests`: **38/38** tests; evidence,
   flow, results, decoded-script runner (fix12 F8), and scenario golden with
   562 entries/32 ticks/hash `0518e3a233655d38`, seed sensitivity, all 57
   transition counts.
