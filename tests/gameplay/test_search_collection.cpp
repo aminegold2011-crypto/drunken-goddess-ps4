@@ -323,9 +323,12 @@ DG_TEST(controls_mapping_and_modifiers) {
         const Vec2 dv = apply_mapping_modifiers(*d, Vec2{1.0, 0.0});
         DG_CHECK_NEAR(dv.x, 1.0, 1e-9);
         DG_CHECK_NEAR(dv.y, 0.0, 1e-9);
+        // U07 real math: Negate_0 only flips Y (bX=false/bZ=false), DeadZone_1
+        // is default Radial (0.2..1.0), LookSettings_1 is Gamepad with default
+        // 1.0 sensitivity / no invert.
         const Vec2 lv = apply_mapping_modifiers(*stick_look, Vec2{0.25, -0.5});
-        DG_CHECK_NEAR(lv.x, -0.25, 1e-9);
-        DG_CHECK_NEAR(lv.y, 0.5, 1e-9);
+        DG_CHECK_NEAR(lv.x, 0.20069661237720174, 1e-9);
+        DG_CHECK_NEAR(lv.y, 0.4013932247544035, 1e-9);
     }
 
     InputSnapshot input;
@@ -349,10 +352,15 @@ DG_TEST(controls_mapping_and_modifiers) {
     input.interact_e = true;
     frame = evaluate_controls(catalog, input, context, false);
     DG_CHECK(frame.controls_active);
-    DG_CHECK_NEAR(frame.move_x, 1.5, 1e-9);
-    DG_CHECK_NEAR(frame.move_y, 1.0 - 0.25, 1e-9);
-    DG_CHECK_NEAR(frame.look_x, 2.75, 1e-9);
-    DG_CHECK_NEAR(frame.look_y, -4.5, 1e-9);
+    // Left stick (0.5,-0.25) through DeadZone_0 Radial 0.2..1.0 -> Scalar 1:
+    // magnitude 0.559017, scale (0.559017-0.2)/0.8 = 0.4487712,
+    // unit dir (0.8944272,-0.4472136) => (0.4013932,-0.2006966).
+    // Right stick (0.25,0.5) -> Negate_0 Y-only -> (0.25,-0.5) -> Radial
+    // => (0.2006966,-0.4013932) -> LookSettings default (1.0, no invert).
+    DG_CHECK_NEAR(frame.move_x, 1.0 + 0.4013932247544035, 1e-9);
+    DG_CHECK_NEAR(frame.move_y, 1.0 - 0.20069661237720174, 1e-9);
+    DG_CHECK_NEAR(frame.look_x, 3.0 + 0.20069661237720174, 1e-9);
+    DG_CHECK_NEAR(frame.look_y, -4.0 - 0.4013932247544035, 1e-9);
     DG_CHECK(frame.interact_held);
     DG_CHECK(frame.interact_pressed);
 
@@ -377,6 +385,290 @@ DG_TEST(controls_mapping_and_modifiers) {
     other.interact_enter = false;
     other.interact_gamepad_south = true;
     DG_CHECK(evaluate_controls(catalog, other, context, false).interact_held);
+}
+
+DG_TEST(input_modifier_recovered_u07) {
+    auto expect_value = [](const InputActionValue& value, double x, double y, double z,
+                           std::uint8_t tag) {
+        DG_CHECK_NEAR(value.x, x, 1e-9);
+        DG_CHECK_NEAR(value.y, y, 1e-9);
+        DG_CHECK_NEAR(value.z, z, 1e-9);
+        DG_CHECK_EQ(static_cast<int>(value.tag), static_cast<int>(tag));
+    };
+
+    const Catalog& catalog = default_catalog();
+    const InputMappingDef* w = nullptr;
+    const InputMappingDef* s = nullptr;
+    const InputMappingDef* left_stick = nullptr;
+    const InputMappingDef* mouse_look = nullptr;
+    const InputMappingDef* right_look = nullptr;
+    for (const auto& mapping : catalog.input_mappings) {
+        DG_CHECK_EQ(mapping.modifier_defs.size(), mapping.modifiers.size());
+        if (mapping.action == "IA_Move" && mapping.key == "W") w = &mapping;
+        if (mapping.action == "IA_Move" && mapping.key == "S") s = &mapping;
+        if (mapping.action == "IA_Move" && mapping.key == "Gamepad_Left2D") left_stick = &mapping;
+        if (mapping.action == "IA_Look" && mapping.key == "Mouse2D") mouse_look = &mapping;
+        if (mapping.action == "IA_Look" && mapping.key == "Gamepad_Right2D") right_look = &mapping;
+    }
+    DG_CHECK(w != nullptr && s != nullptr && left_stick != nullptr &&
+             mouse_look != nullptr && right_look != nullptr);
+    if (w != nullptr && s != nullptr && left_stick != nullptr &&
+        mouse_look != nullptr && right_look != nullptr) {
+        DG_CHECK_EQ(static_cast<int>(w->modifier_defs[0].kind),
+                    static_cast<int>(InputModifierKind::SwizzleAxis));
+        DG_CHECK_EQ(static_cast<int>(w->modifier_defs[0].swizzle_order), 0);
+        DG_CHECK_EQ(static_cast<int>(s->modifier_defs[0].kind),
+                    static_cast<int>(InputModifierKind::SwizzleAxis));
+        DG_CHECK_EQ(static_cast<int>(s->modifier_defs[1].kind),
+                    static_cast<int>(InputModifierKind::Negate));
+        DG_CHECK(s->modifier_defs[1].negate_x);
+        DG_CHECK(s->modifier_defs[1].negate_y);
+        DG_CHECK(s->modifier_defs[1].negate_z);
+        DG_CHECK_EQ(static_cast<int>(left_stick->modifier_defs[0].kind),
+                    static_cast<int>(InputModifierKind::DeadZone));
+        DG_CHECK(left_stick->modifier_defs[0].dead_zone_lower == 0.2f);
+        DG_CHECK(left_stick->modifier_defs[0].dead_zone_upper == 1.0f);
+        DG_CHECK_EQ(static_cast<int>(left_stick->modifier_defs[0].dead_zone_type), 1);
+        DG_CHECK_EQ(static_cast<int>(left_stick->modifier_defs[1].kind),
+                    static_cast<int>(InputModifierKind::Scalar));
+        DG_CHECK(left_stick->modifier_defs[1].scalar_x == 1.0);
+        DG_CHECK(left_stick->modifier_defs[1].scalar_y == 1.0);
+        DG_CHECK(left_stick->modifier_defs[1].scalar_z == 1.0);
+        DG_CHECK_EQ(static_cast<int>(mouse_look->modifier_defs[0].kind),
+                    static_cast<int>(InputModifierKind::LookSettings));
+        DG_CHECK_EQ(static_cast<int>(mouse_look->modifier_defs[0].look_device), 0);
+        DG_CHECK_EQ(static_cast<int>(right_look->modifier_defs[0].kind),
+                    static_cast<int>(InputModifierKind::Negate));
+        DG_CHECK(!right_look->modifier_defs[0].negate_x);
+        DG_CHECK(right_look->modifier_defs[0].negate_y);
+        DG_CHECK(!right_look->modifier_defs[0].negate_z);
+        DG_CHECK_EQ(static_cast<int>(right_look->modifier_defs[1].kind),
+                    static_cast<int>(InputModifierKind::DeadZone));
+        DG_CHECK_EQ(static_cast<int>(right_look->modifier_defs[2].kind),
+                    static_cast<int>(InputModifierKind::LookSettings));
+        DG_CHECK_EQ(static_cast<int>(right_look->modifier_defs[2].look_device), 1);
+    }
+
+    // LookSettings defaults mirror BCS_GameUserSettings ctor 0x144d0e3f0:
+    // indices 5/5 and invert false; the ctor does not populate the sensitivity
+    // TArrays at +0xd8/+0xe8 and the base ctor leaves them empty, so the
+    // 0x144db3e00 slot lookup falls back to 1.0f (0x146926338) for both
+    // devices. Runtime population of those arrays was not recovered.
+    LookSettingsState defaults;
+    DG_CHECK(defaults.available);
+    DG_CHECK(defaults.mouse_sensitivity_values.empty());
+    DG_CHECK(defaults.gamepad_sensitivity_values.empty());
+    DG_CHECK_EQ(defaults.mouse_sensitivity_index, 5);
+    DG_CHECK_EQ(defaults.gamepad_sensitivity_index, 5);
+    DG_CHECK(!defaults.mouse_invert);
+    DG_CHECK(!defaults.gamepad_invert);
+    DG_CHECK(look_sensitivity_value(defaults, false) == 1.0f);
+    DG_CHECK(look_sensitivity_value(defaults, true) == 1.0f);
+    // Clamping still happens before the missing-slot fallback.
+    defaults.mouse_sensitivity_index = 0;
+    DG_CHECK(look_sensitivity_value(defaults, false) == 1.0f);
+    defaults.mouse_sensitivity_index = 11;
+    DG_CHECK(look_sensitivity_value(defaults, true) == 1.0f);
+
+    // Test-only configured fixture (NOT a recovered default table): 10 slots
+    // 0.5..5.0 exercise the 0x144db78a0 index clamp [1,10] and the
+    // 0x144db3e00 values[index-1] lookup. Default index 5 -> 2.5f.
+    const std::vector<float> kTestSensitivity = {
+        0.5f, 1.0f, 1.5f, 2.0f, 2.5f, 3.0f, 3.5f, 4.0f, 4.5f, 5.0f};
+    LookSettingsState table;
+    table.mouse_sensitivity_values = kTestSensitivity;
+    table.gamepad_sensitivity_values = kTestSensitivity;
+    DG_CHECK(look_sensitivity_value(table, false) == 2.5f);
+    DG_CHECK(look_sensitivity_value(table, true) == 2.5f);
+    table.mouse_sensitivity_index = 1;
+    DG_CHECK(look_sensitivity_value(table, false) == 0.5f);
+    table.mouse_sensitivity_index = 2;
+    DG_CHECK(look_sensitivity_value(table, false) == 1.0f);
+    table.mouse_sensitivity_index = 6;
+    DG_CHECK(look_sensitivity_value(table, false) == 3.0f);
+    table.mouse_sensitivity_index = 10;
+    DG_CHECK(look_sensitivity_value(table, false) == 5.0f);
+    table.mouse_sensitivity_index = 0;
+    DG_CHECK(look_sensitivity_value(table, false) == 0.5f);
+    table.mouse_sensitivity_index = -3;
+    DG_CHECK(look_sensitivity_value(table, false) == 0.5f);
+    table.mouse_sensitivity_index = 11;
+    DG_CHECK(look_sensitivity_value(table, false) == 5.0f);
+    table.gamepad_sensitivity_index = 1;
+    DG_CHECK(look_sensitivity_value(table, true) == 0.5f);
+    table.gamepad_sensitivity_index = 10;
+    DG_CHECK(look_sensitivity_value(table, true) == 5.0f);
+
+    // 0x144db3e00 returns 1.0f when the requested array slot is absent
+    // (short/custom tables still clamp the index first).
+    LookSettingsState lookup;
+    lookup.mouse_sensitivity_values = {0.25f, 0.5f, 2.0f};
+    lookup.gamepad_sensitivity_values = {0.75f};
+    lookup.mouse_sensitivity_index = 0;
+    DG_CHECK(look_sensitivity_value(lookup, false) == 0.25f);
+    lookup.mouse_sensitivity_index = -3;
+    DG_CHECK(look_sensitivity_value(lookup, false) == 0.25f);
+    lookup.mouse_sensitivity_index = 3;
+    DG_CHECK(look_sensitivity_value(lookup, false) == 2.0f);
+    lookup.mouse_sensitivity_index = 4;
+    DG_CHECK(look_sensitivity_value(lookup, false) == 1.0f);
+    lookup.mouse_sensitivity_index = 11;
+    DG_CHECK(look_sensitivity_value(lookup, false) == 1.0f);
+    lookup.gamepad_sensitivity_index = 1;
+    DG_CHECK(look_sensitivity_value(lookup, true) == 0.75f);
+    lookup.gamepad_sensitivity_index = 2;
+    DG_CHECK(look_sensitivity_value(lookup, true) == 1.0f);
+
+    // DeadZone defaults: 0.2..1.0, Radial.
+    InputModifierDef dz;
+    InputModifierDef dz_axial;
+    dz_axial.kind = InputModifierKind::DeadZone;
+    dz_axial.dead_zone_type = 0;
+    InputModifierDef dz_unscaled = dz;
+    dz_unscaled.dead_zone_type = 2;
+    InputModifierDef dz_passthrough = dz;
+    dz_passthrough.dead_zone_type = 3;
+
+    expect_value(apply_input_modifier(dz, InputActionValue{0.5, -0.25, 0.75, 0}), 0.5, -0.25, 0.75, 0);
+    expect_value(apply_input_modifier(dz_axial, InputActionValue{0.5, -0.5, 0.0, 2}),
+                 0.375, -0.375, 0.0, 3);
+    expect_value(apply_input_modifier(dz_axial, InputActionValue{0.1, -0.2, 1.2, 3}),
+                 0.0, 0.0, 1.0, 3);
+    expect_value(apply_input_modifier(dz_axial, InputActionValue{0.6, -0.6, 0.2, 2}),
+                 0.5000000596046448, -0.5000000596046448, 0.0, 3);
+    // Radial: tag 3 (3D), tag 2 (2D), tag 1 (scalar X, Y/Z preserved).
+    expect_value(apply_input_modifier(dz, InputActionValue{0.3, 0.4, 0.0, 3}),
+                 0.22499999999999998, 0.30000000000000004, 0.0, 3);
+    expect_value(apply_input_modifier(dz, InputActionValue{0.6, 0.8, 0.0, 3}),
+                 0.6, 0.8, 0.0, 3);
+    expect_value(apply_input_modifier(dz, InputActionValue{0.0, 0.0, 1.0, 3}),
+                 0.0, 0.0, 1.0, 3);
+    expect_value(apply_input_modifier(dz, InputActionValue{0.05, 0.05, 0.0, 3}),
+                 0.0, 0.0, 0.0, 3);
+    expect_value(apply_input_modifier(dz, InputActionValue{0.5, -0.25, 0.125, 2}),
+                 0.4013932247544035, -0.20069661237720174, 0.0, 3);
+    expect_value(apply_input_modifier(dz, InputActionValue{0.5, -0.7, 0.25, 1}),
+                 0.375, -0.7, 0.25, 3);
+    // UnscaledRadial: min(upper, len) after direction normalization.
+    expect_value(apply_input_modifier(dz_unscaled, InputActionValue{0.3, 0.4, 0.0, 2}),
+                 0.3, 0.4, 0.0, 3);
+    expect_value(apply_input_modifier(dz_unscaled, InputActionValue{1.2, 1.6, 0.0, 2}),
+                 0.6, 0.8, 0.0, 3);
+    expect_value(apply_input_modifier(dz_unscaled, InputActionValue{0.5, -0.7, 0.25, 1}),
+                 0.5, -0.7, 0.25, 3);
+    expect_value(apply_input_modifier(dz_unscaled, InputActionValue{0.1, 0.2, 0.3, 1}),
+                 0.0, 0.2, 0.3, 3);
+    expect_value(apply_input_modifier(dz_passthrough, InputActionValue{0.5, 0.25, 0.125, 2}),
+                 0.5, 0.25, 0.125, 3);
+
+    // Negate: per-axis multiply, out.tag=3 always.
+    InputModifierDef negate;
+    negate.kind = InputModifierKind::Negate;
+    InputModifierDef negate_y_only = negate;
+    negate_y_only.negate_x = false;
+    negate_y_only.negate_z = false;
+    expect_value(apply_input_modifier(negate, InputActionValue{1.5, -2.25, 0.5, 2}),
+                 -1.5, 2.25, -0.5, 3);
+    expect_value(apply_input_modifier(negate_y_only, InputActionValue{0.25, 0.5, 0.125, 2}),
+                 0.25, -0.5, 0.125, 3);
+    expect_value(apply_input_modifier(negate, InputActionValue{1.0, 2.0, 3.0, 0}),
+                 -1.0, -2.0, -3.0, 3);
+
+    // Scalar: tag 0 copies unchanged; else double multiply.
+    InputModifierDef scalar;
+    scalar.kind = InputModifierKind::Scalar;
+    scalar.scalar_x = 2.0;
+    scalar.scalar_y = 0.5;
+    scalar.scalar_z = -1.0;
+    expect_value(apply_input_modifier(scalar, InputActionValue{1.0, -2.0, 3.0, 0}),
+                 1.0, -2.0, 3.0, 0);
+    expect_value(apply_input_modifier(scalar, InputActionValue{1.0, -2.0, 3.0, 2}),
+                 2.0, -1.0, -3.0, 3);
+
+    // SwizzleAxis: 5 orders + identity, tag masking, tag preserved.
+    const double swizzle_x[6] = {2.0, 4.0, 1.0, 2.0, 4.0, 1.0};
+    const double swizzle_y[6] = {1.0, 2.0, 4.0, 4.0, 1.0, 2.0};
+    const double swizzle_z[6] = {4.0, 1.0, 2.0, 1.0, 2.0, 4.0};
+    for (std::uint8_t order = 0; order < 6; ++order) {
+        InputModifierDef swizzle;
+        swizzle.kind = InputModifierKind::SwizzleAxis;
+        swizzle.swizzle_order = order;
+        expect_value(apply_input_modifier(swizzle, InputActionValue{1.0, 2.0, 4.0, 3}),
+                     swizzle_x[order], swizzle_y[order], swizzle_z[order], 3);
+    }
+    {
+        InputModifierDef swizzle;
+        swizzle.kind = InputModifierKind::SwizzleAxis;
+        swizzle.swizzle_order = 2;  // XZY
+        expect_value(apply_input_modifier(swizzle, InputActionValue{1.0, 2.0, 4.0, 2}),
+                     1.0, 4.0, 0.0, 2);
+        swizzle.swizzle_order = 0;  // YXZ
+        expect_value(apply_input_modifier(swizzle, InputActionValue{1.0, 2.0, 4.0, 2}),
+                     2.0, 1.0, 0.0, 2);
+        expect_value(apply_input_modifier(swizzle, InputActionValue{1.0, 2.0, 4.0, 1}),
+                     2.0, 0.0, 0.0, 1);
+        expect_value(apply_input_modifier(swizzle, InputActionValue{1.0, 2.0, 4.0, 0}),
+                     2.0, 0.0, 0.0, 0);
+    }
+
+    // LookSettings: device selection, sensitivity/invert, tag masking, null.
+    InputModifierDef look_mouse;
+    look_mouse.kind = InputModifierKind::LookSettings;
+    InputModifierDef look_gamepad = look_mouse;
+    look_gamepad.look_device = 1;
+    expect_value(apply_input_modifier(look_mouse, InputActionValue{0.25, 0.5, 0.125, 2}),
+                 0.25, 0.5, 0.0, 2);
+    expect_value(apply_input_modifier(look_mouse, InputActionValue{1.0, -2.0, 3.0, 1}),
+                 1.0, 0.0, 0.0, 1);
+    expect_value(apply_input_modifier(look_mouse, InputActionValue{1.0, -2.0, 3.0, 3}),
+                 1.0, -2.0, 3.0, 3);
+    expect_value(apply_input_modifier(look_mouse, InputActionValue{1.0, -2.0, 3.0, 0}),
+                 1.0, 0.0, 0.0, 0);
+    // Test-only configured fixture (NOT a recovered default table) exercising
+    // selected index, sensitivity double scaling and invert sign on both
+    // devices: slots {0.5, 1.0, ..., 5.0}; mouse index 10 -> 5.0 invert;
+    // gamepad index 3 -> 1.5 no invert.
+    LookSettingsState configured;
+    configured.mouse_sensitivity_values = {0.5f, 1.0f, 1.5f, 2.0f, 2.5f,
+                                           3.0f, 3.5f, 4.0f, 4.5f, 5.0f};
+    configured.gamepad_sensitivity_values = configured.mouse_sensitivity_values;
+    configured.mouse_sensitivity_index = 10;
+    configured.gamepad_sensitivity_index = 3;
+    configured.mouse_invert = true;
+    configured.gamepad_invert = false;
+    expect_value(apply_input_modifier(look_mouse, InputActionValue{2.0, -4.0, 6.0, 3}, configured),
+                 10.0, 20.0, 6.0, 3);
+    expect_value(apply_input_modifier(look_gamepad, InputActionValue{2.0, -4.0, 6.0, 3}, configured),
+                 3.0, -6.0, 6.0, 3);
+    expect_value(apply_input_modifier(look_gamepad, InputActionValue{2.0, -4.0, 6.0, 2}, configured),
+                 3.0, -6.0, 0.0, 2);
+    LookSettingsState unavailable = configured;
+    unavailable.available = false;
+    expect_value(apply_input_modifier(look_gamepad, InputActionValue{1.0, 2.0, 3.0, 2}, unavailable),
+                 1.0, 2.0, 3.0, 2);
+
+    // Modifier chain order matters; hand-built mappings fall back to CDO
+    // defaults when modifier_defs is empty.
+    InputMappingDef scalar_then_dz;
+    InputMappingDef dz_then_scalar;
+    {
+        InputModifierDef scalar2;
+        scalar2.kind = InputModifierKind::Scalar;
+        scalar2.scalar_x = 2.0;
+        scalar2.scalar_y = 2.0;
+        scalar2.scalar_z = 2.0;
+        scalar_then_dz.modifier_defs = {scalar2, dz};
+        dz_then_scalar.modifier_defs = {dz, scalar2};
+        const InputActionValue raw{0.25, 0.5, 0.0, 2};
+        expect_value(apply_input_modifiers(scalar_then_dz, raw),
+                     0.4472135954999579, 0.8944271909999159, 0.0, 3);
+        expect_value(apply_input_modifiers(dz_then_scalar, raw),
+                     0.4013932247544035, 0.802786449508807, 0.0, 3);
+    }
+    InputMappingDef fallback;
+    fallback.modifiers = {"InputModifierSwizzleAxis", "InputModifierNegate"};
+    expect_value(apply_input_modifiers(fallback, InputActionValue{1.0, 0.0, 0.0, 2}),
+                 0.0, -1.0, 0.0, 3);
 }
 
 DG_TEST(targeting_filters_and_hooks) {

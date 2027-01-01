@@ -9,14 +9,16 @@ the host parity layer, or result UI.
 
 | Layer | Source | Count | Independent check |
 |---|---|---:|---|
-| p06 recovered rules corpus | `analysis/gameplay/p06_search_rules_vectors.json` | 281 vectors, 51 rules, 20 units | disk sha256 `f46131ac…98868`, oracle `build_document` canonical re-derivation + evidence pins, and agent-51 model cross-check on 81 overlapping vectors / 142 assertions (0 failures) |
+| p06 recovered rules corpus | `analysis/gameplay/p06_search_rules_vectors.json` | 311 vectors, 53 rules, 21 units | disk sha256 `c88d61b3…c6d61`, oracle `build_document` canonical re-derivation + evidence pins, and agent-51 model cross-check on 81 overlapping vectors / 142 assertions (0 failures). The 30 U07 input-modifier vectors (2 rules) are verified by the agent-52 probe/emulation evidence, not by this tool's independent model. |
 | Frozen native Unicorn vectors | `analysis/gameplay/p16_agent51_native_vectors.json` (byte copy of agent-50 branch `002849f` artifact) | 40 (acquire 17, eligibility 14, draw 7, build 2) + 12 divergence cases | sha256 `37ca583c…12a55f`; agent-51 independent Python model 40/40; native LCG sequence/state reproduced |
 | Spec-derived edge/tie/rounding supplement | `analysis/gameplay/p16_agent51_extra_vectors.json` | 160 across 9 groups | deterministic generator + agent-51 model 160/160 + p06 oracle cross-check 47/47 |
 | C++ native API harness | `tests/gameplay/p16_agent51_search_conformance.cpp` | 200 total run vectors (40 native + 160 extra) | strict JSON comparator, negative controls, transcript replay |
 
 Extra-vector groups: `required_coin` 19, `acquire` 28, `eligibility` 29,
 `draw` 30, `build` 8, `on_update_alcohol` 18, `reduce_search_count` 10,
-`clear_search_count` 8, `can_resume_from_save` 10.
+`clear_search_count` 8, `can_resume_from_save` 10. The extra-vector document
+records the p06 corpus sha256 it was derived against (`c88d61b3…c6d61`); its
+own file sha256 is `9538c582…693c2` (131,689 bytes, unchanged content length).
 
 ## Tool usage
 

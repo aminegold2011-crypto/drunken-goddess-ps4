@@ -5,8 +5,8 @@
   "owner": "agent-1",
   "date_utc": "2026-12-30",
   "branch": "agent-1/p06",
-  "status": "recovered_with_explicit_blockers",
-  "summary": "Original shipping-exe semantics for search/collection items U01-U21 recovered from raw PE bytes, Capstone disassembly, Unicorn emulation of original bodies, and cooked UE assets. U01-U06, U08-U21 are recovered (U04/U05/U11/U18/U19/U21 carry explicit residuals); U07 (IMC input modifier magnitudes) is data-driven and remains a blocker. CS_EVENT_060_00 is absent and unreachable; T_SRS_G_NoGradient is present and resolved.",
+  "status": "recovered_with_caveats",
+  "summary": "Original shipping-exe semantics for search/collection items U01-U21 recovered from raw PE bytes, Capstone disassembly, Unicorn emulation of original bodies, and cooked UE assets. U01-U21 are all recovered (U04/U05/U11/U18/U19/U21 carry explicit residuals; U07 IMC_Search modifiers closed by agent-52 static/exe probe 174/174 + host emulation 25,052/0, with runtime sensitivity-TArray population remaining an explicit caveat: CDO arrays empty => 1.0f fallback). CS_EVENT_060_00 is absent and unreachable; T_SRS_G_NoGradient is present and resolved.",
   "baseline": {
     "report": "reports/tasks/g03.md",
     "unresolved_items": "U01-U21 in reports/tasks/g03.md (search_collection.cpp unresolved_mechanics/hooks)",
@@ -235,20 +235,58 @@
       "caveats": []
     },
     "U07": {
-      "title": "IMC input modifier parameters",
-      "status": "blocker",
-      "confidence": "blocker",
+      "title": "IMC input modifier parameters (IMC_Search chains)",
+      "status": "recovered_with_caveats",
+      "confidence": "confirmed_static/exe + emulation; runtime TArray population unknown",
       "addresses": [
+        ["0x1444bfe90", "DeadZone CDO ctor: Lower f32[+0x28]=0.2, Upper f32[+0x2c]=1.0, Type byte[+0x30]=1 (Radial; 0 Axial, 1 Radial, 2 UnscaledRadial)"],
+        ["0x1444bffe0", "Scalar CDO ctor: X/Y/Z doubles [+0x28]/[+0x30]/[+0x38] = 1.0 (constants 0x14862d288, 0x14862d298)"],
+        ["0x1444bff10", "Negate CDO ctor: bX/bY/bZ bytes [+0x28]/[+0x29]/[+0x2a] = true"],
+        ["0x1444c0130", "SwizzleAxis CDO ctor: Order byte[+0x28] = 0 (YXZ)"],
+        ["0x144d0ea10", "LookSettings CDO ctor: Device byte[+0x28] = 0 (Mouse; 1 Gamepad)"],
+        ["0x144cfdf60", "BCS_InputModifier_LookSettings UClass registration (class UTF-16 at 0x14790d608, module /Script/Bacchus)"],
+        ["0x1444cf350", "DeadZone ModifyRawValue (0x613 bytes): tag0 copy; types>2 passthrough tag=3; Axial remap; Radial/UnscaledRadial normalization"],
+        ["0x1444cfa60", "Negate ModifyRawValue (0x75 bytes): out.xyz=in.xyz*(bXYZ?-1.0:+1.0) doubles; tag forced 3; never masks"],
+        ["0x1444cfd40", "Scalar ModifyRawValue (0x5a bytes): tag0 32-byte copy; else per-axis double scale; tag=3"],
+        ["0x1444d0830", "SwizzleAxis ModifyRawValue (0x100 bytes): Order 0 YXZ,1 ZYX,2 XZY,3 YZX,4 ZXY,>=5 identity; tag preserved + masked"],
+        ["0x144dc2b30", "LookSettings ModifyRawValue (0xf1 bytes): null => 32-byte copy no masking; else device +0x28, sensitivity via 0x144db78a0, x*=sens, y*=double(f32(factor*sens)), tag masked"],
+        ["0x144db7280", "LookSettings GetSettings helper (0x4f bytes)"],
+        ["0x144db78a0", "LookSettings GetLookSensitivity (0x7a bytes): singleton 0x144cec630 -> settings[+0x118]; index clamp 1..10; tail jmp 0x144db3e00"],
+        ["0x144db3e00", "Sensitivity table lookup (0x38 bytes): gamepad device==1 => TArray +0xe8 else +0xd8; idx-1 in [0,Num) else fallback 1.0f @0x146926338"],
+        ["0x144db80a0", "Invert getter (0x15 bytes): device==1 => byte +0x1e9 else +0x1e8"],
+        ["0x144cec630", "GameUserSettings singleton accessor (0xdd bytes); settings pointer at +0x118"],
+        ["0x144d0e3f0", "BCS_GameUserSettings ctor (0xe0 bytes): +0x1d4=5 mouse index, +0x1d8=5 gamepad index, +0x1e8/+0x1e9 invert false, +0x1fc=1.0f; does not populate TArrays +0xd8/+0xe8"],
+        ["0x142870310", "Base UObject/GameUserSettings ctor (0xe9 bytes): zeroes TArray headers +0xd8/+0xe0 and other fields (relies on zero-init for +0xe8/+0xf0)"],
+        ["0x1444c128b", "UInputAction ValueType byte[+0x40] read (IA_Move/IA_Look tag 2; IA_Interact tag 0)"],
+        ["0x146926398", "double +1.0; double -1.0 at 0x14693f1e8; float +1.0 at 0x146926338; float -1.0 at 0x14693de90"],
         ["Blueprint BindAxis", "BP_Player_Search: IA_Look yaw = CameraRotationSpeedRate * X, pitch = -Y * CameraRotationSpeedRate; IA_Move forwards Y and right X to AddMovementInput; IA_Interact sends Bacchus.Input.Interact; SetupCommon adds IMC_Search priority 1"]
       ],
       "rules": [
-        "Recovered Blueprint-side bindings only: camera sensitivity scales X and -Y by CameraRotationSpeedRate; movement axes map Y->forward and X->right.",
-        "InputAction/InputMappingContext modifier magnitudes, negate/swizzle/scalar/deadzone parameters are cooked input assets with no exe-native arithmetic body recovered."
+        "FInputActionValue is 32 bytes: doubles x@0, y@8, z@0x10; tag byte@0x18 (0 Boolean, 1 Axis1D, 2 Axis2D, 3 Axis3D). IA_Move/IA_Look raw tag=2 (UInputAction ValueType +0x40 read at 0x1444c128b), IA_Interact tag=0.",
+        "Cooked IMC_Search (analysis/input/cooked_input_assets.json asset /Game/Bacchus/Gameplay/Input/IMC_Search, InputMappingContext, 15 exports, 15 mappings): only serialized modifier properties are Negate_0 bX=false/bZ=false and LookSettings_1 Device=Gamepad; the other 12 modifier exports are propertyless. Mapping chains: W[Swizzle_0]; S[Swizzle_1,Negate_4]; A[Negate_1]; D[]; Up[Swizzle_2]; Down[Swizzle_3,Negate_2]; Right[]; Left[Negate_3]; Gamepad_Left2D[DeadZone_0,Scalar_0]; E[]; Mouse2D[LookSettings_0]; Gamepad_Right2D[Negate_0,DeadZone_1,LookSettings_1]; Gamepad_FaceButton_Bottom[]; SpaceBar[]; Enter[]; all InheritSettingsFromAction.",
+        "CDO defaults from ctors: DeadZone Lower=0.2f @+0x28, Upper=1.0f @+0x2c, Type=1 Radial @+0x30 (0 Axial,1 Radial,2 UnscaledRadial); Scalar X=Y=Z=1.0 double @+0x28/+0x30/+0x38; Negate bX=bY=bZ=true bytes @+0x28/+0x29/+0x2a; SwizzleAxis Order=0 YXZ @+0x28; LookSettings Device=0 Mouse @+0x28 (0 Mouse,1 Gamepad).",
+        "Tag masking rule: tag 0/1 => y=z=0; tag 2 => z=0; applied by SwizzleAxis (tag preserved) and by non-null LookSettings. Scalar and DeadZone on tag 0 copy 32 bytes unchanged (no mask); Negate never masks and forces tag 3; DeadZone/Scalar set tag 3 for non-zero tags.",
+        "Negate ModifyRawValue 0x1444cfa60: out.xyz = in.xyz * (bXYZ ? -1.0 : +1.0) in doubles (+1.0 @0x146926398, -1.0 @0x14693f1e8); out.tag=3 always.",
+        "Scalar ModifyRawValue 0x1444cfd40: tag 0 copies 32 bytes unchanged; else per-axis double scale (X,Y,Z); out.tag=3.",
+        "SwizzleAxis ModifyRawValue 0x1444d0830: Order 0 YXZ(y,x,z), 1 ZYX(z,y,x), 2 XZY(x,z,y), 3 YZX(y,z,x), 4 ZXY(z,x,y), >=5 identity; tag copied; mask y/z per tag.",
+        "DeadZone ModifyRawValue 0x1444cf350: tag 0 copies 32 bytes unchanged; dz_type 0 Axial (float32 per component): inv_range=1/(upper-lower), m=max(|c|-lower,0), s=min(m*inv_range,1), sign restored, tag=3; dz_type 1 Radial / 2 UnscaledRadial: tag3 3D or tag2 2D normalizes direction (norm2==1 keeps, else inv=1/sqrt(norm2) when norm2>=1e-8, else zero vector) and scales by radial length remap — Radial scale=max((len-lower)/(upper-lower),0) clamped 1; UnscaledRadial scale=0 if len<lower else min(upper,len), sign restored — tag=3; tag1 radial scales x only (y,z preserved), UnscaledRadial x=0 if |x|<lower else min(upper,|x|) sign-restored, tag=3; dz_type>2 passthrough with tag=3 (after tag0 copy). Host Unicorn emulation 24,480/24,480.",
+        "LookSettings ModifyRawValue 0x144dc2b30: null settings => 32-byte copy unchanged with NO tag masking; non-null reads Device +0x28; sensitivity via 0x144db78a0: singleton 0x144cec630 -> settings[+0x118], index (gamepad ? +0x1d8 : +0x1d4) clamped [1,10], tail jmp 0x144db3e00 selects gamepad TArray +0xe8 else mouse +0xd8, element idx-1 in range else fallback 1.0f @0x146926338; invert via 0x144db80a0 (gamepad +0x1e9 else +0x1e8); x'=x*double(sens), y'=y*double(f32(f32(factor)*f32(sens))) with factor=-1.0f @0x14693de90 if invert else +1.0f @0x146926338; z'=z; out.tag=input tag then mask y/z per tag.",
+        "BCS_GameUserSettings ctor 0x144d0e3f0: +0x1d4=5 mouse index, +0x1d8=5 gamepad index, +0x1e8/+0x1e9 invert false, +0x1fc=1.0f; does NOT populate sensitivity TArrays +0xd8/+0xe8. Base ctor 0x142870310 zeroes TArray headers +0xd8/+0xe0; +0xe8/+0xf0 rely on zero-init. CDO result: both arrays empty => default index 5 clamps to element 4 out of range => 1.0f fallback and invert false for both devices.",
+        "Blueprint bindings (BP_Player_Search): IA_Look yaw = CameraRotationSpeedRate * X, pitch = -Y * CameraRotationSpeedRate; IA_Move forwards Y and right X via AddMovementInput; IA_Interact sends Bacchus.Input.Interact; SetupCommon adds IMC_Search priority 1."
       ],
-      "data_chain": ["analysis/gameplay/search_mode.json input_imc_search lists cooked IMC_Search/IA assets; modifiers are serialized data."],
-      "vector_rules": [],
-      "vector_count": 0,
-      "caveats": ["BLOCKER C01: exact cooked IMC modifier parameters not decoded; agent-56 slice pending. Next probe: parse cooked InputAction/InputMappingContext assets, map modifiers to IA_Move/IA_Look/IA_Interact, verify against BP_Player_Search bindings."]
+      "data_chain": [
+        "analysis/input/cooked_input_assets.json asset /Game/Bacchus/Gameplay/Input/IMC_Search (raw dump sha256 f82946fecf35ab51642897cd6570f75ed747219c63a0fa25f69e457ad7d28ff0; 15 exports normalized digest 827e06decc4c0be432c49632f916515d31ea7ba35e1791992fd46cf03d031ac3; 15 mappings digest 0cee87bed71e64ec21786e768fa48602cebbba4b7ed61ffcbbfbd23268ade50c)",
+        "analysis/rev/p16_agent52_input_modifier_probe.json (86,929 bytes, sha256 b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775): 174/174 checks, 24 window hashes, 30 model vectors (2 configured_test_only, 2 component sums)",
+        "analysis/gameplay/p06_search_rules_vectors.json: U07 30 deterministic vectors (28 modifier chains + 2 IA sums), re-derived by tools/gameplay/p06_search_rules_oracle.py",
+        "tools/rev/p16_agent52_input_modifier_probe.py; docs/gameplay/search_rules_recovered.md U07; host-side Unicorn emulation of the recovered Modifier ModifyRawValue bodies (25,052 checks / 0 mismatches, temporary harness, not committed)"
+      ],
+      "vector_rules": ["input_modifier_chain", "input_action_sum"],
+      "vector_count": 30,
+      "caveats": [
+        "C01 RESOLVED WITH CAVEAT: runtime population of BCS_GameUserSettings sensitivity TArrays +0xd8 (mouse) and +0xe8 (gamepad) was NOT recovered; CDO arrays are empty, so index lookup falls back to 1.0f with invert false for both devices. Configured vectors/probe fixtures are labelled configured_test_only and are NOT recovered default tables.",
+        "0x144db1f30 is an unrelated keybinding class, not LookSettings; the earlier 10-float LookSettings table was removed from port code/tests/docs.",
+        "Verification is host-side only; no PS4/Orbis hardware execution is claimed (console-PENDING)."
+      ]
     },
     "U08": {
       "title": "Interact targeting preset, filters, and focus selection",
@@ -727,7 +765,7 @@
   "blockers_and_caveats": [
     {"id": "B01", "severity": "blocker_resolved_by_reachability", "item": "U14", "text": "CS_EVENT_060_00 absent from shipped exe/scripts/iostore/manifest; case 0 guarded by DemoBuild (always false). Treat as unreachable; do not fabricate script."},
     {"id": "B02", "severity": "resolved", "item": "U14", "text": "T_SRS_G_NoGradient present (512x1, 99B PNG, iostore ac42cb88106d1c54, 14 params in MI_PP_SRSOutline_Search). No fallback needed."},
-    {"id": "C01", "severity": "blocker", "item": "U07", "text": "Cooked IMC/InputAction modifier magnitudes and deadzones not decoded (no exe-native body); agent-56 pending. Next probe: parse IMC_Search/IA_Move/IA_Look/IA_Interact cooked assets."},
+    {"id": "C01", "severity": "resolved_with_caveats", "item": "U07", "text": "Closed by agent-52: IMC_Search chains and modifier ModifyRawValue bodies (0x144dc2b30 LookSettings, 0x144db78a0 sensitivity, 0x144db3e00 TArray lookup/1.0f fallback, DeadZone 0x1444cf350, Scalar 0x1444cfd40, SwizzleAxis 0x1444d0830, Negate 0x1444cfa60, CDO ctors) recovered; probe 174/174 checks, 30 deterministic vectors, host emulation 25,052/0. Residual caveat: runtime TArray population of LookSettings sensitivity +0xd8/+0xe8 not recovered; CDO empty => 1.0f fallback."},
     {"id": "C02", "severity": "caveat", "item": "U04", "text": "Eligibility challenge branch obj+0x124 (0x144dcdac0/0x14115d520) stubbed and unvectorized; agent-39 pending."},
     {"id": "C03", "severity": "resolved", "item": "U17", "text": "ResultIndex ctor 0x14448f6f0 writes Op byte[+0x38]=0 and Value dword[+0x3c]=1 (opcode c6433800 / c7433c01000000); 0x144479600 is UClass registration thunk. Propertyless defaults Op=0/Value=1 confirmed; explicit Value=2/3 proven."},
     {"id": "C04", "severity": "caveat", "item": "U05/U18", "text": "No once-per-rabbit guard in CS_Search_Rabbit or BP_InteractObject_Rabbit; script AddCoin(50) unconditional. Re-interaction gating depends on interact/reward consumption; agent-35/48 pending."},
@@ -754,13 +792,16 @@
     "analysis/gameplay/extracted/data/interact_points.json": {"size": 5355, "sha256": "d1f0a786cf6e1544d2669a8c9f8c3f49213f31b84e29c916a1b584c92e12bf55"},
     "analysis/textures/texture_inventory.json": {"size": 2333902, "sha256": "d376d1bb8f38792b5fec6933f4f89c56e4b161cb8de81312df60a3087d746f1f"},
     "analysis/iostore/packages.jsonl": {"size": 2347718, "sha256": "1e40feb537a887c91263763f2f5f4f7043ff527c775c52416dba523513299b18"},
-    "analysis/extraction/manifest.part-001.jsonl": {"size": 4193793, "sha256": "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1"}
+    "analysis/extraction/manifest.part-001.jsonl": {"size": 4193793, "sha256": "9803edada90463a2082f7dd680e6366155a44605335a093be009adf2ed51f2d1"},
+    "analysis/input/cooked_input_assets.json": {"size": 85085, "sha256": "183b0a5ae17540b43fe4d90639bb1552c5554a99182eb37507048017a91abe2e"},
+    "analysis/rev/p16_agent52_input_modifier_probe.json": {"size": 86929, "sha256": "b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775"}
   },
   "owner_artifacts": {
     "oracle": "tools/gameplay/p06_search_rules_oracle.py",
-    "vectors": {"path": "analysis/gameplay/p06_search_rules_vectors.json", "schema": "dgps4.gameplay.p06_search_rules_vectors/1", "count": 281},
+    "vectors": {"path": "analysis/gameplay/p06_search_rules_vectors.json", "schema": "dgps4.gameplay.p06_search_rules_vectors/1", "count": 311},
     "raw_pe_probe": "tools/rev/p06_search_rules_probe.py",
     "raw_pe_probe_json": {"path": "analysis/rev/p06_search_rules_probe.json", "size": 37727, "sha256": "a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35", "checks": "128/128"},
+    "u07_input_modifier_probe_json": {"path": "analysis/rev/p16_agent52_input_modifier_probe.json", "size": 86929, "sha256": "b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775", "checks": "174/174", "model_vectors": 30},
     "doc": "docs/gameplay/search_rules_recovered.md",
     "tests": "tests/gameplay/test_p06_search_rules.py",
     "report": "reports/tasks/p06.md"
@@ -782,11 +823,12 @@
     {"agent": "agent-55", "branch": "agent-55/help-p06", "report": "reports/helpers/p06-agent-55.md", "highlight": "Independent verification + 8 tests"},
     {"agent": "agent-60", "branch": "agent-60/help-p41", "report": "reports/helpers/p41-agent-60.md", "highlight": "U09/U10/U15/U20/persistence probe: 18/18 static checks, 95/95 vectors, 518/518 assertions, 28 function hashes"},
     {"agent": "agent-27", "branch": "interim #p06 facts (not pushed at bundle time)", "report": "chat #p06 2026-12-30T10:35Z", "highlight": "U01 Start/Resume wrapper details, field descriptors, AlcoholState correction"},
-    {"agent": "agent-58", "branch": "interim #p06 facts (not pushed at bundle time)", "report": "chat #p06 2026-12-30T10:37Z", "highlight": "WriteToSave/ReadFromSave field layout, version 19, transient per-win arrays"}
+    {"agent": "agent-58", "branch": "interim #p06 facts (not pushed at bundle time)", "report": "chat #p06 2026-12-30T10:37Z", "highlight": "WriteToSave/ReadFromSave field layout, version 19, transient per-win arrays"},
+    {"agent": "agent-52", "branch": "agent-52/help-p16", "report": "reports/helpers/p16-agent-52.md", "highlight": "U07/C01 IMC_Search input-modifier recovery: static exe probe 174/174 checks, CDO + ModifyRawValue model, 30 oracle vectors (corpus 311), host Unicorn 25,052/0, port runtime/tests/generator"}
   ],
   "ps4_status": {
-    "host_verification": "PASS: oracle evidence pins 12/12, evidence facts 13 groups, 281 deterministic vectors, raw-PE probe 128/128 checks",
+    "host_verification": "PASS: oracle evidence pins 14/14, evidence facts 14 groups, 311 deterministic vectors, raw-PE probes 128/128 + agent-52 U07 174/174 checks",
     "console_status": "PS4 console runtime unclaimed/console-PENDING; no Orbis/GNM hardware executed in this task",
-    "port_guidance": "Host runtime must replace g03 hooks/defaults for U01-U06, U08-U21 with the recovered rules above; keep U07 data-driven pending, treat CS_EVENT_060_00 unreachable and use the real T_SRS_G_NoGradient asset."
+    "port_guidance": "Host runtime must replace g03 hooks/defaults for U01-U21 with the recovered rules above (U07 modifier semantics recovered statically; runtime sensitivity TArray population remains unknown with CDO 1.0f fallback); treat CS_EVENT_060_00 unreachable and use the real T_SRS_G_NoGradient asset."
   }
 }

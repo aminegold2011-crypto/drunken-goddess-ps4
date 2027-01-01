@@ -482,9 +482,9 @@ const std::vector<UnresolvedMechanic>& unresolved_mechanics() {
        "None for command semantics; residual flow projection documented (door choice 1 physical entry flag vs script SetPlayerInFamRoom only in CS_EVENT_090_00).",
        {kRuleFamRoomDoor, kRuleFamRoomExit, kRuleInteractAvail}},
       {"U07", "IMC input modifier parameters",
-       "DeadZone/Scalar/LookSettings modifiers carry no serialized parameters in the export.",
-       "apply_mapping_modifiers implements SwizzleAxis/Negate; DeadZone/Scalar/LookSettings pass through unchanged.",
-       "Export UInputModifier struct defaults/properties from the cooked package or replicated C++ headers.",
+       "Resolved by p06 (U07): IMC_Search exports carry no serialized modifier parameters (only Negate_0 bX=false/bZ=false and LookSettings_1 Device=Gamepad). CDO/defaults from ctors: DeadZone 0x1444bfe90 Lower=0.2f/Upper=1.0f/Type=1 (Radial); Scalar 0x1444bffe0 X=Y=Z=1.0 double; SwizzleAxis 0x1444c0130 Order=0 (YXZ); Negate 0x1444bff10 bX=bY=bZ=true; LookSettings 0x144d0ea10 Device=0 (Mouse). ModifyRawValue semantics: DeadZone 0x1444cf350 (Axial/Radial/UnscaledRadial, tag 0 copy, else tag=3, tag2 2D radial), Negate 0x1444cfa60 (per-axis +-1 multiply, tag=3), Scalar 0x1444cfd40 (tag 0 copy, else per-axis double scale, tag=3), SwizzleAxis 0x1444d0830 (6 orders + tag masking, tag preserved), LookSettings 0x144dc2b30 (GameUserSettings accessor 0x144db7280 -> BCS_GameUserSettings; sensitivity 0x144db78a0 reads one-based index at +0x1d4/+0x1d8, clamps to [1,10] and calls TArray lookup 0x144db3e00 over BCS_GameUserSettings +0xd8 mouse/+0xe8 gamepad arrays, returning 1.0f when the slot is absent; invert 0x144db80a0 reads +0x1e8/+0x1e9; device 1=Gamepad else Mouse; tag masking on non-null path, null settings copies 32 bytes). BCS_GameUserSettings ctor 0x144d0e3f0 sets indices 5/5 and invert false but does not populate the sensitivity arrays, so at CDO both are empty and the default index 5 yields 1.0f for both devices; runtime array population was not recovered. Raw value tag comes from UInputAction::ValueType +0x40 (IA_Move/IA_Look Axis2D=2, IA_Interact Boolean=0).",
+       "apply_input_modifier/apply_input_modifiers implement exact ModifyRawValue math and tag masking per mapping; generated catalog carries recovered modifier_defs in serialized order (negate_0 only Y, looksettings_1 Gamepad).",
+       "Residual unknown: which runtime path populates the LookSettings sensitivity TArrays (+0xd8/+0xe8); CDO-empty fallback 1.0f and index/invert fields are recovered. C01 closed by agent-52 static recovery plus 25,052 Unicorn-emulated checks against the original exe (5 ModifyRawValue functions, 0 mismatches) and raw-PE probe tools/rev/p16_agent52_input_modifier_probe.py.",
        {kRuleTargeting}},
       {"U08", "Targeting trace geometry, interact-side/occlusion filters and front yaw",
        "Resolved by p06 (U08) with caveat C10: DT_TargetPreset_Interact order Trace -> ActorClass -> InteractSide -> Occluded -> SortByDistance; trace 0x144c78390 (radius 5, length 100, offset (0,0,80)); ActorClass 0x144c7d870; InteractSide 0x144dcd460/front helper 0x144dc94a0 (+0x2e4 yaw offset); Occluded 0x144dcd600 (up to 32 traces, ignore-shape retry); SortByDistance 0x144c77be0/0x144c7a990; K2 consumer picks result[0].",
@@ -1762,19 +1762,275 @@ const char* ui_message_token(UiMessage value) {
 // SearchControls evaluation and targeting
 // ---------------------------------------------------------------------------
 
-Vec2 apply_mapping_modifiers(const InputMappingDef& mapping, Vec2 raw) {
-  Vec2 value = raw;
-  for (const auto mod : mapping.modifiers) {
-    if (mod == "InputModifierSwizzleAxis") {
-      std::swap(value.x, value.y);
-    } else if (mod == "InputModifierNegate") {
-      value.x = -value.x;
-      value.y = -value.y;
+namespace {
+
+// SSE MAXSS/MINSS semantics: a NaN in either operand (or an unordered compare)
+// selects the source operand b; equality also selects b.
+float x86_maxss(float a, float b) {
+  if (std::isnan(a) || std::isnan(b)) return b;
+  return (a > b) ? a : b;
+}
+
+float x86_minss(float a, float b) {
+  if (std::isnan(a) || std::isnan(b)) return b;
+  return (a < b) ? a : b;
+}
+
+// comiss ref,0; ja keep positive, jae zero, else xor sign mask.
+float sign_finish(float value, float ref) {
+  if (ref > 0.0f) return value;
+  if (ref == 0.0f) return 0.0f;
+  return -value;
+}
+
+// InputModifierDeadZone 0x1444cf350 helpers (exact float32 op order).
+float dz_axial_component(float cf, float lower, float inv_range) {
+  const float abs_cf = std::fabs(cf);
+  const float m = abs_cf - lower;
+  const float clamped = x86_maxss(m, 0.0f);
+  float scale = clamped * inv_range;
+  scale = x86_minss(scale, 1.0f);
+  return sign_finish(scale, cf);
+}
+
+float dz_radial_scale(float len_f, float lower, float upper) {
+  const float range = upper - lower;
+  float d = len_f - lower;
+  d = x86_maxss(d, 0.0f);
+  float scale = d / range;
+  scale = x86_minss(scale, 1.0f);
+  return sign_finish(scale, len_f);
+}
+
+float dz_unscaled_scale(float len_f, float lower, float upper) {
+  if (!(len_f >= lower)) return 0.0f;
+  float scale = x86_minss(upper, len_f);
+  return sign_finish(scale, len_f);
+}
+
+float dz_unscaled_scalar(float cf, float lower, float upper) {
+  const float abs_cf = std::fabs(cf);
+  if (!(abs_cf >= lower)) return 0.0f;
+  float scale = x86_minss(upper, abs_cf);
+  return sign_finish(scale, cf);
+}
+
+// Normalized direction for Radial/UnscaledRadial (double precision, matching
+// the sqrtsd/divsd sequence at 0x1444cf5f6 / 0x1444cf6fa).
+void normalized_dir(const double in[3], double out[3], int dims) {
+  double norm2 = in[0] * in[0] + in[1] * in[1];
+  if (dims == 3) norm2 += in[2] * in[2];
+  if (norm2 == 1.0) {
+    for (int i = 0; i < 3; ++i) out[i] = in[i];
+    return;
+  }
+  if (norm2 >= 1e-8) {
+    const double inv = 1.0 / std::sqrt(norm2);
+    for (int i = 0; i < 3; ++i) out[i] = in[i] * inv;
+    return;
+  }
+  for (int i = 0; i < 3; ++i) out[i] = 0.0;
+}
+
+InputModifierDef default_modifier_for_name(std::string_view name) {
+  InputModifierDef modifier;
+  if (name == "InputModifierScalar") {
+    modifier.kind = InputModifierKind::Scalar;
+  } else if (name == "InputModifierSwizzleAxis") {
+    modifier.kind = InputModifierKind::SwizzleAxis;
+  } else if (name == "InputModifierNegate") {
+    modifier.kind = InputModifierKind::Negate;
+  } else if (name == "BCS_InputModifier_LookSettings") {
+    modifier.kind = InputModifierKind::LookSettings;
+  } else {
+    modifier.kind = InputModifierKind::DeadZone;
+  }
+  return modifier;
+}
+
+InputActionValue apply_dead_zone(const InputModifierDef& modifier, const InputActionValue& input) {
+  if (input.tag == 0) return input;
+  const float lower = modifier.dead_zone_lower;
+  const float upper = modifier.dead_zone_upper;
+  const double in[3] = {input.x, input.y, input.z};
+  if (modifier.dead_zone_type == 0) {
+    // Axial: each component independently remapped; z and y are computed even
+    // for narrower tags. Reciprocal computed once (divss at 0x1444cf88c).
+    const float inv_range = 1.0f / (upper - lower);
+    InputActionValue out;
+    out.x = static_cast<double>(
+        dz_axial_component(static_cast<float>(input.x), lower, inv_range));
+    out.y = static_cast<double>(
+        dz_axial_component(static_cast<float>(input.y), lower, inv_range));
+    out.z = static_cast<double>(
+        dz_axial_component(static_cast<float>(input.z), lower, inv_range));
+    out.tag = 3;
+    return out;
+  }
+  if (modifier.dead_zone_type == 1 || modifier.dead_zone_type == 2) {
+    const bool radial = modifier.dead_zone_type == 1;
+    InputActionValue out;
+    if (input.tag == 3) {
+      double dir[3];
+      normalized_dir(in, dir, 3);
+      const float len_f = static_cast<float>(std::sqrt(
+          input.x * input.x + input.y * input.y + input.z * input.z));
+      const float scale = radial ? dz_radial_scale(len_f, lower, upper)
+                                 : dz_unscaled_scale(len_f, lower, upper);
+      const double scale_d = static_cast<double>(scale);
+      out.x = dir[0] * scale_d;
+      out.y = dir[1] * scale_d;
+      out.z = dir[2] * scale_d;
+      out.tag = 3;
+      return out;
     }
-    // InputModifierDeadZone / InputModifierScalar /
-    // BCS_InputModifier_LookSettings expose no serialized parameters (U07).
+    if (input.tag == 2) {
+      double dir[3];
+      normalized_dir(in, dir, 2);
+      const float len_f = static_cast<float>(std::sqrt(input.x * input.x + input.y * input.y));
+      const float scale = radial ? dz_radial_scale(len_f, lower, upper)
+                                 : dz_unscaled_scale(len_f, lower, upper);
+      out.x = dir[0] * static_cast<double>(scale);
+      out.y = dir[1] * static_cast<double>(scale);
+      out.z = 0.0;
+      out.tag = 3;
+      return out;
+    }
+    // Axis1D / other tags: scalar remap of X only, Y and Z preserved.
+    const float cf = static_cast<float>(input.x);
+    const float scale = radial ? [&]() {
+      const float abs_cf = std::fabs(cf);
+      const float range = upper - lower;
+      float d = abs_cf - lower;
+      d = x86_maxss(d, 0.0f);
+      float s = d / range;
+      s = x86_minss(s, 1.0f);
+      return sign_finish(s, cf);
+    }() : dz_unscaled_scalar(cf, lower, upper);
+    out.x = static_cast<double>(scale);
+    out.y = input.y;
+    out.z = input.z;
+    out.tag = 3;
+    return out;
+  }
+  // Type > 2: passthrough values with tag=3.
+  InputActionValue out = input;
+  out.tag = 3;
+  return out;
+}
+
+InputActionValue apply_scalar(const InputModifierDef& modifier, const InputActionValue& input) {
+  if (input.tag == 0) return input;
+  InputActionValue out;
+  out.x = input.x * modifier.scalar_x;
+  out.y = input.y * modifier.scalar_y;
+  out.z = input.z * modifier.scalar_z;
+  out.tag = 3;
+  return out;
+}
+
+InputActionValue apply_swizzle(const InputModifierDef& modifier, const InputActionValue& input) {
+  InputActionValue out;
+  switch (modifier.swizzle_order) {
+    case 0: out.x = input.y; out.y = input.x; out.z = input.z; break;  // YXZ
+    case 1: out.x = input.z; out.y = input.y; out.z = input.x; break;  // ZYX
+    case 2: out.x = input.x; out.y = input.z; out.z = input.y; break;  // XZY
+    case 3: out.x = input.y; out.y = input.z; out.z = input.x; break;  // YZX
+    case 4: out.x = input.z; out.y = input.x; out.z = input.y; break;  // ZXY
+    default: out.x = input.x; out.y = input.y; out.z = input.z; break;
+  }
+  if (input.tag == 0 || input.tag == 1) {
+    out.y = 0.0;
+    out.z = 0.0;
+  } else if (input.tag == 2) {
+    out.z = 0.0;
+  }
+  out.tag = input.tag;
+  return out;
+}
+
+InputActionValue apply_negate(const InputModifierDef& modifier, const InputActionValue& input) {
+  InputActionValue out;
+  out.x = input.x * (modifier.negate_x ? -1.0 : 1.0);
+  out.y = input.y * (modifier.negate_y ? -1.0 : 1.0);
+  out.z = input.z * (modifier.negate_z ? -1.0 : 1.0);
+  out.tag = 3;
+  return out;
+}
+
+InputActionValue apply_look_settings(const InputModifierDef& modifier,
+                                     const InputActionValue& input,
+                                     const LookSettingsState& settings) {
+  if (!settings.available) return input;
+  const bool gamepad = modifier.look_device == 1;
+  const float sensitivity = look_sensitivity_value(settings, gamepad);
+  const bool invert = gamepad ? settings.gamepad_invert : settings.mouse_invert;
+  const float factor = invert ? -1.0f : 1.0f;
+  InputActionValue out;
+  out.x = input.x * static_cast<double>(sensitivity);
+  out.y = input.y * static_cast<double>(factor * sensitivity);
+  out.z = input.z;
+  if (input.tag == 0 || input.tag == 1) {
+    out.y = 0.0;
+    out.z = 0.0;
+  } else if (input.tag == 2) {
+    out.z = 0.0;
+  }
+  out.tag = input.tag;
+  return out;
+}
+
+}  // namespace
+
+float look_sensitivity_value(const LookSettingsState& settings, bool gamepad) {
+  const std::vector<float>& values = gamepad ? settings.gamepad_sensitivity_values
+                                              : settings.mouse_sensitivity_values;
+  int index = gamepad ? settings.gamepad_sensitivity_index
+                      : settings.mouse_sensitivity_index;
+  if (index > kLookSensitivityCount) index = kLookSensitivityCount;
+  if (index < 1) index = 1;
+  const int element = index - 1;
+  if (element >= static_cast<int>(values.size())) return 1.0f;
+  return values[static_cast<std::size_t>(element)];
+}
+
+InputActionValue apply_input_modifier(const InputModifierDef& modifier,
+                                      const InputActionValue& input,
+                                      const LookSettingsState& look_settings) {
+  switch (modifier.kind) {
+    case InputModifierKind::DeadZone: return apply_dead_zone(modifier, input);
+    case InputModifierKind::Scalar: return apply_scalar(modifier, input);
+    case InputModifierKind::SwizzleAxis: return apply_swizzle(modifier, input);
+    case InputModifierKind::Negate: return apply_negate(modifier, input);
+    case InputModifierKind::LookSettings: return apply_look_settings(modifier, input, look_settings);
+  }
+  return input;
+}
+
+InputActionValue apply_input_modifiers(const InputMappingDef& mapping, InputActionValue raw,
+                                       const LookSettingsState& look_settings) {
+  InputActionValue value = raw;
+  if (!mapping.modifier_defs.empty()) {
+    for (const auto& modifier : mapping.modifier_defs) {
+      value = apply_input_modifier(modifier, value, look_settings);
+    }
+    return value;
+  }
+  // Hand-built mappings without recovered modifier_defs: apply CDO defaults.
+  for (const auto name : mapping.modifiers) {
+    value = apply_input_modifier(default_modifier_for_name(name), value, look_settings);
   }
   return value;
+}
+
+Vec2 apply_mapping_modifiers(const InputMappingDef& mapping, Vec2 raw) {
+  InputActionValue input;
+  input.x = raw.x;
+  input.y = raw.y;
+  input.z = 0.0;
+  input.tag = 2;  // IA_Move / IA_Look ValueType Axis2D
+  const InputActionValue out = apply_input_modifiers(mapping, input);
+  return Vec2{out.x, out.y};
 }
 
 ControlsFrame evaluate_controls(const Catalog& catalog, const InputSnapshot& input,
@@ -1785,23 +2041,34 @@ ControlsFrame evaluate_controls(const Catalog& catalog, const InputSnapshot& inp
   }
   frame.controls_active = true;
 
-  auto key_raw = [&input](std::string_view key) -> std::pair<bool, Vec2> {
-    if (key == "W") return {true, {input.move_w ? 1.0 : 0.0, 0.0}};
-    if (key == "S") return {true, {input.move_s ? 1.0 : 0.0, 0.0}};
-    if (key == "A") return {true, {input.move_a ? 1.0 : 0.0, 0.0}};
-    if (key == "D") return {true, {input.move_d ? 1.0 : 0.0, 0.0}};
-    if (key == "Up") return {true, {input.move_up ? 1.0 : 0.0, 0.0}};
-    if (key == "Down") return {true, {input.move_down ? 1.0 : 0.0, 0.0}};
-    if (key == "Right") return {true, {input.move_right ? 1.0 : 0.0, 0.0}};
-    if (key == "Left") return {true, {input.move_left ? 1.0 : 0.0, 0.0}};
-    if (key == "Gamepad_Left2D") return {true, {input.left_stick_x, input.left_stick_y}};
-    return {false, {0.0, 0.0}};
+  // Raw FInputActionValue for IA_Move / IA_Look mappings: UInputAction
+  // ValueType is Axis2D (tag 2) for both actions (U07).
+  auto axis2d = [](double x, double y) {
+    InputActionValue value;
+    value.x = x;
+    value.y = y;
+    value.z = 0.0;
+    value.tag = 2;
+    return value;
   };
 
-  auto look_raw = [&input](std::string_view key) -> std::pair<bool, Vec2> {
-    if (key == "Mouse2D") return {true, {input.mouse_x, input.mouse_y}};
-    if (key == "Gamepad_Right2D") return {true, {input.right_stick_x, input.right_stick_y}};
-    return {false, {0.0, 0.0}};
+  auto key_raw = [&input, &axis2d](std::string_view key) -> std::pair<bool, InputActionValue> {
+    if (key == "W") return {true, axis2d(input.move_w ? 1.0 : 0.0, 0.0)};
+    if (key == "S") return {true, axis2d(input.move_s ? 1.0 : 0.0, 0.0)};
+    if (key == "A") return {true, axis2d(input.move_a ? 1.0 : 0.0, 0.0)};
+    if (key == "D") return {true, axis2d(input.move_d ? 1.0 : 0.0, 0.0)};
+    if (key == "Up") return {true, axis2d(input.move_up ? 1.0 : 0.0, 0.0)};
+    if (key == "Down") return {true, axis2d(input.move_down ? 1.0 : 0.0, 0.0)};
+    if (key == "Right") return {true, axis2d(input.move_right ? 1.0 : 0.0, 0.0)};
+    if (key == "Left") return {true, axis2d(input.move_left ? 1.0 : 0.0, 0.0)};
+    if (key == "Gamepad_Left2D") return {true, axis2d(input.left_stick_x, input.left_stick_y)};
+    return {false, InputActionValue{}};
+  };
+
+  auto look_raw = [&input, &axis2d](std::string_view key) -> std::pair<bool, InputActionValue> {
+    if (key == "Mouse2D") return {true, axis2d(input.mouse_x, input.mouse_y)};
+    if (key == "Gamepad_Right2D") return {true, axis2d(input.right_stick_x, input.right_stick_y)};
+    return {false, InputActionValue{}};
   };
 
   auto interact_active = [&input](std::string_view key) -> bool {
@@ -1816,14 +2083,14 @@ ControlsFrame evaluate_controls(const Catalog& catalog, const InputSnapshot& inp
     if (mapping.action == "IA_Move") {
       auto [known, raw] = key_raw(mapping.key);
       if (known) {
-        const Vec2 value = apply_mapping_modifiers(mapping, raw);
+        const InputActionValue value = apply_input_modifiers(mapping, raw);
         frame.move_x += value.x;
         frame.move_y += value.y;
       }
     } else if (mapping.action == "IA_Look") {
       auto [known, raw] = look_raw(mapping.key);
       if (known) {
-        const Vec2 value = apply_mapping_modifiers(mapping, raw);
+        const InputActionValue value = apply_input_modifiers(mapping, raw);
         frame.look_x += value.x;
         frame.look_y += value.y;
       }

@@ -273,12 +273,46 @@ struct SearchRuleDef {
   int check_skill_item = 0;
 };
 
+// Recovered U07 modifier kinds from the shipping exe (IMC_Search exports).
+enum class InputModifierKind : std::uint8_t {
+  DeadZone = 0,
+  Scalar = 1,
+  SwizzleAxis = 2,
+  Negate = 3,
+  LookSettings = 4,
+};
+
+// Serialized + CDO-default parameters of one InputModifier instance.
+// The six-field defaults match the shipping-exe constructors:
+//   DeadZone     0x1444bfe90: Lower=0.2f +0x28, Upper=1.0f +0x2c, Type=1 +0x30
+//   Scalar       0x1444bffe0: X=Y=Z=1.0 double +0x28/+0x30/+0x38
+//   SwizzleAxis  0x1444c0130: Order=0 (YXZ) +0x28
+//   Negate       0x1444bff10: bX=bY=bZ=true +0x28/+0x29/+0x2a
+//   LookSettings 0x144d0ea10: Device=0 (Mouse) +0x28
+struct InputModifierDef {
+  InputModifierKind kind = InputModifierKind::DeadZone;
+  float dead_zone_lower = 0.2f;
+  float dead_zone_upper = 1.0f;
+  std::uint8_t dead_zone_type = 1;  // 0 Axial, 1 Radial, 2 UnscaledRadial
+  double scalar_x = 1.0;
+  double scalar_y = 1.0;
+  double scalar_z = 1.0;
+  std::uint8_t swizzle_order = 0;   // 0 YXZ, 1 ZYX, 2 XZY, 3 YZX, 4 ZXY, else identity
+  bool negate_x = true;
+  bool negate_y = true;
+  bool negate_z = true;
+  std::uint8_t look_device = 0;     // 0 Mouse, 1 Gamepad
+};
+
 struct InputMappingDef {
   std::string_view action;
   std::string_view key;
   std::vector<std::string_view> modifiers;
   std::vector<std::string_view> triggers;
   bool inherit_settings = true; // EPlayerMappableKeySettingBehaviors::InheritSettingsFromAction
+  // Recovered per-modifier parameters in serialized order (parallel to
+  // modifiers; empty on hand-built mappings falls back to CDO defaults).
+  std::vector<InputModifierDef> modifier_defs;
 };
 
 struct TargetingPresetDef {
@@ -986,6 +1020,53 @@ struct Vec2 {
   double y = 0.0;
 };
 
+// FInputActionValue-compatible value: three doubles + ValueType tag
+// (0 Boolean, 1 Axis1D, 2 Axis2D, 3 Axis3D; struct stride 0x20).
+struct InputActionValue {
+  double x = 0.0;
+  double y = 0.0;
+  double z = 0.0;
+  std::uint8_t tag = 0;
+};
+
+// BCS_InputModifier_LookSettings state (0x144dc2b30 ModifyRawValue) lives on
+// BCS_GameUserSettings (ctor 0x144d0e3f0):
+//   * one-based sensitivity indices at +0x1d4 (mouse) / +0x1d8 (gamepad),
+//     initialized to 5/5;
+//   * invert bytes at +0x1e8 (mouse) / +0x1e9 (gamepad), initialized false;
+//   * TArray<float> sensitivity tables at +0xd8 (mouse) / +0xe8 (gamepad).
+// 0x144db78a0 clamps the selected one-based index to [1,10] and calls
+// 0x144db3e00, which returns values[index-1] when present and 1.0f (float
+// constant at 0x146926338) when the slot is absent. The ctor does not populate
+// +0xd8/+0xe8, so both CDO arrays are empty and the default index 5 yields
+// 1.0f for both devices. Runtime population of these arrays (config/UI) was
+// not recovered and is not assumed here; tests may inject explicit tables.
+// available=false models a null settings object (ModifyRawValue copies the
+// 32-byte input unchanged without tag masking).
+constexpr int kLookSensitivityCount = 10;
+
+struct LookSettingsState {
+  bool available = true;
+  std::vector<float> mouse_sensitivity_values;    // +0xd8 TArray<float> (empty at CDO)
+  std::vector<float> gamepad_sensitivity_values;  // +0xe8 TArray<float> (empty at CDO)
+  int mouse_sensitivity_index = 5;                // +0x1d4
+  int gamepad_sensitivity_index = 5;              // +0x1d8
+  bool mouse_invert = false;                      // +0x1e8
+  bool gamepad_invert = false;                    // +0x1e9
+};
+
+// Recovered 0x144db78a0 -> 0x144db3e00 lookup: clamp the selected one-based
+// index to [1,10], return values[index-1] when present, else 1.0f.
+float look_sensitivity_value(const LookSettingsState& settings, bool gamepad);
+
+// Recovered ModifyRawValue semantics (U07): apply one modifier / a mapping's
+// serialized modifier chain to an FInputActionValue.
+InputActionValue apply_input_modifier(const InputModifierDef& modifier,
+                                      const InputActionValue& input,
+                                      const LookSettingsState& look_settings = LookSettingsState{});
+InputActionValue apply_input_modifiers(const InputMappingDef& mapping, InputActionValue raw,
+                                       const LookSettingsState& look_settings = LookSettingsState{});
+
 struct InputSnapshot {
   bool move_w = false;
   bool move_s = false;
@@ -1022,9 +1103,9 @@ struct ControlsFrame {
   bool interact_pressed = false; // edge vs previous_interact_held
 };
 
-// Applies the IMC mapping modifiers in serialized order. SwizzleAxis swaps X/Y;
-// Negate negates X and Y; DeadZone/Scalar/LookSettings are parameter-less in the
-// export and pass through (U07).
+// Applies the recovered IMC_Search modifier chain (U07) in serialized order to
+// an Axis2D (tag 2) raw value: exact DeadZone/Scalar/SwizzleAxis/Negate/
+// LookSettings math with per-mapping parameters and tag masking.
 Vec2 apply_mapping_modifiers(const InputMappingDef& mapping, Vec2 raw);
 ControlsFrame evaluate_controls(const Catalog& catalog, const InputSnapshot& input,
                                 const ControlContext& context, bool previous_interact_held);

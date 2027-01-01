@@ -50,19 +50,48 @@ SOURCES = [
 # b10-only literals (see module docstring for provenance)
 # ---------------------------------------------------------------------------
 
+# Recovered U07 modifier descriptors for the 15 IMC_Search mappings.
+# Serialized defaults come from the shipping-exe constructors (pinned in
+# analysis/gameplay/search_rules_recovered.json U07 and the agent-52 raw-PE
+# probe); the only cooked IMC_Search export overrides are Negate_0
+# (bX=false, bZ=false, bY omitted -> default true) and LookSettings_1
+# (Device=Gamepad). Modifier order follows the cooked Mappings list.
+IMC_MODIFIER_DEFAULTS = {
+    "InputModifierDeadZone": {"kind": "DeadZone", "lower": 0.2, "upper": 1.0, "type": 1},
+    "InputModifierScalar": {"kind": "Scalar", "x": 1.0, "y": 1.0, "z": 1.0},
+    "InputModifierSwizzleAxis": {"kind": "SwizzleAxis", "order": 0},
+    "InputModifierNegate": {"kind": "Negate", "bx": True, "by": True, "bz": True},
+    "BCS_InputModifier_LookSettings": {"kind": "LookSettings", "device": 0},
+}
+
+
+def imc_mod(name: str, **overrides):
+    params = dict(IMC_MODIFIER_DEFAULTS[name])
+    params.update(overrides)
+    return (name, params)
+
+
+IMC_DZ = imc_mod("InputModifierDeadZone")
+IMC_SCALAR = imc_mod("InputModifierScalar")
+IMC_SWIZZLE = imc_mod("InputModifierSwizzleAxis")
+IMC_NEGATE = imc_mod("InputModifierNegate")
+IMC_NEGATE_Y_ONLY = imc_mod("InputModifierNegate", bx=False, bz=False)
+IMC_LOOK = imc_mod("BCS_InputModifier_LookSettings")
+IMC_LOOK_GAMEPAD = imc_mod("BCS_InputModifier_LookSettings", device=1)
+
 B10_IMC_SEARCH = [
-    ("IA_Move", "W", ["InputModifierSwizzleAxis"], [], True),
-    ("IA_Move", "S", ["InputModifierSwizzleAxis", "InputModifierNegate"], [], True),
-    ("IA_Move", "A", ["InputModifierNegate"], [], True),
+    ("IA_Move", "W", [IMC_SWIZZLE], [], True),
+    ("IA_Move", "S", [IMC_SWIZZLE, IMC_NEGATE], [], True),
+    ("IA_Move", "A", [IMC_NEGATE], [], True),
     ("IA_Move", "D", [], [], True),
-    ("IA_Move", "Up", ["InputModifierSwizzleAxis"], [], True),
-    ("IA_Move", "Down", ["InputModifierSwizzleAxis", "InputModifierNegate"], [], True),
+    ("IA_Move", "Up", [IMC_SWIZZLE], [], True),
+    ("IA_Move", "Down", [IMC_SWIZZLE, IMC_NEGATE], [], True),
     ("IA_Move", "Right", [], [], True),
-    ("IA_Move", "Left", ["InputModifierNegate"], [], True),
-    ("IA_Move", "Gamepad_Left2D", ["InputModifierDeadZone", "InputModifierScalar"], [], True),
+    ("IA_Move", "Left", [IMC_NEGATE], [], True),
+    ("IA_Move", "Gamepad_Left2D", [IMC_DZ, IMC_SCALAR], [], True),
     ("IA_Interact", "E", [], [], True),
-    ("IA_Look", "Mouse2D", ["BCS_InputModifier_LookSettings"], [], True),
-    ("IA_Look", "Gamepad_Right2D", ["InputModifierNegate", "InputModifierDeadZone", "BCS_InputModifier_LookSettings"], [], True),
+    ("IA_Look", "Mouse2D", [IMC_LOOK], [], True),
+    ("IA_Look", "Gamepad_Right2D", [IMC_NEGATE_Y_ONLY, IMC_DZ, IMC_LOOK_GAMEPAD], [], True),
     ("IA_Interact", "Gamepad_FaceButton_Bottom", [], [], True),
     ("IA_Interact", "SpaceBar", [], [], True),
     ("IA_Interact", "Enter", [], [], True),
@@ -562,17 +591,40 @@ def generate() -> str:
         add("  }")
     add("")
 
-    # ---- IMC_Search (b10) ----
-    add("  // ---- IMC_Search (b10: 15 mappings; all InheritSettingsFromAction) ----")
+    # ---- IMC_Search (b10 + recovered U07 modifier parameters) ----
+    add("  // ---- IMC_Search (b10: 15 mappings; all InheritSettingsFromAction; U07 recovered modifier params) ----")
     add("  catalog.input_mappings.clear();")
     for action, key, mods, triggers, inherit in B10_IMC_SEARCH:
         add("  {")
         add("    InputMappingDef m;")
         add(f"    m.action = {cpp_str(action)};")
         add(f"    m.key = {cpp_str(key)};")
-        add(f"    m.modifiers = {cpp_str_list(mods)};")
+        add(f"    m.modifiers = {cpp_str_list([name for name, _ in mods])};")
         add(f"    m.triggers = {cpp_str_list(triggers)};")
         add(f"    m.inherit_settings = {cpp_bool(inherit)};")
+        for _, params in mods:
+            kind = params["kind"]
+            add("    {")
+            add("      InputModifierDef md;")
+            add(f"      md.kind = InputModifierKind::{kind};")
+            if kind == "DeadZone":
+                add(f"      md.dead_zone_lower = {cpp_num(params['lower'])}f;")
+                add(f"      md.dead_zone_upper = {cpp_num(params['upper'])}f;")
+                add(f"      md.dead_zone_type = static_cast<std::uint8_t>({int(params['type'])});")
+            elif kind == "Scalar":
+                add(f"      md.scalar_x = {cpp_num(params['x'])};")
+                add(f"      md.scalar_y = {cpp_num(params['y'])};")
+                add(f"      md.scalar_z = {cpp_num(params['z'])};")
+            elif kind == "SwizzleAxis":
+                add(f"      md.swizzle_order = static_cast<std::uint8_t>({int(params['order'])});")
+            elif kind == "Negate":
+                add(f"      md.negate_x = {cpp_bool(params['bx'])};")
+                add(f"      md.negate_y = {cpp_bool(params['by'])};")
+                add(f"      md.negate_z = {cpp_bool(params['bz'])};")
+            elif kind == "LookSettings":
+                add(f"      md.look_device = static_cast<std::uint8_t>({int(params['device'])});")
+            add("      m.modifier_defs.push_back(md);")
+            add("    }")
         add("    catalog.input_mappings.push_back(m);")
         add("  }")
     add("")

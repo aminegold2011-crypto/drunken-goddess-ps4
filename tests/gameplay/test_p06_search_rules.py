@@ -41,12 +41,12 @@ DEFAULT_EXE = Path(
 
 EXPECTED_BY_U = {
     "U01": 7, "U02": 32, "U03": 2, "U04": 21, "U05": 5, "U06": 4,
-    "U08": 24, "U09": 21, "U10": 26, "U11": 5, "U12": 5, "U13": 23,
-    "U14": 7, "U15": 10, "U16": 10, "U17": 35, "U18": 16, "U19": 6,
-    "U20": 9, "U21": 13,
+    "U07": 30, "U08": 24, "U09": 21, "U10": 26, "U11": 5, "U12": 5,
+    "U13": 23, "U14": 7, "U15": 10, "U16": 10, "U17": 35, "U18": 16,
+    "U19": 6, "U20": 9, "U21": 13,
 }
 ALL_U = [f"U{i:02d}" for i in range(1, 22)]
-VECTORS_SHA256 = "f46131ace779669828ec98483b93572a852a6593d96169312a81b5830dd98868"
+VECTORS_SHA256 = "c88d61b3b294c4959b9135150f4f3df66415d7613ac53076b7901821f10c6d61"
 
 
 def load_oracle():
@@ -72,16 +72,16 @@ class TestOracleEvidence(unittest.TestCase):
         ev = self.doc["evidence"]
         self.assertTrue(ev["ok"], ev.get("errors"))
         self.assertEqual(ev["errors"], [])
-        self.assertEqual(len(ev["pins"]), 12)
-        self.assertEqual(len(ev["facts"]), 13)
+        self.assertEqual(len(ev["pins"]), 14)
+        self.assertEqual(len(ev["facts"]), 14)
         for rel, pin in ev["pins"].items():
             self.assertTrue(pin.get("ok"), rel)
 
     def test_vectors_count_and_distribution(self):
-        self.assertEqual(self.doc["vector_count"], 281)
+        self.assertEqual(self.doc["vector_count"], 311)
         self.assertEqual(self.doc["vectors_by_u"], EXPECTED_BY_U)
-        self.assertNotIn("U07", self.doc["vectors_by_u"])
-        self.assertEqual(sum(self.doc["vectors_by_u"].values()), 281)
+        self.assertEqual(self.doc["vectors_by_u"]["U07"], 30)
+        self.assertEqual(sum(self.doc["vectors_by_u"].values()), 311)
         self.assertEqual(self.doc["schema"], "dgps4.gameplay.p06_search_rules_vectors/1")
         self.assertEqual(self.doc["generator"], "tools/gameplay/p06_search_rules_oracle.py")
 
@@ -101,11 +101,17 @@ class TestOracleEvidence(unittest.TestCase):
         for v in self.doc["vectors"]:
             self.assertEqual(set(v.keys()), {"id", "u", "rule", "input", "expected"})
             self.assertIn(v["u"], ALL_U)
-            self.assertNotEqual(v["u"], "U07")
             self.assertNotIn(v["id"], ids)
             ids.add(v["id"])
             rules_by_u.setdefault(v["u"], set()).add(v["rule"])
-        self.assertEqual(len(ids), 281)
+        self.assertEqual(len(ids), 311)
+        self.assertEqual(rules_by_u["U07"], {"input_modifier_chain", "input_action_sum"})
+        u07 = [v for v in self.doc["vectors"] if v["u"] == "U07"]
+        configured = sorted(v["id"] for v in u07 if v["input"].get("configured_test_only"))
+        self.assertEqual(configured, [
+            "U07_imc_rightstick_configured_testonly",
+            "U07_look_mouse_configured_testonly",
+        ])
         self.assertEqual(sum(len(r) for r in rules_by_u.values()) > 0, True)
 
 
@@ -322,6 +328,67 @@ class TestRuleSemantics(unittest.TestCase):
         self.assertEqual(o.set_fam_in_room(True, False), {"value": False, "broadcast": True, "mark_dirty": True})
         self.assertEqual(o.set_player_in_fam_room(True), {"value": True})
         self.assertEqual(o.set_player_in_fam_room(False), {"value": False})
+
+    # U07 (IMC_Search input modifiers; C01 closed, runtime TArray population unknown)
+    def test_u07_input_modifiers(self):
+        o = self.o
+        sw0 = [{"kind": "SwizzleAxis", "order": 0}]
+        neg_all = [{"kind": "Negate", "x": True, "y": True, "z": True}]
+        neg_y = [{"kind": "Negate", "x": False, "y": True, "z": False}]
+        dz = [{"kind": "DeadZone", "lower": 0.2, "upper": 1.0, "type": 1}]
+        scalar1 = [{"kind": "Scalar", "x": 1.0, "y": 1.0, "z": 1.0}]
+        look_mouse = [{"kind": "LookSettings", "device": 0}]
+        look_pad = [{"kind": "LookSettings", "device": 1}]
+        # W = SwizzleAxis YXZ: (1,0,0) -> (0,1,0), tag 2 keeps z masked.
+        w = o.input_modifier_chain(sw0, (1.0, 0.0, 0.0, 2))
+        self.assertEqual((w["x"], w["y"], w["z"], w["tag"]), (0.0, 1.0, 0.0, 2))
+        # S = SwizzleAxis + Negate(all): (-0.0,-1.0,-0.0), tag forced to 3.
+        s = o.input_modifier_chain(sw0 + neg_all, (1.0, 0.0, 0.25, 2))
+        self.assertEqual((s["x"], s["y"], s["z"], s["tag"]), (-0.0, -1.0, -0.0, 3))
+        self.assertEqual(s["bits"], ["0000000000000080", "000000000000f0bf", "0000000000000080"])
+        # Left stick DeadZone(default 0.2..1.0 Radial) + Scalar(1,1,1).
+        ls = o.input_modifier_chain(dz + scalar1, (0.5, -0.25, 0.0, 2))
+        self.assertAlmostEqual(ls["x"], 0.4013932247544035, places=15)
+        self.assertAlmostEqual(ls["y"], -0.20069661237720174, places=15)
+        self.assertEqual(ls["tag"], 3)
+        self.assertEqual(ls["bits"], ["35fe49356db0d93f", "35fe49356db0c9bf", "0000000000000000"])
+        # Right stick: Negate_0 (Y only) -> DeadZone -> LookSettings(Gamepad); CDO
+        # sensitivity arrays are empty => 1.0f, invert false.
+        rs = o.input_modifier_chain(neg_y + dz + look_pad, (0.25, 0.5, 0.0, 2))
+        self.assertAlmostEqual(rs["x"], 0.20069661237720174, places=15)
+        self.assertAlmostEqual(rs["y"], -0.4013932247544035, places=15)
+        self.assertEqual(rs["tag"], 3)
+        self.assertEqual(rs["bits"], ["35fe49356db0c93f", "35fe49356db0d9bf", "0000000000000000"])
+        # Mouse: LookSettings(Mouse) with empty arrays => unchanged x/y, tag 2 z=0.
+        ms = o.input_modifier_chain(look_mouse, (3.0, -4.0, 0.5, 2))
+        self.assertEqual((ms["x"], ms["y"], ms["z"], ms["tag"]), (3.0, -4.0, 0.0, 2))
+        # Null LookSettings instance => 32-byte copy, no tag masking, no scaling.
+        nl = o.input_modifier_chain(look_mouse, (1.25, -2.5, 3.75, 2), {"available": False})
+        self.assertEqual((nl["x"], nl["y"], nl["z"], nl["tag"]), (1.25, -2.5, 3.75, 2))
+        # Configured test-only table (NOT a recovered default): clamp index 1..10.
+        table = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+        cfg = {"mouse_values": table, "gamepad_values": table, "mouse_index": 10,
+               "gamepad_index": 0, "mouse_invert": True, "gamepad_invert": False}
+        cm = o.input_modifier_chain(look_mouse, (2.0, -4.0, 6.0, 3), cfg)
+        self.assertEqual((cm["x"], cm["y"], cm["z"], cm["tag"]), (10.0, 20.0, 6.0, 3))
+        # Scalar tag 0 copies; Swizzle masks per tag; DeadZone type>2 passthrough.
+        self.assertEqual(o.input_modifier_chain([{"kind": "Scalar", "x": 2.0}], (1.0, 2.0, 3.0, 0))["x"], 1.0)
+        sw = o.input_modifier_chain([{"kind": "SwizzleAxis", "order": 2}], (1.0, 2.0, 3.0, 2))
+        self.assertEqual((sw["x"], sw["y"], sw["z"], sw["tag"]), (1.0, 3.0, 0.0, 2))
+        pz = o.input_modifier_chain([{"kind": "DeadZone", "type": 3}], (1.0, 2.0, 3.0, 2))
+        self.assertEqual((pz["x"], pz["y"], pz["z"], pz["tag"]), (1.0, 2.0, 3.0, 3))
+        # Action sums combine modified components.
+        move = o.input_action_sum([
+            {"chain": sw0, "raw": [1.0, 0.0, 0.0, 2]},
+            {"chain": [], "raw": [1.0, 0.0, 0.0, 2]},
+            {"chain": dz + scalar1, "raw": [0.5, -0.25, 0.0, 2]},
+        ])
+        self.assertEqual(move["bits"], ["8d7f524d1b6cf63f", "7380adb2e493e93f"])
+        look = o.input_action_sum([
+            {"chain": look_mouse, "raw": [3.0, -4.0, 0.5, 2]},
+            {"chain": neg_y + dz + look_pad, "raw": [0.25, 0.5, 0.0, 2]},
+        ])
+        self.assertEqual(look["bits"], ["e39f54d3069b0940", "e39f54d3069b11c0"])
 
     # U08
     def test_u08_targeting_filters(self):
@@ -754,9 +821,11 @@ class TestRecoveredArtifacts(unittest.TestCase):
             self.assertGreaterEqual(len(rule["rules"]), 1, u)
             self.assertIsInstance(rule["vector_count"], int, u)
             if u == "U07":
-                self.assertEqual(rule["status"], "blocker")
-                self.assertEqual(rule["vector_count"], 0)
-                self.assertEqual(rule["vector_rules"], [])
+                self.assertEqual(rule["status"], "recovered_with_caveats")
+                self.assertEqual(rule["confidence"], "confirmed_static/exe + emulation; runtime TArray population unknown")
+                self.assertEqual(rule["vector_count"], 30)
+                self.assertEqual(rule["vector_rules"],
+                                 ["input_modifier_chain", "input_action_sum"])
             elif u == "U16":
                 self.assertEqual(rule["vector_rules"], ["cond_default_compare"])
                 self.assertEqual(rule["vector_count"], 10)
@@ -776,14 +845,16 @@ class TestRecoveredArtifacts(unittest.TestCase):
         for expect in ("B01", "B02", "C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C14", "PS4"):
             self.assertIn(expect, ids)
         c01 = next(b for b in rec["blockers_and_caveats"] if b["id"] == "C01")
-        self.assertEqual(c01["severity"], "blocker")
+        self.assertEqual(c01["severity"], "resolved_with_caveats")
         self.assertEqual(c01["item"], "U07")
+        self.assertIn("0x144dc2b30", c01["text"])
+        self.assertIn("runtime TArray population", c01["text"])
         self.assertIn("console", rec["ps4_status"]["console_status"].lower())
         self.assertIn("pending", rec["ps4_status"]["console_status"].lower())
 
     def test_json_pinned_sources_match_files(self):
         pins = self.rec["pinned_sources"]
-        self.assertEqual(len(pins), 12)
+        self.assertEqual(len(pins), 14)
         for rel, meta in pins.items():
             path = REPO_ROOT / rel
             self.assertTrue(path.is_file(), rel)
@@ -806,6 +877,7 @@ class TestRecoveredArtifacts(unittest.TestCase):
             "0x144480680", "32 c0 c3 cc", "11d671d5",
             "console-PENDING", "PS4", "C01", "C03", "C07",
             "0x144e2a3f0", "0x144e2c9a8", "0x144e2c9bd",
+            "0x144dc2b30", "0x144db78a0", "b2c3d5e00f7c7a63210d62373a61109925e949f77225ad90f3c465d9f009e775",
         ):
             self.assertIn(token, doc, f"missing token {token}")
         self.assertNotIn("- [ ]", doc)
@@ -829,7 +901,7 @@ class TestRecoveredArtifacts(unittest.TestCase):
                              len([v for v in self.vec["vectors"] if v["u"] == u]), u)
 
     def test_vectors_summary_matches_doc(self):
-        self.assertEqual(self.vec["vector_count"], 281)
+        self.assertEqual(self.vec["vector_count"], 311)
         self.assertEqual(self.vec["vectors_by_u"], EXPECTED_BY_U)
         self.assertTrue(self.vec["evidence"]["ok"])
         doc = self.doc
