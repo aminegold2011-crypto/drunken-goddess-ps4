@@ -85,6 +85,9 @@ $candIncludes = @("-I$($candFull -replace '\\','/')/src", "-I$($candFull -replac
 # matching override for RecordingProgress.
 $markFamWonBool = 0
 $hasOutCoinUi = 0
+$hasPopCoinUi = 0
+$hasInitialLp = 0
+$hasEnterEnding = 0
 $sessionHeader = Join-Path $candFull "src\gameplay\main_game_session.h"
 if (Test-Path $sessionHeader) {
     $hdrText = Get-Content $sessionHeader -Raw
@@ -94,10 +97,19 @@ if (Test-Path $sessionHeader) {
     if ($hdrText -match 'virtual\s+void\s+out_coin_ui\s*\(') {
         $hasOutCoinUi = 1
     }
+    if ($hdrText -match 'virtual\s+void\s+pop_coin_ui\s*\(') {
+        $hasPopCoinUi = 1
+    }
+    if ($hdrText -match '(?m)^\s*int\s+initial_lp\b') {
+        $hasInitialLp = 1
+    }
+    if ($hdrText -match '\bvoid\s+enter_ending\s*\(') {
+        $hasEnterEnding = 1
+    }
 }
-Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' })"
+Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' }) pop_coin_ui_sink=$(if ($hasPopCoinUi -eq 1) { 'yes' } else { 'no' }) initial_lp=$(if ($hasInitialLp -eq 1) { 'yes' } else { 'no' }) enter_ending=$(if ($hasEnterEnding -eq 1) { 'yes' } else { 'no' })"
 
-& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" -c $probe -o $obj
+& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" "-DFIX12_PROBE_HAS_POP_COIN_UI=$hasPopCoinUi" "-DFIX12_PROBE_HAS_INITIAL_LP=$hasInitialLp" "-DFIX12_PROBE_HAS_ENTER_ENDING=$hasEnterEnding" -c $probe -o $obj
 if ($LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
 & $cxx @linkFlags $obj -o $exe @libArgs
 if ($LASTEXITCODE -ne 0) { throw "probe link failed rc=$LASTEXITCODE" }

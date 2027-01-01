@@ -50,9 +50,15 @@
 //     HideOverkillBonus is a separate unconditional command).
 //
 // This probe is a review/diagnostic tool: it never modifies the session and
-// reports every check as PASS/FAIL with expected vs actual. It compiles against
-// the base a520f1f1 headers as well as the a16/a49/a25/owner candidates because
-// it only uses the stable public session API.
+// reports every check as PASS/FAIL with expected vs actual. run_probe.ps1
+// detects optional interface shims (mark_fam_won bool, out_coin_ui,
+// pop_coin_ui, initial_lp, enter_ending) so the same source compiles against
+// base and merged fix12 candidate headers.
+//
+// Ordering (a45 review / fix12a a34 a46 finding C): the decoded commands of an
+// async result script execute inside the script before script_completed;
+// OnCompleted fires after the script finishes and drives the session
+// continuation/transition.
 //
 // Usage: fix12_lifecycle_probe [--out PATH]
 // Exit code: 0 on probe completion (mismatches are data, not errors), 2 on IO.
@@ -280,6 +286,15 @@ public:
         inner_->out_coin_ui(widget);
     }
 #endif
+#if defined(FIX12_PROBE_HAS_POP_COIN_UI) && FIX12_PROBE_HAS_POP_COIN_UI
+    // fix12a a30: BP_ChobiCommand_AddCoinBattleWin_C @310 calls WB_MainGame
+    // "Pop Coin UI" (WB_Coin.Start) before Delay(0.5) and the reward. Trees
+    // that merged a30 expose it as a pure virtual PresentationService sink.
+    void pop_coin_ui(std::string_view widget) override {
+        log_->add("presentation.pop_coin_ui:" + std::string(widget));
+        inner_->pop_coin_ui(widget);
+    }
+#endif
     void set_text(std::string_view target, std::string_view value) override {
         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
         inner_->set_text(target, value);
@@ -345,7 +360,12 @@ ProgressSnapshot make_snapshot(int coin, int lp, int total_xp, int player_level,
     ProgressSnapshot snap;
     snap.coin = coin;
     snap.lp = lp;
+#if defined(FIX12_PROBE_HAS_INITIAL_LP) && FIX12_PROBE_HAS_INITIAL_LP
+    // fix12c LP residual (a48) removed ProgressSnapshot::initial_lp: LP is now
+    // the level row's value (new-game level-1 row LP=0), not a copied initial
+    // value. Older trees still carry the field.
     snap.initial_lp = lp;
+#endif
     snap.total_xp = total_xp;
     snap.player_level = player_level;
     snap.run_alcohol_consumed = run_alcohol_consumed;
@@ -395,7 +415,17 @@ struct Rig {
     }
 
     void enter_ending(int id) {
+#if defined(FIX12_PROBE_HAS_ENTER_ENDING) && FIX12_PROBE_HAS_ENTER_ENDING
         session.enter_ending(machine, id);
+#else
+        // fix12d removed the legacy T29 MainGameSession::enter_ending hook
+        // (GA_MainGameState_Ending_* are dead assets, 0 inbound references);
+        // tests and tools enter the ending state directly. The state table's
+        // Ending ID column selects the ending family: Ending_01 = id 1,
+        // Ending_02 = id 2.
+        session.enter_state(machine, id == 2 ? StateIndex::Ending_02
+                                             : StateIndex::Ending_01);
+#endif
         step();
     }
 
@@ -686,16 +716,19 @@ Scenario probe_bustboth() {
                                  trace_has(ctx, "hide_coin", "") ||
                                  trace_has(ctx, "script_command", "HideCoinUI");
     const int completed_idx = trace_index(ctx, "script_completed", "CS_Battle_Draw");
-    int restart_idx = trace_index(ctx, "restart_main_game", "");
+    const int restart_cmd_idx = trace_index(ctx, "restart_main_game", "");
     const int phase_idx = trace_index(ctx, "start_game_phase", "");
-    if (phase_idx >= 0 && (restart_idx < 0 || phase_idx < restart_idx)) {
-        restart_idx = phase_idx;
-    }
     const int transition_start_idx = trace_index(ctx, "transition", "to=Start");
-    if (transition_start_idx >= 0 && (restart_idx < 0 || transition_start_idx < restart_idx)) {
-        restart_idx = transition_start_idx;
-    }
-    const bool restart_after = restart_idx >= 0 && completed_idx >= 0 && restart_idx > completed_idx;
+    // Final-tree semantics (fix12a a34, a46 finding C): decoded CS_Battle_Draw
+    // commands execute inside the script before script_completed; OnCompleted
+    // runs after script_completed and only transitions the state machine to
+    // Start. The old pre-a34 ordering (script_completed then commands) was
+    // inverted relative to the original RunScriptAsync.
+    const bool restart_inside_script = restart_cmd_idx >= 0 && phase_idx > restart_cmd_idx &&
+                                       completed_idx > phase_idx;
+    const bool start_after_completion = transition_start_idx >= 0 && completed_idx >= 0 &&
+                                        transition_start_idx > completed_idx;
+    const bool restart_after = restart_inside_script && start_after_completion;
     const int coin_after = rig.progress->coin();
     sc.after_state = rig.top_state();
     const int victory_count = trace_count(ctx, "victory_coin");
@@ -707,7 +740,7 @@ Scenario probe_bustboth() {
     const int add_cmd_idx = trace_index(ctx, "script_command", "AddCoinBattleWin");
     const int hide_cmd_idx = trace_index(ctx, "script_command", "HideCoinUI");
     const bool draw_order_ok = add_cmd_idx >= 0 && hide_cmd_idx > add_cmd_idx &&
-                               restart_idx > hide_cmd_idx;
+                               restart_cmd_idx > hide_cmd_idx;
 
     add_check(sc, "draw_script_called_once_async",
               "CS_Battle_Draw calls==1 async=true (@127 RunScriptAsync)",
@@ -738,22 +771,26 @@ Scenario probe_bustboth() {
                   std::to_string(hide_coin_before),
               hide_coin_after,
               "Same runner limitation as draw_coin_award_after_script (see note there).");
-    add_check(sc, "restart_after_script",
-              "RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) "
-              "(OnCompleted @275 -> K2_EndAbility @10; RestartMainGame is a decoded CS_Battle_Draw command)",
+    add_check(sc, "restart_script_commands_before_completion",
+              "decoded RestartMainGame -> StartGamePhase runs inside CS_Battle_Draw before "
+              "script_completed and OnCompleted transitions to Start only after script_completed "
+              "(RunScriptAsync @127; OnCompleted @556 -> K2_EndAbility @10)",
               "top=" + sc.after_state + " script_completed_idx=" + std::to_string(completed_idx) +
-                  " restart_idx=" + std::to_string(restart_idx),
+                  " restart_cmd_idx=" + std::to_string(restart_cmd_idx) +
+                  " phase_idx=" + std::to_string(phase_idx) +
+                  " transition_start_idx=" + std::to_string(transition_start_idx),
               restart_after);
-    add_check(sc, "draw_award_once_after_completion",
-              "victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: "
-              "CalcVictoryCoinReward @56 -> AddCoin @136)",
+    add_check(sc, "draw_award_once_before_completion",
+              "victory_coin trace count==1 inside CS_Battle_Draw before script_completed "
+              "(AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136)",
               "victory_coin_count=" + std::to_string(victory_count) + " victory_idx=" +
                   std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
                   " add_coin_log=" + std::to_string(add_coin_log_count),
               victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
-                  victory_idx > completed_idx,
-              "Original BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI -> Delay(0.5) -> "
-              "CalcVictoryCoinReward -> AddCoin; single award per command.");
+                  victory_idx < completed_idx,
+              "Original BP_ChobiCommand_AddCoinBattleWin_C runs inside the async script: "
+              "Pop Coin UI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin; OnCompleted "
+              "fires after the script finishes.");
     add_check(sc, "draw_no_win_itemdrop_sequence",
               "play_sequence containing WinItemDrop count==0 "
               "(CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758)",
@@ -785,7 +822,8 @@ Scenario probe_bustboth() {
               "script_command AddCoinBattleWin < HideCoinUI < RestartMainGame "
               "(decoded CS_Battle_Draw execution order @26 -> @30 -> @45)",
               "addcoin_idx=" + std::to_string(add_cmd_idx) + " hidecoin_idx=" +
-                  std::to_string(hide_cmd_idx) + " restart_idx=" + std::to_string(restart_idx),
+                  std::to_string(hide_cmd_idx) + " restart_cmd_idx=" +
+                  std::to_string(restart_cmd_idx),
               draw_order_ok);
 
     sc.log = rig.log.entries;
@@ -934,21 +972,22 @@ Scenario probe_bustbartender(bool initial_fam_won) {
               "before=" + std::to_string(call_count_before) + " after=" +
                   std::to_string(call_count_after),
               call_count_after == 1 && call_count_before == 1);
-    add_check(sc, "result_award_once_after_completion",
-              "victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: "
-              "CalcVictoryCoinReward @56 -> AddCoin @136)",
+    add_check(sc, "result_award_once_before_completion",
+              "victory_coin trace count==1 inside the result script before script_completed "
+              "(AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136)",
               "victory_coin_count=" + std::to_string(victory_count) + " victory_idx=" +
                   std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
                   " add_coin_log=" + std::to_string(add_coin_log_count),
               victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
-                  victory_idx > completed_idx,
-              "Original AddCoinBattleWin runs CalcVictoryCoinReward @56 -> AddCoin @136 once "
-              "after Delay(0.5) @346; no timeline/curve is played.");
-    add_check(sc, "result_commands_after_script_completion",
-              "script_command AddCoinBattleWin executes after script_completed",
+                  victory_idx < completed_idx,
+              "Original AddCoinBattleWin runs inside RunScriptAsync: CalcVictoryCoinReward @56 "
+              "-> AddCoin @136 once after Delay(0.5) @346; OnCompleted fires after the script.");
+    add_check(sc, "result_commands_before_script_completion",
+              "script_command AddCoinBattleWin executes inside the result script before "
+              "script_completed (RunScriptAsync @4546)",
               "completed_idx=" + std::to_string(completed_idx) + " addcoin_idx=" +
                   std::to_string(add_cmd_idx),
-              completed_idx >= 0 && add_cmd_idx > completed_idx);
+              completed_idx >= 0 && add_cmd_idx >= 0 && add_cmd_idx < completed_idx);
     add_check(sc, "result_no_win_itemdrop_sequence",
               "play_sequence containing WinItemDrop count==0 "
               "(CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758)",
