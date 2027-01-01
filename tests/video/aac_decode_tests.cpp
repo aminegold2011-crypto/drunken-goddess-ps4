@@ -402,6 +402,316 @@ void testPs4AacEdgeContracts() {
   }
 }
 
+// Round 2 helper a34 regression: one corrupt/truncated access unit must not
+// poison the following valid access units. Before the fix, a failed decode was
+// always buffered as an "incomplete AU"; every following complete AU was then
+// appended to that pending buffer, failed, and was reported needMoreInput
+// (not ok, not a hard error) until the 16-piece/32 KiB budget dropped up to 15
+// valid AUs plus the triggering AU. The wrapper now retries this call's bytes
+// alone from the replayed history when the combined bytes fail, discards the
+// corrupt pending bytes (discardedPending=true), and falls back to fresh-AU
+// handling when the pending budget is exhausted, so valid AUs decode
+// bit-exactly against a reference decoder with the corrupt AU skipped.
+void testPs4AacCorruptResync() {
+  if (!aacDecoderCompiled()) {
+    std::cout << "ps4_aac_corrupt_resync: skipped (DG_VIDEO_ENABLE_AAC=OFF)\n";
+    return;
+  }
+  namespace fs = std::filesystem;
+  std::error_code ec;
+  std::string moviePath;
+  const char* origEnv = std::getenv("DG_VIDEO_ORIGINAL_DIR");
+  const char* prepEnv = std::getenv("DG_VIDEO_MOVIE_DIR");
+  if (origEnv != nullptr && origEnv[0] != '\0' && fs::is_directory(origEnv, ec)) {
+    for (const fs::directory_entry& entry :
+         fs::recursive_directory_iterator(origEnv, ec)) {
+      if (entry.is_regular_file(ec) &&
+          entry.path().filename() == "T_PRERENDER_OP_EN.mp4") {
+        moviePath = entry.path().string();
+        break;
+      }
+    }
+  }
+  if (moviePath.empty() && prepEnv != nullptr && prepEnv[0] != '\0' &&
+      fs::is_directory(prepEnv, ec)) {
+    const fs::path candidate = fs::path(prepEnv) / "movie_68.mp4";
+    if (fs::is_regular_file(candidate, ec)) moviePath = candidate.string();
+  }
+  if (moviePath.empty()) {
+    std::cout << "ps4_aac_corrupt_resync: skipped "
+                 "(set DG_VIDEO_ORIGINAL_DIR or DG_VIDEO_MOVIE_DIR)\n";
+    return;
+  }
+  Mp4Demuxer demux;
+  std::string error;
+  CHECK_MSG(demux.openFile(moviePath, &error), moviePath + ": " + error);
+  if (!demux.isOpen()) return;
+  const auto& audio = demux.audio();
+  CHECK(audio.present);
+  CHECK(demux.audioSamples().size() >= 12u);
+  if (!audio.present || demux.audioSamples().size() < 12u) return;
+
+  const std::vector<uint8_t> asc = audio.audioSpecificConfig;
+  const uint32_t channels = audio.channels == 0 ? 2u : audio.channels;
+  const size_t frameSamples = static_cast<size_t>(1024u * channels);
+  std::vector<std::vector<uint8_t>> aus(12);
+  for (uint32_t i = 0; i < 12u; ++i) {
+    CHECK_MSG(demux.readAudioSample(i, &aus[i], &error),
+              "AU " + std::to_string(i) + ": " + error);
+    CHECK(!aus[i].empty());
+  }
+  auto samePcm = [](const std::vector<int16_t>& got,
+                    const std::vector<int16_t>& want) {
+    if (got.size() != want.size() || want.empty()) return false;
+    return std::memcmp(got.data(), want.data(),
+                       want.size() * sizeof(int16_t)) == 0;
+  };
+  auto decodeOne = [&](AacDecoder& dec, const uint8_t* data, uint32_t size,
+                       std::vector<int16_t>* outPcm) {
+    std::vector<int16_t> pcm(2048u * 8u, 0);
+    const AacDecodeStatus st =
+        dec.decodeAccessUnit(data, size, pcm.data(), 2048u);
+    if (outPcm != nullptr) {
+      outPcm->assign(pcm.begin(), pcm.begin() + frameSamples);
+    }
+    return st;
+  };
+  auto expectIncomplete = [&](const AacDecodeStatus& st, const std::string& what) {
+    CHECK_MSG(!st.ok, what + " unexpectedly decoded ok");
+    CHECK_MSG(st.needMoreInput, what + " must report needMoreInput");
+    CHECK_MSG(st.frames == 0u, what + " must not emit frames");
+    CHECK_MSG(!st.discardedPending, what + " must not set discardedPending");
+    CHECK_MSG(contains(st.error, "incomplete access unit"),
+              what + " error=" + st.error);
+  };
+  // Reference: continuous decode of AU0..3, skip AU4, then decode AU5..11.
+  // The skip decoder has the same FDK overlap state as a decoder that dropped
+  // corrupt AU4, so this is the bit-exact oracle for the resync frames.
+  std::vector<std::vector<int16_t>> skipRef(12);
+  {
+    AacDecoder ref;
+    CHECK_MSG(ref.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      const AacDecodeStatus st = decodeOne(ref, aus[i].data(),
+                                           static_cast<uint32_t>(aus[i].size()),
+                                           &skipRef[i]);
+      CHECK_MSG(st.ok, "skip-ref AU " + std::to_string(i) + ": " + st.error);
+      CHECK(!st.discardedPending);
+    }
+    for (uint32_t i = 5u; i < 12u; ++i) {
+      const AacDecodeStatus st = decodeOne(ref, aus[i].data(),
+                                           static_cast<uint32_t>(aus[i].size()),
+                                           &skipRef[i]);
+      CHECK_MSG(st.ok, "skip-ref AU " + std::to_string(i) + ": " + st.error);
+      CHECK(st.frames == 1024u);
+      CHECK(!st.discardedPending);
+    }
+  }
+
+  // A: corrupt AU4 (bit flips) followed by valid AU5..11: AU5 must resync
+  // (discardedPending) and every following AU must decode bit-exactly.
+  {
+    AacDecoder dec;
+    CHECK_MSG(dec.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      const AacDecodeStatus st = decodeOne(dec, aus[i].data(),
+                                           static_cast<uint32_t>(aus[i].size()),
+                                           nullptr);
+      CHECK_MSG(st.ok, "A pre AU " + std::to_string(i) + ": " + st.error);
+    }
+    std::vector<uint8_t> bad = aus[4];
+    for (size_t k = 0; k < bad.size(); k += 17u) bad[k] ^= 0xA5u;
+    AacDecodeStatus st =
+        decodeOne(dec, bad.data(), static_cast<uint32_t>(bad.size()), nullptr);
+    expectIncomplete(st, "A corrupt AU4");
+    for (uint32_t i = 5u; i < 12u; ++i) {
+      std::vector<int16_t> pcm;
+      st = decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                     &pcm);
+      CHECK_MSG(st.ok, "A AU " + std::to_string(i) + " after corrupt AU4: " +
+                           st.error);
+      CHECK(st.frames == 1024u);
+      CHECK_MSG(st.discardedPending == (i == 5u),
+                "A AU " + std::to_string(i) + " discardedPending=" +
+                    std::to_string(st.discardedPending));
+      CHECK_MSG(samePcm(pcm, skipRef[i]),
+                "A AU " + std::to_string(i) + " PCM differs from skip-AU4 ref");
+    }
+    std::cout << "ps4_aac_corrupt_resync: A corrupt AU4 -> AU5..11 all ok "
+                 "bit-exact (resync at AU5)\n";
+  }
+
+  // B: truncated AU4 (80% of bytes) followed by valid AU5/AU6.
+  {
+    AacDecoder dec;
+    CHECK_MSG(dec.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      CHECK(decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                      nullptr).ok);
+    }
+    const uint32_t cut = static_cast<uint32_t>(aus[4].size() * 4u / 5u);
+    AacDecodeStatus st = decodeOne(dec, aus[4].data(), cut, nullptr);
+    expectIncomplete(st, "B truncated AU4");
+    for (uint32_t i = 5u; i <= 6u; ++i) {
+      std::vector<int16_t> pcm;
+      st = decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                     &pcm);
+      CHECK_MSG(st.ok, "B AU " + std::to_string(i) + ": " + st.error);
+      CHECK_MSG(st.discardedPending == (i == 5u),
+                "B AU " + std::to_string(i) + " discardedPending");
+      CHECK_MSG(samePcm(pcm, skipRef[i]), "B AU " + std::to_string(i) + " PCM");
+    }
+    std::cout << "ps4_aac_corrupt_resync: B truncated AU4 -> AU5/AU6 ok "
+                 "bit-exact\n";
+  }
+
+  // C: valid AU4 with trailing garbage zeros (1 / 1000 / 30000 bytes) is a
+  // corrupt AU under FDK's exact-packet contract; AU5/AU6 must still decode.
+  for (uint32_t pad : {1u, 1000u, 30000u}) {
+    AacDecoder dec;
+    CHECK_MSG(dec.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      CHECK(decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                      nullptr).ok);
+    }
+    std::vector<uint8_t> big = aus[4];
+    big.resize(big.size() + pad, 0);
+    AacDecodeStatus st =
+        decodeOne(dec, big.data(), static_cast<uint32_t>(big.size()), nullptr);
+    expectIncomplete(st, "C AU4+" + std::to_string(pad) + " zeros");
+    std::vector<int16_t> pcm5;
+    st = decodeOne(dec, aus[5].data(), static_cast<uint32_t>(aus[5].size()),
+                   &pcm5);
+    CHECK_MSG(st.ok, "C AU5 after AU4+" + std::to_string(pad) + " zeros: " +
+                         st.error);
+    CHECK(st.discardedPending);
+    CHECK_MSG(samePcm(pcm5, skipRef[5]),
+              "C AU5 PCM after AU4+" + std::to_string(pad) + " zeros");
+    std::vector<int16_t> pcm6;
+    st = decodeOne(dec, aus[6].data(), static_cast<uint32_t>(aus[6].size()),
+                   &pcm6);
+    CHECK_MSG(st.ok, "C AU6 after AU4+" + std::to_string(pad) + " zeros: " +
+                         st.error);
+    CHECK(!st.discardedPending);
+    CHECK_MSG(samePcm(pcm6, skipRef[6]),
+              "C AU6 PCM after AU4+" + std::to_string(pad) + " zeros");
+  }
+  std::cout << "ps4_aac_corrupt_resync: C AU4+zeros(1/1000/30000) -> "
+               "AU5/AU6 ok bit-exact\n";
+
+  // D: pending piece budget (16 pieces) exhausted, then valid AU5: the valid
+  // AU must not be dropped by the budget check.
+  {
+    AacDecoder dec;
+    CHECK_MSG(dec.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      CHECK(decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                      nullptr).ok);
+    }
+    std::vector<uint8_t> bad = aus[4];
+    for (size_t k = 0; k < bad.size(); k += 17u) bad[k] ^= 0xA5u;
+    AacDecodeStatus st =
+        decodeOne(dec, bad.data(), static_cast<uint32_t>(bad.size()), nullptr);
+    expectIncomplete(st, "D bad piece 1");
+    const std::vector<uint8_t> junk(100u, 0xFFu);
+    for (uint32_t k = 0; k < 15u; ++k) {
+      st = decodeOne(dec, junk.data(), static_cast<uint32_t>(junk.size()),
+                     nullptr);
+      expectIncomplete(st, "D junk piece " + std::to_string(k + 2u));
+    }
+    std::vector<int16_t> pcm5;
+    st = decodeOne(dec, aus[5].data(), static_cast<uint32_t>(aus[5].size()),
+                   &pcm5);
+    CHECK_MSG(st.ok, "D AU5 after 16 pending pieces: " + st.error);
+    CHECK_MSG(st.discardedPending, "D AU5 must report discardedPending");
+    CHECK_MSG(samePcm(pcm5, skipRef[5]), "D AU5 PCM");
+    std::vector<int16_t> pcm6;
+    st = decodeOne(dec, aus[6].data(), static_cast<uint32_t>(aus[6].size()),
+                   &pcm6);
+    CHECK_MSG(st.ok, "D AU6 after resync: " + st.error);
+    CHECK(!st.discardedPending);
+    CHECK_MSG(samePcm(pcm6, skipRef[6]), "D AU6 PCM");
+    std::cout << "ps4_aac_corrupt_resync: D 16-piece budget exhaustion -> "
+                 "AU5 resync ok, AU6 ok\n";
+  }
+
+  // E: pending byte budget (32 KiB) exhausted, then valid AU5.
+  {
+    AacDecoder dec;
+    CHECK_MSG(dec.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      CHECK(decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                      nullptr).ok);
+    }
+    std::vector<uint8_t> bad = aus[4];
+    for (size_t k = 0; k < bad.size(); k += 17u) bad[k] ^= 0xA5u;
+    expectIncomplete(decodeOne(dec, bad.data(),
+                               static_cast<uint32_t>(bad.size()), nullptr),
+                     "E bad AU4");
+    // 32000 bytes fits the single-call limit (<= 32768) but combined with the
+    // pending 1055-byte AU exceeds kMaxPendingBytes: the old pending is
+    // abandoned and these bytes become the new pending candidate.
+    std::vector<uint8_t> zeros(32000u, 0);
+    expectIncomplete(decodeOne(dec, zeros.data(),
+                               static_cast<uint32_t>(zeros.size()), nullptr),
+                     "E 32000 zero bytes");
+    std::vector<int16_t> pcm5;
+    AacDecodeStatus st =
+        decodeOne(dec, aus[5].data(), static_cast<uint32_t>(aus[5].size()),
+                  &pcm5);
+    CHECK_MSG(st.ok, "E AU5 after byte-budget exhaustion: " + st.error);
+    CHECK_MSG(st.discardedPending, "E AU5 must report discardedPending");
+    CHECK_MSG(samePcm(pcm5, skipRef[5]), "E AU5 PCM");
+    std::vector<int16_t> pcm6;
+    st = decodeOne(dec, aus[6].data(), static_cast<uint32_t>(aus[6].size()),
+                   &pcm6);
+    CHECK_MSG(st.ok, "E AU6 after resync: " + st.error);
+    CHECK(!st.discardedPending);
+    CHECK_MSG(samePcm(pcm6, skipRef[6]), "E AU6 PCM");
+    std::cout << "ps4_aac_corrupt_resync: E 32KiB byte budget exhaustion -> "
+                 "AU5 resync ok, AU6 ok\n";
+  }
+
+  // F: after resync the history/replay state is consistent: a subsequent split
+  // AU6 still recovers bit-exactly, and AU7 continues normally.
+  {
+    AacDecoder dec;
+    CHECK_MSG(dec.open(asc, &error), error);
+    for (uint32_t i = 0; i < 4u; ++i) {
+      CHECK(decodeOne(dec, aus[i].data(), static_cast<uint32_t>(aus[i].size()),
+                      nullptr).ok);
+    }
+    std::vector<uint8_t> bad = aus[4];
+    for (size_t k = 0; k < bad.size(); k += 17u) bad[k] ^= 0xA5u;
+    expectIncomplete(decodeOne(dec, bad.data(),
+                               static_cast<uint32_t>(bad.size()), nullptr),
+                     "F bad AU4");
+    std::vector<int16_t> pcm5;
+    AacDecodeStatus st =
+        decodeOne(dec, aus[5].data(), static_cast<uint32_t>(aus[5].size()),
+                  &pcm5);
+    CHECK_MSG(st.ok && st.discardedPending, "F AU5 resync: " + st.error);
+    CHECK_MSG(samePcm(pcm5, skipRef[5]), "F AU5 PCM");
+    const uint32_t half = static_cast<uint32_t>(aus[6].size() / 2u);
+    expectIncomplete(decodeOne(dec, aus[6].data(), half, nullptr),
+                     "F split AU6 first half");
+    std::vector<int16_t> pcm6;
+    st = decodeOne(dec, aus[6].data() + half,
+                   static_cast<uint32_t>(aus[6].size()) - half, &pcm6);
+    CHECK_MSG(st.ok, "F split AU6 tail after resync: " + st.error);
+    CHECK(!st.discardedPending);
+    CHECK_MSG(samePcm(pcm6, skipRef[6]),
+              "F split AU6 PCM after resync differs");
+    std::vector<int16_t> pcm7;
+    st = decodeOne(dec, aus[7].data(), static_cast<uint32_t>(aus[7].size()),
+                   &pcm7);
+    CHECK_MSG(st.ok, "F AU7 after split: " + st.error);
+    CHECK_MSG(samePcm(pcm7, skipRef[7]), "F AU7 PCM");
+    std::cout << "ps4_aac_corrupt_resync: F post-resync split AU6/AU7 "
+                 "bit-exact\n";
+  }
+}
+
 // Env-gated real-media validation: walks DG_VIDEO_ORIGINAL_DIR (or
 // DG_VIDEO_MOVIE_DIR) recursively and decodes every AAC track end to end.
 void testPs4AacOriginalMovies() {

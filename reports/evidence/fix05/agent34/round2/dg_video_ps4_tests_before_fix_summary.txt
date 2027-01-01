@@ -1,0 +1,60 @@
+--- BEFORE FIX (owner base 5659cee6 aac_decoder.cpp + new regression test) ---
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 5 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:534: st.discardedPending == (i == 5u) -- A AU 5 discardedPending=0
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 5 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 6 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 6 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 7 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 7 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 8 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 8 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 9 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 9 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 10 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 10 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:531: st.ok -- A AU 11 after corrupt AU4: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:533: st.frames == 1024u
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:537: samePcm(pcm, skipRef[i]) -- A AU 11 PCM differs from skip-AU4 ref
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:559: st.ok -- B AU 5: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:560: st.discardedPending == (i == 5u) -- B AU 5 discardedPending
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:562: samePcm(pcm, skipRef[i]) -- B AU 5 PCM
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:559: st.ok -- B AU 6: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:562: samePcm(pcm, skipRef[i]) -- B AU 6 PCM
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:585: st.ok -- C AU5 after AU4+1 zeros: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:587: st.discardedPending
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:588: samePcm(pcm5, skipRef[5]) -- C AU5 PCM after AU4+1 zeros
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:593: st.ok -- C AU6 after AU4+1 zeros: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:596: samePcm(pcm6, skipRef[6]) -- C AU6 PCM after AU4+1 zeros
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:585: st.ok -- C AU5 after AU4+1000 zeros: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:587: st.discardedPending
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:588: samePcm(pcm5, skipRef[5]) -- C AU5 PCM after AU4+1000 zeros
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:593: st.ok -- C AU6 after AU4+1000 zeros: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:596: samePcm(pcm6, skipRef[6]) -- C AU6 PCM after AU4+1000 zeros
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:585: st.ok -- C AU5 after AU4+30000 zeros: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:587: st.discardedPending
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:588: samePcm(pcm5, skipRef[5]) -- C AU5 PCM after AU4+30000 zeros
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:593: st.ok -- C AU6 after AU4+30000 zeros: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:596: samePcm(pcm6, skipRef[6]) -- C AU6 PCM after AU4+30000 zeros
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:625: st.ok -- D AU5 after 16 pending pieces: AAC: access unit did not complete (truncated or corrupt)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:626: st.discardedPending -- D AU5 must report discardedPending
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:627: samePcm(pcm5, skipRef[5]) -- D AU5 PCM
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:633: samePcm(pcm6, skipRef[6]) -- D AU6 PCM
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:481: st.needMoreInput -- E 32000 zero bytes must report needMoreInput
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:484: contains(st.error, "incomplete access unit") -- E 32000 zero bytes error=AAC: access unit did not complete (truncated or corrupt)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:663: st.discardedPending -- E AU5 must report discardedPending
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:693: st.ok && st.discardedPending -- F AU5 resync: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:694: samePcm(pcm5, skipRef[5]) -- F AU5 PCM
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:701: st.ok -- F split AU6 tail after resync: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:703: samePcm(pcm6, skipRef[6]) -- F split AU6 PCM after resync differs
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:708: st.ok -- F AU7 after split: AAC: incomplete access unit (need more input)
+FAIL [ps4_aac_corrupt_resync] C:/dgps4-a34/work/a34-r2/tests/video/aac_decode_tests.cpp:709: samePcm(pcm7, skipRef[7]) -- F AU7 PCM
+FAIL 5130 checks, 55 failure(s)
+--- AFTER FIX (agent-34 round 2) ---
+[ OK ] ps4_aac_corrupt_resync
+PASS 5130 checks

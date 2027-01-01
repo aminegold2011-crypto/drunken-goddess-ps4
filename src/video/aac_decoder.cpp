@@ -3,6 +3,7 @@
 
 #ifdef DG_VIDEO_ENABLE_AAC
 #include <algorithm>
+#include <utility>
 
 #include "aacdecoder_lib.h"
 #endif
@@ -370,66 +371,105 @@ AacDecodeStatus AacDecoder::decodeAccessUnit(const uint8_t* data,
     return status;
   }
 
-  if (impl_->pending.empty()) {
-    AacDecodeStatus st =
-        impl_->tryDecode(data, size, pcmOut, maxFramesPerChannel);
-    if (st.ok) {
-      impl_->rememberHistory(data, size);
-      return st;
-    }
-    if (size > kMaxPendingBytes) {
-      return st;
-    }
-    // A complete AUs always decodes; a failure here means the bytes may be a
-    // split/truncated access unit (raw AAC-LC has no self-describing length).
-    // Buffer them, restore a clean decoder state, and ask for more input.
-    impl_->pending.assign(data, data + size);
-    impl_->pendingPieces = 1;
-    std::string replayError;
-    if (!impl_->replayHistory(&replayError)) {
-      status.error = replayError;
+  // Invariant on entry: the FDK handle is positioned exactly after the
+  // decoded history (every non-OK return replays history before returning).
+  bool abandonedPending = false;
+  if (!impl_->pending.empty()) {
+    const bool overBudget =
+        impl_->pending.size() + static_cast<size_t>(size) > kMaxPendingBytes ||
+        impl_->pendingPieces >= kMaxPendingPieces;
+    if (!overBudget) {
+      // First try the combined bytes: this is the split/truncated AU case.
+      std::vector<uint8_t> combined;
+      combined.reserve(impl_->pending.size() + size);
+      combined.insert(combined.end(), impl_->pending.begin(),
+                      impl_->pending.end());
+      combined.insert(combined.end(), data, data + size);
+      AacDecodeStatus st = impl_->tryDecode(
+          combined.data(), static_cast<uint32_t>(combined.size()), pcmOut,
+          maxFramesPerChannel);
+      if (st.ok) {
+        impl_->pending.clear();
+        impl_->pendingPieces = 0;
+        impl_->rememberHistory(combined.data(),
+                               static_cast<uint32_t>(combined.size()));
+        return st;
+      }
+      // The combined bytes still do not decode. Raw AAC-LC has no length
+      // prefix, so distinguish a genuine split prefix from a corrupt/stray AU
+      // followed by a complete new AU by trying this call's bytes alone on the
+      // clean history state. If they decode, the pending bytes were not a
+      // prefix that completes with them: drop them and resync instead of
+      // poisoning every following access unit.
+      std::string replayError;
+      if (!impl_->replayHistory(&replayError)) {
+        status.error = replayError;
+        return status;
+      }
+      AacDecodeStatus fresh =
+          impl_->tryDecode(data, size, pcmOut, maxFramesPerChannel);
+      if (fresh.ok) {
+        impl_->pending.clear();
+        impl_->pendingPieces = 0;
+        impl_->rememberHistory(data, size);
+        fresh.discardedPending = true;
+        return fresh;
+      }
+      // Neither interpretation decodes: keep accumulating pending bytes.
+      impl_->pending = std::move(combined);
+      ++impl_->pendingPieces;
+      if (!impl_->replayHistory(&replayError)) {
+        status.error = replayError;
+        return status;
+      }
+      status.error = "AAC: incomplete access unit (need more input)";
+      status.needMoreInput = true;
       return status;
     }
-    status.error = "AAC: incomplete access unit (need more input)";
-    status.needMoreInput = true;
-    return status;
-  }
-
-  // Continuation of a split/truncated AU: append and retry the combined bytes
-  // on a clean decoder state.
-  if (impl_->pending.size() + size > kMaxPendingBytes ||
-      impl_->pendingPieces >= kMaxPendingPieces) {
+    // Pending bytes exceeded their bound (too many pieces or too large):
+    // abandon them and treat this call's bytes as a fresh access unit instead
+    // of dropping them together with the pending data.
     impl_->pending.clear();
     impl_->pendingPieces = 0;
+    abandonedPending = true;
     std::string replayError;
     if (!impl_->replayHistory(&replayError)) {
       status.error = replayError;
       return status;
     }
-    status.error = "AAC: access unit did not complete (truncated or corrupt)";
-    return status;
   }
-  impl_->pending.insert(impl_->pending.end(), data, data + size);
-  ++impl_->pendingPieces;
+
+  // Fresh access unit (no pending bytes, or pending bytes just abandoned).
+  AacDecodeStatus st =
+      impl_->tryDecode(data, size, pcmOut, maxFramesPerChannel);
+  if (st.ok) {
+    impl_->rememberHistory(data, size);
+    st.discardedPending = abandonedPending;
+    return st;
+  }
+  if (size > kMaxPendingBytes) {
+    // Definitely not a splittable prefix: fail closed with the decoder state
+    // clean for the next call.
+    std::string replayError;
+    if (!impl_->replayHistory(&replayError)) {
+      status.error = replayError;
+      return status;
+    }
+    return st;
+  }
+  // A complete AU always decodes; a failure here means the bytes may be a
+  // split/truncated access unit (raw AAC-LC has no self-describing length).
+  // Buffer them, restore a clean decoder state, and ask for more input.
+  impl_->pending.assign(data, data + size);
+  impl_->pendingPieces = 1;
   std::string replayError;
   if (!impl_->replayHistory(&replayError)) {
     status.error = replayError;
     return status;
   }
-  AacDecodeStatus st = impl_->tryDecode(
-      impl_->pending.data(), static_cast<uint32_t>(impl_->pending.size()),
-      pcmOut, maxFramesPerChannel);
-  if (st.ok) {
-    impl_->rememberHistory(impl_->pending.data(),
-                           static_cast<uint32_t>(impl_->pending.size()));
-    impl_->pending.clear();
-    impl_->pendingPieces = 0;
-    return st;
-  }
-  st.needMoreInput = true;
-  st.frames = 0;
-  st.error = "AAC: incomplete access unit (need more input)";
-  return st;
+  status.error = "AAC: incomplete access unit (need more input)";
+  status.needMoreInput = true;
+  return status;
 }
 
 bool AacDecoder::flush(int16_t* pcmOut, uint32_t maxFramesPerChannel,

@@ -1,0 +1,27 @@
+FDK-AAC v2.0.3 raw-packet responses (probe_fdk, original logo AU0..9) on C:\dgps4-cache\analysis\video\PUKEY_GODDESS_SHOT_TRICK\Content\Bacchus\Movie\Logo\T_PRERENDER_OP_EN.mp4
+half-AU4 first piece (527): fill=OK valid=0 dec=OTHER
+half-AU4 second piece (no reopen): fill=OK valid=0 dec=PARSE_ERROR
+truncated-AU4 (80%): fill=OK valid=0 dec=DECODE_FRAME_ERROR
+then valid AU5 (same handle): fill=OK valid=0 dec=OK
+bitflip pos 0: fill=OK valid=0 dec=UNSUPPORTED_PREDICTION
+bitflip pos 1: fill=OK valid=0 dec=OTHER
+bitflip pos 2: fill=OK valid=0 dec=DECODE_FRAME_ERROR
+bitflip pos 4: fill=OK valid=0 dec=INVALID_CODE_BOOK
+bitflip pos 10: fill=OK valid=0 dec=DECODE_FRAME_ERROR
+bitflip pos 100: fill=OK valid=0 dec=OK
+bitflip pos 300: fill=OK valid=0 dec=DECODE_FRAME_ERROR
+bitflip pos 500: fill=OK valid=0 dec=OK
+zeros 850: fill=OK valid=0 dec=DECODE_FRAME_ERROR
+ff 850: fill=OK valid=0 dec=PARSE_ERROR
+AU4+4 zeros (1059): fill=OK valid=0 dec=PARSE_ERROR
+AU4+100 zeros (1155): fill=OK valid=0 dec=PARSE_ERROR
+AU4+1000 zeros (2055): fill=OK valid=0 dec=PARSE_ERROR
+AU4+10000 zeros (11055): fill=OK valid=0 dec=PARSE_ERROR
+AU4+30000 zeros (31055): fill=OK valid=0 dec=PARSE_ERROR
+AU4+32500 zeros (33555): fill=UNKNOWN valid=787
+AU4+40000 zeros (41055): fill=UNKNOWN valid=8287
+AU4+1 zero: fill=OK valid=0 dec=PARSE_ERROR
+AU4+40000: fill=UNKNOWN valid=8287
+then AU5: fill=OK valid=0 dec=OK
+AU4+AU5 concatenated: fill=OK valid=0 dec=PARSE_ERROR
+then AU6: fill=OK valid=0 dec=OK

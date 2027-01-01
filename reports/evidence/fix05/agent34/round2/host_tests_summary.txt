@@ -1,0 +1,47 @@
+fix05 agent-34 helper round 2 — host verification summary (2027-01-01)
+Branch: agent-34/help-fix05 (merge 42428410 = round-1 481981cc + owner tip 5659cee6)
+Worktree: C:\dgps4-a34\work\a34-r2   Build: C:\dgps4-a34\work\fix05_r2\build
+
+Toolchain / pinned libs (host):
+  g++ 14.2.0 (x86_64-posix-seh-rev2, MinGW-Builds), CMake 3.31.6, Ninja 1.13.2
+  FDK-AAC v2.0.3 libdg_aac.a sha256 0e28f4d5e7c3b96d1f4c2c5711f9449bcdad4d384961897ca4a7a973695ffb2e
+  OpenH264 v2.6.0 libdg_openh264.a sha256 a3fe5980000321662d3c3baabe3454ca992315cf4fad069473d7c31115fa0c73
+  CMake flags: -DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_FFMPEG=OFF
+               -DDG_VIDEO_ENABLE_OPENH264=ON -DDG_VIDEO_ENABLE_AAC=ON
+
+Build:
+  PATH=C:\mingw64\bin;C:\Program Files\CMake\bin;C:\ProgramData\chocolatey\bin;<PATH>
+  ninja dg_video_ps4_tests dg_movie_audio_tests dg_movie_audio_source_tests ^
+        dg_movie_audio_playback_tests dg_movie_audio_runtime_tests dg_video_tests
+  -> all targets built, rc=0
+
+Test environment:
+  DG_VIDEO_ORIGINAL_DIR=C:\dgps4-cache\analysis\video (85 original movies)
+
+Results (all rc=0):
+  dg_video_ps4_tests            PASS 5130 checks   (includes new ps4_aac_corrupt_resync)
+  dg_video_tests                PASS 1117 checks
+  dg_movie_audio_tests          PASS 2623 checks, 0 failures
+  dg_movie_audio_source_tests   checks=13316 failures=0
+  dg_movie_audio_playback_tests checks=9721 failures=0
+                                playback_originals logo frames=1946000 grains=7602
+                                sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+  dg_movie_audio_runtime_tests  rc=0, [SKIP] DG_MOVIE_AUDIO_PCM_DIR not set
+
+Original media lines from dg_video_ps4_tests:
+  aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0
+    access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e
+  original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665
+
+Negative control (new regression test vs owner base aac_decoder.cpp):
+  Saved fixed aac_decoder.cpp, checked out HEAD (owner 5659cee6) aac_decoder.cpp,
+  rebuilt dg_video_ps4_tests, ran it with DG_VIDEO_ORIGINAL_DIR:
+  -> rc=1, "FAIL 5130 checks, 55 failure(s)", all 55 failures in
+     [ps4_aac_corrupt_resync] (first: AU5 after corrupt AU4 reported
+     "AAC: incomplete access unit (need more input)"). Restored fixed source,
+     rebuilt, reran -> PASS 5130 checks (log in dg_video_ps4_tests.log).
+  See dg_video_ps4_tests_before_fix_summary.txt (excerpt) and probe_*.
+
+Console: PS4/Orbis hardware rebuild + validation of this change is PENDING
+(no PS4 hardware/toolchain run in this helper session; source is portable
+C++17 used identically by host and Orbis aac_decoder.cpp).

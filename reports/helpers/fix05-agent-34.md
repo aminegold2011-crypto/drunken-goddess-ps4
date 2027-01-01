@@ -360,3 +360,202 @@ Final results on the changed tree (all logs under `work\fix05_a34\`):
 - **Next console unblock:** build the Orbis FDK-AAC static lib on the PS4 CI
   runner, link the merged runtime, and capture boot-logo + movie AudioOut
   evidence on hardware; until then console audio remains PENDING.
+
+---
+
+# fix05 — agent-34 helper round 2: AAC wrapper corrupt/truncated-AU poisoning fix + regression test
+
+## Summary
+
+Round 2 on branch `agent-34/help-fix05`. Merge commit `42428410` joins the
+round-1 branch tip `481981cc` with owner tip `5659cee6` (owner stack through
+a2 `50a60f91`, a39 movie-command routing, a33 boot-logo presentation, a43
+production movie-audio path, a12 r2 loop-wrap fix, a26/a48 E2E tests). The
+merge resolved the two expected conflicts by taking the owner/upstream version
+of `src/video/mp4_movie_audio_source.cpp` (a43 path-based source, which already
+contains the round-1 `lastError()`/seek fail-closed behavior) and deleting the
+superseded `tests/video/movie_audio_source_tests.cpp` (replaced upstream by
+`tests/video/mp4_movie_audio_source_tests.cpp`). Round-1 report content above
+is preserved.
+
+Confirmed and fixed a real decoder-wrapper defect in
+`src/video/aac_decoder.cpp` (distinct from a42's D1/D2/D3/M1 contracts and
+a12's loop-wrap A/V fix): one corrupt, truncated, or over-padded access unit
+was buffered as an "incomplete access unit", and every following complete AU
+was appended to that poisoned pending buffer and reported `needMoreInput`
+(not OK, not a hard error) until the 16-piece / 32 KiB budget expired; the AU
+that triggered the budget was then also dropped. On the original EN boot logo,
+corrupt AU4 made valid AU5..AU11 all fail with
+`AAC: incomplete access unit (need more input)` (old wrapper swallows up to
+15 good AUs plus the budget-triggering AU; evidence
+`reports/evidence/fix05/agent34/round2/probe_aac_before_fix.txt`).
+
+Fix (portable C++17, no platform assumptions): when combined pending+new
+bytes fail to decode, replay the clean history state and try the new bytes
+alone; if they decode as a complete AU, the pending bytes were corrupt/stray,
+so discard them and return the new AU's real PCM with
+`discardedPending=true`. When pending bytes exceed the piece or byte budget,
+abandon them and treat the call's bytes as a fresh AU instead of dropping
+them too. Every non-OK return now replays history, so the FDK handle is
+always clean at entry. Split/truncated AU completion (D2: 2-way and 3-way
+split bit-exact) is unchanged.
+
+Added regression test `ps4_aac_corrupt_resync` (6 scenarios A–F) with a
+skip-corrupt-AU reference decoder as bit-exact oracle: **PASS** (293 new
+checks; `dg_video_ps4_tests` PASS 5130 checks). Negative control against the
+owner base `aac_decoder.cpp`: **rc=1, 55 failures**, all in the new test. All
+five host suites re-run on the 85 original movies: **PASS**, golden hashes
+unchanged. PS4/Orbis rebuild and hardware verification remain **PENDING**
+(this helper session ran host verification only; no console hardware).
+
+## Findings
+
+1. **Corrupt AU poisoning (confirmed, fixed).** Old `decodeAccessUnit`
+   (`src/video/aac_decoder.cpp` at owner base `5659cee6`) treated every
+   `tryDecode` failure with `pending.empty()` and `size <= 32768` as a
+   truncated/split AU: it stored the bytes in `pending`, replayed history and
+   returned `needMoreInput=true`. On the next call it appended the new bytes
+   to `pending` and retried the combined buffer; any failure again returned
+   `needMoreInput=true` without an error, so a caller streaming complete AUs
+   saw valid AUs reported as incomplete and received no PCM. At
+   `pendingPieces >= 16` or combined size > 32768 it cleared `pending` and
+   returned the hard error `access unit did not complete (truncated or
+   corrupt)` **while dropping the current call's bytes as well**.
+   Old-code probe on `T_PRERENDER_OP_EN.mp4` (AAC-LC 48 kHz stereo, 1902 AUs):
+
+   ```text
+   A corrupt AU4: ok=0 needMore=1 frames=0 err='AAC: incomplete access unit (need more input)'
+   A valid AU5..AU11: ok=0 needMore=1 frames=0 same=0 err='AAC: incomplete access unit (need more input)'
+   B truncated AU4 (844/1055): ok=0 needMore=1 frames=0 err='...incomplete...'
+   B valid AU5..AU11: ok=0 needMore=1 frames=0 same=0 err='...incomplete...'
+   C valid AU5+1000/10000/30000 zeros: ok=0 needMore=1 (poisons next AU6)
+   ```
+
+   Production `Mp4MovieAudioPcmSource` fails closed on the first `!status.ok`
+   (so it did not emit fabricated PCM), but the wrapper contract itself was
+   wrong for any caller that continues after a non-OK status, and the 16th
+   piece's data was silently discarded even after the budget expired.
+
+2. **FDK-AAC v2.0.3 error codes cannot distinguish a split prefix from a
+   corrupt AU (why the fix uses a resync heuristic).** Raw AAC-LC (`TT_MP4_RAW`,
+   MP4 AudioSpecificConfig, no ADTS length/framing) presents each packet as a
+   self-contained byte blob, so FDK has no way to know intended packet length.
+   Raw probe (`probe_fdk_responses.txt`):
+   - half AU4 prefix -> `DecodeFrame` `OTHER`; truncated 80% -> `DECODE_FRAME_ERROR`;
+   - bit flips at offsets 0/1/2/4/10/300 -> `UNSUPPORTED_PREDICTION`/`OTHER`/
+     `DECODE_FRAME_ERROR`/`INVALID_CODE_BOOK`;
+   - valid AU4 + 1/100/1000/10000/30000 trailing zero bytes -> `PARSE_ERROR`;
+     +40000 bytes -> `aacDecoder_Fill` `AAC_DEC_UNKNOWN` (internal capacity);
+   - FDK's own decoder handle recovers cleanly on the next valid packet
+     (`then valid AU5: dec=OK`), proving the poisoning/loss was the wrapper's
+     pending-buffer logic, not FDK state corruption.
+   Therefore the wrapper keeps D2's buffering behavior on the failing call and
+   resolves prefix-vs-corrupt on the next call: try combined first (split),
+   then the new bytes alone from replayed history (resync if that decodes).
+
+3. **Budget exhaustion previously dropped the triggering AU.** Even when the
+   pending buffer was abandoned, the call's bytes were thrown away. The fix
+   clears pending and falls through to fresh-AU handling for the current call,
+   so a complete valid AU that arrives at the budget boundary decodes and
+   reports `discardedPending=true`. Byte and piece budgets remain bounded
+   (`kMaxPendingBytes=32768`, `kMaxPendingPieces=16`).
+
+4. **History/state invariant.** After the fix every non-OK return leaves
+   `pending` contents coupled with a handle replayed to the decoded history
+   (`replayHistory` after failed decode; previously the first oversized
+   `tryDecode` failure returned without replaying). This keeps subsequent
+   split recovery bit-exact even after a resync (test scenario F).
+
+## Changes
+
+Base: `origin/agent-44/fix05` @ `5659cee6`; branch `agent-34/help-fix05`
+(`42428410` merge, then fix commit). Files touched in the fix commit:
+
+| File | Change |
+| --- | --- |
+| `src/video/aac_decoder.h` | `AacDecodeStatus::discardedPending` documented; `decodeAccessUnit` contract updated for resync/budget fallback. |
+| `src/video/aac_decoder.cpp` | Rewrote pending handling in `decodeAccessUnit`: combined-first, replay+standalone resync (`discardedPending=true`), budget fallback to fresh AU, replay history on oversized hard failure, invariant comment, `<utility>` include for `std::move`. |
+| `tests/video/aac_decode_tests.cpp` | New `testPs4AacCorruptResync` (scenarios A–F) with skip-AU4 reference oracle. |
+| `tests/video/ps4_test_main.cpp` | Declare/run `ps4_aac_corrupt_resync`. |
+| `reports/evidence/fix05/agent34/round2/` | Probe sources/outputs (`probe_aac.cpp`, `probe_fdk.cpp`, before/after probe text), before-fix failing log excerpt, after-fix summary, `host_tests_summary.txt` (no original media included). |
+| `reports/helpers/fix05-agent-34.md` | This round-2 section appended to round-1 report. |
+
+No changes to `Mp4MovieAudioPcmSource`, `MovieAudioPlayback`, `VideoService`,
+OpenH264 hook, demuxer, or build scripts.
+
+## Verification
+
+Host: Windows MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2; worktree
+`C:\dgps4-a34\work\a34-r2`; build `C:\dgps4-a34\work\fix05_r2\build` configured
+with `-DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_FFMPEG=OFF
+-DDG_VIDEO_ENABLE_OPENH264=ON -DDG_VIDEO_ENABLE_AAC=ON` against pinned real
+libs: `libdg_aac.a` sha256 `0e28f4d5…` (FDK-AAC v2.0.3), `libdg_openh264.a`
+sha256 `a3fe5980…` (OpenH264 v2.6.0). Test env
+`DG_VIDEO_ORIGINAL_DIR=C:\dgps4-cache\analysis\video` (85 original movies).
+
+Build (rc=0):
+
+```powershell
+ninja dg_video_ps4_tests dg_movie_audio_tests dg_movie_audio_source_tests `
+      dg_movie_audio_playback_tests dg_movie_audio_runtime_tests dg_video_tests
+```
+
+| Suite | Result |
+| --- | --- |
+| `dg_video_ps4_tests` | **PASS 5130 checks** (rc=0); new test sub-lines: A corrupt AU4 -> AU5..11 all ok bit-exact (resync at AU5); B truncated AU4 -> AU5/AU6 ok bit-exact; C AU4+zeros(1/1000/30000) -> AU5/AU6 ok bit-exact; D 16-piece budget exhaustion -> AU5 resync ok, AU6 ok; E 32KiB byte budget exhaustion -> AU5 resync ok, AU6 ok; F post-resync split AU6/AU7 bit-exact. `[ OK ] ps4_aac_corrupt_resync`. |
+| `dg_video_ps4_tests` original-media lines | `aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e` (unchanged); `original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665` (unchanged). |
+| `dg_video_tests` | **PASS: 1117 checks** (rc=0). |
+| `dg_movie_audio_tests` | **PASS 2623 checks, 0 failures** (rc=0). |
+| `dg_movie_audio_source_tests` | **checks=13316 failures=0** (rc=0). |
+| `dg_movie_audio_playback_tests` | **checks=9721 failures=0** (rc=0); `playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc` (unchanged). |
+| `dg_movie_audio_runtime_tests` | rc=0, `[SKIP] DG_MOVIE_AUDIO_PCM_DIR not set` (FFmpeg PCM reference dir absent on this RDP, same as baseline). |
+
+Negative control (same new test compiled against owner base `aac_decoder.cpp`):
+saved fixed source, restored `HEAD:src/video/aac_decoder.cpp`, rebuilt
+`dg_video_ps4_tests`, ran with `DG_VIDEO_ORIGINAL_DIR` -> **rc=1,
+`FAIL 5130 checks, 55 failure(s)`**, all 55 failures in
+`[ps4_aac_corrupt_resync]` (first:
+`A AU 5 after corrupt AU4: AAC: incomplete access unit (need more input)`).
+Restored fixed source, forced recompile of `aac_decoder.cpp.obj`, reran ->
+**PASS 5130 checks rc=0**. Before-fix excerpt in
+`reports/evidence/fix05/agent34/round2/dg_video_ps4_tests_before_fix_summary.txt`;
+full per-suite details in `.../round2/host_tests_summary.txt`.
+
+Probe artifacts (re-running against original logo, no game files committed):
+`probe_aac_before_fix.txt` (old wrapper: AU5..11 poisoned),
+`probe_aac_after_fix.txt` (new wrapper: AU5..11 all `ok=1`; AU5/6 differ from
+continuous decode because corrupt AU4 is skipped, AU7..11 match continuous
+reference; regression test asserts bit-exact against the skip-AU4 oracle),
+`probe_fdk_responses.txt` (raw FDK error-code survey).
+
+Limitations / not verified here:
+- Orbis cross-build/ELF/PKG not rebuilt in this round; the changed files are
+  host/Orbis-shared C++ (`aac_decoder.cpp/.h`) using only existing FDK symbols
+  (`aacDecoder_Fill/DecodeFrame/Close/Open/ConfigRaw/SetParam/GetStreamInfo`) —
+  symbol closure unchanged, but final ELF/PKG refresh is owner/CI work.
+- No PS4 hardware: console playback, GNM present, AudioOut callback cadence
+  remain **PENDING**.
+- `dg_movie_audio_runtime_tests` PCM-golden portion skipped (absent
+  `DG_MOVIE_AUDIO_PCM_DIR`); covered by owner/a43/a2 evidence, unchanged by
+  this fix.
+
+## Handoff / Next steps
+
+- **Owner a44 / integrator:** merge `agent-34/help-fix05` (fast-forward-able
+  over `481981cc` -> `42428410` merge of your `5659cee6` -> fix commit; no
+  changes outside `src/video/aac_decoder.{h,cpp}`, `tests/video/
+  aac_decode_tests.cpp`, `tests/video/ps4_test_main.cpp`, this report and
+  small evidence files). Rebuild the Orbis GNM+OpenH264+FDK-AAC ELF/PKG so the
+  next console candidate contains the wrapper fix; closure symbols are
+  unchanged (`aacDecoder_*` call set identical).
+- **Reviewers:** `discardedPending` is informational (`ok=true`); callers that
+  require strict unbroken timelines can fail closed on it, while
+  `Mp4MovieAudioPcmSource` remains fail-closed because the corrupt AU itself
+  returns `ok=false, needMoreInput=true` on its own call. D2 split contract
+  unchanged.
+- **Remaining console work (PENDING, needs hardware):** PS4 boot of the
+  refreshed PKG, GNM present, AudioOut callback cadence, real boot-logo and
+  packaged-movie playback with the original media staged under `/app0`.
+- **Parity rows:** after this fix05 helper delivery, proceed to the assigned
+  P93-42 / P95-27 rows in `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md` when scheduled
+  by the board.

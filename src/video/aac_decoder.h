@@ -35,6 +35,12 @@ struct AacDecodeStatus {
   // True when the decoder needs more input bytes before it can emit a frame
   // (truncated or split access unit); frames is 0 in that case.
   bool needMoreInput = false;
+  // True when ok is true and a previously buffered incomplete access unit was
+  // abandoned because the bytes passed in this call decode as a complete
+  // access unit on their own (the pending bytes were corrupt/stray, or the
+  // pending budget was exhausted). The discarded bytes produced no PCM; the
+  // PCM in this call belongs solely to this call's bytes.
+  bool discardedPending = false;
   // PCM frames per channel written to the caller's output buffer.
   uint32_t frames = 0;
   uint32_t sampleRate = 0;
@@ -65,6 +71,13 @@ class AacDecoder {
   // the access unit is never dropped. A split/truncated access unit is
   // buffered and reported with needMoreInput=true; passing the remaining
   // bytes in the next call completes and decodes the assembled access unit.
+  // If buffered bytes cannot be completed but the current call's bytes decode
+  // as a complete access unit on their own (corrupt/stray AU followed by a
+  // valid AU, or the pending budget exhausted), the pending bytes are
+  // discarded and the current AU decodes with discardedPending=true instead
+  // of poisoning all following access units. Raw AAC-LC has no length
+  // prefix, so a genuinely corrupt AU is buffered on its own call just like a
+  // prefix of a split AU; the next call resolves which one it was.
   AacDecodeStatus decodeAccessUnit(const uint8_t* data, uint32_t size,
                                    int16_t* pcmOut,
                                    uint32_t maxFramesPerChannel);

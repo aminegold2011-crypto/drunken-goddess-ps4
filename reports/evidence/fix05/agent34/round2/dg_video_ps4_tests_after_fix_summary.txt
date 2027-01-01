@@ -1,0 +1,11 @@
+--- AFTER FIX (agent-34 round 2) ---
+ps4_aac_corrupt_resync: A corrupt AU4 -> AU5..11 all ok bit-exact (resync at AU5)
+ps4_aac_corrupt_resync: B truncated AU4 -> AU5/AU6 ok bit-exact
+ps4_aac_corrupt_resync: C AU4+zeros(1/1000/30000) -> AU5/AU6 ok bit-exact
+ps4_aac_corrupt_resync: D 16-piece budget exhaustion -> AU5 resync ok, AU6 ok
+ps4_aac_corrupt_resync: E 32KiB byte budget exhaustion -> AU5 resync ok, AU6 ok
+ps4_aac_corrupt_resync: F post-resync split AU6/AU7 bit-exact
+[ OK ] ps4_aac_corrupt_resync
+aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1399
+original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665 elapsed_ms=73747
+PASS 5130 checks
