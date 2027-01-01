@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-36",
   "branch": "agent-36/session-log",
-  "latest": "20270101T023932Z-sesd30fe",
-  "updated_at": "2027-01-01T02:39:34Z",
+  "latest": "20270101T034818Z-sesd30d9",
+  "updated_at": "2027-01-01T03:48:20Z",
   "seasons": [
     {
       "id": "20261231T134109Z-sesd33aa",
@@ -60,6 +60,20 @@
       "json": "history/20270101T023932Z-sesd30fe.json",
       "md_bytes": 1528874,
       "json_bytes": 1608811
+    },
+    {
+      "id": "20270101T034818Z-sesd30d9",
+      "archived_at": "2027-01-01T03:48:18Z",
+      "session_id": "ses_d30d94abcffeiB2cf5N47lMBX5",
+      "title": "par01 boot and crash parity",
+      "reason": "task_complete:par01",
+      "run_id": "53077199226",
+      "session_updated": "2027-01-01T03:47:20Z",
+      "message_count": 259,
+      "md": "history/20270101T034818Z-sesd30d9.md",
+      "json": "history/20270101T034818Z-sesd30d9.json",
+      "md_bytes": 1365421,
+      "json_bytes": 1453833
     }
   ]
 }
