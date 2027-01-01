@@ -171,6 +171,18 @@ struct RuntimeBoardState {
   int resets_applied = 0;       // Reset=true with +0x6ac != 0 (restored)
   int reset_noops = 0;          // Reset=true with +0x6ac == 0 (no-op)
   int remove_all_glasses_commands = 0;  // 0x144d6d3d0 executions
+  // ShowBoard Execute 0x144d74790 / HideBoard Execute 0x144d72f90: ctors
+  // 0x144d74760 / 0x144d72f60 store float Speed (+0x98) = 1.0f
+  // (0x3f800000); Execute resolves the board actor [ctx+0x2a8] and invokes
+  // its ChobiShowBoard / ChobiHideBoard function (0x144ccbfe0 /
+  // 0x144ccbfa0) with that float. An export without an explicit Speed
+  // property keeps the ctor 1.0f default.
+  int show_board_commands = 0;           // 0x144d74790 executions
+  int hide_board_commands = 0;           // 0x144d72f90 executions
+  bool visibility_known = false;         // show/hide seen at least once
+  bool visible = false;                  // last requested board visibility
+  double last_show_board_speed = 0.0;    // effective float passed to ChobiShowBoard
+  double last_hide_board_speed = 0.0;    // effective float passed to ChobiHideBoard
 };
 
 // Transient dialogue/wait snapshot updated by RuntimeDialogueService from the
