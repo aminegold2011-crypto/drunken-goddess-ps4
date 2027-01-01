@@ -41,13 +41,21 @@ not modeled (agent-37 documented optional follow-up).
 ## Changes
 
 - Added `reports/helpers/fix12-agent-41.md` (this report).
-- Added `reports/evidence/fix12/agent-41/` (72 files, 1,100,220 B) with fresh
-  command outputs, audit JSON/text, the fresh r15 trace, the fresh p20 trace
-  run and the reproducible original-exe anchor probe
+- Added 72 files (1,100,220 B) under `reports/evidence/fix12/agent-41/` with
+  fresh command outputs, audit JSON/text, the fresh r15 trace, the fresh p20
+  trace run and the reproducible original-exe anchor probe
   (`original_exe_anchor_probe.py` -> `original_exe_anchors.txt`,
   `original_exe_anchor_review.txt`, `anchor_isfamoverkill.txt`,
   `anchor_probe2.txt`, `anchor_probe3.txt`, `anchor_probe4.txt`,
-  `build_and_env.txt`).
+  `build_and_env.txt`). The directory at branch tip has 87 files (1,409,504 B)
+  because it also preserves the 15 evidence files from the earlier agent-41
+  fix12 helper round (F7 slice verification on base `b8ea82f7`); that earlier
+  round's report is preserved in branch history (`f4673c43`, `d80c2ea4`) and
+  its evidence files remain available (`*_a41.txt`, `event100_probe.cpp`,
+  `decoded_ending_timelines.json`). The earlier branch head was merged into
+  this final-tree round (merge commit `d68f178d`); the final tree `168120a5`
+  stays authoritative for source/tests/tools/analysis/docs (verified empty
+  diff against owner tip `e4803e4d`).
 - No source/test/tool/CMake/docs files were modified by this helper round; the
   branch is `e4803e4d` + this report/evidence commit only.
 - No original game files, raw media, secrets or iOS-port material are included.
