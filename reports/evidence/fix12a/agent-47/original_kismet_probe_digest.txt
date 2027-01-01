@@ -1,0 +1,23 @@
+[PASS] probe.assets_loaded: state_probe loaded all 5 original assets, 0 failed
+[PASS] bustboth.asset_present: BustBoth asset in probe
+[PASS] bustboth.callback_entries: BustBoth callback exports enter ubergraph at @508/@532/@556/@580
+[PASS] bustboth.ubergraph_end_ability: K2_EndAbility @10
+[PASS] bustboth.ubergraph_script: RunScriptAsync CS_Battle_Draw @127, Activate @467
+[PASS] bustboth.callbacks_bound: OnStarted/OnCompleted/OnAborted/OnFailed bound to RunScriptAsync
+[PASS] bustboth.callbacks_store_then_jump: callbacks store Instance then jump: Failed/Aborted/Completed -> @10 K2_EndAbility, Started -> @609 Return
+[PASS] bustbartender.asset_present: BustBartender asset in probe
+[PASS] bustbartender.callback_entries: BustBartender callback exports enter ubergraph at @4239/@4259/@4279/@4299
+[PASS] bustbartender.callbacks_store_then_pop: all four RunScriptAsync callbacks are EX_LetObj + EX_PopExecutionFlow no-ops
+[PASS] bustbartender.markfamwon_switch: MarkFamWon @4349 -> Temp_bool @4391 -> SwitchValue @4546 true->CS_EVENT_010_00 / false->CS_Battle_Win -> RunScriptAsync -> Activate @4926
+[PASS] bustbartender.recover_coin_flip_gate: K2_ActivateAbility @6117 JumpIfNot bIsRecoverCoinFlip (false->@6168 Bust->@6183 Jump @4319; true->@6153 Start CoinFlip)
+[PASS] bustbartender.coin_flip_widget_not_on_bust_path: WB_CoinFlip_C @4963 belongs to the Start CoinFlip branch, not @6183 Bust -> @4319
+[PASS] bustbartender.no_other_result_script: only CS_EVENT_010_00/CS_Battle_Win script constants in ubergraph
+[PASS] script.CS_EVENT_010_00.count: CS_EVENT_010_00 top-level Commands count 57
+[PASS] script.CS_EVENT_010_00.indices: CS_EVENT_010_00 decoded command indices
+[PASS] script.CS_EVENT_010_00.if_show_overkill: If@7 ThenCommands contains ShowOverkillBonus (nested, before AddCoin@8)
+[PASS] script.CS_Battle_Win.count: CS_Battle_Win top-level Commands count 64
+[PASS] script.CS_Battle_Win.indices: CS_Battle_Win decoded command indices
+[PASS] script.CS_Battle_Win.start_search_nested: CS_Battle_Win has 3 nested StartSearchMode command exports
+[PASS] script.CS_Battle_Draw.count: CS_Battle_Draw top-level Commands count 48
+[PASS] script.CS_Battle_Draw.indices: CS_Battle_Draw decoded command indices
+fix12a-agent47-original-kismet-probe: 22/22 -> PASS

@@ -1,9 +1,10 @@
 // PS4 direct GNM backend (OpenGNM + PSBC shader binaries).
 //
 // Build modes:
-//   * Host build (DG_PS4_GNM undefined): compiles a stub whose init() fails
-//     with an explanatory message. This is what the Windows/Linux host
-//     prototype links against so the interface is exercised end to end.
+//   * Host build (DG_PS4_GNM undefined): the PS4 device backend is not
+//     compiled; create_ps4_gnm_renderer() returns nullptr and host_main
+//     reports the required PS4 build flags. The host prototype uses the
+//     software reference backend (sw_renderer.cpp) for interface checks.
 //   * PS4 build (-DDG_PS4_GNM plus OpenGNM headers and libopengnm): full
 //     first-light implementation (M1):
 //       - two 1920x1080 A8B8G8R8_SRGB tiled render targets registered as
@@ -16,10 +17,11 @@
 //         tri_static.frag.sb compiled with opengnm-psbc,
 //       - submit via sceGnmSubmitAndFlipCommandBuffers + flip event queue wait.
 //
-// Status: the host stub is compiled and tested here. The DG_PS4_GNM path is
+// Status: the host build (factory returns nullptr) and the OpenGNM path are
 // compile-checked against the OpenGNM headers on the host (see README.md) but
-// has NOT been linked with OpenOrbis or run on PS4 hardware in this task; see
-// docs/ps4/renderer_plan.md sections 9-11 for the bring-up milestones.
+// the DG_PS4_GNM path has NOT been linked with OpenOrbis or run on PS4 hardware
+// in this task; see docs/ps4/renderer_plan.md sections 9-11 for the bring-up
+// milestones.
 #include "renderer.h"
 
 #include <cstdio>
@@ -501,49 +503,10 @@ IRenderer* create_ps4_gnm_renderer() { return new GnmRenderer(); }
 
 namespace dg {
 namespace render {
-namespace {
 
-class GnmStubRenderer final : public IRenderer {
-public:
-    GnmStubRenderer() {
-        caps_.backend_name = "ps4-gnm-opengnm (host stub)";
-        caps_.shader_model = "n/a on host build";
-        caps_.color_space = "n/a";
-        caps_.max_texture_size = 0;
-        caps_.vsync_control = false;
-        caps_.software_raster = false;
-        caps_.supports_readback = false;
-        stats_ = {};
-    }
-    Backend backend() const override { return Backend::Ps4Gnm; }
-    const Capabilities& caps() const override { return caps_; }
-    bool init(const InitDesc&, char* err, size_t err_size) override {
-        std::snprintf(err, err_size,
-                      "PS4 GNM backend requires a PS4 build (-DDG_PS4_GNM with OpenGNM headers "
-                      "and libopengnm); this is the host stub");
-        return false;
-    }
-    void shutdown() override {}
-    TextureHandle create_texture(const TextureDesc&) override { return TextureHandle{0}; }
-    void destroy_texture(TextureHandle) override {}
-    bool begin_frame() override { return false; }
-    void set_viewport(uint32_t, uint32_t, uint32_t, uint32_t) override {}
-    void clear(Color) override {}
-    void draw_triangle(const TriangleDraw&) override {}
-    void draw_ui_quad(const UiQuadDraw&) override {}
-    bool end_frame() override { return false; }
-    bool wait_frame(uint32_t) override { return false; }
-    bool readback_rgba8(uint8_t*, size_t, uint32_t*, uint32_t*) override { return false; }
-    const FrameStats& stats() const override { return stats_; }
-
-private:
-    Capabilities caps_;
-    FrameStats stats_;
-};
-
-}  // namespace
-
-IRenderer* create_ps4_gnm_renderer() { return new GnmStubRenderer(); }
+// Host builds without DG_PS4_GNM do not compile the OpenGNM/OpenOrbis device
+// backend; return nullptr so callers report the missing PS4 build configuration.
+IRenderer* create_ps4_gnm_renderer() { return nullptr; }
 
 }  // namespace render
 }  // namespace dg

@@ -82,14 +82,16 @@ frontends; `-Wall -Wextra -Wpedantic` on GCC/Clang GNU frontends.
 
 ## Runtime executable
 
-`drunken_goddess` is intentionally a skeleton with deterministic behavior:
+`drunken_goddess` (host build) is the core CLI entry point; its default run
+drives the real recovered host runtime session (`dg::app::run_runtime_session`
+from `src/runtime/`, shared with `dg_runtime`) instead of a content-free shell:
 
 | Command | Behavior |
 | --- | --- |
 | `drunken_goddess --version` / `-V` | Prints `drunken_goddess <ver> (<platform>, <compiler> <ver>, c++<std>)` and exits 0. |
 | `drunken_goddess --help` / `-h` | Prints usage and exits 0. |
 | `drunken_goddess --self-test` | Runs built-in core self-checks, prints per-check `[PASS]`/`[FAIL]` and a `self-test passed|failed: n/m checks` summary; exit 0/1. |
-| `drunken_goddess [opts] [--] [args...]` | Configures logging, emits startup messages ending in `startup complete`, exits 0. Positional args and everything after `--` are stored as passthrough args for future runtime use. |
+| `drunken_goddess [opts] [--] [args...]` | Configures logging/telemetry, runs the recovered host runtime session (localization, BootFlow, input, audio cue runtime, software renderer, deterministic trace), logs `runtime session ticks=... final_state=...` and `startup complete`, exits 0 when the session succeeds. Positional args and everything after `--` are stored as passthrough args. |
 | unknown option / bad value | Prints `error: ...` plus usage to stderr and exits 2. |
 
 Logging options: `-v/--verbose` (debug), `-q/--quiet` (off),
@@ -139,8 +141,8 @@ a typo in a CTest registration fails instead of silently passing.
 
 ## PS4 integration hooks
 
-The skeleton prepares for the PS4 target without claiming a working console
-build:
+The host entry keeps the PS4 target hooks (the PS4 build replaces `src/main.cpp`
+with `src/ps4_app/ps4_entry.cpp`) without claiming a working console build:
 
 1. **Toolchain file** `cmake/toolchains/ps4.cmake`:
    - sets `CMAKE_SYSTEM_NAME=Orbis`, `CMAKE_SYSTEM_PROCESSOR=x86_64`,

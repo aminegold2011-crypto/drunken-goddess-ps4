@@ -1,0 +1,6 @@
+command: dg_gameplay_session_trace.exe full_round (build work/build-a30-fix12a, edited tree)
+first line: scenario=full_round
+ticks: ticks=153
+states: states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash: hash=4ad6ae2c8637439e
+lines: 602 bytes_lf: 37580 sha256_lf: 2441e617c33e110ca04386a78644bbc7308aa0bc92c2a05779a11e9913404c76

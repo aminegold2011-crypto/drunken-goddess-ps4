@@ -9,7 +9,9 @@
 // analysis/gameplay/r15_full_round_trace.txt (regenerate with this tool).
 #include <cstdint>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <string_view>
 
@@ -18,12 +20,15 @@
 #include <io.h>
 #endif
 
+#include "dg/story/script.hpp"
 #include "gameplay/main_game_session.h"
+#include "gameplay/story_script_runner.h"
 
 namespace {
 
 void print_usage() {
-    std::cout << "usage: dg_gameplay_session_trace [full_round] [--seed N]\n";
+    std::cout << "usage: dg_gameplay_session_trace [full_round] [--seed N] "
+                 "[--story-bundle PATH]\n";
 }
 
 } // namespace
@@ -39,6 +44,8 @@ int main(int argc, char** argv) {
 
     std::string scenario = "full_round";
     std::uint64_t seed = 20261229;
+    std::string story_bundle;
+    bool story_bundle_explicit = false;
     for (int i = 1; i < argc; ++i) {
         const std::string_view arg(argv[i]);
         if (arg == "--seed") {
@@ -47,6 +54,13 @@ int main(int argc, char** argv) {
                 return 2;
             }
             seed = std::strtoull(argv[++i], nullptr, 10);
+        } else if (arg == "--story-bundle") {
+            if (i + 1 >= argc) {
+                print_usage();
+                return 2;
+            }
+            story_bundle = argv[++i];
+            story_bundle_explicit = true;
         } else if (arg == "--help" || arg == "-h") {
             print_usage();
             return 0;
@@ -58,9 +72,40 @@ int main(int argc, char** argv) {
         }
     }
 
+    // fix12 F8: when the decoded story bundle is available, run the scenario
+    // through StoryScriptRunner so the recovered EventScript commands and
+    // CBS_ScriptArgs execute on the session path. The trace written to stdout
+    // is unchanged (the runner completes async scripts synchronously like
+    // MemoryScriptRunner(true)); --story-bundle overrides the default path.
+    std::shared_ptr<StoryScriptRunner> story_runner;
+    if (story_bundle.empty()) {
+#if defined(DG_GAMEPLAY_STORY_BUNDLE)
+        std::ifstream probe(DG_GAMEPLAY_STORY_BUNDLE, std::ios::binary);
+        if (probe.good()) {
+            story_bundle = DG_GAMEPLAY_STORY_BUNDLE;
+        }
+#endif
+    }
+    if (!story_bundle.empty()) {
+        dg::save::Result<dg::story::ScriptLibrary> loaded =
+            dg::story::ScriptLibrary::load_from_file(story_bundle);
+        if (!loaded.ok()) {
+            std::cerr << "story bundle load failed: " << loaded.error().message << "\n";
+            if (story_bundle_explicit) {
+                return 3;
+            }
+        } else {
+            auto library =
+                std::make_shared<const dg::story::ScriptLibrary>(loaded.take());
+            story_runner = std::make_shared<StoryScriptRunner>(std::move(library));
+        }
+    }
+
     ScenarioResult result;
     if (scenario == "full_round") {
-        result = run_full_round_scenario(seed);
+        result = story_runner
+                     ? run_full_round_scenario(seed, std::move(story_runner))
+                     : run_full_round_scenario(seed);
     } else {
         std::cerr << "unknown scenario: " << scenario << "\n";
         print_usage();

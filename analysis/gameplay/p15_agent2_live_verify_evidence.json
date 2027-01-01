@@ -1,0 +1,327 @@
+{
+ "schema": "dgps4.p15_agent2_live_verify/1",
+ "helper": "agent-2",
+ "task": "p15",
+ "scope": "Independent live-source verification of recovered p04 bar rules and p05 bar state machine against the original UE5.8 shipping exe and cooked IoStore containers, plus generator drift and independent Python/C++ test runs.",
+ "original_cache": {
+  "present": true,
+  "exe": {
+   "relative_path": "original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "size": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "matches_recovered_provenance": true
+  },
+  "paks": {
+   "files": [
+    {
+     "relative_path": "original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+     "size": 592471391
+    },
+    {
+     "relative_path": "original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+     "size": 390163568
+    },
+    {
+     "relative_path": "original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+     "size": 849459
+    },
+    {
+     "relative_path": "original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+     "size": 3485872
+    },
+    {
+     "relative_path": "original/PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+     "size": 842
+    }
+   ],
+   "utoc_sha256": "df13f8e852adcf1deefc024e1507c7e576e9f81c246750a4428d9696ff2d6ada",
+   "required_present": true
+  }
+ },
+ "evidence_inputs_sha256": {
+  "analysis/gameplay/bar_rules_recovered.json": "8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39",
+  "analysis/gameplay/bar_rule_vectors.json": "35c0c9b18b29d355dc94f8d65fa897aa6f91c22598fd3a09b342ade4995673f8",
+  "analysis/gameplay/bar_rules_blueprints.json": "36a7d44326b37f25bee0f54087a6e9d8f1e45cc23fbfd20d3a05c85c83b5b320",
+  "analysis/gameplay/bar_state_machine_recovered.json": "1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649",
+  "tools/gameplay/bar_rules_signatures.py": "9f60721c05f782abb81f61dad6784bcc7ca095d69d6449e92d2cf1265e2b27dd",
+  "tools/gameplay/bar_rules_units.json": "4d357d6cebdd5673b28c2fbe024e730d497f78ecdd86933a9cf175d205c1ac01",
+  "tools/gameplay/bar_rule_vectors_base.json": "53adebbf2191e89b00824ef510fb768b946dcf4839f1315b450f20fee86c5431",
+  "tools/gameplay/bar_rule_vectors_extra.json": "dcb99dec11603f8e6f69864f2f4bc2764b1624fd2a34dd96f6500d947aafd4a0",
+  "tools/gameplay/bar_state_machine/validate_bar_state_machine.py": "adccdba4f2153b68fe58532ef5c89aeaa882d2c3049ff674b9117c677b349ad7",
+  "tools/gameplay/state_probe/Program.cs": "45b94ae59de2276758a70bd23e110af810b4430a28429c07b274e465cb9ce76f",
+  "tools/gameplay/state_probe/StateProbe.csproj": "7923b682871b5fc44ca94686d88dd1f2cee4d3da94ab55cd7a5b0b7d72b5dbd7"
+ },
+ "p04_bar_rules": {
+  "command": "python tools/gameplay/verify_bar_rules_recovered.py --check --exe <original-exe>",
+  "exit_code": 0,
+  "exe_check": {
+   "pass": true,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "signatures_ok": 66,
+   "signatures_total": 66
+  },
+  "outputs_up_to_date": [
+   {
+    "path": "analysis/gameplay/bar_rule_vectors.json",
+    "bytes": 119659,
+    "sha256": "35c0c9b18b29d355dc94f8d65fa897aa6f91c22598fd3a09b342ade4995673f8"
+   },
+   {
+    "path": "analysis/gameplay/bar_rules_recovered.json",
+    "bytes": 112216,
+    "sha256": "8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39"
+   }
+  ],
+  "summary": {
+   "units": 24,
+   "resolved": 6,
+   "partial": 14,
+   "blocked": 4,
+   "vectors": 442,
+   "fns": 64,
+   "signatures": 66,
+   "blueprints": 38,
+   "da_rank_maps": 9,
+   "bp_sha256": "36a7d44326b37f25"
+  },
+  "unit_vector_counts": {
+   "SKILL": 32,
+   "U01": 14,
+   "U04": 23,
+   "U05": 9,
+   "U06": 43,
+   "U07": 45,
+   "U08": 11,
+   "U09": 29,
+   "U11": 13,
+   "U12": 59,
+   "U13": 12,
+   "U14": 32,
+   "U15": 6,
+   "U18": 4,
+   "U19": 26,
+   "U20": 15,
+   "U21": 19,
+   "U22": 18,
+   "U23": 26,
+   "U24": 6
+  },
+  "stdout_summary": [
+   "up to date: analysis/gameplay/bar_rules_recovered.json (112216 bytes, sha256 8019f1124a2e1c5cb1165f2bad913bdc174a11a91af0f3a8c08d647e3b1beb39)",
+   "PASS: units=24 resolved=6 partial=14 blocked=4 vectors=442 fns=64 signatures=66 blueprints=38 da_rank_maps=9 bp_sha256=36a7d44326b37f25",
+   "unit vector counts: SKILL=32 U01=14 U04=23 U05=9 U06=43 U07=45 U08=11 U09=29 U11=13 U12=59 U13=12 U14=32 U15=6 U18=4 U19=26 U20=15 U21=19 U22=18 U23=26 U24=6"
+  ],
+  "pass": true
+ },
+ "p05_state_machine": {
+  "command": "dotnet tools/gameplay/state_probe --out <tmp>/p05_state_probe.json --exe <original-exe> --assets @<derived-27-asset-list>",
+  "probe_exit_code": 0,
+  "assets_requested": 27,
+  "assets_list": [
+   "Bacchus/Gameplay/Character/Player/BP_Drinker_Player.uasset",
+   "Bacchus/Gameplay/System/BP_PlayerController_MainGame.uasset",
+   "Bacchus/Maps/Boot.umap",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_1stCheers.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Cheer.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CoinFlip.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_CustomDeck.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_DrawCard.uasset",
+   "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+   "Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_PlayDrinkToBoard.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ReduceAlcohol.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassBartender.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectGlassPlayer.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectTrickCard.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SelectedGlassBoth.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_ShuffleDrinksOnBoard.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_Start.uasset",
+   "Bacchus/Gameplay/MainGame/State/GA_MainGameState_SuggestChangeRules.uasset",
+   "Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame.umap",
+   "Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+   "Bacchus/Art/UI/GameOver/WB_GameOver.uasset",
+   "Bacchus/Art/UI/Title/WB_Title.uasset"
+  ],
+  "probe": {
+   "requested_count": 27,
+   "loaded_count": 27,
+   "failed_count": 0,
+   "probe_bytes": 3504878,
+   "probe_sha256": "06aee6c4db932e54de45ce58f3b5fd81d8b9cf69e3a08cb288b96d842ef388b1"
+  },
+  "mappings": {
+   "source": "generated_from_shipping_executable",
+   "usmap_bytes": 1651197,
+   "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+   "matches_recovered_provenance": true
+  },
+  "validator": {
+   "command": "python tools/gameplay/bar_state_machine/validate_bar_state_machine.py --repo . --probe <tmp>/p05_state_probe.json --exe <original-exe>",
+   "exit_code": 0,
+   "summary": {
+    "checks": 870,
+    "failures": 0,
+    "transitions": 42,
+    "vectors": "46/46",
+    "cites": 153,
+    "anchors": 30,
+    "scripts": 29,
+    "commands": 774
+   },
+   "pass_marker": true
+  },
+  "external_probe": {
+   "checked": 153,
+   "ok": 153,
+   "failures": 0
+  },
+  "external_exe": {
+   "checked": 30,
+   "ok": 30,
+   "failures": 0
+  },
+  "pass": true
+ },
+ "generator_drift": {
+  "command": "python tools/gameplay/gen_bar_rules_data.py --check",
+  "exit_code": 0,
+  "up_to_date": true,
+  "scope_note": "Byte drift of src/gameplay/bar_rules_data.inc only; typed DA_SkillItemV2 rank-map semantic drift is tracked separately (agent-5/agent-21 audits).",
+  "output": {
+   "path": "src/gameplay/bar_rules_data.inc",
+   "bytes": 64626,
+   "sha256": "054251fc1f1d2df4ec3eee3e40a347849acfc50a64bc34b17e99d3a43a4c7917"
+  },
+  "pass": true
+ },
+ "python_checks": {
+  "state_machine_unit_tests": {
+   "command": "python -m unittest tests.gameplay.test_bar_state_machine",
+   "exit_code": 0,
+   "tests_run": 32,
+   "ok": true,
+   "skipped": 0,
+   "pass": true
+  },
+  "parity_unit_tests": {
+   "command": "python -m unittest discover -s tests/parity -p test_*.py",
+   "exit_code": 0,
+   "tests_run": 54,
+   "ok": true,
+   "skipped": 1,
+   "pass": true
+  },
+  "parity_gate": {
+   "command": "python tools/parity/run_parity.py gate --manifest tools/parity/goldens/manifest.json",
+   "exit_code": 0,
+   "pass_marker": true,
+   "manifest_sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+   "entries_total": 6,
+   "gate_passed": 6,
+   "gate_failed": 0,
+   "loaded_only": 0,
+   "sources": {
+    "original": 0,
+    "synthetic": 6
+   },
+   "coverage_ok": true,
+   "coverage_gaps": [],
+   "entries": [
+    {
+     "name": "synthetic.bar_round",
+     "result": "PASS",
+     "source": "synthetic",
+     "status": "replayed",
+     "records": 24,
+     "compared": 23,
+     "mismatches": 0
+    },
+    {
+     "name": "synthetic.boot_title_menu",
+     "result": "PASS",
+     "source": "synthetic",
+     "status": "replayed",
+     "records": 19,
+     "compared": 18,
+     "mismatches": 0
+    },
+    {
+     "name": "synthetic.result",
+     "result": "PASS",
+     "source": "synthetic",
+     "status": "replayed",
+     "records": 14,
+     "compared": 13,
+     "mismatches": 0
+    },
+    {
+     "name": "synthetic.save_load",
+     "result": "PASS",
+     "source": "synthetic",
+     "status": "replayed",
+     "records": 25,
+     "compared": 24,
+     "mismatches": 0
+    },
+    {
+     "name": "synthetic.search",
+     "result": "PASS",
+     "source": "synthetic",
+     "status": "replayed",
+     "records": 25,
+     "compared": 24,
+     "mismatches": 0
+    },
+    {
+     "name": "synthetic.settings",
+     "result": "PASS",
+     "source": "synthetic",
+     "status": "replayed",
+     "records": 23,
+     "compared": 22,
+     "mismatches": 0
+    }
+   ],
+   "pass": true
+  },
+  "pass": true
+ },
+ "cpp_checks": {
+  "configure_exit_code": 0,
+  "build_exit_code": 0,
+  "targets": [
+   "dg_bar_rules_tests",
+   "dg_bar_runtime_tests",
+   "dg_gameplay_session_tests"
+  ],
+  "tests": {
+   "dg_bar_rules_tests": {
+    "exit_code": 0,
+    "tests_passed": 19,
+    "tests_total": 19,
+    "failed_checks": 0,
+    "pass": true
+   },
+   "dg_bar_runtime_tests": {
+    "exit_code": 0,
+    "tests_passed": 7,
+    "tests_total": 7,
+    "failed_checks": 0,
+    "pass": true
+   },
+   "dg_gameplay_session_tests": {
+    "exit_code": 0,
+    "tests_passed": 28,
+    "tests_total": 28,
+    "failed_checks": 0,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "verdict": "PASS"
+}

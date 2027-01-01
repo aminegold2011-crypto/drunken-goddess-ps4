@@ -20,7 +20,7 @@ trace produced by another compiler for the same scenario and input timeline.
 | `src/replay/include/dg/replay/trace.hpp` | `TraceRecorder` (d08 `StateObserver`), canonical trace text and SHA-256 hash |
 | `src/replay/include/dg/replay/recorder.hpp` | `ReplayRecorder` (low-level timeline builder), `RecordSession`, `InputBridge` |
 | `src/replay/include/dg/replay/player.hpp` | `ReplayPlayer` (deterministic frame-by-frame replay) |
-| `src/replay/include/dg/replay/harness.hpp` | Built-in placeholder demo scenario (`record_placeholder_demo` / `replay_placeholder_demo`) |
+| `src/replay/include/dg/replay/harness.hpp` | Built-in recovered BootFlow scenario (`record_boot_flow_scenario` / `replay_boot_flow_scenario`, `boot_flow_input_bridge`) |
 | `src/replay/include/dg/replay/sha256.hpp` | Self-contained SHA-256 implementation |
 | `src/replay/include/dg/replay/replay.hpp` | Umbrella header |
 | `src/replay/CMakeLists.txt` | `dg_replay` library and `dg_replay` CLI target |
@@ -197,7 +197,7 @@ Root schema:
 {
   "format": "dg-replay",
   "version": 1,
-  "scenario": "placeholder_demo",
+  "scenario": "boot_flow",
   "config": {
     "fixed_dt": 0.016666666666666666,
     "max_fixed_steps_per_frame": 8,
@@ -282,8 +282,9 @@ stack transitions, dispatched events and render outputs.
    `stop_on_empty_stack`) and a d07 `InputManager` from `header.input_config`.
 2. Installs its `TraceRecorder` as the machine's `StateObserver`, restoring
    any previous observer on destruction. The caller must prepare the machine
-   identically to playback (for the placeholder boot, call
-   `install_placeholder_boot` before constructing the session).
+   identically to playback (for the built-in scenario, create a
+   `dg::gameplay::boot::BootFlow` and call `install(machine)` before
+   constructing the session; keep the flow alive while it runs).
 3. `step(timestamp_ns, real_dt, raw)` performs one recorded frame:
    - starts a replay frame (`timestamp_ns`, `real_dt`, recorded `paused` flag);
    - emits `ActionSet` if `request_action_set()` was called, then
@@ -322,10 +323,15 @@ stack transitions, dispatched events and render outputs.
 
 Default input bridge (`default_menu_bridge`): maps `just_pressed` edges of
 logical `Confirm` to `core::event_type::kMenuConfirm`, `Cancel` to
-`kMenuCancel`, and `Menu` to `kMenuPause`. This matches the placeholder menu
-contract (`src/core/placeholder_states.cpp`). r01 can pass a custom
-`InputBridge` lambda to either `RecordSession` or `ReplayPlayer`; both must
-use the same bridge for hashes to match.
+`kMenuCancel`, and `Menu` to `kMenuPause` (the legacy menu contract used by
+`src/core/placeholder_states.cpp`). The built-in recovered BootFlow scenario
+uses `boot_flow_input_bridge`, which mirrors the runtime shell mapping
+(`src/runtime/runtime_app.cpp`): Confirm/Cancel -> `kMenuConfirm`/`kMenuCancel`,
+Up/Down/Left/Right just-pressed or repeated -> BootFlow navigation events
+1100..1103, Menu -> `kMenuPause`. Callers can pass a custom `InputBridge`
+lambda to either `RecordSession` or `ReplayPlayer`; both must use the same
+bridge for hashes to match. `ShellReplayAdapter::replayOnMachine` defaults to
+`boot_flow_input_bridge`.
 
 ## CLI (`dg_replay`)
 
@@ -335,13 +341,14 @@ dg_replay replay --in FILE [--expect-hash HEX64] [--verbose] [--trace-out FILE]
 dg_replay inspect --in FILE
 ```
 
-- `record` runs the built-in `placeholder_demo` scenario (33 variable-dt
-  frames covering Boot -> Title -> Gameplay, action-set switching, analog
-  sticks, Pause overlay push/pop, a dropped-steps frame, recorded pause span
-  and Cancel quit), writes the replay and prints frame/event/tick counters plus
-  `trace_hash`.
-- `replay` loads binary or JSON, replays all frames through a fresh
-  placeholder machine and prints `actual_trace_hash`, `expected_trace_hash`,
+- `record` runs the built-in `boot_flow` scenario (69 variable-dt frames /
+  109 events covering the recovered BootFlow boot_checks -> loading ->
+  boot_notice -> boot_logo -> language_select -> title -> quit sequence,
+  action-set switching, analog sticks, ignored early/skip/cancel inputs, a
+  dropped-steps frame, a recorded pause span and title-menu Cancel quit),
+  writes the replay and prints frame/event/tick counters plus `trace_hash`.
+- `replay` loads binary or JSON, replays all frames through a fresh recovered
+  BootFlow machine and prints `actual_trace_hash`, `expected_trace_hash`,
   counters and `replay ok hash_match=yes|no`. With `--expect-hash`, the supplied
   hash must match the replayed trace hash (independent of the embedded header
   hash). A mismatch or malformed file prints an error to stderr and exits 1.
@@ -353,6 +360,7 @@ dg_replay inspect --in FILE
 
 ```cpp
 #include "dg/replay/replay.hpp"
+#include "gameplay/boot_sequence.h"
 
 // Recording (once per frame, after collecting raw d07 input):
 dg::replay::ReplayHeader header;
@@ -364,8 +372,9 @@ header.stop_on_empty_stack = true;
 header.input_config = dg::input::InputConfig{};
 
 dg::core::StateMachine machine;
-dg::core::placeholder::install_placeholder_boot(machine, ctx); // same initial state
-dg::replay::RecordSession session(header, machine);            // or custom bridge
+dg::gameplay::boot::BootFlow flow;
+flow.install(machine);                                  // same initial state
+dg::replay::RecordSession session(header, machine);     // or custom bridge
 // each host frame:
 if (!session.step(timestamp_ns, real_dt, raw_input)) { /* handle error */ }
 // at end:
@@ -376,12 +385,13 @@ dg::replay::save_replay_file(replay, "run.dgrp", dg::replay::ReplayFormat::Binar
 auto loaded = dg::replay::load_replay_file("run.dgrp");
 if (!loaded.ok) { /* malformed */ }
 dg::core::StateMachine replay_machine;
-dg::core::placeholder::install_placeholder_boot(replay_machine, ctx2);
+dg::gameplay::boot::BootFlow replay_flow;
+replay_flow.install(replay_machine);
 dg::replay::ReplayPlayer player(loaded.data, replay_machine);
 if (!player.play() || !player.ok() || !player.hash_matches()) { /* regression */ }
 ```
 
-For a scenario other than the placeholder states, prepare the same initial
+For a scenario other than the recovered BootFlow, prepare the same initial
 state stack and queue contents in both the recording and replaying machines,
 and keep the `InputBridge` and `InputConfig` identical.
 

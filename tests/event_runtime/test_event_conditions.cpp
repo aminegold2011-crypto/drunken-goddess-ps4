@@ -202,6 +202,49 @@ TEST_CASE("event_conditions.property_predicates") {
               props({{"ID", "Memo011"}})));
 }
 
+TEST_CASE("event_conditions.propertyless_value_defaults_to_one") {
+  // Original exe constructors of the Op/Value condition classes write
+  // byte[+0x38]=0 (Op=Equal) and dword[+0x3c]=1 (Value=1):
+  //   0x144d92740 RemainLife, 0x144d91930 GameLevel,
+  //   0x144d90a20 ChallengeBGMLevel, 0x144d90c90 CurrentPhase,
+  //   0x144d916e0 FamTableLevel (docs/gameplay/search_rules_recovered.md U17).
+  // A decoded export that omits Value compares against 1, never 0.
+  er::RuntimeState state = er::make_runtime_state();
+  state.search.remain_life = 1;
+  CHECK(eval(state, "BCS_ChobiCondition_RemainLife"));
+  CHECK(!eval(state, "BCS_ChobiCondition_RemainLife", props({{"Value", 2}})));
+  state.search.remain_life = 0;
+  CHECK(!eval(state, "BCS_ChobiCondition_RemainLife"));
+
+  state.search.game_level = 1;
+  CHECK(eval(state, "BCS_ChobiCondition_GameLevel"));
+  state.search.game_level = 0;
+  CHECK(!eval(state, "BCS_ChobiCondition_GameLevel"));
+
+  state.search.challenge_bgm_level = 1;
+  CHECK(eval(state, "BCS_ChobiCondition_ChallengeBGMLevel"));
+  state.search.challenge_bgm_level = 0;
+  state.challenge.bgm_game_level = 0;
+  CHECK(!eval(state, "BCS_ChobiCondition_ChallengeBGMLevel"));
+
+  state.battle.current_phase = 1;
+  CHECK(eval(state, "BCS_ChobiCondition_CurrentPhase"));
+  state.battle.current_phase = 0;
+  CHECK(!eval(state, "BCS_ChobiCondition_CurrentPhase"));
+
+  state.search.fam_table_level = 1;
+  CHECK(eval(state, "BCS_ChobiCondition_FamTableLevel"));
+  state.search.fam_table_level = 0;
+  CHECK(!eval(state, "BCS_ChobiCondition_FamTableLevel"));
+
+  // Explicit Op without Value still uses Value=1.
+  state.search.remain_life = 1;
+  CHECK(eval(state, "BCS_ChobiCondition_RemainLife",
+             props({{"Op", "ECBS_CompareOp::GreaterOrEqual"}})));
+  CHECK(!eval(state, "BCS_ChobiCondition_RemainLife",
+              props({{"Op", "ECBS_CompareOp::Less"}})));
+}
+
 TEST_CASE("event_conditions.bnegate_is_applied_by_vm_only") {
   er::RuntimeState state = er::make_runtime_state();
   state.search.game_level = 3;

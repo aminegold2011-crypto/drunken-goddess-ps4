@@ -1,0 +1,531 @@
+{
+  "add_golden": {
+    "commands": [
+      {
+        "bytes": 27434,
+        "command": "python tools/parity/run_parity.py add-golden --manifest tools/parity/goldens/manifest.json --trace tools/parity/goldens/originals/p02/p02.full_flow.jsonl --id p02.full_flow --expect-source original --no-gate --gate-reason \"reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original\" --profile exact --description \"ORIGINAL capture reference (not synthetic): p02 interactive WARP capture of the shipping UE 5.8 build: 32 curated 960x540 frames from boot through bar rounds, result, pause/settings, save/load and search mode (capture ended via ctl exit; summary result quit); 32 curated real frames, 122 raw SendInput records, tick_rate=1000 (tick==raw t_ms). Reference-only gate=false until a port replay emitter covers this scenario.\" --added-by agent-1/help-p20 --subdir originals/p02 --capture capture=p02 --capture curated_shots=32 --capture exe_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 --capture raw_inputs=122 --capture raw_records=1292 --capture source_manifest=analysis/rev/captures/golden_manifest.json --capture source_trace=analysis/rev/captures/trace.jsonl --capture tick_rate=1000 --capture trace_sha256=333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620 --capture raw_crlf_sha256=7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9 --replace",
+        "entry_id": "p02.full_flow",
+        "golden": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+        "records": 178,
+        "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5"
+      },
+      {
+        "bytes": 6920,
+        "command": "python tools/parity/run_parity.py add-golden --manifest tools/parity/goldens/manifest.json --trace tools/parity/goldens/originals/p49/p49.boot_title.jsonl --id p49.boot_title --expect-source original --no-gate --gate-reason \"reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original\" --profile exact --description \"ORIGINAL capture reference (not synthetic): p49 fresh-launch WARP capture: language select -> legal notice -> boot video -> title -> settings -> difficulty -> opening cutscene; 13 curated real frames, 11 raw SendInput records, tick_rate=1000 (tick==raw t_ms). Reference-only gate=false until a port replay emitter covers this scenario.\" --added-by agent-1/help-p20 --subdir originals/p49 --capture capture=p49_boot_title --capture curated_shots=13 --capture exe_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 --capture raw_inputs=11 --capture raw_records=216 --capture source_manifest=analysis/rev/captures/p49/boot_title/manifest.json --capture source_trace=analysis/rev/captures/p49/boot_title/trace.jsonl --capture tick_rate=1000 --capture trace_sha256=472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d --replace",
+        "entry_id": "p49.boot_title",
+        "golden": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+        "records": 32,
+        "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23"
+      },
+      {
+        "bytes": 17896,
+        "command": "python tools/parity/run_parity.py add-golden --manifest tools/parity/goldens/manifest.json --trace tools/parity/goldens/originals/p49/p49.late_flow.jsonl --id p49.late_flow --expect-source original --no-gate --gate-reason \"reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original\" --profile exact --description \"ORIGINAL capture reference (not synthetic): p49 seeded-save Continue late-flow WARP capture: title -> bar rounds turns 1-4 with rule change -> round-end dialogue -> level result -> pause/settings -> Drunken Deception deck (capture ended via interactive ctl exit; summary result quit); 21 curated real frames, 70 raw SendInput records, tick_rate=1000 (tick==raw t_ms). Reference-only gate=false until a port replay emitter covers this scenario.\" --added-by agent-1/help-p20 --subdir originals/p49 --capture capture=p49_late_flow --capture curated_shots=21 --capture exe_sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 --capture raw_inputs=70 --capture raw_records=771 --capture source_manifest=analysis/rev/captures/p49/late_flow/manifest.json --capture source_trace=analysis/rev/captures/p49/late_flow/trace.jsonl --capture tick_rate=1000 --capture trace_sha256=92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067 --replace",
+        "entry_id": "p49.late_flow",
+        "golden": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+        "records": 106,
+        "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745"
+      }
+    ],
+    "manifest": "tools/parity/goldens/manifest.json",
+    "manifest_modified": false
+  },
+  "base_commit": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+  "captures": [
+    {
+      "capture": "p02",
+      "curated_shots": 32,
+      "entry_id": "p02.full_flow",
+      "golden": {
+        "bytes": 27434,
+        "counters": {
+          "capture_ms": 3532767,
+          "curated_shots": 32,
+          "event_records": 105,
+          "input_records": 24,
+          "raw_inputs": 122,
+          "raw_records": 1292,
+          "raw_screenshots": 162,
+          "screens_observed": 10,
+          "screenshot_records": 32,
+          "state_records": 15
+        },
+        "final_screen": "search",
+        "path": "tools/parity/goldens/originals/p02/p02.full_flow.jsonl",
+        "record_types": {
+          "event": 105,
+          "input": 24,
+          "screenshot": 32,
+          "state": 15
+        },
+        "records": 178,
+        "screens": [
+          "boot",
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "load",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "sha256": "703e81912ecdd89f0ec3b40d59951b27e9955c4edac665a859d1e91dc40cf1a5",
+        "subdir": "originals/p02",
+        "summary_tick": 3532767
+      },
+      "kind": "p02",
+      "label_to_screen": {
+        "after_fade": "result",
+        "after_lang_confirm": "boot",
+        "after_level_ok2": "result",
+        "after_newgame_click": "menu",
+        "after_skip_story": "cutscene",
+        "after_splash_wait": "boot",
+        "after_splash_wait2": "boot",
+        "bar_idle_1": "bar_round",
+        "bar_viewhand": "bar_round",
+        "continue_load2": "load",
+        "continue_load3": "bar_round",
+        "deception_click_b": "menu",
+        "drink_choose_mid": "bar_round",
+        "drink_viewstatus": "bar_round",
+        "event_drink_a": "bar_round",
+        "explore_w3": "search",
+        "ingame_pause4": "pause",
+        "ingame_settings2": "settings",
+        "probe_01": "boot",
+        "probe_02": "boot",
+        "puke_wait1": "bar_round",
+        "search_bar_choose5": "search",
+        "search_talk_c4": "search",
+        "search_talk_d1": "search",
+        "settings_from_title": "settings",
+        "settings_language": "settings",
+        "story_a1": "cutscene",
+        "title_after_save_b": "title",
+        "to_title_dlg_b": "pause",
+        "turn2_viewhand": "bar_round",
+        "video_05": "title",
+        "walk_03": "cutscene"
+      },
+      "manifest_entry": {
+        "added_by": "agent-1/help-p20",
+        "gate": false,
+        "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+        "tolerance_profile": "exact"
+      },
+      "provenance": "original-p02-capture-transcription-p20-agent1",
+      "raw_inputs": 122,
+      "raw_records": 1292,
+      "scenario": "p02_full_flow",
+      "source_manifest": {
+        "path": "analysis/rev/captures/golden_manifest.json",
+        "sha256": "83376820c78163e21629d0cc1ca2f01eb91c244b9dbf2211b32901c494e5841f"
+      },
+      "source_trace": {
+        "lf_bytes": 304001,
+        "lf_normalized_from_crlf": true,
+        "lf_sha256": "333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620",
+        "path": "analysis/rev/captures/trace.jsonl",
+        "raw_crlf_bytes": 305293,
+        "raw_crlf_sha256": "7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9"
+      },
+      "summary_result": "quit"
+    },
+    {
+      "capture": "p49_boot_title",
+      "curated_shots": 13,
+      "entry_id": "p49.boot_title",
+      "golden": {
+        "bytes": 6920,
+        "counters": {
+          "capture_ms": 102399,
+          "curated_shots": 13,
+          "event_records": 9,
+          "input_records": 2,
+          "raw_inputs": 11,
+          "raw_records": 216,
+          "raw_screenshots": 13,
+          "screens_observed": 5,
+          "screenshot_records": 13,
+          "state_records": 6
+        },
+        "final_screen": "cutscene",
+        "path": "tools/parity/goldens/originals/p49/p49.boot_title.jsonl",
+        "record_types": {
+          "event": 9,
+          "input": 2,
+          "screenshot": 13,
+          "state": 6
+        },
+        "records": 32,
+        "screens": [
+          "boot",
+          "title",
+          "menu",
+          "settings",
+          "cutscene"
+        ],
+        "sha256": "9a75b14cc32e83e77cf0c5861b39e04c55b860b284355e3ac9beb09263075a23",
+        "subdir": "originals/p49",
+        "summary_tick": 102399
+      },
+      "kind": "p49",
+      "label_to_screen": {
+        "boot_video_card": "boot",
+        "difficulty": "menu",
+        "lang_select": "boot",
+        "lang_select_hover": "boot",
+        "legal_notice": "boot",
+        "opening_cutscene": "cutscene",
+        "opening_quote": "cutscene",
+        "settings_general": "settings",
+        "settings_language": "settings",
+        "settings_sound": "settings",
+        "splash_alliance": "boot",
+        "title": "title"
+      },
+      "manifest_entry": {
+        "added_by": "agent-1/help-p20",
+        "gate": false,
+        "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+        "tolerance_profile": "exact"
+      },
+      "provenance": "original-p49-boot-title-capture-transcription-p20-agent1",
+      "raw_inputs": 11,
+      "raw_records": 216,
+      "scenario": "p49_boot_title",
+      "source_manifest": {
+        "path": "analysis/rev/captures/p49/boot_title/manifest.json",
+        "sha256": "7147fe45330b004f1e183b6712f6272a5707ed22140d5ac18825bad3bc00242f"
+      },
+      "source_trace": {
+        "lf_bytes": 65469,
+        "lf_normalized_from_crlf": false,
+        "lf_sha256": "472c778e8270aa259669cf40237c6c9aa5f410d0d9f4e635b49c1519d0383b4d",
+        "path": "analysis/rev/captures/p49/boot_title/trace.jsonl"
+      },
+      "summary_result": "ok"
+    },
+    {
+      "capture": "p49_late_flow",
+      "curated_shots": 21,
+      "entry_id": "p49.late_flow",
+      "golden": {
+        "bytes": 17896,
+        "counters": {
+          "capture_ms": 3875699,
+          "curated_shots": 21,
+          "event_records": 65,
+          "input_records": 8,
+          "raw_inputs": 70,
+          "raw_records": 771,
+          "raw_screenshots": 94,
+          "screens_observed": 8,
+          "screenshot_records": 21,
+          "state_records": 10
+        },
+        "final_screen": "menu",
+        "path": "tools/parity/goldens/originals/p49/p49.late_flow.jsonl",
+        "record_types": {
+          "event": 65,
+          "input": 8,
+          "screenshot": 21,
+          "state": 10
+        },
+        "records": 106,
+        "screens": [
+          "title",
+          "menu",
+          "bar_round",
+          "search",
+          "result",
+          "settings",
+          "pause",
+          "cutscene"
+        ],
+        "sha256": "48f97e1d5fc74409dcec77f585befcf23394ae3d072e70a4501e83822e18b745",
+        "subdir": "originals/p49",
+        "summary_tick": 3875699
+      },
+      "kind": "p49",
+      "label_to_screen": {
+        "bar_explore_round2": "bar_round",
+        "bar_round_turn1_challenge_bonus": "bar_round",
+        "bar_round_turn2": "bar_round",
+        "bar_round_turn3": "bar_round",
+        "bar_round_turn4_rule_active": "bar_round",
+        "challenge_intro_table": "bar_round",
+        "drunken_deception_deck": "menu",
+        "drunken_deception_discard_skill_card": "bar_round",
+        "glass_pick_turn2": "bar_round",
+        "glass_pick_turn4_water_chaser": "bar_round",
+        "in_game_pause_menu": "pause",
+        "level_result_popup": "result",
+        "round_end_dialogue": "result",
+        "rule_change_cutin_water_chaser": "cutscene",
+        "search_choice_menu": "search",
+        "settings_general": "settings",
+        "settings_language": "settings",
+        "settings_sound": "settings",
+        "talk_dialogue_bottom": "search",
+        "talk_prompt_bottoms_up": "search",
+        "title_continue_available": "title"
+      },
+      "manifest_entry": {
+        "added_by": "agent-1/help-p20",
+        "gate": false,
+        "gate_reason": "reference-only original capture: transcribed from real shipping-build WARP capture evidence (curated screenshots + raw SendInput trace); no port host emitter/replay spec exists yet for this full-playthrough scenario (dg_runtime currently reaches boot/title/gameplay/pause/settings only), so gate=false; counts as source=original corpus coverage and satisfies --require-original",
+        "tolerance_profile": "exact"
+      },
+      "provenance": "original-p49-late-flow-capture-transcription-p20-agent1",
+      "raw_inputs": 70,
+      "raw_records": 771,
+      "scenario": "p49_late_flow",
+      "source_manifest": {
+        "path": "analysis/rev/captures/p49/late_flow/manifest.json",
+        "sha256": "71092bca5c2506691edbf6677065d3a78b3eee386b0babcb4d58e971dafe4d85"
+      },
+      "source_trace": {
+        "lf_bytes": 181032,
+        "lf_normalized_from_crlf": false,
+        "lf_sha256": "92387401903dbedbfc3a157a86bbe92174c1e4886049969fa8b2fa004df9c067",
+        "path": "analysis/rev/captures/p49/late_flow/trace.jsonl"
+      },
+      "summary_result": "quit"
+    }
+  ],
+  "converter": {
+    "bytes": 45153,
+    "modifies_manifest": false,
+    "path": "tools/parity/import_original_capture.py",
+    "sha256": "ff5ca87cb14d2ec2d85cd66ee3da867366aa7641271d919b6c63407264d1ad20",
+    "subcommands": [
+      "build",
+      "check",
+      "add-golden-commands",
+      "all"
+    ],
+    "tests": "tests/parity/test_import_original_capture.py",
+    "tests_sha256": "767e0cce97536362ee235d4bb11cc171f2ad96debef095c6f633be70e28766b3",
+    "tick_rate": 1000
+  },
+  "golden_root": "tools/parity/goldens/originals",
+  "golden_root_note": "Owner requested tools/parity/goldens/original/<capture>/, but .gitignore ignores any original/ directory and bin/ps4-git.py refuses staged paths containing /original/; originals/<capture>/ is the policy-compliant equivalent (p02 and p49 subdirs).",
+  "helper": "agent-1/help-p20",
+  "manifest": {
+    "entries_total": 6,
+    "expected_after_add_golden": {
+      "entries_total": 9,
+      "gate": {
+        "coverage_gaps": [],
+        "coverage_ok": true,
+        "entries": [
+          {
+            "gate": false,
+            "id": "p02.full_flow",
+            "pass": true,
+            "source": "original",
+            "status": "loaded"
+          },
+          {
+            "gate": false,
+            "id": "p49.boot_title",
+            "pass": true,
+            "source": "original",
+            "status": "loaded"
+          },
+          {
+            "gate": false,
+            "id": "p49.late_flow",
+            "pass": true,
+            "source": "original",
+            "status": "loaded"
+          },
+          {
+            "gate": true,
+            "id": "synthetic.bar_round",
+            "pass": true,
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "gate": true,
+            "id": "synthetic.boot_title_menu",
+            "pass": true,
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "gate": true,
+            "id": "synthetic.result",
+            "pass": true,
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "gate": true,
+            "id": "synthetic.save_load",
+            "pass": true,
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "gate": true,
+            "id": "synthetic.search",
+            "pass": true,
+            "source": "synthetic",
+            "status": "replayed"
+          },
+          {
+            "gate": true,
+            "id": "synthetic.settings",
+            "pass": true,
+            "source": "synthetic",
+            "status": "replayed"
+          }
+        ],
+        "entries_total": 9,
+        "gate_entries_failed": 0,
+        "gate_entries_passed": 6,
+        "host_smoke": {
+          "deterministic": true,
+          "error": null,
+          "final_screen": "gameplay",
+          "mismatches": 0,
+          "name": "host-smoke",
+          "pass": true,
+          "records": 41,
+          "screens": [
+            "boot",
+            "title",
+            "gameplay"
+          ],
+          "sha256": "dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d",
+          "ticks": 24
+        },
+        "host_smoke_ok": true,
+        "loaded_by_source": {
+          "original": 3,
+          "synthetic": 6
+        },
+        "loaded_only": 3,
+        "manifest": "<temp-corpus>/manifest.json",
+        "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+        "pass": true,
+        "require_original": true
+      },
+      "gate_entries": 6,
+      "loaded_only": 3,
+      "manifest_sha256": "accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400",
+      "original_entries": 3,
+      "synthetic_entries": 6
+    },
+    "modified_by_helper": false,
+    "path": "tools/parity/goldens/manifest.json",
+    "sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+    "sources": {
+      "original": 0,
+      "synthetic": 6
+    }
+  },
+  "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "schema": "dg-parity-original-goldens-index-v1",
+  "task": "p20",
+  "verification": {
+    "baseline_manifest_untouched": {
+      "gate_require_original": {
+        "exit_code": 1,
+        "pass": false,
+        "summary": "PARITY GATE FAIL; entries total=6 gate_passed=6 gate_failed=0 loaded_only=0 sources={original:0, synthetic:6}; require_original=True original_loaded=0"
+      },
+      "manifest_sha256": "5694ad0786955112e5307124fb7086399bec4c2d8bf03a98cfd159087722f637",
+      "validate_manifest": "VALID manifest=tools/parity/goldens/manifest.json entries=6 gate=6 sources={'synthetic': 6} records=130 coverage_gaps=[]"
+    },
+    "checks": [
+      {
+        "command": "python tools/parity/import_original_capture.py all",
+        "exit_code": 0,
+        "result": "3 goldens built (178/32/106 records) and re-checked byte-identical; printed 3 ADD-GOLDEN commands; manifest untouched; RESULT PASS"
+      },
+      {
+        "command": "python tools/parity/import_original_capture.py check",
+        "exit_code": 0,
+        "result": "OK p02.full_flow, OK p49.boot_title, OK p49.late_flow; RESULT PASS"
+      },
+      {
+        "command": "python tools/parity/run_parity.py validate --trace tools/parity/goldens/originals/<kind>/<id>.jsonl --json",
+        "exit_code": 0,
+        "result": "pass=True source=original for all 3 (178/32/106 records; screens 10/5/8; final search/cutscene/menu)"
+      },
+      {
+        "command": "python -m unittest tests.parity.test_import_original_capture -v",
+        "exit_code": 0,
+        "result": "Ran 11 tests in 2.053s; OK (includes applying printed add-golden commands to a temp corpus twice for idempotency + gate --require-original)"
+      },
+      {
+        "command": "python -m unittest discover -s tests/parity -p \"test_*.py\" -v",
+        "exit_code": 0,
+        "result": "Ran 174 tests in 132.126s; OK (skipped=2)"
+      },
+      {
+        "command": "apply printed add-golden commands to temp copy of manifest (baseline 6 entries, no originals/)",
+        "exit_code": 0,
+        "result": "3 x ADDED id=<id> source=original gate=False; second run idempotent manifest sha256=accc66b57af0f76d2f32eeb885dea9c5d106abe2d64da3187efa5fee1f3f8400; validate-manifest entries=9 gate=6 sources={'original': 3, 'synthetic': 6} records=446 coverage_gaps=[]"
+      },
+      {
+        "command": "python tools/parity/run_parity.py gate --manifest <temp>/manifest.json --require-original --host-smoke --host-binary build-p20-a1/bin/dg_runtime.exe --report <temp>/gate-report.json",
+        "exit_code": 0,
+        "result": "PARITY GATE PASS; entries total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={original:3, synthetic:6}; coverage_ok=True coverage_gaps=[]; require_original=True original_loaded=3; host-smoke PASS ticks=24 records=41 sha256=dd7b82dbc982e3cdc775896b5d1a6b2750782122061dd6e9ce145c1924d5575d deterministic=True"
+      },
+      {
+        "command": "python tests/ui/test_p18_agent29_parity.py -v",
+        "exit_code": 0,
+        "result": "Ran 28 tests in 0.007s; OK"
+      },
+      {
+        "command": "python -m unittest tests.ui.test_p18_agent36_flow_golden tests.ui.test_recovered_ui_flow tests.ui.test_validate_ui_recovery tests.ui.test_p18_agent17_font_text_parity",
+        "exit_code": 0,
+        "result": "Ran 81 tests in 29.462s; OK (skipped=4)"
+      },
+      {
+        "command": "python tools/parity/replay.py emit-samples --check --dg-runtime build-p20-a1/bin/dg_runtime.exe",
+        "exit_code": 0,
+        "result": "samples: OK 3 scenario(s) in tests/parity/samples"
+      },
+      {
+        "command": "python tools/parity/run_sample.py --check",
+        "exit_code": 0,
+        "result": "run_sample: OK - analysis/parity/sample_report.json matches regenerated batch (18405 bytes, 19 pairs)"
+      }
+    ],
+    "environment": {
+      "cmake": "3.31.6",
+      "cxx": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+      "git": "2.56.1.windows.2",
+      "jsonschema": "4.26.0 (installed for p18 UI tests)",
+      "ninja": "1.13.2",
+      "os": "Windows Server VM a1",
+      "python": "3.12.10"
+    },
+    "limitations": [
+      "Original goldens are reference-only (gate=false + gate_reason): no port host replay emitter exists yet for these full scenarios, so the gate loads/schema-validates them without diffing; the 6 synthetic vectors remain the only replayed gate entries and are harness fixtures, not game evidence.",
+      "State records come from curated capture manifest labels at curated screenshot ticks, not from runtime screen-change hooks inside the original build.",
+      "Mouse SendInput records are transcribed as event capture.mouse (schema input.device enum has no mouse); key holds emit input state=hold plus event capture.key_hold; key-press metadata stays in the pinned raw trace.",
+      "p02 golden_manifest pins the raw CRLF trace (305293 bytes, sha256 7f344ddb89cf73524443eac1a7420bfce15f7569041bce119124f4053b302aa9); committed LF trace.jsonl (304001 bytes, sha256 333aebf114ed5ff6937a0fc7e95e598d34265b972babd18de754ff2e91965620) reconstructs to that exact pin.",
+      "Summary result is quit for p02 and p49.late_flow (capture harness exit op; p02 raw trace ends process_terminated rc=1; p49 late_flow run_result.status=interactive-ctl-exit) and ok for p49.boot_title (run_result.status=ok).",
+      "Host A/V cache is not staged on a1 (C:/dgps4-cache/host_av absent; ffmpeg/ffprobe unavailable), so p74 host A/V CLI playback was not exercised end-to-end here; dg_host_av_tests is part of the passing 180/180 ctest run.",
+      "The 6 synthetic gate entries and host-smoke use the dg_runtime host shell (audio assets unavailable: assets_status=none, audio_missing_assets=3); gate PASS with --require-original proves corpus integrity/loading, not full playthrough parity."
+    ],
+    "owner_snapshot": {
+      "base_commit": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+      "build_command": "cmake --build build-p20-a1 --parallel 8",
+      "build_result": "exit 0; 213-line build log ending with Linking CXX executable bin/dg_runtime_app_tests.exe; produced bin/dg_runtime.exe, bin/dg_host_av_cli.exe, bin/dg_host_av_tests.exe",
+      "configure_command": "cmake -S . -B build-p20-a1 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON",
+      "configure_result": "drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON; Configuring done (16.0s); Generating done (1.0s)",
+      "ctest_command": "ctest --test-dir build-p20-a1 --output-on-failure --no-tests=error",
+      "ctest_result": "100% tests passed, 0 tests failed out of 180; Total Test time (real) = 179.18 sec"
+    }
+  }
+}

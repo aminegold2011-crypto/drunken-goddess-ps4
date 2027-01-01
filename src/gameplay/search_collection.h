@@ -1,29 +1,30 @@
-// Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
-// mechanics (task g03).
+// Drunken Goddess Reflux PS4 port - recovered search-mode and collection rules
+// (p06 U01-U21; originally scaffolded as task g03).
 //
-// This module turns the evidence delivered by b10 (search mode and collection
-// research) and b02 (typed DataAsset census / extraction) into executable,
-// host-testable rules:
+// This module implements the recovered search/collection rules over the
+// extracted DataAssets:
 //   * catalog of the extracted search-relevant DataAssets (souls, interact
 //     points, map actors, key items, tips, game levels, search rules, drinks);
 //   * search-mode state model and completion tracking;
 //   * SearchControls evaluation from the IMC_Search mapping table and
 //     DT_TargetPreset_Interact targeting filters;
 //   * interact-object availability, contextual action text and script dispatch;
-//   * soul eligibility / offers / draw pool / acquisition effects / rejection;
-//   * reconstructed event-script flows (search entry, stool, fam talk, bar
+//   * soul eligibility (0x144e2f600) / native draw (0x144e2c080,
+//     0x144e2a3f0) / acquisition (0x144e293e0) / rejection;
+//   * recovered event-script flows (search entry, stool, fam talk, bar
 //     drink and talk-case selection, paintings, rabbits, fam room, door to bar,
 //     tips, key items, key-soul acquisition);
-//   * level progression (advance condition, key item loss/return, win counts).
+//   * level progression (advance condition 0x144e2e820, key item loss/return,
+//     win counts).
 //
 // Evidence conventions:
-//   * Confirmed  - typed field values from analysis/gameplay/extracted/data/*.json
-//                  (b02/e08) or serialized commands/actors reported verbatim by b10.
+//   * Confirmed  - recovered native rule/predicate (exe address and vectors in
+//                  docs/gameplay/search_rules_recovered.md) or typed field
+//                  values from analysis/gameplay/extracted/data/*.json.
 //   * High       - direct projection of verified fields/commands with a simple
 //                  derived mapping (for example fixed-spot soul -> mirror spot).
-//   * Medium     - reference semantics where a script predicate's internals are
-//                  Blueprint/native but its call sites are verified (documented in
-//                  unresolved_mechanics() and replaceable via RuleHooks).
+//   * Medium     - reference semantics bounded by a documented caveat/blocker
+//                  (unresolved_mechanics()) and replaceable via RuleHooks.
 //   * Low/Blocked- ambiguous mechanics isolated behind hooks or reported only.
 //
 // Every emitted SearchEvent carries a rule_id documented in evidence_table();
@@ -35,6 +36,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -92,6 +94,9 @@ struct DrinkDef {
   bool is_special = false;
   bool draw_only_by_transform = false;
   bool alcohol_follows_bartender = false;
+  // Native data asset +0x30 bIsEnabled (C02 0x144dcdac0 filter). Data assets
+  // in the shipped catalog are enabled unless explicitly disabled.
+  bool enabled = true;
 };
 
 struct WeightedSkillCandidate {
@@ -112,6 +117,10 @@ struct SoulConditionDef {
   std::vector<std::string_view> required_soul_ids;
   int required_unlocked_special_drink_count = 0;
   std::string_view required_tip_id;
+  // Native eligibility 0x144e2f600 fields (p06 U04).
+  int min_phase = 0;             // soul+0x120
+  bool required_flag = false;    // soul+0x138 (FinalFlagSatisfied lookup)
+  bool final_level_gate = false; // soul+0x198 (blocks when HasFinalLevelFlag)
 };
 
 struct SoulAcquireEffectDef {
@@ -145,6 +154,12 @@ struct SoulDef {
   std::string_view asset_name;
   std::string_view soul_id;
   SoulCategory category = SoulCategory::Unknown;
+  // Native byte soul+0x30 (p06 U04). Catalog entries default enabled.
+  bool enabled = true;
+  // Native gate 0x144e36370(soul+0x1d8): true suppresses appending the soul to
+  // the pending-next-round spawn list (soul+0x108). Default struct values make
+  // the gate true; set false to model a soul that appends.
+  bool suppress_pending_next_round = true;
   std::string_view name_key;
   std::string_view description_main_key;
   std::string_view description_sub_key;
@@ -284,15 +299,17 @@ struct TargetingPresetDef {
 };
 
 struct PlayerSearchDefaults {
-  double max_walk_speed = 0.0;
+  double max_walk_speed = 0.0; // BP CharacterMovement CDO base = 105
+  double move_speed = 0.0;     // Data_PlayerSearch MoveSpeed = 280.0f (0x438c0000, U13)
+  double camera_rotation_speed_rate = 0.0; // Data_PlayerSearch = 1.5f (0x3fc00000, U13)
   double capsule_half_height = 0.0;
   double camera_relative_z = 0.0;
   double spotlight_outer_cone_angle = 0.0;
   double spotlight_attenuation_radius = 0.0;
   double spotlight_intensity = 0.0;
   bool is_won_cdo = true; // BP_Player_Search CDO "Is Won"
-  bool data_move_speed_known = false;              // Data_PlayerSearch float not decoded
-  bool data_camera_rotation_speed_rate_known = false;
+  bool data_move_speed_known = false;              // recovered: true (U13)
+  bool data_camera_rotation_speed_rate_known = false; // recovered: true (U13)
   std::string_view ui_class;
   std::string_view data_asset;
 };
@@ -345,8 +362,8 @@ struct SearchState {
   bool demo_build = false;  // DemoBuild()
 
   // Room / conversation context.
-  bool fam_in_room = false;           // FamInRoom()
-  bool player_in_fam_room = false;    // SetPlayerInFamRoom / inside LV_Sandbox_SearchMode_Fam
+  bool fam_in_room = false;           // FamInRoom() progress+0x25c (SetFamInRoom, U06)
+  bool player_in_fam_room = false;    // SetPlayerInFamRoom writes sm+0x210 (U06)
   bool fam_room_morning_talk = false; // FamRoomMorningTalk()
   bool bar_drink_used = false;        // BarDrinkUsed()
   int bar_drink_count = 0;
@@ -359,19 +376,31 @@ struct SearchState {
   int challenge_rounds_advanced = 0;
   int game_level = 1; // 1..5 (DA_GameLevel_01..05)
   int current_round_index = 0;
+  int cleared_round_index = 0; // ClearedRound progress+0x270 (p06 U15/U20)
   int fam_table_level = 0; // copied from current round; free-form for Challenge mode
   int level_win_count = 0;
   int remain_life = 0;
+  int search_phase = 0;         // phase input for eligibility 0x144e2f600
+  bool final_flag_satisfied = false; // FinalFlagSatisfied query
+  bool final_level_flag = false;     // HasFinalLevelFlag(progress)
+  bool skip_next_search_cost_reduction = false; // sm+0x159
 
   // Inventory / collection.
   int coins = 0;
   int total_rabbit_coins = 0;
-  int search_available_count = 0; // exposed counter; semantics unresolved (U09)
+  int search_available_count = 0; // current search count (sm+0x78, may go negative)
   std::vector<int> unlocked_drinks;
   std::vector<std::string_view> owned_key_items;
   std::vector<std::string_view> ever_acquired_key_items;
-  std::vector<std::string_view> owned_souls;
+  std::vector<std::string_view> owned_souls; // derived view: acquired count > 0
   std::vector<std::string_view> ever_acquired_souls;
+  // Native sparse acquired-count map soul+0x78 (int32 counts, may be negative).
+  std::vector<std::pair<std::string_view, int>> acquired_soul_counts;
+  // Native pending-next-round spawn list (+0x108) and recent list (+0x118, cap 5).
+  std::vector<std::string_view> pending_next_round_soul_ids;
+  std::vector<std::string_view> recent_acquired_soul_ids;
+  // Native transient KeyItemsReturnedThisWin (+0xe8), excluded from save-owned keys.
+  std::vector<std::string_view> key_items_returned_this_win;
   std::vector<std::string_view> acquired_tips;
   std::vector<std::string_view> seen_paintings;
   std::vector<std::string_view> enabled_spots_override;
@@ -384,6 +413,8 @@ struct SearchState {
   bool has_tip(std::string_view id) const;
   bool owns_key_item(std::string_view key_item_id) const;
   bool ever_had_key_item(std::string_view key_item_id) const;
+  int acquired_soul_count(std::string_view soul_id) const;
+  void set_acquired_soul_count(std::string_view soul_id, int count);
   bool owns_soul(std::string_view soul_id) const;
   bool ever_had_soul(std::string_view soul_id) const;
   bool owns_drink(int drink_id) const;
@@ -481,23 +512,409 @@ std::string describe_events(const std::vector<SearchEvent>& events);
 // FNV-1a 64-bit digest over (type, rule_id bytes, a, b, c).
 std::uint64_t hash_event_log(const std::vector<SearchEvent>& events);
 
-// RNG boundary: the original game's RNG algorithm is unknown (U02); this host
-// policy (SplitMix64) is deterministic for tests/replays only.
+// Native draw RNG (p06 U02, DrawSearchAssignments 0x144e2c080 at 0x144e2c9a8):
+//   new  = (old * 0x0BB38435 + 0x3619636B) mod 2^32
+//   frac = float32((new >> 9) | 0x3F800000) - 1.0f
+//   idx  = trunc(frac * n)
+// Only seed_pair+4 evolves; bound <= 0 returns 0 without advancing.
+class NativeLcg32 {
+ public:
+  explicit NativeLcg32(std::uint32_t seed = 0) : state_(seed) {}
+  std::uint32_t index(std::uint32_t bound);
+  std::uint32_t state() const { return state_; }
+  void set_state(std::uint32_t state) { state_ = state; }
+
+ private:
+  std::uint32_t state_ = 0;
+};
+
 class RandomSource {
  public:
   virtual ~RandomSource() = default;
   virtual std::uint32_t uniform(std::uint32_t bound) = 0; // [0, bound), bound > 0
 };
 
+// Host wrapper over the recovered native LCG. uniform(bound) == index(bound).
+// next_u64() retains the legacy SplitMix64 stream only for host-only tests
+// that explicitly request it; no recovered rule consumes next_u64().
 class DeterministicRng final : public RandomSource {
  public:
   explicit DeterministicRng(std::uint64_t seed);
   std::uint32_t uniform(std::uint32_t bound) override;
-  std::uint64_t next_u64();
+  std::uint32_t state() const { return lcg_.state(); }
+  void set_state(std::uint32_t state) { lcg_.set_state(state); }
+  std::uint64_t next_u64(); // SplitMix64 host-only test policy (not native)
 
  private:
-  std::uint64_t state_;
+  NativeLcg32 lcg_;
+  std::uint64_t split_state_;
 };
+
+// ---------------------------------------------------------------------------
+// Native recovered-rule entry points (p06; independent of catalog string ids)
+// ---------------------------------------------------------------------------
+
+// Native drink element consumed by 0x144dcdac0 (progress UnlockedDrinks
+// TArray element pointer -> BCS_DrinkDataAsset fields).
+struct NativeDrinkElement {
+  bool present = true;                 // false models a null element pointer
+  int drink_id = 0;                    // +0x34 DrinkID (TSet key is low 32 bits)
+  bool enabled = true;                 // +0x30 bIsEnabled
+  bool is_special = true;              // +0x48 bIsSpecial
+  bool draw_only_by_transform = false; // +0x49 bDrawOnlyByTransform
+};
+// 0x144dcdac0: distinct valid special-drink count; null/disabled/non-special/
+// transform-only elements are skipped and keys collide on the low 32 bits.
+int native_count_unique_special_drinks(const std::vector<NativeDrinkElement>& drinks);
+
+// Eligibility predicate 0x144e2f600 (p06 U04 / C02/B01 closed).
+// Field names recovered from reflected descriptors (agent-2 C1-C4):
+//   +0x108 MinGameLevel, +0x110/+0x118 AllowedGameLevels,
+//   +0x120 RequiredLevelWinCount (compared to the phase/win-count arg r9d),
+//   +0x124 RequiredUnlockedSpecialDrinkCount,
+//   +0x128/+0x130 RequiredSoulIDs, +0x138 RequiredTipID (FName),
+//   +0x198 AcquireEffect.GrantKeyItems.Num().
+struct NativeEligibilityObject {
+  bool enabled = true;      // soul+0x30
+  int category = 0;         // soul+0x3c: only exact byte 1 (Unique) bypasses owned
+  int min_level = 0;        // soul+0x108 MinGameLevel
+  std::vector<int> stage_list; // soul+0x110/+0x118 AllowedGameLevels
+  int min_phase = 0;        // soul+0x120 RequiredLevelWinCount (p06 name)
+  std::vector<std::uint64_t> required_soul_ids; // soul+0x128/+0x130
+  bool required_flag = false; // legacy p06 bool alias for RequiredTipID != 0
+  std::uint64_t required_tip_id = 0; // soul+0x138 RequiredTipID (FName)
+  bool final_gate = false;    // legacy p06 bool alias for grant_key_items_num != 0
+  int grant_key_items_num = 0; // soul+0x198 AcquireEffect.GrantKeyItems.Num()
+  bool challenge_gate = false; // legacy p06 bool alias for special drinks req == 1
+  int required_unlocked_special_drink_count = 0; // soul+0x124
+};
+
+struct NativeEligibilityInput {
+  int level = 0;           // r8d game level (progress+0x19c)
+  int phase = 0;           // r9d CurrentLevelWinCount (progress+0x274)
+  bool final_level_flag = false; // legacy p06 alias: challenge mode active
+  bool flag_satisfied = false;   // HasTipOrMemo(progress, RequiredTipID) result
+  int acquired_value = 0;  // raw int32 from acquired-count map (missing == 0 here)
+  std::map<std::uint64_t, int> required_soul_counts;
+  // C02 recovered inputs.
+  bool progress_present = true;      // player progress getter 0x144e2dc40 non-null
+  bool is_challenge_mode = false;    // IsChallengeMode(progress) 0x144e0c540
+  std::vector<NativeDrinkElement> unlocked_drinks; // progress+0x2e0/+0x2e8
+};
+
+struct NativeEligibilityOutcome {
+  bool eligible = false;
+  bool challenge_gate_blocked = false; // retained for p06 test compat; now always false
+  bool challenge_shortcut = false;     // IsChallengeMode shortcut taken
+  int unique_special_drink_count = 0;  // computed only when the +0x124 gate runs
+  const char* deny = "";               // first failing predicate, "" if eligible
+};
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject& object,
+                                                 const NativeEligibilityInput& input);
+// Null-object entry (native `test rdx, rdx; je false` at 0x144e2f630).
+NativeEligibilityOutcome native_soul_eligibility(const NativeEligibilityObject* object,
+                                                 const NativeEligibilityInput& input);
+
+// AcquireSoul 0x144e293e0 (p06 U04). The 52-byte gate at soul+0x1d8 suppresses
+// the pending-next-round append when it evaluates true.
+struct NativeAcquireGate {
+  float f0 = 1.0f;
+  int d4 = 0;
+  int d8 = 0;
+  int d12 = 0;
+  int d16 = 0;
+  int d48 = 0;
+  bool suppresses_pending() const;
+};
+
+struct NativeAcquireInput {
+  bool soul_present = true;
+  bool soul_enabled = true;
+  int category = 0;
+  int acquired_count_before = 0;
+  int required_coin_field = 0;
+  double multiplier = 1.0;
+  int coins_before = 0;
+  std::uint64_t soul_id = 0;
+  std::vector<std::uint64_t> recent_before;
+  NativeAcquireGate gate;
+};
+
+struct NativeAcquireOutput {
+  bool ok = false;
+  int coins_after = 0;
+  int required_coin = 0;
+  int map_count_after = 0;
+  std::vector<std::uint64_t> recent_ids_after;
+  std::vector<std::uint64_t> spawn_ids_after;
+  int broadcast_calls = 0;
+  bool set_coin_called = false;
+  int set_coin_old = 0;
+  int set_coin_arg = 0;
+  int set_coin_new = 0;
+};
+constexpr int kNativeRecentSoulCap = 5;
+constexpr int kNativeIntMax = 2147483647;
+int native_required_coin(int required_coin_field, double multiplier);
+NativeAcquireOutput native_acquire_soul(const NativeAcquireInput& input);
+
+// DrawSearchAssignments 0x144e2c080 / BuildSearchAssignments 0x144e2a3f0 (p06 U02).
+struct NativeDrawLevelData {
+  std::vector<std::uint8_t> bytes; // level+0x60/+0x68
+  int limit = 0;                   // level+0x58
+  int weight_cap = 0;              // level+0x5c
+};
+
+struct NativeDrawSpot {
+  std::uint64_t id = 0;
+  int category = 0;       // 0 -> pool A, else pool B
+  int weight = 0;
+  std::uint64_t group_key = 0; // pool A grouping (0 == own group)
+  int mode = 0;           // horizon/AppearOn mode
+  bool enabled = true;
+  int min_level = 0;
+  int min_phase = 0;
+  bool final_gate = false;    // legacy alias: grant_key_items_num != 0
+  std::uint64_t required_tip_id = 0; // soul+0x138 RequiredTipID
+  bool required_flag = false; // legacy alias: RequiredTipID != 0
+  int grant_key_items_num = 0; // soul+0x198 AcquireEffect.GrantKeyItems.Num()
+  bool challenge_gate = false; // legacy alias: required special drinks == 1
+  int required_unlocked_special_drink_count = 0; // soul+0x124
+  std::vector<int> stage_list;
+  std::vector<std::uint8_t> appear_on;
+  int appearon_flag = 0; // obj+0x140: nonzero excludes spot from pass 2
+  int acquired_count = 0;
+  std::vector<std::uint64_t> required_soul_ids;
+};
+
+struct NativeDrawInput {
+  std::uint32_t seed_state = 0;
+  std::uint8_t param3_byte = 0;
+  int level = 0;
+  int phase = 0;
+  bool final_level_flag = false;
+  bool flag_satisfied = false;
+  // C02 recovered eligibility context for spot predicates.
+  bool progress_present = true;
+  bool is_challenge_mode = false;
+  std::vector<NativeDrinkElement> unlocked_drinks;
+  NativeDrawLevelData level_data;
+  std::vector<NativeDrawSpot> spots;
+  std::map<std::uint64_t, int> acquired_soul_counts;
+  // C09: when valid, models the single CRT rand() result consumed by
+  // BuildSearchAssignments at 0x144e2a418; exposed via NativeBuildOutput.
+  bool crt_rand_value_valid = false;
+  std::uint32_t crt_rand_value = 0;
+};
+
+struct NativeDrawRecord {
+  std::uint32_t byte = 0;
+  std::uint64_t id = 0;
+  bool operator==(const NativeDrawRecord& other) const {
+    return byte == other.byte && id == other.id;
+  }
+};
+
+struct NativeDrawOutput {
+  std::vector<NativeDrawRecord> records;
+  std::uint32_t final_state = 0;
+};
+NativeDrawOutput native_draw_search_assignments(const NativeDrawInput& input);
+
+struct NativeBuildOutput {
+  std::vector<NativeDrawRecord> records;
+  std::vector<std::uint64_t> mapped_values;
+  std::uint32_t final_state = 0;
+  bool seed_pair_equal = true; // song+seed_pair both dwords set from rand()
+  int rand_calls = 1;
+  bool seed_pair_from_crt_rand = false; // input.crt_rand_value_valid was set
+  std::uint32_t seed_pair_dword0 = 0;
+  std::uint32_t seed_pair_dword1 = 0;
+};
+NativeBuildOutput native_build_search_assignments(
+    const NativeDrawInput& input, const std::map<std::uint64_t, std::uint64_t>& slot_values);
+
+// C09 / p06 U02: seed initialization 0x1444679b0 (fixed branch iff
+// -Deterministic or -FixedSeed; -UseFixedTimeStep alone only affects the
+// copied config byte [rbp+0x1a0]; fixed branch r15d is must-zero on every
+// path -> srand(0) and state 0; default branch uses two QPC low dwords),
+// GuardedRun 0x14132d4e0 (skips its QPC srand reseed iff global
+// 0x1488140b8 != 0), float stream 0x1411a4070
+// (state 0x14880857c, lower 23 bits as mantissa, v - truncf(v)), and the
+// Windows UCRT srand/rand LCG whose vectors were captured from ucrtbase.dll.
+struct NativeSeedInitInput {
+  bool deterministic = false;       // -Deterministic
+  bool use_fixed_time_step = false; // -UseFixedTimeStep
+  bool fixed_seed = false;          // -FixedSeed
+  std::uint32_t qpc1_low32 = 0;     // first QueryPerformanceCounter low dword
+  std::uint32_t qpc2_low32 = 0;     // second QueryPerformanceCounter low dword
+};
+struct NativeSeedInitOutput {
+  bool fixed_branch = false;           // Deterministic || FixedSeed
+  bool fixed_time_step_config = false; // copied [rbp+0x1a0] = Deterministic || UseFixedTimeStep
+  std::uint8_t fixed_flag_byte = 0;    // global 0x1488140b8 (1 fixed, 0 default)
+  std::uint32_t crt_srand_seed = 0;    // srand arg at 0x144468878
+  std::uint32_t float_stream_seed = 0; // 0x1411a40c0 arg -> 0x14880857c
+};
+NativeSeedInitOutput native_seed_init(const NativeSeedInitInput& input);
+
+struct NativeGuardedRunSeedOutcome {
+  bool qpc_srand_called = false;
+  std::uint32_t crt_srand_seed = 0;
+};
+NativeGuardedRunSeedOutcome native_guarded_run_seed(std::uint8_t fixed_flag_byte,
+                                                    std::uint32_t prior_srand_seed,
+                                                    std::uint32_t qpc_low32);
+
+class NativeFloatStream {
+ public:
+  explicit NativeFloatStream(std::uint32_t seed = 0);
+  std::uint32_t next_state();
+  float next_float();
+  std::uint32_t state() const { return state_; }
+  void set_state(std::uint32_t seed) { state_ = seed; }
+
+ private:
+  std::uint32_t state_ = 0;
+};
+float native_float_stream_fraction(std::uint32_t state);
+
+class NativeCrtRand {
+ public:
+  explicit NativeCrtRand(std::uint32_t seed = 1);
+  void seed(std::uint32_t seed) { state_ = seed; }
+  std::uint32_t next();
+
+ private:
+  std::uint32_t state_ = 1;
+};
+
+// Native search counter / alcohol rules (p06 U09).
+struct NativeAlcoholRule {
+  int alcohol_current = 0; // drinker status +0x124
+  int denominator = 5;     // rule +0x208 (SearchAvailableCountDenominator)
+  int max_search_count = 4; // rule +0x204 (MaxSearchAvailableCount)
+};
+
+struct NativeCounterOutcome {
+  bool skipped = false;
+  bool changed = false;
+  bool max_changed = false;
+  bool current_changed = false;
+  bool exhausted_changed = false;
+  int old_max = 0;
+  int new_max = 0;
+  int old_current = 0;
+  int new_current = 0;
+};
+// OnUpdateAlcohol 0x144e20da0. Guards: sm+0x1f2, sm+0x213 and drinker ready.
+NativeCounterOutcome native_on_update_alcohol(const NativeAlcoholRule& rule,
+                                              int& max_search_count, int& current_search_count,
+                                              bool flag_1f2 = false, bool flag_213 = false,
+                                              bool drinker_ready = true);
+// ReduceSearchCount 0x144e1b8d0 (no lower clamp; sm+0x159 skip-once flag).
+NativeCounterOutcome native_reduce_search_count(int& current_search_count,
+                                                bool& skip_next_cost_reduction);
+// ForceEndSearch / ClearSearchCount 0x144e1a020.
+NativeCounterOutcome native_clear_search_count(int& current_search_count);
+// CanResumeFromSave 0x144e181a0.
+bool native_can_resume_from_save(bool save_present, int save_version, bool in_progress);
+// ApproveLevelAdvance 0x144e29b80: sets soul+0x31a approval flag.
+void approve_level_advance(SearchState& state, int level);
+
+// U13 search character speed (Data_PlayerSearch values 280.0f / 1.5f).
+// QuantizeSearchSpeed 0x144db7d20: clamp to [min, min+steps*I], round-half-even
+// grid step /2, cap steps. Defaults min=50, max=130, interval=10.
+int native_quantize_search_speed(double q, int min_value = 50, int max_value = 130,
+                                 int interval = 10);
+struct NativeSearchSpeedOutcome {
+  float value = 0.0f;
+  std::uint32_t bits = 0;
+};
+// 0x144dc229d form: MaxWalkSpeed = 1.0f * base * (float32(pct) * 0.01f), all f32.
+NativeSearchSpeedOutcome native_search_speed(double base, int pct);
+
+// U17/U16 condition comparisons (0x14448d300 compare helper and ctor defaults).
+// Op 0..5 = ==, !=, <, <=, >, >=; invalid op returns false.
+bool native_compare_op(int op, int a, int b);
+// Propertyless condition defaults: Op=0 (Equal), Value=1.
+bool native_cond_default_compare(int current, int op = 0, int value = 1);
+bool native_cond_game_level(int current_level, int op = 0, int value = 1);
+bool native_cond_remain_life(int current, int op = 0, int value = 1);
+bool native_cond_result_index(int current_index, int op = 0, int value = 1);
+bool native_cond_challenge_bgm_level(int current, int op = 0, int value = 1);
+
+// U06 argument semantics for SetFamInRoom / SetPlayerInFamRoom.
+bool native_propertyless_bool_default(); // ctor default false
+struct NativeBoolWriteOutcome {
+  bool value = false;
+  bool mark_dirty = false;
+  bool broadcast = false;
+};
+// 0x144e12aa0: early-returns when prev == new (no write, mark or broadcast);
+// on change writes progress+0x25c, marks +0x41a=1 and broadcasts +0xb0 (if clean).
+NativeBoolWriteOutcome native_set_fam_in_room(bool prev, bool new_value);
+struct NativePlayerInFamRoomOutcome {
+  bool value = false;
+};
+// 0x144e200d0: writes byte[sm+0x210] directly.
+NativePlayerInFamRoomOutcome native_set_player_in_fam_room(bool new_value);
+
+// U10 challenge skip/advance (BCS_GameLevelDataAsset ctor 0x144de6870).
+struct NativeSkipOption {
+  int rounds = 0;
+  int cost = 0;
+};
+struct NativeChallengeRecord {
+  bool enabled = false;
+  int required_wins = 0;
+  bool has_skip_options = false; // false -> ctor-injected (5,400),(10,800)
+  std::vector<NativeSkipOption> skip_options;
+};
+struct NativeChallengeData {
+  int max_level = 0;
+  bool has_cur_level = false;
+  int cur_level = 0;
+  std::map<int, NativeChallengeRecord> records;
+};
+struct NativeChallengePlayer {
+  int level = 0;
+  int win_count = 0;
+  int coins = 0;
+};
+// 0x144e0a690 GetSkipCost: pair scan, -1 when missing.
+int native_get_skip_cost(const NativeChallengeRecord& record, int rounds);
+// Lookup uses cur_level when present, else max_level.
+int native_challenge_lookup_cost(const NativeChallengeData* data, int rounds);
+// 0x144e08170 CanAdvanceChallenge gates.
+bool native_can_advance_challenge(const NativeChallengePlayer& player,
+                                  const NativeChallengeData* data, int rounds);
+struct NativeAdvanceRoundsOutcome {
+  bool ok = false;
+  // "" on success, else the first failed native gate:
+  // no_data / max_level_le_1 / not_max_level / record_missing / disabled /
+  // cost_mismatch / win_plus_one_nonpositive / nonpositive_rounds /
+  // negative_cost / insufficient_coins / required_wins_nonpositive /
+  // exceeds_required_wins.
+  std::string_view reason;
+  int coins = 0;
+  int win_count = 0;
+  int level = 0;
+  int cleared_1dc = 0;
+  int cleared_1e0 = 0;
+  int touched_41a = 0;
+};
+// 0x144e13590 AdvanceChallengeRounds: inlines all CanAdvanceChallenge gates
+// (data, max_level>1, level==max_level, record, enabled, GetSkipCost(N)==cost_arg,
+// win+1>=1, N>0, cost>=0, coins>=cost, required_wins>0, (win+1)+N<=required_wins)
+// before mutating; on success deducts cost, adds N wins, clears +0x1dc/+0x1e0
+// and marks +0x41a=1. Rejects leave player untouched and set reason.
+NativeAdvanceRoundsOutcome native_advance_challenge_rounds(NativeChallengePlayer& player,
+                                                            const NativeChallengeData* data,
+                                                            int rounds, int cost_arg);
+// Map the generated DA_GameLevel_* catalog / SearchState onto the native view.
+NativeChallengeData make_native_challenge_data(const Catalog& catalog);
+NativeChallengePlayer make_native_challenge_player(const SearchState& state);
 
 // ---------------------------------------------------------------------------
 // Script references / UI message tokens
@@ -676,15 +1093,19 @@ struct RuleHooks {
   std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
       rabbit_reward_allowed;
 
-  // U05: RabbitHasMemo() source is not exported; reference = false.
+  // U05: RabbitHasMemo() recovered at 0x144d92640 -> 0x144e1a340 (runtime
+  // entries sm+0x200); host hook supplies the entry lookup result, default
+  // false when no runtime entry is modeled.
   std::function<bool(const InteractSpotDef& spot, const SearchState& state, bool reference)>
       rabbit_has_memo;
 
-  // U01/U03: CanResumeSearch() reference = state.suspended_search || state.search_active.
+  // U01: CanResumeSearch() host projection = state.suspended_search ||
+  // state.search_active; the native save predicate is native_can_resume_from_save.
   std::function<bool(const SearchState& state, bool reference)> can_resume_search;
 
-  // U10: AdvanceChallengeRounds policy. rounds_requested is 0 for "next round",
-  // 5 for the 5-ahead branch and 10 for the 10-ahead branch.
+  // U10: AdvanceChallengeRounds policy override. rounds_requested is 0 for
+  // "next round", 5/10 for the advance branches; the default policy uses the
+  // recovered ctor skip table (5 -> 400, 10 -> 800) and native mutation.
   std::function<ChallengeAdvancePolicy(const SearchState& state, int rounds_requested,
                                        const ChallengeAdvancePolicy& reference)>
       challenge_advance;
@@ -698,6 +1119,10 @@ struct RuleHooks {
   std::function<bool(const TargetCandidate& candidate, const InteractSpotDef& spot,
                      bool reference)>
       front_facing_ok;
+
+  // U04 (p06 D02/D05): effective soul cost rate (native 0x144e0ab30+0x40).
+  // Reference = 1.0; non-finite/negative values fall back to 1.0.
+  std::function<double(const SearchState& state, double reference)> soul_cost_multiplier;
 };
 
 // ---------------------------------------------------------------------------
@@ -948,7 +1373,7 @@ struct BarDrinkResult {
   int glass_drink_id = 10;
   bool already_used_before = false;
   int bar_drink_count = 0;
-  std::string_view unresolved_glass_label; // Base FText placeholder token from b10
+  std::string_view glass_label; // U16: literal "1" (sole Base FText source_string)
   std::vector<SearchEvent> events;
 };
 BarDrinkResult perform_bar_drink(const Catalog& catalog, SearchState& state);
@@ -1059,7 +1484,7 @@ ItemGetResult resolve_key_spot(const Catalog& catalog, const SearchState& state,
 
 struct DoorToBarResult {
   bool ok = false;
-  int remain_life_case = 0; // 0: ==0, 1: inferred ==1, 2: >=2
+  int remain_life_case = 0; // 0: ==0, 1: propertyless default ==1, 2: >=2 (U17)
   bool end05_script = false;
   std::string_view end05_script_name;
   double camera_offset_x = 90.0;

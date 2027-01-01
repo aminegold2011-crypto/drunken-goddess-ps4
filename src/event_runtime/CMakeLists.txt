@@ -4,6 +4,7 @@ add_library(dg_event_runtime STATIC
   src/condition_providers.cpp
   src/event_router.cpp
   src/runtime_adapter.cpp
+  src/trace_harness.cpp
 )
 add_library(dg::event_runtime ALIAS dg_event_runtime)
 
@@ -31,4 +32,16 @@ endif()
 if(TARGET dg_fam_runtime)
   target_link_libraries(dg_event_runtime PUBLIC dg_fam_runtime)
   target_compile_definitions(dg_event_runtime PUBLIC DG_EVENT_RUNTIME_HAVE_FAM_RUNTIME=1)
+endif()
+
+if(NOT DG_TARGET_PS4)
+  # Host CLI: runs all decoded EventScripts through ScriptVm + RuntimeAdapter
+  # and writes a deterministic JSONL trace (task p70). Not part of the PS4
+  # runtime image.
+  add_executable(dg_eventscript_harness tools/eventscript_harness_cli.cpp)
+  target_link_libraries(dg_eventscript_harness PRIVATE dg_event_runtime)
+  get_filename_component(_dg_event_runtime_repo_root
+                         "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+  target_compile_definitions(dg_eventscript_harness PRIVATE
+    DG_EVENT_RUNTIME_SOURCE_DIR="${_dg_event_runtime_repo_root}")
 endif()

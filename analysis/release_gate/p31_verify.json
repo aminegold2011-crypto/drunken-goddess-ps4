@@ -1,0 +1,843 @@
+{
+  "schema": "dgps4.p85_p31_verify.v1",
+  "task": "p31",
+  "verifier": "agent-29 (p85 S6 helper)",
+  "generated_utc": "2026-12-30T13:57:50Z",
+  "branch": "agent-7/p31",
+  "base_ref": "refs/remotes/origin/main",
+  "checks": [
+    {
+      "id": "branch_has_commit_ahead_or_merged",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "commits_ahead_of_main": 1,
+        "merge_base": "b4cdd43c996259a14821763893b747446bc8d85f",
+        "ref_sha": "58e74e593261ee232b434716f025b18799656b57"
+      }
+    },
+    {
+      "id": "report_present",
+      "ok": true,
+      "severity": "error",
+      "detail": "reports/tasks/p31.md"
+    },
+    {
+      "id": "report_min_bytes",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "bytes": 19262,
+        "min": 900
+      }
+    },
+    {
+      "id": "report_no_unchecked_boxes",
+      "ok": true,
+      "severity": "error",
+      "detail": "unchecked '- [ ]' items in report"
+    },
+    {
+      "id": "report_heading_summary",
+      "ok": true,
+      "severity": "error",
+      "detail": "missing heading ## Summary"
+    },
+    {
+      "id": "report_heading_changes",
+      "ok": true,
+      "severity": "error",
+      "detail": "missing heading ## Changes"
+    },
+    {
+      "id": "report_heading_verification",
+      "ok": true,
+      "severity": "error",
+      "detail": "missing heading ## Verification"
+    },
+    {
+      "id": "report_heading_findings",
+      "ok": true,
+      "severity": "warning",
+      "detail": "missing heading ## Findings"
+    },
+    {
+      "id": "report_heading_handoff",
+      "ok": true,
+      "severity": "warning",
+      "detail": "missing heading ## Handoff"
+    },
+    {
+      "id": "report_mentions_commands",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "mentions_command": true,
+        "has_code_fence": false
+      }
+    },
+    {
+      "id": "report_has_code_fence",
+      "ok": false,
+      "severity": "warning",
+      "detail": "no fenced command block found"
+    },
+    {
+      "id": "all_12_gates_listed",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "id": "gates_unambiguous",
+      "ok": true,
+      "severity": "warning",
+      "detail": []
+    },
+    {
+      "id": "worktree_materialized",
+      "ok": true,
+      "severity": "error",
+      "detail": "temporary detached worktree of candidate sha"
+    },
+    {
+      "id": "manifest_copy_file_hashes:analysis/ps4/p31",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "checked": 2,
+        "kinds": {
+          "console_reachability.json": "line_ending_normalized_crlf",
+          "host_attempts_summary.json": "exact"
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "id": "committed_gate_status_json_consistent:analysis/ps4/p31",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "gate_status": {
+          "schema": "dgps4.p31_gate_status.v1",
+          "gate_count": 12,
+          "subsystems": [
+            "boot",
+            "gnm_firstlight",
+            "ui_2d",
+            "audio",
+            "video",
+            "pad",
+            "saves",
+            "telemetry_fatal",
+            "console_commands",
+            "cleanup",
+            "manifest",
+            "evaluate+signoff"
+          ],
+          "status_counts": {
+            "PENDING": 12
+          },
+          "all_hardware_gates_pending": true,
+          "release_ready": false,
+          "signed_off": false,
+          "hardware_console_status": "NOT_AVAILABLE",
+          "emulator_attempt_status": "NOT_USABLE_HOST_ONLY"
+        },
+        "report_counts": {
+          "PENDING": 12
+        }
+      }
+    },
+    {
+      "id": "committed_run_record_consistent:analysis/ps4/p31",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "overall": "pending",
+        "summary": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 10,
+          "total": 10
+        },
+        "signoff_overall": "PENDING",
+        "manifest_self_sha_matches": true
+      }
+    },
+    {
+      "id": "no_pass_without_verified_console_evidence",
+      "ok": true,
+      "severity": "error",
+      "detail": []
+    },
+    {
+      "id": "test:scripts/ps4/device/selftest.py",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "returncode": 0,
+        "tail": "PASS static:ascii_and_syntax\nPASS static:no_secret_literals\n\nSELFTEST 90/90 checks passed"
+      }
+    },
+    {
+      "id": "test:p31_added_tests",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "returncode": 0,
+        "tail": "test_scan_finds_listening_localhost_port (tools.ps4.test_p31_console_reachability.ReachabilityProbeTests.test_scan_finds_listening_localhost_port) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.321s\n\nOK"
+      }
+    },
+    {
+      "id": "external_manifest_verify",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "returncode": 0,
+        "ok": true,
+        "json": {
+          "schema": "dgps4.evidence.v1",
+          "ok": true,
+          "checked": 3,
+          "missing": [],
+          "mismatched": [],
+          "extra": [],
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": "external_evaluate_matches_report",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "overall": "pending",
+        "expected": "pending",
+        "summary": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 10,
+          "total": 10
+        }
+      }
+    },
+    {
+      "id": "external_evaluate_exit_code",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "returncode": 3,
+        "expected_overall": "pending"
+      }
+    },
+    {
+      "id": "external_signoff_strict",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "returncode": 3,
+        "overall": "PENDING"
+      }
+    },
+    {
+      "id": "external_committed_copies_match_raw",
+      "ok": true,
+      "severity": "error",
+      "detail": {
+        "compared": 5,
+        "mismatched": []
+      }
+    },
+    {
+      "id": "report_runbook_or_next_commands",
+      "ok": true,
+      "severity": "error",
+      "detail": "report does not reference the console runbook/next commands"
+    },
+    {
+      "id": "report_has_hashes_or_evidence_refs",
+      "ok": true,
+      "severity": "warning",
+      "detail": {
+        "sha256_mentions": 11
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "report_has_code_fence: no fenced command block found"
+  ],
+  "base_sha": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "fetch": {
+    "ok": null,
+    "skipped": true
+  },
+  "branch_present": true,
+  "ref": "refs/remotes/origin/agent-7/p31",
+  "branch_sha": "58e74e593261ee232b434716f025b18799656b57",
+  "branch_committed_utc": "2026-12-30T13:50:36Z",
+  "branch_subject": "p31: blocked 12-gate hardware validation attempt - reachability scan, run-dir manifest/evaluate/signoff, fpPS4 host-only logs, full console runbook",
+  "commits_ahead_of_main": 1,
+  "merge_base_sha": "b4cdd43c996259a14821763893b747446bc8d85f",
+  "changed_files": [
+    "analysis/ps4/p31/cli_transcript.txt",
+    "analysis/ps4/p31/console_reachability.json",
+    "analysis/ps4/p31/evidence_manifest.json",
+    "analysis/ps4/p31/gate_status.json",
+    "analysis/ps4/p31/host_attempts_summary.json",
+    "analysis/ps4/p31/run_record.json",
+    "analysis/ps4/p31/signoff.md",
+    "reports/tasks/p31.md",
+    "tools/ps4/p31_console_reachability.py",
+    "tools/ps4/test_p31_console_reachability.py"
+  ],
+  "changed_files_count": 10,
+  "diffstat": "10 files changed, 1156 insertions(+)",
+  "report": {
+    "path": "reports/tasks/p31.md",
+    "present": true,
+    "bytes": 19262,
+    "sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+    "headings": [
+      "p31 \u2014 PS4 hardware validation run (12-gate evidence)",
+      "Summary",
+      "Findings",
+      "12-gate status (docs/ps4/release_signoff.md contract)",
+      "Console reachability",
+      "Host-only emulator feasibility (fpPS4 v0.0.1 + lavapipe) \u2014 NOT hardware evidence",
+      "Contract gaps to close before a console run can reach 12/12 (from p82, branch `origin/agent-32/p82`)",
+      "Changes",
+      "Verification",
+      "Handoff / Next steps"
+    ],
+    "has_unchecked_boxes": false,
+    "sha256_mentions": 11,
+    "mentions_command": true,
+    "has_code_fence": false,
+    "runbook_referenced": true
+  },
+  "gates": {
+    "boot": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 24,
+          "status": "PENDING",
+          "alias": "boot",
+          "cell": "**PENDING**",
+          "text": "| 1 | Boot / startup milestones (`boot`) | **PENDING** | No console reachable; `logs/telemetry.log` / `logs/klog.log` absent; evaluator: \"no telemetry.log or klog.log evidence yet\". Host fpPS4 partial telemetry is not hardware evidence. |"
+        }
+      ]
+    },
+    "gnm_firstlight": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 25,
+          "status": "PENDING",
+          "alias": "gnm_firstlight",
+          "cell": "**PENDING**",
+          "text": "| 2 | GNM first-light (`gnm_firstlight`) | **PENDING** | No `first-light: RESULT PASS`/`rejected=0`, no `captures/gnm_firstlight.png`; PSBC shaders still absent (p82/p68). |"
+        }
+      ]
+    },
+    "ui_2d": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 26,
+          "status": "PENDING",
+          "alias": "ui_2d",
+          "cell": "**PENDING**",
+          "text": "| 3 | 2D UI first render (`ui_2d`) | **PENDING** | No `ui_2d: RESULT PASS`, no `captures/ui_2d.png`; p82 also reports `ui2d:` vs `ui_2d:` emitter/evaluator mismatch. |"
+        }
+      ]
+    },
+    "audio": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 27,
+          "status": "PENDING",
+          "alias": "audio output",
+          "cell": "**PENDING**",
+          "text": "| 4 | Audio output (`audio`) | **PENDING** | No `open=true running=true sampleRate=48000 channels=2 deviceErrors=0` keys. Host fpPS4 reported `Pa_GetErrorText:paDeviceUnavailable`. |"
+        }
+      ]
+    },
+    "video": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 28,
+          "status": "PENDING",
+          "alias": "video playback",
+          "cell": "**PENDING**",
+          "text": "| 5 | Video playback (`video`) | **PENDING** | No `video: RESULT PASS`, no `captures/video*`; p82 reports `video-smoke:` vs `video:` mismatch. |"
+        }
+      ]
+    },
+    "pad": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 29,
+          "status": "PENDING",
+          "alias": "dualshock 4 input",
+          "cell": "**PENDING**",
+          "text": "| 6 | DualShock 4 input (`pad`) | **PENDING** | No `pad: RESULT PASS` from a physical mapping/deadzone check. |"
+        }
+      ]
+    },
+    "saves": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 30,
+          "status": "PENDING",
+          "alias": "saves",
+          "cell": "**PENDING**",
+          "text": "| 7 | Saves (`saves`) | **PENDING** | No `saves: RESULT PASS`; p82 reports missing saves emitter and save-root drift (`/data/DGR-PS4` vs older `/data/DrunkenGoddessReflux`). |"
+        }
+      ]
+    },
+    "telemetry_fatal": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 31,
+          "status": "PENDING",
+          "alias": "telemetry_fatal",
+          "cell": "**PENDING**",
+          "text": "| 8 | Telemetry and fatal path (`telemetry_fatal`) | **PENDING** | No clean console telemetry and no `logs/fatal_injection.log` with `[FATAL] crash: FATAL message=`; p82 reports fatal injection is host-only and MEMORY snapshots are unschedu"
+        }
+      ]
+    },
+    "console_commands": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 32,
+          "status": "PENDING",
+          "alias": "console_commands",
+          "cell": "**PENDING**",
+          "text": "| 9 | On-console CLI commands (`console_commands`) | **PENDING** | No `console_commands: RESULT PASS`; p82 reports missing emitter. |"
+        }
+      ]
+    },
+    "cleanup": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 33,
+          "status": "PENDING",
+          "alias": "console and workstation cleanup",
+          "cell": "**PENDING**",
+          "text": "| 10 | Console and workstation cleanup (`cleanup`) | **PENDING** | No `cleanup: RESULT PASS`; no console staging cleanup/XMB restore executed. |"
+        }
+      ]
+    },
+    "evidence_manifest": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 34,
+          "status": "PENDING",
+          "alias": "evidence_manifest",
+          "cell": "**PENDING** (release gate)",
+          "text": "| 11 | Evidence manifest | **PENDING** (release gate) | Attempt-tree manifest verifies OK: `evidence_manifest.py <run> --verify --json` exits **0**, checked=3, total 23,845 B, sha256 `8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af5"
+        },
+        {
+          "line": 35,
+          "status": "PENDING",
+          "alias": "manifest",
+          "cell": "**PENDING**",
+          "text": "| 12 | Workflow evaluation | **PENDING** | `evaluate --full-startup --strict-frames --require-manifest` exits **3** (overall=pending, 10/10 subsystems pending, manifest ok); `signoff --strict` exits **3** (PENDING). Not signed off. |"
+        }
+      ]
+    },
+    "workflow_evaluation": {
+      "status": "PENDING",
+      "distinct_statuses_seen": [
+        "PENDING"
+      ],
+      "ambiguous": false,
+      "matches": [
+        {
+          "line": 35,
+          "status": "PENDING",
+          "alias": "workflow evaluation",
+          "cell": "**PENDING**",
+          "text": "| 12 | Workflow evaluation | **PENDING** | `evaluate --full-startup --strict-frames --require-manifest` exits **3** (overall=pending, 10/10 subsystems pending, manifest ok); `signoff --strict` exits **3** (PENDING). Not signed off. |"
+        }
+      ]
+    }
+  },
+  "gates_found_in_report": 12,
+  "gates_missing_from_report": [],
+  "evidence_runs": [
+    {
+      "run_dir": "analysis/ps4/p31",
+      "checks": {
+        "evidence_manifest_verify": {
+          "returncode": 2,
+          "ok": false,
+          "json": {
+            "schema": "dgps4.evidence.v1",
+            "ok": false,
+            "checked": 2,
+            "missing": [
+              "console_plan.json"
+            ],
+            "mismatched": [
+              {
+                "path": "console_reachability.json",
+                "expected_bytes": 671,
+                "actual_bytes": 640,
+                "expected_sha256": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2",
+                "actual_sha256": "68d3a0997bb2a8338bd45d553038cb2bed306b5ee88e96a54f497892e28fb7d8"
+              }
+            ],
+            "extra": [
+              "cli_transcript.txt",
+              "gate_status.json"
+            ],
+            "errors": []
+          },
+          "stderr_tail": ""
+        }
+      },
+      "synthetic_like": false,
+      "synthetic_reasons": [],
+      "evidence_manifest_sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776",
+      "manifest_file_checks": [
+        {
+          "path": "console_reachability.json",
+          "present_in_commit": true,
+          "bytes": 640,
+          "sha256": "68d3a0997bb2a8338bd45d553038cb2bed306b5ee88e96a54f497892e28fb7d8",
+          "expected_bytes": 671,
+          "expected_sha256": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2",
+          "match": true,
+          "match_kind": "line_ending_normalized_crlf"
+        },
+        {
+          "path": "host_attempts_summary.json",
+          "present_in_commit": true,
+          "bytes": 11446,
+          "sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6",
+          "expected_bytes": 11446,
+          "expected_sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6",
+          "match": true,
+          "match_kind": "exact"
+        }
+      ],
+      "manifest_listed_not_in_commit": [
+        "console_plan.json"
+      ],
+      "committed_control_copy": true,
+      "committed_run_record": {
+        "overall": "pending",
+        "summary": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 10,
+          "total": 10
+        },
+        "manifest": {
+          "status": "ok",
+          "checked": 3,
+          "missing": 0,
+          "mismatched": 0,
+          "extra": 0,
+          "reasons": [],
+          "sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776"
+        },
+        "subsystems": {
+          "boot": "pending",
+          "telemetry_fatal": "pending",
+          "gnm_firstlight": "pending",
+          "ui_2d": "pending",
+          "audio": "pending",
+          "video": "pending",
+          "pad": "pending",
+          "saves": "pending",
+          "console_commands": "pending",
+          "cleanup": "pending"
+        }
+      },
+      "committed_manifest_sha_matches_manifest_self": true,
+      "committed_manifest_status": "ok",
+      "committed_signoff_overall": "PENDING",
+      "committed_gate_status": {
+        "schema": "dgps4.p31_gate_status.v1",
+        "gate_count": 12,
+        "subsystems": [
+          "boot",
+          "gnm_firstlight",
+          "ui_2d",
+          "audio",
+          "video",
+          "pad",
+          "saves",
+          "telemetry_fatal",
+          "console_commands",
+          "cleanup",
+          "manifest",
+          "evaluate+signoff"
+        ],
+        "status_counts": {
+          "PENDING": 12
+        },
+        "all_hardware_gates_pending": true,
+        "release_ready": false,
+        "signed_off": false,
+        "hardware_console_status": "NOT_AVAILABLE",
+        "emulator_attempt_status": "NOT_USABLE_HOST_ONLY"
+      },
+      "evaluate_overall_pass_verified_manifest": false,
+      "passing_gates": [],
+      "console_pass_eligible": false
+    }
+  ],
+  "evidence_run_count": 1,
+  "verified_passing_gates": [],
+  "pass_without_verified_evidence": [],
+  "hardware_probe": {
+    "target": "127.0.0.1",
+    "source": "default_localhost",
+    "ports": [
+      {
+        "port": 2121,
+        "state": "closed"
+      },
+      {
+        "port": 9090,
+        "state": "closed"
+      },
+      {
+        "port": 3232,
+        "state": "closed"
+      },
+      {
+        "port": 744,
+        "state": "closed"
+      }
+    ],
+    "any_open": false,
+    "interpretation": "No GoldHEN/FTP/Klog/ps4debug service reachable on the probed host; supports PENDING, not proof for other hosts."
+  },
+  "tests": [
+    {
+      "name": "scripts/ps4/device/selftest.py",
+      "present": true,
+      "returncode": 0,
+      "ok": true,
+      "summary_tail": "PASS static:ascii_and_syntax\nPASS static:no_secret_literals\n\nSELFTEST 90/90 checks passed",
+      "stdout_sha256": "bb805870d21ae70d64f82e6a005458b43cf957b1296f8dfd1816f79a7fc848e0"
+    },
+    {
+      "name": "scripts/ps4/device/marker_selftest.py",
+      "present": false,
+      "skipped": true
+    },
+    {
+      "name": "scripts/ps4/device/harness_selftest.py",
+      "present": false,
+      "skipped": true
+    },
+    {
+      "name": "p31_added_tests",
+      "files": [
+        "tools/ps4/test_p31_console_reachability.py"
+      ],
+      "runner": "unittest",
+      "returncode": 0,
+      "ok": true,
+      "summary_tail": "test_scan_finds_listening_localhost_port (tools.ps4.test_p31_console_reachability.ReachabilityProbeTests.test_scan_finds_listening_localhost_port) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.321s\n\nOK"
+    }
+  ],
+  "external_run_dir": {
+    "path": "C:\\dgps4-cache\\device-evidence\\run-p31-20261230",
+    "exists": true,
+    "checks": {
+      "evidence_manifest_verify": {
+        "returncode": 0,
+        "ok": true,
+        "json": {
+          "schema": "dgps4.evidence.v1",
+          "ok": true,
+          "checked": 3,
+          "missing": [],
+          "mismatched": [],
+          "extra": [],
+          "errors": []
+        }
+      },
+      "device_run_evaluate": {
+        "returncode": 3,
+        "overall": "pending",
+        "summary": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 10,
+          "total": 10
+        },
+        "manifest_status": "ok",
+        "subsystems": {
+          "boot": "pending",
+          "telemetry_fatal": "pending",
+          "gnm_firstlight": "pending",
+          "ui_2d": "pending",
+          "audio": "pending",
+          "video": "pending",
+          "pad": "pending",
+          "saves": "pending",
+          "console_commands": "pending",
+          "cleanup": "pending"
+        }
+      },
+      "signoff_strict": {
+        "returncode": 3,
+        "overall": "PENDING"
+      }
+    },
+    "files": [
+      {
+        "rel": "checklist.md",
+        "bytes": 3891,
+        "sha256": "9b70a94de6fe39a150d6db6641d2cc59fe8cba62714e97672f4e1fab1083ab47"
+      },
+      {
+        "rel": "console_plan.json",
+        "bytes": 11728,
+        "sha256": "06c1f4f961716bfbc766d08b184864d77e08d80dd50582a386c51d7c090ed202"
+      },
+      {
+        "rel": "console_reachability.json",
+        "bytes": 671,
+        "sha256": "9a46eaae7473620b324db9cfa39fa09020ab0b87d909b6bf1d4b64cdc8eda4e2"
+      },
+      {
+        "rel": "evidence_manifest.json",
+        "bytes": 827,
+        "sha256": "8dc8e561a61d7d87c1ccfa9709f1d0fcc7f388d08e2c8cc8929d9af535b10776"
+      },
+      {
+        "rel": "host_attempts_summary.json",
+        "bytes": 11446,
+        "sha256": "8d3168ce9c64da18ad3f76407bc653636a2defe58fd52dd6da79317dff1ca8c6"
+      },
+      {
+        "rel": "run_record.json",
+        "bytes": 2259,
+        "sha256": "175af4c3a8a57d250d743d919647e23c633caa3d8f6e10201123a37cf0e295c1"
+      },
+      {
+        "rel": "signoff.md",
+        "bytes": 1446,
+        "sha256": "0f6e480c92887e447559537cbf8bbba2db76df69c7efd874c4f1afd9e8ae643b"
+      }
+    ],
+    "committed_vs_external": [
+      {
+        "run_dir": "analysis/ps4/p31",
+        "file": "console_reachability.json",
+        "committed_bytes": 640,
+        "external_bytes": 671,
+        "exact_match": false,
+        "content_match_modulo_line_endings": true
+      },
+      {
+        "run_dir": "analysis/ps4/p31",
+        "file": "evidence_manifest.json",
+        "committed_bytes": 827,
+        "external_bytes": 827,
+        "exact_match": true,
+        "content_match_modulo_line_endings": true
+      },
+      {
+        "run_dir": "analysis/ps4/p31",
+        "file": "host_attempts_summary.json",
+        "committed_bytes": 11446,
+        "external_bytes": 11446,
+        "exact_match": true,
+        "content_match_modulo_line_endings": true
+      },
+      {
+        "run_dir": "analysis/ps4/p31",
+        "file": "run_record.json",
+        "committed_bytes": 2259,
+        "external_bytes": 2259,
+        "exact_match": true,
+        "content_match_modulo_line_endings": true
+      },
+      {
+        "run_dir": "analysis/ps4/p31",
+        "file": "signoff.md",
+        "committed_bytes": 1446,
+        "external_bytes": 1446,
+        "exact_match": true,
+        "content_match_modulo_line_endings": true
+      }
+    ]
+  },
+  "gate_counts": {
+    "PENDING": 12
+  },
+  "gates_all_pending": true,
+  "any_pass": false,
+  "any_fail": false,
+  "verdict": "VERIFIED_TRUTHFUL",
+  "hardware_status": "PENDING_NO_CONSOLE_EVIDENCE",
+  "truthfulness_statement": "All 12 hardware gates are documented PENDING; no PASS is claimed without verified on-console evidence. This matches the fleet hardware blocker (no PS4 console on the RDP fleet).",
+  "next_steps": [
+    "p31 branch verified; owner can merge delivery and p85 final gate includes the 12-gate PENDING table.",
+    "When a GoldHEN PS4 is available: follow docs/ps4/device_testing.md phases 0-8, archive raw evidence outside git, run evidence_manifest.py --verify + device_run.py evaluate --full-startup --strict-frames --require-manifest + signoff --strict, then update docs/ps4/release_signoff.md with run id and hashes."
+  ]
+}

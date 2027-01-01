@@ -1,0 +1,270 @@
+{
+  "probe": "fix12_lifecycle_probe",
+  "generated_by": "agent-23 helper fix12 (independent lifecycle probe)",
+  "evidence": "reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json",
+  "summary": {"checks": 38, "passed": 32, "failed": 6},
+  "scenarios": {
+    "f5_gameover": {
+      "question": "Original GA_MainGameState_GameOver waits for RunScriptAsync(CS_Battle_GameOver) OnCompleted/OnAborted/OnFailed before creating WB_GameOver (OnStarted is a no-op)",
+      "before_state": "GameOver",
+      "after_state": "GameOver",
+      "checks": [
+        {"name": "gameover_script_called_once_async", "pass": true, "expected": "CS_Battle_GameOver calls==1 (async=true) [@108 RunScriptAsync]", "actual": "calls=1 async=1 sync=0", "note": ""},
+        {"name": "pending_async_after_enter", "pass": true, "expected": "pending async script after enter (deferred runner)", "actual": "pending=true", "note": ""},
+        {"name": "wb_gameover_absent_before_completion", "pass": false, "expected": "show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op)", "actual": "count=1", "note": ""},
+        {"name": "growth_absent_before_completion", "pass": false, "expected": "no add_battle_xp / show_choice_dialog / async_save_data before completion", "actual": "xp=1 dialog=1 save=1", "note": ""},
+        {"name": "wb_gameover_shown_after_completion", "pass": true, "expected": "show_widget WB_GameOver count>=1 after OnCompleted (create @508)", "actual": "count=1", "note": ""},
+        {"name": "wb_gameover_shown_once", "pass": true, "expected": "show_widget WB_GameOver count==1", "actual": "count=1", "note": ""},
+        {"name": "growth_after_completion", "pass": true, "expected": "WB_GameOver lifecycle (add_battle_xp / choice dialog / async_save_data) after completion", "actual": "xp=1 dialog=1 save=1", "note": ""},
+        {"name": "gameover_no_extra_script_call", "pass": true, "expected": "CS_Battle_GameOver total calls==1 after completion", "actual": "total=1", "note": ""}
+      ],
+      "script_calls": [
+        "CS_Battle_GameOver:async"
+      ],
+      "event_log": [
+        "script:CS_Battle_GameOver:async",
+        "presentation.show_widget:WB_GameOver",
+        "progress.add_battle_xp:0",
+        "presentation.show_choice_dialog:Title Screen|New Game",
+        "progress.async_save_data",
+        "script_complete:CS_Battle_GameOver"
+      ],
+      "trace": [
+        "1|1|enter|GameOver",
+        "2|1|script|GameOver|CS_Battle_GameOver async",
+        "3|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+        "4|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1",
+        "5|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true",
+        "6|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000",
+        "7|1|async_save_data|GameOver|K[32] AsyncSaveData",
+        "8|1|script_completed|GameOver|CS_Battle_GameOver"
+      ]
+    },
+    "f7_ending_01": {
+      "question": "Original Ending_01 -> WB_Ending_Kari Construct runs RunScript(CS_Battle_GameOver) once (sync @244), Delay(5.0), AchieveEnding(1), then creates WB_GameOver_C directly @45",
+      "before_state": "",
+      "after_state": "GameOver",
+      "checks": [
+        {"name": "ending_script_once", "pass": false, "expected": "CS_Battle_GameOver calls==1 (WB_Ending_Kari @244 only)", "actual": "calls=2", "note": ""},
+        {"name": "ending_script_sync", "pass": false, "expected": "CS_Battle_GameOver sync=1 async=0 (RunScript @244, not Async)", "actual": "sync=1 async=1", "note": ""},
+        {"name": "ending_widget_shown", "pass": true, "expected": "show_widget WB_Ending_Kari count>=1", "actual": "count=1", "note": ""},
+        {"name": "ending_achieves_id_1", "pass": true, "expected": "AchieveEnding(1) recorded", "actual": "yes", "note": ""},
+        {"name": "ending_wb_gameover_shown_once", "pass": false, "expected": "show_widget WB_GameOver count==1 (WB_Ending_Kari @45/@98 direct create)", "actual": "count=2", "note": ""},
+        {"name": "ending_no_gameover_state_transition", "pass": false, "expected": "no transition to=GameOver (WB_Ending_Kari creates WB_GameOver directly, no GA_GameOver state)", "actual": "top=GameOver transition=yes", "note": "F7/T29 legacy hook: GA_MainGameState_Ending_* are dead assets (0 inbound); the port keeps a Q2 enter_ending hook, but it must not replay CS_Battle_GameOver via GameOverState."}
+      ],
+      "script_calls": [
+        "CS_Battle_GameOver:sync",
+        "CS_Battle_GameOver:async"
+      ],
+      "event_log": [
+        "presentation.show_widget:WB_Ending_Kari",
+        "presentation.set_text:WB_Ending_Kari.Message=Ending ID 1",
+        "script:CS_Battle_GameOver:sync",
+        "script_complete:CS_Battle_GameOver",
+        "presentation.show_widget:WB_GameOver",
+        "progress.achieve_ending:1",
+        "script:CS_Battle_GameOver:async",
+        "presentation.show_widget:WB_GameOver",
+        "progress.add_battle_xp:0",
+        "presentation.show_choice_dialog:Title Screen|New Game",
+        "progress.async_save_data"
+      ],
+      "trace": [
+        "1|0|ending_trigger|Ending|ending_id=1 -> Ending_01 T29 blocked_reclassified (B-T29-BLUEPRINT-ENDING-TRIGGER; AchieveEnding/ShowEnding/HideEnding Q8; blueprint trigger unobserved)",
+        "2|1|enter|Ending_01",
+        "3|1|ending_message|Ending_01|Ending ID 1",
+        "4|1|ending_presentation|Ending_01|ending_id=1 growth_screen=false growth_left_only=false growth_retry_key= command_none=true",
+        "5|1|script|Ending_01|CS_Battle_GameOver sync",
+        "6|1|script_completed|Ending_01|CS_Battle_GameOver",
+        "7|1|delay|Ending_01|WB_Ending_Kari Delay before AchieveEnding",
+        "8|1|achieve_ending|Ending_01|ending_id=1",
+        "9|1|transition|Ending_01|to=GameOver T28 WB_Ending_Kari To GameOver",
+        "10|1|enter|GameOver",
+        "11|1|script|GameOver|CS_Battle_GameOver async",
+        "12|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
+        "13|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1",
+        "14|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true",
+        "15|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000",
+        "16|1|async_save_data|GameOver|K[32] AsyncSaveData"
+      ]
+    },
+    "f1_f7_bustboth_t27": {
+      "question": "Original BustBoth runs RunScriptAsync(CS_Battle_Draw) and executes decoded AddCoinBattleWin + HideCoinUI + RestartMainGame commands; OnStarted no-op; OnCompleted/OnAborted/OnFailed -> K2_EndAbility; no WB_Ending_Kari",
+      "before_state": "BustBoth",
+      "after_state": "PlayDrinkToBoard",
+      "checks": [
+        {"name": "draw_script_called_once_async", "pass": true, "expected": "CS_Battle_Draw calls==1 async=true (@127 RunScriptAsync)", "actual": "calls=1 async=1 sync=0", "note": ""},
+        {"name": "no_restart_before_script_completion", "pass": true, "expected": "no restart_main_game/start_game_phase and state!=Start before script completion", "actual": "restart_trace=no top=BustBoth coin=5", "note": ""},
+        {"name": "no_ending_widget_in_bustboth", "pass": true, "expected": "WB_Ending_Kari not shown by BustBoth/T27 (CS_Battle_Draw has no ending widget)", "actual": "count=0", "note": ""},
+        {"name": "draw_coin_award_after_script", "pass": true, "expected": "F1: CS_Battle_Draw AddCoinBattleWin -> victory_coin/add_coin trace or coin increase", "actual": "victory_coin_trace=yes coin=5->5", "note": "CS_Battle_Draw export 18 decoded exec [26,30]: AddCoinBattleWin (PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward)) + HideCoinUI. This probe installs a recording host runner (no decoded command effects); a session-level F1 fix must surface the award here, while a ScriptVm/StoryScriptRunner effect bridge must be verified separately with the story runner."},
+        {"name": "draw_hide_coin_ui_after_script", "pass": true, "expected": "F1: HideCoinUI executed when CS_Battle_Draw runs", "actual": "hide_ui=yes before_pump=0", "note": "Same runner limitation as draw_coin_award_after_script (see note there)."},
+        {"name": "restart_after_script", "pass": true, "expected": "RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) (OnCompleted @275 -> K2_EndAbility @10; RestartMainGame is a decoded CS_Battle_Draw command)", "actual": "top=PlayDrinkToBoard script_completed_idx=4 restart_idx=10", "note": ""}
+      ],
+      "script_calls": [
+        "CS_Battle_Draw:async",
+        "CS_Battle_Start:sync",
+        "CS_Battle_Bottle_Wait_Select:sync"
+      ],
+      "event_log": [
+        "presentation.set_camera_mode:Near",
+        "script:CS_Battle_Draw:async",
+        "script_complete:CS_Battle_Draw",
+        "presentation.update_coin_display:5->5",
+        "presentation.play_sequence:CurveFloat_WinItemDrop",
+        "presentation.hide_widget:WB_MainGame",
+        "presentation.show_widget:WB_MainGame",
+        "script:CS_Battle_Start:sync",
+        "script_complete:CS_Battle_Start",
+        "script:CS_Battle_Bottle_Wait_Select:sync",
+        "script_complete:CS_Battle_Bottle_Wait_Select"
+      ],
+      "trace": [
+        "1|1|enter|BustBoth",
+        "2|1|tag|BustBoth|Bacchus.MainGame.Camera.Mode.Near",
+        "3|1|camera_mode|BustBoth|Near",
+        "4|1|script|BustBoth|CS_Battle_Draw async",
+        "5|1|script_completed|BustBoth|CS_Battle_Draw",
+        "6|1|script_command|BustBoth|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+        "7|1|victory_coin|BustBoth|base=0 coins=0 resolved=true unresolved=",
+        "8|1|add_coin|BustBoth|amount=0 coin=5->5",
+        "9|1|script_command|BustBoth|HideCoinUI",
+        "10|1|script_command|BustBoth|RestartMainGame",
+        "11|1|restart_main_game|BustBoth|CS_Battle_Draw -> RestartMainGame 0x144df5ed0 -> EndGamePhase",
+        "12|1|start_game_phase|BustBoth|StartGamePhase 0x144df8240 -> GA_MainGameState_Start",
+        "13|1|transition|BustBoth|to=Start T27 CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> GA_MainGameState_Start",
+        "14|2|enter|Start",
+        "15|2|init|Start|round_index=1 max_alcohol=14 event_scene=false",
+        "16|2|level_runtime|Start|level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+        "17|2|activate_effect|Start|GA_MainGame_UpdateDrunkEffect",
+        "18|2|run|Start|bIsEventScene=false",
+        "19|2|script|Start|CS_Battle_Start sync",
+        "20|2|script_completed|Start|CS_Battle_Start",
+        "21|2|transition|Start|to=PlayDrinkToBoard T01",
+        "22|2|enter|PlayDrinkToBoard",
+        "23|2|tag|PlayDrinkToBoard|Bacchus.MainGame.State.PlayDrinkToBoard",
+        "24|2|variable|PlayDrinkToBoard|RerollCost=10",
+        "25|2|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync",
+        "26|2|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select",
+        "27|2|wait|PlayDrinkToBoard|bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll"
+      ]
+    },
+    "f2_bustbartender_t26": {
+      "question": "Original BustBartender calls MarkFamWon (@4349), selects exactly ONE of CS_EVENT_010_00 (true) / CS_Battle_Win (false) and calls RunScriptAsync @4546, then creates WB_CoinFlip_C @4963 + AddToViewport @5035; AddCoin @1646 is in the later Delay(3) @1687 coin-UI continuation",
+      "before_state": "BustBartender",
+      "after_state": "ChoiseSkillItem",
+      "checks": [
+        {"name": "single_script_call_at_entry", "pass": true, "expected": "script calls==1 at T26 entry (one of CS_EVENT_010_00/CS_Battle_Win)", "actual": "calls=1 cs_event=yes cs_win=no", "note": ""},
+        {"name": "script_choice_not_both", "pass": true, "expected": "CS_EVENT_010_00 and CS_Battle_Win are mutually exclusive (SwitchValue @4546 on MarkFamWon)", "actual": "event=yes win=no", "note": ""},
+        {"name": "script_selected_by_mark_fam_won_return", "pass": true, "expected": "MarkFamWon return (TRUE -> CS_EVENT_010_00)", "actual": "event=yes win=no", "note": ""},
+        {"name": "script_call_is_async", "pass": true, "expected": "RunScriptAsync @4546 -> async=true", "actual": "async=true", "note": ""},
+        {"name": "mark_fam_won_before_script", "pass": true, "expected": "MarkFamWon (@4349) before first script invocation (@4546)", "actual": "mark_idx=1 script_idx=3 mark_calls=1", "note": ""},
+        {"name": "mark_fam_won_before_add_coin", "pass": true, "expected": "MarkFamWon (@4349) before AddCoin (@1646 in later Delay(3) @1687 path)", "actual": "mark_idx=1 coin_idx=-1", "note": "Original control flow: Bust(6909)->6183->4319 MarkFamWon -> select/RunScriptAsync -> WB_CoinFlip; CalcVictoryCoinReward@1596/AddCoin@1646/Delay(3)@1687 are at statements [43]-[46] after [36]-[41] (Delay resume 1367 -> Out Coin UI@1485 -> OnPressedAccept@1521 -> Pop@1535), not between MarkFamWon and RunScriptAsync."},
+        {"name": "wb_coinflip_shown_at_entry", "pass": true, "expected": "show_widget WB_CoinFlip after RunScriptAsync Activate (Create @4963, AddToViewport @5035)", "actual": "count=1", "note": ""},
+        {"name": "coin_not_awarded_before_pump", "pass": true, "expected": "no coin award before script runs/completes (AddCoin @1646 later path)", "actual": "coin=5 (start 5) -> after_pump=5", "note": ""},
+        {"name": "state_before_pump", "pass": true, "expected": "state stays BustBartender before RunScriptAsync completes", "actual": "BustBartender", "note": "recorded: port replaces state synchronously in on_enter on base/owner WIP."}
+      ],
+      "script_calls": [
+        "CS_EVENT_010_00:async"
+      ],
+      "event_log": [
+        "presentation.set_camera_mode:Near",
+        "progress.mark_fam_won",
+        "presentation.show_widget:WB_CoinFlip",
+        "script:CS_EVENT_010_00:async",
+        "script_complete:CS_EVENT_010_00",
+        "presentation.update_coin_display:5->5",
+        "presentation.play_sequence:CurveFloat_WinItemDrop",
+        "presentation.hide_widget:WB_MainGame",
+        "presentation.hide_widget:WB_OverkillBonus",
+        "presentation.show_widget:WB_LevelUpOk",
+        "presentation.show_widget:WB_MainGame_SelectSkillItem"
+      ],
+      "trace": [
+        "1|1|enter|BustBartender",
+        "2|1|achievement_stat|BustBartender|FAM_WIN",
+        "3|1|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near",
+        "4|1|camera_mode|BustBartender|Near",
+        "5|1|mark_fam_won|BustBartender|MarkFamWon=true fam_won=true",
+        "6|1|script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)",
+        "7|1|coin_flip_ui|BustBartender|WB_CoinFlip Create @4963 -> AddToViewport(0) @5035",
+        "8|1|script|BustBartender|CS_EVENT_010_00 async",
+        "9|1|script_completed|BustBartender|CS_EVENT_010_00",
+        "10|1|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+        "11|1|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=",
+        "12|1|add_coin|BustBartender|amount=0 coin=5->5",
+        "13|1|script_command|BustBartender|HideCoinUI",
+        "14|1|script_command|BustBartender|HideOverkillBonus",
+        "15|1|script_command|BustBartender|ShowLevelUp",
+        "16|1|script_command|BustBartender|StartSearchMode win=true",
+        "17|1|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode",
+        "18|1|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367",
+        "19|1|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept",
+        "20|1|send_event|BustBartender|Turn.End",
+        "21|1|transition|BustBartender|to=ChoiseSkillItem T26 after CS_EVENT_010_00 completion (MarkFamWon -> RunScriptAsync -> WB_CoinFlip)",
+        "22|2|enter|ChoiseSkillItem",
+        "23|2|setup_skill_item_options|ChoiseSkillItem|SelectSkillCard",
+        "24|2|start_select_skill_item|ChoiseSkillItem|TotalTP==0 -> SetTotalTP=1 Start",
+        "25|2|wait|ChoiseSkillItem|SkillItem.Hovered|SkillItem.Selected"
+      ]
+    },
+    "f2_bustbartender_t26_fam_already_won": {
+      "question": "Original BustBartender calls MarkFamWon (@4349), selects exactly ONE of CS_EVENT_010_00 (true) / CS_Battle_Win (false) and calls RunScriptAsync @4546, then creates WB_CoinFlip_C @4963 + AddToViewport @5035; AddCoin @1646 is in the later Delay(3) @1687 coin-UI continuation [variant: ProgressSnapshot.fam_won=true]",
+      "before_state": "BustBartender",
+      "after_state": "ChoiseSkillItem",
+      "checks": [
+        {"name": "single_script_call_at_entry", "pass": true, "expected": "script calls==1 at T26 entry (one of CS_EVENT_010_00/CS_Battle_Win)", "actual": "calls=1 cs_event=no cs_win=yes", "note": ""},
+        {"name": "script_choice_not_both", "pass": true, "expected": "CS_EVENT_010_00 and CS_Battle_Win are mutually exclusive (SwitchValue @4546 on MarkFamWon)", "actual": "event=no win=yes", "note": ""},
+        {"name": "script_selected_by_mark_fam_won_return", "pass": true, "expected": "MarkFamWon return (FALSE -> CS_Battle_Win)", "actual": "event=no win=yes", "note": ""},
+        {"name": "script_call_is_async", "pass": true, "expected": "RunScriptAsync @4546 -> async=true", "actual": "async=true", "note": ""},
+        {"name": "mark_fam_won_before_script", "pass": true, "expected": "MarkFamWon (@4349) before first script invocation (@4546)", "actual": "mark_idx=1 script_idx=3 mark_calls=1", "note": ""},
+        {"name": "mark_fam_won_before_add_coin", "pass": true, "expected": "MarkFamWon (@4349) before AddCoin (@1646 in later Delay(3) @1687 path)", "actual": "mark_idx=1 coin_idx=-1", "note": "Original control flow: Bust(6909)->6183->4319 MarkFamWon -> select/RunScriptAsync -> WB_CoinFlip; CalcVictoryCoinReward@1596/AddCoin@1646/Delay(3)@1687 are at statements [43]-[46] after [36]-[41] (Delay resume 1367 -> Out Coin UI@1485 -> OnPressedAccept@1521 -> Pop@1535), not between MarkFamWon and RunScriptAsync."},
+        {"name": "wb_coinflip_shown_at_entry", "pass": true, "expected": "show_widget WB_CoinFlip after RunScriptAsync Activate (Create @4963, AddToViewport @5035)", "actual": "count=1", "note": ""},
+        {"name": "coin_not_awarded_before_pump", "pass": true, "expected": "no coin award before script runs/completes (AddCoin @1646 later path)", "actual": "coin=5 (start 5) -> after_pump=5", "note": ""},
+        {"name": "state_before_pump", "pass": true, "expected": "state stays BustBartender before RunScriptAsync completes", "actual": "BustBartender", "note": "recorded: port replaces state synchronously in on_enter on base/owner WIP."}
+      ],
+      "script_calls": [
+        "CS_Battle_Win:async"
+      ],
+      "event_log": [
+        "presentation.set_camera_mode:Near",
+        "progress.mark_fam_won",
+        "presentation.show_widget:WB_CoinFlip",
+        "script:CS_Battle_Win:async",
+        "script_complete:CS_Battle_Win",
+        "presentation.update_coin_display:5->5",
+        "presentation.play_sequence:CurveFloat_WinItemDrop",
+        "presentation.hide_widget:WB_MainGame",
+        "presentation.hide_widget:WB_OverkillBonus",
+        "presentation.show_widget:WB_LevelUpOk",
+        "presentation.show_widget:WB_MainGame_SelectSkillItem"
+      ],
+      "trace": [
+        "1|1|enter|BustBartender",
+        "2|1|achievement_stat|BustBartender|FAM_WIN",
+        "3|1|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near",
+        "4|1|camera_mode|BustBartender|Near",
+        "5|1|mark_fam_won|BustBartender|MarkFamWon=false fam_won=true",
+        "6|1|script_select|BustBartender|MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)",
+        "7|1|coin_flip_ui|BustBartender|WB_CoinFlip Create @4963 -> AddToViewport(0) @5035",
+        "8|1|script|BustBartender|CS_Battle_Win async",
+        "9|1|script_completed|BustBartender|CS_Battle_Win",
+        "10|1|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin",
+        "11|1|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=",
+        "12|1|add_coin|BustBartender|amount=0 coin=5->5",
+        "13|1|script_command|BustBartender|HideCoinUI",
+        "14|1|script_command|BustBartender|HideOverkillBonus",
+        "15|1|script_command|BustBartender|ShowLevelUp",
+        "16|1|script_command|BustBartender|StartSearchMode win=true",
+        "17|1|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_Battle_Win StartSearchMode",
+        "18|1|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367",
+        "19|1|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept",
+        "20|1|send_event|BustBartender|Turn.End",
+        "21|1|transition|BustBartender|to=ChoiseSkillItem T26 after CS_Battle_Win completion (MarkFamWon -> RunScriptAsync -> WB_CoinFlip)",
+        "22|2|enter|ChoiseSkillItem",
+        "23|2|setup_skill_item_options|ChoiseSkillItem|SelectSkillCard",
+        "24|2|start_select_skill_item|ChoiseSkillItem|TotalTP==0 -> SetTotalTP=1 Start",
+        "25|2|wait|ChoiseSkillItem|SkillItem.Hovered|SkillItem.Selected"
+      ]
+    }
+  }
+}

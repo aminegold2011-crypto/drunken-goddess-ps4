@@ -1,0 +1,52 @@
+Command: ctest --output-on-failure -j 8   (in C:/dgps4-a28/work/build-host, tree = agent-20/fix12 @ c73d1677 + agent-28 abort/fail slice)
+Exit code: 8 (same 6 pre-existing stale-pin suites reported on pristine c73d1677 by a20/a43/a7; no new failures)
+
+1/201 Test #137: gameplay.session_controller ......................................***Failed    0.98 sec
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:714: with_runner.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:715: with_runner.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_story_script_runner.cpp:716: with_runner.trace_hash == std::string("3a80607ffc002bcb") (got d4693f732f73531a vs 3a80607ffc002bcb)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:86: first.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:87: second.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:103: first.trace_hash == std::string("3a80607ffc002bcb") (got d4693f732f73531a vs 3a80607ffc002bcb)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:116: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:213: other_seed.ticks == 32ULL (got 153 vs 32)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:214: other_seed.trace.size() == static_cast<std::size_t>(576) (got 597 vs 576)
+FAIL C:/dgps4-a28/repo/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace_hash == std::string("4e4b5d9d06901372") (got d0bde3b8aeb579cc vs 4e4b5d9d06901372)
+Summary: 49/51 tests passed, 12 failed checks
+2/201 Test #185: dg_ps4_runtime_real_flow_tests ...................................***Failed    1.23 sec
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_runtime_real_flow.cpp:373: round.ticks == 32
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_runtime_real_flow.cpp:383: round.trace.size() == 576
+dg_ps4_runtime_real_flow_tests: 2 failure(s)
+3/201 Test #199: dg_playthrough_tests .............................................***Failed    1.36 sec
+C:/dgps4-a28/repo/tests/playthrough/test_playthrough.cpp:151: CHECK_EQ(counters->get_number("session_entries", 0), 576.0) failed: 597 != 576
+4/201 Test #200: dg_playthrough_cli ...............................................***Failed  Required regular expression not found. Regex=[ok=1 records=748 body_records=746 .* final_screen=load
+ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 trace=C:/dgps4-a28/work/build-host/tests/playthrough/cli_out/trace.jsonl
+5/201 Test #186: dg_ps4_runtime_engine_tests ......................................***Failed    1.46 sec
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_runtime_engine.cpp:203: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+actual:   d4693f732f73531a
+expected: 3a80607ffc002bcb
+dg_ps4_runtime_engine_tests: 1 failure(s)
+6/201 Test #190: dg_fix12_agent51_overkill_bridge_tests ...........................***Failed    1.51 sec
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:246: round.ticks == std::uint64_t(32)
+actual:   153
+expected: 32
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:247: round.trace.size() == std::size_t(576)
+actual:   597
+expected: 576
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace_hash == std::string("3a80607ffc002bcb")
+actual:   d4693f732f73531a
+expected: 3a80607ffc002bcb
+FAIL C:/dgps4-a28/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:332: status.gameplay_trace_hash == std::string("3a80607ffc002bcb")
+actual:   d4693f732f73531a
+expected: 3a80607ffc002bcb
+dg_fix12_agent51_overkill_bridge_tests: 4 failure(s)
+97% tests passed, 6 tests failed out of 201
+The following tests FAILED:
+137 - gameplay.session_controller (Failed)
+185 - dg_ps4_runtime_real_flow_tests (Failed)
+186 - dg_ps4_runtime_engine_tests (Failed)
+190 - dg_fix12_agent51_overkill_bridge_tests (Failed)
+199 - dg_playthrough_tests (Failed)
+200 - dg_playthrough_cli (Failed)

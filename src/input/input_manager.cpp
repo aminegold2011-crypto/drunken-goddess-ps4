@@ -19,6 +19,8 @@ void InputManager::reset() {
   state_.action_set = action_set_;
   prev_held_.fill(false);
   prev_held_frames_.fill(0);
+  repeat_timers_.fill(0.0f);
+  repeat_state_.fill(0);
 }
 
 void InputManager::set_action_set(ActionSetId set) {
@@ -36,6 +38,14 @@ void InputManager::set_config(const InputConfig& config) {
 }
 
 void InputManager::update(const RawInputFrame& raw) {
+  update_impl(raw, false, 0.0);
+}
+
+void InputManager::update(const RawInputFrame& raw, double dt_seconds) {
+  update_impl(raw, true, dt_seconds);
+}
+
+void InputManager::update_impl(const RawInputFrame& raw, bool timed, double dt_seconds) {
   ++frame_index_;
 
   const GamepadState keyboard_virtual = keyboard_mapper_.map(raw.keyboard);
@@ -43,8 +53,12 @@ void InputManager::update(const RawInputFrame& raw) {
   const MappedInput mapped = gamepad_mapper_.map(merged, action_set_);
 
   const bool suppress = suppress_edges_next_;
-  const bool repeat_enabled =
+  const bool frame_repeat_enabled =
       config_.repeat_delay_frames > 0 && config_.repeat_interval_frames > 0;
+  const float delay_seconds = config_.repeat_delay_seconds;
+  const float interval_seconds = config_.repeat_interval_seconds;
+  const bool timed_repeat_enabled = delay_seconds > 0.0f && interval_seconds > 0.0f;
+  const float dt = static_cast<float>(dt_seconds);
 
   FrameState next_state;
   next_state.action_set = action_set_;
@@ -78,12 +92,56 @@ void InputManager::update(const RawInputFrame& raw) {
       out.just_released = false;
       out.repeated = false;
       out.held_frames = out.held ? 1u : 0u;
+      // Enter the hold-wait state so a still-held action can repeat after the
+      // normal delay instead of being stuck without a press edge.
+      if (timed) {
+        repeat_state_[index] = out.held ? 1u : 0u;
+        repeat_timers_[index] = 0.0f;
+      }
     } else {
       out.just_pressed = out.held && !prev_held;
       out.just_released = !out.held && prev_held;
       out.held_frames = out.held ? prev_frames + 1u : 0u;
-      if (!analog && out.held && !out.just_pressed && repeat_enabled &&
-          out.held_frames > config_.repeat_delay_frames) {
+      if (analog) {
+        if (timed) {
+          repeat_state_[index] = 0u;
+          repeat_timers_[index] = 0.0f;
+        }
+      } else if (!out.held) {
+        if (timed) {
+          repeat_state_[index] = 0u;
+          repeat_timers_[index] = 0.0f;
+        }
+      } else if (timed) {
+        // Native UINavPCComponent::Tick float32 repeat chain:
+        //   0 idle -> 1 on press; accumulate dt until >= delay then fire,
+        //   subtract delay, state = 2; state 2 accumulates dt until >= interval
+        //   then fire and subtract interval (stays in state 2).
+        if (timed_repeat_enabled && out.just_pressed) {
+          repeat_state_[index] = 1u;
+          repeat_timers_[index] = 0.0f;
+        }
+        if (timed_repeat_enabled) {
+          if (repeat_state_[index] == 1u) {
+            repeat_timers_[index] = repeat_timers_[index] + dt;
+            if (repeat_timers_[index] >= delay_seconds) {
+              repeat_timers_[index] = repeat_timers_[index] - delay_seconds;
+              repeat_state_[index] = 2u;
+              out.repeated = true;
+            }
+          } else if (repeat_state_[index] == 2u) {
+            repeat_timers_[index] = repeat_timers_[index] + dt;
+            if (repeat_timers_[index] >= interval_seconds) {
+              repeat_timers_[index] = repeat_timers_[index] - interval_seconds;
+              out.repeated = true;
+            }
+          } else if (out.just_pressed) {
+            repeat_state_[index] = 1u;
+            repeat_timers_[index] = 0.0f;
+          }
+        }
+      } else if (frame_repeat_enabled && !out.just_pressed &&
+                 out.held_frames > config_.repeat_delay_frames) {
         const std::uint32_t offset =
             out.held_frames - config_.repeat_delay_frames - 1u;
         if (offset % config_.repeat_interval_frames == 0u) {
