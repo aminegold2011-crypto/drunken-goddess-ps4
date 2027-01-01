@@ -1,0 +1,106 @@
+{
+  "schema": "dg.asset-fragment/1",
+  "producer": "r10-asset-registry-tests/1.0",
+  "source_root": "../../manifest_builder/source",
+  "notes": "Synthetic text/source-only fragment for AssetRegistry cache/residency/dependency tests (no game content).",
+  "entries": [
+    {
+      "path": "testdata/lru/a",
+      "type": "raw",
+      "format": "bin",
+      "source": "data/raw_probe.bin",
+      "residency": "ondemand",
+      "priority": 77,
+      "meta": {
+        "category": "lru_a"
+      }
+    },
+    {
+      "path": "testdata/lru/b",
+      "type": "raw",
+      "format": "bin",
+      "source": "data/raw_probe.bin",
+      "residency": "ondemand",
+      "priority": 77,
+      "meta": {
+        "category": "lru_b"
+      }
+    },
+    {
+      "path": "testdata/lru/c",
+      "type": "raw",
+      "format": "bin",
+      "source": "data/boot_config.json",
+      "residency": "ondemand",
+      "priority": 77,
+      "meta": {
+        "category": "lru_c"
+      }
+    },
+    {
+      "path": "testdata/chain/leaf",
+      "type": "data",
+      "format": "json",
+      "source": "data/boot_config.json",
+      "residency": "ondemand",
+      "priority": 90,
+      "meta": {
+        "dataset": "chain_leaf",
+        "encoding": "utf-8",
+        "schema": "chain.v1"
+      }
+    },
+    {
+      "path": "testdata/chain/mid",
+      "type": "raw",
+      "format": "bin",
+      "source": "data/raw_probe.bin",
+      "residency": "ondemand",
+      "priority": 88,
+      "deps": [
+        "testdata/chain/leaf"
+      ],
+      "meta": {
+        "category": "chain_mid"
+      }
+    },
+    {
+      "path": "testdata/rank/ondemand",
+      "type": "raw",
+      "format": "bin",
+      "source": "data/raw_probe.bin",
+      "residency": "ondemand",
+      "priority": 77,
+      "meta": {
+        "category": "rank_ondemand"
+      }
+    },
+    {
+      "path": "testdata/rank/preload",
+      "type": "raw",
+      "format": "bin",
+      "source": "data/raw_probe.bin",
+      "residency": "preload",
+      "priority": 77,
+      "meta": {
+        "category": "rank_preload"
+      }
+    },
+    {
+      "path": "testdata/chain/root",
+      "type": "data",
+      "format": "json",
+      "source": "data/loc_ui_strings.json",
+      "residency": "ondemand",
+      "priority": 86,
+      "deps": [
+        "testdata/chain/mid"
+      ],
+      "meta": {
+        "dataset": "chain_root",
+        "encoding": "utf-8",
+        "schema": "chain.v1"
+      }
+    }
+  ]
+}
