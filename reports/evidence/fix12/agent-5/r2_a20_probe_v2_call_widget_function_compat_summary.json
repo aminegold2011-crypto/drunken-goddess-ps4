@@ -1,0 +1,79 @@
+{
+  "source_probe_json_sha256": "1efe5c166ff440288f45bce677a80ae8c982455d5cbf6acf93195e133f8e9dc3",
+  "source_probe_json_bytes": 30450,
+  "probe": "fix12_lifecycle_probe v2 (agent-23 b1dd7501) + agent-5 call_widget_function compatibility shim (patch in this dir)",
+  "candidate": "agent-20/help-fix12 f973d763",
+  "summary": {
+    "checks": 61,
+    "passed": 55,
+    "failed": 6
+  },
+  "scenarios": {
+    "f5_gameover": {
+      "total": 8,
+      "passed": 6,
+      "failed": 2,
+      "failed_checks": [
+        {
+          "name": "wb_gameover_absent_before_completion",
+          "expected": "show_widget WB_GameOver count==0 before script completion (OnStarted @736->780 no-op)",
+          "actual": "count=1"
+        },
+        {
+          "name": "growth_absent_before_completion",
+          "expected": "no add_battle_xp / show_choice_dialog / async_save_data before completion",
+          "actual": "xp=1 dialog=1 save=1"
+        }
+      ]
+    },
+    "f7_ending_01": {
+      "total": 6,
+      "passed": 2,
+      "failed": 4,
+      "failed_checks": [
+        {
+          "name": "ending_script_once",
+          "expected": "CS_Battle_GameOver calls==1 (WB_Ending_Kari @244 only)",
+          "actual": "calls=2"
+        },
+        {
+          "name": "ending_script_sync",
+          "expected": "CS_Battle_GameOver sync=1 async=0 (RunScript @244, not Async)",
+          "actual": "sync=1 async=1"
+        },
+        {
+          "name": "ending_wb_gameover_shown_once",
+          "expected": "show_widget WB_GameOver count==1 (WB_Ending_Kari @45/@98 direct create)",
+          "actual": "count=2"
+        },
+        {
+          "name": "ending_no_gameover_state_transition",
+          "expected": "no transition to=GameOver (WB_Ending_Kari creates WB_GameOver directly, no GA_GameOver state)",
+          "actual": "top=GameOver transition=yes"
+        }
+      ]
+    },
+    "f1_f7_bustboth_t27": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "failed_checks": []
+    },
+    "f2_bustbartender_t26": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "failed_checks": []
+    },
+    "f2_bustbartender_t26_fam_already_won": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "failed_checks": []
+    }
+  },
+  "in_slice_f1_f2": {
+    "passed": 47,
+    "total": 47
+  }
+}

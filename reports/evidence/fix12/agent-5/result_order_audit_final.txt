@@ -1,0 +1,16 @@
+decoded CS_Battle_Draw: AddCoinBattleWin@exec26 -> HideCoinUI@exec30 -> RestartMainGame@exec45
+decoded CS_Battle_Win: ShowOverkillBonus@exec25[exec[25].then[1]]? -> AddCoinBattleWin@exec26 -> HideCoinUI@exec53 -> HideOverkillBonus@exec54 -> ShowLevelUp@exec60 -> StartSearchMode@exec66 -> StartSearchMode@exec79 -> StartSearchMode@exec92
+decoded CS_Battle_Lose: StartSearchMode@exec18
+decoded CS_Battle_GameOver: AchieveEnding@exec5 -> ShowEnding@exec7 -> HideEnding@exec18
+decoded CS_EVENT_010_00: ShowOverkillBonus@exec7[exec[7].then[1]]? -> AddCoinBattleWin@exec8 -> HideCoinUI@exec20 -> HideOverkillBonus@exec21 -> HideCoinUI@exec41 -> ShowLevelUp@exec44 -> StartSearchMode@exec46
+trace C:\dgps4-a5\work\a5_fix_isoverkill\r15_final.txt: format=r15_plain rows=598 blocks=1 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+  block seq=363..371 state=BustBartender script=CS_EVENT_010_00 ordering=commands_before_completion status=MATCH
+    expected: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode
+    observed: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode
+  uncovered_targets (no script_command rows): CS_Battle_Draw, CS_Battle_GameOver, CS_Battle_Lose, CS_Battle_Win
+trace C:\dgps4-a5\work\a5_fix_isoverkill\p20_final\trace.jsonl: format=p20_jsonl rows=596 blocks=1 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+  block seq=363..371 state=BustBartender script=CS_EVENT_010_00 ordering=commands_before_completion status=MATCH
+    expected: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode
+    observed: ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode
+  uncovered_targets (no script_command rows): CS_Battle_Draw, CS_Battle_GameOver, CS_Battle_Lose, CS_Battle_Win
+verdict=PASS mismatches=0 scripts_seen={'CS_EVENT_010_00': 2}

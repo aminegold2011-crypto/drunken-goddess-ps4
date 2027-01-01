@@ -125,6 +125,17 @@ This confirms agent-31's warning in chat. The helper fix accepts both the legacy
   r15 trace: rows `363 ShowOverkillBonus`, `364 AddCoinBattleWin`,
   `367 HideCoinUI`, `368 HideOverkillBonus`, `369 HideCoinUI`,
   `370 ShowLevelUp`, `371 StartSearchMode`, confirming the a6/a19 fix.
+- **Result-command order audit** (previous round-3 tool preserved on this branch,
+  `tools/parity/fix12_result_command_order_audit.py` + its 7-case unittest):
+  run on the final fixed tree's r15 and p20 traces it reports
+  `verdict=PASS mismatches=0`, block `seq=363..371 state=BustBartender
+  script=CS_EVENT_010_00 ordering=commands_before_completion status=MATCH`
+  with expected/observed `ShowOverkillBonus -> AddCoinBattleWin -> HideCoinUI ->
+  HideOverkillBonus -> HideCoinUI -> ShowLevelUp -> StartSearchMode` on both
+  traces (`reports/evidence/fix12/agent-5/result_order_audit_final.{txt,json}`);
+  `python -m unittest tests.parity.test_fix12_result_command_order_audit -v` ->
+  **7/7 OK**. (It had FAILed on `f6a226f7` with HideCoinUI after HideOverkillBonus,
+  confirming the fix12a a6/a19 change.)
 - **Owner final `af2ddd78`**: build exit 0; **ctest 205/205** before helper edits.
   The owner report `reports/tasks/fix12.md` truthfully marks F1-F8 and P03-C
   FIXED (host) and keeps `B_RUNTIME_CAPTURE`, `B_BP_BYTECODE`,
@@ -196,6 +207,13 @@ Tools/evidence:
   `apply_intoxication_delta` bust write with exe sha256/size.
 - `reports/evidence/fix12/agent-5/overkill_busted_verification.txt`: command
   results, pre/post fix failure lines, hashes, audit counts.
+- Branch history note: `origin/agent-5/help-fix12` was merged in (no force-push)
+  to preserve the previous round-2/round-3 helper evidence
+  (`reports/evidence/fix12/agent-5/r2_*`, `round3/*`, archived round-3 report
+  `round3/fix12-agent-5-round3-report.md`) and the result-command order audit
+  tool/test. The merge commit keeps `board/tasks.json` identical to the owner
+  tree `af2ddd78` (zero diff) and takes the fresh report above for
+  `reports/helpers/fix12-agent-5.md`.
 
 ## Verification
 
@@ -220,6 +238,7 @@ summaries are in `reports/evidence/fix12/agent-5/`.
 | pin consistency | `python tools\parity\fix12_pin_consistency_audit.py --repo-root . --build-dir ..\work\a5_r5` | **verdict=PASS**, pins 40 checked, 0 stale/missing, 3 artifacts OK |
 | original-exe audits | `fix12_script_command_spec.py --exe`; `fix12_condition_default_probe.py --exe`; `p07_validate.py --exe`; `par03_independent_exe_audit.py --exe`; `par03_boundary_audit.py --harness ...` | spec 81/81+7/7 PASS; condition 11/11+7/7 PASS; p07 OVERALL PASS; par03 exe 216/216 PASS; boundary 171/171 + defect 7/7 BOUNDARY_PASS |
 | fix12a/fix12 audits | a19; a28; a52; a53; a57 event_id/branch/exe; a6 order; a9 save/load; a56 restart; a47 scoring flow; p20 validate/check-golden; p20 agent9 host | a19 7/7; **a28 45/45** (after tool fix); a52 42/42; a53 36/36; a57 event_id 7/7, branch PASS, exe 8/8 PASS; a6 93/93; a9 26/26; a56 26/26; a47 flow 79/79 PASS; p20 validate + check-golden PASS; agent9 10 checks PASS |
+| result-command order audit + unittest | `fix12_result_command_order_audit.py --trace r15 --trace p20 --spec-json spec.json`; `python -m unittest tests.parity.test_fix12_result_command_order_audit -v` | **verdict=PASS mismatches=0**, seq 363..371 MATCH on both traces; unittest **7/7 OK** |
 
 Pre/post-fix test comparison: `work\a5_fix_isoverkill\pre_fix_session_test.txt`
 (69/70, 4 failed checks) vs `session_final2.txt` (70/70, 0 failed).

@@ -1,0 +1,414 @@
+{
+  "schema": "fix12-result-command-order-audit/1",
+  "decoded_source": {
+    "path": "analysis/gameplay/event_scripts_decoded.json",
+    "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+    "size": 3447156
+  },
+  "spec_canonical_sha256": "9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3",
+  "expected": {
+    "CS_Battle_Draw": {
+      "short_name": "CS_Battle_Draw",
+      "root_export_index": 63,
+      "exec_count": 48,
+      "effects": [
+        {
+          "effect": "AddCoinBattleWin",
+          "export_index": 26,
+          "exec_index": 26,
+          "path": "exec[26]",
+          "conditional": false
+        },
+        {
+          "effect": "HideCoinUI",
+          "export_index": 27,
+          "exec_index": 30,
+          "path": "exec[30]",
+          "conditional": false
+        },
+        {
+          "effect": "RestartMainGame",
+          "export_index": 18,
+          "exec_index": 45,
+          "path": "exec[45]",
+          "conditional": false
+        }
+      ]
+    },
+    "CS_Battle_Win": {
+      "short_name": "CS_Battle_Win",
+      "root_export_index": 324,
+      "exec_count": 103,
+      "effects": [
+        {
+          "effect": "ShowOverkillBonus",
+          "export_index": 66,
+          "exec_index": 25,
+          "path": "exec[25].then[1]",
+          "conditional": true
+        },
+        {
+          "effect": "AddCoinBattleWin",
+          "export_index": 125,
+          "exec_index": 26,
+          "path": "exec[26]",
+          "conditional": false
+        },
+        {
+          "effect": "HideCoinUI",
+          "export_index": 126,
+          "exec_index": 53,
+          "path": "exec[53]",
+          "conditional": false
+        },
+        {
+          "effect": "HideOverkillBonus",
+          "export_index": 43,
+          "exec_index": 54,
+          "path": "exec[54]",
+          "conditional": false
+        },
+        {
+          "effect": "ShowLevelUp",
+          "export_index": 65,
+          "exec_index": 60,
+          "path": "exec[60]",
+          "conditional": false
+        },
+        {
+          "effect": "StartSearchMode",
+          "export_index": 70,
+          "exec_index": 66,
+          "path": "exec[66]",
+          "conditional": false
+        },
+        {
+          "effect": "StartSearchMode",
+          "export_index": 71,
+          "exec_index": 79,
+          "path": "exec[79]",
+          "conditional": false
+        },
+        {
+          "effect": "StartSearchMode",
+          "export_index": 72,
+          "exec_index": 92,
+          "path": "exec[92]",
+          "conditional": false
+        }
+      ]
+    },
+    "CS_Battle_Lose": {
+      "short_name": "CS_Battle_Lose",
+      "root_export_index": 41,
+      "exec_count": 19,
+      "effects": [
+        {
+          "effect": "StartSearchMode",
+          "export_index": 24,
+          "exec_index": 18,
+          "path": "exec[18]",
+          "conditional": false
+        }
+      ]
+    },
+    "CS_Battle_GameOver": {
+      "short_name": "CS_Battle_GameOver",
+      "root_export_index": 19,
+      "exec_count": 19,
+      "effects": [
+        {
+          "effect": "AchieveEnding",
+          "export_index": 0,
+          "exec_index": 5,
+          "path": "exec[5]",
+          "conditional": false
+        },
+        {
+          "effect": "ShowEnding",
+          "export_index": 4,
+          "exec_index": 7,
+          "path": "exec[7]",
+          "conditional": false
+        },
+        {
+          "effect": "HideEnding",
+          "export_index": 2,
+          "exec_index": 18,
+          "path": "exec[18]",
+          "conditional": false
+        }
+      ]
+    },
+    "CS_EVENT_010_00": {
+      "short_name": "CS_EVENT_010_00",
+      "root_export_index": 60,
+      "exec_count": 57,
+      "effects": [
+        {
+          "effect": "ShowOverkillBonus",
+          "export_index": 27,
+          "exec_index": 7,
+          "path": "exec[7].then[1]",
+          "conditional": true
+        },
+        {
+          "effect": "AddCoinBattleWin",
+          "export_index": 34,
+          "exec_index": 8,
+          "path": "exec[8]",
+          "conditional": false
+        },
+        {
+          "effect": "HideCoinUI",
+          "export_index": 35,
+          "exec_index": 20,
+          "path": "exec[20]",
+          "conditional": false
+        },
+        {
+          "effect": "HideOverkillBonus",
+          "export_index": 14,
+          "exec_index": 21,
+          "path": "exec[21]",
+          "conditional": false
+        },
+        {
+          "effect": "HideCoinUI",
+          "export_index": 36,
+          "exec_index": 41,
+          "path": "exec[41]",
+          "conditional": false
+        },
+        {
+          "effect": "ShowLevelUp",
+          "export_index": 26,
+          "exec_index": 44,
+          "path": "exec[44]",
+          "conditional": false
+        },
+        {
+          "effect": "StartSearchMode",
+          "export_index": 28,
+          "exec_index": 46,
+          "path": "exec[46]",
+          "conditional": false
+        }
+      ]
+    },
+    "CS_EVENT_020_00": {
+      "short_name": "CS_EVENT_020_00",
+      "root_export_index": 63,
+      "exec_count": 63,
+      "effects": []
+    }
+  },
+  "traces": [
+    {
+      "trace": "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\r15_final.txt",
+      "format": "r15_plain",
+      "bytes": 37580,
+      "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+      "rows": 598,
+      "blocks": [
+        {
+          "script": "CS_EVENT_010_00",
+          "state": "BustBartender",
+          "seq_range": [
+            363,
+            371
+          ],
+          "completion_seq": 373,
+          "completion_ordering": "commands_before_completion",
+          "expected_order": [
+            {
+              "effect": "ShowOverkillBonus",
+              "export_index": 27,
+              "exec_index": 7,
+              "path": "exec[7].then[1]",
+              "conditional": true
+            },
+            {
+              "effect": "AddCoinBattleWin",
+              "export_index": 34,
+              "exec_index": 8,
+              "path": "exec[8]",
+              "conditional": false
+            },
+            {
+              "effect": "HideCoinUI",
+              "export_index": 35,
+              "exec_index": 20,
+              "path": "exec[20]",
+              "conditional": false
+            },
+            {
+              "effect": "HideOverkillBonus",
+              "export_index": 14,
+              "exec_index": 21,
+              "path": "exec[21]",
+              "conditional": false
+            },
+            {
+              "effect": "HideCoinUI",
+              "export_index": 36,
+              "exec_index": 41,
+              "path": "exec[41]",
+              "conditional": false
+            },
+            {
+              "effect": "ShowLevelUp",
+              "export_index": 26,
+              "exec_index": 44,
+              "path": "exec[44]",
+              "conditional": false
+            },
+            {
+              "effect": "StartSearchMode",
+              "export_index": 28,
+              "exec_index": 46,
+              "path": "exec[46]",
+              "conditional": false
+            }
+          ],
+          "observed_order": [
+            "ShowOverkillBonus",
+            "AddCoinBattleWin",
+            "HideCoinUI",
+            "HideOverkillBonus",
+            "HideCoinUI",
+            "ShowLevelUp",
+            "StartSearchMode"
+          ],
+          "mismatches": [],
+          "status": "MATCH"
+        }
+      ],
+      "mismatched_blocks": 0,
+      "scripts_seen": [
+        "CS_EVENT_010_00"
+      ],
+      "uncovered_targets": [
+        "CS_Battle_Draw",
+        "CS_Battle_GameOver",
+        "CS_Battle_Lose",
+        "CS_Battle_Win"
+      ]
+    },
+    {
+      "trace": "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\p20_final\\trace.jsonl",
+      "format": "p20_jsonl",
+      "bytes": 106429,
+      "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+      "rows": 596,
+      "blocks": [
+        {
+          "script": "CS_EVENT_010_00",
+          "state": "BustBartender",
+          "seq_range": [
+            363,
+            371
+          ],
+          "completion_seq": 373,
+          "completion_ordering": "commands_before_completion",
+          "expected_order": [
+            {
+              "effect": "ShowOverkillBonus",
+              "export_index": 27,
+              "exec_index": 7,
+              "path": "exec[7].then[1]",
+              "conditional": true
+            },
+            {
+              "effect": "AddCoinBattleWin",
+              "export_index": 34,
+              "exec_index": 8,
+              "path": "exec[8]",
+              "conditional": false
+            },
+            {
+              "effect": "HideCoinUI",
+              "export_index": 35,
+              "exec_index": 20,
+              "path": "exec[20]",
+              "conditional": false
+            },
+            {
+              "effect": "HideOverkillBonus",
+              "export_index": 14,
+              "exec_index": 21,
+              "path": "exec[21]",
+              "conditional": false
+            },
+            {
+              "effect": "HideCoinUI",
+              "export_index": 36,
+              "exec_index": 41,
+              "path": "exec[41]",
+              "conditional": false
+            },
+            {
+              "effect": "ShowLevelUp",
+              "export_index": 26,
+              "exec_index": 44,
+              "path": "exec[44]",
+              "conditional": false
+            },
+            {
+              "effect": "StartSearchMode",
+              "export_index": 28,
+              "exec_index": 46,
+              "path": "exec[46]",
+              "conditional": false
+            }
+          ],
+          "observed_order": [
+            "ShowOverkillBonus",
+            "AddCoinBattleWin",
+            "HideCoinUI",
+            "HideOverkillBonus",
+            "HideCoinUI",
+            "ShowLevelUp",
+            "StartSearchMode"
+          ],
+          "mismatches": [],
+          "status": "MATCH"
+        }
+      ],
+      "mismatched_blocks": 0,
+      "scripts_seen": [
+        "CS_EVENT_010_00"
+      ],
+      "uncovered_targets": [
+        "CS_Battle_Draw",
+        "CS_Battle_GameOver",
+        "CS_Battle_Lose",
+        "CS_Battle_Win"
+      ]
+    }
+  ],
+  "scripts_seen": {
+    "CS_EVENT_010_00": 2
+  },
+  "uncovered_targets": {
+    "CS_Battle_Draw": [
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\r15_final.txt",
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\p20_final\\trace.jsonl"
+    ],
+    "CS_Battle_GameOver": [
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\r15_final.txt",
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\p20_final\\trace.jsonl"
+    ],
+    "CS_Battle_Lose": [
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\r15_final.txt",
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\p20_final\\trace.jsonl"
+    ],
+    "CS_Battle_Win": [
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\r15_final.txt",
+      "C:\\dgps4-a5\\work\\a5_fix_isoverkill\\p20_final\\trace.jsonl"
+    ]
+  },
+  "mismatch_count": 0,
+  "mismatches": [],
+  "verdict": "PASS"
+}
