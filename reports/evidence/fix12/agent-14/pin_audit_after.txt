@@ -1,0 +1,40 @@
+fix12-pin-consistency-audit-v1: verdict=PASS repo=C:\dgps4-a14\repo build=C:\dgps4-a14\work\build
+r15 full_round(20261229): entries=597 ticks=153 hash=d4693f732f73531a bytes=37533 sha256=162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c
+r15 full_round(12345):    entries=597 ticks=153 hash=d0bde3b8aeb579cc bytes=37533 sha256=31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf
+p20 playthrough: records=769 body=767 bytes=106311 sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7 final_tick=2795 deterministic=True
+  p20 counter session_entries=597
+  p20 counter session_ticks=153
+  p20 counter session_trace_hash=d4693f732f73531a
+  p20 counter script_executions=56
+  p20 counter script_commands_executed=974
+  p20 counter audio_cue_records=13
+  p20 counter audio_cue_bgm=4
+  p20 counter audio_cue_one_shot=9
+  p20 counter audio_cue_scripts=4
+artifact analysis/gameplay/r15_full_round_trace.txt: OK
+artifact analysis/parity/p20_full_playthrough.trace.jsonl: OK
+artifact analysis/parity/p20_trace_golden.json: OK
+pins: 39 checked, 0 stale/missing
+advisory reference-flow pins stale: 5 (regenerate via agent-21 reference flow)
+  ADV tests/parity/test_p20_agent21_reference_flow.py:240 r15.entries captured=589 expected=597
+  ADV tests/parity/test_p20_agent21_reference_flow.py:243 r15.hash captured=571eb369dfbe3c52 expected=d4693f732f73531a
+  ADV tools/parity/p20_agent21_reference_flow/run_reference_flow.py:944 r15.entries captured=589 expected=597
+  ADV tools/parity/p20_agent21_reference_flow/run_reference_flow.py:947 r15.hash captured=571eb369dfbe3c52 expected=d4693f732f73531a
+  ADV tools/parity/p20_agent21_reference_flow/run_reference_flow.py:952 r15.entries captured=589 expected=597
+advisory legacy pin literals outside refreshed files: 24
+  LEGACY analysis/parity/p20_agent21_reference_flow_evidence.json:101 (571eb369dfbe3c52)
+  LEGACY docs/parity_playthrough.md:26 (571eb369dfbe3c52)
+  LEGACY docs/parity_playthrough.md:141 (571eb369dfbe3c52)
+  LEGACY docs/parity_playthrough.md:154 (571eb369dfbe3c52)
+  LEGACY docs/parity_playthrough.md:267 (571eb369dfbe3c52)
+  LEGACY docs/parity_playthrough.md:267 (0d71289b94f44938)
+  LEGACY docs/gameplay/session_controller.md:61 (3a80607ffc002bcb)
+  LEGACY docs/gameplay/session_controller.md:65 (3a80607ffc002bcb)
+  LEGACY docs/gameplay/session_controller.md:354 (3a80607ffc002bcb)
+  LEGACY docs/gameplay/session_controller.md:397 (3a80607ffc002bcb)
+  LEGACY docs/gameplay/session_controller.md:61 (4e4b5d9d06901372)
+  LEGACY docs/gameplay/session_controller.md:356 (4e4b5d9d06901372)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:328 (3a80607ffc002bcb)
+  LEGACY tests/gameplay/test_fix12_agent20_r23_bridge.cpp:320 (571eb369dfbe3c52)
+  LEGACY tests/parity/test_fix12_pin_consistency_audit.py:85 (3a80607ffc002bcb)
+  ... 9 more
