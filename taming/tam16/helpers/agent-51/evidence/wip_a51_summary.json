@@ -1,0 +1,101 @@
+{
+  "agent": 51,
+  "task": "tam16",
+  "slice": "WRMY/Lobby/MeasureDetailPage.cs CreateLayout",
+  "branch": "agent-51/help-tam16",
+  "base": "a58 candidate (18347fead5cae0568c9d52c0507105d3417ba13f1cf690e28fc8c239c983b987)",
+  "candidate": {
+    "path": "wip/MeasureDetailPage.wip_a51.cs",
+    "sha256": "7d16c7425a61198cdd6b242bff8dfefbf08cb1be53cc672a13d939975ac5ed8d",
+    "bytes": 92834,
+    "override_copy": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs"
+  },
+  "createLayout_method": {
+    "file": "wip/CreateLayout.cs",
+    "sha256": "482878b30f960ff71d032c9b28d722109ca9092e5ab3ea1497619e80f81908a7",
+    "bytes": 6029,
+    "lines_in_full_file": [
+      2478,
+      2593
+    ],
+    "diagnostics": [],
+    "hypothesis_labels": 6
+  },
+  "forbidden_token_scan": {
+    "//IL_": false,
+    "NoteDecompilerIssue": false,
+    "Method not found @": false,
+    "NotImplemented": false,
+    "TODO": false,
+    "FIXME": false,
+    "placeholder": false,
+    "stub": false,
+    "Cpp2ILHelpers": false
+  },
+  "roslyn": {
+    "baseline_wave3": {
+      "errors": 12849,
+      "files_with_errors": 111,
+      "files_zero_error_zero_markers": 271,
+      "mdp_errors": 403,
+      "mdp_markers": 717
+    },
+    "a58_candidate": {
+      "errors": 12706,
+      "files_with_errors": 111,
+      "files_zero_error_zero_markers": 276,
+      "mdp_errors": 260,
+      "mdp_markers": 0
+    },
+    "a51_wip": {
+      "errors": 12600,
+      "files_with_errors": 111,
+      "files_zero_error_zero_markers": 276,
+      "mdp_errors": 154,
+      "mdp_markers": 0,
+      "mdp_errors_by_method": {
+        "CreateLayout": 0,
+        "Bind": 122,
+        "Refresh": 32,
+        "other": 0
+      }
+    },
+    "delta_a58_to_a51_wip": {
+      "errors": -106,
+      "mdp_errors": -106,
+      "mdp_markers": 0
+    },
+    "delta_baseline_to_a51_wip": {
+      "errors": -249,
+      "mdp_errors": -249,
+      "mdp_markers": -717
+    },
+    "error_diffs_a58_to_a51_wip": {
+      "WRMY/Lobby/MeasureDetailPage.cs": [
+        260,
+        154
+      ]
+    },
+    "marker_diffs_a58_to_a51_wip": {},
+    "error_diffs_baseline_to_a51_wip": {
+      "WRMY/Lobby/MeasureDetailPage.cs": [
+        403,
+        154
+      ]
+    },
+    "marker_diffs_baseline_to_a51_wip": {
+      "WRMY/Lobby/MeasureDetailPage.cs": [
+        717,
+        0
+      ]
+    }
+  },
+  "commands": [
+    "python C:\\taming\\tools\\compile_real.py --src <overlay tree = baseline_wave3 + candidate> --log out/cand_wip_a51.log --json out/cand_wip_a51.json",
+    "python make_wip_evidence.py"
+  ],
+  "tool_versions": {
+    "dotnet": "see compile_real.py (Roslyn csc refs2 271 refs)",
+    "python": "3.12.10"
+  }
+}
