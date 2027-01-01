@@ -1,0 +1,60 @@
+{
+  "test_bytes": 1048576,
+  "test_sha256": "d9fb80fd92c8732aca4c4268235b04faa5ed62777831da4593b072fe3a7e0e18",
+  "results": [
+    {
+      "status": 200,
+      "seconds": 1.95,
+      "body": "https://temp.sh/rAKlm/agent38_probe.bin",
+      "host": "temp.sh"
+    },
+    {
+      "status": -1,
+      "seconds": 0.09,
+      "body": "URLError: <urlopen error EOF occurred in violation of protocol (_ssl.c:2427)>",
+      "host": "pixeldrain"
+    },
+    {
+      "status": 412,
+      "seconds": 0.34,
+      "body": "Invalid uploader",
+      "host": "litterbox"
+    },
+    {
+      "status": -1,
+      "seconds": 0.63,
+      "body": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1010)>",
+      "host": "oshi.at"
+    },
+    {
+      "status": 201,
+      "seconds": 4.53,
+      "body": "{\n    \"bin\": {\n        \"id\": \"agent38probe\",\n        \"readonly\": false,\n        \"bytes\": 0,\n        \"bytes_readable\": \"0 B\",\n        \"files\": 0,\n        \"updated_at\": \"2026-12-31T23:59:18.691569Z\",\n        \"updated_at_relative\": \"now\",\n        \"created_at\": \"2026-12-31T23:59:15.943247Z\",\n        \"cr",
+      "host": "filebin"
+    },
+    {
+      "status": -1,
+      "seconds": 0.05,
+      "body": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+      "host": "fileditch"
+    },
+    {
+      "status": 503,
+      "seconds": 3.48,
+      "body": "uploads disabled because it\u2019s been almost nothing but AI botnet spam for the past few months. will be back with a few changes at some point. no ETA.",
+      "host": "0x0.st"
+    },
+    {
+      "status": -1,
+      "seconds": 21.19,
+      "body": "URLError: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>",
+      "host": "transfer.sh"
+    },
+    {
+      "status": -1,
+      "seconds": 0.09,
+      "body": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+      "host": "bashupload"
+    }
+  ]
+}
