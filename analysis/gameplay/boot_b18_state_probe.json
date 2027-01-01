@@ -1,0 +1,491 @@
+{
+  "agent": 13,
+  "assets": [
+    {
+      "export_count": 44,
+      "file": "Bacchus/Art/UI/Boot/WB_Boot.uasset",
+      "function_count": 7,
+      "functions": [
+        "ExecuteUbergraph_WB_Boot",
+        "Finished_32035D8A4CCF0D7170D3F6848960AEA3",
+        "OnFinishFadeOut__DelegateSignature",
+        "OnLogoMovieFinished",
+        "Play LogoMovie",
+        "PreConstruct",
+        "RequestStart"
+      ]
+    },
+    {
+      "export_count": 13,
+      "file": "Bacchus/Art/UI/Logo/WB_Title_Logo.uasset",
+      "function_count": 3,
+      "functions": [
+        "Construct",
+        "ExecuteUbergraph_WB_Title_Logo",
+        "Update Image"
+      ]
+    },
+    {
+      "export_count": 5,
+      "file": "Bacchus/Gameplay/System/BP_GameMode_Boot.uasset",
+      "function_count": 0,
+      "functions": []
+    },
+    {
+      "export_count": 23,
+      "file": "Bacchus/Gameplay/System/BP_PlayerController_Boot.uasset",
+      "function_count": 14,
+      "functions": [
+        "ExecuteUbergraph_BP_PlayerController_Boot",
+        "InpActEvt_IA_ToggleDebugMenu_Trigger_K2Node_EnhancedInputActionEvent_0",
+        "OnActiveWidgetChanged",
+        "OnControllerConnectionChanged",
+        "OnInputChanged",
+        "OnNavigated",
+        "OnNext",
+        "OnPrevious",
+        "OnReturn",
+        "OnRootWidgetAdded",
+        "OnRootWidgetRemoved",
+        "OnSelect",
+        "OnThumbstickCursorInput",
+        "ReceiveBeginPlay"
+      ]
+    },
+    {
+      "export_count": 16,
+      "file": "Bacchus/Art/UI/Boot/WB_LanguageSelect.uasset",
+      "function_count": 0,
+      "functions": []
+    },
+    {
+      "export_count": 231,
+      "file": "Bacchus/Art/UI/Title/WB_Title.uasset",
+      "function_count": 49,
+      "functions": [
+        "BndEvt__WB_Title_Button_Challenge_K2Node_ComponentBoundEvent_4_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_Continue_K2Node_ComponentBoundEvent_6_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_Credits_K2Node_ComponentBoundEvent_9_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_Discord_K2Node_ComponentBoundEvent_0_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_Exit_K2Node_ComponentBoundEvent_8_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_NewGame_1_K2Node_ComponentBoundEvent_3_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_NewGame_K2Node_ComponentBoundEvent_5_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_QQ_K2Node_ComponentBoundEvent_1_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_Setting_K2Node_ComponentBoundEvent_7_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_StreamGuide_K2Node_ComponentBoundEvent_10_OnPressedEvent__DelegateSignature",
+        "BndEvt__WB_Title_Button_X_K2Node_ComponentBoundEvent_2_OnPressedEvent__DelegateSignature",
+        "Clear SaveData",
+        "Construct",
+        "ExecuteUbergraph_WB_Title",
+        "Finished_01AD59734E749A3E7372C7A2A06DFE7E",
+        "Finished_138CA2B645339EEE77F363BDD7ED7014",
+        "Finished_217308354605A60DDD1FD89E0B407E47",
+        "Finished_21F4B2BB40E7C41AE77A5E9D5FCFB6D8",
+        "Finished_33921E754B3CB8C0E5E35D8318B77BF5",
+        "Finished_D779750F4D27AE6B5F7B818AA538218F",
+        "Finished_F9F071814F03AA734295CFB5B237BCAD",
+        "OnAborted_325228CC47D52F532A089A8194A851EC",
+        "OnAborted_640F404E4E7E259B3AF34CBC90DA1C2D",
+        "OnAborted_83CD953F41911B3DE7657D9F1EBCA3C8",
+        "OnAborted_FCE6954F435400CA593ADEA841FC2EE7",
+        "OnChoiceDialogResult",
+        "OnCompleted_325228CC47D52F532A089A8194A851EC",
+        "OnCompleted_640F404E4E7E259B3AF34CBC90DA1C2D",
+        "OnCompleted_83CD953F41911B3DE7657D9F1EBCA3C8",
+        "OnCompleted_FCE6954F435400CA593ADEA841FC2EE7",
+        "OnConfirmDialogResult",
+        "OnDifficultySelected",
+        "OnFailed_325228CC47D52F532A089A8194A851EC",
+        "OnFailed_640F404E4E7E259B3AF34CBC90DA1C2D",
+        "OnFailed_83CD953F41911B3DE7657D9F1EBCA3C8",
+        "OnFailed_FCE6954F435400CA593ADEA841FC2EE7",
+        "OnPressedContinue__DelegateSignature",
+        "OnPressedNewGame__DelegateSignature",
+        "OnStarted_325228CC47D52F532A089A8194A851EC",
+        "OnStarted_640F404E4E7E259B3AF34CBC90DA1C2D",
+        "OnStarted_83CD953F41911B3DE7657D9F1EBCA3C8",
+        "OnStarted_FCE6954F435400CA593ADEA841FC2EE7",
+        "Play Movie OpenDoor",
+        "PreConstruct",
+        "RefreshChallengeButton",
+        "Start New Game",
+        "Start Quit",
+        "StartChallengeContinue",
+        "StartChallengeNewGame"
+      ]
+    }
+  ],
+  "description": "Derived state_probe extracts for boot assets/classes and shipping-exe string offsets; no original game binaries or raw package payloads are embedded.",
+  "kismet": {
+    "WB_Boot.uasset:ExecuteUbergraph_WB_Boot": [
+      "EX_PushExecutionFlow<EX_PushExecutionFlow>@0 ObjectPath=/Game/Bacchus/Art/UI/Boot/WB_Boot.ExecuteUbergraph_WB_Boot[909] PushingAddress=909",
+      "EX_ComputedJump<EX_ComputedJump>@5 CodeOffsetExpression=EX_LocalVariable(Variable={New:{Path:[EntryPoint] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_Context<EX_Context>@15 ContextExpression=EX_VirtualFunction(Parameters=[EX_ByteConst(Value=3)] VirtualFunctionName=SetVisibility) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[AA_logo] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}}) Offset=16 RValuePointer={New:{Path:[]}}",
+      "EX_FinalFunction<EX_FinalFunction>@53 Parameters=[EX_InstanceVariable(Variable={New:{Path:[MediaPlayer] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}})] StackNode=Class'/Script/Bacchus.BCS_BootNoticeWidget:BeginLogoMovie'",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@72",
+      "EX_Context<EX_Context>@73 ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/MediaAssets.MediaPlayer:Close') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[FamMediaPlayer] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}}) Offset=10 RValuePointer={New:{Path:[]}}",
+      "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@105 Parameters=[] VirtualFunctionName=Play LogoMovie",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@119",
+      "EX_PushExecutionFlow<EX_PushExecutionFlow>@120 ObjectPath=/Game/Bacchus/Art/UI/Boot/WB_Boot.ExecuteUbergraph_WB_Boot[140] PushingAddress=140",
+      "EX_JumpIfNot<EX_JumpIfNot>@125 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[Temp_bool_Has_Been_Initd_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) CodeOffset=576 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@139",
+      "EX_JumpIfNot<EX_JumpIfNot>@140 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[Temp_bool_IsClosed_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) CodeOffset=155 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@154",
+      "EX_LetBool<EX_LetBool>@155 Assignment=EX_True() Variable=EX_LocalVariable(Variable={New:{Path:[Temp_bool_IsClosed_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_LetObj<EX_LetObj>@166 Assignment=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_BootNoticeWidget:GetLocalizedLogoMovie') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetLocalizedLogoMovie_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_Let<EX_Let>@186 Assignment=EX_StructConst(Properties=[EX_IntConst(Value=0), EX_IntConst(Value=-1), EX_IntConst(Value=-1), EX_IntConst(Value=-1), EX_IntConst(Value=-1), EX_IntConst(Value=-1), EX_IntConst(Value=0)] Struct=Class'/Script/MediaUtils.MediaPlayerTrackOptions' StructSize=28) Property={New:{Path:[Tracks] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[Tracks] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Let<EX_Let>@262 Assignment=EX_StructConst(Properties=[EX_StringConst(Value=\"\"), EX_StringConst(Value=\"\"), EX_StringConst(Value=\"\"), EX_StringConst(Value=\"\")] Struct=Class'/Script/MediaUtils.MediaPlayerInitialTrackLanguageSelection' StructSize=64) Property={New:{Path:[TracksByLanguage] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[TracksByLanguage] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Let<EX_Let>@311 Assignment=EX_ByteConst(Value=1) Property={New:{Path:[TrackSelection] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[TrackSelection] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Let<EX_Let>@340 Assignment=EX_StructConst(Properties=[EX_Int64Const(Value=0)] Struct=Class'/Script/CoreUObject.Timespan' StructSize=8) Property={New:{Path:[SeekTime] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[SeekTime] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Let<EX_Let>@390 Assignment=EX_ByteConst(Value=1) Property={New:{Path:[SeekTimeType] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[SeekTimeType] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Let<EX_Let>@419 Assignment=EX_ByteConst(Value=0) Property={New:{Path:[PlayOnOpen] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[PlayOnOpen] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Let<EX_Let>@448 Assignment=EX_ByteConst(Value=0) Property={New:{Path:[Loop] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} Variable=EX_StructMemberContext(Property={New:{Path:[Loop] ResolvedOwner:Class'/Script/MediaUtils.MediaPlayerOptions'}} StructExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}))",
+      "EX_Context<EX_Context>@477 ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=15), EX_IntConst(Value=-1191990743), EX_NameConst(Value=ExecuteUbergraph_WB_Boot), EX_Self()] Struct=Class'/Script/Engine.LatentActionInfo' StructSize=32), EX_LocalVariable(Variable={New:{Path:[CallFunc_GetLocalizedLogoMovie_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}), EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_MediaPlayerOptions] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}), EX_LocalVariable(Variable={New:{Path:[CallFunc_OpenSourceLatent_bSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})] StackNode=Class'/Script/MediaAssets.MediaPlayer:OpenSourceLatent') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[MediaPlayer] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}}) Offset=76 RValuePointer={New:{Path:[]}}",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@575",
+      "EX_LetBool<EX_LetBool>@576 Assignment=EX_True() Variable=EX_LocalVariable(Variable={New:{Path:[Temp_bool_Has_Been_Initd_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_PopExecutionFlowIfNot<EX_PopExecutionFlowIfNot>@587 BooleanExpression=EX_False()",
+      "EX_LetBool<EX_LetBool>@589 Assignment=EX_True() Variable=EX_LocalVariable(Variable={New:{Path:[Temp_bool_IsClosed_Variable] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@600",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@601",
+      "EX_Jump<EX_Jump>@602 CodeOffset=120 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_CallMulticastDelegate<EX_CallMulticastDelegate>@607 Delegate=EX_InstanceVariable(Variable={New:{Path:[OnFinishFadeOut] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}}) Parameters=[] StackNode=Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:OnFinishFadeOut__DelegateSignature'",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@626",
+      "EX_LetObj<EX_LetObj>@627 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_Result] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}), EX_Self(), EX_InstanceVariable(Variable={New:{Path:[Start] ResolvedOwner:Class'/Script/Bacchus.BCS_BootNoticeWidget'}}), EX_FloatConst(Value=0), EX_IntConst(Value=1), EX_ByteConst(Value=0), EX_FloatConst(Value=1)] StackNode=Class'/Script/UMG.WidgetAnimationPlayCallbackProxy:NewPlayAnimationProxyObject') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_LetBool<EX_LetBool>@683 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})] StackNode=Class'/Script/Engine.KismetSystemLibrary:IsValid') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_IsValid_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_PopExecutionFlowIfNot<EX_PopExecutionFlowIfNot>@712 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_IsValid_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_BindDelegate<EX_BindDelegate>@722 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) FunctionName=Finished_32035D8A4CCF0D7170D3F6848960AEA3 ObjectTerm=EX_Self()",
+      "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@745 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[Finished] ResolvedOwner:Class'/Script/UMG.WidgetAnimationPlayCallbackProxy'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_NewPlayAnimationProxyObject_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) Offset=9 RValuePointer={New:{Path:[Finished] ResolvedOwner:Class'/Script/UMG.WidgetAnimationPlayCallbackProxy'}}) DelegateToAdd=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_PopExecutionFlow<EX_PopExecutionFlow>@786",
+      "EX_LetBool<EX_LetBool>@787 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/MediaAssets.MediaPlayer:IsPlaying') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[FamMediaPlayer] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}}) Offset=10 RValuePointer={New:{Path:[CallFunc_IsPlaying_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_IsPlaying_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_JumpIfNot<EX_JumpIfNot>@829 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_IsPlaying_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) CodeOffset=848 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_Jump<EX_Jump>@843 CodeOffset=627 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_LetBool<EX_LetBool>@848 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_ObjectConst(Value=FileMediaSource'/Game/Bacchus/Movie/Fam/T_FAM_STANDBY_A_TYPEC_07.T_FAM_STANDBY_A_TYPEC_07')] StackNode=Class'/Script/MediaAssets.MediaPlayer:OpenSource') ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[FamMediaPlayer] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C'}}) Offset=19 RValuePointer={New:{Path:[CallFunc_OpenSource_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}) Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_OpenSource_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}})",
+      "EX_Jump<EX_Jump>@899 CodeOffset=627 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_Jump<EX_Jump>@904 CodeOffset=607 ObjectName=\"ExecuteUbergraph_WB_Boot\"",
+      "EX_Return<EX_Return>@909 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@911"
+    ],
+    "WB_Boot.uasset:Finished_32035D8A4CCF0D7170D3F6848960AEA3": [
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=73)] StackNode=Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'",
+      "EX_Return<EX_Return>@15 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@17"
+    ],
+    "WB_Boot.uasset:OnFinishFadeOut__DelegateSignature": [
+      "EX_Return<EX_Return>@0 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@2"
+    ],
+    "WB_Boot.uasset:OnLogoMovieFinished": [
+      "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[bSkipped] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:OnLogoMovieFinished'}}) DestinationProperty={New:{Path:[K2Node_Event_bSkipped] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}",
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=904)] StackNode=Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'",
+      "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@35"
+    ],
+    "WB_Boot.uasset:Play LogoMovie": [
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=602)] StackNode=Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'",
+      "EX_Return<EX_Return>@15 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@17"
+    ],
+    "WB_Boot.uasset:PreConstruct": [
+      "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[IsDesignTime] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:PreConstruct'}}) DestinationProperty={New:{Path:[K2Node_Event_IsDesignTime] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'}}",
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=601)] StackNode=Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'",
+      "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@35"
+    ],
+    "WB_Boot.uasset:RequestStart": [
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=787)] StackNode=Function'/Game/Bacchus/Art/UI/Boot/WB_Boot.WB_Boot_C:ExecuteUbergraph_WB_Boot'",
+      "EX_Return<EX_Return>@15 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@17"
+    ],
+    "WB_Title_Logo.uasset:Construct": [
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=10)] StackNode=Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'",
+      "EX_Return<EX_Return>@15 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@17"
+    ],
+    "WB_Title_Logo.uasset:ExecuteUbergraph_WB_Title_Logo": [
+      "EX_ComputedJump<EX_ComputedJump>@0 CodeOffsetExpression=EX_LocalVariable(Variable={New:{Path:[EntryPoint] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_BindDelegate<EX_BindDelegate>@10 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}) FunctionName=Update Image ObjectTerm=EX_Self()",
+      "EX_LetObj<EX_LetObj>@33 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetGameInstanceSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@63 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnCultureChanged] ResolvedOwner:Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}) Offset=9 RValuePointer={New:{Path:[OnCultureChanged] ResolvedOwner:Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'}}) DelegateToAdd=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_Let<EX_Let>@104 Assignment=EX_CallMath(Parameters=[] StackNode=Class'/Script/Engine.KismetInternationalizationLibrary:GetCurrentCulture') Property={New:{Path:[CallFunc_GetCurrentCulture_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}} Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetCurrentCulture_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@132 Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetCurrentCulture_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})] VirtualFunctionName=Update Image",
+      "EX_Jump<EX_Jump>@155 CodeOffset=485 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_LetBool<EX_LetBool>@160 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_CurrentCulture] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}), EX_StringConst(Value=\"en\")] StackNode=Class'/Script/Engine.KismetStringLibrary:NotEqual_StriStri') Variable=EX_LocalVariable(Variable={New:{Path:[K2Node_SwitchString_CmpSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_JumpIfNot<EX_JumpIfNot>@193 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_SwitchString_CmpSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}) CodeOffset=352 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_LetBool<EX_LetBool>@207 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_CurrentCulture] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}), EX_StringConst(Value=\"ja\")] StackNode=Class'/Script/Engine.KismetStringLibrary:NotEqual_StriStri') Variable=EX_LocalVariable(Variable={New:{Path:[K2Node_SwitchString_CmpSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_JumpIfNot<EX_JumpIfNot>@240 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_SwitchString_CmpSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}) CodeOffset=398 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_LetBool<EX_LetBool>@254 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_CurrentCulture] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}), EX_StringConst(Value=\"zh-Hans\")] StackNode=Class'/Script/Engine.KismetStringLibrary:NotEqual_StriStri') Variable=EX_LocalVariable(Variable={New:{Path:[K2Node_SwitchString_CmpSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}})",
+      "EX_JumpIfNot<EX_JumpIfNot>@292 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[K2Node_SwitchString_CmpSuccess] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}) CodeOffset=444 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_Context<EX_Context>@306 ContextExpression=EX_VirtualFunction(Parameters=[EX_IntConst(Value=0)] VirtualFunctionName=SetActiveWidgetIndex) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WidgetSwitcher_20] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C'}}) Offset=19 RValuePointer={New:{Path:[]}}",
+      "EX_Jump<EX_Jump>@347 CodeOffset=485 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_Context<EX_Context>@352 ContextExpression=EX_VirtualFunction(Parameters=[EX_IntConst(Value=0)] VirtualFunctionName=SetActiveWidgetIndex) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WidgetSwitcher_20] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C'}}) Offset=19 RValuePointer={New:{Path:[]}}",
+      "EX_Jump<EX_Jump>@393 CodeOffset=485 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_Context<EX_Context>@398 ContextExpression=EX_VirtualFunction(Parameters=[EX_IntConst(Value=1)] VirtualFunctionName=SetActiveWidgetIndex) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WidgetSwitcher_20] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C'}}) Offset=19 RValuePointer={New:{Path:[]}}",
+      "EX_Jump<EX_Jump>@439 CodeOffset=485 ObjectName=\"ExecuteUbergraph_WB_Title_Logo\"",
+      "EX_Context<EX_Context>@444 ContextExpression=EX_VirtualFunction(Parameters=[EX_IntConst(Value=2)] VirtualFunctionName=SetActiveWidgetIndex) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WidgetSwitcher_20] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C'}}) Offset=19 RValuePointer={New:{Path:[]}}",
+      "EX_Return<EX_Return>@485 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@487"
+    ],
+    "WB_Title_Logo.uasset:Update Image": [
+      "EX_LetValueOnPersistentFrame<EX_LetValueOnPersistentFrame>@0 AssignmentExpression=EX_LocalVariable(Variable={New:{Path:[CurrentCulture] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:Update Image'}}) DestinationProperty={New:{Path:[K2Node_CustomEvent_CurrentCulture] ResolvedOwner:Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'}}",
+      "EX_LocalFinalFunction<EX_LocalFinalFunction>@18 Parameters=[EX_IntConst(Value=160)] StackNode=Function'/Game/Bacchus/Art/UI/Logo/WB_Title_Logo.WB_Title_Logo_C:ExecuteUbergraph_WB_Title_Logo'",
+      "EX_Return<EX_Return>@33 ReturnExpression=EX_Nothing()",
+      "EX_EndOfScript<EX_EndOfScript>@35"
+    ]
+  },
+  "mappings": {
+    "BCS_BootFlowSubsystem": {
+      "declaration": "CLASS BCS_BootFlowSubsystem : GameInstanceSubsystem (0 props incl. super)",
+      "properties": [],
+      "superclass": "GameInstanceSubsystem"
+    },
+    "BCS_BootNoticeWidget": {
+      "declaration": "CLASS BCS_BootNoticeWidget : UserWidget (9 props incl. super)",
+      "properties": [
+        "0 Start : ObjectProperty",
+        "0 SkipButton : ObjectProperty",
+        "0 HoldTime : FloatProperty",
+        "0 FadeInEndTime : FloatProperty",
+        "0 MinInputTime : FloatProperty",
+        "0 LogoMovieJP : ObjectProperty",
+        "0 LogoMovieEN : ObjectProperty",
+        "0 LogoMovieSC : ObjectProperty",
+        "0 LogoMediaPlayer : ObjectProperty"
+      ],
+      "superclass": "UserWidget"
+    },
+    "BCS_GameUserSettings": {
+      "declaration": "CLASS BCS_GameUserSettings : GameUserSettings (18 props incl. super)",
+      "properties": [
+        "0 TextSpeedType : EnumProperty enum=EBCS_TextSpeedType inner=ByteProperty",
+        "0 SoundVolumeMaster : IntProperty",
+        "0 SoundVolumeBGM : IntProperty",
+        "0 SoundVolumeSE : IntProperty",
+        "0 SoundVolumeVoice : IntProperty",
+        "0 LookSensitivityMouse : IntProperty",
+        "0 LookSensitivityGamepad : IntProperty",
+        "0 bSpecialScreenEffect : BoolProperty",
+        "0 SearchFieldOfView : IntProperty",
+        "0 SearchMoveSpeedPercent : IntProperty",
+        "0 bInvertLookYMouse : BoolProperty",
+        "0 bInvertLookYGamepad : BoolProperty",
+        "0 MoveKeyPreset : NameProperty",
+        "0 BorderlessRenderResolution : StructProperty<IntPoint>",
+        "0 DialogueTextSpeedScale : FloatProperty",
+        "0 bDialogueIgnoreUserTextSpeed : BoolProperty",
+        "0 bBacchusDefaultsApplied : BoolProperty",
+        "0 bMoveKeyPresetInitialized : BoolProperty"
+      ],
+      "superclass": "GameUserSettings"
+    },
+    "BCS_PlayerProgressSubsystem": {
+      "declaration": "CLASS BCS_PlayerProgressSubsystem : GameInstanceSubsystem (57 props incl. super)",
+      "properties": [
+        "0 OnCultureChanged : MulticastDelegateProperty",
+        "0 OnCoinChanged : MulticastDelegateProperty",
+        "0 OnDrinkUnlocked : MulticastDelegateProperty",
+        "0 OnSkillItemUnlocked : MulticastDelegateProperty",
+        "0 OnSaveCompleted : MulticastDelegateProperty",
+        "0 OnAutoSaveCompleted : MulticastDelegateProperty",
+        "0 OnLoadCompleted : MulticastDelegateProperty",
+        "0 OnAlcoholMaxChanged : MulticastDelegateProperty",
+        "0 OnDirtyStateChanged : MulticastDelegateProperty",
+        "0 OnLPChanged : MulticastDelegateProperty",
+        "0 OnEndingAchieved : MulticastDelegateProperty",
+        "0 OnClearRoundIndexChanged : MulticastDelegateProperty",
+        "0 OnGameLevelChanged : MulticastDelegateProperty",
+        "0 OnLevelUp : MulticastDelegateProperty",
+        "0 OnXPChanged : MulticastDelegateProperty",
+        "0 OnSkillRankChanged : MulticastDelegateProperty",
+        "0 OnCurrentSkillItemsChanged : MulticastDelegateProperty",
+        "0 OnCurrentSkillItemsRearranged : MulticastDelegateProperty",
+        "0 bStartNewGame : BoolProperty",
+        "0 bStartFromRetry : BoolProperty",
+        "0 CurrentGameLevel : IntProperty",
+        "0 bIsMultipleOfTenRound : BoolProperty",
+        "0 LastBattleSnapshot : ObjectProperty",
+        "0 RetryFromSearchSnapshot : ObjectProperty",
+        "0 SaveSnapshotKeepAlive : ArrayProperty inner=ObjectProperty",
+        "0 BaseHandLimit : IntProperty",
+        "0 CurrentCoins : IntProperty",
+        "0 CurrentAlcoholMax : IntProperty",
+        "0 PersistentAlcoholMaxBonus : IntProperty",
+        "0 CurrentLP : IntProperty",
+        "0 CurrentMaxLP : IntProperty",
+        "0 CurrentPlayerLevel : IntProperty",
+        "0 CurrentTotalXP : IntProperty",
+        "0 CurrentRunAlcoholConsumed : IntProperty",
+        "0 CurrentSoulCapacity : IntProperty",
+        "0 CurrentSoulVariety : IntProperty",
+        "0 CurrentRound : IntProperty",
+        "0 ClearedRound : IntProperty",
+        "0 CurrentLevelWinCount : IntProperty",
+        "0 InitialActiveTrickCount : IntProperty",
+        "0 InitialActiveTrickCountBonus : IntProperty",
+        "0 CurrentEachRoundWinCounts : MapProperty inner=IntProperty value=IntProperty",
+        "0 MainGameRule : ObjectProperty",
+        "0 PlayerLevelDataTable : ObjectProperty",
+        "0 UnlockedDrinks : ArrayProperty inner=ObjectProperty",
+        "0 UnlockedSkillItems : ArrayProperty inner=ObjectProperty",
+        "0 CurrentSkillItems : ArrayProperty inner=ObjectProperty",
+        "0 RetiredSkillItems : ArrayProperty inner=ObjectProperty",
+        "0 LastRemovedTrick : ObjectProperty",
+        "0 LastRemovedTrickRetiredEvicted : ObjectProperty",
+        "0 SkillItemRanks : MapProperty inner=IntProperty value=IntProperty",
+        "0 SeenSkillRanks : MapProperty inner=IntProperty value=IntProperty",
+        "0 SaveData : ObjectProperty",
+        "0 NormalSaveData : ObjectProperty",
+        "0 ChallengeSaveData : ObjectProperty",
+        "0 DrinkCache : MapProperty inner=IntProperty value=ObjectProperty",
+        "0 SkillItemCache : MapProperty inner=IntProperty value=ObjectProperty"
+      ],
+      "superclass": "GameInstanceSubsystem"
+    },
+    "BCS_SaveGame": {
+      "declaration": "CLASS BCS_SaveGame : SaveGame (46 props incl. super)",
+      "properties": [
+        "0 SaveDataVersion : IntProperty",
+        "0 ClearRoundIndex : IntProperty",
+        "0 GameLevel : IntProperty",
+        "0 LevelWinCount : IntProperty",
+        "0 ChallengeMaxStartedInternalLevel : IntProperty",
+        "0 ChallengeBattleRound : IntProperty",
+        "0 bChallengeBattleUsesLevel4 : BoolProperty",
+        "0 ChallengeBGMGameLevel : IntProperty",
+        "0 EachRoundWinCounts : MapProperty inner=IntProperty value=IntProperty",
+        "0 UnlockedDrinkIDs : ArrayProperty inner=IntProperty",
+        "0 CurrentSkillItemIDs : ArrayProperty inner=IntProperty",
+        "0 SkillItemRanks : MapProperty inner=IntProperty value=IntProperty",
+        "0 SeenSkillRanks : MapProperty inner=IntProperty value=IntProperty",
+        "0 AchievedEndingIDs : ArrayProperty inner=IntProperty",
+        "0 EndingIDsReachedThisRun : ArrayProperty inner=IntProperty",
+        "0 bHasSeenFamRuleSuggest : BoolProperty",
+        "0 bHasSeenDrinkDeckHelp : BoolProperty",
+        "0 bHasSeenFirstPlayHelp : BoolProperty",
+        "0 bHasSeenLevelHelp : BoolProperty",
+        "0 bHasSeenFamTrickHelp : BoolProperty",
+        "0 bHasAcquiredRabbitMemo : BoolProperty",
+        "0 AcquiredTipIDs : ArrayProperty inner=NameProperty",
+        "0 ReadTipIDs : ArrayProperty inner=NameProperty",
+        "0 SeenPaintingIDs : ArrayProperty inner=NameProperty",
+        "0 bHasPressedChallengeButton : BoolProperty",
+        "0 bFamInRoom : BoolProperty",
+        "0 bFamRoomMorningTalkPending : BoolProperty",
+        "0 OneNightCount : IntProperty",
+        "0 bHasWonAgainstFam : BoolProperty",
+        "0 AlcoholMax : IntProperty",
+        "0 PersistentAlcoholMaxBonus : IntProperty",
+        "0 Coins : IntProperty",
+        "0 LP : IntProperty",
+        "0 InitialActiveTrickCount : IntProperty",
+        "0 PlayerLevel : IntProperty",
+        "0 TotalXP : IntProperty",
+        "0 Difficulty : EnumProperty enum=EBCS_Difficulty inner=ByteProperty",
+        "0 RunAlcoholConsumed : IntProperty",
+        "0 bBarDrinkBonusPending : BoolProperty",
+        "0 LastSavedTime : StructProperty<DateTime>",
+        "0 AcquiredSoulCounts : MapProperty inner=NameProperty value=IntProperty",
+        "0 OwnedKeyItemIDs : ArrayProperty inner=NameProperty",
+        "0 EverAcquiredKeyItemIDs : ArrayProperty inner=NameProperty",
+        "0 PendingNextRoundSoulIDs : ArrayProperty inner=NameProperty",
+        "0 RecentAcquiredSoulIDs : ArrayProperty inner=NameProperty",
+        "0 SearchState : StructProperty<BCS_SearchSaveState>"
+      ],
+      "superclass": "SaveGame"
+    },
+    "BCS_SystemSaveGame": {
+      "declaration": "CLASS BCS_SystemSaveGame : SaveGame (2 props incl. super)",
+      "properties": [
+        "0 SaveDataVersion : IntProperty",
+        "0 CultureName : StrProperty"
+      ],
+      "superclass": "SaveGame"
+    },
+    "BCS_UserSettingsSubsystem": {
+      "declaration": "CLASS BCS_UserSettingsSubsystem : GameInstanceSubsystem (7 props incl. super)",
+      "properties": [
+        "0 UserSettingsSoundMix : ObjectProperty",
+        "0 MasterSoundClass : ObjectProperty",
+        "0 BGMSoundClass : ObjectProperty",
+        "0 SESoundClass : ObjectProperty",
+        "0 VoiceSoundClass : ObjectProperty",
+        "0 SettingMenuScript : ObjectProperty",
+        "0 GameMenuScript : ObjectProperty"
+      ],
+      "superclass": "GameInstanceSubsystem"
+    }
+  },
+  "schema": "dg.analysis.boot_b18_state_probe/1",
+  "source": {
+    "exe_string_scan": {
+      "%s.sav": {
+        "utf16le": [
+          "0x705ecf8",
+          "0x7e4c410"
+        ]
+      },
+      "BacchusBoot": {
+        "utf16le": [
+          "0x7554af0",
+          "0x7554b20"
+        ]
+      },
+      "BacchusBootWindowTitle": {
+        "utf16le": [
+          "0x7554af0"
+        ]
+      },
+      "LastWindowTitle": {
+        "utf16le": [
+          "0x7554a70",
+          "0x7939c68"
+        ]
+      },
+      "NoEOS": {
+        "utf16le": [
+          "0x7554ad0",
+          "0x7554ae4"
+        ]
+      },
+      "SYS_WINDOW_TITLE_010": {
+        "utf16le": [
+          "0x7939be0"
+        ]
+      },
+      "SaveGames/": {
+        "utf16le": [
+          "0x705ecb8",
+          "0x705ece4"
+        ]
+      },
+      "SystemData": {
+        "ascii": [
+          "0x76162e7",
+          "0x764f5a8",
+          "0x7650458"
+        ],
+        "utf16le": [
+          "0x7616316",
+          "0x76585b6",
+          "0x7939c88"
+        ]
+      }
+    },
+    "shipping_exe": {
+      "bytes": 151393064,
+      "relative_path": "Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    }
+  },
+  "task": "b18",
+  "tool": {
+    "command_assets": "dotnet tools/gameplay/state_probe/bin/Release/net10.0/StateProbe.dll --out <tmp>/state_probe_assets_b18.json --assets @<tmp>/assets_boot.txt",
+    "command_mappings": "dotnet tools/gameplay/state_probe/bin/Release/net10.0/StateProbe.dll --dump-mappings \"BCS_(GameUserSettings|BootNoticeWidget|BootFlowSubsystem|SystemSaveGame|UserSettingsSubsystem|PlayerProgressSubsystem|SaveGame|GameUserSettingsSubsystem)\"",
+    "cue4parse_version": "1.2.2.202612",
+    "engine": {
+      "egame": "GAME_UE5_8"
+    },
+    "failed_count": 0,
+    "loaded_count": 6,
+    "project": "tools/gameplay/state_probe"
+  }
+}
