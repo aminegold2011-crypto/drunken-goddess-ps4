@@ -1,0 +1,230 @@
+{
+  "schema": "tam23-helper-slice/1",
+  "task": "tam23",
+  "slice": "A",
+  "helper": "agent-53",
+  "branch": "agent-53/help-tam23",
+  "recovered_assembly": {
+    "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+    "bytes": 3726848,
+    "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+    "lift": "Cpp2IL raw lifted IL (work/tam23/il_cache) + ILSpy 11.3.0.10298 decompile (C:/taming/ilspy_all)"
+  },
+  "baseline_tree": {
+    "calibration": "fresh wave-3 baseline: raw 388 Cpp2IL .cs + 4 parse fixtures + tam02/09/10/11/12/13 overrides",
+    "baseline_applied_counts": {
+      "fixtures": 4,
+      "tam02": 228,
+      "tam09": 2,
+      "tam10": 12,
+      "tam11": 10,
+      "tam12": 253,
+      "tam13": 26
+    },
+    "compile_before": {
+      "errors": 12849,
+      "files_with_errors": 111,
+      "files_zero_error": 277,
+      "files_zero_error_zero_markers": 275,
+      "markers_total": 23496,
+      "hard_markers_total": 0
+    },
+    "compile_after": {
+      "errors": 12705,
+      "files_with_errors": 108,
+      "files_zero_error": 280,
+      "files_zero_error_zero_markers": 278,
+      "markers_total": 23316,
+      "hard_markers_total": 0
+    }
+  },
+  "conservation": {
+    "target_delta_errors": -104,
+    "non_target_delta_errors": -40,
+    "total_delta_errors": -144,
+    "conserved": true
+  },
+  "all_targets_clean": true,
+  "zero_regressions": true,
+  "regressions": [],
+  "marker_regressions": [],
+  "hard_regressions": [],
+  "non_target_changes": [
+    {
+      "path": "LockerMiniGame/ArinLobbyFlow.cs",
+      "before_errors": 84,
+      "after_errors": 74,
+      "delta": -10
+    },
+    {
+      "path": "MassageTutorial.cs",
+      "before_errors": 420,
+      "after_errors": 402,
+      "delta": -18
+    },
+    {
+      "path": "PartCondition.cs",
+      "before_errors": 118,
+      "after_errors": 106,
+      "delta": -12
+    }
+  ],
+  "non_target_marker_changes": [],
+  "targets": [
+    {
+      "file": "LockerMiniGame/ArinFaceScript.cs",
+      "sha256_baseline": "b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46",
+      "sha256_override": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+      "bytes": 7150,
+      "lines": 286,
+      "before_errors": 33,
+      "after_errors": 0,
+      "delta_errors": -33,
+      "before_markers": 30,
+      "after_markers": 0,
+      "delta_markers": -30,
+      "before_hard_markers": 0,
+      "after_hard_markers": 0,
+      "clean_0e_0mk": true,
+      "active_markers": 0,
+      "hypothesis_tags": 4,
+      "provenance": {
+        "carried_from": "agent-54/help-tam02 commit aafe3dfe (exact candidate a54_arinface_exact.cs); chosen over agent-11 candidate which fails 4 CS0122 errors on ArinStandingLook.Child/Show",
+        "rva": [
+          "Events 0x13105c",
+          "Apply 0x131138",
+          "Num 0x1315c4",
+          "Load 0x131654",
+          "ParseLine 0x131a1c",
+          "<>c__DisplayClass2_0::<Events>b__0 0x20dfa0"
+        ],
+        "agent_53_changes": "independent audit vs LockerMiniGame.ArinFaceScript.il and ILSpy 11; injected provenance header, public nested class/Apply rationale, blush/contempt lost-store HYPOTHESIS and Num/Load/ParseLine artifact notes; candidate logic unchanged"
+      }
+    },
+    {
+      "file": "MassageGaugeUI.cs",
+      "sha256_baseline": "277d45fba8966450718940f322c0c6a42bf19269945dfa418b97d47daa65b7ac",
+      "sha256_override": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+      "bytes": 19726,
+      "lines": 692,
+      "before_errors": 34,
+      "after_errors": 0,
+      "delta_errors": -34,
+      "before_markers": 102,
+      "after_markers": 0,
+      "delta_markers": -102,
+      "before_hard_markers": 0,
+      "after_hard_markers": 0,
+      "clean_0e_0mk": true,
+      "active_markers": 0,
+      "hypothesis_tags": 14,
+      "provenance": {
+        "carried_from": "agent-46 tam02 commit fabe80a0f6 via agent-15/help-tam13 commit b7b4c906 (unchanged sha256 1634654db84cabe1c32a494c51f3f9ea6f0f966fbaecc6f68ff2f30c1f341522)",
+        "rva": [
+          "get_Instance 0x6e378",
+          "set_Instance 0x6e390",
+          "get_RelaxationRect 0x6e3ac",
+          "get_ArousalRect 0x6e4cc",
+          "GetGaugeRects 0x6e5ec",
+          "GetArousalRects 0x6e8d0",
+          "GetStatRects 0x6ea40",
+          "SetSleepDanger 0x6eb90",
+          "Update 0x6ec44",
+          "Awake 0x6ed3c",
+          "OnDestroy 0x6ee00",
+          "Start 0x6ee54",
+          "RefreshAll 0x6ee74",
+          "IncrementRage 0x6f498",
+          "SetRelaxation 0x6f58c",
+          "RelaxationCrossRoutine 0x6f88c",
+          "SetTolerance 0x6f8f8",
+          "AnimateLevelGauge 0x6f9c0",
+          "LevelGaugeRoutine 0x6fa54",
+          "SetGauge 0x6fad8",
+          "SetSleepFill 0x6fb80",
+          "UpdateRelaxationLabel 0x6fd24",
+          "SwapRelaxationLabel 0x6ff30",
+          "SetLabelAlpha 0x6ff80",
+          "FadeText 0x6ffe8",
+          "AnimateSleepFill 0x70048",
+          ".ctor 0x700a4"
+        ],
+        "agent_53_changes": "line-by-line IL audit of every method vs raw Cpp2IL IL and ILSpy 11; added provenance/RVA header and 11-item HYPOTHESIS ledger; inline HYPOTHESIS comments at each recovered lost-local site; no logic change to carried body"
+      }
+    },
+    {
+      "file": "PainFlash.cs",
+      "sha256_baseline": "250b38592ae254aef60993ad768d208fc85b41f74f5c90d48740e83609d05e39",
+      "sha256_override": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+      "bytes": 11410,
+      "lines": 347,
+      "before_errors": 37,
+      "after_errors": 0,
+      "delta_errors": -37,
+      "before_markers": 48,
+      "after_markers": 0,
+      "delta_markers": -48,
+      "before_hard_markers": 0,
+      "after_hard_markers": 0,
+      "clean_0e_0mk": true,
+      "active_markers": 0,
+      "hypothesis_tags": 9,
+      "provenance": {
+        "carried_from": "agent-15/help-tam13 (tam13 helper agent-15, original sha256 8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4)",
+        "rva": [
+          "Flash 0x828b4",
+          "Play 0x82a74",
+          "Run 0x82b88",
+          "SetAlpha 0x82bcc",
+          "Create 0x82be8",
+          "EdgeSprite 0x83424",
+          "Edge 0x836e8",
+          "OnDestroy 0x837bc",
+          ".ctor 0x83808",
+          "<Run>d__12::MoveNext 0x1d0e18"
+        ],
+        "agent_53_changes": "line-by-line IL audit vs raw Cpp2IL IL and ILSpy 11; reference-equality null guard ((object)painFlash == null); iterator ctor Dispose artifact note; Flash inlined IL stack/pop artifact comment; public nested type/state field rationale; provenance header"
+      }
+    }
+  ],
+  "evidence_files": {
+    "audit_ArinFaceScript.json": {
+      "bytes": 1875,
+      "sha256": "73cdbb64907dff113ab861abc16e624f13ec5025d91f0219385dcc620edc2035"
+    },
+    "audit_MassageGaugeUI.json": {
+      "bytes": 4268,
+      "sha256": "2b62832bf83864f7a742155ed378819b40f60e9c1e3a5a2baecc468d26ec0a72"
+    },
+    "audit_PainFlash.json": {
+      "bytes": 1751,
+      "sha256": "dbde6ba13f20941e4a51dedb51f4d327ff91806bc4d0afe977127b803c9414bd"
+    },
+    "fidelity_ArinFaceScript.json": {
+      "bytes": 2285,
+      "sha256": "b495c08c78548696e3a65924cb15fb9d937d0eebebc17e25a9688dd5285f7ee8"
+    },
+    "fidelity_MassageGaugeUI.json": {
+      "bytes": 1967,
+      "sha256": "90cf2ee62869a1986eb3924765007d6ec95b18ce0f265f7cfae7650e03ae607f"
+    },
+    "fidelity_PainFlash.json": {
+      "bytes": 1304,
+      "sha256": "8d5fd0d7b4a473959901e5cf5e40cbbb20e28525508c64e8ac5a057962a437b2"
+    },
+    "slice_compile.json": {
+      "bytes": 4504,
+      "sha256": "059899d21cb3a5ce6e1fede3f40ff74717e309e8125b10405ee68f6f156b4d06"
+    },
+    "HYPOTHESIS_ledger.md": {
+      "bytes": 10236,
+      "sha256": "5f59207e1f401f4e5845d48e3264b17551c1aabc4a60a3fa93eeab7a32217775"
+    }
+  },
+  "notes": [
+    "All three target overrides compile 0 Roslyn errors / 0 active IL-recovery markers and have 0 hard markers.",
+    "Total compile delta -144 errors = -104 target errors + -40 cross-file improvement (ArinLobbyFlow -10, MassageTutorial -18, PartCondition -12); no file regressed.",
+    "Inferred/logic lost in lifted IL is labelled HYPOTHESIS in source comments and in evidence/HYPOTHESIS_ledger.md; no partial overrides or placeholder stubs are delivered.",
+    "Only C# source, JSON evidence, and Markdown are committed; no original game binaries, DLLs, or media are included."
+  ]
+}

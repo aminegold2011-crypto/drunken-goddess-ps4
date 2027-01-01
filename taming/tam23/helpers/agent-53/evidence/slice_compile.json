@@ -1,0 +1,179 @@
+{
+ "schema": "tam23-slice-verify/1",
+ "label": "slice_a",
+ "override_root": "C:\\dgps4-a53\\work\\tam23\\slice_a",
+ "applied_files": [
+  "LockerMiniGame/ArinFaceScript.cs",
+  "MassageGaugeUI.cs",
+  "PainFlash.cs"
+ ],
+ "skipped_extra_files": [],
+ "baseline_applied_counts": {
+  "fixtures": 4,
+  "tam02": 228,
+  "tam09": 2,
+  "tam10": 12,
+  "tam11": 10,
+  "tam12": 253,
+  "tam13": 26
+ },
+ "before": {
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "errors": 12705,
+  "files_with_errors": 108,
+  "files_zero_error": 280,
+  "files_zero_error_zero_markers": 278,
+  "markers_total": 23316,
+  "hard_markers_total": 0
+ },
+ "total_delta": {
+  "errors": -144,
+  "markers": -180
+ },
+ "targets": {
+  "LockerMiniGame/ArinFaceScript.cs": {
+   "sha256_override": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+   "sha256_baseline": "b4b4e94a3fbe240ee1d3f977a00575a19a35aedb91b3623c20da9115fa2dea46",
+   "bytes": 7150,
+   "lines": 286,
+   "before_errors": 33,
+   "after_errors": 0,
+   "delta_errors": -33,
+   "before_markers": 30,
+   "after_markers": 0,
+   "delta_markers": -30,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+    "bytes": 7150,
+    "lines": 286,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 4,
+    "active_markers": 0
+   }
+  },
+  "MassageGaugeUI.cs": {
+   "sha256_override": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+   "sha256_baseline": "277d45fba8966450718940f322c0c6a42bf19269945dfa418b97d47daa65b7ac",
+   "bytes": 19726,
+   "lines": 692,
+   "before_errors": 34,
+   "after_errors": 0,
+   "delta_errors": -34,
+   "before_markers": 102,
+   "after_markers": 0,
+   "delta_markers": -102,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+    "bytes": 19726,
+    "lines": 692,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 0,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 14,
+    "active_markers": 0
+   }
+  },
+  "PainFlash.cs": {
+   "sha256_override": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+   "sha256_baseline": "250b38592ae254aef60993ad768d208fc85b41f74f5c90d48740e83609d05e39",
+   "bytes": 11410,
+   "lines": 347,
+   "before_errors": 37,
+   "after_errors": 0,
+   "delta_errors": -37,
+   "before_markers": 48,
+   "after_markers": 0,
+   "delta_markers": -48,
+   "before_hard": 0,
+   "after_hard": 0,
+   "clean_0e_0mk": true,
+   "text_scan": {
+    "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+    "bytes": 11410,
+    "lines": 347,
+    "markers_il": 0,
+    "markers_note": 0,
+    "markers_notfound": 0,
+    "hard_markers": 0,
+    "suspicious": {
+     "TODO": 0,
+     "FIXME": 0,
+     "NotImplementedException": 0,
+     "NotSupportedException": 1,
+     "throw new Exception": 0,
+     "HACK": 0,
+     "placeholder_word": 0
+    },
+    "hypothesis_tags": 9,
+    "active_markers": 0
+   }
+  }
+ },
+ "non_target_changes": [
+  {
+   "path": "LockerMiniGame/ArinLobbyFlow.cs",
+   "before_errors": 84,
+   "after_errors": 74,
+   "delta": -10
+  },
+  {
+   "path": "MassageTutorial.cs",
+   "before_errors": 420,
+   "after_errors": 402,
+   "delta": -18
+  },
+  {
+   "path": "PartCondition.cs",
+   "before_errors": 118,
+   "after_errors": 106,
+   "delta": -12
+  }
+ ],
+ "non_target_marker_changes": [],
+ "regressions": [],
+ "marker_regressions": [],
+ "hard_regressions": [],
+ "conservation": {
+  "target_delta_errors": -104,
+  "non_target_delta_errors": -40,
+  "total_delta_errors": -144,
+  "conserved": true
+ },
+ "all_targets_clean": true,
+ "zero_regressions": true
+}
