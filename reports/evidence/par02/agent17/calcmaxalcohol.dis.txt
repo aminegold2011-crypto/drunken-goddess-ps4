@@ -1,0 +1,32 @@
+144e07e80: 48895c2408               mov qword ptr [rsp + 8], rbx
+144e07e85: 57                       push rdi
+144e07e86: 4883ec20                 sub rsp, 0x20
+144e07e8a: 48639940020000           movsxd rbx, dword ptr [rcx + 0x240]
+144e07e91: 488bf9                   mov rdi, rcx
+144e07e94: 4863813c020000           movsxd rax, dword ptr [rcx + 0x23c]
+144e07e9b: 4803d8                   add rbx, rax
+144e07e9e: e8cd390000               call 0x144e0b870
+144e07ea3: 4885c0                   test rax, rax
+144e07ea6: 7414                     je 0x144e07ebc
+144e07ea8: 486390b0020000           movsxd rdx, dword ptr [rax + 0x2b0]
+144e07eaf: 48638048020000           movsxd rax, dword ptr [rax + 0x248]
+144e07eb6: 4803d8                   add rbx, rax
+144e07eb9: 4803da                   add rbx, rdx
+144e07ebc: 488b87d0020000           mov rax, qword ptr [rdi + 0x2d0]
+144e07ec3: 4885c0                   test rax, rax
+144e07ec6: 7408                     je 0x144e07ed0
+144e07ec8: 8b90f8000000             mov edx, dword ptr [rax + 0xf8]
+144e07ece: eb05                     jmp 0x144e07ed5
+144e07ed0: baffffff7f               mov edx, 0x7fffffff
+144e07ed5: 33c0                     xor eax, eax
+144e07ed7: 4863ca                   movsxd rcx, edx
+144e07eda: 85d2                     test edx, edx
+144e07edc: 480f48c8                 cmovs rcx, rax
+144e07ee0: 483bd9                   cmp rbx, rcx
+144e07ee3: 480f4ccb                 cmovl rcx, rbx
+144e07ee7: 488b5c2430               mov rbx, qword ptr [rsp + 0x30]
+144e07eec: 4885c9                   test rcx, rcx
+144e07eef: 0f4fc1                   cmovg eax, ecx
+144e07ef2: 4883c420                 add rsp, 0x20
+144e07ef6: 5f                       pop rdi
+144e07ef7: c3                       ret 

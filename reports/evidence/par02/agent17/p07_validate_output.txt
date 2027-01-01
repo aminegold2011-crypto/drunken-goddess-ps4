@@ -1,0 +1,7 @@
+[data]     hashes 5/5 PASS
+[vectors]  414/414 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS
+[constants] 111/111 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+OVERALL PASS
