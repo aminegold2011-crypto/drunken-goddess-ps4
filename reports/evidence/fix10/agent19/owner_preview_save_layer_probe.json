@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "detail": "GameData_live=2190 run2=2190 SystemData=1866 ini=2232",
+      "id": "inputs_present",
+      "ok": true
+    },
+    {
+      "detail": "sdv=19 coins=100 alcohol_max=15 unlocked=2 seen=3 header_fv=3",
+      "id": "live_gamedata_default_load",
+      "ok": true
+    },
+    {
+      "detail": "bytes=2190 equal=1",
+      "id": "live_gamedata_resave_byte_exact",
+      "ok": true
+    },
+    {
+      "detail": "sdv=19",
+      "id": "live_gamedata_convenience_load_sdv19",
+      "ok": true
+    },
+    {
+      "detail": "sdv=19 ticks=639343705084250000 resave_equal=1",
+      "id": "live_gamedata_run2_roundtrip",
+      "ok": true
+    },
+    {
+      "detail": "sdv=1 culture=en resave_equal=1",
+      "id": "live_systemdata_roundtrip",
+      "ok": true
+    },
+    {
+      "detail": "future=1812 fv4=1763",
+      "id": "fixtures_present",
+      "ok": true
+    },
+    {
+      "detail": "sdv=4 resave_equal=1",
+      "id": "fixture_future_dataversion_accepted_preserved",
+      "ok": true
+    },
+    {
+      "detail": "UnsupportedVersion: unsupported GVAS FileVersion 4 (host loader accepts only 3)",
+      "id": "fixture_fv4_strict_parse_rejects",
+      "ok": true
+    },
+    {
+      "detail": "fv=4 resave_equal=1",
+      "id": "fixture_fv4_default_load_accepted_header_preserved",
+      "ok": true
+    },
+    {
+      "detail": "fv=999 resave_equal=1",
+      "id": "synthetic_fileversion_999_accepted_preserved",
+      "ok": true
+    },
+    {
+      "detail": "fv=4 ue4=0 ue5=0 resave_equal=1",
+      "id": "synthetic_fv4_zero_package_versions_accepted_preserved",
+      "ok": true
+    },
+    {
+      "detail": "UnsupportedVersion: GVAS FileVersion 2 is older than the recovered v3 layout",
+      "id": "synthetic_fileversion_2_rejected_tolerant",
+      "ok": true
+    },
+    {
+      "detail": "InvalidEnvelope: bad GVAS magic (expected 47 56 41 53)",
+      "id": "corrupt_magic_rejected",
+      "ok": true
+    },
+    {
+      "detail": "ParseError: invalid custom version count",
+      "id": "truncated_rejected",
+      "ok": true
+    },
+    {
+      "detail": "ValidationFailed: BCS_SaveGame.SaveDataVersion is negative",
+      "id": "negative_sdv_rejected_validation",
+      "ok": true
+    },
+    {
+      "detail": "bytes=1812",
+      "id": "writer_sdv4_allowed_no_cap",
+      "ok": true
+    },
+    {
+      "detail": "sdv=4",
+      "id": "writer_sdv4_roundtrip",
+      "ok": true
+    },
+    {
+      "detail": "bytes=1812 fv=3",
+      "id": "writer_emits_header_fileversion_3",
+      "ok": true
+    },
+    {
+      "detail": "sdv=19 culture=en",
+      "id": "system_writer_sdv19_accepted_preserved",
+      "ok": true
+    },
+    {
+      "detail": "ValidationFailed: BCS_SystemSaveGame.SaveDataVersion is negative",
+      "id": "system_negative_sdv_rejected",
+      "ok": true
+    },
+    {
+      "detail": "bytes=2232 sections=4 keys=72",
+      "id": "live_ini_parse_roundtrip",
+      "ok": true
+    },
+    {
+      "detail": "unknown_keys=42 borderless_x=960 borderless_y=720 reapply_live_equal=1",
+      "id": "live_ini_typed_read_and_reapply_noop",
+      "ok": true
+    },
+    {
+      "detail": "bytes=464 sections=1 keys=16 has_metadata=0 has_scalability=0 borderless_x=0 borderless_y=0",
+      "id": "fresh_ini_written_bcs_section_16_keys",
+      "ok": true
+    },
+    {
+      "detail": "status=0 loaded_version=1 lang=en err=",
+      "id": "boot_store_live_systemdata_v1_load",
+      "ok": true
+    },
+    {
+      "detail": "saved=1 loaded_version=3 disk_sdv=3 byte_equal_live=0 err=",
+      "id": "boot_store_live_v1_resave_preserves_1",
+      "ok": false
+    },
+    {
+      "detail": "saved=1 loaded_version=3 disk_sdv=3 bytes=1866 err=",
+      "id": "boot_store_fresh_systemdata_writes_1_like_original",
+      "ok": false
+    },
+    {
+      "detail": "status=2 loaded_version=0 refuse_overwrite_newer=1 err=unsupported newer BCS_SystemSaveGame SaveDataVersion 19 (host supports up to 3)",
+      "id": "boot_store_accepts_systemdata_sdv19_no_cap",
+      "ok": false
+    }
+  ],
+  "checks_failed": 3,
+  "checks_passed": 25,
+  "checks_total": 28,
+  "generator": "tools/rev/fix10_agent19_save_layer_probe.py",
+  "live_inputs": {
+    "GameData_live.sav": {
+      "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+      "size": 2190
+    },
+    "GameData_live_run2.sav": {
+      "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+      "size": 2190
+    },
+    "GameUserSettings.ini": {
+      "sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+      "size": 2232
+    },
+    "SystemData.sav": {
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+      "size": 1866
+    }
+  },
+  "probe_exit_code": 1,
+  "schema": "dgps4.fix10.agent19.save_layer_probe.v1",
+  "tree_head": "a520f1f10b4615923f5560f90e2937974afea171",
+  "tree_sources": {
+    "src/runtime/bcs_runtime.cpp": "a79ccd784c8f060a15f871ae1ff4e25fe5551ab26c26109f7e9aa40ba7aabdd3",
+    "src/runtime/bcs_runtime.h": "cb49af246093099063e04361f476ca11db4d45a2ce0aac4ba54ec7b596bfd284",
+    "src/save/include/dg/save/bcs_paths.hpp": "af78ff25a9e163a9ae581d2244af36b7e16a07d61a25f60b3ea380f268a4b533",
+    "src/save/include/dg/save/bcs_save.hpp": "4a5375b2ec5256958f15145c4838018207202ab7d809b4f9e2df88f0370c8212",
+    "src/save/include/dg/save/bcs_settings_ini.hpp": "8f550b01fc4bf0611cc9a302bffdc0797b5cb9bf769f888cbd281bba854964f2",
+    "src/save/include/dg/save/error.hpp": "a67aa84a077a5ef6b39c24a14a2f70b1aced3f424371c4b8f3b4e54960e89f59",
+    "src/save/include/dg/save/gvas.hpp": "9703bb8d7603ac75cd514532a1d139b8941bc7f18796eb674cca8aa6e00a6b1f",
+    "src/save/include/dg/save/save_io.hpp": "b8f7fce13f383ae4cdb801be8eaf57c3c77aaf2cf757d9470f8005bb8d1a9c29",
+    "src/save/src/bcs_paths.cpp": "23ccbecefc4ed7b1b8ac45d6bdb8d856813d6d260892d373bf0b4d524ca718d5",
+    "src/save/src/bcs_save.cpp": "b1441c1b8a3487466d12b088625629b199f456b9ee3cb8a7f8c7ad7b46930a5e",
+    "src/save/src/bcs_settings_ini.cpp": "0709b7c44429a80a82a16539924b65f3bb980746a71f750c2d48f2beb778c077",
+    "src/save/src/gvas.cpp": "e101b7845e4163ebebfdd33b30e7a3a2681fbf1a22cba5519261033c0d054a21",
+    "src/save/src/save_io.cpp": "6e487d937982f65a4e92d25a365e1988d05e781fd78fad761a572d57df1d959c"
+  }
+}

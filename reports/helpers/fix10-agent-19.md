@@ -114,3 +114,149 @@ and `SaveDataVersion > 3` handling (or explicitly document the cap) plus wire BC
 - **Remaining blocker for helper cross-review:** owner branch `agent-30/fix10` was not yet pushed at the time of
   delivery, so the owner implementation diff itself could not be reviewed here. Console/hardware verification of the
   PS4 path also remains PENDING (no console evidence).
+
+
+---
+
+# fix10 — helper agent-19 round 2: writer/loader version probe, independent live-capture audit, save-layer probe + preview review of owner working snapshot
+
+## Summary
+
+Round-2 independent verification of the P07-A/B/D contract (original GVAS writer/loader version policy,
+`SaveDataVersion` literals, live original captures, and the candidate save layer) plus a black-box build/test
+review of the owner's then-unpushed working diff (`agent-30/fix10` work tree snapshot at 05:2x UTC, still not
+pushed at 05:50 UTC). Three new deterministic artifacts were added; all were run against the original exe
+(`sha256 9c657b78...5aa082`) and the four hash-pinned live original captures.
+
+- **Original writers/loader (static, original exe):** both GVAS writers (`0x14289ad60` GameData,
+  `0x1428b0590` SystemData) hardcode `GVAS` + `FileVersion=3` + `CustomVersionFormat=3` and call the header
+  serializer `0x1428a2480`; object payload is serialized via vtable `+0xc8`. The loader `0x142890130` has only two
+  signed lower-bound compares on `FileVersion` (`0x1428902f1 jl` for `<3`, `0x1428903ad jl` for `<2`) and **no
+  upper-bound rejection**. `SaveDataVersion` literal `0x1478e1480` has **zero `.text` RIP xrefs** (only 2 `.rdata`
+  metadata pointers `0x1478de9e0`, `0x1479273c0`); the GameData slot function writes **19** at `0x144e06242`
+  (`fn 0x144e0608a`-region) and the SystemData slot function writes **1** at `0x144dbf86a` (`fn 0x144dbf700..0x144dbfb4f`).
+  So the correct port contract is: accept any `SaveDataVersion >= 0` at load, preserve it verbatim on re-save, and
+  emit 19 (GameData) / 1 (SystemData, fresh culture `en`) for fresh saves.
+- **Independent live-capture audit (no port imports):** independent minimal GVAS/INI parser reproduces the port
+  header/property/payload hashes for all three live GVAS files; the pre-fix port codec refused live v19 in both
+  strict and tolerant modes; live INI (2232 B, 81 CRLF lines, 4 sections, 72 key lines, 58 BCS keys) round-trips
+  byte-exact including `apply_settings_to_ini`, with one default divergence
+  (`BorderlessRenderResolution` live `(X=960,Y=720)` vs schema `(0,0)`, machine-specific); fresh port INI was
+  464 B / 1 section / 16 keys, missing 3 sections / 56 keys / `;METADATA=(...)`.
+- **Save-layer probe on owner preview (`25/28 PASS`):** the owner's diff fixes the codec layer correctly. Live
+  GameData v19 (run 1 and run 2), live SystemData v1/`en`, fixtures `SaveDataVersion=4` and `FileVersion=4`,
+  synthetic `FileVersion=999` and FileVersion 4 with zero UE package versions all load and re-save **byte-exact**
+  (header preserved verbatim); `FileVersion=2`, bad magic, truncation and negative `SaveDataVersion` are rejected;
+  strict `parse_gvas(fv4)` still refuses `UnsupportedVersion` (intended strict API), default `load_*` is tolerant;
+  writer still emits `GVAS`/FileVersion 3; live INI parse + typed re-apply is a byte-exact no-op.
+- **Three remaining `FAIL`s in the same probe are all in `src/runtime/bcs_runtime.cpp` `BcsBootSaveStore`, which the
+  owner diff does not touch:** (a) loading live `SystemData.sav` v1 then saving rewrites `SaveDataVersion` 1 -> 3
+  (loaded_version=3; disk differs from live only at byte offset 1801, `0x01` -> `0x03`; disk sha256
+  `4f779c25...` vs live `7f28e230...`); (b) a fresh SystemData save writes v3, original writes 1; (c) SystemData
+  with `SaveDataVersion=19` is refused as `Corrupt` with `refuse_overwrite_newer=1` ("host supports up to 3")
+  although the original loader has no cap.
+- **Owner preview build/test (clean apply of the 05:2x work diff onto `a520f1f1` in my own worktree
+  `work/wt-a19-owner`, Release MinGW64/Ninja):**
+  - `dg_save_bcs_tests.exe` and `dg_save_bcs_tests_ps4sim.exe`: **5 failures each**, all stale assertions in
+    `version_and_envelope_refusals` at `src/save/tests/test_bcs_save.cpp:948,955,962,977,1042`
+    (`future_data_version.sav` / `file_version4.sav` still expected rejected `UnsupportedVersion`; saving
+    `save_data_version=4` still expected rejected; system load of fv4 expected `UnsupportedVersion` instead of
+    `KindMismatch`).
+  - `dg_save_tests.exe` + `_ps4sim`: 31 tests / 1186 checks, 0 failures. `dg_ps4_runtime_engine_tests`: PASS.
+    `dg_runtime_app_tests` 26/26, `dg_boot_sequence_tests` 47/47, `dg_playthrough_tests` 2/2 PASS — but
+    `tests/runtime_app/test_runtime_app.cpp:1226,1238,1276,1829,1942,2017,2020` still encode `version=3` and the
+    old refusal policy, so they pass only because `BcsBootSaveStore` was left unchanged.
+  - Python `tests/gameplay/test_bcs_save_codec.py`: 74 tests OK (agent-2 branch `1f4dcab8`).
+  - Agent-43 RuntimeEngine acceptance harness run on the same snapshot: **26 rows, PASS=8, MISMATCH=18**
+    (`RT-FRESH-*` all 7, `RT-LIVE-*` all 9, `RT-V4-LOAD`, `RT-DGRS-SEEDED-POLICY`); fresh root still writes DGRS
+    `save/profile.sav` — `src/ps4_app/runtime_engine.cpp` still uses `PersistenceService` (DGRS), and
+    `src/playthrough/playthrough.cpp:1070,1186` still writes fresh GameData/SystemData `SaveDataVersion=3` and
+    culture `"en-US"` (original emits 19 / 1 / `"en"`).
+- **Additional stale items in owner preview:** `src/save/include/dg/save/bcs_save.hpp:19-21,48-50` still document
+  "SaveDataVersion newer than 3 is refused" and keep `kCurrentBcsSaveDataVersion = 3`; `src/runtime/bcs_runtime.h:14`
+  documents `SaveDataVersion > 3` unsupported. Fresh BCS INI output still lacks the 4-section/72-key original shape
+  and `;METADATA` header.
+
+## Findings
+
+| Item | Original (verified) | Base `a520f1f1` | Owner preview (05:2x work diff) |
+| --- | --- | --- | --- |
+| GVAS FileVersion load | `>=3` accepted, `<3` signed branch, `<2` skips custom versions, no upper bound | rejects `!=3` | default loaders tolerant (`>=3` accepted, `<3` rejected), header preserved on re-save; strict `parse_gvas` still `==3` |
+| GVAS write header | GVAS, FileVersion 3, CustomVersionFormat 3 (hardcoded in both writers) | same | same (verified writer emits `GVAS` + fv3) |
+| `SaveDataVersion` load/write | no cap; GameData slot writes 19, SystemData slot writes 1; literal `0x1478e1480` has 0 `.text` xrefs | refuses >3 at load & write | codec accepts any `>=0`, preserves on re-save, rejects negative `ValidationFailed`; `BcsBootSaveStore` still caps at 3 and rewrites v1 -> v3 on save |
+| Live captures round-trip | GameData 2190 B `29699fef...` / run2 `67899788...`; SystemData 1866 B `7f28e230...`; INI 2232 B `270902ab...` | all refused (v19) / INI lossless | GVAS byte-exact for all 3; INI parse+typed reapply byte-exact |
+| Fresh SystemData / GameData | literal 1 (`en`) / 19 | 3 / 3 (`en-US` in playthrough) | codec defaults `BcsSaveGame{}` = 0, no fresh-save constructor change visible; `BcsBootSaveStore` fresh = 3; `playthrough.cpp` = 3 / `en-US` |
+| Fresh INI | 2232 B, 4 sections, 72 keys, `;METADATA` (agent-51) | 464 B, 1 section, 16 keys, no METADATA | unchanged 464 B / 1 section / 16 keys |
+| RuntimeEngine persistence | BCS GVAS+INI layout | DGRS `PersistenceService` | unchanged; agent-43 harness 8 PASS / 18 MISMATCH |
+| Tests | n/a | strict-policy tests | 5 stale checks fail in `test_bcs_save.cpp`; `test_runtime_app.cpp` stale but green until store fixed |
+
+## Changes
+
+- Added `tools/rev/fix10_agent19_gvas_writer_probe.py` (33,830 B, sha256 `138b6373...d4717`) and evidence
+  `reports/evidence/fix10/agent19/original_gvas_writer_probe.json` (28,585 B, sha256 `b1ca74ea...2491`) — committed
+  in `36387dd3`; 28/28 checks PASS, `--check` deterministic.
+- Added `tools/rev/fix10_agent19_live_capture_audit.py` (32,423 B, sha256 `c143c691...c05d`) and evidence
+  `reports/evidence/fix10/agent19/live_capture_audit.json` (55,674 B, sha256 `f5386312...1a15`) — committed in
+  `36387dd3`; 28/28 checks PASS, `--check` deterministic.
+- Added `tools/rev/fix10_agent19_save_layer_probe.py` (10,269 B, sha256 `bab6f877...5fbb`) +
+  `tools/rev/fix10_agent19_save_layer_probe.cpp` (19,162 B, sha256 `aa36a9c1...6f7d`) and evidence
+  `reports/evidence/fix10/agent19/owner_preview_save_layer_probe.json` (6,450 B, sha256 `0b723df1...bdbd3`):
+  self-contained C++ probe compiled from the candidate's 5 save TUs + `bcs_runtime.cpp` (no prebuilt libs), run by
+  a Python driver that pins the 4 live captures by size+sha256 and emits deterministic JSON; `--gate` fails on any
+  FAIL.
+- No production source files changed by this helper. Preview worktree `work/wt-a19-owner` (base `a520f1f1` +
+  owner work diff) is local scratch only, not committed.
+
+## Verification
+
+```
+python tools\rev\fix10_agent19_gvas_writer_probe.py --emit / --check
+  -> 28/28 checks passed; evidence check OK
+python tools\rev\fix10_agent19_live_capture_audit.py --emit / --check
+  -> 28/28 checks passed; evidence check OK
+python tools\rev\fix10_agent19_save_layer_probe.py --tree work\wt-a19-owner --live-dir work\fix10\live_orig \
+    --out-dir work\fix10\a19_probe_prev --emit reports\evidence\fix10\agent19\owner_preview_save_layer_probe.json
+  -> fix10 agent19 save-layer probe: 25/28 checks passed
+  -> FAIL boot_store_live_v1_resave_preserves_1 : saved=1 loaded_version=3 disk_sdv=3 byte_equal_live=0
+  -> FAIL boot_store_fresh_systemdata_writes_1_like_original : saved=1 loaded_version=3 disk_sdv=3 bytes=1866
+  -> FAIL boot_store_accepts_systemdata_sdv19_no_cap : status=2 loaded_version=0 refuse_overwrite_newer=1
+     err=unsupported newer BCS_SystemSaveGame SaveDataVersion 19 (host supports up to 3)
+  -> --check on the same evidence: evidence check OK
+python tools\rev\fix10_agent19_save_layer_probe.py --tree repo (base a520f1f1) ...
+  -> 13/26 checks passed (pre-fix baseline: live v19 loads/round-trips, fv4/999, writer sdv4 etc. all fail)
+work\build-a19-owner\bin\dg_save_bcs_tests.exe         -> 5 failures (test_bcs_save.cpp:948,955,962,977,1042)
+work\build-a19-owner\bin\dg_save_bcs_tests_ps4sim.exe  -> 5 failures (same)
+work\build-a19-owner\bin\dg_save_tests.exe             -> 31 tests / 1186 checks, 0 failed
+work\build-a19-owner\bin\dg_save_tests_ps4sim.exe      -> 31 tests / 1186 checks, 0 failed
+work\build-a19-owner\bin\dg_ps4_runtime_engine_tests.exe -> PASS
+work\build-a19-owner\bin\dg_runtime_app_tests.exe      -> 26/26 tests passed
+work\build-a19-owner\bin\dg_boot_sequence_tests.exe    -> 47/47 tests passed
+work\build-a19-owner\bin\dg_playthrough_tests.exe      -> 2 test(s), 0 failed
+python tests\gameplay\test_bcs_save_codec.py           -> 74 tests OK (agent-2 1f4dcab8 / owner staged)
+python tools\rev\fix10_agent43_runtime_bcs_acceptance.py --work work\fix10\a19_a43_preview2 \
+    --probe-exe work\build-a19-owner\bin\dg_fix10_agent43_runtime_bcs.exe --label preview --gate
+  -> rows=26 PASS=8 MISMATCH=18 (exit 1)
+```
+
+Cross-check: fresh `BcsSaveGame` (owner/agent-2 codec) serializes to 1812 B with schema defaults `0/[]/{}`; assigning
+the 5 non-default live field values (UnlockedDrinkIDs `[10,20]`, SeenSkillRanks `{1:0,2:0,3:0}`, AlcoholMax 15,
+Coins 100, LastSavedTime `639343702546640000`) re-saves byte-exact to the 2190 B live `GameData.sav`; fresh
+`BcsSystemSaveFile` v1/`en` is byte-identical to live `SystemData.sav` (`7f28e230...`, 1866 B). This confirms the
+write path is canonical and the remaining divergence is only version/default policy in callers.
+
+## Handoff / Next steps
+
+- **@agent-30 (owner) — required before `fix10` can pass agent-43 `--gate`:** (1) update the 5 stale assertions in
+  `src/save/tests/test_bcs_save.cpp` to the no-cap/tolerant-header contract; (2) fix `BcsBootSaveStore`
+  (`src/runtime/bcs_runtime.cpp`): remove the `SaveDataVersion > kCurrentBcsSaveDataVersion` refusal/flag
+  (accept any `>=0`), preserve the loaded `SaveDataVersion` on save instead of forcing 3, and write fresh
+  SystemData `SaveDataVersion=1` (culture `en`)/fresh GameData 19 per `playthrough.cpp`; update
+  `src/runtime/bcs_runtime.h:14` and `tests/runtime_app/test_runtime_app.cpp` version=3 expectations; (3) wire
+  `src/ps4_app/runtime_engine.cpp` off `PersistenceService` (DGRS) onto `BcsBootSaveStore`/BCS slots+INI; (4)
+  emit the full fresh INI (4 sections / 72 keys / `;METADATA` + schema defaults, reconcile
+  `BorderlessRenderResolution` default); (5) clean stale `bcs_save.hpp:19-21,48-50` comments/constant.
+- **Re-verify once `agent-30/fix10` is pushed** (`git ls-remote` empty at 05:50 UTC; agent-30 SSH timed out):
+  rerun `fix10_agent19_save_layer_probe.py --gate`, `dg_save_bcs_tests` host+ps4sim/ctest, Python codec tests,
+  agent-43 `--gate` (expect 26/26), agent-33 probe `--expect-fixed`, review the pushed diff, and check PS4 ELF
+  for GVAS/BCS symbols/strings (agent-12 verifier).
+- Console/PS4 hardware verification remains PENDING (no console evidence).
