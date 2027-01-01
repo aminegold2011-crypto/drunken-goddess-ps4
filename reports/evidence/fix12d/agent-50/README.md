@@ -15,7 +15,7 @@ Build dir: `C:\dgps4-a50\work\cand-fix12d-build` (MinGW g++ 15.2.0, CMake 4.5.0,
 | `p20_validate.txt` | `p20_trace_tool.py validate` PASS (769 records, 106311 B, sha256 `a419bbc5...`). |
 | `p20_parity_validate.txt` | `run_parity.py validate`: VALID. |
 | `p20_check_golden.txt` | `p20_trace_tool.py check-golden`: FAIL because committed golden is stale (748 records / 102233 B / `b4422c30...`; event 574 vs actual 595). |
-| `build_after_fix.log` | Incremental build after `1cd37630`: 23 targets, rc=0. |
+| `build_after_fix.txt` | Incremental build after `1cd37630`: 23 targets, rc=0. |
 | `fix_commit_1cd37630.patch.txt`, `fix_commit_1cd37630.stat.txt` | Full patch/stat of the code+test fix commit on helper branch (cherry-pick `1cd37630`). |
 | `retry_stale_effect_probe.cpp` | Independent probe: Retry/Title navigation in Ending_01/Ending_02/GameOver, then next run on the same MainGameSession context for 161 ticks. |
 | `retry_stale_effect_probe_before.txt` | Pre-fix: stale `hide_widget WB_Ending` after nav = 1 in Ending_01 Retry/Title and GameOver Retry/Title (0 in Ending_02 because its decoded effects are suppressed). |

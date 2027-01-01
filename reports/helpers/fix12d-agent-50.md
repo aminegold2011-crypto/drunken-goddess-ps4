@@ -32,7 +32,7 @@
   - After Ending_01 Retry: `!fam_won()`, reset_count 1, LP 3; new run with shared progress enters BustBartender -> single async `CS_EVENT_010_00`, no `CS_Battle_Win`, `fam_won()` true, trace `MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)`.
   - After Ending_01 Title: `fam_won()` preserved; next run enters BustBartender -> single async `CS_Battle_Win`, no `CS_EVENT_010_00`, trace `MarkFamWon=false -> CS_Battle_Win (SwitchValue @4546)`.
   - After Ending_02 Retry: `!fam_won()`, reset_count 1.
-- Report + evidence commit on `agent-50/help-fix12d`: this file + `reports/evidence/fix12d/agent-50/` (24 text/JSON/py/cpp/patch/log files, `README.md`, `SHA256SUMS.txt`; no binaries/originals).
+- Report + evidence commit on `agent-50/help-fix12d`: this file + `reports/evidence/fix12d/agent-50/` (25 text/JSON/py/cpp/patch/log files, `README.md`, `SHA256SUMS.txt`; no binaries/originals).
 
 ### Helper branch layout
 
@@ -45,7 +45,7 @@ Cherry-pick order for owner a60: take my `fd87de64`/`cf2ca141` (Retry/Title nav)
 Commands run on the fixed tree (`C:\dgps4-a50\work\cand-fix12d`, build `C:\dgps4-a50\work\cand-fix12d-build`; MinGW g++ 15.2.0 x86_64-posix-seh-rev1, CMake 4.5.0, Ninja 1.13.2):
 
 ```powershell
-cmake --build C:\dgps4-a50\work\cand-fix12d-build -j 4          # rc=0, 23 incremental targets after 1cd37630 (build_after_fix.log)
+cmake --build C:\dgps4-a50\work\cand-fix12d-build -j 4          # rc=0, 23 incremental targets after 1cd37630 (build_after_fix.txt)
 C:\dgps4-a50\work\cand-fix12d-build\bin\dg_gameplay_session_tests.exe
 # Summary: 52/54 tests passed, 12 failed checks (rc=1)
 # PASS: fix12_f7_ending_flow_decoded_script_effects_applied_once,
