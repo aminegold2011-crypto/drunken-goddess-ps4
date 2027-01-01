@@ -331,7 +331,9 @@ void RuntimePresentationService::on_presentation_event(
     state_.presentation.ending_hides += 1;
     double fade_seconds = 0.0;
     if (payload_number(payload, "fade_seconds", &fade_seconds)) {
-      state_.presentation.ending_fade_seconds = fade_seconds;
+      // HideEnding FadeSeconds is a distinct decoded property; do not
+      // overwrite the ShowEnding fade held in ending_fade_seconds.
+      state_.presentation.ending_hide_fade_seconds = fade_seconds;
     }
     double keep_back_seconds = 0.0;
     if (payload_number(payload, "keep_back_seconds", &keep_back_seconds)) {
@@ -478,6 +480,11 @@ void RuntimeSaveService::on_save_event(const story::OutputEvent& event) {
     const int ending_id =
         static_cast<int>(payload_int(payload, "ending_id", 0));
     if (ending_id > 0) {
+      // Record whether this id is genuinely new before mutating the save
+      // state so new_endings_recorded() reflects deduplicated new entries
+      // (including ids already present in a loaded profile).
+      const bool already_recorded =
+          ending_list_contains(state_.profile.achieved_ending_ids, ending_id);
       const std::string token = std::to_string(ending_id);
       add_unique(state_.profile.achieved_ending_ids, token);
       add_unique(state_.profile.ending_ids_reached_this_run, token);
@@ -485,6 +492,9 @@ void RuntimeSaveService::on_save_event(const story::OutputEvent& event) {
                     state_.search.endings_achieved.end(),
                     ending_id) == state_.search.endings_achieved.end()) {
         state_.search.endings_achieved.push_back(ending_id);
+      }
+      if (!already_recorded) {
+        ++new_endings_recorded_;
       }
     }
   } else if (event.kind == "mark_tip_acquired") {
@@ -548,6 +558,7 @@ void EventRouter::adopt_gameplay_service(
 
 void EventRouter::adopt_save_service(std::unique_ptr<SaveService> service) {
   save_ = service.get();
+  runtime_save_ = nullptr;
   owned_save_.push_back(std::move(service));
 }
 
@@ -583,7 +594,10 @@ RuntimeGameplayService& EventRouter::bind_runtime_services(
       std::make_unique<RuntimeGameplayService>(state, catalog);
   RuntimeGameplayService& reference = *gameplay_service;
   adopt_gameplay_service(std::move(gameplay_service));
-  adopt_save_service(std::make_unique<RuntimeSaveService>(state));
+  auto save_service = std::make_unique<RuntimeSaveService>(state);
+  RuntimeSaveService* save_reference = save_service.get();
+  adopt_save_service(std::move(save_service));
+  runtime_save_ = save_reference;
   return reference;
 }
 

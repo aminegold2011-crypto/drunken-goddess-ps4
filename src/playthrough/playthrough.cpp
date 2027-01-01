@@ -811,8 +811,14 @@ PlaythroughResult run_playthrough(const PlaythroughOptions& options) {
         static_cast<long long>(play_route.lifecycle_events);
     result.counters["script_events_control"] =
         static_cast<long long>(play_route.control_events);
+    // Deduplicated newly saved endings (see RuntimeSaveService::
+    // new_endings_recorded); script_events_* and edge event counts above stay
+    // raw routed event counts.
     result.counters["script_endings_recorded"] =
-        static_cast<long long>(play_route.count_kind("achieve_ending"));
+        static_cast<long long>(play_router.runtime_save() != nullptr
+                                   ? play_router.runtime_save()
+                                         ->new_endings_recorded()
+                                   : play_route.count_kind("achieve_ending"));
     result.counters["script_ending_shows"] =
         static_cast<long long>(play_route.count_kind("show_ending"));
     result.counters["script_ending_hides"] =

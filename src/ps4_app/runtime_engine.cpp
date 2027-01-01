@@ -800,7 +800,16 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_script_events = routed.events_dispatched;
         status.gameplay_script_events_routed = routed.routed_events;
         status.gameplay_script_events_unrouted = routed.unrouted_events;
-        status.gameplay_endings_recorded = routed.count_kind("achieve_ending");
+        // Record deduplicated newly achieved endings from RuntimeSaveService
+        // (repeated achieve_ending ids / ids already in the loaded save are
+        // not counted again; routed.count_kind("achieve_ending") is the raw
+        // dispatched event count).
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        status.gameplay_endings_recorded =
+            runtime_save != nullptr
+                ? runtime_save->new_endings_recorded()
+                : routed.count_kind("achieve_ending");
         status.gameplay_ending_shows = routed.count_kind("show_ending");
         status.gameplay_ending_hides = routed.count_kind("hide_ending");
         status.gameplay_bgm_plays = routed.count_kind("play_bgm");
