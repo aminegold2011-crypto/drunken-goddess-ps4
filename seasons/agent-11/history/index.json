@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-11",
   "branch": "agent-11/session-log",
-  "latest": "20270101T070220Z-sesd3006",
-  "updated_at": "2027-01-01T07:02:21Z",
+  "latest": "20270101T073005Z-sesd2fef",
+  "updated_at": "2027-01-01T07:30:07Z",
   "seasons": [
     {
       "id": "20261231T134047Z-sesd33ab",
@@ -172,6 +172,20 @@
       "json": "history/20270101T070220Z-sesd3006.json",
       "md_bytes": 613963,
       "json_bytes": 664739
+    },
+    {
+      "id": "20270101T073005Z-sesd2fef",
+      "archived_at": "2027-01-01T07:30:05Z",
+      "session_id": "ses_d2fef4c51ffeLK2UbOsWV6JGOT",
+      "title": "Agent-11 fix05 video decode parity",
+      "reason": "free_limit_replace",
+      "run_id": "53100673968",
+      "session_updated": "2027-01-01T07:29:59Z",
+      "message_count": 152,
+      "md": "history/20270101T073005Z-sesd2fef.md",
+      "json": "history/20270101T073005Z-sesd2fef.json",
+      "md_bytes": 1260146,
+      "json_bytes": 1337717
     }
   ]
 }
