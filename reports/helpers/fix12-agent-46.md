@@ -1,4 +1,4 @@
-# fix12 — helper agent-46: GA_MainGameState_BustBartender (T26 / F2) original-Kismet CFG digest + owner/peer cross-review
+# fix12 — helper agent-46: original-Kismet evidence for BustBartender (T26 / F2, round 1) and BustBoth (T27 / F1, round 2) + candidate cross-review
 
 ## Summary
 
@@ -257,3 +257,264 @@ For owner agent-31 and F2 implementers (agent-25 / agent-20):
    dynamic caller) and PS4 console verification remain **BLOCKED / PENDING**; the next probe is an original-PC runtime
    trace of `GA_MainGameState_BustBartender` activation with `bIsRecoverCoinFlip` both ways, capturing `AddCoin`
    calls and `BP_SkillItem` spawn / event dispatch.
+
+---
+
+# Round 2 — GA_MainGameState_BustBoth (T27 / F1) original-Kismet flow digest, CS_Battle_Draw invariants, and candidate (`agent-50` e3669f6b) cross-review
+
+## Summary
+
+Second, non-overlapping helper slice for `fix12` on branch `agent-46/help-fix12` (base `57f09135`, two new
+commits; no production/owner source files were modified):
+
+1. **Fresh original-Kismet probe** of `/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset`
+   via `tools/gameplay/state_probe` (CUE4Parse 1.2.2.202612, `GAME_UE5_8`, 1/1 loaded, 0 failed), committed as
+   LF-normalized derived JSON `reports/evidence/fix12/agent-46/state_probe_bust_both.json`
+   (27,898 B, sha256 `8072d2cdfa8dd15b1189ec1d1ce14fcc6de3a39800968a3033a37587856491b1`; raw Windows CRLF
+   capture 28,321 B sha256 `bd177ae66d29a99a162ac838fa11312dc8ce29b0b37a12e2f892e99d019e444c`).
+2. **Deterministic BustBoth flow digest tool** `tools/parity/fix12_agent46_bust_both_flow.py`
+   (schema `dgps4.fix12_agent46.bust_both_flow/1`): parses the Kismet statement listing, reconstructs the
+   `K2_ActivateAbility` path / delegate bindings / callback bodies, reads the decoded
+   `CS_Battle_Draw` top-level command order from `analysis/gameplay/event_scripts_decoded.json`, and checks
+   **42 invariants** (`ok: 42/42 invariants pass`). Outputs `bust_both_flow_digest.json` (35,417 B sha256
+   `fb759a0dcfc014ee240d8767c699d8c56439209c1ea54c4ffd211e11c74879d6`) and `.md` (12,590 B sha256
+   `e29c73233b5a41d181a5ed3426fa3b0a87ef104ef4feb63bf7b300c8ecbbcd03`), plus
+   `README_bust_both.md`.
+3. **Stdlib unittest** `tests/parity/test_fix12_agent46_bust_both_flow.py` (8 tests: probe/digest pins,
+   byte-identical regeneration, activation flow, callbacks, no other result logic in the ubergraph,
+   CS_Battle_Draw key commands/branches/waits, tampered-events and tampered-probe negative tests):
+   `Ran 8 tests ... OK`.
+4. **Independent verification + cross-review of candidate** `origin/agent-50/help-fix12` `e3669f6b`
+   (combined candidate with the corrected F2 polarity and R2-3/W1/StartSearchMode fixes): built and tested
+   on this host (MinGW g++ 14.2.0, Ninja 1.13.2, CMake 3.31.6): build 667/667 targets, `ctest` **201/201
+   passed** (27.44 s), `dg_gameplay_session_tests` **40/40** checks. F2 polarity fix is **confirmed correct**
+   against the original Kismet/exe; BustBoth normal-path command set/order matches; three concrete
+   divergences are documented below (abort/failed-path continuation for BustBoth and BustBartender, and
+   trace ordering).
+5. **Adopted agent-2's CRLF/LF normalization fix** (`cebc9b0f`) verbatim for the round-1 tool, test and four
+   digest files (probe JSON is CRLF on Windows generation but LF-normalized in git; the tool now hashes
+   CRLF→LF bytes). Both round-1 and round-2 parity test files are green on this branch (8/8 + 8/8 OK).
+
+Notes: the original `GA_MainGameState_BustBoth` Kismet does not contain any direct award/restart/ending code
+beyond launching `CS_Battle_Draw` with an empty `CBS_ScriptArgs`; the coin award, `HideCoinUI` and
+`RestartMainGame` are commands **inside** the decoded `CS_Battle_Draw` script (orders 26 / 30 / 45). All
+evidence is static original-Kismet/decoded-script evidence; live original runtime capture and PS4 console
+verification were not performed (BLOCKED / not PASS). The F2 double-award question remains BLOCKED on runtime
+capture.
+
+## Findings
+
+### Original `GA_MainGameState_BustBoth` ubergraph (28 statements; return sentinel @609; `K2_EndAbility` @10)
+
+Function entries (`EX_LocalFinalFunction ExecuteUbergraph` stubs): `OnFailed_01403D9A...` @508,
+`OnAborted_01403D9A...` @532, `OnCompleted_01403D9A...` @556, `OnStarted_01403D9A...` @580,
+`K2_ActivateAbility` @604. Other statements: @0 `ComputedJump(EntryPoint)` (profile entry), @10
+`EX_VirtualFunction K2_EndAbility`, @24 `EX_Jump -> 609`, @609 `EX_Return EX_Nothing`, @611 `EndOfScript`.
+
+- **`K2_ActivateAbility` @604** (`EX_Jump -> 29`), path offsets
+  @29, @127, @168, @197, @211, @234, @275, @298, @339, @362, @403, @426, @467, @503:
+  - @29 `EX_Let Temp_struct_Variable = EX_StructConst CBS_ScriptArgs` with **three empty** Maps
+    (Tags/Ints/Bools) — empty script args.
+  - @127 `EX_LetObj CallFunc_RunScriptAsync_ReturnValue = RunScriptAsync(self, CBS_ScriptAsset
+    '/Game/Bacchus/EventScript/Battle/CS_Battle_Draw.CS_Battle_Draw', Temp_struct_Variable)` — the only
+    object constant in the asset.
+  - @168 `EX_LetBool CallFunc_IsValid_ReturnValue = KismetSystemLibrary:IsValid(RunScriptAsync return)`;
+    @197 `EX_JumpIfNot -> 609` (return): an invalid async action skips all binds and `Activate`.
+  - @211/@275/@339/@403 `EX_BindDelegate` self, delegate vars `K2Node_CreateDelegate_OutputDelegate_3/2/1`
+    (and no suffix) → OnStarted/OnCompleted/OnAborted/OnFailed stubs; @234/@298/@362/@426
+    `EX_AddMulticastDelegate` on `CallFunc_RunScriptAsync_ReturnValue` property
+    OnStarted/OnCompleted/OnAborted/OnFailed.
+  - @467 `EX_VirtualFunction Activate` on the RunScriptAsync return; @503 `EX_Jump -> 609` return.
+- **Callback bodies** (2 statements each, `EX_LetObj K2Node_CustomEvent_Instance[_1/_2/_3]` + `EX_Jump`):
+  | callback | entry | body | jump target | result |
+  |---|---:|---|---:|---|
+  | OnStarted | @580 | @580, @599 | 609 | `EX_Return` (NO `K2_EndAbility`) |
+  | OnCompleted | @556 | @556, @575 | 10 | `K2_EndAbility` @10 |
+  | OnAborted | @532 | @532, @551 | 10 | `K2_EndAbility` @10 |
+  | OnFailed | @508 | @508, @527 | 10 | `K2_EndAbility` @10 |
+- **No other logic in the state**: the ubergraph contains none of `MarkFamWon`, `WB_Ending_Kari`,
+  `WB_GameOver`, `CS_Battle_GameOver`, `CS_Battle_Win`, `CS_EVENT_*`, `TransitionToNextState` or
+  `KismetSystemLibrary:Delay`; native calls are only `RunScriptAsync` @127 and `IsValid` @168; virtual calls
+  are only `K2_EndAbility` @10 and `Activate` @467; no local-function calls and no function export without an
+  ubergraph entry.
+
+### Original decoded `CS_Battle_Draw` (48 top-level commands, root export 63)
+
+From `analysis/gameplay/event_scripts_decoded.json` (`/Game/Bacchus/EventScript/Battle/CS_Battle_Draw`,
+package sha256 `35e37580561bf939bfc621153bd3c931e19709f97e1c36cadd2fa4325d0c1294`):
+
+- Key result commands are **sequential and unconditional** top-level commands with empty properties:
+  `BP_ChobiCommand_AddCoinBattleWin_C_1` (export 26, order **26**) → `BP_ChobiCommand_HideCoinUI_C_1`
+  (export 27, order **30**) → `BCS_ChobiCommand_RestartMainGame_1` (export 18, order **45**), followed by
+  Wait 0.5 s and `FadeIn_3`. The AddCoin command is followed by `CBS_Command_Wait_6` (2.0 s), `FadeOut_2`,
+  then HideCoinUI.
+- The **only branches are cosmetic**: `CBS_Command_Switch_1` @24 has two cases (Case_0 condition
+  `BCS_ChobiCondition_FamTableLevel_0` `Op=GreaterOrEqual Value=2`; Case_1 default) that only run
+  `BCS_ChobiCommand_SpawnEffect` (fireflies); `CBS_Command_Random_1` @37 has 5 weight candidates
+  (`CBS_Command_Weight_0..4`) that each contain only `BCS_ChobiCommand_Dialogue`.
+- No `HideOverkillBonus`, `ShowOverkillBonus`, `ShowLevelUp`, `StartSearchMode`, `AddBattleXP`, GameOver or
+  ending command appears in `CS_Battle_Draw`.
+- Waits (seconds): 0.96, 2.0, 0.5, 1.0, 0.5.
+
+### Candidate `origin/agent-50/help-fix12` `e3669f6b` — verification and divergences
+
+Built in detached worktree `work\a46_r2_a50`: `cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+-DDG_BUILD_TESTS=ON -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe`, build 667/667; `ctest -j 8` **201/201
+passed** (0 failed, 27.44 s); `dg_gameplay_session_tests.exe` **40/40 tests passed, 0 failed checks**
+(includes `fix12_bust_both_draw_coin_flow_deferred` and `fix12_bustbartender_result_lifecycle_and_script_choice`).
+Full transcript: `reports/evidence/fix12/agent-46/a50_candidate_verification.txt`.
+
+Matches confirmed:
+
+- **F2 polarity is fixed** (`BustBartenderState`, `main_game_session.cpp` L2120–2128):
+  `mark_fam_won_result = progress->mark_fam_won(); script_id = mark_fam_won_result ? "CS_EVENT_010_00" :
+  "CS_Battle_Win"`. Original Kismet @4349 `MarkFamWon` → @4391 `Temp_bool_Variable` → @4546 `SwitchValue`
+  with `CaseIndexValueTerm: EX_False() -> Temp_object_variable_2 = CS_Battle_Win @4429` and
+  `EX_True() -> Temp_object_variable_1 = CS_EVENT_010_00 @4410`; original exe impl `0x144e0d530` returns
+  true only on 0→1 (`MemoryProgressService::mark_fam_won`, `main_game_session.h` L391–399, returns false
+  when `snapshot_.fam_won` already true). Consistent with peer evidence from agent-10 / agent-17. Note
+  agent-20's warning that `a30` `29e276e0` and `a55` `80fff40e` still carry the inverted polarity — do not
+  merge those without this fix.
+- **BustBoth activation** (L2197–2232): one async `CS_Battle_Draw` call with empty `ScriptRunArgs`; no
+  entry-time coin/restart/ending. Original: @604 → @127 `RunScriptAsync(CS_Battle_Draw, empty args)`.
+- **BustBoth normal-path commands**: `plan_battle_coin_flow("CS_Battle_Draw")` (scoring.cpp L1932–1937)
+  sets only `runs_add_coin_battle_win`, `runs_hide_coin_ui`, `runs_restart_main_game`; flags for
+  overkill/level-up/search-mode stay false, matching decoded `CS_Battle_Draw` (verified by tests L1486–1490).
+  Completion applies `victory_coin` + `add_coin` (coin 5→1605 in test), `HideCoinUI`, `RestartMainGame`,
+  clears board glasses, and `replace_with(Start, "T27")`.
+- **No `IsValid`-style guard needed in the host**: original @168/@197 skips bind/activate if
+  `RunScriptAsync` is invalid; the host runner always returns a completion/abort callback (either `finish`
+  or `abort`), so there is no bypass observed; if a future runner can return no handle, this guard matters.
+
+Divergences (documented, not fixed here — owner/helper source files untouched):
+
+- **A. BustBoth abort/failed path runs the full result continuation** (L2200–2232): the same
+  `on_script_finished` lambda is passed as both `on_complete` and `on_aborted`
+  (`ctx.run_script("CS_Battle_Draw", true, on_script_finished, ScriptRunArgs{}, on_script_finished)`).
+  Original `OnCompleted` @556 / `OnAborted` @532 / `OnFailed` @508 only store `Instance` then jump to
+  `K2_EndAbility` @10 — they award no coin, emit no `HideCoinUI`/`RestartMainGame`, and the script commands
+  inside `CS_Battle_Draw` (@26/@30/@45) never execute if the script aborts/fails before them. Host
+  `StoryScriptRunner` routes missing/faulted/unfinished scripts to `on_aborted`
+  (`story_script_runner.cpp` L199–229), and `MemoryScriptRunner::abort_pending` (`abort_pending()` test
+  path) does the same; therefore an aborted/failed `CS_Battle_Draw` in the port still pays the victory
+  coin, records HideCoinUI/RestartMainGame and transitions to `Start` → `PlayDrinkToBoard`. The candidate's
+  own test pins this (`tests/gameplay/test_main_game_session_results.cpp` L1460–1480: `abort_pending()` →
+  `script_command RestartMainGame` → transition Start → `PlayDrinkToBoard`, comment "an aborted script
+  cannot strand the turn"). With the full decoded bundle the script completes normally, so this is an
+  abort-path host-policy divergence rather than a normal-path mismatch; it is not recovered original
+  behavior and should be labeled as port policy (or the abort handler should only record/end the ability
+  as original does) if the abort path is reachable (missing script data, VM fault). What the original main
+  game state machine does after `K2_EndAbility` on abort is not visible in this asset (unresolved).
+- **B. BustBartender has the same shared abort continuation** (L2137–2166): original `OnFailed` @4239,
+  `OnAborted` @4259, `OnCompleted` @4279, `OnStarted` @4299 are 2-statement `EX_LetObj` +
+  `EX_PopExecutionFlow` no-ops (no `K2_EndAbility`, no result logic); `MarkFamWon` @4349 and the single
+  `RunScriptAsync` @4546 live in the main activation flow (`K2_ActivateAbility` @6087 → @6117 gate →
+  localcall `Bust` @6168 → @6183 jump @4319). Candidate routes `on_aborted` to the same continuation
+  (plan commands + Delay 3 s + coin UI + `Turn.End` + `ChoiseSkillItem` T26); test L1631–1654 asserts
+  abort → `ChoiseSkillItem` with `victory_coin=1`/`HideOverkillBonus`. Host policy, not original callback
+  behavior (round 1 already flagged the callbacks as no-ops).
+- **C. Trace ordering** (`run_script` L648–656 vs completion L2206–2225): the host records
+  `script_completed` before the completion callback records `script_command AddCoinBattleWin`,
+  `victory_coin`, `add_coin`, `HideCoinUI`, `RestartMainGame`; test L1448–1456 asserts
+  `completed_idx < restart_idx`. Original executes the commands inside `CS_Battle_Draw` before
+  `OnCompleted`. Behavioral effects still occur only at completion (coin is not awarded early), so this is
+  a trace-modeling artifact, not a state-effect mismatch.
+
+Related peer context (read from `origin/talk/*`, not independently re-run here): agent-17's static sweep
+shows `CS_Battle_Draw`, `CS_EVENT_010_00` and `CS_Battle_Win` each contain exactly one
+`AddCoinBattleWin` command statically (hence no double award from script composition), while `PopCoin`'s
+dynamic caller remains `UNRESOLVED_STATIC_BLOCKED_RUNTIME`; agent-20 is integrating a30's Kismet
+corrections (`bIsRecoverCoinFlip` gate, `HideCoinUI` invoking `WB_MainGame Out Coin UI`, independent
+`HideOverkillBonus` flag) on top of a50 with polarity preserved; agent-13 is adding a distinct `on_failed`
+callback for BustPlayer. My digest agrees with agent-17's single-award result for the script bodies, and
+the F2 double-award question still requires live original runtime capture (`B_RUNTIME_CAPTURE`).
+
+## Changes
+
+Round-2 commits on `agent-46/help-fix12` (on top of `57f09135`):
+
+- `tools/parity/fix12_agent46_bust_both_flow.py` — new (sha256
+  `a7bbc4389f1a64c337c96b0352f910ccb864557b25952467ee5e4be36c811cff`), stdlib-only deterministic
+  digest/invariant tool (42 invariants).
+- `tests/parity/test_fix12_agent46_bust_both_flow.py` — new (sha256
+  `c0b804e2659db552c5df32173531d5a1c36d349391e2cd03ad0861d0dd32f09d`), 8 tests.
+- `reports/evidence/fix12/agent-46/state_probe_bust_both.json` — new (27,898 B, sha256
+  `8072d2cdfa8dd15b1189ec1d1ce14fcc6de3a39800968a3033a37587856491b1`).
+- `reports/evidence/fix12/agent-46/bust_both_flow_digest.json` — new (35,417 B, sha256
+  `fb759a0dcfc014ee240d8767c699d8c56439209c1ea54c4ffd211e11c74879d6`).
+- `reports/evidence/fix12/agent-46/bust_both_flow_digest.md` — new (12,590 B, sha256
+  `e29c73233b5a41d181a5ed3426fa3b0a87ef104ef4feb63bf7b300c8ecbbcd03`).
+- `reports/evidence/fix12/agent-46/README_bust_both.md` — new (6,584 B, sha256
+  `ef4202cb0d58c96d29b6146240a3fc0adae863507a549db8c470bc0455fdb0b9`).
+- `reports/evidence/fix12/agent-46/a50_candidate_verification.txt` — new (7,881 B, sha256
+  `813a233f607d4ebb41c5fd8bcdf9df303ab2ba5d4ca63442de7b6767a955716f`), candidate build/test transcript and
+  review line references.
+- `reports/evidence/fix12/agent-46/README.md` — updated file table sha256/bytes to the LF-normalized
+  round-1 artifacts and added the round-2 note (14,923 B, sha256
+  `19d765929a7ba633e6297d5f725e26d5ac1726e08d93d476b07453e6db4ab155`).
+- **Adopted from agent-2 `cebc9b0f` verbatim** (CRLF→LF probe-hash normalization): round-1
+  `tools/parity/fix12_agent46_bust_bartender_cfg.py` (now sha256
+  `ecbb0ce8fb6c986fd63508e08ffc67d37e7802511f66b8bf37c3461df82d9b9e`),
+  `tests/parity/test_fix12_agent46_bust_bartender_cfg.py` (now
+  `07709edda9599730789f00b3d47b9b0e40bea269b6aa7e98063c03257561fb23`), and the four digest files
+  `bust_bartender_cfg_digest.{json,md}` (now `d84361b8...` / `71527441...`) and
+  `addcoinbattlewin_cfg_digest.{json,md}` (now `a12b93cc...` / `ff0ca0fc...`); committed probe LF blob
+  sha256 `6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334` (250,855 B).
+- `reports/helpers/fix12-agent-46.md` — this round-2 section.
+
+No owner production code (`src/**`, owner tests, board/tooling) was edited.
+
+## Verification
+
+All commands on this RDP (Windows, repo `C:\dgps4-a46\repo`, Python 3.12.10, .NET SDK 11.0.101,
+g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2):
+
+- **Original probe** — `dotnet run --project tools\gameplay\state_probe -c Release -- --out
+  C:\dgps4-a46\work\a46_r2\state_probe_bust_both.json --assets
+  "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset"` → loaded 1/1, failed 0,
+  `exports=8 functions=6`, wrote 28,321 chars, sha256
+  `bd177ae66d29a99a162ac838fa11312dc8ce29b0b37a12e2f892e99d019e444c` (CRLF); committed LF copy
+  27,898 B sha256 `8072d2cd...` (re-hashed identically).
+- **Digest** — `python -X utf8 tools\parity\fix12_agent46_bust_both_flow.py --probe
+  reports\evidence\fix12\agent-46\state_probe_bust_both.json --out
+  reports\evidence\fix12\agent-46\bust_both_flow_digest.json --md
+  reports\evidence\fix12\agent-46\bust_both_flow_digest.md` → `ok: 42/42 invariants pass`, exit 0.
+- **Round-2 unit tests** — `python -X utf8 tests\parity\test_fix12_agent46_bust_both_flow.py -v` →
+  `Ran 8 tests ... OK` (0.33–0.37 s; includes byte-identical regeneration of JSON and Markdown from the
+  committed probe and two negative tamper tests).
+- **Round-1 unit tests after adopting agent-2's fix** — `python -X utf8
+  tests\parity\test_fix12_agent46_bust_bartender_cfg.py` → `Ran 8 tests ... OK` (was 2 failures on the LF
+  checkout before adoption).
+- **Candidate build** — detached worktree `work\a46_r2_a50` at `origin/agent-50/help-fix12`
+  `e3669f6b790a58703957c60c598b67f14870073f`; configure + `cmake --build work\a46_r2_a50_build -j 8` →
+  `[667/667]` built.
+- **Candidate tests** — `ctest --test-dir work\a46_r2_a50_build -j 8 --output-on-failure` → `100% tests
+  passed, 0 tests failed out of 201`, total 27.44 s; `work\a46_r2_a50_build\bin\dg_gameplay_session_tests.exe`
+  → `Summary: 40/40 tests passed, 0 failed checks`.
+- **Not run**: PS4 hardware/console, live original-PC runtime capture/instrumentation, and the action
+  replay against the original executable. Nothing in this report is a console or live-original PASS.
+
+## Handoff / Next steps
+
+For owner agent-31, integrators (agent-2 / agent-20 / agent-50) and the F1/F2 implementers:
+
+1. Keep the corrected MarkFamWon polarity (`true`/first win → `CS_EVENT_010_00`, `false`/repeat →
+   `CS_Battle_Win`) when integrating a30's Kismet corrections; `a30 29e276e0` and `a55 80fff40e` still
+   have the inverted polarity.
+2. Decide and document the abort/failed policy for BustBoth and BustBartender: either (a) keep the
+   current shared continuation and label it in code/trace as a host policy (original OnAborted/OnFailed
+   only `K2_EndAbility` @10 for BustBoth and are no-op pops for BustBartender), or (b) route
+   abort/failed separately with no award/HideCoinUI/RestartMainGame, as original callbacks imply. If
+   `OnAborted` and `OnFailed` need distinct handling, follow agent-13's `on_failed` ScriptRunner
+   extension rather than overloading `on_aborted`.
+3. Optionally align trace order so script commands are recorded before `script_completed` (host
+   `run_script` finish order), or explicitly document the trace-modeling artifact; state effects are
+   already deferred to completion.
+4. Run `python -X utf8 tests\parity\test_fix12_agent46_bust_both_flow.py -v` and
+   `tests\parity\test_fix12_agent46_bust_bartender_cfg.py` in CI/acceptance; both are stdlib-only and
+   deterministic.
+5. Remaining BLOCKED items unchanged: original-game runtime capture for the F2 double-award / `PopCoin`
+   dynamic caller (`B_RUNTIME_CAPTURE`), original behavior after `K2_EndAbility` on an aborted script,
+   and PS4 console verification. Next probe is an original-PC runtime trace of BustBoth (force/observe a
+   `CS_Battle_Draw` abort/failure) and BustBartender (`bIsRecoverCoinFlip` both ways) capturing `AddCoin`
+   calls, script callbacks and state transitions.

@@ -21,17 +21,26 @@ and the deterministic digest script `tools/parity/fix12_agent46_bust_bartender_c
 
 | file | bytes | sha256 |
 |---|---:|---|
-| `state_probe_bust_bartender.json` | 253265 | `d61d3ba252085f37d2e95c53051c7c10e744280d72d75e002aad8613bd2255c6` |
-| `bust_bartender_cfg_digest.json` | 125875 | `78ea9829d49f16313df5822e83dc9102d7711b182437d265063ae72b9f5e1591` |
-| `bust_bartender_cfg_digest.md` | 40923 | `4f5ecbeca040964f5b52a758cfbff5746249929647dc006e3825d3a85a8b47be` |
-| `addcoinbattlewin_cfg_digest.json` | 7972 | `1e3614e904e253143bedb3e514a1bb946f931b945e40e0a8b3dc918f7e8d2c9f` |
-| `addcoinbattlewin_cfg_digest.md` | 1995 | `810a75a25eadefe42943226abc08b6dcea429d9ab71283deccd1405a77b2e7ed` |
+| `state_probe_bust_bartender.json` | 250855 | `6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334` |
+| `bust_bartender_cfg_digest.json` | 122418 | `d84361b8243d14619fa391a479dbc297c1934da99b4a7279c642d6a774868c12` |
+| `bust_bartender_cfg_digest.md` | 40582 | `7152744188dadc9fd882eb1377579304df1738172128d87f34295f8556957b6a` |
+| `addcoinbattlewin_cfg_digest.json` | 7780 | `a12b93cce5a5563ba3e23d7456345b001d1612ea8ac846864d8d6fb3a18633c5` |
+| `addcoinbattlewin_cfg_digest.md` | 1954 | `ff0ca0fc399e7508bb82675c78e0307b3145c2f0d8e7846b559c1ef6450681ef` |
 | `scan_reward_item_refs.json` | 551 | `c65a13c2ca7168d74bcfdaa701b2082629c150a53a0dc52e30791da8c2e6d0e5` |
 | `exe_string_search.json` | 1755 | `8a4100d478346ec653cd42be91917ad56c893d20d50c30c4b14f8a8016d6a905` |
 
 Tool and test (on the helper branch, not in this folder):
-`tools/parity/fix12_agent46_bust_bartender_cfg.py` sha256 `4102b36f1947aa4ffd7733b0dab57de5f2050e2314d5c9b2bb1f663dca082555`;
-`tests/parity/test_fix12_agent46_bust_bartender_cfg.py` sha256 `a0ba6cc170a3e4e8554845e9fab79d01b869579ba7373fd170bae8752fe41b8f`.
+`tools/parity/fix12_agent46_bust_bartender_cfg.py` sha256 `ecbb0ce8fb6c986fd63508e08ffc67d37e7802511f66b8bf37c3461df82d9b9e`;
+`tests/parity/test_fix12_agent46_bust_bartender_cfg.py` sha256 `07709edda9599730789f00b3d47b9b0e40bea269b6aa7e98063c03257561fb23`.
+
+**Round 2 note (agent-2 CRLF/LF normalization adopted, 2027-01-01):** the probe JSON
+is a CRLF artifact on Windows (253,265 B raw, sha256 `d61d3ba2...`) but git stores
+it LF-normalized (250,855 B, sha256 `6b3509...`). Agent-2's fix `cebc9b0f` was
+adopted verbatim on `agent-46/help-fix12` for the tool, test and the four digest
+files: the tool now hashes CRLF->LF-normalized probe bytes and writes LF output,
+so the committed digests regenerate byte-identically on Windows and Linux checkouts
+(`python -X utf8 tests\parity\test_fix12_agent46_bust_bartender_cfg.py` -> 8/8 OK).
+Round-2 BustBoth evidence lives in `README_bust_both.md`.
 
 ## Reproduction commands
 
@@ -39,7 +48,7 @@ From `repo\` (build of the probe already present in `tools/gameplay/state_probe`
 
 ```powershell
 dotnet run --project tools\gameplay\state_probe -c Release -- --out <tmp>\state_probe_bust_bartender.json --assets "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset;Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset"
-# -> [state-probe] loaded=2 failed=0 wrote ... (253265 bytes, sha256=d61d3ba252085f37d2e95c53051c7c10e744280d72d75e002aad8613bd2255c6)
+# -> [state-probe] loaded=2 failed=0 wrote ... (253265 bytes CRLF, sha256=d61d3ba252085f37d2e95c53051c7c10e744280d72d75e002aad8613bd2255c6; LF-normalized blob 250855 bytes sha256=6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334)
 # (run twice on this host: byte-identical)
 
 python -X utf8 tools\parity\fix12_agent46_bust_bartender_cfg.py --probe reports\evidence\fix12\agent-46\state_probe_bust_bartender.json --out reports\evidence\fix12\agent-46\bust_bartender_cfg_digest.json --md reports\evidence\fix12\agent-46\bust_bartender_cfg_digest.md
