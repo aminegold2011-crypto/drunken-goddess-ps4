@@ -1,0 +1,297 @@
+=== transition_specs ===
+SPEC_COUNT 42
+SPEC T01|Start|PlayDrinkToBoard|confirmed|Start->PlayDrinkToBoard
+SPEC T02|PlayDrinkToBoard|ShuffleDrinksOnBoard|confirmed|PlayDrinkToBoard->ShuffleDrinksOnBoard
+SPEC T03|ShuffleDrinksOnBoard|SelectTrickCard|confirmed|ShuffleDrinksOnBoard->SelectTrickCard
+SPEC T04|SelectTrickCard|SelectGlassPlayer|confirmed|SelectTrickCard->SelectGlassPlayer
+SPEC T05|SelectGlassPlayer|SelectGlassBartender|confirmed|SelectGlassPlayer->SelectGlassBartender
+SPEC T06|SelectGlassPlayer|SelectGlassPlayer|confirmed|SelectGlassPlayer->SelectGlassPlayer
+SPEC T07|SelectGlassBartender|SelectedGlassBoth|confirmed|SelectGlassBartender->SelectedGlassBoth
+SPEC T08|SelectGlassBartender|SelectGlassPlayer|confirmed|SelectGlassBartender->SelectGlassPlayer
+SPEC T09|SelectedGlassBoth|DrawCard|confirmed|SelectedGlassBoth->DrawCard
+SPEC T10|SelectedGlassBoth|Cheer|confirmed|SelectedGlassBoth->Cheer
+SPEC T11|DrawCard|SuggestChangeRules|confirmed|DrawCard->SuggestChangeRules
+SPEC T12|SuggestChangeRules|PlayDrinkToBoard|confirmed_call_partial_guard|SuggestChangeRules->PlayDrinkToBoard
+SPEC T13|SuggestChangeRules|PlayDrinkToBoard|confirmed|SuggestChangeRules->PlayDrinkToBoard
+SPEC T14|ChoiseSkillItem|SuggestChangeRules|confirmed|ChoiseSkillItem->SuggestChangeRules
+SPEC T15|ReduceAlcohol|PlayDrinkToBoard|confirmed|ReduceAlcohol->PlayDrinkToBoard
+SPEC T16|CustomDeck|1stCheers|confirmed|CustomDeck->1stCheers
+SPEC T17|1stCheers|SelectGlassBartender|confirmed|1stCheers->SelectGlassBartender
+SPEC T18|CoinFlip|SelectGlassPlayer|confirmed|CoinFlip->SelectGlassPlayer
+SPEC T19|CoinFlip|SelectGlassBartender|confirmed|CoinFlip->SelectGlassBartender
+SPEC T20|Cheer|BustPlayer|confirmed|Cheer->BustPlayer
+SPEC T21|Cheer|BustBartender|confirmed|Cheer->BustBartender
+SPEC T22|Cheer|BustBoth|confirmed|Cheer->BustBoth
+SPEC T23|BustPlayer|GameOver|confirmed|BustPlayer->GameOver
+SPEC T24|BustPlayer|SearchMode (subsystem sub-loop)|confirmed|BustPlayer-><count>
+SPEC T25|BustPlayer|ChoiseSkillItem|confirmed|BustPlayer->ChoiseSkillItem
+SPEC T26|BustBartender|ChoiseSkillItem|confirmed|BustBartender->ChoiseSkillItem
+SPEC T27|BustBoth|Terminal (CS_Battle_Draw)|confirmed|BustBoth-><count>
+SPEC T28|Ending_01|WB_GameOver (UI)|confirmed|Ending_01-><count>
+SPEC T29|Ending trigger (unobserved)|Ending_01 / Ending_02|blocked_reclassified|<count>-><count>
+SPEC G01|Boot.umap (BP_GameMode_Boot / BP_PlayerController_Boot)|Title (WB_Title)|confirmed|<count>-><count>
+SPEC G02|Title (WB_Title)|LV_Sandbox_MainGame|confirmed|<count>-><count>
+SPEC G03|Title (WB_Title)|LV_Sandbox_MainGame|confirmed|<count>-><count>
+SPEC G04|Title (WB_Title)|LV_Sandbox_MainGame|confirmed|<count>-><count>
+SPEC G05|Title (WB_Title)|Quit|confirmed|<count>-><count>
+SPEC G06|LV_Sandbox_MainGame (LevelScriptActor)|CS_EVENT_000_00 (NewGame intro)|confirmed|<count>-><count>
+SPEC G07|LV_Sandbox_MainGame (LevelScriptActor)|CS_Search_Continue (continue script)|confirmed|<count>-><count>
+SPEC G08|LV_Sandbox_MainGame (LevelScriptActor)|BCS_MainGameSubsystem:StartGamePhase|confirmed|<count>-><count>
+SPEC G09|BCS_MainGameSubsystem:StartGamePhase|GA_MainGameState_Start|confirmed|<count>-><count>
+SPEC G10|WB_GameOver|LV_Sandbox_MainGame (Retry)|confirmed|<count>-><count>
+SPEC G11|WB_GameOver|Boot.umap (Title)|confirmed|<count>-><count>
+SPEC G12|WB_Title button|WB_DifficultySelect / WB_Confirm|confirmed|<count>-><count>
+SPEC G13|Boot.umap|LV_Sandbox_MainGame|confirmed_dev_path|<count>-><count>
+=== bust_bartender ===
+top=ChoiseSkillItem depth=1 coin=405 fam_won=true last_coin_delta=400 last_bust_outcome=BustBartender last_bust_transition=T26
+SCRIPTS count=4
+SCRIPT[0] id=CS_Battle_Cheers async=false
+SCRIPT[1] id=CS_Battle_Judge_Start async=false
+SCRIPT[2] id=CS_EVENT_010_00 async=true
+SCRIPT[3] id=CS_Battle_Win async=false
+RUNNING_SCRIPTS 0
+PRESENTATION count=5
+PRESENT[show_widget] WB_MainGame_DrinkResult
+PRESENT[camera_mode] Near
+PRESENT[coin_display] old=5 new=405
+PRESENT[sequence] CurveFloat_WinItemDrop
+PRESENT[show_widget] WB_MainGame_SelectSkillItem
+ORDER_INDEX CS_EVENT_010_00_script=18
+ORDER_INDEX transition_into=13 script_CS_Battle_Win=20 victory_coin=22 add_coin=23 mark_fam_won=24 turn_end=25 transition_out=26
+TRACE 15|1|enter|BustBartender
+TRACE 16|1|achievement_stat|BustBartender|FAM_WIN
+TRACE 17|1|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near
+TRACE 18|1|camera_mode|BustBartender|Near
+TRACE 19|1|script|BustBartender|CS_EVENT_010_00 async
+TRACE 20|1|script_completed|BustBartender|CS_EVENT_010_00
+TRACE 21|1|script|BustBartender|CS_Battle_Win sync
+TRACE 22|1|script_completed|BustBartender|CS_Battle_Win
+TRACE 23|1|victory_coin|BustBartender|base=100 coins=400 resolved=true unresolved=
+TRACE 24|1|add_coin|BustBartender|amount=400 coin=5->405
+TRACE 25|1|mark_fam_won|BustBartender|fam_won=true
+TRACE 26|1|send_event|BustBartender|Turn.End
+TRACE 27|1|transition|BustBartender|to=ChoiseSkillItem T26
+TRACE_COUNT state_filter=BustBartender count=13 total_trace=31
+=== bust_both ===
+top=PlayDrinkToBoard depth=1 coin=5 fam_won=false last_coin_delta=0 last_bust_outcome=BustBoth last_bust_transition=
+SCRIPTS count=5
+SCRIPT[0] id=CS_Battle_Cheers async=false
+SCRIPT[1] id=CS_Battle_Judge_Start async=false
+SCRIPT[2] id=CS_Battle_Draw async=true
+SCRIPT[3] id=CS_Battle_Start async=false
+SCRIPT[4] id=CS_Battle_Bottle_Wait_Select async=false
+RUNNING_SCRIPTS 0
+PRESENTATION count=3
+PRESENT[show_widget] WB_MainGame_DrinkResult
+PRESENT[camera_mode] Near
+PRESENT[show_widget] WB_MainGame
+BUST_BOTH_COUNTS victory_coin=0 add_coin=0 draw_script=1 hide_coin_ui=0
+TRACE 15|1|enter|BustBoth
+TRACE 16|1|tag|BustBoth|Bacchus.MainGame.Camera.Mode.Near
+TRACE 17|1|camera_mode|BustBoth|Near
+TRACE 18|1|script|BustBoth|CS_Battle_Draw async
+TRACE 19|1|script_completed|BustBoth|CS_Battle_Draw
+TRACE 20|1|restart_main_game|BustBoth|CS_Battle_Draw -> RestartMainGame 0x144df5ed0 -> EndGamePhase
+TRACE 21|1|start_game_phase|BustBoth|StartGamePhase 0x144df8240 -> GA_MainGameState_Start
+TRACE 22|1|transition|BustBoth|to=Start T27 CS_Battle_Draw -> RestartMainGame -> StartGamePhase -> GA_MainGameState_Start
+TRACE_COUNT state_filter=BustBoth count=8 total_trace=36
+=== bust_player_lp0 ===
+top=GameOver depth=1 lp=0 last_bust_transition=T23
+SCRIPTS count=2
+SCRIPT[0] id=CS_EVENT_020_00 async=true
+SCRIPT[1] id=CS_Battle_GameOver async=true
+RUNNING_SCRIPTS 0
+PRESENTATION count=3
+PRESENT[camera_mode] Near
+PRESENT[show_widget] WB_GameOver
+PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 1|1|enter|BustPlayer
+TRACE 2|1|achievement_stat|BustPlayer|FAM_LOSE
+TRACE 3|1|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+TRACE 4|1|camera_mode|BustPlayer|Near
+TRACE 5|1|lp_check|BustPlayer|GetLP=0 EqualEqual_IntInt(0)=true
+TRACE 6|1|script|BustPlayer|CS_EVENT_020_00 async
+TRACE 7|1|script_completed|BustPlayer|CS_EVENT_020_00
+TRACE 8|1|transition|BustPlayer|to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)
+TRACE_COUNT state_filter=BustPlayer count=8 total_trace=16
+TRACE 9|1|enter|GameOver
+TRACE 10|1|script|GameOver|CS_Battle_GameOver async
+TRACE 11|1|script_completed|GameOver|CS_Battle_GameOver
+TRACE 12|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
+TRACE 13|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
+TRACE 14|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 15|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+TRACE 16|1|async_save_data|GameOver|K[32] AsyncSaveData
+TRACE_COUNT state_filter=GameOver count=8 total_trace=16
+=== bust_player_lp2_flip_true ===
+top=ChoiseSkillItem depth=1 lp=2 bust_coin_flip_result=true last_bust_transition=T25
+SCRIPTS count=1
+SCRIPT[0] id=CS_Battle_Lose async=true
+RUNNING_SCRIPTS 0
+PRESENTATION count=2
+PRESENT[camera_mode] Near
+PRESENT[show_widget] WB_MainGame_SelectSkillItem
+TRACE 1|1|enter|BustPlayer
+TRACE 2|1|achievement_stat|BustPlayer|FAM_LOSE
+TRACE 3|1|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+TRACE 4|1|camera_mode|BustPlayer|Near
+TRACE 5|1|lp_check|BustPlayer|GetLP=2 EqualEqual_IntInt(0)=false
+TRACE 6|1|script|BustPlayer|CS_Battle_Lose async
+TRACE 7|1|script_completed|BustPlayer|CS_Battle_Lose
+TRACE 8|1|bust_coin_flip_result|BustPlayer|CoinFlipResult=true
+TRACE 9|1|shuffle|BustPlayer|Shuffle(false)@3965
+TRACE 10|1|restart_glasses|BustPlayer|RestartGlassLoop@2504
+TRACE 11|1|send_event|BustPlayer|Turn.End
+TRACE 12|1|transition|BustPlayer|to=ChoiseSkillItem T25 ChoiseSkillItem_C@3070 after Turn.End
+TRACE_COUNT state_filter=BustPlayer count=12 total_trace=16
+=== bust_player_lp1_flip_false ===
+top= depth=0 lp=1 last_bust_transition=T24
+SCRIPTS count=1
+SCRIPT[0] id=CS_Battle_Lose async=true
+RUNNING_SCRIPTS 0
+SEARCH_MODE calls=1 (false,false)
+PRESENTATION count=1
+PRESENT[camera_mode] Near
+TRACE 1|1|enter|BustPlayer
+TRACE 2|1|achievement_stat|BustPlayer|FAM_LOSE
+TRACE 3|1|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+TRACE 4|1|camera_mode|BustPlayer|Near
+TRACE 5|1|lp_check|BustPlayer|GetLP=1 EqualEqual_IntInt(0)=false
+TRACE 6|1|script|BustPlayer|CS_Battle_Lose async
+TRACE 7|1|script_completed|BustPlayer|CS_Battle_Lose
+TRACE 8|1|bust_coin_flip_result|BustPlayer|CoinFlipResult=false
+TRACE 9|1|transition|BustPlayer|to=SearchMode T24 (subsystem sub-loop)
+TRACE 10|1|search_mode_start|BustPlayer|SearchModeService::start(false, false)@3867
+TRACE 11|1|end_ability|BustPlayer|K[78] K2_EndAbility
+TRACE_COUNT state_filter=BustPlayer count=11 total_trace=11
+=== bust_player_lp1_flip_false_over_caller ===
+top=PlayDrinkToBoard depth=1 last_bust_transition=T24
+SEARCH_MODE calls=1 (false,false)
+TRACE 7|2|enter|BustPlayer
+TRACE 8|2|achievement_stat|BustPlayer|FAM_LOSE
+TRACE 9|2|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+TRACE 10|2|camera_mode|BustPlayer|Near
+TRACE 11|2|lp_check|BustPlayer|GetLP=1 EqualEqual_IntInt(0)=false
+TRACE 12|2|script|BustPlayer|CS_Battle_Lose async
+TRACE 13|2|script_completed|BustPlayer|CS_Battle_Lose
+TRACE 14|2|bust_coin_flip_result|BustPlayer|CoinFlipResult=false
+TRACE 15|2|transition|BustPlayer|to=SearchMode T24 (subsystem sub-loop)
+TRACE 16|2|search_mode_start|BustPlayer|SearchModeService::start(false, false)@3867
+TRACE 17|2|end_ability|BustPlayer|K[78] K2_EndAbility
+TRACE_COUNT state_filter=BustPlayer count=11 total_trace=17
+=== bust_player_lp0_deferred_scripts ===
+after_enter top=GameOver depth=1 pending_scripts=2 last_bust_transition=T23 transition_seen=true script_completed_seen=false
+TRACE 1|1|enter|BustPlayer
+TRACE 2|1|achievement_stat|BustPlayer|FAM_LOSE
+TRACE 3|1|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+TRACE 4|1|camera_mode|BustPlayer|Near
+TRACE 5|1|lp_check|BustPlayer|GetLP=0 EqualEqual_IntInt(0)=true
+TRACE 6|1|script|BustPlayer|CS_EVENT_020_00 async
+TRACE 7|1|transition|BustPlayer|to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)
+TRACE_COUNT state_filter=BustPlayer count=7 total_trace=14
+after_pump top=GameOver depth=1 pending_scripts=0 script_completed_seen=false
+TRACE 1|1|enter|BustPlayer
+TRACE 2|1|achievement_stat|BustPlayer|FAM_LOSE
+TRACE 3|1|tag|BustPlayer|Bacchus.MainGame.Camera.Mode.Near
+TRACE 4|1|camera_mode|BustPlayer|Near
+TRACE 5|1|lp_check|BustPlayer|GetLP=0 EqualEqual_IntInt(0)=true
+TRACE 6|1|script|BustPlayer|CS_EVENT_020_00 async
+TRACE 7|1|transition|BustPlayer|to=GameOver T23 CS_EVENT_020_00 -> GameOver_C@100 (GiveAbilityAndActivateOnceWithEventData)
+TRACE_COUNT state_filter=BustPlayer count=7 total_trace=16
+=== game_over_enter_retry ===
+after_enter top=GameOver depth=1 xp=12 total_xp=12 level=1
+SCRIPTS count=1
+SCRIPT[0] id=CS_Battle_GameOver async=true
+RUNNING_SCRIPTS 0
+PRESENTATION count=2
+PRESENT[show_widget] WB_GameOver
+PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 1|1|enter|GameOver
+TRACE 2|1|script|GameOver|CS_Battle_GameOver async
+TRACE 3|1|script_completed|GameOver|CS_Battle_GameOver
+TRACE 4|1|growth_transition|GameOver|xp_granted=12 total_xp=0->12 level=1->1 ticks=13 finished=true
+TRACE 5|1|add_battle_xp|GameOver|xp=12 total_xp=12 level=1
+TRACE 6|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 7|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+TRACE 8|1|async_save_data|GameOver|K[32] AsyncSaveData
+TRACE_COUNT state_filter=GameOver count=8 total_trace=8
+after_retry top= depth=0 level_exited=true lp=3 coin=0 start_new_game=true reset_count=1 save_count=2
+NAVIGATION count=1
+NAV map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame absolute=true options=From=NewGame?
+TRACE 1|1|enter|GameOver
+TRACE 2|1|script|GameOver|CS_Battle_GameOver async
+TRACE 3|1|script_completed|GameOver|CS_Battle_GameOver
+TRACE 4|1|growth_transition|GameOver|xp_granted=12 total_xp=0->12 level=1->1 ticks=13 finished=true
+TRACE 5|1|add_battle_xp|GameOver|xp=12 total_xp=12 level=1
+TRACE 6|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 7|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+TRACE 8|1|async_save_data|GameOver|K[32] AsyncSaveData
+TRACE 9|2|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
+TRACE 10|2|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+TRACE 11|2|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+TRACE 12|2|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+TRACE 13|2|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+TRACE_COUNT state_filter=GameOver count=13 total_trace=13
+=== game_over_enter_title ===
+top= depth=0 level_exited=true
+NAVIGATION count=1
+NAV map=/Game/Bacchus/Maps/Boot.Boot absolute=true options=From=Menu?
+TRACE 1|1|enter|GameOver
+TRACE 2|1|script|GameOver|CS_Battle_GameOver async
+TRACE 3|1|script_completed|GameOver|CS_Battle_GameOver
+TRACE 4|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
+TRACE 5|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
+TRACE 6|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 7|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+TRACE 8|1|async_save_data|GameOver|K[32] AsyncSaveData
+TRACE 9|2|gameover_title|GameOver|On Title WB_Choise left button fade_out_delay=0.600000
+TRACE 10|2|transition|GameOver|to=Boot G11 options=From=Menu?
+TRACE_COUNT state_filter=GameOver count=10 total_trace=10
+=== game_over_challenge_retry ===
+top= depth=0 start_new_game=false
+NAVIGATION count=1
+NAV map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame absolute=true options=
+TRACE 1|1|enter|GameOver
+TRACE 2|1|script|GameOver|CS_Battle_GameOver async
+TRACE 3|1|script_completed|GameOver|CS_Battle_GameOver
+TRACE 4|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
+TRACE 5|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
+TRACE 6|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 7|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+TRACE 8|1|async_save_data|GameOver|K[32] AsyncSaveData
+TRACE 9|2|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
+TRACE 10|2|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+TRACE 11|2|async_save_data|GameOver|K[42] @1324 AsyncSaveData
+TRACE 12|2|set_b_start_new_game|GameOver|value=false K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
+TRACE 13|2|transition|GameOver|to=LV_Sandbox_MainGame G10 options=<empty>
+TRACE_COUNT state_filter=GameOver count=13 total_trace=13
+=== ending_enter_hook_1 ===
+top=GameOver depth=1 last_ending_id=1 achieved_endings=1,
+SCRIPTS count=2
+SCRIPT[0] id=CS_Battle_GameOver async=false
+SCRIPT[1] id=CS_Battle_GameOver async=true
+RUNNING_SCRIPTS 0
+PRESENTATION count=5
+PRESENT[show_widget] WB_Ending_Kari
+PRESENT[set_text] WB_Ending_Kari.Message=Ending ID 1
+PRESENT[show_widget] WB_GameOver
+PRESENT[show_widget] WB_GameOver
+PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 2|1|enter|Ending_01
+TRACE 3|1|ending_message|Ending_01|Ending ID 1
+TRACE 4|1|ending_presentation|Ending_01|ending_id=1 growth_screen=false growth_left_only=false growth_retry_key= command_none=true
+TRACE 5|1|script|Ending_01|CS_Battle_GameOver sync
+TRACE 6|1|script_completed|Ending_01|CS_Battle_GameOver
+TRACE 7|1|delay|Ending_01|WB_Ending_Kari Delay before AchieveEnding
+TRACE 8|1|achieve_ending|Ending_01|ending_id=1
+TRACE 9|1|transition|Ending_01|to=GameOver T28 WB_Ending_Kari To GameOver
+TRACE_COUNT state_filter=Ending_01 count=8 total_trace=17
+TRACE 10|1|enter|GameOver
+TRACE 11|1|script|GameOver|CS_Battle_GameOver async
+TRACE 12|1|script_completed|GameOver|CS_Battle_GameOver
+TRACE 13|1|growth_transition|GameOver|xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true
+TRACE 14|1|add_battle_xp|GameOver|xp=0 total_xp=0 level=1
+TRACE 15|1|choice_dialog|GameOver|left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+TRACE 16|1|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
+TRACE 17|1|async_save_data|GameOver|K[32] AsyncSaveData
+TRACE_COUNT state_filter=GameOver count=8 total_trace=17

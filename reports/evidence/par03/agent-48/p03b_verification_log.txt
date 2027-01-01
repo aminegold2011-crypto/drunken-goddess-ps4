@@ -1,0 +1,111 @@
+P03-B (par03, agent-48 helper) verification log
+=================================================
+Candidate pin: origin/agent-2/p95 @ 2c594d427ecd8ce812937b0572227aa940326d69
+Worktree: C:\dgps4-a48\work\wt_par03_a48 (detached, clean)
+Build dir: C:\dgps4-a48\work\build_par03_a48 (Release)
+Original exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+
+1. Build
+--------
+cmake --build C:\dgps4-a48\work\build_par03_a48 -j 8
+exit 0 (658 targets, 74 linked remaining targets; full log work\build_par03_a48_build2.log)
+
+2. ctest suite (198 tests)
+--------------------------
+ctest --test-dir C:\dgps4-a48\work\build_par03_a48 -C Release --output-on-failure -j 8
+exit 0
+100% tests passed out of 198
+Total Test time (real) = 27.78 sec
+
+Direct weighted test binaries:
+  dg_gameplay_session_tests.exe   exit 0  Summary: 29/29 tests passed, 0 failed checks
+  dg_scoring_tests.exe            exit 0  Summary: 17/17 tests passed, 0 failed checks
+  dg_scoring_recovered_tests.exe  exit 0  scoring recovered conformance vectors: 414/414 matched (0 failed)
+                                          scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
+  dg_scoring_ui_tests.exe         exit 0  Summary: 11/11 tests passed, 0 failed checks
+
+3. Session trace reproducibility
+--------------------------------
+C:\dgps4-a48\work\build_par03_a48\bin\dg_gameplay_session_trace.exe full_round
+  exit 0, output work\par03_a48_trace_run.txt (33,305 B, 564 lines, ticks=32, hash=be9a6e1aeb039f74)
+  sha256=67354120b0b0a0e008dce64db2f0f6f3255f35c8c21044056040e29b3da3f2
+Committed analysis/gameplay/r15_full_round_trace.txt
+  sha256=67354120b0b0a0e008dce64db2f0f6f3255f35c8c21044056040e29b3da3f2
+=> byte-identical to committed r15 golden trace.
+
+4. p07 deterministic validator against original exe
+--------------------------------------------------
+python tools\gameplay\p07_validate.py --exe "C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe"
+exit 0
+[data]     hashes 5/5 PASS
+[vectors]  414/414 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS
+[constants] 111/111 PASS
+[exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
+           sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size=151393064 image_base=0x140000000
+OVERALL PASS
+
+python tools\gameplay\p07_validate.py   (without --exe)
+exit 0, same data/vectors/dossier/constants PASS (see work\p07_validate_par03_a48.log)
+
+5. p16 scoring conformance (agent-5 harness + extra vectors)
+------------------------------------------------------------
+python tools\gameplay\p16_agent5_scoring_conformance.py \
+  --harness C:\dgps4-a48\work\build_par03_a48\bin\dg_p16_agent5_scoring_conformance.exe \
+  --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+exit 0
+[harness] exec: ... --vectors ...\analysis\gameplay\scoring_vectors.json --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json
+[harness] exit=0 records=486 parse_errors=0
+[compare:p07_414] total=414 passed=414 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:p07_414] PASS 414/414 exact expected conformance
+[compare:extra] total=72 passed=72 failed=0 missing=0 extra=0 float_near_miss=0
+[compare:extra] PASS 72/72 exact expected conformance
+[result] PASS
+
+6. p16 agent-57 clean-room marker audit (--diff)
+------------------------------------------------
+python tools\gameplay\p16_agent57_cleanroom_audit.py --diff
+exit 0
+new unclassified generic markers: 0
+drift items: 219 (line-movement CHANGED FILE/MOVED reports only)
+Full output saved at work\p16_a57_diff_par03_a48.log (9,065 B).
+
+7. p20 scoring-flow audit + unit tests (agent-47)
+-------------------------------------------------
+python tools\parity\p20_agent47_scoring_flow_audit.py \
+  --trace analysis\parity\p20_full_playthrough.trace.jsonl \
+  --session-trace-hash be9a6e1aeb039f74
+exit 1
+p20-agent47-scoring-flow-v1: trace=analysis\parity\p20_full_playthrough.trace.jsonl bytes=99102 sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 records=732
+checks passed: 78/79
+FAIL session.trace_hash: expected 'be9a6e1aeb039f74', got 'f142f4eacaa64e57'
+RESULT: FAIL (1 failing checks)
+Note: only failure is the committed analysis/parity/p20_full_playthrough.trace.jsonl
+carrying the older session trace hash f142f4eacaa64e57; all 78 other scoring-flow
+checks pass. The audit default constant in this pin is f142f4eacaa64e57 per tool --help.
+
+python tests\parity\test_p20_agent47_scoring_flow_audit.py
+exit 0, Ran 9 tests, OK
+(pytest is not installed in this RDP's Python 3.12; the file is stdlib unittest.)
+
+8. Host session probe (P03-B specific, p03b_session_probe.cpp)
+--------------------------------------------------------------
+Compiled p03b_session_probe.cpp (repo reports/evidence/par03/agent-48/) out-of-tree
+against candidate pin library libdg_gameplay_session.a + deps with g++ -std=c++20 -O2.
+Run: C:\dgps4-a48\work\p03b_session_probe.exe > work\p03b_session_probe_out.txt
+exit 0, 18,354 B, 297 lines
+sha256(p03b_session_probe_output.txt)=6f81bbf0c25c32f815bfda2417b3f866fb04acbf817546b279625b58fe958923
+Scenarios: transition_specs, bust_bartender, bust_both, bust_player_lp0,
+bust_player_lp2_flip_true, bust_player_lp1_flip_false,
+bust_player_lp1_flip_false_over_caller, bust_player_lp0_deferred_scripts,
+game_over_enter_retry, game_over_enter_title, game_over_challenge_retry,
+ending_enter_hook_1.
+
+9. Evidence comparison script (p03b_compare.py)
+-----------------------------------------------
+python p03b_compare.py --candidate-tree C:\dgps4-a48\work\wt_par03_a48 \
+  --probe-output p03b_session_probe_output.txt --json-out p03b_evidence_summary.json
+exit 0
+P03-B compare: transitions=42/42 match; scripts=6; findings=8;
+wrote p03b_evidence_summary.json sha256=0ed5c6e652c303bafe98e1bccf1aed8befed5283697fcfa50bd2b5372cac0833

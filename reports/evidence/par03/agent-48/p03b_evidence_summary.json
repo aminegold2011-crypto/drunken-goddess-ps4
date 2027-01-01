@@ -1,0 +1,3823 @@
+{
+ "blueprint_and_dossier_audit": {
+  "blueprint_logic_excerpts": {
+   "GA_MainGameState_BustBartender": "Score/coin reward: @1596 BCS_MainGameSubsystem.CalcVictoryCoinReward -> @1646 BCS_PlayerProgressSubsystem.AddCoin(reward); preceding Out Coin UI calls (@1485, Array_Get_Item_4) on one path.\nDelay 3 s (@1687); timeline TimelineFloat(CurveFloat_WinItemDrop) with OnTimelineUpdate / OnTimelineFinished (@3758-@3955); MarkFamWon (@4349); RunScript(CS_Battle_Win) (@4429); further delays 2 s / 2 s / 0.5 s (@5982/@7100/@8518).\nChoiseSkillItem activation @1088.",
+   "GA_MainGameState_BustBoth": "RunScriptAsync(CS_Battle_Draw) then EndAbility; no direct score/coin calls in graph (coin handling is in script commands, whose BP handlers are unresolved).",
+   "GA_MainGameState_BustPlayer": "At @100 and @633: GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C) when LP==0 path (@893 GetLP; EqualEqual_IntInt 0 @943; JumpIfNot @977; same check @3734-@3818 later).\nRuns CS_EVENT_020_00 and CS_Battle_Lose (@1615 with script args map RemainLife=GetLP()).\nCoin flip: @447 create WB_CoinFlip_C + AddToPlayerScreen(0) (@519); later RandomBool() -> CoinFlipResult (@3285/@3305); create WB_CoinFlipResult_C, SetBoolPropertyByName('IsFront', CoinFlipResult) (@3378), AddToPlayerScreen(0) (@3419); WaitDelay(2.0) (@3466) -> ReadyForActivation; branch on CoinFlipResult (@3921), LP==0 latch etc.\nAlso activates GA_MainGameState_ChoiseSkillItem_C on one branch (@3070).",
+   "GA_MainGameState_GameOver": "Activate -> RunScriptAsync(CS_Battle_GameOver) (@108); on OnFailed handler (@489): create WB_GameOver_C (@508), BCS_GrowthScreenWidget.SetupChallengeGameOver (@561), set bPlayFadeIn=true (@603), AddToPlayerScreen(0) (@636). Other RunScriptAsync callbacks are empty jump stubs.",
+   "WB_Ending_Kari.pseudocode": "To GameOver (@30): create WB_GameOver_C; AddToPlayerScreen(0) (@98); RunScript(CS_Battle_GameOver) (@244); TextBlock_EndingID = Format('Ending ID {ID}', EndingID) (@563-@654); TextBlock_EndingMessage = Message (@699); Delay 5 s (@744); PlayerProgressSubsystem.AchieveEnding(EndingID) (@829); then RemoveFromParent (@15).",
+   "WB_GameOver.lifecycle": "Init: WB_GameOver_Gauge.Init(PlayerProgressSubsystem.GetTotalXP(), GetPlayerLevel()).\nConstruct (@2338): SkipButton.SetSkipAvailable; if bChallengeChoiceOnly: SetVisibility(1=Collapsed) on VerticalBox_67 and SkipButton; call Init (@2471); if bPlayFadeIn play animation FadeIn (@2500, 0..1 s proxy); Delay 0.2 s (@2660).\nPost-construct flow (@85-@1217): span loop over GetLevelParams(GetPlayerLevel()) calling Add Status Up Item(DisplayName, OldValue, NewValue) for each element; then StatusUpParam = AddBattleXP(GetRunAlcoholConsumed()) (@710/@760/@819); WB_GameOver_Gauge.Start Update (@846); bind OnFinishUpdate (@905) and OnLevelUp (@969); AsyncSaveData (@1040); SkipButton.ResetSkip (@1082); SetSkipAvailable (@1114).\nOnLevelUp(OldLevel, NewLevel): span loop over GetLevelUpParamDiff(OldLevel, NewLevel) calling Add Status Up Item(DisplayName, OldValue, NewValue) (@1836-@2333).\nOnFinishUpdate block (@4367): SkipButton.SetSkipAvailable; Delay 0.2 s (@4400).\nShow Choise UI (@2771): create WB_Choise_C; Text_Left = literal text SYS_05BTN_END_000 ('Title Screen'); Text_Right = ResolveRetryButtonText(MakeLiteralText(SYS_05BTN_TTL_000 'New Game')); UseMoney=true; bind OnPressedLeftFast / OnPressedRightFast; AddToPlayerScreen(0).\nOn Retry (@1222-@1593): ResetProgressForNewGame (@1252); AsyncSaveData (@1324); bStartNewGame = !bChallengeChoiceOnly (@1396-@1425); GetRetryOpenLevelOptions (@1466); OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame') (@1494).\nOn Title (@1594): OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Boot.Boot', 'From=Menu?').\nIf IsLevelUpOnly() (@1650): NotifyGrowthFinished (@1684).\nFade-out paths: play FadeOut on WB_Choise (0.5 s proxy @3956/@4116), WB Choise.Fade Out @4276, Delay 0.6 s @4312, then finish/flow.\nSkipGrowth (@15): WB_GameOver_Gauge.SkipToEnd; SkipButton.SetSkipAvailable. (SkipButton OnSkipRequested bound to SkipGrowth block @4460.)"
+  },
+  "doc_conflict_use_money": {
+   "legacy_scoring_json_WB_GameOver": "UseMoney=true",
+   "p07_U16_and_kResultFlowJson": "UseMoney=false",
+   "port_implementation": "use_money=false"
+  },
+  "dossier_items": {
+   "H7": {
+    "blockers": [
+     "B_LEVEL_MULT_RUNTIME",
+     "B_OVERKILL_RUNTIME",
+     "B_RUNTIME_CAPTURE"
+    ],
+    "confidence": "high",
+    "recovered": "CalcVictoryCoinReward 0x144ded2b0: level multiplier from GameLevelDataAsset IntProperty +0x54 (VictoryCoinMultiplier); when absent/None fallback 2 (CDO value 2 read at 0x144ded330; all 5 shipped levels omit it); negative multiplier clamps to 0. alc_sum = s32(fam_alcohol(+0x124) + player_alcohol(+0x124)); base = int64(mult) * int64(alc_sum). If IsFamOverkill(fam, playerStatus, rule) true, add excess * max(0, rule+0xf0 OverkillCoinPerAlcohol or 5). Then floor double(base) and clamp to inline int32 [0, INT_MAX], followed by ApplyCoinGainedMultiplier 0x144deb5f0 with this+0x398 and this+0x3a0 (both float32; non-finite or negative -> 1.0f): reward<=0 returns unchanged; else z = (double(reward)*double(a))*double(b), floor(z), min(2147483647.0), max(0.0), cvttsd2si. CoinGainedMultiplier producers (Fam rule/Miser soul) are external to the calc function.",
+    "status": "resolved",
+    "title": "Victory/Battle coin reward formula",
+    "vector_count": 21
+   },
+   "U08": {
+    "blockers": [
+     "B_LEVEL_MULT_RUNTIME",
+     "B_OVERKILL_RUNTIME",
+     "B_RUNTIME_CAPTURE"
+    ],
+    "confidence": "high",
+    "recovered": "Full formula recovered (same as H7): mult from GameLevelDataAsset +0x54 (VictoryCoinMultiplier; CDO 2, all 5 shipped levels omit -> fallback 2; negative->0), base=int64(mult)*(fam_alcohol+player_alcohol), overkill adds excess*max(0,OverkillCoinPerAlcohol or 5), floor/clamp int32, then ApplyCoinGainedMultiplier 0x144deb5f0 using float32 fields +0x398/+0x3a0 (non-finite/negative->1.0; product computed in double order (reward*a)*b; floor; cap INT_MAX). CalcVictoryCoinReward 0x144ded2b0; ApplyCoinGainedMultiplier 0x144deb5f0.",
+    "status": "resolved",
+    "title": "CalcVictoryCoinReward, AddCoin multipliers, per-level VictoryCoinMultiplier",
+    "vector_count": 21
+   },
+   "U12": {
+    "blockers": [
+     "B_COIN_END_SEMANTIC"
+    ],
+    "confidence": "medium-high",
+    "recovered": "WB_Coin On Update Coin Step=max(1,(abs(Goal-Current)+24)/25) integer division; Tick @2448 clamps Goal into [Current-Step,Current+Step] and stores clamped value to Current (verified trace 10->60 step 2: 12,14,...,36,37,...,60), timer 0.02s, IsLose = Current>Goal, gain label Format('+{value}'), SE GainCoins/LoseCoins. End animation is (0,1,1) PingPong 2.0 (In replayed, Out_INST unused) - static bytecode recovered but the visual end state intent is unverified live.",
+    "status": "partial",
+    "title": "WB_Coin clamp bytecode order and End PingPong 2x intent",
+    "vector_count": 10
+   },
+   "U13": {
+    "blockers": [
+     "B_BOARD_DURATION"
+    ],
+    "confidence": "medium",
+    "recovered": "WB_MainGame_Board_Score sets CountUpPlayRate = CountUpLength * EndTime / Duration with fallback 1.0 when Duration is not positive; Duration comes from the un-serialized AlcoholUpdateEffectDuration FloatInterval whose getter/CDO value has not been mapped (blocked).",
+    "status": "partial",
+    "title": "Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration",
+    "vector_count": 1
+   },
+   "U14": {
+    "blockers": [
+     "B_BP_BYTECODE",
+     "B_BUST_BRANCH",
+     "B_RUNTIME_CAPTURE"
+    ],
+    "confidence": "medium-high",
+    "recovered": "AddCoin/SetCoin shared helper semantics recovered in full (int32 clamp then [0, MaxCoins] cap, +0x40 change event, COIN_ZERO when old>0&&new==0, COIN_EARNED when gain broadcast and new>old, one-shot +0x41a flag; no-op if equal). Event script command orders: CS_Battle_Win [AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp]; CS_Battle_Draw [AddCoinBattleWin, HideCoinUI] then restart; CS_Battle_Lose none. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward). BustPlayer RandomBool branches and independent K2 bytecode cross-check remain open.",
+    "status": "partial",
+    "title": "AddCoinBattleWin_C / HideCoinUI_C graphs and draw/lose coin consequences",
+    "vector_count": 14
+   },
+   "U16": {
+    "blockers": [
+     "B_RETRY_OPTION_BYTES",
+     "B_SHOW_GROWTH_LEFT"
+    ],
+    "confidence": "high",
+    "recovered": "ResolveRetryButtonText 0x144e65ec0: if hide byte (+0x340)!=0 -> empty; else if override FText (+0x330) non-empty -> override; else default FText arg. IsLevelUpOnly 0x144d23aa0 tests low byte of +0x328 only; SetLevelUpOnly 0x144e65f50 (setter 0x144e65f60) preserves upper bytes, writes byte +0x328 and stores RetryText at +0x330. ShowGrowthScreen 0x144d86f30 sets IsLevelUpOnly=0; ShowLevelUp 0x144d890b0 sets =1. GetRetryOpenLevelOptions 0x144e65a70: no GI/subsystem -> 'From=NewGame?'; ChallengeCheck (subsystem byte +0x3f0 !=0 && !demo, 0x144e0c370) -> ''; byte +0x1b7 -> 'From=Continue?'; byte +0x1d4 or +0x1b5 -> ''; else 'From=NewGame?'. SetupChallengeGameOver 0x144e65fd0; NotifyGrowthFinished 0x144e65e80 guards +0x390, clears delegate +0x350, invokes dynamic entries +0x380/+0x388 then clears; ApplyGameOverGrowth 0x144e05ce0 copies/resets 0x100 bytes, sets +0x41c=1 and returns status +0x2c=0x80, +0x30=-1. ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded and controlling bytes +0x1b7/+0x1d4/+0x1b5 writers unresolved.",
+    "status": "partial",
+    "title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
+    "vector_count": 39
+   }
+  },
+  "kresult_flow": {
+   "add_coin_battle_win_bytecode": [
+    "CBS_Command::Execute",
+    "GetAllWidgetsOfClass(WB_MainGame_C)[0].PopCoinUI()",
+    "Delay(0.5)",
+    "GetWorldSubsystem(BCS_MainGameSubsystem).CalcVictoryCoinReward()",
+    "GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem).AddCoin(reward)",
+    "FinishExecute"
+   ],
+   "command_schemas": {
+    "HideOverkillBonus": [
+     "ActiveWidget",
+     "RequiredContextClass",
+     "ActiveInstance"
+    ],
+    "ShowGrowthScreen": [
+     "RetryText",
+     "ActiveWidget",
+     "RequiredContextClass",
+     "ActiveInstance",
+     "TimerWorld"
+    ],
+    "ShowLevelUp": [
+     "FadeSeconds",
+     "MaxWaitSeconds",
+     "ActiveWidget",
+     "OkDialog",
+     "RequiredContextClass",
+     "ActiveInstance",
+     "TimerWorld"
+    ],
+    "ShowOverkillBonus": [
+     "Text",
+     "ActiveWidget",
+     "RequiredContextClass",
+     "ActiveInstance"
+    ]
+   },
+   "event_scripts": {
+    "CS_Battle_Draw": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI"
+     ],
+     "exec_order": [
+      26,
+      30
+     ],
+     "note": "Shares AddCoinBattleWin_C with Win; battle restarts after coin grant."
+    },
+    "CS_Battle_Lose": {
+     "commands": [],
+     "exec_order": [],
+     "note": "No decoded result commands; Lose proceeds to search mode."
+    },
+    "CS_Battle_Win": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      26,
+      53,
+      54,
+      60
+     ]
+    },
+    "CS_EVENT_010_00": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "HideCoinUI",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      8,
+      20,
+      21,
+      41,
+      44
+     ]
+    },
+    "CS_EVENT_100_00": {
+     "commands": [
+      "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
+     ],
+     "exec_order": [
+      40
+     ]
+    },
+    "CS_EVENT_110_00": {
+     "commands": [
+      "ShowOverkillBonus(Text=SYS_05BTN_ING_070)",
+      "AddCoinBattleWin"
+     ],
+     "exec_order": [
+      39,
+      40
+     ]
+    },
+    "CS_EVENT_CHALLENGE_100_00": {
+     "commands": [
+      "ShowGrowthScreenLeftOnly"
+     ],
+     "exec_order": [
+      74
+     ]
+    },
+    "CS_EVENT_END03_00/END05_00/END06_00/END07_01/END08_00/END09_00": {
+     "commands": [
+      "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
+     ]
+    },
+    "CS_EVENT_END10_00": {
+     "commands": [
+      "ShowGrowthScreenLeftOnly"
+     ],
+     "exec_order": [
+      105
+     ]
+    }
+   },
+   "game_over_choice": {
+    "add_battle_xp": "WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()) @710",
+    "callbacks": {
+     "OnPressedLeftFast": "Title",
+     "OnPressedRightFast": "Retry"
+    },
+    "coin_gating": "WB_Choise only checks GetCoin()<UseMoneyCount to disable; no deduction",
+    "is_level_up_only": "When IsLevelUpOnly is true NotifyGrowthFinished is skipped",
+    "retry_text": "ResolveRetryButtonText(SYS_05BTN_TTL_000)",
+    "title_text": "SYS_05BTN_END_000",
+    "widget": "WB_Choise created by WB_GameOver with UseMoney=false"
+   },
+   "gauge_audio_bytecode_order": [
+    "ExpGauge_Loop SE @378",
+    "StopManagedSEOfOwner @968",
+    "ExpGauge_Stop @1044",
+    "level-up animation @1523",
+    "LevelUp SE @1608",
+    "LevelCountUp SE @1714",
+    "skip path @3478: LevelCountUp then LevelUp"
+   ],
+   "native_show_flows": {
+    "ApplyGameOverGrowth_0x144e05ce0": "copy/reset 0x100 bytes at +3d8+0x280; sets +0x41c=1; returns status +0x2c=0x80, +0x30=-1",
+    "GetGrowthScreen_delegates": "OnFinishUpdate/OnLevelUp on WB_GameOver_Gauge; OnSkipRequested SkipButton -> WB_LevelUpOk (HelpNavKind=Level)",
+    "NotifyGrowthFinished_0x144e65e80": "guard +0x390; clear OnGrowthFinished +0x350; invoke dynamic entries +0x380/+0x388; clear array",
+    "ResolveRetryButtonText_0x144e65ec0": "hide(+0x340)->empty; nonempty override(+0x330)->override; else default FText arg",
+    "ShowGrowthScreen_0x144d86f30": "sets IsLevelUpOnly (+0x328)=0; setter 0x144e65f60 stores RetryText override (+0x330); builds WB_GameOver",
+    "ShowLevelUp_0x144d890b0": "sets IsLevelUpOnly (+0x328)=1; shows WB_LevelUpOk"
+   },
+   "ui_assets": {
+    "WB_GameOver": {
+     "animations": 2,
+     "level_up_ok_class": "WB_LevelUpOk_C",
+     "parent": "BCS_GrowthScreenWidget",
+     "skip_button": "OnSkipRequested",
+     "widgets": 7
+    },
+    "WB_GameOver_Gauge": {
+     "anim": "LevelUp_INST",
+     "delegates": [
+      "OnFinishUpdate",
+      "OnLevelUp"
+     ],
+     "table": "DT_PlayerLevelStatus",
+     "texts": 7,
+     "widgets": 19
+    },
+    "WB_GameOver_StatusUp": {
+     "category_default": "最大酔い度",
+     "placeholders": [
+      "XXXXXXXXX",
+      "18",
+      "24"
+     ],
+     "widgets": 9
+    },
+    "WB_LevelUpOk": {
+     "HelpNavKind": "Level",
+     "parent": "BCS_TutorialDialogWidget",
+     "widgets": 3
+    },
+    "WB_MainGame_DrinkDeckBonus": {
+     "coin_bonus_cdo": "+28 (overwritten by MakeSignedNumberText)",
+     "text_key": "SYS_05BTN_ING_010",
+     "widgets": 23
+    },
+    "WB_OverkillBonus": {
+     "cdo": {
+      "BandPosition": [
+       36,
+       290
+      ],
+      "BandSize": [
+       430,
+       34
+      ],
+      "font_size": 20,
+      "text_key": "SYS_05BTN_ING_070"
+     },
+     "widget_tree": "empty by design (native OnPaint builds 4 children)"
+    }
+   },
+   "widgets": {
+    "BCS_StatusCheckButton": {
+     "HandleClicked": "0x144e88f00: phase byte +0x338 == 3 -> OpenHandCheck 0x144e8d6a0 else OpenStatusCheck 0x144e8e1b0",
+     "IsHandCheckAvailable": "0x144e8d380",
+     "Phase_HandCheck": 3
+    },
+    "WB_Coin": {
+     "end_animation": "(0,1,1) PingPong 2.0",
+     "gain_label": "Format '+{value}' FName 0BB4363546FB9AD37A0EE494BCE17DB3",
+     "se": [
+      "GainCoins",
+      "LoseCoins"
+     ],
+     "step": "max(1, (abs(Goal-Current)+24)/25) integer division",
+     "tick": "clamp(Goal, Current-Step, Current+Step)",
+     "timer_seconds": 0.02
+    },
+    "WB_MainGame_Board_Score": {
+     "blocker": "B_BOARD_DURATION",
+     "count_up_play_rate": "CountUpLength * EndTime / Duration (fallback 1.0)"
+    },
+    "WB_MainGame_DrinkDeckBonus": {
+     "base_score": "TextBlock_Basic = OutSumAlcohol",
+     "challenge_bonus_se": "only when OutSameAlcoholCount == 3",
+     "coin_bonus": "MakeSignedNumberText(OutBonusResult) overwrites CDO placeholder '+28'",
+     "house_special": "OutSpecialDrinkCount * 5",
+     "labels": [
+      "SYS_05BTN_ING_010",
+      "SYS_05BTN_ING_011",
+      "SYS_05BTN_ING_012",
+      "SYS_05BTN_ING_013"
+     ],
+     "open_info_panel_se": "always",
+     "type_bonus": "OutSameAlcoholCount 0/1 -> '0', 2 -> 'x 1.5', 3 -> 'x 2'"
+    }
+   }
+  },
+  "required_needles_all_present": true
+ },
+ "candidate_pin": "origin/agent-2/p95 @ 2c594d42",
+ "event_script_audit": {
+  "focus_scripts": [
+   "CS_Battle_Draw",
+   "CS_Battle_Lose",
+   "CS_Battle_Win",
+   "CS_Battle_GameOver",
+   "CS_EVENT_010_00",
+   "CS_EVENT_020_00"
+  ],
+  "scripts": {
+   "CS_Battle_Draw": {
+    "execution_order_count": 48,
+    "result_commands": [
+     {
+      "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "exec_index": 26,
+      "export_index": 26,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "outer_export_index": 63,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 30,
+      "export_index": 27,
+      "name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "outer_export_index": 63,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_RestartMainGame",
+      "exec_index": 45,
+      "export_index": 18,
+      "name": "BCS_ChobiCommand_RestartMainGame_1",
+      "outer_export_index": 63,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "root_export_index": 63,
+    "top_level_command_count": 48,
+    "wrappers": [
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_SpawnEffect",
+          "name": "BCS_ChobiCommand_SpawnEffect_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::GreaterOrEqual",
+           "Value": 2
+          }
+         }
+        ],
+        "export_index": 28,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_SpawnEffect",
+          "name": "BCS_ChobiCommand_SpawnEffect_0"
+         }
+        ],
+        "conditions": [],
+        "export_index": 29,
+        "name": "CBS_Command_Case_1"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 52,
+      "name": "CBS_Command_Switch_1"
+     }
+    ]
+   },
+   "CS_Battle_GameOver": {
+    "execution_order_count": 19,
+    "result_commands": [
+     {
+      "class_name": "BCS_ChobiCommand_AchieveEnding",
+      "exec_index": 5,
+      "export_index": 0,
+      "name": "BCS_ChobiCommand_AchieveEnding_0",
+      "outer_export_index": 19,
+      "properties": {
+       "EndingID": 1
+      },
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_ShowEnding",
+      "exec_index": 7,
+      "export_index": 4,
+      "name": "BCS_ChobiCommand_ShowEnding_0",
+      "outer_export_index": 19,
+      "properties": {
+       "FadeSeconds": 0.30000001192092896,
+       "Heading": {
+        "flags": 0,
+        "history_type": "StringTableEntry",
+        "key": "END_HEADING_BAD",
+        "localized_string": "",
+        "source_string": "",
+        "table_id": "DA_LocalizeTextData_EndingCall"
+       },
+       "Image": {
+        "instanced_struct": {
+         "properties": {
+          "Path": "/Game/Bacchus/Art/UI/Ending/Thumbnail/T_ENDING_000.T_ENDING_000"
+         }
+        }
+       },
+       "Name": {
+        "flags": 0,
+        "history_type": "StringTableEntry",
+        "key": "END_000",
+        "localized_string": "",
+        "source_string": "",
+        "table_id": "DA_LocalizeTextData_EndingCall"
+       },
+       "Voice": {
+        "flags": 0,
+        "history_type": "StringTableEntry",
+        "key": "END_000_VOICE",
+        "localized_string": "",
+        "source_string": "",
+        "table_id": "DA_LocalizeTextData_EndingCall"
+       }
+      },
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_HideEnding",
+      "exec_index": 18,
+      "export_index": 2,
+      "name": "BCS_ChobiCommand_HideEnding_0",
+      "outer_export_index": 19,
+      "properties": {
+       "FadeSeconds": 0.30000001192092896,
+       "KeepBackSeconds": 0.20000000298023224
+      },
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "root_export_index": 19,
+    "top_level_command_count": 19,
+    "wrappers": []
+   },
+   "CS_Battle_Lose": {
+    "execution_order_count": 19,
+    "result_commands": [
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 18,
+      "export_index": 24,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "outer_export_index": 41,
+      "properties": {
+       "Win": false
+      },
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "root_export_index": 41,
+    "top_level_command_count": 19,
+    "wrappers": [
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "name": "BCS_ChobiCommand_PlayBGM_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "name": "BCS_ChobiCommand_SetBGMVolume_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_1"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_RemainLife",
+          "name": "BCS_ChobiCondition_RemainLife_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 28,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "name": "BCS_ChobiCommand_PlayBGM_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "name": "BCS_ChobiCommand_SetBGMVolume_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_1"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_RemainLife",
+          "name": "BCS_ChobiCondition_RemainLife_0",
+          "properties": {
+           "Value": 2
+          }
+         }
+        ],
+        "export_index": 29,
+        "name": "CBS_Command_Case_1"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "name": "BCS_ChobiCommand_PlayBGM_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "name": "BCS_ChobiCommand_SetBGMVolume_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_1"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_2"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_RemainLife",
+          "name": "BCS_ChobiCondition_RemainLife_0",
+          "properties": {
+           "Value": 3
+          }
+         }
+        ],
+        "export_index": 30,
+        "name": "CBS_Command_Case_2"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 39,
+      "name": "CBS_Command_Switch_1"
+     }
+    ]
+   },
+   "CS_Battle_Win": {
+    "execution_order_count": 103,
+    "result_commands": [
+     {
+      "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "exec_index": 26,
+      "export_index": 125,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 53,
+      "export_index": 126,
+      "name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+      "exec_index": 54,
+      "export_index": 43,
+      "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_ShowLevelUp",
+      "exec_index": 60,
+      "export_index": 65,
+      "name": "BCS_ChobiCommand_ShowLevelUp_1",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 66,
+      "export_index": 70,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 79,
+      "export_index": 71,
+      "name": "BCS_ChobiCommand_StartSearchMode_4",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 92,
+      "export_index": 72,
+      "name": "BCS_ChobiCommand_StartSearchMode_5",
+      "outer_export_index": 324,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "root_export_index": 324,
+    "top_level_command_count": 103,
+    "wrappers": [
+     {
+      "ElseCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_1"
+       },
+       {
+        "class_name": "CBS_Command_Switch",
+        "name": "CBS_Command_Switch_0"
+       }
+      ],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_RunScript",
+        "name": "CBS_Command_RunScript_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "name": "BCS_ChobiCondition_GameLevel_0"
+       },
+       {
+        "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+        "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+       }
+      ],
+      "export_index": 228,
+      "name": "CBS_Command_If_10"
+     },
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "BCS_ChobiCommand_HideSubLevel",
+        "name": "BCS_ChobiCommand_HideSubLevel_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_FamInRoom",
+        "name": "BCS_ChobiCondition_FamInRoom_0"
+       }
+      ],
+      "export_index": 229,
+      "name": "CBS_Command_If_11"
+     },
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_RunScript",
+        "name": "CBS_Command_RunScript_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_DemoBuild",
+        "name": "BCS_ChobiCondition_DemoBuild_0"
+       },
+       {
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "name": "BCS_ChobiCondition_GameLevel_0"
+       },
+       {
+        "class_name": "BCS_ChobiCondition_AdvanceConditionMetOnWin",
+        "name": "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+       }
+      ],
+      "export_index": 230,
+      "name": "CBS_Command_If_4"
+     },
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_RunScript",
+        "name": "CBS_Command_RunScript_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "name": "BCS_ChobiCondition_GameLevel_0"
+       },
+       {
+        "class_name": "BCS_ChobiCondition_AdvanceConditionMetOnWin",
+        "name": "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+       }
+      ],
+      "export_index": 231,
+      "name": "CBS_Command_If_5"
+     },
+     {
+      "ElseCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_1"
+       },
+       {
+        "class_name": "CBS_Command_If",
+        "name": "CBS_Command_If_1"
+       }
+      ],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_RunScript",
+        "name": "CBS_Command_RunScript_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_0"
+       },
+       {
+        "class_name": "CBS_Command_If",
+        "name": "CBS_Command_If_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_GameLevel",
+        "name": "BCS_ChobiCondition_GameLevel_0"
+       },
+       {
+        "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+        "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+       }
+      ],
+      "export_index": 232,
+      "name": "CBS_Command_If_8"
+     },
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_RunScript",
+        "name": "CBS_Command_RunScript_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_DemoBuild",
+        "name": "BCS_ChobiCondition_DemoBuild_0"
+       },
+       {
+        "class_name": "BCS_ChobiCondition_KeyItemSpitOnWin",
+        "name": "BCS_ChobiCondition_KeyItemSpitOnWin_0"
+       }
+      ],
+      "export_index": 233,
+      "name": "CBS_Command_If_0"
+     },
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_1"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_2"
+       },
+       {
+        "class_name": "CBS_Command_If",
+        "name": "CBS_Command_If_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_KeyItemSpitOnWin",
+        "name": "BCS_ChobiCondition_KeyItemSpitOnWin_0"
+       }
+      ],
+      "export_index": 234,
+      "name": "CBS_Command_If_1"
+     },
+     {
+      "ElseCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_1"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_Dialogue",
+        "name": "BCS_ChobiCommand_Dialogue_1"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_2"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PreloadFamAnim",
+        "name": "BCS_ChobiCommand_PreloadFamAnim_0"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PlaySE",
+        "name": "BCS_ChobiCommand_PlaySE_1"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PlayFamAnim",
+        "name": "BCS_ChobiCommand_PlayFamAnim_0"
+       },
+       {
+        "class_name": "CBS_Command_Wait",
+        "name": "CBS_Command_Wait_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_3"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_4"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_5"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_6"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_7"
+       },
+       {
+        "class_name": "CBS_Command_Switch",
+        "name": "CBS_Command_Switch_0"
+       }
+      ],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_0"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_Dialogue",
+        "name": "BCS_ChobiCommand_Dialogue_0"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PlaySE",
+        "name": "BCS_ChobiCommand_PlaySE_0"
+       },
+       {
+        "class_name": "CBS_Command_If",
+        "name": "CBS_Command_If_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_FamOverkill",
+        "name": "BCS_ChobiCondition_FamOverkill_0"
+       }
+      ],
+      "export_index": 235,
+      "name": "CBS_Command_If_0"
+     },
+     {
+      "ElseCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_5"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PlayFamAnim",
+        "name": "BCS_ChobiCommand_PlayFamAnim_1"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_6"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_7"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_8"
+       },
+       {
+        "class_name": "CBS_Command_Random",
+        "name": "CBS_Command_Random_0"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_SpawnEffect",
+        "name": "BCS_ChobiCommand_SpawnEffect_0"
+       }
+      ],
+      "ThenCommands": [
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_1"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PlayFamAnim",
+        "name": "BCS_ChobiCommand_PlayFamAnim_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_2"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_PlaySE",
+        "name": "BCS_ChobiCommand_PlaySE_0"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_3"
+       },
+       {
+        "class_name": "CBS_Command_Comment",
+        "name": "CBS_Command_Comment_4"
+       },
+       {
+        "class_name": "CBS_Command_Wait",
+        "name": "CBS_Command_Wait_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_FamTableLevel",
+        "name": "BCS_ChobiCondition_FamTableLevel_0"
+       }
+      ],
+      "export_index": 236,
+      "name": "CBS_Command_If_0"
+     },
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "BCS_ChobiCommand_TiltBoard",
+        "name": "BCS_ChobiCommand_TiltBoard_0"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+        "name": "BCS_ChobiCommand_ShowOverkillBonus_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_FamOverkill",
+        "name": "BCS_ChobiCondition_FamOverkill_0"
+       }
+      ],
+      "export_index": 237,
+      "name": "CBS_Command_If_9"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_RunScript",
+          "name": "CBS_Command_RunScript_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_DemoBuild",
+          "name": "BCS_ChobiCondition_DemoBuild_0",
+          "properties": {
+           "bNegate": true
+          }
+         },
+         {
+          "class_name": "BCS_ChobiCondition_FamRetreatOnWin",
+          "name": "BCS_ChobiCondition_FamRetreatOnWin_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 127,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_1"
+         },
+         {
+          "class_name": "CBS_Command_Wait",
+          "name": "CBS_Command_Wait_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_2"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "properties": {}
+         },
+         {
+          "class_name": "BCS_ChobiCondition_KeyItemSpitOnWin",
+          "name": "BCS_ChobiCondition_KeyItemSpitOnWin_0",
+          "properties": {
+           "bNegate": true
+          }
+         }
+        ],
+        "export_index": 128,
+        "name": "CBS_Command_Case_1"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "CBS_Command_Random",
+          "name": "CBS_Command_Random_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::GreaterOrEqual",
+           "Value": 4
+          }
+         }
+        ],
+        "export_index": 129,
+        "name": "CBS_Command_Case_2"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Random",
+          "name": "CBS_Command_Random_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_CurrentPhase",
+          "name": "BCS_ChobiCondition_CurrentPhase_0",
+          "properties": {
+           "Value": 0
+          }
+         }
+        ],
+        "export_index": 130,
+        "name": "CBS_Command_Case_3"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "CBS_Command_Random",
+          "name": "CBS_Command_Random_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_CurrentPhase",
+          "name": "BCS_ChobiCondition_CurrentPhase_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::LessOrEqual",
+           "Value": 3
+          }
+         }
+        ],
+        "export_index": 131,
+        "name": "CBS_Command_Case_4"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Random",
+          "name": "CBS_Command_Random_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_CurrentPhase",
+          "name": "BCS_ChobiCondition_CurrentPhase_0",
+          "properties": {
+           "Value": 4
+          }
+         }
+        ],
+        "export_index": 132,
+        "name": "CBS_Command_Case_5"
+       },
+       {
+        "commands": [],
+        "conditions": [],
+        "export_index": 133,
+        "name": "CBS_Command_Case_6"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 275,
+      "name": "CBS_Command_Switch_0"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_SpawnEffect",
+          "name": "BCS_ChobiCommand_SpawnEffect_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::GreaterOrEqual",
+           "Value": 2
+          }
+         }
+        ],
+        "export_index": 134,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_SpawnEffect",
+          "name": "BCS_ChobiCommand_SpawnEffect_0"
+         }
+        ],
+        "conditions": [],
+        "export_index": 135,
+        "name": "CBS_Command_Case_1"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 276,
+      "name": "CBS_Command_Switch_0"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_DemoBuild",
+          "name": "BCS_ChobiCondition_DemoBuild_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 136,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_KeyItemSpitOnWin",
+          "name": "BCS_ChobiCondition_KeyItemSpitOnWin_0",
+          "properties": {
+           "bNegate": true
+          }
+         }
+        ],
+        "export_index": 137,
+        "name": "CBS_Command_Case_1"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_GameLevel",
+          "name": "BCS_ChobiCondition_GameLevel_0",
+          "properties": {
+           "Value": 3
+          }
+         },
+         {
+          "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+          "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 138,
+        "name": "CBS_Command_Case_2"
+       },
+       {
+        "commands": [],
+        "conditions": [],
+        "export_index": 139,
+        "name": "CBS_Command_Case_3"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 277,
+      "name": "CBS_Command_Switch_3"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_GameLevel",
+          "name": "BCS_ChobiCondition_GameLevel_0",
+          "properties": {
+           "Value": 3
+          }
+         },
+         {
+          "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+          "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0",
+          "properties": {}
+         },
+         {
+          "class_name": "BCS_ChobiCondition_FamOverkill",
+          "name": "BCS_ChobiCondition_FamOverkill_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 140,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [],
+        "conditions": [],
+        "export_index": 141,
+        "name": "CBS_Command_Case_1"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 278,
+      "name": "CBS_Command_Switch_5"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_DemoBuild",
+          "name": "BCS_ChobiCondition_DemoBuild_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 142,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_GameLevel",
+          "name": "BCS_ChobiCondition_GameLevel_0",
+          "properties": {
+           "Value": 3
+          }
+         },
+         {
+          "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+          "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 143,
+        "name": "CBS_Command_Case_1"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamRetreatOnWin",
+          "name": "BCS_ChobiCondition_FamRetreatOnWin_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 144,
+        "name": "CBS_Command_Case_2"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamInRoom",
+          "name": "BCS_ChobiCondition_FamInRoom_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 145,
+        "name": "CBS_Command_Case_3"
+       },
+       {
+        "commands": [],
+        "conditions": [],
+        "export_index": 146,
+        "name": "CBS_Command_Case_4"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 279,
+      "name": "CBS_Command_Switch_6"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "CBS_Command_Random",
+          "name": "CBS_Command_Random_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::GreaterOrEqual",
+           "Value": 4
+          }
+         }
+        ],
+        "export_index": 147,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "CBS_Command_Random",
+          "name": "CBS_Command_Random_0"
+         }
+        ],
+        "conditions": [],
+        "export_index": 148,
+        "name": "CBS_Command_Case_1"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 280,
+      "name": "CBS_Command_Switch_7"
+     },
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_DemoBuild",
+          "name": "BCS_ChobiCondition_DemoBuild_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 149,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_GameLevel",
+          "name": "BCS_ChobiCondition_GameLevel_0",
+          "properties": {
+           "Value": 3
+          }
+         },
+         {
+          "class_name": "BCS_ChobiCondition_KeyItemsReturnOnWin",
+          "name": "BCS_ChobiCondition_KeyItemsReturnOnWin_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 150,
+        "name": "CBS_Command_Case_1"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamRetreatOnWin",
+          "name": "BCS_ChobiCondition_FamRetreatOnWin_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 151,
+        "name": "CBS_Command_Case_2"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamInRoom",
+          "name": "BCS_ChobiCondition_FamInRoom_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 152,
+        "name": "CBS_Command_Case_3"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "CBS_Command_Jump",
+          "name": "CBS_Command_Jump_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::GreaterOrEqual",
+           "Value": 4
+          }
+         }
+        ],
+        "export_index": 153,
+        "name": "CBS_Command_Case_4"
+       },
+       {
+        "commands": [],
+        "conditions": [],
+        "export_index": 154,
+        "name": "CBS_Command_Case_5"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 281,
+      "name": "CBS_Command_Switch_8"
+     }
+    ]
+   },
+   "CS_EVENT_010_00": {
+    "execution_order_count": 57,
+    "result_commands": [
+     {
+      "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "exec_index": 8,
+      "export_index": 34,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "outer_export_index": 60,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 20,
+      "export_index": 35,
+      "name": "BP_ChobiCommand_HideCoinUI_C_2",
+      "outer_export_index": 60,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+      "exec_index": 21,
+      "export_index": 14,
+      "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "outer_export_index": 60,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 41,
+      "export_index": 36,
+      "name": "BP_ChobiCommand_HideCoinUI_C_3",
+      "outer_export_index": 60,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_ShowLevelUp",
+      "exec_index": 44,
+      "export_index": 26,
+      "name": "BCS_ChobiCommand_ShowLevelUp_0",
+      "outer_export_index": 60,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 46,
+      "export_index": 28,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "outer_export_index": 60,
+      "properties": {},
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "root_export_index": 60,
+    "top_level_command_count": 57,
+    "wrappers": [
+     {
+      "ElseCommands": [],
+      "ThenCommands": [
+       {
+        "class_name": "BCS_ChobiCommand_TiltBoard",
+        "name": "BCS_ChobiCommand_TiltBoard_0"
+       },
+       {
+        "class_name": "BCS_ChobiCommand_ShowOverkillBonus",
+        "name": "BCS_ChobiCommand_ShowOverkillBonus_0"
+       }
+      ],
+      "class_name": "CBS_Command_If",
+      "conditions": [
+       {
+        "class_name": "BCS_ChobiCondition_FamOverkill",
+        "name": "BCS_ChobiCondition_FamOverkill_0"
+       }
+      ],
+      "export_index": 55,
+      "name": "CBS_Command_If_1"
+     }
+    ]
+   },
+   "CS_EVENT_020_00": {
+    "execution_order_count": 63,
+    "result_commands": [],
+    "root_export_index": 63,
+    "top_level_command_count": 63,
+    "wrappers": []
+   }
+  }
+ },
+ "findings": [
+  {
+   "area": "BustBoth T27 / CS_Battle_Draw",
+   "confidence": "high static / runtime-unverified",
+   "id": "P03B-F1",
+   "original_evidence": {
+    "decoded_CS_Battle_Draw_result_commands": [
+     {
+      "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "exec_index": 26,
+      "export_index": 26,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 30,
+      "export_index": 27,
+      "name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_RestartMainGame",
+      "exec_index": 45,
+      "export_index": 18,
+      "name": "BCS_ChobiCommand_RestartMainGame_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "decoded_CS_Battle_Draw_switch_wrappers": [
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_SpawnEffect",
+          "name": "BCS_ChobiCommand_SpawnEffect_0"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_FamTableLevel",
+          "name": "BCS_ChobiCondition_FamTableLevel_0",
+          "properties": {
+           "Op": "ECBS_CompareOp::GreaterOrEqual",
+           "Value": 2
+          }
+         }
+        ],
+        "export_index": 28,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_SpawnEffect",
+          "name": "BCS_ChobiCommand_SpawnEffect_0"
+         }
+        ],
+        "conditions": [],
+        "export_index": 29,
+        "name": "CBS_Command_Case_1"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 52,
+      "name": "CBS_Command_Switch_1"
+     }
+    ],
+    "kResultFlowJson.add_coin_battle_win_bytecode": [
+     "CBS_Command::Execute",
+     "GetAllWidgetsOfClass(WB_MainGame_C)[0].PopCoinUI()",
+     "Delay(0.5)",
+     "GetWorldSubsystem(BCS_MainGameSubsystem).CalcVictoryCoinReward()",
+     "GetGameInstanceSubsystem(BCS_PlayerProgressSubsystem).AddCoin(reward)",
+     "FinishExecute"
+    ],
+    "kResultFlowJson.event_scripts.CS_Battle_Draw": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI"
+     ],
+     "exec_order": [
+      26,
+      30
+     ],
+     "note": "Shares AddCoinBattleWin_C with Win; battle restarts after coin grant."
+    },
+    "scoring.json GA_MainGameState_BustBoth": "RunScriptAsync(CS_Battle_Draw) then EndAbility; no direct score/coin calls in graph (coin handling is in script commands, whose BP handlers are unresolved)."
+   },
+   "port_observation": {
+    "bust_both_counts": {
+     "add_coin": "0",
+     "draw_script": "1",
+     "hide_coin_ui": "0",
+     "victory_coin": "0"
+    },
+    "bust_both_header": {
+     "coin": "5",
+     "depth": "1",
+     "fam_won": "false",
+     "last_bust_outcome": "BustBoth",
+     "last_bust_transition": "",
+     "last_coin_delta": "0",
+     "top": "PlayDrinkToBoard"
+    },
+    "bust_both_scripts": [
+     {
+      "async": false,
+      "id": "CS_Battle_Cheers"
+     },
+     {
+      "async": false,
+      "id": "CS_Battle_Judge_Start"
+     },
+     {
+      "async": true,
+      "id": "CS_Battle_Draw"
+     },
+     {
+      "async": false,
+      "id": "CS_Battle_Start"
+     },
+     {
+      "async": false,
+      "id": "CS_Battle_Bottle_Wait_Select"
+     }
+    ]
+   },
+   "residual_blockers": [
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE",
+    "B_BUST_BRANCH"
+   ],
+   "summary": "Original CS_Battle_Draw executes BP_ChobiCommand_AddCoinBattleWin_C_1 at exec 26 (unconditional top-level; bytecode PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward)) and BP_ChobiCommand_HideCoinUI_C_1 at exec 30 (unconditional top-level) BEFORE RestartMainGame_1 at exec 45 (Switch_1 cases only spawn effects). Port BustBothState only records a no-op CS_Battle_Draw call and restarts with no coin delta, no CalcVictoryCoinReward and no HideCoinUI.",
+   "verdict": "MISMATCH (confirmed static; runtime semantics of BP command blocked)"
+  },
+  {
+   "area": "BustBartender T26 / CS_EVENT_010_00 / CS_Battle_Win",
+   "confidence": "high static for order/no-op scripts; runtime-unverified for double-award",
+   "id": "P03B-F2",
+   "original_evidence": {
+    "decoded_CS_Battle_Win_result_commands": [
+     {
+      "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "exec_index": 26,
+      "export_index": 125,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 53,
+      "export_index": 126,
+      "name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+      "exec_index": 54,
+      "export_index": 43,
+      "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_ShowLevelUp",
+      "exec_index": 60,
+      "export_index": 65,
+      "name": "BCS_ChobiCommand_ShowLevelUp_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 66,
+      "export_index": 70,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 79,
+      "export_index": 71,
+      "name": "BCS_ChobiCommand_StartSearchMode_4",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 92,
+      "export_index": 72,
+      "name": "BCS_ChobiCommand_StartSearchMode_5",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "decoded_CS_EVENT_010_00_result_commands": [
+     {
+      "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "exec_index": 8,
+      "export_index": 34,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 20,
+      "export_index": 35,
+      "name": "BP_ChobiCommand_HideCoinUI_C_2",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+      "exec_index": 21,
+      "export_index": 14,
+      "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BP_ChobiCommand_HideCoinUI_C",
+      "exec_index": 41,
+      "export_index": 36,
+      "name": "BP_ChobiCommand_HideCoinUI_C_3",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_ShowLevelUp",
+      "exec_index": 44,
+      "export_index": 26,
+      "name": "BCS_ChobiCommand_ShowLevelUp_0",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 46,
+      "export_index": 28,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "kResultFlowJson.event_scripts.CS_Battle_Win": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      26,
+      53,
+      54,
+      60
+     ]
+    },
+    "kResultFlowJson.event_scripts.CS_EVENT_010_00": {
+     "commands": [
+      "AddCoinBattleWin",
+      "HideCoinUI",
+      "HideOverkillBonus",
+      "HideCoinUI",
+      "ShowLevelUp"
+     ],
+     "exec_order": [
+      8,
+      20,
+      21,
+      41,
+      44
+     ]
+    },
+    "scoring.json GA_MainGameState_BustBartender": "Score/coin reward: @1596 BCS_MainGameSubsystem.CalcVictoryCoinReward -> @1646 BCS_PlayerProgressSubsystem.AddCoin(reward); preceding Out Coin UI calls (@1485, Array_Get_Item_4) on one path.\nDelay 3 s (@1687); timeline TimelineFloat(CurveFloat_WinItemDrop) with OnTimelineUpdate / OnTimelineFinished (@3758-@3955); MarkFamWon (@4349); RunScript(CS_Battle_Win) (@4429); further delays 2 s / 2 s / 0.5 s (@5982/@7100/@8518).\nChoiseSkillItem activation @1088.",
+    "scoring_recovered.U14": {
+     "blockers": [
+      "B_BP_BYTECODE",
+      "B_BUST_BRANCH",
+      "B_RUNTIME_CAPTURE"
+     ],
+     "confidence": "medium-high",
+     "recovered": "AddCoin/SetCoin shared helper semantics recovered in full (int32 clamp then [0, MaxCoins] cap, +0x40 change event, COIN_ZERO when old>0&&new==0, COIN_EARNED when gain broadcast and new>old, one-shot +0x41a flag; no-op if equal). Event script command orders: CS_Battle_Win [AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp]; CS_Battle_Draw [AddCoinBattleWin, HideCoinUI] then restart; CS_Battle_Lose none. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward). BustPlayer RandomBool branches and independent K2 bytecode cross-check remain open.",
+     "status": "partial",
+     "title": "AddCoinBattleWin_C / HideCoinUI_C graphs and draw/lose coin consequences",
+     "vector_count": 14
+    }
+   },
+   "port_observation": {
+    "bust_bartender_header": {
+     "coin": "405",
+     "depth": "1",
+     "fam_won": "true",
+     "last_bust_outcome": "BustBartender",
+     "last_bust_transition": "T26",
+     "last_coin_delta": "400",
+     "top": "ChoiseSkillItem"
+    },
+    "bust_bartender_order_index": {
+     "CS_EVENT_010_00": 18,
+     "add_coin": 23,
+     "mark_fam_won": 24,
+     "script_CS_Battle_Win": 20,
+     "transition_into": 13,
+     "transition_out": 26,
+     "turn_end": 25,
+     "victory_coin": 22
+    },
+    "bust_bartender_scripts": [
+     {
+      "async": false,
+      "id": "CS_Battle_Cheers",
+      "index": 0
+     },
+     {
+      "async": false,
+      "id": "CS_Battle_Judge_Start",
+      "index": 1
+     },
+     {
+      "async": true,
+      "id": "CS_EVENT_010_00",
+      "index": 2
+     },
+     {
+      "async": false,
+      "id": "CS_Battle_Win",
+      "index": 3
+     }
+    ],
+    "presentation_kinds": [
+     "show_widget",
+     "camera_mode",
+     "coin_display",
+     "sequence",
+     "show_widget"
+    ]
+   },
+   "residual_blockers": [
+    "B_BP_BYTECODE",
+    "B_BUST_BRANCH",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "summary": "Original GA_MainGameState_BustBartender calls CalcVictoryCoinReward @1596 -> AddCoin(reward) @1646 -> Delay 3s @1687 -> WinItemDrop timeline @3758-3955 -> MarkFamWon @4349 -> RunScript(CS_Battle_Win) @4429, and also runs CS_EVENT_010_00 (K[155]@4546 RunScriptAsync in b05 JSON; script identity not pinned) whose CS_EVENT_010_00 executes top-level AddCoinBattleWin at exec 8, HideCoinUI at 20/41, HideOverkillBonus at 21, ShowLevelUp at 44, StartSearchMode at 46; CS_Battle_Win executes top-level AddCoinBattleWin at exec 26, HideCoinUI at 53, HideOverkillBonus at 54, ShowLevelUp at 60. Port calls CS_EVENT_010_00 (async) and CS_Battle_Win (sync) BEFORE victory_coin/add_coin/mark_fam_won, and its MemoryScriptRunner executes no script commands at all; the port records one reward (base=100 rule1*2 coins=400 with miser -> coin 5->405). Whether the original state-direct AddCoin plus the script AddCoinBattleWin command double-awards or the command/state paths are exclusive is unresolved.",
+   "verdict": "MISMATCH in recorded order and script-command execution; coin multiplicity BLOCKED"
+  },
+  {
+   "area": "BustPlayer T23 / CS_EVENT_020_00 async gating",
+   "confidence": "high static; verified with deferred host scripts",
+   "id": "P03B-F3",
+   "original_evidence": {
+    "decoded_CS_EVENT_020_00_exec_count": 63,
+    "decoded_CS_EVENT_020_00_top_level_commands": 63,
+    "port_code": [
+     "src/gameplay/main_game_session.cpp:1783-1788 BustPlayerState::on_enter",
+     "src/gameplay/main_game_session.h:251-277 MemoryScriptRunner::Call{script,async} (no args/effects)"
+    ],
+    "recovered_T23_guard": "RunScriptAsync(CS_EVENT_020_00) @1089 -> OnCompleted/OnAborted -> GiveAbilityAndActivateOnce(GameOver_C) @100; Bust entry LP==0 -> GameOver_C @633"
+   },
+   "port_observation": {
+    "lp0_deferred_after_enter": {
+     "depth": "1",
+     "last_bust_transition": "T23",
+     "pending_scripts": "2",
+     "script_completed_seen": "false",
+     "top": "GameOver",
+     "transition_seen": "true"
+    },
+    "lp0_deferred_after_pump": {
+     "depth": "1",
+     "pending_scripts": "0",
+     "script_completed_seen": "false",
+     "top": "GameOver"
+    },
+    "lp0_header": {
+     "depth": "1",
+     "last_bust_transition": "T23",
+     "lp": "0",
+     "top": "GameOver"
+    },
+    "lp0_scripts": [
+     {
+      "async": true,
+      "id": "CS_EVENT_020_00"
+     },
+     {
+      "async": true,
+      "id": "CS_Battle_GameOver"
+     }
+    ]
+   },
+   "residual_blockers": [
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE"
+   ],
+   "summary": "Original T23 guard (bar_state_machine_recovered.json): LP==0 -> RunScriptAsync(CS_EVENT_020_00)@1089 -> OnCompleted/OnAborted -> GiveAbilityAndActivateOnce(GameOver_C)@100 (Bust entry K[36]@633). Port BustPlayerState calls run_script(\"CS_EVENT_020_00\", true) without a completion callback and immediately replace_with GameOver in the same tick. Probe with deferred async scripts (complete_async=false) shows top=GameOver, pending_scripts=2 and script_completed not yet recorded at T23 time. CS_EVENT_020_00 itself is a 63-exec script (HideBoard, CameraShake, DrunkEffect, comic RunScripts, Dialogue) that the port never executes.",
+   "verdict": "MISMATCH (T23 fires before script completion; CS_EVENT_020_00 no-op)"
+  },
+  {
+   "area": "BustPlayer T24/T25 / CS_Battle_Lose",
+   "confidence": "high static for omissions; host-boundary for T24 destination",
+   "id": "P03B-F4",
+   "original_evidence": {
+    "decoded_CS_Battle_Lose_result_commands": [
+     {
+      "class_name": "BCS_ChobiCommand_StartSearchMode",
+      "exec_index": 18,
+      "export_index": 24,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "decoded_CS_Battle_Lose_wrappers": [
+     {
+      "cases": [
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "name": "BCS_ChobiCommand_PlayBGM_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "name": "BCS_ChobiCommand_SetBGMVolume_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_1"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_RemainLife",
+          "name": "BCS_ChobiCondition_RemainLife_0",
+          "properties": {}
+         }
+        ],
+        "export_index": 28,
+        "name": "CBS_Command_Case_0"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "name": "BCS_ChobiCommand_PlayBGM_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "name": "BCS_ChobiCommand_SetBGMVolume_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_1"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_RemainLife",
+          "name": "BCS_ChobiCondition_RemainLife_0",
+          "properties": {
+           "Value": 2
+          }
+         }
+        ],
+        "export_index": 29,
+        "name": "CBS_Command_Case_1"
+       },
+       {
+        "commands": [
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_0"
+         },
+         {
+          "class_name": "CBS_Command_Comment",
+          "name": "CBS_Command_Comment_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_PlayBGM",
+          "name": "BCS_ChobiCommand_PlayBGM_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_SetBGMVolume",
+          "name": "BCS_ChobiCommand_SetBGMVolume_0"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_1"
+         },
+         {
+          "class_name": "BCS_ChobiCommand_Dialogue",
+          "name": "BCS_ChobiCommand_Dialogue_2"
+         }
+        ],
+        "conditions": [
+         {
+          "class_name": "BCS_ChobiCondition_RemainLife",
+          "name": "BCS_ChobiCondition_RemainLife_0",
+          "properties": {
+           "Value": 3
+          }
+         }
+        ],
+        "export_index": 30,
+        "name": "CBS_Command_Case_2"
+       }
+      ],
+      "class_name": "CBS_Command_Switch",
+      "export_index": 39,
+      "name": "CBS_Command_Switch_1"
+     }
+    ],
+    "recovered_T24_guard": "EqualEqual_IntInt(GetLP,0)==false: GetWorldSubsystem(BCS_SearchModeSubsystem)@3837 -> Start(false,false)@3867 -> K2_EndAbility@1988",
+    "recovered_T25_guard": "LP!=0 -> RunScriptAsync(CS_Battle_Lose)@1615 with RemainLife=GetLP() -> CoinFlipResult=true -> Shuffle(false)@3965 + Restart@2504 + Turn.End@2857 -> ChoiseSkillItem_C@3070",
+    "scoring.json GA_MainGameState_BustPlayer": "At @100 and @633: GiveAbilityAndActivateOnceWithEventData(GA_MainGameState_GameOver_C) when LP==0 path (@893 GetLP; EqualEqual_IntInt 0 @943; JumpIfNot @977; same check @3734-@3818 later).\nRuns CS_EVENT_020_00 and CS_Battle_Lose (@1615 with script args map RemainLife=GetLP()).\nCoin flip: @447 create WB_CoinFlip_C + AddToPlayerScreen(0) (@519); later RandomBool() -> CoinFlipResult (@3285/@3305); create WB_CoinFlipResult_C, SetBoolPropertyByName('IsFront', CoinFlipResult) (@3378), AddToPlayerScreen(0) (@3419); WaitDelay(2.0) (@3466) -> ReadyForActivation; branch on CoinFlipResult (@3921), LP==0 latch etc.\nAlso activates GA_MainGameState_ChoiseSkillItem_C on one branch (@3070)."
+   },
+   "port_observation": {
+    "lp1_flip_false_header": {
+     "depth": "0",
+     "last_bust_transition": "T24",
+     "lp": "1",
+     "top": ""
+    },
+    "lp1_flip_false_over_caller_header": {
+     "depth": "1",
+     "last_bust_transition": "T24",
+     "top": "PlayDrinkToBoard"
+    },
+    "lp1_flip_false_search_mode": [
+     "SEARCH_MODE calls=1 (false,false)"
+    ],
+    "lp2_flip_true_header": {
+     "bust_coin_flip_result": "true",
+     "depth": "1",
+     "last_bust_transition": "T25",
+     "lp": "2",
+     "top": "ChoiseSkillItem"
+    },
+    "lp2_flip_true_presentation": [
+     "PRESENT[camera_mode] Near",
+     "PRESENT[show_widget] WB_MainGame_SelectSkillItem"
+    ],
+    "lp2_has_coinflip_presentation": false,
+    "lp2_has_waitdelay_or_random": false
+   },
+   "residual_blockers": [
+    "B_RUNTIME_CAPTURE",
+    "B_BUST_BRANCH"
+   ],
+   "summary": "Original GA_BustPlayer runs RunScriptAsync(CS_Battle_Lose) @1615 with CBS_ScriptArgs map RemainLife=GetLP(); creates WB_CoinFlip @447/@519, randomizes CoinFlipResult (RandomBool @3285/@3305), creates WB_CoinFlipResult, SetBoolPropertyByName('IsFront', CoinFlipResult) @3378, WaitDelay(2.0) @3466; true -> Shuffle(false)@3965 + glass restart@2504 + Turn.End@2857 + ChoiseSkillItem@3070 (T25); false -> SearchModeSubsystem:Start(false,false)@3867 + K2_EndAbility@1988 (T24). CS_Battle_Lose only has top-level StartSearchMode_1 (Win=false) at exec 18 plus a RemainLife Switch selecting dialogue variants (no coin commands). Port passes no script args (ScriptRunner API has no args), injects ctx.bust_coin_flip_result (default true) instead of WB_CoinFlip/RandomBool, emits no coin-flip widgets and no 2.0s wait, no-ops CS_Battle_Lose; T24 calls sm.request_pop(): direct entry (depth 1) leaves an empty stack (top= depth=0), while entry over PlayDrinkToBoard pops back to PlayDrinkToBoard.",
+   "verdict": "MISMATCH / PARTIAL (missing RemainLife args, coin-flip UI+delay, T24 stack pop host-boundary)"
+  },
+  {
+   "area": "GameOver enter / WB_GameOver lifecycle",
+   "confidence": "high static; runtime gauge semantics unresolved (B_SHOW_GROWTH_LEFT etc.)",
+   "id": "P03B-F5",
+   "original_evidence": {
+    "doc_conflict_use_money": {
+     "legacy_scoring_json_WB_GameOver": "UseMoney=true",
+     "p07_U16_and_kResultFlowJson": "UseMoney=false",
+     "port_implementation": "use_money=false"
+    },
+    "kResultFlowJson.game_over_choice": {
+     "add_battle_xp": "WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()) @710",
+     "callbacks": {
+      "OnPressedLeftFast": "Title",
+      "OnPressedRightFast": "Retry"
+     },
+     "coin_gating": "WB_Choise only checks GetCoin()<UseMoneyCount to disable; no deduction",
+     "is_level_up_only": "When IsLevelUpOnly is true NotifyGrowthFinished is skipped",
+     "retry_text": "ResolveRetryButtonText(SYS_05BTN_TTL_000)",
+     "title_text": "SYS_05BTN_END_000",
+     "widget": "WB_Choise created by WB_GameOver with UseMoney=false"
+    },
+    "kResultFlowJson.native_show_flows": {
+     "ApplyGameOverGrowth_0x144e05ce0": "copy/reset 0x100 bytes at +3d8+0x280; sets +0x41c=1; returns status +0x2c=0x80, +0x30=-1",
+     "GetGrowthScreen_delegates": "OnFinishUpdate/OnLevelUp on WB_GameOver_Gauge; OnSkipRequested SkipButton -> WB_LevelUpOk (HelpNavKind=Level)",
+     "NotifyGrowthFinished_0x144e65e80": "guard +0x390; clear OnGrowthFinished +0x350; invoke dynamic entries +0x380/+0x388; clear array",
+     "ResolveRetryButtonText_0x144e65ec0": "hide(+0x340)->empty; nonempty override(+0x330)->override; else default FText arg",
+     "ShowGrowthScreen_0x144d86f30": "sets IsLevelUpOnly (+0x328)=0; setter 0x144e65f60 stores RetryText override (+0x330); builds WB_GameOver",
+     "ShowLevelUp_0x144d890b0": "sets IsLevelUpOnly (+0x328)=1; shows WB_LevelUpOk"
+    },
+    "scoring.json GA_MainGameState_GameOver": "Activate -> RunScriptAsync(CS_Battle_GameOver) (@108); on OnFailed handler (@489): create WB_GameOver_C (@508), BCS_GrowthScreenWidget.SetupChallengeGameOver (@561), set bPlayFadeIn=true (@603), AddToPlayerScreen(0) (@636). Other RunScriptAsync callbacks are empty jump stubs.",
+    "scoring.json WB_GameOver.lifecycle": "Init: WB_GameOver_Gauge.Init(PlayerProgressSubsystem.GetTotalXP(), GetPlayerLevel()).\nConstruct (@2338): SkipButton.SetSkipAvailable; if bChallengeChoiceOnly: SetVisibility(1=Collapsed) on VerticalBox_67 and SkipButton; call Init (@2471); if bPlayFadeIn play animation FadeIn (@2500, 0..1 s proxy); Delay 0.2 s (@2660).\nPost-construct flow (@85-@1217): span loop over GetLevelParams(GetPlayerLevel()) calling Add Status Up Item(DisplayName, OldValue, NewValue) for each element; then StatusUpParam = AddBattleXP(GetRunAlcoholConsumed()) (@710/@760/@819); WB_GameOver_Gauge.Start Update (@846); bind OnFinishUpdate (@905) and OnLevelUp (@969); AsyncSaveData (@1040); SkipButton.ResetSkip (@1082); SetSkipAvailable (@1114).\nOnLevelUp(OldLevel, NewLevel): span loop over GetLevelUpParamDiff(OldLevel, NewLevel) calling Add Status Up Item(DisplayName, OldValue, NewValue) (@1836-@2333).\nOnFinishUpdate block (@4367): SkipButton.SetSkipAvailable; Delay 0.2 s (@4400).\nShow Choise UI (@2771): create WB_Choise_C; Text_Left = literal text SYS_05BTN_END_000 ('Title Screen'); Text_Right = ResolveRetryButtonText(MakeLiteralText(SYS_05BTN_TTL_000 'New Game')); UseMoney=true; bind OnPressedLeftFast / OnPressedRightFast; AddToPlayerScreen(0).\nOn Retry (@1222-@1593): ResetProgressForNewGame (@1252); AsyncSaveData (@1324); bStartNewGame = !bChallengeChoiceOnly (@1396-@1425); GetRetryOpenLevelOptions (@1466); OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame') (@1494).\nOn Title (@1594): OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Boot.Boot', 'From=Menu?').\nIf IsLevelUpOnly() (@1650): NotifyGrowthFinished (@1684).\nFade-out paths: play FadeOut on WB_Choise (0.5 s proxy @3956/@4116), WB Choise.Fade Out @4276, Delay 0.6 s @4312, then finish/flow.\nSkipGrowth (@15): WB_GameOver_Gauge.SkipToEnd; SkipButton.SetSkipAvailable. (SkipButton OnSkipRequested bound to SkipGrowth block @4460.)",
+    "scoring_recovered.U16": {
+     "blockers": [
+      "B_RETRY_OPTION_BYTES",
+      "B_SHOW_GROWTH_LEFT"
+     ],
+     "confidence": "high",
+     "recovered": "ResolveRetryButtonText 0x144e65ec0: if hide byte (+0x340)!=0 -> empty; else if override FText (+0x330) non-empty -> override; else default FText arg. IsLevelUpOnly 0x144d23aa0 tests low byte of +0x328 only; SetLevelUpOnly 0x144e65f50 (setter 0x144e65f60) preserves upper bytes, writes byte +0x328 and stores RetryText at +0x330. ShowGrowthScreen 0x144d86f30 sets IsLevelUpOnly=0; ShowLevelUp 0x144d890b0 sets =1. GetRetryOpenLevelOptions 0x144e65a70: no GI/subsystem -> 'From=NewGame?'; ChallengeCheck (subsystem byte +0x3f0 !=0 && !demo, 0x144e0c370) -> ''; byte +0x1b7 -> 'From=Continue?'; byte +0x1d4 or +0x1b5 -> ''; else 'From=NewGame?'. SetupChallengeGameOver 0x144e65fd0; NotifyGrowthFinished 0x144e65e80 guards +0x390, clears delegate +0x350, invokes dynamic entries +0x380/+0x388 then clears; ApplyGameOverGrowth 0x144e05ce0 copies/resets 0x100 bytes, sets +0x41c=1 and returns status +0x2c=0x80, +0x30=-1. ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded and controlling bytes +0x1b7/+0x1d4/+0x1b5 writers unresolved.",
+     "status": "partial",
+     "title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
+     "vector_count": 39
+    }
+   },
+   "port_observation": {
+    "async_save_data_seq": 8,
+    "choice_dialog_seq": 6,
+    "presentation": [
+     "PRESENT[show_widget] WB_GameOver",
+     "PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true"
+    ],
+    "retry_header": {
+     "depth": "1",
+     "level": "1",
+     "top": "GameOver",
+     "total_xp": "12",
+     "xp": "12"
+    }
+   },
+   "residual_blockers": [
+    "B_RUNTIME_CAPTURE",
+    "B_SHOW_GROWTH_LEFT"
+   ],
+   "summary": "Original GA_MainGameState_GameOver Activate -> RunScriptAsync(CS_Battle_GameOver) @108; WB_GameOver_C is created/added only in the RunScriptAsync OnFailed handler @489-@636 (SetupChallengeGameOver @561, bPlayFadeIn=true @603). WB_GameOver post-construct: AddBattleXP(GetRunAlcoholConsumed()) @710 -> Gauge.StartUpdate @846 -> bind OnFinishUpdate/OnLevelUp @905/@969 -> AsyncSaveData @1040 -> gauge ticks (0.05s timer, increments CurrentXP, level-up) -> OnFinishUpdate @4367 -> Show Choise UI @2771. Port GameOverState::on_enter calls CS_Battle_GameOver, shows WB_GameOver immediately (no OnFailed gating; also with deferred script), runs growth_transition/add_battle_xp, emits choice_dialog BEFORE async_save_data, and instantaneously computes the growth result in the host model. Legacy scoring.json WB_GameOver says UseMoney=true while p07 U16 + kResultFlowJson say UseMoney=false; port implements use_money=false.",
+   "verdict": "MISMATCH (lifecycle order + OnFailed gating) ; UseMoney doc conflict resolved by U16"
+  },
+  {
+   "area": "GameOver G10/G11 retry/title navigation",
+   "confidence": "high for traced paths; partial for +0x1b7/+0x1d4/+0x1b5 branches",
+   "id": "P03B-F6",
+   "original_evidence": {
+    "recovered_G10": "WB_GameOver Retry On Retry K[106] -> Finished_831C0AB5 -> ResetProgressForNewGame K[40]@1252 -> AsyncSaveData K[42]@1324 -> Not_PreBool(bChallengeChoiceOnly) K[44]-K[45] -> GetRetryOpenLevelOptions K[46]@1466 -> OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame) K[47]@1494",
+    "recovered_G11": "On Title K[104] -> Finished_3688DF84 -> FadeOut + Delay(0.6) -> OpenLevelBySoftObjectPtr('/Game/Bacchus/Maps/Boot.Boot', true, 'From=Menu?') @1594",
+    "scoring_recovered.U16": {
+     "blockers": [
+      "B_RETRY_OPTION_BYTES",
+      "B_SHOW_GROWTH_LEFT"
+     ],
+     "confidence": "high",
+     "recovered": "ResolveRetryButtonText 0x144e65ec0: if hide byte (+0x340)!=0 -> empty; else if override FText (+0x330) non-empty -> override; else default FText arg. IsLevelUpOnly 0x144d23aa0 tests low byte of +0x328 only; SetLevelUpOnly 0x144e65f50 (setter 0x144e65f60) preserves upper bytes, writes byte +0x328 and stores RetryText at +0x330. ShowGrowthScreen 0x144d86f30 sets IsLevelUpOnly=0; ShowLevelUp 0x144d890b0 sets =1. GetRetryOpenLevelOptions 0x144e65a70: no GI/subsystem -> 'From=NewGame?'; ChallengeCheck (subsystem byte +0x3f0 !=0 && !demo, 0x144e0c370) -> ''; byte +0x1b7 -> 'From=Continue?'; byte +0x1d4 or +0x1b5 -> ''; else 'From=NewGame?'. SetupChallengeGameOver 0x144e65fd0; NotifyGrowthFinished 0x144e65e80 guards +0x390, clears delegate +0x350, invokes dynamic entries +0x380/+0x388 then clears; ApplyGameOverGrowth 0x144e05ce0 copies/resets 0x100 bytes, sets +0x41c=1 and returns status +0x2c=0x80, +0x30=-1. ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded and controlling bytes +0x1b7/+0x1d4/+0x1b5 writers unresolved.",
+     "status": "partial",
+     "title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
+     "vector_count": 39
+    }
+   },
+   "port_observation": {
+    "challenge_navigation": [
+     {
+      "absolute": true,
+      "map": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame",
+      "options": ""
+     }
+    ],
+    "retry_navigation": [
+     {
+      "absolute": true,
+      "map": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame",
+      "options": "From=NewGame?"
+     }
+    ],
+    "retry_sequence": [
+     [
+      "async_save_data",
+      "K[32] AsyncSaveData"
+     ],
+     [
+      "async_save_data",
+      "K[32] AsyncSaveData"
+     ],
+     [
+      "gameover_retry",
+      "On Retry WB_Choise right button fade_out_delay=0.600000"
+     ],
+     [
+      "reset_progress_for_new_game",
+      "K[40] @1252 lp=3"
+     ],
+     [
+      "async_save_data",
+      "K[42] @1324 AsyncSaveData"
+     ],
+     [
+      "set_b_start_new_game",
+      "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"
+     ],
+     [
+      "transition",
+      "to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+     ]
+    ],
+    "title_header": {
+     "depth": "0",
+     "level_exited": "true",
+     "top": ""
+    },
+    "title_navigation": [
+     {
+      "absolute": true,
+      "map": "/Game/Bacchus/Maps/Boot.Boot",
+      "options": "From=Menu?"
+     }
+    ]
+   },
+   "residual_blockers": [
+    "B_RETRY_OPTION_BYTES",
+    "B_SHOW_GROWTH_LEFT"
+   ],
+   "summary": "Original G10: On Retry -> WidgetFadeOut + Delay(0.6) -> ResetProgressForNewGame @1252 -> AsyncSaveData @1324 -> bStartNewGame=!bChallengeChoiceOnly @1396-@1425 -> GetRetryOpenLevelOptions @1466 -> OpenLevelBySoftObjectPtr(LV_Sandbox_MainGame) @1494. Probe trace matches this order (gameover_retry, reset_progress_for_new_game lp=3, async_save_data, set_b_start_new_game true/false, transition, navigation to /Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame From=NewGame? normally or empty for challenge_choice_only). GetRetryOpenLevelOptions 0x144e65a70 additionally branches on byte +0x1b7 -> 'From=Continue?' and +0x1d4/+0x1b5 -> ''; the port host policy only models challenge_choice_only -> '' else 'From=NewGame?', so those bytes remain BLOCKED. Original G11 On Title -> Boot with From=Menu? matches probe (map=/Game/Bacchus/Maps/Boot.Boot options=From=Menu?, level_exited=true, depth 0).",
+   "verdict": "MATCH (traced normal + challenge paths) ; PARTIAL/BLOCKED for untraced GetRetryOpenLevelOptions bytes"
+  },
+  {
+   "area": "Endings T28/T29 / CS_Battle_GameOver",
+   "confidence": "high static for script-driven shipped flow; T29 blocked_reclassified",
+   "id": "P03B-F7",
+   "original_evidence": {
+    "decoded_CS_Battle_GameOver_result_commands": [
+     {
+      "class_name": "BCS_ChobiCommand_AchieveEnding",
+      "exec_index": 5,
+      "export_index": 0,
+      "name": "BCS_ChobiCommand_AchieveEnding_0",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_ShowEnding",
+      "exec_index": 7,
+      "export_index": 4,
+      "name": "BCS_ChobiCommand_ShowEnding_0",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     },
+     {
+      "class_name": "BCS_ChobiCommand_HideEnding",
+      "exec_index": 18,
+      "export_index": 2,
+      "name": "BCS_ChobiCommand_HideEnding_0",
+      "referrers_outside_root": [],
+      "unconditional_top_level": true
+     }
+    ],
+    "recovered_T29": "blocked_reclassified: No transition to GA_MainGameState_Ending* observed: 0 external references across 3672 packages; shipped endings are event-script AchieveEnding + ShowEnding/HideEnding (IDs 1..11)",
+    "scoring.json WB_Ending_Kari": "To GameOver (@30): create WB_GameOver_C; AddToPlayerScreen(0) (@98); RunScript(CS_Battle_GameOver) (@244); TextBlock_EndingID = Format('Ending ID {ID}', EndingID) (@563-@654); TextBlock_EndingMessage = Message (@699); Delay 5 s (@744); PlayerProgressSubsystem.AchieveEnding(EndingID) (@829); then RemoveFromParent (@15)."
+   },
+   "port_observation": {
+    "ending_header": "top=GameOver depth=1 last_ending_id=1 achieved_endings=1,",
+    "ending_presentation": [
+     "PRESENT[show_widget] WB_Ending_Kari",
+     "PRESENT[set_text] WB_Ending_Kari.Message=Ending ID 1",
+     "PRESENT[show_widget] WB_GameOver",
+     "PRESENT[show_widget] WB_GameOver",
+     "PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true"
+    ],
+    "ending_scripts": [
+     {
+      "async": false,
+      "id": "CS_Battle_GameOver"
+     },
+     {
+      "async": true,
+      "id": "CS_Battle_GameOver"
+     }
+    ]
+   },
+   "residual_blockers": [
+    "B-T29-BLUEPRINT-ENDING-TRIGGER"
+   ],
+   "summary": "Recovered T29 is blocked_reclassified: 0 external references to GA_MainGameState_Ending_01/02 across 3672 packages; shipped endings are event-script AchieveEnding(EndingID=1..11) + ShowEnding/HideEnding. Decoded CS_Battle_GameOver runs top-level AchieveEnding_0 (EndingID=1) at exec 5, ShowEnding_0 (T_ENDING_000, END_HEADING_BAD, END_000, FadeSeconds=0.3) at exec 7, HideEnding_0 at exec 18. Port Ending/Ending_01/Ending_02 states are reachable only via MainGameSession::enter_ending test hook; probe entering Ending_01 runs CS_Battle_GameOver sync, shows WB_GameOver, AchieveEnding(1), transitions T28 -> GameOver, then GameOver runs CS_Battle_GameOver async again and shows WB_GameOver a second time. Port executes no script commands (no WB_Ending ShowEnding/HideEnding, no localized ending text).",
+   "verdict": "MISMATCH/LEGACY (port debug hook duplicates script+widget; shipped flow is script-driven)"
+  },
+  {
+   "area": "Script execution runtime (all result scripts)",
+   "confidence": "high (code inspection + probe)",
+   "id": "P03B-F8",
+   "original_evidence": {
+    "decoded_script_command_evidence": {
+     "CS_Battle_Draw": [
+      {
+       "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+       "exec_index": 26,
+       "export_index": 26,
+       "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BP_ChobiCommand_HideCoinUI_C",
+       "exec_index": 30,
+       "export_index": 27,
+       "name": "BP_ChobiCommand_HideCoinUI_C_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_RestartMainGame",
+       "exec_index": 45,
+       "export_index": 18,
+       "name": "BCS_ChobiCommand_RestartMainGame_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      }
+     ],
+     "CS_Battle_GameOver": [
+      {
+       "class_name": "BCS_ChobiCommand_AchieveEnding",
+       "exec_index": 5,
+       "export_index": 0,
+       "name": "BCS_ChobiCommand_AchieveEnding_0",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_ShowEnding",
+       "exec_index": 7,
+       "export_index": 4,
+       "name": "BCS_ChobiCommand_ShowEnding_0",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_HideEnding",
+       "exec_index": 18,
+       "export_index": 2,
+       "name": "BCS_ChobiCommand_HideEnding_0",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      }
+     ],
+     "CS_Battle_Lose": [
+      {
+       "class_name": "BCS_ChobiCommand_StartSearchMode",
+       "exec_index": 18,
+       "export_index": 24,
+       "name": "BCS_ChobiCommand_StartSearchMode_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      }
+     ],
+     "CS_Battle_Win": [
+      {
+       "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+       "exec_index": 26,
+       "export_index": 125,
+       "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BP_ChobiCommand_HideCoinUI_C",
+       "exec_index": 53,
+       "export_index": 126,
+       "name": "BP_ChobiCommand_HideCoinUI_C_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+       "exec_index": 54,
+       "export_index": 43,
+       "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_ShowLevelUp",
+       "exec_index": 60,
+       "export_index": 65,
+       "name": "BCS_ChobiCommand_ShowLevelUp_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_StartSearchMode",
+       "exec_index": 66,
+       "export_index": 70,
+       "name": "BCS_ChobiCommand_StartSearchMode_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_StartSearchMode",
+       "exec_index": 79,
+       "export_index": 71,
+       "name": "BCS_ChobiCommand_StartSearchMode_4",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_StartSearchMode",
+       "exec_index": 92,
+       "export_index": 72,
+       "name": "BCS_ChobiCommand_StartSearchMode_5",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      }
+     ],
+     "CS_EVENT_010_00": [
+      {
+       "class_name": "BP_ChobiCommand_AddCoinBattleWin_C",
+       "exec_index": 8,
+       "export_index": 34,
+       "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BP_ChobiCommand_HideCoinUI_C",
+       "exec_index": 20,
+       "export_index": 35,
+       "name": "BP_ChobiCommand_HideCoinUI_C_2",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_HideOverkillBonus",
+       "exec_index": 21,
+       "export_index": 14,
+       "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BP_ChobiCommand_HideCoinUI_C",
+       "exec_index": 41,
+       "export_index": 36,
+       "name": "BP_ChobiCommand_HideCoinUI_C_3",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_ShowLevelUp",
+       "exec_index": 44,
+       "export_index": 26,
+       "name": "BCS_ChobiCommand_ShowLevelUp_0",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      },
+      {
+       "class_name": "BCS_ChobiCommand_StartSearchMode",
+       "exec_index": 46,
+       "export_index": 28,
+       "name": "BCS_ChobiCommand_StartSearchMode_1",
+       "referrers_outside_root": [],
+       "unconditional_top_level": true
+      }
+     ]
+    },
+    "kResultFlowJson.event_scripts": {
+     "CS_Battle_Draw": {
+      "commands": [
+       "AddCoinBattleWin",
+       "HideCoinUI"
+      ],
+      "exec_order": [
+       26,
+       30
+      ],
+      "note": "Shares AddCoinBattleWin_C with Win; battle restarts after coin grant."
+     },
+     "CS_Battle_Lose": {
+      "commands": [],
+      "exec_order": [],
+      "note": "No decoded result commands; Lose proceeds to search mode."
+     },
+     "CS_Battle_Win": {
+      "commands": [
+       "AddCoinBattleWin",
+       "HideCoinUI",
+       "HideOverkillBonus",
+       "ShowLevelUp"
+      ],
+      "exec_order": [
+       26,
+       53,
+       54,
+       60
+      ]
+     },
+     "CS_EVENT_010_00": {
+      "commands": [
+       "AddCoinBattleWin",
+       "HideCoinUI",
+       "HideOverkillBonus",
+       "HideCoinUI",
+       "ShowLevelUp"
+      ],
+      "exec_order": [
+       8,
+       20,
+       21,
+       41,
+       44
+      ]
+     },
+     "CS_EVENT_100_00": {
+      "commands": [
+       "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
+      ],
+      "exec_order": [
+       40
+      ]
+     },
+     "CS_EVENT_110_00": {
+      "commands": [
+       "ShowOverkillBonus(Text=SYS_05BTN_ING_070)",
+       "AddCoinBattleWin"
+      ],
+      "exec_order": [
+       39,
+       40
+      ]
+     },
+     "CS_EVENT_CHALLENGE_100_00": {
+      "commands": [
+       "ShowGrowthScreenLeftOnly"
+      ],
+      "exec_order": [
+       74
+      ]
+     },
+     "CS_EVENT_END03_00/END05_00/END06_00/END07_01/END08_00/END09_00": {
+      "commands": [
+       "ShowGrowthScreen(RetryText=SYS_05BTN_END_020)"
+      ]
+     },
+     "CS_EVENT_END10_00": {
+      "commands": [
+       "ShowGrowthScreenLeftOnly"
+      ],
+      "exec_order": [
+       105
+      ]
+     }
+    }
+   },
+   "port_observation": {
+    "script_calls_in_probe": {
+     "bust_bartender": [
+      {
+       "async": false,
+       "id": "CS_Battle_Cheers",
+       "index": 0
+      },
+      {
+       "async": false,
+       "id": "CS_Battle_Judge_Start",
+       "index": 1
+      },
+      {
+       "async": true,
+       "id": "CS_EVENT_010_00",
+       "index": 2
+      },
+      {
+       "async": false,
+       "id": "CS_Battle_Win",
+       "index": 3
+      }
+     ],
+     "bust_both": [
+      {
+       "async": false,
+       "id": "CS_Battle_Cheers"
+      },
+      {
+       "async": false,
+       "id": "CS_Battle_Judge_Start"
+      },
+      {
+       "async": true,
+       "id": "CS_Battle_Draw"
+      },
+      {
+       "async": false,
+       "id": "CS_Battle_Start"
+      },
+      {
+       "async": false,
+       "id": "CS_Battle_Bottle_Wait_Select"
+      }
+     ],
+     "bust_player_lp0": [
+      {
+       "async": true,
+       "id": "CS_EVENT_020_00"
+      },
+      {
+       "async": true,
+       "id": "CS_Battle_GameOver"
+      }
+     ]
+    }
+   },
+   "residual_blockers": [
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE"
+   ],
+   "summary": "The candidate session's only ScriptRunner implementation in the candidate tree is MemoryScriptRunner (main_game_session.cpp:325-352): run_script records {script, async}, optionally invokes done() immediately or on pump(), and never executes event-script commands. SessionContext::run_script has no script args parameter, so CBS_ScriptArgs (e.g. RemainLife=GetLP() on CS_Battle_Lose) cannot be passed. None of the decoded AddCoinBattleWin / HideCoinUI / HideOverkillBonus / ShowLevelUp / StartSearchMode / RestartMainGame / ShowGrowthScreen / AchieveEnding / ShowEnding / HideEnding commands run through the session path; the trace/binary dg_gameplay_session_trace and runtime_engine launch_gameplay use MemoryScriptRunner/run_full_round_scenario.",
+   "verdict": "GAP/DESIGN (MemoryScriptRunner records calls only; no args, no command effects in session host)"
+  }
+ ],
+ "probe_binary": "p03b_session_probe.cpp linked against candidate libdg_gameplay_session.a",
+ "probe_observation": {
+  "bust_bartender": {
+   "header": {
+    "coin": "405",
+    "depth": "1",
+    "fam_won": "true",
+    "last_bust_outcome": "BustBartender",
+    "last_bust_transition": "T26",
+    "last_coin_delta": "400",
+    "top": "ChoiseSkillItem"
+   },
+   "order_index": {
+    "CS_EVENT_010_00": 18,
+    "add_coin": 23,
+    "mark_fam_won": 24,
+    "script_CS_Battle_Win": 20,
+    "transition_into": 13,
+    "transition_out": 26,
+    "turn_end": 25,
+    "victory_coin": 22
+   },
+   "presentation_kinds": [
+    "show_widget",
+    "camera_mode",
+    "coin_display",
+    "sequence",
+    "show_widget"
+   ],
+   "scripts": [
+    {
+     "async": false,
+     "id": "CS_Battle_Cheers",
+     "index": 0
+    },
+    {
+     "async": false,
+     "id": "CS_Battle_Judge_Start",
+     "index": 1
+    },
+    {
+     "async": true,
+     "id": "CS_EVENT_010_00",
+     "index": 2
+    },
+    {
+     "async": false,
+     "id": "CS_Battle_Win",
+     "index": 3
+    }
+   ]
+  },
+  "bust_both": {
+   "counts": {
+    "add_coin": "0",
+    "draw_script": "1",
+    "hide_coin_ui": "0",
+    "victory_coin": "0"
+   },
+   "header": {
+    "coin": "5",
+    "depth": "1",
+    "fam_won": "false",
+    "last_bust_outcome": "BustBoth",
+    "last_bust_transition": "",
+    "last_coin_delta": "0",
+    "top": "PlayDrinkToBoard"
+   },
+   "scripts": [
+    {
+     "async": false,
+     "id": "CS_Battle_Cheers"
+    },
+    {
+     "async": false,
+     "id": "CS_Battle_Judge_Start"
+    },
+    {
+     "async": true,
+     "id": "CS_Battle_Draw"
+    },
+    {
+     "async": false,
+     "id": "CS_Battle_Start"
+    },
+    {
+     "async": false,
+     "id": "CS_Battle_Bottle_Wait_Select"
+    }
+   ]
+  },
+  "bust_player": {
+   "lp0_deferred_after_enter": {
+    "depth": "1",
+    "last_bust_transition": "T23",
+    "pending_scripts": "2",
+    "script_completed_seen": "false",
+    "top": "GameOver",
+    "transition_seen": "true"
+   },
+   "lp0_deferred_after_pump": {
+    "depth": "1",
+    "pending_scripts": "0",
+    "script_completed_seen": "false",
+    "top": "GameOver"
+   },
+   "lp0_header": {
+    "depth": "1",
+    "last_bust_transition": "T23",
+    "lp": "0",
+    "top": "GameOver"
+   },
+   "lp0_scripts": [
+    {
+     "async": true,
+     "id": "CS_EVENT_020_00"
+    },
+    {
+     "async": true,
+     "id": "CS_Battle_GameOver"
+    }
+   ],
+   "lp1_flip_false_header": {
+    "depth": "0",
+    "last_bust_transition": "T24",
+    "lp": "1",
+    "top": ""
+   },
+   "lp1_flip_false_over_caller_header": {
+    "depth": "1",
+    "last_bust_transition": "T24",
+    "top": "PlayDrinkToBoard"
+   },
+   "lp1_flip_false_search_mode": [
+    "SEARCH_MODE calls=1 (false,false)"
+   ],
+   "lp2_flip_true_header": {
+    "bust_coin_flip_result": "true",
+    "depth": "1",
+    "last_bust_transition": "T25",
+    "lp": "2",
+    "top": "ChoiseSkillItem"
+   },
+   "lp2_flip_true_presentation": [
+    "PRESENT[camera_mode] Near",
+    "PRESENT[show_widget] WB_MainGame_SelectSkillItem"
+   ],
+   "lp2_has_coinflip_presentation": false,
+   "lp2_has_waitdelay_or_random": false
+  },
+  "ending_hook": {
+   "games_achieved": "top=GameOver depth=1 last_ending_id=1 achieved_endings=1,",
+   "presentation": [
+    "PRESENT[show_widget] WB_Ending_Kari",
+    "PRESENT[set_text] WB_Ending_Kari.Message=Ending ID 1",
+    "PRESENT[show_widget] WB_GameOver",
+    "PRESENT[show_widget] WB_GameOver",
+    "PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true"
+   ],
+   "scripts": [
+    {
+     "async": false,
+     "id": "CS_Battle_GameOver"
+    },
+    {
+     "async": true,
+     "id": "CS_Battle_GameOver"
+    }
+   ]
+  },
+  "game_over": {
+   "async_save_data_seq": 8,
+   "challenge_header": {
+    "depth": "0",
+    "start_new_game": "false",
+    "top": ""
+   },
+   "challenge_navigation": [
+    {
+     "absolute": true,
+     "map": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame",
+     "options": ""
+    }
+   ],
+   "choice_dialog_seq": 6,
+   "presentation": [
+    "PRESENT[show_widget] WB_GameOver",
+    "PRESENT[choice_dialog] left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true"
+   ],
+   "retry_header": {
+    "depth": "1",
+    "level": "1",
+    "top": "GameOver",
+    "total_xp": "12",
+    "xp": "12"
+   },
+   "retry_navigation": [
+    {
+     "absolute": true,
+     "map": "/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame",
+     "options": "From=NewGame?"
+    }
+   ],
+   "retry_sequence": [
+    [
+     "async_save_data",
+     "K[32] AsyncSaveData"
+    ],
+    [
+     "async_save_data",
+     "K[32] AsyncSaveData"
+    ],
+    [
+     "gameover_retry",
+     "On Retry WB_Choise right button fade_out_delay=0.600000"
+    ],
+    [
+     "reset_progress_for_new_game",
+     "K[40] @1252 lp=3"
+    ],
+    [
+     "async_save_data",
+     "K[42] @1324 AsyncSaveData"
+    ],
+    [
+     "set_b_start_new_game",
+     "value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)"
+    ],
+    [
+     "transition",
+     "to=LV_Sandbox_MainGame G10 options=From=NewGame?"
+    ]
+   ],
+   "title_header": {
+    "depth": "0",
+    "level_exited": "true",
+    "top": ""
+   },
+   "title_navigation": [
+    {
+     "absolute": true,
+     "map": "/Game/Bacchus/Maps/Boot.Boot",
+     "options": "From=Menu?"
+    }
+   ]
+  },
+  "transition_specs": [
+   {
+    "confidence": "confirmed",
+    "from": "Start",
+    "id": "T01",
+    "states": "Start->PlayDrinkToBoard",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "PlayDrinkToBoard",
+    "id": "T02",
+    "states": "PlayDrinkToBoard->ShuffleDrinksOnBoard",
+    "to": "ShuffleDrinksOnBoard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "ShuffleDrinksOnBoard",
+    "id": "T03",
+    "states": "ShuffleDrinksOnBoard->SelectTrickCard",
+    "to": "SelectTrickCard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectTrickCard",
+    "id": "T04",
+    "states": "SelectTrickCard->SelectGlassPlayer",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectGlassPlayer",
+    "id": "T05",
+    "states": "SelectGlassPlayer->SelectGlassBartender",
+    "to": "SelectGlassBartender"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectGlassPlayer",
+    "id": "T06",
+    "states": "SelectGlassPlayer->SelectGlassPlayer",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectGlassBartender",
+    "id": "T07",
+    "states": "SelectGlassBartender->SelectedGlassBoth",
+    "to": "SelectedGlassBoth"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectGlassBartender",
+    "id": "T08",
+    "states": "SelectGlassBartender->SelectGlassPlayer",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectedGlassBoth",
+    "id": "T09",
+    "states": "SelectedGlassBoth->DrawCard",
+    "to": "DrawCard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SelectedGlassBoth",
+    "id": "T10",
+    "states": "SelectedGlassBoth->Cheer",
+    "to": "Cheer"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "DrawCard",
+    "id": "T11",
+    "states": "DrawCard->SuggestChangeRules",
+    "to": "SuggestChangeRules"
+   },
+   {
+    "confidence": "confirmed_call_partial_guard",
+    "from": "SuggestChangeRules",
+    "id": "T12",
+    "states": "SuggestChangeRules->PlayDrinkToBoard",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "SuggestChangeRules",
+    "id": "T13",
+    "states": "SuggestChangeRules->PlayDrinkToBoard",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "ChoiseSkillItem",
+    "id": "T14",
+    "states": "ChoiseSkillItem->SuggestChangeRules",
+    "to": "SuggestChangeRules"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "ReduceAlcohol",
+    "id": "T15",
+    "states": "ReduceAlcohol->PlayDrinkToBoard",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "CustomDeck",
+    "id": "T16",
+    "states": "CustomDeck->1stCheers",
+    "to": "1stCheers"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "1stCheers",
+    "id": "T17",
+    "states": "1stCheers->SelectGlassBartender",
+    "to": "SelectGlassBartender"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "CoinFlip",
+    "id": "T18",
+    "states": "CoinFlip->SelectGlassPlayer",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "CoinFlip",
+    "id": "T19",
+    "states": "CoinFlip->SelectGlassBartender",
+    "to": "SelectGlassBartender"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Cheer",
+    "id": "T20",
+    "states": "Cheer->BustPlayer",
+    "to": "BustPlayer"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Cheer",
+    "id": "T21",
+    "states": "Cheer->BustBartender",
+    "to": "BustBartender"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Cheer",
+    "id": "T22",
+    "states": "Cheer->BustBoth",
+    "to": "BustBoth"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "BustPlayer",
+    "id": "T23",
+    "states": "BustPlayer->GameOver",
+    "to": "GameOver"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "BustPlayer",
+    "id": "T24",
+    "states": "BustPlayer-><count>",
+    "to": "SearchMode (subsystem sub-loop)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "BustPlayer",
+    "id": "T25",
+    "states": "BustPlayer->ChoiseSkillItem",
+    "to": "ChoiseSkillItem"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "BustBartender",
+    "id": "T26",
+    "states": "BustBartender->ChoiseSkillItem",
+    "to": "ChoiseSkillItem"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "BustBoth",
+    "id": "T27",
+    "states": "BustBoth-><count>",
+    "to": "Terminal (CS_Battle_Draw)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Ending_01",
+    "id": "T28",
+    "states": "Ending_01-><count>",
+    "to": "WB_GameOver (UI)"
+   },
+   {
+    "confidence": "blocked_reclassified",
+    "from": "Ending trigger (unobserved)",
+    "id": "T29",
+    "states": "<count>-><count>",
+    "to": "Ending_01 / Ending_02"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Boot.umap (BP_GameMode_Boot / BP_PlayerController_Boot)",
+    "id": "G01",
+    "states": "<count>-><count>",
+    "to": "Title (WB_Title)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Title (WB_Title)",
+    "id": "G02",
+    "states": "<count>-><count>",
+    "to": "LV_Sandbox_MainGame"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Title (WB_Title)",
+    "id": "G03",
+    "states": "<count>-><count>",
+    "to": "LV_Sandbox_MainGame"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Title (WB_Title)",
+    "id": "G04",
+    "states": "<count>-><count>",
+    "to": "LV_Sandbox_MainGame"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "Title (WB_Title)",
+    "id": "G05",
+    "states": "<count>-><count>",
+    "to": "Quit"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "LV_Sandbox_MainGame (LevelScriptActor)",
+    "id": "G06",
+    "states": "<count>-><count>",
+    "to": "CS_EVENT_000_00 (NewGame intro)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "LV_Sandbox_MainGame (LevelScriptActor)",
+    "id": "G07",
+    "states": "<count>-><count>",
+    "to": "CS_Search_Continue (continue script)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "LV_Sandbox_MainGame (LevelScriptActor)",
+    "id": "G08",
+    "states": "<count>-><count>",
+    "to": "BCS_MainGameSubsystem:StartGamePhase"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "BCS_MainGameSubsystem:StartGamePhase",
+    "id": "G09",
+    "states": "<count>-><count>",
+    "to": "GA_MainGameState_Start"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "WB_GameOver",
+    "id": "G10",
+    "states": "<count>-><count>",
+    "to": "LV_Sandbox_MainGame (Retry)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "WB_GameOver",
+    "id": "G11",
+    "states": "<count>-><count>",
+    "to": "Boot.umap (Title)"
+   },
+   {
+    "confidence": "confirmed",
+    "from": "WB_Title button",
+    "id": "G12",
+    "states": "<count>-><count>",
+    "to": "WB_DifficultySelect / WB_Confirm"
+   },
+   {
+    "confidence": "confirmed_dev_path",
+    "from": "Boot.umap",
+    "id": "G13",
+    "states": "<count>-><count>",
+    "to": "LV_Sandbox_MainGame"
+   }
+  ]
+ },
+ "row": "P03-B",
+ "schema": "p03b-par03-agent48-evidence-v1",
+ "source_inputs_sha256": {
+  "bar_state_machine_recovered.json": "1608043810dbb0e3f57109af3b8605732d6ca0bdf855444eea49287619e34649",
+  "event_scripts_decoded.json": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+  "main_game_session.cpp": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+  "main_game_session.h": "cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024",
+  "p03b_session_probe_output.txt": "6f81bbf0c25c32f815bfda2417b3f866fb04acbf817546b279625b58fe958923",
+  "scoring.json": "8a051d660d34635203c14cdddace7a36aba369858b7c108bbdb25a8a25b1515c",
+  "scoring_recovered.json": "4dd09a445f1672f57a3f031dd1e77973bb3fcfad483d22ec765eb89af6aa8341",
+  "scoring_recovered_data.inc": "0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c"
+ },
+ "transition_table": {
+  "confidence_match": true,
+  "endpoints_match": true,
+  "extra_in_port": [],
+  "ids_match": true,
+  "json_transition_count": 42,
+  "missing_in_port": [],
+  "port_spec_count": 42,
+  "rows": [
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Start",
+    "id": "T01",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "PlayDrinkToBoard",
+    "id": "T02",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "ShuffleDrinksOnBoard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "ShuffleDrinksOnBoard",
+    "id": "T03",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectTrickCard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectTrickCard",
+    "id": "T04",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectGlassPlayer",
+    "id": "T05",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassBartender"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectGlassPlayer",
+    "id": "T06",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectGlassBartender",
+    "id": "T07",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectedGlassBoth"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectGlassBartender",
+    "id": "T08",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectedGlassBoth",
+    "id": "T09",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "DrawCard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SelectedGlassBoth",
+    "id": "T10",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "Cheer"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "DrawCard",
+    "id": "T11",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SuggestChangeRules"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SuggestChangeRules",
+    "id": "T12",
+    "port_confidence": "confirmed_call_partial_guard",
+    "status": "confirmed_call_partial_guard",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "SuggestChangeRules",
+    "id": "T13",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "ChoiseSkillItem",
+    "id": "T14",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SuggestChangeRules"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "ReduceAlcohol",
+    "id": "T15",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "PlayDrinkToBoard"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "CustomDeck",
+    "id": "T16",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "1stCheers"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "1stCheers",
+    "id": "T17",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassBartender"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "CoinFlip",
+    "id": "T18",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassPlayer"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "CoinFlip",
+    "id": "T19",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SelectGlassBartender"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Cheer",
+    "id": "T20",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "BustPlayer"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Cheer",
+    "id": "T21",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "BustBartender"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Cheer",
+    "id": "T22",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "BustBoth"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "BustPlayer",
+    "id": "T23",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "GameOver"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "BustPlayer",
+    "id": "T24",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "SearchMode (subsystem sub-loop)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "BustPlayer",
+    "id": "T25",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "ChoiseSkillItem"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "BustBartender",
+    "id": "T26",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "ChoiseSkillItem"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "BustBoth",
+    "id": "T27",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "Terminal (CS_Battle_Draw)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Ending_01",
+    "id": "T28",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "WB_GameOver (UI)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Ending trigger (unobserved)",
+    "id": "T29",
+    "port_confidence": "blocked_reclassified",
+    "status": "blocked_reclassified",
+    "to": "Ending_01 / Ending_02"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Boot.umap (BP_GameMode_Boot / BP_PlayerController_Boot)",
+    "id": "G01",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "Title (WB_Title)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Title (WB_Title)",
+    "id": "G02",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "LV_Sandbox_MainGame"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Title (WB_Title)",
+    "id": "G03",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "LV_Sandbox_MainGame"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Title (WB_Title)",
+    "id": "G04",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "LV_Sandbox_MainGame"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Title (WB_Title)",
+    "id": "G05",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "Quit"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "LV_Sandbox_MainGame (LevelScriptActor)",
+    "id": "G06",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "CS_EVENT_000_00 (NewGame intro)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "LV_Sandbox_MainGame (LevelScriptActor)",
+    "id": "G07",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "CS_Search_Continue (continue script)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "LV_Sandbox_MainGame (LevelScriptActor)",
+    "id": "G08",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "BCS_MainGameSubsystem:StartGamePhase"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "BCS_MainGameSubsystem:StartGamePhase",
+    "id": "G09",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "GA_MainGameState_Start"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "WB_GameOver",
+    "id": "G10",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "LV_Sandbox_MainGame (Retry)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "WB_GameOver",
+    "id": "G11",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "Boot.umap (Title)"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "WB_Title button",
+    "id": "G12",
+    "port_confidence": "confirmed",
+    "status": "confirmed",
+    "to": "WB_DifficultySelect / WB_Confirm"
+   },
+   {
+    "confidence_match": true,
+    "endpoint_match": true,
+    "from": "Boot.umap",
+    "id": "G13",
+    "port_confidence": "confirmed_dev_path",
+    "status": "confirmed_dev_path",
+    "to": "LV_Sandbox_MainGame"
+   }
+  ],
+  "status_counts": {
+   "blocked_reclassified": 1,
+   "confirmed": 39,
+   "confirmed_call_partial_guard": 1,
+   "confirmed_dev_path": 1
+  }
+ },
+ "verification_summary": {
+  "findings_count": 8,
+  "mismatch_or_partial_ids": [
+   "P03B-F1",
+   "P03B-F2",
+   "P03B-F3",
+   "P03B-F4",
+   "P03B-F5",
+   "P03B-F6",
+   "P03B-F7",
+   "P03B-F8"
+  ],
+  "original_commands_checked": 20,
+  "transition_table_42_of_42_match": true
+ }
+}
