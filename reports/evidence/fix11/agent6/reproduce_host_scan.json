@@ -1,0 +1,18 @@
+{
+  "active_host_path_lines": [],
+  "active_lines": 41,
+  "all_host_path_lines": [],
+  "bundle_refs": [
+    ": \"${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}\""
+  ],
+  "bytes": 3763,
+  "packaging_lock_exports": [
+    "export PS4_PACKAGING_LOCK='analysis/packaging/release_inputs.lock.json'"
+  ],
+  "path": "C:\\dgps4-a6\\repo\\reports\\evidence\\fix11\\agent6\\reproduce_sample_full.sh",
+  "schema": "dg.ps4-fix11.agent6.reproduce-scan/1",
+  "sha256": "d52fbd23f183da0f8a38d245680d5dec00cb97667745f5de77551f82a7b86743",
+  "toolchain_refs": [
+    "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-${OPENORBIS_ROOT:-/opt/pacbrew/ps4/openorbis}}\""
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "base": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "cached_stat_tail": " 1604 files changed, 1862525 insertions(+), 6443 deletions(-)",
+  "conflict_paths": [],
+  "conflicts": 0,
+  "files_present": {
+    "analysis/packaging/release_inputs.lock.json": true,
+    "analysis/packaging/shaders/gnm/dg_scene3d.frag.sb": true,
+    "analysis/packaging/shaders/gnm/dg_scene3d.vert.sb": true,
+    "reports/evidence/p92/shader-manifest.json": true,
+    "scripts/ps4/ci/build-ps4-full-package.sh": true,
+    "scripts/ps4/ci/write_reproduce.py": true,
+    "scripts/ps4/package_full.py": true,
+    "scripts/ps4/packaging_lock.py": true,
+    "src/ps4_app/CMakeLists.txt": true,
+    "src/ps4_app/ps4_entry.cpp": true,
+    "src/ps4_app/runtime_engine.cpp": true,
+    "src/ps4_app/runtime_engine.h": true,
+    "src/render/ps4/shaders/dg_scene3d.frag.glsl": true,
+    "tests/ps4_app/CMakeLists.txt": true,
+    "tests/ps4_app/test_runtime_engine.cpp": true,
+    "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "merge_head": "34698075cef9cf7118be2a74c28396b28ebffd84",
+  "merge_rc": 0,
+  "runtime_engine_ref_lines": 105,
+  "runtime_engine_refs": 11,
+  "schema": "dg.ps4-fix11.agent6.merge-dryrun/1",
+  "staged_files": 1604
+}

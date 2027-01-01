@@ -1,0 +1,95 @@
+{
+  "bundle_files_mirrored": 96,
+  "cases": [
+    {
+      "case": "positive_real_lock",
+      "detail": "real lock, real repo, hardlink mirrors of bundle+inputs",
+      "expected": "pass",
+      "ok": true,
+      "output_tail": "[packaging-lock] verified analysis/packaging/release_inputs.lock.json sha256=57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70 extras=314 shaders=7 repo=182 bundle=85 inputs=47 total_bytes=191388946",
+      "returncode": 0,
+      "verdict": "PASS"
+    },
+    {
+      "case": "tampered_repo_extra_sha",
+      "detail": "first origin=repo extra sha256 -> 64 zeros",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: packaging lock verification failed (1 problem(s)): extra[analysis/fonts/font_atlas_corpus.json] (repo:analysis/fonts/font_atlas_corpus.json): sha256 b434fd4be75bfebba8e46d2c9720a343b509f9d13294496e5b5494f62f84e28e != locked 0000000000000000000000000000000000000000000000000000000000000000 (C:\\dgps4-a6\\work\\wt_fix11_a6\\analysis\\fonts\\font_atlas_corpus.json)",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "tampered_bundle_extra_sha",
+      "detail": "first origin=bundle extra sha256 -> 64 zeros",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: packaging lock verification failed (1 problem(s)): extra[movies/movie_00.mp4] (bundle:video/movie_00.mp4): sha256 2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275 != locked 0000000000000000000000000000000000000000000000000000000000000000 (C:\\Users\\RDP\\AppData\\Local\\Temp\\fix11_a6_negative_controls\\bundle_v2\\video\\movie_00.mp4)",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "tampered_shader_sha",
+      "detail": "first locked shader sha256 -> 64 zeros",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: packaging lock verification failed (2 problem(s)): shader[clear.frag.sb]: sha256 be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 != locked 0000000000000000000000000000000000000000000000000000000000000000 (C:\\dgps4-a6\\work\\wt_fix11_a6\\analysis\\packaging\\shaders\\gnm\\clear.frag.sb); shader[clear.frag.sb] manifest mismatch: manifest be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630/240 != lock 0000000000000000000000000000000000000000000000000000000000000000/240",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "tampered_counts_extras",
+      "detail": "counts.extras decremented by 1",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: lock counts.extras=313 but verified 314",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "tampered_prepared_manifest_sha",
+      "detail": "prepared_movies_manifest.sha256 -> 64 zeros",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: packaging lock verification failed (4 problem(s)): prepared_movies_manifest[analysis/video/prepared_movies_manifest.json]: sha256 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f != locked 0000000000000000000000000000000000000000000000000000000000000000 (C:\\dgps4-a6\\work\\wt_fix11_a6\\analysis\\video\\prepared_movies_manifest.json); prepared_movies_manifest stage copy 'analysis/video/prepared_movies_manifest.json' must map to repo:analysis/video/prepared_movies_manifest.json with locked sha256 0000000000000000000000000000000000000000000000000000000000000000; prepared_movies_manifest stage copy 'assets/prepared_movies_manifest.json' must map to repo:analysis/video/prepared_movies_manifest.json with locked sha256 0000000000000000000000000000000000000000000000000000000000000000; prepared_movies_manifest stage copy 'movies/prepared_movies_manifest.json' must map to repo:analysis/video/prepared_movies_manifest.json with locked sha256 0000000000000000000000000000000000000000000000000000000000000000",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "missing_locked_input_file",
+      "detail": "removed inputs mirror file analysis/fonts/atlas/font_atlas_000.r8",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: packaging lock verification failed (1 problem(s)): extra[analysis/fonts/atlas/font_atlas_000.r8] (inputs:analysis/fonts/atlas/font_atlas_000.r8): missing file C:\\Users\\RDP\\AppData\\Local\\Temp\\fix11_a6_negative_controls\\inputs\\analysis\\fonts\\atlas\\font_atlas_000.r8",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "corrupted_bundle_payload",
+      "detail": "flipped last byte of bundle mirror video/movie_00.mp4",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: packaging lock verification failed (1 problem(s)): extra[movies/movie_00.mp4] (bundle:video/movie_00.mp4): sha256 bd6cb3286ff7f6059e6725e15969394ceab6b48427c12642b9b0ef96a93fc27b != locked 2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275 (C:\\Users\\RDP\\AppData\\Local\\Temp\\fix11_a6_negative_controls\\bundle_v2\\video\\movie_00.mp4)",
+      "returncode": 2,
+      "verdict": "PASS"
+    },
+    {
+      "case": "missing_repo_root",
+      "detail": "repo-root points at nonexistent directory",
+      "expected": "fail",
+      "ok": false,
+      "output_tail": "error: repo root is not a directory: C:\\Users\\RDP\\AppData\\Local\\Temp\\fix11_a6_negative_controls\\no_such_repo",
+      "returncode": 2,
+      "verdict": "PASS"
+    }
+  ],
+  "inputs_files_mirrored": 47,
+  "lock": "C:\\dgps4-a6\\work\\wt_fix11_a6\\analysis\\packaging\\release_inputs.lock.json",
+  "schema": "dg.ps4-fix11.agent6.negative-controls/1",
+  "summary": {
+    "pass": 9,
+    "total": 9,
+    "unexpected": []
+  },
+  "worktree": "C:\\dgps4-a6\\work\\wt_fix11_a6"
+}

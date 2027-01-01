@@ -1,0 +1,5114 @@
+{
+  "elf_wiring": {
+    "canonical": {
+      "ascii_token_counts": {
+        "D04RenderSink": 26,
+        "RuntimeEngine": 101,
+        "RuntimeEntryFlow": 0,
+        "RuntimeStateTelemetry": 12,
+        "attachTelemetry": 2,
+        "beginNewGame": 1,
+        "initialize": 139,
+        "native_search_speed": 3,
+        "openSearch": 1,
+        "ps4_entry": 1,
+        "runFullFlow": 1,
+        "runtime_engine": 1,
+        "save_load": 3
+      },
+      "bytes": 8561560,
+      "elf_host_path_tokens": {
+        "dgps4_host": 0,
+        "drive": 0,
+        "home_runner": 4,
+        "pafuhana": 0
+      },
+      "host_path_string_count": 4,
+      "host_path_strings": [
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h",
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+      ],
+      "magic": "7f454c46",
+      "native_search_symbols": [
+        "dg::gameplay::search::native_search_speed(double, int)"
+      ],
+      "nm_rc": 0,
+      "nm_symbol_count": 18330,
+      "path": "C:\\dgps4-a6\\work\\elf_a1b86d9f.elf",
+      "ps4_entry_symbols": [
+        "guard variable for dg::ps4app::Ps4RuntimePorts::inputError() const::empty",
+        "dg::ps4app::(anonymous namespace)::stage_error(char const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::(anonymous namespace)::action_summary(dg::input::LogicalAction, dg::input::ActionState const&)",
+        "dg::ps4app::(anonymous namespace)::write_text_file(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::(anonymous namespace)::contains(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string_view<char, std::__1::char_traits<char>>)",
+        "dg::ps4app::(anonymous namespace)::join_path(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::RuntimeEngine::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::openSearch(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::runFullFlow(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::beginNewGame(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::openSaveLoad(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::openSettings(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::renderOverlay(dg::ui::RenderSink&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::completeSearch(bool, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::launchGameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::runBootToTitle(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::runStoryScript(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::stateTelemetry()",
+        "dg::ps4app::RuntimeEngine::attachTelemetry(dg::core::Telemetry*)",
+        "dg::ps4app::RuntimeEngine::finishStateTelemetry()",
+        "dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::pause_game(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::dispatch_ui(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::RuntimeEngine::Impl::open_search(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::FrameStepper::tick(dg::ps4app::RuntimeEngine::Impl&, double)"
+      ],
+      "runtime_engine_symbol_count": 87,
+      "runtime_engine_symbols_sample": [
+        "dg::ps4app::RuntimeEngine::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::openSearch(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::runFullFlow(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::beginNewGame(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::openSaveLoad(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::openSettings(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::renderOverlay(dg::ui::RenderSink&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::completeSearch(bool, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::launchGameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::runBootToTitle(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::runStoryScript(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::stateTelemetry()",
+        "dg::ps4app::RuntimeEngine::attachTelemetry(dg::core::Telemetry*)",
+        "dg::ps4app::RuntimeEngine::finishStateTelemetry()",
+        "dg::ps4app::RuntimeEngine::Impl::initialize(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::pause_game(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::dispatch_ui(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::RuntimeEngine::Impl::open_search(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::FrameStepper::tick(dg::ps4app::RuntimeEngine::Impl&, double)",
+        "dg::ps4app::RuntimeEngine::Impl::open_settings(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::run_full_flow(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::begin_new_game(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::open_save_load(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::render_overlay(dg::ui::RenderSink&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::complete_search(bool, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::launch_gameplay(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::run_story_script(std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::teardown_modules()",
+        "dg::ps4app::RuntimeEngine::Impl::apply_ui_scenario(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::run_boot_to_title(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::finish_state_telemetry()",
+        "dg::ps4app::RuntimeEngine::Impl::fail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::RuntimeEngine::Impl::note(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::RuntimeEngine::Impl::tick(double)",
+        "dg::ps4app::RuntimeEngine::Impl::start(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeEngine::Impl::shutdown()",
+        "dg::ps4app::RuntimeEngine::Impl::Impl(dg::ps4app::RuntimeEngineConfig)",
+        "dg::ps4app::RuntimeEngine::Impl::Impl(dg::ps4app::RuntimeEngineConfig)",
+        "dg::ps4app::RuntimeEngine::Impl::~Impl()",
+        "dg::ps4app::RuntimeEngine::Impl::~Impl()"
+      ],
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "telemetry_symbol_count": 12
+    },
+    "canonical_matches_expected_sha": true,
+    "comparison": {
+      "bytes_ratio": 2.0323,
+      "canonical_RuntimeEngine_strings": 101,
+      "canonical_RuntimeStateTelemetry_strings": 12,
+      "canonical_host_path_tokens": {
+        "dgps4_host": 0,
+        "drive": 0,
+        "home_runner": 4,
+        "pafuhana": 0
+      },
+      "canonical_runtime_engine_symbols": 87,
+      "tag_RuntimeEngine_strings": 0,
+      "tag_RuntimeStateTelemetry_strings": 0,
+      "tag_host_path_tokens": {
+        "dgps4_host": 0,
+        "drive": 0,
+        "home_runner": 4,
+        "pafuhana": 0
+      },
+      "tag_runtime_engine_symbols": 0
+    },
+    "expected": {
+      "canonical_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "declared_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+      "tag_elf_sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca"
+    },
+    "tag": {
+      "ascii_token_counts": {
+        "D04RenderSink": 0,
+        "RuntimeEngine": 0,
+        "RuntimeEntryFlow": 0,
+        "RuntimeStateTelemetry": 0,
+        "attachTelemetry": 0,
+        "beginNewGame": 0,
+        "initialize": 45,
+        "native_search_speed": 0,
+        "openSearch": 0,
+        "ps4_entry": 1,
+        "runFullFlow": 0,
+        "runtime_engine": 0,
+        "save_load": 0
+      },
+      "bytes": 4212768,
+      "elf_host_path_tokens": {
+        "dgps4_host": 0,
+        "drive": 0,
+        "home_runner": 4,
+        "pafuhana": 0
+      },
+      "host_path_string_count": 4,
+      "host_path_strings": [
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h",
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+      ],
+      "magic": "7f454c46",
+      "native_search_symbols": [],
+      "nm_rc": 0,
+      "nm_symbol_count": 12284,
+      "path": "C:\\dgps4-a6\\work\\elf_tag_cbf7fdd3.elf",
+      "ps4_entry_symbols": [
+        "dg::ps4app::(anonymous namespace)::stage_error(char const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)",
+        "dg::ps4app::RuntimeFacade::setMilestoneSink(std::__1::function<void (dg::core::StartupMilestone)>)",
+        "dg::ps4app::RuntimeFacade::run(dg::ps4app::RuntimeFacadeOptions, dg::ps4app::RuntimePorts&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeFacade::emit(dg::core::StartupMilestone)",
+        "dg::ps4app::RuntimeFacade::pump(dg::ps4app::RuntimePorts&, unsigned long)",
+        "dg::ps4app::RuntimeFacade::start(dg::ps4app::RuntimePorts&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::RuntimeFacade::shutdown(dg::ps4app::RuntimePorts&)",
+        "dg::ps4app::RuntimeFacade::~RuntimeFacade()",
+        "dg::ps4app::RuntimeFacade::~RuntimeFacade()",
+        "dg::ps4app::Ps4RuntimePorts::beginFrame()",
+        "dg::ps4app::Ps4RuntimePorts::prepareTitle(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::Ps4RuntimePorts::shutdownTitle()",
+        "dg::ps4app::Ps4RuntimePorts::preparePackage(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::Ps4RuntimePorts::shutdownPackage()",
+        "dg::ps4app::Ps4RuntimePorts::enterInteractive(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::Ps4RuntimePorts::shutdownPlatform()",
+        "dg::ps4app::Ps4RuntimePorts::initializePlatform(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)",
+        "dg::ps4app::Ps4RuntimePorts::Impl::Impl(dg::ps4app::Ps4RuntimeConfig)",
+        "dg::ps4app::Ps4RuntimePorts::Impl::~Impl()",
+        "dg::ps4app::Ps4RuntimePorts::stepFrame(double)",
+        "dg::ps4app::Ps4RuntimePorts::Ps4RuntimePorts(dg::ps4app::Ps4RuntimeConfig)",
+        "dg::ps4app::Ps4RuntimePorts::Ps4RuntimePorts(dg::ps4app::Ps4RuntimeConfig)",
+        "dg::ps4app::Ps4RuntimePorts::~Ps4RuntimePorts()",
+        "dg::ps4app::Ps4RuntimePorts::~Ps4RuntimePorts()",
+        "dg::ps4app::Ps4RuntimePorts::~Ps4RuntimePorts()"
+      ],
+      "runtime_engine_symbol_count": 0,
+      "runtime_engine_symbols_sample": [],
+      "sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca",
+      "telemetry_symbol_count": 0
+    },
+    "tag_matches_expected_sha": true
+  },
+  "expected": {
+    "canonical_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "declared_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+    "tag_elf_sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca"
+  },
+  "host_paths": {
+    "canonical_uroot": {
+      "binary_payload_count": 124,
+      "binary_payloads": [
+        {
+          "bytes": 6904240,
+          "host_path_occurrences": 7,
+          "path": "eboot.bin",
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 3,
+            "home_runner": 4,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1048576,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/atlas/font_atlas_004.r8",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1048576,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/atlas/font_atlas_024.r8",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1048576,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/atlas/font_atlas_037.r8",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1048576,
+          "host_path_occurrences": 2,
+          "path": "analysis/fonts/atlas/font_atlas_044.r8",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 59436256,
+          "host_path_occurrences": 2,
+          "path": "assets/packs/audio_se.dgpack",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 952163,
+          "host_path_occurrences": 7,
+          "path": "assets/packs/core.dgpack",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 7,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3393121,
+          "host_path_occurrences": 14,
+          "path": "assets/packs/data.dgpack",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 14,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 41789450,
+          "host_path_occurrences": 189,
+          "path": "assets/packs/fonts.dgpack",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 189,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 92409984,
+          "host_path_occurrences": 112,
+          "path": "assets/packs/ui.dgpack",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 112,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 129552,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_00.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 331536,
+          "host_path_occurrences": 4,
+          "path": "assets/video/movie_01.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 424254,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_03.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 12888287,
+          "host_path_occurrences": 67,
+          "path": "assets/video/movie_04.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 67,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 702678,
+          "host_path_occurrences": 3,
+          "path": "assets/video/movie_05.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 491570,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_07.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1041513,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_08.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1951820,
+          "host_path_occurrences": 12,
+          "path": "assets/video/movie_09.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2892366,
+          "host_path_occurrences": 15,
+          "path": "assets/video/movie_10.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 15,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3106015,
+          "host_path_occurrences": 16,
+          "path": "assets/video/movie_11.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 16,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2658101,
+          "host_path_occurrences": 12,
+          "path": "assets/video/movie_12.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 4968808,
+          "host_path_occurrences": 19,
+          "path": "assets/video/movie_13.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 19,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 168719,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_14.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 165454,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_15.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 164554,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_18.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 166215,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_21.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 163660,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_23.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 166308,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_26.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 172403,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_30.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 41637,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_33.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 382991,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_34.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 384391,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_36.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 346923,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_37.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 301002,
+          "host_path_occurrences": 3,
+          "path": "assets/video/movie_38.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 530148,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_39.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 395780,
+          "host_path_occurrences": 3,
+          "path": "assets/video/movie_40.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 700430,
+          "host_path_occurrences": 5,
+          "path": "assets/video/movie_41.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 254936,
+          "host_path_occurrences": 3,
+          "path": "assets/video/movie_42.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 567185,
+          "host_path_occurrences": 4,
+          "path": "assets/video/movie_43.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 966039,
+          "host_path_occurrences": 4,
+          "path": "assets/video/movie_45.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 229294,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_46.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1421326,
+          "host_path_occurrences": 5,
+          "path": "assets/video/movie_47.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 287209,
+          "host_path_occurrences": 4,
+          "path": "assets/video/movie_50.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 100550,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_51.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 420962,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_57.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 44767,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_58.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 84073,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_60.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 175404,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_61.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 165990,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_63.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 122436,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_66.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 123532,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_67.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 20567661,
+          "host_path_occurrences": 94,
+          "path": "assets/video/movie_68.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 94,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 20693764,
+          "host_path_occurrences": 68,
+          "path": "assets/video/movie_69.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 68,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 20171956,
+          "host_path_occurrences": 87,
+          "path": "assets/video/movie_70.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 87,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 435267,
+          "host_path_occurrences": 3,
+          "path": "assets/video/movie_71.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 248837,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_72.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 158670,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_73.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 415696,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_74.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 286235,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_75.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 407304,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_76.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 375049,
+          "host_path_occurrences": 1,
+          "path": "assets/video/movie_77.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 755533,
+          "host_path_occurrences": 4,
+          "path": "assets/video/movie_78.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1386209,
+          "host_path_occurrences": 7,
+          "path": "assets/video/movie_80.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 7,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 435854,
+          "host_path_occurrences": 3,
+          "path": "assets/video/movie_81.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 561483,
+          "host_path_occurrences": 2,
+          "path": "assets/video/movie_82.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2360270,
+          "host_path_occurrences": 16,
+          "path": "assets/video/movie_83.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 16,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3415819,
+          "host_path_occurrences": 15,
+          "path": "assets/video/movie_84.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 15,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 129552,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_00.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 331536,
+          "host_path_occurrences": 4,
+          "path": "movies/movie_01.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 424254,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_03.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 12888287,
+          "host_path_occurrences": 67,
+          "path": "movies/movie_04.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 67,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 702678,
+          "host_path_occurrences": 3,
+          "path": "movies/movie_05.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 491570,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_07.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1041513,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_08.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1951820,
+          "host_path_occurrences": 12,
+          "path": "movies/movie_09.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2892366,
+          "host_path_occurrences": 15,
+          "path": "movies/movie_10.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 15,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3106015,
+          "host_path_occurrences": 16,
+          "path": "movies/movie_11.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 16,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2658101,
+          "host_path_occurrences": 12,
+          "path": "movies/movie_12.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 4968808,
+          "host_path_occurrences": 19,
+          "path": "movies/movie_13.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 19,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 168719,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_14.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 165454,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_15.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 164554,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_18.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 166215,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_21.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 163660,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_23.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 166308,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_26.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 172403,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_30.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 41637,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_33.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 382991,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_34.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 384391,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_36.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 346923,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_37.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 301002,
+          "host_path_occurrences": 3,
+          "path": "movies/movie_38.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 530148,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_39.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 395780,
+          "host_path_occurrences": 3,
+          "path": "movies/movie_40.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 700430,
+          "host_path_occurrences": 5,
+          "path": "movies/movie_41.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 254936,
+          "host_path_occurrences": 3,
+          "path": "movies/movie_42.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 567185,
+          "host_path_occurrences": 4,
+          "path": "movies/movie_43.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 966039,
+          "host_path_occurrences": 4,
+          "path": "movies/movie_45.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 229294,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_46.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1421326,
+          "host_path_occurrences": 5,
+          "path": "movies/movie_47.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 287209,
+          "host_path_occurrences": 4,
+          "path": "movies/movie_50.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 100550,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_51.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 420962,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_57.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 44767,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_58.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 84073,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_60.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 175404,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_61.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 165990,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_63.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 122436,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_66.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 123532,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_67.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 20567661,
+          "host_path_occurrences": 94,
+          "path": "movies/movie_68.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 94,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 20693764,
+          "host_path_occurrences": 68,
+          "path": "movies/movie_69.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 68,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 20171956,
+          "host_path_occurrences": 87,
+          "path": "movies/movie_70.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 87,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 435267,
+          "host_path_occurrences": 3,
+          "path": "movies/movie_71.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 248837,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_72.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 158670,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_73.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 415696,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_74.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 286235,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_75.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 407304,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_76.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 375049,
+          "host_path_occurrences": 1,
+          "path": "movies/movie_77.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 755533,
+          "host_path_occurrences": 4,
+          "path": "movies/movie_78.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1386209,
+          "host_path_occurrences": 7,
+          "path": "movies/movie_80.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 7,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 435854,
+          "host_path_occurrences": 3,
+          "path": "movies/movie_81.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 561483,
+          "host_path_occurrences": 2,
+          "path": "movies/movie_82.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2360270,
+          "host_path_occurrences": 16,
+          "path": "movies/movie_83.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 16,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3415819,
+          "host_path_occurrences": 15,
+          "path": "movies/movie_84.mp4",
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 15,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        }
+      ],
+      "root": "C:\\dgps4-a6\\work\\delivery_a6_finalfresh\\extract\\uroot",
+      "text_host_path_occurrences": 181,
+      "text_payload_count": 11,
+      "text_payloads": [
+        {
+          "bytes": 491557,
+          "host_path_occurrences": 91,
+          "path": "analysis/video/video_inventory.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak\",",
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc\",",
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 91,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 860342,
+          "host_path_occurrences": 79,
+          "path": "analysis/fonts/font_inventory.json",
+          "samples": [
+            "\"original_root\": \"C:\\\\dgps4-cache\\\\original\",",
+            "\"extraction_dir\": \"C:\\\\dgps4-cache\\\\analysis\\\\fonts\",",
+            "\"F:\\\\Documents\\\\Amarante\\\\Amarante-Regular.ttf\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 79,
+            "home_runner": 0,
+            "pafuhana": 6
+          }
+        },
+        {
+          "bytes": 34993,
+          "host_path_occurrences": 2,
+          "path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "samples": [
+            "\"python tools/rev/summarize_ui_blueprints.py --kismet C:/dgps4-cache/work/ui_kismet_allpackages.json\",",
+            "\"python tools/rev/extract_ui_nav_rules.py --ui-probe C:/dgps4-cache/work/ui_probe_raw.json --blueprint analysis/rev/ui_blueprint_behavior.json --out analysis/rev/ui_nav_rules.json\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 142805,
+          "host_path_occurrences": 2,
+          "path": "data/gameplay/diagnostics.json",
+          "samples": [
+            "{\"counts\":{\"censusMatchedExtracted\":382,\"censusRowsNotExtracted\":24,\"e08AssetCategories\":30,\"e08IndexedFiles\":59,\"externalReferenceUnique\":717,\"externalReferenceUnresolved\":3,\"extractedPrimaryNotInCensus\":912,\"textRef..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 32509,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/font_atlas_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/fonts\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 10723,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/font_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/fonts\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 119926,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/blueprint_probe.json",
+          "samples": [
+            "\"paks_dir\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "assets/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 49914,
+          "host_path_occurrences": 1,
+          "path": "data/config/save_schema.json",
+          "samples": [
+            "\"source_policy\": \"Clean-room analysis of the original Windows Steam build only (C:\\\\dgps4-cache\\\\original). No iOS-port artifacts were used. EOS credential values are redacted and never included.\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "movies/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        }
+      ]
+    },
+    "lock_json": {
+      "host_path_occurrences": 0,
+      "sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+      "tokens": {
+        "dgps4_host": 0,
+        "drive": 0,
+        "home_runner": 0,
+        "pafuhana": 0
+      }
+    },
+    "lock_repo_staged_host_paths": {
+      "entries": [
+        {
+          "bytes": 491557,
+          "host_path_occurrences": 91,
+          "path": "analysis/video/video_inventory.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak\",",
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc\",",
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas\","
+          ],
+          "stage_path": "analysis/video/video_inventory.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 91,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 860342,
+          "host_path_occurrences": 79,
+          "path": "analysis/fonts/font_inventory.json",
+          "samples": [
+            "\"original_root\": \"C:\\\\dgps4-cache\\\\original\",",
+            "\"extraction_dir\": \"C:\\\\dgps4-cache\\\\analysis\\\\fonts\",",
+            "\"F:\\\\Documents\\\\Amarante\\\\Amarante-Regular.ttf\""
+          ],
+          "stage_path": "analysis/fonts/font_inventory.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 79,
+            "home_runner": 0,
+            "pafuhana": 6
+          }
+        },
+        {
+          "bytes": 34993,
+          "host_path_occurrences": 2,
+          "path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "samples": [
+            "\"python tools/rev/summarize_ui_blueprints.py --kismet C:/dgps4-cache/work/ui_kismet_allpackages.json\",",
+            "\"python tools/rev/extract_ui_nav_rules.py --ui-probe C:/dgps4-cache/work/ui_probe_raw.json --blueprint analysis/rev/ui_blueprint_behavior.json --out analysis/rev/ui_nav_rules.json\""
+          ],
+          "stage_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 142805,
+          "host_path_occurrences": 2,
+          "path": "data/gameplay/diagnostics.json",
+          "samples": [
+            "{\"counts\":{\"censusMatchedExtracted\":382,\"censusRowsNotExtracted\":24,\"e08AssetCategories\":30,\"e08IndexedFiles\":59,\"externalReferenceUnique\":717,\"externalReferenceUnresolved\":3,\"extractedPrimaryNotInCensus\":912,\"textRef..."
+          ],
+          "stage_path": "data/gameplay/diagnostics.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 32509,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/font_atlas_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/fonts\""
+          ],
+          "stage_path": "analysis/fonts/font_atlas_fragment.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 10723,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/font_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/fonts\","
+          ],
+          "stage_path": "analysis/fonts/font_fragment.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 119926,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/blueprint_probe.json",
+          "samples": [
+            "\"paks_dir\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\","
+          ],
+          "stage_path": "analysis/gameplay/blueprint_probe.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "stage_path": "analysis/video/prepared_movies_manifest.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "stage_path": "assets/prepared_movies_manifest.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 49914,
+          "host_path_occurrences": 1,
+          "path": "data/config/save_schema.json",
+          "samples": [
+            "\"source_policy\": \"Clean-room analysis of the original Windows Steam build only (C:\\\\dgps4-cache\\\\original). No iOS-port artifacts were used. EOS credential values are redacted and never included.\""
+          ],
+          "stage_path": "data/config/save_schema.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "stage_path": "movies/prepared_movies_manifest.json",
+          "text": true,
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        }
+      ],
+      "host_path_occurrences": 181,
+      "payloads": 11
+    },
+    "lock_shader_host_paths": [],
+    "scripts": {
+      "scripts/ps4/ci/build-ps4-full-package.sh": {
+        "bytes": 40797,
+        "host_path_occurrences": 0,
+        "sha256": "485831f0875498b8a1c355d33e6aaa2fdb28c11929914448ddb18488a8b6af86",
+        "tokens": {
+          "dgps4_host": 0,
+          "drive": 0,
+          "home_runner": 0,
+          "pafuhana": 0
+        }
+      },
+      "scripts/ps4/ci/write_reproduce.py": {
+        "bytes": 17328,
+        "host_path_occurrences": 0,
+        "sha256": "71bf58c05a929d812f6958a62c2156a0aa8e13c1d81f6e0843a88e6d72d1c129",
+        "tokens": {
+          "dgps4_host": 0,
+          "drive": 0,
+          "home_runner": 0,
+          "pafuhana": 0
+        }
+      },
+      "scripts/ps4/package_full.py": {
+        "bytes": 79866,
+        "host_path_occurrences": 0,
+        "sha256": "8a854d0d0ff3b44b7dca2fe6c9e69fedd52d3ea08515b67c68ce94aa567b44bd",
+        "tokens": {
+          "dgps4_host": 0,
+          "drive": 0,
+          "home_runner": 0,
+          "pafuhana": 0
+        }
+      },
+      "scripts/ps4/packaging_lock.py": {
+        "bytes": 29582,
+        "host_path_occurrences": 0,
+        "sha256": "8b887dcd8cbb55de8eb4845cf30d8b48d7c78e748ddd8e2837291b6321823fd9",
+        "tokens": {
+          "dgps4_host": 0,
+          "drive": 0,
+          "home_runner": 0,
+          "pafuhana": 0
+        }
+      }
+    },
+    "tracked_tree_host_paths": {
+      "entries": [
+        {
+          "bytes": 1339186,
+          "host_path_occurrences": 901,
+          "path": "analysis/audio/extracted_manifest.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 901,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 491557,
+          "host_path_occurrences": 91,
+          "path": "analysis/video/video_inventory.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 91,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 401626,
+          "host_path_occurrences": 88,
+          "path": "analysis/video/extracted_manifest.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\\\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 88,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 860342,
+          "host_path_occurrences": 79,
+          "path": "analysis/fonts/font_inventory.json",
+          "samples": [
+            "\"original_root\": \"C:\\\\dgps4-cache\\\\original\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 79,
+            "home_runner": 0,
+            "pafuhana": 6
+          }
+        },
+        {
+          "bytes": 21836,
+          "host_path_occurrences": 54,
+          "path": "analysis/release_gate/final/refresh_run_agent4.json",
+          "samples": [
+            "\"C:\\\\Users\\\\RDP\\\\AppData\\\\Local\\\\Temp\\\\p95_build_a2\","
+          ],
+          "tokens": {
+            "dgps4_host": 24,
+            "drive": 54,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 25032,
+          "host_path_occurrences": 48,
+          "path": "analysis/perf/ps4_build_path.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-a60\\\\build-p81-ps4\\\\lib\\\\libdg_perf.a\","
+          ],
+          "tokens": {
+            "dgps4_host": 24,
+            "drive": 48,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 560529,
+          "host_path_occurrences": 40,
+          "path": "analysis/perf/host_baselines.json",
+          "samples": [
+            "\"compiler_path\": \"C:/mingw64/bin/g++.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 39,
+            "drive": 40,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 126216,
+          "host_path_occurrences": 38,
+          "path": "analysis/release_gate/final/host_build_p95.txt",
+          "samples": [
+            "$ C:\\Program Files\\PowerShell\\7\\pwsh.EXE -NoProfile -ExecutionPolicy Bypass -File build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir p95_build_a2"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 38,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 6737,
+          "host_path_occurrences": 33,
+          "path": "analysis/perf/ps4_build_path.md",
+          "samples": [
+            "- toolchain root: `C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\p81\\openorbis\\OpenOrbis\\PS4Toolchain`"
+          ],
+          "tokens": {
+            "dgps4_host": 16,
+            "drive": 33,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 25201,
+          "host_path_occurrences": 31,
+          "path": "analysis/release_gate/p94_p85_snapshot/p30.md",
+          "samples": [
+            "- No source/build-script changes were needed beyond the merged tooling; no game binaries or media committed (build outputs stay in `C:\\dgps4-cache\\package_v2\\out`, `C:\\dgps4-cache\\release\\bundle-uniform720-v2`, `C:\\dg..."
+          ],
+          "tokens": {
+            "dgps4_host": 14,
+            "drive": 31,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 25201,
+          "host_path_occurrences": 31,
+          "path": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p30.md",
+          "samples": [
+            "- No source/build-script changes were needed beyond the merged tooling; no game binaries or media committed (build outputs stay in `C:\\dgps4-cache\\package_v2\\out`, `C:\\dgps4-cache\\release\\bundle-uniform720-v2`, `C:\\dg..."
+          ],
+          "tokens": {
+            "dgps4_host": 14,
+            "drive": 31,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 39624,
+          "host_path_occurrences": 25,
+          "path": "analysis/ps4/p30_agent37_final_release_verify.json",
+          "samples": [
+            "\"detail\": \"C:\\\\dgps4-cache\\\\release\\\\ps4-fake-pkg-v2.0_a4local\\\\release-manifest.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 16,
+            "drive": 25,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 32378,
+          "host_path_occurrences": 21,
+          "path": "analysis/parity/p89_live_original_capture_a34.json",
+          "samples": [
+            "\"bundle\": \"C:\\\\dgps4-a34\\\\work\\\\p89\\\\bundle_a34\","
+          ],
+          "tokens": {
+            "dgps4_host": 13,
+            "drive": 21,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 53782,
+          "host_path_occurrences": 21,
+          "path": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "samples": [
+            "\"repo_root\": \"C:\\\\dgps4-a4\\\\wt-p95-p85\","
+          ],
+          "tokens": {
+            "dgps4_host": 16,
+            "drive": 21,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 25026,
+          "host_path_occurrences": 20,
+          "path": "analysis/ps4/p30_agent37_bundle_v2_evidence.json",
+          "samples": [
+            "\"dir\": \"C:\\\\dgps4-cache\\\\release\\\\ps4-fake-pkg-v2.0_a4local\","
+          ],
+          "tokens": {
+            "dgps4_host": 7,
+            "drive": 20,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 8178,
+          "host_path_occurrences": 20,
+          "path": "analysis/ps4/p31/cli_transcript.txt",
+          "samples": [
+            "Run dir (outside git): C:\\dgps4-cache\\device-evidence\\run-p31-20261230"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 20,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 53331,
+          "host_path_occurrences": 19,
+          "path": "analysis/parity/p20_agent35_verification.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-a35\\\\build-p20-a35\\\\bin\\\\dg_runtime.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 9,
+            "drive": 19,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 11446,
+          "host_path_occurrences": 17,
+          "path": "analysis/ps4/p31/host_attempts_summary.json",
+          "samples": [
+            "\"VK_ICD_FILENAMES\": \"C:\\\\dgps4-cache\\\\p31\\\\vulkan\\\\lvp_icd.x86_64.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 17,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 80110,
+          "host_path_occurrences": 15,
+          "path": "analysis/release_gate/live_release_verification_agent51.json",
+          "samples": [
+            "\"repo_root\": \"C:\\\\dgps4-a51\\\\repo\","
+          ],
+          "tokens": {
+            "dgps4_host": 13,
+            "drive": 15,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 175230,
+          "host_path_occurrences": 12,
+          "path": "analysis/gameplay/state_machine.json",
+          "samples": [
+            "\"source\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK (original Windows UE5 shipping build)\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 27151,
+          "host_path_occurrences": 12,
+          "path": "analysis/parity/p20_agent9_host_integration.json",
+          "samples": [
+            "\"boot_harness_cli\": \"C:\\\\dgps4-a44\\\\build-p20\\\\bin\\\\dg_boot_harness_cli.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 12,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 621220,
+          "host_path_occurrences": 12,
+          "path": "analysis/release_gaps_wave5.json",
+          "samples": [
+            "{\"agent\":51,\"audit_basis\":{\"audit_branch\":\"agent-51/p32\",\"base_branch\":\"origin/main\",\"base_commit\":\"b4cdd43c996259a14821763893b747446bc8d85f\",\"base_commit_short\":\"b4cdd43\",\"base_commit_subject\":\"fleet: enforce 1 helpe..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 621220,
+          "host_path_occurrences": 12,
+          "path": "analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json",
+          "samples": [
+            "{\"agent\":51,\"audit_basis\":{\"audit_branch\":\"agent-51/p32\",\"base_branch\":\"origin/main\",\"base_commit\":\"b4cdd43c996259a14821763893b747446bc8d85f\",\"base_commit_short\":\"b4cdd43\",\"base_commit_subject\":\"fleet: enforce 1 helpe..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 621220,
+          "host_path_occurrences": 12,
+          "path": "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5.json",
+          "samples": [
+            "{\"agent\":51,\"audit_basis\":{\"audit_branch\":\"agent-51/p32\",\"base_branch\":\"origin/main\",\"base_commit\":\"b4cdd43c996259a14821763893b747446bc8d85f\",\"base_commit_short\":\"b4cdd43\",\"base_commit_subject\":\"fleet: enforce 1 helpe..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 12,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 322113,
+          "host_path_occurrences": 11,
+          "path": "analysis/gameplay/save_schema.json",
+          "samples": [
+            "\"source_policy\": \"Clean-room analysis of the original Windows Steam build only (C:\\\\dgps4-cache\\\\original). No iOS-port artifacts were used. EOS credential values are redacted and never included.\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 11,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 420840,
+          "host_path_occurrences": 10,
+          "path": "analysis/metadata/engine.json",
+          "samples": [
+            "\"build_root\": \"D:\\\\build\\\\++UE5\\\\Sync\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 10,
+            "home_runner": 0,
+            "pafuhana": 2
+          }
+        },
+        {
+          "bytes": 20749,
+          "host_path_occurrences": 10,
+          "path": "analysis/release_gate/final/validate_repo_quick.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe validate_repo.py --quick --json-out validate_repo_quick.json"
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 10,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 65469,
+          "host_path_occurrences": 10,
+          "path": "analysis/rev/captures/p49/boot_title/trace.jsonl",
+          "samples": [
+            "{\"schema\": \"dgps4.capture_trace/1\", \"seq\": 2, \"ts_utc\": \"2026-12-30T09:03:55.342Z\", \"t_ms\": 283, \"type\": \"userdata_reset\", \"dirs\": [{\"path\": \"C:\\\\Users\\\\runneradmin\\\\AppData\\\\LocalLow\\\\AllianceArts\\\\PUKEY_GODDESS_SHOT..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 10,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 23553,
+          "host_path_occurrences": 8,
+          "path": "analysis/models/README.md",
+          "samples": [
+            "- Not committed (derived cache): `C:\\dgps4-cache\\analysis\\models\\` with converted GLB, animated"
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 8,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 963,
+          "host_path_occurrences": 8,
+          "path": "analysis/parity/p89_live_capture_a34/run_config.json",
+          "samples": [
+            "\"python\":  \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 6,
+            "drive": 8,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 22733,
+          "host_path_occurrences": 8,
+          "path": "analysis/release_gate/p95_owner/official_verify.json",
+          "samples": [
+            "\"work_dir\": \"C:\\\\Users\\\\RDP\\\\AppData\\\\Local\\\\Temp\\\\p93_official\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 8,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1658,
+          "host_path_occurrences": 7,
+          "path": "analysis/parity/p89_live_capture_a34/env.json",
+          "samples": [
+            "\"python_executable\": \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 4,
+            "drive": 7,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 26406,
+          "host_path_occurrences": 7,
+          "path": "analysis/release_gate/release_pipeline_preflight.json",
+          "samples": [
+            "\"note\": \"No C:\\\\dgps4-cache original payload cache existed on agent-57 at run time. All pipeline runs used the synthetic committed x12 fixture bundle only; no original game data and no real 2.5 GiB bundle payloads wer..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 7,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1639,
+          "host_path_occurrences": 7,
+          "path": "analysis/rev/captures/p49/boot_title/env.json",
+          "samples": [
+            "\"python_executable\": \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 4,
+            "drive": 7,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 6718,
+          "host_path_occurrences": 6,
+          "path": "analysis/extraction/README.md",
+          "samples": [
+            "`C:\\dgps4-cache\\extracted\\full` and are never committed."
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 6,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 57671,
+          "host_path_occurrences": 6,
+          "path": "analysis/rev/captures/golden_manifest.json",
+          "samples": [
+            "\"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 3,
+            "drive": 6,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1317,
+          "host_path_occurrences": 6,
+          "path": "analysis/rev/captures/p49/late_flow/env.json",
+          "samples": [
+            "\"python_executable\": \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 3,
+            "drive": 6,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3893,
+          "host_path_occurrences": 5,
+          "path": "analysis/flipbooks/README.md",
+          "samples": [
+            "`C:\\dgps4-cache\\analysis\\flipbooks\\` (default; override with `--out`):"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 65197,
+          "host_path_occurrences": 5,
+          "path": "analysis/parity/p89_live_capture_a34/trace.jsonl",
+          "samples": [
+            "{\"schema\": \"dgps4.capture_trace/1\", \"seq\": 2, \"ts_utc\": \"2026-12-30T17:01:59.364Z\", \"t_ms\": 311, \"type\": \"userdata_reset\", \"dirs\": [{\"path\": \"C:\\\\Users\\\\runneradmin\\\\AppData\\\\LocalLow\\\\AllianceArts\\\\PUKEY_GODDESS_SHOT..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1060,
+          "host_path_occurrences": 5,
+          "path": "analysis/rev/captures/env.json",
+          "samples": [
+            "\"python_executable\": \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 3,
+            "drive": 5,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 117860,
+          "host_path_occurrences": 4,
+          "path": "analysis/bundle/bundle_v2_plan.json",
+          "samples": [
+            "\"declared_source_root\": \"C:/dgps4-cache/analysis/fonts\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 6737,
+          "host_path_occurrences": 4,
+          "path": "analysis/perf/p34_ps4_build_evidence.json",
+          "samples": [
+            "\"source_dir\": \"C:/dgps4-a5/repo\","
+          ],
+          "tokens": {
+            "dgps4_host": 3,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 12272,
+          "host_path_occurrences": 4,
+          "path": "analysis/release_gate/final/validate_repo_quick.json",
+          "samples": [
+            "\"root\": \"C:\\\\dgps4-a2\\\\repo\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 21687,
+          "host_path_occurrences": 4,
+          "path": "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "samples": [
+            "candidate tree; original game cache `C:\\dgps4-cache\\original` is absent on this VM;"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 21687,
+          "host_path_occurrences": 4,
+          "path": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "samples": [
+            "candidate tree; original game cache `C:\\dgps4-cache\\original` is absent on this VM;"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 181032,
+          "host_path_occurrences": 4,
+          "path": "analysis/rev/captures/p49/late_flow/trace.jsonl",
+          "samples": [
+            "{\"schema\": \"dgps4.capture_trace/1\", \"seq\": 1, \"ts_utc\": \"2026-12-30T10:31:52.821Z\", \"t_ms\": 378, \"type\": \"session_start\", \"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHO..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 304001,
+          "host_path_occurrences": 4,
+          "path": "analysis/rev/captures/trace.jsonl",
+          "samples": [
+            "{\"schema\": \"dgps4.capture_trace/1\", \"seq\": 1, \"ts_utc\": \"2026-12-30T01:03:13.853Z\", \"t_ms\": 482, \"type\": \"session_start\", \"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHO..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3334,
+          "host_path_occurrences": 4,
+          "path": "analysis/textures/README.md",
+          "samples": [
+            "Regenerate / verify (output PNGs stay in `C:\\dgps4-cache\\analysis\\textures`):"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 4,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 14289,
+          "host_path_occurrences": 3,
+          "path": "analysis/gameplay/README.md",
+          "samples": [
+            "`C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK`; no original game files are"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2779448,
+          "host_path_occurrences": 3,
+          "path": "analysis/metadata/shipped_files.json",
+          "samples": [
+            "\"cache_note\": \"ps4-fetch.py extracts into C:\\\\dgps4-cache\\\\original, writes .dgps4-core-ready-v1 and removes the zip after extraction\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 5960,
+          "host_path_occurrences": 3,
+          "path": "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
+          "samples": [
+            "\"worktree\": \"C:\\\\dgps4-a47\\\\wt_p86_owner (detached at origin/agent-5/p86)\","
+          ],
+          "tokens": {
+            "dgps4_host": 2,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 47400,
+          "host_path_occurrences": 3,
+          "path": "analysis/release_gate/device_evaluator_evidence.json",
+          "samples": [
+            "\"command\": \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe C:\\\\dgps4-a26\\\\repo\\\\scripts\\\\ps4\\\\device\\\\device_run.py init-run <WORK>\\\\empty-run --run-id p85-a26-empty --host 127.0.0.1 --json\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 53325,
+          "host_path_occurrences": 3,
+          "path": "analysis/release_gate/final/device_evaluator_gate_final.json",
+          "samples": [
+            "\"command\": \"C:\\\\hostedtoolcache\\\\windows\\\\Python\\\\3.12.10\\\\x64\\\\python.exe C:\\\\dgps4-a2\\\\repo\\\\scripts\\\\ps4\\\\device\\\\device_run.py init-run <WORK>\\\\empty-run --run-id p85-a26-empty --host 127.0.0.1 --json\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 6178,
+          "host_path_occurrences": 3,
+          "path": "analysis/release_gate/final/host_build_ctest.json",
+          "samples": [
+            "\"tail\": \"test_cli_rejects_missing_inputs (test_verify_bundle_release_agent56.VerifyBundleReleaseTests.test_cli_rejects_missing_inputs) ... error: --flat-dir not found: C:\\\\Users\\\\RDP\\\\AppData\\\\Local\\\\Temp\\\\agent56_vbr..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1947,
+          "host_path_occurrences": 3,
+          "path": "analysis/rev/captures/p49/late_flow/provenance.json",
+          "samples": [
+            "\"capture_driver\": \"C:\\\\dgps4-a37\\\\work\\\\p49\\\\p02cap\\\\dg_capture_interactive.py (p02 interactive ctl harness, p49_capture.py-derived; agent-37 invoked via run_in_session.ps1 -Mode Interactive task DG_P49_A37_SRCH)\","
+          ],
+          "tokens": {
+            "dgps4_host": 3,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 24329,
+          "host_path_occurrences": 3,
+          "path": "analysis/ui/runtime/p88_agent56_runtime_content.json",
+          "samples": [
+            "\"Host render command: dg_ui_real_flow_demo.exe --scenario <id> --repo C:/dgps4-a56/repo --pack-dir C:/dgps4-cache/bundle --pages-dir C:/dgps4-cache/analysis/fonts/atlas --width 960 --height 540 --clear 0x101018FF --ou..."
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 3,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1259,
+          "host_path_occurrences": 2,
+          "path": "analysis/bundle_v2/reference.json",
+          "samples": [
+            "\"validator_line\": \"OK C:\\\\dgps4-a4\\\\repo\\\\build\\\\assets\\\\bundle_uniform720\\\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\\\dgps4-a4\\\\repo\\..."
+          ],
+          "tokens": {
+            "dgps4_host": 2,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 449221,
+          "host_path_occurrences": 2,
+          "path": "analysis/flipbooks/flipbook_manifest.json",
+          "samples": [
+            "{\"schema\":\"dgps4.flipbook_manifest.v1\",\"generator\":\"tools/assets/convert_flipbooks.py/1.0\",\"pillow\":{\"pillow\":\"13.0.0\",\"libwebp\":\"1.6.0\"},\"source_inventory\":{\"path\":\"analysis/models/model_inventory.json\",\"sha256\":\"c54..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 258746,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/asset_probe.json",
+          "samples": [
+            "\"paks_dir\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 350068,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/cbs_control_recovered.json",
+          "samples": [
+            "\"exe_expected_path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 4889228,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/event_scripts.json",
+          "samples": [
+            "\"game_dir\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1735803,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/eventscript_vm_inputs.json",
+          "samples": [
+            "\"summary\": \"Earlier p09 event_vtables_fixed.json differed from the exe vtable slot84 on 5 BCS command classes (BoardFaceToCamera, Dialogue, DialogueNoVoice, ShowOverkillBonus, ShowTutorial). p38 resolves slot84 direct..."
+          ],
+          "tokens": {
+            "dgps4_host": 2,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2510589,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/eventscript_vm_recovered.json",
+          "samples": [
+            "\"peer_file\": \"C:\\\\dgps4-a4\\\\work\\\\p09\\\\event_vtables_exact.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 2,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 24409,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/extracted/index.json",
+          "samples": [
+            "\"originalDir\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 36751,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/input_recovered.json",
+          "samples": [
+            "\"compiler\": \"GNU 14.2.0 (C:/mingw64/bin/c++.exe)\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 80423,
+          "host_path_occurrences": 2,
+          "path": "analysis/gameplay/save_format_recovered.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3364,
+          "host_path_occurrences": 2,
+          "path": "analysis/iostore/README.md",
+          "samples": [
+            "Windows UE5 IoStore containers in `C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks`:"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 26274,
+          "host_path_occurrences": 2,
+          "path": "analysis/parity/p20_original_goldens.json",
+          "samples": [
+            "\"Host A/V cache is not staged on a1 (C:/dgps4-cache/host_av absent; ffmpeg/ffprobe unavailable), so p74 host A/V CLI playback was not exercised end-to-end here; dg_host_av_tests is part of the passing 180/180 ctest ru..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 262,
+          "host_path_occurrences": 2,
+          "path": "analysis/parity/p89_live_capture_a34/agent_done.json",
+          "samples": [
+            "\"trace\": \"C:\\\\dgps4-a34\\\\work\\\\p89\\\\boot_title_run\\\\trace.jsonl\","
+          ],
+          "tokens": {
+            "dgps4_host": 2,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3801,
+          "host_path_occurrences": 2,
+          "path": "analysis/perf/p34_ps4_build_evidence.md",
+          "samples": [
+            "- C++ compiler: `C:/Program Files/LLVM/bin/clang++.exe`"
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 18195,
+          "host_path_occurrences": 2,
+          "path": "analysis/ps4/p31/gate_status.json",
+          "samples": [
+            "\"run_dir_outside_git\": \"C:\\\\dgps4-cache\\\\device-evidence\\\\run-p31-20261230\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 30858,
+          "host_path_occurrences": 2,
+          "path": "analysis/release_gate/final/host_ctest_final.txt",
+          "samples": [
+            "Internal ctest changing into directory: C:/Users/RDP/AppData/Local/Temp/p95_build_a2"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 105297,
+          "host_path_occurrences": 2,
+          "path": "analysis/release_gate/final/p29_verify.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe verify_p29.py --repo . --ref HEAD --out p29_verify.json --json"
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 3941,
+          "host_path_occurrences": 2,
+          "path": "analysis/release_gate/p95_owner/README.md",
+          "samples": [
+            "`C:/Program Files/Git`; 1 NUL-terminated `/app0/assets/shaders` literal."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 22733,
+          "host_path_occurrences": 2,
+          "path": "analysis/release_gate/parity_placeholder_evidence.json",
+          "samples": [
+            "\"command\": \"python %TEMP%\\\\wt_p77\\\\tools\\\\qa\\\\placeholder_scan.py --root C:\\\\dgps4-a21\\\\repo --json-out %TEMP%\\\\p85_main_placeholder_scan.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 2,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 679815,
+          "host_path_occurrences": 2,
+          "path": "analysis/ui/inputs/p44/ui_blueprint_behavior.json",
+          "samples": [
+            "\"dotnet run --project tools/rev/ui_kismet_dump -c Release -- --all --out C:/dgps4-cache/work/ui_kismet_allpackages.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 34993,
+          "host_path_occurrences": 2,
+          "path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+          "samples": [
+            "\"python tools/rev/summarize_ui_blueprints.py --kismet C:/dgps4-cache/work/ui_kismet_allpackages.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 177494,
+          "host_path_occurrences": 2,
+          "path": "analysis/ui/runtime/p18_agent8_content.json",
+          "samples": [
+            "\"provenance\": \"Read-only PE slice of the original shipping exe from agent-32's C:/dgps4-cache/original cache, linear-disassembled with C:/mingw64/bin/objdump.exe -D -b binary -m i386:x86-64 --adjust-vma=0x144e951e0; s..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 81057,
+          "host_path_occurrences": 2,
+          "path": "analysis/ui/runtime/p22_capture_evidence.json",
+          "samples": [
+            "\"bundle\": \"C:\\\\dgps4-cache\\\\bundle\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 58122,
+          "host_path_occurrences": 2,
+          "path": "analysis/video/video_fragment_uniform720.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 142805,
+          "host_path_occurrences": 2,
+          "path": "data/gameplay/diagnostics.json",
+          "samples": [
+            "{\"counts\":{\"censusMatchedExtracted\":382,\"censusRowsNotExtracted\":24,\"e08AssetCategories\":30,\"e08IndexedFiles\":59,\"externalReferenceUnique\":717,\"externalReferenceUnresolved\":3,\"extractedPrimaryNotInCensus\":912,\"textRef..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 2,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 509104,
+          "host_path_occurrences": 1,
+          "path": "analysis/audio/audio_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/audio/runtime\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2498,
+          "host_path_occurrences": 1,
+          "path": "analysis/bundle/README.md",
+          "samples": [
+            "--fragment-overlay C:\\dgps4-cache\\analysis\\x12_overlay\\repo `"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 98510,
+          "host_path_occurrences": 1,
+          "path": "analysis/flipbooks/flipbook_fragment.json",
+          "samples": [
+            "\"notes\": \"x09 Paper2D flipbook runtime atlases. Payloads stay in the cache (C:\\\\dgps4-cache\\\\analysis\\\\flipbooks) and are referenced relative to it; validate with --source-root <cache>\\\\analysis\\\\flipbooks. Compact me..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 32509,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/font_atlas_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/fonts\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 10723,
+          "host_path_occurrences": 1,
+          "path": "analysis/fonts/font_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/fonts\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 49442,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/av_cues_exe_verification.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 129310,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/b20_token_evidence.json",
+          "samples": [
+            "\"source_policy\": \"Clean-room analysis of the original Windows Steam build only (C:\\\\dgps4-cache\\\\original); no iOS-port artifacts were read; originals are not committed.\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 328429,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/bar_state_machine_recovered.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 114785,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/bcs_family_recovered.json",
+          "samples": [
+            "\"path\": \"C:/dgps4-cache/original/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 119926,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/blueprint_probe.json",
+          "samples": [
+            "\"paks_dir\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1370392,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/classes.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2394528,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/cooked_export_manifest.json",
+          "samples": [
+            "\"output_root_default\": \"C:\\\\dgps4-cache\\\\extracted\\\\cooked_json\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1746332,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/eventscript_handler_contract.json",
+          "samples": [
+            "\"summary\": \"Earlier p09 event_vtables_fixed.json differed from the exe vtable slot84 on 5 BCS command classes (BoardFaceToCamera, Dialogue, DialogueNoVoice, ShowOverkillBonus, ShowTutorial). p38 resolves slot84 direct..."
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 137106,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/fam_runtime_recovered.json",
+          "samples": [
+            "\"path\": \"C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 56657,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p15_agent46_u24.json",
+          "samples": [
+            "\"exe\": \"python tools/gameplay/p15_agent46_u24_probe.py --check --exe C:\\\\dgps4-cache\\\\agent46\\\\exe.bin\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 32589,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent10_lp_start_evidence.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 104067,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent32_fam_exe_vectors.json",
+          "samples": [
+            "\"path_hint\": \"C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 7107,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent45_signed_number_probe.json",
+          "samples": [
+            "\"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 40161,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent47_scoring_exe_probe.json",
+          "samples": [
+            "\"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 9063,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent56_conformance_matrix.json",
+          "samples": [
+            "\"dir\": \"C:/Users/RDP/AppData/Local/Temp/opencode/a56_owner_fresh\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 9157,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent59_fam_data_audit.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 22912,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p16_agent59_fam_native_evidence.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 199865,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p17_agent36_bcs_state_handlers.json",
+          "samples": [
+            "\"path_hint\": \"C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 258555,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p87_agent39_level_cost_native.json",
+          "samples": [
+            "\"path_hint\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2641758,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/p87_agent57_level_cost_native.json",
+          "samples": [
+            "\"cache_path_reference\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 141155,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/scoring.json",
+          "samples": [
+            "\"clean_room\": \"All evidence derives from the original Windows UE5 build extracted to C:\\\\dgps4-cache\\\\original plus repo-local probe/extract artifacts. No iOS-port repo, code, reports, assets or memory was consulted.\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 80687,
+          "host_path_occurrences": 1,
+          "path": "analysis/gameplay/scoring_recovered.json",
+          "samples": [
+            "\"cooked_data\": \"analysis/gameplay/extracted/data (extracted from original C:\\\\dgps4-cache\\\\original)\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 114364,
+          "host_path_occurrences": 1,
+          "path": "analysis/input/ps4_mapping.json",
+          "samples": [
+            "\"verified_local_vdf\": \"Parsed from C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Config\\\\SteamInput by tools/input/ps4_mapping.py\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 128186,
+          "host_path_occurrences": 1,
+          "path": "analysis/models/model_fragment.json",
+          "samples": [
+            "{\"entries\":[{\"codec\":\"auto\",\"format\":\"json\",\"meta\":{\"dataset\":\"model_catalog\",\"encoding\":\"utf-8\",\"schema\":\"dgps4.model_catalog.v1\"},\"path\":\"data/models/catalog\",\"priority\":110,\"raw_size\":322277,\"residency\":\"preload\",\"..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 5088,
+          "host_path_occurrences": 1,
+          "path": "analysis/pak/README.md",
+          "samples": [
+            "Source file (not committed, lives in `C:\\dgps4-cache\\original\\`):"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 4128,
+          "host_path_occurrences": 1,
+          "path": "analysis/parity/p89_live_capture_a34/bundle_verify.json",
+          "samples": [
+            "\"bundle\": \"C:\\\\dgps4-a34\\\\work\\\\p89\\\\bundle_a34\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 37001,
+          "host_path_occurrences": 1,
+          "path": "analysis/ps4/p90/p77_ratchet_audit.json",
+          "samples": [
+            "\"path\": \"C:/Users/RDP/AppData/Local/Temp/p90_placeholder_scan_main_baseline.json\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 74360,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gaps.json",
+          "samples": [
+            "\"original_build\": \"Windows UE5.8 shipping build in C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK (zip verified by ps4-fetch.py); no iOS-port artifacts used\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1167,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/bundle_reference_verify.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe bundle_reference.py verify --reference-dir bundle_v2 --json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1951,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/device_evaluator_gate_agent26.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe device_evaluator_gate_agent26.py --repo-root . --out device_evaluator_gate_final.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 6177,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/device_evaluator_negatives_agent16.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe device_evaluator_negatives_agent16.py --out device_evaluator_negatives_agent16.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 803,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/device_signoff_agent58.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe device_signoff_agent58.py --out device_evaluator_evidence_agent58.json --truth-out signoff_12gate_truth_agent58.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 150,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/doc_audit_agent8.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe doc_claim_audit_agent8.py --repo-root . --out doc_audit_agent8.json --quiet"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 105160,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/p29_verify.json",
+          "samples": [
+            "\"repo\": \"C:\\\\dgps4-a2\\\\repo\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 234,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/p30_reference_verify.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe verify_p30_release.py --reference-dir bundle_v2 --json-out p30_reference_verify.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 346,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/p31_verify.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe verify_p31.py --repo . --ref HEAD --skip-hardware-probe --out p31_verify.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1391,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/parity_gate_agent4.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe run_parity.py gate --manifest manifest.json --host-smoke --require-original --report parity_gate_agent4.json --host-binary dg_runtime_app_tests.exe"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 11371,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/reconcile_release_gaps_agent11.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe reconcile_release_gaps_agent11.py --root . --check --json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 7283,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/release_gate_audit_agent41.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe test_release_gate_independent_agent41.py --gate release_gate.py --json-out release_gate_audit_agent41.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 168,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/release_gate_selftest_agent35.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe verify_release_gate_agent35.py --repo . --json-out release_gate_selftest_agent35.json --quiet"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 12121,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/truth_gate.json",
+          "samples": [
+            "\"root\": \"C:\\\\dgps4-a2\\\\repo\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 909,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final/wave5_no_placeholders.txt",
+          "samples": [
+            "$ C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe check_wave5_no_placeholders.py --root . --strict --json-out wave5_no_placeholders.json"
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 25856,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/final_verdict.json",
+          "samples": [
+            "\"summary\": \"Golden-trace parity vs original NOT demonstrated. Agent-21 audit: p14 parity tool on agent-17/p14@99ff3779 passes 6/6 synthetic gate + 54 tests but original goldens processed = 0 (original:0 synthetic:6); ..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 26398,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/p29_verify.json",
+          "samples": [
+            "\"repo\": \"C:\\\\dgps4-a19\\\\repo\","
+          ],
+          "tokens": {
+            "dgps4_host": 1,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 13388,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/p30_verification.json",
+          "samples": [
+            "\"Local VM has no C:\\\\dgps4-cache original game cache and no built full PKG/release directory; p30 build runs on the owner/helper VMs.\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 25128,
+          "host_path_occurrences": 1,
+          "path": "analysis/release_gate/p31_verify.json",
+          "samples": [
+            "\"path\": \"C:\\\\dgps4-cache\\\\device-evidence\\\\run-p31-20261230\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 4610629,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/av_cue_functions.json",
+          "samples": [
+            "\"exe_verify\": \"python tools/rev/verify_av_cue_exe.py --exe C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --out analysis/rev/av_cue_exe_verification.j..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 34738,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/captures/p49/boot_title/manifest.json",
+          "samples": [
+            "\"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 59036,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/captures/p49/late_flow/manifest.json",
+          "samples": [
+            "\"exe\": \"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 128938,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/input_functions.json",
+          "samples": [
+            "\"cli\": \"C:/dgps4-cache/p46-work/replay-build/dg_replay_build/dg_replay.exe (built from repo tests/replay)\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 145735,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/bar_round.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"bar\",\"inferred_screen\":\"search\",\"timestamp_utc\":\"2026-12-30T03:29:28Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 120348,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/bar_walk.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"bar\",\"inferred_screen\":\"search\",\"timestamp_utc\":\"2026-12-30T03:19:58Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 100933,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/boot.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"boot\",\"inferred_screen\":\"boot\",\"timestamp_utc\":\"2026-12-30T02:50:10Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-W..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 84314,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/boot_logo.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"boot\",\"inferred_screen\":\"boot\",\"timestamp_utc\":\"2026-12-30T02:56:04Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK-W..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 121696,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/difficulty.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"difficulty\",\"inferred_screen\":\"difficulty\",\"timestamp_utc\":\"2026-12-30T03:11:16Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 157992,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/settings.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"settings\",\"inferred_screen\":\"settings\",\"timestamp_utc\":\"2026-12-30T03:03:45Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 99281,
+          "host_path_occurrences": 1,
+          "path": "analysis/rev/snapshots/title.jsonl",
+          "samples": [
+            "{\"kind\":\"meta\",\"schema\":1,\"screen\":\"title\",\"inferred_screen\":\"title\",\"timestamp_utc\":\"2026-12-30T03:01:20Z\",\"exe\":{\"path\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Binaries\\\\Win64\\\\PUKEY_GODDESS_SHOT_TRICK..."
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 843707,
+          "host_path_occurrences": 1,
+          "path": "analysis/textures/texture_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/textures/runtime\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 2333902,
+          "host_path_occurrences": 1,
+          "path": "analysis/textures/texture_inventory.json",
+          "samples": [
+            "\"output_root\": \"C:/dgps4-cache/analysis/textures\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 1383668,
+          "host_path_occurrences": 1,
+          "path": "analysis/ui/inputs/p44/ui_functions.json",
+          "samples": [
+            "\"Cross-check (optional, p41 tool): python tools/rev/extract_native_vtables.py --out C:/dgps4-cache/work/native_vtables.json\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 292017,
+          "host_path_occurrences": 1,
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "samples": [
+            "\"out_dir\": \"C:/dgps4-cache/analysis/video_prepared_720\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 57973,
+          "host_path_occurrences": 1,
+          "path": "analysis/video/video_fragment.json",
+          "samples": [
+            "\"source_root\": \"C:/dgps4-cache/analysis/video_prepared\","
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        },
+        {
+          "bytes": 49914,
+          "host_path_occurrences": 1,
+          "path": "data/config/save_schema.json",
+          "samples": [
+            "\"source_policy\": \"Clean-room analysis of the original Windows Steam build only (C:\\\\dgps4-cache\\\\original). No iOS-port artifacts were used. EOS credential values are redacted and never included.\""
+          ],
+          "tokens": {
+            "dgps4_host": 0,
+            "drive": 1,
+            "home_runner": 0,
+            "pafuhana": 0
+          }
+        }
+      ],
+      "files_scanned": 740,
+      "text_host_path_occurrences": 1945,
+      "text_payloads": 149
+    }
+  },
+  "lock_audit": {
+    "canonical_comparison": {
+      "bundle_assets_video_mirror": {
+        "bad": [],
+        "checked": 85,
+        "match": 85
+      },
+      "bundle_reference": {
+        "manifest_matches": true,
+        "reference_json": {
+          "budget_bytes": 2684354560,
+          "build_id": "game-bundle-v2",
+          "counts": {
+            "entries": 2681,
+            "loose_entries": 85,
+            "packs": 10
+          },
+          "files": {
+            "SHA256SUMS": {
+              "bytes": 8165,
+              "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+            },
+            "bundle_lock.json": {
+              "bytes": 21630,
+              "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+            },
+            "manifest.json": {
+              "bytes": 1131680,
+              "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+            },
+            "sha256_index.json": {
+              "bytes": 15061,
+              "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+            }
+          },
+          "generated_utc": "2026-01-01T00:00:00Z",
+          "generator": "scripts/ps4/bundle_reference.py",
+          "label": "bundle-uniform720-v2",
+          "schema": "dg.ps4-bundle-reference/1",
+          "totals": {
+            "loose_bytes": 118386369,
+            "pack_bytes": 2444803422,
+            "total_bytes": 2563189791
+          },
+          "validator_line": "OK C:\\dgps4-a4\\repo\\build\\assets\\bundle_uniform720\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a4\\repo\\build\\assets\\bundle_uniform720 payloads=verified"
+        },
+        "repo_manifest_bytes": 1131680,
+        "repo_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+        "uroot_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+      },
+      "canonical_file_count": 418,
+      "canonical_uncovered_by_lock_or_bundle": [],
+      "extras_vs_canonical": {
+        "by_origin": {
+          "bundle": {
+            "diff": 0,
+            "match": 85,
+            "missing": 0
+          },
+          "inputs": {
+            "diff": 0,
+            "match": 47,
+            "missing": 0
+          },
+          "repo": {
+            "diff": 25,
+            "match": 157,
+            "missing": 0
+          }
+        },
+        "diff_count": 25,
+        "diff_equal_ignoring_source": 23,
+        "diffs": [
+          {
+            "canonical_bytes": 450339,
+            "canonical_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 450339,
+            "lock_sha256": "d820d367651c8b48e87d5490a348012c2bcd676b7474bf398209fe4da7f10f03",
+            "origin": "repo",
+            "repo_path": "data/gameplay/asset_census.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/asset_census.json"
+          },
+          {
+            "canonical_bytes": 578734,
+            "canonical_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 578734,
+            "lock_sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+            "origin": "repo",
+            "repo_path": "data/gameplay/audio_metadata.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/audio_metadata.json"
+          },
+          {
+            "canonical_bytes": 5404,
+            "canonical_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 5404,
+            "lock_sha256": "6aff4d195c52da6c9f4acfe831de08839cbaffcef4cc3dc67896c9b5013b7ac0",
+            "origin": "repo",
+            "repo_path": "data/gameplay/bar_rules.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/bar_rules.json"
+          },
+          {
+            "canonical_bytes": 1506,
+            "canonical_sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 1506,
+            "lock_sha256": "6dd580ea00a184f08c597c9ae061443936633036cc64c6ef06033b524a364b13",
+            "origin": "repo",
+            "repo_path": "data/gameplay/chobi_assets.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/chobi_assets.json"
+          },
+          {
+            "canonical_bytes": 8675,
+            "canonical_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 8675,
+            "lock_sha256": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77",
+            "origin": "repo",
+            "repo_path": "data/gameplay/config.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/config.json"
+          },
+          {
+            "canonical_bytes": 4320,
+            "canonical_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 4320,
+            "lock_sha256": "5aeab4cc6b004861b7a99cd1cd9ad1adde5e289d19758f0bba68ae94e258dc68",
+            "origin": "repo",
+            "repo_path": "data/gameplay/curves.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/curves.json"
+          },
+          {
+            "canonical_bytes": 1624,
+            "canonical_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 1624,
+            "lock_sha256": "4235a0908931cb46c23fa70c31dccb985200c1a9478e0ea82d86d53cba746a9d",
+            "origin": "repo",
+            "repo_path": "data/gameplay/decks.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/decks.json"
+          },
+          {
+            "canonical_bytes": 142805,
+            "canonical_sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b",
+            "differing_top_level_keys_ignoring_source": [
+              "data"
+            ],
+            "equal_ignoring_source": false,
+            "leaf_diffs_ignoring_source": [
+              {
+                "canonical": 1304993,
+                "lock": 1280887,
+                "path": "data.census.bytes"
+              },
+              {
+                "canonical": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+                "lock": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+                "path": "data.census.sha256"
+              },
+              {
+                "canonical": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
+                "lock": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56",
+                "path": "data.e08Index.extractedIndexSha256"
+              }
+            ],
+            "lock_bytes": 142805,
+            "lock_sha256": "53eb49515c208fa2303df89abd03228bf1c7ae6e31fa1da1da8f5a798eea993c",
+            "origin": "repo",
+            "repo_path": "data/gameplay/diagnostics.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/diagnostics.json"
+          },
+          {
+            "canonical_bytes": 9456,
+            "canonical_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 9456,
+            "lock_sha256": "74ac566c4dfbe72fbf27ddc221b168359735837d934b905aa46b3b7382f591ef",
+            "origin": "repo",
+            "repo_path": "data/gameplay/drinks.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/drinks.json"
+          },
+          {
+            "canonical_bytes": 67610,
+            "canonical_sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 67610,
+            "lock_sha256": "36dde1345a0e6d7804ed42e747b7de2383e4443e6b6645fc20072ce719bd49a5",
+            "origin": "repo",
+            "repo_path": "data/gameplay/fam_animations.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/fam_animations.json"
+          },
+          {
+            "canonical_bytes": 13822,
+            "canonical_sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 13822,
+            "lock_sha256": "04f2f4088a92c7c5a173cf065bf22918a3d4d0ac8063ef726cd8bf276beb2229",
+            "origin": "repo",
+            "repo_path": "data/gameplay/fam_mouth_table.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/fam_mouth_table.json"
+          },
+          {
+            "canonical_bytes": 30122,
+            "canonical_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 30122,
+            "lock_sha256": "debe67f115d1c5cb738c7dd8c6730e3b79c8945dea39db61f287e0e64d235e6d",
+            "origin": "repo",
+            "repo_path": "data/gameplay/fam_rules.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/fam_rules.json"
+          },
+          {
+            "canonical_bytes": 13794,
+            "canonical_sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686",
+            "differing_top_level_keys_ignoring_source": [
+              "datasets"
+            ],
+            "equal_ignoring_source": false,
+            "leaf_diffs_ignoring_source": [
+              {
+                "canonical": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5",
+                "lock": "d820d367651c8b48e87d5490a348012c2bcd676b7474bf398209fe4da7f10f03",
+                "path": "datasets[0].sha256"
+              },
+              {
+                "canonical": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2",
+                "lock": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+                "path": "datasets[1].sha256"
+              },
+              {
+                "canonical": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e",
+                "lock": "6aff4d195c52da6c9f4acfe831de08839cbaffcef4cc3dc67896c9b5013b7ac0",
+                "path": "datasets[2].sha256"
+              },
+              {
+                "canonical": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db",
+                "lock": "6dd580ea00a184f08c597c9ae061443936633036cc64c6ef06033b524a364b13",
+                "path": "datasets[3].sha256"
+              },
+              {
+                "canonical": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019",
+                "lock": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77",
+                "path": "datasets[4].sha256"
+              },
+              {
+                "canonical": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3",
+                "lock": "5aeab4cc6b004861b7a99cd1cd9ad1adde5e289d19758f0bba68ae94e258dc68",
+                "path": "datasets[5].sha256"
+              },
+              {
+                "canonical": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b",
+                "lock": "4235a0908931cb46c23fa70c31dccb985200c1a9478e0ea82d86d53cba746a9d",
+                "path": "datasets[6].sha256"
+              },
+              {
+                "canonical": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b",
+                "lock": "53eb49515c208fa2303df89abd03228bf1c7ae6e31fa1da1da8f5a798eea993c",
+                "path": "datasets[7].sha256"
+              },
+              {
+                "canonical": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821",
+                "lock": "74ac566c4dfbe72fbf27ddc221b168359735837d934b905aa46b3b7382f591ef",
+                "path": "datasets[8].sha256"
+              },
+              {
+                "canonical": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2",
+                "lock": "36dde1345a0e6d7804ed42e747b7de2383e4443e6b6645fc20072ce719bd49a5",
+                "path": "datasets[9].sha256"
+              },
+              {
+                "canonical": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c",
+                "lock": "04f2f4088a92c7c5a173cf065bf22918a3d4d0ac8063ef726cd8bf276beb2229",
+                "path": "datasets[10].sha256"
+              },
+              {
+                "canonical": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9",
+                "lock": "debe67f115d1c5cb738c7dd8c6730e3b79c8945dea39db61f287e0e64d235e6d",
+                "path": "datasets[11].sha256"
+              },
+              {
+                "canonical": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215",
+                "lock": "0fd9d2ef710c2806582e3f2f3d6e5fa9b0975a2a2f32c853d6ea0819f9a9d831",
+                "path": "datasets[12].sha256"
+              },
+              {
+                "canonical": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+                "lock": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+                "path": "datasets[13].sha256"
+              },
+              {
+                "canonical": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+                "lock": "1aec737600fa8c6d374f23cc4cfac3292c941c1f954d89098815d329e9759fdf",
+                "path": "datasets[14].sha256"
+              },
+              {
+                "canonical": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe",
+                "lock": "a4a01fff123bf6644fe1e8349cfc2791379131f7455b2d0f6cbfff45aae1a482",
+                "path": "datasets[15].sha256"
+              },
+              {
+                "canonical": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+                "lock": "128103c91b5f4e9450a6f858da82164295a06af2b65ddd7378f93b7613c4d884",
+                "path": "datasets[17].sha256"
+              },
+              {
+                "canonical": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b",
+                "lock": "d61284d3809d052d57c6eeac11cf62a8cdd6a7a4fc97e0c2e18a59dbc135c6f3",
+                "path": "datasets[18].sha256"
+              },
+              {
+                "canonical": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+                "lock": "89096382f248bb7c0df4d7cb0c6f7d52cfd801fc7dd6d822685c70f1bc66169b",
+                "path": "datasets[19].sha256"
+              },
+              {
+                "canonical": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+                "lock": "88aff2304b2a3ae2a0506b6016aa5c9295ffa22eeb9f6c6728830f33c1cdb1c3",
+                "path": "datasets[20].sha256"
+              },
+              {
+                "canonical": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+                "lock": "d31ebaa49c56775cb40f829901070149d5d734b78b9d3df963f99b5baba7af6c",
+                "path": "datasets[21].sha256"
+              },
+              {
+                "canonical": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+                "lock": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c",
+                "path": "datasets[22].sha256"
+              },
+              {
+                "canonical": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+                "lock": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+                "path": "datasets[23].sha256"
+              },
+              {
+                "canonical": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+                "lock": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+                "path": "datasets[24].sha256"
+              }
+            ],
+            "lock_bytes": 13794,
+            "lock_sha256": "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb",
+            "origin": "repo",
+            "repo_path": "data/gameplay/index.json",
+            "source_canonical": {
+              "census": "analysis/gameplay/data_assets.json",
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extracted": "analysis/gameplay/extracted",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "census": "analysis/gameplay/data_assets.json",
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extracted": "analysis/gameplay/extracted",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/index.json"
+          },
+          {
+            "canonical_bytes": 2491,
+            "canonical_sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 2491,
+            "lock_sha256": "0fd9d2ef710c2806582e3f2f3d6e5fa9b0975a2a2f32c853d6ea0819f9a9d831",
+            "origin": "repo",
+            "repo_path": "data/gameplay/level_looks.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/level_looks.json"
+          },
+          {
+            "canonical_bytes": 31352,
+            "canonical_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 31352,
+            "lock_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+            "origin": "repo",
+            "repo_path": "data/gameplay/levels.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/levels.json"
+          },
+          {
+            "canonical_bytes": 101397,
+            "canonical_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 101397,
+            "lock_sha256": "1aec737600fa8c6d374f23cc4cfac3292c941c1f954d89098815d329e9759fdf",
+            "origin": "repo",
+            "repo_path": "data/gameplay/localization_keys.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/localization_keys.json"
+          },
+          {
+            "canonical_bytes": 1004,
+            "canonical_sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 1004,
+            "lock_sha256": "a4a01fff123bf6644fe1e8349cfc2791379131f7455b2d0f6cbfff45aae1a482",
+            "origin": "repo",
+            "repo_path": "data/gameplay/nega_pulse.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/nega_pulse.json"
+          },
+          {
+            "canonical_bytes": 4235,
+            "canonical_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 4235,
+            "lock_sha256": "128103c91b5f4e9450a6f858da82164295a06af2b65ddd7378f93b7613c4d884",
+            "origin": "repo",
+            "repo_path": "data/gameplay/scoring.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/scoring.json"
+          },
+          {
+            "canonical_bytes": 379214,
+            "canonical_sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 379214,
+            "lock_sha256": "d61284d3809d052d57c6eeac11cf62a8cdd6a7a4fc97e0c2e18a59dbc135c6f3",
+            "origin": "repo",
+            "repo_path": "data/gameplay/script_metadata.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/script_metadata.json"
+          },
+          {
+            "canonical_bytes": 13958,
+            "canonical_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 13958,
+            "lock_sha256": "89096382f248bb7c0df4d7cb0c6f7d52cfd801fc7dd6d822685c70f1bc66169b",
+            "origin": "repo",
+            "repo_path": "data/gameplay/search_mode.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/search_mode.json"
+          },
+          {
+            "canonical_bytes": 55156,
+            "canonical_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 55156,
+            "lock_sha256": "88aff2304b2a3ae2a0506b6016aa5c9295ffa22eeb9f6c6728830f33c1cdb1c3",
+            "origin": "repo",
+            "repo_path": "data/gameplay/skill_items.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/skill_items.json"
+          },
+          {
+            "canonical_bytes": 72380,
+            "canonical_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 72380,
+            "lock_sha256": "d31ebaa49c56775cb40f829901070149d5d734b78b9d3df963f99b5baba7af6c",
+            "origin": "repo",
+            "repo_path": "data/gameplay/souls.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/souls.json"
+          },
+          {
+            "canonical_bytes": 1500726,
+            "canonical_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 1500726,
+            "lock_sha256": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c",
+            "origin": "repo",
+            "repo_path": "data/gameplay/text.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/text.json"
+          },
+          {
+            "canonical_bytes": 4329,
+            "canonical_sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 4329,
+            "lock_sha256": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+            "origin": "repo",
+            "repo_path": "data/gameplay/tips.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/tips.json"
+          },
+          {
+            "canonical_bytes": 151490,
+            "canonical_sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862",
+            "differing_top_level_keys_ignoring_source": [],
+            "equal_ignoring_source": true,
+            "leaf_diffs_ignoring_source": [],
+            "lock_bytes": 151490,
+            "lock_sha256": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+            "origin": "repo",
+            "repo_path": "data/gameplay/ui_metadata.json",
+            "source_canonical": {
+              "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba",
+              "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad"
+            },
+            "source_lock": {
+              "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576",
+              "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56"
+            },
+            "stage_path": "data/gameplay/ui_metadata.json"
+          }
+        ],
+        "missing": []
+      },
+      "root": "C:\\dgps4-a6\\work\\delivery_a6_finalfresh\\extract\\uroot",
+      "shaders_vs_canonical": {
+        "clear.frag.sb": true,
+        "dg_2d.frag.sb": true,
+        "dg_2d.vert.sb": true,
+        "dg_scene3d.frag.sb": true,
+        "dg_scene3d.vert.sb": true,
+        "tri_static.frag.sb": true,
+        "tri_static.vert.sb": true
+      }
+    },
+    "counts": {
+      "extras": 314,
+      "origin_bundle": 85,
+      "origin_inputs": 47,
+      "origin_repo": 182,
+      "shaders": 7,
+      "total_staged": 321
+    },
+    "expected_lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+    "generated_utc": "2027-01-01T04:02:17Z",
+    "generator": "scripts/ps4/packaging_lock.py",
+    "legacy_tsv_rows": 313,
+    "lock_bytes": 90327,
+    "lock_sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+    "lock_sha_matches_expected": true,
+    "prepared_manifest_git": {
+      "bytes": 292017,
+      "matches_lock": true,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "prepared_movies_manifest": {
+      "bytes": 292017,
+      "repo_path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "stage_paths": [
+        "analysis/video/prepared_movies_manifest.json",
+        "assets/prepared_movies_manifest.json",
+        "movies/prepared_movies_manifest.json"
+      ]
+    },
+    "repo_entries": {
+      "all_match_git_blobs": true,
+      "count": 182,
+      "mismatch": [],
+      "missing": []
+    },
+    "schema": "dg.ps4-packaging-lock/1",
+    "shader_entries": {
+      "count": 7,
+      "manifest_entry_count": 7,
+      "manifest_entry_mismatch": [],
+      "manifest_sha_matches_git": true,
+      "repo_mismatch": []
+    },
+    "shaders_summary": {
+      "dir": "analysis/packaging/shaders/gnm",
+      "manifest": "analysis/packaging/shaders/gnm/shader-manifest.json",
+      "manifest_bytes": 2954,
+      "manifest_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+    },
+    "stage_path_counts": {
+      "total": 321,
+      "unique": 321
+    },
+    "totals": {
+      "extras_bytes": 191386894,
+      "shaders_bytes": 2052,
+      "total_bytes": 191388946
+    }
+  },
+  "owner_commit": "34698075cef9cf7118be2a74c28396b28ebffd84",
+  "owner_ref": "origin/agent-5/fix11",
+  "repo": "C:\\dgps4-a6\\repo",
+  "schema": "dg.ps4-fix11.agent6.h4-audit/1",
+  "source_pin": {
+    "ancestry": {
+      "declared": {
+        "declared": true,
+        "main": false,
+        "owner_agent5_fix11": true,
+        "tag_35e15dee": false
+      },
+      "main": {
+        "declared": false,
+        "main": true,
+        "owner_agent5_fix11": false,
+        "tag_35e15dee": false
+      },
+      "owner_agent5_fix11": {
+        "declared": false,
+        "main": false,
+        "owner_agent5_fix11": true,
+        "tag_35e15dee": false
+      },
+      "tag_35e15dee": {
+        "declared": false,
+        "main": false,
+        "owner_agent5_fix11": true,
+        "tag_35e15dee": true
+      }
+    },
+    "commits": {
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "main": "c51e21314b54c6527e39877aeffbe926511fe54d",
+      "owner_agent5_fix11": "34698075cef9cf7118be2a74c28396b28ebffd84",
+      "tag_35e15dee": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    "ref_details": {
+      "declared": {
+        "analysis/packaging/release_inputs.lock.json": false,
+        "analysis/packaging/shaders/gnm/dg_scene3d.frag.sb": false,
+        "analysis/packaging/shaders/gnm/dg_scene3d.vert.sb": false,
+        "analysis/packaging/shaders/gnm/shader-manifest.json": false,
+        "analysis/video/prepared_movies_manifest.json": true,
+        "cmake_mentions_runtime_engine": true,
+        "cmake_mentions_test_runtime_engine": true,
+        "commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "ps4_entry_bytes": 21405,
+        "ps4_entry_constructs_runtime_engine": true,
+        "ps4_entry_has_runtime_engine_include": true,
+        "ps4_entry_sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8",
+        "reports/evidence/p92/shader-manifest.json": true,
+        "runtime_engine_files": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "tests/ps4_app/test_runtime_engine.cpp"
+        ],
+        "runtime_engine_ref_files": 11,
+        "runtime_engine_ref_files_sample": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h",
+          "tests/ps4_app/CMakeLists.txt",
+          "tests/ps4_app/test_entry_real_flow.cpp",
+          "tests/ps4_app/test_runtime_engine.cpp",
+          "tests/ps4_app/test_runtime_entry_flow.cpp"
+        ],
+        "runtime_engine_ref_lines": 105,
+        "scripts/ps4/packaging_lock.py": false,
+        "shader_sources": [
+          "src/render/ps4/shaders/clear.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.vert.glsl",
+          "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+          "src/render/ps4/shaders/dg_scene3d.vert.glsl",
+          "src/render/ps4/shaders/tri_static.frag.glsl",
+          "src/render/ps4/shaders/tri_static.vert.glsl",
+          "src/render/ps4/shaders/triangle.frag.glsl",
+          "src/render/ps4/shaders/triangle.vert.glsl",
+          "src/render/ps4/shaders/ui.frag.glsl",
+          "src/render/ps4/shaders/ui.vert.glsl"
+        ],
+        "src/ps4_app/ps4_entry.cpp": true,
+        "src/ps4_app/runtime_engine.cpp": true,
+        "src/ps4_app/runtime_engine.h": true,
+        "src/render/ps4/shaders/dg_scene3d.frag.glsl": true,
+        "src/render/ps4/shaders/dg_scene3d.vert.glsl": true,
+        "tests/ps4_app/test_runtime_engine.cpp": true,
+        "tree_file_count": 2821
+      },
+      "main": {
+        "analysis/packaging/release_inputs.lock.json": false,
+        "analysis/packaging/shaders/gnm/dg_scene3d.frag.sb": false,
+        "analysis/packaging/shaders/gnm/dg_scene3d.vert.sb": false,
+        "analysis/packaging/shaders/gnm/shader-manifest.json": false,
+        "analysis/video/prepared_movies_manifest.json": true,
+        "cmake_mentions_runtime_engine": false,
+        "cmake_mentions_test_runtime_engine": false,
+        "commit": "c51e21314b54c6527e39877aeffbe926511fe54d",
+        "ps4_entry_bytes": 5369,
+        "ps4_entry_constructs_runtime_engine": false,
+        "ps4_entry_has_runtime_engine_include": false,
+        "ps4_entry_sha256": "76cb3c47205925f3aeacf5bd78bc5acc102c2a38b13e84440d3b62c87a2c524a",
+        "reports/evidence/p92/shader-manifest.json": false,
+        "runtime_engine_files": [],
+        "runtime_engine_ref_files": 0,
+        "runtime_engine_ref_files_sample": [],
+        "runtime_engine_ref_lines": 0,
+        "scripts/ps4/packaging_lock.py": false,
+        "shader_sources": [
+          "src/render/ps4/shaders/clear.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.vert.glsl",
+          "src/render/ps4/shaders/tri_static.frag.glsl",
+          "src/render/ps4/shaders/tri_static.vert.glsl",
+          "src/render/ps4/shaders/triangle.frag.glsl",
+          "src/render/ps4/shaders/triangle.vert.glsl",
+          "src/render/ps4/shaders/ui.frag.glsl",
+          "src/render/ps4/shaders/ui.vert.glsl"
+        ],
+        "src/ps4_app/ps4_entry.cpp": true,
+        "src/ps4_app/runtime_engine.cpp": false,
+        "src/ps4_app/runtime_engine.h": false,
+        "src/render/ps4/shaders/dg_scene3d.frag.glsl": false,
+        "src/render/ps4/shaders/dg_scene3d.vert.glsl": false,
+        "tests/ps4_app/test_runtime_engine.cpp": false,
+        "tree_file_count": 1631
+      },
+      "owner_agent5_fix11": {
+        "analysis/packaging/release_inputs.lock.json": true,
+        "analysis/packaging/shaders/gnm/dg_scene3d.frag.sb": true,
+        "analysis/packaging/shaders/gnm/dg_scene3d.vert.sb": true,
+        "analysis/packaging/shaders/gnm/shader-manifest.json": true,
+        "analysis/video/prepared_movies_manifest.json": true,
+        "cmake_mentions_runtime_engine": true,
+        "cmake_mentions_test_runtime_engine": true,
+        "commit": "34698075cef9cf7118be2a74c28396b28ebffd84",
+        "ps4_entry_bytes": 21405,
+        "ps4_entry_constructs_runtime_engine": true,
+        "ps4_entry_has_runtime_engine_include": true,
+        "ps4_entry_sha256": "a715ed79f6fa07115efd932d25793fe0d7994572796bc5757b3c0c0687ea86e8",
+        "reports/evidence/p92/shader-manifest.json": true,
+        "runtime_engine_files": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "tests/ps4_app/test_runtime_engine.cpp"
+        ],
+        "runtime_engine_ref_files": 11,
+        "runtime_engine_ref_files_sample": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h",
+          "tests/ps4_app/CMakeLists.txt",
+          "tests/ps4_app/test_entry_real_flow.cpp",
+          "tests/ps4_app/test_runtime_engine.cpp",
+          "tests/ps4_app/test_runtime_entry_flow.cpp"
+        ],
+        "runtime_engine_ref_lines": 105,
+        "scripts/ps4/packaging_lock.py": true,
+        "shader_sources": [
+          "src/render/ps4/shaders/clear.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.vert.glsl",
+          "src/render/ps4/shaders/dg_scene3d.frag.glsl",
+          "src/render/ps4/shaders/dg_scene3d.vert.glsl",
+          "src/render/ps4/shaders/tri_static.frag.glsl",
+          "src/render/ps4/shaders/tri_static.vert.glsl",
+          "src/render/ps4/shaders/triangle.frag.glsl",
+          "src/render/ps4/shaders/triangle.vert.glsl",
+          "src/render/ps4/shaders/ui.frag.glsl",
+          "src/render/ps4/shaders/ui.vert.glsl"
+        ],
+        "src/ps4_app/ps4_entry.cpp": true,
+        "src/ps4_app/runtime_engine.cpp": true,
+        "src/ps4_app/runtime_engine.h": true,
+        "src/render/ps4/shaders/dg_scene3d.frag.glsl": true,
+        "src/render/ps4/shaders/dg_scene3d.vert.glsl": true,
+        "tests/ps4_app/test_runtime_engine.cpp": true,
+        "tree_file_count": 2966
+      },
+      "tag_35e15dee": {
+        "analysis/packaging/release_inputs.lock.json": false,
+        "analysis/packaging/shaders/gnm/dg_scene3d.frag.sb": false,
+        "analysis/packaging/shaders/gnm/dg_scene3d.vert.sb": false,
+        "analysis/packaging/shaders/gnm/shader-manifest.json": false,
+        "analysis/video/prepared_movies_manifest.json": true,
+        "cmake_mentions_runtime_engine": false,
+        "cmake_mentions_test_runtime_engine": false,
+        "commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "ps4_entry_bytes": 5369,
+        "ps4_entry_constructs_runtime_engine": false,
+        "ps4_entry_has_runtime_engine_include": false,
+        "ps4_entry_sha256": "76cb3c47205925f3aeacf5bd78bc5acc102c2a38b13e84440d3b62c87a2c524a",
+        "reports/evidence/p92/shader-manifest.json": false,
+        "runtime_engine_files": [],
+        "runtime_engine_ref_files": 0,
+        "runtime_engine_ref_files_sample": [],
+        "runtime_engine_ref_lines": 0,
+        "scripts/ps4/packaging_lock.py": false,
+        "shader_sources": [
+          "src/render/ps4/shaders/clear.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.frag.glsl",
+          "src/render/ps4/shaders/dg_2d.vert.glsl",
+          "src/render/ps4/shaders/tri_static.frag.glsl",
+          "src/render/ps4/shaders/tri_static.vert.glsl",
+          "src/render/ps4/shaders/triangle.frag.glsl",
+          "src/render/ps4/shaders/triangle.vert.glsl",
+          "src/render/ps4/shaders/ui.frag.glsl",
+          "src/render/ps4/shaders/ui.vert.glsl"
+        ],
+        "src/ps4_app/ps4_entry.cpp": true,
+        "src/ps4_app/runtime_engine.cpp": false,
+        "src/ps4_app/runtime_engine.h": false,
+        "src/render/ps4/shaders/dg_scene3d.frag.glsl": false,
+        "src/render/ps4/shaders/dg_scene3d.vert.glsl": false,
+        "tests/ps4_app/test_runtime_engine.cpp": false,
+        "tree_file_count": 1588
+      }
+    },
+    "refs": {
+      "declared": "5ad3c14a",
+      "main": "origin/main",
+      "owner_agent5_fix11": "origin/agent-5/fix11",
+      "tag_35e15dee": "35e15dee"
+    }
+  }
+}
