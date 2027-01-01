@@ -1,0 +1,8 @@
+first video output keys: ['bytes', 'sha256', 'width', 'height', 'video_codec', 'profile', 'level', 'pix_fmt', 'fps', 'nb_frames', 'duration', 'video_bit_rate', 'faststart', 'has_ctts', 'top_level_boxes', 'sync_samples', 'has_audio', 'audio_codec', 'audio_profile', 'audio_sample_rate', 'audio_channels', 'audio_duration', 'audio_bit_rate']
+sample output: {'bytes': 129552, 'sha256': '2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275', 'width': 1280, 'height': 720, 'video_codec': 'h264', 'profile': 'High', 'level': 40, 'pix_fmt': 'yuv420p', 'fps': '24/1', 'nb_frames': 26}
+dims [(1280, 720)] actions ['transcode']
+recomputed pack digest a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa manifest a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa match True
+movies files matching manifest output sha/bytes: 85 / 85 bad 0 []
+shader match True 7 7
+top counts {'<root>': ['eboot.bin'], 'analysis': 184, 'assets': 104, 'data': 43, 'movies': 86, 'sce_module': 2, 'sce_sys': 2}
+wrote pkg_verification.json 6017

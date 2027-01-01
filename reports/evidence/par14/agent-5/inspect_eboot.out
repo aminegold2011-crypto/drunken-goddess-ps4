@@ -1,0 +1,117 @@
+eboot size 6904240 sha256 38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70
+== token b'C:/dgps4-'
+  off=0x65c1a9: libScePad.libSceAudioOut.libSceUserService.libSceGnmDriver.libSceVideoOut.drunken_goddess.C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf.mkawd0NA9ts#B#B.aPcyptbOiZs#B#B.mqQMh1zPPT8#B#B.DRGXpDDh8Ng#B#B.9B
+== token b'/app0/assets/shaders'
+  off=0x5452f5: e_manifest/v1.gain.unresolved.pending_conversion.SeStarted.VoiceStarted.VoiceRejected.BC7./app0/assets/shaders.ps4 gnm device resize failed.  texture=.nummiplevels must be greater than 0.command buffer size metadata is stale.reser
+== token b'OpenH264'
+  off=0x5095db: .host video path does not exist: .directory source dimensions are too large. (expected 0).OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer compiled in (DG_VIDEO_ENABLE_OPENH264=ON).PS4 decode source has no ho
+  off=0x50ff66: 48-byte header): .short read of DGFV header: .software-openh264 was selected but createPs4OpenH264DecodeHook() returned null: .ps4-decode-hook-unresolved.VideoOut surface is not open.app.a.libunwind: unwind_phase1(ex_o
+  off=0x54c3d6: 8, YUV420p or NV12 output.no PS4 decode backend available: no software decoder (FFmpeg or OpenH264) is built and hardware-videodec2 is not enabled.hardware-videodec2 not enabled and software fallback was disabled by th
+  off=0x54e602: h and height must be positive.DGFV dimensions are too large.DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build.sceVideoOutGetFlipStatus failed rc=.frame dimensions are too large. dur
+== token b'OPENH264'
+  off=0x509633: ).OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer compiled in (DG_VIDEO_ENABLE_OPENH264=ON).PS4 decode source has no hook instance.sceVideoOutSetFlipRate failed rc=.VideoOut flip stall: . flip(s) pending wit
+  off=0x54e5f4: V writer: width and height must be positive.DGFV dimensions are too large.DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build.sceVideoOutGetFlipStatus failed rc=.frame dimensions are 
+== token b'decode hook'
+  off=0x5095f4:  exist: .directory source dimensions are too large. (expected 0).OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer compiled in (DG_VIDEO_ENABLE_OPENH264=ON).PS4 decode source has no hook instance.sceVideoOutSetFl
+  off=0x52327d: exist: .empty sequence manifest: .unsupported DGFV flags .DGFV payload size overflows.PS4 decode hook readFrame failed.VideoOut surface dimensions must be positive.VideoOut frame byte size overflows 64 bits.sceVideoOutOpe
+  off=0x5290b5:  source is not open.cannot open frame file: .PS4 audio device unavailable.FFmpeg software decode hook compiled in (DG_VIDEO_ENABLE_FFMPEG=ON). do not match configured surface .VideoOut allocator returned wrong buffer coun
+  off=0x52b085: ndowModeIndex.Fast.seenPaintingIDs.memoID. printable characters.video preload failed: PS4 decode hook factory returned null.stats.fade_in_starts=.stats.ends=.computePreparedPackDigest: manifest has no videos.task: must no
+  off=0x530c5f:  empty path.PS4 audio clock repayFramesPerGrain must not exceed the grain.FFmpeg software decode hook is not compiled in this build (FFmpeg development files were not found at configure time).RGBA8 output buffer is null.r
+  off=0x53818d: ad is not joinable.DGFV writer: dimensions are too large.cannot open manifest: .PS4 video decode hook is not open: .software-openh264 decoder was requested but is not built/available.explicit sceAvPlayer request is availa
+  ...
+== token b'factory'
+  off=0x52b091: x.Fast.seenPaintingIDs.memoID. printable characters.video preload failed: PS4 decode hook factory returned null.stats.fade_in_starts=.stats.ends=.computePreparedPackDigest: manifest has no videos.task: must not be emp
+  off=0x5588b6: finite and in 0..4 (got .mix.bgm_crossfade_ms must be non-negative.buses.renderer backend factory returned null.texture handle space exhausted. yuv=. texture_destroys=. timeline_resets=.SetLsShader: invalid modifier m
+== token b'Program Files'
+== token b'/c/'
+== token b'C:\\\\'
+== host-path-like strings: 16
+   b': expected schema dgps4.ui_inventory/1'
+   b': expected schema dgps4.ui_layout_index/1'
+   b'C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf'
+   b'dgps4.audio_cue_manifest/v1'
+   b'dgps4.fam-runtime.v1'
+   b'dgps4.prepared-m'
+   b'dgps4.prepared-movies.v1'
+   b'dgps4.rev.ui_nav_rules/1'
+   b'dgps4.ui_flow_bindings/1'
+   b'dgps4.ui_inventory/1'
+   b'dgps4.ui_layout_index/1'
+   b'dgps4.ui_layout_screens/1'
+   b'dgps4.ui_screen/1'
+   b'dgps4.ui_widget_layout/1'
+   b'not a dgps4.ui_flow_bindings/1 document'
+   b'synthetic screen schema must be "dgps4.ui_screen/1"'
+== manifest summary: {
+ "inputs": 85,
+ "outputs": 85,
+ "passed": 85,
+ "failed": 0,
+ "actions": {
+  "transcode": 85
+ },
+ "escalated": 0,
+ "input_audio_tracks": 84,
+ "input_bytes": 484012981,
+ "output_bytes": 118386369,
+ "output_ratio": 0.244593,
+ "input_duration_seconds": 354.18329,
+ "output_duration_seconds": 354.183332,
+ "output_resolutions": {
+  "1280x720": 85
+ },
+ "output_video_profiles": {
+  "High@L4.0": 85
+ },
+ "checks": {
+  "probe_ok": 85,
+  "faststart_ok": 85,
+  "decode_ok": 85,
+  "frames_ok": 85,
+  "fps_ok": 85,
+  "duration_ok": 85,
+  "audio_ok": 85,
+  "no_ctts_ok": 85
+ },
+ "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+ "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+ "wall_seconds": 14.341
+}
+policy: uniform720 output: {"out_dir": "C:/dgps4-cache/analysis/video_prepared_720", "movies_subdir": "movies", "name_pattern": "movie_{index:02d}.mp4", "app0_prefix": "/app0/movies", "index_range": "00..84", "payload_committed": false}
+videos: 85 first keys: ['index', 'filename', 'category', 'source_relpath', 'output_relpath', 'app0_path', 'e04_action', 'action', 'e04_reasons', 'input', 'plan_notes', 'output', 'verify', 'ffmpeg_args', 'ok', 'errors']
+{
+ "index": 0,
+ "filename": "T_EVENT_010_090.mp4",
+ "category": "Event",
+ "source_relpath": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+ "output_relpath": "movies/movie_00.mp4",
+ "app0_path": "/app0/movies/movie_00.mp4",
+ "e04_action": "copy",
+ "action": "transcode",
+ "e04_reasons": [],
+ "input": {
+  "bytes": 1265876,
+  "sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+  "width": 1320,
+  "height": 600,
+  "video_codec": "h264",
+  "profile": "Main",
+  "level": 31,
+  "pix_fmt": "yuv420p",
+  "fps": "24/1",
+  "nb_frames": 26,
+  "duration": 1.083333,
+  "video_bit_rate": 8573915,
+  "faststart": true,
+  "has_audio": true,
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sample_rate": 48000,
+  "audio_channels": 2,
+  "audio_duration": 1.083333,
+  "audio_bit_rate": 312468
+ },
+ "plan_notes": [
+  "uniform720 policy: transcode all mo
+dims: [(None, None)]
+all have outputs? 85

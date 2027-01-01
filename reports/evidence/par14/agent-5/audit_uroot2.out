@@ -1,0 +1,39 @@
+report staging files: 423 unique paths: 423
+extracted files: 422 bytes: 2762823233
+match: 421 mismatch: 0 in_extract_not_report: ['sce_sys/keystone'] in_report_not_extract: ['sce_sys/icon0.png', 'sce_sys/param.sfo']
+--- boot pins in PKG extract:
+PASS analysis/gameplay/blueprint_probe.json 119926 f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9
+PASS analysis/gameplay/extracted/event_scripts/title.json 8457 f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d
+PASS analysis/video/video_inventory.json 491557 a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817
+--- prepared manifest copies in PKG extract:
+PASS370 analysis/video/prepared_movies_manifest.json 292017 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+PASS370 assets/prepared_movies_manifest.json 292017 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+PASS370 movies/prepared_movies_manifest.json 292017 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
+any file exactly stale 1df0c144: []
+manifest keys: ['schema', 'task', 'generated_utc', 'generator', 'policy', 'source_manifest', 'tools', 'recipe', 'output', 'summary', 'videos'] policy: uniform720 outputs: 0 pack_digest: None
+manifest outputs width/height distinct: []
+--- shaders:
+  assets/shaders/clear.frag.sb 240 be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630
+  assets/shaders/dg_2d.frag.sb 340 411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192
+  assets/shaders/dg_2d.vert.sb 228 7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d
+  assets/shaders/dg_scene3d.frag.sb 384 3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb
+  assets/shaders/dg_scene3d.vert.sb 308 7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3
+  assets/shaders/tri_static.frag.sb 248 a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f
+  assets/shaders/tri_static.vert.sb 304 dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c
+shader count: 7
+--- movies:
+movies/*.mp4: 85 assets/video/*.mp4: 85
+--- eboot token scan:
+eboot bytes: 6904240 sha256: 38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70
+  b'C:/Program Files/Git' count= 0
+  b'/app0/assets/shaders' count= 1
+  b'C:/dgps4-' count= 1
+  b'C:/' count= 1
+  b'WelsCreateDecoder' count= 0
+  b'PS4 decode hook factory returned null' count= 1
+  b'Wels' count= 0
+  b'OPENH264' count= 2
+  b'OpenH264' count= 4
+magic: 4f153d1d
+--- non-UTF8/odd check done
+RESULT all_match: False

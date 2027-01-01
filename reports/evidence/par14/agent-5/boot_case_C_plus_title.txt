@@ -1,0 +1,17 @@
+ok=false
+reached_title=false
+final_phase=error
+entered_states=boot_checks,loading,boot_notice,boot_logo,error
+ticks=48
+trace_lines=26
+trace_hash=64d1893ede686459
+assets_loaded=12/12
+active_language=en
+ui_language=en
+logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4
+logo_played=true
+save_mode=memory
+save_recovered=false
+save_writes=0
+error_code=MediaPlaybackFailed
+error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: D:/par14-pkg/stage_neg/analysis/video/video_inventory.json

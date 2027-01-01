@@ -1,0 +1,137 @@
+{
+ "schema": "dgps4.par14c.original-vs-port/1",
+ "original_cache_root": "C:/dgps4-cache/original",
+ "original_artifacts": {
+  "exe": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "pak": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+   "bytes": 592471391,
+   "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "ucas": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+   "bytes": 390163568,
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+  },
+  "utoc": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+   "bytes": 849459
+  },
+  "global_ucas": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas",
+   "bytes": 3485872
+  },
+  "global_utoc": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc",
+   "bytes": 842
+  }
+ },
+ "original_boot_markers": {
+  "exe_ascii": {
+   "HasPlayedBootFlow": {
+    "count": 1,
+    "offset": "0x784a058"
+   },
+   "ShouldPlayBootFlow": {
+    "count": 1,
+    "offset": "0x784a480"
+   },
+   "NeedsFirstLanguageSelect": {
+    "count": 1,
+    "offset": "0x79290d0"
+   },
+   "-language": {
+    "count": 2,
+    "offset": "0x807b52e"
+   }
+  },
+  "utoc_ascii": {
+   "Boot.umap": {
+    "count": 1,
+    "offset": "0x9b88c"
+   },
+   "BP_GameMode_Boot": {
+    "count": 1,
+    "offset": "0x8c00a"
+   },
+   "WB_Boot": {
+    "count": 1,
+    "offset": "0xa4cf4"
+   },
+   "WB_LanguageSelect": {
+    "count": 1,
+    "offset": "0x8c199"
+   },
+   "WB_Title": {
+    "count": 2,
+    "offset": "0x8d5e8"
+   },
+   "CS_Title_NewGame": {
+    "count": 1,
+    "offset": "0x910bd"
+   },
+   "T_PRERENDER_OP_EN": {
+    "count": 1,
+    "offset": "0x921c3"
+   }
+  },
+  "cases": {
+   "BCS_BootFlowSubsystem": {
+    "file": "global.ucas",
+    "count": 2,
+    "offset": "0x8ac72"
+   },
+   "BCS_SystemSaveGame": {
+    "file": "global.ucas",
+    "count": 2,
+    "offset": "0x9292c"
+   },
+   "HasPlayedBootFlow": {
+    "file": "global.ucas",
+    "count": 1,
+    "offset": "0x8ac87"
+   }
+  }
+ },
+ "original_logo_movie": {
+  "name": "T_PRERENDER_OP_EN.mp4",
+  "relative": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+  "pak_data_size": 83715183,
+  "category": "Logo",
+  "source": "analysis/video/video_inventory.json (pak sha matches local original pak 5ce71aed...)"
+ },
+ "port_artifacts": {
+  "pkg": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg sha256 c1d9a22a... 2784952320 B",
+  "eboot": {
+   "bytes": 6904240,
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+   "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+   "elf_bytes": 8561560
+  },
+  "boot_pins": {
+   "blueprint_probe": "analysis/gameplay/blueprint_probe.json f65d1295... 119926 B",
+   "title_script": "analysis/gameplay/extracted/event_scripts/title.json f393fbe3... 8457 B",
+   "video_inventory": "analysis/video/video_inventory.json a706f8b9... 491557 B"
+  },
+  "prepared_movies": {
+   "policy": "uniform720",
+   "manifest_sha256": "370f53cf...",
+   "outputs": 85,
+   "resolution": "1280x720",
+   "output_bytes": 118386369,
+   "pack_digest_sha256": "a670e088...",
+   "note": "85/85 files hash-match manifest"
+  }
+ },
+ "comparison": {
+  "format_difference": "Original ships UE 5.8 pak/ucas/utoc cooked content + 151 MB Shipping exe; port ships 6.9 MB PS4 fake PKG with SELF eboot + PFS containing analysis JSON/data/assets/movies.",
+  "boot_contract_difference": "Original boot flow (HasPlayedBootFlow/ShouldPlayBootFlow/NeedsFirstLanguageSelect in exe; Boot.umap/BP_GameMode_Boot/WB_Boot/WB_LanguageSelect/WB_Title/CS_Title_NewGame/T_PRERENDER_OP_EN in utoc/ucas) is UE runtime + cooked content. Port boot slice reads 3 analysis JSON pins (blueprint_probe/title/video_inventory) derived from original assets; these files do not exist in original game.",
+  "logo_parity": "Original Logo movie T_PRERENDER_OP_EN.mp4 is 83,715,183 B in pak; port ships uniform720 transcode(s) (85 videos 118,386,369 B total, 1280x720). Host boot slice verifies manifest metadata and counts play_calls>0; it does not decode MP4. Final PS4 eboot has DG_VIDEO_ENABLE_OPENH264=OFF and PS4 decode hook null.",
+  "crash_fix_relation": "Interim crash defects map to port-internal staging omissions (missing 3 analysis pins, stale manifest, MSYS-mangled shader path); canonical PKG fixes staging content. Console crash-fix equivalence to original behavior remains PENDING (0/12 hardware gates)."
+ },
+ "limits": "No PS4 hardware; original comparison is file/marker/content-pin comparison, not runtime playthrough."
+}

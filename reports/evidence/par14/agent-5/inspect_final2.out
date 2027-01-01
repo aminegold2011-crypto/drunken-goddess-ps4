@@ -1,0 +1,75 @@
+fatal: path 'RELEASE_NOTES.md' does not exist in 'a520f1f1'
+fatal: path 'RELEASE_NOTES.md' does not exist in 'origin/main'
+fatal: path 'docs/RELEASE_NOTES.md' does not exist in 'origin/main'
+fatal: path 'RELEASE_NOTES.md' does not exist in '35e15dee'
+fatal: path 'docs/RELEASE_NOTES.md' does not exist in '35e15dee'
+signoff a520f1f1 16218 fa7b77aa500b231d5324a66973d1498fa477dbea9bfdad4605510ae73662219d
+signoff 4bf6eace 14840 159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696
+signoff 35e15dee 5358 90950afc02a1962726485e38bddbe44ad4312d3ef134221c309d78b917eee71c
+signoff d8d0a25f 5358 90950afc02a1962726485e38bddbe44ad4312d3ef134221c309d78b917eee71c
+notes a520f1f1 RELEASE_NOTES.md MISSING
+notes a520f1f1 docs/RELEASE_NOTES.md 24118 9210c37402c2a47c42360c554322ce5dda054e4fcbfadd572545dd378a09cfdf
+notes origin/main RELEASE_NOTES.md MISSING
+notes origin/main docs/RELEASE_NOTES.md MISSING
+notes 35e15dee RELEASE_NOTES.md MISSING
+notes 35e15dee docs/RELEASE_NOTES.md MISSING
+components {"tree_label":"p95-owner-4bf6eace","generated":"2027-01-01T01:17:33Z","statuses":{"host_build_tests":"FAIL","release_artifacts":"BLOCKED","parity_original":"BLOCKED","no_placeholder":"PASS","device_evaluator_machinery":"PASS","signoff_truth":"PASS","release_pipeline":"PASS","p28_runtime":"BLOCKED","p29_device_markers":"FAIL","p30_release":"BLOCKED","p31_hardware_attempt":"FAIL","p34_performance":"FAIL","docs_claims":"BLOCKED"},"blocker_count":19}
+final_verdict {"generated":"2026-12-30T15:41:38Z","tree":{"head":"df88f5dd0d5d06f03e421d0278679261cf76d727","branch":"agent-2/p85","dirty":false,"error":"","label":"agent-2/p85 final candidate"},"verdict_status":"BLOCKED","exit":2,"blockers":15,"components":{"evidence_integrity":"PASS","host_build_tests":"PASS","release_artifacts":"BLOCKED","parity_original":"BLOCKED","no_placeholder":"FAIL","device_evaluator_machinery":"PASS","signoff_truth":"PASS","release_pipeline":"PASS","p28_runtime":"BLOCKED","p29_device_markers":"PASS","p30_release":"BLOCKED","p31_hardware_attempt":"PASS","p34_performance":"PASS","docs_claims":"BLOCKED"}}
+truth_gate 2027-01-01T01:40:52Z {'root': 'C:\\dgps4-a2\\repo', 'head': '4bf6eace09bed2e67c4a5e47717a58f98bb63a49', 'dirty': True} 159693ab322f15ff3fa6571b83e141d89d787a3c4c1941cec834fd2db96a9696 pending 3
+ORIG targets: [('PUKEY_GODDESS_SHOT_TRICK.exe', 736048), ('Engine/Extras/Redist/en-us/vc_redist.arm64.exe', 11751688), ('Engine/Extras/Redist/en-us/vc_redist.x64.exe', 18569648), ('PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe', 151393064), ('PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.ucas', 3485872), ('PUKEY_GODDESS_SHOT_TRICK/Content/Paks/global.utoc', 842), ('PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak', 592471391), ('PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas', 390163568), ('PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc', 849459)]
+SCAN global.ucas 3485872
+   Boot.umap 0 
+   BP_GameMode_Boot 0 
+   WB_Boot 0 
+   WB_LanguageSelect 0 
+   WB_Title 0 
+   CS_Title_NewGame 0 
+   BCS_BootFlowSubsystem 2 0x8ac72
+   BCS_SystemSaveGame 2 0x9292c
+   HasPlayedBootFlow 1 0x8ac87
+   SaveGames/ 0 
+   T_PRERENDER_OP_EN 0 
+SCAN global.utoc 842
+   Boot.umap 0 
+   BP_GameMode_Boot 0 
+   WB_Boot 0 
+   WB_LanguageSelect 0 
+   WB_Title 0 
+   CS_Title_NewGame 0 
+   BCS_BootFlowSubsystem 0 
+   BCS_SystemSaveGame 0 
+   HasPlayedBootFlow 0 
+   SaveGames/ 0 
+   T_PRERENDER_OP_EN 0 
+SCAN PUKEY_GODDESS_SHOT_TRICK-Windows.ucas 390163568
+   Boot.umap 0 
+   BP_GameMode_Boot 0 
+   WB_Boot 0 
+   WB_LanguageSelect 0 
+   WB_Title 2 0x350c9fe
+   CS_Title_NewGame 2 0x3464a44
+   BCS_BootFlowSubsystem 0 
+   BCS_SystemSaveGame 0 
+   HasPlayedBootFlow 0 
+   SaveGames/ 0 
+   T_PRERENDER_OP_EN 3 0x3464d37
+SCAN PUKEY_GODDESS_SHOT_TRICK-Windows.utoc 849459
+   Boot.umap 1 0x9b88c
+   BP_GameMode_Boot 1 0x8c00a
+   WB_Boot 1 0xa4cf4
+   WB_LanguageSelect 1 0x8c199
+   WB_Title 2 0x8d5e8
+   CS_Title_NewGame 1 0x910bd
+   BCS_BootFlowSubsystem 0 
+   BCS_SystemSaveGame 0 
+   HasPlayedBootFlow 0 
+   SaveGames/ 0 
+   T_PRERENDER_OP_EN 1 0x921c3
+SCAN EXE 151393064 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+   HasPlayedBootFlow 1 0x784a058
+   ShouldPlayBootFlow 1 0x784a480
+   NeedsFirstLanguageSelect 1 0x79290d0
+   SaveGames/ 0 
+   -NoEOS 0 
+   -language 2 0x807b52e
+   T_PRERENDER_OP_EN 0 
