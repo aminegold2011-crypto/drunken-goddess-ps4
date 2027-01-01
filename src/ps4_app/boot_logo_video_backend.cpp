@@ -23,8 +23,10 @@ std::string catalogKeyFromUri(const std::string& uri) {
 }  // namespace
 
 VideoServiceBootLogoBackend::VideoServiceBootLogoBackend(
-    dg::runtime::VideoService& service, PreloadFn preload)
-    : service_(&service), preload_(std::move(preload)) {}
+    dg::runtime::VideoService& service, PreloadFn preload, TickFn tick)
+    : service_(&service),
+      preload_(std::move(preload)),
+      tick_(std::move(tick)) {}
 
 bool VideoServiceBootLogoBackend::start(const std::string& variant,
                                         const std::string& uri,
@@ -94,7 +96,22 @@ dg::gameplay::boot::BootMediaStatus VideoServiceBootLogoBackend::update(
     setError(error, "boot logo backend: update without active playback");
     return dg::gameplay::boot::BootMediaStatus::Failed;
   }
-  (void)service_->update(dt > 0.0 ? dt : 0.0);
+  const double step = dt > 0.0 ? dt : 0.0;
+  if (tick_) {
+    // The presentation hook owns the per-tick service.update(dt) + present
+    // step; never update the shared service twice for one logo tick.
+    std::string tick_error;
+    if (!tick_(step, &tick_error)) {
+      setError(error, tick_error.empty()
+                          ? "boot logo backend: present tick failed"
+                          : tick_error);
+      (void)service_->stop();
+      active_ = false;
+      return dg::gameplay::boot::BootMediaStatus::Failed;
+    }
+  } else {
+    (void)service_->update(step);
+  }
   double duration = service_->durationSeconds();
   if (!(duration > 0.0)) duration = fallback_duration_;
   if (elapsed_seconds != nullptr) *elapsed_seconds = service_->positionSeconds();

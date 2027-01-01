@@ -983,6 +983,35 @@ bool Ps4RuntimePorts::playBootLogo(std::string_view variant,
   return playMovie(key, error);
 }
 
+bool Ps4RuntimePorts::tickBootVideo(double deltaSeconds, std::string* error) {
+  if (!impl_->presentation) {
+    if (impl_->video) {
+      (void)impl_->video->update(deltaSeconds);
+      return true;
+    }
+    if (error != nullptr) {
+      *error = "boot video tick: video service is not initialized";
+    }
+    return false;
+  }
+  // Boot-phase presentation uses an empty overlay: the synchronous boot slice
+  // runs inside RuntimeEngine::start(), so the ports overlay_callback (which
+  // drives engine.tick()/input flow) must not be re-entered here. The logo is
+  // presented as clear + movie; the title/UI overlay is drawn by the first
+  // pumped frames once RuntimeFacade::pump() starts.
+  const dg::runtime::Ps4VideoPresentationTick tick =
+      impl_->presentation->tick(
+          deltaSeconds, dg::render::ps4::Ps4VideoOverlayCallback{});
+  if (!tick.ok) {
+    if (error != nullptr) {
+      *error = tick.error.empty() ? "boot video presentation failed"
+                                  : tick.error;
+    }
+    return false;
+  }
+  return true;
+}
+
 bool Ps4RuntimePorts::stopMovie() {
   if (!impl_->video) {
     return false;

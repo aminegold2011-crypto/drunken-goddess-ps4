@@ -518,6 +518,14 @@ int main(int argc, char** argv) {
                                                   std::string* error) {
     return ports.preloadMovie(key, error);
   };
+  // fix05 F1 (agent-33): the localized boot logo must reach the display while
+  // RuntimeEngine::start() runs the synchronous boot slice. Every boot-logo
+  // tick advances the shared service and presents through the unified
+  // presenter with a boot-safe overlay (no engine.tick re-entry).
+  engine.config().shared_video_tick = [&ports](double deltaSeconds,
+                                               std::string* error) {
+    return ports.tickBootVideo(deltaSeconds, error);
+  };
 
   // Bind/initialize the recovered runtime modules. Fail-fast: a missing
   // bundle/font/data input leaves engine.initialized() false and stops here.
