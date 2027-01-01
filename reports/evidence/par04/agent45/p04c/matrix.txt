@@ -1,0 +1,137 @@
+slice files: 59
+
+=== slice pairwise status ===
+cand vs p87head: same=44 diff=15 missing_in_target=0 missing_in_cand=0
+cand vs 5ad   : same=58 diff=1 missing_in_target=0 missing_in_cand=0
+cand vs cand  : same=59 diff=0 missing_in_target=0 missing_in_cand=0
+cand vs 393   : same=58 diff=1 missing_in_target=0 missing_in_cand=0
+cand vs 4bf   : same=59 diff=0 missing_in_target=0 missing_in_cand=0
+cand vs 7fb   : same=56 diff=3 missing_in_target=0 missing_in_cand=0
+cand vs tag   : same=0 diff=13 missing_in_target=46 missing_in_cand=0
+cand vs main  : same=0 diff=13 missing_in_target=46 missing_in_cand=0
+cand vs a900  : same=3 diff=38 missing_in_target=18 missing_in_cand=0
+
+=== 5ad vs cand full diff ===
+changed files: 98
+intersection with 59-file p87 slice: 1 ['tests/test_bar_runtime.cpp']
+5ad p87 files identical to cand: 58 / 59
+
+=== p87 head vs cand slice ===
+same=44 diff=15 missing_only_in_cand=0
+DIFF vs p87 head files:
+   analysis/gameplay/p16_agent57_cleanroom_inventory.json
+   analysis/gameplay/r15_full_round_trace.txt
+   docs/gameplay/session_controller.md
+   src/gameplay/CMakeLists.txt
+   src/gameplay/bar_rules.cpp
+   src/gameplay/bar_rules.h
+   src/gameplay/main_game_session.cpp
+   src/gameplay/main_game_session.h
+   tests/gameplay/CMakeLists.txt
+   tests/gameplay/p16_agent37_fam_session_test.cpp
+   tests/gameplay/test_main_game_session_flow.cpp
+   tests/gameplay/test_main_game_session_results.cpp
+   tests/gameplay/test_main_game_session_scenario.cpp
+   tests/test_bar_rules.cpp
+   tests/test_bar_runtime.cpp
+
+=== added vs modified in slice (git diff --name-status c108c543e0 385fbe40) ===
+A: 23 M: 36
+  added    p87head vs 5ad : same=23 diff=0 missing=0
+  added    p87head vs cand: same=23 diff=0 missing=0
+  added    p87head vs tag : same=0 diff=0 missing=23
+  added    p87head vs main: same=0 diff=0 missing=23
+  modified p87head vs 5ad : same=21 diff=15 missing=0
+  modified p87head vs cand: same=21 diff=15 missing=0
+  modified p87head vs tag : same=0 diff=13 missing=23
+  modified p87head vs main: same=0 diff=13 missing=23
+
+=== tag vs cand full tree count ===
+tag..cand changed files: 1556
+tag vs cand slice: same=0 diff=13 missing_in_tag=46 missing_in_cand=0
+
+=== r15 trace stats ===
+a900     bytes=31956 sha256=6100d6d0c920eed9bab6f8609f7510b27f18146237ee8326ca44c5e3a7d80131 short=6100d6d0c920eed9 lines=551 digit_pipe=547 blob=255658021c67
+p87head  bytes=32051 sha256=ea2158b1ed443ed02b9d166510910140cc65ff828702a4eecdde4127d9c7f759 short=ea2158b1ed443ed0 lines=552 digit_pipe=548 blob=97f63e8ee9be
+534      bytes=33305 sha256=67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2 short=67354120b0b0a0e0 lines=564 digit_pipe=560 blob=38b2493e8f32
+5ad      bytes=33305 sha256=67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2 short=67354120b0b0a0e0 lines=564 digit_pipe=560 blob=38b2493e8f32
+cand     bytes=33305 sha256=67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2 short=67354120b0b0a0e0 lines=564 digit_pipe=560 blob=38b2493e8f32
+7fb      bytes=33305 sha256=67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2 short=67354120b0b0a0e0 lines=564 digit_pipe=560 blob=38b2493e8f32
+tag      bytes=31960 sha256=8baf9e78cb7bc41d37952c941bef18e71cf0486fef365056543ba27476cce5aa short=8baf9e78cb7bc41d lines=551 digit_pipe=547 blob=7ce0b7796a0c
+main     bytes=31960 sha256=8baf9e78cb7bc41d37952c941bef18e71cf0486fef365056543ba27476cce5aa short=8baf9e78cb7bc41d lines=551 digit_pipe=547 blob=7ce0b7796a0c
+
+=== trace first/last lines candidate ===
+first 2: ['scenario=full_round', '1|1|map_enter|MapEntry|options=From=NewGame?']
+last 2: ['states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver', 'hash=be9a6e1aeb039f74']
+
+=== parentage / ancestry ===
+--- p87head: 385fbe40a29e99262612b801a440b06528920ec8
+c90237eecbb83e6a16399494e7c211f5ff5dc81f
+2026-12-30 19:31:37 +0000
+p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-0002 x3 gauge, 160/160 ctest, helper verification evidence, explicit gaps)
+--- 5ad: 5ad3c14af19980e608cbaf7f840f82773c52d967
+534cdf2869e8dab7e706a7f42fc43d7362542e3c
+2027-01-01 00:06:11 +0000
+p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED
+--- cand: 2c594d427ecd8ce812937b0572227aa940326d69
+4bf6eace09bed2e67c4a5e47717a58f98bb63a49
+2027-01-01 01:51:16 +0000
+p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
+--- 393: 393df311c31d61910f020ac22d059e5ecaea4d24
+110606d3cd3694fe28aedde14194d5bd67fa72ce
+2027-01-01 00:55:18 +0000
+p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)
+--- 4bf: 4bf6eace09bed2e67c4a5e47717a58f98bb63a49
+ef073ce9af75d4100c065b7c7fddcd918b190722
+2027-01-01 01:17:13 +0000
+p95 owner: refresh claim reconciliation pins, truthful release_signoff/signoff docs (BLOCKED, 12/12 console PENDING), gameplay docs pins, and p95 report draft
+--- 7fb: 7fbce423ac8fcf804cc7fcaa832cff859052bac0
+525822495dbf3dfd8df1c592bace589232f43139 b713d4efb9eb3b3c185477444c264138dae6fd9a
+2027-01-01 00:30:24 +0000
+p93 helper a19: integrate p16 post-closure delta (b713d4ef) onto canonical p95+p87 tree (U10 overflow fix per exe 0x144e08170, U11/U18/U19 native search rules, agent-6 1284-check parity, agent-15 provenance)
+--- tag: 35e15deebadc136b9ad76ed51be3d407c6d2afa2
+a8fc9f2a99a2a44a6eb0f12235395ec40e551abf
+2027-01-01 00:59:59 +0000
+p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report
+--- main: eb38eb2d671d5b76367386ca4295f88bed61cb78
+71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97
+2027-01-01 02:04:41 +0000
+Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
+is p87head ancestor of 5ad? True
+is p87head ancestor of cand? True
+is 5ad ancestor of cand? True
+is 5ad ancestor of tag? False
+is p87head ancestor of tag? False
+is p87head ancestor of main? False
+is cand ancestor of main? False
+is 7fb ancestor of cand? False
+is tag ancestor of cand? False
+is 393 ancestor of cand? True
+is 534 ancestor of 5ad? True
+
+=== 534 merge parents diff vs p87head trace ===
+534 parents: a900566a502579624460917ada274978ec62195b 385fbe40a29e99262612b801a440b06528920ec8
+
+=== candidate tool pin search ===
+tools/gameplay/p87_fam_level_conformance.py old-levels-hash hits: [(72, 'a5c8bc3e6fb6')]
+tools/gameplay/p87_agent43_level_state_vectors.py old-levels-hash hits: [(82, 'a5c8bc3e6fb6')]
+tools/rev/p87_agent57_level_cost_native.py old-levels-hash hits: [(134, 'a5c8bc3e6fb6')]
+tools/gameplay/p87_agent1_state_contract_verify.py old-levels-hash hits: []
+tools/gameplay/p87_agent41_verify.py old-levels-hash hits: []
+tools/rev/p87_agent39_level_cost_native.py old-levels-hash hits: []
+tools/rev/p87_agent11_level_cost_probe.py old-levels-hash hits: []
+
+=== current candidate hashes of pinned files ===
+data/gameplay/levels.json: 51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e
+src/gameplay/fam_skill_runtime.cpp: 7250f83098609a5bb3d7a7050c66dbadef8b63c9b3e2a6b6441ff5e9bc6b2f3b
+src/gameplay/fam_skill_runtime.h: 309e3f65a1d7d22427feeb88dfe6bc4c125c38490a0d41c2bbc176599f902d51
+src/gameplay/fam_skill_runtime_data.inc: 5adf18c1fe84c0558a1f17005d7f5ff4cb8d4a11235dfeca871c1e4fc0879e65
+tools/gameplay/fam_runtime_model.py: 3da815c5bb823ea73028768fb84650d978d0e2ae779caf1a04e45544276bba0b
+analysis/gameplay/fam_runtime_recovered.json: cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8
+CMakeLists.txt: 53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327
+src/gameplay/CMakeLists.txt: 6c77e7524b29a3f998cb58cf0eb34862c2a3f8cbe5c81a777a4743f1d488a018
+src/gameplay/main_game_session.cpp: 86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f
+src/gameplay/main_game_session.h: cbeb9294fbc7f218f194d611f24d91345a84b40ea853983a22a8fc801d31c024
+tests/gameplay/CMakeLists.txt: f02f84501dd1a61dd65a553563ab99c544a5b33771ca3707ecb9c03ef2c97f71
+src/gameplay/p87_agent43_fam_level_state.cpp: e46df6a04c39438cff26ee54f142f749c7a0e437835833b2591c0387989191c7
+src/gameplay/p87_agent43_fam_level_state.h: 19b9cac0db382f5b3769b5860c34d14260fd570f13294a288c6eeec40f24376f

@@ -1,0 +1,56 @@
+
+=== agent-1 origin/agent-1/help-p87 tip=38884212b9 merge-base(p87)=168298e0f4 ===
+commits since merge-base:
+    38884212 p87 helper agent-1: independent state-contract verifier + evidence (raw/dossier/C++ catalog 998 checks, 5192 state rows, 4948 model parity, 3800 invari
+changed files since merge-base: 3
+  A  analysis/gameplay/p87_agent1_state_contract_evidence.json  h=deba3b0146 p87=deba3b0146 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  reports/helpers/p87-agent-1.md  h=022f3050be p87=022f3050be IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  tools/gameplay/p87_agent1_state_contract_verify.py  h=8b5c1fcacb p87=8b5c1fcacb IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+
+=== agent-11 origin/agent-11/help-p87 tip=1757ef83be merge-base(p87)=c108c543e0 ===
+commits since merge-base:
+    1757ef83 p87 helper: Fam level/round conformance + independent static level/cost probe
+changed files since merge-base: 5
+  A  analysis/gameplay/p87_agent11_level_cost_disasm.json  h=c3b45b82b0 p87=c3b45b82b0 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  analysis/gameplay/p87_fam_level_conformance.json  h=90fbe2d3cf p87=6ab01ff221 DIFFERS_IN_P87_HEAD cand:==p87head
+  A  reports/helpers/p87-agent-11.md  h=a6546decae p87=a6546decae IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  tools/gameplay/p87_fam_level_conformance.py  h=340199435f p87=b5c0f0c14f DIFFERS_IN_P87_HEAD cand:==p87head
+  A  tools/rev/p87_agent11_level_cost_probe.py  h=d2b22cb009 p87=d2b22cb009 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+
+=== agent-39 origin/agent-39/help-p87 tip=82ff767267 merge-base(p87)=c108c543e0 ===
+commits since merge-base:
+    82ff7672 p87 helper agent-39: native Unicorn verification of FAM level/round/cost bodies (875 vectors, 0 mismatches)
+changed files since merge-base: 3
+  A  analysis/gameplay/p87_agent39_level_cost_native.json  h=f337c2ec67 p87=1c9395f1e9 DIFFERS_IN_P87_HEAD cand:==p87head
+  A  reports/helpers/p87-agent-39.md  h=65c265c434 p87=65c265c434 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  tools/rev/p87_agent39_level_cost_native.py  h=b70c035161 p87=b70c035161 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+
+=== agent-41 origin/agent-41/help-p87 tip=f7585ba35f merge-base(p87)=4f5336df57 ===
+commits since merge-base:
+    f7585ba3 p87 helper agent-41: verify owner 4f5336df D1/D2 fixes, add independent D1 no-store oracle, update report
+    af8b5340 Merge remote-tracking branch 'refs/remotes/origin/agent-50/p87' into agent-41/help-p87
+    5d58192d p87 helper agent-41: independent level-data/adapter verifier, legacy bar:: Fam audit, baseline verification report
+changed files since merge-base: 2
+  M  reports/helpers/p87-agent-41.md  h=da559ab74f p87=da559ab74f IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  M  tools/gameplay/p87_agent41_verify.py  h=77d4201d2a p87=ee2ac5e937 DIFFERS_IN_P87_HEAD cand:==p87head
+
+=== agent-43 origin/agent-43/help-p87 tip=8048dae864 merge-base(p87)=4f5336df57 ===
+commits since merge-base:
+    8048dae8 p87 agent-43: merge owner 4f5336df (D1/D2), refresh dossier pin/D1 parity check (4075 checks pass), report update
+    08c81457 Merge remote-tracking branch 'origin/agent-50/p87' into agent-43/help-p87
+    d0e7fec5 p87 agent-43: additive level/round/cost runtime state module, 720-vector generator/JSON, standalone conformance test (4075 checks pass), report
+changed files since merge-base: 6
+  A  analysis/gameplay/p87_agent43_level_state_vectors.json  h=888c0ce144 p87=888c0ce144 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  reports/helpers/p87-agent-43.md  h=eca632172f p87=eca632172f IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  src/gameplay/p87_agent43_fam_level_state.cpp  h=b543bd5e9f p87=b543bd5e9f IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  src/gameplay/p87_agent43_fam_level_state.h  h=bc63d17012 p87=bc63d17012 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  tests/gameplay/p87_agent43_fam_level_state_test.cpp  h=a900f2d99f p87=a900f2d99f IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  tools/gameplay/p87_agent43_level_state_vectors.py  h=84e4c7c142 p87=84e4c7c142 IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+
+=== agent-57 origin/agent-57/help-p87 tip=fe4db292eb merge-base(p87)=4f5336df57 ===
+commits since merge-base:
+    fe4db292 p87 helper agent-57: real-exe Unicorn level/cost native vectors (1226 checks) + C++ parity report
+changed files since merge-base: 3
+  A  analysis/gameplay/p87_agent57_level_cost_native.json  h=0eea43db9a p87=0eea43db9a IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  reports/helpers/p87-agent-57.md  h=dc726500eb p87=dc726500eb IDENTICAL_IN_P87_HEAD cand:IDENTICAL
+  A  tools/rev/p87_agent57_level_cost_native.py  h=4d3a5c619c p87=4d3a5c619c IDENTICAL_IN_P87_HEAD cand:IDENTICAL

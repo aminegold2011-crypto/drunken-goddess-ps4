@@ -1,0 +1,351 @@
+p87 slice base (merge-base with main): 6ed57abf0d
+p87 owner branch commits since base: 89
+  4cf126735a 2026-12-30 10:53:07 +0000 FLEET {"agent":38,"note":"auto-joined active task from board next","role":"helper","status":"active"
+  0b1f53703f 2026-12-30 11:02:01 +0000 p16: integrate recovered p06/p07/p08/p14 artifacts (specs, vectors, parity harness)
+  98a841309d 2026-12-30 11:13:31 +0000 merge p16 owner base 0b1f537
+  c09d52a552 2026-12-30 11:28:16 +0000 p16 scoring: recovered p07 runtime + 408-vector conformance + U16 choice integration
+  47a7cdbfb6 2026-12-30 11:30:40 +0000 p16 owner: add retry_text_hidden policy hook and recovered GetRetryOpenLevelOptions default
+  8d90785196 2026-12-30 11:34:11 +0000 p16 owner: wire retry hide hook, recover G10 options default, update r15 goldens
+  5824b97f63 2026-12-30 11:36:17 +0000 p16 agent-5: independent scoring conformance harness, 72 spec-derived edge vectors, 408+72 PASS
+  12b9764d9d 2026-12-30 11:37:37 +0000 Merge remote-tracking branch 'origin/agent-5/help-p16' into agent-60/p16
+  2a0b3a4e80 2026-12-30 11:37:47 +0000 p16 agent-15: recovered p08 Fam skill runtime, 136-vector C++/Python parity, manifest/cut-in integra
+  ed9a4ca7d2 2026-12-30 11:41:55 +0000 p16 result-screen UI recovered composition + vector conformance
+  f6003b7db1 2026-12-30 11:44:46 +0000 Merge remote-tracking branch 'origin/agent-15/help-p16' into agent-59/help-p16
+  5c1fcbfeca 2026-12-30 11:45:03 +0000 p16 parity extension: synthetic recovered-model traces/replays + host hook runner/harness with verif
+  edff161d58 2026-12-30 11:45:56 +0000 p16 agent-4 helper: result-UI oracle/vectors/static audit + p07 LP VA and Overkill tick findings
+  41efebb54f 2026-12-30 11:48:56 +0000 p16 helper slice 8: clean-room/placeholder audit tool, baseline inventory (231 findings), tests and 
+  bf25d91e53 2026-12-30 11:51:15 +0000 Merge agent-15 FAM runtime (p08) into agent-60/p16
+  7fc5446314 2026-12-30 11:51:19 +0000 Merge agent-48 result-screen UI recovered composition into agent-60/p16
+  1f1b9a84b1 2026-12-30 11:51:22 +0000 Merge agent-57 clean-room/placeholder audit into agent-60/p16
+  aa13d15a88 2026-12-30 11:51:29 +0000 Merge agent-4 result-UI audit/oracle into agent-60/p16
+  54deeb211b 2026-12-30 11:51:32 +0000 Merge agent-38 p14 parity extension into agent-60/p16
+  283d1b3881 2026-12-30 11:55:23 +0000 WIP p16 search recovered rules: native APIs + p06 vectors (40/40); runtime alignment in progress
+  788e0d2f9e 2026-12-30 12:03:50 +0000 Independent search conformance harness, audits, frozen native + 160 extra vectors; 200/200 against a
+  db7c98265e 2026-12-30 12:04:16 +0000 p16 agent-4 follow-up: crosscheck agent-48 recovered_result_composition + native test vector alignme
+  fa34f767a3 2026-12-30 12:07:36 +0000 p16: fix p07 LP fallback VA (0x14793caf0) and Overkill tick native SSE semantics; integrate helper b
+  da7f6d433b 2026-12-30 12:07:47 +0000 p16 helper agent-47: fix p07 LP fallback VA + Overkill tick native SSE/double/NaN + 6 H9 vectors, pr
+  91de56330d 2026-12-30 12:10:20 +0000 Merge agent-47 p07 native SSE fix + exe probe into agent-60/p16 (supersedes minimal fix; p07 414 vec
+  a6722fc82e 2026-12-30 12:10:59 +0000 Merge agent-4 follow-up: a48 crosscheck, native f32 defaults, 414-vector oracle alignment
+  256b1821d8 2026-12-30 12:11:11 +0000 Merge agent-51 independent search conformance harness (200/200 on agent-1 native API; guarded CMake 
+  9736a22330 2026-12-30 12:12:09 +0000 p16 agent-7: independent result-UI oracle crosscheck + native SSE/double/NaN fixes
+  619eb12be9 2026-12-30 12:15:55 +0000 FAM provenance audit + independent edge/negative-control conformance (275 vectors, 29 known-open nat
+  ced0cd6516 2026-12-30 12:16:25 +0000 Merge agent-7 result-UI native SSE/double fixes; align agent-48 test to 414 native p07 vectors + NaN
+  95050e4282 2026-12-30 12:18:43 +0000 Merge agent-59 FAM provenance audit + independent edge conformance harness (275 vectors)
+  5e0828a353 2026-12-30 12:20:14 +0000 p16 agent-52: chunk generated scoring recovered-data raw literals for MSVC C2026 + audit tool, 20 te
+  b349e00731 2026-12-30 12:22:04 +0000 Parity host test: compile all present recovered runtime impls (fixes 2/36 host test failures)
+  e4d3c2cbdc 2026-12-30 12:22:09 +0000 Merge agent-52 MSVC C2026 generated literal chunking + 20 literal guard tests
+  4f3db381ba 2026-12-30 12:22:15 +0000 p16 agent-32: native-exact FAM CostScaler + GetCurrentFamAlcoholMax, 867 real-exe vectors conformanc
+  d81bf5766b 2026-12-30 12:23:53 +0000 Merge agent-32 native-exact FAM CostScaler + GetCurrentFamAlcoholMax + 867 real-exe conformance vect
+  aa9c3d3c47 2026-12-30 12:24:09 +0000 p16 agent-32: real-exe FAM native fixes (alcohol_max, cost_scaler), 867-vector Unicorn conformance h
+  aa09590df4 2026-12-30 12:25:35 +0000 p16 agent-32: restore full helper report (gcc/negative-control/agent-38 parity notes)
+  508fd51589 2026-12-30 12:28:26 +0000 Refresh agent-57 recovered dossier pins after p07 414-vector and p08 native FAM merges
+  bdf359f36d 2026-12-30 12:28:26 +0000 Merge agent-32 restored helper report
+  bbd630f141 2026-12-30 12:29:04 +0000 r03 gameplay rules: rebind Fam WeightScaling to recovered p08 0x144ded240 formula, update model comm
+  b8cf9bfc95 2026-12-30 12:29:33 +0000 p16 search: reconcile runtime + tests with recovered p06 rules, refresh docs/conformance anchors, re
+  82e08c7f70 2026-12-30 12:31:57 +0000 Merge agent-1 recovered p06 search_collection native API + reconciled search_runtime/tests/docs
+  4b939a55c7 2026-12-30 12:32:02 +0000 Merge agent-34 r03 rules Fam WeightScaling recovered p08 rebind + 10 vectors
+  3ea13d8c06 2026-12-30 12:35:28 +0000 p16 search follow-up: refresh host probe/observations (schema /2) and conformance harness to recover
+  16b61657f1 2026-12-30 12:36:15 +0000 p16 agent-29: independent real-exe search vectors (88) + strict conformance adapter
+  117d6b537a 2026-12-30 12:37:44 +0000 Merge agent-1 p06 host observations regeneration + 10 recovered-host conformance checks
+  5e517b55e6 2026-12-30 12:38:51 +0000 Merge agent-29 independent Unicorn p06 search verification + strict conformance adapter (66/73, 7 kn
+  1bf630faa2 2026-12-30 12:44:53 +0000 p16 parity host: bind search_flow to recovered search runtime + refresh agent-32 FAM corpus/pins
+  1e49c53613 2026-12-30 12:47:04 +0000 Merge agent-50 p14 parity: real search host binding + regenerated FAM golden/manifest pins
+  4ee7e6f783 2026-12-30 12:48:09 +0000 p16 agent-46: close C02/B01 eligibility+special-drink gate and C09/B03 FixedSeed source with p16_age
+  fd9d638824 2026-12-30 12:49:16 +0000 Merge agent-46 search eligibility gate C02/B01 + C09 FixedSeed source + final-level shortcut vectors
+  ad56cea35c 2026-12-30 12:52:56 +0000 p16 agent-46: record independent agent-29 real-body cross-check (49/49 eligibility + 15/15 dedup) in
+  1f5b02e2fe 2026-12-30 12:56:46 +0000 p16 agent-12: recovered-Fam session adapter default path + cooked L1-L5 decks + refreshed goldens/te
+  eed9761fde 2026-12-30 12:56:58 +0000 p16 owner: wire agent-29 strict eligibility adapter (73/73) and update agent-51 extra vectors/B01 do
+  82049320af 2026-12-30 13:00:54 +0000 Merge remote-tracking branch 'origin/agent-12/help-p16' into agent-60/p16
+  4c5712bc92 2026-12-30 13:06:37 +0000 p16 agent-53: standalone conformance for 15 CountUnlockedSpecialDrinks real-exe vectors via native_c
+  84a6a527fe 2026-12-30 13:09:44 +0000 p16 agent-56: independent conformance matrix + residual gap audit at owner 8204932
+  9c419810b2 2026-12-30 13:12:32 +0000 p16 agent-53 follow-up: route 15 CountUnlockedSpecialDrinks vectors through native_count_unique_spec
+  e38744ff84 2026-12-30 13:12:56 +0000 Merge agent-53 p16 count-drinks strict 88/88 conformance
+  6da4ff14ce 2026-12-30 13:13:00 +0000 Merge agent-56 p16 independent conformance matrix + residual gap audit
+  8b6596182a 2026-12-30 13:13:00 +0000 Merge agent-46 p16 helper report cross-check note
+  e9bfca6200 2026-12-30 13:13:48 +0000 p16 owner: merge agent-53 strict 88/88 + agent-56 gap audit; refresh agent-52 count and agent-59 dos
+  7c03296aad 2026-12-30 13:17:31 +0000 p16 agent-2: recovered native search placement bridge (catalog -> NativeDrawSpot + CDO level data, W
+  7458cbd595 2026-12-30 13:17:36 +0000 p16 helper: independent verification of owner head 8204932 (p07 414/414, agent-5 486/486, agent-29 s
+  29b246893a 2026-12-30 13:22:38 +0000 p16 agent-10: recover B_LP_START initial LP (StartNewGameWithDifficulty -> level 1, LP=MaxLP=0) with
+  38c5994fc6 2026-12-30 13:24:09 +0000 Merge agent-2 p16 recovered native search placement bridge + 6/6 tests
+  6ac0311f69 2026-12-30 13:24:10 +0000 Merge agent-44 p16 independent verification report
+  bae56f2b2b 2026-12-30 13:27:35 +0000 Merge agent-10 p16 B_LP_START evidence/probe (level 1, LP=MaxLP=0)
+  e7fc42ca63 2026-12-30 13:29:31 +0000 p16 agent-45: resolve B_SIGNED_ASNUMBER - U18 MakeSignedNumberText default-culture comma grouping (p
+  9ba874b4cc 2026-12-30 13:30:07 +0000 recovered FAM session gauge/Femme/reroll adapter + tests (680 equiv checks, ctest 155/155)
+  ea594b15b1 2026-12-30 13:33:15 +0000 Merge agent-37 p16 recovered FAM session gauge/Femme/reroll adapter + tests
+  8cc02f7e30 2026-12-30 13:38:19 +0000 p16 owner: classify recovered-slice caveat comments in agent-57 generic sweep (0 unclassified at ea5
+  86561d96d1 2026-12-30 13:40:40 +0000 p16 agent-39: recover BCS_GameLevelDataAsset draw defaults and interact enum mapping
+  744fa9d765 2026-12-30 13:41:46 +0000 Merge agent-39 p16 BCS_GameLevelDataAsset draw defaults + interact enum spot mapping
+  260dd2fd6f 2026-12-30 13:42:51 +0000 p16 agent-45: register signed-number test in ctest and add C++ runtime grouping boundary assertions
+  cfd1a523d8 2026-12-30 13:43:04 +0000 p16 owner: wire recovered enum spot map + cooked level defaults into placement bridge; make agent-39
+  5138768b85 2026-12-30 13:43:27 +0000 p16 agent-45 helper: resolve B_SIGNED_ASNUMBER / U18 MakeSignedNumberText default-culture comma grou
+  cebe54f99f 2026-12-30 13:44:34 +0000 Merge agent-45 p16 U18 MakeSignedNumberText grouping resolution (B_SIGNED_ASNUMBER)
+  b6fd9a2fa4 2026-12-30 13:52:30 +0000 p16 owner: apply agent-10 B_LP_START resolution (H5/U05 resolved, 88 fingerprints), correct roundpd 
+  c108c543e0 2026-12-30 14:56:20 +0000 p16 agent-21: fix p08 Femme rule erratum and refresh dependent pins
+  8fccbe9402 2026-12-30 18:00:15 +0000 p87 helper: Fam level/round conformance + independent static level/cost probe
+  b097d7f947 2026-12-30 18:06:11 +0000 p87 helper agent-41: independent level-data/adapter verifier, legacy bar:: Fam audit, baseline verif
+  04095f6751 2026-12-30 18:09:14 +0000 p87 owner: fix D1 GetRerollCost cache no-store + D2 InternalLevel erratum, refresh pins/vectors
+  4f5336df57 2026-12-30 18:13:39 +0000 p87 owner: align agent59 edge oracle/vectors with D1 native GetRerollCost no-store
+  168298e0f4 2026-12-30 18:59:13 +0000 p87 owner: wire recovered level/round/cost runtime state into main_game_session (p87_agent43 module,
+  0e191f1c62 2026-12-30 19:27:08 +0000 p87 owner: rule-0002 x3 gauge multiplier (native MultiplyGlassAlcohol 0x144dd4630/+0x638), integrate
+  c90237eecb 2026-12-30 19:30:43 +0000 p87 owner: update a41 verifier gauge oracle for rule-0002 x3 (native 11744 vectors/140 assertions/0 
+  385fbe40a2 2026-12-30 19:31:37 +0000 p87 owner: final report reports/tasks/p87.md (recovered Fam/skill rules + level/cost wiring, rule-00
+
+p87 net changed files vs base: 258
+   M	.github/workflows/build-host.yml
+   A	analysis/gameplay/fam_runtime_probe.json
+   A	analysis/gameplay/fam_runtime_recovered.json
+   A	analysis/gameplay/p06_agent50_conformance_vectors.json
+   A	analysis/gameplay/p06_agent50_host_observations.json
+   A	analysis/gameplay/p06_agent50_owner_patch_payload.json
+   A	analysis/gameplay/p06_search_rules_vectors.json
+   A	analysis/gameplay/p16_agent10_lp_start_evidence.json
+   A	analysis/gameplay/p16_agent32_fam_exe_vectors.json
+   A	analysis/gameplay/p16_agent39_level_data_evidence.json
+   A	analysis/gameplay/p16_agent45_signed_number_probe.json
+   A	analysis/gameplay/p16_agent46_c02_c09_vectors.json
+   A	analysis/gameplay/p16_agent47_scoring_exe_probe.json
+   A	analysis/gameplay/p16_agent4_result_ui_vectors.json
+   A	analysis/gameplay/p16_agent51_extra_vectors.json
+   A	analysis/gameplay/p16_agent51_native_vectors.json
+   A	analysis/gameplay/p16_agent56_conformance_matrix.json
+   A	analysis/gameplay/p16_agent56_gap_audit.json
+   A	analysis/gameplay/p16_agent57_cleanroom_inventory.json
+   A	analysis/gameplay/p16_agent59_fam_conformance.jsonl
+   A	analysis/gameplay/p16_agent59_fam_data_audit.json
+   A	analysis/gameplay/p16_agent59_fam_edge_vectors.json
+   A	analysis/gameplay/p16_agent59_fam_native_evidence.json
+   A	analysis/gameplay/p16_agent5_extra_vectors.json
+   A	analysis/gameplay/p87_agent11_level_cost_disasm.json
+   A	analysis/gameplay/p87_agent1_state_contract_evidence.json
+   A	analysis/gameplay/p87_agent39_level_cost_native.json
+   A	analysis/gameplay/p87_agent43_level_state_vectors.json
+   A	analysis/gameplay/p87_agent57_level_cost_native.json
+   A	analysis/gameplay/p87_fam_level_conformance.json
+   M	analysis/gameplay/r15_full_round_trace.txt
+   A	analysis/gameplay/scoring_recovered.json
+   A	analysis/gameplay/scoring_vectors.json
+   A	analysis/gameplay/search_rules_recovered.json
+   A	analysis/rev/p06_search_rules_probe.json
+   A	analysis/rev/p16_agent29_search_vectors.json
+   A	docs/gameplay/fam_runtime_recovered.md
+   A	docs/gameplay/p06_agent50_conformance_audit.md
+   A	docs/gameplay/p16_agent51_search_conformance.md
+   A	docs/gameplay/p16_agent57_cleanroom_audit.md
+   A	docs/gameplay/scoring_recovered.md
+   A	docs/gameplay/search_rules_recovered.md
+   M	docs/gameplay/search_runtime.md
+   M	docs/gameplay/session_controller.md
+   A	docs/parity.md
+   A	reports/helpers/p16-agent-1.md
+   A	reports/helpers/p16-agent-10.md
+   A	reports/helpers/p16-agent-12.md
+   A	reports/helpers/p16-agent-15.md
+   A	reports/helpers/p16-agent-2.md
+   A	reports/helpers/p16-agent-21.md
+   A	reports/helpers/p16-agent-29.md
+   A	reports/helpers/p16-agent-32.md
+   A	reports/helpers/p16-agent-34.md
+   A	reports/helpers/p16-agent-36.md
+   A	reports/helpers/p16-agent-37.md
+   A	reports/helpers/p16-agent-38.md
+   A	reports/helpers/p16-agent-39.md
+   A	reports/helpers/p16-agent-4.md
+   A	reports/helpers/p16-agent-44.md
+   A	reports/helpers/p16-agent-45.md
+   A	reports/helpers/p16-agent-46.md
+   A	reports/helpers/p16-agent-47.md
+   A	reports/helpers/p16-agent-48.md
+   A	reports/helpers/p16-agent-5.md
+   A	reports/helpers/p16-agent-50.md
+   A	reports/helpers/p16-agent-51.md
+   A	reports/helpers/p16-agent-52.md
+   A	reports/helpers/p16-agent-53.md
+   A	reports/helpers/p16-agent-56.md
+   A	reports/helpers/p16-agent-57.md
+   A	reports/helpers/p16-agent-59.md
+   A	reports/helpers/p16-agent-7.md
+   A	reports/helpers/p87-agent-1.md
+   A	reports/helpers/p87-agent-11.md
+   A	reports/helpers/p87-agent-39.md
+   A	reports/helpers/p87-agent-41.md
+   A	reports/helpers/p87-agent-43.md
+   A	reports/helpers/p87-agent-57.md
+   A	reports/tasks/p06.md
+   A	reports/tasks/p07.md
+   A	reports/tasks/p08.md
+   A	reports/tasks/p14.md
+   A	reports/tasks/p87.md
+   M	src/gameplay/CMakeLists.txt
+   M	src/gameplay/bar_rules.cpp
+   M	src/gameplay/bar_rules.h
+   M	src/gameplay/data/model.h
+   M	src/gameplay/fam_asset_catalog.h
+   M	src/gameplay/fam_manifest.cpp
+   M	src/gameplay/fam_render_bridge.h
+   M	src/gameplay/fam_runtime.cpp
+   M	src/gameplay/fam_runtime.h
+   M	src/gameplay/fam_runtime_host.cpp
+   M	src/gameplay/fam_runtime_host.h
+   A	src/gameplay/fam_skill_runtime.cpp
+   A	src/gameplay/fam_skill_runtime.h
+   A	src/gameplay/fam_skill_runtime_data.inc
+   M	src/gameplay/main_game_session.cpp
+   M	src/gameplay/main_game_session.h
+   A	src/gameplay/p16_agent12_fam_levels_data.inc
+   A	src/gameplay/p16_agent12_fam_session.cpp
+   A	src/gameplay/p16_agent12_fam_session.h
+   A	src/gameplay/p16_agent37_fam_session.cpp
+   A	src/gameplay/p16_agent37_fam_session.h
+   A	src/gameplay/p16_agent39_level_data.cpp
+   A	src/gameplay/p16_agent39_level_data.h
+   A	src/gameplay/p87_agent43_fam_level_state.cpp
+   A	src/gameplay/p87_agent43_fam_level_state.h
+   M	src/gameplay/rules/rules.cpp
+   M	src/gameplay/rules/rules.h
+   M	src/gameplay/scoring.cpp
+   M	src/gameplay/scoring.h
+   A	src/gameplay/scoring_recovered.cpp
+   A	src/gameplay/scoring_recovered.h
+   A	src/gameplay/scoring_recovered_data.inc
+   A	src/gameplay/scoring_vector_runner.cpp
+   A	src/gameplay/scoring_vector_runner.h
+   M	src/gameplay/search_collection.cpp
+   M	src/gameplay/search_collection.h
+   M	src/gameplay/search_collection_data.inc
+   A	src/gameplay/search_native_placement.cpp
+   A	src/gameplay/search_native_placement.h
+   M	src/gameplay/search_runtime.cpp
+   M	src/gameplay/search_runtime.h
+   M	src/scoring_ui/CMakeLists.txt
+   A	src/scoring_ui/recovered_result_composition.cpp
+   A	src/scoring_ui/recovered_result_composition.h
+   M	src/scoring_ui/scoring_ui.cpp
+   M	src/scoring_ui/scoring_ui.h
+   M	tests/CMakeLists.txt
+   M	tests/event_runtime/test_event_router.cpp
+   M	tests/gameplay/CMakeLists.txt
+   A	tests/gameplay/p16_agent12_fam_session_test.cpp
+   A	tests/gameplay/p16_agent29_search_exe_conformance.cpp
+   A	tests/gameplay/p16_agent32_fam_conformance.cpp
+   A	tests/gameplay/p16_agent37_fam_session_test.cpp
+   A	tests/gameplay/p16_agent39_level_data_tests.cpp
+   A	tests/gameplay/p16_agent46_c02_c09.cpp
+   A	tests/gameplay/p16_agent51_search_conformance.cpp
+   A	tests/gameplay/p16_agent53_count_drinks_conformance.cpp
+   A	tests/gameplay/p16_agent53_count_drinks_tests.cpp
+   A	tests/gameplay/p16_agent59/p16_agent59_fam_conformance.cpp
+   A	tests/gameplay/p16_agent5_scoring_conformance.cpp
+   A	tests/gameplay/p87_agent43_fam_level_state_test.cpp
+   M	tests/gameplay/test_main_game_session_evidence.cpp
+   M	tests/gameplay/test_main_game_session_flow.cpp
+   M	tests/gameplay/test_main_game_session_results.cpp
+   M	tests/gameplay/test_main_game_session_scenario.cpp
+   A	tests/gameplay/test_p06_native_vectors.cpp
+   A	tests/gameplay/test_p06_search_rules.py
+   A	tests/gameplay/test_p16_agent10_lp_start_probe.py
+   A	tests/gameplay/test_p16_agent29_search_conformance.py
+   A	tests/gameplay/test_p16_agent2_native_placement.cpp
+   A	tests/gameplay/test_p16_agent45_signed_number.py
+   A	tests/gameplay/test_p16_agent4_result_ui_audit.py
+   A	tests/gameplay/test_p16_agent51_search_conformance.py
+   A	tests/gameplay/test_p16_agent52_generated_data_literals.py
+   A	tests/gameplay/test_p16_agent53_count_drinks_conformance.py
+   A	tests/gameplay/test_p16_agent57_cleanroom_audit.py
+   A	tests/gameplay/test_p16_owner_recovered_placement_integration.cpp
+   M	tests/gameplay/test_rules.cpp
+   M	tests/gameplay/test_scoring.cpp
+   A	tests/gameplay/test_scoring_recovered_vectors.cpp
+   M	tests/gameplay/test_search_collection.cpp
+   M	tests/gameplay/test_search_collection_flows.cpp
+   M	tests/gameplay/test_search_collection_interactions.cpp
+   M	tests/gameplay/test_search_collection_rules.cpp
+   M	tests/gameplay/test_search_runtime.cpp
+   A	tests/parity/test_p16_agent38_host.py
+   A	tests/parity/test_p16_agent38_parity.py
+   A	tests/parity/test_p16_agent38_runner.py
+   A	tests/parity/test_parity.py
+   A	tests/rev/test_p06_agent50_conformance.py
+   A	tests/rev/test_p16_agent39_level_data_probe.py
+   M	tests/scoring_ui/CMakeLists.txt
+   A	tests/scoring_ui/test_p16_agent48_result_composition.cpp
+   A	tests/scoring_ui/test_p16_agent7_result_ui_crosscheck.cpp
+   M	tests/scoring_ui/test_scoring_ui.cpp
+   M	tests/test_bar_rules.cpp
+   M	tests/test_bar_runtime.cpp
+   A	tests/test_fam_skill_runtime.cpp
+   A	tests/vectors/p16_agent15_fam_vectors.json
+   M	tools/ci/validate_repo.py
+   A	tools/gameplay/fam_recovery_probe.py
+   A	tools/gameplay/fam_runtime_model.py
+   A	tools/gameplay/gen_p16_agent12_fam_levels.py
+   A	tools/gameplay/gen_scoring_recovered_data.py
+   M	tools/gameplay/gen_search_collection_data.py
+   A	tools/gameplay/p06_agent50_conformance.py
+   A	tools/gameplay/p06_agent50_host_probe.cpp
+   A	tools/gameplay/p06_search_rules_oracle.py
+   A	tools/gameplay/p07_scoring_model.py
+   A	tools/gameplay/p07_validate.py
+   A	tools/gameplay/p07_vectors.py
+   A	tools/gameplay/p16_agent15_fam_catalog.py
+   A	tools/gameplay/p16_agent15_fam_parity.py
+   A	tools/gameplay/p16_agent29_search_conformance.py
+   A	tools/gameplay/p16_agent46_c02_c09_vectors.py
+   A	tools/gameplay/p16_agent4_a48_crosscheck.cpp
+   A	tools/gameplay/p16_agent4_result_ui_oracle.py
+   A	tools/gameplay/p16_agent4_static_audit.py
+   A	tools/gameplay/p16_agent51_search_conformance.py
+   A	tools/gameplay/p16_agent52_literal_audit.py
+   A	tools/gameplay/p16_agent53_count_drinks_conformance.py
+   A	tools/gameplay/p16_agent56_gap_audit.py
+   A	tools/gameplay/p16_agent57_cleanroom_audit.py
+   A	tools/gameplay/p16_agent59_fam_data_audit.py
+   A	tools/gameplay/p16_agent59_fam_edge_vectors.py
+   A	tools/gameplay/p16_agent59_fam_native_evidence.py
+   A	tools/gameplay/p16_agent59_fam_oracle.py
+   A	tools/gameplay/p16_agent5_scoring_conformance.py
+   A	tools/gameplay/p87_agent1_state_contract_verify.py
+   A	tools/gameplay/p87_agent41_verify.py
+   A	tools/gameplay/p87_agent43_level_state_vectors.py
+   A	tools/gameplay/p87_fam_level_conformance.py
+   A	tools/parity/README.md
+   A	tools/parity/__init__.py
+   A	tools/parity/diff.py
+   A	tools/parity/goldens.py
+   A	tools/parity/goldens/manifest.json
+   A	tools/parity/goldens/replays/synthetic.bar_round.replay.json
+   A	tools/parity/goldens/replays/synthetic.boot_title_menu.replay.json
+   A	tools/parity/goldens/replays/synthetic.result.replay.json
+   A	tools/parity/goldens/replays/synthetic.save_load.replay.json
+   A	tools/parity/goldens/replays/synthetic.search.replay.json
+   A	tools/parity/goldens/replays/synthetic.settings.replay.json
+   A	tools/parity/goldens/synthetic/synthetic.bar_round.jsonl
+   A	tools/parity/goldens/synthetic/synthetic.boot_title_menu.jsonl
+   A	tools/parity/goldens/synthetic/synthetic.result.jsonl
+   A	tools/parity/goldens/synthetic/synthetic.save_load.jsonl
+   A	tools/parity/goldens/synthetic/synthetic.search.jsonl
+   A	tools/parity/goldens/synthetic/synthetic.settings.jsonl
+   A	tools/parity/make_synthetic_goldens.py
+   A	tools/parity/p16_agent38_emit.py
+   A	tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl
+   A	tools/parity/p16_agent38_goldens/p16_agent38_scoring_flow.jsonl
+   A	tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl
+   A	tools/parity/p16_agent38_goldens/replays/p16_agent38_fam_flow.replay.json
+   A	tools/parity/p16_agent38_goldens/replays/p16_agent38_scoring_flow.replay.json
+   A	tools/parity/p16_agent38_goldens/replays/p16_agent38_search_flow.replay.json
+   A	tools/parity/p16_agent38_host.cpp
+   A	tools/parity/p16_agent38_host_hook.h
+   A	tools/parity/p16_agent38_manifest.json
+   A	tools/parity/p16_agent38_runner.py
+   A	tools/parity/run_parity.py
+   A	tools/parity/runner.py
+   A	tools/parity/schema.py
+   A	tools/rev/p06_search_rules_probe.py
+   A	tools/rev/p16_agent10_lp_start_probe.py
+   A	tools/rev/p16_agent29_search_probe.py
+   A	tools/rev/p16_agent32_fam_exe_probe.py
+   A	tools/rev/p16_agent39_level_data_probe.py
+   A	tools/rev/p16_agent45_signed_number_exe_probe.py
+   A	tools/rev/p16_agent47_scoring_exe_probe.py
+   A	tools/rev/p87_agent11_level_cost_probe.py
+   A	tools/rev/p87_agent39_level_cost_native.py
+   A	tools/rev/p87_agent57_level_cost_native.py

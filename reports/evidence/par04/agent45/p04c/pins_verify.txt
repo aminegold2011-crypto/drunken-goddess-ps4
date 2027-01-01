@@ -1,0 +1,67 @@
+== Report claimed artifact hashes vs blobs ==
+
+analysis/gameplay/p87_fam_level_conformance.json
+  claimed size=121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414
+  P87            size=   121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 MATCH blob=6ab01ff221
+  CAND           size=   121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 MATCH blob=6ab01ff221
+  SRC5ad         size=   121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 MATCH blob=6ab01ff221
+  CAND_prev_4bf  size=   121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 MATCH blob=6ab01ff221
+  CAND_prev_393  size=   121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 MATCH blob=6ab01ff221
+  P167fb         size=   121741 sha256=4d01544b3b344dba6afa5c5bdedab033d0ee849d20c29ab99f730aca5f449414 MATCH blob=6ab01ff221
+  TAG            MISSING
+  MAIN           MISSING
+
+analysis/gameplay/p87_agent11_level_cost_disasm.json
+  claimed size=101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572
+  P87            size=   101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 MATCH blob=c3b45b82b0
+  CAND           size=   101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 MATCH blob=c3b45b82b0
+  SRC5ad         size=   101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 MATCH blob=c3b45b82b0
+  CAND_prev_4bf  size=   101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 MATCH blob=c3b45b82b0
+  CAND_prev_393  size=   101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 MATCH blob=c3b45b82b0
+  P167fb         size=   101826 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 MATCH blob=c3b45b82b0
+  TAG            MISSING
+  MAIN           MISSING
+
+analysis/gameplay/p87_agent39_level_cost_native.json
+  claimed size=258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515
+  P87            size=   258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 MATCH blob=1c9395f1e9
+  CAND           size=   258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 MATCH blob=1c9395f1e9
+  SRC5ad         size=   258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 MATCH blob=1c9395f1e9
+  CAND_prev_4bf  size=   258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 MATCH blob=1c9395f1e9
+  CAND_prev_393  size=   258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 MATCH blob=1c9395f1e9
+  P167fb         size=   258555 sha256=8a362f74c573a729a71f392b6a9ad3243c10d5756b1ee7ffc7b528806d797515 MATCH blob=1c9395f1e9
+  TAG            MISSING
+  MAIN           MISSING
+
+analysis/gameplay/p87_agent57_level_cost_native.json
+  claimed size=2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3
+  P87            size=  2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 MATCH blob=0eea43db9a
+  CAND           size=  2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 MATCH blob=0eea43db9a
+  SRC5ad         size=  2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 MATCH blob=0eea43db9a
+  CAND_prev_4bf  size=  2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 MATCH blob=0eea43db9a
+  CAND_prev_393  size=  2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 MATCH blob=0eea43db9a
+  P167fb         size=  2641758 sha256=22f8ead51b7de3a8576d720cd8006c0aad96a5af4b63e9fef0f208a058a4a9f3 MATCH blob=0eea43db9a
+  TAG            MISSING
+  MAIN           MISSING
+
+analysis/gameplay/p87_agent43_level_state_vectors.json
+  claimed size=261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a
+  P87            size=   261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a MATCH blob=888c0ce144
+  CAND           size=   261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a MATCH blob=888c0ce144
+  SRC5ad         size=   261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a MATCH blob=888c0ce144
+  CAND_prev_4bf  size=   261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a MATCH blob=888c0ce144
+  CAND_prev_393  size=   261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a MATCH blob=888c0ce144
+  P167fb         size=   261672 sha256=f4df8be335288e84bc726984b0c5540f745ef0c662b39cbc055e73846470e39a MATCH blob=888c0ce144
+  TAG            MISSING
+  MAIN           MISSING
+
+analysis/gameplay/p87_agent1_state_contract_evidence.json
+  claimed size=12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289
+  P87            size=    12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289 MATCH blob=deba3b0146
+  CAND           size=    12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289 MATCH blob=deba3b0146
+  SRC5ad         size=    12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289 MATCH blob=deba3b0146
+  CAND_prev_4bf  size=    12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289 MATCH blob=deba3b0146
+  CAND_prev_393  size=    12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289 MATCH blob=deba3b0146
+  P167fb         size=    12867 sha256=64f06b25825cf7fed07a9739fa53dab0b513205a6ab02e1bf47976050a28c289 MATCH blob=deba3b0146
+  TAG            MISSING
+  MAIN           MISSING

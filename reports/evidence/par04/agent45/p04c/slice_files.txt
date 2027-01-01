@@ -1,0 +1,119 @@
+p87 slice (c108c543e0..385fbe40) changed files: 59
+M analysis/gameplay/fam_runtime_probe.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M analysis/gameplay/fam_runtime_recovered.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M analysis/gameplay/p16_agent57_cleanroom_inventory.json   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=MISSING TAG35e=MISSING P167fb=DIFF
+M analysis/gameplay/p16_agent59_fam_conformance.jsonl   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M analysis/gameplay/p16_agent59_fam_data_audit.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M analysis/gameplay/p16_agent59_fam_edge_vectors.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A analysis/gameplay/p87_agent11_level_cost_disasm.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A analysis/gameplay/p87_agent1_state_contract_evidence.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A analysis/gameplay/p87_agent39_level_cost_native.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A analysis/gameplay/p87_agent43_level_state_vectors.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A analysis/gameplay/p87_agent57_level_cost_native.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A analysis/gameplay/p87_fam_level_conformance.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M analysis/gameplay/r15_full_round_trace.txt   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M docs/gameplay/fam_runtime_recovered.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M docs/gameplay/session_controller.md   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+A reports/helpers/p87-agent-1.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A reports/helpers/p87-agent-11.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A reports/helpers/p87-agent-39.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A reports/helpers/p87-agent-41.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A reports/helpers/p87-agent-43.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A reports/helpers/p87-agent-57.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A reports/tasks/p87.md   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M src/gameplay/CMakeLists.txt   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M src/gameplay/bar_rules.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M src/gameplay/bar_rules.h   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M src/gameplay/fam_skill_runtime.cpp   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M src/gameplay/fam_skill_runtime_data.inc   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M src/gameplay/main_game_session.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M src/gameplay/main_game_session.h   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M src/gameplay/p16_agent12_fam_levels_data.inc   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M src/gameplay/p16_agent37_fam_session.cpp   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M src/gameplay/p16_agent37_fam_session.h   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A src/gameplay/p87_agent43_fam_level_state.cpp   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A src/gameplay/p87_agent43_fam_level_state.h   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tests/gameplay/CMakeLists.txt   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M tests/gameplay/p16_agent37_fam_session_test.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=MISSING TAG35e=MISSING P167fb=DIFF
+A tests/gameplay/p87_agent43_fam_level_state_test.cpp   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tests/gameplay/test_main_game_session_flow.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M tests/gameplay/test_main_game_session_results.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M tests/gameplay/test_main_game_session_scenario.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M tests/gameplay/test_p16_agent45_signed_number.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tests/test_bar_rules.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M tests/test_bar_runtime.cpp   <<<
+      SRC5ad=DIFF CAND2c5=DIFF MAINeb3=DIFF TAG35e=DIFF P167fb=DIFF
+M tests/test_fam_skill_runtime.cpp   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tests/vectors/p16_agent15_fam_vectors.json   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/fam_runtime_model.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/gen_p16_agent12_fam_levels.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/p16_agent15_fam_catalog.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/p16_agent15_fam_parity.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/p16_agent59_fam_data_audit.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/p16_agent59_fam_edge_vectors.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+M tools/gameplay/p16_agent59_fam_oracle.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/gameplay/p87_agent1_state_contract_verify.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/gameplay/p87_agent41_verify.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/gameplay/p87_agent43_level_state_vectors.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/gameplay/p87_fam_level_conformance.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/rev/p87_agent11_level_cost_probe.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/rev/p87_agent39_level_cost_native.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
+A tools/rev/p87_agent57_level_cost_native.py   <<<
+      SRC5ad=same CAND2c5=same MAINeb3=MISSING TAG35e=MISSING P167fb=same
