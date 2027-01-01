@@ -1,0 +1,265 @@
+{
+ "captures": {
+  "GameData_live_run1.sav": {
+   "bytes": 2190,
+   "class_leading_byte": 0,
+   "decoded": {
+    "AlcoholMax": 15,
+    "Coins": 100,
+    "LastSavedTime": "2027-01-01 03:17:34.664000 UTC",
+    "SaveDataVersion": 19,
+    "SeenSkillRanks": {
+     "entries": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "removed": 0
+    },
+    "UnlockedDrinkIDs": [
+     10,
+     20
+    ]
+   },
+   "header": {
+    "class_name": "/Script/Bacchus.BCS_SaveGame",
+    "custom_version_count": 83,
+    "custom_version_format": 3,
+    "engine": "5.8.4 CL 58902052",
+    "engine_branch": "++UE5+Release-5.8",
+    "file_version": 3,
+    "magic": "GVAS",
+    "ue4_version": 522,
+    "ue5_version": 1018
+   },
+   "label": "live original GameData run1",
+   "properties": [
+    {
+     "name": "SaveDataVersion",
+     "payload_hex": "13000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "UnlockedDrinkIDs",
+     "payload_hex": "020000000a00000014000000",
+     "tag": 0,
+     "type": "ArrayProperty"
+    },
+    {
+     "name": "SeenSkillRanks",
+     "payload_hex": "0000000003000000010000000000000002000000000000000300000000000000",
+     "tag": 0,
+     "type": "MapProperty"
+    },
+    {
+     "name": "AlcoholMax",
+     "payload_hex": "0f000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "Coins",
+     "payload_hex": "64000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "LastSavedTime",
+     "payload_hex": "80ecacc7b567df08",
+     "tag": 8,
+     "type": "StructProperty"
+    }
+   ],
+   "sha256": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+   "template": "BCS_SaveGame",
+   "trailer_hex": "00000000"
+  },
+  "GameData_live_run2.sav": {
+   "bytes": 2190,
+   "class_leading_byte": 0,
+   "decoded": {
+    "AlcoholMax": 15,
+    "Coins": 100,
+    "LastSavedTime": "2027-01-01 03:21:48.425000 UTC",
+    "SaveDataVersion": 19,
+    "SeenSkillRanks": {
+     "entries": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "removed": 0
+    },
+    "UnlockedDrinkIDs": [
+     10,
+     20
+    ]
+   },
+   "header": {
+    "class_name": "/Script/Bacchus.BCS_SaveGame",
+    "custom_version_count": 83,
+    "custom_version_format": 3,
+    "engine": "5.8.4 CL 58902052",
+    "engine_branch": "++UE5+Release-5.8",
+    "file_version": 3,
+    "magic": "GVAS",
+    "ue4_version": 522,
+    "ue5_version": 1018
+   },
+   "label": "live original GameData run2",
+   "properties": [
+    {
+     "name": "SaveDataVersion",
+     "payload_hex": "13000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "UnlockedDrinkIDs",
+     "payload_hex": "020000000a00000014000000",
+     "tag": 0,
+     "type": "ArrayProperty"
+    },
+    {
+     "name": "SeenSkillRanks",
+     "payload_hex": "0000000003000000010000000000000002000000000000000300000000000000",
+     "tag": 0,
+     "type": "MapProperty"
+    },
+    {
+     "name": "AlcoholMax",
+     "payload_hex": "0f000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "Coins",
+     "payload_hex": "64000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "LastSavedTime",
+     "payload_hex": "90c7ed5eb667df08",
+     "tag": 8,
+     "type": "StructProperty"
+    }
+   ],
+   "sha256": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a",
+   "template": "BCS_SaveGame",
+   "trailer_hex": "00000000"
+  },
+  "SystemData_live.sav": {
+   "bytes": 1866,
+   "class_leading_byte": 0,
+   "decoded": {
+    "CultureName": "en",
+    "SaveDataVersion": 1
+   },
+   "header": {
+    "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+    "custom_version_count": 83,
+    "custom_version_format": 3,
+    "engine": "5.8.4 CL 58902052",
+    "engine_branch": "++UE5+Release-5.8",
+    "file_version": 3,
+    "magic": "GVAS",
+    "ue4_version": 522,
+    "ue5_version": 1018
+   },
+   "label": "live original SystemData",
+   "properties": [
+    {
+     "name": "SaveDataVersion",
+     "payload_hex": "01000000",
+     "tag": 0,
+     "type": "IntProperty"
+    },
+    {
+     "name": "CultureName",
+     "payload_hex": "03000000656e00",
+     "tag": 0,
+     "type": "StrProperty"
+    }
+   ],
+   "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0",
+   "template": "BCS_SystemSaveGame",
+   "trailer_hex": "00000000"
+  }
+ },
+ "header_templates": {
+  "BCS_SaveGame": {
+   "bytes": 1763,
+   "fixture": "src/save/tests/fixtures/bcs_savegame_default.sav",
+   "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"
+  },
+  "BCS_SystemSaveGame": {
+   "bytes": 1769,
+   "fixture": "src/save/tests/fixtures/bcs_system_default.sav",
+   "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a"
+  }
+ },
+ "ini": {
+  "committed_blob_bytes_lf": 2151,
+  "committed_blob_path": "reports/evidence/par06/agent39/GameUserSettings.original_live_270902ab.ini",
+  "committed_blob_sha256_lf": "015ae55c78db2045c4c686c5da3b255db70d2319aae7dd0246cd94134cc59958",
+  "crlf_bytes": 2232,
+  "crlf_sha256": "270902abe92eaaf5378a7158f9aa4eb912e399727af6b3deda603d90e2d2ee5d",
+  "lines": 81,
+  "note": "repository .gitattributes normalizes text to LF in the blob; the live original file is CRLF (81 lines, 2,232 B, sha256 270902ab...)."
+ },
+ "live_save_notes": {
+  "GameData": "LastSavedTime FDateTime ticks (real save timestamp): run1 0x08df67b5c7acec80 (2027-01-01 03:17:34.664 UTC), run2 0x08df67b0...; all other header/property bytes identical. GameData.sav is therefore deterministic apart from the save timestamp.",
+  "SystemData": "byte-identical across first-launch write and run1/run2 (1,866 B, v1, CultureName=en)"
+ },
+ "schema": "fix10-agent33.live-original-captures/1",
+ "source": {
+  "branch": "agent-39/help-par06",
+  "commit": "2d905c592880877c31c9d3c0b065c33d1e58b905",
+  "evidence_bytes": 88827,
+  "evidence_path": "reports/evidence/par06/agent39/original_live_save_evidence.json",
+  "evidence_sha256": "f3b80ae7a0022ffab3cbd088b33fcea09b760072b01f933cb68ba9522ba4f565",
+  "exe_bytes": 151393064,
+  "exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "note": "Raw binary .sav captures were not committed on agent-39/help-par06; this manifest carries the exact property payload bytes and header metadata recorded by the live-capture evidence JSON so the three byte-exact live files can be regenerated with the generic GVAS codec and verified against the recorded sha256 digests.",
+  "runner": {
+   "capture_method": "screen (desktop capture; PrintWindow produced only the title-bar on first attempts under WARP)",
+   "fresh_userdata_flag": true,
+   "game_args": "-windowed -ResX=960 -ResY=540 -WinX=0 -WinY=0 -d3d11 -AllowSoftwareRendering -nosplash",
+   "mode": "Plan",
+   "plan": "work/par06d_a39/orig_diag/boot_title_long.json (par06d_boot_title_long_timeouts; copy of tools/rev/capture/scenarios/boot_title.json with wait_change step17 timeout=120s and post-step-20 wait_* timeouts=60s)",
+   "runtime_userdata": [
+    "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\SystemData.sav",
+    "C:\\Users\\runneradmin\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK\\GameData.sav",
+    "C:\\Users\\runneradmin\\AppData\\Local\\PUKEY_GODDESS_SHOT_TRICK\\Saved\\Config\\Windows\\GameUserSettings.ini"
+   ],
+   "script": "work/par06d_a39/clone_fresh/tools/rev/capture/run_in_session.ps1",
+   "tasks": [
+    "DG_PAR06D_A39E (run1)",
+    "DG_PAR06D_A39F (run2)",
+    "DG_PAR06D_A39D (boot_title_screen)",
+    "DG_PAR06D_A39G (continue_probe no-fresh)"
+   ]
+  }
+ }
+}
