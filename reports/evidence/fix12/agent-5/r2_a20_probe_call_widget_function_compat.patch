@@ -1,0 +1,51 @@
+diff --git a/a23_probe/tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp b/probe_a20compat/fix12_lifecycle_probe.cpp
+index b3ad98e..b6c0899 100644
+--- a/a23_probe/tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp
++++ b/probe_a20compat/fix12_lifecycle_probe.cpp
+@@ -279,6 +279,19 @@ public:
+         log_->add("presentation.out_coin_ui:" + std::string(widget));
+         inner_->out_coin_ui(widget);
+     }
++#endif
++#if defined(FIX12_PROBE_HAS_CALL_WIDGET_FUNCTION) && FIX12_PROBE_HAS_CALL_WIDGET_FUNCTION
++    // a5 round 2: candidates (agent-20 f973d763) model the same decoded
++    // WB_MainGame.Out Coin UI call through a generic call_widget_function(widget, fn)
++    // sink. Record both the raw call and the canonical out_coin_ui observation.
++    void call_widget_function(std::string_view widget, std::string_view function) override {
++        log_->add("presentation.call_widget_function:" + std::string(widget) + "." + std::string(function));
++        if (widget == "WB_MainGame" &&
++            (function == "OutCoinUI" || function == "Out Coin UI")) {
++            log_->add("presentation.out_coin_ui:" + std::string(widget));
++        }
++        inner_->call_widget_function(widget, function);
++    }
+ #endif
+     void set_text(std::string_view target, std::string_view value) override {
+         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
+diff --git a/a23_probe/tools/gameplay/fix12_lifecycle_probe/run_probe.ps1 b/probe_a20compat/run_probe.ps1
+index 36c63c3..0f73d34 100644
+--- a/a23_probe/tools/gameplay/fix12_lifecycle_probe/run_probe.ps1
++++ b/probe_a20compat/run_probe.ps1
+@@ -85,6 +85,7 @@ $candIncludes = @("-I$($candFull -replace '\\','/')/src", "-I$($candFull -replac
+ # matching override for RecordingProgress.
+ $markFamWonBool = 0
+ $hasOutCoinUi = 0
++$hasCallWidgetFunction = 0
+ $sessionHeader = Join-Path $candFull "src\gameplay\main_game_session.h"
+ if (Test-Path $sessionHeader) {
+     $hdrText = Get-Content $sessionHeader -Raw
+@@ -94,10 +95,13 @@ if (Test-Path $sessionHeader) {
+     if ($hdrText -match 'virtual\s+void\s+out_coin_ui\s*\(') {
+         $hasOutCoinUi = 1
+     }
++    if ($hdrText -match 'virtual\s+void\s+call_widget_function\s*\(') {
++        $hasCallWidgetFunction = 1
++    }
+ }
+ Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' })"
+ 
+-& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" -c $probe -o $obj
++& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" "-DFIX12_PROBE_HAS_CALL_WIDGET_FUNCTION=$hasCallWidgetFunction" -c $probe -o $obj
+ if ($LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
+ & $cxx @linkFlags $obj -o $exe @libArgs
+ if ($LASTEXITCODE -ne 0) { throw "probe link failed rc=$LASTEXITCODE" }
