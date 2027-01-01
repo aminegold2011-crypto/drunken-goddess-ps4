@@ -141,8 +141,9 @@ tests differ; slice implementation untouched). Logs in
 - `src/bootslice/boot_slice_main.cpp`: fixed stale `--replay-boot-flow` help
   text (4 lines changed incl. clarification about skipped language select).
 - `reports/helpers/fix01-agent-57.md` (this report) and
-  `reports/evidence/fix01/agent-57/` (29 evidence files + `SHA256SUMS.txt`,
-  95,382 B; derived logs/traces/summaries only, no original binaries/assets).
+  `reports/evidence/fix01/agent-57/` (28 evidence files + `SHA256SUMS.txt`
+  = 29 files, 95,382 B; derived logs/traces/summaries only, no original
+  binaries/assets).
 - No changes to `boot_sequence.*`, `boot_slice.cpp`, config JSON, golden,
   other agents' reports, board files, or `main`.
 
