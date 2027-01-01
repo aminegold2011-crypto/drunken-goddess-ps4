@@ -246,7 +246,11 @@ pins it.
   `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`: fix12b
   pins (597/`d4693f732f73531a`, p20 769/106311/`a419bbc5...`).
 - `docs/gameplay/session_controller.md`, `docs/parity_playthrough.md`:
-  refreshed trace/p20/docs pins and fix12b verification notes.
+  refreshed trace/p20/docs pins and fix12b verification notes; the
+  `bar_round` stage row in `docs/parity_playthrough.md` was also corrected to
+  the final values (16 distinct EventScripts, 56 `script`/`script_completed`
+  pairs, 614 records = event 540 / state 58 / audio 13 / score 1 / ui 2, r15
+  hash `d4693f732f73531a`; caught by helper a44 on exact-head review).
 - Regenerated committed artifacts:
   `analysis/gameplay/r15_full_round_trace.txt` (37,533 B, SHA-256
   `162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c`),
