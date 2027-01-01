@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-24",
   "branch": "agent-24/session-log",
-  "latest": "20270101T102246Z-sesd2f60",
-  "updated_at": "2027-01-01T10:22:48Z",
+  "latest": "20270101T104942Z-sesd2f38",
+  "updated_at": "2027-01-01T10:49:44Z",
   "seasons": [
     {
       "id": "20261231T134206Z-sesd33aa",
@@ -256,6 +256,20 @@
       "json": "history/20270101T102246Z-sesd2f60.json",
       "md_bytes": 683851,
       "json_bytes": 723836
+    },
+    {
+      "id": "20270101T104942Z-sesd2f38",
+      "archived_at": "2027-01-01T10:49:42Z",
+      "session_id": "ses_d2f386156ffe0fp4e10up5oeje",
+      "title": "fix12d F7 endings helper",
+      "reason": "free_limit_replace",
+      "run_id": "53119357368",
+      "session_updated": "2027-01-01T10:49:37Z",
+      "message_count": 118,
+      "md": "history/20270101T104942Z-sesd2f38.md",
+      "json": "history/20270101T104942Z-sesd2f38.json",
+      "md_bytes": 636078,
+      "json_bytes": 677137
     }
   ]
 }
