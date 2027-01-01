@@ -13,25 +13,31 @@ ports status: [real_port_plan.md](real_port_plan.md).
 * Workflow: [`scripts/ps4/device/README.md`](../../scripts/ps4/device/README.md)
 * Generated per-run sign-off: `python scripts/ps4/device/device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict`
 
-## Current status (reconciled 2026-12-30T17:15Z, task `p94`; table created by `q06`)
+## Current status (reconciled 2027-01-01, task `p95`; table created by `q06`)
 
-**No physical PS4 hardware run has been executed.** `origin/main` at
-`1297c60f10b3fec65565cb0f0a762b38254ef6d9` has no wave-5 integration (139 task
-reports, zero `reports/tasks/p*.md`); the helpers, evaluator, marker contract
-and selftests are offline/synthetic-verified only (`scripts/ps4/device/selftest.py`,
-loopback mocks + synthetic evidence). The final gate `p85` (branch
-`agent-2/p85` @ `f32138b4f01e1ce838db38ff289ba395c95d1103`) delivered verdict
-**BLOCKED (exit 2, `release_ready=false`)** with **15 explicit blockers**, 14
-components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`) and **12/12 console
-gates PENDING**. Every numbered row below is therefore **PENDING** (0 PASS / 12
-PENDING / 0 FAIL); none of these items may be signed off from offline tests,
-emulator attempts, synthetic marker fixtures, or v2.0 prerelease artifacts.
-Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/release_gate/final_verdict.json),
+**No physical PS4 hardware run has been executed.** Wave-5 work is integrated
+on the `agent-2/p95` candidate branch (p87 merge + P95-30 cross-review + data
+pins/tests refresh); `origin/main` still has no wave-5 integration. The p85 gate
+(`agent-2/p85` @ `f32138b4`) delivered verdict **BLOCKED (exit 2)** with 15
+explicit blockers, 14 components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`)
+and 12/12 console gates PENDING. The `p95` final-gate rerun on `agent-2/p95`
+re-ran the host Release build/CTest (198/198 PASS), refreshed the final
+evidence bundle under `analysis/release_gate/final/`, and re-verified the
+user-crash-fix package. Truthful verdict remains **BLOCKED (exit 2,
+`release_ready=false`)**: **0/12 console gates PASS** (12 PENDING / 0 FAIL; no
+PS4 hardware evidence exists), and the release/provenance/parity/p34/docs
+components remain open. Every numbered row below is therefore **PENDING**
+(0 PASS / 12 PENDING / 0 FAIL); none of these items may be signed off from
+offline tests, emulator attempts, synthetic marker fixtures, or v2.0
+prerelease artifacts.
+Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/release_gate/final_verdict.json)
+(p95 refreshed run; 15-blocker closure table and exact commands in
+[`reports/tasks/p95.md`](../../reports/tasks/p95.md)),
 [`analysis/release_gate/p94_p85_blocker_audit.json`](../../analysis/release_gate/p94_p85_blocker_audit.json)
-(Independent audit: 15/15 blockers `OPEN_BLOCKED` at p85, 36/36 evidence files,
+(p85 baseline audit: 15/15 blockers `OPEN_BLOCKED`, 36/36 evidence files,
 4/4 anchors, 44/44 checks).
 
-### Wave-5 gate prerequisites (reconciled 2026-12-30T17:15Z)
+### Wave-5 gate prerequisites (reconciled 2027-01-01)
 
 | Item | Snapshot status | Evidence / limitation |
 | --- | --- | --- |
@@ -41,8 +47,9 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
 | `p82` device-marker contract | Done as branch `agent-32/p82` (not merged to `main`) | 12 gates / 48 markers; `validate-spec` 16/16, `marker_selftest.py` 118/118, `selftest.py` 90/90, `probe_run.py selftest` 18/18; synthetic fixtures labelled non-evidence; all 12 gates PENDING. |
 | `p21` / `p67` GNM artifacts | Done as branches `agent-4/p21`, `agent-56/p67` (not merged to `main`) | 5 + 37 `.sb` host-validated; GNM-ON ELFs/PKGs built; **console execution never observed**. |
 | `p30` / `p84` / `p66` v2 release | **p30 done (branch `agent-4/p30` @ `75e58829e1b0ba9230b0bef297bdadaef59a6fe2`); p84/p66 done** | `bundle-uniform720-v2` (102 assets, 2,564,463,802 B) and `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B) published as prereleases and live-verified (109/109 assets). **v2.1 repack with final p29+p28 runtime required** (`p93`, 15%); branches not merged to `main`. |
-| `p85` final gate | **Done as branch `agent-2/p85` @ `f32138b4f01e1ce838db38ff289ba395c95d1103`** | Verdict **BLOCKED** (exit 2, `release_ready=false`), 15 blockers (all `OPEN_BLOCKED`), 14 components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`), host CTest 144/144 PASS, evidence 36 manifest files / 1,080,011 B verified, console gates 12/12 PENDING. Final rerun owned by `p95` (5%). |
-| `p94` docs/evidence reconciliation | Done as branch `agent-35/p94` (this reconciliation) | Reconciled README/status/RELEASE_NOTES/signoff/plan/packaging to p85 evidence; docs claims branch-local until integration merge. Historical q08 gap register retained as provenance. |
+| `p85` final gate | **Done as branch `agent-2/p85` @ `f32138b4f01e1ce838db38ff289ba395c95d1103`** | Verdict **BLOCKED** (exit 2, `release_ready=false`), 15 blockers (all `OPEN_BLOCKED`), 14 components (8 PASS / 5 BLOCKED / 1 FAIL `no_placeholder`), host CTest 144/144 PASS, evidence 36 manifest files / 1,080,011 B verified, console gates 12/12 PENDING. Superseded by the p95 rerun row below. |
+| `p94` docs/evidence reconciliation | Done as branch `agent-35/p94` | Reconciled README/status/RELEASE_NOTES/signoff/plan/packaging to p85 evidence; docs claims branch-local until integration merge. Historical q08 gap register retained as provenance. |
+| `p95` final gate rerun & crash-fix sign-off | **Done as branch `agent-2/p95` (p87 merge + P95-30 + refreshed data pins/tests + refreshed final evidence bundle); not merged to `main`** | Merged p87 (`385fbe40`) and P95-30 cross-review; refreshed `data/gameplay` source pins and tests (`compile_gameplay_data.py --check` rc0; P95-30 crossreview **PASS 14 PASS / 2 WARN / 0 FAIL**; host CTest **198/198 PASS**); refreshed `analysis/release_gate/final` evidence bundle. **User-crash root cause (interim TEST-ONLY `6c411665...`):** missing 3 boot files (`analysis/gameplay/blueprint_probe.json`, `analysis/gameplay/extracted/event_scripts/title.json`, `analysis/video/video_inventory.json`), stale action-policy movie manifest `1df0c144...` instead of uniform720 `370f53cf...`, and MSYS-mangled ELF/eboot shader path `C:/Program Files/Git/app0/assets/shaders` (build-time path-conversion guard in `683910ea`). Canonical single-file PKG `c1d9a22a...` (2,784,952,320 B; official `https://gofile.io/d/mIkbc6ge`, mirrors `shdjU7So`/`bIQhZEZ8`; ELF `a1b86d9f...`, eboot `38ff5b9e...`) was freshly downloaded from the official link and independently verified; the extracted payload's boot slice reaches title (`reached_title=true`, ticks=2482, trace `f476557f2ade1144`), while the 3-file-removed negative control fails with `AssetMissing: missing asset: Boot.umap` (rc1). **Not closed:** physical PS4 boot/crash re-test is PENDING (no console); embedded ELF `a1b86d9f` has `DG_VIDEO_ENABLE_OPENH264=OFF` (PS4 movie decode hook null; a29 OPENH264=ON build not embedded); canonical packaging tree provenance is not a from-source rebuild of the evidenced tip. Verdict remains **BLOCKED**; see [`reports/tasks/p95.md`](../../reports/tasks/p95.md). |
 | `q08` gap register | Historical 2026-12-29 (wave-4) | [RELEASE_GAPS.md](../RELEASE_GAPS.md) 15 subsystems / 66 placeholder-unknown items / 12 PENDING gates is retained as provenance, not a wave-5 audit. |
 
 | # | Gate | Status | Required evidence | Verified run / manifest SHA-256 |
@@ -112,3 +119,4 @@ Full evidence: [`analysis/release_gate/final_verdict.json`](../../analysis/relea
 | 2026-12-29 | `q06` | Created release sign-off table; all 12 hardware gates PENDING; workflow/evaluator offline-verified. |
 | 2026-12-30 | `p33` | Reconciled for wave-5 real port: 0 PASS / 12 PENDING / 0 FAIL, no physical console, no v2 release, wave-5 task branches unmerged; documented prerequisite status (p28/p29/p82/p21/p67/p84/p66/p85) and p31's pushed blocked hardware attempt (no console reachable, evaluate/signoff exit 3 PENDING); confirmed q08 gap register is historical only. Superseded by p94 below. |
 | 2026-12-30 | `p94` | Reconciled against p85 final gate (branch `agent-2/p85` @ `f32138b4`, verdict **BLOCKED** exit 2, 15 blockers all `OPEN_BLOCKED`, 14 components 8 PASS / 5 BLOCKED / 1 FAIL, host CTest 144/144, 12/12 console gates still **PENDING**, 0 PASS / 12 PENDING / 0 FAIL). v2.0 prereleases (`bundle-uniform720-v2`, `ps4-fake-pkg-v2.0`) are published and artifact-verified (109/109 assets) but the PKG embeds the p21 ELF `796913c1...` without p29 markers/p28 runtime, so v2.1 repack (`p93`) is pending; p31/p29/p30/p85 branches are done but unmerged to `main`. No gate status changed; hardware evidence remains mandatory. |
+| 2027-01-01 | `p95` | Reran final gate on merged `agent-2/p95` candidate (p87 + P95-30 + refreshed data pins/tests, host CTest 198/198; refreshed `analysis/release_gate/final` bundle). Verdict **BLOCKED** (exit 2, `release_ready=false`); **12/12 console gates still PENDING** (0 PASS / 0 FAIL). Recorded the user-crash root cause and independent verification of canonical v2.1 single-file PKG `c1d9a22a...` (fresh official-link download, boot-slice reaches title, 3-boot-file negative control fails `AssetMissing`); physical PS4 boot/crash re-test and from-source provenance remain open. No hardware gate status changed; hardware evidence remains mandatory. |
