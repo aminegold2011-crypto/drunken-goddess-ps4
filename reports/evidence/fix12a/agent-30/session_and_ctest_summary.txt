@@ -1,11 +1,26 @@
-=== ctest (edited tree) ===
-  actual:   4ad6ae2c8637439e
+=== ctest --test-dir work/build-a30-fix12a -j 8 (owner 6ed3fe0f + helper 733f5737) ===
+FAIL C:/dgps4-a30/repo/tests/ps4_app/test_runtime_engine.cpp:204: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  actual:   84d8b725fc947348
   expected: a6ce4727d645f155
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_story_script_runner.cpp:715: with_runner.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_story_script_runner.cpp:718: with_runner.trace_hash == std::string("a6ce4727d645f155") (got 84d8b725fc947348 vs a6ce4727d645f155)
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_scenario.cpp:84: first.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_scenario.cpp:85: second.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_scenario.cpp:106: first.trace_hash == std::string("a6ce4727d645f155") (got 84d8b725fc947348 vs a6ce4727d645f155)
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_scenario.cpp:119: first.trace_text.compare(first.trace_text.size() - last_line.size(), last_line.size(), last_line) == 0
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_scenario.cpp:217: other_seed.trace.size() == static_cast<std::size_t>(597) (got 598 vs 597)
+    FAIL C:/dgps4-a30/repo/tests/gameplay/test_main_game_session_scenario.cpp:220: other_seed.trace_hash == std::string("581e1b878bc2cfbb") (got e8295db5d337a882 vs 581e1b878bc2cfbb)
+  3/204 Test #203: dg_playthrough_cli ...............................................***Failed  Required regular expression not found. Regex=[ok=1 records=769 body_records=767 .* final_screen=load
+ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 trace=C:/dgps4-a30/work/build-a30-fix12a/tests/playthrough/cli_out/trace.jsonl
+FAIL C:/dgps4-a30/repo/tests/ps4_app/test_runtime_real_flow.cpp:384: round.trace.size() == 597
+FAIL C:/dgps4-a30/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:248: round.trace.size() == std::size_t(597)
   actual:   598
   expected: 597
-  actual:   4ad6ae2c8637439e
+FAIL C:/dgps4-a30/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:249: round.trace_hash == std::string("a6ce4727d645f155")
+  actual:   84d8b725fc947348
   expected: a6ce4727d645f155
-  actual:   4ad6ae2c8637439e
+FAIL C:/dgps4-a30/repo/tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp:333: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
+  actual:   84d8b725fc947348
   expected: a6ce4727d645f155
 97% tests passed, 6 tests failed out of 204
 	139 - gameplay.session_controller (Failed)
@@ -15,7 +30,7 @@
 	202 - dg_playthrough_tests (Failed)
 	203 - dg_playthrough_cli (Failed)
 
-=== dg_gameplay_session_tests.exe (edited tree) ===
+=== dg_gameplay_session_tests.exe (owner 6ed3fe0f + helper 733f5737) ===
 [ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
 [  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
 [ FAIL ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)
@@ -26,4 +41,4 @@
 [  OK  ] fix12_bust_both_draw_coin_flow_deferred
 [ RUN  ] fix12_bustbartender_result_lifecycle_and_script_choice
 [  OK  ] fix12_bustbartender_result_lifecycle_and_script_choice
-Summary: 55/57 tests passed, 8 failed checks
+Summary: 59/61 tests passed, 8 failed checks

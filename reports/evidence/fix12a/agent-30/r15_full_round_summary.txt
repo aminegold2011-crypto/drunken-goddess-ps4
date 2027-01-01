@@ -1,6 +1,13 @@
-command: dg_gameplay_session_trace.exe full_round (build work/build-a30-fix12a, edited tree)
+command: dg_gameplay_session_trace.exe full_round (build work/build-a30-fix12a, owner 6ed3fe0f + helper 733f5737)
 first line: scenario=full_round
 ticks: ticks=153
 states: states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
-hash: hash=4ad6ae2c8637439e
-lines: 602 bytes_lf: 37580 sha256_lf: 2441e617c33e110ca04386a78644bbc7308aa0bc92c2a05779a11e9913404c76
+trace hash: hash=84d8b725fc947348
+last line: 598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+content lines: 602
+bytes_lf: 37580
+sha256_lf: 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+base owner 6ed3fe0f committed trace: 601 lines / 597 entries / hash=a6ce4727d645f155 (stale vs owner code: missing a6 2nd HideCoinUI and a34 in-script ordering)
+delta owner+helper vs committed owner trace: 1 extra HideCoinUI row (a6 CS_EVENT_010_00 order fix), a34 ordering (script commands before script_completed), pop_coin_ui adds NO trace row (presentation log only)
+seed 12345 (ctest 139 expected): 598 entries, hash=e8295db5d337a882 (owner pin 597 / 581e1b878bc2cfbb)
+playthrough CLI: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 (owner regex expects records=769 body_records=767)

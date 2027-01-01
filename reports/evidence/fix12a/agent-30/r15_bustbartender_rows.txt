@@ -1,6 +1,21 @@
-366: 365|20|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
-369: 368|20|script_command|BustBartender|HideCoinUI
-370: 369|20|script_command|BustBartender|HideOverkillBonus
-371: 370|20|script_command|BustBartender|HideCoinUI
-372: 371|20|script_command|BustBartender|ShowLevelUp
-373: 372|20|script_command|BustBartender|StartSearchMode win=true
+358: 357|20|achievement_stat|BustBartender|FAM_WIN
+359: 358|20|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near
+360: 359|20|camera_mode|BustBartender|Near
+361: 360|20|mark_fam_won|BustBartender|MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)
+362: 361|20|script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)
+363: 362|20|script|BustBartender|CS_EVENT_010_00 async
+364: 363|20|script_command|BustBartender|ShowOverkillBonus
+365: 364|20|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+366: 365|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=
+367: 366|20|add_coin|BustBartender|amount=1600 coin=0->1600
+368: 367|20|script_command|BustBartender|HideCoinUI
+369: 368|20|script_command|BustBartender|HideOverkillBonus
+370: 369|20|script_command|BustBartender|HideCoinUI
+371: 370|20|script_command|BustBartender|ShowLevelUp
+372: 371|20|script_command|BustBartender|StartSearchMode win=true
+373: 372|20|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode
+374: 373|20|script_completed|BustBartender|CS_EVENT_010_00
+375: 374|20|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367
+376: 375|20|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept
+377: 376|20|send_event|BustBartender|Turn.End
+378: 377|20|transition|BustBartender|to=ChoiseSkillItem T26 after CS_EVENT_010_00 completion (MarkFamWon @4349 -> RunScriptAsync @4546; port result continuation)

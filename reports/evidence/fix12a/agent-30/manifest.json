@@ -1,0 +1,76 @@
+{
+ "schema": "dgps4.fix12a.agent30.evidence_manifest/1",
+ "owner_base": "6ed3fe0fc45c502934b0e866fde0b3f0a647d8cb",
+ "helper_commit_subject": "fix12a helper a30: AddCoinBattleWin PopCoinUI sink + CS_EVENT_110_00 FamOverkill AddCoin gate + tests/evidence",
+ "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "files": {
+  "audits_summary.txt": {
+   "bytes": 3084,
+   "sha256": "0c15cf82da3efc6a6577eb2748e896a45cd30ffecd8d4f0e75597e649572282f"
+  },
+  "coin_flow_order_audit.txt": {
+   "bytes": 2232,
+   "sha256": "e2beb25e972ca3a41a8eccd349b71b30ea87ca001d941d81049951c897e60406"
+  },
+  "coin_flow_order_audit_unittest.txt": {
+   "bytes": 601,
+   "sha256": "b11c065d80990c3c7606c9663fa951d0fc693cc1620c39e40939f19fd426617a"
+  },
+  "condition_default.txt": {
+   "bytes": 845,
+   "sha256": "798d3944f70e46ea2f98bbf32a43ce6760de17ad8f13e86ddea6754dd9c87f67"
+  },
+  "kismet_gate_and_command_evidence.json": {
+   "bytes": 68634,
+   "sha256": "e65fb99ddb494f058717af2f5fec09d269e33f57d8a698a8cc2afe6f19394957"
+  },
+  "overkill_branch_audit.txt": {
+   "bytes": 1081,
+   "sha256": "13f53d508779167aa45c7362b6bcdb7ac99c8f4a2b72b03ef8dd29df17315b9f"
+  },
+  "p07_validate_exe.txt": {
+   "bytes": 392,
+   "sha256": "23f13281943ed13fe04daa305a44935842f5803412de2aa7ac1999541d11405b"
+  },
+  "par03_boundary.txt": {
+   "bytes": 336,
+   "sha256": "b98237b1f90742b709f8c5ea54182a176a440804b39cd251724072701e31defc"
+  },
+  "par03_independent_exe_audit.txt": {
+   "bytes": 337,
+   "sha256": "6252c528a6c77c1bb6454dcfc8bd6f9c846e5c53b639dc6f3a711582264599ce"
+  },
+  "probe_v2_ownerplus_6ed3fe0f_733f5737.json": {
+   "bytes": 32379,
+   "sha256": "ae324ecb05926f7eb4910e595c6680714cb22cd7907eb0f599dcec59a313893c"
+  },
+  "probe_v2_ownerplus_summary.txt": {
+   "bytes": 7691,
+   "sha256": "b5a3e6dd117c0c45b3b8f684170d25ff28e4adf815febefdd0b03da0d784f4f4"
+  },
+  "r15_bustbartender_rows.txt": {
+   "bytes": 1536,
+   "sha256": "8f128f1c918856d2e0a403cd2063de07ed5a95e7693486825371994dd3be1c14"
+  },
+  "r15_full_round_ownerplus_lf.txt": {
+   "bytes": 37580,
+   "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+  },
+  "r15_full_round_summary.txt": {
+   "bytes": 1303,
+   "sha256": "459f928a87356b76b3527b81546d931df6e8f6aebafa723b14d5e70cf065c710"
+  },
+  "scoring_tests.txt": {
+   "bytes": 1643,
+   "sha256": "085704d5be08618c576ebe244b1bacb2e4d0316dce51451be30c5c8bd9ad2906"
+  },
+  "script_spec.txt": {
+   "bytes": 1453,
+   "sha256": "ddd5f5d9506048a5b8051de8c9cc27ae6ed7c51300bade8becf12edbc6e9b82b"
+  },
+  "session_and_ctest_summary.txt": {
+   "bytes": 3727,
+   "sha256": "38d745de7be9cb5ddb3204202044047811bf422ad42197dbb618f62c5d745ffb"
+  }
+ }
+}

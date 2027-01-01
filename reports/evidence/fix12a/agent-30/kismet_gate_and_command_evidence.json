@@ -1,0 +1,1955 @@
+{
+ "schema": "dgps4.fix12a.agent30.kismet_gate_evidence/1",
+ "generated_by": "agent-30 (helper fix12a), derived from raw state_probe extracts + decoded JSON",
+ "provenance": {
+  "original_exe": {
+   "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "state_probe": {
+   "tool": "tools/gameplay/state_probe",
+   "cue4parse_version": "1.2.2.202612",
+   "engine": {
+    "egame": "GAME_UE5_8"
+   },
+   "schema": "dgps4.state_probe/1"
+  },
+  "raw_probe_extracts": {
+   "command_blueprints": {
+    "file": "a30_raw_cmd_probe.json",
+    "bytes": 294338,
+    "sha256": "9f7c7002ebf1775e1b6dce49f613fb8a78d68a2528d99430f70e886ab506e744",
+    "requested_count": 4,
+    "loaded_count": 4,
+    "failed_count": 0,
+    "assets": [
+     "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+     "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+     "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset"
+    ]
+   },
+   "event_scripts": {
+    "file": "a30_raw_eventscripts_probe.json",
+    "bytes": 324941,
+    "sha256": "917bb44b42b35cd262861d68790406d63cbf19536c214b34e3b5c96de90849b4",
+    "requested_count": 4,
+    "loaded_count": 4,
+    "failed_count": 0,
+    "assets": [
+     "/Game/Bacchus/EventScript/Battle/CS_Battle_Win.uasset",
+     "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw.uasset",
+     "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.uasset",
+     "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00.uasset"
+    ]
+   },
+   "lifecycle": {
+    "file": "a30_raw_lifecycle_probe.json",
+    "bytes": 668996,
+    "sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+    "requested_count": 9,
+    "loaded_count": 9,
+    "failed_count": 0,
+    "assets": [
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_GameOver.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBoth.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_01.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending_02.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/GA_MainGameState_Ending.uasset",
+     "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari.uasset",
+     "/Game/Bacchus/Art/UI/GameOver/WB_GameOver.uasset"
+    ]
+   }
+  },
+  "decoded_event_scripts_json": {
+   "path": "analysis/gameplay/event_scripts_decoded.json",
+   "bytes": 3447156,
+   "sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
+   "assets": 126
+  },
+  "notes": [
+   "Raw state_probe extracts live under work/ on this RDP and are not committed (no raw game dumps).",
+   "This file is a deterministic condensation derived independently from those raw extracts + the committed decoded JSON."
+  ]
+ },
+ "result_scripts": {
+  "CS_Battle_Win": {
+   "raw_root": {
+    "asset": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win.uasset",
+    "export_index": 324,
+    "name": "CS_Battle_Win",
+    "command_count": 64,
+    "commands": [
+     {
+      "root_index": 11,
+      "class": "CBS_Command_Label",
+      "ref_name": "CBS_Command_Label_3",
+      "export_index": 254,
+      "label_name": "女神の欠片の後"
+     },
+     {
+      "root_index": 13,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_4",
+      "export_index": 230,
+      "conditions": [
+       "BCS_ChobiCondition_DemoBuild_0",
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript:CBS_Command_RunScript_0"
+      ],
+      "else": []
+     },
+     {
+      "root_index": 16,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_5",
+      "export_index": 231,
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript:CBS_Command_RunScript_0"
+      ],
+      "else": []
+     },
+     {
+      "root_index": 20,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_8",
+      "export_index": 232,
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript:CBS_Command_RunScript_0",
+       "CBS_Command_Comment:CBS_Command_Comment_0",
+       "CBS_Command_If:CBS_Command_If_0"
+      ],
+      "else": [
+       "CBS_Command_Comment:CBS_Command_Comment_1",
+       "CBS_Command_If:CBS_Command_If_1"
+      ]
+     },
+     {
+      "root_index": 25,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_9",
+      "export_index": 237,
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_TiltBoard:BCS_ChobiCommand_TiltBoard_0",
+       "BCS_ChobiCommand_ShowOverkillBonus:BCS_ChobiCommand_ShowOverkillBonus_0"
+      ],
+      "else": []
+     },
+     {
+      "root_index": 26,
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "ref_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "export_index": 125
+     },
+     {
+      "root_index": 27,
+      "class": "CBS_Command_Label",
+      "ref_name": "CBS_Command_Label_4",
+      "export_index": 255,
+      "label_name": "コイン追加の後"
+     },
+     {
+      "root_index": 33,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_10",
+      "export_index": 228,
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript:CBS_Command_RunScript_0"
+      ],
+      "else": [
+       "CBS_Command_Comment:CBS_Command_Comment_0",
+       "CBS_Command_Comment:CBS_Command_Comment_1",
+       "CBS_Command_Switch:CBS_Command_Switch_0"
+      ]
+     },
+     {
+      "root_index": 48,
+      "class": "CBS_Command_Label",
+      "ref_name": "CBS_Command_Label_7",
+      "export_index": 256,
+      "label_name": "勝利のあいさつの後"
+     },
+     {
+      "root_index": 53,
+      "class": "BP_ChobiCommand_HideCoinUI_C",
+      "ref_name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "export_index": 126
+     },
+     {
+      "root_index": 54,
+      "class": "BCS_ChobiCommand_HideOverkillBonus",
+      "ref_name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "export_index": 43
+     },
+     {
+      "root_index": 58,
+      "class": "BCS_ChobiCommand_TiltBoard",
+      "ref_name": "BCS_ChobiCommand_TiltBoard_1",
+      "export_index": 77
+     },
+     {
+      "root_index": 60,
+      "class": "BCS_ChobiCommand_ShowLevelUp",
+      "ref_name": "BCS_ChobiCommand_ShowLevelUp_1",
+      "export_index": 65
+     }
+    ]
+   },
+   "decoded": {
+    "asset": "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+    "exec_order_export_indices": [
+     155,
+     156,
+     56,
+     157,
+     57,
+     158,
+     159,
+     160,
+     161,
+     277,
+     274,
+     254,
+     162,
+     230,
+     163,
+     164,
+     231,
+     165,
+     166,
+     167,
+     232,
+     168,
+     169,
+     278,
+     170,
+     237,
+     125,
+     255,
+     171,
+     45,
+     58,
+     172,
+     173,
+     228,
+     174,
+     175,
+     176,
+     177,
+     279,
+     178,
+     41,
+     179,
+     76,
+     0,
+     46,
+     289,
+     37,
+     280,
+     256,
+     290,
+     42,
+     59,
+     180,
+     126,
+     43,
+     75,
+     1,
+     291,
+     77,
+     181,
+     65,
+     182,
+     183,
+     184,
+     281,
+     185,
+     70,
+     292,
+     186,
+     73,
+     60,
+     34,
+     38,
+     62,
+     187,
+     264,
+     238,
+     188,
+     257,
+     71,
+     287,
+     189,
+     74,
+     61,
+     35,
+     39,
+     63,
+     190,
+     265,
+     239,
+     191,
+     258,
+     72,
+     192,
+     193,
+     229,
+     288,
+     194,
+     36,
+     40,
+     195,
+     64,
+     253
+    ],
+    "exec_order_names": [
+     "CBS_Command_Comment_18",
+     "CBS_Command_Comment_19",
+     "BCS_ChobiCommand_RemoveAllGlasses_1",
+     "CBS_Command_Comment_20",
+     "BCS_ChobiCommand_SetBGMVolume_3",
+     "CBS_Command_Comment_21",
+     "CBS_Command_Comment_22",
+     "CBS_Command_Comment_23",
+     "CBS_Command_Comment_24",
+     "CBS_Command_Switch_3",
+     "CBS_Command_RunScript_0",
+     "CBS_Command_Label_3",
+     "CBS_Command_Comment_25",
+     "CBS_Command_If_4",
+     "CBS_Command_Comment_26",
+     "CBS_Command_Comment_27",
+     "CBS_Command_If_5",
+     "CBS_Command_Comment_28",
+     "CBS_Command_Comment_29",
+     "CBS_Command_Comment_30",
+     "CBS_Command_If_8",
+     "CBS_Command_Comment_31",
+     "CBS_Command_Comment_32",
+     "CBS_Command_Switch_5",
+     "CBS_Command_Comment_33",
+     "CBS_Command_If_9",
+     "BP_ChobiCommand_AddCoinBattleWin_C_1",
+     "CBS_Command_Label_4",
+     "CBS_Command_Comment_34",
+     "BCS_ChobiCommand_PlayBGM_1",
+     "BCS_ChobiCommand_SetBGMVolume_4",
+     "CBS_Command_Comment_35",
+     "CBS_Command_Comment_37",
+     "CBS_Command_If_10",
+     "CBS_Command_Comment_59",
+     "CBS_Command_Comment_60",
+     "CBS_Command_Comment_61",
+     "CBS_Command_Comment_62",
+     "CBS_Command_Switch_6",
+     "CBS_Command_Comment_63",
+     "BCS_ChobiCommand_FadeOut_1",
+     "CBS_Command_Comment_64",
+     "BCS_ChobiCommand_StopEffectImmediate_1",
+     "BCS_ChobiCommand_Dialogue_1",
+     "BCS_ChobiCommand_PlayFamAnim_1",
+     "CBS_Command_Wait_3",
+     "BCS_ChobiCommand_FadeIn_1",
+     "CBS_Command_Switch_7",
+     "CBS_Command_Label_7",
+     "CBS_Command_Wait_4",
+     "BCS_ChobiCommand_FadeOut_3",
+     "BCS_ChobiCommand_SetBGMVolume_7",
+     "CBS_Command_Comment_65",
+     "BP_ChobiCommand_HideCoinUI_C_1",
+     "BCS_ChobiCommand_HideOverkillBonus_1",
+     "BCS_ChobiCommand_StopEffect_1",
+     "BCS_ChobiCommand_Dialogue_3",
+     "CBS_Command_Wait_5",
+     "BCS_ChobiCommand_TiltBoard_1",
+     "CBS_Command_Comment_66",
+     "BCS_ChobiCommand_ShowLevelUp_1",
+     "CBS_Command_Comment_67",
+     "CBS_Command_Comment_68",
+     "CBS_Command_Comment_69",
+     "CBS_Command_Switch_8",
+     "CBS_Command_Comment_70",
+     "BCS_ChobiCommand_StartSearchMode_1",
+     "CBS_Command_Wait_9",
+     "CBS_Command_Comment_71",
+     "BCS_ChobiCommand_StopBGM_0",
+     "BCS_ChobiCommand_SetBGMVolume_8",
+     "BCS_ChobiCommand_EnablePlayerControl_1",
+     "BCS_ChobiCommand_FadeIn_5",
+     "BCS_ChobiCommand_ShowBlackBelt_1",
+     "CBS_Command_Comment_72",
+     "CBS_Command_Random_0",
+     "CBS_Command_Jump_1",
+     "CBS_Command_Comment_73",
+     "CBS_Command_Label_8",
+     "BCS_ChobiCommand_StartSearchMode_4",
+     "CBS_Command_Wait_10",
+     "CBS_Command_Comment_74",
+     "BCS_ChobiCommand_StopBGM_1",
+     "BCS_ChobiCommand_SetBGMVolume_9",
+     "BCS_ChobiCommand_EnablePlayerControl_4",
+     "BCS_ChobiCommand_FadeIn_6",
+     "BCS_ChobiCommand_ShowBlackBelt_4",
+     "CBS_Command_Comment_75",
+     "CBS_Command_Random_1",
+     "CBS_Command_Jump_3",
+     "CBS_Command_Comment_76",
+     "CBS_Command_Label_9",
+     "BCS_ChobiCommand_StartSearchMode_5",
+     "CBS_Command_Comment_77",
+     "CBS_Command_Comment_78",
+     "CBS_Command_If_11",
+     "CBS_Command_Wait_11",
+     "CBS_Command_Comment_79",
+     "BCS_ChobiCommand_EnablePlayerControl_5",
+     "BCS_ChobiCommand_FadeIn_7",
+     "CBS_Command_Comment_80",
+     "BCS_ChobiCommand_ShowBlackBelt_5",
+     "CBS_Command_Label_10"
+    ],
+    "relevant_commands": [
+     {
+      "exec_pos": 11,
+      "top_level_order": 11,
+      "export_index": 254,
+      "name": "CBS_Command_Label_3",
+      "class": "CBS_Command_Label"
+     },
+     {
+      "exec_pos": 13,
+      "top_level_order": 13,
+      "export_index": 230,
+      "name": "CBS_Command_If_4",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_DemoBuild_0",
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0"
+      ],
+      "else": []
+     },
+     {
+      "exec_pos": 16,
+      "top_level_order": 16,
+      "export_index": 231,
+      "name": "CBS_Command_If_5",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0"
+      ],
+      "else": []
+     },
+     {
+      "exec_pos": 20,
+      "top_level_order": 20,
+      "export_index": 232,
+      "name": "CBS_Command_If_8",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0",
+       "CBS_Command_Comment_0",
+       "CBS_Command_If_0"
+      ],
+      "else": [
+       "CBS_Command_Comment_1",
+       "CBS_Command_If_1"
+      ]
+     },
+     {
+      "exec_pos": 25,
+      "top_level_order": 25,
+      "export_index": 237,
+      "name": "CBS_Command_If_9",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_TiltBoard_0",
+       "BCS_ChobiCommand_ShowOverkillBonus_0"
+      ],
+      "else": []
+     },
+     {
+      "exec_pos": 26,
+      "top_level_order": 26,
+      "export_index": 125,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C"
+     },
+     {
+      "exec_pos": 27,
+      "top_level_order": 27,
+      "export_index": 255,
+      "name": "CBS_Command_Label_4",
+      "class": "CBS_Command_Label"
+     },
+     {
+      "exec_pos": 33,
+      "top_level_order": 33,
+      "export_index": 228,
+      "name": "CBS_Command_If_10",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0"
+      ],
+      "else": [
+       "CBS_Command_Comment_0",
+       "CBS_Command_Comment_1",
+       "CBS_Command_Switch_0"
+      ]
+     },
+     {
+      "exec_pos": 48,
+      "top_level_order": 48,
+      "export_index": 256,
+      "name": "CBS_Command_Label_7",
+      "class": "CBS_Command_Label"
+     },
+     {
+      "exec_pos": 53,
+      "top_level_order": 53,
+      "export_index": 126,
+      "name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "class": "BP_ChobiCommand_HideCoinUI_C"
+     },
+     {
+      "exec_pos": 54,
+      "top_level_order": 54,
+      "export_index": 43,
+      "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "class": "BCS_ChobiCommand_HideOverkillBonus"
+     },
+     {
+      "exec_pos": 58,
+      "top_level_order": 58,
+      "export_index": 77,
+      "name": "BCS_ChobiCommand_TiltBoard_1",
+      "class": "BCS_ChobiCommand_TiltBoard"
+     },
+     {
+      "exec_pos": 60,
+      "top_level_order": 60,
+      "export_index": 65,
+      "name": "BCS_ChobiCommand_ShowLevelUp_1",
+      "class": "BCS_ChobiCommand_ShowLevelUp"
+     },
+     {
+      "exec_pos": 66,
+      "top_level_order": 66,
+      "export_index": 70,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "class": "BCS_ChobiCommand_StartSearchMode"
+     },
+     {
+      "exec_pos": 76,
+      "top_level_order": 76,
+      "export_index": 238,
+      "name": "CBS_Command_Jump_1",
+      "class": "CBS_Command_Jump"
+     },
+     {
+      "exec_pos": 78,
+      "top_level_order": 78,
+      "export_index": 257,
+      "name": "CBS_Command_Label_8",
+      "class": "CBS_Command_Label"
+     },
+     {
+      "exec_pos": 79,
+      "top_level_order": 79,
+      "export_index": 71,
+      "name": "BCS_ChobiCommand_StartSearchMode_4",
+      "class": "BCS_ChobiCommand_StartSearchMode"
+     },
+     {
+      "exec_pos": 89,
+      "top_level_order": 89,
+      "export_index": 239,
+      "name": "CBS_Command_Jump_3",
+      "class": "CBS_Command_Jump"
+     },
+     {
+      "exec_pos": 91,
+      "top_level_order": 91,
+      "export_index": 258,
+      "name": "CBS_Command_Label_9",
+      "class": "CBS_Command_Label"
+     },
+     {
+      "exec_pos": 92,
+      "top_level_order": 92,
+      "export_index": 72,
+      "name": "BCS_ChobiCommand_StartSearchMode_5",
+      "class": "BCS_ChobiCommand_StartSearchMode"
+     },
+     {
+      "exec_pos": 95,
+      "top_level_order": 95,
+      "export_index": 229,
+      "name": "CBS_Command_If_11",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_FamInRoom_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_HideSubLevel_0"
+      ],
+      "else": []
+     },
+     {
+      "exec_pos": 102,
+      "top_level_order": 102,
+      "export_index": 253,
+      "name": "CBS_Command_Label_10",
+      "class": "CBS_Command_Label"
+     }
+    ],
+    "root_level_ifs": [
+     {
+      "top_level_order": 13,
+      "export_index": 230,
+      "name": "CBS_Command_If_4",
+      "conditions": [
+       "BCS_ChobiCondition_DemoBuild_0",
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0"
+      ],
+      "else": []
+     },
+     {
+      "top_level_order": 16,
+      "export_index": 231,
+      "name": "CBS_Command_If_5",
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_AdvanceConditionMetOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0"
+      ],
+      "else": []
+     },
+     {
+      "top_level_order": 20,
+      "export_index": 232,
+      "name": "CBS_Command_If_8",
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0",
+       "CBS_Command_Comment_0",
+       "CBS_Command_If_0"
+      ],
+      "else": [
+       "CBS_Command_Comment_1",
+       "CBS_Command_If_1"
+      ]
+     },
+     {
+      "top_level_order": 25,
+      "export_index": 237,
+      "name": "CBS_Command_If_9",
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_TiltBoard_0",
+       "BCS_ChobiCommand_ShowOverkillBonus_0"
+      ],
+      "else": []
+     },
+     {
+      "top_level_order": 33,
+      "export_index": 228,
+      "name": "CBS_Command_If_10",
+      "conditions": [
+       "BCS_ChobiCondition_GameLevel_0",
+       "BCS_ChobiCondition_KeyItemsReturnOnWin_0"
+      ],
+      "then": [
+       "CBS_Command_RunScript_0"
+      ],
+      "else": [
+       "CBS_Command_Comment_0",
+       "CBS_Command_Comment_1",
+       "CBS_Command_Switch_0"
+      ]
+     },
+     {
+      "top_level_order": 95,
+      "export_index": 229,
+      "name": "CBS_Command_If_11",
+      "conditions": [
+       "BCS_ChobiCondition_FamInRoom_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_HideSubLevel_0"
+      ],
+      "else": []
+     }
+    ]
+   }
+  },
+  "CS_Battle_Draw": {
+   "raw_root": {
+    "asset": "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw.uasset",
+    "export_index": 63,
+    "name": "CS_Battle_Draw",
+    "command_count": 48,
+    "commands": [
+     {
+      "root_index": 26,
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "ref_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "export_index": 26
+     },
+     {
+      "root_index": 30,
+      "class": "BP_ChobiCommand_HideCoinUI_C",
+      "ref_name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "export_index": 27
+     },
+     {
+      "root_index": 45,
+      "class": "BCS_ChobiCommand_RestartMainGame",
+      "ref_name": "BCS_ChobiCommand_RestartMainGame_1",
+      "export_index": 18
+     }
+    ]
+   },
+   "decoded": {
+    "asset": "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+    "exec_order_export_indices": [
+     30,
+     31,
+     32,
+     33,
+     17,
+     34,
+     19,
+     15,
+     35,
+     7,
+     20,
+     36,
+     0,
+     37,
+     16,
+     12,
+     53,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     52,
+     45,
+     26,
+     54,
+     46,
+     10,
+     27,
+     24,
+     47,
+     13,
+     55,
+     8,
+     48,
+     51,
+     56,
+     49,
+     11,
+     1,
+     50,
+     21,
+     14,
+     18,
+     57,
+     9
+    ],
+    "exec_order_names": [
+     "CBS_Command_Comment_20",
+     "CBS_Command_Comment_21",
+     "CBS_Command_Comment_22",
+     "CBS_Command_Comment_23",
+     "BCS_ChobiCommand_RemoveAllGlasses_1",
+     "CBS_Command_Comment_24",
+     "BCS_ChobiCommand_SetBGMVolume_1",
+     "BCS_ChobiCommand_PlaySE_1",
+     "CBS_Command_Comment_25",
+     "BCS_ChobiCommand_EnableDrunkEffect_1",
+     "BCS_ChobiCommand_SetDrunkEffectLevel_2",
+     "CBS_Command_Comment_26",
+     "BCS_ChobiCommand_Dialogue_1",
+     "CBS_Command_Comment_27",
+     "BCS_ChobiCommand_PreloadFamAnim_1",
+     "BCS_ChobiCommand_PlayFamAnim_3",
+     "CBS_Command_Wait_5",
+     "CBS_Command_Comment_28",
+     "CBS_Command_Comment_29",
+     "CBS_Command_Comment_30",
+     "CBS_Command_Comment_31",
+     "CBS_Command_Comment_32",
+     "CBS_Command_Comment_33",
+     "CBS_Command_Comment_34",
+     "CBS_Command_Switch_1",
+     "CBS_Command_Comment_35",
+     "BP_ChobiCommand_AddCoinBattleWin_C_1",
+     "CBS_Command_Wait_6",
+     "CBS_Command_Comment_36",
+     "BCS_ChobiCommand_FadeOut_2",
+     "BP_ChobiCommand_HideCoinUI_C_1",
+     "BCS_ChobiCommand_StopEffect_1",
+     "CBS_Command_Comment_37",
+     "BCS_ChobiCommand_PlayFamAnim_4",
+     "CBS_Command_Wait_7",
+     "BCS_ChobiCommand_FadeIn_2",
+     "CBS_Command_Comment_38",
+     "CBS_Command_Random_1",
+     "CBS_Command_Wait_8",
+     "CBS_Command_Comment_39",
+     "BCS_ChobiCommand_FadeOut_3",
+     "BCS_ChobiCommand_Dialogue_2",
+     "CBS_Command_Comment_40",
+     "BCS_ChobiCommand_SetDrunkEffectLevel_3",
+     "BCS_ChobiCommand_PlayFamAnim_5",
+     "BCS_ChobiCommand_RestartMainGame_1",
+     "CBS_Command_Wait_9",
+     "BCS_ChobiCommand_FadeIn_3"
+    ],
+    "relevant_commands": [
+     {
+      "exec_pos": 26,
+      "top_level_order": 26,
+      "export_index": 26,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C"
+     },
+     {
+      "exec_pos": 30,
+      "top_level_order": 30,
+      "export_index": 27,
+      "name": "BP_ChobiCommand_HideCoinUI_C_1",
+      "class": "BP_ChobiCommand_HideCoinUI_C"
+     },
+     {
+      "exec_pos": 45,
+      "top_level_order": 45,
+      "export_index": 18,
+      "name": "BCS_ChobiCommand_RestartMainGame_1",
+      "class": "BCS_ChobiCommand_RestartMainGame"
+     }
+    ],
+    "root_level_ifs": []
+   }
+  },
+  "CS_EVENT_010_00": {
+   "raw_root": {
+    "asset": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.uasset",
+    "export_index": 60,
+    "name": "CS_EVENT_010_00",
+    "command_count": 57,
+    "commands": [
+     {
+      "root_index": 7,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_1",
+      "export_index": 55,
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_TiltBoard:BCS_ChobiCommand_TiltBoard_0",
+       "BCS_ChobiCommand_ShowOverkillBonus:BCS_ChobiCommand_ShowOverkillBonus_0"
+      ],
+      "else": []
+     },
+     {
+      "root_index": 8,
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "ref_name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "export_index": 34
+     },
+     {
+      "root_index": 20,
+      "class": "BP_ChobiCommand_HideCoinUI_C",
+      "ref_name": "BP_ChobiCommand_HideCoinUI_C_2",
+      "export_index": 35
+     },
+     {
+      "root_index": 21,
+      "class": "BCS_ChobiCommand_HideOverkillBonus",
+      "ref_name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "export_index": 14
+     },
+     {
+      "root_index": 26,
+      "class": "BCS_ChobiCommand_TiltBoard",
+      "ref_name": "BCS_ChobiCommand_TiltBoard_1",
+      "export_index": 31
+     },
+     {
+      "root_index": 41,
+      "class": "BP_ChobiCommand_HideCoinUI_C",
+      "ref_name": "BP_ChobiCommand_HideCoinUI_C_3",
+      "export_index": 36
+     },
+     {
+      "root_index": 44,
+      "class": "BCS_ChobiCommand_ShowLevelUp",
+      "ref_name": "BCS_ChobiCommand_ShowLevelUp_0",
+      "export_index": 26
+     },
+     {
+      "root_index": 46,
+      "class": "BCS_ChobiCommand_StartSearchMode",
+      "ref_name": "BCS_ChobiCommand_StartSearchMode_1",
+      "export_index": 28
+     }
+    ]
+   },
+   "decoded": {
+    "asset": "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+    "exec_order_export_indices": [
+     37,
+     16,
+     22,
+     23,
+     21,
+     38,
+     39,
+     55,
+     34,
+     56,
+     40,
+     24,
+     15,
+     8,
+     17,
+     0,
+     41,
+     18,
+     1,
+     42,
+     35,
+     14,
+     43,
+     12,
+     44,
+     30,
+     31,
+     45,
+     19,
+     57,
+     10,
+     20,
+     2,
+     3,
+     46,
+     4,
+     5,
+     47,
+     58,
+     13,
+     48,
+     36,
+     6,
+     49,
+     26,
+     50,
+     28,
+     51,
+     29,
+     59,
+     52,
+     9,
+     11,
+     53,
+     25,
+     54,
+     7
+    ],
+    "exec_order_names": [
+     "CBS_Command_Comment_15",
+     "BCS_ChobiCommand_PlayFamAnim_5",
+     "BCS_ChobiCommand_RemoveAllGlasses_1",
+     "BCS_ChobiCommand_SetBGMVolume_2",
+     "BCS_ChobiCommand_PlaySE_1",
+     "CBS_Command_Comment_16",
+     "CBS_Command_Comment_17",
+     "CBS_Command_If_1",
+     "BP_ChobiCommand_AddCoinBattleWin_C_1",
+     "CBS_Command_Wait_4",
+     "CBS_Command_Comment_18",
+     "BCS_ChobiCommand_SetBGMVolume_3",
+     "BCS_ChobiCommand_PlayBGM_1",
+     "BCS_ChobiCommand_Dialogue_9",
+     "BCS_ChobiCommand_PlayFamAnim_6",
+     "BCS_ChobiCommand_Dialogue_10",
+     "CBS_Command_Comment_19",
+     "BCS_ChobiCommand_PlayFamAnim_7",
+     "BCS_ChobiCommand_Dialogue_11",
+     "CBS_Command_Comment_20",
+     "BP_ChobiCommand_HideCoinUI_C_2",
+     "BCS_ChobiCommand_HideOverkillBonus_1",
+     "CBS_Command_Comment_21",
+     "BCS_ChobiCommand_FadeOut_2",
+     "CBS_Command_Comment_22",
+     "BCS_ChobiCommand_StopEffectImmediate_0",
+     "BCS_ChobiCommand_TiltBoard_1",
+     "CBS_Command_Comment_23",
+     "BCS_ChobiCommand_PlayFamAnim_8",
+     "CBS_Command_Wait_5",
+     "BCS_ChobiCommand_FadeIn_2",
+     "BCS_ChobiCommand_PlayFamAnim_9",
+     "BCS_ChobiCommand_Dialogue_12",
+     "BCS_ChobiCommand_Dialogue_13",
+     "CBS_Command_Comment_24",
+     "BCS_ChobiCommand_Dialogue_14",
+     "BCS_ChobiCommand_Dialogue_15",
+     "CBS_Command_Comment_25",
+     "CBS_Command_Wait_6",
+     "BCS_ChobiCommand_FadeOut_3",
+     "CBS_Command_Comment_26",
+     "BP_ChobiCommand_HideCoinUI_C_3",
+     "BCS_ChobiCommand_Dialogue_16",
+     "CBS_Command_Comment_27",
+     "BCS_ChobiCommand_ShowLevelUp_0",
+     "CBS_Command_Comment_28",
+     "BCS_ChobiCommand_StartSearchMode_1",
+     "CBS_Command_Comment_29",
+     "BCS_ChobiCommand_StopBGM_1",
+     "CBS_Command_Wait_7",
+     "CBS_Command_Comment_30",
+     "BCS_ChobiCommand_EnablePlayerControl_1",
+     "BCS_ChobiCommand_FadeIn_3",
+     "CBS_Command_Comment_32",
+     "BCS_ChobiCommand_ShowBlackBelt_1",
+     "CBS_Command_Comment_33",
+     "BCS_ChobiCommand_Dialogue_17"
+    ],
+    "relevant_commands": [
+     {
+      "exec_pos": 7,
+      "top_level_order": 7,
+      "export_index": 55,
+      "name": "CBS_Command_If_1",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_TiltBoard_0",
+       "BCS_ChobiCommand_ShowOverkillBonus_0"
+      ],
+      "else": []
+     },
+     {
+      "exec_pos": 8,
+      "top_level_order": 8,
+      "export_index": 34,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_1",
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C"
+     },
+     {
+      "exec_pos": 20,
+      "top_level_order": 20,
+      "export_index": 35,
+      "name": "BP_ChobiCommand_HideCoinUI_C_2",
+      "class": "BP_ChobiCommand_HideCoinUI_C"
+     },
+     {
+      "exec_pos": 21,
+      "top_level_order": 21,
+      "export_index": 14,
+      "name": "BCS_ChobiCommand_HideOverkillBonus_1",
+      "class": "BCS_ChobiCommand_HideOverkillBonus"
+     },
+     {
+      "exec_pos": 26,
+      "top_level_order": 26,
+      "export_index": 31,
+      "name": "BCS_ChobiCommand_TiltBoard_1",
+      "class": "BCS_ChobiCommand_TiltBoard"
+     },
+     {
+      "exec_pos": 41,
+      "top_level_order": 41,
+      "export_index": 36,
+      "name": "BP_ChobiCommand_HideCoinUI_C_3",
+      "class": "BP_ChobiCommand_HideCoinUI_C"
+     },
+     {
+      "exec_pos": 44,
+      "top_level_order": 44,
+      "export_index": 26,
+      "name": "BCS_ChobiCommand_ShowLevelUp_0",
+      "class": "BCS_ChobiCommand_ShowLevelUp"
+     },
+     {
+      "exec_pos": 46,
+      "top_level_order": 46,
+      "export_index": 28,
+      "name": "BCS_ChobiCommand_StartSearchMode_1",
+      "class": "BCS_ChobiCommand_StartSearchMode"
+     }
+    ],
+    "root_level_ifs": [
+     {
+      "top_level_order": 7,
+      "export_index": 55,
+      "name": "CBS_Command_If_1",
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "BCS_ChobiCommand_TiltBoard_0",
+       "BCS_ChobiCommand_ShowOverkillBonus_0"
+      ],
+      "else": []
+     }
+    ]
+   }
+  },
+  "CS_EVENT_110_00": {
+   "raw_root": {
+    "asset": "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00.uasset",
+    "export_index": 89,
+    "name": "CS_EVENT_110_00",
+    "command_count": 64,
+    "commands": [
+     {
+      "root_index": 7,
+      "class": "CBS_Command_If",
+      "ref_name": "CBS_Command_If_1",
+      "export_index": 75,
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "CBS_Command_Jump:CBS_Command_Jump_0"
+      ],
+      "else": []
+     },
+     {
+      "root_index": 22,
+      "class": "CBS_Command_Jump",
+      "ref_name": "CBS_Command_Jump_1",
+      "export_index": 77,
+      "label": "鍵を吐き出す",
+      "target_root_index": [
+       48
+      ]
+     },
+     {
+      "root_index": 24,
+      "class": "CBS_Command_Label",
+      "ref_name": "CBS_Command_Label_2",
+      "export_index": 78,
+      "label_name": "オーバーキルの嘔吐"
+     },
+     {
+      "root_index": 38,
+      "class": "BCS_ChobiCommand_TiltBoard",
+      "ref_name": "BCS_ChobiCommand_TiltBoard_0",
+      "export_index": 23
+     },
+     {
+      "root_index": 39,
+      "class": "BCS_ChobiCommand_ShowOverkillBonus",
+      "ref_name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+      "export_index": 17
+     },
+     {
+      "root_index": 40,
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C",
+      "ref_name": "BP_ChobiCommand_AddCoinBattleWin_C_0",
+      "export_index": 28
+     },
+     {
+      "root_index": 48,
+      "class": "CBS_Command_Label",
+      "ref_name": "CBS_Command_Label_3",
+      "export_index": 79,
+      "label_name": "鍵を吐き出す"
+     }
+    ]
+   },
+   "decoded": {
+    "asset": "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+    "exec_order_export_indices": [
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     75,
+     36,
+     37,
+     5,
+     12,
+     0,
+     38,
+     39,
+     7,
+     1,
+     2,
+     40,
+     41,
+     21,
+     83,
+     77,
+     42,
+     78,
+     43,
+     3,
+     8,
+     6,
+     44,
+     13,
+     45,
+     80,
+     46,
+     47,
+     20,
+     48,
+     49,
+     23,
+     17,
+     28,
+     50,
+     51,
+     84,
+     22,
+     52,
+     4,
+     85,
+     79,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     14,
+     59,
+     16,
+     15,
+     60,
+     61,
+     9,
+     18,
+     19,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     26,
+     86
+    ],
+    "exec_order_names": [
+     "CBS_Command_Comment_44",
+     "CBS_Command_Comment_45",
+     "CBS_Command_Comment_46",
+     "CBS_Command_Comment_47",
+     "CBS_Command_Comment_48",
+     "CBS_Command_Comment_49",
+     "CBS_Command_Comment_50",
+     "CBS_Command_If_1",
+     "CBS_Command_Comment_51",
+     "CBS_Command_Comment_52",
+     "BCS_ChobiCommand_PlayFamAnim_2",
+     "BCS_ChobiCommand_ReleaseWinCamera_2",
+     "BCS_ChobiCommand_Dialogue_5",
+     "CBS_Command_Comment_53",
+     "CBS_Command_Comment_54",
+     "BCS_ChobiCommand_PlayFamAnimNoVoice_1",
+     "BCS_ChobiCommand_Dialogue_6",
+     "BCS_ChobiCommand_Dialogue_7",
+     "CBS_Command_Comment_55",
+     "CBS_Command_Comment_56",
+     "BCS_ChobiCommand_StopEffect_2",
+     "CBS_Command_Wait_4",
+     "CBS_Command_Jump_1",
+     "CBS_Command_Comment_57",
+     "CBS_Command_Label_2",
+     "CBS_Command_Comment_58",
+     "BCS_ChobiCommand_Dialogue_8",
+     "BCS_ChobiCommand_PlaySE_2",
+     "BCS_ChobiCommand_PlayFamAnim_3",
+     "CBS_Command_Comment_59",
+     "BCS_ChobiCommand_ReleaseWinCamera_3",
+     "CBS_Command_Comment_60",
+     "CBS_Command_Random_1",
+     "CBS_Command_Comment_61",
+     "CBS_Command_Comment_62",
+     "BCS_ChobiCommand_SpawnEffect_1",
+     "CBS_Command_Comment_63",
+     "CBS_Command_Comment_64",
+     "BCS_ChobiCommand_TiltBoard_0",
+     "BCS_ChobiCommand_ShowOverkillBonus_0",
+     "BP_ChobiCommand_AddCoinBattleWin_C_0",
+     "CBS_Command_Comment_65",
+     "CBS_Command_Comment_66",
+     "CBS_Command_Wait_5",
+     "BCS_ChobiCommand_StopEffect_3",
+     "CBS_Command_Comment_67",
+     "BCS_ChobiCommand_Dialogue_9",
+     "CBS_Command_Wait_6",
+     "CBS_Command_Label_3",
+     "CBS_Command_Comment_68",
+     "CBS_Command_Comment_69",
+     "CBS_Command_Comment_70",
+     "CBS_Command_Comment_71",
+     "CBS_Command_Comment_72",
+     "CBS_Command_Comment_73",
+     "BCS_ChobiCommand_SetKeyItemDisplayHidden_1",
+     "CBS_Command_Comment_74",
+     "BCS_ChobiCommand_SetVignette_1",
+     "BCS_ChobiCommand_SetScreenDark_1",
+     "CBS_Command_Comment_75",
+     "CBS_Command_Comment_76",
+     "BCS_ChobiCommand_PlaySE_3",
+     "BCS_ChobiCommand_SpawnActor_2",
+     "BCS_ChobiCommand_SpawnActor_3",
+     "CBS_Command_Comment_77",
+     "CBS_Command_Comment_78",
+     "CBS_Command_Comment_79",
+     "CBS_Command_Comment_80",
+     "CBS_Command_Comment_81",
+     "CBS_Command_Comment_82",
+     "CBS_Command_Comment_83",
+     "CBS_Command_Comment_84",
+     "CBS_Command_Comment_85",
+     "CBS_Command_Comment_86",
+     "CBS_Command_Comment_87",
+     "CBS_Command_Comment_88",
+     "CBS_Command_Comment_89",
+     "BCS_ChobiCommand_WaitPickKeyItems_1",
+     "CBS_Command_Wait_7"
+    ],
+    "relevant_commands": [
+     {
+      "exec_pos": 7,
+      "top_level_order": 7,
+      "export_index": 75,
+      "name": "CBS_Command_If_1",
+      "class": "CBS_Command_If",
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "CBS_Command_Jump_0"
+      ],
+      "else": []
+     },
+     {
+      "exec_pos": 22,
+      "top_level_order": 22,
+      "export_index": 77,
+      "name": "CBS_Command_Jump_1",
+      "class": "CBS_Command_Jump"
+     },
+     {
+      "exec_pos": 24,
+      "top_level_order": 24,
+      "export_index": 78,
+      "name": "CBS_Command_Label_2",
+      "class": "CBS_Command_Label"
+     },
+     {
+      "exec_pos": 38,
+      "top_level_order": 38,
+      "export_index": 23,
+      "name": "BCS_ChobiCommand_TiltBoard_0",
+      "class": "BCS_ChobiCommand_TiltBoard"
+     },
+     {
+      "exec_pos": 39,
+      "top_level_order": 39,
+      "export_index": 17,
+      "name": "BCS_ChobiCommand_ShowOverkillBonus_0",
+      "class": "BCS_ChobiCommand_ShowOverkillBonus"
+     },
+     {
+      "exec_pos": 40,
+      "top_level_order": 40,
+      "export_index": 28,
+      "name": "BP_ChobiCommand_AddCoinBattleWin_C_0",
+      "class": "BP_ChobiCommand_AddCoinBattleWin_C"
+     },
+     {
+      "exec_pos": 48,
+      "top_level_order": 48,
+      "export_index": 79,
+      "name": "CBS_Command_Label_3",
+      "class": "CBS_Command_Label"
+     }
+    ],
+    "root_level_ifs": [
+     {
+      "top_level_order": 7,
+      "export_index": 75,
+      "name": "CBS_Command_If_1",
+      "conditions": [
+       "BCS_ChobiCondition_FamOverkill_0"
+      ],
+      "then": [
+       "CBS_Command_Jump_0"
+      ],
+      "else": []
+     }
+    ]
+   }
+  }
+ },
+ "command_blueprints": {
+  "AddCoinBattleWin": {
+   "asset": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.uasset",
+   "functions": {
+    "Execute": {
+     "export_index": 2,
+     "script_expression_count": 3,
+     "calls": [
+      "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'"
+     ],
+     "virtual_calls": [],
+     "name_consts": [],
+     "object_consts": [],
+     "parameter_count": 0,
+     "anchors": [
+      {
+       "pc": 0,
+       "excerpt": "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=182)] StackNode=Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'",
+       "op": "EX_LocalFinalFunction<EX_LocalFinalFunction>"
+      },
+      {
+       "pc": 15,
+       "excerpt": "EX_Return<EX_Return>@15 ReturnExpression=EX_Nothing()",
+       "op": "EX_Return<EX_Return>"
+      }
+     ]
+    },
+    "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin": {
+     "export_index": 3,
+     "script_expression_count": 18,
+     "calls": [
+      "Class'/Script/ChobiScript.CBS_Command:FinishExecute'",
+      "Class'/Script/Bacchus.BCS_MainGameSubsystem:CalcVictoryCoinReward'",
+      "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AddCoin'",
+      "Class'/Script/ChobiScript.CBS_Command:Execute'",
+      "Class'/Script/UMG.WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+      "Class'/Script/Engine.KismetArrayLibrary:Array_Get'"
+     ],
+     "virtual_calls": [
+      "Pop Coin UI"
+     ],
+     "name_consts": [
+      "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"
+     ],
+     "object_consts": [
+      "Class'/Script/Bacchus.BCS_MainGameSubsystem'",
+      "Class'/Script/Bacchus.BCS_PlayerProgressSubsystem'",
+      "WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C'",
+      "Class'/Script/UMG.Default__WidgetBlueprintLibrary'",
+      "Class'/Script/Engine.Default__KismetArrayLibrary'"
+     ],
+     "parameter_count": 6,
+     "anchors": [
+      {
+       "pc": 0,
+       "excerpt": "EX_PushExecutionFlow<EX_PushExecutionFlow>@0 ObjectPath=/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin[401] PushingAddress=401",
+       "op": "EX_PushExecutionFlow<EX_PushExecutionFlow>"
+      },
+      {
+       "pc": 5,
+       "excerpt": "EX_ComputedJump<EX_ComputedJump>@5 CodeOffsetExpression=EX_LocalVariable(Variable={New:{Path:[EntryPoint] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'}})",
+       "op": "EX_ComputedJump<EX_ComputedJump>"
+      },
+      {
+       "pc": 15,
+       "excerpt": "EX_FinalFunction<EX_FinalFunction>@15 Parameters=[] StackNode=Class'/Script/ChobiScript.CBS_Command:FinishExecute'",
+       "op": "EX_FinalFunction<EX_FinalFunction>"
+      },
+      {
+       "pc": 26,
+       "excerpt": "EX_LetObj<EX_LetObj>@26 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_MainGameSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetWorldSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattl",
+       "op": "EX_LetObj<EX_LetObj>"
+      },
+      {
+       "pc": 56,
+       "excerpt": "EX_Let<EX_Let>@56 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_MainGameSubsystem:CalcVictoryCoinReward') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_",
+       "op": "EX_Let<EX_Let>"
+      },
+      {
+       "pc": 106,
+       "excerpt": "EX_LetObj<EX_LetObj>@106 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetGameInstanceSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_Chob",
+       "op": "EX_LetObj<EX_LetObj>"
+      },
+      {
+       "pc": 136,
+       "excerpt": "EX_Context<EX_Context>@136 ContextExpression=EX_FinalFunction(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_CalcVictoryCoinReward_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'}})] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:AddCoin') ObjectExpressi",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 177,
+       "excerpt": "EX_Jump<EX_Jump>@177 CodeOffset=15 ObjectName=\"ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin\"",
+       "op": "EX_Jump<EX_Jump>"
+      },
+      {
+       "pc": 182,
+       "excerpt": "EX_FinalFunction<EX_FinalFunction>@182 Parameters=[] StackNode=Class'/Script/ChobiScript.CBS_Command:Execute'",
+       "op": "EX_FinalFunction<EX_FinalFunction>"
+      },
+      {
+       "pc": 192,
+       "excerpt": "EX_SetArray<EX_SetArray>@192 AssigningProperty=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'}}) Elements=[]",
+       "op": "EX_SetArray<EX_SetArray>"
+      },
+      {
+       "pc": 203,
+       "excerpt": "EX_Context<EX_Context>@203 ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'}}), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/M",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 255,
+       "excerpt": "EX_Context<EX_Context>@255 ContextExpression=EX_FinalFunction(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'}}), EX_IntConst(Value=0), EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_Get_Item]",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 310,
+       "excerpt": "EX_Context<EX_Context>@310 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Pop Coin UI) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_Get_Item] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_AddCoinBattleWin.BP_ChobiCommand_AddCoinBattleWin_C:ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin'}}) Offset=14 RValuePointer={New:{Path:[]}}",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 346,
+       "excerpt": "EX_CallMath<EX_CallMath>@346 Parameters=[EX_Self(), EX_FloatConst(Value=0.5), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=26), EX_IntConst(Value=1224517412), EX_NameConst(Value=ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin), EX_Self()] Struct=Class'/Script/Engine.LatentActionInfo' StructSize=32)] StackNode=Class'/Script/Engine.KismetSystemLibrary:Delay'",
+       "op": "EX_CallMath<EX_CallMath>"
+      },
+      {
+       "pc": 400,
+       "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@400",
+       "op": "EX_PopExecutionFlow<EX_PopExecutionFlow>"
+      },
+      {
+       "pc": 401,
+       "excerpt": "EX_Return<EX_Return>@401 ReturnExpression=EX_Nothing()",
+       "op": "EX_Return<EX_Return>"
+      }
+     ]
+    }
+   }
+  },
+  "HideCoinUI": {
+   "asset": "/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.uasset",
+   "functions": {
+    "Execute": {
+     "export_index": 2,
+     "script_expression_count": 3,
+     "calls": [
+      "Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'"
+     ],
+     "virtual_calls": [],
+     "name_consts": [],
+     "object_consts": [],
+     "parameter_count": 0,
+     "anchors": [
+      {
+       "pc": 0,
+       "excerpt": "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=279)] StackNode=Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'",
+       "op": "EX_LocalFinalFunction<EX_LocalFinalFunction>"
+      }
+     ]
+    },
+    "ExecuteUbergraph_BP_ChobiCommand_HideCoinUI": {
+     "export_index": 3,
+     "script_expression_count": 17,
+     "calls": [
+      "Class'/Script/ChobiScript.CBS_Command:FinishExecute'",
+      "Class'/Script/UMG.WidgetBlueprintLibrary:GetAllWidgetsOfClass'",
+      "Class'/Script/Engine.KismetArrayLibrary:Array_IsNotEmpty'",
+      "Class'/Script/Engine.KismetArrayLibrary:Array_Get'",
+      "Class'/Script/ChobiScript.CBS_Command:Execute'"
+     ],
+     "virtual_calls": [
+      "Out Coin UI"
+     ],
+     "name_consts": [],
+     "object_consts": [
+      "WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C'",
+      "Class'/Script/UMG.Default__WidgetBlueprintLibrary'",
+      "Class'/Script/Engine.Default__KismetArrayLibrary'"
+     ],
+     "parameter_count": 4,
+     "anchors": [
+      {
+       "pc": 0,
+       "excerpt": "EX_ComputedJump<EX_ComputedJump>@0 CodeOffsetExpression=EX_LocalVariable(Variable={New:{Path:[EntryPoint] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}})",
+       "op": "EX_ComputedJump<EX_ComputedJump>"
+      },
+      {
+       "pc": 10,
+       "excerpt": "EX_FinalFunction<EX_FinalFunction>@10 Parameters=[] StackNode=Class'/Script/ChobiScript.CBS_Command:FinishExecute'",
+       "op": "EX_FinalFunction<EX_FinalFunction>"
+      },
+      {
+       "pc": 25,
+       "excerpt": "EX_SetArray<EX_SetArray>@25 AssigningProperty=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}}) Elements=[]",
+       "op": "EX_SetArray<EX_SetArray>"
+      },
+      {
+       "pc": 36,
+       "excerpt": "EX_Context<EX_Context>@36 ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}}), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/WB_MainGame",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 88,
+       "excerpt": "EX_LetBool<EX_LetBool>@88 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}})] StackNode=Class'/Script/Engine.KismetArrayLibrary:Array_IsNotEmpty') ObjectExpres",
+       "op": "EX_LetBool<EX_LetBool>"
+      },
+      {
+       "pc": 139,
+       "excerpt": "EX_JumpIfNot<EX_JumpIfNot>@139 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_IsNotEmpty_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}}) CodeOffset=249 ObjectName=\"ExecuteUbergraph_BP_ChobiCommand_HideCoinUI\"",
+       "op": "EX_JumpIfNot<EX_JumpIfNot>"
+      },
+      {
+       "pc": 153,
+       "excerpt": "EX_Context<EX_Context>@153 ContextExpression=EX_FinalFunction(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAllWidgetsOfClass_FoundWidgets] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}}), EX_IntConst(Value=0), EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_Get_Item] ResolvedOwner:Fun",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 208,
+       "excerpt": "EX_Context<EX_Context>@208 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Out Coin UI) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Array_Get_Item] ResolvedOwner:Function'/Game/Bacchus/EventScript/Command/BP_ChobiCommand_HideCoinUI.BP_ChobiCommand_HideCoinUI_C:ExecuteUbergraph_BP_ChobiCommand_HideCoinUI'}}) Offset=14 RValuePointer={New:{Path:[]}}",
+       "op": "EX_Context<EX_Context>"
+      },
+      {
+       "pc": 249,
+       "excerpt": "EX_FinalFunction<EX_FinalFunction>@249 Parameters=[] StackNode=Class'/Script/ChobiScript.CBS_Command:FinishExecute'",
+       "op": "EX_FinalFunction<EX_FinalFunction>"
+      },
+      {
+       "pc": 279,
+       "excerpt": "EX_Jump<EX_Jump>@279 CodeOffset=264 ObjectName=\"ExecuteUbergraph_BP_ChobiCommand_HideCoinUI\"",
+       "op": "EX_Jump<EX_Jump>"
+      }
+     ]
+    }
+   }
+  },
+  "WB_MainGame": {
+   "asset": "/Game/Bacchus/Art/UI/MainGame/WB_MainGame.uasset",
+   "functions": {
+    "Pop Coin UI": {
+     "export_index": 12,
+     "script_expression_count": 3,
+     "calls": [
+      "Function'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C:ExecuteUbergraph_WB_MainGame'"
+     ],
+     "virtual_calls": [],
+     "name_consts": [],
+     "object_consts": [],
+     "parameter_count": 0,
+     "anchors": [
+      {
+       "pc": 0,
+       "excerpt": "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=60)] StackNode=Function'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C:ExecuteUbergraph_WB_MainGame'",
+       "op": "EX_LocalFinalFunction<EX_LocalFinalFunction>"
+      }
+     ]
+    },
+    "Out Coin UI": {
+     "export_index": 11,
+     "script_expression_count": 3,
+     "calls": [
+      "Function'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C:ExecuteUbergraph_WB_MainGame'"
+     ],
+     "virtual_calls": [],
+     "name_consts": [],
+     "object_consts": [],
+     "parameter_count": 0,
+     "anchors": [
+      {
+       "pc": 0,
+       "excerpt": "EX_LocalFinalFunction<EX_LocalFinalFunction>@0 Parameters=[EX_IntConst(Value=15)] StackNode=Function'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C:ExecuteUbergraph_WB_MainGame'",
+       "op": "EX_LocalFinalFunction<EX_LocalFinalFunction>"
+      }
+     ]
+    }
+   },
+   "ubergraph": {
+    "export_index": 9,
+    "script_expression_count": 12,
+    "anchors": [
+     {
+      "pc": 15,
+      "excerpt": "EX_Context<EX_Context>@15 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=End) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_Coin] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C'}}) Offset=14 RValuePointer={New:{Path:[]}}"
+     },
+     {
+      "pc": 53,
+      "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@53"
+     },
+     {
+      "pc": 55,
+      "excerpt": "EX_Jump<EX_Jump>@55 CodeOffset=53 ObjectName=\"ExecuteUbergraph_WB_MainGame\""
+     },
+     {
+      "pc": 60,
+      "excerpt": "EX_Context<EX_Context>@60 ContextExpression=EX_LocalVirtualFunction(Parameters=[] VirtualFunctionName=Start) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB_Coin] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/WB_MainGame.WB_MainGame_C'}}) Offset=14 RValuePointer={New:{Path:[]}}"
+     }
+    ]
+   }
+  }
+ },
+ "bustbartender_and_result_gate_evidence": {
+  "BustBartender_recover_coinflip_gate": {
+   "asset": "/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.uasset",
+   "ubergraph_function": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+   "ubergraph_export_index": 9,
+   "anchors": [
+    {
+     "pc": 6117,
+     "note": "JumpIfNot bIsRecoverCoinFlip -> CodeOffset=6168 (false -> Bust)",
+     "excerpt": "EX_JumpIfNot<EX_JumpIfNot>@6117 BooleanExpression=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[bIsRecoverCoinFlip] ResolvedOwner:Class'/Script/Bacchus.BCS_MainGameSubsystem'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue_6] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) Offset=9 RValuePointer={New:{Path:[bIsRecove"
+    },
+    {
+     "pc": 6153,
+     "note": "Start CoinFlip (true path)",
+     "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@6153 Parameters=[] VirtualFunctionName=Start CoinFlip"
+    },
+    {
+     "pc": 6167,
+     "note": "PopExecutionFlow (true path)",
+     "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@6167"
+    },
+    {
+     "pc": 6168,
+     "note": "Bust (false path)",
+     "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@6168 Parameters=[] VirtualFunctionName=Bust"
+    },
+    {
+     "pc": 6182,
+     "note": "PopExecutionFlow",
+     "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@6182"
+    },
+    {
+     "pc": 6183,
+     "note": "Jump CodeOffset=4319",
+     "excerpt": "EX_Jump<EX_Jump>@6183 CodeOffset=4319 ObjectName=\"ExecuteUbergraph_GA_MainGameState_BustBartender\""
+    },
+    {
+     "pc": 4349,
+     "note": "MarkFamWon",
+     "excerpt": "EX_LetBool<EX_LetBool>@4349 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:MarkFamWon') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) Offset=10 RValuePointer={New:{Path:[CallFunc_MarkFamWon_ReturnValue"
+    },
+    {
+     "pc": 4391,
+     "note": "store MarkFamWon return",
+     "excerpt": "EX_LetBool<EX_LetBool>@4391 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_MarkFamWon_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_bool_Variable] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBar"
+    },
+    {
+     "pc": 4410,
+     "note": "CS_EVENT_010_00 object const",
+     "excerpt": "EX_LetObj<EX_LetObj>@4410 Assignment=EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00.CS_EVENT_010_00') Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}})"
+    },
+    {
+     "pc": 4429,
+     "note": "CS_Battle_Win object const",
+     "excerpt": "EX_LetObj<EX_LetObj>@4429 Assignment=EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_Win.CS_Battle_Win') Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}})"
+    },
+    {
+     "pc": 4546,
+     "note": "SwitchValue + RunScriptAsync",
+     "excerpt": "EX_LetObj<EX_LetObj>@4546 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_SwitchValue(Cases=[{CaseIndexValueTerm:EX_False() CaseTerm:EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) NextOffset:4596}, {CaseIndexValueTerm:EX_True() CaseTerm:EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_1] ResolvedOwner:Function'/Game"
+    },
+    {
+     "pc": 4926,
+     "note": "Activate script",
+     "excerpt": "EX_Context<EX_Context>@4926 ContextExpression=EX_VirtualFunction(Parameters=[] VirtualFunctionName=Activate) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) Offset=14 RValuePointer={New:{Path:[]}}"
+    },
+    {
+     "pc": 4962,
+     "note": "PopExecutionFlow",
+     "excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@4962"
+    },
+    {
+     "pc": 4963,
+     "note": "Create WB_CoinFlip (only on recover branch)",
+     "excerpt": "EX_LetObj<EX_LetObj>@4963 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.WB_CoinFlip_C'), EX_NoObject()] StackNode=Class'/Script/UMG.WidgetBlueprintLibrary:Create') ObjectExpression=EX_ObjectConst(Value=Class'/Script/UMG.Default__WidgetBlueprintLibrary') Offset=21 RValuePointer={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA"
+    },
+    {
+     "pc": 5016,
+     "note": "store WB_CoinFlip",
+     "excerpt": "EX_LetObj<EX_LetObj>@5016 Assignment=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) Variable=EX_InstanceVariable(Variable={New:{Path:[WB CoinFlip] ResolvedOwner:BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C'}})"
+    },
+    {
+     "pc": 5035,
+     "note": "AddToViewport(0)",
+     "excerpt": "EX_Context<EX_Context>@5035 ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=0)] StackNode=Class'/Script/UMG.UserWidget:AddToViewport') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) Offset=15 RValuePointer={New:{Path:[]}}"
+    },
+    {
+     "pc": 7170,
+     "note": "BindDelegate OnPressed_Event",
+     "excerpt": "EX_BindDelegate<EX_BindDelegate>@7170 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_11] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}) FunctionName=OnPressed_Event ObjectTerm=EX_Self()"
+    },
+    {
+     "pc": 7193,
+     "note": "AddMulticastDelegate OnPressed",
+     "excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@7193 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnPressed] ResolvedOwner:WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlip.WB_CoinFlip_C'}}) ObjectExpression=EX_InstanceVariable(Variable={New:{Path:[WB CoinFlip] ResolvedOwner:BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C'}}) Offset=9 RValuePointer={New:{Path:[OnPressed] Re"
+    },
+    {
+     "pc": 7282,
+     "note": "Result",
+     "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@7282 Parameters=[] VirtualFunctionName=Result"
+    },
+    {
+     "pc": 6919,
+     "note": "RandomBool",
+     "excerpt": "EX_LetBool<EX_LetBool>@6919 Assignment=EX_CallMath(Parameters=[] StackNode=Class'/Script/Engine.KismetMathLibrary:RandomBool') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_RandomBool_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}})"
+    },
+    {
+     "pc": 6959,
+     "note": "Create WB_CoinFlipResult",
+     "excerpt": "EX_LetObj<EX_LetObj>@6959 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.WB_CoinFlipResult_C'), EX_NoObject()] StackNode=Class'/Script/UMG.WidgetBlueprintLibrary:Create') ObjectExpression=EX_ObjectConst(Value=Class'/Script/UMG.Default__WidgetBlueprintLibrary') Offset=21 RValuePointer={New:{Path:[CallFunc_Create_ReturnValue_5] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainG"
+    },
+    {
+     "pc": 7012,
+     "note": "Set IsFront",
+     "excerpt": "EX_CallMath<EX_CallMath>@7012 Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_5] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}), EX_NameConst(Value=IsFront), EX_InstanceVariable(Variable={New:{Path:[CoinFlip Result] ResolvedOwner:BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C'}})]"
+    },
+    {
+     "pc": 7100,
+     "note": "Delay(2.0) SkipOffset=15",
+     "excerpt": "EX_CallMath<EX_CallMath>@7100 Parameters=[EX_Self(), EX_FloatConst(Value=2), EX_StructConst(Properties=[EX_SkipOffsetConst(Value=15), EX_IntConst(Value=1444508931), EX_NameConst(Value=ExecuteUbergraph_GA_MainGameState_BustBartender), EX_Self()] Struct=Class'/Script/Engine.LatentActionInfo' StructSize=32)] StackNode=Class'/Script/Engine.KismetSystemLibrary:Delay'"
+    },
+    {
+     "pc": 51,
+     "note": "JumpIfNot CoinFlip Result CodeOffset=830",
+     "excerpt": "EX_JumpIfNot<EX_JumpIfNot>@51 BooleanExpression=EX_InstanceVariable(Variable={New:{Path:[CoinFlip Result] ResolvedOwner:BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C'}}) CodeOffset=830 ObjectName=\"ExecuteUbergraph_GA_MainGameState_BustBartender\""
+    },
+    {
+     "pc": 95,
+     "note": "Shuffle(false)",
+     "excerpt": "EX_Context<EX_Context>@95 ContextExpression=EX_FinalFunction(Parameters=[EX_False()] StackNode=Class'/Script/Bacchus.BCS_GlassPlacementHandler:Shuffle') ObjectExpression=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[GlassPlacementHandler] ResolvedOwner:Class'/Script/Bacchus.BCS_MainGameSubsystem'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetWorldSubsystem_ReturnValue_5] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_Mai"
+    },
+    {
+     "pc": 875,
+     "note": "SendGameplayEventToAction Bacchus.Event.Turn.End",
+     "excerpt": "EX_Context<EX_Context>@875 ContextExpression=EX_FinalFunction(Parameters=[EX_StructConst(Properties=[EX_NameConst(Value=Bacchus.Event.Turn.End)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), EX_StructConst(Properties=[EX_StructConst(Properties=[EX_NameConst(Value=None)] Struct=Class'/Script/GameplayTags.GameplayTag' StructSize=12), EX_NoObject(), EX_NoObject(), EX_NoObject(), EX_NoObject(), EX_StructConst(Properties=[] Struct=Class'/Script/GameplayAbilities.GameplayEffectContextHandle' StructSize=2"
+    },
+    {
+     "pc": 1088,
+     "note": "GiveAbilityAndActivateOnceWithData ChoiseSkillItem",
+     "excerpt": "EX_Let<EX_Let>@1088 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAbilitySystemComponentFromActorInfo_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}}), EX_ObjectConst(Value=BlueprintGeneratedClass'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_ChoiseSkillItem.GA_MainGameState_ChoiseSkillItem_C'), EX_StructConst(Properties=[EX_Stru"
+    },
+    {
+     "pc": 1278,
+     "note": "K2_EndAbility",
+     "excerpt": "EX_VirtualFunction<EX_VirtualFunction>@1278 Parameters=[] VirtualFunctionName=K2_EndAbility"
+    },
+    {
+     "pc": 830,
+     "note": "Bust (CoinFlip Result false)",
+     "excerpt": "EX_LocalVirtualFunction<EX_LocalVirtualFunction>@830 Parameters=[] VirtualFunctionName=Bust"
+    },
+    {
+     "pc": 6909,
+     "note": "Jump CodeOffset=6183",
+     "excerpt": "EX_Jump<EX_Jump>@6909 CodeOffset=6183 ObjectName=\"ExecuteUbergraph_GA_MainGameState_BustBartender\""
+    },
+    {
+     "pc": 7302,
+     "note": "PushExecutionFlow 5574 (reward item select block)",
+     "excerpt": "EX_PushExecutionFlow<EX_PushExecutionFlow>@7302 ObjectPath=/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.ExecuteUbergraph_GA_MainGameState_BustBartender[5574] PushingAddress=5574"
+    },
+    {
+     "pc": 5574,
+     "note": "loop counter init (reward item select block)",
+     "excerpt": "EX_Let<EX_Let>@5574 Assignment=EX_IntConst(Value=0) Property={New:{Path:[Temp_int_Loop_Counter_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBartender'}} Variable=EX_LocalVariable(Variable={New:{Path:[Temp_int_Loop_Counter_Variable_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameSta"
+    },
+    {
+     "pc": 3758,
+     "note": "TimelineFloat CurveFloat_WinItemDrop (reward item select block)",
+     "excerpt": "EX_LetObj<EX_LetObj>@3758 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CurveFloat'/Game/Bacchus/Gameplay/MainGame/State/CurveFloat_WinItemDrop.CurveFloat_WinItemDrop')] StackNode=Class'/Script/Bacchus.BCS_AbilityTask_TimelineFloat:TimelineFloat') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_TimelineFloat_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustBartender.GA_MainGameState_BustBartender_C:ExecuteUbergraph_GA_MainGameState_BustBarte"
+    }
+   ],
+   "derived": {
+    "jump_if_not_6117": "EX_JumpIfNot @6117 reads BCS_MainGameSubsystem.bIsRecoverCoinFlip; CodeOffset=6168.",
+    "false_path": "6168 Bust -> 6168..6182 -> 6183 Jump 4319 -> 4349 MarkFamWon -> 4391 temp bool -> 4546 SwitchValue/CS_EVENT_010_00@4410 vs CS_Battle_Win@4429 -> RunScriptAsync -> 4926 Activate -> 4962 PopExecutionFlow. WB_CoinFlip is not created on this path (creation @4963 is only reached by falling through the true branch 6153 Start CoinFlip).",
+    "true_path": "6153 Start CoinFlip -> 4963 Create WB_CoinFlip -> 5035 AddToViewport(0) -> 7170 BindDelegate OnPressed_Event -> 7282 Result -> 6919 RandomBool -> 6959 Create WB_CoinFlipResult -> 7012 IsFront -> 7100 Delay(2.0) resume@15 -> 51 JumpIfNot CoinFlip Result (CodeOffset=830). Result true: 95 Shuffle(false) -> 875 Turn.End -> 1088 ChoiseSkillItem -> 1278 K2_EndAbility; Result false: 830 Bust.",
+    "win_itemdrop": "CurveFloat_WinItemDrop TimelineFloat @3758 belongs to the reward-item select block reached from pushed flow 5574 (PushExecutionFlow @7302), next to RewardSkillItemActors data; none of CS_Battle_Win / CS_Battle_Draw / CS_EVENT_010_00 / CS_EVENT_110_00 decoded result scripts contain a WinItemDrop/TimelineFloat command."
+   }
+  },
+  "port_verification": {
+   "source_files": [
+    "src/gameplay/main_game_session.cpp",
+    "src/gameplay/main_game_session.h",
+    "src/gameplay/scoring.cpp",
+    "src/gameplay/scoring.h"
+   ],
+   "tests": [
+    "tests/gameplay/test_main_game_session_results.cpp",
+    "tests/gameplay/test_scoring.cpp"
+   ],
+   "tools": [
+    "tools/parity/fix12_agent6_coin_flow_order_audit.py",
+    "tools/parity/fix12_agent57_overkill_branch_audit.py",
+    "tools/parity/fix12_script_command_spec.py"
+   ]
+  }
+ }
+}

@@ -1,0 +1,118 @@
+Independent lifecycle probe (work/a30_probe_v2/fix12_lifecycle_probe.cpp, built by run_probe.ps1)
+Candidate tree: owner origin/agent-25/fix12a 6ed3fe0f + helper agent-30 commit 733f5737
+Build dir: work/build-a30-fix12a (CMake/Ninja, MinGW g++ 14.2)
+Probe JSON sha256: ae324ecb05926f7eb4910e595c6680714cb22cd7907eb0f599dcec59a313893c
+
+SCENARIO f5_gameover: 8/8 PASS
+SCENARIO f7_ending_01: 6/6 PASS
+SCENARIO f1_f7_bustboth_t27: 9/11 PASS
+  PASS no_restart_before_script_completion: restart_trace=no top=BustBoth coin=5
+  FAIL restart_after_script: expected=RestartMainGame -> Start reached only after script_completed(CS_Battle_Draw) (OnCompleted @275 -> K2_EndAbility @10; RestartMainGa | actual=top=PlayDrinkToBoard script_completed_idx=11 restart_idx=9
+  FAIL draw_award_once_after_completion: expected=victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) | actual=victory_coin_count=1 victory_idx=5 completed_idx=11 add_coin_log=0
+  PASS draw_no_win_itemdrop_sequence: sequences=<none> winitemdrop_count=0
+  PASS draw_hide_coin_ui_not_hide_wb_maingame: hide_wb_maingame_count=0
+  PASS draw_hide_coin_ui_out_coin_ui_sink: out_coin_ui_count=1 ideal_sink_present=yes
+  PASS draw_command_order_addcoin_hidecoin_restart: addcoin_idx=4 hidecoin_idx=7 restart_idx=9
+SCENARIO f2_bustbartender_t26: 16/18 PASS
+  PASS no_wb_coinflip_on_default_entry: before_pump=0 after_pump=0
+  PASS coin_not_awarded_before_pump: coin=5 (start 5) -> after_pump=5
+  PASS state_before_pump: BustBartender
+  FAIL result_award_once_after_completion: expected=victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) | actual=victory_coin_count=1 victory_idx=8 completed_idx=16 add_coin_log=0
+  FAIL result_commands_after_script_completion: expected=script_command AddCoinBattleWin executes after script_completed | actual=completed_idx=16 addcoin_idx=7
+  PASS result_no_win_itemdrop_sequence: sequences=<none> winitemdrop_count=0
+  PASS hide_coin_ui_not_hide_wb_maingame: hide_wb_maingame_count=0
+  PASS hide_coin_ui_out_coin_ui_sink: out_coin_ui_count=2 ideal_sink_present=yes
+  PASS result_command_order: addcoin_idx=7 hidecoin_idx=10 hideover_idx=11 levelup_idx=13 search_idx=14
+  PASS hide_overkill_bonus_without_overkill: hideover_idx=11 showover_idx=-1 overkill_widget_show=0
+SCENARIO f2_bustbartender_t26_fam_already_won: 16/18 PASS
+  PASS no_wb_coinflip_on_default_entry: before_pump=0 after_pump=0
+  PASS coin_not_awarded_before_pump: coin=5 (start 5) -> after_pump=5
+  PASS state_before_pump: BustBartender
+  FAIL result_award_once_after_completion: expected=victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: CalcVictoryCoinReward @56 -> AddCoin @136) | actual=victory_coin_count=1 victory_idx=8 completed_idx=15 add_coin_log=0
+  FAIL result_commands_after_script_completion: expected=script_command AddCoinBattleWin executes after script_completed | actual=completed_idx=15 addcoin_idx=7
+  PASS result_no_win_itemdrop_sequence: sequences=<none> winitemdrop_count=0
+  PASS hide_coin_ui_not_hide_wb_maingame: hide_wb_maingame_count=0
+  PASS hide_coin_ui_out_coin_ui_sink: out_coin_ui_count=1 ideal_sink_present=yes
+  PASS result_command_order: addcoin_idx=7 hidecoin_idx=10 hideover_idx=11 levelup_idx=12 search_idx=13
+  PASS hide_overkill_bonus_without_overkill: hideover_idx=11 showover_idx=-1 overkill_widget_show=0
+TOTAL 55/61 PASS
+
+NOTE: the 6 FAIL checks are pre-a34 probe expectations that assert script_command/victory_coin/restart
+run AFTER script_completed. Owner commit 6ed3fe0f carries a34's decode-backed fix (decoded result-script
+commands execute inside RunScriptAsync before OnCompleted/script_completed), so those 6 expectations are
+stale, not regressions. Every coin-flow/order/gate/coinflip/WinItemDrop/hide-widget check passes, and the
+presentation log shows presentation.pop_coin_ui:WB_MainGame before update_coin_display/out_coin_ui.
+
+--- f2_bustbartender_t26 presentation event_log ---
+  0 presentation.set_camera_mode:Near
+  1 progress.mark_fam_won
+  2 script:CS_EVENT_010_00:async
+  3 script_complete:CS_EVENT_010_00
+  4 presentation.pop_coin_ui:WB_MainGame
+  5 presentation.update_coin_display:5->5
+  6 presentation.out_coin_ui:WB_MainGame
+  7 presentation.hide_widget:WB_OverkillBonus
+  8 presentation.out_coin_ui:WB_MainGame
+  9 presentation.show_widget:WB_LevelUpOk
+  10 presentation.show_widget:WB_MainGame_SelectSkillItem
+--- f2_bustbartender_t26 trace script rows ---
+  7|1|script|BustBartender|CS_EVENT_010_00 async
+  8|1|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+  9|1|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=
+  10|1|add_coin|BustBartender|amount=0 coin=5->5
+  11|1|script_command|BustBartender|HideCoinUI
+  12|1|script_command|BustBartender|HideOverkillBonus
+  13|1|script_command|BustBartender|HideCoinUI
+  14|1|script_command|BustBartender|ShowLevelUp
+  15|1|script_command|BustBartender|StartSearchMode win=true
+  17|1|script_completed|BustBartender|CS_EVENT_010_00
+
+--- f2_bustbartender_t26_fam_already_won presentation event_log ---
+  0 presentation.set_camera_mode:Near
+  1 progress.mark_fam_won
+  2 script:CS_Battle_Win:async
+  3 script_complete:CS_Battle_Win
+  4 presentation.pop_coin_ui:WB_MainGame
+  5 presentation.update_coin_display:5->5
+  6 presentation.out_coin_ui:WB_MainGame
+  7 presentation.hide_widget:WB_OverkillBonus
+  8 presentation.show_widget:WB_LevelUpOk
+  9 presentation.show_widget:WB_MainGame_SelectSkillItem
+--- f2_bustbartender_t26_fam_already_won trace script rows ---
+  7|1|script|BustBartender|CS_Battle_Win async
+  8|1|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+  9|1|victory_coin|BustBartender|base=0 coins=0 resolved=true unresolved=
+  10|1|add_coin|BustBartender|amount=0 coin=5->5
+  11|1|script_command|BustBartender|HideCoinUI
+  12|1|script_command|BustBartender|HideOverkillBonus
+  13|1|script_command|BustBartender|ShowLevelUp
+  14|1|script_command|BustBartender|StartSearchMode win=true
+  16|1|script_completed|BustBartender|CS_Battle_Win
+
+--- f1_f7_bustboth_t27 presentation event_log ---
+  0 presentation.set_camera_mode:Near
+  1 script:CS_Battle_Draw:async
+  2 script_complete:CS_Battle_Draw
+  3 presentation.pop_coin_ui:WB_MainGame
+  4 presentation.update_coin_display:5->5
+  5 presentation.out_coin_ui:WB_MainGame
+  6 presentation.show_widget:WB_MainGame
+  7 script:CS_Battle_Start:sync
+  8 script_complete:CS_Battle_Start
+  9 script:CS_Battle_Bottle_Wait_Select:sync
+  10 script_complete:CS_Battle_Bottle_Wait_Select
+--- f1_f7_bustboth_t27 trace script rows ---
+  4|1|script|BustBoth|CS_Battle_Draw async
+  5|1|script_command|BustBoth|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+  6|1|victory_coin|BustBoth|base=0 coins=0 resolved=true unresolved=
+  7|1|add_coin|BustBoth|amount=0 coin=5->5
+  8|1|script_command|BustBoth|HideCoinUI
+  9|1|script_command|BustBoth|RestartMainGame
+  10|1|restart_main_game|BustBoth|CS_Battle_Draw -> RestartMainGame 0x144df5ed0 -> EndGamePhase
+  11|1|start_game_phase|BustBoth|StartGamePhase 0x144df8240 -> GA_MainGameState_Start
+  12|1|script_completed|BustBoth|CS_Battle_Draw
+  15|2|start_game_phase_restart|Start|RestartMainGame [0x459]=1 -> skip round_index advance/level refresh (0x144df831b/0x144df8322 jne 0x144df8600) round_index=0
+  20|2|script|Start|CS_Battle_Start sync
+  21|2|script_completed|Start|CS_Battle_Start
+  26|2|script|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select sync
+  27|2|script_completed|PlayDrinkToBoard|CS_Battle_Bottle_Wait_Select
