@@ -1,0 +1,211 @@
+{
+  "schema": "dg.perf.p34_ps4_build_evidence/1",
+  "scope": "PS4 build-path (cross-compile + link) evidence; no console execution",
+  "console_execution": "PENDING-HARDWARE",
+  "ok": true,
+  "checks": [
+    {
+      "name": "render_compile_target_freebsd12_elf",
+      "ok": true,
+      "detail": "flag check: target_freebsd12_elf=True"
+    },
+    {
+      "name": "render_compile_defines_orbis",
+      "ok": true,
+      "detail": "flag check: defines_orbis=True"
+    },
+    {
+      "name": "render_compile_defines_ps4",
+      "ok": true,
+      "detail": "flag check: defines_ps4=True"
+    },
+    {
+      "name": "render_compile_opt_o3",
+      "ok": true,
+      "detail": "flag check: opt_o3=True"
+    },
+    {
+      "name": "render_compile_defines_ndebug",
+      "ok": true,
+      "detail": "flag check: defines_ndebug=True"
+    },
+    {
+      "name": "render_compile_ps4_clang_driver",
+      "ok": true,
+      "detail": "flag check: ps4_clang_driver=True"
+    },
+    {
+      "name": "render_object_is_elf64_rel_x86_64",
+      "ok": true,
+      "detail": "type=REL machine=X86-64"
+    },
+    {
+      "name": "render_archive_present",
+      "ok": true,
+      "detail": "282824 B sha256=b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d"
+    },
+    {
+      "name": "render_archive_contains_software_backend_object",
+      "ok": true,
+      "detail": "archive bytes contain member name software_backend.cpp.obj"
+    },
+    {
+      "name": "render_source_sha256_recorded",
+      "ok": true,
+      "detail": "src/render/software_backend.cpp sha256=80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc"
+    },
+    {
+      "name": "p81_sample_build_evidence_ok",
+      "ok": true,
+      "detail": "p81 schema=dg.perf.ps4_build/1 checks=7/7"
+    },
+    {
+      "name": "sample_build_artifacts_match_committed_p81",
+      "ok": true,
+      "detail": "4/4 artifacts match"
+    }
+  ],
+  "source": {
+    "path": "src/render/software_backend.cpp",
+    "bytes": 33475,
+    "sha256": "80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc"
+  },
+  "render_build": {
+    "source_dir": "C:/dgps4-a5/repo",
+    "cmake_build_type": "Release",
+    "cxx_compiler": "C:/Program Files/LLVM/bin/clang++.exe",
+    "ps4_toolchain": "C:/dgps4-a5/work-p34/openorbis/OpenOrbis/PS4Toolchain",
+    "dg_render_ps4_gnm": "OFF"
+  },
+  "compile_compile_flags": {
+    "target_freebsd12_elf": true,
+    "defines_orbis": true,
+    "defines_ps4": true,
+    "opt_o3": true,
+    "defines_ndebug": true,
+    "ps4_clang_driver": true
+  },
+  "compile_entry_directory": "C:/dgps4-a5/work-p34/build-p34-ps4-render",
+  "render_artifacts": {
+    "software_backend_object": {
+      "magic": "\\x7fELF",
+      "class": "ELF64",
+      "data": "little-endian",
+      "type": 1,
+      "type_name": "REL",
+      "machine": 62,
+      "machine_name": "X86-64",
+      "bytes": 67536,
+      "sha256": "b90e5f0a13444f544a34a1b2e7326bab78f127105806fe025382c23c9d0aef64",
+      "kind": "elf",
+      "relative_path": "src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj"
+    },
+    "dg_render_archive": {
+      "kind": "ar_archive",
+      "magic": "!<arch>",
+      "magic_ok": true,
+      "contains_software_backend_object": true,
+      "bytes": 282824,
+      "sha256": "b2b14ec62234eeab419fcf0f3965575461d71592624292d9e8d2007363845b5d",
+      "relative_path": "lib/libdg_render.a"
+    }
+  },
+  "p81_sample_evidence": {
+    "source": "analysis/perf/ps4_build_path.json",
+    "schema": "dg.perf.ps4_build/1",
+    "ok": true,
+    "checks": [
+      {
+        "name": "configure_ok",
+        "ok": true,
+        "detail": "returncode=0"
+      },
+      {
+        "name": "build_ok",
+        "ok": true,
+        "detail": "returncode=0"
+      },
+      {
+        "name": "dg_perf_ps4_sample_is_elf64_x86_64",
+        "ok": true,
+        "detail": "osabi=System V type=DYN machine=X86-64 entry=0x50b30"
+      },
+      {
+        "name": "dg_perf_ps4_sample_is_executable_or_pie",
+        "ok": true,
+        "detail": "ELF type=DYN"
+      },
+      {
+        "name": "dg_perf_object_is_relocatable_elf",
+        "ok": true,
+        "detail": "type=REL machine=X86-64 machine=62 size=155320 B"
+      },
+      {
+        "name": "dg_perf_archive_present",
+        "ok": true,
+        "detail": "161474 B sha256=8e29e255ebb8846252778712ed26fbe2a6c47f1ae64d76813b196631dc419cc8"
+      },
+      {
+        "name": "compile_commands_record_ps4_target",
+        "ok": true,
+        "detail": "compile_commands.json contains --target=x86_64-pc-freebsd12-elf -D__ORBIS__ for src/perf sources"
+      }
+    ],
+    "artifact_sha256": {
+      "dg_perf_archive": {
+        "kind": "ar_archive",
+        "bytes": 161474,
+        "sha256": "8e29e255ebb8846252778712ed26fbe2a6c47f1ae64d76813b196631dc419cc8"
+      },
+      "dg_perf_object": {
+        "kind": "elf",
+        "bytes": 155320,
+        "sha256": "aa32e747cceabdb3f308eecd36680c22a433561fe370b69bcdab702ea9bcb14a"
+      },
+      "ps4_sample_elf": {
+        "kind": "elf",
+        "bytes": 2063024,
+        "sha256": "1eef87e1abc803a4e4c60e57ef478cc490ddf61b1d4ce9e47de01a0ae35604c6"
+      },
+      "ps4_sample_object": {
+        "kind": "elf",
+        "bytes": 13192,
+        "sha256": "383233e82247cbe272aa3c7af35e80036ddfd4c0938e43be084442dab9d04e1e"
+      }
+    },
+    "artifact_matches_in_build_dir": {
+      "dg_perf_archive": {
+        "relative_path": "lib/libdg_perf.a",
+        "bytes": 161474,
+        "sha256": "8e29e255ebb8846252778712ed26fbe2a6c47f1ae64d76813b196631dc419cc8",
+        "matches_committed_p81": true
+      },
+      "dg_perf_object": {
+        "relative_path": "src/perf/CMakeFiles/dg_perf.dir/perf_harness.cpp.obj",
+        "bytes": 155320,
+        "sha256": "aa32e747cceabdb3f308eecd36680c22a433561fe370b69bcdab702ea9bcb14a",
+        "matches_committed_p81": true
+      },
+      "ps4_sample_elf": {
+        "relative_path": "bin/dg_perf_ps4_sample",
+        "bytes": 2063024,
+        "sha256": "1eef87e1abc803a4e4c60e57ef478cc490ddf61b1d4ce9e47de01a0ae35604c6",
+        "matches_committed_p81": true
+      },
+      "ps4_sample_object": {
+        "relative_path": "src/perf/CMakeFiles/dg_perf_ps4_sample.dir/ps4_perf_link_sample.cpp.obj",
+        "bytes": 13192,
+        "sha256": "383233e82247cbe272aa3c7af35e80036ddfd4c0938e43be084442dab9d04e1e",
+        "matches_committed_p81": true
+      }
+    }
+  },
+  "toolchain": {
+    "name": "OpenOrbis PS4Toolchain",
+    "version": "v0.5.4",
+    "archive": "toolchain-llvm-18.tar.gz",
+    "archive_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+    "cmake_toolchain": "cmake/toolchains/ps4.cmake",
+    "gnm_backend": "OFF (DG_RENDER_PS4_GNM=OFF: OpenGNM library not present in toolchain tree; nullptr GCM stub)"
+  }
+}

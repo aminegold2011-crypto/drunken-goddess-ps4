@@ -436,10 +436,11 @@ Top-level fields:
 3. **Single-face roles**: `accent` (Amarante), `prompt` (promptfont), and
    `emphasis` (MiSans-Demibold) are direct stacks of one face for the listed
    widget usages.
-4. **Fallback**: if no face in a stack covers a codepoint, d05's built-in
-   5x7 bitmap / U+FFFD / `?` path applies as designed in `docs/architecture/
-   ui_text.md`. `noto_emoji` is monochrome outline (`glyf`), so d05 renders it
-   through the normal alpha atlas (no CBDT color emoji support needed).
+4. **Fallback**: if no face in a stack covers a codepoint, d05 draws the
+   face's U+FFFD replacement when available, otherwise emits no quad (there is
+   no embedded bitmap fallback since p90); see `docs/architecture/ui_text.md`.
+   `noto_emoji` is monochrome outline (`glyf`), so d05 renders it through the
+   normal alpha atlas (no CBDT color emoji support needed).
 5. **Manifest regeneration**: the runtime manifest embeds `fragment_sha256`
    and input hashes. Whenever the fragment or localization map changes,
    rerun `convert_fonts.py` and check `--check` so the runtime manifest stays

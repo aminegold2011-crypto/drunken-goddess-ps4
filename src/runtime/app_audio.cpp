@@ -2,77 +2,193 @@
 
 #include <algorithm>
 #include <cmath>
-#include <stdexcept>
+#include <filesystem>
+#include <string>
+#include <system_error>
+#include <utility>
+
+#include "dg/audio/wav_io.hpp"
 
 namespace dg::app {
 namespace {
-constexpr double kTwoPi = 6.283185307179586476925286766559;
+
+int clamp_volume_percent(int value) {
+  if (value < 0) return 0;
+  if (value > 100) return 100;
+  return value;
 }
 
-AppAudio::AppAudio(std::uint32_t sample_rate, double beep_seconds, double beep_hz)
-    : sample_rate_(sample_rate > 0 ? sample_rate : 48000u),
-      mixer_(sample_rate_, 64) {
-  confirm_clip_ = makeToneClip(sample_rate_, beep_seconds, beep_hz, 0.5f);
-  cancel_clip_ = makeToneClip(sample_rate_, beep_seconds * 0.8, beep_hz * 0.5, 0.35f);
+float volume_to_gain(int value) {
+  return static_cast<float>(clamp_volume_percent(value)) / 100.0f;
 }
 
-std::shared_ptr<const dg::audio::AudioClip> AppAudio::makeToneClip(
-    std::uint32_t sample_rate, double seconds, double hz, float amplitude) {
-  if (sample_rate == 0) {
-    sample_rate = 48000u;
-  }
-  if (!(seconds > 0.0)) {
-    seconds = 0.05;
-  }
-  if (!(hz > 0.0)) {
-    hz = 440.0;
-  }
-  const std::size_t frames = static_cast<std::size_t>(
-      std::max<std::uint32_t>(1u, static_cast<std::uint32_t>(seconds * sample_rate)));
-  std::vector<float> samples(frames, 0.0f);
-  const double inv_rate = 1.0 / static_cast<double>(sample_rate);
-  const double attack = 0.004;  // 4 ms linear attack
-  for (std::size_t i = 0; i < frames; ++i) {
-    const double t = static_cast<double>(i) * inv_rate;
-    const double progress = static_cast<double>(i) / static_cast<double>(frames);
-    const double envelope_attack =
-        attack > 0.0 ? std::min(1.0, t / attack) : 1.0;
-    const double envelope_decay = 1.0 - progress;
-    const double value =
-        static_cast<double>(amplitude) * envelope_attack * envelope_decay *
-        std::sin(kTwoPi * hz * t);
-    samples[i] = static_cast<float>(value);
-  }
-  return std::make_shared<const dg::audio::AudioClip>(
-      std::move(samples), sample_rate, 1);
+}  // namespace
+
+WavCueAssetProvider::WavCueAssetProvider(std::string assets_root)
+    : root_(std::move(assets_root)) {}
+
+std::string WavCueAssetProvider::pathForAsset(const std::string& asset_id) const {
+  if (root_.empty() || asset_id.empty()) return std::string();
+  if (asset_id.find("..") != std::string::npos) return std::string();
+  return (std::filesystem::path(root_) / (asset_id + ".wav")).generic_string();
 }
 
-void AppAudio::playUiConfirm() {
-  if (confirm_clip_ == nullptr) {
-    return;
+std::shared_ptr<const dg::audio::AudioClip> WavCueAssetProvider::loadClip(
+    const std::string& asset_id) {
+  const auto cached = clip_cache_.find(asset_id);
+  if (cached != clip_cache_.end()) {
+    return cached->second;
   }
-  dg::audio::VoiceParams params;
-  params.bus = dg::audio::BusId::UI;
-  params.volume = 0.5f;
-  params.pan = 0.0f;
-  params.loop = false;
-  if (mixer_.addOneShot(confirm_clip_, params) != dg::audio::kInvalidVoiceHandle) {
-    ++one_shots_;
+  const std::string path = pathForAsset(asset_id);
+  std::error_code ec;
+  if (path.empty() || !std::filesystem::is_regular_file(path, ec)) {
+    ++missing_requests_;
+    return nullptr;
+  }
+  dg::audio::WavData wav;
+  std::string read_error;
+  if (!dg::audio::readWavFile(path, wav, &read_error)) {
+    ++missing_requests_;
+    ++decode_errors_;
+    last_error_ = asset_id + ": " + read_error;
+    return nullptr;
+  }
+  if (wav.samples.empty() || wav.sampleRate == 0 ||
+      (wav.channels != 1 && wav.channels != 2)) {
+    ++missing_requests_;
+    ++decode_errors_;
+    last_error_ = asset_id + ": empty/unsupported WAV";
+    return nullptr;
+  }
+  try {
+    auto clip = std::make_shared<const dg::audio::AudioClip>(
+        std::move(wav.samples), wav.sampleRate, wav.channels);
+    clip_cache_[asset_id] = clip;
+    ++clips_loaded_;
+    return clip;
+  } catch (const std::exception& ex) {
+    ++missing_requests_;
+    ++decode_errors_;
+    last_error_ = asset_id + ": " + ex.what();
+    return nullptr;
   }
 }
 
-void AppAudio::playUiCancel() {
-  if (cancel_clip_ == nullptr) {
-    return;
+std::shared_ptr<dg::audio::AudioStream> WavCueAssetProvider::openStream(
+    const std::string& asset_id) {
+  std::shared_ptr<const dg::audio::AudioClip> clip = loadClip(asset_id);
+  if (clip == nullptr) {
+    return nullptr;
   }
-  dg::audio::VoiceParams params;
-  params.bus = dg::audio::BusId::UI;
-  params.volume = 0.4f;
-  params.pan = 0.0f;
-  params.loop = false;
-  if (mixer_.addOneShot(cancel_clip_, params) != dg::audio::kInvalidVoiceHandle) {
-    ++one_shots_;
+  ++streams_opened_;
+  return std::make_shared<dg::audio::MemoryAudioStream>(std::move(clip));
+}
+
+AppAudio::AppAudio() {}
+
+AppAudio::AppAudio(const std::string& manifest_path,
+                   const std::string& assets_root)
+    : provider_(assets_root) {
+  (void)loadManifestFile(manifest_path, assets_root);
+}
+
+bool AppAudio::loadManifestFile(const std::string& manifest_path,
+                                const std::string& assets_root) {
+  ready_ = false;
+  manifest_path_ = manifest_path;
+  error_.clear();
+  provider_.setRoot(assets_root);
+  manifest_ = dg::audio::CueManifest{};
+  if (manifest_path.empty()) {
+    error_ = "audio cue manifest path is empty";
+    return false;
   }
+  std::string manifest_error;
+  if (!manifest_.loadFromFile(manifest_path, &manifest_error)) {
+    error_ = manifest_error.empty() ? "failed to load audio cue manifest"
+                                    : manifest_error;
+    return false;
+  }
+  if (!controller_.init(manifest_, &provider_, &manifest_error)) {
+    error_ = manifest_error.empty() ? "CueController init failed" : manifest_error;
+    return false;
+  }
+  sample_rate_ = controller_.sampleRate();
+  ready_ = true;
+  return true;
+}
+
+void AppAudio::applyBcsVolumes(const dg::save::BcsGameUserSettings& settings) {
+  const int master = clamp_volume_percent(settings.sound_volume_master);
+  const int bgm = clamp_volume_percent(settings.sound_volume_bgm);
+  const int se = clamp_volume_percent(settings.sound_volume_se);
+  const int voice = clamp_volume_percent(settings.sound_volume_voice);
+  bus_volume_percent_[static_cast<int>(dg::audio::BusId::Master)] = master;
+  bus_volume_percent_[static_cast<int>(dg::audio::BusId::BGM)] = bgm;
+  bus_volume_percent_[static_cast<int>(dg::audio::BusId::SFX)] = se;
+  bus_volume_percent_[static_cast<int>(dg::audio::BusId::Voice)] = voice;
+  controller_.setBusGain(dg::audio::BusId::Master, volume_to_gain(master));
+  controller_.setBusGain(dg::audio::BusId::BGM, volume_to_gain(bgm));
+  controller_.setBusGain(dg::audio::BusId::SFX, volume_to_gain(se));
+  controller_.setBusGain(dg::audio::BusId::Voice, volume_to_gain(voice));
+}
+
+int AppAudio::volumePercent(const std::string& bus) const {
+  if (bus == "Master") return bus_volume_percent_[0];
+  if (bus == "BGM") return bus_volume_percent_[1];
+  if (bus == "SFX") return bus_volume_percent_[2];
+  if (bus == "Voice") return bus_volume_percent_[3];
+  if (bus == "UI") return bus_volume_percent_[4];
+  return 100;
+}
+
+dg::audio::PlayResult AppAudio::recordRequest(
+    std::string requested, const dg::audio::PlayResult& result) {
+  ++cue_requests_;
+  last_cue_name_ = std::move(requested);
+  last_cue_status_ = dg::audio::cueStatusName(result.status);
+  return result;
+}
+
+dg::audio::PlayResult AppAudio::playUiConfirm() {
+  return playSe("se/ClickButton");
+}
+
+dg::audio::PlayResult AppAudio::playUiCancel() {
+  return playSe("se/CancelSelected");
+}
+
+dg::audio::PlayResult AppAudio::playSe(const std::string& cue_or_asset,
+                                       const dg::audio::PlayOptions& options) {
+  if (!ready_) {
+    dg::audio::PlayResult result;
+    result.status = dg::audio::CueStatus::ManifestNotLoaded;
+    result.resolvedAssetId = cue_or_asset;
+    return recordRequest(cue_or_asset, result);
+  }
+  return recordRequest(cue_or_asset, controller_.playSe(cue_or_asset, options));
+}
+
+dg::audio::PlayResult AppAudio::playBgm(const std::string& cue_or_asset,
+                                        const dg::audio::PlayOptions& options) {
+  if (!ready_) {
+    dg::audio::PlayResult result;
+    result.status = dg::audio::CueStatus::ManifestNotLoaded;
+    result.resolvedAssetId = cue_or_asset;
+    return recordRequest(cue_or_asset, result);
+  }
+  return recordRequest(cue_or_asset, controller_.playBgm(cue_or_asset, options));
+}
+
+dg::audio::PlayResult AppAudio::playVoice(const std::string& cue_or_asset,
+                                          const dg::audio::PlayOptions& options) {
+  if (!ready_) {
+    dg::audio::PlayResult result;
+    result.status = dg::audio::CueStatus::ManifestNotLoaded;
+    result.resolvedAssetId = cue_or_asset;
+    return recordRequest(cue_or_asset, result);
+  }
+  return recordRequest(cue_or_asset, controller_.playVoice(cue_or_asset, options));
 }
 
 AudioTickResult AppAudio::renderTick(double dt) {
@@ -97,7 +213,9 @@ AudioTickResult AppAudio::renderTick(double dt) {
   }
 
   scratch_.assign(static_cast<std::size_t>(frames) * 2u, 0.0f);
-  mixer_.renderFloat(scratch_.data(), static_cast<std::size_t>(frames));
+  if (ready_) {
+    controller_.renderFloat(scratch_.data(), static_cast<std::size_t>(frames));
+  }
 
   float peak = 0.0f;
   bool nonzero = false;
@@ -126,6 +244,12 @@ AudioTickResult AppAudio::renderTick(double dt) {
   return result;
 }
 
-void AppAudio::shutdown() { mixer_.stopAllVoices(); }
+void AppAudio::shutdown() {
+  if (ready_) {
+    controller_.stopAllBgm(0.0f);
+    controller_.stopAllSe();
+    controller_.stopAllVoices();
+  }
+}
 
 }  // namespace dg::app

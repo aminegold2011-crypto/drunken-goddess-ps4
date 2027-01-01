@@ -50,16 +50,22 @@ struct TextMetrics {
     float ascent = 0.0f;
     float descent = 0.0f;
     uint32_t line_count = 0;
-    uint32_t glyph_count = 0;         // codepoints laid out (including spaces)
-    uint32_t quad_count = 0;          // quads that would be/ were emitted
-    uint32_t missing_glyph_count = 0; // codepoints missing from every face
-    uint32_t bitmap_fallback_count = 0; // drawn with embedded 5x7 bitmap font
-    uint32_t overflow_count = 0;      // glyphs skipped because atlas was full
+    uint32_t glyph_count = 0;          // codepoints laid out (including spaces)
+    uint32_t quad_count = 0;           // quads that would be/ were emitted
+    uint32_t missing_glyph_count = 0;  // codepoints missing from every face
+    uint32_t overflow_count = 0;       // glyphs skipped because atlas was full
     uint32_t texture_upload_count = 0; // texture create/update ops during draw()
 };
 
 // Owns a GlyphAtlas and the renderer texture handles mirroring its pages.
 // Not thread-safe; use one TextRenderer per UI thread / renderer context.
+//
+// Text is laid out strictly with the supplied FontStack; there is no implicit
+// fallback font. With an empty stack every codepoint resolves as missing,
+// advances and metrics (width/height/line_height/ascent/descent) are zero,
+// and no glyph quads or atlas textures are produced. A missing codepoint in a
+// non-empty stack draws the face's U+FFFD replacement when available (still
+// counted in missing_glyph_count), otherwise no quad is emitted.
 class TextRenderer {
 public:
     TextRenderer();

@@ -1,0 +1,29 @@
+{
+  "description": "p89 audit-only port replay probe: dg_runtime host driven by the first two curated keyboard inputs of original golden p02.full_flow (ENTER@136524, ENTER@138695), truncated to 300000 ticks (runner cap 1000000 ticks vs original capture 3532767 ms), null render backend. NOT a gate golden; header source=port.",
+  "extra_args": [
+    "--backend=null"
+  ],
+  "height": 90,
+  "id": "p89.port.p02_full_flow",
+  "producer": "dg-runtime",
+  "scenario": "p89_port_p02_full_flow",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "boot",
+    "title",
+    "gameplay"
+  ],
+  "script_lines": [
+    "idle 136524",
+    "keys enter",
+    "keys none",
+    "idle 2169",
+    "keys enter",
+    "keys none",
+    "idle 161303"
+  ],
+  "tick_rate": 1000,
+  "ticks": 300000,
+  "timeout_s": 120,
+  "width": 160
+}

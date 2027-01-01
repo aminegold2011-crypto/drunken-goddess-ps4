@@ -1,0 +1,1063 @@
+{
+  "artifact_hash_verification": {
+    "md_table_matches": 15,
+    "md_table_rows": 15,
+    "mismatches": [],
+    "register_artifacts_checked": 15,
+    "register_artifacts_ok": 15
+  },
+  "audited_docs": {
+    "README.md": {
+      "bytes": 9598,
+      "exists": true,
+      "lines": 136,
+      "sha256": "2c19033cb2f77738cf043755cb6a8475b753f431fa6c3e186e6ae0d4ce8fc364"
+    },
+    "docs/RELEASE_GAPS.md": {
+      "bytes": 83018,
+      "exists": true,
+      "lines": 797,
+      "sha256": "3f21ad71cdc9aeab7066ca55a8996585f7c61cbe4b96908cbc5a0efc8940527a"
+    },
+    "docs/project_status.md": {
+      "bytes": 43118,
+      "exists": true,
+      "lines": 517,
+      "sha256": "9f881e2f0b29725cb47a330642f069ee89c9d831b0b2d4a6392403b815905e4b"
+    },
+    "docs/ps4/device_testing.md": {
+      "bytes": 71049,
+      "exists": true,
+      "lines": 956,
+      "sha256": "a3afd99f569b39646bbcfca14f33cd2c1c37c0fd9793358f967f728b217aa06f"
+    },
+    "docs/ps4/packaging.md": {
+      "bytes": 52762,
+      "exists": true,
+      "lines": 773,
+      "sha256": "8cb4c24cb9e291a256cfe7626d3b9d53ef830ea1bcfba44c38e47647423b4ffc"
+    },
+    "docs/ps4/real_port_plan.md": {
+      "bytes": 23138,
+      "exists": true,
+      "lines": 342,
+      "sha256": "624ee22436762ab31fbd8b50467e8c30c1dce978bdce6e51ae84401cc3bcdd21"
+    },
+    "docs/ps4/release_signoff.md": {
+      "bytes": 12125,
+      "exists": true,
+      "lines": 114,
+      "sha256": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666"
+    }
+  },
+  "audited_tree": {
+    "date": "2026-12-30T16:56:13Z",
+    "sha": "2c97990bda9f8d2b61820ea6a1802be495a51bf4",
+    "subject": "p94 helper: archive-aware doc claim audit + historical hash classification + tests"
+  },
+  "device_testing_table": {
+    "all_pending": true,
+    "non_pending_on_console_rows": [],
+    "section_2_4_rows": 10
+  },
+  "hash_audit": {
+    "abbreviated_8hex_refs_informational": 74,
+    "by_status": {
+      "drift_note_historical_hash_not_in_tree": 2,
+      "external_toolchain_or_build_pin_not_in_repo": 46,
+      "historical_artifact_hash": 1,
+      "matches_repo_file": 18
+    },
+    "historical_archive": {
+      "detected": true,
+      "end": "html_comment",
+      "end_comment_line": 797,
+      "end_line": 797,
+      "heading_kind": "historical_blockquote",
+      "heading_line": 5,
+      "methods": [
+        "html_comment_start",
+        "historical_blockquote",
+        "html_comment_end"
+      ],
+      "start_comment_line": 3,
+      "start_line": 3,
+      "total_lines": 797
+    },
+    "historical_hash_corpus": {
+      "archive": {
+        "detected": true,
+        "end": "html_comment",
+        "end_line": 797,
+        "hashes_unique": 17,
+        "methods": [
+          "html_comment_start",
+          "historical_blockquote",
+          "html_comment_end"
+        ],
+        "start_line": 3
+      },
+      "combined_unique_hashes": 404,
+      "final_evidence": {
+        "extensions": [
+          ".json",
+          ".txt",
+          ".md"
+        ],
+        "files": [
+          "branch_heads.json",
+          "bundle_release_verification_agent56.json",
+          "components.json",
+          "device_evaluator_evidence.json",
+          "device_evaluator_evidence_agent58.json",
+          "device_evaluator_gate_final.json",
+          "device_evaluator_negatives_agent16.json",
+          "device_evaluator_negatives_agent16.txt",
+          "device_selftest.txt",
+          "doc_audit_agent8.json",
+          "doc_audit_agent8.txt",
+          "docs_claims_agent11.json",
+          "evidence_manifest.json",
+          "host_build_ctest.json",
+          "host_build_p85.txt",
+          "host_ctest_final.txt",
+          "live_release_verification_agent51.json",
+          "p28_runtime_audit.json",
+          "p29_verify.json",
+          "p29_verify.txt",
+          "p30_reference_verify.json",
+          "p31_verify.json",
+          "p31_verify.txt",
+          "p34_opt_recheck.json",
+          "p36_hardening_evidence.json",
+          "parity_placeholder_evidence.json",
+          "release_gaps_wave5_agent11.json",
+          "release_gaps_wave5_evidence_agent11.json",
+          "release_gate_audit_agent41.json",
+          "release_gate_selftest_agent35.json",
+          "release_pipeline_preflight.json",
+          "signoff_12gate_truth_agent58.json",
+          "truth_gate.json",
+          "truth_gate.txt",
+          "validate_repo_quick.json",
+          "wave5_no_placeholders.json",
+          "wave5_no_placeholders.txt"
+        ],
+        "files_scanned": 37,
+        "hashes_unique": 404,
+        "path": "analysis/release_gate/final"
+      },
+      "wave5_json": {
+        "hashes_unique": 0,
+        "path": "analysis/release_gaps_wave5.json",
+        "present": false
+      }
+    },
+    "listed_doc_occurrences": 67,
+    "unique_64hex_values": 59,
+    "unresolved_not_in_tree": []
+  },
+  "hash_occurrences": [
+    {
+      "doc": "README.md",
+      "excerpt": "`221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7`). Run",
+      "line": 77,
+      "matches": [],
+      "sha256": "221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "| Has a final wave-5 release been published? | **NO final release.** Two wave-5 **v2.0 prereleases** are published and artifact-verified: `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B; joined PKG 2,5",
+      "line": 44,
+      "matches": [],
+      "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "| Has a final wave-5 release been published? | **NO final release.** Two wave-5 **v2.0 prereleases** are published and artifact-verified: `ps4-fake-pkg-v2.0` (7 assets, 2,574,936,406 B; joined PKG 2,5",
+      "line": 44,
+      "matches": [],
+      "sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "| Shipping exe | `PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`, 151,393,064 bytes, SHA-256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082` | [a01](../reports/tasks/a01.md), [tools/u",
+      "line": 60,
+      "matches": [],
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "| Typed cooked packages | CUE4Parse `1.2.2.202612` with `GAME_UE5_8` loaded 4,201/4,201 packages (0 failures; 4,179 `.uasset` + 22 `.umap`), 18,404 exports, 47,844 properties; generated `.usmap` SHA-2",
+      "line": 66,
+      "matches": [],
+      "sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304`;",
+      "line": 202,
+      "matches": [],
+      "sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937`;",
+      "line": 204,
+      "matches": [],
+      "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2`; 36",
+      "line": 206,
+      "matches": [],
+      "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "SHA-256 `636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b`",
+      "line": 209,
+      "matches": [],
+      "sha256": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`f3b4a3286c36565d03a410e2b809d06eb3f403d22a7f8907b5877f5b636af604`):",
+      "line": 238,
+      "matches": [
+        "analysis/release_gate/p94_p85_blocker_audit.json"
+      ],
+      "sha256": "f3b4a3286c36565d03a410e2b809d06eb3f403d22a7f8907b5877f5b636af604",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "| `originals` | 2026-12-29T09:35:22Z | 1 | 1,195,412,703 | Original UE5 core input archive (`original-ue5-core.zip`, SHA-256 `221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7`); not a ",
+      "line": 285,
+      "matches": [],
+      "sha256": "221beba263d4e536aeb30370ffc223acfed48029625b41662aa327bf555700f7",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953`;",
+      "line": 296,
+      "matches": [],
+      "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43`;",
+      "line": 298,
+      "matches": [],
+      "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8`;",
+      "line": 300,
+      "matches": [],
+      "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6`;",
+      "line": 302,
+      "matches": [],
+      "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`",
+      "line": 307,
+      "matches": [],
+      "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74`,",
+      "line": 309,
+      "matches": [],
+      "sha256": "56a2f7d0763aee9d23638ea67e7a0f578b08d30b49daef9b38709e74d1685a74",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7`);",
+      "line": 311,
+      "matches": [],
+      "sha256": "350c8e502de3b97ac7fa7afdcfa03963dc60fd993e03d5a49d05733a715f1aa7",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "ELF `796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c`",
+      "line": 314,
+      "matches": [],
+      "sha256": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/project_status.md",
+      "excerpt": "`3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`) in",
+      "line": 463,
+      "matches": [],
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/release_signoff.md",
+      "excerpt": "| `p31` hardware validation | **Done as branch `agent-7/p31` @ `58e74e593261ee232b434716f025b18799656b57` with blocked report `reports/tasks/p31.md` (19,262 B, SHA-256 `0fdf631cfac6f5160a4ccc894a1f146",
+      "historical_sources": [
+        "analysis/release_gate/final"
+      ],
+      "line": 40,
+      "matches": [],
+      "sha256": "0fdf631cfac6f5160a4ccc894a1f146e44bdaeebac75f3ee189bbb0818d93db1",
+      "status": "historical_artifact_hash"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `eboot.bin` (fSELF, magic `4f 15 3d 1d`) | 1,211,200 | `985d120fd96b4d66501726f3a17a516374fef2b3087ae5547819a057399ecdd8` |",
+      "line": 62,
+      "matches": [],
+      "sha256": "985d120fd96b4d66501726f3a17a516374fef2b3087ae5547819a057399ecdd8",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `sce_sys/param.sfo` (source, before build) | 504 | `e6961b4920b486f82eac3aa09c9d2cb7c37799a33af18088f6c22419d57c80c5` |",
+      "line": 63,
+      "matches": [],
+      "sha256": "e6961b4920b486f82eac3aa09c9d2cb7c37799a33af18088f6c22419d57c80c5",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `IV0000-BREW00083_00-HELLOWORLD000000.pkg` (fake PKG, magic `7f 43 4e 54` = `\\x7fCNT`) | 6,619,136 | `86a3922072e476eb1cae9d7a6f248ccd9393ddf4545d6b8fbaf4173494e49171` |",
+      "line": 64,
+      "matches": [],
+      "sha256": "86a3922072e476eb1cae9d7a6f248ccd9393ddf4545d6b8fbaf4173494e49171",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64`). Not hard-enforced by validator; ship it.",
+      "line": 276,
+      "matches": [],
+      "sha256": "e3416f9c6152276b494982baf7b65ebcd8052274ffc42f95a776318022842b64",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "- `sce_module/libc.prx` (52,800 bytes, SHA-256 `39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6`) and",
+      "line": 277,
+      "matches": [],
+      "sha256": "39ad53672bb0b14895f8465eb1619478ab935f5afe5dbf69c15f02cfc0a75ce6",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`sce_module/libSceFios2.prx` (52,816 bytes, SHA-256 `3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01`):",
+      "line": 278,
+      "matches": [],
+      "sha256": "3f8236c5996cf8e9917b8d27706d9743f6603d89de3b9859eacbb9f466b19c01",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "(truecolor RGB, no alpha), SHA-256 `f05a2231d10ac03296af14f1554788380e900a04242fa9215bb1cae2631dbf7d`.",
+      "line": 294,
+      "matches": [],
+      "sha256": "f05a2231d10ac03296af14f1554788380e900a04242fa9215bb1cae2631dbf7d",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e`; it is",
+      "line": 300,
+      "matches": [],
+      "sha256": "594aa72c10f0a0106599011788f4f1a1225f3d3b290fde442e93e2d860a1510e",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`d0c84c79f65df5afc79a00c578f33ab1aa70aeb9c205f1e789895dc7d4fca38d`.",
+      "line": 406,
+      "matches": [],
+      "sha256": "d0c84c79f65df5afc79a00c578f33ab1aa70aeb9c205f1e789895dc7d4fca38d",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`eb9fee5e9e3618c0a144a6fc6b8fc1ec7e89cf06483ad64ae7c1085efc9525a3`),",
+      "line": 408,
+      "matches": [],
+      "sha256": "eb9fee5e9e3618c0a144a6fc6b8fc1ec7e89cf06483ad64ae7c1085efc9525a3",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`633b2d6618b223f8f0abce77ed6fd0b8ea43b8e0b73e1a62e44c0a928c56ab03`), plus `README.md`, `CHANGELOG.md`,",
+      "line": 410,
+      "matches": [],
+      "sha256": "633b2d6618b223f8f0abce77ed6fd0b8ea43b8e0b73e1a62e44c0a928c56ab03",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| OpenOrbis-PS4-Toolchain | tag `v0.5.4` (release 2026-01-04) | `b458dfd9d2f5c40aa249b127c9b9b4488afdc686` | `toolchain-llvm-18.tar.gz`, 158,688,666 bytes, SHA-256 `3c7cd5bb593ca74fa1c13fd59f3938dc0fc",
+      "line": 535,
+      "matches": [],
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| OpenOrbis-PS4-Toolchain | tag `v0.5.3` (release 2025-02-17) | `6929bafac0b565692ed61e66032a79185ee9cf65` | checked `toolchain-llvm-18.2.zip`, 158,409,243 bytes, SHA-256 `5006bb8629a40093b712fac97145",
+      "line": 536,
+      "matches": [],
+      "sha256": "5006bb8629a40093b712fac971456fa4d5ad3fafaadb16d11c10b8a93b8b496f",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| GoldHEN | release `2.4b18` (prerelease, 2024-10-28) | release tag; master HEAD `3bb36e7a9fdc3f38147f7c59c6cbc464c9ca395c` (2026-02-10); beta `f2cd6f8ec51b6291ef961dc6aa721c96556dbeb4` | `GoldHEN_v2.",
+      "line": 541,
+      "matches": [],
+      "sha256": "d0c84c79f65df5afc79a00c578f33ab1aa70aeb9c205f1e789895dc7d4fca38d",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca` (`build_id=ps4-fixture-bundle-v1`).",
+      "line": 622,
+      "matches": [],
+      "sha256": "0d811c69aea707ebce8568f771b600eef8ad0fc1ae6f1b67500663cbec3725ca",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> ELF 2,039,736 bytes SHA-256 `e9db78a2da5a294252145be773b7765a55845aecd3858f26bfe12240b3e2fc39`,",
+      "line": 717,
+      "matches": [],
+      "sha256": "e9db78a2da5a294252145be773b7765a55845aecd3858f26bfe12240b3e2fc39",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> PKG 6,619,136 bytes SHA-256 `3591c0202055cab3bc5c28bbb1708b4fec79712f30cc19ddc36d467916a292f4`,",
+      "line": 718,
+      "matches": [],
+      "sha256": "3591c0202055cab3bc5c28bbb1708b4fec79712f30cc19ddc36d467916a292f4",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "> `pkg.gp4` `97f295d9f65eae3af88d961dffa17c5254e26c658be163b487d7ba496f4edf04`, staging",
+      "line": 719,
+      "matches": [],
+      "sha256": "97f295d9f65eae3af88d961dffa17c5254e26c658be163b487d7ba496f4edf04",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`; host compiler clang/LLD 20.1.8, CMake 3.31.6,",
+      "line": 724,
+      "matches": [],
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` | 6,619,136 | `0fb00ac559bba03cf434465501e6e1054f8de44544dccdca4862e1edd742123b` |",
+      "line": 729,
+      "matches": [],
+      "sha256": "0fb00ac559bba03cf434465501e6e1054f8de44544dccdca4862e1edd742123b",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `drunken_goddess.elf` | 2,032,784 | `3b141adbb7607475c554429ae590a0344ae5cae02dabbb50cfe36d57910116e1` |",
+      "line": 730,
+      "matches": [],
+      "sha256": "3b141adbb7607475c554429ae590a0344ae5cae02dabbb50cfe36d57910116e1",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `drunken_goddess.eboot.bin` | 1,432,752 | `351578fd9db88b684d06037c32a99e2b106115922d1a382abd8238764f4de1dc` |",
+      "line": 731,
+      "matches": [],
+      "sha256": "351578fd9db88b684d06037c32a99e2b106115922d1a382abd8238764f4de1dc",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `drunken_goddess.oelf` | 2,116,192 | `8ad692da97d389494268db66218ae74986c383bb9e9ea7a1624922ca9bab6e3a` |",
+      "line": 732,
+      "matches": [],
+      "sha256": "8ad692da97d389494268db66218ae74986c383bb9e9ea7a1624922ca9bab6e3a",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `pkg.gp4` | 2,392 | `648a96830ee74c5391eac4461ce9499d943d4606ca14164eaf5b4f09dd0f68b9` |",
+      "line": 733,
+      "matches": [],
+      "sha256": "648a96830ee74c5391eac4461ce9499d943d4606ca14164eaf5b4f09dd0f68b9",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "| `SHA256SUMS.txt` | 1,656 | `79001643c3a44ccc53b334d4c0f16b75fcae569855c611532daf6c9aa917d363` |",
+      "line": 734,
+      "matches": [],
+      "sha256": "79001643c3a44ccc53b334d4c0f16b75fcae569855c611532daf6c9aa917d363",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "PKG 6,619,136 bytes SHA-256 `f180033148ea22f3172fb6092116a322908eb843067ef2b9dc469dc06d2a4924`,",
+      "line": 749,
+      "matches": [],
+      "sha256": "f180033148ea22f3172fb6092116a322908eb843067ef2b9dc469dc06d2a4924",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/ps4/packaging.md",
+      "excerpt": "`pkg.gp4` SHA-256 `cd13170904bef65c1dd510d4bf566972da131e5ada4e675df919376ece6e264b`.",
+      "line": 750,
+      "matches": [],
+      "sha256": "cd13170904bef65c1dd510d4bf566972da131e5ada4e675df919376ece6e264b",
+      "status": "external_toolchain_or_build_pin_not_in_repo"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/manifest.json`](../analysis/bundle/manifest.json) | 1,111,625 | `2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8` |",
+      "line": 557,
+      "matches": [
+        "analysis/bundle/manifest.json"
+      ],
+      "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/bundle_lock.json`](../analysis/bundle/bundle_lock.json) | 21,241 | `21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5` |",
+      "line": 558,
+      "matches": [
+        "analysis/bundle/bundle_lock.json"
+      ],
+      "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/sha256_index.json`](../analysis/bundle/sha256_index.json) | 15,061 | `7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a` |",
+      "line": 559,
+      "matches": [
+        "analysis/bundle/sha256_index.json"
+      ],
+      "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/SHA256SUMS`](../analysis/bundle/SHA256SUMS) | 8,165 | `25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e` |",
+      "line": 560,
+      "matches": [
+        "analysis/bundle/SHA256SUMS"
+      ],
+      "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/bundle/budget_report.json`](../analysis/bundle/budget_report.json) | 22,408 | `b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701` |",
+      "line": 561,
+      "matches": [
+        "analysis/bundle/budget_report.json"
+      ],
+      "sha256": "b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/video/video_fragment_uniform720.json`](../analysis/video/video_fragment_uniform720.json) | 58,122 | `326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972` |",
+      "line": 562,
+      "matches": [
+        "analysis/video/video_fragment_uniform720.json"
+      ],
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/config/config_fragment.json`](../analysis/config/config_fragment.json) | 2,993 | `b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8` |",
+      "line": 563,
+      "matches": [
+        "analysis/config/config_fragment.json"
+      ],
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/fonts/font_atlas_manifest.json`](../analysis/fonts/font_atlas_manifest.json) | 4,096,679 | `85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f` |",
+      "line": 564,
+      "matches": [
+        "analysis/fonts/font_atlas_manifest.json"
+      ],
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/fonts/font_atlas_fragment.json`](../analysis/fonts/font_atlas_fragment.json) | 32,509 | `6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8` |",
+      "line": 565,
+      "matches": [
+        "analysis/fonts/font_atlas_fragment.json"
+      ],
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`data/audio/audio_cue_manifest.json`](../data/audio/audio_cue_manifest.json) | 125,487 | `2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3` |",
+      "line": 566,
+      "matches": [
+        "data/audio/audio_cue_manifest.json"
+      ],
+      "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`data/audio/audio_catalog.json`](../data/audio/audio_catalog.json) | 532,255 | `847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92` |",
+      "line": 567,
+      "matches": [
+        "data/audio/audio_catalog.json"
+      ],
+      "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/audio/audio_fragment.json`](../analysis/audio/audio_fragment.json) | 509,104 | `aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85` |",
+      "line": 568,
+      "matches": [
+        "analysis/audio/audio_fragment.json"
+      ],
+      "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/text/loc_ui_integration_report.json`](../analysis/text/loc_ui_integration_report.json) | 233,367 | `5214ea5c0c2ace28b0381d26abf076066f7b44e043cfde2e00e149f563f43db9` |",
+      "line": 569,
+      "matches": [
+        "analysis/text/loc_ui_integration_report.json"
+      ],
+      "sha256": "5214ea5c0c2ace28b0381d26abf076066f7b44e043cfde2e00e149f563f43db9",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/gameplay/fam_runtime_manifest.json`](../analysis/gameplay/fam_runtime_manifest.json) | 159,754 | `6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d` |",
+      "line": 570,
+      "matches": [
+        "analysis/gameplay/fam_runtime_manifest.json"
+      ],
+      "sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "| [`analysis/gameplay/event_command_handlers.json`](../analysis/gameplay/event_command_handlers.json) | 159,818 | `f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691` |",
+      "line": 571,
+      "matches": [
+        "analysis/gameplay/event_command_handlers.json"
+      ],
+      "sha256": "f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/vi",
+      "line": 575,
+      "matches": [],
+      "sha256": "7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32",
+      "status": "drift_note_historical_hash_not_in_tree"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x10` video fragment lock drift:** `bundle_lock.json` records 60,170 B / SHA-256 `7feb5f9410ec2d4902cef6bd00dc90c6f490ec56715912bfe8fc6ad6540f3f32` (CRLF form), while the committed LF `analysis/vi",
+      "line": 575,
+      "matches": [
+        "analysis/video/video_fragment_uniform720.json"
+      ],
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972",
+      "status": "matches_repo_file"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/confi",
+      "line": 576,
+      "matches": [],
+      "sha256": "b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b",
+      "status": "drift_note_historical_hash_not_in_tree"
+    },
+    {
+      "doc": "docs/RELEASE_GAPS.md",
+      "excerpt": "- **`x11` config fragment lock drift:** `bundle_lock.json` records SHA-256 `b1655f489a84e6f487a9ac3ec8bd10e785208531e45eeff5046c1542a435d60b` (pre-`b18` form), while the current `analysis/config/confi",
+      "line": 576,
+      "matches": [
+        "analysis/config/config_fragment.json"
+      ],
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8",
+      "status": "matches_repo_file"
+    }
+  ],
+  "helper": "agent-8",
+  "link_audit": {
+    "checked": 405,
+    "missing": [],
+    "missing_count": 0,
+    "per_doc": {
+      "README.md": 14,
+      "docs/RELEASE_GAPS.md": 300,
+      "docs/project_status.md": 61,
+      "docs/ps4/device_testing.md": 14,
+      "docs/ps4/packaging.md": 2,
+      "docs/ps4/real_port_plan.md": 5,
+      "docs/ps4/release_signoff.md": 9
+    }
+  },
+  "register_consistency": {
+    "all_checks_pass": true,
+    "base_commit": "c8edad6d8d31fed35eca24fefcb8597af090f761",
+    "base_commit_distance_to_head": 20,
+    "checks": {
+      "base_commit_exists_in_repo": true,
+      "by_kind_matches": true,
+      "by_status_matches": true,
+      "gates_12_pending": true,
+      "items_total_matches": true,
+      "subsystems_len_15": true,
+      "subsystems_len_eq_counts_total": true
+    },
+    "computed": {
+      "by_kind": {
+        "assumption": 5,
+        "drift": 4,
+        "limitation": 5,
+        "missing": 4,
+        "placeholder": 13,
+        "unknown": 26,
+        "unwired": 9
+      },
+      "by_status": {
+        "implemented+pending hardware": 4,
+        "partial": 11
+      },
+      "placeholders_unknowns": 66,
+      "subsystems": 15
+    },
+    "counts": {
+      "by_status": {
+        "implemented+host-tested": 0,
+        "implemented+pending hardware": 4,
+        "missing": 0,
+        "partial": 11
+      },
+      "device_evaluator_subsystems_pass": 0,
+      "device_evaluator_subsystems_pending": 10,
+      "device_evaluator_subsystems_total": 10,
+      "hardware_preconditions_total": 4,
+      "hardware_signoff_gates_pass": 0,
+      "hardware_signoff_gates_pending": 12,
+      "hardware_signoff_gates_total": 12,
+      "placeholder_unknowns_by_kind": {
+        "assumption": 5,
+        "drift": 4,
+        "limitation": 5,
+        "missing": 4,
+        "placeholder": 13,
+        "unknown": 26,
+        "unwired": 9
+      },
+      "placeholder_unknowns_total": 66,
+      "subsystems_total": 15
+    },
+    "generated_utc": "2026-12-29T19:15:10Z",
+    "schema": "dgps4.release-gaps/1",
+    "task": "q08"
+  },
+  "repo_index": {
+    "indexed_files": 1549,
+    "total_bytes": 127132081,
+    "tracked_files": 1549
+  },
+  "schema": "dgps4.p85.doc-audit.agent8/1",
+  "signoff_table": {
+    "any_pass_without_console_evidence": false,
+    "by_status": {
+      "PENDING": 12
+    },
+    "consistent_with_register": true,
+    "gate_numbers_1_to_12": true,
+    "register_counts": {
+      "pass": 0,
+      "pending": 12,
+      "total": 12
+    },
+    "rows": [
+      {
+        "gate": "Boot / startup milestones (`boot`)",
+        "n": 1,
+        "status": "PENDING"
+      },
+      {
+        "gate": "GNM first-light (`gnm_firstlight`)",
+        "n": 2,
+        "status": "PENDING"
+      },
+      {
+        "gate": "2D UI first render (`ui_2d`)",
+        "n": 3,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Audio output (`audio`)",
+        "n": 4,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Video playback (`video`)",
+        "n": 5,
+        "status": "PENDING"
+      },
+      {
+        "gate": "DualShock 4 input (`pad`)",
+        "n": 6,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Saves (`saves`)",
+        "n": 7,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Telemetry and fatal path (`telemetry_fatal`)",
+        "n": 8,
+        "status": "PENDING"
+      },
+      {
+        "gate": "On-console CLI commands (`console_commands`)",
+        "n": 9,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Console and workstation cleanup (`cleanup`)",
+        "n": 10,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Evidence manifest",
+        "n": 11,
+        "status": "PENDING"
+      },
+      {
+        "gate": "Workflow evaluation",
+        "n": 12,
+        "status": "PENDING"
+      }
+    ],
+    "table_rows": 12
+  },
+  "slice": "S5b docs/claims audit",
+  "stale_claims": {
+    "archived_hits_by_severity": {
+      "high": 2,
+      "low": 0,
+      "medium": 0
+    },
+    "archived_hits_ignored": [
+      {
+        "category": "stale_wording",
+        "correction": "docs/RELEASE_GAPS.md: re-audit against wave-5 branches (p32) and state counts per subsystem + hardware-PENDING-only remainder; do not present q08 counts as final wave-5 status.",
+        "doc": "docs/RELEASE_GAPS.md",
+        "excerpt": "This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` at `c8edad6d8d31fed35eca24fefcb8",
+        "ignored_reason": "inside_historical_wave4_q08_archive_appendix",
+        "line": 22,
+        "rule": "GAPS-CLEANROOM-AUDIT",
+        "severity": "high",
+        "why": "The gap register is the q08 clean-room audit at c8edad6; wave 5 supersedes both the port and the required zero-open-items bar (real_port_plan.md section 5)."
+      },
+      {
+        "category": "stale_snapshot",
+        "correction": "docs/RELEASE_GAPS.md + analysis/release_gaps.json: rebase snapshot to the final release-gate tree.",
+        "doc": "docs/RELEASE_GAPS.md",
+        "excerpt": "> **Task:** `q08` (agent-32) · **Audit date:** 2026-12-29 · **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`",
+        "ignored_reason": "inside_historical_wave4_q08_archive_appendix",
+        "line": 16,
+        "rule": "GAPS-BASE-COMMIT",
+        "severity": "high",
+        "why": "Register base commit is behind the audited HEAD (see register_consistency.base_commit_distance)."
+      }
+    ],
+    "archived_hits_ignored_total": 2,
+    "by_severity": {
+      "high": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "historical_archive": {
+      "detected": true,
+      "end": "html_comment",
+      "end_comment_line": 797,
+      "end_line": 797,
+      "heading_kind": "historical_blockquote",
+      "heading_line": 5,
+      "methods": [
+        "html_comment_start",
+        "historical_blockquote",
+        "html_comment_end"
+      ],
+      "start_comment_line": 3,
+      "start_line": 3,
+      "total_lines": 797
+    },
+    "hits": [],
+    "total_hits": 0
+  },
+  "summary": {
+    "blockers": [
+      "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (2c97990); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+      "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+      "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence)."
+    ],
+    "checks": {
+      "all_audited_docs_present": true,
+      "all_markdown_links_resolve": true,
+      "device_testing_on_console_all_pending": true,
+      "gap_register_internally_consistent": true,
+      "no_unresolved_64hex_hashes": true,
+      "register_artifacts_all_match": true,
+      "signoff_12_gates_all_pending_consistent": true,
+      "wave5_deliverables_merged_on_tree": false
+    },
+    "device_testing_non_pending_rows": 0,
+    "device_testing_rows": 10,
+    "doc_64hex_external_or_drift_note": 48,
+    "doc_64hex_historical_archive": 0,
+    "doc_64hex_historical_artifact": 1,
+    "doc_64hex_matched_repo": 18,
+    "doc_64hex_occurrences": 67,
+    "doc_64hex_unresolved": 0,
+    "gap_register_all_checks_pass": true,
+    "gap_register_base_commit_distance": 20,
+    "markdown_links_checked": 405,
+    "markdown_links_missing": 0,
+    "p_task_reports_on_tree": 1,
+    "register_artifacts_ok": "15/15",
+    "release_gaps_historical_archive_detected": true,
+    "release_gaps_historical_archive_range": [
+      3,
+      797
+    ],
+    "release_gaps_md_table_matches": "15/15",
+    "release_ready": false,
+    "signoff_by_status": {
+      "PENDING": 12
+    },
+    "signoff_table_rows": 12,
+    "stale_claim_archived_hits_ignored": 2,
+    "stale_claim_hits": 0,
+    "stale_claim_hits_by_severity": {
+      "high": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "verdict": "BLOCKED_NOT_RELEASE_READY"
+  },
+  "task": "p85",
+  "tree_and_board_snapshot": {
+    "board": {
+      "p85_present": true,
+      "p_range": [
+        "p01",
+        "p95"
+      ],
+      "p_tasks_total": 95,
+      "tam_tasks_total": 11,
+      "tasks_total": 247
+    },
+    "head": {
+      "date": "2026-12-30T16:56:13Z",
+      "sha": "2c97990bda9f8d2b61820ea6a1802be495a51bf4",
+      "subject": "p94 helper: archive-aware doc claim audit + historical hash classification + tests"
+    },
+    "origin_done_p_missing": [
+      "p16",
+      "p20",
+      "p28",
+      "p86",
+      "p87",
+      "p88",
+      "p89",
+      "p90",
+      "p91",
+      "p92",
+      "p93",
+      "p94",
+      "p95"
+    ],
+    "origin_done_p_tasks": 82,
+    "origin_done_refs_total": 230,
+    "origin_done_tam_missing": [
+      "tam07",
+      "tam08",
+      "tam09",
+      "tam10",
+      "tam11"
+    ],
+    "p_task_reports_on_tree": [
+      "p94.md"
+    ],
+    "project_status_board_next_ids": [],
+    "project_status_board_next_ids_now_done": {
+      "count": 0,
+      "ids": []
+    },
+    "task_reports_md_on_tree": 139,
+    "wave5_expected_paths_tracked_on_tree": {
+      "RELEASE_NOTES.md": false,
+      "docs/ps4/runtime_entry_v2.md": false,
+      "reports/tasks/p28.md": false,
+      "reports/tasks/p29.md": false,
+      "reports/tasks/p30.md": false,
+      "reports/tasks/p31.md": false,
+      "reports/tasks/p32.md": false,
+      "reports/tasks/p33.md": false,
+      "reports/tasks/p34.md": false,
+      "reports/tasks/p85.md": false
+    }
+  }
+}

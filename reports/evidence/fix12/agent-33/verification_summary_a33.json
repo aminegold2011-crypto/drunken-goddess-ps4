@@ -1,0 +1,124 @@
+{
+ "base_commit": "d0f86b3dcfff335dd1db9ed6ad9bfda680a25078",
+ "base_composition": "agent-49/help-fix12 round 2 = merge of agent-16/help-fix12 90e138db + a49 R2-1/R2-2 d0f86b3d",
+ "branch": "agent-33/help-fix12",
+ "build": {
+  "build_type": "Release",
+  "compiler": "g++ (MinGW) 14.2.0",
+  "cxx": "C:/mingw64/bin/c++.exe",
+  "dir": "work/a33_build",
+  "generator": "Ninja"
+ },
+ "changed_files": {
+  "docs/gameplay/session_controller.md": "535d848575f8c21979548000693caba4dc8f818bf08c120b0c8ea216a2800763",
+  "src/gameplay/story_script_runner.cpp": "93333a9cfb65490c7a8f95e73f500f3a7a0c24c5c8d7a86a83f8026ec57c4c4c",
+  "tests/gameplay/test_story_script_runner.cpp": "ddf96fc609cd05bdbe94c1d8f0b2b20448ec56f865a15d413604defbc74b7aee"
+ },
+ "helper": "agent-33",
+ "original_exe": {
+  "bytes": 151393064,
+  "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+ },
+ "owner_branch_check": {
+  "branch": "agent-31/fix12",
+  "commit": "e2019bb368bbc7bafa36161aa157658d698625ba",
+  "ctest": "194/198 (4 failed: gameplay.session_controller, dg_ps4_runtime_engine_tests, dg_ps4_runtime_real_flow_tests, dg_playthrough_cli)",
+  "evidence": "reports/evidence/fix12/agent-33/owner_branch_e2019bb3_verification_a33.json",
+  "merged_playthrough": {
+   "body_records": 739,
+   "records": 741,
+   "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+  },
+  "merged_trace": {
+   "entries": 568,
+   "hash": "aa251774ca587d40",
+   "overkill_rows": 6
+  },
+  "par03_boundary": "171/171 with 7 fix03 defect probes open",
+  "par03_independent_exe": "216/216 PASS",
+  "session_tests": "36/38 (10 failed checks, stale r15/victory_coin pins)",
+  "wiring_gap_W1": "runtime_engine.cpp:762 StoryScriptRunner Options::condition_state not set to story_state"
+ },
+ "schema": "dgps4.fix12.agent33_verification/1",
+ "tests_detail": {
+  "fix12_story_runner_faulted_script_uses_on_aborted": "new",
+  "fix12_story_runner_unfinished_script_aborts_t23": "new"
+ },
+ "verification": {
+  "ctest": {
+   "passed": 198,
+   "seconds": 41.56,
+   "total": 198
+  },
+  "dg_event_runtime_tests": {
+   "failed": 0,
+   "passed": 92
+  },
+  "dg_gameplay_session_tests": {
+   "failed_checks": 0,
+   "passed": 38,
+   "total": 38
+  },
+  "dg_gameplay_session_trace_full_round": {
+   "byte_identical_to": "analysis/gameplay/r15_full_round_trace.txt",
+   "entries": 562,
+   "stdout_bytes": 33488,
+   "stdout_sha256": "cb9172e4275c6c8fceb994a55127aceee427fc003ffc9aa84f7d931ab7827343",
+   "ticks": 32,
+   "trace_hash": "0518e3a233655d38"
+  },
+  "dg_playthrough": {
+   "body_records": 733,
+   "final_screen": "load",
+   "final_tick": 2674,
+   "ok": 1,
+   "records": 735,
+   "script_aborted_rows": 0,
+   "script_commands_executed": 1089,
+   "script_completed_rows": 57,
+   "script_dispatches": 57,
+   "script_executions": 57,
+   "script_faults": 0,
+   "script_rows": 57,
+   "trace_bytes": 99656,
+   "trace_sha256": "ec3a7112117ba440c3a9da6709f0c68fd050c1fadd39bb1f55251e6829f3f228"
+  },
+  "fix12_condition_default_probe": {
+   "canonical_sha256": "4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44",
+   "exe_checks": "7/7",
+   "offline_checks": "11/11",
+   "probe_json_sha256": "d2069d3e05b8e9f1bd1f8a3953fae30edb8937057d3b22afdd31a0d7349725f4"
+  },
+  "fix12_condition_default_probe_tests": {
+   "ran": 6,
+   "result": "OK"
+  },
+  "fix12_script_command_spec_check": {
+   "exe_checks": "7/7",
+   "result": "PASS",
+   "script_checks": "81/81"
+  },
+  "fix12_script_command_spec_tests": {
+   "ran": 5,
+   "result": "OK"
+  },
+  "par03_boundary_audit": {
+   "boundary_failed": 0,
+   "boundary_passed": 171,
+   "checks": 178,
+   "defect_probes_fixed": 0,
+   "defect_probes_open": 7,
+   "defect_probes_total": 7,
+   "note": "7 open probes are fix03 scoring defects M1/M2/M3/M5/M6, out of fix12 scope",
+   "vectors": 171,
+   "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+  },
+  "par03_independent_exe_audit": {
+   "checks": 216,
+   "failed": 0,
+   "passed": 216,
+   "verdict": "PASS"
+  }
+ }
+}

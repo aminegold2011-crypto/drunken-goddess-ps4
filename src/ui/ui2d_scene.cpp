@@ -73,6 +73,37 @@ bool Ui2dScene::initialize(const Ui2dSceneConfig& config, std::string* error)
         }
         return false;
     }
+
+    // Text is drawn strictly with real TrueType/OpenType faces supplied by the
+    // caller. There is no implicit fallback font, so refuse to initialize
+    // without at least one loadable face instead of silently drawing nothing.
+    font_stack_ = FontStack{};
+    if (config.fonts.empty()) {
+        if (error != nullptr) {
+            *error = "Ui2dSceneConfig.fonts is empty: supply at least one real "
+                     "TTF/OTF font file (no fallback font exists)";
+        }
+        return false;
+    }
+    for (const Ui2dFontFile& font : config.fonts) {
+        if (font.path.empty()) {
+            if (error != nullptr) {
+                *error = "Ui2dSceneConfig.fonts contains an empty path";
+            }
+            font_stack_ = FontStack{};
+            return false;
+        }
+        std::string font_error;
+        if (!font_stack_.add_file(font.path, font.face_index, &font_error)) {
+            if (error != nullptr) {
+                *error = "Ui2dScene failed to load font '" + font.path + "' (face " +
+                         std::to_string(font.face_index) + "): " + font_error;
+            }
+            font_stack_ = FontStack{};
+            return false;
+        }
+    }
+
     width_ = config.width;
     height_ = config.height;
 
@@ -85,6 +116,7 @@ bool Ui2dScene::initialize(const Ui2dSceneConfig& config, std::string* error)
             *error = "D04RenderSink initialization failed: " + sink_->last_error();
         }
         sink_.reset();
+        font_stack_ = FontStack{};
         return false;
     }
 
@@ -121,11 +153,19 @@ bool Ui2dScene::initialize(const Ui2dSceneConfig& config, std::string* error)
     line1_style_ = TextStyle{};
     line1_style_.pixel_size = kLine1PixelSize;
     line1_style_.rgba = 0xFFF2C8FFu;
-    // Keep the embedded 5x7 fallback path explicit: font_stack_ has no
-    // TrueType faces, so ASCII resolves to the built-in bitmap font.
     line2_style_ = TextStyle{};
     line2_style_.pixel_size = kLine2PixelSize;
     line2_style_.rgba = 0xA8E8FFFFu;
+
+    // Position line 2 below line 1 using the real primary face's line height
+    // (measured through the same atlas/renderer used for drawing).
+    const float h = static_cast<float>(height_);
+    line1_y_ = h * 0.08f;
+    const TextMetrics line1_metrics =
+        text_.measure(font_stack_, line1_text(), line1_style_);
+    line2_y_ = line1_y_ +
+               std::max(8.0f, line1_metrics.height > 0.0f ? line1_metrics.height
+                                                          : kLine1PixelSize * 1.4f);
 
     checker_using_b_ = false;
     checker_updates_ = 0;
@@ -142,6 +182,7 @@ void Ui2dScene::shutdown()
 {
     if (!initialized_ && sink_ == nullptr && quad_pipeline_ == dg::render::kInvalidPipeline &&
         checker_texture_ == dg::render::kInvalidTexture) {
+        font_stack_ = FontStack{};
         return;
     }
     initialized_ = false;
@@ -165,6 +206,7 @@ void Ui2dScene::shutdown()
     // D04RenderSink's destructor releases its pipeline (and any tracked
     // textures) through the renderer while it is still initialized.
     sink_.reset();
+    font_stack_ = FontStack{};
     checker_using_b_ = false;
 }
 
@@ -224,13 +266,11 @@ bool Ui2dScene::renderFrame(int frame_index, Color clear_color, Ui2dFrameMetrics
         return false;
     }
 
-    // 4) Text lines through D04RenderSink + TextRenderer + embedded bitmap font.
-    const float line1_y = h * 0.08f;
-    const float line2_y = line1_y + std::max(8.0f, kLine1PixelSize * 1.4f);
+    // 4) Text lines through D04RenderSink + TextRenderer + the real font stack.
     const TextMetrics m1 =
-        text_.draw(*sink_, font_stack_, line1_text(), line1_style_, RectF{w * 0.06f, line1_y, 0.0f, 0.0f});
+        text_.draw(*sink_, font_stack_, line1_text(), line1_style_, RectF{w * 0.06f, line1_y_, 0.0f, 0.0f});
     const TextMetrics m2 =
-        text_.draw(*sink_, font_stack_, line2_text(), line2_style_, RectF{w * 0.06f, line2_y, 0.0f, 0.0f});
+        text_.draw(*sink_, font_stack_, line2_text(), line2_style_, RectF{w * 0.06f, line2_y_, 0.0f, 0.0f});
 
     if (!renderer_.endFrame(error)) {
         return false;

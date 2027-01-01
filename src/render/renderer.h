@@ -115,12 +115,30 @@ struct UvRect {
 };
 
 enum class TextureFormat : std::uint8_t {
-  RGBA8 = 0,  // 4 bytes per texel, straight alpha
+  RGBA8 = 0,  // 4 bytes per texel, straight alpha (sRGB on GNM colour surfaces)
   RGB8 = 1,   // 3 bytes per texel, expanded to opaque RGBA8 on upload
+  BGRA8 = 2,  // 4 bytes per texel, B/G/R/A byte order (converted bundle; sRGB on GNM)
+  R8 = 3,     // 1 byte per texel, single channel (glyph coverage; linear UNORM)
+  BC1 = 4,    // 4x4 blocks, 8 bytes per block (DXT1; sRGB on GNM)
+  BC3 = 5,    // 4x4 blocks, 16 bytes per block (DXT5; sRGB on GNM)
+  BC7 = 6,    // 4x4 blocks, 16 bytes per block (BC7; sRGB on GNM)
 };
 
+// Bytes per texel for the linear (uncompressed) formats. Block-compressed
+// formats are not per-texel addressable and return 0; use
+// texture_storage_size() (render/texture_decode.h) for packed storage sizes.
 inline std::uint32_t texture_bytes_per_pixel(TextureFormat format) {
-  return format == TextureFormat::RGB8 ? 3u : 4u;
+  switch (format) {
+    case TextureFormat::RGB8:
+      return 3u;
+    case TextureFormat::R8:
+      return 1u;
+    case TextureFormat::RGBA8:
+    case TextureFormat::BGRA8:
+      return 4u;
+    default:
+      return 0u;
+  }
 }
 
 struct TextureDesc {

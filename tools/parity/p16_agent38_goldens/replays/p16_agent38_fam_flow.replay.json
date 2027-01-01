@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python",
+    "tools/parity/p16_agent38_emit.py",
+    "--replay",
+    "{replay}",
+    "--out",
+    "{out}",
+    "--repo",
+    "{repo}"
+  ],
+  "description": "Replay for the synthetic p16 Fam-rules recovered-model reference trace (p08 Fam model outputs; not an original capture).",
+  "id": "p16_agent38_fam_flow",
+  "producer": "command",
+  "scenario": "p16_agent38_fam_flow",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "bar_round"
+  ],
+  "tick_rate": 60,
+  "ticks": 10,
+  "timeout_s": 60
+}

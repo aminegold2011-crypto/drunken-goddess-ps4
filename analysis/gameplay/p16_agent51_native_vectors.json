@@ -1,0 +1,2013 @@
+{
+ "schema": "dgps4.p06_agent50_conformance_vectors/1",
+ "task": "p06",
+ "agent": "agent-50 (helper)",
+ "description": "Normalized native search/collection conformance vectors (acquire/eligibility/draw/build) and native-vs-host divergence matrix cases. Native expected values were observed by agent-13 helper Unicorn execution of shipping-exe bodies; agent-50 re-ran an independent Python implementation of the recovered rules against them.",
+ "source": {
+  "exe": {
+   "path": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+   "size": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "image_base": "0x140000000"
+  },
+  "attribution": {
+   "native_vectors_from": "agent-13/help-p06 analysis/rev/p06_agent13_emu_vectors.json",
+   "source_sha256": "3dd11638110212c3cc3ae1ea8f4c291cb861426918e57fe853618e3fa9f59d17",
+   "helper_branch": "agent-13/help-p06",
+   "helper_commit": "2153566fed3679b8f96b49af0a9226fdc6493b45"
+  },
+  "normalization_notes": [
+   "acquire expected extracted from outputs (rax success, coins_after, effective_required_coin_decision, acquired_map_increment, recent_ids_after, spawn_ids_after, set_coin_calls).",
+   "eligibility vectors 09/10 omitted the required-soul map stub values from serialized inputs; required_soul_counts {119:1,136:0} / {119:1,136:1} added from their vector descriptions and emulator stub setup.",
+   "build vectors seed Draw with seed_state=rand_value because BuildSearchAssignments copies CRT rand() into both seed-pair dwords and Draw evolves only seed+4."
+  ]
+ },
+ "native_vectors": {
+  "acquire": [
+   {
+    "id": "acquire_01_success_round_and_broadcast",
+    "description": "Success: base 100 * rate 1.25 -> required 125; coins 200 -> 75; map increment 1; recent=[id]; gate false appends spawn id; broadcast; progress after hook",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4097,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 100,
+     "multiplier": 1.25,
+     "coins_before": 200,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 75,
+     "broadcast_calls": 1,
+     "required_coin": 125,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4097
+     ],
+     "spawn_ids_after": [
+      4097
+     ],
+     "set_coin_calls": [
+      {
+       "old": 200,
+       "arg": 75,
+       "new": 75
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_02_success_floor_33x1p5",
+    "description": "roundpd(...,1) floor: base 33 * 1.5 = 49.5 -> effective required 49; coins 100 -> 51",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4098,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 33,
+     "multiplier": 1.5,
+     "coins_before": 100,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 51,
+     "broadcast_calls": 1,
+     "required_coin": 49,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4098
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 100,
+       "arg": 51,
+       "new": 51
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_03_success_negative_rate_fallback",
+    "description": "negative rate multiplier fails <0 check -> fallback 1.0; base 40 -> 40",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4099,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 40,
+     "multiplier": -2.0,
+     "coins_before": 100,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 60,
+     "broadcast_calls": 1,
+     "required_coin": 40,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4099
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 100,
+       "arg": 60,
+       "new": 60
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_04_reject_missing_soul",
+    "description": "missing soul -> no coin move, no map increment, no recent append",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 6553,
+     "soul_present": false,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 100,
+     "multiplier": 1.0,
+     "coins_before": 200,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": false,
+     "coins_after": 200,
+     "broadcast_calls": 0,
+     "recent_ids_after": [],
+     "spawn_ids_after": []
+    }
+   },
+   {
+    "id": "acquire_05_reject_disabled_soul",
+    "description": "soul+0x30==0 -> early reject",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4100,
+     "soul_present": true,
+     "soul_enabled": 0,
+     "soul_category": 0,
+     "required_coin_field": 100,
+     "multiplier": 1.0,
+     "coins_before": 200,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": false,
+     "coins_after": 200,
+     "broadcast_calls": 0,
+     "recent_ids_after": [],
+     "spawn_ids_after": []
+    }
+   },
+   {
+    "id": "acquire_06_reject_already_acquired_nonunique",
+    "description": "category 0 + acquired count map value 1 -> early reject",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4101,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 100,
+     "multiplier": 1.0,
+     "coins_before": 200,
+     "acquired_count_before": 1,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": false,
+     "coins_after": 200,
+     "broadcast_calls": 0,
+     "recent_ids_after": [],
+     "spawn_ids_after": []
+    }
+   },
+   {
+    "id": "acquire_07_unique_ignores_acquired_map",
+    "description": "category 1 (unique) skips acquired-count reject and succeeds",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4102,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 1,
+     "required_coin_field": 10,
+     "multiplier": 1.0,
+     "coins_before": 50,
+     "acquired_count_before": 1,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 40,
+     "broadcast_calls": 1,
+     "required_coin": 10,
+     "map_count_after": 2,
+     "recent_ids_after": [
+      4102
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 50,
+       "arg": 40,
+       "new": 40
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_08_reject_insufficient_coins",
+    "description": "coins 49 < required 50 -> reject",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4103,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 50,
+     "multiplier": 1.0,
+     "coins_before": 49,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": false,
+     "coins_after": 49,
+     "broadcast_calls": 0,
+     "recent_ids_after": [],
+     "spawn_ids_after": []
+    }
+   },
+   {
+    "id": "acquire_09_recent_cap_five",
+    "description": "existing recent [1,2,3], append id -> [1,2,3,id] (helper 0x144e31de0)",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4104,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 0,
+     "multiplier": 1.0,
+     "coins_before": 0,
+     "acquired_count_before": 0,
+     "recent_before": [
+      1,
+      2,
+      3
+     ],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 0,
+     "broadcast_calls": 1,
+     "required_coin": 0,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      1,
+      2,
+      3,
+      4104
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": []
+    }
+   },
+   {
+    "id": "acquire_10_recent_cap_truncates",
+    "description": "existing recent [1,2,3,4,5], append id -> [2,3,4,5,id]",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4105,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 0,
+     "multiplier": 1.0,
+     "coins_before": 0,
+     "acquired_count_before": 0,
+     "recent_before": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 0,
+     "broadcast_calls": 1,
+     "required_coin": 0,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      2,
+      3,
+      4,
+      5,
+      4105
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": []
+    }
+   },
+   {
+    "id": "acquire_11_spawn_gate_true_skips_append",
+    "description": "zeroed 0x1d8 gate -> 0x144e36370 true -> id NOT appended to this+0x108",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4106,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 0,
+     "multiplier": 1.0,
+     "coins_before": 0,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 0,
+     "broadcast_calls": 1,
+     "required_coin": 0,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4106
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": []
+    }
+   },
+   {
+    "id": "acquire_12_spawn_gate_false_appends_append",
+    "description": "gate dword +4 nonzero -> 0x144e36370 false -> id appended to this+0x108",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4107,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 0,
+     "multiplier": 1.0,
+     "coins_before": 0,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 0,
+     "broadcast_calls": 1,
+     "required_coin": 0,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4107
+     ],
+     "spawn_ids_after": [
+      4107
+     ],
+     "set_coin_calls": []
+    }
+   },
+   {
+    "id": "acquire_13_exact_coins_boundary",
+    "description": "coins == required (75 == 75) succeeds; coins become 0",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4108,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 75,
+     "multiplier": 1.0,
+     "coins_before": 75,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 0,
+     "broadcast_calls": 1,
+     "required_coin": 75,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4108
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 75,
+       "arg": 0,
+       "new": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_14_zero_required_skips_setcoin",
+    "description": "negative base clamped to 0 -> required 0; success; SetCoin not called",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4109,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": -100,
+     "multiplier": 2.0,
+     "coins_before": 10,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 10,
+     "broadcast_calls": 1,
+     "required_coin": 0,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4109
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": []
+    }
+   },
+   {
+    "id": "acquire_15_huge_required_clamps_intmax",
+    "description": "base INT_MAX * 2.0 -> roundpd 4294967294 -> clamped to INT_MAX; coins INT_MAX succeeds and become 0",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4110,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 2147483647,
+     "multiplier": 2.0,
+     "coins_before": 2147483647,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 0,
+     "broadcast_calls": 1,
+     "required_coin": 2147483647,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4110
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 2147483647,
+       "arg": 0,
+       "new": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_16_infinite_rate_fallback",
+    "description": "rate +inf fails _finite -> fallback 1.0; base 60 -> required 60; coins 100 -> 40",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4111,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 60,
+     "multiplier": Infinity,
+     "coins_before": 100,
+     "acquired_count_before": 0,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 40,
+     "broadcast_calls": 1,
+     "required_coin": 60,
+     "map_count_after": 1,
+     "recent_ids_after": [
+      4111
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 100,
+       "arg": 40,
+       "new": 40
+      }
+     ]
+    }
+   },
+   {
+    "id": "acquire_17_negative_acquired_count_not_rejected",
+    "description": "category 0, acquired map count -3 clamps to 0 in precheck (passes); success increments the map value -3 -> -2",
+    "entry": "0x144e293e0",
+    "inputs": {
+     "soul_id": 4112,
+     "soul_present": true,
+     "soul_enabled": 1,
+     "soul_category": 0,
+     "required_coin_field": 10,
+     "multiplier": 1.0,
+     "coins_before": 50,
+     "acquired_count_before": -3,
+     "recent_before": [],
+     "gate_bytes_hex": "0000803f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expected": {
+     "ok": true,
+     "coins_after": 40,
+     "broadcast_calls": 1,
+     "required_coin": 10,
+     "map_count_after": -2,
+     "recent_ids_after": [
+      4112
+     ],
+     "spawn_ids_after": [],
+     "set_coin_calls": [
+      {
+       "old": 50,
+       "arg": 40,
+       "new": 40
+      }
+     ]
+    }
+   }
+  ],
+  "eligibility": [
+   {
+    "id": "elig_01_normal_pass",
+    "description": "enabled, level/phase >= mins, no challenge gate, no required list -> 1",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "enabled": 1,
+      "min_level": 2,
+      "min_phase": 3
+     }
+    },
+    "expected": {
+     "return_al": 1
+    }
+   },
+   {
+    "id": "elig_02_disabled",
+    "description": "enabled byte 0 -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "enabled": 0
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_03_stage_below_min",
+    "description": "level 1 < min 2 -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 1,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "min_level": 2
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_04_stage_not_in_list",
+    "description": "stage list [1,3] excludes level 2 -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "min_level": 1,
+      "stage_list": [
+       1,
+       3
+      ]
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_05_stage_in_list",
+    "description": "stage list [1,3] includes level 3 -> 1",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 3,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "min_level": 1,
+      "stage_list": [
+       1,
+       3
+      ]
+     }
+    },
+    "expected": {
+     "return_al": 1
+    }
+   },
+   {
+    "id": "elig_06_phase_below_min",
+    "description": "phase 2 < min 3 -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 2,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "min_phase": 3
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_07_acquired_nonunique",
+    "description": "category 0, acquired map count 1 -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 1,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "category": 0
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_08_acquired_unique_ignored",
+    "description": "category 1, acquired map count 1 ignored -> 1",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 1,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "category": 1
+     }
+    },
+    "expected": {
+     "return_al": 1
+    }
+   },
+   {
+    "id": "elig_09_required_soul_missing",
+    "description": "required soul IDs [0x77,0x88], 0x77 present, 0x88 missing -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "required_soul_ids": [
+       119,
+       136
+      ]
+     },
+     "required_soul_counts": {
+      "119": 1,
+      "136": 0
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_10_required_soul_present",
+    "description": "required soul IDs [0x77,0x88], both map counts >=1 -> 1",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "required_soul_ids": [
+       119,
+       136
+      ]
+     },
+     "required_soul_counts": {
+      "119": 1,
+      "136": 1
+     }
+    },
+    "expected": {
+     "return_al": 1
+    }
+   },
+   {
+    "id": "elig_11_required_flag_false",
+    "description": "required flag 0x555, flag lookup false -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 0,
+     "object": {
+      "required_flag": 1365
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   },
+   {
+    "id": "elig_12_required_flag_true",
+    "description": "required flag 0x555, flag lookup true -> 1",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 0,
+     "flag_satisfied": 1,
+     "object": {
+      "required_flag": 1365
+     }
+    },
+    "expected": {
+     "return_al": 1
+    }
+   },
+   {
+    "id": "elig_13_final_level_flag_gate_zero",
+    "description": "final-level flag true + obj+0x198==0 -> 1",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 1,
+     "flag_satisfied": 0,
+     "object": {
+      "category": 1,
+      "final_gate": 0
+     }
+    },
+    "expected": {
+     "return_al": 1
+    }
+   },
+   {
+    "id": "elig_14_final_level_flag_gate_nonzero",
+    "description": "final-level flag true + obj+0x198!=0 -> 0",
+    "entry": "0x144e2f600",
+    "inputs": {
+     "level": 2,
+     "phase": 3,
+     "acquired_value": 0,
+     "final_level_flag": 1,
+     "flag_satisfied": 0,
+     "object": {
+      "category": 1,
+      "final_gate": 1
+     }
+    },
+    "expected": {
+     "return_al": 0
+    }
+   }
+  ],
+  "draw": [
+   {
+    "id": "draw_01_mode_matrix_param3_zero",
+    "description": "param3=0: mode0 rejected, mode1 accepted (bVar7^1), mode2 accepted, mode3 rejected; AppearOn distinct nonzero order-preserving [9,4]; single-byte no LCG; 2-byte consumes LCG",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 0,
+     "seed_state": 305419896,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 0,
+      "weight_cap": 100,
+      "bytes": []
+     },
+     "spots": [
+      {
+       "id": 17,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 1,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        3
+       ]
+      },
+      {
+       "id": 18,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        4
+       ]
+      },
+      {
+       "id": 19,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        9,
+        4,
+        9,
+        0
+       ]
+      },
+      {
+       "id": 20,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 1,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        0,
+        0
+       ]
+      },
+      {
+       "id": 21,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 3,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        8
+       ]
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 3,
+       "id": 17
+      },
+      {
+       "byte": 4,
+       "id": 19
+      }
+     ],
+     "final_state": 2506959427
+    }
+   },
+   {
+    "id": "draw_02_param3_one_filter_shuffle_A_priority",
+    "description": "param3=1: pass1 takes mode0/2 and inserts assigned bytes; pass2 removes assigned/zero dedupes [1,2,1,0,5,6], Fisher-Yates shuffles, limit=2, weightCap=100 -> A grouped pick (keys 0 => single-member groups; consumes roll100 + group roll + member roll)",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 1,
+     "seed_state": 195948557,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 2,
+      "weight_cap": 100,
+      "bytes": [
+       1,
+       2,
+       1,
+       0,
+       5,
+       6
+      ]
+     },
+     "spots": [
+      {
+       "id": 33,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        2
+       ]
+      },
+      {
+       "id": 34,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 1,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        7
+       ]
+      },
+      {
+       "id": 35,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 1,
+       "stage_list": [],
+       "appearon": [
+        3,
+        3,
+        0
+       ]
+      },
+      {
+       "id": 36,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 37,
+       "category": 0,
+       "weight": 30,
+       "group_key": 0,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 38,
+       "category": 1,
+       "weight": 15,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 2,
+       "id": 33
+      },
+      {
+       "byte": 3,
+       "id": 35
+      },
+      {
+       "byte": 6,
+       "id": 37
+      },
+      {
+       "byte": 1,
+       "id": 36
+      }
+     ],
+     "final_state": 210751189
+    }
+   },
+   {
+    "id": "draw_03_B_weighted_only",
+    "description": "param3=1, no pass1, level bytes [4,6,8] shuffled, limit=2, weightCap=0, A empty -> B weighted by max(0,weight): consumes roll100 then second LCG roll over sum(weights)",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 1,
+     "seed_state": 3405691582,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 2,
+      "weight_cap": 0,
+      "bytes": [
+       4,
+       6,
+       8
+      ]
+     },
+     "spots": [
+      {
+       "id": 49,
+       "category": 1,
+       "weight": 15,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 50,
+       "category": 1,
+       "weight": 5,
+       "group_key": 0,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 4,
+       "id": 49
+      },
+      {
+       "byte": 8,
+       "id": 50
+      }
+     ],
+     "final_state": 442695668
+    }
+   },
+   {
+    "id": "draw_04_B_then_A_fallback",
+    "description": "param3=1, weightCap=0, A/B both populated, limit=3: first pick B weighted, then B empty so remaining picks fall back to A grouped uniform (keys 0)",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 1,
+     "seed_state": 3735928559,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 3,
+      "weight_cap": 0,
+      "bytes": [
+       11,
+       12,
+       13
+      ]
+     },
+     "spots": [
+      {
+       "id": 65,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 66,
+       "category": 0,
+       "weight": 20,
+       "group_key": 0,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 67,
+       "category": 1,
+       "weight": 7,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 13,
+       "id": 67
+      },
+      {
+       "byte": 11,
+       "id": 65
+      },
+      {
+       "byte": 12,
+       "id": 66
+      }
+     ],
+     "final_state": 3234427473
+    }
+   },
+   {
+    "id": "draw_05_clamps_and_eligibility_filter",
+    "description": "limit=99 clamped to available unique level bytes; weightCap=250 clamped to 100; min_level=5 candidate fails real eligibility; weight=0 candidate excluded; loop stops when A and B are empty",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 1,
+     "seed_state": 16909060,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 99,
+      "weight_cap": 250,
+      "bytes": [
+       21,
+       22,
+       23,
+       24
+      ]
+     },
+     "spots": [
+      {
+       "id": 81,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 82,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 5,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 83,
+       "category": 0,
+       "weight": 0,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 23,
+       "id": 81
+      }
+     ],
+     "final_state": 4021952554
+    }
+   },
+   {
+    "id": "draw_06_A_empty_roll_below_cap_takes_B",
+    "description": "param3=1, A empty, weightCap=100: every roll100 < 100, A empty falls through to B weighted pick; 3 unique level bytes, 2 B objects -> 2 records, third iteration breaks",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 1,
+     "seed_state": 324508639,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 3,
+      "weight_cap": 100,
+      "bytes": [
+       2,
+       4,
+       5
+      ]
+     },
+     "spots": [
+      {
+       "id": 97,
+       "category": 1,
+       "weight": 20,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 98,
+       "category": 1,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 5,
+       "id": 97
+      },
+      {
+       "byte": 4,
+       "id": 98
+      }
+     ],
+     "final_state": 2619688381
+    }
+   },
+   {
+    "id": "draw_07_grouped_pick_shared_keys",
+    "description": "param3=1, no pass1; level bytes [1,2,3] shuffled limit 2 cap 100; A candidates share group_key 7 (weights 10/30 -> group weight max=30) and key 9 (weight 20), B cat1 present but cap 100 prefers A; two picks consume roll100 + group roll over sum(group weights)=50 + member roll over chosen group's member count",
+    "entry": "0x144e2c080",
+    "inputs": {
+     "param3_byte": 1,
+     "seed_state": 610839777,
+     "level": 1,
+     "phase": 1,
+     "final_level_flag": 0,
+     "level_data": {
+      "limit": 2,
+      "weight_cap": 100,
+      "bytes": [
+       1,
+       2,
+       3
+      ]
+     },
+     "spots": [
+      {
+       "id": 113,
+       "category": 0,
+       "weight": 10,
+       "group_key": 7,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 114,
+       "category": 0,
+       "weight": 30,
+       "group_key": 7,
+       "mode": 2,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 115,
+       "category": 0,
+       "weight": 20,
+       "group_key": 9,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      },
+      {
+       "id": 116,
+       "category": 1,
+       "weight": 5,
+       "group_key": 0,
+       "mode": 0,
+       "enabled": 1,
+       "min_level": 1,
+       "min_phase": 1,
+       "appearon_flag": 0,
+       "stage_list": [],
+       "appearon": []
+      }
+     ]
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 1,
+       "id": 114
+      },
+      {
+       "byte": 3,
+       "id": 115
+      }
+     ],
+     "final_state": 1934311209
+    }
+   }
+  ],
+  "build": [
+   {
+    "id": "build_01_wrapper_lifecycle_and_draw_seed",
+    "description": "rand()=0x13572468 copied to both seed dwords -> Draw consumes it (pass1 appearon 0x81 gets byte 5, pass2 bytes 7,8 for 0x82/0x83); prev assignment at this+0x190 AddRef'd, replaced by 0x144e291f0 return, mapped values passed to finalize 0x144e30f80, prev reapplied via 0x144e33a40 and released",
+    "entry": "0x144e2a3f0",
+    "inputs": {
+     "param3_byte": 1,
+     "rand_value": 324478056,
+     "prev_present": true,
+     "demo_byte_3c1": 0,
+     "level": 1,
+     "phase": 1,
+     "level_data": {
+      "limit": 2,
+      "weight_cap": 100,
+      "bytes": [
+       7,
+       8
+      ]
+     },
+     "spots": [
+      {
+       "obj_id": 129,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "appearon_flag": 1,
+       "appearon": [
+        5,
+        6
+       ],
+       "min_level": 1,
+       "min_phase": 1
+      },
+      {
+       "obj_id": 130,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "appearon_flag": 0,
+       "min_level": 1,
+       "min_phase": 1
+      },
+      {
+       "obj_id": 131,
+       "category": 1,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "appearon_flag": 0,
+       "min_level": 1,
+       "min_phase": 1
+      }
+     ],
+     "slot_values": {
+      "129": "0xabcd0081",
+      "130": "0xabcd0082",
+      "131": "0xabcd0083"
+     },
+     "seed_state": 324478056
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 5,
+       "id": 129
+      },
+      {
+       "byte": 7,
+       "id": 130
+      },
+      {
+       "byte": 8,
+       "id": 131
+      }
+     ],
+     "mapped_values": [
+      2882338945,
+      2882338946,
+      2882338947
+     ],
+     "rand_calls": 1,
+     "seed_pair_equal": true
+    }
+   },
+   {
+    "id": "build_02_no_prev_demo_mismatch_null_map_values",
+    "description": "prev assignment null -> no AddRef/Reapply/Release; this+0x3c1=1 != DemoBuild()=0 -> RefreshSources 0x144e29da0 called once at Draw entry + once per record in Build loop (4 total); map lookup values: 0x91 present nonzero (appended), 0x92 present zero (skipped), 0x93 absent (skipped)",
+    "entry": "0x144e2a3f0",
+    "inputs": {
+     "param3_byte": 1,
+     "rand_value": 572662306,
+     "prev_present": false,
+     "demo_byte_3c1": 1,
+     "level": 1,
+     "phase": 1,
+     "level_data": {
+      "limit": 3,
+      "weight_cap": 100,
+      "bytes": [
+       9,
+       10,
+       11
+      ]
+     },
+     "spots": [
+      {
+       "obj_id": 145,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "appearon_flag": 0,
+       "min_level": 1,
+       "min_phase": 1
+      },
+      {
+       "obj_id": 146,
+       "category": 0,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "appearon_flag": 0,
+       "min_level": 1,
+       "min_phase": 1
+      },
+      {
+       "obj_id": 147,
+       "category": 1,
+       "weight": 10,
+       "group_key": 0,
+       "mode": 0,
+       "appearon_flag": 0,
+       "min_level": 1,
+       "min_phase": 1
+      }
+     ],
+     "slot_values": {
+      "145": "0xabcd0091",
+      "146": "0x0"
+     },
+     "seed_state": 572662306
+    },
+    "expected": {
+     "records": [
+      {
+       "byte": 9,
+       "id": 146
+      },
+      {
+       "byte": 11,
+       "id": 145
+      },
+      {
+       "byte": 10,
+       "id": 147
+      }
+     ],
+     "mapped_values": [
+      2882338961
+     ],
+     "rand_calls": 1,
+     "seed_pair_equal": true
+    }
+   }
+  ]
+ },
+ "counts": {
+  "acquire": 17,
+  "eligibility": 14,
+  "draw": 7,
+  "build": 2,
+  "total": 40,
+  "divergence_cases": 12
+ },
+ "rng_comparison": {
+  "seed": 305419896,
+  "bound": 100,
+  "count": 5,
+  "native_lcg_sequence": [
+   58,
+   86,
+   47,
+   67,
+   30
+  ],
+  "native_lcg_final_state": 1317237607,
+  "host_splitmix_sequence": [
+   35,
+   67,
+   99,
+   69,
+   4
+  ]
+ },
+ "divergence_cases": [
+  {
+   "id": "D01_assignment_draw_rng",
+   "severity": "critical",
+   "confidence": "confirmed",
+   "title": "Assignment/draw RNG algorithm, seeding and determinism differ",
+   "native_rule": "BuildSearchAssignments 0x144e2a3f0 seeds Draw via CRT rand() IAT 0x1468f2e28 stored in both dwords of seed pair; process srand seeded from QPC (or FixedSeed string branch). Draw 0x144e2c080 evolves only seed+4: new=(old*0x0bb38435+0x3619636b) mod 2^32; frac=float((new>>9)|0x3f800000)-1.0f; index=trunc(frac*n).",
+   "host_rule": "DeterministicRng uses SplitMix64 (state+=0x9E3779B97F4A7C15, xor-shift-multiply) and uniform(bound)=next_u64()%bound; assignments use fixed seeds (soul_seed=0x5245475231380001, rabbit_seed=0x5242425431380001) and draw_seed=0x4452415731380001 reset on import_profile.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:797-809",
+    "src/gameplay/search_runtime.h:122-130",
+    "docs/gameplay/search_runtime.md:18-30"
+   ],
+   "native_evidence": [
+    "0x144e2a3f0",
+    "0x144e2c080",
+    "0x1468f2e28 CRT rand IAT",
+    "0x144468878 srand init call"
+   ],
+   "probe_comparison": {
+    "seed": 305419896,
+    "bound": 100,
+    "native_lcg_sequence": [
+     58,
+     86,
+     47,
+     67,
+     30
+    ],
+    "native_lcg_final_state": 1317237607,
+    "host_splitmix_sequence": [
+     35,
+     67,
+     99,
+     69,
+     4
+    ]
+   },
+   "vector_ids": [
+    "draw_01_mode_matrix_param3_zero",
+    "draw_02_param3_one_filter_shuffle_A_priority",
+    "build_01_wrapper_lifecycle_and_draw_seed",
+    "build_02_no_prev_demo_mismatch_null_map_values"
+   ]
+  },
+  {
+   "id": "D02_acquire_soul_cost_rate",
+   "severity": "critical",
+   "confidence": "confirmed",
+   "title": "Soul acquisition cost ignores SpecialDrinkRateBoosts multiplier and clamp/fallback rules",
+   "native_rule": "AcquireSoul 0x144e293e0: required = clamp(floor(double(max(0,soul+0xf0)) * double(rate)), 0, 2147483647); rate = f32[0x144e0ab30(progress)+0x40], non-finite or negative -> 1.0f; coins >= required required; coins<required reject; required==0 skips SetCoin.",
+   "host_rule": "acquire_soul charges max(0, soul.required_coin) directly; there is no rate multiplier input, no floor/clamp formula, and evaluate_soul_availability affordability uses the unscaled required_coin.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:1389-1391",
+    "src/gameplay/search_collection.cpp:1243"
+   ],
+   "native_evidence": [
+    "0x144e293e0",
+    "rate getter 0x144e0ab30",
+    "0x146926338 fallback 1.0f",
+    "0x14695a190 INT_MAX clamp"
+   ],
+   "probe_comparison": {
+    "base_required_coin": 33,
+    "native_rate": 1.5,
+    "native_required": 49,
+    "host_coin_spent": 33,
+    "host_coins_after_from_100": 67
+   },
+   "vector_ids": [
+    "acquire_01_success_round_and_broadcast",
+    "acquire_02_success_floor_33x1p5",
+    "acquire_03_success_negative_rate_fallback",
+    "acquire_15_huge_required_clamps_intmax",
+    "acquire_16_infinite_rate_fallback"
+   ]
+  },
+  {
+   "id": "D03_unique_category_reacquire",
+   "severity": "high",
+   "confidence": "confirmed",
+   "title": "Unique (category 1) souls are repeatable natively; host rejects any owned soul",
+   "native_rule": "AcquireSoul owned-count rejection applies only when category != 1; category 1 skips owned check and still increments the acquired count map. Eligibility 0x144e2f600 likewise ignores acquired count for category 1.",
+   "host_rule": "acquire_soul returns AlreadyOwned whenever state.owns_soul(soul_id) is true regardless of category; evaluate_soul_availability sets already_owned unconditionally.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:1365-1373",
+    "src/gameplay/search_collection.cpp:1194-1198"
+   ],
+   "native_evidence": [
+    "0x144e293e0",
+    "0x144e2f600"
+   ],
+   "probe_comparison": {
+    "host_first_ok": true,
+    "host_second_ok": false,
+    "host_second_error": "AlreadyOwned",
+    "native_second_acquire_expected_ok": true,
+    "coins_spent_host": 5,
+    "coins_spent_native_two_acquires": 10
+   },
+   "vector_ids": [
+    "acquire_07_unique_ignores_acquired_map",
+    "elig_08_acquired_unique_ignored"
+   ]
+  },
+  {
+   "id": "D04_acquire_soul_gating",
+   "severity": "critical",
+   "confidence": "confirmed",
+   "title": "Native AcquireSoul does not evaluate eligibility/AppearOn; host acquire_soul does",
+   "native_rule": "AcquireSoul 0x144e293e0 checks only: soul lookup present, byte soul+0x30 enabled, category-1 exemption/non-unique acquired count>0 reject, coins >= scaled required. It never reads AppearOn, stage/phase gates, required souls/flags or required drinks/tips; those live in eligibility 0x144e2f600 for assignment/draw.",
+   "host_rule": "acquire_soul calls evaluate_soul_availability, which rejects on appear_on mismatch vs active_result_name, min/allowed game level, required level win count, required souls, unlocked special drinks, required tip and affordability. Rules acquire additionally never checks soul.enabled.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:1374-1382",
+    "src/gameplay/search_collection.cpp:1192-1249"
+   ],
+   "native_evidence": [
+    "0x144e293e0 success path",
+    "0x144e2f600 eligibility"
+   ],
+   "probe_comparison": {
+    "appear_on": "Win",
+    "state_result": "Lose",
+    "host_ok": false,
+    "host_error": "NotAvailable",
+    "host_reasons": [
+     "appear_on"
+    ],
+    "native_acquire_expected_ok": true
+   },
+   "vector_ids": [
+    "acquire_04_reject_missing_soul",
+    "acquire_05_reject_disabled_soul",
+    "acquire_06_reject_already_acquired_nonunique",
+    "acquire_08_reject_insufficient_coins"
+   ]
+  },
+  {
+   "id": "D05_affordability_scaled_boundary",
+   "severity": "high",
+   "confidence": "confirmed",
+   "title": "Affordability boundary differs when scaled required exceeds unscaled required_coin",
+   "native_rule": "With base 100 and rate 1.25, required=125, so coins=120 rejects with no state change.",
+   "host_rule": "evaluate_soul_availability checks coins >= 100 (unscaled) and acquire_soul charges 100, so coins=120 succeeds with 20 remaining.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:1243",
+    "src/gameplay/search_collection.cpp:1389-1391"
+   ],
+   "native_evidence": [
+    "0x144e293e0 required rounding/clamp",
+    "0x144e0ab30 rate multiplier"
+   ],
+   "probe_comparison": {
+    "base_required_coin": 100,
+    "native_rate": 1.25,
+    "native_required": 125,
+    "coins_before": 120,
+    "host_ok": true,
+    "host_coin_spent": 100,
+    "host_coins_after": 20
+   },
+   "vector_ids": [
+    "acquire_01_success_round_and_broadcast",
+    "acquire_08_reject_insufficient_coins",
+    "acquire_13_exact_coins_boundary"
+   ]
+  },
+  {
+   "id": "D06_recent_soul_history",
+   "severity": "medium",
+   "confidence": "confirmed",
+   "title": "Recent soul history cap/order/uniqueness differ (native 5 append old->new; host 16 unique new-first)",
+   "native_rule": "AcquireSoul appends soul id to +0x118 helper 0x144e31de0; list keeps at most 5 entries by dropping the oldest; persisted/restored recent list is trimmed to cap 5 on read.",
+   "host_rule": "RuntimeOptions.recent_soul_history_limit defaults to 16; SearchRuntime::note_soul_acquired removes any existing occurrence, inserts at front (most-recent-first, unique), then truncates to limit. SearchState itself has no recent list; counts live in adapter maps.",
+   "host_evidence": [
+    "src/gameplay/search_runtime.h:126-130",
+    "src/gameplay/search_runtime.cpp:835-848"
+   ],
+   "native_evidence": [
+    "0x144e293e0 recent append helper 0x144e31de0",
+    "0x144e35e90 WriteToSaveData",
+    "0x144e31ec0 ReadFromSaveData"
+   ],
+   "probe_comparison": {
+    "host_recent_soul_history_limit": 16,
+    "native_recent_cap": 5
+   },
+   "vector_ids": [
+    "acquire_09_recent_cap_five",
+    "acquire_10_recent_cap_truncates"
+   ]
+  },
+  {
+   "id": "D07_draw_and_assignment_structure",
+   "severity": "critical",
+   "confidence": "confirmed",
+   "title": "Host assignment builder / draw_souls is a different algorithm than native DrawSearchAssignments + BuildSearchAssignments",
+   "native_rule": "Draw 0x144e2c080 reads progress+0x19c level and +0x274 phase; GetLevelData 0x144e0aec0 supplies +0x58 limit, +0x5c weight cap, +0x60/+0x68 level byte list. Pass1 handles AppearOn objects by mode matrix (param3==0 accepts 1/2, else 0/2), dedupes nonzero bytes and picks one (no RNG if single). Pass2 filters/dedupes level bytes, forward Fisher-Yates, limit=clamp(min(limit,n),0), cap=clamp(weight_cap,0,100), candidates from spot map this+0x320 split category0/1; roll rng(100)<cap picks A if present else B else alternate; A grouped-uniform by u64 group_key obj+0xf8 (group weight = max member weight, then rng(member_count) even for single member); B weighted by max(0,weight). Records {byte, u64 spot id} stride 12; stops when A and B empty. Build 0x144e2a3f0 maps records through spot map and calls finalize 0x144e30f80 / reapply 0x144e33a40.",
+   "host_rule": "search_runtime::build_soul_assignments places fixed-spot souls first, then shuffles non-fixed draw_weight>0 souls with SplitMix64 and assigns one per plain_soul_spot (7 default spots) up to kMaxAssignments; no level-data bytes/limit/weight cap, no AppearOn pass, no category pools or group_key max weighting. draw_souls samples from a weighted soul pool by rng.uniform(1000000)/1e6*total without replacement.",
+   "host_evidence": [
+    "src/gameplay/search_runtime.cpp:126-174",
+    "src/gameplay/search_collection.cpp:1280-1342",
+    "src/gameplay/search_collection.cpp:806-809"
+   ],
+   "native_evidence": [
+    "0x144e2c080",
+    "0x144e2a3f0",
+    "0x144e0aec0",
+    "0x144e2f820 grouped pick",
+    "0x144e30f80",
+    "0x144e33a40"
+   ],
+   "probe_comparison": {
+    "host_draw_souls_pick_seed_0x12345678_weights_15_5_count1": [
+     "ProbeA"
+    ],
+    "native_draw_on_same_seed_uses_lcg_spot_byte_assignment_not_soul_weights": true
+   },
+   "vector_ids": [
+    "draw_01_mode_matrix_param3_zero",
+    "draw_02_param3_one_filter_shuffle_A_priority",
+    "draw_03_B_weighted_only",
+    "draw_04_B_then_A_fallback",
+    "draw_05_clamps_and_eligibility_filter",
+    "draw_06_A_empty_roll_below_cap_takes_B",
+    "draw_07_grouped_pick_shared_keys",
+    "build_01_wrapper_lifecycle_and_draw_seed",
+    "build_02_no_prev_demo_mismatch_null_map_values"
+   ]
+  },
+  {
+   "id": "D08_soul_eligibility_predicates",
+   "severity": "high",
+   "confidence": "confirmed",
+   "title": "Eligibility predicate sources and acquired-soul representation differ",
+   "native_rule": "0x144e2f600 returns 1 iff soul+0x30 enabled; non-unique acquired-count map this+0x78 value <=0; level >= obj+0x108; if obj+0x110/+0x118 list nonempty then level in list; phase >= obj+0x120; every RequiredSoulIDs (obj+0x128/+0x130) map count >=1; obj+0x138 FinalFlagSatisfied; if HasFinalLevelFlag(progress) then obj+0x198 must be 0; obj+0x124 challenge branch exists (stubs 0x144dcdac0/0x14115d520, not vector-covered, explicit blocker).",
+   "host_rule": "evaluate_soul_availability derives availability from owned_souls/ever_acquired_souls lists, appear_on string vs active_result_name (empty means Win), min_game_level/allowed_game_levels, level_win_count, required_soul_ids (owned reference), required_unlocked_special_drink_count, required_tip_id, soul_eligible hook and affordability. There is no phase or final-level-flag predicate.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:1192-1249",
+    "src/gameplay/search_collection.h:336-383"
+   ],
+   "native_evidence": [
+    "0x144e2f600",
+    "0x144e0bdb0 FinalFlagSatisfied",
+    "0x144e0c540 HasFinalLevelFlag"
+   ],
+   "probe_comparison": {
+    "native_eligibility_vectors_passed": 14,
+    "host_reasons_for_win_only_on_lose": [
+     "appear_on"
+    ]
+   },
+   "vector_ids": [
+    "elig_01_normal_pass",
+    "elig_02_disabled",
+    "elig_03_stage_below_min",
+    "elig_04_stage_not_in_list",
+    "elig_05_stage_in_list",
+    "elig_06_phase_below_min",
+    "elig_07_acquired_nonunique",
+    "elig_08_acquired_unique_ignored",
+    "elig_09_required_soul_missing",
+    "elig_10_required_soul_present",
+    "elig_11_required_flag_false",
+    "elig_12_required_flag_true",
+    "elig_13_final_level_flag_gate_zero",
+    "elig_14_final_level_flag_gate_nonzero"
+   ]
+  },
+  {
+   "id": "D09_level_advance_and_key_return",
+   "severity": "high",
+   "confidence": "confirmed",
+   "title": "Level-advance gate and key-return timing formulas differ",
+   "native_rule": "LevelAdvanceGate 0x144e2e820 requires level+0x90!=0; if level+0x91!=0 requires approval byte soul+0x31a and skips win-count threshold, else win+add >= level+0xa8; required keys level+0x98 must be in owned soul+0xc8. TryAdvanceGameLevelOnRoundStart 0x144e35b20 bumps level, strips keys listed at new level+0x70 and broadcasts soul+0x58. GatherReturnKeys 0x144e2b060 target = win + (ClearedRound < CurrentRound); ReturnKeyItemOnCurrentWin 0x144e35a30 grants key via 0x144e2e240 and appends soul+0xe8.",
+   "host_rule": "check_level_advance uses catalog level.advance.enabled, required_key_items, required_level_win_count, require_script_approval + script_approved_levels and next-level existence; advance_level resets level_win_count/round/fam_table_level and removes key_items_lost_on_level_start; record_level_win increments level_win_count then returns keys only when returned.level_win_count == new count. No win+add target formula or approval-skip-threshold behavior.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:1564-1648",
+    "src/gameplay/search_collection.cpp:1653-1690"
+   ],
+   "native_evidence": [
+    "0x144e2e820",
+    "0x144e35b20",
+    "0x144e2b060",
+    "0x144e35a30",
+    "0x144e29b80 approval"
+   ],
+   "vector_ids": []
+  },
+  {
+   "id": "D10_persistence_schema_rabbit_fields",
+   "severity": "high",
+   "confidence": "confirmed",
+   "title": "Search/soul save fields differ: native bFound/12-field save state vs host face_down/extra fields",
+   "native_rule": "BCS_SearchSaveState (0x1478dd960) has 12 fields: bInProgress, bWin, PlayerAlcohol (int32), FamAlcohol (int32), RemainingSearchCount, MaxSearchCount, SoulAssignments (16B {SpotName,SoulID}), RabbitSpotName, bRabbitFound, RabbitAssignments (20B {SpotName,MemoID,bFound}), bFamRoomDocumentsRead, bBarDrinkUsed. SoulSubsystem saves AcquiredSoulCounts map (int32 counts), OwnedKeyItemIDs minus KeyItemsReturnedThisWin, EverAcquiredKeyItemIDs, PendingNextRoundSoulIDs, RecentAcquiredSoulIDs (cap 5 on read).",
+   "host_rule": "Host SearchState/save payload carries doubles for alcohol, rabbit assignment face_down boolean (host inverted meaning: freshly generated face_down=true, visited when false), lock_drink and reset_glass_location fields with no native save counterpart, and derives owned/ever souls from counts>0 or recent list.",
+   "host_evidence": [
+    "src/gameplay/search_runtime.h:122-130",
+    "src/gameplay/search_runtime.cpp:176-205",
+    "src/gameplay/search_runtime.cpp:446-716",
+    "docs/gameplay/search_runtime.md:34-60"
+   ],
+   "native_evidence": [
+    "0x144e20ec0 WriteToSave",
+    "0x144e35e90 WriteToSaveData",
+    "0x144e31ec0 ReadFromSaveData",
+    "descriptor 0x1478dd960",
+    "SaveDataVersion 0x13"
+   ],
+   "vector_ids": []
+  },
+  {
+   "id": "D11_missing_event_and_nogradient_asset",
+   "severity": "medium",
+   "confidence": "confirmed",
+   "title": "CS_EVENT_060_00 is unreachable dead branch natively; T_SRS_G_NoGradient is a real white 512x1 texture",
+   "native_rule": "DemoBuild stub 0x144480680 bytes 32 c0 c3 cc returns false; CS_Serach_ConfirmFinishSearch case0 requires DemoBuild+KEY_GOLD and would target CS_EVENT_060_00 which is absent from exe strings/scripts/assets, so the branch is dead as shipped. T_SRS_G_NoGradient exists in IoStore package ac42cb88106d1c54: 99-byte 512x1 RGBA8 opaque white PNG sha256 11d671d5d086cae69529b514cf18059b3986ce21e9cc0e1b23d977989b2d424e, bound in all 16 texture slots of MI_PP_SRSOutline and MI_PP_SRSOutline_Search.",
+   "host_rule": "Host SearchState exposes a settable demo_build flag, resolve_stool_flow keeps the dead DemoBuild+KEY_GOLD branch reachable and emits EventScriptMissing for CS_EVENT_060_00; catalog limitations/UnresolvedMechanic U14 still claims CS_EVENT_060_00 and T_SRS_G_NoGradient are missing.",
+   "host_evidence": [
+    "src/gameplay/search_collection.cpp:517-524",
+    "src/gameplay/search_collection.cpp:1762-1765",
+    "src/gameplay/search_collection_data.inc:4074"
+   ],
+   "native_evidence": [
+    "0x144480680",
+    "0x144d90f80",
+    "CS_Serach_ConfirmFinishSearch",
+    "IoStore package ac42cb88106d1c54"
+   ],
+   "probe_comparison": {
+    "host_demo_gold_branch": "Event060DemoGoldMissing",
+    "host_demo_gold_event_script": "CS_EVENT_060_00",
+    "host_missing_asset_flag": true,
+    "host_live_branch": "FamTalkNormal"
+   },
+   "vector_ids": []
+  },
+  {
+   "id": "D12_search_counter_alcohol_updates",
+   "severity": "medium",
+   "confidence": "confirmed",
+   "title": "Native alcohol-derived search count and reduce/clear rules are not implemented in the rules layer",
+   "native_rule": "OnUpdateAlcohol 0x144e20da0 guards sm+0x1f2/+0x213, requires 0x141505fd0(sm+0x68) true and cfg=[owner+0x340] nonnull; new=clamp((s32[cfg+0x124] idiv s32[G+0x208])+1, 1, s32[G+0x204]) from 0x144e03a70; writes sm+0x74 (max) and sm+0x78 (remaining), broadcasts +0x90/+0x80 on change. ReduceSearchCount 0x144e1b8d0: if byte sm+0x159 set clear and return; else old=sm+0x78, new=old-1 with NO lower clamp, broadcast +0x80, tail 0x144e06500. ClearSearchCount 0x144e1a020 broadcasts +0x80 and +0xa0, tail 0x144e06500. Resumable save gates: save+0x28>=7 and byte save+0x280!=0.",
+   "host_rule": "SearchRuntime::set_alcohol clamps doubles to [0,kMaxCounter]; set_search_counts clamps remaining/max to [0,kMaxCounter] and remaining<=max when max>0; no automatic formula from alcohol, no negative remaining, no clear/reduce broadcasts or per-instance flags.",
+   "host_evidence": [
+    "src/gameplay/search_runtime.cpp:334-345",
+    "src/gameplay/search_collection.cpp:699-732"
+   ],
+   "native_evidence": [
+    "0x144e20da0",
+    "0x144e1b8d0",
+    "0x144e1a020",
+    "0x144e03a70"
+   ],
+   "vector_ids": []
+  }
+ ]
+}

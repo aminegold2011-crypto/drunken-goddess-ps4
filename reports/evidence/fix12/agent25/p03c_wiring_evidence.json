@@ -1,0 +1,115 @@
+{
+  "base_commit": "a520f1f1 (origin/agent-2/p95)",
+  "console_status": "BLOCKED/PENDING: no PS4 hardware or live-original capture evidence on this host; all results are host-only",
+  "handoff_open_items": [
+    "Owner agent-31: BustBothState draw coin wiring (CS_Battle_Draw AddCoinBattleWin per par03 handoff item 1) still unwired; untouched by agent-25.",
+    "Owner agent-31: MemoryProgressService::add_battle_xp default-hook fidelity (low-risk) remains as noted in par03-agent-8.",
+    "Owner agent-31: cherry-pick/merge agent-25/help-fix12 onto agent-31/fix12; re-run ctest + p20 audits after merging owner slices."
+  ],
+  "helper_agent": 25,
+  "owner_agent": 31,
+  "production_changes": {
+    "src/event_runtime/include/dg/event_runtime/event_router.hpp + src/event_runtime/src/event_router.cpp": [
+      "RuntimeGameplayService::apply_battle_overkill(fam_intoxication, fam_alcohol_max, hooks) delegates to apply_fam_overkill(state_, ...) storing state.battle.fam_overkill; does not append applied_/events_ records"
+    ],
+    "src/gameplay/main_game_session.cpp": [
+      "CheerState::on_enter (after drink delta + drink trace, before fam_rule_gauge): scoring::evaluate_overkill(ctx.fam_intoxication, ctx.fam_alcohol_max, ctx.scoring_hooks); ctx.overkill_excess = overkill.overkill ? excess : 0; ctx.battle_alcohol_score = player_intoxication + fam_intoxication; record trace action 'overkill' state 'Cheer' with player/fam/excess/margin/overkill/alcohol_score; invoke optional policies.on_overkill_evaluated(ctx)",
+      "run_full_round_scenario installs deps.policies = std::move(policies) before its own suggest_rules_fast_path policy",
+      "No edits to BustBartenderState/BustBothState/BustPlayerState/GameOverState/MemoryScriptRunner coin/growth lines (owner agent-31 scope)"
+    ],
+    "src/gameplay/main_game_session.h": [
+      "SessionPolicies::on_overkill_evaluated observer",
+      "run_full_round_scenario(seed, SessionPolicies policies = {})"
+    ],
+    "src/playthrough/playthrough.cpp": [
+      "trace header evidence now formats the reference trace entry count from round.trace.size() instead of a literal '559-entry' string"
+    ],
+    "src/ps4_app/runtime_engine.h + src/ps4_app/runtime_engine.cpp": [
+      "RuntimeEngineStatus::gameplay_overkill_evaluations, gameplay_overkill_true_count, gameplay_fam_overkill",
+      "Impl stores RuntimeGameplayService* runtime_gameplay from event_router->bind_runtime_services(...) (reset to nullptr in teardown_modules before event_router.reset())",
+      "launch_gameplay builds SessionPolicies with on_overkill_evaluated calling runtime_gameplay->apply_battle_overkill(...), incrementing counters and updating status.gameplay_fam_overkill; passes policies to run_full_round_scenario(20261229, std::move(session_policies))"
+    ]
+  },
+  "r15_reference_trace": {
+    "entries": 566,
+    "file": {
+      "bytes": 33880,
+      "path": "analysis/gameplay/r15_full_round_trace.txt",
+      "sha256": "80425901baf9d7d1a3c1101ea9cd3b9aaccd568d87b3302fd9ca4e6a5fa15109"
+    },
+    "lines": 570,
+    "overkill_trace_lines": [
+      "82|5|overkill|Cheer|player=1/14 fam=1/6 excess=0 margin=10 overkill=false alcohol_score=2",
+      "169|10|overkill|Cheer|player=2/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=4",
+      "255|15|overkill|Cheer|player=3/14 fam=3/6 excess=0 margin=10 overkill=false alcohol_score=6",
+      "350|20|overkill|Cheer|player=2/14 fam=118/6 excess=112 margin=10 overkill=true alcohol_score=120",
+      "447|26|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120",
+      "540|31|overkill|Cheer|player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120"
+    ],
+    "pre_fix_baseline": {
+      "bytes": 33305,
+      "entries": 560,
+      "hash": "be9a6e1aeb039f74",
+      "sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2"
+    },
+    "seed12345": {
+      "bytes": 33612,
+      "entries": 566,
+      "sha256": "046e69218b49e6b965f247bcc20a34d85120f9f19113c1406b2113a4aac21302",
+      "ticks": 32,
+      "trace_hash": "5f1362b3cb90180d"
+    },
+    "states": 15,
+    "ticks": 32,
+    "trace_hash": "1f78bbcd77032a08",
+    "victory_coin_lines": [
+      "364|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=",
+      "365|20|add_coin|BustBartender|amount=1600 coin=0->1600"
+    ]
+  },
+  "recovered_original_facts": {
+    "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (not provisioned on this agent-25 RDP; sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 from committed p07 evidence)",
+    "rules": {
+      "draw_script": "CS_Battle_Draw exec [26,30] = AddCoinBattleWin, HideCoinUI (BustBoth draw coin wiring remains an open owner-scope gap, not touched by agent-25)",
+      "excess_formula": "max(0, fam_intoxication - fam_alcohol_max)",
+      "fam_rule_coin_multiplier": "rule 1 MultiplyCostCoin x2, rule 2 x3",
+      "overkill_coin_per_alcohol_offset": "+0xf0 CDO 5",
+      "overkill_margin_offset": "+0xec CDO 10",
+      "overkill_predicate": "excess >= margin && playerStatus.byte_0x120 == 0 (hook override via scoring_hooks.overkill_predicate)",
+      "victory_coin_base_formula": "2*(player_intoxication + fam_intoxication) + 5*excess when excess >= 10 (else no overkill term)",
+      "win_script": "CS_Battle_Win exec [26,53,54,60] = AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp"
+    },
+    "symbols": {
+      "ApplyCoinGainedMultiplier": "0x144deb5f0",
+      "BCS_ChobiCondition_FamOverkill": "0x144d91550",
+      "CalcVictoryCoinReward": "0x144ded2b0",
+      "GetExcessAlcohol": "0x144daa4d0",
+      "IsFamOverkill": "0x144df26b0"
+    }
+  },
+  "schema": "dgps4.fix12.agent25.p03c-wiring/1",
+  "scope": "P03-C scoring-hook wiring (Cheer overkill/alcohol-score context + RuntimeEngine/EventRouter RuntimeState.battle.fam_overkill) and stale trace/golden/audit pin refresh",
+  "task": "fix12",
+  "tests_added_or_updated": {
+    "tests/event_runtime/test_event_router.cpp": "event_router.runtime_gameplay_apply_battle_overkill (60/50 true, 59/50 false, hook suppress/accept, apply_battle_start_bonus resets false and applied().size()==1)",
+    "tests/gameplay/test_main_game_session_results.cpp": "fix12_cheer_overkill_wiring_states_hooks_and_observer (safe round fam 1/6 score 2 no overkill; hook predicate false fam 100/6 excess 103 score 110 base 220 coins 220; hook predicate true excess 5 score 24 overkill=true but coin base 24 because margin check; observer receives ctx.overkill_excess=112 score=120 and trace record visible)",
+    "tests/gameplay/test_main_game_session_scenario.cpp": "pins 566/1f78bbcd77032a08, seed 12345 566/5f1362b3cb90180d, victory_coin base=800 coins=1600, add_coin amount=1600 coin=0->1600, overkill lines present",
+    "tests/gameplay/test_p16_agent52_generated_data_literals.py": "expects 7 src/gameplay/*_data.inc (adds search_collection_data.inc from p95 merge), files=7, >=7",
+    "tests/playthrough/CMakeLists.txt": "dg_playthrough_cli regex records=739 body_records=737",
+    "tests/ps4_app/test_runtime_engine.cpp": "runFullFlow overkill telemetry: evaluations=6, true_count=1, fam_overkill=false",
+    "tests/ps4_app/test_runtime_real_flow.cpp": "round_hash 1f78bbcd77032a08 (566 entries)"
+  },
+  "verification": {
+    "build": "cmake --build work/build_fix12_a25 (Release, Ninja, C:/mingw64/bin/c++.exe, -DDG_BUILD_TESTS=ON): clean",
+    "ctest": "198/198 tests passed, 0 failed (22.50s)",
+    "targets": {
+      "dg_event_runtime_tests": "92 test(s) run, 0 failed",
+      "dg_gameplay_session_tests": "30/30 tests passed, 0 failed checks",
+      "dg_playthrough_tests": "2 test(s) run, 0 failed",
+      "dg_ps4_runtime_engine_tests": "PASS (exit 0)",
+      "dg_ps4_runtime_real_flow_tests": "all checks passed (round_hash=1f78bbcd77032a08, telemetry_coverage=9/9)",
+      "p07_validate": "OVERALL PASS (data 5/5, vectors 414/414, dossier 30/30, constants 111/111); --exe fingerprint check BLOCKED on this RDP because C:\\dgps4-cache is not provisioned (not a code failure)",
+      "p16_agent52_generated_data_literals": "Ran 20 tests OK"
+    }
+  }
+}

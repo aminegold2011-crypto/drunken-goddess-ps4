@@ -33,6 +33,10 @@ struct AppOptions {
   double fixed_dt = 1.0 / 60.0;
   std::string script_path;
   std::string trace_path;
+  std::string jsonl_trace_path;    // emit dg-parity-trace-v1 JSONL trace
+  std::string scenario = "adhoc";  // parity trace scenario label
+  std::uint64_t seed = 0;          // parity RNG probe seed (not gameplay RNG yet)
+  std::uint64_t rng_probe = 0;     // emit N seeded probe draws (schema/plumbing test)
   std::string golden_path;         // emit canonical golden key=value file
   std::string verify_golden_path;  // compare this run against a golden file
 
@@ -42,8 +46,12 @@ struct AppOptions {
   std::string manifest_name = "manifest.json";
   bool strict_assets = false;
   std::string asset_probe;  // optional AssetRegistry entry id to load and hash
-  std::string save_dir;     // disk persistence root (empty => in-memory boot save store)
-  std::string cache_dir;    // optional cache override with --save-dir
+  std::string save_dir;     // BCS save root override (SystemData.sav etc.; empty => in-memory store)
+  std::string cache_dir;    // legacy option accepted with --save-dir (unused by BCS store)
+  std::string config_dir;   // GameUserSettings.ini directory override (recovered BCS settings)
+  std::string local_app_data;  // recovered host LOCALAPPDATA root for BCS paths (enables disk mode)
+  std::string audio_manifest;  // audio cue manifest override (default <data-root>/data/audio/audio_cue_manifest.json)
+  std::string audio_assets;    // converted PCM root (<asset_id>.wav) for CueAssetProvider
   std::string video_manifest;  // optional r21 prepared movies manifest to validate
   std::string video_root;      // optional /app0 payload root for --video-manifest
 
@@ -54,6 +62,9 @@ struct AppOptions {
   std::string framebuffer_path;  // final framebuffer screenshot (.ppm/.png, software backend)
   bool windowed = false;
   std::string window_title = "Drunken Goddess Reflux";
+  // Real TrueType/OpenType faces for the app shell text renderer:
+  // --font FILE[#FACE_INDEX] (repeatable). Empty => host system fonts.
+  std::vector<std::string> fonts;
 
   // BootFlow switches.
   bool skip_splash = false;
@@ -65,12 +76,22 @@ struct AppOptions {
   std::string replay_golden_entry;
   std::string replay_golden_manifest;
 
+  // Runtime DGRP v1 record/replay wiring (record raw input frames and replay
+  // them through the same recovered input/cue runtime; verified by the trace
+  // digest stored in header.expected_trace_hash).
+  std::string record_replay_path;  // --record-replay <file.dgrp|.json>
+  std::string replay_path;         // --replay <file.dgrp|.json>
+
   // Core-compatible logging / telemetry switches.
   std::string log_level = "info";
   std::string log_file;
   bool telemetry_enabled = true;
   std::string telemetry_file;
   bool verbose = false;
+
+  // p81 performance harness: emit PERF_* records through the runtime telemetry
+  // stream (frame stage breakdown, draw counters, memory/load summary).
+  bool perf_enabled = false;
 };
 
 struct AppParseResult {

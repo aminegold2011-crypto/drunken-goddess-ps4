@@ -1,22 +1,22 @@
-// Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and
-// result-screen logic (task g02).
+// Drunken Goddess Reflux PS4 port - recovered scoring, difficulty and
+// result-screen logic (g02 facade over p07/p16 runtime).
 //
-// Evidence provenance (b14):
-//   * reports/tasks/b14.md, docs/gameplay/scoring.md and
+// Evidence provenance:
+//   * p07 recovery: docs/gameplay/scoring_recovered.md,
+//     analysis/gameplay/scoring_recovered.json,
+//     analysis/gameplay/scoring_vectors.json and src/gameplay/scoring_recovered.*
+//     (authoritative defaults).
+//   * b14 analysis: reports/tasks/b14.md, docs/gameplay/scoring.md and
 //     analysis/gameplay/scoring.json (schema dgps4.scoring-analysis.v1).
-//   * analysis/gameplay/extracted/data/*.json (e08 typed extraction):
-//     DT_PlayerLevelStatus, main_game_rule, game_levels, key_items, skill_items.
-//   * analysis/gameplay/extracted/text/DA_LocalizeTextData_*.json (UI, Trick,
-//     EndingCall, Help, FamRule).
-//   * analysis/gameplay/extracted/audio/cues.json (SoundWave durations/formats).
+//   * e08 typed extraction under analysis/gameplay/extracted/{data,text,audio}.
 //
-// Confidence conventions mirror g01/g03:
-//   * Confidence::Confirmed - typed values or decoded Blueprint control flow
-//     transcribed from b14/extracted JSON.
-//   * Confidence::High/Medium - reference implementation derived from typed data
-//     plus localized text or field names; native arithmetic is isolated.
-//   * Confidence::Low/Blocked - hypothesis or untraced native method, always
-//     isolated behind ScoringHooks and listed in unresolved_mechanics().
+// Confidence conventions:
+//   * Confidence::Confirmed - recovered native functions, typed values or
+//     decoded Blueprint control flow.
+//   * Confidence::High/Medium - recovered static evidence with a pending live
+//     capture or partial item.
+//   * Confidence::Low/Blocked - explicit hook override signalling that a
+//     caller-supplied value is absent or a capture is still pending.
 //
 // Every table in scoring_data.inc is generated deterministically from the
 // committed extracts by tools/gameplay/gen_scoring_data.py (run with --check to
@@ -30,6 +30,8 @@
 #include <string>
 #include <string_view>
 #include <vector>
+
+#include "gameplay/scoring_recovered.h"
 
 namespace dg::gameplay::scoring {
 
@@ -603,7 +605,7 @@ class GrowthGauge {
   const ScoringCatalog* catalog_ = nullptr;
   Difficulty difficulty_ = Difficulty::Normal;
   std::vector<int> need_total_xp_;
-  bool cumulative_hypothesis_ = true;
+  bool cumulative_hypothesis_ = false;
   int max_level_ = 20;
   int current_level_ = 0;
   int current_xp_ = 0;
@@ -662,14 +664,19 @@ struct ChoiceDialogModel {
   std::string left_text_en = "Title Screen";
   std::string right_text_key = "SYS_05BTN_TTL_000";
   std::string right_text_en = "New Game";
-  bool use_money = true;
-  bool retry_text_resolved = false; // U16: ResolveRetryButtonText native
+  // p07 U16: WB_GameOver constructs WB_Choise with UseMoney=false.
+  bool use_money = false;
+  // p07 U16: ResolveRetryButtonText hide byte +0x340 -> empty right label.
+  bool hide_retry_button = false;
+  // True when the retry label was resolved by recovered logic/hook (default).
+  bool retry_text_resolved = false;
   std::vector<ScoringEvent> events;
 };
 
 ChoiceDialogModel build_choice_dialog(const ScoringCatalog& catalog,
                                       std::string_view retry_text_override_key = "",
-                                      const ScoringHooks& hooks = ScoringHooks{});
+                                      const ScoringHooks& hooks = ScoringHooks{},
+                                      bool hide_retry_button = false);
 
 struct ResultScreenLayout {
   bool b_play_fade_in = true;
@@ -803,12 +810,24 @@ struct BattleCoinFlowPlan {
   bool known_script = false;
   bool runs_add_coin_battle_win = false; // unresolved BP_ChobiCommand_AddCoinBattleWin_C
   bool runs_hide_coin_ui = false;
+  // Decoded HideCoinUI command occurrence count. CS_EVENT_010_00 executes
+  // BP_ChobiCommand_HideCoinUI_C twice on its top-level path (export 35 at
+  // event_scripts exec index 20 and export 36 at index 41); CS_Battle_Win
+  // (export 126 @53), CS_Battle_Draw (export 27 @30) and the search key
+  // scripts execute it once. The boolean above stays for legacy callers.
+  int hide_coin_ui_count = 0;
   bool runs_restart_main_game = false;
   bool runs_start_search_mode = false;
   bool start_search_mode_win = false;
   bool direct_script_coin_amount = false;
   int direct_coin_amount = 0; // CS_Search_Rabbit AddCoin 50
+  // Decoded top-level result-script commands: ShowOverkillBonus is nested
+  // behind the recovered FamOverkill If (CS_Battle_Win If_0/If_9,
+  // CS_EVENT_010_00 If_1, CS_EVENT_110_00 ShowOverkillBonus_0); HideOverkillBonus
+  // is a separate unconditional top-level command (CS_Battle_Win #54,
+  // CS_EVENT_010_00 #21; absent from CS_EVENT_110_00), so it has its own flag.
   bool runs_show_overkill_bonus = false;
+  bool runs_hide_overkill_bonus = false;
   bool runs_show_level_up = false;
   bool coin_award_unresolved = true;
   std::vector<ScoringEvent> events;
@@ -988,6 +1007,8 @@ struct GrowthTransitionInput {
   bool skip = false;
   bool challenge_choice_only = false;
   std::string retry_text_override_key;
+  // p07 U16: ResolveRetryButtonText hide byte (+0x340) -> empty right label.
+  bool hide_retry_button = false;
   int max_ticks = 100000;
 };
 

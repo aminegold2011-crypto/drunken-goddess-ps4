@@ -1,0 +1,52 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe device_evaluator_negatives_agent16.py --out device_evaluator_negatives_agent16.json
+DEVICE-NEGATIVES-CHECK 44/44 checks passed ok=True gaps_found=0
+  PASS selftest_full exit=0 expect=0 :: SELFTEST 116/116 checks passed
+  PASS probe_run_selftest exit=0 expect=0 :: probe_run selftest: 18/18 checks passed
+  PASS pending_init_run exit=0 expect=0 :: schema=dgps4.device_run.v1 run_id=synth-pending summary={'pass': 0, 'fail': 0, 'pending': 10, 'total': 10}
+  PASS pending_evaluate_exit3 exit=3 expect=3 :: overall=pending summary={'pass': 0, 'fail': 0, 'pending': 10, 'total': 10} manifest=missing
+  PASS pending_signoff_strict_exit3 exit=3 expect=3 :: signoff.md rendered PENDING 12-item table (10 subsystems + manifest)
+  PASS pending_signoff_nonstrict_exit0 exit=0 expect=0 :: non-strict signoff renders pending table and exits 0
+  PASS pass_init_run exit=0 expect=0 :: init-run for synthetic pass fixture
+  PASS pass_evaluate_no_manifest_exit3 exit=3 expect=3 :: 10/10 subsystems pass but missing manifest keeps overall PENDING (exit 3): overall=pending manifest=missing
+  PASS pass_require_manifest_missing_exit2 exit=2 expect=2 :: overall=fail (--require-manifest with no manifest -> fail)
+  PASS pass_manifest_create exit=0 expect=0 :: 
+  PASS pass_manifest_verify exit=0 expect=0 :: checked=13 ok=True (10 logs + 3 captures)
+  PASS pass_evaluate_require_manifest_exit0 exit=0 expect=0 :: overall=pass summary={'pass': 10, 'fail': 0, 'pending': 0, 'total': 10} manifest=ok checked=13
+  PASS pass_signoff_strict_exit0 exit=0 expect=0 :: strict sign-off renders PASS table for synthetic 10/10 skeleton run
+  PASS pass_manifest_still_ok_after_evaluate_signoff exit=0 expect=0 :: control files (run_record.json/checklist.md/signoff.md) excluded from manifest
+  PASS full_startup_rejects_skeleton_telemetry exit=2 expect=2 :: boot=fail reasons=['missing milestones: package_ready, title_ready, interactive_ready']
+  PASS full_startup_init_run exit=0 expect=0 :: 
+  PASS full_startup_manifest_create exit=0 expect=0 :: 
+  PASS full_startup_pass_exit0 exit=0 expect=0 :: overall=pass full_startup=True summary={'pass': 10, 'fail': 0, 'pending': 0, 'total': 10}
+  PASS full_startup_signoff_strict_exit0 exit=0 expect=0 :: strict sign-off PASS on six-milestone full-startup fixture
+  PASS full_startup_cap_violation_exit2 exit=2 expect=2 :: boot reasons=['budget: milestone title_ready: delta_ms=1600 exceeds hard cap 1500']
+  PASS neg_tamper_log_evaluate_exit2 exit=2 expect=2 :: manifest=failed mismatched=1 reasons=['mismatched: logs/ui_2d.log']
+  PASS neg_tamper_log_signoff_strict_exit2 exit=2 expect=2 :: strict signoff exits 2 after evaluate marked the tampered run FAIL
+  PASS neg_extra_file_evaluate_exit2 exit=2 expect=2 :: manifest=failed extra=1 reasons=['extra: logs/extra.log']
+  PASS neg_firstlight_fail_exit2 exit=2 expect=2 :: gnm_firstlight=fail reasons=['failure marker matched: first-light:\\s*RESULT FAIL', 'missing required marker: first-light:\\s*RESULT PASS', 'missing required marker: first-light:\\s*frame \\d+ present
+  PASS neg_missing_capture_exit2 exit=2 expect=2 :: ui_2d=fail reasons=['missing valid capture matching: captures/ui_2d.png or captures/ui_2d.jpg or captures/ui_2d.jpeg']
+  PASS neg_invalid_capture_exit2 exit=2 expect=2 :: ui_2d=fail reasons=['invalid capture: captures/ui_2d.png: png magic']
+  PASS neg_fatal_telemetry_check_exit2 exit=2 expect=2 :: fatal_count=1 ok=False
+  PASS neg_fatal_evaluate_exit2 exit=2 expect=2 :: boot=fail telemetry_fatal=fail
+  PASS neg_audio_device_errors_exit2 exit=2 expect=2 :: audio=fail reasons=['audio failure marker or non-zero deviceErrors observed', 'missing audio telemetry key: deviceErrors=0']
+  PASS neg_memory_cap_exit2 exit=2 expect=2 :: telemetry_fatal=fail reasons=['memory: MEMORY_TOTAL peak_bytes=3000000000 exceeds cap 2617245696']
+  PASS neg_frame_over_budget_default_and_manifest_create exit=0 expect=0 :: 
+  PASS neg_strict_frames_default_exit0 exit=0 expect=0 :: over_budget>0 tolerated without --strict-frames (documented default)
+  PASS neg_strict_frames_enabled_exit2 exit=2 expect=2 :: boot=fail reasons=['budget: frame stats: max over_budget=3 with --strict-frames']
+  PASS neg_milestone_over_budget_exit2 exit=2 expect=2 :: boot=fail reasons=['budget: milestone platform_ready: over_budget flag set (level=INFO)']
+  PASS telemetry_multisession_bad_then_good_exit0 exit=0 expect=0 :: sessions=2 fatal_count=0 milestones=3 (earlier crashed session ignored)
+  PASS telemetry_multisession_good_then_bad_exit2 exit=2 expect=2 :: sessions=2 fatal_count=1 (last crashed session fails)
+  PASS telemetry_require_milestone_missing_exit2 exit=2 expect=2 :: missing_milestones=['custom_stage']
+  PASS telemetry_memory_cap_override_exit2 exit=2 expect=2 :: violations=['MEMORY_TOTAL peak_bytes=167772160 exceeds cap 104857600'] (peak 160 MiB > override 100 MiB)
+  PASS manifest_missing_listed_file_exit2 exit=2 expect=2 :: missing=['logs/pad.log'] ok=False
+  PASS manifest_absent_verify_exit2 exit=2 expect=2 :: errors=['manifest not found: $WORK\\neg_manifest_absent\\evidence_manifest.json']
+  PASS manifest_malformed_verify_exit2 exit=2 expect=2 :: errors=['cannot parse manifest: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)']
+  PASS manifest_modified_entry_exit2 exit=2 expect=2 :: mismatched=['logs/pad.log'] ok=False
+  PASS manifest_wrong_schema_exit2 exit=2 expect=2 :: errors=['unexpected manifest schema: dgps4.evidence.v0']
+  PASS real_evidence_inventory_consistent exit=0 expect=0 :: repo evidence manifests=2 run_records=1; signoff rows=12 PENDING=12 PASS=0 FAIL=0; 0 real hardware runs exist so all 12 hardware gates legitimately remain PENDING
+  GAP not-reproduced signoff_stale_record_no_reverify :: stale-record tamper not reproducible in this run
+  GAP not-reproduced manifest_verify_accepts_outside_root_paths :: outside-root manifest entries rejected in this run
+  GAP not-reproduced capture_validation_magic_only :: truncated PNG rejected in this run
+INVENTORY real_manifests=2 real_run_records=1 signoff_rows=12 pending=12 pass=0 fail=0 mentions_clean_room=True
+
+[exit_code=0]

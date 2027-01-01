@@ -1,0 +1,128 @@
+{
+ "pkg_bytes": 2784952320,
+ "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+ "build_info": {
+  "elf_bytes": "8561560",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "pkg_bytes": "2784952320",
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "packaging": "ok",
+  "split_release": "0",
+  "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "extra_file_count": "321",
+  "extra_file_list_count": "313",
+  "extra_asset_file_count": "321",
+  "report_status": "ok",
+  "bundle_reference_label": "bundle-uniform720-v2",
+  "pkg_validate_ok_checks": "28",
+  "pkg_validate_fail_checks": "0",
+  "pkg_extract_checked_files": "421",
+  "pkg_extract_matched_files": "421",
+  "bundle_budget_compliant": "true",
+  "render_ps4_gnm": "ON",
+  "package_mode": "full",
+  "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+  "title_id": "DGOD00001",
+  "title": "Drunken Goddess Reflux",
+  "version": "1.00",
+  "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bundle_packs": "10",
+  "bundle_entries": "2681"
+ },
+ "out_elf_bytes": 8561560,
+ "out_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+ "out_elf_C_slash": 0,
+ "out_elf_good_shader": 1,
+ "out_eboot_bytes": 6904240,
+ "out_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+ "out_eboot_program_files": 0,
+ "out_eboot_good_token": 1,
+ "out_eboot_c_slash_strings": [
+  "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+ ],
+ "report_app": {
+  "elf": {
+   "bytes": 8561560,
+   "magic": "7f454c46",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "eboot": {
+   "bytes": 6904240,
+   "magic": "4f153d1d",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin",
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "fself": "created-from-elf"
+ },
+ "report_pkg": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "magic": "7f434e54"
+ },
+ "report_validate": {
+  "ok_checks": 28,
+  "fail_checks": 0
+ },
+ "report_extract": {
+  "checked_files": 421,
+  "exit_code": 0,
+  "extract_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract",
+  "extract_removed": false,
+  "log": "pkg-extract.log",
+  "log_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+  "matched_files": 421,
+  "mismatches": [],
+  "root": "uroot"
+ },
+ "report_status": "ok",
+ "report_extra_asset_file_count": 321,
+ "uroots": [
+  "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot"
+ ],
+ "uroot_file_count": 422,
+ "uroot_total_bytes": 2762823233,
+ "manifests": {
+  "analysis/video/prepared_movies_manifest.json": [
+   "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   292017
+  ],
+  "movies/prepared_movies_manifest.json": [
+   "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   292017
+  ],
+  "assets/prepared_movies_manifest.json": [
+   "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   292017
+  ]
+ },
+ "manifest_ok": true,
+ "manifest_paths_all": [
+  "analysis/video/prepared_movies_manifest.json",
+  "assets/prepared_movies_manifest.json",
+  "movies/prepared_movies_manifest.json"
+ ],
+ "shaders": {
+  "assets/shaders/clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+  "assets/shaders/dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+  "assets/shaders/dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+  "assets/shaders/dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+  "assets/shaders/dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+  "assets/shaders/tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+  "assets/shaders/tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+ },
+ "shader_count": 7,
+ "uroot_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+ "uroot_eboot_bytes": 6904240,
+ "uroot_eboot_program_files": 0,
+ "uroot_eboot_good_token": 1,
+ "boot_pins": {
+  "data/blueprint_probe.json": null,
+  "assets/title.json": null,
+  "assets/video_inventory.json": null
+ },
+ "mp4_movies": 85,
+ "mp4_assets_video": 85
+}

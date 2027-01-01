@@ -1,0 +1,3309 @@
+{
+  "schema": "p15-agent25-u19-vectors-v1",
+  "task": "p15",
+  "agent": 25,
+  "description": "Helper vectors for the decoded U19 residual routines. Expected values are hand-derived from the exe instructions; see tools/gameplay/p15_agent25_u19_probe.py and docs/gameplay/p15_agent25_u19.md.",
+  "count": 116,
+  "cases": [
+    {
+      "id": "H001",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": 35,
+        "is_percent": false,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "note": "n=0 non-percent copies required_alcohol to all 4 slots (no clamp)"
+    },
+    {
+      "id": "H002",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": -7,
+        "is_percent": false,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        -7,
+        -7,
+        -7,
+        -7
+      ],
+      "note": "n=0 non-percent does not clamp negative required_alcohol"
+    },
+    {
+      "id": "H003",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": 50,
+        "is_percent": true,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "note": "n=0 percent: x=2.0*50=100; cvtss2si(-100.5)=-100 (ties-even); -> -(-100>>1)=50"
+    },
+    {
+      "id": "H004",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": 53,
+        "is_percent": true,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "note": "n=0 percent: x=f32(0.02*100)*53=106.0; cvtss2si(-106.5)=-106 (ties-even); >>1=-53; neg=53"
+    },
+    {
+      "id": "H005",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": 50,
+        "is_percent": true,
+        "offset_mode": false,
+        "alcohol_max": 0
+      },
+      "expect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "n=0 percent with alcohol_max=0 -> 0 (test r8d<=0 branch)"
+    },
+    {
+      "id": "H006",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": 50,
+        "is_percent": true,
+        "offset_mode": false,
+        "alcohol_max": -10
+      },
+      "expect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "n=0 percent with alcohol_max<0 -> 0"
+    },
+    {
+      "id": "H007",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "required_alcohol": 999,
+        "is_percent": false,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "note": "n=4 non-offset copies ranks; required_alcohol unused"
+    },
+    {
+      "id": "H008",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          12,
+          25
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        12,
+        25,
+        25,
+        25
+      ],
+      "note": "n=2 slots 1..3 clamp index to n-1"
+    },
+    {
+      "id": "H009",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          7
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "note": "n=1 all four slots read index 0"
+    },
+    {
+      "id": "H010",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          15,
+          5,
+          -3,
+          20
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        15,
+        15,
+        15,
+        20
+      ],
+      "note": "negative rank entry clamped to 0 before running max"
+    },
+    {
+      "id": "H011",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          10,
+          -5,
+          30,
+          20
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": 100
+      },
+      "expect": [
+        110,
+        110,
+        130,
+        130
+      ],
+      "note": "offset_mode adds alcohol_max (100) to each slot, then running max"
+    },
+    {
+      "id": "H012",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          -50,
+          5,
+          -200,
+          50
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": 100
+      },
+      "expect": [
+        50,
+        105,
+        105,
+        150
+      ],
+      "note": "offset_mode: -50+100=50, 5+100=105, -200+100<0->0, 50+100=150; running max"
+    },
+    {
+      "id": "H013",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": 0
+      },
+      "expect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "offset_mode with alcohol_max=0 -> every slot 0 (le jle branch)"
+    },
+    {
+      "id": "H014",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          10,
+          20
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": -5
+      },
+      "expect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "offset_mode with alcohol_max<0 -> every slot 0"
+    },
+    {
+      "id": "H015",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          5,
+          10
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": 20
+      },
+      "expect": [
+        25,
+        30,
+        30,
+        30
+      ],
+      "note": "offset_mode n=2: [25,30,30,30]"
+    },
+    {
+      "id": "H016",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "required_alcohol": 100,
+        "is_percent": true,
+        "offset_mode": false,
+        "alcohol_max": 100
+      },
+      "expect": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "note": "n>0: is_percent byte is not read, only offset_mode"
+    },
+    {
+      "id": "H017",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          30,
+          5
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": 50
+      },
+      "expect": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "note": "offset_mode n=2 non-monotonic: 80,55 -> running max keeps 80 in slot1"
+    },
+    {
+      "id": "H018",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [
+          2147483640,
+          5,
+          5,
+          5
+        ],
+        "required_alcohol": 0,
+        "is_percent": false,
+        "offset_mode": true,
+        "alcohol_max": 20
+      },
+      "expect": [
+        0,
+        25,
+        25,
+        25
+      ],
+      "note": "offset_mode s32 overflow 2147483640+20 -> negative -> 0; later slots 25"
+    },
+    {
+      "id": "H019",
+      "fn": "fill_rank_required_alcohol",
+      "args": {
+        "rank_list": [],
+        "required_alcohol": 7,
+        "is_percent": true,
+        "offset_mode": false,
+        "alcohol_max": 33
+      },
+      "expect": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "note": "n=0 percent non-integer x~4.62: cvtss2si(-5.12)=-5; -5>>1=-3; neg=3"
+    },
+    {
+      "id": "H020",
+      "fn": "rank_need",
+      "args": {
+        "t": 0,
+        "weight": 1.0,
+        "base": 0,
+        "offset": 0
+      },
+      "expect": 0,
+      "note": "T=0 w=1 base=0: -0.5 -> cvtss2si 0 -> 0"
+    },
+    {
+      "id": "H021",
+      "fn": "rank_need",
+      "args": {
+        "t": 10,
+        "weight": 1.0,
+        "base": 0,
+        "offset": 0
+      },
+      "expect": 10,
+      "note": "x=2*1*10=20; -20.5 -> -20; >>1=-10; 0-(-10)=10"
+    },
+    {
+      "id": "H022",
+      "fn": "rank_need",
+      "args": {
+        "t": 15,
+        "weight": 0.5,
+        "base": 0,
+        "offset": 0
+      },
+      "expect": 8,
+      "note": "w=0.5 T=15: x=15; -15.5 -> -16 (ties-even); >>1=-8; need 8"
+    },
+    {
+      "id": "H023",
+      "fn": "rank_need",
+      "args": {
+        "t": 14,
+        "weight": 0.5,
+        "base": 0,
+        "offset": 0
+      },
+      "expect": 7,
+      "note": "w=0.5 T=14: x=14; -14.5 -> -14 (ties-even); >>1=-7; need 7"
+    },
+    {
+      "id": "H024",
+      "fn": "rank_need",
+      "args": {
+        "t": 10,
+        "weight": 1.0,
+        "base": 5,
+        "offset": 0
+      },
+      "expect": 15,
+      "note": "base 5 + ceil(20/2)=10 -> 15"
+    },
+    {
+      "id": "H025",
+      "fn": "rank_need",
+      "args": {
+        "t": 10,
+        "weight": 1.0,
+        "base": 5,
+        "offset": 3
+      },
+      "expect": 18,
+      "note": "base 5 + 10 + offset 3 = 18"
+    },
+    {
+      "id": "H026",
+      "fn": "rank_need",
+      "args": {
+        "t": 10,
+        "weight": 1.0,
+        "base": 5,
+        "offset": -20
+      },
+      "expect": 0,
+      "note": "base 5 + 10 - 20 = -5 -> clamped 0"
+    },
+    {
+      "id": "H027",
+      "fn": "rank_need",
+      "args": {
+        "t": 99,
+        "weight": 0.0,
+        "base": 12,
+        "offset": 0
+      },
+      "expect": 12,
+      "note": "w=0 -> e=0 -> base 12"
+    },
+    {
+      "id": "H028",
+      "fn": "rank_need",
+      "args": {
+        "t": 15,
+        "weight": 0.5,
+        "base": 10,
+        "offset": -5
+      },
+      "expect": 13,
+      "note": "base 10 + 8 - 5 = 13"
+    },
+    {
+      "id": "H029",
+      "fn": "rank_need",
+      "args": {
+        "t": 7,
+        "weight": 0.25,
+        "base": 0,
+        "offset": -1
+      },
+      "expect": 1,
+      "note": "x=0.5*7=3.5; -4.0 -> -4; >>1=-2; r=2; offset -1 -> 1 (not clamped)"
+    },
+    {
+      "id": "H030",
+      "fn": "rank_need",
+      "args": {
+        "t": 7,
+        "weight": 0.3,
+        "base": 0,
+        "offset": 0
+      },
+      "expect": 3,
+      "note": "w=0.3f: x~4.2; -4.7 -> -5; >>1=-3; need 3"
+    },
+    {
+      "id": "H031",
+      "fn": "rank_need",
+      "args": {
+        "t": 15,
+        "weight": 0.5,
+        "base": 2,
+        "offset": 100
+      },
+      "expect": 110,
+      "note": "base 2 + 8 + 100 = 110"
+    },
+    {
+      "id": "H040",
+      "fn": "opened_glass_packed",
+      "args": {
+        "opened_flags": []
+      },
+      "expect": 0,
+      "note": "no matched BCS_Glass -> packed 0"
+    },
+    {
+      "id": "H041",
+      "fn": "opened_glass_packed",
+      "args": {
+        "opened_flags": [
+          true
+        ]
+      },
+      "expect": 1,
+      "note": "1 opened: low=total=1, high=unopened=0"
+    },
+    {
+      "id": "H042",
+      "fn": "opened_glass_packed",
+      "args": {
+        "opened_flags": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expect": 3,
+      "note": "3 opened"
+    },
+    {
+      "id": "H043",
+      "fn": "opened_glass_packed",
+      "args": {
+        "opened_flags": [
+          false
+        ]
+      },
+      "expect": 4294967297,
+      "note": "1 unopened: high=1 low=1"
+    },
+    {
+      "id": "H044",
+      "fn": "opened_glass_packed",
+      "args": {
+        "opened_flags": [
+          true,
+          false
+        ]
+      },
+      "expect": 4294967298,
+      "note": "1 opened + 1 unopened"
+    },
+    {
+      "id": "H045",
+      "fn": "opened_glass_packed",
+      "args": {
+        "opened_flags": [
+          false,
+          false
+        ]
+      },
+      "expect": 8589934594,
+      "note": "2 unopened"
+    },
+    {
+      "id": "H046",
+      "fn": "reason8_fires",
+      "args": {
+        "a2": false,
+        "opened_flags": [
+          true,
+          true
+        ]
+      },
+      "expect": false,
+      "note": "a2 cleared -> helper not called"
+    },
+    {
+      "id": "H047",
+      "fn": "reason8_fires",
+      "args": {
+        "a2": true,
+        "opened_flags": []
+      },
+      "expect": false,
+      "note": "no matched glass -> low32=0 -> not reason 8"
+    },
+    {
+      "id": "H048",
+      "fn": "reason8_fires",
+      "args": {
+        "a2": true,
+        "opened_flags": [
+          true
+        ]
+      },
+      "expect": true,
+      "note": "all matched glass opened -> reason 8"
+    },
+    {
+      "id": "H049",
+      "fn": "reason8_fires",
+      "args": {
+        "a2": true,
+        "opened_flags": [
+          true,
+          true
+        ]
+      },
+      "expect": true,
+      "note": "all 2 matched glass opened -> reason 8"
+    },
+    {
+      "id": "H050",
+      "fn": "reason8_fires",
+      "args": {
+        "a2": true,
+        "opened_flags": [
+          true,
+          false
+        ]
+      },
+      "expect": false,
+      "note": "one unopened -> high32!=0 -> pass"
+    },
+    {
+      "id": "H051",
+      "fn": "reason8_fires",
+      "args": {
+        "a2": true,
+        "opened_flags": [
+          false
+        ]
+      },
+      "expect": false,
+      "note": "only glass unopened -> pass"
+    },
+    {
+      "id": "H055",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 0,
+        "is_percent": true,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 25
+      },
+      "expect": 0,
+      "note": "gate 0x144dd0190: n==0 && is_percent -> 0"
+    },
+    {
+      "id": "H056",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 0,
+        "is_percent": false,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 25
+      },
+      "expect": 25,
+      "note": "n==0 non-percent, not fam asset, entry present -> entry+0x2bc"
+    },
+    {
+      "id": "H057",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 0,
+        "is_percent": false,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": true,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 25
+      },
+      "expect": 0,
+      "note": "class is-a BCS_FamSkillItemDataAsset -> 0"
+    },
+    {
+      "id": "H058",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 0,
+        "is_percent": false,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": false,
+        "soul_entry_2bc": 0
+      },
+      "expect": 0,
+      "note": "SoulSubsystem map entry absent -> 0"
+    },
+    {
+      "id": "H059",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 3,
+        "is_percent": false,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 17
+      },
+      "expect": 17,
+      "note": "n>0 mode!=1 percent ignored -> entry+0x2bc"
+    },
+    {
+      "id": "H060",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 3,
+        "is_percent": false,
+        "offset_mode": true,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 17
+      },
+      "expect": 0,
+      "note": "gate: n>0 && offset_mode==1 -> 0"
+    },
+    {
+      "id": "H061",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 3,
+        "is_percent": true,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 17
+      },
+      "expect": 17,
+      "note": "n>0: is_percent not part of gate, mode!=1 -> 17"
+    },
+    {
+      "id": "H062",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 3,
+        "is_percent": false,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": true,
+        "has_soul_entry": true,
+        "soul_entry_2bc": 17
+      },
+      "expect": 0,
+      "note": "fam skill item asset -> 0 even with n>0"
+    },
+    {
+      "id": "H063",
+      "fn": "rank_offset",
+      "args": {
+        "rank_count": 3,
+        "is_percent": false,
+        "offset_mode": false,
+        "is_fam_skill_item_asset": false,
+        "has_soul_entry": true,
+        "soul_entry_2bc": -4
+      },
+      "expect": -4,
+      "note": "stored [entry+0x2bc] returned as-is, including negative"
+    },
+    {
+      "id": "H065",
+      "fn": "get_trick_use_coin_cost",
+      "args": {
+        "count": 0,
+        "mult": 1.5,
+        "row_float": 2.0
+      },
+      "expect": 0,
+      "note": "count<=0 -> 0"
+    },
+    {
+      "id": "H066",
+      "fn": "get_trick_use_coin_cost",
+      "args": {
+        "count": 10,
+        "mult": 0.33,
+        "row_float": 1.5
+      },
+      "expect": 5,
+      "note": "10*0.33*1.5=4.95 -> 5"
+    },
+    {
+      "id": "H067",
+      "fn": "get_trick_use_coin_cost",
+      "args": {
+        "count": 7,
+        "mult": 0.5,
+        "row_float": 1.0
+      },
+      "expect": 4,
+      "note": "7*0.5=3.5 -> ties-even 4"
+    },
+    {
+      "id": "H068",
+      "fn": "get_trick_use_coin_cost",
+      "args": {
+        "count": 5,
+        "mult": 0.5,
+        "row_float": 1.0
+      },
+      "expect": 2,
+      "note": "5*0.5=2.5 -> ties-even 2"
+    },
+    {
+      "id": "H069",
+      "fn": "get_trick_use_coin_cost",
+      "args": {
+        "count": 2,
+        "mult": "bad",
+        "row_float": 1.0
+      },
+      "expect": 2,
+      "note": "invalid mult -> 1.0f -> 2"
+    },
+    {
+      "id": "H070",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {},
+            "owner": "A"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": "A",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "SetTrickUseRestriction defaults: byte0=0, mult=1.0f, verb+8=0, coin=0, add=0; weak owner; broadcast"
+    },
+    {
+      "id": "H071",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "RequiredAlcoholAddition": 20
+            },
+            "owner": "BF"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 20
+          },
+          "restriction_owner_490": "BF",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "BrainFog CDO Restriction {RequiredAlcoholAddition:20} -> MS+0x488=20"
+    },
+    {
+      "id": "H072",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "TrickUseCoinCost": 100
+            },
+            "owner": "TT"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 100,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": "TT",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "TrickTax CDO Restriction {TrickUseCoinCost:100} -> MS+0x484=100"
+    },
+    {
+      "id": "H073",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "bRequirePlayerAlcoholAtLeastBartender": true
+            },
+            "owner": "DE"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": "DE",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "DevilEdict CDO restriction flag -> MS+0x478=1"
+    },
+    {
+      "id": "H074",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "bLockToFirstUsedSkillItemID": true
+            },
+            "owner": "R"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": true,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": "R",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Restriction CDO lock flag -> MS+0x480=1"
+    },
+    {
+      "id": "H075",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "RequiredAlcoholAddition": 20
+            },
+            "owner": "A"
+          },
+          {
+            "op": "clear",
+            "caller": "A"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          },
+          {
+            "op": "clear",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "ClearTrickUseRestriction by matching owner resets defaults, weak null, broadcasts"
+    },
+    {
+      "id": "H076",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "TrickUseCoinCost": 100
+            },
+            "owner": "A"
+          },
+          {
+            "op": "clear",
+            "caller": "B"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          },
+          {
+            "op": "clear",
+            "applied": false,
+            "restriction_broadcast": 0
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 100,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": "A",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Clear by different valid object returns without change/broadcast"
+    },
+    {
+      "id": "H077",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "TrickUseCoinCost": 100
+            },
+            "owner": "A"
+          },
+          {
+            "op": "clear",
+            "caller": null
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          },
+          {
+            "op": "clear",
+            "applied": false,
+            "restriction_broadcast": 0
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 100,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": "A",
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Clear with null caller while stored weak object is valid and differs -> blocked"
+    },
+    {
+      "id": "H078",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "TrickUseCoinCost": 100
+            },
+            "owner": null
+          },
+          {
+            "op": "clear",
+            "caller": "B"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          },
+          {
+            "op": "clear",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Stored weak object invalid/null -> clear by any caller applies"
+    },
+    {
+      "id": "H079",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {},
+        "ops": [
+          {
+            "op": "clear",
+            "caller": "B"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "clear",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Clear with no stored weak object resets defaults and broadcasts"
+    },
+    {
+      "id": "H080",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {
+          "restriction": {
+            "bLockToFirstUsedSkillItemID": true
+          },
+          "locked_id_48c": -1
+        },
+        "ops": [
+          {
+            "op": "lock",
+            "skill_id": 11,
+            "allowed": true
+          },
+          {
+            "op": "lock",
+            "skill_id": 12,
+            "allowed": true
+          },
+          {
+            "op": "lock",
+            "skill_id": 13,
+            "allowed": false
+          },
+          {
+            "op": "add_trick_use",
+            "delta": 1
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "lock",
+            "locked": true,
+            "restriction_broadcast": 1
+          },
+          {
+            "op": "lock",
+            "locked": false,
+            "restriction_broadcast": 0
+          },
+          {
+            "op": "lock",
+            "locked": false,
+            "restriction_broadcast": 0
+          },
+          {
+            "op": "add_trick_use",
+            "new_count": 1,
+            "lock_cleared": true,
+            "restriction_broadcast": 1,
+            "use_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": true,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": -1,
+          "use_count_37c": 1
+        }
+      },
+      "note": "TryUse lock only when MS+0x48c==-1 and allowed; AddTrickUse clears lock (-1) and broadcasts"
+    },
+    {
+      "id": "H081",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {
+          "locked_id_48c": -1,
+          "use_count_37c": 4
+        },
+        "ops": [
+          {
+            "op": "add_trick_use",
+            "delta": 2
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "add_trick_use",
+            "new_count": 6,
+            "lock_cleared": false,
+            "restriction_broadcast": 0,
+            "use_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": -1,
+          "use_count_37c": 6
+        }
+      },
+      "note": "AddTrickUse when already unlocked: no restriction broadcast, only use-count broadcast"
+    },
+    {
+      "id": "H082",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {
+          "locked_id_48c": 7
+        },
+        "ops": [
+          {
+            "op": "set",
+            "restriction": {
+              "TrickUseCoinCost": 100
+            },
+            "owner": "A"
+          },
+          {
+            "op": "clear",
+            "caller": "A"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "set",
+            "applied": true,
+            "restriction_broadcast": 1
+          },
+          {
+            "op": "clear",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": 7,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Set/ClearTrickUseRestriction never modify MS+0x48c lock"
+    },
+    {
+      "id": "H083",
+      "fn": "restriction_scenario",
+      "args": {
+        "initial": {
+          "restriction_owner_490": "A",
+          "restriction": {
+            "bLockToFirstUsedSkillItemID": true
+          }
+        },
+        "ops": [
+          {
+            "op": "clear",
+            "caller": "B"
+          },
+          {
+            "op": "clear",
+            "caller": "A"
+          }
+        ]
+      },
+      "expect": {
+        "results": [
+          {
+            "op": "clear",
+            "applied": false,
+            "restriction_broadcast": 0
+          },
+          {
+            "op": "clear",
+            "applied": true,
+            "restriction_broadcast": 1
+          }
+        ],
+        "final": {
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": false,
+            "RequiredAlcoholMultiplier": 1.0,
+            "bLockToFirstUsedSkillItemID": false,
+            "TrickUseCoinCost": 0,
+            "RequiredAlcoholAddition": 0
+          },
+          "restriction_owner_490": null,
+          "locked_id_48c": -1,
+          "use_count_37c": 0
+        }
+      },
+      "note": "Non-owner clear blocked; owner clear then succeeds"
+    },
+    {
+      "id": "H090",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": null
+      },
+      "expect": [
+        false,
+        1
+      ],
+      "note": "null skill -> reason 1 InvalidItem"
+    },
+    {
+      "id": "H091",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": false,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        2
+      ],
+      "note": "skill+0xa1==0 -> reason 2 NotSelectable"
+    },
+    {
+      "id": "H092",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": true,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        7
+      ],
+      "note": "skill+0x130!=0 -> reason 7 Sealed"
+    },
+    {
+      "id": "H093",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [
+            true
+          ],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": true,
+          "sealed_130": true,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        7
+      ],
+      "note": "reason 7 checked before reason 8"
+    },
+    {
+      "id": "H094",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [
+            true
+          ],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": true,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        8
+      ],
+      "note": "a2 set + 1 matched glass opened -> reason 8 NoTargetGlass"
+    },
+    {
+      "id": "H095",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [
+            true,
+            false
+          ],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": true,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "a2 set + one glass unopened -> high32!=0 -> pass"
+    },
+    {
+      "id": "H096",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": true,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "a2 set + no matched glass -> low32=0 -> pass"
+    },
+    {
+      "id": "H097",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [
+            true
+          ],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "a2 clear -> reason 8 helper not called"
+    },
+    {
+      "id": "H098",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 39,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 40,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "n=0 required 40 -> need 40; player 39 < 40 -> reason 3"
+    },
+    {
+      "id": "H099",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 40,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 40,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "player 40 >= 40 -> allowed"
+    },
+    {
+      "id": "H100",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 24,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": 15,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            10,
+            20
+          ],
+          "required_alcohol_84": 10,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "ranks [10,20] -> fill[0]=10; offset entry+0x2bc=15 -> need 10+15=25; 24<25"
+    },
+    {
+      "id": "H101",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 25,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": 15,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            10,
+            20
+          ],
+          "required_alcohol_84": 10,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "need 25; player 25 -> allowed"
+    },
+    {
+      "id": "H102",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 10,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": 15,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            10,
+            20
+          ],
+          "required_alcohol_84": 10,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": true
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "FamSkillItemDataAsset zeroes offset -> need 10; player 10 -> allowed"
+    },
+    {
+      "id": "H103",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 7,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "RequiredAlcoholMultiplier": 0.5
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 15,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "weight 0.5, T=15 -> need 8; player 7 -> reason 3"
+    },
+    {
+      "id": "H104",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 8,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "RequiredAlcoholMultiplier": 0.5
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 15,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "need 8; player 8 -> allowed"
+    },
+    {
+      "id": "H105",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 19,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "RequiredAlcoholAddition": 20
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "RequiredAlcoholAddition=20 (BrainFog CDO) -> need 20; 19<20"
+    },
+    {
+      "id": "H106",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 20,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "RequiredAlcoholAddition": 20
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "need 20; player 20 -> allowed"
+    },
+    {
+      "id": "H107",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 89,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            -10,
+            0
+          ],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": true,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "offset_mode: fill [90,100,100,100]; T=90; helper offset=0 (mode==1) -> need 90"
+    },
+    {
+      "id": "H108",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 90,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            -10,
+            0
+          ],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": true,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "need 90; player 90 -> allowed"
+    },
+    {
+      "id": "H109",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 49,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 50,
+          "is_percent_88": true,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "percent 50 of max 100 -> fill[0]=50; need 50; 49<50"
+    },
+    {
+      "id": "H110",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": null,
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 500,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "no player status (MS+0xb0 or +0x340 null) -> rank/fam gates skipped"
+    },
+    {
+      "id": "H111",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 19,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        4
+      ],
+      "note": "fam restriction: player 19 < fam 20 -> reason 4"
+    },
+    {
+      "id": "H112",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 20,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "player 20 >= fam 20 -> allowed"
+    },
+    {
+      "id": "H113",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 10,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true,
+            "RequiredAlcoholAddition": 30
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "rank reason 3 (need 30) checked before fam reason 4"
+    },
+    {
+      "id": "H114",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bLockToFirstUsedSkillItemID": true
+          },
+          "locked_id_48c": 100,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 101,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        5
+      ],
+      "note": "lock flag + locked 100 != skill 101 -> reason 5"
+    },
+    {
+      "id": "H115",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bLockToFirstUsedSkillItemID": true
+          },
+          "locked_id_48c": 100,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "locked id == skill id -> allowed"
+    },
+    {
+      "id": "H116",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bLockToFirstUsedSkillItemID": true
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 101,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "lock flag with MS+0x48c==-1 -> pass"
+    },
+    {
+      "id": "H117",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 50,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        6
+      ],
+      "note": "coin count 100, cost 100, balance 50 -> reason 6"
+    },
+    {
+      "id": "H118",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 100,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "balance 100 >= cost 100 -> allowed"
+    },
+    {
+      "id": "H119",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 30,
+          "progress": {
+            "coins_238": 120,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        6
+      ],
+      "note": "balance = 120-30 = 90 < 100 -> reason 6"
+    },
+    {
+      "id": "H120",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 60,
+            "row_float_3c": 0.5
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "row float 0.5 -> cost 50; balance 60 -> allowed"
+    },
+    {
+      "id": "H121",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 70,
+            "row_float_3c": 1.5
+          },
+          "mult_39c": 0.5
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        6
+      ],
+      "note": "cost = round(100*0.5*1.5)=75; balance 70 < 75"
+    },
+    {
+      "id": "H122",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "no progress subsystem -> coin gate skipped"
+    },
+    {
+      "id": "H123",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 99,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        6
+      ],
+      "note": "TrickTax CDO: balance 99 < 100 -> reason 6"
+    },
+    {
+      "id": "H124",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [
+            true
+          ],
+          "player_status": {
+            "cur_124": 0,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": true,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 500,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        8
+      ],
+      "note": "reason 8 checked before rank reason 3"
+    },
+    {
+      "id": "H125",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 0,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true,
+            "bLockToFirstUsedSkillItemID": true,
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": 5,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 0,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 9,
+          "rank_list_90": [],
+          "required_alcohol_84": 40,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "reason 3 beats 4/5/6"
+    },
+    {
+      "id": "H126",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 10,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true,
+            "bLockToFirstUsedSkillItemID": true,
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": 5,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 0,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 9,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        4
+      ],
+      "note": "reason 4 beats 5/6"
+    },
+    {
+      "id": "H127",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 20,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true,
+            "bLockToFirstUsedSkillItemID": true,
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": 5,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 0,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 9,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        5
+      ],
+      "note": "reason 5 beats 6"
+    },
+    {
+      "id": "H128",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 20,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 20
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true,
+            "bLockToFirstUsedSkillItemID": true,
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": 100,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 150,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "all combined restrictions satisfied -> allowed"
+    },
+    {
+      "id": "H129",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 0,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": true,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "a2 set, no matched glass, need 0, cur 0 -> allowed"
+    },
+    {
+      "id": "H130",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 100,
+            "row_float_3c": 1.0
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "balance == cost boundary -> allowed (cmp jge)"
+    },
+    {
+      "id": "H131",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 14,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": 5,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            10,
+            20,
+            30
+          ],
+          "required_alcohol_84": 10,
+          "is_percent_88": true,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        3
+      ],
+      "note": "n=3 percent ignored for fill; offset gate uses mode only -> off 5; need 15; 14<15"
+    },
+    {
+      "id": "H132",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 15,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": 5,
+          "restriction": {},
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [
+            10,
+            20,
+            30
+          ],
+          "required_alcohol_84": 10,
+          "is_percent_88": true,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "need 15; player 15 -> allowed"
+    },
+    {
+      "id": "H133",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 50,
+            "max_12c": 100
+          },
+          "fam_status": {
+            "cur_124": 30
+          },
+          "soul_entry_2bc": null,
+          "restriction": {
+            "TrickUseCoinCost": 100
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": {
+            "coins_238": 100,
+            "row_float_3c": 1.25
+          },
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        false,
+        6
+      ],
+      "note": "TrickTax with level row 1.25 -> cost 125; balance 100 < 125"
+    },
+    {
+      "id": "H134",
+      "fn": "can_use_trick",
+      "args": {
+        "ms": {
+          "glasses": [],
+          "player_status": {
+            "cur_124": 10,
+            "max_12c": 100
+          },
+          "fam_status": null,
+          "soul_entry_2bc": null,
+          "restriction": {
+            "bRequirePlayerAlcoholAtLeastBartender": true
+          },
+          "locked_id_48c": -1,
+          "coin_spent_568": 0,
+          "progress": null,
+          "mult_39c": 1.0
+        },
+        "skill": {
+          "a1": true,
+          "a2": false,
+          "sealed_130": false,
+          "skill_id_34": 100,
+          "rank_list_90": [],
+          "required_alcohol_84": 0,
+          "is_percent_88": false,
+          "offset_mode_a0": false,
+          "is_fam_skill_item_asset": false
+        }
+      },
+      "expect": [
+        true,
+        0
+      ],
+      "note": "fam restriction flag set but fam status missing -> reason 4 skipped"
+    }
+  ]
+}

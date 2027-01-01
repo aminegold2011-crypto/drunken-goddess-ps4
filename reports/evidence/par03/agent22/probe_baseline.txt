@@ -1,0 +1,4 @@
+case_zero: ret=10 total=10 level=1 run=8 lp=2
+case_negative: ret=-20 total=-20 level=1 run=5
+case_intmax: ret=-2147483559 total=-2147483559 level=1 run=2
+case_levelup: ret=63 total=63 level=3 lp=0

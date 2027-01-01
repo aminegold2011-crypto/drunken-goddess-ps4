@@ -144,19 +144,28 @@ DG_TEST(stool_branch_order_and_missing_asset) {
     DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 1);
     DG_CHECK(events_have_known_rules(out.events));
 
-    // Branch 1 wins even when the silver-L1 branch would also match.
+    // DemoBuild() is a constant false in the shipped exe, so the historical
+    // Event060DemoGoldMissing branch is unreachable even when demo_build is set:
+    // gold+silver at level 1 falls through to the silver-L1 event.
     state = active_state(catalog);
     state.demo_build = true;
     state.game_level = 1;
     state.owned_key_items = {"KEY_GOLD", "KEY_SILVER"};
     out = resolve_stool_flow(catalog, state);
-    DG_CHECK(out.branch == StoolBranch::Event060DemoGoldMissing);
-    DG_CHECK(out.missing_asset);
-    DG_CHECK_EQ(out.event_script, "CS_EVENT_060_00");
-    DG_CHECK(out.script_ref == ScriptRef::CS_EVENT_060_00);
-    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptMissing), 1);
-    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 0);
-    DG_CHECK(events_have_known_rules(out.events));
+    DG_CHECK(out.branch == StoolBranch::Event040SilverLevel1);
+    DG_CHECK(!out.missing_asset);
+    DG_CHECK_EQ(out.event_script, "CS_EVENT_040_00");
+    DG_CHECK(out.script_ref == ScriptRef::CS_EVENT_040_00);
+    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptMissing), 0);
+    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptTriggered), 1);
+
+    // DemoBuild + gold only at level 1 is also normal fam talk (dead branch).
+    state.owned_key_items = {"KEY_GOLD"};
+    out = resolve_stool_flow(catalog, state);
+    DG_CHECK(out.branch == StoolBranch::FamTalkNormal);
+    DG_CHECK(!out.missing_asset);
+    DG_CHECK(out.event_script.empty());
+    DG_CHECK_EQ(count_event(out.events, EventType::EventScriptMissing), 0);
 
     // Demo build without gold falls through to silver-L1.
     state.owned_key_items = {"KEY_SILVER"};
@@ -364,10 +373,13 @@ DG_TEST(fam_talk_choice_execution_and_hooks) {
     DG_CHECK(events_have_known_rules(choice.events));
     hooks.challenge_advance = nullptr;
 
-    // Advance 5 reference policy: 5 rounds for 400 coins.
+    // Advance 5 reference policy: 5 rounds for 400 coins at the final level
+    // (AdvanceChallengeRounds 0x144e13590 gates require level == max_level).
     state = active_state(catalog);
     state.challenge_mode = true;
     state.challenge_can_advance5 = true;
+    state.game_level = 5;
+    state.level_win_count = 0;
     state.coins = 400;
     choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance5, hooks);
     DG_CHECK(choice.ok);
@@ -375,6 +387,7 @@ DG_TEST(fam_talk_choice_execution_and_hooks) {
     DG_CHECK_EQ(choice.coins_spent, 400);
     DG_CHECK_EQ(choice.rounds_advanced, 5);
     DG_CHECK_EQ(state.coins, 0);
+    DG_CHECK_EQ(state.level_win_count, 5);
     DG_CHECK_EQ(state.challenge_rounds_advanced, 5);
     DG_CHECK(!state.search_active);
     const SearchEvent* spent = first_event(choice.events, EventType::CoinSpent);
@@ -406,16 +419,50 @@ DG_TEST(fam_talk_choice_execution_and_hooks) {
     DG_CHECK_EQ(state.challenge_rounds_advanced, 0);
     DG_CHECK(state.search_active);
 
+    // Inline native gates reject outside the final level with no mutation and
+    // expose the failed gate reason.
+    state = active_state(catalog);
+    state.challenge_mode = true;
+    state.challenge_can_advance5 = true;
+    state.game_level = 4;
+    state.coins = 400;
+    choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance5, hooks);
+    DG_CHECK(!choice.ok);
+    DG_CHECK(choice.action == FlowAction::AdvanceRounds);
+    DG_CHECK(choice.error.find("not_max_level") != std::string::npos);
+    DG_CHECK(choice.events.empty());
+    DG_CHECK_EQ(state.coins, 400);
+    DG_CHECK_EQ(state.level_win_count, 0);
+    DG_CHECK_EQ(state.challenge_rounds_advanced, 0);
+    DG_CHECK(state.search_active);
+
+    // Win-count gate: (win+1)+N <= required_wins (99).
+    state = active_state(catalog);
+    state.challenge_mode = true;
+    state.challenge_can_advance5 = true;
+    state.game_level = 5;
+    state.level_win_count = 95;
+    state.coins = 400;
+    choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance5, hooks);
+    DG_CHECK(!choice.ok);
+    DG_CHECK(choice.error.find("exceeds_required_wins") != std::string::npos);
+    DG_CHECK_EQ(state.coins, 400);
+    DG_CHECK_EQ(state.level_win_count, 95);
+    DG_CHECK(state.search_active);
+
     // Advance 10 reference policy and hook override.
     state = active_state(catalog);
     state.challenge_mode = true;
     state.challenge_can_advance10 = true;
+    state.game_level = 5;
+    state.level_win_count = 0;
     state.coins = 800;
     choice = execute_fam_talk_choice(catalog, state, FamTalkChoice::ChallengeAdvance10, hooks);
     DG_CHECK(choice.ok);
     DG_CHECK_EQ(choice.coins_spent, 800);
     DG_CHECK_EQ(choice.rounds_advanced, 10);
     DG_CHECK_EQ(state.coins, 0);
+    DG_CHECK_EQ(state.level_win_count, 10);
     DG_CHECK_EQ(state.challenge_rounds_advanced, 10);
 
     state = active_state(catalog);
@@ -549,14 +596,14 @@ DG_TEST(bar_talk_cases_and_drink) {
     state.acquired_tips.push_back("LustSoul");
     DG_CHECK_EQ(select_bar_talk_case(catalog, state), 1);
 
-    // Bar drink updates state, emits trace events, and keeps the Base label.
+    // Bar drink updates state, emits trace events, and preserves the recovered
+    // literal glass label "1" (sole Base FText source_string, U16).
     state = make_initial_state(catalog);
     BarDrinkResult drink = perform_bar_drink(catalog, state);
     DG_CHECK_EQ(drink.glass_drink_id, 10);
     DG_CHECK(!drink.already_used_before);
     DG_CHECK_EQ(drink.bar_drink_count, 1);
-    DG_CHECK_EQ(drink.unresolved_glass_label,
-                "@text:Base:c4ca4238a0b923820dcc509a6f75849b");
+    DG_CHECK_EQ(drink.glass_label, "1");
     DG_CHECK(state.bar_drink_used);
     DG_CHECK_EQ(state.bar_drink_count, 1);
     const SearchEvent* consumed = first_event(drink.events, EventType::BarDrinkConsumed);

@@ -27,6 +27,16 @@ const char* to_string(TextureFormat format) {
       return "RGBA8";
     case TextureFormat::RGB8:
       return "RGB8";
+    case TextureFormat::BGRA8:
+      return "BGRA8";
+    case TextureFormat::R8:
+      return "R8";
+    case TextureFormat::BC1:
+      return "BC1";
+    case TextureFormat::BC3:
+      return "BC3";
+    case TextureFormat::BC7:
+      return "BC7";
   }
   return "unknown";
 }
