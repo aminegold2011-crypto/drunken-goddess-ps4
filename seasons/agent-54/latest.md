@@ -4,8 +4,8 @@
 - Title: agent-54 tam23 recompile helper
 - Directory: `C:/dgps4-a54`
 - Session updated: 2027-01-01T18:03:36Z
-- Exported: 2027-01-01T18:04:41Z
-- Reason: task_complete:tam23
+- Exported: 2027-01-01T18:07:26Z
+- Reason: no_assignable_work
 - Run: 53173282804
 - Messages: 126 (assistant=120, compaction=1, idle=1, synthetic=3, user=1)
 - Repo archive: `seasons/agent-54/latest.md` + `seasons/agent-54/history/` (previous seasons; branch `agent-54/session-log`)
