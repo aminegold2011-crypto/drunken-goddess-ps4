@@ -1,0 +1,4368 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2",
+  "file": "Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.uasset",
+  "asset_name": "WB_MainGame_BeforeStart_V2",
+  "counts": {
+    "exports": 191,
+    "widgets": 85,
+    "widgets_reachable": 85,
+    "slot_exports": 84,
+    "widget_slots": 84,
+    "texts": 5,
+    "animations": 0,
+    "asset_refs": 7,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_BeforeStart_V2_C",
+    "BCS_HandCardsWidget",
+    "BCS_MenuRootWidget",
+    "UINavWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_BeforeStart_V2_C",
+    "class_export_index": 174,
+    "parent_class": "BCS_HandCardsWidget",
+    "class_hierarchy": [
+      "WB_MainGame_BeforeStart_V2_C",
+      "BCS_HandCardsWidget",
+      "BCS_MenuRootWidget",
+      "UINavWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 190,
+    "root_widget_export": "CanvasPanel_32",
+    "animation_names": [],
+    "dynamic_binding_objects": [
+      {
+        "export": "ComponentDelegateBinding_0",
+        "export_index": 16,
+        "class": "ComponentDelegateBinding",
+        "properties": {
+          "ComponentDelegateBindings": [
+            {
+              "ComponentPropertyName": "WB_ChoiseHandItem_Right",
+              "DelegatePropertyName": "OnPressedRight",
+              "FunctionNameToBind": "BndEvt__WB_MainGame_BeforeStart_V2_WB_ChoiseHandItem_Right_K2Node_ComponentBoundEvent_1_OnPressedRight__DelegateSignature"
+            }
+          ]
+        }
+      }
+    ],
+    "cooked_property_guids": {
+      "ActivatableSkillDatas": "4E160813409C90C7A79DFBA18C0258CD",
+      "CurrentFamRule": "5ECBE71C47D23F54EC7190AB8ACE0A35",
+      "Is Draw Card": "B45144034C33AA4643CE64BED22285AA",
+      "OnPressedHand": "A833A66440F65EE255EC3C8069071353",
+      "OnSelected": "667B16B3434EBF3342BB759BAF9015D9",
+      "WB_ChoiseHandItem_Right": "022A27DE42E5A989982BEEB6F76285D6",
+      "WB_CommonDialogue": "4215450E4ED409BF1E62E2806CD59F25",
+      "WB_Common_Frame": "65D4823A42FF1EDA59767C842F29222C",
+      "WidgetSwitcher": "F7D3259E475227D9585E41B670C22330"
+    },
+    "default_class_object_export": "Default__WB_MainGame_BeforeStart_V2_C",
+    "default_class_object_export_index": 110,
+    "defaults": {
+      "UberGraphFrame": {},
+      "OnSelected": [],
+      "OnPressedHand": [],
+      "DiscardMessage": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_ING_080",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "DiscardButtonLabel": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_ING_081",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "DiscardBurnMaterial": {
+        "name": "M_SkillCardBurn",
+        "class": "Material",
+        "path": "/Game/Bacchus/Art/Prop/Skill/Material/M_SkillCardBurn.M_SkillCardBurn",
+        "kind": "import"
+      },
+      "DiscardBurnFXClass": {
+        "name": "WB_CardBurnFX_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.WB_CardBurnFX_C",
+        "kind": "import"
+      },
+      "DiscardBurnBakeMaterial": {
+        "name": "M_BurnPBake",
+        "class": "Material",
+        "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_BurnPBake.M_BurnPBake",
+        "kind": "import"
+      },
+      "DiscardBurnSound": {
+        "name": "TrickCard_Lost",
+        "class": "SoundWave",
+        "path": "/Game/Bacchus/Audio/SE/TrickCard_Lost.TrickCard_Lost",
+        "kind": "import"
+      },
+      "LockInputAfterSelectSeconds": 1.0,
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.WB_MainGame_BeforeStart_V2_C:ExecuteUbergraph_WB_MainGame_BeforeStart_V2",
+      "kind": "export",
+      "export_index": 22
+    }
+  },
+  "root_widget": "CanvasPanel_32",
+  "widgets": [
+    {
+      "path": "CanvasPanel_32",
+      "name": "CanvasPanel_32",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Clipping": "EWidgetClipping::ClipToBounds"
+      },
+      "children": [
+        "CanvasPanel_32/WB_Common_Frame",
+        "CanvasPanel_32/WidgetSwitcher",
+        "CanvasPanel_32/WB_ChoiseHandItem_Right",
+        "CanvasPanel_32/WB_CommonDialogue",
+        "CanvasPanel_32/WB_MainGame_DialogueText",
+        "CanvasPanel_32/CurrentFamRule",
+        "CanvasPanel_32/DiscardMessageBox",
+        "CanvasPanel_32/StatusCheckButton",
+        "CanvasPanel_32/StatusCheckNav",
+        "CanvasPanel_32/HelpNav_DrunkTrick",
+        "CanvasPanel_32/HelpNav_ActiveFamTrick",
+        "CanvasPanel_32/HelpNav_ActiveFamTrick2",
+        "CanvasPanel_32/TrickTaxCoin",
+        "CanvasPanel_32/HelpNav_Coin",
+        "CanvasPanel_32/GameMenuOpenButton"
+      ],
+      "children_count": 15
+    },
+    {
+      "path": "CanvasPanel_32/WB_Common_Frame",
+      "name": "WB_Common_Frame",
+      "export_index": 107,
+      "class": "WB_Common_Frame_C",
+      "class_hierarchy": [
+        "WB_Common_Frame_C",
+        "BCS_CommonFrameWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_3",
+        "export_index": 9,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher",
+      "name": "WidgetSwitcher",
+      "export_index": 177,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 500.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -150.0,
+          "y": 25.0
+        }
+      },
+      "properties": {},
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/Overlay_0",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_1",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_Many"
+      ],
+      "children_count": 12
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_0",
+      "name": "Overlay_0",
+      "export_index": 79,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_11",
+        "export_index": 181,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_1",
+      "name": "HorizontalBox_1",
+      "export_index": 33,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 178,
+        "class": "WidgetSwitcherSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_1/Card_11"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_1/Card_11",
+      "name": "Card_11",
+      "export_index": 116,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_1",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 41,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -1.8,
+        "Init Translation": {
+          "x": 1.0,
+          "y": 13.0
+        },
+        "Navigation": {
+          "name": "WidgetNavigation_0",
+          "class": "WidgetNavigation",
+          "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.WB_MainGame_BeforeStart_V2_C:WidgetTree.Card_11.WidgetNavigation_0",
+          "kind": "export",
+          "export_index": 175
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2",
+      "name": "HorizontalBox_2",
+      "export_index": 34,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_1",
+        "export_index": 179,
+        "class": "WidgetSwitcherSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2/Card_21",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2/Card_22"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2/Card_21",
+      "name": "Card_21",
+      "export_index": 127,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 42,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -4.3,
+        "Init Translation": {
+          "x": 3.0,
+          "y": 14.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2/Card_22",
+      "name": "Card_22",
+      "export_index": 128,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_2",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 43,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 2.8,
+        "Init Translation": {
+          "x": 5.0,
+          "y": -8.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3",
+      "name": "HorizontalBox_3",
+      "export_index": 35,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_3",
+        "export_index": 183,
+        "class": "WidgetSwitcherSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3/Card_31",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3/Card_32",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3/Card_33"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3/Card_31",
+      "name": "Card_31",
+      "export_index": 138,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 44,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -7.3,
+        "Init Translation": {
+          "x": 6.0,
+          "y": 21.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3/Card_32",
+      "name": "Card_32",
+      "export_index": 139,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 45,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -2.2,
+        "Init Translation": {
+          "x": 8.0,
+          "y": -4.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3/Card_33",
+      "name": "Card_33",
+      "export_index": 140,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_3",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 46,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 5.2,
+        "Init Translation": {
+          "x": -19.0,
+          "y": 7.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4",
+      "name": "HorizontalBox_4",
+      "export_index": 36,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_4",
+        "export_index": 184,
+        "class": "WidgetSwitcherSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_41",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_42",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_43",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_44"
+      ],
+      "children_count": 4
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_41",
+      "name": "Card_41",
+      "export_index": 149,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 47,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -10.7,
+        "Init Translation": {
+          "x": 24.0,
+          "y": 41.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_42",
+      "name": "Card_42",
+      "export_index": 150,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 48,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -1.8,
+        "Init Translation": {
+          "x": 9.0,
+          "y": 16.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_43",
+      "name": "Card_43",
+      "export_index": 151,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 49,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 6.2,
+        "Init Translation": {
+          "x": -9.0,
+          "y": -6.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4/Card_44",
+      "name": "Card_44",
+      "export_index": 152,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_4",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_3",
+        "export_index": 50,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 9.3,
+        "Init Translation": {
+          "x": -23.0,
+          "y": 18.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+      "name": "HorizontalBox_5",
+      "export_index": 37,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_5",
+        "export_index": 185,
+        "class": "WidgetSwitcherSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_51",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_52",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_53",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_54",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_55"
+      ],
+      "children_count": 5
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_51",
+      "name": "Card_51",
+      "export_index": 159,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 51,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -15.1,
+        "Init Translation": {
+          "x": 65.0,
+          "y": 63.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_52",
+      "name": "Card_52",
+      "export_index": 160,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 52,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -7.2,
+        "Init Translation": {
+          "x": 33.0,
+          "y": 13.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_53",
+      "name": "Card_53",
+      "export_index": 161,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 53,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 1.4,
+        "Init Translation": {
+          "x": 7.0,
+          "y": -8.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_54",
+      "name": "Card_54",
+      "export_index": 162,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_3",
+        "export_index": 54,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 8.8,
+        "Init Translation": {
+          "x": -29.0,
+          "y": 20.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5/Card_55",
+      "name": "Card_55",
+      "export_index": 163,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_5",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_4",
+        "export_index": 55,
+        "class": "HorizontalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 12.2,
+        "Init Translation": {
+          "x": -70.0,
+          "y": 44.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "name": "HorizontalBox_6",
+      "export_index": 38,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_2",
+        "export_index": 182,
+        "class": "WidgetSwitcherSlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_1",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_2",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_3",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_4",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_5"
+      ],
+      "children_count": 6
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card",
+      "name": "Card",
+      "export_index": 113,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 56,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -15.8,
+        "Init Translation": {
+          "x": 127.0,
+          "y": 56.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_1",
+      "name": "Card_1",
+      "export_index": 114,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 57,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -12.9,
+        "Init Translation": {
+          "x": 75.0,
+          "y": 30.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_2",
+      "name": "Card_2",
+      "export_index": 125,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 58,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -2.5,
+        "Init Translation": {
+          "x": 19.0,
+          "y": -6.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_3",
+      "name": "Card_3",
+      "export_index": 136,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_3",
+        "export_index": 59,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 3.1,
+        "Init Translation": {
+          "x": -26.0,
+          "y": 16.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_4",
+      "name": "Card_4",
+      "export_index": 147,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_4",
+        "export_index": 60,
+        "class": "HorizontalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 10.6,
+        "Init Translation": {
+          "x": -60.0,
+          "y": 28.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6/Card_5",
+      "name": "Card_5",
+      "export_index": 158,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_6",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_5",
+        "export_index": 61,
+        "class": "HorizontalBoxSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 19.5,
+        "Init Translation": {
+          "x": -123.0,
+          "y": 75.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "name": "HorizontalBox_7",
+      "export_index": 39,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_6",
+        "export_index": 186,
+        "class": "WidgetSwitcherSlot",
+        "order": 7,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_6",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_7",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_8",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_9",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_10",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_12",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_13"
+      ],
+      "children_count": 7
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_6",
+      "name": "Card_6",
+      "export_index": 164,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 62,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -21.7,
+        "Init Translation": {
+          "x": 205.0,
+          "y": 72.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_7",
+      "name": "Card_7",
+      "export_index": 165,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 63,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -14.9,
+        "Init Translation": {
+          "x": 138.0,
+          "y": 43.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_8",
+      "name": "Card_8",
+      "export_index": 166,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 64,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -5.9,
+        "Init Translation": {
+          "x": 61.0,
+          "y": 1.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_9",
+      "name": "Card_9",
+      "export_index": 167,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_3",
+        "export_index": 65,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -0.8,
+        "Init Translation": {
+          "x": 1.0,
+          "y": 5.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_10",
+      "name": "Card_10",
+      "export_index": 115,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_4",
+        "export_index": 66,
+        "class": "HorizontalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 6.9,
+        "Init Translation": {
+          "x": -67.0,
+          "y": 6.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_12",
+      "name": "Card_12",
+      "export_index": 117,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_5",
+        "export_index": 67,
+        "class": "HorizontalBoxSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 10.8,
+        "Init Translation": {
+          "x": -132.0,
+          "y": 23.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7/Card_13",
+      "name": "Card_13",
+      "export_index": 118,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_7",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_6",
+        "export_index": 68,
+        "class": "HorizontalBoxSlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 17.6,
+        "Init Translation": {
+          "x": -206.0,
+          "y": 76.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "name": "HorizontalBox_8",
+      "export_index": 40,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_7",
+        "export_index": 187,
+        "class": "WidgetSwitcherSlot",
+        "order": 8,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_14",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_15",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_16",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_17",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_18",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_19",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_20",
+        "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_23"
+      ],
+      "children_count": 8
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_14",
+      "name": "Card_14",
+      "export_index": 119,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 69,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -19.7,
+        "Init Translation": {
+          "x": 298.0,
+          "y": 70.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_15",
+      "name": "Card_15",
+      "export_index": 120,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 70,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -14.3,
+        "Init Translation": {
+          "x": 218.0,
+          "y": 47.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_16",
+      "name": "Card_16",
+      "export_index": 121,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 71,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -11.2,
+        "Init Translation": {
+          "x": 126.0,
+          "y": 23.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_17",
+      "name": "Card_17",
+      "export_index": 122,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_3",
+        "export_index": 72,
+        "class": "HorizontalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -1.2,
+        "Init Translation": {
+          "x": 44.0,
+          "y": 12.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_18",
+      "name": "Card_18",
+      "export_index": 123,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_4",
+        "export_index": 73,
+        "class": "HorizontalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": -0.2,
+        "Init Translation": {
+          "x": -34.0,
+          "y": 2.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_19",
+      "name": "Card_19",
+      "export_index": 124,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_5",
+        "export_index": 74,
+        "class": "HorizontalBoxSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 4.8,
+        "Init Translation": {
+          "x": -126.0,
+          "y": 21.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_20",
+      "name": "Card_20",
+      "export_index": 126,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_6",
+        "export_index": 75,
+        "class": "HorizontalBoxSlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 16.2,
+        "Init Translation": {
+          "x": -224.0,
+          "y": 43.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8/Card_23",
+      "name": "Card_23",
+      "export_index": 129,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/HorizontalBox_8",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_7",
+        "export_index": 76,
+        "class": "HorizontalBoxSlot",
+        "order": 7,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Angle": 19.5,
+        "Init Translation": {
+          "x": -300.0,
+          "y": 72.0
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "name": "Overlay_9",
+      "export_index": 81,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_8",
+        "export_index": 188,
+        "class": "WidgetSwitcherSlot",
+        "order": 9,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 0.0,
+          "y": 50.0
+        }
+      },
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_25",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_24",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_26",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_27",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_28",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_29",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_30",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_34",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_35"
+      ],
+      "children_count": 9
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_25",
+      "name": "Card_25",
+      "export_index": 131,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 95,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -600.0,
+          "y": 50.0
+        }
+      },
+      "properties": {
+        "Angle": -25.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_24",
+      "name": "Card_24",
+      "export_index": 130,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_9",
+        "export_index": 103,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -450.0,
+          "y": 10.0
+        }
+      },
+      "properties": {
+        "Angle": -20.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_26",
+      "name": "Card_26",
+      "export_index": 132,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_10",
+        "export_index": 96,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -325.0,
+          "y": 0.0
+        }
+      },
+      "properties": {
+        "Angle": -15.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_27",
+      "name": "Card_27",
+      "export_index": 133,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_11",
+        "export_index": 97,
+        "class": "OverlaySlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -200.0,
+          "y": -10.0
+        }
+      },
+      "properties": {
+        "Angle": -5.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_28",
+      "name": "Card_28",
+      "export_index": 134,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_12",
+        "export_index": 98,
+        "class": "OverlaySlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -50.0,
+          "y": 0.0
+        }
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_29",
+      "name": "Card_29",
+      "export_index": 135,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_13",
+        "export_index": 99,
+        "class": "OverlaySlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 100.0,
+          "y": 0.0
+        }
+      },
+      "properties": {
+        "Angle": 10.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_30",
+      "name": "Card_30",
+      "export_index": 137,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_14",
+        "export_index": 100,
+        "class": "OverlaySlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 250.0,
+          "y": 25.0
+        }
+      },
+      "properties": {
+        "Angle": 15.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_34",
+      "name": "Card_34",
+      "export_index": 141,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_15",
+        "export_index": 101,
+        "class": "OverlaySlot",
+        "order": 7,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 400.0,
+          "y": 50.0
+        }
+      },
+      "properties": {
+        "Angle": 15.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_9/Card_35",
+      "name": "Card_35",
+      "export_index": 142,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_9",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_16",
+        "export_index": 102,
+        "class": "OverlaySlot",
+        "order": 8,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 500.0,
+          "y": 100.0
+        }
+      },
+      "properties": {
+        "Angle": 25.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "name": "Overlay_10",
+      "export_index": 80,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_9",
+        "export_index": 189,
+        "class": "WidgetSwitcherSlot",
+        "order": 10,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -50.0,
+          "y": 50.0
+        }
+      },
+      "properties": {
+        "bOverride_Cursor": true
+      },
+      "children": [
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_36",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_37",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_38",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_39",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_40",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_45",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_46",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_47",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_48",
+        "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_49"
+      ],
+      "children_count": 10
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_36",
+      "name": "Card_36",
+      "export_index": 143,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 86,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -600.0,
+          "y": 50.0
+        }
+      },
+      "properties": {
+        "Angle": -25.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_37",
+      "name": "Card_37",
+      "export_index": 144,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_9",
+        "export_index": 94,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -450.0,
+          "y": 10.0
+        }
+      },
+      "properties": {
+        "Angle": -20.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_38",
+      "name": "Card_38",
+      "export_index": 145,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_10",
+        "export_index": 87,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -325.0,
+          "y": 0.0
+        }
+      },
+      "properties": {
+        "Angle": -15.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_39",
+      "name": "Card_39",
+      "export_index": 146,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_11",
+        "export_index": 88,
+        "class": "OverlaySlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -200.0,
+          "y": -10.0
+        }
+      },
+      "properties": {
+        "Angle": -5.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_40",
+      "name": "Card_40",
+      "export_index": 148,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_12",
+        "export_index": 89,
+        "class": "OverlaySlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -50.0,
+          "y": 0.0
+        }
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_45",
+      "name": "Card_45",
+      "export_index": 153,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_13",
+        "export_index": 90,
+        "class": "OverlaySlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 100.0,
+          "y": 0.0
+        }
+      },
+      "properties": {
+        "Angle": 10.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_46",
+      "name": "Card_46",
+      "export_index": 154,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_14",
+        "export_index": 91,
+        "class": "OverlaySlot",
+        "order": 6,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 250.0,
+          "y": 25.0
+        }
+      },
+      "properties": {
+        "Angle": 15.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_47",
+      "name": "Card_47",
+      "export_index": 155,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_15",
+        "export_index": 92,
+        "class": "OverlaySlot",
+        "order": 7,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 400.0,
+          "y": 50.0
+        }
+      },
+      "properties": {
+        "Angle": 15.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_48",
+      "name": "Card_48",
+      "export_index": 156,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_16",
+        "export_index": 93,
+        "class": "OverlaySlot",
+        "order": 8,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 500.0,
+          "y": 100.0
+        }
+      },
+      "properties": {
+        "Angle": 25.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_10/Card_49",
+      "name": "Card_49",
+      "export_index": 157,
+      "class": "WB_MainGame_SkillCard_C",
+      "class_hierarchy": [
+        "WB_MainGame_SkillCard_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher/Overlay_10",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 85,
+        "class": "OverlaySlot",
+        "order": 9,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 600.0,
+          "y": 125.0
+        }
+      },
+      "properties": {
+        "Angle": 30.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WidgetSwitcher/Overlay_Many",
+      "name": "Overlay_Many",
+      "export_index": 82,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/WidgetSwitcher",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_10",
+        "export_index": 180,
+        "class": "WidgetSwitcherSlot",
+        "order": 11,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": -50.0,
+          "y": 50.0
+        }
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WB_ChoiseHandItem_Right",
+      "name": "WB_ChoiseHandItem_Right",
+      "export_index": 105,
+      "class": "WB_ChoiseHandItem_Right_C",
+      "class_hierarchy": [
+        "WB_ChoiseHandItem_Right_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 8,
+        "class": "CanvasPanelSlot",
+        "order": 2,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 800.0,
+            "top": 500.0,
+            "right": -764.0,
+            "bottom": -476.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Text_Right": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_ING_030",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Navigation": {
+          "name": "WidgetNavigation_0",
+          "class": "WidgetNavigation",
+          "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/WB_MainGame_BeforeStart_V2.WB_MainGame_BeforeStart_V2_C:WidgetTree.WB_ChoiseHandItem_Right.WidgetNavigation_0",
+          "kind": "export",
+          "export_index": 176
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WB_CommonDialogue",
+      "name": "WB_CommonDialogue",
+      "export_index": 108,
+      "class": "WB_CommonDialogue_C",
+      "class_hierarchy": [
+        "WB_CommonDialogue_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_5",
+        "export_index": 11,
+        "class": "CanvasPanelSlot",
+        "order": 3,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 1.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": -10.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/WB_MainGame_DialogueText",
+      "name": "WB_MainGame_DialogueText",
+      "export_index": 112,
+      "class": "WB_MainGame_DialogueText_C",
+      "class_hierarchy": [
+        "WB_MainGame_DialogueText_C",
+        "BCS_DialogueTextWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_6",
+        "export_index": 12,
+        "class": "CanvasPanelSlot",
+        "order": 4,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 225.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "PreviewDialogueText": {
+          "history_type": "Base",
+          "flags": "0",
+          "text": "WWWWWWWWWWW\r\nWWWW",
+          "key": "0BF5CAC7477B3C58F019CD8F62BC61AD",
+          "namespace": "",
+          "source_string": "WWWWWWWWWWW\r\nWWWW",
+          "localized_string": "WWWWWWWWWWW\r\nWWWW"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/CurrentFamRule",
+      "name": "CurrentFamRule",
+      "export_index": 111,
+      "class": "WB_MainGame_CurrentFamRule_C",
+      "class_hierarchy": [
+        "WB_MainGame_CurrentFamRule_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 5,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 160.0,
+            "top": 215.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Scale": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "render_transform_pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/DiscardMessageBox",
+      "name": "DiscardMessageBox",
+      "export_index": 78,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_4",
+        "export_index": 10,
+        "class": "CanvasPanelSlot",
+        "order": 6,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": -10.0,
+            "right": 645.0,
+            "bottom": 85.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_32/DiscardMessageBox/DiscardMessageBg",
+        "CanvasPanel_32/DiscardMessageBox/DiscardMessageText"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "CanvasPanel_32/DiscardMessageBox/DiscardMessageBg",
+      "name": "DiscardMessageBg",
+      "export_index": 77,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/DiscardMessageBox",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 83,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "DrawAs": "ESlateBrushDrawType::Box",
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 984.0,
+            "y": 234.0
+          },
+          "Margin": {
+            "Left": 0.06,
+            "Top": 0.25,
+            "Right": 0.06,
+            "Bottom": 0.25
+          },
+          "ResourceObject": {
+            "name": "daialgue_0316",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/daialgue_0316.daialgue_0316",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/DiscardMessageBox/DiscardMessageText",
+      "name": "DiscardMessageText",
+      "export_index": 104,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32/DiscardMessageBox",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 84,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "XXXXXXXX",
+        "key": "1A6075C24A7B1B59429EF3BEC40EA28F",
+        "namespace": "",
+        "source_string": "XXXXXXXX",
+        "localized_string": "XXXXXXXX"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Main",
+        "Size": 22.5
+      },
+      "properties": {
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/StatusCheckButton",
+      "name": "StatusCheckButton",
+      "export_index": 168,
+      "class": "WB_MainGame_StatusCheckButton_C",
+      "class_hierarchy": [
+        "WB_MainGame_StatusCheckButton_C",
+        "BCS_StatusCheckButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_7",
+        "export_index": 13,
+        "class": "CanvasPanelSlot",
+        "order": 7,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 1.0,
+              "y": 0.5
+            },
+            "max": {
+              "x": 1.0,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": -40.0,
+            "top": -17.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 1.0,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": -1
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Phase": "EBCS_StatusCheckPhase::CardSelect",
+        "ScreenClass": {
+          "name": "WB_MainGame_StatusCheck_C",
+          "class": "WidgetBlueprintGeneratedClass",
+          "path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.WB_MainGame_StatusCheck_C",
+          "kind": "import"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/StatusCheckNav",
+      "name": "StatusCheckNav",
+      "export_index": 173,
+      "class": "WB_UINavButton_NoImage_C",
+      "class_hierarchy": [
+        "WB_UINavButton_NoImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_8",
+        "export_index": 14,
+        "class": "CanvasPanelSlot",
+        "order": 8,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 64.0,
+            "bottom": 64.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.0,
+          "hex": "FFFFFF"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/HelpNav_DrunkTrick",
+      "name": "HelpNav_DrunkTrick",
+      "export_index": 172,
+      "class": "WB_UINavButton_NoImage_C",
+      "class_hierarchy": [
+        "WB_UINavButton_NoImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_9",
+        "export_index": 15,
+        "class": "CanvasPanelSlot",
+        "order": 9,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 64.0,
+            "bottom": 64.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/HelpNav_ActiveFamTrick",
+      "name": "HelpNav_ActiveFamTrick",
+      "export_index": 169,
+      "class": "WB_UINavButton_NoImage_C",
+      "class_hierarchy": [
+        "WB_UINavButton_NoImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_10",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 10,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 64.0,
+            "bottom": 64.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/HelpNav_ActiveFamTrick2",
+      "name": "HelpNav_ActiveFamTrick2",
+      "export_index": 170,
+      "class": "WB_UINavButton_NoImage_C",
+      "class_hierarchy": [
+        "WB_UINavButton_NoImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_11",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 11,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 64.0,
+            "bottom": 64.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/TrickTaxCoin",
+      "name": "TrickTaxCoin",
+      "export_index": 106,
+      "class": "WB_Coin_C",
+      "class_hierarchy": [
+        "WB_Coin_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_12",
+        "export_index": 5,
+        "class": "CanvasPanelSlot",
+        "order": 12,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 104.0,
+            "top": 362.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": -1
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/HelpNav_Coin",
+      "name": "HelpNav_Coin",
+      "export_index": 171,
+      "class": "WB_UINavButton_NoImage_C",
+      "class_hierarchy": [
+        "WB_UINavButton_NoImage_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_13",
+        "export_index": 6,
+        "class": "CanvasPanelSlot",
+        "order": 13,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 64.0,
+            "bottom": 64.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_32/GameMenuOpenButton",
+      "name": "GameMenuOpenButton",
+      "export_index": 109,
+      "class": "WB_GameMenu_OpenButton_C",
+      "class_hierarchy": [
+        "WB_GameMenu_OpenButton_C",
+        "BCS_GameMenuOpenButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_32",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_14",
+        "export_index": 7,
+        "class": "CanvasPanelSlot",
+        "order": 14,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 155.0,
+            "top": 155.0,
+            "right": 125.0,
+            "bottom": 50.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:CanvasPanel_32/WB_ChoiseHandItem_Right.Text_Right",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_ING_030",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:CanvasPanel_32/WB_MainGame_DialogueText.PreviewDialogueText",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "WWWWWWWWWWW\r\nWWWW",
+      "key": "0BF5CAC7477B3C58F019CD8F62BC61AD",
+      "namespace": "",
+      "source_string": "WWWWWWWWWWW\r\nWWWW",
+      "localized_string": "WWWWWWWWWWW\r\nWWWW"
+    },
+    {
+      "location": "widget:CanvasPanel_32/DiscardMessageBox/DiscardMessageText.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "XXXXXXXX",
+      "key": "1A6075C24A7B1B59429EF3BEC40EA28F",
+      "namespace": "",
+      "source_string": "XXXXXXXX",
+      "localized_string": "XXXXXXXX"
+    },
+    {
+      "location": "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardMessage",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_ING_080",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardButtonLabel",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_ING_081",
+      "source_string": "",
+      "localized_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "M_BurnPBake",
+      "class": "Material",
+      "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/M_BurnPBake.M_BurnPBake",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnBakeMaterial"
+      ]
+    },
+    {
+      "name": "WB_CardBurnFX_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/Prop/Skill/BurnFX/WB_CardBurnFX.WB_CardBurnFX_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnFXClass"
+      ]
+    },
+    {
+      "name": "M_SkillCardBurn",
+      "class": "Material",
+      "path": "/Game/Bacchus/Art/Prop/Skill/Material/M_SkillCardBurn.M_SkillCardBurn",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnMaterial"
+      ]
+    },
+    {
+      "name": "daialgue_0316",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/MainGame/BeforeStart/daialgue_0316.daialgue_0316",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_32/DiscardMessageBox/DiscardMessageBg.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "WB_MainGame_StatusCheck_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck.WB_MainGame_StatusCheck_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_32/StatusCheckButton.ScreenClass"
+      ]
+    },
+    {
+      "name": "TrickCard_Lost",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/TrickCard_Lost.TrickCard_Lost",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_MainGame_BeforeStart_V2_C.DiscardBurnSound"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:CanvasPanel_32/DiscardMessageBox/DiscardMessageText.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}
