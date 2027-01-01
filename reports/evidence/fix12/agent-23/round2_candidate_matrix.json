@@ -1,0 +1,317 @@
+{
+  "schema": "fix12.agent23.lifecycle_probe_v2_candidate_matrix.v1",
+  "probe_version": 2,
+  "generated_by": "agent-23 helper fix12 round 2 (observed local runs 2027-01-01)",
+  "probe_checks": 61,
+  "scenarios": [
+    "f5_gameover",
+    "f7_ending_01",
+    "f1_f7_bustboth_t27",
+    "f2_bustbartender_t26",
+    "f2_bustbartender_t26_fam_already_won"
+  ],
+  "candidates": {
+    "a25_0bec5b2a": {
+      "branch": "agent-25/help-fix12",
+      "commit": "0bec5b2a",
+      "probe_json": "lifecycle_probe_v2_a25_0bec5b2a.json",
+      "probe_json_sha256": "a761e2c3f38a8280df8a34a45f0e2e6d9505734618beb6976705d2c6ef574aa0",
+      "mark_fam_won_signature": "void",
+      "out_coin_ui_sink_present": "no",
+      "summary": {
+        "checks": 61,
+        "passed": 42,
+        "failed": 19
+      },
+      "inscope_f1_f2_failures": [
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ],
+      "out_of_scope_f5_f7_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition"
+      ],
+      "all_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition",
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ]
+    },
+    "a30_29e276e0": {
+      "branch": "agent-30/help-fix12",
+      "commit": "29e276e0",
+      "probe_json": "lifecycle_probe_v2_a30_29e276e0.json",
+      "probe_json_sha256": "ae79c14f7efb4788f3a9c8899662a2b85f2bc231173ff10afaa5af1e997d7b9c",
+      "mark_fam_won_signature": "void",
+      "out_coin_ui_sink_present": "no",
+      "summary": {
+        "checks": 61,
+        "passed": 47,
+        "failed": 14
+      },
+      "inscope_f1_f2_failures": [
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ],
+      "out_of_scope_f5_f7_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition"
+      ],
+      "all_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ]
+    },
+    "a10_6b2d48c2": {
+      "branch": "agent-10/help-fix12",
+      "commit": "6b2d48c2",
+      "probe_json": "lifecycle_probe_v2_a10_6b2d48c2.json",
+      "probe_json_sha256": "d245ca38d24b42523fcf5dc3cdfc4e8c40d86cb825d29e9cf62169eebfefac4d",
+      "mark_fam_won_signature": "void",
+      "out_coin_ui_sink_present": "no",
+      "summary": {
+        "checks": 61,
+        "passed": 44,
+        "failed": 17
+      },
+      "inscope_f1_f2_failures": [
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ],
+      "out_of_scope_f5_f7_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition"
+      ],
+      "all_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition",
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ]
+    },
+    "a50_e3669f6b": {
+      "branch": "agent-50/help-fix12",
+      "commit": "e3669f6b",
+      "probe_json": "lifecycle_probe_v2_a50_e3669f6b.json",
+      "probe_json_sha256": "b19447a7a46c241b5227247722a9091b01f582b67883a3a63b6df868b2342a36",
+      "mark_fam_won_signature": "bool",
+      "out_coin_ui_sink_present": "no",
+      "summary": {
+        "checks": 61,
+        "passed": 44,
+        "failed": 17
+      },
+      "inscope_f1_f2_failures": [
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ],
+      "out_of_scope_f5_f7_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition"
+      ],
+      "all_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition",
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ]
+    },
+    "a4_d842066f": {
+      "branch": "agent-4/help-fix12",
+      "commit": "d842066f",
+      "probe_json": "lifecycle_probe_v2_a4_d842066f.json",
+      "probe_json_sha256": "b6264ce5e4bec64a2ff1048a01e190f66e4a9d6553020c7d3f819c6b5625fe18",
+      "mark_fam_won_signature": "void",
+      "out_coin_ui_sink_present": "yes",
+      "summary": {
+        "checks": 61,
+        "passed": 51,
+        "failed": 10
+      },
+      "inscope_f1_f2_failures": [
+        "f2_bustbartender_t26:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry"
+      ],
+      "out_of_scope_f5_f7_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition"
+      ],
+      "all_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition",
+        "f2_bustbartender_t26:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:script_polarity_matches_mark_fam_won",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry"
+      ]
+    },
+    "a53_c0a1ebed": {
+      "branch": "agent-53/help-fix12",
+      "commit": "c0a1ebed",
+      "probe_json": "lifecycle_probe_v2_a53_c0a1ebed.json",
+      "probe_json_sha256": "d245ca38d24b42523fcf5dc3cdfc4e8c40d86cb825d29e9cf62169eebfefac4d",
+      "mark_fam_won_signature": "void",
+      "out_coin_ui_sink_present": "no",
+      "summary": {
+        "checks": 61,
+        "passed": 44,
+        "failed": 17
+      },
+      "inscope_f1_f2_failures": [
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ],
+      "out_of_scope_f5_f7_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition"
+      ],
+      "all_failures": [
+        "f5_gameover:wb_gameover_absent_before_completion",
+        "f5_gameover:growth_absent_before_completion",
+        "f7_ending_01:ending_script_once",
+        "f7_ending_01:ending_script_sync",
+        "f7_ending_01:ending_wb_gameover_shown_once",
+        "f7_ending_01:ending_no_gameover_state_transition",
+        "f1_f7_bustboth_t27:draw_no_win_itemdrop_sequence",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_not_hide_wb_maingame",
+        "f1_f7_bustboth_t27:draw_hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26:hide_coin_ui_out_coin_ui_sink",
+        "f2_bustbartender_t26_fam_already_won:no_wb_coinflip_on_default_entry",
+        "f2_bustbartender_t26_fam_already_won:result_no_win_itemdrop_sequence",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_not_hide_wb_maingame",
+        "f2_bustbartender_t26_fam_already_won:hide_coin_ui_out_coin_ui_sink"
+      ]
+    }
+  }
+}

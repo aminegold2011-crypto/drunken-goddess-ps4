@@ -1,0 +1,176 @@
+{
+  "schema": "fix12.agent23.candidate_verification_runs.v1",
+  "generated_by": "agent-23 helper fix12 (observed local runs, 2027-01-01)",
+  "probe": {
+    "source": "tools/gameplay/fix12_lifecycle_probe/fix12_lifecycle_probe.cpp",
+    "runner": "tools/gameplay/fix12_lifecycle_probe/run_probe.ps1",
+    "checks": 36,
+    "passed": 14,
+    "failed": 22,
+    "note": "Both candidates produce byte-identical probe JSON (sha256 02c6f51e3cd631d7...); scenarios use a deferred recording ScriptRunner over the public base MainGameSession API plus recording ProgressService/PresentationService wrappers."
+  },
+  "candidates": {
+    "agent-49_help-fix12_d0f86b3d": {
+      "worktree": "C:\\dgps4-a23\\work\\wt-a23-a49",
+      "build_dir": "C:\\dgps4-a23\\work\\build-a23-a49",
+      "commit": "d0f86b3d",
+      "ninja_targets": "660/660 (dg_gameplay_session_tests, dg_gameplay_session_trace, dg_playthrough, dg_playthrough_tests, dg_ps4_runtime_engine_tests, dg_ps4_runtime_real_flow_tests)",
+      "probe_json": "lifecycle_probe_a49_d0f86b3d.json",
+      "session_tests": {
+        "exe": "bin\\dg_gameplay_session_tests.exe",
+        "rc": 0,
+        "summary": "Summary: 36/36 tests passed, 0 failed checks"
+      },
+      "ps4_runtime_engine_tests": {
+        "rc": 0,
+        "summary": "dg_ps4_runtime_engine_tests: PASS"
+      },
+      "ps4_runtime_real_flow_tests": {
+        "rc": 0,
+        "summary": "dg_ps4_runtime_real_flow_tests: all checks passed",
+        "detail": "[real-flow] boot=Title boot_writes=2 flow_final=gameplay score=30 pause_opens=1 settings_opens=1 round_hash=0518e3a233655d38 search_result=2 save_loads=1 telemetry_coverage=9/9"
+      },
+      "playthrough_tests": {
+        "rc": 0,
+        "summary": "[==========] 2 test(s) run, 0 failed"
+      },
+      "trace_full_round": {
+        "command": "bin\\dg_gameplay_session_trace.exe full_round (seed default 20261229)",
+        "rc": 0,
+        "bytes": 33488,
+        "lines": 566,
+        "trace_rows": 562,
+        "sha256": "cb9172e4275c6c8fceb994a55127aceee427fc003ffc9aa84f7d931ab7827343",
+        "ticks": 32,
+        "hash": "0518e3a233655d38",
+        "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver"
+      },
+      "playthrough": {
+        "command": "bin\\dg_playthrough.exe --repo-root C:\\dgps4-a23\\work\\wt-a23-a49 --out <tmp> --trace <tmp>\\trace.txt --summary <tmp>\\summary.json --seed 20261229",
+        "rc": 0,
+        "ok": true,
+        "records": 735,
+        "body_records": 733,
+        "final_tick": 2674,
+        "final_screen": "load",
+        "sha256": "ec3a7112117ba440c3a9da6709f0c68fd050c1fadd39bb1f55251e6829f3f228"
+      }
+    },
+    "agent-31_fix12_owner_WIP_e2019bb3": {
+      "worktree": "C:\\dgps4-a23\\work\\wt-a23-owner",
+      "build_dir": "C:\\dgps4-a23\\work\\build-a23-owner",
+      "commit": "e2019bb3",
+      "commit_subject": "par03 a22: implement recovered AddBattleXP semantics in MemoryProgressService::add_battle_xp + tests/evidence",
+      "contains": [
+        "7b6872e1 merge of agent-25 P03-C overkill wiring onto a16/a49 base (a5269a8d)",
+        "d0f86b3d agent-49 round 2 (R2-1 omitted Value=1 default, R2-2 full RuntimeState evaluator)",
+        "90e138db agent-16 (F3 T23 script wait, F4 CS_Battle_Lose args/RNG/UI/WaitDelay, F8 decoded StoryScriptRunner)",
+        "e2019bb3 a22 AddBattleXP semantics"
+      ],
+      "ninja_targets": "294/294 rc=0",
+      "probe_json": "lifecycle_probe_owner_e2019bb3.json",
+      "session_tests": {
+        "exe": "bin\\dg_gameplay_session_tests.exe",
+        "rc": 1,
+        "summary": "Summary: 36/38 tests passed, 10 failed checks",
+        "failed_tests": [
+          "fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (2 failed checks)",
+          "r15_full_round_scenario_golden (8 failed checks)"
+        ],
+        "failed_checks": [
+          "tests/gameplay/test_story_script_runner.cpp:514 with_runner.trace.size() == 562 (got 568 vs 562)",
+          "tests/gameplay/test_story_script_runner.cpp:515 with_runner.trace_hash == \"0518e3a233655d38\" (got aa251774ca587d40 vs 0518e3a233655d38)",
+          "tests/gameplay/test_main_game_session_scenario.cpp:84 first.trace.size() == 562 (got 568 vs 562)",
+          "tests/gameplay/test_main_game_session_scenario.cpp:85 second.trace.size() == 562 (got 568 vs 562)",
+          "tests/gameplay/test_main_game_session_scenario.cpp:101 first.trace_hash == \"0518e3a233655d38\" (got aa251774ca587d40 vs 0518e3a233655d38)",
+          "tests/gameplay/test_main_game_session_scenario.cpp:114 first.trace_text last-line check",
+          "tests/gameplay/test_main_game_session_scenario.cpp:172 scenario_has(first, \"victory_coin\", \"BustBartender\", \"base=0 coins=0 resolved=true\")",
+          "tests/gameplay/test_main_game_session_scenario.cpp:174 scenario_has(first, \"add_coin\", \"BustBartender\", \"amount=0 coin=0->0\")",
+          "tests/gameplay/test_main_game_session_scenario.cpp:199 other_seed.trace.size() == 562 (got 568 vs 562)",
+          "tests/gameplay/test_main_game_session_scenario.cpp:203 other_seed.trace_hash == \"41db792585b3d4c9\" (got 11582cb9482299e1 vs 41db792585b3d4c9)"
+        ],
+        "diagnosis": "Stale trace/summary pins after merging a25 P03-C (+6 overkill trace rows) and a22 AddBattleXP (reward values now 800 base / 1600 coins in full_round), not refreshed in a22's commit."
+      },
+      "ps4_runtime_engine_tests": {
+        "rc": 1,
+        "summary": "dg_ps4_runtime_engine_tests: 1 failure(s)",
+        "failed_checks": [
+          "tests/ps4_app/test_runtime_engine.cpp:195 status.gameplay_trace_hash == \"0518e3a233655d38\""
+        ]
+      },
+      "ps4_runtime_real_flow_tests": {
+        "rc": 1,
+        "summary": "dg_ps4_runtime_real_flow_tests: 1 failure(s)",
+        "failed_checks": [
+          "tests/ps4_app/test_runtime_real_flow.cpp:380 round.trace.size() == 562"
+        ]
+      },
+      "playthrough_tests": {
+        "rc": 0,
+        "summary": "[==========] 2 test(s) run, 0 failed"
+      },
+      "trace_full_round": {
+        "command": "bin\\dg_gameplay_session_trace.exe full_round (seed default 20261229)",
+        "rc": 0,
+        "bytes": 34063,
+        "lines": 572,
+        "trace_rows": 568,
+        "sha256": "bace472a66569c3b1b3662a0fc5ea8dd162f59318a7c0d602283fe802e3bb1c2",
+        "ticks": 32,
+        "hash": "aa251774ca587d40",
+        "states": "MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver",
+        "delta_vs_a49": "+6 overkill trace rows (Cheer), BustBartender victory_coin base=800 coins=1600 add_coin amount=1600 coin=0->1600 (a49: base=0 coins=0 amount=0 coin=0->0)"
+      },
+      "playthrough": {
+        "command": "bin\\dg_playthrough.exe --repo-root C:\\dgps4-a23\\work\\wt-a23-owner --out <tmp> --trace <tmp>\\trace.txt --summary <tmp>\\summary.json --seed 20261229",
+        "rc": 0,
+        "ok": true,
+        "records": 741,
+        "body_records": 739,
+        "final_tick": 2674,
+        "final_screen": "load",
+        "sha256": "f18f77d04d9d9ecee2461e5a4e9b9ba56ea7545c2e431a9a01bef242fac13926"
+      }
+    }
+  },
+  "probe_failed_checks_by_scenario": {
+    "f5_gameover": [
+      "wb_gameover_absent_before_completion",
+      "growth_absent_before_completion"
+    ],
+    "f7_ending_01": [
+      "ending_script_once",
+      "ending_script_sync",
+      "ending_wb_gameover_shown_once",
+      "ending_no_gameover_state_transition"
+    ],
+    "f1_f7_bustboth_t27": [
+      "no_restart_before_script_completion",
+      "draw_coin_award_after_script",
+      "draw_hide_coin_ui_after_script",
+      "restart_after_script"
+    ],
+    "f2_bustbartender_t26": [
+      "single_script_call_at_entry",
+      "script_choice_not_both",
+      "script_call_is_async",
+      "mark_fam_won_before_script",
+      "wb_coinflip_shown_at_entry",
+      "state_before_pump"
+    ],
+    "f2_bustbartender_t26_fam_already_won": [
+      "single_script_call_at_entry",
+      "script_choice_not_both",
+      "script_call_is_async",
+      "mark_fam_won_before_script",
+      "wb_coinflip_shown_at_entry",
+      "state_before_pump"
+    ]
+  },
+  "probe_pass_scope": [
+    "F5: CS_Battle_GameOver is invoked exactly once async (pending on deferred runner), WB_GameOver shown exactly once and growth/choice/save occur after pump (presence-only checks; the ordering checks fail).",
+    "F7: WB_Ending_Kari shown once, ending 1 achieved after trigger (but CS_Battle_GameOver runs twice and WB_GameOver twice).",
+    "F1: CS_Battle_Draw called once async; no WB_Ending_Kari in BustBoth (but restart happens before completion and no decoded coin/hide effect is visible).",
+    "F2: mark_fam_won precedes add_coin and no coin is awarded before pump (because no AddCoin was invoked at all on probe snapshot); both scripts still run."
+  ]
+}
