@@ -1,0 +1,101 @@
+{
+  "schema": "dgps4.par08.agent29-validator-commands/1",
+  "commands": [
+    {
+      "name": "p20_table_check",
+      "command": "python tools/parity/p20_build_av_cue_table.py --check",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "OK C:\\dgps4-a29\\work\\cand_2c594d42\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213",
+      "stderr": ""
+    },
+    {
+      "name": "trace_validate_committed",
+      "command": "python tools/parity/p20_trace_tool.py validate --trace analysis/parity/p20_full_playthrough.trace.jsonl",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 bytes=99102 records=732 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load",
+      "stderr": ""
+    },
+    {
+      "name": "trace_validate_fresh1",
+      "command": "python tools/parity/p20_trace_tool.py validate --trace C:\\dgps4-a29\\work\\run1\\trace.jsonl",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "PASS trace=trace.jsonl sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load",
+      "stderr": ""
+    },
+    {
+      "name": "trace_check_golden_committed",
+      "command": "python tools/parity/p20_trace_tool.py check-golden --trace analysis/parity/p20_full_playthrough.trace.jsonl --golden analysis/parity/p20_trace_golden.json",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "PASS golden=p20.full_playthrough trace_sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 bytes=99102 records=732",
+      "stderr": ""
+    },
+    {
+      "name": "trace_check_golden_fresh1",
+      "command": "python tools/parity/p20_trace_tool.py check-golden --trace C:\\dgps4-a29\\work\\run1\\trace.jsonl --golden analysis/parity/p20_trace_golden.json",
+      "cwd": "<candidate-worktree>",
+      "rc": 1,
+      "stdout": "FAIL golden=p20.full_playthrough trace_sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733\n  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'\n  ERROR trace_bytes: golden=99102 actual=99258\n  ERROR records: golden=732 actual=733\n  ERROR record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}\n  ERROR cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}\n  ERROR save_load: digest/matches differ from golden",
+      "stderr": ""
+    },
+    {
+      "name": "trace_determinism_fresh1_fresh2",
+      "command": "python tools/parity/p20_trace_tool.py determinism --trace C:\\dgps4-a29\\work\\run1\\trace.jsonl --trace C:\\dgps4-a29\\work\\run2\\trace.jsonl",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "PASS determinism runs=2 identical=true sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733",
+      "stderr": ""
+    },
+    {
+      "name": "run_parity_validate_fresh1",
+      "command": "python tools/parity/run_parity.py validate --trace C:\\dgps4-a29\\work\\run1\\trace.jsonl",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "VALID trace=C:\\dgps4-a29\\work\\run1\\trace.jsonl records=733 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+      "stderr": ""
+    },
+    {
+      "name": "recover_av_cues_check",
+      "command": "python tools/gameplay/recover_av_cues.py --check",
+      "cwd": "<candidate-worktree>",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "MISSING C:\\dgps4-a29\\work\\cand_2c594d42\\analysis\\gameplay\\av_cues_recovered.json"
+    },
+    {
+      "name": "av_cue_dossier_check",
+      "command": "python tools/rev/build_av_cue_dossier.py --check",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "OK C:\\dgps4-a29\\work\\cand_2c594d42\\analysis\\rev\\av_cue_functions.json bytes=4610601 sha256=0d83ccd2400f14ce93a1a7502ea5ed73c551af254affda92a62374882b518f0e\nOK C:\\dgps4-a29\\work\\cand_2c594d42\\docs\\rev\\av_cue_dossier.md bytes=1380734 sha256=9db82c31bc55fe439b12af700576d9cb230423961420aa13cbf6d0d7bb969d90\ncheck OK: 147 functions, 23 commands, 1328 events, 755 assets, 107 vectors",
+      "stderr": ""
+    },
+    {
+      "name": "av_cue_dossier_tests",
+      "command": "python tests/rev/test_av_cue_dossier.py",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 1.539s\n\nOK"
+    },
+    {
+      "name": "verify_av_cues_exe",
+      "command": "python tools/gameplay/verify_av_cues_exe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --json C:\\dgps4-a29\\work\\verify_av_cues_exe_2c594d42_rerun.json --quiet",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "verify_av_cue_exe",
+      "command": "python tools/rev/verify_av_cue_exe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --out C:\\dgps4-a29\\work\\verify_av_cue_exe_2c594d42.json",
+      "cwd": "<candidate-worktree>",
+      "rc": 0,
+      "stdout": "verified=True passed_checks=774/774 failed=0 out=C:\\dgps4-a29\\work\\verify_av_cue_exe_2c594d42.json",
+      "stderr": ""
+    }
+  ]
+}

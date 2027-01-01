@@ -1,0 +1,4861 @@
+{
+  "schema": "dgps4.par08.p08d-evidence/1",
+  "tool": "tools/parity/agent29/verify_p08d_cue_media_links.py",
+  "inputs": {
+    "candidate_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "pkg_eboot": {
+      "path": "eboot.bin",
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+    },
+    "fresh_traces": {
+      "committed": {
+        "bytes": 99102,
+        "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+        "lines": 732
+      },
+      "fresh1": {
+        "bytes": 99258,
+        "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+        "lines": 733
+      },
+      "fresh2": {
+        "bytes": 99258,
+        "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+        "lines": 733
+      }
+    }
+  },
+  "verdicts": {
+    "raw_event_script_extraction": "PASS",
+    "raw_to_p20_table_recompute": "PASS",
+    "story_bundle_links": "PASS",
+    "trace_cue_projection": "PASS",
+    "audio_asset_links": "PASS",
+    "audio_metadata_consistency": "MISMATCH",
+    "dispatch_no_table_exclusion": "PASS",
+    "movie_staff_links": "PASS",
+    "boot_logo_links": "PASS",
+    "prepared_movie_manifest_candidate_vs_pkg": "MISMATCH",
+    "pkg_movie_files": "PASS",
+    "pkg_eboot_runtime_strings": "PASS",
+    "committed_trace_golden_vs_fresh": "MISMATCH",
+    "pkg_vs_candidate_shared_inputs": "PASS",
+    "ps4_runtime_playback": "console-PENDING"
+  },
+  "overall": "MISMATCH",
+  "mismatch_keys": [
+    "audio_metadata_consistency",
+    "prepared_movie_manifest_candidate_vs_pkg",
+    "committed_trace_golden_vs_fresh"
+  ],
+  "console": "console-PENDING (no PS4 hardware execution in this evidence)",
+  "sections": {
+    "raw_event_scripts": {
+      "verdict": "PASS",
+      "files": 9,
+      "file_infos": [
+        {
+          "name": "battle.json",
+          "bytes": 226733,
+          "sha256": "0c1faf89ea66a46f4f04b27e3895cebb8a70e85383f6a84ff6ce691029052461"
+        },
+        {
+          "name": "comic.json",
+          "bytes": 12257,
+          "sha256": "74022b7562dcdfc9144d2444a08a11ee924bef415441c60896c7b311e1cad653"
+        },
+        {
+          "name": "event.json",
+          "bytes": 444705,
+          "sha256": "e60f7d41d0e359d4ce8e3eacc255984906699b5f15a05eb53db674850b860a2e"
+        },
+        {
+          "name": "fam_anim.json",
+          "bytes": 9355,
+          "sha256": "bd2481c2d51237f1436d6267b98cd0757eea8108e9e52107fee85a684ca4c258"
+        },
+        {
+          "name": "menu.json",
+          "bytes": 3125,
+          "sha256": "74ca08cba18feebc24bb59f0b89b3e5cf2ddf9b910aed40251b7d9dc015617c3"
+        },
+        {
+          "name": "script_assets.json",
+          "bytes": 1214,
+          "sha256": "ef1bbac1dc4d6fb2f44aa191c119a24a4ae33dd3e25da21b2e644fe7be645043"
+        },
+        {
+          "name": "search.json",
+          "bytes": 489496,
+          "sha256": "bcfd37aaf24df312e30c154e3ea63f1bcc823d57f31e3e2eebed4e39c197fa06"
+        },
+        {
+          "name": "title.json",
+          "bytes": 8457,
+          "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+        },
+        {
+          "name": "trick.json",
+          "bytes": 56863,
+          "sha256": "57b08114f8fa10622ce76cc6a02692c44490f52872076336732478be71f55838"
+        }
+      ],
+      "raw_assets": 127,
+      "script_assets": 126,
+      "non_script_assets": [
+        {
+          "name": "DA_EventScript_FamAnim_Drink_Strong",
+          "class_name": "BCS_EventScriptDataAsset",
+          "asset_path": "/Game/Bacchus/Gameplay/Character/Fam/Anim/Objects/DA_EventScript_FamAnim_Drink_Strong",
+          "source_file": "script_assets.json"
+        }
+      ],
+      "script_asset_paths": [
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Cancel",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Confirm",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Bottle_Wait_Select",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Cheers",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Draw",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_High",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Drink_Low",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_FamRule_Suggest",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_GameOver",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Selected",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Glass_Wait_Select",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Judge_Start",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Lose",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Pose",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Start",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_PukeyKiss_AfterCheer",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Select_End",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Trick_Wait_Select",
+        "/Game/Bacchus/EventScript/Battle/CS_Battle_Win",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_Enter",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_EnterToMovie",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_Exit",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_ExitToSetup",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageIn",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageOut",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_ImageOutToMovie",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_MovieOut",
+        "/Game/Bacchus/EventScript/Comic/CS_Comic_MovieToMovie",
+        "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_000/CS_EVENT_000_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_010/CS_EVENT_010_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_Vomit",
+        "/Game/Bacchus/EventScript/Event/EVENT_030/CS_EVENT_030_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_040/CS_EVENT_040_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_050/CS_EVENT_050_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_060/CS_EVENT_060_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_070/CS_EVENT_070_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_080/CS_EVENT_080_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_090/CS_EVENT_090_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_100/CS_EVENT_100_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_110/CS_EVENT_110_03",
+        "/Game/Bacchus/EventScript/Event/EVENT_120/CS_EVENT_120_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_200/CS_EVENT_200_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_220/CS_EVENT_220_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_230/CS_EVENT_230_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_000/CS_EVENT_CHALLENGE_000_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_CHALLENGE_100/CS_EVENT_CHALLENGE_100_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END02/CS_EVENT_END02_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END03/CS_EVENT_END03_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END06/CS_EVENT_END06_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END07/CS_EVENT_END07_01",
+        "/Game/Bacchus/EventScript/Event/EVENT_END08/CS_EVENT_END08_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END09/CS_EVENT_END09_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_END10/CS_EVENT_END10_00",
+        "/Game/Bacchus/EventScript/Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Final_C_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_A_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_B_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Strong_C_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_A_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_B_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Drink_Weak_C_00",
+        "/Game/Bacchus/EventScript/FamAnim/CS_FamAnim_Win_00",
+        "/Game/Bacchus/EventScript/Menu/CS_Menu_Exit",
+        "/Game/Bacchus/EventScript/Search/CS_Search_AcquireSoul",
+        "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink",
+        "/Game/Bacchus/EventScript/Search/CS_Search_BarDrinkTalk",
+        "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_CheersVoice",
+        "/Game/Bacchus/EventScript/Search/CS_Search_BarDrink_DrinkVoice",
+        "/Game/Bacchus/EventScript/Search/CS_Search_Continue",
+        "/Game/Bacchus/EventScript/Search/CS_Search_DoorToBar",
+        "/Game/Bacchus/EventScript/Search/CS_Search_DoorToToilet",
+        "/Game/Bacchus/EventScript/Search/CS_Search_FamTalk_Normal",
+        "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Gold",
+        "/Game/Bacchus/EventScript/Search/CS_Search_GetKey_Silver",
+        "/Game/Bacchus/EventScript/Search/CS_Search_InteractSoul",
+        "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_GoddessFragment",
+        "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Gold",
+        "/Game/Bacchus/EventScript/Search/CS_Search_KeyItem_Silver",
+        "/Game/Bacchus/EventScript/Search/CS_Search_Rabbit",
+        "/Game/Bacchus/EventScript/Search/CS_Search_StartFromLose",
+        "/Game/Bacchus/EventScript/Search/CS_Search_StartFromWin",
+        "/Game/Bacchus/EventScript/Search/CS_Search_Tips",
+        "/Game/Bacchus/EventScript/Search/CS_Serach_ConfirmFinishSearch",
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDocuments",
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomDoor",
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomExit",
+        "/Game/Bacchus/EventScript/Search/FamRoom/CS_Search_FamRoomMemo",
+        "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Bar",
+        "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_FamRoom",
+        "/Game/Bacchus/EventScript/Search/Painting/CS_Search_Painting_Toilet",
+        "/Game/Bacchus/EventScript/Title/CS_Title_Continue",
+        "/Game/Bacchus/EventScript/Title/CS_Title_Exit",
+        "/Game/Bacchus/EventScript/Title/CS_Title_NewGame",
+        "/Game/Bacchus/EventScript/Title/CS_Title_Settings",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_Breakthrough",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_Breakthrough_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_Check",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_Check_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_CoolDown_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_DemonBlessing",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_DemonBlessing_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_Doping",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_Doping_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_HeavenHell",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_HeavenHell_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_MadnessBell",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_MadnessBell_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_ResetShot",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_ResetShot_Reaction",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_TwoHand",
+        "/Game/Bacchus/EventScript/Trick/CS_Trick_TwoHand_Reaction"
+      ],
+      "command_census_selected": {
+        "PlaySE": 116,
+        "PlayBGM": 38,
+        "StopSE": 4,
+        "StopBGM": 24,
+        "SetBGMVolume": 59,
+        "PlayMovie": 13,
+        "PlayFullscreenMovie": 9,
+        "PlaySkillMovie": 2,
+        "PreloadMovie": 2,
+        "StopMovie": 1,
+        "PlayStaffRoll": 2,
+        "PlayFullscreenFlipbook": 1
+      },
+      "audio_cue_counts": {
+        "PlaySE_total": 116,
+        "PlayBGM_total": 38,
+        "top_level_direct_total": 109,
+        "top_level_direct_PlaySE": 82,
+        "top_level_direct_PlayBGM": 27,
+        "nested_or_branch_total": 45,
+        "nested_or_branch_PlaySE": 34,
+        "nested_or_branch_PlayBGM": 11
+      },
+      "audio_raw_property_key_counts": {
+        "PlayBGM.FadeInTime": 16,
+        "PlayBGM.FadeOutTime": 11,
+        "PlayBGM.Sound": 38,
+        "PlayBGM.bKeepAfterScriptEnd": 17,
+        "PlaySE.Loop": 4,
+        "PlaySE.Name": 12,
+        "PlaySE.Sound": 116
+      },
+      "media_command_counts": {
+        "PlayBGM": 38,
+        "PlayFullscreenFlipbook": 1,
+        "PlayFullscreenMovie": 9,
+        "PlayMovie": 13,
+        "PlaySE": 116,
+        "PlaySkillMovie": 2,
+        "PlayStaffRoll": 2,
+        "PreloadMovie": 2,
+        "StopMovie": 1
+      }
+    },
+    "p20_table_recompute": {
+      "verdict": "PASS",
+      "raw_recompute_rule": "raw CBS_ScriptAsset Commands refs in order; direct PlaySE/PlayBGM only; PlaySE defaults Volume=1.0/Loop=false from exe ctor fields; PlayBGM loop from manifest asset flags",
+      "committed_table": {
+        "file": "analysis/parity/p20_av_cue_table.json",
+        "bytes": 25213,
+        "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+      },
+      "committed_source": {
+        "source_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "cue_manifest_sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+        "recovery_generator_version": "1.2.0"
+      },
+      "cue_manifest_sha256_actual": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3",
+      "recomputed_scripts_sha256": "ee5cf7d0a07d922bae88602ef88aa357a847849cb6c01eb6400dd9c892adb529",
+      "committed_scripts_sha256": "ee5cf7d0a07d922bae88602ef88aa357a847849cb6c01eb6400dd9c892adb529",
+      "recomputed_counts": {
+        "scripts": 50,
+        "entries": 109,
+        "play_bgm": 27,
+        "play_se": 82
+      },
+      "committed_counts": {
+        "entries": 109,
+        "play_bgm": 27,
+        "play_se": 82,
+        "scripts": 50
+      },
+      "skipped_unresolved": [],
+      "diff_count": 0,
+      "diff_samples": []
+    },
+    "story_bundle_links": {
+      "verdict": "PASS",
+      "story_bundle_file": {
+        "bytes": 3475630,
+        "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+      },
+      "raw_script_names": 126,
+      "story_bundle_asset_names": 126,
+      "missing_from_story_bundle": [],
+      "extra_in_story_bundle": [],
+      "raw_media_links": 184,
+      "story_bundle_media_links": 184,
+      "raw_link_counts_by_class": {
+        "PlayBGM": 38,
+        "PlayFullscreenFlipbook": 1,
+        "PlayFullscreenMovie": 9,
+        "PlayMovie": 13,
+        "PlaySE": 116,
+        "PlaySkillMovie": 3,
+        "PlayStaffRoll": 2,
+        "PreloadMovie": 2
+      },
+      "story_link_counts_by_class": {
+        "PlayBGM": 38,
+        "PlayFullscreenFlipbook": 1,
+        "PlayFullscreenMovie": 9,
+        "PlayMovie": 13,
+        "PlaySE": 116,
+        "PlaySkillMovie": 3,
+        "PlayStaffRoll": 2,
+        "PreloadMovie": 2
+      },
+      "only_in_raw_count": 0,
+      "only_in_story_bundle_count": 0,
+      "only_in_raw_samples": [],
+      "only_in_story_bundle_samples": []
+    },
+    "traces": {
+      "verdict": "PASS",
+      "traces": {
+        "committed": {
+          "info": {
+            "bytes": 99102,
+            "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+            "lines": 732
+          },
+          "header": {
+            "capture_tool": "dg_playthrough (p20 host composition)",
+            "scenario": "p20.full_playthrough",
+            "schema": "dg-parity-trace-v1",
+            "source": "port",
+            "screens": [
+              "boot",
+              "title",
+              "menu",
+              "bar_round",
+              "gameplay",
+              "search",
+              "result",
+              "save",
+              "load",
+              "settings",
+              "pause",
+              "video"
+            ],
+            "tick_rate": 60,
+            "type": "header"
+          },
+          "summary": {
+            "counters": {
+              "audio_cue_bgm": 5,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 14,
+              "audio_cue_scripts": 5,
+              "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+              "body_records": 730,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2674,
+              "menu_bound": 27,
+              "records": 732,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 5752,
+              "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+              "save_settings_bytes": 464,
+              "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "save_system_bytes": 1869,
+              "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "script_dispatches": 57,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash": "6851bd110e522968",
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 559,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 32,
+              "session_trace_hash": "f142f4eacaa64e57"
+            },
+            "final_screen": "load",
+            "result": "ok",
+            "tick": 2674,
+            "type": "summary"
+          },
+          "type_counts": {
+            "audio": 14,
+            "event": 557,
+            "input": 39,
+            "save": 8,
+            "score": 4,
+            "state": 74,
+            "ui": 32,
+            "video": 2
+          },
+          "projection": {
+            "verdict": "PASS",
+            "dispatches": 57,
+            "distinct_dispatched_scripts": 17,
+            "covered_table_scripts": [
+              "CS_Battle_Lose",
+              "CS_Battle_Win",
+              "CS_EVENT_000_00",
+              "CS_EVENT_010_00",
+              "CS_EVENT_020_00"
+            ],
+            "covered_entries": 14,
+            "actual_audio_records": 14,
+            "actual_bgm_play_records": 5,
+            "actual_one_shot_records": 9,
+            "projection_matches_actual": true,
+            "expected_audio_records": [
+              {
+                "tick": 2571,
+                "action": "play",
+                "cue": "bgm/bgm010",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/ArtNext",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "play",
+                "cue": "bgm/bgm070",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/CloseBarDoor",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/ArtNext",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/JustLocked",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2590,
+                "action": "one_shot",
+                "cue": "me/me002",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2590,
+                "action": "play",
+                "cue": "bgm/bgm130",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2590,
+                "action": "play",
+                "cue": "bgm/bgm130",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2596,
+                "action": "one_shot",
+                "cue": "me/me004",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2596,
+                "action": "one_shot",
+                "cue": "se/Blackout",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "one_shot",
+                "cue": "me/me004",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "one_shot",
+                "cue": "se/Playerlimit",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "play",
+                "cue": "bgm/bgm200",
+                "channel": "bgm",
+                "loop": true
+              }
+            ],
+            "diff_samples": [],
+            "dispatched_no_table_scripts": [
+              "CS_Battle_Bottle_Confirm",
+              "CS_Battle_Bottle_Wait_Select",
+              "CS_Battle_Cheers",
+              "CS_Battle_FamRule_CutIn",
+              "CS_Battle_FamRule_Suggest",
+              "CS_Battle_GameOver",
+              "CS_Battle_Glass_Selected",
+              "CS_Battle_Glass_Wait_Select",
+              "CS_Battle_Judge_Start",
+              "CS_Battle_Start",
+              "CS_Battle_Trick_Select_End",
+              "CS_Battle_Trick_Wait_Select"
+            ]
+          },
+          "audio_records": [
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm010",
+              "loop": true,
+              "tick": 2571,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/ArtNext",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm070",
+              "loop": true,
+              "tick": 2571,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/CloseBarDoor",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/ArtNext",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/JustLocked",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me002",
+              "loop": false,
+              "tick": 2590,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm130",
+              "loop": true,
+              "tick": 2590,
+              "type": "audio"
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm130",
+              "loop": true,
+              "tick": 2590,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me004",
+              "loop": false,
+              "tick": 2596,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/Blackout",
+              "loop": false,
+              "tick": 2596,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me004",
+              "loop": false,
+              "tick": 2601,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/Playerlimit",
+              "loop": false,
+              "tick": 2601,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm200",
+              "loop": true,
+              "tick": 2601,
+              "type": "audio"
+            }
+          ],
+          "video_records": [
+            {
+              "action": "play",
+              "asset": "T_PRERENDER_OP_EN",
+              "duration_ticks": 2433,
+              "loop": false,
+              "tick": 56,
+              "type": "video"
+            },
+            {
+              "action": "end",
+              "asset": "T_PRERENDER_OP_EN",
+              "duration_ticks": 2433,
+              "tick": 2489,
+              "type": "video"
+            }
+          ]
+        },
+        "fresh1": {
+          "info": {
+            "bytes": 99258,
+            "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+            "lines": 733
+          },
+          "header": {
+            "capture_tool": "dg_playthrough (p20 host composition)",
+            "scenario": "p20.full_playthrough",
+            "schema": "dg-parity-trace-v1",
+            "source": "port",
+            "screens": [
+              "boot",
+              "title",
+              "menu",
+              "bar_round",
+              "gameplay",
+              "search",
+              "result",
+              "save",
+              "load",
+              "settings",
+              "pause",
+              "video"
+            ],
+            "tick_rate": 60,
+            "type": "header"
+          },
+          "summary": {
+            "counters": {
+              "audio_cue_bgm": 5,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 14,
+              "audio_cue_scripts": 5,
+              "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+              "body_records": 731,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2674,
+              "menu_bound": 27,
+              "records": 733,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 4623,
+              "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+              "save_settings_bytes": 464,
+              "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "save_system_bytes": 1869,
+              "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "script_dispatches": 57,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash": "6851bd110e522968",
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 560,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 32,
+              "session_trace_hash": "be9a6e1aeb039f74"
+            },
+            "final_screen": "load",
+            "result": "ok",
+            "tick": 2674,
+            "type": "summary"
+          },
+          "type_counts": {
+            "audio": 14,
+            "event": 558,
+            "input": 39,
+            "save": 8,
+            "score": 4,
+            "state": 74,
+            "ui": 32,
+            "video": 2
+          },
+          "projection": {
+            "verdict": "PASS",
+            "dispatches": 57,
+            "distinct_dispatched_scripts": 17,
+            "covered_table_scripts": [
+              "CS_Battle_Lose",
+              "CS_Battle_Win",
+              "CS_EVENT_000_00",
+              "CS_EVENT_010_00",
+              "CS_EVENT_020_00"
+            ],
+            "covered_entries": 14,
+            "actual_audio_records": 14,
+            "actual_bgm_play_records": 5,
+            "actual_one_shot_records": 9,
+            "projection_matches_actual": true,
+            "expected_audio_records": [
+              {
+                "tick": 2571,
+                "action": "play",
+                "cue": "bgm/bgm010",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/ArtNext",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "play",
+                "cue": "bgm/bgm070",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/CloseBarDoor",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/ArtNext",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/JustLocked",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2590,
+                "action": "one_shot",
+                "cue": "me/me002",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2590,
+                "action": "play",
+                "cue": "bgm/bgm130",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2590,
+                "action": "play",
+                "cue": "bgm/bgm130",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2596,
+                "action": "one_shot",
+                "cue": "me/me004",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2596,
+                "action": "one_shot",
+                "cue": "se/Blackout",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "one_shot",
+                "cue": "me/me004",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "one_shot",
+                "cue": "se/Playerlimit",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "play",
+                "cue": "bgm/bgm200",
+                "channel": "bgm",
+                "loop": true
+              }
+            ],
+            "diff_samples": [],
+            "dispatched_no_table_scripts": [
+              "CS_Battle_Bottle_Confirm",
+              "CS_Battle_Bottle_Wait_Select",
+              "CS_Battle_Cheers",
+              "CS_Battle_FamRule_CutIn",
+              "CS_Battle_FamRule_Suggest",
+              "CS_Battle_GameOver",
+              "CS_Battle_Glass_Selected",
+              "CS_Battle_Glass_Wait_Select",
+              "CS_Battle_Judge_Start",
+              "CS_Battle_Start",
+              "CS_Battle_Trick_Select_End",
+              "CS_Battle_Trick_Wait_Select"
+            ]
+          },
+          "audio_records": [
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm010",
+              "loop": true,
+              "tick": 2571,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/ArtNext",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm070",
+              "loop": true,
+              "tick": 2571,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/CloseBarDoor",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/ArtNext",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/JustLocked",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me002",
+              "loop": false,
+              "tick": 2590,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm130",
+              "loop": true,
+              "tick": 2590,
+              "type": "audio"
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm130",
+              "loop": true,
+              "tick": 2590,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me004",
+              "loop": false,
+              "tick": 2596,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/Blackout",
+              "loop": false,
+              "tick": 2596,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me004",
+              "loop": false,
+              "tick": 2601,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/Playerlimit",
+              "loop": false,
+              "tick": 2601,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm200",
+              "loop": true,
+              "tick": 2601,
+              "type": "audio"
+            }
+          ],
+          "video_records": [
+            {
+              "action": "play",
+              "asset": "T_PRERENDER_OP_EN",
+              "duration_ticks": 2433,
+              "loop": false,
+              "tick": 56,
+              "type": "video"
+            },
+            {
+              "action": "end",
+              "asset": "T_PRERENDER_OP_EN",
+              "duration_ticks": 2433,
+              "tick": 2489,
+              "type": "video"
+            }
+          ]
+        },
+        "fresh2": {
+          "info": {
+            "bytes": 99258,
+            "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+            "lines": 733
+          },
+          "header": {
+            "capture_tool": "dg_playthrough (p20 host composition)",
+            "scenario": "p20.full_playthrough",
+            "schema": "dg-parity-trace-v1",
+            "source": "port",
+            "screens": [
+              "boot",
+              "title",
+              "menu",
+              "bar_round",
+              "gameplay",
+              "search",
+              "result",
+              "save",
+              "load",
+              "settings",
+              "pause",
+              "video"
+            ],
+            "tick_rate": 60,
+            "type": "header"
+          },
+          "summary": {
+            "counters": {
+              "audio_cue_bgm": 5,
+              "audio_cue_one_shot": 9,
+              "audio_cue_records": 14,
+              "audio_cue_scripts": 5,
+              "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+              "body_records": 731,
+              "boot_harness_records": 108,
+              "boot_harness_ticks": 2550,
+              "final_tick": 2674,
+              "menu_bound": 27,
+              "records": 733,
+              "result_bound": 37,
+              "result_status_rows": 4,
+              "save_profile_bytes": 4623,
+              "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+              "save_settings_bytes": 464,
+              "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+              "save_system_bytes": 1869,
+              "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+              "script_dispatches": 57,
+              "search_coins": 50,
+              "search_events": 8,
+              "search_log_hash": "6851bd110e522968",
+              "search_log_hash_low32": 240265576,
+              "search_rabbit_coin": 50,
+              "session_entries": 560,
+              "session_score_records": 1,
+              "session_states": 15,
+              "session_ticks": 32,
+              "session_trace_hash": "be9a6e1aeb039f74"
+            },
+            "final_screen": "load",
+            "result": "ok",
+            "tick": 2674,
+            "type": "summary"
+          },
+          "type_counts": {
+            "audio": 14,
+            "event": 558,
+            "input": 39,
+            "save": 8,
+            "score": 4,
+            "state": 74,
+            "ui": 32,
+            "video": 2
+          },
+          "projection": {
+            "verdict": "PASS",
+            "dispatches": 57,
+            "distinct_dispatched_scripts": 17,
+            "covered_table_scripts": [
+              "CS_Battle_Lose",
+              "CS_Battle_Win",
+              "CS_EVENT_000_00",
+              "CS_EVENT_010_00",
+              "CS_EVENT_020_00"
+            ],
+            "covered_entries": 14,
+            "actual_audio_records": 14,
+            "actual_bgm_play_records": 5,
+            "actual_one_shot_records": 9,
+            "projection_matches_actual": true,
+            "expected_audio_records": [
+              {
+                "tick": 2571,
+                "action": "play",
+                "cue": "bgm/bgm010",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/ArtNext",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "play",
+                "cue": "bgm/bgm070",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/CloseBarDoor",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/ArtNext",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2571,
+                "action": "one_shot",
+                "cue": "se/JustLocked",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2590,
+                "action": "one_shot",
+                "cue": "me/me002",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2590,
+                "action": "play",
+                "cue": "bgm/bgm130",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2590,
+                "action": "play",
+                "cue": "bgm/bgm130",
+                "channel": "bgm",
+                "loop": true
+              },
+              {
+                "tick": 2596,
+                "action": "one_shot",
+                "cue": "me/me004",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2596,
+                "action": "one_shot",
+                "cue": "se/Blackout",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "one_shot",
+                "cue": "me/me004",
+                "channel": "me",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "one_shot",
+                "cue": "se/Playerlimit",
+                "channel": "se",
+                "loop": false,
+                "volume": 1.0
+              },
+              {
+                "tick": 2601,
+                "action": "play",
+                "cue": "bgm/bgm200",
+                "channel": "bgm",
+                "loop": true
+              }
+            ],
+            "diff_samples": [],
+            "dispatched_no_table_scripts": [
+              "CS_Battle_Bottle_Confirm",
+              "CS_Battle_Bottle_Wait_Select",
+              "CS_Battle_Cheers",
+              "CS_Battle_FamRule_CutIn",
+              "CS_Battle_FamRule_Suggest",
+              "CS_Battle_GameOver",
+              "CS_Battle_Glass_Selected",
+              "CS_Battle_Glass_Wait_Select",
+              "CS_Battle_Judge_Start",
+              "CS_Battle_Start",
+              "CS_Battle_Trick_Select_End",
+              "CS_Battle_Trick_Wait_Select"
+            ]
+          },
+          "audio_records": [
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm010",
+              "loop": true,
+              "tick": 2571,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/ArtNext",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm070",
+              "loop": true,
+              "tick": 2571,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/CloseBarDoor",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/ArtNext",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/JustLocked",
+              "loop": false,
+              "tick": 2571,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me002",
+              "loop": false,
+              "tick": 2590,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm130",
+              "loop": true,
+              "tick": 2590,
+              "type": "audio"
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm130",
+              "loop": true,
+              "tick": 2590,
+              "type": "audio"
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me004",
+              "loop": false,
+              "tick": 2596,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/Blackout",
+              "loop": false,
+              "tick": 2596,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "me",
+              "cue": "me/me004",
+              "loop": false,
+              "tick": 2601,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "one_shot",
+              "channel": "se",
+              "cue": "se/Playerlimit",
+              "loop": false,
+              "tick": 2601,
+              "type": "audio",
+              "volume": 1
+            },
+            {
+              "action": "play",
+              "channel": "bgm",
+              "cue": "bgm/bgm200",
+              "loop": true,
+              "tick": 2601,
+              "type": "audio"
+            }
+          ],
+          "video_records": [
+            {
+              "action": "play",
+              "asset": "T_PRERENDER_OP_EN",
+              "duration_ticks": 2433,
+              "loop": false,
+              "tick": 56,
+              "type": "video"
+            },
+            {
+              "action": "end",
+              "asset": "T_PRERENDER_OP_EN",
+              "duration_ticks": 2433,
+              "tick": 2489,
+              "type": "video"
+            }
+          ]
+        }
+      },
+      "committed_vs_fresh": {
+        "audio_records_identical": true,
+        "video_records_identical": true,
+        "summary_counter_differences": {
+          "body_records": {
+            "committed": 730,
+            "fresh": 731
+          },
+          "records": {
+            "committed": 732,
+            "fresh": 733
+          },
+          "save_profile_bytes": {
+            "committed": 5752,
+            "fresh": 4623
+          },
+          "save_profile_sha256": {
+            "committed": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+            "fresh": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+          },
+          "session_entries": {
+            "committed": 559,
+            "fresh": 560
+          },
+          "session_trace_hash": {
+            "committed": "f142f4eacaa64e57",
+            "fresh": "be9a6e1aeb039f74"
+          }
+        },
+        "summary_other_differences": {},
+        "body_records_multiset": {
+          "committed": 730,
+          "fresh": 731,
+          "common": 234,
+          "only_committed": 496,
+          "only_fresh": 497
+        },
+        "new_event_types_fresh": {
+          "event": {
+            "committed": 557,
+            "fresh": 558
+          }
+        },
+        "fresh_level_runtime_records": [
+          {
+            "data": {
+              "seq": 10,
+              "state": "Start"
+            },
+            "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+            "name": "level_runtime",
+            "tick": 2571,
+            "type": "event"
+          }
+        ],
+        "fresh1_vs_fresh2_byte_identical": true,
+        "fresh1_vs_fresh2_audio_identical": true,
+        "fresh1_vs_fresh2_video_identical": true
+      },
+      "golden": {
+        "golden_file": {
+          "path": "analysis/parity/p20_trace_golden.json",
+          "bytes": 2595,
+          "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+        },
+        "label": "p20.full_playthrough",
+        "golden_records": 732,
+        "golden_trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+        "results": {
+          "committed": {
+            "trace": "committed",
+            "matches_golden": true,
+            "mismatch_count": 0,
+            "mismatches": []
+          },
+          "fresh1": {
+            "trace": "fresh1",
+            "matches_golden": false,
+            "mismatch_count": 6,
+            "mismatches": [
+              {
+                "field": "trace_sha256",
+                "golden": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+                "actual": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+              },
+              {
+                "field": "trace_bytes",
+                "golden": 99102,
+                "actual": 99258
+              },
+              {
+                "field": "records",
+                "golden": 732,
+                "actual": 733
+              },
+              {
+                "field": "record_counts.event",
+                "golden": 557,
+                "actual": 558
+              },
+              {
+                "field": "cues.event",
+                "golden": 557,
+                "actual": 558
+              },
+              {
+                "field": "save_load.saves[GameData]",
+                "golden": {
+                  "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+                  "size": 5752,
+                  "slot": "GameData"
+                },
+                "actual": {
+                  "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+                  "size": 4623,
+                  "slot": "GameData"
+                }
+              }
+            ]
+          },
+          "fresh2": {
+            "trace": "fresh2",
+            "matches_golden": false,
+            "mismatch_count": 6,
+            "mismatches": [
+              {
+                "field": "trace_sha256",
+                "golden": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+                "actual": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+              },
+              {
+                "field": "trace_bytes",
+                "golden": 99102,
+                "actual": 99258
+              },
+              {
+                "field": "records",
+                "golden": 732,
+                "actual": 733
+              },
+              {
+                "field": "record_counts.event",
+                "golden": 557,
+                "actual": 558
+              },
+              {
+                "field": "cues.event",
+                "golden": 557,
+                "actual": 558
+              },
+              {
+                "field": "save_load.saves[GameData]",
+                "golden": {
+                  "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+                  "size": 5752,
+                  "slot": "GameData"
+                },
+                "actual": {
+                  "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+                  "size": 4623,
+                  "slot": "GameData"
+                }
+              }
+            ]
+          }
+        },
+        "committed_matches": true,
+        "all_fresh_match": false
+      },
+      "stale_evidence_verdict": "MISMATCH"
+    },
+    "audio_assets": {
+      "verdict": "PASS",
+      "metadata_verdict": "MISMATCH",
+      "inputs": {
+        "cue_manifest": {
+          "path": "data/audio/audio_cue_manifest.json",
+          "bytes": 125487,
+          "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+        },
+        "config_audio_cues": {
+          "path": "data/config/audio_cues.json",
+          "bytes": 416091,
+          "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+        },
+        "audio_fragment": {
+          "path": "analysis/audio/audio_fragment.json",
+          "bytes": 509104,
+          "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+        },
+        "pkg_audio_catalog": {
+          "path": "data/audio/audio_catalog.json",
+          "bytes": 532255,
+          "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+        },
+        "pkg_assets_manifest": {
+          "path": "assets/manifest.json",
+          "bytes": 1131680,
+          "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+        }
+      },
+      "manifest_equals_pkg_manifest": true,
+      "counts": {
+        "manifest_assets": 890,
+        "config_assets": 890,
+        "fragment_entries": 890,
+        "catalog_entries": 890,
+        "pkg_audio_entries": 890,
+        "manifest_cues": 100,
+        "config_cues": 100,
+        "table_scripts": 50,
+        "table_entries": 109,
+        "distinct_table_cue_targets": 67,
+        "table_cue_targets_asset": 66,
+        "table_cue_targets_sound_cue": 1,
+        "distinct_table_wave_assets": 66
+      },
+      "table_cue_targets": [
+        {
+          "cue": "SC_bgm210_Once",
+          "kind": "sound_cue",
+          "category": "bgm",
+          "mode": "once",
+          "wave_assets": [
+            "bgm/bgm210"
+          ]
+        },
+        {
+          "cue": "bgm/bgm010",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm010"
+          ]
+        },
+        {
+          "cue": "bgm/bgm070",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm070"
+          ]
+        },
+        {
+          "cue": "bgm/bgm110",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm110"
+          ]
+        },
+        {
+          "cue": "bgm/bgm130",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm130"
+          ]
+        },
+        {
+          "cue": "bgm/bgm150_2",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm150_2"
+          ]
+        },
+        {
+          "cue": "bgm/bgm160",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm160"
+          ]
+        },
+        {
+          "cue": "bgm/bgm170",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm170"
+          ]
+        },
+        {
+          "cue": "bgm/bgm180",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm180"
+          ]
+        },
+        {
+          "cue": "bgm/bgm190",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm190"
+          ]
+        },
+        {
+          "cue": "bgm/bgm200",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm200"
+          ]
+        },
+        {
+          "cue": "bgm/bgm210",
+          "kind": "asset",
+          "category": "bgm",
+          "wave_assets": [
+            "bgm/bgm210"
+          ]
+        },
+        {
+          "cue": "me/me001",
+          "kind": "asset",
+          "category": "me",
+          "wave_assets": [
+            "me/me001"
+          ]
+        },
+        {
+          "cue": "me/me002",
+          "kind": "asset",
+          "category": "me",
+          "wave_assets": [
+            "me/me002"
+          ]
+        },
+        {
+          "cue": "me/me004",
+          "kind": "asset",
+          "category": "me",
+          "wave_assets": [
+            "me/me004"
+          ]
+        },
+        {
+          "cue": "me/me006",
+          "kind": "asset",
+          "category": "me",
+          "wave_assets": [
+            "me/me006"
+          ]
+        },
+        {
+          "cue": "me/me007",
+          "kind": "asset",
+          "category": "me",
+          "wave_assets": [
+            "me/me007"
+          ]
+        },
+        {
+          "cue": "se/ArtNext",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/ArtNext"
+          ]
+        },
+        {
+          "cue": "se/Blackout",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Blackout"
+          ]
+        },
+        {
+          "cue": "se/Book_Open",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Book_Open"
+          ]
+        },
+        {
+          "cue": "se/CRIME",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/CRIME"
+          ]
+        },
+        {
+          "cue": "se/CloseBarDoor",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/CloseBarDoor"
+          ]
+        },
+        {
+          "cue": "se/CloseFamDoor",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/CloseFamDoor"
+          ]
+        },
+        {
+          "cue": "se/Cointoss",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Cointoss"
+          ]
+        },
+        {
+          "cue": "se/Drinking",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Drinking"
+          ]
+        },
+        {
+          "cue": "se/EVE_090_020_SE_1",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_090_020_SE_1"
+          ]
+        },
+        {
+          "cue": "se/EVE_090_020_SE_2",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_090_020_SE_2"
+          ]
+        },
+        {
+          "cue": "se/EVE_090_030_SE_BLACK",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_090_030_SE_BLACK"
+          ]
+        },
+        {
+          "cue": "se/EVE_240_SE_KEYGLOW",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_240_SE_KEYGLOW"
+          ]
+        },
+        {
+          "cue": "se/EVE_END09_SE_KEY1",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_END09_SE_KEY1"
+          ]
+        },
+        {
+          "cue": "se/EVE_END09_SE_KEY2",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_END09_SE_KEY2"
+          ]
+        },
+        {
+          "cue": "se/EVE_END09_SE_KEY3",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_END09_SE_KEY3"
+          ]
+        },
+        {
+          "cue": "se/EVE_END09_SE_NOISE",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/EVE_END09_SE_NOISE"
+          ]
+        },
+        {
+          "cue": "se/FamPunch",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/FamPunch"
+          ]
+        },
+        {
+          "cue": "se/JustLocked",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/JustLocked"
+          ]
+        },
+        {
+          "cue": "se/KeyPuke",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/KeyPuke"
+          ]
+        },
+        {
+          "cue": "se/KeyReveal",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/KeyReveal"
+          ]
+        },
+        {
+          "cue": "se/Kiss",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Kiss"
+          ]
+        },
+        {
+          "cue": "se/LEVEL4_OVERKILL_PUKE_SE",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/LEVEL4_OVERKILL_PUKE_SE"
+          ]
+        },
+        {
+          "cue": "se/LightOn",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/LightOn"
+          ]
+        },
+        {
+          "cue": "se/OpenBarDoor_Entrance",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/OpenBarDoor_Entrance"
+          ]
+        },
+        {
+          "cue": "se/OpenFamDoor",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/OpenFamDoor"
+          ]
+        },
+        {
+          "cue": "se/OpenToiletDoor",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/OpenToiletDoor"
+          ]
+        },
+        {
+          "cue": "se/PlayerVomit",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/PlayerVomit"
+          ]
+        },
+        {
+          "cue": "se/Playerlimit",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Playerlimit"
+          ]
+        },
+        {
+          "cue": "se/PutGlass",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/PutGlass"
+          ]
+        },
+        {
+          "cue": "se/SealFemme",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/SealFemme"
+          ]
+        },
+        {
+          "cue": "se/SitDown",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/SitDown"
+          ]
+        },
+        {
+          "cue": "se/Soul_Confess",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Soul_Confess"
+          ]
+        },
+        {
+          "cue": "se/Soul_Gain",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Soul_Gain"
+          ]
+        },
+        {
+          "cue": "se/TOILET_STAIRS",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/TOILET_STAIRS"
+          ]
+        },
+        {
+          "cue": "se/T_PLAYER_PUKEYKISS_A_SE",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/T_PLAYER_PUKEYKISS_A_SE"
+          ]
+        },
+        {
+          "cue": "se/T_PRERENDER_PAINFUL",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/T_PRERENDER_PAINFUL"
+          ]
+        },
+        {
+          "cue": "se/T_PRERENDER_PUKEY",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/T_PRERENDER_PUKEY"
+          ]
+        },
+        {
+          "cue": "se/T_PRERENDER_PUKEY_CORRIDO",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/T_PRERENDER_PUKEY_CORRIDO"
+          ]
+        },
+        {
+          "cue": "se/T_PRERENDER_TOILET_STAIRS_DEATH",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/T_PRERENDER_TOILET_STAIRS_DEATH"
+          ]
+        },
+        {
+          "cue": "se/TrickCardVanish",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/TrickCardVanish"
+          ]
+        },
+        {
+          "cue": "se/Trick_Bell",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_Bell"
+          ]
+        },
+        {
+          "cue": "se/Trick_DemonBlessing",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_DemonBlessing"
+          ]
+        },
+        {
+          "cue": "se/Trick_Doping",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_Doping"
+          ]
+        },
+        {
+          "cue": "se/Trick_Hammer",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_Hammer"
+          ]
+        },
+        {
+          "cue": "se/Trick_IcePick",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_IcePick"
+          ]
+        },
+        {
+          "cue": "se/Trick_Lighter",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_Lighter"
+          ]
+        },
+        {
+          "cue": "se/Trick_MadnessBell_Fail",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_MadnessBell_Fail"
+          ]
+        },
+        {
+          "cue": "se/Trick_ResetShot",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_ResetShot"
+          ]
+        },
+        {
+          "cue": "se/Trick_TwoHand",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/Trick_TwoHand"
+          ]
+        },
+        {
+          "cue": "se/UnlockBarDoor",
+          "kind": "asset",
+          "category": "se",
+          "wave_assets": [
+            "se/UnlockBarDoor"
+          ]
+        }
+      ],
+      "missing_cues": [],
+      "table_wave_asset_checks": [
+        {
+          "asset_id": "bgm/bgm010",
+          "registry_path": "audio/bgm/bgm010",
+          "sha256": "0080e422e130bf2fd0c516f878ba4f75faa77f2e414422226f98e226150371cc",
+          "raw_size": 23040000,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm070",
+          "registry_path": "audio/bgm/bgm070",
+          "sha256": "399dc2060bd14c8ba6cf75fcc14d0029bc4e3d01abd61dbbb7655a1187504692",
+          "raw_size": 20107640,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm110",
+          "registry_path": "audio/bgm/bgm110",
+          "sha256": "440e2d52030b72c9cfee8df568d783d486bf62efa702936d93547ae8d2950d44",
+          "raw_size": 18212572,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm130",
+          "registry_path": "audio/bgm/bgm130",
+          "sha256": "e045e5032e8ca1dc33e6e11b41089163a08a9aefa5383c617dd4174d873ca986",
+          "raw_size": 20857264,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm150_2",
+          "registry_path": "audio/bgm/bgm150_2",
+          "sha256": "f564728e51f37c5e120f7b7a269f68b4609f46ed898398e59be0c3175e4f2bec",
+          "raw_size": 11697232,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm160",
+          "registry_path": "audio/bgm/bgm160",
+          "sha256": "87d5cc4f36ba0dacc74a25eb20186a6098f95556a3d9937e35afcdf4fc3a56db",
+          "raw_size": 27229092,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm170",
+          "registry_path": "audio/bgm/bgm170",
+          "sha256": "eb78fae240fb5802efa6607f749664efa9286ccb2199f5892e118b0614f206e5",
+          "raw_size": 18208472,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm180",
+          "registry_path": "audio/bgm/bgm180",
+          "sha256": "d310d6bdb346db3896b7d6e5e1ab428ed5ca1f7426fab47fc3c63e85e7b6c6df",
+          "raw_size": 18816000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm190",
+          "registry_path": "audio/bgm/bgm190",
+          "sha256": "313d708ffd5b9bad58254dae565f603763447f14bb5412a4ed714669093c558b",
+          "raw_size": 18285716,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm200",
+          "registry_path": "audio/bgm/bgm200",
+          "sha256": "f7728633b65c7c86ad54da213c848e90d5baee79649c988a539555bef0b55ee3",
+          "raw_size": 18432000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "bgm/bgm210",
+          "registry_path": "audio/bgm/bgm210",
+          "sha256": "e41daab1520fcb447b7c362e51070f588e12578fd8791e82dddb536daba5ae8c",
+          "raw_size": 26849768,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "me/me001",
+          "registry_path": "audio/me/me001",
+          "sha256": "6e9c6c0a51afff2f0a480f85badbea8797b792a8b529de7d49448e4d97927de6",
+          "raw_size": 921600,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "me/me002",
+          "registry_path": "audio/me/me002",
+          "sha256": "e847e44959c67acdea7e2363c2407b2f559124a80e2916e7020247198e3664ce",
+          "raw_size": 737280,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "me/me004",
+          "registry_path": "audio/me/me004",
+          "sha256": "180287633989bb8adfbcafcf96af5c3c1df156bc017d06044c8bc375f4e0fcd3",
+          "raw_size": 921600,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "me/me006",
+          "registry_path": "audio/me/me006",
+          "sha256": "3f3822dadde4e927439a62a900f4d263d22f6bec98def1e74c58fb06b3a974aa",
+          "raw_size": 576000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "me/me007",
+          "registry_path": "audio/me/me007",
+          "sha256": "7f8fe32a73432cf9d2cc8557708b31fc7019697b3bdce616de42716eb6b8e8f0",
+          "raw_size": 960000,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/ArtNext",
+          "registry_path": "audio/se/artnext",
+          "sha256": "e07032f2b4f43c3a1d74caced35ec6c3df59e39222cdb4cc25f41bc0f418001a",
+          "raw_size": 101204,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Blackout",
+          "registry_path": "audio/se/blackout",
+          "sha256": "48b9a7f1c7042699190a9e0f75acb7383e4206c5e0127a68390660ed4af74357",
+          "raw_size": 344188,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Book_Open",
+          "registry_path": "audio/se/book_open",
+          "sha256": "fe7d4d911bf2f8ce4b777e3264e89303fc280b07c90c550c20faa10a53826775",
+          "raw_size": 178176,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/CRIME",
+          "registry_path": "audio/se/crime",
+          "sha256": "070c4d318217d52c98a41b5108fe9098f7a4a2b2e67394572b10e7b876e28ee1",
+          "raw_size": 1196800,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/CloseBarDoor",
+          "registry_path": "audio/se/closebardoor",
+          "sha256": "5ffcdf27812f524d9c9204d463f0129cc7c8e9e1318e8e049205724927a2502d",
+          "raw_size": 588000,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/CloseFamDoor",
+          "registry_path": "audio/se/closefamdoor",
+          "sha256": "8512a639106e4041324b610efe19087423364f61658ee1da8f71477af5484b7c",
+          "raw_size": 192000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Cointoss",
+          "registry_path": "audio/se/cointoss",
+          "sha256": "b040cf8ccd6f52afaf4dd71b8b78e568129b7d433fa33b040ea0aed4aeb5f537",
+          "raw_size": 307896,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Drinking",
+          "registry_path": "audio/se/drinking",
+          "sha256": "1cd947037d7a7c5a7ce1a4195a3a2f8d556ec585eeff85b37ca88bebdc1d8cfe",
+          "raw_size": 76276,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_090_020_SE_1",
+          "registry_path": "audio/se/eve_090_020_se_1",
+          "sha256": "676308babe623fee6dd7373091fd0ec967dd292dd63ab827d2eebfba1c432c84",
+          "raw_size": 158300,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_090_020_SE_2",
+          "registry_path": "audio/se/eve_090_020_se_2",
+          "sha256": "6732cdf6f5778d7bb30e30065707954a7225f526bcb78d5299835230b46f392a",
+          "raw_size": 174004,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_090_030_SE_BLACK",
+          "registry_path": "audio/se/eve_090_030_se_black",
+          "sha256": "2a47e9d38816cc5f9be9ba44a073d71a085607d9e074cad005bdc3123ca4f0e1",
+          "raw_size": 193536,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_240_SE_KEYGLOW",
+          "registry_path": "audio/se/eve_240_se_keyglow",
+          "sha256": "70d268d94ac21ce3f50feec301965ed075135fc6c68029af2cf72ac1efbe2e03",
+          "raw_size": 679088,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_END09_SE_KEY1",
+          "registry_path": "audio/se/eve_end09_se_key1",
+          "sha256": "365422e17fa7734c08467d07713067d008a4b5bedf0cfbf81a94a55e9c99c15e",
+          "raw_size": 672000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_END09_SE_KEY2",
+          "registry_path": "audio/se/eve_end09_se_key2",
+          "sha256": "42856818333f78ff0477cc26b5b779c3b43ae79d5bad4037b849363a026d93e7",
+          "raw_size": 672000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_END09_SE_KEY3",
+          "registry_path": "audio/se/eve_end09_se_key3",
+          "sha256": "32c0539487e891cfcf00235df9d371a9b7548cd4b01971e132fc397ca741802e",
+          "raw_size": 672000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/EVE_END09_SE_NOISE",
+          "registry_path": "audio/se/eve_end09_se_noise",
+          "sha256": "2ae3c44948804c2c782d97218a9e4a7b9905c592f881d8de886e19555055168d",
+          "raw_size": 381832,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/FamPunch",
+          "registry_path": "audio/se/fampunch",
+          "sha256": "71eb038f4715728c37100b6bd1040f704e84340906d244ada9e6a186628083a1",
+          "raw_size": 157760,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/JustLocked",
+          "registry_path": "audio/se/justlocked",
+          "sha256": "45635ae54750632e36ad6dbbad82d90628c9bcb1b0a3e9a19b84e2ce7a73258d",
+          "raw_size": 238140,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/KeyPuke",
+          "registry_path": "audio/se/keypuke",
+          "sha256": "ac9038733bf24c381222b220af9df4d5e4a9022b42777c3ad4e041020029b1f7",
+          "raw_size": 658468,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/KeyReveal",
+          "registry_path": "audio/se/keyreveal",
+          "sha256": "7e2a503c9045416d4883a9360b1a5e1bced7af1c27793b7ebf137941581f10aa",
+          "raw_size": 286740,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Kiss",
+          "registry_path": "audio/se/kiss",
+          "sha256": "2ccac5a80282e64c7f9eebcd1c95a5fc3890598844a12321c45b771f1b81285e",
+          "raw_size": 24576,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/LEVEL4_OVERKILL_PUKE_SE",
+          "registry_path": "audio/se/level4_overkill_puke_se",
+          "sha256": "8138fe8829aa165b06f8a5856113ea9e6a51dc8ff43d2e564a3efedd80a8eb64",
+          "raw_size": 1056000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/LightOn",
+          "registry_path": "audio/se/lighton",
+          "sha256": "f5bfd584c28430f75957b0fc794a6a4475b58ae5ecfefeb2f9615ee73da74ee5",
+          "raw_size": 244588,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/OpenBarDoor_Entrance",
+          "registry_path": "audio/se/openbardoor_entrance",
+          "sha256": "a9de25c6823c9fb265ba11d524e46726ff701b4ed26ad89acea88afcaad24b8f",
+          "raw_size": 278920,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/OpenFamDoor",
+          "registry_path": "audio/se/openfamdoor",
+          "sha256": "7be665d2bdfe4c6a5269c14eca0de01c1d6188f75accef5bc73043c41a743ba6",
+          "raw_size": 288000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/OpenToiletDoor",
+          "registry_path": "audio/se/opentoiletdoor",
+          "sha256": "f02b4e2b356d4908b7ff5964e5116f6023f9f17020d8e25fcb491e1b69d0b526",
+          "raw_size": 478836,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/PlayerVomit",
+          "registry_path": "audio/se/playervomit",
+          "sha256": "e31e070425484fe3f13f82088c590def031113c56a8ef044acf7b9a0553d146e",
+          "raw_size": 677520,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Playerlimit",
+          "registry_path": "audio/se/playerlimit",
+          "sha256": "0659275a6cd834e92cce042a6e8533b069d80e061ac397afebc283a856deb53a",
+          "raw_size": 324000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/PutGlass",
+          "registry_path": "audio/se/putglass",
+          "sha256": "9b0fc09bbc7c1853a0645757aefe613175dce84cf877ac11f2925c1fae8d5dd9",
+          "raw_size": 96000,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/SealFemme",
+          "registry_path": "audio/se/sealfemme",
+          "sha256": "d0d593933af6a4765ebf651fc407939b1e4b9e1fa5122a1f5ecc398a552dbb54",
+          "raw_size": 270108,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/SitDown",
+          "registry_path": "audio/se/sitdown",
+          "sha256": "7562f0f4455cd7f3c6eb1cdf1c828339ea2d626288ebba9cd7b39e94369da0cc",
+          "raw_size": 243712,
+          "priority": 16,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Soul_Confess",
+          "registry_path": "audio/se/soul_confess",
+          "sha256": "fdb390577dbd673452dda286bc43822693c8a5c4c6c35a6ae5c392875351d9da",
+          "raw_size": 479560,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Soul_Gain",
+          "registry_path": "audio/se/soul_gain",
+          "sha256": "54faf958da922954a0d3f2fd8a20b4ef7352395b1e609f2b3560722a9371d4bf",
+          "raw_size": 357896,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/TOILET_STAIRS",
+          "registry_path": "audio/se/toilet_stairs",
+          "sha256": "dc782161e0293c8af653702d1f6c997c12c6f011ad1a05e3d6da722ebea687cf",
+          "raw_size": 888000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/T_PLAYER_PUKEYKISS_A_SE",
+          "registry_path": "audio/se/t_player_pukeykiss_a_se",
+          "sha256": "f96682e89ce2e3701283cbd04e1fca0972e6cbfe6cdd36c9b87f09cff2122fd8",
+          "raw_size": 2352000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/T_PRERENDER_PAINFUL",
+          "registry_path": "audio/se/t_prerender_painful",
+          "sha256": "3f5ae16d54b4fc9f2c72285fa93b14748af15841ecac1855818fd08b0012add6",
+          "raw_size": 1926400,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/T_PRERENDER_PUKEY",
+          "registry_path": "audio/se/t_prerender_pukey",
+          "sha256": "76fe4a3c38a3ab5b128b450fd6c3f7c20a895551cec7ff247ff0a742aa5a0d07",
+          "raw_size": 448004,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/T_PRERENDER_PUKEY_CORRIDO",
+          "registry_path": "audio/se/t_prerender_pukey_corrido",
+          "sha256": "d70fd8effe8703e5c54c9987f6610a5fa794c7ac1f124cca0c2890efa82cb48f",
+          "raw_size": 448004,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/T_PRERENDER_TOILET_STAIRS_DEATH",
+          "registry_path": "audio/se/t_prerender_toilet_stairs_death",
+          "sha256": "8a56c992d8904a93f9b77a666ce399c8a7cbc958fa252ab6ffa8a0933281deea",
+          "raw_size": 1728000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/TrickCardVanish",
+          "registry_path": "audio/se/trickcardvanish",
+          "sha256": "3332e4d106d9a6fe68fa57087d2d9458958a58a7144e39ecc4dbfc07083ff1da",
+          "raw_size": 192000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_Bell",
+          "registry_path": "audio/se/trick_bell",
+          "sha256": "adf3cc42f01967eefe4656e485290a839296271fc8aafa0c4fa9b7caa1eaaab8",
+          "raw_size": 648000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_DemonBlessing",
+          "registry_path": "audio/se/trick_demonblessing",
+          "sha256": "5d13c5a8c3f9ba23df6203205f814ef285d9914293d9870bb38af7d84134b557",
+          "raw_size": 984188,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_Doping",
+          "registry_path": "audio/se/trick_doping",
+          "sha256": "20a18606c6ac55cff332d5edea631bb8a4d69f690f9ff57102ce86f62a798e28",
+          "raw_size": 800004,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_Hammer",
+          "registry_path": "audio/se/trick_hammer",
+          "sha256": "6f1c86cfa53b334c613da687be5448d8d6807db3fc61da2719121c175ed4994b",
+          "raw_size": 656248,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_IcePick",
+          "registry_path": "audio/se/trick_icepick",
+          "sha256": "9f4cb41deddba7e23c2df9c096245ee69c579f996e86e243f89d64b190a6b8b0",
+          "raw_size": 648000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_Lighter",
+          "registry_path": "audio/se/trick_lighter",
+          "sha256": "a56bdf57b6db416eca4d63b54d8507477fa91b25d311ebfb7832e3a5fbe6a23d",
+          "raw_size": 648000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_MadnessBell_Fail",
+          "registry_path": "audio/se/trick_madnessbell_fail",
+          "sha256": "a7bc34dcded9913c2de5ce9871cabb7eeda5a35ac00b46fc2a0dfa94f6e40db5",
+          "raw_size": 402508,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_ResetShot",
+          "registry_path": "audio/se/trick_resetshot",
+          "sha256": "8e1ef9ba4456930807f33df80c1e6bf4d09e3a2485ec3ae907685e9d5bc56f3b",
+          "raw_size": 1144000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/Trick_TwoHand",
+          "registry_path": "audio/se/trick_twohand",
+          "sha256": "a90ff296a25e4b6ceeaef021546f862a807862d8d63bf21285feca1873aeb182",
+          "raw_size": 1144000,
+          "priority": 64,
+          "ok": true
+        },
+        {
+          "asset_id": "se/UnlockBarDoor",
+          "registry_path": "audio/se/unlockbardoor",
+          "sha256": "48baa770fa80a9c622e85e5d765e96781fd455b8fe71934946e168f24e5385cd",
+          "raw_size": 195060,
+          "priority": 64,
+          "ok": true
+        }
+      ],
+      "table_wave_missing": [],
+      "fragment_note_bad": [],
+      "fragment_field_mismatch_count": 0,
+      "fragment_field_mismatch_samples": [],
+      "pkg_catalog_field_mismatch_count": 0,
+      "pkg_catalog_field_mismatch_samples": [],
+      "config_vs_manifest_asset_mismatch_count": 0,
+      "config_vs_manifest_asset_mismatch_samples": [],
+      "cue_key_missing_in_config": [],
+      "cue_config_mismatch_count": 0,
+      "cue_config_mismatch_samples": [],
+      "cue_config_extra": [],
+      "table_scripts_in_manifest_cues": 50,
+      "analysis_sound_cues": [
+        "SC_MainGame_Board_Count_Down",
+        "SC_MainGame_Board_Count_Up",
+        "SC_MainGame_Serach_FootStep",
+        "SC_bgm010_Once",
+        "SC_bgm210_Once"
+      ],
+      "analysis_sound_cues_present_in_manifest": [
+        "SC_MainGame_Board_Count_Down",
+        "SC_MainGame_Board_Count_Up",
+        "SC_MainGame_Serach_FootStep",
+        "SC_bgm010_Once",
+        "SC_bgm210_Once"
+      ],
+      "metadata_mismatch_count": 4,
+      "metadata_mismatches": [
+        {
+          "asset_id": "se/EVE_END09_SE_NOISE",
+          "differing_keys": {
+            "loop": {
+              "catalog": false,
+              "pkg_manifest": true
+            }
+          }
+        },
+        {
+          "asset_id": "se/Footstep_Outside",
+          "differing_keys": {
+            "loop": {
+              "catalog": false,
+              "pkg_manifest": true
+            }
+          }
+        },
+        {
+          "asset_id": "se/T_PRERENDER_PAINFUL",
+          "differing_keys": {
+            "loop": {
+              "catalog": false,
+              "pkg_manifest": true
+            }
+          }
+        },
+        {
+          "asset_id": "se/TextType_SOUL",
+          "differing_keys": {
+            "loop": {
+              "catalog": false,
+              "pkg_manifest": true
+            }
+          }
+        }
+      ],
+      "metadata_mismatches_on_table_wave_assets": [
+        {
+          "asset_id": "se/EVE_END09_SE_NOISE",
+          "differing_keys": {
+            "loop": {
+              "catalog": false,
+              "pkg_manifest": true
+            }
+          }
+        },
+        {
+          "asset_id": "se/T_PRERENDER_PAINFUL",
+          "differing_keys": {
+            "loop": {
+              "catalog": false,
+              "pkg_manifest": true
+            }
+          }
+        }
+      ],
+      "table_entries_with_loop_true": [
+        {
+          "script": "CS_Battle_Win",
+          "export_index": 45,
+          "cue": "bgm/bgm130",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_000_00",
+          "export_index": 15,
+          "cue": "bgm/bgm010",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_000_00",
+          "export_index": 16,
+          "cue": "bgm/bgm070",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_000_01",
+          "export_index": 34,
+          "cue": "bgm/bgm150_2",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_010_00",
+          "export_index": 15,
+          "cue": "bgm/bgm130",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_020_00",
+          "export_index": 16,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_090_00",
+          "export_index": 21,
+          "cue": "bgm/bgm110",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_100_00",
+          "export_index": 9,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_120_00",
+          "export_index": 27,
+          "cue": "bgm/bgm180",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_120_00",
+          "export_index": 26,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_200_00",
+          "export_index": 28,
+          "cue": "se/T_PRERENDER_PAINFUL",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_220_00",
+          "export_index": 22,
+          "cue": "bgm/bgm190",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_230_00",
+          "export_index": 27,
+          "cue": "bgm/bgm190",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_CHALLENGE_100_00",
+          "export_index": 19,
+          "cue": "bgm/bgm170",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END02_00",
+          "export_index": 39,
+          "cue": "bgm/bgm160",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "export_index": 19,
+          "cue": "bgm/bgm160",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "export_index": 20,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END05_00",
+          "export_index": 8,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END06_00",
+          "export_index": 10,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END07_01",
+          "export_index": 17,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END08_00",
+          "export_index": 23,
+          "cue": "bgm/bgm200",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END09_00",
+          "export_index": 20,
+          "cue": "se/EVE_END09_SE_NOISE",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END09_00",
+          "export_index": 24,
+          "cue": "se/EVE_END09_SE_NOISE",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END10_00",
+          "export_index": 29,
+          "cue": "bgm/bgm170",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_EVENT_END10_00",
+          "export_index": 31,
+          "cue": "bgm/bgm210",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_Search_DoorToBar",
+          "export_index": 14,
+          "cue": "bgm/bgm070",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_Search_Painting_Bar",
+          "export_index": 13,
+          "cue": "bgm/bgm160",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_Search_Painting_FamRoom",
+          "export_index": 15,
+          "cue": "bgm/bgm160",
+          "cue_loop": true
+        },
+        {
+          "script": "CS_Search_Painting_FamRoom",
+          "export_index": 16,
+          "cue": "bgm/bgm110",
+          "cue_loop": true
+        }
+      ],
+      "raw_playse_loop_true_properties": [
+        {
+          "script": "CS_EVENT_200_00",
+          "export_index": 28,
+          "path": "/Game/Bacchus/Audio/SE/T_PRERENDER_PAINFUL",
+          "class": "PlaySE"
+        },
+        {
+          "script": "CS_EVENT_END02_00",
+          "export_index": 47,
+          "path": "/Game/Bacchus/Audio/SE/Footstep_Outside",
+          "class": "PlaySE"
+        },
+        {
+          "script": "CS_EVENT_END09_00",
+          "export_index": 20,
+          "path": "/Game/Bacchus/Audio/SE/EVE_END09_SE_NOISE",
+          "class": "PlaySE"
+        },
+        {
+          "script": "CS_EVENT_END09_00",
+          "export_index": 24,
+          "path": "/Game/Bacchus/Audio/SE/EVE_END09_SE_NOISE",
+          "class": "PlaySE"
+        }
+      ],
+      "pack_checks": [
+        {
+          "id": "audio",
+          "path": "packs/audio.dgpack",
+          "bytes": 5059540,
+          "sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+          "manifest_bytes": 5059540,
+          "manifest_sha256": "cb812ca77c894fc3525578a0a7b2d17a96c6a6a5e5135c81b88bbdd3c6240fc6",
+          "matches_manifest": true
+        },
+        {
+          "id": "audio_bgm",
+          "path": "packs/audio_bgm.dgpack",
+          "bytes": 566989288,
+          "sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+          "manifest_bytes": 566989288,
+          "manifest_sha256": "c3efdc891d4a4c15148b5487419d802f7d66fe2dba69840fd67f4dc3a4d8c378",
+          "matches_manifest": true
+        },
+        {
+          "id": "audio_se",
+          "path": "packs/audio_se.dgpack",
+          "bytes": 59436256,
+          "sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+          "manifest_bytes": 59436256,
+          "manifest_sha256": "c742602eee4fd0e4bc6a0420fbaf94dafe388a83200af3d543b3e5186c9d2b48",
+          "matches_manifest": true
+        },
+        {
+          "id": "audio_voice",
+          "path": "packs/audio_voice.dgpack",
+          "bytes": 358782048,
+          "sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+          "manifest_bytes": 358782048,
+          "manifest_sha256": "fa7deddff917ab4554c27e6ef12089dfa5fca0b8acf1e8151772e3777296f3db",
+          "matches_manifest": true
+        }
+      ],
+      "pack_slices_checked": 890,
+      "pack_slice_bytes": 988820236,
+      "pack_slice_failure_count": 0,
+      "pack_slice_failure_samples": [],
+      "table_wave_slice_failures": []
+    },
+    "dispatch_coverage": {
+      "verdict": "PASS",
+      "distinct_dispatched_scripts": 17,
+      "table_covered_scripts": 5,
+      "no_table_scripts": 12,
+      "no_table_scripts_with_raw_direct_audio": 0,
+      "rows": [
+        {
+          "script": "CS_Battle_Bottle_Confirm",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Bottle_Wait_Select",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Cheers",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_FamRule_CutIn",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 5,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_FamRule_Suggest",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_GameOver",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Glass_Selected",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Glass_Wait_Select",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Judge_Start",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Lose",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 2,
+          "raw_nested_audio_objects": 3,
+          "table_entries": 2
+        },
+        {
+          "script": "CS_Battle_Start",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 1,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Trick_Select_End",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Trick_Wait_Select",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 0,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 0
+        },
+        {
+          "script": "CS_Battle_Win",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 1,
+          "raw_nested_audio_objects": 5,
+          "table_entries": 1
+        },
+        {
+          "script": "CS_EVENT_000_00",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 6,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 6
+        },
+        {
+          "script": "CS_EVENT_010_00",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 2,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 2
+        },
+        {
+          "script": "CS_EVENT_020_00",
+          "raw_asset": true,
+          "raw_direct_top_level_audio_objects": 3,
+          "raw_nested_audio_objects": 0,
+          "table_entries": 3
+        }
+      ]
+    },
+    "video_media": {
+      "verdict": "PASS",
+      "inputs": {
+        "video_inventory": {
+          "path": "analysis/video/video_inventory.json",
+          "bytes": 491557,
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+        },
+        "comic_movies": {
+          "path": "analysis/gameplay/extracted/ui/comic_movies.json",
+          "bytes": 8597,
+          "sha256": "0f487b3c9ab79b87b5c2295e1cabb87e3c93c34e041f59b46a049b7b09242ed6"
+        },
+        "staff_rolls": {
+          "path": "analysis/gameplay/extracted/ui/staff_rolls.json",
+          "bytes": 9748,
+          "sha256": "4f485ab9e2680c9533863df9bad2578411715d0b8ea6368607478ddc0e5895a4"
+        }
+      },
+      "inventory_movie_count": 85,
+      "raw_movie_command_links": 26,
+      "raw_movie_commands_by_class": {
+        "PlayFullscreenMovie": 9,
+        "PlayMovie": 13,
+        "PlaySkillMovie": 2,
+        "PreloadMovie": 2
+      },
+      "unresolved_movie_links_count": 0,
+      "unresolved_movie_links": [],
+      "distinct_linked_videos": 19,
+      "linked_video_names": [
+        "T_EVENT_010_090",
+        "T_EVENT_030_030",
+        "T_FAM_RULE_CUTIN",
+        "T_PLAYER_BLOODVOMIT_A",
+        "T_PLAYER_PRAY_SOUL_A",
+        "T_PLAYER_PUKEYKISS_A",
+        "T_PRERENDER_CORRIDO",
+        "T_PRERENDER_CRIME",
+        "T_PRERENDER_PAINFUL",
+        "T_PRERENDER_PUKEY",
+        "T_PRERENDER_PUKEY_CORRIDO",
+        "T_PRERENDER_PUNISHMENT",
+        "T_PRERENDER_TITLE",
+        "T_PRERENDER_TOILET_STAIRS",
+        "T_PRERENDER_TOILET_STAIRS_DEATH",
+        "T_SPECIALART_000",
+        "T_SPECIALART_010",
+        "T_SPECIALART_020",
+        "T_SPECIALART_030"
+      ],
+      "movie_links": [
+        {
+          "script": "CS_Battle_FamRule_CutIn",
+          "export_index": 2,
+          "class": "PlayFullscreenMovie",
+          "top_level": false,
+          "ref": "/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_FAM_RULE_CUTIN",
+          "category": "Fam",
+          "movie_package_path": "/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN",
+          "inventory_referrer_expected": "Bacchus/EventScript/Battle/CS_Battle_FamRule_CutIn.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604",
+          "inventory_source_bytes": 653707,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "3592f4097c38249726c718cc1683625483776a4c086aca0db0144d9f2d7ca116",
+          "pkg_output_sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Battle_Trick_PukeyKiss_AfterCheer",
+          "export_index": 0,
+          "class": "PlaySkillMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PLAYER_PUKEYKISS_A",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_PUKEYKISS_A",
+          "inventory_referrer_expected": "Bacchus/EventScript/Battle/CS_Battle_Trick_PukeyKiss_AfterCheer.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "e61e76d50eb8a04a90a7112c4eb8414617a6ec57aba0bad12ebf19082079493b",
+          "inventory_source_bytes": 13224699,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01",
+          "pkg_output_sha256": "0f14e83da445e415a26ebd26dd1949109f79292b8c6c7e898806dc2119f26a01",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": true
+        },
+        {
+          "script": "CS_EVENT_000_01",
+          "export_index": 41,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_EV010_090",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_EVENT_010_090",
+          "video_name": "T_EVENT_010_090",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+          "inventory_source_bytes": 1265876,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+          "pkg_output_sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_000_01",
+          "export_index": 52,
+          "class": "PreloadMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_EV010_090",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_EVENT_010_090",
+          "video_name": "T_EVENT_010_090",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+          "inventory_source_bytes": 1265876,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+          "pkg_output_sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_200_00",
+          "export_index": 25,
+          "class": "PlayFullscreenMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PRERENDER_PUKEY",
+          "category": "Event",
+          "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY",
+          "inventory_referrer_expected": "Bacchus/EventScript/Event/EVENT_200/CS_EVENT_200_00.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+          "inventory_source_bytes": 4305618,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+          "pkg_output_sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_200_00",
+          "export_index": 26,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Painful",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_Painful",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_PAINFUL",
+          "video_name": "T_PRERENDER_PAINFUL",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Painful.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+          "inventory_source_bytes": 21125210,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+          "pkg_output_sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END02_00",
+          "export_index": 41,
+          "class": "PlayMovie",
+          "top_level": false,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_Corrido",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_CORRIDO",
+          "video_name": "T_PRERENDER_CORRIDO",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+          "inventory_source_bytes": 6482153,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+          "pkg_output_sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END02_00",
+          "export_index": 42,
+          "class": "PlayMovie",
+          "top_level": false,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_Title",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_TITLE",
+          "video_name": "T_PRERENDER_TITLE",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+          "inventory_source_bytes": 3344485,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+          "pkg_output_sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END02_00",
+          "export_index": 43,
+          "class": "PlayMovie",
+          "top_level": false,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV030_030",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_EV030_030",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_EVENT_030_030",
+          "video_name": "T_EVENT_030_030",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV030_030.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "f2a1a415c49a8fa374258dfad5b0347a6622282258c2b10c7a1caa2e22acc04e",
+          "inventory_source_bytes": 2474057,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42",
+          "pkg_output_sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": true
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "export_index": 21,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_PlayerBloodVomit",
+          "comic_media_asset": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+          "video_name": "T_PLAYER_BLOODVOMIT_A",
+          "category": "Player",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "37360541f9bbad9d4b4218812f23fdff7a41800fd7e0c9dc4c7bde6da2941948",
+          "inventory_source_bytes": 1718512,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+          "pkg_output_sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": true
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "export_index": 22,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_Corrido",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_CORRIDO",
+          "video_name": "T_PRERENDER_CORRIDO",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+          "inventory_source_bytes": 6482153,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+          "pkg_output_sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "export_index": 23,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_PukeyCorrido",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO",
+          "video_name": "T_PRERENDER_PUKEY_CORRIDO",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+          "inventory_source_bytes": 4628199,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+          "pkg_output_sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END03_00",
+          "export_index": 26,
+          "class": "PreloadMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_PukeyCorrido",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO",
+          "video_name": "T_PRERENDER_PUKEY_CORRIDO",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+          "inventory_source_bytes": 4628199,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+          "pkg_output_sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END05_00",
+          "export_index": 9,
+          "class": "PlayFullscreenMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+          "category": "Event",
+          "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH",
+          "inventory_referrer_expected": "Bacchus/EventScript/Event/EVENT_END05/CS_EVENT_END05_00.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+          "inventory_source_bytes": 15337586,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+          "pkg_output_sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END07_00",
+          "export_index": 11,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_SpecialArt000",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_000",
+          "video_name": "T_SPECIALART_000",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+          "inventory_source_bytes": 6974345,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+          "pkg_output_sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_EVENT_END07_01",
+          "export_index": 18,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt030",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_SpecialArt030",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_030",
+          "video_name": "T_SPECIALART_030",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt030.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+          "inventory_source_bytes": 13557218,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+          "pkg_output_sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_AcquireSoul",
+          "export_index": 8,
+          "class": "PlaySkillMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PLAYER_PRAY_SOUL_A",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_PRAY_SOUL_A",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_AcquireSoul.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "dd2eabd41324c7f250d3bb143668d0b8a425355d6340034edf441aae56a68f14",
+          "inventory_source_bytes": 4340857,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "023c31befc673d42d9f5f1a43274287e06fe7be73d6fa29ad75c709a2ff06135",
+          "pkg_output_sha256": "023c31befc673d42d9f5f1a43274287e06fe7be73d6fa29ad75c709a2ff06135",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": true
+        },
+        {
+          "script": "CS_Search_DoorToBar",
+          "export_index": 23,
+          "class": "PlayFullscreenMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PRERENDER_TOILET_STAIRS",
+          "category": "Event",
+          "movie_package_path": "/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_DoorToBar.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+          "inventory_source_bytes": 8685704,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+          "pkg_output_sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_GetKey_Gold",
+          "export_index": 9,
+          "class": "PlayFullscreenMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PLAYER_BLOODVOMIT_A",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_GetKey_Gold.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "37360541f9bbad9d4b4218812f23fdff7a41800fd7e0c9dc4c7bde6da2941948",
+          "inventory_source_bytes": 1718512,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+          "pkg_output_sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": true
+        },
+        {
+          "script": "CS_Search_GetKey_Gold",
+          "export_index": 10,
+          "class": "PlayFullscreenMovie",
+          "top_level": false,
+          "ref": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PRERENDER_CRIME",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_GetKey_Gold.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+          "inventory_source_bytes": 11957809,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+          "pkg_output_sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_GetKey_Gold",
+          "export_index": 11,
+          "class": "PlayFullscreenMovie",
+          "top_level": false,
+          "ref": "/Game/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PRERENDER_PUNISHMENT",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_PUNISHMENT",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_GetKey_Gold.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+          "inventory_source_bytes": 11977261,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+          "pkg_output_sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_GetKey_Silver",
+          "export_index": 9,
+          "class": "PlayFullscreenMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PRERENDER_CRIME",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PRERENDER_CRIME",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_GetKey_Silver.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+          "inventory_source_bytes": 11957809,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+          "pkg_output_sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_GetKey_Silver",
+          "export_index": 10,
+          "class": "PlayFullscreenMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+          "resolution": "direct_movie_asset",
+          "video_name": "T_PLAYER_BLOODVOMIT_A",
+          "category": "Player",
+          "movie_package_path": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+          "inventory_referrer_expected": "Bacchus/EventScript/Search/CS_Search_GetKey_Silver.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "37360541f9bbad9d4b4218812f23fdff7a41800fd7e0c9dc4c7bde6da2941948",
+          "inventory_source_bytes": 1718512,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+          "pkg_output_sha256": "60fdcf1ac6a265773fc75f6a1f96d0b6ccddfeb446cf961842017610428d970c",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": true
+        },
+        {
+          "script": "CS_Search_Painting_Bar",
+          "export_index": 14,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt020",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_SpecialArt020",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_020",
+          "video_name": "T_SPECIALART_020",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt020.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+          "inventory_source_bytes": 11255570,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+          "pkg_output_sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_Painting_FamRoom",
+          "export_index": 17,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_SpecialArt000",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_000",
+          "video_name": "T_SPECIALART_000",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+          "inventory_source_bytes": 6974345,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+          "pkg_output_sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        },
+        {
+          "script": "CS_Search_Painting_Toilet",
+          "export_index": 17,
+          "class": "PlayMovie",
+          "top_level": true,
+          "ref": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt010",
+          "resolution": "comic_movie_chain",
+          "comic_name": "DA_ComicMovie_SpecialArt010",
+          "comic_media_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_010",
+          "video_name": "T_SPECIALART_010",
+          "category": "Event",
+          "inventory_referrer_expected": "Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt010.uasset",
+          "inventory_referrer_present": true,
+          "inventory_source_sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+          "inventory_source_bytes": 11856031,
+          "in_candidate_manifest": true,
+          "in_pkg_manifest": true,
+          "candidate_output_sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+          "pkg_output_sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39",
+          "pkg_output_file_ok": true,
+          "candidate_vs_pkg_output_same": false
+        }
+      ],
+      "stop_movie_command_count": 1,
+      "inventory_referrer_missing_count": 0,
+      "inventory_referrer_missing_samples": [],
+      "linked_videos_candidate_vs_pkg_output_diff_count": 15,
+      "linked_videos_candidate_vs_pkg_output_diff_names": [
+        "T_EVENT_010_090",
+        "T_FAM_RULE_CUTIN",
+        "T_PRERENDER_CORRIDO",
+        "T_PRERENDER_CRIME",
+        "T_PRERENDER_PAINFUL",
+        "T_PRERENDER_PUKEY",
+        "T_PRERENDER_PUKEY_CORRIDO",
+        "T_PRERENDER_PUNISHMENT",
+        "T_PRERENDER_TITLE",
+        "T_PRERENDER_TOILET_STAIRS",
+        "T_PRERENDER_TOILET_STAIRS_DEATH",
+        "T_SPECIALART_000",
+        "T_SPECIALART_010",
+        "T_SPECIALART_020",
+        "T_SPECIALART_030"
+      ],
+      "flipbook_commands": [
+        {
+          "script": "CS_Trick_MadnessBell_Reaction",
+          "export_index": 5,
+          "ref": "/Game/Bacchus/Art/Effect/TrickEffect/Animation/PF_TRICKEFFECT_CONFUSE_A",
+          "in_video_inventory": false,
+          "is_video_asset": false
+        }
+      ],
+      "skill_script_targets": [
+        {
+          "command_script": "CS_Battle_Trick_PukeyKiss_AfterCheer",
+          "export_index": 0,
+          "ref": "/Game/Bacchus/EventScript/Trick/CS_Trick_PukeyKiss",
+          "target_name": "CS_Trick_PukeyKiss",
+          "in_raw_scripts": true
+        }
+      ],
+      "comic_movie_assets": [
+        {
+          "name": "DA_ComicMovie_Corrido",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_CORRIDO",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_EV010_090",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV010_090",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_EVENT_010_090",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_EV030_030",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_EV030_030",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_EVENT_030_030",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_Painful",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Painful",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_PAINFUL",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_PlayerBloodVomit",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PlayerBloodVomit",
+          "media_source_asset": "/Game/Bacchus/Movie/Player/T_PLAYER_BLOODVOMIT_A",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_PukeyCorrido",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_PukeyCorrido",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_PUKEY_CORRIDO",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_SpecialArt000",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt000",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_000",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_SpecialArt010",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt010",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_010",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_SpecialArt020",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt020",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_020",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_SpecialArt030",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_SpecialArt030",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_SPECIALART_030",
+          "in_video_inventory": true
+        },
+        {
+          "name": "DA_ComicMovie_Title",
+          "asset": "/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Title",
+          "media_source_asset": "/Game/Bacchus/Movie/Event/T_PRERENDER_TITLE",
+          "in_video_inventory": true
+        }
+      ],
+      "staff_roll_assets": [
+        {
+          "name": "DA_StaffRoll",
+          "asset": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll",
+          "rows_table": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll",
+          "entries": 19,
+          "in_video_inventory": false
+        },
+        {
+          "name": "DA_StaffRoll_END020",
+          "asset": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+          "rows_table": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending",
+          "entries": 19,
+          "in_video_inventory": false
+        },
+        {
+          "name": "DA_StaffRoll_Ending",
+          "asset": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending",
+          "rows_table": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending",
+          "entries": 19,
+          "in_video_inventory": false
+        }
+      ],
+      "staff_roll_commands": [
+        {
+          "script": "CS_EVENT_END02_00",
+          "export_index": 52,
+          "ref": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_END020",
+          "staff_name": "DA_StaffRoll_END020",
+          "in_staff_rolls": true,
+          "rows_table": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending",
+          "has_movie_video_link": false
+        },
+        {
+          "script": "CS_EVENT_END10_00",
+          "export_index": 33,
+          "ref": "/Game/Bacchus/EventScript/StaffRoll/DA_StaffRoll_Ending",
+          "staff_name": "DA_StaffRoll_Ending",
+          "in_staff_rolls": true,
+          "rows_table": "/Game/Bacchus/EventScript/StaffRoll/DT_StaffRoll_Ending",
+          "has_movie_video_link": false
+        }
+      ],
+      "staff_roll_summary": {
+        "asset_count": 3,
+        "commands": 2,
+        "all_commands_resolved": true,
+        "any_movie_video_link": false,
+        "raw_asset_has_movie_path": false,
+        "verdict": "PASS"
+      },
+      "prepared_manifests": {
+        "candidate": {
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "bytes": 165744,
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "policy": "action",
+          "generated_utc": "2026-12-29T10:55:40Z",
+          "videos": 85,
+          "summary": {
+            "inputs": 85,
+            "outputs": 85,
+            "passed": 85,
+            "failed": 0,
+            "actions": {
+              "copy": 18,
+              "remux_faststart": 1,
+              "transcode": 66
+            },
+            "input_bytes": 484012981,
+            "output_bytes": 376766973,
+            "output_resolutions": {
+              "1280x720": 66,
+              "1320x600": 1,
+              "1920x1080": 18
+            },
+            "output_video_profiles": {
+              "High@L4.0": 66,
+              "High@L4.2": 17,
+              "Main@L3.1": 1,
+              "Main@L4.2": 1
+            },
+            "pack_digest_sha256": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+            "wall_seconds": 38.762
+          },
+          "digest_recomputed": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d",
+          "digest_matches": true
+        },
+        "pkg": {
+          "path": "movies/prepared_movies_manifest.json",
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+          "policy": "uniform720",
+          "generated_utc": "2026-12-31T23:57:58Z",
+          "videos": 85,
+          "summary": {
+            "inputs": 85,
+            "outputs": 85,
+            "passed": 85,
+            "failed": 0,
+            "actions": {
+              "transcode": 85
+            },
+            "input_bytes": 484012981,
+            "output_bytes": 118386369,
+            "output_resolutions": {
+              "1280x720": 85
+            },
+            "output_video_profiles": {
+              "High@L4.0": 85
+            },
+            "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+            "wall_seconds": 14.341
+          },
+          "digest_recomputed": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+          "digest_matches": true
+        },
+        "pkg_alias_files": {
+          "movies/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "analysis/video/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "assets/prepared_movies_manifest.json": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          }
+        },
+        "pkg_alias_files_identical": true,
+        "mapping_field_differences": [],
+        "mapping_identical_count": 85,
+        "input_object_mismatch_count": 0,
+        "output_sha256_equal_count": 66,
+        "output_sha256_diff_count": 19,
+        "output_sha256_diff_details": [
+          {
+            "filename": "T_EVENT_010_090.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+            "pkg_sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+            "candidate_bytes": 1265876,
+            "pkg_bytes": 129552,
+            "candidate_resolution": "1320x600",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_FAM_RULE_CUTIN.mp4",
+            "candidate_action": "remux_faststart",
+            "pkg_action": "transcode",
+            "candidate_sha256": "3592f4097c38249726c718cc1683625483776a4c086aca0db0144d9f2d7ca116",
+            "pkg_sha256": "727efba09d16524dfac9f49d299e2d5b47a8e45a3c87c3fc7f6aa1cd72d992ac",
+            "candidate_bytes": 653777,
+            "pkg_bytes": 100550,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_CORRIDO.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "748f7bb746c95422e0815ce1df9a5975ac3c1a7fff03ca495bd6ba9de1da4650",
+            "pkg_sha256": "6e5286eee15920128f3d9ddd886ede3552c607e594e8152d3fa3fcfcc72d88e3",
+            "candidate_bytes": 6482153,
+            "pkg_bytes": 452830,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_CRIME.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "beb29909f55c7ecdc560a2fc8ae71ad6e6e4909342264fdc96500a3f3122ec4d",
+            "pkg_sha256": "342642e5aa180a37eba675ca57de38941c19bccb5c5d821871e426b8f0125ecd",
+            "candidate_bytes": 11957809,
+            "pkg_bytes": 2360270,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_DOOR_OPEN.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "a5c596a9afea5a39257bd16f2add8b0bfb05121419f7ce87eedd17e761d73bcc",
+            "pkg_sha256": "ea25d428128f55f78d4d4a8c59b1cb5a6ef0c0e52cb25700c2fecf85f3eb31b6",
+            "candidate_bytes": 3223201,
+            "pkg_bytes": 424254,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_OP_EN.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+            "pkg_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+            "candidate_bytes": 83715183,
+            "pkg_bytes": 20567661,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_OP_JP.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+            "pkg_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+            "candidate_bytes": 83685215,
+            "pkg_bytes": 20693764,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_OP_SC.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+            "pkg_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+            "candidate_bytes": 53918832,
+            "pkg_bytes": 20171956,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_PAINFUL.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "1340b9d7fbf1937bc780cc4709266b699ba4a1d9e5315a9da69cf27a1c1b2cc4",
+            "pkg_sha256": "1dd796b1bcd66983b9a33a9e6c935a0830f105efb7999a3bdde8a74cc5885117",
+            "candidate_bytes": 21125210,
+            "pkg_bytes": 12888287,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_PUKEY.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "c53ab00dba65f1510b19f4580cc343e9ddf3451c00c564aafd367f60ad5d7717",
+            "pkg_sha256": "cecd59f28f7b3da589d58d7ae25d3db874bf812a6c543bba4d43468a68fe0ddd",
+            "candidate_bytes": 4305618,
+            "pkg_bytes": 702678,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_PUKEY_CORRIDO.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "49c3fc0f35199594c962414553f214bd77bb402a4e75908463a1c33c4ad51d1d",
+            "pkg_sha256": "d37095c4890efdf4fde5bd4b16829ab90bbd0cba9b42205633b611e56be20ca0",
+            "candidate_bytes": 4628199,
+            "pkg_bytes": 550855,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_PUNISHMENT.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "2558c247aa12f41fc0ed5a5aeebb44f3dca1993258ca958319afd0167ba0ce98",
+            "pkg_sha256": "fe325dba32b179e572ff77c048025d56bf957aa48751a1cb81d965cd719b5a74",
+            "candidate_bytes": 11977261,
+            "pkg_bytes": 3415819,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_TITLE.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "779cd44b41ca62ec63381e3955d6cfa5fc73f383bae8bc637a38bd6cfac630fc",
+            "pkg_sha256": "7a542f91eccf851758c3b8ab56c374a5adf64cff1065fa1fdec6ecc8b665380a",
+            "candidate_bytes": 3344485,
+            "pkg_bytes": 491570,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_TOILET_STAIRS.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "05781f159ea251257ec5e1e9b38f2c5264acf8ab35832f99ccefdc1af6888351",
+            "pkg_sha256": "62257e1967357393f8fcf05d54d03b262e6dc2bab58365e0e02d1e32250b43d9",
+            "candidate_bytes": 8685704,
+            "pkg_bytes": 1041513,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_PRERENDER_TOILET_STAIRS_DEATH.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7",
+            "pkg_sha256": "61da4e667b93d7765722bd84ef00c85048ceacf20083bc25800ce67620636b3b",
+            "candidate_bytes": 15337586,
+            "pkg_bytes": 1951820,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_SPECIALART_000.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7",
+            "pkg_sha256": "2444f0655b2c3b4c7f1bd308704e08d44ed8f262c7119453a3ec7aadc59d8b0c",
+            "candidate_bytes": 6974345,
+            "pkg_bytes": 2892366,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_SPECIALART_010.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "beb0d990c87c7f88661cc75b7b2e37adeb640210919fa5e875d166b69db332c9",
+            "pkg_sha256": "f467b5d12e614c3b80f961fbba8756dd6615c55ca5a7204f755b1180dedb2a39",
+            "candidate_bytes": 11856031,
+            "pkg_bytes": 3106015,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_SPECIALART_020.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "cb4b068a8b886f09a56cb8ef6ec5f49c32ec060ed40bb015fc6c0273325ed3e6",
+            "pkg_sha256": "247bd7ece15b27887a24d08a0b1a264e983f9ad0c930e1e47f0b6f2ed5010ebc",
+            "candidate_bytes": 11255570,
+            "pkg_bytes": 2658101,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          },
+          {
+            "filename": "T_SPECIALART_030.mp4",
+            "candidate_action": "copy",
+            "pkg_action": "transcode",
+            "candidate_sha256": "0325a1b54d84ca001fae7d7870f25f4f0e5523361a3f4b9dc54a1f00231ab5e7",
+            "pkg_sha256": "273cd6ac332fff641be6bc3829ff319046b157d32ee1381137b9859dfe2dba94",
+            "candidate_bytes": 13557218,
+            "pkg_bytes": 4968808,
+            "candidate_resolution": "1920x1080",
+            "pkg_resolution": "1280x720"
+          }
+        ],
+        "candidate_vs_pkg_policy_same": false,
+        "candidate_vs_pkg_manifest_verdict": "MISMATCH"
+      },
+      "pkg_movie_files": {
+        "manifest_videos": 85,
+        "movies_dir_verified": 85,
+        "assets_video_dir_verified": 85,
+        "failures": [],
+        "verdict": "PASS"
+      },
+      "pkg_assets_manifest_video": {
+        "entries": 85,
+        "verified": 85,
+        "mismatches": [],
+        "verdict": "PASS"
+      }
+    },
+    "boot_logo_media": {
+      "verdict": "PASS",
+      "default_language": "en",
+      "default_variant": "EN",
+      "movie_duration_seconds": 40.541667,
+      "movie_duration_ticks": 2433,
+      "variants": [
+        {
+          "variant": "EN",
+          "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+          "name": "T_PRERENDER_OP_EN",
+          "configured": {
+            "bytes": 83715183,
+            "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+            "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p",
+            "audio": "AAC-LC 48000 Hz stereo",
+            "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset"
+          },
+          "inventory": {
+            "present": true,
+            "name": "T_PRERENDER_OP_EN",
+            "category": "Logo",
+            "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+            "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+            "bytes": 83715183,
+            "sha_matches_config": true,
+            "bytes_match_config": true,
+            "relative_path_matches": true
+          },
+          "candidate_manifest_input_matches": true,
+          "pkg_manifest_input_matches": true,
+          "pkg_output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+          "pkg_output_bytes": 20567661,
+          "pkg_output_resolution": "1280x720",
+          "pkg_file_ok": true
+        },
+        {
+          "variant": "JP",
+          "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+          "name": "T_PRERENDER_OP_JP",
+          "configured": {
+            "bytes": 83685215,
+            "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+            "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p",
+            "audio": "AAC-LC 48000 Hz stereo",
+            "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset"
+          },
+          "inventory": {
+            "present": true,
+            "name": "T_PRERENDER_OP_JP",
+            "category": "Logo",
+            "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+            "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+            "bytes": 83685215,
+            "sha_matches_config": true,
+            "bytes_match_config": true,
+            "relative_path_matches": true
+          },
+          "candidate_manifest_input_matches": true,
+          "pkg_manifest_input_matches": true,
+          "pkg_output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+          "pkg_output_bytes": 20693764,
+          "pkg_output_resolution": "1280x720",
+          "pkg_file_ok": true
+        },
+        {
+          "variant": "SC",
+          "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+          "name": "T_PRERENDER_OP_SC",
+          "configured": {
+            "bytes": 53918832,
+            "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+            "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p",
+            "audio": "AAC-LC 48000 Hz stereo",
+            "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset"
+          },
+          "inventory": {
+            "present": true,
+            "name": "T_PRERENDER_OP_SC",
+            "category": "Logo",
+            "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+            "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+            "bytes": 53918832,
+            "sha_matches_config": true,
+            "bytes_match_config": true,
+            "relative_path_matches": true
+          },
+          "candidate_manifest_input_matches": true,
+          "pkg_manifest_input_matches": true,
+          "pkg_output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+          "pkg_output_bytes": 20171956,
+          "pkg_output_resolution": "1280x720",
+          "pkg_file_ok": true
+        }
+      ],
+      "fam_clip": {
+        "name": "T_FAM_STANDBY_A_TYPEC_07",
+        "relative_path": "Fam/T_FAM_STANDBY_A_TYPEC_07.mp4",
+        "configured_sha256": "b57ec5a2016607b621cbc5a67393239d507b7798499c686ae933e189ccb62550",
+        "configured_bytes": 445146,
+        "inventory_present": true,
+        "inventory_sha_matches": true,
+        "inventory_bytes_matches": true,
+        "candidate_manifest_input_matches": true,
+        "pkg_manifest_input_matches": true,
+        "pkg_output_sha256": "559eeef4c83c522a056c20b9fdbb8903ec073406e3c38515ba5e2598cf030100",
+        "pkg_file_ok": true
+      },
+      "trace_video_checks": [
+        {
+          "trace": "committed",
+          "verdict": "PASS",
+          "expected_asset": "T_PRERENDER_OP_EN",
+          "expected_duration_ticks": 2433,
+          "play": {
+            "action": "play",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "loop": false,
+            "tick": 56,
+            "type": "video"
+          },
+          "end": {
+            "action": "end",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "tick": 2489,
+            "type": "video"
+          },
+          "duration_formula": "ceil(40.541667 * 60) = 2433",
+          "end_equals_play_plus_duration": true
+        },
+        {
+          "trace": "fresh1",
+          "verdict": "PASS",
+          "expected_asset": "T_PRERENDER_OP_EN",
+          "expected_duration_ticks": 2433,
+          "play": {
+            "action": "play",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "loop": false,
+            "tick": 56,
+            "type": "video"
+          },
+          "end": {
+            "action": "end",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "tick": 2489,
+            "type": "video"
+          },
+          "duration_formula": "ceil(40.541667 * 60) = 2433",
+          "end_equals_play_plus_duration": true
+        },
+        {
+          "trace": "fresh2",
+          "verdict": "PASS",
+          "expected_asset": "T_PRERENDER_OP_EN",
+          "expected_duration_ticks": 2433,
+          "play": {
+            "action": "play",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "loop": false,
+            "tick": 56,
+            "type": "video"
+          },
+          "end": {
+            "action": "end",
+            "asset": "T_PRERENDER_OP_EN",
+            "duration_ticks": 2433,
+            "tick": 2489,
+            "type": "video"
+          },
+          "duration_formula": "ceil(40.541667 * 60) = 2433",
+          "end_equals_play_plus_duration": true
+        }
+      ]
+    },
+    "pkg_eboot_strings": {
+      "verdict": "PASS",
+      "file": {
+        "path": "eboot.bin",
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+      },
+      "expected_present": {
+        "/app0/movies/prepared_movies_manifest.json": {
+          "count": 1,
+          "ok": true
+        },
+        "/app0/assets/prepared_movies_manifest.json": {
+          "count": 1,
+          "ok": true
+        },
+        "/app0/prepared_movies_manifest.json": {
+          "count": 1,
+          "ok": true
+        },
+        "/analysis/video/prepared_movies_manifest.json": {
+          "count": 1,
+          "ok": true
+        },
+        "analysis/video/prepared_movies_manifest.json": {
+          "count": 2,
+          "ok": true
+        },
+        "/prepared_movies_manifest.json": {
+          "count": 6,
+          "ok": true
+        },
+        "data/audio/audio_cue_manifest.json": {
+          "count": 1,
+          "ok": true
+        },
+        "dgps4.audio_cue_manifest/v1": {
+          "count": 1,
+          "ok": true
+        },
+        "analysis/gameplay/story_bundle.json": {
+          "count": 1,
+          "ok": true
+        },
+        "BCS_ChobiCommand_PlaySE": {
+          "count": 1,
+          "ok": true
+        },
+        "BCS_ChobiCommand_PlayBGM": {
+          "count": 1,
+          "ok": true
+        },
+        "BCS_ChobiCommand_PlayFullscreenMovie": {
+          "count": 1,
+          "ok": true
+        },
+        "BCS_ChobiCommand_PlayMovie": {
+          "count": 1,
+          "ok": true
+        },
+        "BCS_ChobiCommand_PlayStaffRoll": {
+          "count": 1,
+          "ok": true
+        },
+        "story runtime is not loaded": {
+          "count": 1,
+          "ok": true
+        },
+        "script run faulted": {
+          "count": 1,
+          "ok": true
+        }
+      },
+      "expected_absent": {
+        "p20_av_cue_table": {
+          "count": 0,
+          "ok": true
+        },
+        "audio_catalog": {
+          "count": 0,
+          "ok": true
+        },
+        "script_metadata": {
+          "count": 0,
+          "ok": true
+        },
+        "movies/movie_": {
+          "count": 0,
+          "ok": true
+        },
+        "assets/video": {
+          "count": 0,
+          "ok": true
+        },
+        "audio_bgm.dgpack": {
+          "count": 0,
+          "ok": true
+        }
+      },
+      "note": "Static string scan only; PS4 runtime execution remains console-PENDING."
+    },
+    "pkg_vs_candidate_files": {
+      "files": [
+        {
+          "path": "data/audio/audio_cue_manifest.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 125487,
+            "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+          },
+          "pkg": {
+            "bytes": 125487,
+            "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+          },
+          "equal": true
+        },
+        {
+          "path": "data/audio/audio_catalog.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 532255,
+            "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+          },
+          "pkg": {
+            "bytes": 532255,
+            "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+          },
+          "equal": true
+        },
+        {
+          "path": "data/config/audio_cues.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 416091,
+            "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+          },
+          "pkg": {
+            "bytes": 416091,
+            "sha256": "ae35f9d0b7a079b95b5d59064d9eaa158209938b4bf5273310e4dcf28905a730"
+          },
+          "equal": true
+        },
+        {
+          "path": "data/config/boot_config.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 43321,
+            "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+          },
+          "pkg": {
+            "bytes": 43321,
+            "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+          },
+          "equal": true
+        },
+        {
+          "path": "analysis/gameplay/story_bundle.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 3475630,
+            "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+          },
+          "pkg": {
+            "bytes": 3475630,
+            "sha256": "07185bc0632f4bceee3849624b2385bfb8a5233f96ec7f51a8c7437f9c444e70"
+          },
+          "equal": true
+        },
+        {
+          "path": "analysis/video/video_inventory.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 491557,
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+          },
+          "pkg": {
+            "bytes": 491557,
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+          },
+          "equal": true
+        },
+        {
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+          },
+          "pkg": {
+            "bytes": 292017,
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+          },
+          "equal": false,
+          "json_diff_key_count_sample": 30,
+          "json_diff_paths_sample": [
+            "/generated_utc",
+            "/output/out_dir",
+            "/policy",
+            "/recipe/regenerated_from",
+            "/recipe/uniform720_escalated_contract",
+            "/summary/actions/copy",
+            "/summary/actions/remux_faststart",
+            "/summary/actions/transcode",
+            "/summary/checks/no_ctts_ok",
+            "/summary/output_bytes",
+            "/summary/output_ratio",
+            "/summary/output_resolutions/1280x720",
+            "/summary/output_resolutions/1320x600",
+            "/summary/output_resolutions/1920x1080",
+            "/summary/output_video_profiles/High@L4.0"
+          ]
+        },
+        {
+          "path": "data/gameplay/script_metadata.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 379214,
+            "sha256": "d61284d3809d052d57c6eeac11cf62a8cdd6a7a4fc97e0c2e18a59dbc135c6f3"
+          },
+          "pkg": {
+            "bytes": 379214,
+            "sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b"
+          },
+          "equal": false,
+          "json_diff_key_count_sample": 2,
+          "json_diff_paths_sample": [
+            "/source/censusSha256",
+            "/source/extractedIndexSha256"
+          ]
+        },
+        {
+          "path": "data/gameplay/audio_metadata.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 578734,
+            "sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c"
+          },
+          "pkg": {
+            "bytes": 578734,
+            "sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+          },
+          "equal": false,
+          "json_diff_key_count_sample": 2,
+          "json_diff_paths_sample": [
+            "/source/censusSha256",
+            "/source/extractedIndexSha256"
+          ]
+        },
+        {
+          "path": "data/gameplay/fam_animations.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 67610,
+            "sha256": "36dde1345a0e6d7804ed42e747b7de2383e4443e6b6645fc20072ce719bd49a5"
+          },
+          "pkg": {
+            "bytes": 67610,
+            "sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2"
+          },
+          "equal": false,
+          "json_diff_key_count_sample": 2,
+          "json_diff_paths_sample": [
+            "/source/censusSha256",
+            "/source/extractedIndexSha256"
+          ]
+        },
+        {
+          "path": "data/gameplay/index.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 13794,
+            "sha256": "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb"
+          },
+          "pkg": {
+            "bytes": 13794,
+            "sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686"
+          },
+          "equal": false,
+          "json_diff_key_count_sample": 26,
+          "json_diff_paths_sample": [
+            "/datasets[0]/sha256",
+            "/datasets[1]/sha256",
+            "/datasets[2]/sha256",
+            "/datasets[3]/sha256",
+            "/datasets[4]/sha256",
+            "/datasets[5]/sha256",
+            "/datasets[6]/sha256",
+            "/datasets[7]/sha256",
+            "/datasets[8]/sha256",
+            "/datasets[9]/sha256",
+            "/datasets[10]/sha256",
+            "/datasets[11]/sha256",
+            "/datasets[12]/sha256",
+            "/datasets[13]/sha256",
+            "/datasets[14]/sha256"
+          ]
+        },
+        {
+          "path": "data/gameplay/r03_bundle.json",
+          "candidate_exists": true,
+          "pkg_exists": true,
+          "candidate": {
+            "bytes": 364372,
+            "sha256": "ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8"
+          },
+          "pkg": {
+            "bytes": 364372,
+            "sha256": "ac94e0f7ea11d323609e6e1d33f49d458de65aca478de3671812e2a5c91cf8c8"
+          },
+          "equal": true
+        }
+      ],
+      "recovery_artifacts": [
+        {
+          "path": "analysis/parity/p20_av_cue_table.json",
+          "candidate_exists": true,
+          "candidate": {
+            "bytes": 25213,
+            "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
+          },
+          "pkg_exists": false
+        },
+        {
+          "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+          "candidate_exists": true,
+          "candidate": {
+            "bytes": 99102,
+            "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+          },
+          "pkg_exists": false
+        },
+        {
+          "path": "analysis/parity/p20_trace_golden.json",
+          "candidate_exists": true,
+          "candidate": {
+            "bytes": 2595,
+            "sha256": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76"
+          },
+          "pkg_exists": false
+        },
+        {
+          "path": "analysis/gameplay/av_cues_recovered.json",
+          "candidate_exists": false,
+          "candidate": null,
+          "pkg_exists": false
+        }
+      ],
+      "equal_paths": [
+        "data/audio/audio_cue_manifest.json",
+        "data/audio/audio_catalog.json",
+        "data/config/audio_cues.json",
+        "data/config/boot_config.json",
+        "analysis/gameplay/story_bundle.json",
+        "analysis/video/video_inventory.json",
+        "data/gameplay/r03_bundle.json"
+      ],
+      "differing_paths": [
+        "analysis/video/prepared_movies_manifest.json",
+        "data/gameplay/script_metadata.json",
+        "data/gameplay/audio_metadata.json",
+        "data/gameplay/fam_animations.json",
+        "data/gameplay/index.json"
+      ],
+      "missing_in_pkg": [],
+      "missing_in_candidate": []
+    },
+    "pkg_vs_candidate_core_equal": {
+      "data/audio/audio_cue_manifest.json": true,
+      "data/audio/audio_catalog.json": true,
+      "data/config/audio_cues.json": true,
+      "data/config/boot_config.json": true,
+      "analysis/gameplay/story_bundle.json": true,
+      "analysis/video/video_inventory.json": true
+    },
+    "original_exe": {
+      "file_basename": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "table_source_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "matches_table_source_exe": true,
+      "verify_json_file": {
+        "bytes": 51962,
+        "sha256": "e591dcc4713bd4650b56dd5e463df0198d0fdc89532bb7f44ca18036391d6557"
+      },
+      "verify_json": {
+        "schema": "dgps4.av-cues-exe-verification/1",
+        "tool": "tools/gameplay/verify_av_cues_exe.py",
+        "passed": true,
+        "failures": [],
+        "summary": {
+          "commands_checked": 42,
+          "commands_failed": 0,
+          "commands_passed": 42,
+          "ctor_fields_checked": 130,
+          "failed_checks": 0,
+          "pdata_ctor_and_exec_matches": 42,
+          "total_checks": 386,
+          "vtable_slot_0x2a0_matches": 42
+        }
+      },
+      "verdict": "PASS"
+    }
+  }
+}
