@@ -835,3 +835,140 @@ all run 2027-01-01 UTC; artifacts under `C:\dgps4-a47\work\fix05`):
    verification (no toolchain/console on agent-47 RDP); no claims of console PASS are
    made here. a42 `75ef9698` is redundant with a44 `58eb89f8` for wrapper fixes (only
    its evidence logs are unique).
+
+## Round 5 (2027-01-01, fresh RDP after round-4 provider free-limit): integrated candidate host + Orbis closure
+
+### Round 5 summary
+
+Round-4 scratch dirs (`wt-a47-r4*`, deps, OpenOrbis) were not restored after the RDP
+replacement, so I rebuilt the whole toolchain and re-verified the **fully integrated
+candidate** from origin on this fresh RDP: `agent-2/help-fix05` @ `50a60f91` (owner
+`58eb89f8` + a50 `9bf32356` + a33 `b275d472` + a43 `fbdaa15a`) merged with
+`agent-39/help-fix05` @ `6dc34488` (movie command routing) as merge commit
+`23eab0b6c73f28cd9cfb57156515764f7dc6727b` (branch `a47/r5-dryrun`, tree
+`28b90261...`). Only conflict: `tests/ps4_app/CMakeLists.txt` (kept both a33
+`dg_ps4_boot_logo_present_tests` and a39 `dg_ps4_movie_command_routing_tests`).
+Source tree is identical to agent-16's independent merge `923f2ab5`/`2883ee6d`
+(`git diff 923f2ab5 23eab0b6` shows only a16's 7 report/evidence files).
+
+Results on the merged candidate (all reproduced in this session, evidence in
+`reports/evidence/fix05/agent47-r5/`):
+
+- **Host clean build (MinGW g++ 14.2.0, Ninja, Release, 284/284 rc=0)** with
+  `DG_VIDEO_ENABLE_OPENH264=ON` (host `libdg_openh264.a` 586,634 B sha256
+  `a3fe5980...`), `DG_VIDEO_ENABLE_AAC=ON` (host `libdg_aac.a` 1,241,074 B sha256
+  `0e28f4d5...`), `DG_VIDEO_ENABLE_FFMPEG=OFF`. Configure log confirms both real
+  decoders enabled.
+- **All 14 host suites rc=0** (details/excerpts in evidence):
+  `dg_video_tests` 1117 checks; `dg_movie_audio_tests` 2755 (real goldens logo
+  1,946,000 frames sha `4a828b2f...`, movie0 52,000 frames sha `6c723ebf...`,
+  A/V sync ticks=2433 audio_driven=2433 max_drift=0.006000 s);
+  `dg_movie_audio_source_tests` 13316 (originals 85 movies = 84 AAC + 1 no-audio,
+  16,642 AUs, 16,916,800 frames, 333 seeks, logo PCM `ca3949c3...`);
+  `dg_movie_audio_runtime_tests` 35 (7602 blocks, 1,946,112 hw frames, 1,946,000
+  pcm frames, 0 mismatches); `dg_movie_audio_playback_tests` 9721 (logo originals
+  `ca3949c3...`); `dg_runtime_tests` 6694 checks / 0 failures
+  (`pack_digest=0ad3fad8...`); `dg_ps4_video_presentation_tests` 683;
+  `dg_ps4_boot_logo_video_tests` 168 (real original logo backend
+  `ps4-openh264-software-decode` 1920x1080 24fps 973 frames presented=973,
+  frame0 RGBA sha `32731f4b...`, last `d7489c5f...`); `dg_ps4_boot_logo_present_tests`
+  126 (fake + real logo presents=2433, mid 2304/2304 nonblack, final 0/2304);
+  `dg_video_ps4_tests` 4837; `dg_ps4_movie_command_routing_tests` 799;
+  `dg_ps4_runtime_engine_tests` PASS; `dg_story_tests` 19/19;
+  `dg_ps4_app_tests` all checks passed.
+- **Original-media coverage on the integrated stack:** `dg_video_ps4_tests` decoded
+  all 85 originals with OpenH264 (`original-movies: movies=85 failed_movies=0
+  bframe_movies=1 frames_decoded=1665 elapsed_ms=100293`), including the only
+  B-frame/ctts original movie 0 `Event/T_EVENT_010_090.mp4` (1320x600, 24 fps,
+  26 frames, `f0=0xdd4fc70aaa728fe8`, `full=0x47b702bb299c8aed`), and decoded all
+  84 AAC tracks with FDK-AAC (`aac-original-movies: with_audio=84 without_audio=1
+  failed=0 access_units=16642 pcm_frames=16916800`). `dg_ps4_movie_command_routing_tests`
+  ran recovered EventScript scripts through `RuntimeEngine` + `MoviePresentationService`
+  + real `VideoService` + OpenH264 on originals: `CS_Battle_FamRule_CutIn` 42
+  ticks/presented/uploads, 41 last frame, auto-stop=1, ends=1;
+  `CS_EVENT_END05_00` 270 ticks, wait_fullscreen_movie suspended and resumed
+  (`wait_ticks=270`, `wait_resumes=1`, `finished=2`); `CS_Search_FamRoomDocuments`
+  144 ticks, last_frame=143, routed_delta=6, unrouted_delta=20; 11 comic aliases
+  match `comic_movies.json` sha `0f487b3c...`.
+- **Real PS4 Orbis build of the integrated candidate (GNM=ON + OpenH264 + FDK-AAC)**
+  `scripts/ps4/ci/build-ps4-runtime.sh` rc=0 on OpenOrbis v0.5.4 + clang 20.1.8,
+  7 GNM `.sb` shaders validated, `pkg_validate` 28/28 OK, `SHA256SUMS.txt` re-checked:
+  - `drunken_goddess.elf` 10,182,648 B sha256
+    `3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101`
+    (+40,152 B vs a2's pre-routing ELF `91a2b605...` 10,142,496 B);
+  - `drunken_goddess.oelf` 10,433,192 B `dab302387e16d24d417e27856400e9c7f97b235a88bb4db26cefbeae0365eec4`;
+    `drunken_goddess.eboot.bin` 8,364,176 B `51c09f777b2f5c0215bea072ea98d591778a35a217ae5fdd04e9817b13bfdc64`;
+    `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` 10,944,512 B
+    `4e7cf262c287a1d9d8fa666253edb807a19cf1eea4f01d52e2d159ab0a0fa9d0`;
+  - `libdg_openh264_orbis.a` `b6b52ad1...`, `libdg_aac_orbis.a` `20f965bc...`,
+    `libopengnm.a` `fd82adff...` identical to a2; shader manifest sha `8cfd506e...`;
+    locally built `opengnm-psbc.exe` 91,374,197 B sha `4a0fe8c2...` differs from
+    a2's `a73f7559...` (host build non-reproducibility, same size class; not a
+    source regression - the shaders/manifest are validated).
+- **Independent ELF static closure on the new ELF** (`llvm-nm`/`llvm-objdump`):
+  18 direct call xrefs into the static decode libraries (WelsCreateDecoder 1,
+  WelsDestroyDecoder 3, aacDecoder_Open 1, SetParam 1, ConfigRaw 1, Fill 2,
+  DecodeFrame 2, Close 7; addresses in `elf_closure.txt`); no undefined Wels or
+  aacDecoder symbols; `ps4OpenH264HookCompiled()` returns 1 (`b0 01`),
+  `aacDecoderCompiled()` returns 1, `ps4FfmpegHookCompiled()` returns 0 (`31 c0`,
+  intended OFF stub); `dt_needed` includes `libSceGnmDriver.so`,
+  `libSceVideoOut.so`, `libSceAudioOut.so`; routing symbols are linked
+  (`MoviePresentationService` ctor/dtor/vtable, `resolveMovieKey`,
+  `on_presentation_event`, `tick`, `startMovie`, `setResumeExternalCallback`,
+  `accepts_presentation_event`, `RuntimeEngine::Impl::resume_story_after_movie_wait`)
+  and `RuntimeEngine` calls `MoviePresentationService::tick` (0xbb2e6) and
+  `setResumeExternalCallback` (0xbe1af); strings contain the OpenH264 backend
+  marker, the comic alias path, `wait_fullscreen_movie`, and the ctts/B-frame
+  duplicate-pts diagnostic.
+
+### Round 5 review findings
+
+- **R5-F1 (resolved in candidate) B-frame/ctts original movie 0 works.** The a2 hook
+  already contains the presentation-order permutation (`displayOrder_`/`sampleDisplay_`
+  sorted by `pts`, duplicate-pts rejection, keyframe reset in decode order); no
+  cherry-pick of a8 `2fd9fab4` is needed on this base. Verified by direct decode of
+  `Event/T_EVENT_010_090.mp4` (frame 0 + full 26 frames hashes) in `dg_video_ps4_tests`.
+- **R5-F2 (resolved in candidate) movie routing is live in the PS4 entry config.**
+  `ps4_entry.cpp` sets `enable_story=true`, passes the shared `ports.videoService()`
+  and `shared_video_preload` (routing to real app0 `movie_NN.mp4` keys), and
+  `RuntimeEngine::initialize` installs `MoviePresentationService` as router
+  presentation+dialogue service only when `enable_story && event_router && story_vm`;
+  `tick()` observes the shared service's `Ended` state and releases the texture when
+  `KeepOnEnd=false` (`auto_stops=1` observed).
+- **R5-F3 (limitation, not a defect) prepared uniform720 pack tests were skipped.**
+  `DG_VIDEO_MOVIE_DIR` (uniform720 pack) was not restored on this fresh RDP, so
+  `mp4_movie_audio_source_prepared`, `playback_prepared`, `ps4_openh264_real_movies`
+  and the prepared `real-movies 85` subtest report `skipped`; this is why
+  `dg_video_ps4_tests` shows 4837 checks here vs 24002 on a2 (which ran both packs).
+  Every section gated on restored inputs (all 85 originals, 3 logos, PCM goldens,
+  `DG_FIX05_LOGO_MP4`) ran and passed.
+- **R5-F4 (residual, same as a2) real-logo wall-clock boot test drops 11 frames.**
+  `dg_ps4_boot_logo_present_tests` real-logo run shows `service_frames=962`,
+  `service_dropped=11`, `service_last_frame=972`, `presents=2433` (wall-clock
+  driven), while the deterministic `dg_ps4_boot_logo_video_tests` presents all 973
+  frames. Not a regression from a39; still worth an owner note since 962/973 is not
+  a full-rate boot logo on slow hosts.
+- **R5-F5 (console-PENDING, unchanged):** GNM present/flip, `sceVideoOut`/`sceAudioOut`
+  on device, real-time H.264/AAC hardware-independent decode timing, and PKG
+  installation/boot on a physical PS4 were **not** executed (no PS4 hardware in
+  this session). `pkg_validate` 28/28 is fake-PKG structural validation only.
+
+### Round 5 changes
+
+- No product source changes from agent-47 this round (the integrated candidate is
+  verified as-is; a16 already published the same merge `2883ee6d` / `923f2ab5`).
+- Added evidence: `reports/evidence/fix05/agent47-r5/commands.md`,
+  `host_tests_summary.txt`, `host_details_excerpt.txt`, `elf_closure.txt`.
+- Appended this Round 5 section to `reports/helpers/fix05-agent-47.md`.
+
+### Round 5 handoff / next steps
+
+1. **Owner a44: integrate a2 `50a60f91` + a39 `6dc34488`** (or a16's
+   `2883ee6d`/`923f2ab5`) and re-deliver. Both independent host runs (a16 and this
+   one) are green, and the Orbis ELF/package closure for the merged tree is now
+   proven (`3a982ce8...`, 28/28 pkg_validate).
+2. Run the `DG_VIDEO_MOVIE_DIR` prepared-pack tests on a host that still has the
+   uniform720 pack (a2's 24,002-check run) before final acceptance.
+3. Physical PS4 console verification (install PKG, boot logo, EventScript
+   fullscreen movie with wait resume, audio-out) remains required for console
+   PASS; everything console-side is unverified here.

@@ -1,0 +1,156 @@
+# fix05 agent-47 round-5 — independent Orbis ELF closure check (integrated candidate 50a60f91 + 6dc34488 = merge 23eab0b6)
+
+Host build: MinGW g++ 14.2.0 / clang 20.1.8 / cmake 3.31.6 / ninja 1.13.2; OpenOrbis v0.5.4; GNM=ON (OpenGNM opengnm-psbc + libopengnm.a), DG_VIDEO_ENABLE_OPENH264=ON (host-built Orbis libdg_openh264_orbis.a), DG_VIDEO_ENABLE_AAC=ON (Orbis libdg_aac_orbis.a).
+
+## Artifacts (out-runtime/)
+drunken_goddess.elf  10182648  3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101
+drunken_goddess.oelf  10433192  dab302387e16d24d417e27856400e9c7f97b235a88bb4db26cefbeae0365eec4
+drunken_goddess.eboot.bin  8364176  51c09f777b2f5c0215bea072ea98d591778a35a217ae5fdd04e9817b13bfdc64
+IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg  10944512  4e7cf262c287a1d9d8fa666253edb807a19cf1eea4f01d52e2d159ab0a0fa9d0
+libdg_openh264_orbis.a  680894  b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6
+libdg_aac_orbis.a  1384316  20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1
+shader-manifest.json  3059  8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2
+
+Reference (a2 pre-routing candidate 50a60f91 Orbis ELF 91a2b605..., 10,142,496 B): integrated ELF is +40,152 B (a39 routing: movie_presentation_service, event_router capability filter, runtime_engine wiring, test target excluded from ELF). Orbis archive hashes libdg_openh264_orbis.a b6b52ad1... / libdg_aac_orbis.a 20f965bc... / libopengnm.a fd82adff... are byte-identical to a2.
+
+## build-info.txt (selected)
+render_ps4_gnm=ON
+gnm_backend=opengnm
+libdg_openh264_orbis_bytes=680894
+libdg_openh264_orbis_sha256=b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6
+video_decoder_backend=ps4-openh264-software-decode
+audio_decoder_backend=fdk-aac-v2.0.3-orbis
+libdg_aac_orbis_bytes=1384316
+libdg_aac_orbis_sha256=20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1
+shader_manifest_sha256=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2
+shader_sb_count=7
+shaders_console_path=/app0/assets/shaders
+elf_bytes=10182648
+elf_sha256=3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101
+oelf_bytes=10433192
+oelf_sha256=dab302387e16d24d417e27856400e9c7f97b235a88bb4db26cefbeae0365eec4
+eboot_bytes=8364176
+eboot_sha256=51c09f777b2f5c0215bea072ea98d591778a35a217ae5fdd04e9817b13bfdc64
+pkg_bytes=10944512
+pkg_sha256=4e7cf262c287a1d9d8fa666253edb807a19cf1eea4f01d52e2d159ab0a0fa9d0
+pkg_validate_ok_checks=28
+packaging=ok
+
+## video-closure.txt
+video_decoder_backend=ps4-openh264-software-decode
+backend_marker_string=present
+symbol_createPs4OpenH264DecodeHook=defined
+symbol_WelsCreateDecoder=defined
+decode_hook_error_path=present
+libdg_openh264_orbis_bytes=680894
+libdg_openh264_orbis_sha256=b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6
+elf_bytes=10182648
+elf_sha256=3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101
+
+## aac-closure.txt
+audio_decoder_backend=fdk-aac-v2.0.3-orbis
+symbol_aacDecoder_Open=defined
+symbol_aacDecoder_ConfigRaw=defined
+symbol_aacDecoder_Fill=defined
+symbol_aacDecoder_DecodeFrame=defined
+symbol_aacDecoder_Close=defined
+aac_stub_diagnostic=absent
+libdg_aac_orbis_bytes=1384316
+libdg_aac_orbis_sha256=20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1
+elf_bytes=10182648
+elf_sha256=3a982ce84889bb31015687f98eb0472a6c7fb1a5a484f2e6fd07bb6fdbee6101
+
+## DT_NEEDED + PS4 service imports (imports.txt)
+0x0000000000000001 (NEEDED)             Shared library: [libkernel.so]
+0x0000000000000001 (NEEDED)             Shared library: [libScePad.so]
+0x0000000000000001 (NEEDED)             Shared library: [libSceAudioOut.so]
+0x0000000000000001 (NEEDED)             Shared library: [libSceUserService.so]
+0x0000000000000001 (NEEDED)             Shared library: [libSceGnmDriver.so]
+0x0000000000000001 (NEEDED)             Shared library: [libSceVideoOut.so]
+sceAudioOutOpen
+sceAudioOutOutput
+sceGnmDrawIndex
+sceGnmDrawIndexIndirect
+sceGnmDrawIndexIndirectCountMulti
+sceGnmDrawIndexIndirectMulti
+sceGnmDrawIndexOffset
+sceGnmSetEmbeddedVsShader
+sceGnmSubmitAndFlipCommandBuffers
+sceUserServiceGetInitialUser
+sceVideoOutOpen
+sceVideoOutSubmitFlip
+
+## llvm-nm --defined-only -C: decode + routing symbols
+00000000004e3c60 T WelsCreateDecoder
+00000000004e3ca0 T WelsDestroyDecoder
+00000000004b7b10 T dg::video::aacDecoderCompiled()
+00000000004d0590 T dg::video::ps4FfmpegHookCompiled()
+00000000004d05b0 T dg::video::ps4OpenH264HookCompiled()
+00000000004d05c0 T dg::video::createPs4OpenH264DecodeHook()
+00000000000c1b30 T dg::ps4app::RuntimeEngine::Impl::resume_story_after_movie_wait()
+00000000000ccae0 T dg::ps4app::MoviePresentationService::startMovie(dg::story::OutputEvent const&, char const*, bool)
+00000000000cda40 T dg::ps4app::MoviePresentationService::handlePause()
+00000000000cc190 T dg::ps4app::MoviePresentationService::resolveMovieKey(std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+00000000000cdbe0 T dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)
+00000000000cc2e0 T dg::ps4app::MoviePresentationService::on_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&)
+00000000000cb920 T dg::ps4app::MoviePresentationService::resolveComicMovieSource(std::__1::basic_string_view<char, std::__1::char_traits<char>>)
+00000000000cdce0 T dg::ps4app::MoviePresentationService::setResumeExternalCallback(std::__1::function<void ()>)
+00000000000cdd70 T dg::ps4app::MoviePresentationService::tick(double)
+00000000000cb560 T dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)
+00000000000cb560 T dg::ps4app::MoviePresentationService::MoviePresentationService(dg::runtime::VideoService*, std::__1::function<bool (std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)>)
+00000000000cb7b0 T dg::ps4app::MoviePresentationService::~MoviePresentationService()
+00000000000cb660 T dg::ps4app::MoviePresentationService::~MoviePresentationService()
+00000000000cb660 T dg::ps4app::MoviePresentationService::~MoviePresentationService()
+00000000000cdae0 T dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const
+00000000000cc2b0 T dg::ps4app::MoviePresentationService::accepts_presentation_event(dg::event_runtime::RouteCategory, dg::story::OutputEvent const&) const
+00000000000cdcd0 T non-virtual thunk to dg::ps4app::MoviePresentationService::on_dialogue_event(dg::story::OutputEvent const&)
+00000000000cb7e0 T non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()
+00000000000cb7a0 T non-virtual thunk to dg::ps4app::MoviePresentationService::~MoviePresentationService()
+00000000000cdb60 T non-virtual thunk to dg::ps4app::MoviePresentationService::accepts_dialogue_event(dg::story::OutputEvent const&) const
+0000000000535c70 T aacDecoder_Close
+0000000000534e10 T aacDecoder_ConfigRaw
+0000000000535d80 T aacDecoder_DecodeFrame
+0000000000535d00 T aacDecoder_Fill
+0000000000535760 T aacDecoder_Open
+0000000000535080 T aacDecoder_SetParam
+
+## llvm-nm -u -C: undefined Wels/aacDecoder symbols
+(none)
+undefined import symbol count: 158
+
+## llvm-objdump -d (demangled): direct call xref counts
+WelsCreateDecoder 1
+WelsDestroyDecoder 3
+aacDecoder_Open 1
+aacDecoder_SetParam 1
+aacDecoder_ConfigRaw 1
+aacDecoder_Fill 2
+aacDecoder_DecodeFrame 2
+aacDecoder_Close 7
+total 18
+
+Call sites (address): WelsCreateDecoder 0x4d345a; WelsDestroyDecoder 0x4d3243, 0x4d343e, 0x4d353d; aacDecoder_Open 0x4b9289; SetParam 0x4b92a4; ConfigRaw 0x4b938d; Fill 0x4b957b, 0x4b9bc1; DecodeFrame 0x4b963c, 0x4b9bd1; Close 0x4b7bb8, 0x4b7ca5, 0x4b7d92, 0x4b9262, 0x4b92b6, 0x4b93a3, 0x53589b.
+
+## Marker function bodies
+dg::video::ps4OpenH264HookCompiled() @0x4d05b0: push rbp; mov rbp,rsp; mov al,0x1; pop rbp; ret  -> true
+dg::video::aacDecoderCompiled() @0x4b7b10: push rbp; mov rbp,rsp; mov al,0x1; pop rbp; ret  -> true
+dg::video::ps4FfmpegHookCompiled() @0x4d0590: push rbp; mov rbp,rsp; xor eax,eax; pop rbp; ret  -> false (intended OFF stub)
+
+## Routing wiring call sites
+RuntimeEngine calls MoviePresentationService::tick(double) @0xbb2e6; setResumeExternalCallback @0xbe1af; MoviePresentationService calls resolveMovieKey @0xcc5b1, @0xccba5.
+
+## ELF strings markers
+ps4-openh264-software-decode
+/Game/Bacchus/Art/UI/Comic/Movie/DA_ComicMovie_Corrido
+OpenH264 decode hook: duplicate composition timestamps (pts) in video track
+wait_fullscreen_movie
+
+## PS4 build log tail
+dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c *app0/assets/shaders/tri_static.vert.sb
+a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f *app0/assets/shaders/tri_static.frag.sb
+7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 *app0/assets/shaders/dg_scene3d.vert.sb
+3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb *app0/assets/shaders/dg_scene3d.frag.sb
+[ps4-runtime] runtime ELF/OELF/eboot + fake PKG complete (28 pkg_validate checks OK)
+[orbis] build rc=0
+
+Console execution (GNM present/flip, AudioOut, real H.264 hardware-independent decode timing, PKG install on PS4) remains CONSOLE-PENDING: no PS4 hardware was available in this session; pkg_validate reports 28/28 checks OK on the fake-PKG layout only.

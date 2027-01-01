@@ -1,0 +1,102 @@
+# fix05 agent-47 round-5 host verification excerpt (candidate 50a60f91 + 6dc34488 = merge 23eab0b6)
+
+Env: DG_VIDEO_ENABLE_FFMPEG=OFF, OPENH264=ON (lib a3fe5980...), AAC=ON (lib 0e28f4d5...), FIX05_LOGO_MP4=original T_PRERENDER_OP_EN.mp4, DG_VIDEO_ORIGINAL_DIR=85 original mp4s, DG_MOVIE_AUDIO_PCM_DIR=ffmpeg-9.0.2 goldens. DG_VIDEO_MOVIE_DIR unset (prepared 720p pack absent on fresh RDP).
+
+## dg_video_tests
+PASS: 1117 checks
+
+## dg_movie_audio_tests
+  [real] logo_jp.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+  [real] logo_sc.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+  [real] movie0.s16le frames=52000 grains=204 hw=52224 media_s=1.088000 sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+  [trim] logo_en trimmed 1024 -> frames=1944976 sha256=c180e6ef7065b548bfa4c08c23067e952cf7ff0dd414089b01ea540c3304e6d7
+[ OK ] movie_audio_real_pcm
+  [avsync] ticks=2433 updates=2433 audio_driven=2433 wall_driven=0 fallback=0 stall_fallbacks=0 frames_presented=973 max_drift_s=0.006000 clock_s=40.544000 pcm_frames=1946000
+[ OK ] movie_audio_avsync_player
+[ OK ] movie_audio_no_audio_wall
+PASS 2755 checks, 0 failures
+
+## dg_movie_audio_source_tests
+mp4_movie_audio_source_contract: OK
+[ OK ] mp4_movie_audio_source_contract
+mp4_movie_audio_source_originals: movies=85 withAudio=84 withoutAudio=1 logos=3 totalFrames=16916800 totalAUs=16642 tailZeroFrames=0 seekComparisons=333 elapsed=2.51823s logoPcmSha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+[ OK ] mp4_movie_audio_source_originals
+mp4_movie_audio_source_prepared: skipped (DG_VIDEO_MOVIE_DIR not set)
+[ OK ] mp4_movie_audio_source_prepared
+checks=13316 failures=0
+
+## dg_movie_audio_runtime_tests
+runtime pipeline: blocks=7602 frames=1946112 pcm_frames=1946000 clock_s=40.544000 telemetry.callbacks=7607 pcm_mismatches=0
+PASS 35 checks, 0 failures
+
+## dg_movie_audio_playback_tests
+playback_prepared: skipped (DG_VIDEO_MOVIE_DIR not set)
+playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+checks=9721 failures=0
+
+## dg_runtime_tests
+r21_runtime_tests
+checks=6694
+failures=0
+foundation_failures=0
+lifecycle_failures=0
+fade_loop_error_failures=0
+renderer_failures=0
+audio_failures=0
+av_runtime_failures=0
+r25_av_runtime_session_hash=f80d126820705e85
+prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d
+ALL TESTS PASSED
+
+## dg_ps4_video_presentation_tests
+
+Summary: 683 checks, 0 failures
+[PASS] dg_ps4_video_presentation_tests
+
+## dg_ps4_boot_logo_video_tests
+[test] real original boot logo decode through shared VideoService + RuntimeEngine
+real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 presented=973 uploads=973 ends=1 elapsed_ms=39947 frame0_rgba_sha256=32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df last_rgba_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99
+dg_ps4_boot_logo_video_tests: PASS checks=168
+
+## dg_ps4_boot_logo_present_tests
+  fake: boot_ticks=109 uploads=10 presents=60 movie_draws=60 movie_skips=0 texture_creates=1 texture_updates=9 texture_destroys=1 closed=1 presentation_ticks=60 presented_ticks=60
+  real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 uploads=962 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=961 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=962 service_dropped=11 service_last_frame=972 wall_updates=2402 audio_updates=31 fallback_updates=0 ends=1 elapsed_ms=53894
+  real-logo: mid_frame=480 mid_media_time=20 mid_nonblack_pixels=2304/2304
+  real-logo: final_nonblack_pixels=0/2304
+dg_ps4_boot_logo_present_tests: PASS checks=126
+
+## dg_ps4_movie_command_routing_tests
+comic-alias: checked=11 json_sha256=0f487b3c9ab79b87b5c2295e1cabb87e3c93c34e041f59b46a049b7b09242ed6
+synthetic: fullscreen_wait steps=10 presented=10 uploads=10 stops=1
+[test] real original movie decode through recovered scripts (OpenH264 + VideoService + RuntimeEngine)
+real-movies: source=Fam/T_FAM_RULE_CUTIN.mp4 bytes=653707 sha256=0e528c17f39fa6115fa473a7fffd34d618ccd53f2f9773d437017833639cf604 -> app0/movies/movie_51.mp4
+real-movies: source=Event/T_PRERENDER_TOILET_STAIRS_DEATH.mp4 bytes=15337586 sha256=8733676c27c298157aeb5bddfc187e2f9527c8e78ef9cf5594f187418ce34ba7 -> app0/movies/movie_09.mp4
+real-movies: source=Event/T_SPECIALART_000.mp4 bytes=6974345 sha256=ca2b81125e81fe4c8ab604ffd32568b4ed24588905b48ea0801f65dd875940a7 -> app0/movies/movie_10.mp4
+real-movies: script=CS_Battle_FamRule_CutIn key=/Game/Bacchus/Movie/Fam/T_FAM_RULE_CUTIN.T_FAM_RULE_CUTIN ticks=42 presented=42 uploads=42 last_frame=41 ends=1 auto_stops=1
+real-movies: script=CS_EVENT_END05_00 key=/Game/Bacchus/Movie/Event/T_PRERENDER_TOILET_STAIRS_DEATH.T_PRERENDER_TOILET_STAIRS_DEATH wait_ticks=270 presented_delta=270 upload_delta=270 uploads_at_resolution=312 last_frame=269 wait_resumes=1 finished=2
+real-movies: script=CS_Search_FamRoomDocuments key=/Game/Bacchus/Movie/Event/T_SPECIALART_000 ticks=144 presented_delta=144 last_frame=143 routed_delta=6 unrouted_delta=20
+dg_ps4_movie_command_routing_tests: PASS checks=799
+
+## dg_video_ps4_tests
+ps4_aac_edge_contracts: info=48000/2 frameSize=1024 delay=1024 invalid-asc='AAC: aacDecoder_ConfigRaw failed: AAC_DEC_UNKNOWN'
+ps4_aac_edge_contracts: D3 small-buffer reject keeps AU 5 bit-exact
+ps4_aac_edge_contracts: D2 2-way/3-way split AUs recovered bit-exactly (AU5/6/7)
+[ OK ] ps4_aac_edge_contracts
+aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1727
+ps4_openh264_real_movies: skipped (DG_VIDEO_MOVIE_DIR unset)
+original-movie: Bacchus/Movie/Event/T_EVENT_010_090.mp4 1320x600 fps=24 frames=26 f0=0xdd4fc70aaa728fe8 full=0x47b702bb299c8aed OK
+original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665 elapsed_ms=100293
+PASS 4837 checks
+
+## dg_ps4_runtime_engine_tests
+dg_ps4_runtime_engine_tests: PASS
+
+## dg_story_tests
+[       OK ] story.bundle_verifies_packaged_scripts
+[ RUN      ] story.bundle_rejects_missing_and_malformed_scripts
+[       OK ] story.bundle_rejects_missing_and_malformed_scripts
+[==========] 19 test(s) run, 0 failed
+
+## dg_ps4_app_tests
+dg_ps4_app_tests: all checks passed
