@@ -1,0 +1,43 @@
+p46 verifier: root=C:\dgps4-a15\work\fix01_15\wt_owner
+FAIL repo input sha256 data/config/input_map.json: expected '7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b', got 'c399a85268b35524cbbbf4268b22d1b4c5035d0c4acea38a98ee7d50ba56912d'
+FAIL repo input bytes data/config/replay_version.json: expected 13496, got 13497
+FAIL repo input sha256 data/config/replay_version.json: expected '68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358', got 'be53a5626cc7672b8f0fcd4dc4ce445a56d94c766ba1214be58d49c207a9fd73'
+FAIL repo input bytes tests/replay/golden/boot_flow.replay.json: expected 19977, got 26256
+FAIL repo input sha256 tests/replay/golden/boot_flow.replay.json: expected '4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1', got '3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022'
+FAIL repo input bytes tests/replay/golden/manifest.json: expected 1197, got 1200
+FAIL repo input sha256 tests/replay/golden/manifest.json: expected 'd7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1', got '5fd9db8325aa3eb6a4c2c9243b53556061982006a248540101b454b181845cdd'
+SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini: not present in cache
+SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultUINavSettings.ini: not present in cache
+SKIP original file hash PUKEY_GODDESS_SHOT_TRICK/Config/DefaultGame.ini: not present in cache
+FAIL golden JSON bytes: expected 19977, got 26256
+FAIL golden JSON sha256: expected '4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1', got '3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022'
+FAIL golden binary bytes: expected 4067, got 5427
+FAIL golden binary sha256: expected 'ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463', got '707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10'
+FAIL golden binary frame count: expected 69, got 132
+FAIL golden binary event count: expected 109, got 116
+FAIL golden event counts: expected {'keyboard': 40, 'gamepad': 3, 'action_set': 2, 'logical': 64, 'core_event': 0}, got {'keyboard': 43, 'gamepad': 3, 'action_set': 2, 'logical': 68, 'core_event': 0}
+FAIL golden trace hash field: expected 'daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', got 'c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07'
+FAIL vectors golden expected metrics: expected {'frames': 132, 'events': 116, 'ticks': 695, 'events_dispatched': 21, 'transitions': 8, 'renders': 125, 'quit': 1, 'stack_empty': 1}, got {'frames': 69, 'events': 109, 'ticks': 94, 'events_dispatched': 19, 'transitions': 7, 'renders': 62, 'quit': 1, 'stack_empty': 1}
+FAIL vectors golden event counts: expected {'keyboard': 43, 'gamepad': 3, 'action_set': 2, 'logical': 68, 'core_event': 0}, got {'keyboard': 40, 'gamepad': 3, 'action_set': 2, 'logical': 64, 'core_event': 0}
+FAIL CLI golden JSON stdout lines: expected ['actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1', 'replay ok hash_match=yes'], got ['actual_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'expected_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'scenario=boot_flow frames=132 ticks=695 events=21 transitions=8 renders=125 quit=1 stack_empty=1', 'replay ok hash_match=yes']
+FAIL CLI golden binary stdout lines: expected ['actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1', 'replay ok hash_match=yes'], got ['actual_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'expected_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'scenario=boot_flow frames=132 ticks=695 events=21 transitions=8 renders=125 quit=1 stack_empty=1', 'replay ok hash_match=yes']
+checks: passed=1085 failed=19 skipped=3 total=1107
+  FAILED: repo input sha256 data/config/input_map.json - expected '7325183073d51c4aff0d45801d813f870d674fa25d15689745eb897036f18f3b', got 'c399a85268b35524cbbbf4268b22d1b4c5035d0c4acea38a98ee7d50ba56912d'
+  FAILED: repo input bytes data/config/replay_version.json - expected 13496, got 13497
+  FAILED: repo input sha256 data/config/replay_version.json - expected '68c9660a3aa3d7363501da804d0f2fc787583a5f4fc07c2731d889ad22fcc358', got 'be53a5626cc7672b8f0fcd4dc4ce445a56d94c766ba1214be58d49c207a9fd73'
+  FAILED: repo input bytes tests/replay/golden/boot_flow.replay.json - expected 19977, got 26256
+  FAILED: repo input sha256 tests/replay/golden/boot_flow.replay.json - expected '4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1', got '3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022'
+  FAILED: repo input bytes tests/replay/golden/manifest.json - expected 1197, got 1200
+  FAILED: repo input sha256 tests/replay/golden/manifest.json - expected 'd7f1fa2481970c616abd958dbb9fbd02cf1b41238b841f716b224255a7f817e1', got '5fd9db8325aa3eb6a4c2c9243b53556061982006a248540101b454b181845cdd'
+  FAILED: golden JSON bytes - expected 19977, got 26256
+  FAILED: golden JSON sha256 - expected '4399196aca675ccba7655f4341e7abd6c8731cb0932cd9503c181f5b0e5025d1', got '3ef4eb14f18dda90ec8d3a422a33fc0bcd728bdaef3ccbafdac9ba9e4b2b9022'
+  FAILED: golden binary bytes - expected 4067, got 5427
+  FAILED: golden binary sha256 - expected 'ff9a1543507a17983b0d760d0498d586b835e07e82b97335cb12b03193e4c463', got '707dae5a74dd8486b7be49d37767070531fa396f8545245e0beb4d6846004d10'
+  FAILED: golden binary frame count - expected 69, got 132
+  FAILED: golden binary event count - expected 109, got 116
+  FAILED: golden event counts - expected {'keyboard': 40, 'gamepad': 3, 'action_set': 2, 'logical': 64, 'core_event': 0}, got {'keyboard': 43, 'gamepad': 3, 'action_set': 2, 'logical': 68, 'core_event': 0}
+  FAILED: golden trace hash field - expected 'daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', got 'c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07'
+  FAILED: vectors golden expected metrics - expected {'frames': 132, 'events': 116, 'ticks': 695, 'events_dispatched': 21, 'transitions': 8, 'renders': 125, 'quit': 1, 'stack_empty': 1}, got {'frames': 69, 'events': 109, 'ticks': 94, 'events_dispatched': 19, 'transitions': 7, 'renders': 62, 'quit': 1, 'stack_empty': 1}
+  FAILED: vectors golden event counts - expected {'keyboard': 43, 'gamepad': 3, 'action_set': 2, 'logical': 68, 'core_event': 0}, got {'keyboard': 40, 'gamepad': 3, 'action_set': 2, 'logical': 64, 'core_event': 0}
+  FAILED: CLI golden JSON stdout lines - expected ['actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1', 'replay ok hash_match=yes'], got ['actual_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'expected_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'scenario=boot_flow frames=132 ticks=695 events=21 transitions=8 renders=125 quit=1 stack_empty=1', 'replay ok hash_match=yes']
+  FAILED: CLI golden binary stdout lines - expected ['actual_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'expected_trace_hash=daa948415a89410a5d9a5ca1af13f590fa7d80f85fa2da6bb19cd73e772fac6a', 'scenario=boot_flow frames=69 ticks=94 events=19 transitions=7 renders=62 quit=1 stack_empty=1', 'replay ok hash_match=yes'], got ['actual_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'expected_trace_hash=c98739e891b8a8738a7ab12618994b55dc4751f6d2c97bcf9c4e6e7f14c12d07', 'scenario=boot_flow frames=132 ticks=695 events=21 transitions=8 renders=125 quit=1 stack_empty=1', 'replay ok hash_match=yes']
