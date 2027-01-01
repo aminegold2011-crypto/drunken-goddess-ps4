@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Keep all 60 windows-rdp runs active until the wave-5 PS4 port (p01-p84, incl. p30 PKG v2) is done.
+"""Keep all 60 windows-rdp runs active while the shared board has assignable work.
 
 Every loop: for each fleet repo, list active/queued windows-rdp runs, dispatch any missing
 agent number (1-20 fleet1, 21-40 fleet2, 41-60 canonical). Uses GitHub REST via urllib.
 Tokens read from local files; never printed.
-Stop: all p01-p84 done refs present, or stop file exists.
+Stops and turns every fleet RDP off (cancels active/queued windows-rdp runs) when the
+canonical board has no assignable work left (all tasks done or only blocked deps),
+or when the stop file exists.
 """
+import base64
 import json
 import os
 import pathlib
@@ -68,12 +71,76 @@ def api(token, method, path, body=None):
         return 0, str(e)
 
 
-def wave5_done(token):
-    st, data = api(token, "GET", f"/repos/{PROJECT}/git/matching-refs/heads/done")
-    if st != 200 or not isinstance(data, list):
+def board_state(token):
+    """Return canonical board work state from tasks.json + done/claims refs.
+
+    Keeps the parity/dependency rules of fleet-board.py: a task is assignable
+    when it is not done, its deps are done, and it is either unclaimed or
+    claimed (helpers can join claimed tasks). Parity tracks par01-par14 and
+    Taming follow-ups count exactly like wave-5 tasks.
+    """
+    st, data = api(token, "GET", f"/repos/{PROJECT}/contents/board/tasks.json?ref=main")
+    if st != 200 or not isinstance(data, dict) or not data.get("content"):
         return None
-    done = {r["ref"].replace("refs/heads/done/", "") for r in data}
-    return [p for p in WAVE5 if p not in done]
+    try:
+        board = json.loads(base64.b64decode(data["content"]).decode("utf-8"))
+    except Exception:
+        return None
+    tasks = board.get("tasks", []) if isinstance(board, dict) else []
+    ids = {str(t.get("id")) for t in tasks if isinstance(t, dict) and t.get("id")}
+    st, done_refs = api(token, "GET", f"/repos/{PROJECT}/git/matching-refs/heads/done")
+    st2, claim_refs = api(token, "GET", f"/repos/{PROJECT}/git/matching-refs/heads/claims")
+    if st != 200 or st2 != 200 or not isinstance(done_refs, list) or not isinstance(claim_refs, list):
+        return None
+    done = {
+        str(r.get("ref", ""))[len("refs/heads/done/"):]
+        for r in done_refs
+        if str(r.get("ref", "")).startswith("refs/heads/done/")
+    } & ids
+    claims = {
+        str(r.get("ref", ""))[len("refs/heads/claims/"):]
+        for r in claim_refs
+        if str(r.get("ref", "")).startswith("refs/heads/claims/")
+    } & ids
+    open_ready = []
+    for t in tasks:
+        if not isinstance(t, dict) or not t.get("id"):
+            continue
+        tid = str(t["id"])
+        if tid in done or tid in claims:
+            continue
+        if all(str(d) in done for d in (t.get("deps") or [])):
+            open_ready.append(tid)
+    return {
+        "total": len(ids),
+        "done": len(done),
+        "open_ready": sorted(open_ready),
+        "claimed": sorted(claims - done),
+        "unfinished": sorted(ids - done),
+    }
+
+
+def cancel_fleet_runs(token_map):
+    """Turn every fleet RDP off: cancel active/queued windows-rdp runs."""
+    cancelled = 0
+    for name, repo, _tpath, _rng in FLEETS:
+        tok = token_map[name]
+        st, data = api(tok, "GET", f"/repos/{repo}/actions/workflows/windows-rdp.yml/runs?per_page=100")
+        if st != 200 or not isinstance(data, dict):
+            log(f"{name}: shutdown list runs failed status={st} {str(data)[:120]}")
+            continue
+        for r in data.get("workflow_runs", []):
+            if r.get("status") not in ("in_progress", "queued", "waiting", "pending", "requested"):
+                continue
+            rid = str(r.get("id"))
+            st_c, resp = api(tok, "POST", f"/repos/{repo}/actions/runs/{rid}/cancel")
+            if st_c == 202:
+                cancelled += 1
+                log(f"{name}: cancelled run {rid} ({r.get('display_title')}) to turn RDP off (no assignable board work)")
+            else:
+                log(f"{name}: cancel run {rid} failed status={st_c} {str(resp)[:120]}")
+    log(f"no assignable board work left: cancelled {cancelled} active/queued RDP runs; keepalive exiting")
+    return cancelled
 
 
 def load_state():
@@ -167,10 +234,24 @@ def main():
         if STOP_FILE.exists():
             log("stop file present; exiting")
             return
-        missing_tasks = wave5_done(canon)
-        if missing_tasks is not None and len(missing_tasks) == 0:
-            log("all p01-p84 done; exiting")
-            return
+        bs = board_state(canon)
+        if bs is not None:
+            summary = (f"done={bs['done']}/{bs['total']} open_ready={len(bs['open_ready'])} "
+                       f"claimed={len(bs['claimed'])} unfinished={len(bs['unfinished'])}")
+            if state.get("last_board_summary") != summary:
+                state["last_board_summary"] = summary
+                save_state(state)
+                log("board: " + summary)
+            if not bs["unfinished"]:
+                log("all board tasks are done; turning fleet RDPs off and exiting keepalive")
+                cancel_fleet_runs(token_map)
+                return
+            if not bs["open_ready"] and not bs["claimed"]:
+                log(f"no assignable board work (only blocked deps remain: {len(bs['unfinished'])}); turning fleet RDPs off and exiting keepalive")
+                cancel_fleet_runs(token_map)
+                return
+        else:
+            log("board state fetch failed; keeping fleet alive and retrying")
         now = time.time()
         os_prefs = state.setdefault("runner_os", {})
         for name, repo, tpath, rng in FLEETS:
