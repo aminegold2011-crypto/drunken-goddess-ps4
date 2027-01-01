@@ -1,0 +1,1352 @@
+{
+  "schema": "dgps4.release-gaps/1",
+  "task": "q08",
+  "generated_utc": "2026-12-29T19:15:10Z",
+  "snapshot": {
+    "audit_date": "2026-12-29",
+    "base_commit": "c8edad6d8d31fed35eca24fefcb8597af090f761",
+    "base_branch": "origin/main",
+    "deliverable_branch": "agent-32/q08",
+    "original_build": "Windows UE5.8 shipping build in C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK (zip verified by ps4-fetch.py); no iOS-port artifacts used",
+    "board": {
+      "total": 140,
+      "done": 138,
+      "claimed": 2,
+      "open": 0,
+      "claimed_tasks": ["b16", "q08"],
+      "snapshot_utc": "2026-12-29"
+    },
+    "task_reports_on_main": 137,
+    "task_reports_after_q08": 138,
+    "committed_asset_fragments": 13,
+    "notes": [
+      "Audit basis is the c8edad6 tree plus committed reports, docs and analysis. q07 branch origin/agent-52/q07 (not merged into main) carries an updated project status; this register cites only paths present at c8edad6.",
+      "b16 (gameplay state-machine follow-up) is still claimed on the board with no pushed report; its questions remain open in the gameplay_rules subsystem.",
+      "No physical PS4 console, OpenOrbis/OpenGNM runtime toolchain, PSBC build or real reference bundle payloads exist in this Windows workspace; all hardware and real-payload checks are PENDING."
+    ]
+  },
+  "status_vocabulary": {
+    "implemented+host-tested": "Implemented and verified on host only; no known functional gap, but not release-ready without hardware validation.",
+    "implemented+pending hardware": "Module implementation and host tests are complete; remaining work is PS4 integration and console validation, with no open functional logic or asset gap.",
+    "partial": "Implemented with passing host tests but with open functional gaps, placeholders, unresolved mechanics, missing assets or unverified external components/unwired core flows.",
+    "missing": "Not implemented."
+  },
+  "counts": {
+    "subsystems_total": 15,
+    "by_status": {
+      "implemented+host-tested": 0,
+      "implemented+pending hardware": 4,
+      "partial": 11,
+      "missing": 0
+    },
+    "hardware_preconditions_total": 4,
+    "hardware_signoff_gates_total": 12,
+    "hardware_signoff_gates_pass": 0,
+    "hardware_signoff_gates_pending": 12,
+    "device_evaluator_subsystems_total": 10,
+    "device_evaluator_subsystems_pass": 0,
+    "device_evaluator_subsystems_pending": 10,
+    "placeholder_unknowns_total": 66,
+    "placeholder_unknowns_by_kind": {
+      "placeholder": 13,
+      "unknown": 26,
+      "assumption": 5,
+      "unwired": 9,
+      "limitation": 5,
+      "missing": 4,
+      "drift": 4
+    }
+  },
+  "bundle_snapshot": {
+    "build_id": "game-bundle-v1",
+    "video_variant": "uniform720",
+    "fragments_expected": 11,
+    "fragments_present": 11,
+    "entries_total": 2633,
+    "packs": 10,
+    "loose_videos": 85,
+    "payload_bytes": 2543275823,
+    "budget_bytes": 2684354560,
+    "headroom_bytes": 141078737,
+    "pack_bytes": 2424889454,
+    "loose_bytes": 118386369,
+    "largest_pack": {
+      "name": "textures.dgpack",
+      "bytes": 1064824576
+    },
+    "uniform720_video_bytes": 118386369,
+    "action_variant": {
+      "raw_video_bytes": 376766973,
+      "projected_total_bytes": 2801656427,
+      "over_budget_bytes": 117301867
+    },
+    "references": [
+      "analysis/bundle/manifest.json",
+      "analysis/bundle/budget_report.json",
+      "reports/tasks/x12.md",
+      "docs/ps4/bundle_build.md"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "analysis/bundle/manifest.json",
+      "bytes": 1111625,
+      "sha256": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8"
+    },
+    {
+      "path": "analysis/bundle/bundle_lock.json",
+      "bytes": 21241,
+      "sha256": "21a572d85ce42754ca03328aee855e018250392806a11a723e7b18469e4a64a5"
+    },
+    {
+      "path": "analysis/bundle/sha256_index.json",
+      "bytes": 15061,
+      "sha256": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a"
+    },
+    {
+      "path": "analysis/bundle/SHA256SUMS",
+      "bytes": 8165,
+      "sha256": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e"
+    },
+    {
+      "path": "analysis/bundle/budget_report.json",
+      "bytes": 22408,
+      "sha256": "b520d69ac1b4f4e622a8611daf8829f16a5b446d0407f7e60cc3a0fb17ef5701"
+    },
+    {
+      "path": "analysis/video/video_fragment_uniform720.json",
+      "bytes": 58122,
+      "sha256": "326d39c7ac0981c70796d58eaac8172d4ac6044018c3a246dbee39a222308972"
+    },
+    {
+      "path": "analysis/config/config_fragment.json",
+      "bytes": 2993,
+      "sha256": "b00a5094386e998c961874311018a3cb2f244a5cb4fd3c5a6eaf1d8ae7dd8dd8"
+    },
+    {
+      "path": "analysis/fonts/font_atlas_manifest.json",
+      "bytes": 4096679,
+      "sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f"
+    },
+    {
+      "path": "analysis/fonts/font_atlas_fragment.json",
+      "bytes": 32509,
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+    },
+    {
+      "path": "data/audio/audio_cue_manifest.json",
+      "bytes": 125487,
+      "sha256": "2d0a4858e23551807c5533aa64a36a3396aaf4e8909f71bda5042e98bafc4fa3"
+    },
+    {
+      "path": "data/audio/audio_catalog.json",
+      "bytes": 532255,
+      "sha256": "847cc4799802ce16db272529de4e3683f1c8ba7503a86c3f9d71032f5dbc4a92"
+    },
+    {
+      "path": "analysis/audio/audio_fragment.json",
+      "bytes": 509104,
+      "sha256": "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+    },
+    {
+      "path": "analysis/text/loc_ui_integration_report.json",
+      "bytes": 233367,
+      "sha256": "5214ea5c0c2ace28b0381d26abf076066f7b44e043cfde2e00e149f563f43db9"
+    },
+    {
+      "path": "analysis/gameplay/fam_runtime_manifest.json",
+      "bytes": 159754,
+      "sha256": "6ee56b2c18e2d5f3edf9428ce651373370785d8013b43f420f96dfa3a2ac673d"
+    },
+    {
+      "path": "analysis/gameplay/event_command_handlers.json",
+      "bytes": 159818,
+      "sha256": "f34dd55818347adc96f115f1d55eded721f9df3bedc1a5704ffb802368851691"
+    }
+  ],
+  "top_blockers": [
+    {
+      "rank": 1,
+      "id": "BLK-HW-01",
+      "summary": "No physical PS4 console is available in the fleet; no on-console run has ever been executed.",
+      "impact": "All 12 hardware release sign-off gates and all 10 device-evaluator subsystems are PENDING. Nothing may be signed off from offline selftests.",
+      "unblock": "Execute the hardware acceptance checklist in docs/RELEASE_GAPS.md section 8 on a test kit (GoldHEN + FTP/payload/Klog capture) and archive the run evidence outside git.",
+      "evidence": [
+        "docs/ps4/release_signoff.md",
+        "docs/ps4/device_testing.md",
+        "reports/tasks/s15.md"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "BLK-ARCH-02",
+      "summary": "The PS4 ELF is a service shell, not the game: Ps4RuntimePorts initializes platform/assets/persistence/renderer/audio/input/video and steps a black frame without driving boot/title/UI/gameplay/search/scoring/Fam/EventScript.",
+      "impact": "Every gameplay-facing subsystem is only exercised by host builds (dg_runtime and module tests); the PS4 path has no UI/game content, and the r11 binding seam remains future work.",
+      "unblock": "Wire the host runtime flow (boot slice, ScreenManager, gameplay session, EventScript router, fam runtime, video/audio cue controllers) into the PS4 entry and add the device harness markers required by q06.",
+      "evidence": [
+        "src/ps4_app/ps4_runtime_ports.cpp",
+        "reports/tasks/s12.md",
+        "docs/ps4/runtime_entry.md",
+        "reports/tasks/r11.md"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "BLK-REND-03",
+      "summary": "PSBC shader binaries (.sb) are absent, DG_RENDER_PS4_GNM is OFF by default, no console frame has been presented, 3D rendering features and compressed texture GPU upload are missing.",
+      "impact": "The gnm_firstlight and ui_2d gates cannot pass; 3D characters/models and GPU texture paths (including font atlas upload) have no implemented PS4 pipeline.",
+      "unblock": "Build PSBC .sb via the s08 CI pipeline, stage under /app0/assets/shaders, enable DG_RENDER_PS4_GNM=ON, and run dg_ps4_firstlight on console; scope or implement 3D/compressed-texture work.",
+      "evidence": [
+        "reports/tasks/s06.md",
+        "reports/tasks/s08.md",
+        "docs/rendering/features.md",
+        "scripts/ps4/ci/build-ps4-runtime.sh"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "BLK-VID-04",
+      "summary": "Real Orbis FFmpeg decode and VideoOut presentation are unproven; the host decode hook is a stub by default and s10 dg_ps4_video_smoke (DGOD00004) was never cross-compiled, packaged or run.",
+      "impact": "The video gate is PENDING; the PS4 app video service stays idle without a packaged prepared-movie manifest, and color range, triple buffering and A/V sync remain assumptions.",
+      "unblock": "Build with DG_VIDEO_ENABLE_FFMPEG=ON and DG_VIDEO_PS4_ORBIS=ON, wire uploader into the app entry, then run the video smoke and section 7 checks on console.",
+      "evidence": [
+        "reports/tasks/s05.md",
+        "reports/tasks/s10.md",
+        "docs/ps4/video_backend.md",
+        "docs/ps4/device_testing.md"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "BLK-PKG-05",
+      "summary": "Full packaging with the real ~2.5 GiB payload has never run, hosted build-ps4.yml jobs were never observed, and reference bundle metadata has lock drift (x10/x11 plus stale overlay resolution).",
+      "impact": "There is no verified real release PKG artifact or SHA-256; the action video variant is over budget by 117,301,867 B and only the uniform720 variant fits.",
+      "unblock": "Reconcile bundle_lock/budget_report, build the real bundle, run full-mode packaging in CI, publish artifacts and SHA256SUMS, then install/launch the PKG on console.",
+      "evidence": [
+        "reports/tasks/x12.md",
+        "reports/tasks/s14.md",
+        "analysis/bundle/bundle_lock.json",
+        "analysis/bundle/budget_report.json"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "BLK-GAME-06",
+      "summary": "Gameplay, search, scoring, Fam and EventScript logic still carry unresolved mechanics and unknown command classes isolated behind hooks/diagnostics.",
+      "impact": "g01 U01-U24, g02 H1-H10 + U01-U20, g03 U01-U21, 20 Fam manifest gaps, 4 generic-unknown EventScript commands (17 exports), missing CS_EVENT_060_00 and b16 open state-machine questions leave native behavior unconfirmed.",
+      "unblock": "Work the per-report next-investigation tables (native disassembly / typed cooked payload probes) or explicitly accept documented reference fallbacks; complete b16.",
+      "evidence": [
+        "reports/tasks/g01.md",
+        "reports/tasks/g02.md",
+        "reports/tasks/g03.md",
+        "reports/tasks/g04.md",
+        "reports/tasks/r27.md",
+        "reports/tasks/r02.md"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "BLK-UI-07",
+      "summary": "UI and data layers rely on placeholders and unknown items: placeholder image blocks, 5x7 fallback glyphs, placeholder/empty widgets, 19 r13 unknown items and missing x07 navigation rules.",
+      "impact": "Screens can run headlessly on host but do not represent final visuals/flow; UI and localization visual acceptance cannot be claimed.",
+      "unblock": "Replace placeholder brushes/glyphs/widgets with decoded assets and atlas/GNM draws, resolve r13/r17 items, and wire the UI harness on PS4 for the ui_2d gate.",
+      "evidence": [
+        "reports/tasks/r06.md",
+        "reports/tasks/r13.md",
+        "reports/tasks/r17.md"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "BLK-DEV-08",
+      "summary": "Device harness markers are not emitted by the PS4 ELF, device_testing.md status text is stale, and telemetry budgets/memory caps and save paths are [ASSUMED] unvalidated values.",
+      "impact": "Even with hardware, the automated evaluator would stay PENDING for ui_2d/audio/video/pad/saves/console_commands/cleanup until markers are wired; doc drift can mislead the console operator.",
+      "unblock": "Wire the markers, reconcile device_testing.md with s12 runtime_facade/Ps4RuntimePorts, and validate telemetry budgets and PS4 paths during the console run.",
+      "evidence": [
+        "docs/ps4/release_signoff.md",
+        "docs/ps4/device_testing.md",
+        "docs/architecture/telemetry.md",
+        "reports/tasks/s12.md"
+      ]
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "boot_title",
+      "name": "Boot / title",
+      "status": "partial",
+      "summary": "Boot state machine (g06/b18) and host boot-to-title slices (r01/r12/r11) are implemented and host-tested; the PS4 ELF runs a RuntimeFacade service shell that emits startup milestones and a black frame but does not drive the boot notice/logo/title flow or install the r11 host shell.",
+      "evidence": [
+        "reports/tasks/g06.md",
+        "reports/tasks/b18.md",
+        "reports/tasks/r01.md",
+        "reports/tasks/r12.md",
+        "reports/tasks/r11.md",
+        "reports/tasks/s12.md",
+        "docs/gameplay/boot_state_machine.md",
+        "docs/ps4/runtime_entry.md",
+        "src/ps4_app/ps4_runtime_ports.cpp",
+        "src/ps4_app/runtime_facade.cpp"
+      ],
+      "host_verified": [
+        "g06 boot state machine: 46/46 host tests (boot_checks, optional splash, loading, first-run language select, notice, logo movie, title).",
+        "b18 resolved u1/u3 (notice keys SYS_ATTENTION_010/020, WB_Boot 0.5/4.5/0.5 s timeline, logo culture en/ja/zh-Hans, 40.541667 s fallback) and narrowed u2/u4-u7.",
+        "r12 real-data boot-to-title slice: 12/12 tests, 2,482 ticks, 12/12 assets loaded, beta golden 319 keys verified.",
+        "r11 host shell dg_runtime: 17/17 app tests and 132/132 CTest at delivery; r01 vertical slice 39/39 CTest.",
+        "s12 PS4 ELF (4,033,832 B, 118 named imports / 0 unresolved, 28/28 pkg_validate) drives RuntimeFacade through all six milestones (inside s12's locally built ELF)."
+      ],
+      "remaining_acceptance_checks": [
+        "Wire the boot notice/logo/title flow (r12 boot slice or r11 dg_runtime session) into the PS4 entry and replace the black-frame RuntimePorts shell.",
+        "On a test kit run the boot gate with --full-startup: telemetry_check.py <run-dir>/logs/telemetry.log --full-startup --json must confirm process_start -> platform_ready -> package_ready -> title_ready -> interactive_ready -> startup_complete in order within hard caps 400/250/1500/700/3000 ms.",
+        "Capture the boot notice and title screen on console and tie the title capture to the ui_2d gate evidence.",
+        "Confirm boot CDO timing defaults (u2) and system-slot storage keys (u4) on hardware or explicitly accept the documented clean-room defaults."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "BOOT-01",
+          "kind": "unwired",
+          "item": "PS4 ELF runs Ps4RuntimePorts/RuntimeFacade service shell with a black frame; boot notice/logo/title flow is not wired on PS4.",
+          "evidence": "reports/tasks/s12.md"
+        },
+        {
+          "id": "BOOT-02",
+          "kind": "unknown",
+          "item": "u2: cooked CDO floats for BootNoticeWidget HoldTime/FadeInEndTime/MinInputTime/TimeoutSeconds and BCS_GameUserSettings values are unconfirmed; host BootTiming uses synthetic defaults.",
+          "evidence": "reports/tasks/b18.md"
+        },
+        {
+          "id": "BOOT-03",
+          "kind": "unknown",
+          "item": "u4: exact MySaveModule system slot filename and native persisted keys for boot-flow-played/language/NoLanguageSelect are unresolved; BCS_SystemSaveGame reflects only SaveDataVersion and CultureName.",
+          "evidence": "reports/tasks/b18.md"
+        },
+        {
+          "id": "BOOT-04",
+          "kind": "assumption",
+          "item": "BootNoticeAutoAdvance=true default is inferred; u5-u7 (culture switch/second-run skip edge cases, boot window title override, per-movie Windows/PS4 playback class) are narrowed only.",
+          "evidence": "reports/tasks/g06.md"
+        },
+        {
+          "id": "BOOT-05",
+          "kind": "drift",
+          "item": "docs/ps4/device_testing.md sections 2.4 and 5.1 still describe a 3-milestone src/main.cpp skeleton and pending audio/input ELF wiring, while src/ps4_app/runtime_facade.cpp emits all six milestones and s12 wires audio/input.",
+          "evidence": "docs/ps4/device_testing.md"
+        }
+      ]
+    },
+    {
+      "id": "localization_fonts",
+      "name": "Localization / fonts",
+      "status": "implemented+pending hardware",
+      "summary": "The 15-language localization dataset, formatter/Localizer, 75 font stack plans and the x13 pre-baked glyph atlas are implemented and host-tested; on-console atlas upload and glyph rendering are unverified and the PS4 ELF does not instantiate the text/UI path.",
+      "evidence": [
+        "reports/tasks/x04.md",
+        "reports/tasks/x13.md",
+        "reports/tasks/r05.md",
+        "reports/tasks/r22.md",
+        "docs/text/localization.md",
+        "docs/text/loc_ui_runtime.md",
+        "docs/ui/font_atlas.md",
+        "docs/ui/fonts.md",
+        "analysis/text/loc_ui_integration_report.json",
+        "analysis/fonts/font_atlas_manifest.json"
+      ],
+      "host_verified": [
+        "r22 loc_ui integration: 8,456 checks / 0 failures; r22 report records report all_ok=true with 9/9 checks (committed report 233,367 B, sha256 5214ea5c...).",
+        "1,447 keys / 21,705 values; 3 keys carry 45 positional placeholders, 0 syntax errors, 0 mismatches; 0 missing/fallback lookups across compiled data.",
+        "75 font stack plans (5 roles x 15 languages); whole-dataset glyph audit 0 missing across 11,538 codepoint checks.",
+        "x13 atlas: 47 pages, 49,283,072 B, 92,157 glyph records, 16,064/16,064 required glyphs baked, 30 unbaked codepoints, 16 faces baked / 2 unbaked."
+      ],
+      "remaining_acceptance_checks": [
+        "Package and stage the 47 x13 atlas pages for the PS4 text renderer and verify texture upload and glyph rendering on console through the ui_2d gate.",
+        "Render representative en/ja/zh-Hans and Thai/fallback samples (e.g. U+0E3F) on console and confirm replacement/missing-box behavior.",
+        "Verify first-run language selection, saved-language seeding and runtime language switching on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "LOC-01",
+          "kind": "limitation",
+          "item": "Named placeholders are not supported; shipped data uses only positional {0}-style placeholders (3 keys / 45 occurrences).",
+          "evidence": "reports/tasks/r22.md"
+        },
+        {
+          "id": "LOC-02",
+          "kind": "limitation",
+          "item": "30 of 16,064 required codepoints are unbaked and use replacement/missing-box policy; 2 faces are unbaked (noto_emoji, noto_serif_tibetan).",
+          "evidence": "reports/tasks/x13.md"
+        },
+        {
+          "id": "LOC-03",
+          "kind": "unwired",
+          "item": "PS4 GPU/atlas upload and glyph rendering are unverified; the PS4 ELF does not instantiate UI/text runtime, and atlas pages are not staged for a console run.",
+          "evidence": "docs/ui/font_atlas.md"
+        },
+        {
+          "id": "LOC-04",
+          "kind": "placeholder",
+          "item": "Host ScreenRenderer uses 5x7 fallback glyphs and placeholder image blocks until real atlas/sfnt rendering is verified on target.",
+          "evidence": "reports/tasks/r06.md"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Audio cues / mix",
+      "status": "implemented+pending hardware",
+      "summary": "Audio conversion (890 entries), cue manifest (100 cues), offline mixer/AudioService/CueController and the PS4 sceAudioOut runtime/thread/clock pump are implemented and host-tested; the PS4 ELF opens Ps4AudioRuntime, but no console audio check has run and the device audio marker is not wired.",
+      "evidence": [
+        "reports/tasks/x02.md",
+        "reports/tasks/g05.md",
+        "reports/tasks/r20.md",
+        "reports/tasks/s02.md",
+        "reports/tasks/s11.md",
+        "reports/tasks/s12.md",
+        "docs/audio/audio_service.md",
+        "docs/audio/ps4_audio_runtime.md",
+        "docs/ps4/audio_backend.md",
+        "docs/audio/PS4_AUDIO_BACKEND.md",
+        "data/audio/audio_cue_manifest.json",
+        "data/audio/audio_catalog.json",
+        "analysis/audio/audio_fragment.json"
+      ],
+      "host_verified": [
+        "x02 converted 890/890 audio entries (audio_fragment.json); catalog: 890 entries, 73 stream, 817 on-demand, 988,820,236 raw bytes.",
+        "g05 cue controller: 100 cues (5 SC + 95 CS), 17/17 tests / 6,351 checks.",
+        "r20 AudioService: 12 suites / 3,265 checks, 0 unexplained missing IDs.",
+        "s02 sceAudioOut backend 10/10 tests / 26,867 checks; s11 PS4 audio runtime 10 suites / 5,730 checks; s12 opens Ps4AudioRuntime (48 kHz stereo, 64 voices) in the PS4 ELF."
+      ],
+      "remaining_acceptance_checks": [
+        "Complete the 9 console audio checks in docs/ps4/device_testing.md section 5.3 (48 kHz stereo tone, open/start keys, pause/resume/seek, mute/gain, hardware volume, stop/drain/restart x10, cue queue, A/V clock observer, 10 min stress).",
+        "Emit and capture the audio gate evidence: open=true running=true sampleRate=48000 channels=2 deviceErrors=0.",
+        "Drive BGM/SE/Voice cues through the wired PS4 game loop and confirm ducking, voice limits and missing-asset counters."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "AUD-01",
+          "kind": "unknown",
+          "item": "sceAudioOutOutput blocking cadence for 256..2048-frame blocks, drain semantics and underrun observability are hardware assumptions.",
+          "evidence": "docs/ps4/device_testing.md"
+        },
+        {
+          "id": "AUD-02",
+          "kind": "drift",
+          "item": "data/audio/audio_cue_manifest.json pending_conversion still reports converted=0 / pending=890 from g05 even though x02 converted all 890 entries.",
+          "evidence": "data/audio/audio_cue_manifest.json"
+        },
+        {
+          "id": "AUD-03",
+          "kind": "unknown",
+          "item": "Cue manifest unresolved mapping notes list 100 unmapped waves (19 bgm / 53 se / 28 voice), 14 unreferenced assets and 4 waves without an embedded SoundClass (SC fallback).",
+          "evidence": "reports/tasks/g05.md"
+        },
+        {
+          "id": "AUD-04",
+          "kind": "unwired",
+          "item": "Device audio harness/marker (open=true running=true sampleRate=48000 channels=2 deviceErrors=0) is not emitted by the PS4 ELF.",
+          "evidence": "docs/ps4/release_signoff.md"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "Video",
+      "status": "partial",
+      "summary": "Host video runtime, A/V sync runtime, PS4 presenter/bridge/GNM flip queue and the 85-movie prepared pack exist and are host-tested with synthetic clips; the host decode hook is a stub by default, real Orbis FFmpeg decode/VideoOut playback is unproven, and the s10 video smoke was never built or run on console.",
+      "evidence": [
+        "reports/tasks/r21.md",
+        "reports/tasks/r25.md",
+        "reports/tasks/s05.md",
+        "reports/tasks/s10.md",
+        "reports/tasks/x10.md",
+        "reports/tasks/e10.md",
+        "docs/ps4/video_backend.md",
+        "docs/ps4/video_presenter.md",
+        "docs/ps4/movie_preparation.md",
+        "docs/architecture/video_runtime.md",
+        "docs/architecture/avsync.md",
+        "analysis/video/video_fragment_uniform720.json",
+        "analysis/video/extracted_manifest.json"
+      ],
+      "host_verified": [
+        "r21 video runtime: 4,238 checks / 0 failures against the 85-movie prepared manifest; 94/94 CTest at delivery.",
+        "r25 A/V sync and presentation scheduler runtime integration tests pass on host.",
+        "s10 PS4 presenter, bridge and 3-target GNM flip queue plus RGBA8/YUV420p/NV12 conversion host-tested; report records 4 targeted binaries green and host CTest 133/133.",
+        "x10 prepared 85 movies: uniform720 variant 118,386,369 B fits the budget; action variant 376,766,973 B is over budget."
+      ],
+      "remaining_acceptance_checks": [
+        "Build the real Orbis FFmpeg decode path with DG_VIDEO_ENABLE_FFMPEG=ON and DG_VIDEO_PS4_ORBIS=ON, wire Ps4VideoOutUploader/Ps4VideoDecodeSource into the app entry, and complete docs/ps4/video_backend.md section 7.",
+        "Cross-compile, package and run dg_ps4_video_smoke (DGOD00004) on console; capture the video marker and valid video* captures for the video gate.",
+        "Verify 720p H.264 baseline/high decode, color range (A8B8G8R8_SRGB / 0x80000000), triple-buffer flip timing at 24/30/60 fps, audio clock sync, pause/seek/end hold and fail-closed paths on console.",
+        "Freeze all 85 prepared movies in the uniform720 variant and confirm packaged playback with audio sync on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "VID-01",
+          "kind": "placeholder",
+          "item": "Host default video decode hook is ps4-decode-hook-stub; DG_VIDEO_ENABLE_FFMPEG is OFF by default; AvPlayer/Videodec2 Orbis headers contain only empty void stubs.",
+          "evidence": "reports/tasks/s05.md"
+        },
+        {
+          "id": "VID-02",
+          "kind": "unknown",
+          "item": "Real Orbis FFmpeg decode, VideoOut presentation, color range, triple buffering and H.264 baseline/high playback are unverified on console.",
+          "evidence": "docs/ps4/device_testing.md"
+        },
+        {
+          "id": "VID-03",
+          "kind": "unwired",
+          "item": "s10 dg_ps4_video_smoke (DGOD00004) was not locally cross-compiled, packaged or run; the video marker harness is not wired in the app ELF.",
+          "evidence": "reports/tasks/s10.md"
+        },
+        {
+          "id": "VID-04",
+          "kind": "unknown",
+          "item": "PS4 app video service stays idle unless a prepared movie manifest is packaged under /app0; the s12 ELF does not prove the DG_VIDEO_PS4_ORBIS uploader path.",
+          "evidence": "reports/tasks/s12.md"
+        },
+        {
+          "id": "VID-05",
+          "kind": "placeholder",
+          "item": "Host video tests use synthetic DGFV clips; real decoded media playback on host and console remains follow-up work.",
+          "evidence": "reports/tasks/r21.md"
+        }
+      ]
+    },
+    {
+      "id": "ui_screens",
+      "name": "UI screens",
+      "status": "partial",
+      "summary": "The data-driven UI layout/screen runtime, extracted layouts, navigation and settings/pause menus are implemented and host-tested; image/text/widget placeholders remain, 19 r13 unknown items and missing x07 navigation rules are open, and PS4 UI rendering/marker wiring does not exist.",
+      "evidence": [
+        "reports/tasks/r06.md",
+        "reports/tasks/r13.md",
+        "reports/tasks/r17.md",
+        "reports/tasks/r23.md",
+        "reports/tasks/x07.md",
+        "reports/tasks/b06.md",
+        "docs/architecture/ui_runtime.md",
+        "docs/architecture/ui_screens.md",
+        "docs/ui/settings_pause_ui.md",
+        "docs/formats/ui_runtime_bundle.md",
+        "analysis/ui/ui_fragment.json"
+      ],
+      "host_verified": [
+        "r06 layout/screen runtime: 14 new tests (dg_ui_tests 45/45 at delivery), extracted catalog screens and 960x540 title golden; sample render visited 54 nodes, 12 text blocks, 14 placeholders.",
+        "r13 screen manager/navigation: 58/58 dg_ui_tests after r13 (11 r13 tests), 19 documented unknown items, 326 resolved bindings and 2 missing_text_key.",
+        "r23 settings/pause UI: 15/15 tests; 15 PS4-editable settings options and pause-menu flow.",
+        "x07 compiled 1 UI layouts fragment; r06/r13 consume extracted layouts and localized labels."
+      ],
+      "remaining_acceptance_checks": [
+        "Wire ScreenManager and ScreenRenderer/dg_ui rendering into the PS4 ELF and capture ui_2d: RESULT PASS plus a valid captures/ui_2d.png for the ui_2d gate.",
+        "Replace placeholder image blocks, 5x7 fallback glyphs and flat Slider/ProgressBar/BackgroundBlur approximations with decoded textures/atlas/GNM draws, or record accepted visual gaps.",
+        "Resolve the r13 19 unknown items and missing x07 navigation rules; resolve r17 placeholder widgets/UI conventions and choose the result-screen composition flow.",
+        "Verify settings/pause menus and language selection navigation on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "UI-01",
+          "kind": "placeholder",
+          "item": "ScreenRenderer draws FNV-1a-hashed placeholder image blocks and 5x7 fallback glyphs; ProgressBar/Slider/BackgroundBlur are flat clean-room approximations.",
+          "evidence": "reports/tasks/r06.md"
+        },
+        {
+          "id": "UI-02",
+          "kind": "unknown",
+          "item": "One Unknown widget class/instance (NiagaraUIWidget in WB_CardBurnFX); 19 r13 unknown items; all x07 navigation rules are missing so runtime uses geometric scoring fallback.",
+          "evidence": "reports/tasks/r13.md"
+        },
+        {
+          "id": "UI-03",
+          "kind": "placeholder",
+          "item": "r17 reports WB_OverkillBonus extracted with empty/placeholder widgets, WB_Choise/HandCheckButton as a placeholder with no child nodes, and the extracted deck bonus '+28' placeholder cleared until resolved.",
+          "evidence": "reports/tasks/r17.md"
+        },
+        {
+          "id": "UI-04",
+          "kind": "unknown",
+          "item": "r17 adapter UI conventions (forcing HeadingRoot visible, placing the ending voice line in HeadingSerifTextBlock) are unconfirmed; result-screen composition owner remains open.",
+          "evidence": "reports/tasks/r17.md"
+        },
+        {
+          "id": "UI-05",
+          "kind": "unwired",
+          "item": "PS4 UI harness/marker ui_2d: RESULT PASS is not wired in the PS4 ELF; screens are not instantiated by Ps4RuntimePorts.",
+          "evidence": "docs/ps4/release_signoff.md"
+        }
+      ]
+    },
+    {
+      "id": "gameplay_rules",
+      "name": "Gameplay rules",
+      "status": "partial",
+      "summary": "Bar/drink/skill-item rules, loader, runtime adapter and session controller are implemented and host-tested; 24 unresolved mechanics (U01-U24) are isolated behind RuleHooks, session hypotheses Q1-Q8 and Q7/G13 remain unwired, b16 is still claimed on the board, and gameplay is not wired into the PS4 ELF.",
+      "evidence": [
+        "reports/tasks/g01.md",
+        "reports/tasks/r03.md",
+        "reports/tasks/r16.md",
+        "reports/tasks/r15.md",
+        "reports/tasks/b05.md",
+        "docs/gameplay/bar_runtime.md",
+        "docs/gameplay/state_machine.md",
+        "docs/gameplay/session_controller.md",
+        "docs/formats/gameplay_data.md",
+        "analysis/gameplay/state_machine.json",
+        "data/gameplay/r03_bundle.json",
+        "data/gameplay/bar_rules.json"
+      ],
+      "host_verified": [
+        "g01 bar/drink/skill rules: 15/15 tests, 14 event rule IDs, unresolved U01-U24 + T01-T27 evidence tables; host CTest 62/62 at delivery.",
+        "r03 data loader/rules: 22 test functions across 3 executables (json 6/6, loader 7/7, rules 9/9), CTest 65/65 at delivery.",
+        "r16 runtime adapter: 7/7 tests; preserves g01 RuleHooks and unresolved propagation.",
+        "r15 session controller: 28/28 tests; Q1-Q8 policies isolated."
+      ],
+      "remaining_acceptance_checks": [
+        "Resolve or explicitly accept g01 U01-U24 using the next-investigation steps in reports/tasks/g01.md (strong/weak classification U01, rank parameter U15/U22, deck pattern, skill outcome rolls, etc.).",
+        "Complete b16 main state-machine questions and wire Q7/G13; confirm hypothesized transitions T06/T08/T19/T29/G09/G13 and mixed T10/T23/T24/T25/T27.",
+        "Wire gameplay rules/session controller into the PS4 ELF and complete a full bar round and state-machine flow on console with telemetry.",
+        "Confirm Fam rule 0010 localization/abilities handling and legacy disabled skill placeholder policy."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "GAME-01",
+          "kind": "unknown",
+          "item": "g01 U01-U24 unresolved mechanics are isolated behind RuleHooks; no missing formula was invented (e.g. U01 strong/weak classification, U15 ClearCards raw vs localized, U22 zero payload defaults).",
+          "evidence": "reports/tasks/g01.md"
+        },
+        {
+          "id": "GAME-02",
+          "kind": "unknown",
+          "item": "r15 session controller carries b05 hypotheses Q1-Q8 (6 hypothesized transitions T06/T08/T19/T29/G09/G13; 5 mixed T10/T23/T24/T25/T27); Q7/G13 spec present but not wired.",
+          "evidence": "reports/tasks/r15.md"
+        },
+        {
+          "id": "GAME-03",
+          "kind": "placeholder",
+          "item": "Fam rule 0010 is blocked (missing localization keys SYS_01RUL_10_00/01 and no abilities); legacy disabled skill placeholders DA_SkillItem_0006..0008 reuse IDs 6-8 alongside V2 skills.",
+          "evidence": "reports/tasks/g01.md"
+        },
+        {
+          "id": "GAME-04",
+          "kind": "unwired",
+          "item": "Gameplay rules/session are not driven by the PS4 ELF; b16 state-machine follow-up is still claimed on the board with no pushed report.",
+          "evidence": "src/ps4_app/ps4_runtime_ports.cpp"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "status": "partial",
+      "summary": "Search/collection rules and runtime integration are implemented and host-tested; 21 unresolved mechanics (U01-U21), unresolved Base FText placeholders, missing CS_EVENT_060_00 and T_SRS_G_NoGradient and unconfirmed native policies remain, with no PS4 wiring.",
+      "evidence": [
+        "reports/tasks/g03.md",
+        "reports/tasks/r18.md",
+        "reports/tasks/b10.md",
+        "docs/gameplay/search_runtime.md",
+        "docs/gameplay/search_mode.md",
+        "analysis/gameplay/search_mode.json"
+      ],
+      "host_verified": [
+        "g03 search/collection rules: 22/22 tests, 33 evidence rule IDs and U01-U21 unresolved table.",
+        "r18 search runtime: 11/11 tests; AwardSoul/profile persistence and stool/bar flow adapters host-tested.",
+        "g03/r18 default hooks and documented policy defaults are deterministic on host."
+      ],
+      "remaining_acceptance_checks": [
+        "Resolve or explicitly accept g03 U01-U21 and the r18 host policies for assignment generation/validation and persistence.",
+        "Resolve missing CS_EVENT_060_00 and T_SRS_G_NoGradient, or document the fallback/EventScriptMissing behavior.",
+        "Confirm native assignment RNG/fields and soul/owned persistence on console.",
+        "Wire search runtime into the PS4 ELF and exercise a search flow on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "SEARCH-01",
+          "kind": "unknown",
+          "item": "g03 U01-U21 unresolved mechanics are isolated behind RuleHooks; unresolved Base FText placeholders are preserved verbatim as @text:Base:<hash> (e.g. bar glass label).",
+          "evidence": "reports/tasks/g03.md"
+        },
+        {
+          "id": "SEARCH-02",
+          "kind": "missing",
+          "item": "Missing CS_EVENT_060_00 and T_SRS_G_NoGradient: the stool branch flags missing_asset=true + EventScriptMissing and the texture is not modeled.",
+          "evidence": "reports/tasks/g03.md"
+        },
+        {
+          "id": "SEARCH-03",
+          "kind": "unknown",
+          "item": "Native assignment generation RNG/fields (SpotName/bFound/LockDrink/bResetGlassLocation) and host policies are unconfirmed.",
+          "evidence": "reports/tasks/r18.md"
+        },
+        {
+          "id": "SEARCH-04",
+          "kind": "unwired",
+          "item": "Search runtime is not wired into Ps4RuntimePorts or the PS4 ELF.",
+          "evidence": "src/ps4_app/ps4_runtime_ports.cpp"
+        }
+      ]
+    },
+    {
+      "id": "scoring_result",
+      "name": "Scoring / result",
+      "status": "partial",
+      "summary": "Scoring, difficulty and result-screen logic plus the UI adapter are implemented and host-tested; hypotheses H1-H10 and unresolved mechanics U01-U20 remain hook-isolated, result UI uses placeholder widgets/unconfirmed conventions, and there is no PS4 wiring.",
+      "evidence": [
+        "reports/tasks/g02.md",
+        "reports/tasks/r17.md",
+        "reports/tasks/b14.md",
+        "docs/gameplay/scoring.md",
+        "analysis/gameplay/scoring.json",
+        "data/gameplay/scoring.json",
+        "src/gameplay/scoring_data.inc"
+      ],
+      "host_verified": [
+        "g02 scoring: 17/17 tests, 60 evidence rule IDs, H1-H10 hypotheses and U01-U20 unresolved table; generated scoring_data.inc verified.",
+        "r17 scoring UI adapter: 11/11 tests with 20 locked FNV-1a hashes; CTest 116/116 at delivery."
+      ],
+      "remaining_acceptance_checks": [
+        "Resolve or explicitly accept g02 hypotheses H1-H10 and unresolved mechanics U01-U20 via the next-investigation steps.",
+        "Resolve WB_OverkillBonus empty/placeholder widgets, WB_Choise/HandCheckButton placeholder and U09/H8 deck bonus presentation.",
+        "Decide result-screen composition (WB_GameOver + WB_Choise vs WB_Ending) and confirm adapter UI conventions on console.",
+        "Wire scoring/result UI adapter into the PS4 ELF and verify a full game-over/ending result flow on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "SCORE-01",
+          "kind": "unknown",
+          "item": "g02 H1-H10 hypotheses and U01-U20 unresolved mechanics are exposed through ScoringHooks (e.g. U08 victory coin reward, U09 CalcDrinkDeckBonus OutBonusResult, U14 AddCoinBattleWin/HideCoinUI graphs).",
+          "evidence": "reports/tasks/g02.md"
+        },
+        {
+          "id": "SCORE-02",
+          "kind": "placeholder",
+          "item": "U09/H8: extracted deck bonus '+28' placeholder is cleared and bind_deck_bonus collapses HorizontalBox_59 until a hook resolves; WB_OverkillBonus has empty/placeholder widgets.",
+          "evidence": "reports/tasks/r17.md"
+        },
+        {
+          "id": "SCORE-03",
+          "kind": "placeholder",
+          "item": "WB_Choise/HandCheckButton is an embedded WB_MainGame_HandCheckButton_C placeholder with no child nodes; adapter UI conventions are unconfirmed.",
+          "evidence": "reports/tasks/r17.md"
+        },
+        {
+          "id": "SCORE-04",
+          "kind": "unknown",
+          "item": "Result-screen composition owner is open (game-over/choice vs ending screens) and awaits integration and console verification.",
+          "evidence": "reports/tasks/r17.md"
+        }
+      ]
+    },
+    {
+      "id": "fam_tricks",
+      "name": "Fam / tricks",
+      "status": "partial",
+      "summary": "Fam data, runtime, sequence player and integration are implemented and host-tested; 20 manifest gaps remain, the FamTrickCutIn Value condition is missing, media loop defaults are unresolved, 3D rendering is absent, and Fam is not wired into the PS4 ELF.",
+      "evidence": [
+        "reports/tasks/g04.md",
+        "reports/tasks/r19.md",
+        "reports/tasks/b11.md",
+        "reports/tasks/b17.md",
+        "reports/tasks/x08.md",
+        "docs/gameplay/fam_runtime.md",
+        "analysis/gameplay/fam_runtime_manifest.json",
+        "analysis/gameplay/fam_animations.json"
+      ],
+      "host_verified": [
+        "g04 Fam runtime: 15/15 tests; CTest 83/83 at delivery.",
+        "r19 Fam integration: CTest 127/127 at delivery; manifest union 786 packages, 29 trick assets, 72 animation DAs (62 media-backed, 10 flipbook-backed), 126 scripts.",
+        "x08 model/materials metadata fragment (354 entries) exists for data reference only; no 3D renderer path consumes it on PS4."
+      ],
+      "remaining_acceptance_checks": [
+        "Resolve or explicitly accept the 20 fam_runtime_manifest gaps and the missing FamTrickCutIn.Value condition.",
+        "Implement 3D model/cut-in rendering or formally scope Fam visuals to flipbook/media-based 2D presentation.",
+        "Wire Fam runtime/sequences into the PS4 ELF and verify animations, tricks and cut-ins on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "FAM-01",
+          "kind": "unknown",
+          "item": "20 fam_runtime_manifest gaps: BP function bodies not decompiled (BP_BT0000, GA_MainGame_*, animation BPs, widgets), engine/plugin runtime behavior inferred, chooser evaluator only host-selftested.",
+          "evidence": "reports/tasks/g04.md"
+        },
+        {
+          "id": "FAM-02",
+          "kind": "unknown",
+          "item": "Missing Value on the FamTrickCutIn entry condition leaves cut-in condition polarity unresolved.",
+          "evidence": "reports/tasks/g04.md"
+        },
+        {
+          "id": "FAM-03",
+          "kind": "assumption",
+          "item": "MediaPlayer DataAssets serialize no Loop property; runtime defaults loop=false with loop_source=media_player_setting_unresolved while 10 flipbook DAs use bLooping.",
+          "evidence": "reports/tasks/g04.md"
+        },
+        {
+          "id": "FAM-04",
+          "kind": "missing",
+          "item": "No 3D character/model/cut-in rendering pipeline exists in the runtime (x08 is metadata only).",
+          "evidence": "reports/tasks/r19.md"
+        }
+      ]
+    },
+    {
+      "id": "eventscript_flows",
+      "name": "EventScript flows",
+      "status": "partial",
+      "summary": "The EventScript decoder/VM, condition providers, event router and typed command handlers are implemented and host-tested; 4 Blueprint command classes remain generic unknown (17 exports), one RunScript target CS_EVENT_060_00 is missing, and flows are not wired into the PS4 ELF.",
+      "evidence": [
+        "reports/tasks/r02.md",
+        "reports/tasks/r27.md",
+        "reports/tasks/r14.md",
+        "reports/tasks/b04.md",
+        "reports/tasks/x06.md",
+        "docs/gameplay/story_bundle.md",
+        "analysis/gameplay/story_bundle.json",
+        "analysis/gameplay/story_index.json",
+        "analysis/gameplay/event_command_handlers.json"
+      ],
+      "host_verified": [
+        "r02 decoder/VM: 126/126 scripts decoded, 215/215 classes in schema, 0 unknown payloads/classes, 45/45 CTest with MinGW C++17/C++20 and Clang C++20.",
+        "r14 event runtime/router: 17 tests; 158 event kinds mapped, generic commands classified unknown/unrouted.",
+        "r27 typed handlers: 132/173 command classes specialized (128 typed + 4 explicit generic unknown), 165 typed-event + 4 silent-control classes, 285 field descriptors; CTest 86/86."
+      ],
+      "remaining_acceptance_checks": [
+        "Resolve or explicitly accept the 4 generic-unknown Blueprint command classes (17 exports: AddCoinBattleWin, HideCoinUI, HideSelectGlassGuide, ShowSelectGlassGuide).",
+        "Resolve the missing RunScript target CS_EVENT_060_00 referenced by CS_Serach_ConfirmFinishSearch export 44.",
+        "Wire the EventScript VM/router into the PS4 ELF and execute representative story/title/menu flows on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "EVT-01",
+          "kind": "unknown",
+          "item": "4 generic unknown command classes with no schema mapping: BP_ChobiCommand_AddCoinBattleWin_C (4 exports), HideCoinUI_C (6), HideSelectGlassGuide_C (4), ShowSelectGlassGuide_C (3); 17 exports total.",
+          "evidence": "analysis/gameplay/event_command_handlers.json"
+        },
+        {
+          "id": "EVT-02",
+          "kind": "missing",
+          "item": "Single missing RunScript target CS_EVENT_060_00 (referenced by CS_Serach_ConfirmFinishSearch export 44); current VM default is diagnostic + continue.",
+          "evidence": "reports/tasks/r02.md"
+        },
+        {
+          "id": "EVT-03",
+          "kind": "assumption",
+          "item": "Jump TargetPath[].Index is interpreted as top-level execution_order position (65 Jump exports); generic/unknown commands are routed as category unknown/unrouted.",
+          "evidence": "reports/tasks/r14.md"
+        },
+        {
+          "id": "EVT-04",
+          "kind": "unwired",
+          "item": "EventScript VM/router is not wired into the PS4 ELF entry.",
+          "evidence": "reports/tasks/s12.md"
+        }
+      ]
+    },
+    {
+      "id": "saves_settings",
+      "name": "Saves / settings",
+      "status": "partial",
+      "summary": "Save schema/model, settings/pause UI, persistence service and boot migrations are implemented and host-tested; native save layout still has documented hypotheses/unknown files, legacy untyped slot JSON migration is intentionally absent, and PS4 save-root behavior is unvalidated.",
+      "evidence": [
+        "reports/tasks/r04.md",
+        "reports/tasks/r23.md",
+        "reports/tasks/r28.md",
+        "reports/tasks/b08.md",
+        "reports/tasks/b20.md",
+        "docs/architecture/persistence.md",
+        "docs/architecture/persistence_service.md",
+        "docs/architecture/save_schema_evidence.md",
+        "docs/gameplay/save_schema.md",
+        "docs/ui/settings_pause_ui.md",
+        "analysis/gameplay/save_schema.json",
+        "analysis/gameplay/b20_token_evidence.json"
+      ],
+      "host_verified": [
+        "r04 save/settings schema/model: 30 tests / 1,106 checks in both normal and PS4-sim binaries.",
+        "r23 settings/pause UI: 15/15 tests, 15 PS4-editable settings options.",
+        "r28 persistence/settings service: 25/25 dg_persistence tests; full CTest 88/88 at delivery; tool suite 30 tests / 1,106 checks.",
+        "b20 token evidence: 17 required / 22 not required / 0 unknown save tokens; 39 b08 transient tokens analyzed."
+      ],
+      "remaining_acceptance_checks": [
+        "On console confirm the PS4 save root/path composition, save/load round-trip, first-run defaults and corrupt-save quarantine/backup recovery; emit saves: RESULT PASS for the saves gate.",
+        "Resolve or explicitly accept native schema unknowns (AchievementPending_EOS.sav, BCS_SystemSaveGame layout, BCS_SearchSaveState/SearchSavedRabbitAssignment fields, keyMappings/keySwaps, settings bounds/defaults).",
+        "Implement legacy untyped slot JSON migration or formally drop it with a clean version cutover.",
+        "Verify settings/pause UI edits persist and reload on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "SAVE-01",
+          "kind": "assumption",
+          "item": "Clean-room choices for settings bounds/defaults/migration (LookSensitivity 0.1-5.0 default 1.0, FOV 60-120 default 90, MoveSpeed 10-200 default 100, text-speed thresholds) and string-token save types are unverified guesses.",
+          "evidence": "reports/tasks/r04.md"
+        },
+        {
+          "id": "SAVE-02",
+          "kind": "unknown",
+          "item": "BCS_SystemSaveGame layout is unknown and AchievementPending_EOS.sav format is unknown/not emulated; keyMappings/keySwaps struct semantics remain unresolved.",
+          "evidence": "reports/tasks/r04.md"
+        },
+        {
+          "id": "SAVE-03",
+          "kind": "limitation",
+          "item": "Legacy untyped slot JSON migration is intentionally not implemented.",
+          "evidence": "reports/tasks/r28.md"
+        },
+        {
+          "id": "SAVE-04",
+          "kind": "unknown",
+          "item": "PS4 persistence path composition is unvalidated: s12 notes PersistencePaths joins save/... and config/... beneath the default root, yielding /data/DrunkenGoddessReflux/save/save/... and .../save/config/... (save_root_override exists); the saves device marker/harness is not wired in the PS4 ELF.",
+          "evidence": "reports/tasks/s12.md"
+        },
+        {
+          "id": "SAVE-05",
+          "kind": "unknown",
+          "item": "r04 vs b20 save-schema discrepancies remain follow-ups: r04 lacks native BCS_SearchSaveState LockDrink/bResetGlassLocation, uses SpotID/bFaceDown instead of SpotName/bFound, and stores alcohol fields as JSON double instead of int; native UPROPERTY offsets/runtime defaults remain unresolved.",
+          "evidence": "reports/tasks/b20.md"
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "status": "implemented+pending hardware",
+      "summary": "The input abstraction, replay/regression harness, PS4 scePad backend and runtime input integration are implemented and host-tested, and the PS4 ELF creates and polls make_ps4_runtime_input; physical DS4 mapping/deadzone checks and the pad marker await console, and the replay corpus only has a built-in placeholder scenario.",
+      "evidence": [
+        "reports/tasks/s04.md",
+        "reports/tasks/r26.md",
+        "reports/tasks/r07.md",
+        "reports/tasks/r24.md",
+        "reports/tasks/s03.md",
+        "reports/tasks/s12.md",
+        "docs/input_architecture.md",
+        "docs/input_ps4_hookup.md",
+        "docs/input_runtime_hook.md",
+        "docs/ps4/input_ps4.md",
+        "analysis/input/input_map.json",
+        "analysis/input/ps4_mapping.json",
+        "src/platform/window_ps4.cpp"
+      ],
+      "host_verified": [
+        "s04 PS4 input backend: 52 tests / 2,230 checks with host fakes.",
+        "r26 PS4 input integration: 72 tests / 2,698 checks with host fake/stub.",
+        "r07/r24 replay harness: deterministic placeholder_demo (33 frames, 54 events, trace hash 9effc228...); codec/validation tests pass.",
+        "s12 PS4 ELF calls make_ps4_runtime_input and polls input each frame."
+      ],
+      "remaining_acceptance_checks": [
+        "On console confirm physical DualShock 4 mapping, deadzones, hold/repeat behavior and reconnect flow; emit pad: RESULT PASS for the pad gate.",
+        "Confirm user-service selection/login behavior on console; vibration/light-bar remain optional and outside required acceptance.",
+        "Expand the replay corpus beyond placeholder_demo and wire window_ps4.cpp pad/system events if a windowed PS4 backend is used."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "INPUT-01",
+          "kind": "placeholder",
+          "item": "Replay/regression corpus contains only the built-in placeholder_demo (33 frames, 54 events) and synthetic scheduler; no captured game-input corpus exists.",
+          "evidence": "reports/tasks/r24.md"
+        },
+        {
+          "id": "INPUT-02",
+          "kind": "unknown",
+          "item": "Physical DS4 mapping, deadzone and repeat thresholds (0.20/0.95, stick-as-D-pad 0.50, repeat 12/4) are unverified on hardware; pad marker not wired.",
+          "evidence": "docs/ps4/device_testing.md"
+        },
+        {
+          "id": "INPUT-03",
+          "kind": "placeholder",
+          "item": "src/platform/window_ps4.cpp remains an intentional boundary stub and does not feed pad/system events.",
+          "evidence": "reports/tasks/s03.md"
+        },
+        {
+          "id": "INPUT-04",
+          "kind": "limitation",
+          "item": "Vibration, light bar, multi-pad, touchpad gestures, gyro and PS button are outside scope; screen output is scancode-only.",
+          "evidence": "docs/input_ps4_hookup.md"
+        }
+      ]
+    },
+    {
+      "id": "renderer",
+      "name": "Renderer",
+      "status": "partial",
+      "summary": "Software/null renderers, GNM backend/device code, PSBC shader build pipeline and presenter integration exist and pass host/build tests; PSBC .sb binaries are absent locally, GNM is OFF by default, 3D features and compressed texture upload are missing, window_ps4 remains a stub and no frame has rendered on console.",
+      "evidence": [
+        "reports/tasks/s06.md",
+        "reports/tasks/s08.md",
+        "reports/tasks/s10.md",
+        "reports/tasks/d04.md",
+        "reports/tasks/e09.md",
+        "reports/tasks/x01.md",
+        "docs/architecture/renderer.md",
+        "docs/ps4/renderer_plan.md",
+        "docs/rendering/features.md",
+        "docs/rendering/texture_pipeline.md",
+        "docs/ps4/shaders.md",
+        "src/render/CMakeLists.txt",
+        "src/ps4_app/ps4_runtime_ports.cpp"
+      ],
+      "host_verified": [
+        "s06 GNM backend: 408 checks / 0 failures (dg_ps4_gnm_tests) and 468 checks / 0 failures (dg_render_tests); CTest 32/32; dg_ps4_firstlight.elf (2,005,616 B) built host-side, never executed.",
+        "s08 GNM integration/PSBC pipeline (per report): host tests 468/408 checks and dg_ui_tests 33/33; hosted CI artifact 15,319,247 B, opengnm-psbc 48,018,040 B, 5 validated .sb shaders.",
+        "s10 presenter/uploader host tests green; s12 runtime ELF builds with DG_RENDER_PS4_GNM=OFF and Software renderer default."
+      ],
+      "remaining_acceptance_checks": [
+        "Generate and stage PSBC .sb shaders under /app0/assets/shaders, enable DG_RENDER_PS4_GNM=ON, and pass the gnm_firstlight gate on console (first-light: RESULT PASS, rejected=0, valid captures/gnm_firstlight.png).",
+        "Scope and implement missing 3D features (mesh/depth/postprocess/materials/particles) and compressed texture upload, or formally declare a 2D-only renderer.",
+        "Wire the 2D UI renderer/dg_ps4_ui2d harness into the app ELF and pass the ui_2d gate.",
+        "Replace the window_ps4.cpp boundary stub with real present/pacing integration and validate GPU memory against the 2496 MiB cap on console."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "REND-01",
+          "kind": "missing",
+          "item": "No 3D mesh/depth/postprocess/material/particle rendering and no compressed texture GPU upload; Vulkan/RADV M3 path is a nullptr hook stub.",
+          "evidence": "docs/rendering/features.md"
+        },
+        {
+          "id": "REND-02",
+          "kind": "placeholder",
+          "item": "PSBC .sb shader binaries are absent and not generated locally (psbc missing); build-ps4-runtime and build-ps4-full-package scripts default DG_RENDER_PS4_GNM=OFF.",
+          "evidence": "scripts/ps4/ci/build-ps4-runtime.sh"
+        },
+        {
+          "id": "REND-03",
+          "kind": "placeholder",
+          "item": "window_ps4.cpp remains a boundary stub (present/pacing/pad TODOs); no on-console frame has been presented.",
+          "evidence": "reports/tasks/s03.md"
+        },
+        {
+          "id": "REND-04",
+          "kind": "unknown",
+          "item": "The s06 firstlight ELF was built but never executed; s08 .sb artifacts were produced only by hosted Linux CI, which was not observed locally.",
+          "evidence": "reports/tasks/s06.md"
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "name": "Packaging",
+      "status": "partial",
+      "summary": "OpenOrbis cross-build scripts, fixture/dry-run/full-package pipeline, fake PKG and the s12 runtime ELF packaging are implemented and locally exercised with fixtures; real ~2.5 GiB payload packaging, hosted CI runs, PSBC shaders, bundle lock reconciliation and console install/launch are unexecuted.",
+      "evidence": [
+        "reports/tasks/c04.md",
+        "reports/tasks/i02.md",
+        "reports/tasks/s12.md",
+        "reports/tasks/s14.md",
+        "reports/tasks/x12.md",
+        "reports/tasks/s10.md",
+        "reports/tasks/s15.md",
+        "docs/ps4/packaging.md",
+        "docs/ps4/bundle_build.md",
+        "docs/ps4/video_presenter.md",
+        "scripts/ps4/package_full.py",
+        "scripts/ps4/ci/build-ps4-full-package.sh",
+        "scripts/ps4/ci/build-ps4-runtime.sh",
+        "analysis/bundle/manifest.json",
+        "analysis/bundle/bundle_lock.json",
+        "analysis/bundle/budget_report.json"
+      ],
+      "host_verified": [
+        "s12 runtime ELF/OELF/eboot/fake PKG built locally: ELF 4,033,832 B sha256 34ada541..., OELF 4,149,464 B, eboot 2,991,728 B, fake PKG 6,619,136 B with 28/28 pkg_validate checks OK.",
+        "s14 fixture full-chain run: 9 packs / 18 entries fixture, 15/15 inner-PFS extract hashes verified, 28 pkg_validate checks OK; dry-run, non-reference full-mode smoke and reference-rejection negative test passed.",
+        "x12 reference metadata: 11/11 fragments, 2,633 entries, 2,543,275,823 B payload / 2,684,354,560 B budget, headroom 141,078,737 B, 10 packs + 85 loose videos.",
+        "q08 host verification: validate_repo.py --quick 25 passed / 0 failed / 10 skipped (35 checks); device selftest 90/90."
+      ],
+      "remaining_acceptance_checks": [
+        "Reconcile x10/x11 bundle lock drift and regenerate budget_report.json; build the real bundle with payloads and package in full mode, verifying pkg_validate and pkg_extract hashes.",
+        "Observe hosted build-ps4.yml jobs (ps4-runtime, ps4-full-package, cross-compile matrix, ps4-gnm) complete green and publish artifact SHA256SUMS.",
+        "Cross-compile/package dg_ps4_video_smoke (DGOD00004) and dg_ps4_probe, then install and launch the fake PKG on console through the release gates.",
+        "Freeze the final video variant (uniform720 fits; action is over budget by 117,301,867 B) and decide whether to keep the clean-room procedural icon0 or supply custom art."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "PKG-01",
+          "kind": "unknown",
+          "item": "Real ~2.5 GiB reference payload full-mode packaging has never executed; only fixture, dry-run, non-reference full-mode smoke and reference-rejection were tested.",
+          "evidence": "reports/tasks/s14.md"
+        },
+        {
+          "id": "PKG-02",
+          "kind": "drift",
+          "item": "bundle_lock drift: x10 lock records 60,170 B / sha256 7feb5f94... (CRLF form of current 58,122 B / 326d39c7...); x11 lock sha256 b1655f48... vs current b00a5094...; budget_report.json still shows resolution=overlay for x01/x04/x05.",
+          "evidence": "analysis/bundle/bundle_lock.json"
+        },
+        {
+          "id": "PKG-03",
+          "kind": "limitation",
+          "item": "Action video variant is projected at 2,801,656,427 B, over the 2,684,354,560 B budget by 117,301,867 B; only the uniform720 variant fits.",
+          "evidence": "analysis/bundle/budget_report.json"
+        },
+        {
+          "id": "PKG-04",
+          "kind": "unknown",
+          "item": "Hosted build-ps4.yml jobs were never observed; s10 video smoke (DGOD00004) was not locally cross-compiled/packaged/run; s15 dg_ps4_probe PS4 ELF was not locally compiled.",
+          "evidence": "reports/tasks/s10.md"
+        },
+        {
+          "id": "PKG-05",
+          "kind": "placeholder",
+          "item": "Runtime/full package scripts set DG_RENDER_PS4_GNM=OFF because PSBC .sb shaders are absent; icon0.png is a clean-room procedural goblet mark (custom --icon supported).",
+          "evidence": "scripts/ps4/ci/build-ps4-full-package.sh"
+        }
+      ]
+    },
+    {
+      "id": "telemetry",
+      "name": "Telemetry",
+      "status": "implemented+pending hardware",
+      "summary": "The telemetry module, AppTelemetry hooks, six-milestone PS4 RuntimeFacade, fatal path and offline device workflow (device_run, telemetry_check, evidence_manifest, probe_run, selftest 90/90) are implemented and host/offline-verified; no console evidence exists, all 12 release gates and 10 evaluator subsystems are PENDING, harness markers are not wired and budgets/paths remain assumptions.",
+      "evidence": [
+        "reports/tasks/s07.md",
+        "reports/tasks/s13.md",
+        "reports/tasks/s12.md",
+        "reports/tasks/c12.md",
+        "reports/tasks/q06.md",
+        "reports/tasks/s15.md",
+        "docs/architecture/telemetry.md",
+        "docs/ps4/device_testing.md",
+        "docs/ps4/device_run_checklist.md",
+        "docs/ps4/release_signoff.md",
+        "scripts/ps4/device/README.md",
+        "scripts/ps4/device/device_run.py",
+        "src/ps4_app/runtime_facade.cpp"
+      ],
+      "host_verified": [
+        "s07/s13 telemetry + AppTelemetry + fatal hooks: host unit/CTests pass (s13 CTest 115/115 at delivery; PS4 compile-only stub checks pass).",
+        "s12 PS4 entry forwards all six milestones (process_start, platform_ready, package_ready, title_ready, interactive_ready, startup_complete) to AppTelemetry via RuntimeFacade.",
+        "q06 device helpers: offline selftest 90/90 (q08 rerun), synthetic evidence run passes telemetry_check/evaluate/signoff, dry-run coverage all helpers.",
+        "s15 dg_ps4_probe host tests pass and probe_run offline/parse/ingest selftest passes; q08 validate_repo.py --quick 25 passed / 0 failed / 10 skipped (35 checks)."
+      ],
+      "remaining_acceptance_checks": [
+        "Execute all 12 gates in the hardware checklist on a physical PS4; device_run.py evaluate <run-dir> --require-manifest --json must exit 0 (10/10 subsystems PASS) and signoff --strict must exit 0.",
+        "Validate or update [ASSUMED] milestone budgets and the 2496 MiB memory hard cap from console telemetry (telemetry_check.py).",
+        "Run the fatal-injection path (logs/fatal_injection.log containing [FATAL] crash: FATAL message=), console CLI command checks and cleanup checks on device.",
+        "Reconcile stale device_testing.md status text and confirm PS4 log/save paths, telemetry capture and evidence manifest integrity."
+      ],
+      "placeholders_unknowns": [
+        {
+          "id": "TELE-01",
+          "kind": "assumption",
+          "item": "Startup milestone target/hard-cap budgets (400/250/1500/700/3000 ms) and 2496 MiB video-active memory hard cap are [ASSUMED] planning values, not hardware-validated.",
+          "evidence": "docs/architecture/telemetry.md"
+        },
+        {
+          "id": "TELE-02",
+          "kind": "unwired",
+          "item": "Device evaluator markers for ui_2d, audio, video, pad, saves, console_commands and cleanup are not wired/emitted by the PS4 ELF; gnm_firstlight also needs PSBC .sb shaders.",
+          "evidence": "docs/ps4/release_signoff.md"
+        },
+        {
+          "id": "TELE-03",
+          "kind": "unknown",
+          "item": "No physical PS4 console is available in the fleet; all 12 release_signoff gates and s15 D1-D5 hardware rows remain PENDING with no console evidence.",
+          "evidence": "reports/tasks/s15.md"
+        },
+        {
+          "id": "TELE-04",
+          "kind": "drift",
+          "item": "device_testing.md sections 2.4 and 5.1 still describe a 3-milestone src/main.cpp skeleton and pending audio/input wiring; the s12 PS4 ELF emits all six milestones and wires audio/input.",
+          "evidence": "docs/ps4/device_testing.md"
+        },
+        {
+          "id": "TELE-05",
+          "kind": "unknown",
+          "item": "PS4 save/log path composition and the single-writer telemetry append assumption are unvalidated on hardware; telemetry file flushes but does not fsync.",
+          "evidence": "docs/architecture/telemetry.md"
+        }
+      ]
+    }
+  ],
+  "hardware_acceptance_checklist": {
+    "reference": "docs/ps4/release_signoff.md",
+    "runbook": "docs/ps4/device_testing.md",
+    "checklist_template": "docs/ps4/device_run_checklist.md",
+    "preconditions": [
+      {
+        "id": "PRE-01",
+        "status": "PENDING",
+        "item": "Wire the game flow and device harness markers into the PS4 ELF (boot/title/UI/gameplay/search/scoring/Fam/EventScript plus ui_2d, audio, video, pad, saves, console_commands, cleanup markers).",
+        "command": "implementation work: docs/ps4/runtime_entry.md section 6; docs/ps4/release_signoff.md rules",
+        "pass_criteria": "PS4 ELF drives real screens/gameplay rather than only the RuntimePorts black-frame shell, and emits every marker required by device_run.py."
+      },
+      {
+        "id": "PRE-02",
+        "status": "PENDING",
+        "item": "Build PSBC .sb shaders and PS4 artifacts with GNM and Orbis FFmpeg enabled; stage shaders under /app0/assets/shaders.",
+        "command": "bash scripts/ps4/ci/build-ps4-gnm.sh (Linux CI) and DG_RENDER_PS4_GNM=ON; DG_VIDEO_ENABLE_FFMPEG=ON DG_VIDEO_PS4_ORBIS=ON",
+        "pass_criteria": "5 validated .sb shaders; dg_ps4_firstlight, dg_ps4_ui2d, drunken_goddess, dg_ps4_video_smoke and dg_ps4_probe build and published artifact SHA-256 matches SHA256SUMS."
+      },
+      {
+        "id": "PRE-03",
+        "status": "PENDING",
+        "item": "Reconcile bundle lock drift, build the real payload bundle (uniform720) and package it in full mode.",
+        "command": "python tools\\assets\\build_game_bundle.py --video-variant uniform720 --out build\\assets\\bundle_uniform720 --clean --check-determinism --json; PS4_PACKAGE_MODE=full PS4_BUNDLE_DIR=build\\assets\\bundle_uniform720 bash scripts/ps4/ci/build-ps4-full-package.sh",
+        "pass_criteria": "Full-mode package report shows pkg_validate OK, pkg_extract hashes verified, bundle within 2,684,354,560 B and PKG/ELF SHA-256 recorded."
+      },
+      {
+        "id": "PRE-04",
+        "status": "PENDING",
+        "item": "Confirm the 22 CONFIRM console/environment items with the console owner (model, firmware, exploit entry, GoldHEN build, ports/auth, loader protocol, capture route) and prepare an evidence directory outside git.",
+        "command": "python scripts\\ps4\\device\\selftest.py; python scripts\\ps4\\device\\ps4_probe.py <ps4-host> --ports 2121,9090,3232,744 --json",
+        "pass_criteria": "Offline selftest 90/90 passes; CONFIRM items recorded without secrets; expected ports reachable; evidence directory prepared outside git."
+      }
+    ],
+    "gates": [
+      {
+        "order": 1,
+        "id": "boot",
+        "gate": "Boot / startup milestones",
+        "device_subsystem": "boot",
+        "status": "PENDING",
+        "required_evidence": "logs/telemetry.log (or Klog fallback) passes telemetry_check.py --full-startup; the skeleton profile is acceptable only for early bring-up, not release sign-off.",
+        "commands": [
+          "python scripts\\ps4\\device\\device_run.py init-run <run-dir> --run-id <run-id> --host <ps4-host> --full-startup",
+          "python scripts\\ps4\\device\\telemetry_check.py <run-dir>\\logs\\telemetry.log --full-startup --json"
+        ],
+        "pass_criteria": "Milestones process_start, platform_ready, package_ready, title_ready, interactive_ready, startup_complete present in order with consistent seq/delta_ms/t_ms, no FATAL and no over_budget or hard-cap violation (400/250/1500/700/3000 ms)."
+      },
+      {
+        "order": 2,
+        "id": "gnm_firstlight",
+        "gate": "GNM first-light",
+        "device_subsystem": "gnm_firstlight",
+        "status": "PENDING",
+        "required_evidence": "logs/firstlight.log with first-light: RESULT PASS + rejected=0; valid captures/gnm_firstlight.png; PSBC shaders staged.",
+        "commands": [
+          "launch packaged dg_ps4_firstlight on console with PSBC .sb shaders staged under /app0/assets/shaders",
+          "python scripts\\ps4\\device\\ps4_ftp.py pull-latest <ps4-host> --kind photo --dest <run-dir>\\captures --anonymous",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "first-light: frame N presented (... rejected=0) lines match --frames, final first-light: RESULT PASS, and the capture is valid PNG/JPG showing dark blue #102040 clear plus RGB triangle."
+      },
+      {
+        "order": 3,
+        "id": "ui_2d",
+        "gate": "2D UI first render",
+        "device_subsystem": "ui_2d",
+        "status": "PENDING",
+        "required_evidence": "ui_2d: RESULT PASS marker + valid captures/ui_2d.png; device UI harness wired.",
+        "commands": [
+          "run the wired UI harness on console and capture logs/ui_2d.log plus captures/ui_2d.png",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "logs contain ui_2d: RESULT PASS and a non-empty valid ui_2d.png capture showing rendered UI/text."
+      },
+      {
+        "order": 4,
+        "id": "audio",
+        "gate": "Audio output",
+        "device_subsystem": "audio",
+        "status": "PENDING",
+        "required_evidence": "open=true running=true sampleRate=48000 channels=2 deviceErrors=0; 9 audio checks in runbook section 5.3.",
+        "commands": [
+          "run the 9 audio checks in docs/ps4/device_testing.md section 5.3 on console and archive the log",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "Audio telemetry keys open=true running=true sampleRate=48000 channels=2 deviceErrors=0 are observed and all 9 audio checks in section 5.3 pass."
+      },
+      {
+        "order": 5,
+        "id": "video",
+        "gate": "Video playback",
+        "device_subsystem": "video",
+        "status": "PENDING",
+        "required_evidence": "video: RESULT PASS + valid captures/video*; docs/ps4/video_backend.md section 7 checks complete.",
+        "commands": [
+          "run the packaged video smoke (DGOD00004) and movie playback on console; capture logs/video.log and captures/video*",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "logs contain video: RESULT PASS, valid video* captures exist, and section 7 checks (FFmpeg decode, VideoOut, color range, triple buffering, A/V sync, seek/pause/end, fail-closed) pass."
+      },
+      {
+        "order": 6,
+        "id": "pad",
+        "gate": "DualShock 4 input",
+        "device_subsystem": "pad",
+        "status": "PENDING",
+        "required_evidence": "pad: RESULT PASS after physical mapping and deadzone checks.",
+        "commands": [
+          "run the physical DS4 mapping/deadzone scripted session on console and capture logs/pad.log",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "logs contain pad: RESULT PASS covering buttons, sticks, triggers, deadzones, hold/repeat and reconnect behavior."
+      },
+      {
+        "order": 7,
+        "id": "saves",
+        "gate": "Saves",
+        "device_subsystem": "saves",
+        "status": "PENDING",
+        "required_evidence": "saves: RESULT PASS after save/load round-trip and corrupt-save recovery on a confirmed PS4 save root.",
+        "commands": [
+          "run the save/load round-trip and corrupt-save recovery session on console and capture logs/saves.log",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "logs contain saves: RESULT PASS; save root confirmed on console; round-trip and corruption recovery verified."
+      },
+      {
+        "order": 8,
+        "id": "telemetry_fatal",
+        "gate": "Telemetry and fatal path",
+        "device_subsystem": "telemetry_fatal",
+        "status": "PENDING",
+        "required_evidence": "Clean telemetry (0 FATAL, budgets/memory within caps) + logs/fatal_injection.log containing [FATAL] crash: FATAL message=.",
+        "commands": [
+          "run a clean telemetry session and a fatal injection session on console; archive logs/fatal_injection.log",
+          "python scripts\\ps4\\device\\telemetry_check.py <run-dir>\\logs\\telemetry.log --json",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "Telemetry parses with 0 FATAL records, MEMORY_TOTAL peak <= 2496 MiB and category caps, no milestone/frame budget violations, and fatal_injection.log contains [FATAL] crash: FATAL message=."
+      },
+      {
+        "order": 9,
+        "id": "console_commands",
+        "gate": "On-console CLI commands",
+        "device_subsystem": "console_commands",
+        "status": "PENDING",
+        "required_evidence": "console_commands: RESULT PASS in logs/console_commands.log.",
+        "commands": [
+          "run drunken_goddess --version --help --self-test --telemetry-file ... --no-telemetry --log-file ... on console and capture logs/console_commands.log",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "logs/console_commands.log records console_commands: RESULT PASS with all expected CLI behaviors observed on device."
+      },
+      {
+        "order": 10,
+        "id": "cleanup",
+        "gate": "Console and workstation cleanup",
+        "device_subsystem": "cleanup",
+        "status": "PENDING",
+        "required_evidence": "cleanup: RESULT PASS in logs/cleanup.log; /data/pkg staging removed; XMB restored.",
+        "commands": [
+          "clean /data/pkg staging, restore XMB, and record logs/cleanup.log on the workstation",
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --json"
+        ],
+        "pass_criteria": "logs/cleanup.log records cleanup: RESULT PASS; /data/pkg staging is removed and the console returns to the XMB."
+      },
+      {
+        "order": 11,
+        "id": "evidence_manifest",
+        "gate": "Evidence manifest",
+        "device_subsystem": null,
+        "status": "PENDING",
+        "required_evidence": "evidence_manifest.py <run-dir> --verify --json exits 0 on the final evidence tree.",
+        "commands": [
+          "python scripts\\ps4\\device\\evidence_manifest.py <run-dir> --run-id <run-id> --note \"<run note>\"",
+          "python scripts\\ps4\\device\\evidence_manifest.py <run-dir> --verify --json"
+        ],
+        "pass_criteria": "Manifest creation succeeds and --verify exits 0 with no missing, extra or mismatched evidence files; raw evidence stays outside git."
+      },
+      {
+        "order": 12,
+        "id": "workflow_evaluation",
+        "gate": "Workflow evaluation",
+        "device_subsystem": null,
+        "status": "PENDING",
+        "required_evidence": "device_run.py evaluate <run-dir> --json exits 0 (10/10 subsystems PASS, no failures, manifest OK).",
+        "commands": [
+          "python scripts\\ps4\\device\\device_run.py evaluate <run-dir> --require-manifest --json",
+          "python scripts\\ps4\\device\\device_run.py signoff <run-dir> --out <run-dir>\\signoff.md --strict"
+        ],
+        "pass_criteria": "evaluate exits 0 with all 10 device subsystems PASS and manifest OK; signoff --strict exits 0 and fills the release sign-off record without pending gates."
+      }
+    ]
+  }
+}
