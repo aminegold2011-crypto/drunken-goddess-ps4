@@ -8,12 +8,16 @@ and forward-slash normalized so absolute workstation paths are not leaked.
 
 --verify checks an existing manifest against the directory: every listed file
 must exist with the same byte size and SHA-256, and no unlisted regular file
-(other than the manifest itself) may be present. --dry-run validates the
-directory and prints what would be hashed without writing a manifest.
+(other than the manifest itself) may be present. Listed paths must be
+normalized relative paths that stay inside the evidence root; absolute paths,
+drive/UNC prefixes, backslashes, '.'/'..' components, duplicate entries, paths
+resolving outside the root (including symlink escapes) and malformed entry
+fields are verification errors. --dry-run validates the directory and prints
+what would be hashed without writing a manifest.
 
 Exit codes:
   0  manifest written / verified / dry-run planned
-  2  verification mismatch (--verify only)
+  2  verification mismatch or invalid manifest (--verify only)
   1  usage or I/O error
 """
 from __future__ import annotations
@@ -21,11 +25,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 SCHEMA = "dgps4.evidence.v1"
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 # Workflow control files at the evidence root are not hashed: run_record.json
 # and signoff.md are rewritten by device_run.py after the manifest is created.
 CONTROL_FILES = frozenset(
@@ -41,11 +47,69 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _path_error(root: Path, rel: str) -> str | None:
+    """Return a reason when a manifest path is not a safe root-relative path."""
+    if not rel:
+        return "empty path"
+    if "\\" in rel:
+        return "backslash not allowed"
+    if any(ord(ch) < 0x20 for ch in rel):
+        return "control character not allowed"
+    if rel.startswith(("/", "~")):
+        return "absolute or anchored path not allowed"
+    if len(rel) >= 2 and rel[1] == ":":
+        return "drive-qualified path not allowed"
+    if rel.endswith("/") or "//" in rel:
+        return "non-normalized path"
+    pure = PurePosixPath(rel)
+    if pure.is_absolute():
+        return "absolute path not allowed"
+    parts = pure.parts
+    if not parts or any(part in ("", ".", "..") for part in parts):
+        return "parent traversal or non-normalized component not allowed"
+    if pure.as_posix() != rel:
+        return "non-normalized path"
+    root_resolved = root.resolve()
+    try:
+        target_resolved = (root / rel).resolve()
+    except OSError as exc:
+        return f"cannot resolve path: {exc}"
+    try:
+        target_resolved.relative_to(root_resolved)
+    except ValueError:
+        return "resolves outside evidence root"
+    return None
+
+
+def _escaped_paths(root: Path) -> list[str]:
+    """List entries under root that resolve outside root (symlink/junction escapes)."""
+    root_resolved = root.resolve()
+    escaped: list[str] = []
+    for path in sorted(root.rglob("*")):
+        try:
+            resolved = path.resolve()
+        except OSError:
+            escaped.append(path.relative_to(root).as_posix() + " (unresolvable)")
+            continue
+        try:
+            resolved.relative_to(root_resolved)
+        except ValueError:
+            escaped.append(path.relative_to(root).as_posix())
+    return escaped
+
+
 def scan_files(root: Path, exclude: Path | None = None) -> list[Path]:
     exclude_resolved = exclude.resolve() if exclude is not None else None
+    root_resolved = root.resolve()
     files: list[Path] = []
     for path in sorted(p for p in root.rglob("*") if p.is_file()):
-        if exclude_resolved is not None and path.resolve() == exclude_resolved:
+        try:
+            resolved = path.resolve()
+            resolved.relative_to(root_resolved)
+        except (OSError, ValueError):
+            # Never hash files that resolve outside the evidence root.
+            continue
+        if exclude_resolved is not None and resolved == exclude_resolved:
             continue
         rel = path.relative_to(root).as_posix()
         if rel in CONTROL_FILES:
@@ -105,13 +169,39 @@ def verify_manifest(root: Path, manifest_path: Path) -> dict:
     if not isinstance(entries, list):
         result["errors"].append("manifest files list is missing or invalid")
         return result
+    declared_count = manifest.get("file_count")
+    if isinstance(declared_count, bool) or not isinstance(declared_count, int):
+        result["errors"].append("manifest file_count is missing or invalid")
+    elif declared_count != len(entries):
+        result["errors"].append(
+            f"manifest file_count mismatch: declared {declared_count} != listed {len(entries)}"
+        )
+    for escaped in _escaped_paths(root):
+        result["errors"].append(f"path escapes evidence root: {escaped}")
     listed: set[str] = set()
+    seen: set[str] = set()
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
             result["errors"].append("malformed manifest file entry")
             continue
         rel = entry["path"]
+        path_problem = _path_error(root, rel)
+        if path_problem is not None:
+            result["errors"].append(f"invalid manifest path {rel!r}: {path_problem}")
+            continue
+        if rel in seen:
+            result["errors"].append(f"duplicate manifest entry: {rel}")
+            continue
+        seen.add(rel)
         listed.add(rel)
+        expected_bytes = entry.get("bytes")
+        expected_sha = entry.get("sha256")
+        if isinstance(expected_bytes, bool) or not isinstance(expected_bytes, int) or expected_bytes < 0:
+            result["errors"].append(f"invalid byte size for manifest entry: {rel}")
+            continue
+        if not isinstance(expected_sha, str) or not _SHA256_RE.match(expected_sha):
+            result["errors"].append(f"invalid sha256 for manifest entry: {rel}")
+            continue
         target = root / rel
         if not target.is_file():
             result["missing"].append(rel)
@@ -119,13 +209,13 @@ def verify_manifest(root: Path, manifest_path: Path) -> dict:
         result["checked"] += 1
         actual_size = target.stat().st_size
         actual_sha = sha256_file(target)
-        if actual_size != entry.get("bytes") or actual_sha != entry.get("sha256"):
+        if actual_size != expected_bytes or actual_sha != expected_sha:
             result["mismatched"].append(
                 {
                     "path": rel,
-                    "expected_bytes": entry.get("bytes"),
+                    "expected_bytes": expected_bytes,
                     "actual_bytes": actual_size,
-                    "expected_sha256": entry.get("sha256"),
+                    "expected_sha256": expected_sha,
                     "actual_sha256": actual_sha,
                 }
             )

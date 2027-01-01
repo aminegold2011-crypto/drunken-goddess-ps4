@@ -27,9 +27,9 @@ tokens into this file before committing it anywhere. Keep raw evidence and scree
 | Console LAN IP (kept out of git) | `<redacted>` |
 | ps4debug payload/version (if used) | `<CONFIRM>` |
 | Runtime `<logDir>/telemetry.log` path | `<CONFIRM>` |
-| Save root verified | `/data/DGR-PS4` / `/data/drunken-goddess-reflux` / `$DG_SAVE_DIR` |
+| Save root verified | `/data/DrunkenGoddessReflux/save` (runtime default) / `/data/DGR-PS4` (DGRS helpers) / `/data/drunken-goddess-reflux` (legacy read-only) / `$DG_SAVE_DIR` (`dg::save` override) |
 | Capture route | Share screenshot / video clip / Remote Play / HDMI |
-| Startup profile | skeleton (3 milestones) / full-startup (6 milestones) |
+| Startup profile | full-startup (6 milestones; release required) / skeleton (3 milestones; bring-up only) |
 | Artifact `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg` SHA-256 | `<from SHA256SUMS.txt>` |
 | Artifact `drunken_goddess.elf` SHA-256 | `<from SHA256SUMS.txt>` |
 | Evidence directory (outside git) | `C:\dgps4-cache\device-evidence\<run-id>` |
@@ -73,9 +73,9 @@ tokens into this file before committing it anywhere. Keep raw evidence and scree
 
 ## Phase 3 - Boot and telemetry
 
-- [ ] `python scripts/ps4/device/telemetry_check.py <run-dir>/logs/telemetry.log --json` exits `0`.
-- [ ] Skeleton profile: `process_start`, `platform_ready`, `startup_complete` present in order, no FATAL, no budget violation.
-- [ ] Full-startup profile (only when expected): `package_ready`, `title_ready`, `interactive_ready` also present and within caps.
+- [ ] `python scripts/ps4/device/telemetry_check.py <run-dir>/logs/telemetry.log --full-startup --json` exits `0`.
+- [ ] Full-startup (release required): `process_start`, `platform_ready`, `package_ready`, `title_ready`, `interactive_ready`, `startup_complete` present in order, no FATAL, no budget violation.
+- [ ] Skeleton profile (bring-up only): `process_start`, `platform_ready`, `startup_complete` present in order; not accepted for release sign-off.
 - [ ] `--strict-frames` result recorded (FRAME_STATS `over_budget=0` target; non-zero is a WARN unless strict).
 - [ ] `MEMORY_TOTAL` peak <= 2496 MiB and category caps within `docs/ps4/runtime_constraints.md`.
 - [ ] `device_run.py evaluate <run-dir>` shows `boot` and `telemetry_fatal` PASS.
@@ -88,26 +88,26 @@ tokens into this file before committing it anywhere. Keep raw evidence and scree
 - [ ] Screenshot shows dark blue `#102040` clear and the RGB triangle; saved as `captures/gnm_firstlight.png|jpg`.
 - [ ] `device_run.py evaluate <run-dir>` shows `gnm_firstlight` PASS.
 
-## Phase 5 - Subsystem checks (harness wiring PENDING)
+## Phase 5 - Subsystem checks (runtime-ELF marker wiring in p29; console execution PENDING)
 
-- [ ] UI 2D device harness run; `ui_2d: RESULT PASS` logged; `captures/ui_2d.png` valid.
-- [ ] Audio: `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 checks in runbook section 5.3 executed; no `audio: RESULT FAIL`.
-- [ ] Video: 720p H.264/AAC + VideoOut checks from `docs/ps4/video_backend.md` section 7 executed; `video: RESULT PASS`; `captures/video*` valid.
-- [ ] Pad: DS4 mapping (Cross=Confirm, Circle=Cancel, D-pad, L1/R1, OPTIONS, sticks) verified; `pad: RESULT PASS`.
-- [ ] Saves: save -> exit -> relaunch -> load round-trip and corrupt-save recovery on confirmed root; `saves: RESULT PASS`.
+- [ ] UI 2D: `dg_ps4_ui2d` (or runtime UI path) run; `ui_2d: RESULT PASS` logged; `captures/ui_2d.png` valid.
+- [ ] Audio: runtime `prepareTitle` emits `audio: ...` (or use `dg_ps4_probe --mode device`); `open=true running=true sampleRate=48000 channels=2 deviceErrors=0`; 9 checks in runbook section 5.3 executed; no `audio: RESULT FAIL`.
+- [ ] Video: 720p H.264/AAC + VideoOut checks from `docs/ps4/video_backend.md` section 7 executed; run via `dg_ps4_video_smoke`/probe/runtime (`VideoService` marker in `stepFrame`); `video: RESULT PASS`; `captures/video*` valid.
+- [ ] Pad: DS4 mapping (Cross=Confirm, Circle=Cancel, D-pad, L1/R1, OPTIONS, sticks) verified; `pad: RESULT PASS` (runtime emits on first real fresh sample; fail at shutdown if none).
+- [ ] Saves: runtime `enterInteractive` emits `saves: RESULT PASS` from the isolated scratch-root round-trip/recovery self-check; additionally verify save -> exit -> relaunch -> load round-trip and corrupt-save recovery on `/data/DrunkenGoddessReflux/save` (settle inherited `save/save` composition; legacy `/data/drunken-goddess-reflux` is read-only migration source).
 
 ## Phase 6 - Fatal path, console commands, cleanup
 
-- [ ] Fatal path exercised; `logs/fatal_injection.log` contains `[FATAL] crash: FATAL message=`.
-- [ ] Normal `logs/telemetry.log` contains zero FATAL records.
-- [ ] On-console CLI commands checked: `--version`, `--help`, `--self-test`, `--telemetry-file PATH`, `--no-telemetry`, `--log-file PATH`; `console_commands: RESULT PASS` logged.
+- [ ] PS4 ELF fatal-injection path exercised: `drunken_goddess --simulate-fatal --telemetry-file <dedicated file>` (host `dg_telemetry_demo --fatal` is not console evidence); `logs/fatal_injection.log` contains `[FATAL] crash: FATAL message=`.
+- [ ] Normal `logs/telemetry.log` contains zero FATAL records and measured `MEMORY` snapshots (startup + every 300 frames; `executable` category present).
+- [ ] On-console CLI commands checked: `drunken_goddess --console-commands-check --log-file <path>` (runs `--version`, `--help`, `--self-test`, `--telemetry-file`, `--no-telemetry`, `--log-file` probes) and/or individually; `console_commands: RESULT PASS` logged.
 - [ ] `ps4_ftp.py rm <ip> /data/pkg/IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg --anonymous` and `rmdir` staging cleanup done.
 - [ ] Klog/telnet captures stopped; app exited or console recovered; XMB visible; no background upload.
 - [ ] `cleanup: RESULT PASS` logged in `logs/cleanup.log`.
 
 ## Phase 7 - Evidence, evaluation and sign-off
 
-- [ ] `python scripts/ps4/device/device_run.py evaluate <run-dir> --json` reports 10/10 PASS (exit `0`).
+- [ ] `python scripts/ps4/device/device_run.py evaluate <run-dir> --full-startup --strict-frames --require-manifest --json` reports 10/10 PASS (exit `0`).
 - [ ] `python scripts/ps4/device/evidence_manifest.py <run-dir> --run-id <id> --note "<firmware/goldhen/artifact>"` written.
 - [ ] `python scripts/ps4/device/evidence_manifest.py <run-dir> --verify --json` exits `0`.
 - [ ] `python scripts/ps4/device/device_run.py signoff <run-dir> --out <run-dir>/signoff.md --strict` exits `0`.

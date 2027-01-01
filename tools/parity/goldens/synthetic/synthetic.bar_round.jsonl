@@ -1,0 +1,24 @@
+{"capture_tool":"synthetic-vector-producer","description":"SYNTHETIC fixture (not game evidence): bar_round scoring, rng, audio and HUD fixture.","evidence":"harness self-test vector; values are chosen fixtures, not captured from the original game or the port","provenance":"synthetic-unit-vector","scenario":"bar_round","schema":"dg-parity-trace-v1","screens":["boot","title","menu","bar_round"],"session":"synthetic.bar_round","source":"synthetic","tick_rate":60,"type":"header"}
+{"phase":"enter","raw":"boot_checks","screen":"boot","stack_depth":1,"tick":0,"type":"state"}
+{"phase":"exit","raw":"boot_checks","screen":"boot","tick":10,"type":"state"}
+{"from":"boot","phase":"enter","raw":"title","screen":"title","stack_depth":1,"tick":10,"type":"state"}
+{"phase":"exit","raw":"title","screen":"title","tick":20,"type":"state"}
+{"from":"title","phase":"enter","raw":"main_menu","screen":"menu","stack_depth":2,"tick":20,"type":"state"}
+{"phase":"exit","raw":"main_menu","screen":"menu","tick":30,"type":"state"}
+{"from":"menu","phase":"enter","raw":"bar_round","screen":"bar_round","stack_depth":2,"tick":30,"type":"state"}
+{"action":"play","channel":"music","cue":"synthetic.bar_bgm","loop":true,"tick":32,"type":"audio","volume":0.8}
+{"screen":"bar_round","tick":34,"type":"ui","visible":true,"widget":"RoundHud"}
+{"device":"keyboard","key":"Enter","state":"press","tick":36,"type":"input"}
+{"action":"Confirm","action_set":"GameControls","device":"action","state":"press","tick":36,"type":"input"}
+{"data":{"round":1},"name":"bar_round.started","tick":40,"type":"event"}
+{"bits":32,"draw":1,"stream":"gameplay","tick":45,"type":"rng","value":1686629713}
+{"delta":250,"reason":"fixture_drink_served","target":"score","tick":46,"type":"score","value":1250}
+{"screen":"bar_round","tick":47,"type":"ui","value":1250,"visible":true,"widget":"ScoreLabel"}
+{"action":"Confirm","action_set":"GameControls","device":"action","state":"hold","tick":60,"type":"input"}
+{"bits":32,"draw":2,"stream":"gameplay","tick":61,"type":"rng","value":305419896}
+{"delta":250,"reason":"fixture_drink_served","target":"score","tick":62,"type":"score","value":1500}
+{"screen":"bar_round","tick":75,"type":"ui","value":1500,"widget":"ScoreLabel"}
+{"data":{"round":1,"score":1500},"name":"bar_round.round_ended","tick":80,"type":"event"}
+{"action":"stop","channel":"music","cue":"synthetic.bar_bgm","tick":81,"type":"audio"}
+{"screen":"bar_round","tick":90,"type":"ui","visible":false,"widget":"RoundHud"}
+{"counters":{"rng_draws":2,"score":1500,"ticks":150},"final_screen":"bar_round","result":"ok","tick":149,"type":"summary"}

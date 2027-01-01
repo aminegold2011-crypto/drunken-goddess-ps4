@@ -33,6 +33,10 @@ struct WidgetNode {
 
     SlotData slot;
     Visibility visibility = Visibility::Visible;
+    // UWidget::IsEnabled state (WB_Title Continue is driven by has_save). A
+    // disabled node stays arranged/drawn but cannot be focused, hit-tested or
+    // activated; disabling a widget also disables its descendants.
+    bool enabled = true;
     float render_opacity = 1.0f;
     RenderTransformData render_transform;
     bool clip_children = false;
@@ -40,6 +44,10 @@ struct WidgetNode {
     // Text content + style.
     TextSpec text;
     std::string resolved_text;
+    // Name of the FText parameter on an embedded UserWidget instance (e.g.
+    // "HeadingText", "LabelText", "ComponentText") that supplied `text`; used
+    // by expansion to pick the matching inner TextBlock.
+    std::string promoted_text_property;
 
     // Brushes (Image brush, Border background, Button style states, ProgressBar).
     Brush brush;
@@ -83,6 +91,11 @@ struct WidgetNode {
     Color text_default_color{1.0f, 1.0f, 1.0f, 1.0f};
     bool has_text_nav_color = false;
     Color text_nav_color{1.0f, 1.0f, 1.0f, 1.0f};
+    // FButtonStyle::DisabledForeground (only when the serialized Slate color
+    // rule is UseColor_Specified; the magenta UseColor_Foreground template
+    // placeholder is not a real color).
+    bool has_text_disabled_color = false;
+    Color text_disabled_color{1.0f, 1.0f, 1.0f, 1.0f};
 
     // Focus / navigation / events.
     bool focusable = false;

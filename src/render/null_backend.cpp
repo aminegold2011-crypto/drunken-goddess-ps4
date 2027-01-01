@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "render/backend.h"
+#include "render/texture_decode.h"
 
 namespace dg::render {
 namespace {
@@ -94,12 +95,11 @@ class NullBackend final : public RenderBackend {
       reject(error, "invalid texture dimensions");
       return kInvalidTexture;
     }
-    if (desc.format != TextureFormat::RGBA8 && desc.format != TextureFormat::RGB8) {
+    if (!is_supported_texture_format(desc.format)) {
       reject(error, "unsupported texture format");
       return kInvalidTexture;
     }
-    const std::uint64_t required = static_cast<std::uint64_t>(desc.width) * desc.height *
-                                   texture_bytes_per_pixel(desc.format);
+    const std::uint64_t required = texture_storage_size(desc.width, desc.height, desc.format);
     if (desc.pixels != nullptr && desc.pixels_size < required) {
       reject(error, "texture initial data buffer is smaller than width*height*bpp");
       return kInvalidTexture;
@@ -123,9 +123,8 @@ class NullBackend final : public RenderBackend {
     if (it == textures_.end()) {
       return reject(error, "invalid texture handle");
     }
-    const std::uint64_t required = static_cast<std::uint64_t>(it->second.width) *
-                                   it->second.height *
-                                   texture_bytes_per_pixel(it->second.format);
+    const std::uint64_t required =
+        texture_storage_size(it->second.width, it->second.height, it->second.format);
     if (pixels == nullptr || bytes < required) {
       return reject(error, "texture update buffer is null or too small");
     }

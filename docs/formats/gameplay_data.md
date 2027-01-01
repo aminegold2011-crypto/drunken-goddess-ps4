@@ -17,8 +17,8 @@ anything:
 
 | Input | Path | Identity |
 | --- | --- | --- |
-| `e08` extracted gameplay JSON | `analysis/gameplay/extracted/` (60 files, 59 indexed + `index.json`) | `index.json` SHA-256 `6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad` |
-| `b02` data-asset census | `analysis/gameplay/data_assets.json` (406 inventory rows) | SHA-256 `abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba` |
+| `e08` extracted gameplay JSON | `analysis/gameplay/extracted/` (60 files, 59 indexed + `index.json`) | `index.json` SHA-256 `1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56` |
+| `b02` data-asset census | `analysis/gameplay/data_assets.json` (406 inventory rows) | SHA-256 `bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576` |
 
 Verification gates (`gameplay_compile/common.py:Inputs`):
 
@@ -119,9 +119,9 @@ and `analysis/gameplay/gameplay_fragment.json`:
 
 Total dataset payload: **3,996,521 bytes**. `data/gameplay/index.json` is
 13,794 bytes, SHA-256
-`7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686`.
+`ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb`.
 `analysis/gameplay/gameplay_fragment.json` is 9,607 bytes, SHA-256
-`d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c`.
+`75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2`.
 
 Dependency graph (`deps` on the index and fragment entries; logical paths):
 
@@ -158,8 +158,8 @@ Every dataset except `r03_bundle` has exactly these top-level keys:
   "schemaVersion": 1,
   "generator": "x05-gameplay-data/1.0",
   "source": {
-    "extractedIndexSha256": "6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad",
-    "censusSha256": "abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba"
+    "extractedIndexSha256": "1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56",
+    "censusSha256": "bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576"
   },
   "counts": { "...": "dataset-specific integer counters" },
   "data": { "...": "dataset-specific payload" }

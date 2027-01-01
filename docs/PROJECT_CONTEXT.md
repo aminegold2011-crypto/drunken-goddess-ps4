@@ -1,4 +1,13 @@
-# Project context — Drunken Goddess Reflux fresh PS4 port
+# Project context - Drunken Goddess Reflux fresh PS4 port
+
+> **Historical wave 1-4 context (superseded).** This page records the original
+> project setup and clean-room prototype scope. Wave 5 replaces the clean-room
+> gameplay/UI/renderer with a faithful reverse-engineered port from the original
+> UE 5.8 shipping build and assets. Current status:
+> [project_status.md](project_status.md); wave-5 plan:
+> [ps4/real_port_plan.md](ps4/real_port_plan.md); release notes:
+> [RELEASE_NOTES.md](RELEASE_NOTES.md). Lines below describing a "clean-room"
+> target are historical wave 1-4 context, not the current definition of done.
 
 ## Ground truth from the original Windows release
 

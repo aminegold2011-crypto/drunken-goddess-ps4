@@ -1,0 +1,613 @@
+[ps4-runtime] GNM renderer enabled (DG_RENDER_PS4_GNM=ON): preparing opengnm-psbc, .sb shaders and libopengnm.a
+[ps4-runtime] building opengnm-psbc from pinned upstream sources (scripts/ps4/opengnm/build_psbc.py)
+[build_psbc] opengnm-psbc: reusing checkout at pinned 28697f007862427ebec54388ec972ce6e3545912
+[build_psbc] opengnm: reusing checkout at pinned 4b295ca54c82c83acf308d1c646a2dfa9ae57350
+[build_psbc] SPIRV-Headers: reusing checkout at pinned ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+[build_psbc] Vulkan-Headers: reusing checkout at pinned b32b336a4e540ca06c830c48deee337b6f5bca20
+[build_psbc] cmd/psbc/main.c binary-mode patch already present
+[build_psbc] MinGW Makefile cnd_monotonic.c exclusion already present
+[build_psbc] wrote C:\dgps4-a54\toolchain\psbc-work\opengnm-psbc\config.mak (windows=True, cc=gcc, cxx=g++)
+[build_psbc] running `make -f Makefile.orbis generated` (17 Mesa codegen outputs)
+[build_psbc] + C:\mingw64\bin\make.EXE -f Makefile.orbis generated PYTHON=C:/hostedtoolcache/windows/Python/3.12.10/x64/python3.exe
+make.EXE: Nothing to be done for 'generated'.
+[build_psbc] running Mesa meson.build generators for the 11 omitted outputs
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe u_format_table.py u_format.yaml --enums
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe u_format_table.py u_format.yaml --header
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe u_format_table.py u_format.yaml
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe src/util/format_srgb.py
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe src/util/process_shader_stats.py src/util/shader_stats.rnc src/util/shader_stats.xml
+
+****
+lxml or rnc2rng missing, skipping validation
+If this script fails, install for diagnostics
+****
+
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe builtin_types_h.py builtin_types.h
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe builtin_types_c.py builtin_types.c
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe ... (8 args)
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe ... (8 args)
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe ... (5 args)
+[build_psbc] + C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe ... (8 args)
+[build_psbc] codegen complete (11 extra outputs verified)
+[build_psbc] building opengnm-psbc with -j8
+[build_psbc] + C:\mingw64\bin\make.EXE -j8
+gcc -std=gnu11 -Wall -O2 -g -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-macro-redefined -Wno-typedef-redefinition -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-unused-function -Wno-unused-variable -Wno-incompatible-pointer-types -Wno-error=incompatible-pointer-types -include mingw_compat.h -Dalloca=__builtin_alloca -include strings.h -c src/amd/common/gfx10_format_table.c -o src/amd/common/gfx10_format_table.o
+gcc -std=gnu11 -Wall -O2 -g -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-macro-redefined -Wno-typedef-redefinition -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-unused-function -Wno-unused-variable -Wno-incompatible-pointer-types -Wno-error=incompatible-pointer-types -include mingw_compat.h -Dalloca=__builtin_alloca -include strings.h -c src/util/format_srgb.c -o src/util/format_srgb.o
+gcc -std=gnu11 -Wall -O2 -g -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-macro-redefined -Wno-typedef-redefinition -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-unused-function -Wno-unused-variable -Wno-incompatible-pointer-types -Wno-error=incompatible-pointer-types -include mingw_compat.h -Dalloca=__builtin_alloca -include strings.h -c src/util/format/u_format_table.c -o src/util/format/u_format_table.o
+gcc -std=gnu11 -Wall -O2 -g -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-macro-redefined -Wno-typedef-redefinition -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-unused-function -Wno-unused-variable -Wno-incompatible-pointer-types -Wno-error=incompatible-pointer-types -include mingw_compat.h -Dalloca=__builtin_alloca -include strings.h -c src/compiler/builtin_types.c -o src/compiler/builtin_types.o
+ar rcs libpsbc.a libpsbc/psbc_compile.o cmd/psbc/crc32_sb.o psbc_stubs.o src/compiler/nir/nir.o src/compiler/nir/nir_builder.o src/compiler/nir/nir_builtin_builder.o src/compiler/nir/nir_clip_cull_distance_io_utils.o src/compiler/nir/nir_clone.o src/compiler/nir/nir_constant_expressions.o src/compiler/nir/nir_control_flow.o src/compiler/nir/nir_deref.o src/compiler/nir/nir_divergence_analysis.o src/compiler/nir/nir_dominance.o src/compiler/nir/nir_dominance_lca.o src/compiler/nir/nir_downgrade_pls_vars.o src/compiler/nir/nir_fixup_is_exported.o src/compiler/nir/nir_format_convert.o src/compiler/nir/nir_from_ssa.o src/compiler/nir/nir_functions.o src/compiler/nir/nir_gather_info.o src/compiler/nir/nir_gather_output_deps.o src/compiler/nir/nir_gather_tcs_info.o src/compiler/nir/nir_gather_types.o src/compiler/nir/nir_gather_xfb_info.o src/compiler/nir/nir_gs_count_vertices.o src/compiler/nir/nir_inline_sysval.o src/compiler/nir/nir_inline_uniforms.o src/compiler/nir/nir_instr_set.o src/compiler/nir/nir_intrinsics.o src/compiler/nir/nir_io_add_xfb_info.o src/compiler/nir/nir_legacy.o src/compiler/nir/nir_linking_helpers.o src/compiler/nir/nir_liveness.o src/compiler/nir/nir_loop_analyze.o src/compiler/nir/nir_lower_abort.o src/compiler/nir/nir_lower_alpha.o src/compiler/nir/nir_lower_alu.o src/compiler/nir/nir_lower_alu_width.o src/compiler/nir/nir_lower_amul.o src/compiler/nir/nir_lower_array_deref_of_vec.o src/compiler/nir/nir_lower_atomics.o src/compiler/nir/nir_lower_atomics_to_ssbo.o src/compiler/nir/nir_lower_bit_size.o src/compiler/nir/nir_lower_bitmap.o src/compiler/nir/nir_lower_blend.o src/compiler/nir/nir_lower_bool_to_float.o src/compiler/nir/nir_lower_bool_to_int32.o src/compiler/nir/nir_lower_calls_to_builtins.o src/compiler/nir/nir_lower_cl_images.o src/compiler/nir/nir_lower_clamp_color_outputs.o src/compiler/nir/nir_lower_clip.o src/compiler/nir/nir_lower_clip_disable.o src/compiler/nir/nir_lower_clip_halfz.o src/compiler/nir/nir_lower_const_arrays_to_uniforms.o src/compiler/nir/nir_lower_continue_constructs.o src/compiler/nir/nir_lower_convert_alu_types.o src/compiler/nir/nir_lower_cooperative_matrix.o src/compiler/nir/nir_lower_discard_if.o src/compiler/nir/nir_lower_double_ops.o src/compiler/nir/nir_lower_explicit_io.o src/compiler/nir/nir_lower_fb_read.o src/compiler/nir/nir_lower_flatshade.o src/compiler/nir/nir_lower_floats.o src/compiler/nir/nir_lower_flrp.o src/compiler/nir/nir_lower_fp16_conv.o src/compiler/nir/nir_lower_frag_coord_to_pixel_coord.o src/compiler/nir/nir_lower_fragcolor.o src/compiler/nir/nir_lower_fragcoord_wtrans.o src/compiler/nir/nir_lower_frexp.o src/compiler/nir/nir_lower_global_vars_to_local.o src/compiler/nir/nir_lower_goto_ifs.o src/compiler/nir/nir_lower_gs_intrinsics.o src/compiler/nir/nir_lower_halt_to_return.o src/compiler/nir/nir_lower_helper_writes.o src/compiler/nir/nir_lower_idiv.o src/compiler/nir/nir_lower_image.o src/compiler/nir/nir_lower_image_atomics_to_global.o src/compiler/nir/nir_lower_indirect_derefs_to_if_else_trees.o src/compiler/nir/nir_lower_input_attachments.o src/compiler/nir/nir_lower_int64.o src/compiler/nir/nir_lower_int_to_float.o src/compiler/nir/nir_lower_interpolation.o src/compiler/nir/nir_lower_io.o src/compiler/nir/nir_lower_io_array_vars_to_elements.o src/compiler/nir/nir_lower_io_indirect_loads.o src/compiler/nir/nir_lower_io_to_scalar.o src/compiler/nir/nir_lower_io_vars_to_scalar.o src/compiler/nir/nir_lower_io_vars_to_temporaries.o src/compiler/nir/nir_lower_is_helper_invocation.o src/compiler/nir/nir_lower_load_const_to_scalar.o src/compiler/nir/nir_lower_locals_to_regs.o src/compiler/nir/nir_lower_mediump.o src/compiler/nir/nir_lower_mem_access_bit_sizes.o src/compiler/nir/nir_lower_memcpy.o src/compiler/nir/nir_lower_memory_model.o src/compiler/nir/nir_lower_multiview.o src/compiler/nir/nir_lower_non_uniform_access.o src/compiler/nir/nir_lower_packing.o src/compiler/nir/nir_lower_passthrough_edgeflags.o src/compiler/nir/nir_lower_patch_vertices.o src/compiler/nir/nir_lower_phis_to_scalar.o src/compiler/nir/nir_lower_pntc_ytransform.o src/compiler/nir/nir_lower_point_size.o src/compiler/nir/nir_lower_point_smooth.o src/compiler/nir/nir_lower_poly_line_smooth.o src/compiler/nir/nir_lower_printf.o src/compiler/nir/nir_lower_readonly_images_to_tex.o src/compiler/nir/nir_lower_reg_intrinsics_to_ssa.o src/compiler/nir/nir_lower_returns.o src/compiler/nir/nir_lower_robust_access.o src/compiler/nir/nir_lower_sample_shading.o src/compiler/nir/nir_lower_samplers.o src/compiler/nir/nir_lower_scratch.o src/compiler/nir/nir_lower_scratch_to_var.o src/compiler/nir/nir_lower_shader_calls.o src/compiler/nir/nir_lower_single_sampled.o src/compiler/nir/nir_lower_ssbo.o src/compiler/nir/nir_lower_subgroups.o src/compiler/nir/nir_lower_system_values.o src/compiler/nir/nir_lower_sysvals_to_varyings.o src/compiler/nir/nir_lower_task_shader.o src/compiler/nir/nir_lower_terminate_to_demote.o src/compiler/nir/nir_lower_tess_coord_z.o src/compiler/nir/nir_lower_tex.o src/compiler/nir/nir_lower_tex_shadow.o src/compiler/nir/nir_lower_texcoord_replace.o src/compiler/nir/nir_lower_texcoord_replace_late.o src/compiler/nir/nir_lower_two_sided_color.o src/compiler/nir/nir_lower_ubo_vec4.o src/compiler/nir/nir_lower_undef_to_zero.o src/compiler/nir/nir_lower_uniforms_to_ubo.o src/compiler/nir/nir_lower_var_copies.o src/compiler/nir/nir_lower_variable_initializers.o src/compiler/nir/nir_lower_vars_to_ssa.o src/compiler/nir/nir_lower_vec3_to_vec4.o src/compiler/nir/nir_lower_vec_to_regs.o src/compiler/nir/nir_lower_view_index_to_device_index.o src/compiler/nir/nir_lower_viewport_transform.o src/compiler/nir/nir_lower_workgroup_size.o src/compiler/nir/nir_lower_wpos_center.o src/compiler/nir/nir_lower_wpos_ytransform.o src/compiler/nir/nir_lower_wrmasks.o src/compiler/nir/nir_metadata.o src/compiler/nir/nir_mod_analysis.o src/compiler/nir/nir_move_output_stores_to_end.o src/compiler/nir/nir_move_vec_src_uses_to_dest.o src/compiler/nir/nir_normalize_cubemap_coords.o src/compiler/nir/nir_normalize_sin_cos.o src/compiler/nir/nir_opcodes.o src/compiler/nir/nir_opt_access.o src/compiler/nir/nir_opt_algebraic.o src/compiler/nir/nir_opt_barriers.o src/compiler/nir/nir_opt_barycentric.o src/compiler/nir/nir_opt_call.o src/compiler/nir/nir_opt_clip_cull_const.o src/compiler/nir/nir_opt_combine_stores.o src/compiler/nir/nir_opt_comparison_pre.o src/compiler/nir/nir_opt_constant_folding.o src/compiler/nir/nir_opt_copy_prop_vars.o src/compiler/nir/nir_opt_copy_propagate.o src/compiler/nir/nir_opt_cse.o src/compiler/nir/nir_opt_dce.o src/compiler/nir/nir_opt_dead_cf.o src/compiler/nir/nir_opt_dead_write_vars.o src/compiler/nir/nir_opt_find_array_copies.o src/compiler/nir/nir_opt_fp_math_ctrl.o src/compiler/nir/nir_opt_frag_coord_to_pixel_coord.o src/compiler/nir/nir_opt_fragdepth.o src/compiler/nir/nir_opt_gcm.o src/compiler/nir/nir_opt_generate_bfi.o src/compiler/nir/nir_opt_group_loads.o src/compiler/nir/nir_opt_idiv_const.o src/compiler/nir/nir_opt_if.o src/compiler/nir/nir_opt_intrinsics.o src/compiler/nir/nir_opt_large_constants.o src/compiler/nir/nir_opt_licm.o src/compiler/nir/nir_opt_load_skip_helpers.o src/compiler/nir/nir_opt_load_store_vectorize.o src/compiler/nir/nir_opt_loop.o src/compiler/nir/nir_opt_loop_unroll.o src/compiler/nir/nir_opt_memcpy.o src/compiler/nir/nir_opt_move.o src/compiler/nir/nir_opt_move_discards_to_top.o src/compiler/nir/nir_opt_move_to_top.o src/compiler/nir/nir_opt_mqsad.o src/compiler/nir/nir_opt_non_uniform_access.o src/compiler/nir/nir_opt_offsets.o src/compiler/nir/nir_opt_peephole_select.o src/compiler/nir/nir_opt_phi_precision.o src/compiler/nir/nir_opt_phi_to_bool.o src/compiler/nir/nir_opt_preamble.o src/compiler/nir/nir_opt_ray_queries.o src/compiler/nir/nir_opt_reassociate.o src/compiler/nir/nir_opt_reassociate_bfi.o src/compiler/nir/nir_opt_rematerialize_compares.o src/compiler/nir/nir_opt_remove_phis.o src/compiler/nir/nir_opt_shrink_stores.o src/compiler/nir/nir_opt_shrink_vectors.o src/compiler/nir/nir_opt_sink.o src/compiler/nir/nir_opt_undef.o src/compiler/nir/nir_opt_uniform_atomics.o src/compiler/nir/nir_opt_uniform_subgroup.o src/compiler/nir/nir_opt_uub.o src/compiler/nir/nir_opt_varyings.o src/compiler/nir/nir_opt_vectorize.o src/compiler/nir/nir_opt_vectorize_io.o src/compiler/nir/nir_opt_vectorize_io_vars.o src/compiler/nir/nir_passthrough_gs.o src/compiler/nir/nir_passthrough_tcs.o src/compiler/nir/nir_phi_builder.o src/compiler/nir/nir_print.o src/compiler/nir/nir_propagate_invariant.o src/compiler/nir/nir_range_analysis.o src/compiler/nir/nir_recompute_io_bases.o src/compiler/nir/nir_remove_dead_variables.o src/compiler/nir/nir_remove_outputs.o src/compiler/nir/nir_remove_tex_shadow.o src/compiler/nir/nir_repair_ssa.o src/compiler/nir/nir_scale_fdiv.o src/compiler/nir/nir_schedule.o src/compiler/nir/nir_search.o src/compiler/nir/nir_separate_merged_clip_cull_io.o src/compiler/nir/nir_serialize.o src/compiler/nir/nir_shader_bisect.o src/compiler/nir/nir_split_64bit_vec3_and_vec4.o src/compiler/nir/nir_split_conversions.o src/compiler/nir/nir_split_per_member_structs.o src/compiler/nir/nir_split_var_copies.o src/compiler/nir/nir_split_vars.o src/compiler/nir/nir_sweep.o src/compiler/nir/nir_to_lcssa.o src/compiler/nir/nir_trivialize_registers.o src/compiler/nir/nir_unlower_io_to_vars.o src/compiler/nir/nir_use_dominance.o src/compiler/nir/nir_validate.o src/compiler/nir/nir_worklist.o src/compiler/spirv/gl_spirv.o src/compiler/spirv/spirv_info.o src/compiler/spirv/spirv_to_nir.o src/compiler/spirv/vtn_alu.o src/compiler/spirv/vtn_amd.o src/compiler/spirv/vtn_cfg.o src/compiler/spirv/vtn_cmat.o src/compiler/spirv/vtn_debug.o src/compiler/spirv/vtn_gather_types.o src/compiler/spirv/vtn_glsl450.o src/compiler/spirv/vtn_opencl.o src/compiler/spirv/vtn_structured_cfg.o src/compiler/spirv/vtn_subgroup.o src/compiler/spirv/vtn_variables.o src/amd/compiler/aco_assembler.cpp.o src/amd/compiler/aco_dead_code_analysis.cpp.o src/amd/compiler/aco_dominance.cpp.o src/amd/compiler/aco_form_hard_clauses.cpp.o src/amd/compiler/aco_insert_NOPs.cpp.o src/amd/compiler/aco_insert_delay_alu.cpp.o src/amd/compiler/aco_insert_exec_mask.cpp.o src/amd/compiler/aco_insert_fp_mode.cpp.o src/amd/compiler/aco_insert_waitcnt.cpp.o src/amd/compiler/aco_interface.cpp.o src/amd/compiler/aco_ir.cpp.o src/amd/compiler/aco_live_var_analysis.cpp.o src/amd/compiler/aco_lower_branches.cpp.o src/amd/compiler/aco_lower_phis.cpp.o src/amd/compiler/aco_lower_subdword.cpp.o src/amd/compiler/aco_lower_to_cssa.cpp.o src/amd/compiler/aco_lower_to_hw_instr.cpp.o src/amd/compiler/aco_opcodes.cpp.o src/amd/compiler/aco_opt_value_numbering.cpp.o src/amd/compiler/aco_optimizer.cpp.o src/amd/compiler/aco_optimizer_postRA.cpp.o src/amd/compiler/aco_print_asm.cpp.o src/amd/compiler/aco_print_ir.cpp.o src/amd/compiler/aco_reduce_assign.cpp.o src/amd/compiler/aco_register_allocation.cpp.o src/amd/compiler/aco_reindex_ssa.cpp.o src/amd/compiler/aco_repair_ssa.cpp.o src/amd/compiler/aco_scheduler.cpp.o src/amd/compiler/aco_scheduler_ilp.cpp.o src/amd/compiler/aco_spill.cpp.o src/amd/compiler/aco_spill_preserved.cpp.o src/amd/compiler/aco_ssa_elimination.cpp.o src/amd/compiler/aco_statistics.cpp.o src/amd/compiler/aco_validate.cpp.o src/amd/compiler/instruction_selection/aco_isel_cfg.cpp.o src/amd/compiler/instruction_selection/aco_isel_helpers.cpp.o src/amd/compiler/instruction_selection/aco_isel_setup.cpp.o src/amd/compiler/instruction_selection/aco_select_nir.cpp.o src/amd/compiler/instruction_selection/aco_select_nir_alu.cpp.o src/amd/compiler/instruction_selection/aco_select_nir_intrinsics.cpp.o src/amd/compiler/instruction_selection/aco_select_ps_epilog.cpp.o src/amd/compiler/instruction_selection/aco_select_ps_prolog.cpp.o src/amd/compiler/instruction_selection/aco_select_trap_handler.cpp.o src/amd/compiler/instruction_selection/aco_select_vs_prolog.cpp.o src/amd/common/ac_binary.o src/amd/common/ac_cmdbuf.o src/amd/common/ac_cmdbuf_cp.o src/amd/common/ac_cmdbuf_sdma.o src/amd/common/ac_cmdbuf_video.o src/amd/common/ac_debug.o src/amd/common/ac_descriptors.o src/amd/common/ac_formats.o src/amd/common/ac_gather_context_rolls.o src/amd/common/ac_guardband.o src/amd/common/ac_msgpack.o src/amd/common/ac_parse_ib.o src/amd/common/ac_perfcounter.o src/amd/common/ac_perfcounter_gfx10.o src/amd/common/ac_perfcounter_gfx103.o src/amd/common/ac_perfcounter_gfx11.o src/amd/common/ac_perfcounter_gfx12.o src/amd/common/ac_pm4.o src/amd/common/ac_rgp.o src/amd/common/ac_shader_args.o src/amd/common/ac_shader_util.o src/amd/common/ac_shadowed_regs.o src/amd/common/ac_spm.o src/amd/common/ac_spm_config.o src/amd/common/ac_sqtt.o src/amd/common/ac_uvd_dec.o src/amd/common/ac_vcn.o src/amd/common/ac_vcn_enc.o src/amd/common/ac_video_dec.o src/amd/common/amd_family.o src/amd/common/gfx10_format_table.o src/amd/common/nir/ac_nir.o src/amd/common/nir/ac_nir_assign_io_locations.o src/amd/common/nir/ac_nir_create_gs_copy_shader.o src/amd/common/nir/ac_nir_cull.o src/amd/common/nir/ac_nir_fixup_smem_loads_null_prt.o src/amd/common/nir/ac_nir_lower_esgs_io_to_mem.o src/amd/common/nir/ac_nir_lower_global_access.o src/amd/common/nir/ac_nir_lower_image_opcodes_cdna.o src/amd/common/nir/ac_nir_lower_image_tex.o src/amd/common/nir/ac_nir_lower_intrinsics_to_args.o src/amd/common/nir/ac_nir_lower_legacy_gs.o src/amd/common/nir/ac_nir_lower_legacy_vs.o src/amd/common/nir/ac_nir_lower_mem_access_bit_sizes.o src/amd/common/nir/ac_nir_lower_ngg.o src/amd/common/nir/ac_nir_lower_ngg_gs.o src/amd/common/nir/ac_nir_lower_ngg_mesh.o src/amd/common/nir/ac_nir_lower_ps_early.o src/amd/common/nir/ac_nir_lower_ps_late.o src/amd/common/nir/ac_nir_lower_resinfo.o src/amd/common/nir/ac_nir_lower_sample_mask_in.o src/amd/common/nir/ac_nir_lower_taskmesh_io_to_mem.o src/amd/common/nir/ac_nir_lower_tess_io_to_mem.o src/amd/common/nir/ac_nir_lower_tex_coords.o src/amd/common/nir/ac_nir_meta_cs_blit.o src/amd/common/nir/ac_nir_meta_cs_clear_copy_buffer.o src/amd/common/nir/ac_nir_meta_ps_resolve.o src/amd/common/nir/ac_nir_opt_flip_if_for_mem_loads.o src/amd/common/nir/ac_nir_opt_outputs.o src/amd/common/nir/ac_nir_opt_shared_append.o src/amd/common/nir/ac_nir_prerast_utils.o src/amd/common/nir/ac_nir_surface.o src/amd/vulkan/radv_postprocess_nir_standalone.o src/amd/vulkan/radv_shader.o src/amd/vulkan/radv_shader_args.o src/amd/vulkan/radv_shader_info.o src/amd/vulkan/nir/radv_meta_nir.o src/amd/vulkan/nir/radv_nir_export_multiview.o src/amd/vulkan/nir/radv_nir_lower_abi.o src/amd/vulkan/nir/radv_nir_lower_call_abi.o src/amd/vulkan/nir/radv_nir_lower_cooperative_matrix.o src/amd/vulkan/nir/radv_nir_lower_descriptors.o src/amd/vulkan/nir/radv_nir_lower_fs_barycentric.o src/amd/vulkan/nir/radv_nir_lower_fs_intrinsics.o src/amd/vulkan/nir/radv_nir_lower_hit_attrib_derefs.o src/amd/vulkan/nir/radv_nir_lower_immediate_samplers.o src/amd/vulkan/nir/radv_nir_lower_intrinsics_early.o src/amd/vulkan/nir/radv_nir_lower_io.o src/amd/vulkan/nir/radv_nir_lower_opt_fs_frag_pos.o src/amd/vulkan/nir/radv_nir_lower_primitive_shading_rate.o src/amd/vulkan/nir/radv_nir_lower_printf.o src/amd/vulkan/nir/radv_nir_lower_view_index.o src/amd/vulkan/nir/radv_nir_lower_vs_inputs.o src/amd/vulkan/nir/radv_nir_opt_fs_builtins.o src/amd/vulkan/nir/radv_nir_opt_tid_function.o src/amd/vulkan/nir/radv_nir_remap_color_attachment.o src/amd/vulkan/nir/radv_nir_trim_fs_color_exports.o src/util/anon_file.o src/util/bitscan.o src/util/blob.o src/util/build_id.o src/util/compress.o src/util/crc32.o src/util/dag.o src/util/disk_cache.o src/util/disk_cache_os.o src/util/double.o src/util/fast_idiv_by_const.o src/util/float8.o src/util/format_srgb.o src/util/fossilize_db.o src/util/futex.o src/util/half_float.o src/util/hash_table.o src/util/helpers.o src/util/log.o src/util/lut.o src/util/memstream.o src/util/mesa-blake3.o src/util/mesa_cache_db.o src/util/mesa_cache_db_multipart.o src/util/os_file.o src/util/os_file_notify.o src/util/os_memory_fd.o src/util/os_misc.o src/util/os_time.o src/util/parson.o src/util/pb_slab.o src/util/ralloc.o src/util/rand_xor.o src/util/range_minimum_query.o src/util/rb_tree.o src/util/register_allocate.o src/util/rgtc.o src/util/rwlock.o src/util/set.o src/util/simple_mtx.o src/util/slab.o src/util/softfloat.o src/util/sparse_array.o src/util/streaming-load-memcpy.o src/util/string_buffer.o src/util/strndup.o src/util/strtod.o src/util/thread_sched.o src/util/u_atomic.o src/util/u_call_once.o src/util/u_cpu_detect.o src/util/u_debug.o src/util/u_debug_memory.o src/util/u_debug_symbol.o src/util/u_dl.o src/util/u_dynarray.o src/util/u_hash_table.o src/util/u_idalloc.o src/util/u_math.o src/util/u_mm.o src/util/u_printf.o src/util/u_process.o src/util/u_queue.o src/util/u_range_remap.o src/util/u_string.o src/util/u_thread.o src/util/u_vector.o src/util/u_worklist.o src/util/vl_zscan_data.o src/util/vma.o src/util/texcompress_astc.cpp.o src/util/texcompress_astc_luts.cpp.o src/util/texcompress_astc_luts_wrap.cpp.o src/util/u_debug_stack_android.cpp.o src/util/u_qsort.cpp.o src/util/format/u_format.o src/util/format/u_format_bptc.o src/util/format/u_format_etc.o src/util/format/u_format_fxt1.o src/util/format/u_format_latc.o src/util/format/u_format_other.o src/util/format/u_format_rgtc.o src/util/format/u_format_s3tc.o src/util/format/u_format_table.o src/util/format/u_format_tests.o src/util/format/u_format_unpack_neon.o src/util/format/u_format_yuv.o src/util/format/u_format_zs.o src/compiler/builtin_types.o src/compiler/glsl_types.o src/compiler/shader_enums.o src/util/blake3/blake3.o src/util/blake3/blake3_dispatch.o src/util/blake3/blake3_portable.o src/c11/impl/threads_posix.o src/c11/impl/time.o src/vulkan/runtime/vk_nir_lower_descriptor_heaps.o src/vulkan/runtime/vk_nir_convert_ycbcr.o
+g++ -std=c++17 -Wall -O2 -g -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-macro-redefined -Wno-typedef-redefinition -Iinclude/ -Ilibpsbc/ -I../opengnm/include -I../Vulkan-Headers/include -Isrc/ -Isrc/amd -Isrc/amd/common -Isrc/amd/common/nir -Isrc/amd/compiler -Isrc/amd/vulkan -Isrc/amd/vulkan/nir -Isrc/vulkan/runtime -Isrc/vulkan/runtime/bvh -Isrc/vulkan/util -Isrc/compiler -Isrc/compiler/nir -Isrc/compiler/spirv -Isrc/gallium/include -Isrc/mesa -Isrc/mesa/main -Isrc/util -Icmd/psbc -Iinclude/mesa -D_XOPEN_SOURCE=500 -DUTIL_ARCH_LITTLE_ENDIAN=1 -DUTIL_ARCH_BIG_ENDIAN=0 -DHAVE_STRUCT_TIMESPEC=1 -DHAVE_PTHREAD=1 -DHAVE_SYSCONF=0 -DBLAKE3_NO_SSE2=1 -DBLAKE3_NO_SSE41=1 -DBLAKE3_NO_AVX2=1 -DBLAKE3_NO_AVX512=1 -DWINDOWS_NO_FUTEX=1 -Wno-unused-function -Wno-unused-variable -include mingw_compat.h -Dalloca=__builtin_alloca -include strings.h -o opengnm-psbc.exe cmd/psbc/main.o libpsbc.a -lm -lpthread
+[build_psbc] + C:\dgps4-a54\toolchain\psbc-dist\opengnm-psbc.exe -h
+opengnm-psbc 0.1.0
+Usage:
+	-f [path] -- The input SPIRV file to compile
+	-o [path] -- The output compiled GCN shader file
+	-e [entrypoint] -- The entrypoint's name (default: "main")
+	-s [stage] -- The shader's stage name
+	-Od -- Disable some optimisations
+	-4 -- Target PS4 base (GFX7) instead of PS5
+	-n -- Target PS4 Pro (NEO/GFX8) instead of PS5
+	-g -- Target PS5 (RDNA2/GFX10.3) [default]
+	-vv -- Enable verbose messages output
+	-h -- Show this help message
+[build_psbc] built C:\dgps4-a54\toolchain\psbc-dist\opengnm-psbc.exe (91374197 bytes, sha256=14cbd7b9e5ab6dc91b558eb6b462084c61c1fd4951d0205dda0dbf2f10a24569)
+[build_psbc] build info: C:\dgps4-a54\toolchain\psbc-dist\psbc-build-info.txt
+[ps4-runtime] opengnm-psbc built: 14cbd7b9e5ab6dc91b558eb6b462084c61c1fd4951d0205dda0dbf2f10a24569 (91374197 bytes)
+[ps4-runtime] compiling GLSL -> SPIR-V -> GNM .sb (--require-psbc --ps4-target base)
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: uniform buffer x1 at offset 0, 16 bytes each
+psbc: set 0 size 16 bytes
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: combined image sampler x1 at offset 0, 48 bytes each
+psbc: set 0 size 48 bytes
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: uniform buffer x1 at offset 0, 16 bytes each
+psbc: set 0 size 16 bytes
+SPIR-V WARNING:
+    In file src/compiler/spirv/spirv_to_nir.c:5650
+    Unsupported SPIR-V capability: SpvCapabilityShader (1)
+    20 bytes into the SPIR-V binary
+psbc: set 0 binding 0: combined image sampler x1 at offset 0, 48 bytes each
+psbc: set 0 binding 12: uniform buffer x1 at offset 768, 16 bytes each
+psbc: set 0 size 784 bytes
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\triangle.vert.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\triangle.vert.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\triangle.frag.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\triangle.frag.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\ui.vert.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\ui.vert.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\ui.frag.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\ui.frag.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\clear.frag.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\clear.frag.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_2d.vert.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\dg_2d.vert.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_2d.frag.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\dg_2d.frag.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\tri_static.vert.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\tri_static.vert.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\tri_static.frag.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\tri_static.frag.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S vert -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_scene3d.vert.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\dg_scene3d.vert.glsl'
++ C:/dgps4-a54/toolchain/glslang/bin/glslang.exe -V --quiet -S frag -o 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_scene3d.frag.spv' 'C:\dgps4-a54\repo\src\render\ps4\shaders\dg_scene3d.frag.glsl'
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\clear.frag.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\clear.frag.sb' -4
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s vertex -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_2d.vert.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\dg_2d.vert.sb' -4
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_2d.frag.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\dg_2d.frag.sb' -4
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s vertex -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\tri_static.vert.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\tri_static.vert.sb' -4
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\tri_static.frag.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\tri_static.frag.sb' -4
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s vertex -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_scene3d.vert.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\dg_scene3d.vert.sb' -4
++ C:/dgps4-a54/toolchain/psbc-dist/opengnm-psbc.exe -s fragment -f 'C:/dgps4-a54/p92-work/build-final/shaders/spv\dg_scene3d.frag.spv' -o 'C:/dgps4-a54/p92-work/build-final/shaders/sb\dg_scene3d.frag.sb' -4
+[ps4-runtime] validating .sb container headers, GPU target, stage, shader hash and PS4 CRC32
+OK clear.frag.sb: 240 bytes sha256=be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 stage=2 target=1 gcn=68B crc=0xeb175efc
+OK dg_2d.frag.sb: 340 bytes sha256=411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192 stage=2 target=1 gcn=164B crc=0x1fd77411
+OK dg_2d.vert.sb: 228 bytes sha256=7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d stage=1 target=1 gcn=60B crc=0xe5383e57
+OK dg_scene3d.frag.sb: 384 bytes sha256=3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb stage=2 target=1 gcn=208B crc=0x169ca031
+OK dg_scene3d.vert.sb: 308 bytes sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 stage=1 target=1 gcn=116B crc=0x6fd7c30e
+OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7
+OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0
+validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)
+validate_sb: wrote manifest C:\dgps4-a54\p92-work\out-final\shader-manifest.json
+[ps4-runtime] building OpenGNM Orbis libopengnm.a (scripts/ps4/opengnm/build_opengnm_ps4.py)
+[build_opengnm_ps4] compiling 27 OpenGNM Orbis sources with C:/Program Files/LLVM/bin\clang.exe (-j8)
+[build_opengnm_ps4] built C:\dgps4-a54\p92-work\build-final\opengnm-ps4\libopengnm.a (440932 bytes, sha256=fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f)
+[ps4-runtime] GNM prerequisites ready: psbc=opengnm-psbc.exe libopengnm=440932 bytes shaders=7
+[ps4-runtime] host: MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64 (+windows, tools bin/windows)
+[ps4-runtime] OpenOrbis: /c/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain
+[ps4-runtime] compiler: /c/Program Files/LLVM/bin/clang++.exe (clang version 20.1.8)
+[ps4-runtime] linker:   /c/Program Files/LLVM/bin/ld.lld.exe (LLD 20.1.8 (compatible with GNU linkers))
+[ps4-runtime] CMake:    cmake version 3.31.6 [generator: Ninja]
+[ps4-runtime] configuring runtime target (cmake/toolchains/ps4.cmake, DG_RENDER_PS4_GNM=ON)
+-- PS4 toolchain root: C:/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- PS4 toolchain root: C:/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- The CXX compiler identification is Clang 20.1.8
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain/include
+-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a54/toolchain/OpenOrbis/PS4Toolchain)
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a54/repo/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- dg_runtime_app: skipped (host app shell requires the full root module set)
+-- dg_host_av: skipped on PS4 target (host FFmpeg CLI path)
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF
+-- Configuring done (4.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/dgps4-a54/p92-work/build-final/cmake-build
+[ps4-runtime] building target drunken_goddess (8 jobs)
+[1/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_ffmpeg_hook.cpp.obj
+[2/235] Building CXX object src/video/CMakeFiles/dg_video.dir/audio_clock.cpp.obj
+[3/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_frame_pacer.cpp.obj
+[4/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_timing.cpp.obj
+[5/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_decode_hook.cpp.obj
+[6/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_audio_clock.cpp.obj
+[7/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_video_decoder_selection.cpp.obj
+[8/235] Building CXX object src/video/CMakeFiles/dg_video.dir/video_convert.cpp.obj
+[9/235] Building CXX object src/video/CMakeFiles/dg_video.dir/video_types.cpp.obj
+[10/235] Building CXX object src/video/CMakeFiles/dg_video.dir/video_uploader.cpp.obj
+[11/235] Building CXX object src/video/CMakeFiles/dg_video.dir/video_player.cpp.obj
+[12/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout_orbis.cpp.obj
+[13/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/crc32.cpp.obj
+[14/235] Building CXX object src/video/CMakeFiles/dg_video.dir/host_sources.cpp.obj
+[15/235] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout.cpp.obj
+[16/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/sha256.cpp.obj
+[17/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/inflate.cpp.obj
+[18/235] Building CXX object src/render/CMakeFiles/dg_render.dir/renderer.cpp.obj
+[19/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/manifest_json.cpp.obj
+[20/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/dgpack.cpp.obj
+[21/235] Building CXX object src/render/CMakeFiles/dg_render.dir/image_io.cpp.obj
+[22/235] Building CXX object src/render/CMakeFiles/dg_render.dir/texture_decode.cpp.obj
+[23/235] Building CXX object src/render/CMakeFiles/dg_render.dir/null_backend.cpp.obj
+[24/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_registry.cpp.obj
+[25/235] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_manifest.cpp.obj
+[26/235] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_video_presenter.cpp.obj
+[27/235] Linking CXX static library lib\libdg_video.a
+[28/235] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_backend.cpp.obj
+[29/235] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/gnm_videoout_ps4.cpp.obj
+[30/235] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_vulkan_hooks.cpp.obj
+[31/235] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_device_ps4.cpp.obj
+In file included from C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm.h:26:
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_dataformat.h:11:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   11 |         struct {
+      |         ^
+In file included from C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm.h:29:
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_buffer.h:101:20: warning: missing field 'baseaddresshi' initializer [-Wmissing-field-initializers]
+  101 |         GnmBuffer res = {0};
+      |                           ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_buffer.h:132:20: warning: missing field 'baseaddresshi' initializer [-Wmissing-field-initializers]
+  132 |         GnmBuffer res = {0};
+      |                           ^
+In file included from C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm.h:31:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_texture.h:9:
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\pm4/gpuaddr_types.h:123:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  123 |         struct {
+      |         ^
+In file included from C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm.h:32:
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:42:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   42 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:52:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   52 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:60:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   60 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:70:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   70 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:93:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   93 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:106:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  106 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:121:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  121 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:130:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  130 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_rendertarget.h:145:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  145 |                 struct {
+      |                 ^
+In file included from C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm.h:33:
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:34:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   34 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:52:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   52 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:73:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   73 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:82:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   82 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:90:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   90 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:102:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  102 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:112:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  112 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_depthrendertarget.h:126:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  126 |                 struct {
+      |                 ^
+In file included from C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm.h:36:
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_shader.h:43:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   43 |                 struct {
+      |                 ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_shader.h:43:3: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_shader.h:91:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   91 |         struct {
+      |         ^
+C:/dgps4-a54/toolchain/psbc-work/opengnm/include\gnm_shader.h:100:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  100 |         struct {
+      |         ^
+C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:1006:17: warning: private field 'cur_buffer_' is not used [-Wunused-private-field]
+ 1006 |   std::uint32_t cur_buffer_ = 0;
+      |                 ^
+C:/dgps4-a54/repo/src/render/ps4/ps4_gnm_device_ps4.cpp:1007:17: warning: private field 'frame_counter_' is not used [-Wunused-private-field]
+ 1007 |   std::uint64_t frame_counter_ = 0;
+      |                 ^
+27 warnings generated.
+[32/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform.cpp.obj
+[33/235] Building CXX object src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj
+[34/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer.cpp.obj
+[35/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file.cpp.obj
+[36/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library.cpp.obj
+[37/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal.cpp.obj
+[38/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer_ps4.cpp.obj
+[39/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform_ps4.cpp.obj
+[40/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file_ps4.cpp.obj
+[41/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths.cpp.obj
+[42/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window.cpp.obj
+[43/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal_ps4.cpp.obj
+[44/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths_ps4.cpp.obj
+[45/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library_ps4.cpp.obj
+[46/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/thread_ps4.cpp.obj
+[47/235] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window_ps4.cpp.obj
+[48/235] Building CXX object src/text/CMakeFiles/dg_text.dir/unicode.cpp.obj
+[49/235] Building CXX object src/text/CMakeFiles/dg_text.dir/utf8.cpp.obj
+[50/235] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_error.cpp.obj
+[51/235] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_language.cpp.obj
+[52/235] Building CXX object src/text/CMakeFiles/dg_text.dir/json_lite.cpp.obj
+[53/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_types.cpp.obj
+[54/235] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_formatter.cpp.obj
+[55/235] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_validation.cpp.obj
+[56/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_clip.cpp.obj
+[57/235] Building CXX object src/text/CMakeFiles/dg_text.dir/line_wrap.cpp.obj
+[58/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_stream.cpp.obj
+[59/235] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_runtime.cpp.obj
+[60/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/mixer.cpp.obj
+[61/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_io.cpp.obj
+[62/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_backend.cpp.obj
+[63/235] Linking CXX static library lib\libdgpack.a
+[64/235] Building CXX object src/CMakeFiles/dg_core_state.dir/core/event_queue.cpp.obj
+[65/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_runtime.cpp.obj
+[66/235] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_table.cpp.obj
+[67/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out.cpp.obj
+[68/235] Building CXX object src/CMakeFiles/dg_core_state.dir/core/game_loop.cpp.obj
+[69/235] Building CXX object src/CMakeFiles/dg_core_state.dir/core/placeholder_states.cpp.obj
+[70/235] Building CXX object src/CMakeFiles/dg_core_state.dir/core/state_machine.cpp.obj
+[71/235] Building CXX object src/CMakeFiles/dg_core_state.dir/core/headless_host.cpp.obj
+[72/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/bitmap_fallback_font.cpp.obj
+[73/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/utf8.cpp.obj
+[74/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_manifest.cpp.obj
+[75/235] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_controller.cpp.obj
+[76/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_stack.cpp.obj
+[77/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/glyph_atlas.cpp.obj
+[78/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/text_renderer.cpp.obj
+[79/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_parse.cpp.obj
+[80/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/software_quad_sink.cpp.obj
+[81/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_json.cpp.obj
+[82/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_face.cpp.obj
+[83/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_model.cpp.obj
+[84/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_native_overkill_bonus.cpp.obj
+[85/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_layout_engine.cpp.obj
+C:/dgps4-a54/repo/src/ui/runtime/ui_layout_engine.cpp:668:31: warning: private field 'opacity_' is not used [-Wunused-private-field]
+  668 |     const std::vector<float>& opacity_;
+      |                               ^
+1 warning generated.
+[86/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_catalog.cpp.obj
+[87/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_renderer.cpp.obj
+[88/235] Linking CXX static library lib\libdg_render.a
+[89/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_extracted.cpp.obj
+[90/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_runtime_content.cpp.obj
+[91/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_navigation.cpp.obj
+[92/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_runtime.cpp.obj
+[93/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_animation.cpp.obj
+[94/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/x07_bundle.cpp.obj
+[95/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/d04_render_sink.cpp.obj
+[96/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/ui2d_scene.cpp.obj
+[97/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/ui_bindings.cpp.obj
+[98/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/dg_texture_library.cpp.obj
+[99/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_flow_runtime.cpp.obj
+[100/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/ui_texture_index.cpp.obj
+[101/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/screen_manager.cpp.obj
+[102/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/real_screen_renderer.cpp.obj
+[103/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_manifest.cpp.obj
+[104/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/json.cpp.obj
+[105/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/save_io.cpp.obj
+[106/235] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_runtime.cpp.obj
+[107/235] Linking CXX static library lib\libdg_platform.a
+[108/235] Linking CXX static library lib\libdg_text.a
+[109/235] Linking CXX static library lib\libdg_audio.a
+[110/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/codec.cpp.obj
+[111/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/dgrs.cpp.obj
+[112/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings.cpp.obj
+[113/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/paths.cpp.obj
+[114/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings_store.cpp.obj
+[115/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/game_user_settings.cpp.obj
+[116/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/store.cpp.obj
+[117/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gvas.cpp.obj
+[118/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_paths.cpp.obj
+[119/235] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/platform_timer.cpp.obj
+[120/235] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/video_clock_bridge.cpp.obj
+[121/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_settings_ini.cpp.obj
+[122/235] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/audio_master_clock.cpp.obj
+[123/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gameplay.cpp.obj
+[124/235] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/renderer_video_uploader.cpp.obj
+[125/235] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/presentation_scheduler.cpp.obj
+[126/235] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/runtime_integration.cpp.obj
+[127/235] Building CXX object src/CMakeFiles/dg_boot_sequence.dir/gameplay/boot_sequence.cpp.obj
+[128/235] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_save.cpp.obj
+[129/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/model.cpp.obj
+[130/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/json.cpp.obj
+[131/235] Building CXX object src/input/CMakeFiles/dg_input.dir/actions.cpp.obj
+[132/235] Linking CXX static library lib\libdg_core_state.a
+[133/235] Building CXX object src/input/CMakeFiles/dg_input.dir/deadzone.cpp.obj
+[134/235] Building CXX object src/input/CMakeFiles/dg_input.dir/input_manager.cpp.obj
+[135/235] Building CXX object src/input/CMakeFiles/dg_input.dir/mappings.cpp.obj
+[136/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_core.cpp.obj
+[137/235] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_catalog.cpp.obj
+[138/235] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_atlas_reader.cpp.obj
+[139/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_integration.cpp.obj
+[140/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service.cpp.obj
+[141/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_pad_hook.cpp.obj
+[142/235] Building CXX object src/input/CMakeFiles/dg_input.dir/raw_input.cpp.obj
+[143/235] Building CXX object src/input/CMakeFiles/dg_input.dir/scripted_backend.cpp.obj
+[144/235] Linking CXX static library lib\libdg_ui.a
+[145/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service_sce.cpp.obj
+[146/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_runtime_input_sce.cpp.obj
+[147/235] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input.cpp.obj
+[148/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/command_table.cpp.obj
+[149/235] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/loc_ui_runtime.cpp.obj
+[150/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/loader.cpp.obj
+[151/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/script.cpp.obj
+[152/235] Linking CXX static library lib\libdg_save.a
+[153/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_core_handlers.cpp.obj
+[154/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/vm.cpp.obj
+[155/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_handlers.cpp.obj
+[156/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_condition_classes.cpp.obj
+[157/235] Building CXX object src/CMakeFiles/dg_bar_rules.dir/gameplay/bar_rules.cpp.obj
+[158/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_state_handlers.cpp.obj
+[159/235] Linking CXX static library lib\libdg_boot_sequence.a
+[160/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_cbs_control.cpp.obj
+[161/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_vm.cpp.obj
+[162/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_rules.dir/rules/rules.cpp.obj
+[163/235] Building CXX object src/story/CMakeFiles/dg_story.dir/src/bundle.cpp.obj
+[164/235] Linking CXX static library lib\libdg_gameplay_data.a
+[165/235] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_recovered.cpp.obj
+[166/235] Linking CXX static library lib\libdg_avsync.a
+[167/235] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_manifest.cpp.obj
+[168/235] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_vector_runner.cpp.obj
+C:/dgps4-a54/repo/src/gameplay/scoring_vector_runner.cpp:26:15: warning: unused variable 'kIntMax' [-Wunused-const-variable]
+   26 | constexpr int kIntMax = 2147483647;
+      |               ^~~~~~~
+C:/dgps4-a54/repo/src/gameplay/scoring_vector_runner.cpp:27:15: warning: unused variable 'kIntMin' [-Wunused-const-variable]
+   27 | constexpr int kIntMin = -2147483648;
+      |               ^~~~~~~
+2 warnings generated.
+[169/235] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring.cpp.obj
+[170/235] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/paths.cpp.obj
+[171/235] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_runtime.cpp.obj
+[172/235] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui_boot.dir/loc_ui_boot.cpp.obj
+[173/235] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_skill_runtime.cpp.obj
+[174/235] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/language.cpp.obj
+[175/235] Building CXX object src/gameplay/CMakeFiles/dg_search_collection.dir/search_collection.cpp.obj
+[176/235] Building CXX object src/CMakeFiles/dg_core.dir/core/version.cpp.obj
+[177/235] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/boot_adapter.cpp.obj
+[178/235] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/slot.cpp.obj
+[179/235] Building CXX object src/CMakeFiles/dg_core.dir/core/log.cpp.obj
+[180/235] Building CXX object src/CMakeFiles/dg_core.dir/core/cli.cpp.obj
+[181/235] Building CXX object src/CMakeFiles/dg_core.dir/core/selftest.cpp.obj
+[182/235] Building CXX object src/CMakeFiles/dg_core.dir/core/app_telemetry.cpp.obj
+[183/235] Linking CXX static library lib\libdg_loc_ui.a
+[184/235] Building CXX object src/CMakeFiles/dg_core.dir/core/telemetry.cpp.obj
+[185/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/harness.cpp.obj
+[186/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/player.cpp.obj
+[187/235] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/service.cpp.obj
+[188/235] Linking CXX static library lib\libdg_input.a
+[189/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/recorder.cpp.obj
+[190/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/sha256.cpp.obj
+[191/235] Linking CXX static library lib\libdg_bar_rules.a
+[192/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_types.cpp.obj
+[193/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/shell_adapter.cpp.obj
+[194/235] Linking CXX static library lib\libdg_story.a
+[195/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/trace.cpp.obj
+[196/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/regression.cpp.obj
+[197/235] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_codec.cpp.obj
+[198/235] Linking CXX static library lib\libdg_search_collection.a
+[199/235] Linking CXX static library lib\libdg_scoring.a
+[200/235] Linking CXX static library lib\libdg_gameplay_rules.a
+[201/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent37_fam_session.cpp.obj
+[202/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent12_fam_session.cpp.obj
+[203/235] Building CXX object src/gameplay/CMakeFiles/dg_search_runtime.dir/search_runtime.cpp.obj
+[204/235] Linking CXX static library lib\libdg_fam_runtime.a
+[205/235] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/runtime_adapter.cpp.obj
+[206/235] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/event_router.cpp.obj
+[207/235] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/condition_providers.cpp.obj
+[208/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[209/235] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/trace_harness.cpp.obj
+[210/235] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[211/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[212/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[213/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[214/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[215/235] Linking CXX static library lib\libdg_loc_ui_boot.a
+[216/235] Linking CXX static library lib\libdg_persistence.a
+[217/235] Linking CXX static library lib\libdg_core.a
+[218/235] Linking CXX static library lib\libdg_replay.a
+[219/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[220/235] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[221/235] Linking CXX static library lib\libdg_search_runtime.a
+[222/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj
+[223/235] Linking CXX static library lib\libdg_gameplay_session.a
+[224/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj
+[225/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj
+[226/235] Linking CXX static library lib\libdg_event_runtime.a
+[227/235] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj
+[228/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[229/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj
+[230/235] Linking CXX static library lib\libdg_video_runtime.a
+[231/235] Linking CXX static library lib\libdg_boot_slice.a
+[232/235] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[233/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj
+[234/235] Linking CXX static library lib\libdg_ps4_app.a
+[235/235] Linking CXX executable bin\drunken_goddess
+[ps4-runtime] running create-fself -> oelf + eboot.bin
+[ps4-runtime] staged 7 .sb shaders under assets/shaders (console /app0/assets/shaders)
+[ps4-runtime] packaging fake PKG with scripts/ps4/build_pkg.py
+sce_sys/param.sfo missing; generating it
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_new sce_sys/param.sfo
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo APP_TYPE --type Integer --maxsize 4 --value 1
+APP_TYPE : Integer(4/4) = 0x00000001
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo APP_VER --type Utf8 --maxsize 8 --value 1.00
+APP_VER : Utf8(5/8) = 1.00
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo ATTRIBUTE --type Integer --maxsize 4 --value 0
+ATTRIBUTE : Integer(4/4) = 0x00000000
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo CATEGORY --type Utf8 --maxsize 4 --value gd
+CATEGORY : Utf8(3/4) = gd
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo CONTENT_ID --type Utf8 --maxsize 48 --value IV0000-DGOD00001_00-DRUNKENGODDESS00
+CONTENT_ID : Utf8(37/48) = IV0000-DGOD00001_00-DRUNKENGODDESS00
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
+DOWNLOAD_DATA_SIZE : Integer(4/4) = 0x00000000
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo SYSTEM_VER --type Integer --maxsize 4 --value 0
+SYSTEM_VER : Integer(4/4) = 0x00000000
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo TITLE --type Utf8 --maxsize 128 --value "Drunken Goddess Reflux"
+TITLE : Utf8(23/128) = Drunken Goddess Reflux
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo TITLE_ID --type Utf8 --maxsize 12 --value DGOD00001
+TITLE_ID : Utf8(10/12) = DGOD00001
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo VERSION --type Utf8 --maxsize 8 --value 1.00
+VERSION : Utf8(5/8) = 1.00
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\create-gp4.exe -out C:\dgps4-a54\p92-work\build-final\stage\pkg.gp4 --content-id=IV0000-DGOD00001_00-DRUNKENGODDESS00 --files "assets/shaders/clear.frag.sb assets/shaders/dg_2d.frag.sb assets/shaders/dg_2d.vert.sb assets/shaders/dg_scene3d.frag.sb assets/shaders/dg_scene3d.vert.sb assets/shaders/tri_static.frag.sb assets/shaders/tri_static.vert.sb eboot.bin sce_module/libSceFios2.prx sce_module/libc.prx sce_sys/about/right.sprx sce_sys/icon0.png sce_sys/param.sfo"
+Patched C:\dgps4-a54\p92-work\build-final\stage\pkg.gp4 <rootdir> with missing directory entries: assets/shaders
+Wrote C:\dgps4-a54\p92-work\build-final\stage\pkg.gp4 (13 files)
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe pkg_build C:\dgps4-a54\p92-work\build-final\stage\pkg.gp4 C:\dgps4-a54\p92-work\build-final\pkg-out
+Preparing inner PFS...
+ [innerpfs] Setting up filesystem structure...
+ [innerpfs] Creating inodes (5 dirs and 12 files)...
+ [innerpfs] Calculating data block layout...
+Preparing outer PFS...
+ [outerpfs] Setting up filesystem structure...
+ [outerpfs] Creating inodes (0 dirs and 1 files)...
+ [outerpfs] Calculating data block layout...
+Preparing PKG header and body...
+ [outerpfs] Writing data...
+ [innerpfs] Writing data...
+ [outerpfs] Signing in parallel...
+ [outerpfs] Encrypting in parallel...
+Calculating PlayGo digests in parallel...
+Calculating SHA256 of finished outer PFS...
+Built C:\dgps4-a54\p92-work\build-final\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg (9371648 bytes)
++ C:\dgps4-a54\toolchain\OpenOrbis\PS4Toolchain\bin\windows\PkgTool.Core.exe pkg_validate C:\dgps4-a54\p92-work\build-final\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+[OK]    (Limit) PKG Size @ 0x418
+[OK]    (Hash) Content Digest @ 0x2920
+[OK]    (Hash) Game Digest @ 0x2940
+[OK]    (Hash) Header Digest @ 0x2960
+[OK]    (Hash) Major Param Digest @ 0x29A0
+[OK]    (Hash) Param Digest @ 0x29C0
+[OK]    (Hash) ENTRY_KEYS digest @ 0x2C60
+[OK]    (Hash) IMAGE_KEY digest @ 0x2C80
+[OK]    (Hash) GENERAL_DIGESTS digest @ 0x2CA0
+[OK]    (Hash) METAS digest @ 0x2CC0
+[OK]    (Hash) ENTRY_NAMES digest @ 0x2CE0
+[OK]    (Hash) LICENSE_DAT digest @ 0x2D00
+[OK]    (Hash) LICENSE_INFO digest @ 0x2D20
+[OK]    (Hash) PSRESERVED_DAT digest @ 0x2D40
+[OK]    (Hash) PARAM_SFO digest @ 0x2D60
+[OK]    (Hash) PLAYGO_CHUNK_DAT digest @ 0x2D80
+[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0
+[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0
+[OK]    (Hash) ICON0_PNG digest @ 0x2DE0
+[OK]    (Hash) PFS Signed Digest @ 0x460
+[OK]    (Hash) PFS Image Digest @ 0x440
+[OK]    (Hash) Body Digest @ 0x160
+[OK]    (Hash) Digest Table Hash @ 0x140
+[OK]    (Hash) SC Entries Hash 1 @ 0x100
+[OK]    (Hash) SC Entries Hash 2 @ 0x120
+[OK]    (Hash) PKG Header Digest @ 0xFE0
+[OK]    (Signature) PKG Header Signature @ 0x1000
+[OK]    (Signature) Debug RIF Signature @ 0x36A0
+[ps4-runtime] artifacts in /c/dgps4-a54/p92-work/out-final:
+total 32583
+-rw-r--r-- 1 RDP 197121 9371648 Dec 30 18:26 IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+-rw-r--r-- 1 RDP 197121    2154 Dec 30 18:26 SHA256SUMS.txt
+drwxr-xr-x 1 RDP 197121       0 Dec 30 18:25 app0
+-rw-r--r-- 1 RDP 197121    1325 Dec 30 18:26 build-info.txt
+-rw-r--r-- 1 RDP 197121   27435 Dec 30 18:26 cmake-build.log
+-rw-r--r-- 1 RDP 197121    1476 Dec 30 18:25 cmake-configure.log
+-rw-r--r-- 1 RDP 197121       0 Dec 30 18:26 create-fself.log
+-rw-r--r-- 1 RDP 197121 6786176 Dec 30 18:26 drunken_goddess.eboot.bin
+-rw-r--r-- 1 RDP 197121 8424032 Dec 30 18:26 drunken_goddess.elf
+-rw-r--r-- 1 RDP 197121    4219 Dec 30 18:26 drunken_goddess.imports.txt
+-rw-r--r-- 1 RDP 197121 8656640 Dec 30 18:26 drunken_goddess.oelf
+-rw-r--r-- 1 RDP 197121     949 Dec 30 18:26 drunken_goddess.oelf-header.txt
+-rw-r--r-- 1 RDP 197121    5132 Dec 30 18:26 drunken_goddess.pkg-build.txt
+-rw-r--r-- 1 RDP 197121    1003 Dec 30 18:26 drunken_goddess.readelf-header.txt
+-rw-r--r-- 1 RDP 197121     165 Dec 30 18:26 icon.log
+-rw-r--r-- 1 RDP 197121     386 Dec 30 18:25 opengnm-ps4-build-info.txt
+-rw-r--r-- 1 RDP 197121     277 Dec 30 18:25 opengnm-ps4-build.log
+-rw-r--r-- 1 RDP 197121     595 Dec 30 18:25 psbc-build-info.txt
+-rw-r--r-- 1 RDP 197121   28735 Dec 30 18:25 psbc-build.log
+-rw-r--r-- 1 RDP 197121    5229 Dec 30 18:25 shader-compile.log
+-rw-r--r-- 1 RDP 197121    3059 Dec 30 18:25 shader-manifest.json
+-rw-r--r-- 1 RDP 197121    1174 Dec 30 18:25 shader-validate.log
+4240d15de7014938be46ac960b80ad2d5ec61e6bc87c7e10469c6a2afc96e39b *IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+931aa31a926ac65d4461beb297b683c83830df1f5095d34d13603bd21edb12db *drunken_goddess.elf
+e45738b84533c6bbd9795ede48050720a7a604640e47f158b7b729bf932dbc0a *drunken_goddess.oelf
+c16a428f3f400321878b2f2628f776313645183a78b8d6b274a22b4b9428a1b7 *drunken_goddess.eboot.bin
+a58a554c75fc552515d50c6c90557268536f4dbc6cf4445fdbbdbfcfc2b7896a *drunken_goddess.readelf-header.txt
+9f38ce43aac80a44e2b93436d6d671be8791625f71e8743c6daa09a5fe2dc175 *drunken_goddess.oelf-header.txt
+8f51685cbdf3a6a035ded1ea6fa4d9ac3fd96a24b69fb6c2f48b6a006da82fa9 *drunken_goddess.imports.txt
+8fc31bc8259e95da43be548ff7544a267db1eadf868073b887c68a27376ac1ac *drunken_goddess.pkg-build.txt
+ee85a6d4b696ae0dd57e92ea13df09cd906e2548648834ac1982ee889998c3b8 *build-info.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *create-fself.log
+ef96858772cdb6ddcf26645466fd96b666ce624ea5817861d50124f0dbd20aab *icon.log
+e930ec906363c4895ce766228be02e20bea9388347bc80da89d5052dcef7828a *cmake-configure.log
+abdd5f0cba633cbc9fb113d977ff4e7b0287cce4f7e68bab28c28626465ef5d9 *cmake-build.log
+8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2 *shader-manifest.json
+b1ef0755fc19f90bdde43c69f7aa90bdd6731859efc3db64a1c76037cf1503c5 *psbc-build-info.txt
+8e0869cf4ab04746886b7c607a9d6fd38ecca939694faef56d4988287b4ff1fe *opengnm-ps4-build-info.txt
+be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 *app0/assets/shaders/clear.frag.sb
+7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d *app0/assets/shaders/dg_2d.vert.sb
+411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192 *app0/assets/shaders/dg_2d.frag.sb
+dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c *app0/assets/shaders/tri_static.vert.sb
+a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f *app0/assets/shaders/tri_static.frag.sb
+7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 *app0/assets/shaders/dg_scene3d.vert.sb
+3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb *app0/assets/shaders/dg_scene3d.frag.sb
+[ps4-runtime] runtime ELF/OELF/eboot + fake PKG complete (28 pkg_validate checks OK)

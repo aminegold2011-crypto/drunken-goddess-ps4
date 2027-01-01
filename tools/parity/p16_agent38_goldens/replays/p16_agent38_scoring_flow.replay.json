@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python",
+    "tools/parity/p16_agent38_emit.py",
+    "--replay",
+    "{replay}",
+    "--out",
+    "{out}",
+    "--repo",
+    "{repo}"
+  ],
+  "description": "Replay for the synthetic p16 scoring-rules recovered-model reference trace (p07 scoring model outputs; not an original capture).",
+  "id": "p16_agent38_scoring_flow",
+  "producer": "command",
+  "scenario": "p16_agent38_scoring_flow",
+  "schema": "dg-parity-replay-v1",
+  "screens": [
+    "bar_round",
+    "result"
+  ],
+  "tick_rate": 60,
+  "ticks": 127,
+  "timeout_s": 60
+}
