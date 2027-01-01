@@ -1,0 +1,520 @@
+{
+  "schema": "dgps4.p95.agent23.v21-tag-provenance-audit.v1",
+  "generated_utc": "2027-01-01T01:33:18Z",
+  "tool": "tools/ps4/p95/agent23/audit_v21_tag_provenance_agent23.py",
+  "repo": "C:\\dgps4-a23\\repo",
+  "tag": "ps4-fake-pkg-v2.1",
+  "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+  "candidate": "393df311c31d61910f020ac22d059e5ecaea4d24",
+  "declared": {
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "prepared_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "prepared_manifest_bytes": 292017,
+    "stale_action_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "stale_action_manifest_bytes": 165744,
+    "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+  },
+  "checks": [
+    {
+      "id": "tag.commit",
+      "ok": true,
+      "detail": {
+        "tag": "ps4-fake-pkg-v2.1",
+        "commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "info": "2027-01-01 00:59:59 +0000\tagent-51\tp93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report"
+      }
+    },
+    {
+      "id": "source_commit.pin",
+      "ok": true,
+      "detail": {
+        "resolved": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+      }
+    },
+    {
+      "id": "candidate.commit",
+      "ok": true,
+      "detail": {
+        "candidate": "393df311",
+        "commit": "393df311c31d61910f020ac22d059e5ecaea4d24"
+      }
+    },
+    {
+      "id": "tag.final_delivery.present",
+      "ok": true,
+      "detail": {
+        "bytes": 2331,
+        "sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a"
+      }
+    },
+    {
+      "id": "tag.final_delivery.artifact_pins",
+      "ok": true,
+      "detail": {
+        "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "size": 2784952320,
+        "bytes": 2784952320,
+        "md5": "2ff15c6578807a96f54cb398f18ca41a",
+        "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "release_tag": "ps4-fake-pkg-v2.1",
+        "single_file": true,
+        "extra_asset_file_count": 321,
+        "downloadPage": "https://gofile.io/d/mIkbc6ge"
+      }
+    },
+    {
+      "id": "tag.final_delivery.declares_source_5ad3c14a",
+      "ok": true,
+      "detail": {
+        "source_commit_field": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "resolved_5ad3c14a": "5ad3c14af19980e608cbaf7f840f82773c52d967"
+      }
+    },
+    {
+      "id": "provenance.declared_source_is_ancestor_of_tag",
+      "ok": false,
+      "detail": {
+        "declared_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+        "tag": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+        "is_ancestor": false,
+        "reverse_is_ancestor": false,
+        "merge_base": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+        "merge_base_info": "2026-12-30 18:39:05 +0000 p93: final v2.1 ELF build evidence, artifact verifier PASS 161/161, live v2.1 verifier + 9 tests",
+        "declared_source_is_ancestor_of_candidate": true,
+        "tag_is_ancestor_of_candidate": false
+      }
+    },
+    {
+      "id": "tree.tag_equals_declared_source",
+      "ok": false,
+      "detail": {
+        "changed_paths": 1512,
+        "counts": {
+          "A": 22,
+          "D": 1255,
+          "M": 235,
+          "R": 0,
+          "other": 0
+        },
+        "insertions": 19824,
+        "deletions": 1795203,
+        "top_level": {
+          ".gitattributes": 1,
+          ".github": 3,
+          "CMakeLists.txt": 1,
+          "README.md": 1,
+          "analysis": 398,
+          "data": 1,
+          "docs": 85,
+          "reports": 235,
+          "schemas": 6,
+          "scripts": 15,
+          "src": 294,
+          "tests": 196,
+          "third_party": 4,
+          "tools": 272
+        },
+        "src_counts": {
+          "A": 3,
+          "D": 163,
+          "M": 128,
+          "other": 0
+        },
+        "src_deleted": 163,
+        "src_modified": 128,
+        "sample_src_deleted": [
+          "src/boot_harness/CMakeLists.txt",
+          "src/boot_harness/boot_harness.cpp",
+          "src/boot_harness/boot_harness.h",
+          "src/boot_harness/harness_main.cpp",
+          "src/boot_harness/scenarios.cpp",
+          "src/boot_harness/trace_json.cpp",
+          "src/boot_harness/trace_json.h",
+          "src/event_runtime/include/dg/event_runtime/trace_harness.hpp",
+          "src/event_runtime/src/trace_harness.cpp",
+          "src/event_runtime/tools/eventscript_harness_cli.cpp",
+          "src/gameplay/fam_skill_runtime.cpp",
+          "src/gameplay/fam_skill_runtime.h",
+          "src/gameplay/fam_skill_runtime_data.inc",
+          "src/gameplay/game_menu_flow.cpp",
+          "src/gameplay/game_menu_flow.h",
+          "src/gameplay/native_script_effects.cpp",
+          "src/gameplay/native_script_effects.h",
+          "src/gameplay/native_script_effects_data.inc",
+          "src/gameplay/p16_agent12_fam_levels_data.inc",
+          "src/gameplay/p16_agent12_fam_session.cpp",
+          "src/gameplay/p16_agent12_fam_session.h",
+          "src/gameplay/p16_agent37_fam_session.cpp",
+          "src/gameplay/p16_agent37_fam_session.h",
+          "src/gameplay/p16_agent39_level_data.cpp",
+          "src/gameplay/p16_agent39_level_data.h"
+        ],
+        "sample_modified": [
+          ".gitattributes",
+          ".github/workflows/build-host.yml",
+          ".github/workflows/build-ps4.yml",
+          ".github/workflows/validate-repo.yml",
+          "CMakeLists.txt",
+          "README.md",
+          "analysis/gameplay/r15_full_round_trace.txt",
+          "docs/PROJECT_CONTEXT.md",
+          "docs/RELEASE_GAPS.md",
+          "docs/architecture/avsync.md",
+          "docs/architecture/project_skeleton.md",
+          "docs/architecture/runtime_app.md",
+          "docs/architecture/telemetry.md",
+          "docs/architecture/ui_runtime.md",
+          "docs/architecture/ui_text.md"
+        ]
+      }
+    },
+    {
+      "id": "tree.tag_contains_declared_slices",
+      "ok": false,
+      "detail": {
+        "missing_in_tag_but_present_in_source": [
+          "src/gameplay/fam_skill_runtime.cpp",
+          "src/gameplay/fam_skill_runtime_data.inc",
+          "src/gameplay/native_script_effects.cpp",
+          "src/gameplay/game_menu_flow.cpp",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/boot_harness/boot_harness.cpp",
+          "src/playthrough/playthrough.cpp",
+          "src/event_runtime/src/trace_harness.cpp",
+          "reports/tasks/p28.md",
+          "reports/tasks/p85.md",
+          "reports/tasks/p87.md",
+          "reports/tasks/p88.md",
+          "reports/tasks/p90.md",
+          "reports/tasks/p91.md",
+          "reports/tasks/p92.md"
+        ],
+        "present_in_tag": [
+          "analysis/video/prepared_movies_manifest.json",
+          "analysis/bundle_v2/manifest.json"
+        ],
+        "missing_in_source": []
+      }
+    },
+    {
+      "id": "tag.gate_tools_present",
+      "ok": false,
+      "detail": {
+        "tools/ps4/release_gate/release_gate.py": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "ed806a66007abdd20c0c13560d137b9e1782371e8110bc5c3e500d6370d4adcc"
+        },
+        "tools/ci/release_truth_gate.py": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "da68813ad8baaeeae1f97b3d4b97e008ccf193f1329e38985aa41a7b59fd4b32"
+        },
+        "tools/ci/check_wave5_no_placeholders.py": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "910d193ea77498c2a10c1d87b32fdb544f3e083b6df2ea240d56787a6f376d8a"
+        },
+        "tools/ps4/release_gate/verify_p30_release.py": {
+          "in_tag": true,
+          "tag_sha256": "0a05092b8b6745d5fbffe71b948b253aefa6240669938638e5e4867a5dc9dbe6",
+          "in_source": true,
+          "source_sha256": "75ad225fb733c5201bc9f51797d8fd87754f44d75631b13f622cf293845378c0"
+        },
+        "tools/ps4/release_gate/verify_p29.py": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "f15fc79c70dfffe089f46e2b56ddb3e6f7771d987394fa22b70b7a0658c0001f"
+        },
+        "analysis/release_gate/final/components.json": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+        },
+        "analysis/release_gate/final/evidence_manifest.json": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+        },
+        "analysis/release_gate/final_verdict.json": {
+          "in_tag": false,
+          "tag_sha256": null,
+          "in_source": true,
+          "source_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304"
+        }
+      }
+    },
+    {
+      "id": "tree.prepared_manifest_matches_embedded",
+      "ok": false,
+      "detail": {
+        "declared_embedded_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "declared_embedded_bytes": 292017,
+        "repo_defaults": {
+          "source_5ad3c14a": {
+            "present": true,
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+            "is_declared_uniform720": false,
+            "is_stale_action_manifest": true
+          },
+          "tag_35e15dee": {
+            "present": true,
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+            "is_declared_uniform720": false,
+            "is_stale_action_manifest": true
+          },
+          "candidate_393df311": {
+            "present": true,
+            "bytes": 165744,
+            "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+            "is_declared_uniform720": false,
+            "is_stale_action_manifest": true
+          }
+        }
+      }
+    },
+    {
+      "id": "tag.release_metadata_self_consistent",
+      "ok": true,
+      "detail": {
+        "metadata": {
+          "SHA256SUMS.txt": {
+            "present": true,
+            "bytes": 646,
+            "sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3"
+          },
+          "build-info.txt": {
+            "present": true,
+            "bytes": 2776,
+            "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+          },
+          "package-report.json": {
+            "present": true,
+            "bytes": 272190,
+            "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+          },
+          "release-manifest.json": {
+            "present": true,
+            "bytes": 789,
+            "sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+          },
+          "reproduce.sh": {
+            "present": true,
+            "bytes": 96268,
+            "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+          }
+        },
+        "sums": {
+          "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+          "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+          "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+          "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+          "release-manifest.json": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+        },
+        "pkg_entry_in_sums": true,
+        "pkg_file_committed": false,
+        "note": ".pkg itself is not committed (hosted on gofile); its bytes are verified by fresh-download verifiers, not by this offline audit"
+      }
+    },
+    {
+      "id": "tag.build_info_artifact_pins",
+      "ok": true,
+      "detail": {
+        "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "pkg_bytes": "2784952320",
+        "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "elf_bytes": "8561560",
+        "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "split_release": "0",
+        "extra_file_count": "321",
+        "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+        "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "packaging": "ok"
+      }
+    },
+    {
+      "id": "tag.build_info_pkg_report_sha_key_truthful",
+      "ok": false,
+      "detail": {
+        "build_info.pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "actual_package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+        "actual_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "note": "key name says pkg_report_sha256 but value equals the PKG sha256"
+      }
+    },
+    {
+      "id": "tag.package_report_matches_embedded_manifest",
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "extra_asset_file_count": 321,
+        "extra_asset_total_bytes": 191388946,
+        "app_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "app_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "package_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+        "package_bytes": 2784952320,
+        "prepared_manifest_entries": [
+          {
+            "group": "extras",
+            "path": "assets/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          {
+            "group": "extras",
+            "path": "analysis/video/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          {
+            "group": "extras",
+            "path": "movies/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          {
+            "group": "files",
+            "path": "assets/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          {
+            "group": "files",
+            "path": "analysis/video/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          },
+          {
+            "group": "files",
+            "path": "movies/prepared_movies_manifest.json",
+            "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+            "bytes": 292017
+          }
+        ],
+        "prepared_manifest_sha256_set": [
+          "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        ],
+        "external_source_paths_count": 421,
+        "external_source_paths_sample": [
+          {
+            "group": "files",
+            "path": "eboot.bin",
+            "source": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin"
+          },
+          {
+            "group": "files",
+            "path": "sce_sys/about/right.sprx",
+            "source": "C:\\dgps4-a30\\work\\p93\\openorbis\\OpenOrbis\\PS4Toolchain\\samples\\hello_world\\sce_sys\\about\\right.sprx"
+          },
+          {
+            "group": "files",
+            "path": "sce_module/libc.prx",
+            "source": "C:\\dgps4-a30\\work\\p93\\openorbis\\OpenOrbis\\PS4Toolchain\\samples\\hello_world\\sce_module\\libc.prx"
+          },
+          {
+            "group": "files",
+            "path": "sce_module/libSceFios2.prx",
+            "source": "C:\\dgps4-a30\\work\\p93\\openorbis\\OpenOrbis\\PS4Toolchain\\samples\\hello_world\\sce_module\\libSceFios2.prx"
+          },
+          {
+            "group": "files",
+            "path": "assets/manifest.json",
+            "source": "C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json"
+          },
+          {
+            "group": "files",
+            "path": "assets/packs/core.dgpack",
+            "source": "C:\\dgps4-a30\\work\\p93\\bundle_v2\\packs\\core.dgpack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag.reproduce_defaults_self_contained",
+      "ok": false,
+      "detail": {
+        "build_info_external_path_keys": {
+          "toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+          "bundle_dir": "/c/dgps4-a30/work/p93/bundle_v2",
+          "shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+          "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+          "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+          "bundle_manifest_validator": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified"
+        },
+        "reproduce_sh_dgps4_a30_occurrences": 636,
+        "reproduce_export_defaults": {
+          "PS4_SHADER_DIR": "export PS4_SHADER_DIR=\"${PS4_SHADER_DIR:-C:/dgps4-a30/work/p93_a48/shaders}\"",
+          "PS4_PREPARED_MOVIES_MANIFEST": "export PS4_PREPARED_MOVIES_MANIFEST=\"${PS4_PREPARED_MOVIES_MANIFEST:-C:/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json}\"",
+          "PS4_BUNDLE_DIR": ": \"${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}\""
+        },
+        "build_info_toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+        "build_info_bundle_dir": "/c/dgps4-a30/work/p93/bundle_v2",
+        "build_info_shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+        "build_info_extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+        "note": "reproduce.sh only replays on agent-30's VM unless the external dgps4-a30 paths exist; a clean checkout rebuild falls back to the stale in-tree analysis/video/prepared_movies_manifest.json if it does not pass PS4_PREPARED_MOVIES_MANIFEST"
+      }
+    },
+    {
+      "id": "tag.p93_report_claims_source_5ad3c14a",
+      "ok": false,
+      "detail": {
+        "report_bytes": 15995,
+        "report_sha256": "81b0ab33610e1fd1d8ee0a7193a5e1153fc4339a0ce7375af6d999371efc82be",
+        "mentions_5ad3c14a": true,
+        "mentions_clean_git_archive_rebuild": true,
+        "declared_source_is_ancestor_of_tag": false,
+        "note": "p93 report claims the embedded ELF is a clean git-archive rebuild of source commit 5ad3c14a, but the tag tree does not contain that commit and differs from it in src/tests/tools/data"
+      }
+    },
+    {
+      "id": "original.pins",
+      "ok": true,
+      "detail": {
+        "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+          "present": true,
+          "bytes": 151393064,
+          "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+          "matches_pin": true
+        },
+        "PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+          "present": true,
+          "bytes": 592471391,
+          "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+          "matches_pin": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "ok": 10,
+    "failed": 8,
+    "failed_ids": [
+      "provenance.declared_source_is_ancestor_of_tag",
+      "tree.tag_equals_declared_source",
+      "tree.tag_contains_declared_slices",
+      "tag.gate_tools_present",
+      "tree.prepared_manifest_matches_embedded",
+      "tag.build_info_pkg_report_sha_key_truthful",
+      "tag.reproduce_defaults_self_contained",
+      "tag.p93_report_claims_source_5ad3c14a"
+    ],
+    "verdict": "PROVENANCE_DEFECTS"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "dgps4.p95.agent23.build-summary.v1",
+  "tool": "tools/ps4/p95/agent23/collect_build_summary_agent23.py",
+  "host_build": {
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build_host.ps1 -Clean -Config Release -CxxStandard 20 -Generator Ninja -BuildDir C:\\dgps4-a23\\work\\build-a23-p95",
+    "exit_code": 1,
+    "log_path": "C:\\dgps4-a23\\work\\build-a23-p95.log",
+    "log_bytes": 129121,
+    "log_sha256": "8b71bd3aa0440a16245c0397c60654f8769a261a6859fc6bbc039ed4b5e279e6",
+    "build_steps": {
+      "last": 657,
+      "total": 658
+    },
+    "ctest_summary_line": "99% tests passed, 1 tests failed out of 198",
+    "passed_out_of": "198",
+    "failed_count": 1,
+    "failed_tests": [
+      {
+        "num": 95,
+        "name": "dg_bar_runtime_tests",
+        "status": "***Failed",
+        "detail": [
+          "FAIL C:/dgps4-a23/work/wt-a23-p95/tests/test_bar_runtime.cpp:247: mutation target not found in config: \"censusSha256\":\"abc965127d999ae11dd3b26e654b642bb343886c458656b8f21dd0e5c5df63ba\"",
+          "Running 7 dg_bar_runtime tests",
+          "[ RUN  ] bar_runtime_load_dataset_and_catalog_bridge",
+          "[  OK  ] bar_runtime_load_dataset_and_catalog_bridge",
+          "[ RUN  ] bar_runtime_load_rejects_malformed_datasets",
+          "[ FAIL ] bar_runtime_load_rejects_malformed_datasets (1 failed checks)",
+          "[ RUN  ] bar_runtime_catalog_comparison",
+          "[  OK  ] bar_runtime_catalog_comparison",
+          "[ RUN  ] bar_runtime_hooks_rng_and_event_log",
+          "[  OK  ] bar_runtime_hooks_rng_and_event_log",
+          "[ RUN  ] bar_runtime_bar_flow"
+        ]
+      }
+    ],
+    "watched_tests": {
+      "dg_save_bcs_tests": {
+        "num": 22,
+        "status": "Passed"
+      },
+      "dg_save_bcs_tests_ps4sim": {
+        "num": 23,
+        "status": "Passed"
+      },
+      "dg_bar_runtime_tests": {
+        "num": 95,
+        "status": "***Failed"
+      },
+      "dg_fam_runtime_tests": {
+        "num": 96,
+        "status": "Passed"
+      },
+      "dg_ps4_app_tests": {
+        "num": 179,
+        "status": "Passed"
+      },
+      "dg_ps4_state_telemetry_tests": {
+        "num": 182,
+        "status": "Passed"
+      },
+      "dg_ps4_runtime_real_flow_tests": {
+        "num": 183,
+        "status": "Passed"
+      },
+      "dg_ps4_runtime_engine_tests": {
+        "num": 184,
+        "status": "Passed"
+      },
+      "dg_ps4_entry_real_flow_tests": {
+        "num": 185,
+        "status": "Passed"
+      },
+      "dg_ps4_runtime_entry_flow_tests": {
+        "num": 186,
+        "status": "Passed"
+      },
+      "dg_playthrough_tests": {
+        "num": 196,
+        "status": "Passed"
+      },
+      "dg_playthrough_cli": {
+        "num": 197,
+        "status": "Passed"
+      }
+    }
+  },
+  "gameplay_data_unittest": {
+    "command": "python -m unittest discover -s tests/assets -p \"test_compile_gameplay_data.py\" -v",
+    "exit_code": 1,
+    "log_path": "C:\\dgps4-a23\\work\\p95_a23_rerun\\test_compile_gameplay_data_393df311.log",
+    "log_bytes": 6288,
+    "log_sha256": "05464cbcfe5c8ad9dd4bdd6c5c2cdbb8910c83ca4c8eebb1cc61185088f0eb66",
+    "ran": 22,
+    "ok": false,
+    "failed_line": "FAILED (failures=4)",
+    "failures": [
+      {
+        "test": "test_envelopes_and_source_hashes",
+        "qualname": "test_compile_gameplay_data.CompileOutputTests.test_envelopes_and_source_hashes",
+        "assertion": "AssertionError: '1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56' != '6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad'"
+      },
+      {
+        "test": "test_fragment_entries_match_payloads_and_index",
+        "qualname": "test_compile_gameplay_data.CompileOutputTests.test_fragment_entries_match_payloads_and_index",
+        "assertion": "AssertionError: '75ca8457adcf32e06b1794930dfa8e55057b66b631db1f74af3395ae40aa0dc2' != 'd1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c'"
+      },
+      {
+        "test": "test_index_matches_payloads_and_sources",
+        "qualname": "test_compile_gameplay_data.CompileOutputTests.test_index_matches_payloads_and_sources",
+        "assertion": "AssertionError: 'ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb' != '7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686'"
+      },
+      {
+        "test": "test_build_manifest_with_real_payloads",
+        "qualname": "test_compile_gameplay_data.FragmentAndManifestTests.test_build_manifest_with_real_payloads",
+        "assertion": "AssertionError: '72a839363965d100886120751bfdeabdb1c383dc792155445262cd0b43bc0d6f' != '970696114aba65d7d79d39b3543eda42976eacd34191375c940bdf0195052417'"
+      }
+    ]
+  }
+}

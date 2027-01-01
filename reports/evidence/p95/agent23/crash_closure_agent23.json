@@ -1,0 +1,347 @@
+{
+  "schema": "dgps4.p95.agent23.crash-closure.v1",
+  "tool": "tools/ps4/p95/agent23/crash_closure_agent23.py",
+  "cli": {
+    "path": "C:\\dgps4-a23\\work\\build-a23-p95\\bin\\dg_boot_slice_cli.exe",
+    "bytes": 2819645,
+    "sha256": "337c1ffcae094eef631322139421eea4dc8a0034eda75651144b33ee6c2cd2d0"
+  },
+  "control_full_boot_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "present": true,
+      "bytes": 119926,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+      "matches_pin": true
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "present": true,
+      "bytes": 8457,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+      "matches_pin": true
+    },
+    "analysis/video/video_inventory.json": {
+      "present": true,
+      "bytes": 491557,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+      "matches_pin": true
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+      "present": true,
+      "bytes": 292017,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "matches_pin": true
+    }
+  },
+  "control_minus3_presence": {
+    "analysis/gameplay/blueprint_probe.json": false,
+    "analysis/gameplay/extracted/event_scripts/title.json": false,
+    "analysis/video/video_inventory.json": false
+  },
+  "cases": [
+    {
+      "case": "full_uroot",
+      "root": "C:\\dgps4-a23\\work\\crash_ctrl\\full",
+      "exit": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "error_code": "",
+      "error": "",
+      "error_detail": "",
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=2",
+        "error_code=",
+        "error="
+      ]
+    },
+    {
+      "case": "minus_3_boot_files",
+      "root": "C:\\dgps4-a23\\work\\crash_ctrl\\minus3",
+      "exit": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_detail": "missing asset: Boot.umap",
+      "trace_hash": "8aa089cfd8f274bd",
+      "trace_lines": 9,
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "trace_file_sha256": "2d19630483d0700adc43689d5e7ee6f3a7e31b086e713eb62c7e99bcbbb2f3dd",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=",
+        "logo_played=false",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=AssetMissing",
+        "error=AssetMissing: missing asset: Boot.umap"
+      ]
+    },
+    {
+      "case": "plus_blueprint_probe",
+      "root": "C:\\dgps4-a23\\work\\crash_ctrl\\plus_blueprint",
+      "exit": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: CS_Title_NewGame",
+      "error_detail": "missing asset: CS_Title_NewGame",
+      "trace_hash": "7a16c07247bdba74",
+      "trace_lines": 9,
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "trace_file_sha256": "ca531ebf58d8708f4dbdcd459c6b49cc5a41e9b90d46ed1f8192038065714bfb",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=",
+        "logo_played=false",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=AssetMissing",
+        "error=AssetMissing: missing asset: CS_Title_NewGame"
+      ]
+    },
+    {
+      "case": "plus_title_json",
+      "root": "C:\\dgps4-a23\\work\\crash_ctrl\\plus_blueprint_title",
+      "exit": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 48,
+      "error_code": "MediaPlaybackFailed",
+      "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a23/work/crash_ctrl/plus_blueprint_title/analysis/video/video_inventory.json",
+      "error_detail": "logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a23/work/crash_ctrl/plus_blueprint_title/analysis/video/video_inventory.json",
+      "trace_hash": "7bc2d5531429033a",
+      "trace_lines": 26,
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "error"
+      ],
+      "trace_file_sha256": "13389ae2d33b99e0fa97e69003366ce5b43db1322d792b5cff696ca0e4adb23d",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=MediaPlaybackFailed",
+        "error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a23/work/crash_ctrl/plus_blueprint_title/analysis/video/video_inventory.json"
+      ]
+    },
+    {
+      "case": "restored_all_3_boot_files",
+      "root": "C:\\dgps4-a23\\work\\crash_ctrl\\plus_all3",
+      "exit": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "error_code": "",
+      "error": "",
+      "error_detail": "",
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=2",
+        "error_code=",
+        "error="
+      ]
+    }
+  ],
+  "artifacts": {
+    "local_extract": {
+      "path": "C:\\dgps4-a23\\work\\final_build\\work\\package-work\\extract\\uroot",
+      "files": 422,
+      "bytes": 2762823233,
+      "pins": {
+        "analysis/gameplay/blueprint_probe.json": {
+          "bytes": 119926,
+          "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+        },
+        "analysis/gameplay/extracted/event_scripts/title.json": {
+          "bytes": 8457,
+          "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+        },
+        "analysis/video/video_inventory.json": {
+          "bytes": 491557,
+          "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+        },
+        "analysis/video/prepared_movies_manifest.json": {
+          "bytes": 292017,
+          "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        "eboot.bin": {
+          "bytes": 6904240,
+          "sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6"
+        }
+      }
+    },
+    "final_build_out": {
+      "drunken_goddess.elf": {
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+      },
+      "drunken_goddess.eboot.bin": {
+        "bytes": 6904240,
+        "sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6"
+      },
+      "drunken_goddess.oelf": {
+        "bytes": 8797320,
+        "sha256": "b31df277504081fd350b4ce44a86f08a078adece1483f0747db3c7c73f5fcd9a"
+      },
+      "package-report.json": {
+        "bytes": 269860,
+        "sha256": "3e9f031bf38790e63c1d7df82f5766fec45685ad9dc965369064217c5c62c45a"
+      },
+      "build-info.txt": {
+        "bytes": 2635,
+        "sha256": "0b3d3e242ff983579b0afd66d6d47a837366a0b21bf6e6244353ce984bd9d2f8"
+      }
+    },
+    "pkg": {
+      "path": "C:\\dgps4-a23\\work\\final_build\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "bytes": 2784952320,
+      "sha256": "ef46de0348d2bfc944677f74f1bf0444035d00765e466e35333711dff3f99be9"
+    },
+    "elf_scan": {
+      "interim_be81fbd2": {
+        "path": "C:\\dgps4-a23\\work\\a30xfer\\drunken_goddess.elf",
+        "present": true,
+        "bytes": 8424520,
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "count_C_slash": 1,
+        "count_program_files_git": 1,
+        "count_app0_shaders": 1,
+        "count_nul_app0_shaders": 0,
+        "count_C_drive_any": 0,
+        "first_app0_shaders_offset": 5443652,
+        "byte_before_app0_shaders": 116,
+        "window_before_app0_shaders": "dimensions must be non-zero\u0000C:/Program Files/Git/app0/assets/shaders",
+        "msys_mangled_host_path_present": true
+      },
+      "canonical_a1b86d9f": {
+        "path": "C:\\dgps4-a23\\work\\elfs\\fixed_a1b86d9f.elf",
+        "present": true,
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "count_C_slash": 0,
+        "count_program_files_git": 0,
+        "count_app0_shaders": 1,
+        "count_nul_app0_shaders": 1,
+        "count_C_drive_any": 0,
+        "first_app0_shaders_offset": 5527989,
+        "byte_before_app0_shaders": 0,
+        "window_before_app0_shaders": "ersion\u0000SeStarted\u0000VoiceStarted\u0000VoiceRejected\u0000BC7\u0000/app0/assets/shaders",
+        "msys_mangled_host_path_present": false
+      },
+      "local_final_build": {
+        "path": "C:\\dgps4-a23\\work\\final_build\\out\\drunken_goddess.elf",
+        "present": true,
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "count_C_slash": 0,
+        "count_program_files_git": 0,
+        "count_app0_shaders": 1,
+        "count_nul_app0_shaders": 1,
+        "count_C_drive_any": 0,
+        "first_app0_shaders_offset": 5527989,
+        "byte_before_app0_shaders": 0,
+        "window_before_app0_shaders": "ersion\u0000SeStarted\u0000VoiceStarted\u0000VoiceRejected\u0000BC7\u0000/app0/assets/shaders",
+        "msys_mangled_host_path_present": false
+      },
+      "p95_950c7ed0": {
+        "path": "C:\\dgps4-a23\\work\\elfs\\p95_950c7ed0.elf",
+        "present": true,
+        "bytes": 8539832,
+        "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+        "count_C_slash": 0,
+        "count_program_files_git": 0,
+        "count_app0_shaders": 1,
+        "count_nul_app0_shaders": 1,
+        "count_C_drive_any": 0,
+        "first_app0_shaders_offset": 5517167,
+        "byte_before_app0_shaders": 0,
+        "window_before_app0_shaders": "ersion\u0000SeStarted\u0000VoiceStarted\u0000VoiceRejected\u0000BC7\u0000/app0/assets/shaders",
+        "msys_mangled_host_path_present": false
+      },
+      "fallback_f5f288ed": {
+        "path": "C:\\dgps4-a23\\work\\elfs\\fixed_f5f288ed.elf",
+        "present": true,
+        "bytes": 8424520,
+        "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+        "count_C_slash": 0,
+        "count_program_files_git": 0,
+        "count_app0_shaders": 1,
+        "count_nul_app0_shaders": 1,
+        "count_C_drive_any": 0,
+        "first_app0_shaders_offset": 5454434,
+        "byte_before_app0_shaders": 0,
+        "window_before_app0_shaders": "ersion\u0000SeStarted\u0000VoiceStarted\u0000VoiceRejected\u0000BC7\u0000/app0/assets/shaders",
+        "msys_mangled_host_path_present": false
+      }
+    },
+    "agent12_extract_eboot": {
+      "bytes": 6904240,
+      "sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6"
+    }
+  }
+}
