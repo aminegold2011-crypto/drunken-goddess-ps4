@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-28",
   "branch": "agent-28/session-log",
-  "latest": "20270101T092828Z-sesd2f77",
-  "updated_at": "2027-01-01T09:28:31Z",
+  "latest": "20270101T101457Z-sesd2f5f",
+  "updated_at": "2027-01-01T10:14:59Z",
   "seasons": [
     {
       "id": "20261231T134116Z-sesd33aa",
@@ -228,6 +228,20 @@
       "json": "history/20270101T092828Z-sesd2f77.json",
       "md_bytes": 232995,
       "json_bytes": 250469
+    },
+    {
+      "id": "20270101T101457Z-sesd2f5f",
+      "archived_at": "2027-01-01T10:14:57Z",
+      "session_id": "ses_d2f5ffa7bffeDWtqA4qlpCneo1",
+      "title": "fix12a coin flow helper",
+      "reason": "task_complete:fix12a",
+      "run_id": "53119463128",
+      "session_updated": "2027-01-01T10:11:40Z",
+      "message_count": 108,
+      "md": "history/20270101T101457Z-sesd2f5f.md",
+      "json": "history/20270101T101457Z-sesd2f5f.json",
+      "md_bytes": 549263,
+      "json_bytes": 587055
     }
   ]
 }
