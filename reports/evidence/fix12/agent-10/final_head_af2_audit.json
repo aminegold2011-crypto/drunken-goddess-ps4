@@ -1,0 +1,342 @@
+{
+  "schema": "dgps4.fix12.agent10.final-head-audit/1",
+  "generated_utc": "2027-01-01T11:32:34Z",
+  "task": "fix12 helper (agent-10) final head verification + P95-05 evidence audit",
+  "branch": "agent-10/help-fix12",
+  "final_candidate_tree": {
+    "ref": "origin/agent-20/fix12",
+    "commit": "af2ddd78458ae5eb3d7feb75f4518c10e05eeb44",
+    "commit_utc": "2027-01-01 11:18:05 +0000",
+    "subject": "fix12: final integration report (F1-F8 + P03-C dispositions, final pins, verification, truthful blockers)",
+    "parent": "5cb71c2865af00360b3314452c4946ae9f127a7a",
+    "parent_subject": "fix12: merge fix12a owner final 91579662 (report + agent-25 evidence); keep final-tree verification artifacts",
+    "ancestry_in_af2": {
+      "fix12a_owner_final_91579662": true,
+      "fix12d_owner_final_df3e2406": true,
+      "fix12b_slice_40c8da8b": true,
+      "p91_6d4211a": true,
+      "p86_3249452b": true,
+      "p95_5ad3c14a": true,
+      "p95_4bf6eace": true,
+      "p95_ee2d4d54": true,
+      "p95_2c594d42": true,
+      "p95_head_a520f1f1": true,
+      "p85_final_verdict_df88f5dd": true,
+      "fix12_owner_pre_merge_7e1e29a8": true,
+      "fix12a_owner_25_full_commit": true,
+      "p92_code_aa3d7fbe": false,
+      "p92_evidence_078516f5": false,
+      "fix12b_latest_1ea063f7": false,
+      "fix12b_latest_e3bfee98": false,
+      "fix12b_latest_2d999c83": false,
+      "a16_overkill_busted_1a51af47": false,
+      "a47_overkill_busted_e00655ac": false
+    },
+    "p92_ancestry": {
+      "p92_evidence_078516f5_in_af2ddd78": false,
+      "p92_evidence_078516f5_in_origin/agent-2/p95": false,
+      "p92_evidence_078516f5_in_5ad3c14a": false,
+      "p92_code_aa3d7fbe_in_af2ddd78": false,
+      "p92_code_aa3d7fbe_in_origin/agent-2/p95": false,
+      "p92_code_aa3d7fbe_in_5ad3c14a": false
+    }
+  },
+  "build": {
+    "source": "clean worktree at af2ddd78 (C:\\dgps4-a10\\work\\wt_pv)",
+    "toolchain": "CMake + Ninja + MinGW g++ 14.2 (C:/mingw64/bin/g++.exe)",
+    "result": "success; incremental recheck 'ninja: no work to do'",
+    "work_dir": "work/build_a10_pv"
+  },
+  "ctest": {
+    "passed": 205,
+    "failed": 0,
+    "total": 205,
+    "seconds": 29.96,
+    "command": "ctest --test-dir work\\build_a10_pv --output-on-failure -j4",
+    "log": "final_ctest_205.txt",
+    "selected_suites": {
+      "dg_ps4_entry_real_flow_tests": "Passed (p91 wiring host flow)",
+      "dg_ps4_runtime_engine_tests": "Passed",
+      "dg_ps4_runtime_real_flow_tests": "Passed",
+      "dg_ps4_runtime_entry_flow_tests": "Passed",
+      "dg_fix12_agent9_saved_progress_bridge_tests": "Passed",
+      "dg_gameplay_session_tests": "69/69 tests passed, 0 failed checks (final_session_tests_69.txt)"
+    }
+  },
+  "pins": {
+    "positive_control_final_head": {
+      "verdict": "PASS",
+      "pins_checked": 40,
+      "mismatches": [],
+      "artifacts": [
+        {
+          "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+          "ok": true,
+          "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+        },
+        {
+          "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+          "ok": true,
+          "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+        },
+        {
+          "artifact": "analysis/parity/p20_trace_golden.json",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    "measured": {
+      "r15_full_round_20261229": {
+        "entries": 598,
+        "ticks": 153,
+        "hash": "84d8b725fc947348",
+        "bytes": 37580,
+        "sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+      },
+      "r15_full_round_12345": {
+        "entries": 598,
+        "ticks": 153,
+        "hash": "e8295db5d337a882",
+        "bytes": 37580,
+        "sha256": "d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b"
+      },
+      "p20_playthrough": {
+        "records": 770,
+        "body_records": 768,
+        "bytes": 106429,
+        "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+        "final_tick": 2795,
+        "deterministic_runs": 2
+      },
+      "r15_counters": {
+        "script_executions": 56,
+        "script_commands_executed": 974,
+        "script_faults": 0,
+        "session_entries": 598,
+        "session_ticks": 153,
+        "session_trace_hash": "84d8b725fc947348",
+        "av_cue_table_sha256_prefix": "5c38fa85"
+      },
+      "advisory_legacy_pin_literals_outside_refreshed_files": 10
+    },
+    "negative_controls": {
+      "positive_control_final_head": {
+        "verdict": "PASS",
+        "pins_checked": 40,
+        "mismatches": [],
+        "artifacts": [
+          {
+            "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+            "ok": true,
+            "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+          },
+          {
+            "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+            "ok": true,
+            "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+          },
+          {
+            "artifact": "analysis/parity/p20_trace_golden.json",
+            "ok": true,
+            "detail": null
+          }
+        ]
+      },
+      "negative_control_registered_pin_tampered": {
+        "mutation": "tests/gameplay/test_main_game_session_scenario.cpp r15 pin 84d8b725fc947348 -> 0000000000000000 (one occurrence)",
+        "result": {
+          "verdict": "FAIL",
+          "pins_checked": 40,
+          "mismatches": [
+            {
+              "captured": "0000000000000000",
+              "expected": "84d8b725fc947348",
+              "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+              "key": "r15.hash",
+              "line": 106,
+              "mismatch": "stale",
+              "pattern": "first\\.trace_hash, std::string\\(\"([0-9a-f]{16})\"\\)"
+            }
+          ],
+          "artifacts": [
+            {
+              "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+              "ok": true,
+              "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+            },
+            {
+              "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+              "ok": true,
+              "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+            },
+            {
+              "artifact": "analysis/parity/p20_trace_golden.json",
+              "ok": true,
+              "detail": null
+            }
+          ]
+        },
+        "expected": "FAIL",
+        "passed": true
+      },
+      "negative_control_unregistered_pin_tampered": {
+        "mutation": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp 7 x 84d8b725fc947348 -> 0000000000000000 (file not in PINS registry)",
+        "result": {
+          "verdict": "PASS",
+          "pins_checked": 40,
+          "mismatches": [],
+          "artifacts": [
+            {
+              "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+              "ok": true,
+              "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+            },
+            {
+              "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+              "ok": true,
+              "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+            },
+            {
+              "artifact": "analysis/parity/p20_trace_golden.json",
+              "ok": true,
+              "detail": null
+            }
+          ]
+        },
+        "expected": "PASS = pin-audit false-negative / registry gap proof",
+        "passed": true
+      },
+      "negative_control_registered_artifact_tampered": {
+        "mutation": "analysis/gameplay/r15_full_round_trace.txt appended '#tamper\\n'",
+        "result": {
+          "verdict": "FAIL",
+          "pins_checked": 40,
+          "mismatches": [],
+          "artifacts": [
+            {
+              "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+              "ok": false,
+              "detail": "committed 146397ebbc109eeb8c990dd9ed934ec1bd2afd3cdf08e2470eb97ab471886f19 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+            },
+            {
+              "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+              "ok": true,
+              "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+            },
+            {
+              "artifact": "analysis/parity/p20_trace_golden.json",
+              "ok": true,
+              "detail": null
+            }
+          ]
+        },
+        "expected": "FAIL",
+        "passed": true
+      }
+    },
+    "registry_gap_evidence": {
+      "scanner": "work/a10_scan_pins.py over af2ddd78",
+      "finding": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp holds 7 literal '84d8b725fc947348' copies (including 4+ pin assertions/comments) but is not in the fix12_pin_consistency_audit.py PINS registry; tampering all 7 literals still yields audit verdict PASS (final_pin_neg_unregistered_tamper.json). A separate unregistered r15 literal also remains in tests/playthrough/test_playthrough.cpp (advisory).",
+      "impact": "audit false-negative for non-registered pin literals; registered 40-pin surface itself is tamper-evident (registered mutation and artifact mutation both FAIL)."
+    }
+  },
+  "original_exe_audits": {
+    "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "exe_bytes": 151393064,
+    "p07_validate": "OVERALL PASS (data 5/5, vectors 476/476, dossier 30/30, constants 111/111, exe 88/88+14/14) \u2014 final_p07_validate_af2.txt",
+    "p07_negative_control_wrong_exe": "rc=1 with fingerprint mismatches (VA not in any section) on PUKEY_GODDESS_SHOT_TRICK.exe (root launcher) \u2014 final_p07_negative_control.txt",
+    "par03_independent_exe_audit": "216/216 PASS, 0 failed (8/8 groups 100%) \u2014 final_par03_exe_audit_af2.txt",
+    "par03_negative_control_wrong_exe": "rc!=0, tool raises unresolved VA on wrong PE (no sections mapped at expected VAs) \u2014 final_par03_negative_control.txt",
+    "par03_boundary_audit": "171/171 boundary, 178 checks, 7/7 defect probes fixed, open=0, BOUNDARY_PASS \u2014 final_par03_boundary.txt",
+    "fix12_agent57_overkill_exe_audit": "8/8 PASS (verdict PASS): GetExcessAlcohol=max(0,[+0x124]-[+0x12c]); IsFamOverkill reads fam [rcx+0xb8]->[+0x340], player [rcx+0xb0]->[+0x340], requires player byte [+0x120]==0, margin rule[+0x2d0]->[+0xec] max(1, default 10), excess>=margin \u2014 final_overkill_exe_audit_af2.json"
+  },
+  "verify_p29_fresh_on_af2": {
+    "overall": "PASS_WITH_PENDING",
+    "summary": {
+      "PASS": 5,
+      "FAIL": 0,
+      "PENDING": 1,
+      "SKIP": 0,
+      "BLOCKED": 0
+    },
+    "pending": "docs_stale_contract STALE-16 scripts/ps4/device/device_run.py:58 DEFAULT_TITLE_ID = \"DGOD00001\" (owners p29,p30,p31 shared)",
+    "committed_evidence_in_tree_still_says": "analysis/release_gate/final/p29_verify.json overall=FAIL (5 PASS, 1 FAIL docs_stale_contract: STALE-10/STALE-11 release_signoff.md + STALE-13 runtime_constraints.md + STALE-16 PENDING) generated 2027-01-01T01:42:59Z",
+    "log": "final_p29_verify_af2_summary.json"
+  },
+  "host_cli_behavior_checks": {
+    "binary": "work/build_a10_pv/bin/drunken_goddess.exe (af2ddd78)",
+    "console_commands_check": {
+      "command": "drunken_goddess.exe --console-commands-check --log-file work/a10_console_cmds.log",
+      "rc": 0,
+      "stdout_and_log": "console_commands: RESULT PASS --version --help --self-test --telemetry-file --no-telemetry --log-file"
+    },
+    "simulate_fatal": {
+      "command": "drunken_goddess.exe --simulate-fatal --telemetry-file work/a10_fatal_telemetry.log --log-file work/a10_fatal.log",
+      "rc": -1073740791,
+      "stderr": "[FATAL] simulated fatal: --simulate-fatal",
+      "telemetry": "[FATAL] crash: FATAL message=simulated fatal: --simulate-fatal",
+      "note": "rc is the raised fatal/abort path; telemetry+log record the installed fatal handler, rc!=0 expected for fatal simulation"
+    },
+    "source_wiring": {
+      "src/core/cli.cpp:136": "if (arg == \"--simulate-fatal\")",
+      "src/core/cli.cpp:140": "if (arg == \"--console-commands-check\")",
+      "src/ps4_app/ps4_entry.cpp:310": "parse_cli(launch.remaining_args)",
+      "src/ps4_app/ps4_entry.cpp:331-335": "options.console_commands_check -> run_console_commands_check_cli(options.log_file)",
+      "src/ps4_app/ps4_entry.cpp:378": "options.simulate_fatal"
+    }
+  },
+  "residual_issues_in_af2": {
+    "is_fam_overkill_player_busted_gate_open": {
+      "status": "OPEN original-vs-port mismatch in af2ddd78",
+      "original": "IsFamOverkill 0x144df26b0 returns false when player status byte [+0x120] != 0 (busted); CalcVictoryCoinReward 0x144ded2b0 gates the +OverkillCoinPerAlcohol*excess bonus on it (exe audit 8/8 PASS).",
+      "port": [
+        "src/gameplay/scoring.cpp:2135-2165 evaluate_overkill(int intoxication,int alcohol_max,hooks) has no player_busted input and hardcodes status_obj[\"byte_0x120\"]=0 at :2151-2154",
+        "src/gameplay/scoring.cpp:1886-1888 evaluate_victory_coin_reward hardcodes status_obj[\"byte_0x120\"]=0",
+        "src/gameplay/main_game_session.cpp:2203 CheerState calls evaluate_overkill before player_busted is computed at :2242-2245; ctx.overkill_excess set at :2205, fed to evaluate_session_victory_coin at :2528, bonus at :2593-2599",
+        "result: on BustBoth (T22/T27 both-bust) with fam excess >= margin, port would award +5*excess overkill bonus the original excludes"
+      ],
+      "fix_branches_not_in_af2": [
+        "agent-16/help-fix12a 1a51af47 (2027-01-01 11:23:37Z) IsFamOverkill player-busted gating across scoring/session/runtime_engine/scoring_ui + tests",
+        "agent-47/help-fix12a e00655ac (2027-01-01 11:28:01Z) player_busted gate + BustBoth/event-runtime propagation + disasm tool/tests"
+      ],
+      "note": "af2ddd78 pushed 11:18:05Z, before both fix commits; neither is an ancestor of af2ddd78. Must be merged (one of them, cross-reviewed) into the final tree before release; not rubber-stamped here."
+    },
+    "fix12b_latest_head_not_merged": {
+      "merged": "40c8da8b (owner a20 deduped F5 test independently at 8f8587f4/48ed3305)",
+      "not_merged": [
+        "1ea063f7 (remove duplicate fix12_f5_gameover_missing_script block)",
+        "e3bfee98 (docs/parity_playthrough.md bar_round row refresh)",
+        "2d999c83 (tools/gameplay/check_duplicate_dg_tests.py + report corrections)"
+      ],
+      "evidence": "git cat-file -e af2ddd78:tools/gameplay/check_duplicate_dg_tests.py -> missing; exists on origin/agent-13/fix12b; docs/parity_playthrough.md diff 94 lines",
+      "impact": "low (test dedup already done; missing duplicate-test guard tool + stale bar_round doc row + report corrections)"
+    }
+  },
+  "console_hardware": "PENDING (no PS4 hardware evidence in fleet; all 12 hardware gates PENDING; not claimed PASS)",
+  "evidence_files_committed_with_report": [
+    "final_ctest_205.txt",
+    "final_head_af2_audit.json",
+    "final_host_cli_console_commands.txt",
+    "final_host_cli_simulate_fatal.txt",
+    "final_host_cli_simulate_fatal_telemetry.txt",
+    "final_overkill_exe_audit_af2.json",
+    "final_overkill_exe_audit_af2.txt",
+    "final_p07_negative_control.txt",
+    "final_p07_validate_af2.txt",
+    "final_p20_golden_check.txt",
+    "final_p20_independent_runs.json",
+    "final_p29_verify_af2_summary.json",
+    "final_par03_boundary.txt",
+    "final_par03_exe_audit_af2.txt",
+    "final_par03_negative_control.txt",
+    "final_pin_audit_af2.json",
+    "final_pin_audit_af2.txt",
+    "final_pin_neg_artifact_tamper.json",
+    "final_pin_neg_registered_tamper.json",
+    "final_pin_neg_unregistered_tamper.json",
+    "final_pin_negative_controls.json",
+    "final_session_tests_69.txt",
+    "p95_05_evidence_audit.json"
+  ]
+}

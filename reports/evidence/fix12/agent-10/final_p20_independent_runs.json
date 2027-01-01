@@ -1,0 +1,24 @@
+{
+  "run1": {
+    "file": "a10_p20_trace1.jsonl (work only, not committed)",
+    "bytes": 106429,
+    "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+  },
+  "run2": {
+    "file": "a10_p20_trace2.jsonl (work only, not committed)",
+    "bytes": 106429,
+    "sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+  },
+  "deterministic": true,
+  "golden_check": "PASS golden=analysis/parity/p20_full_playthrough.trace.jsonl trace_sha256=a079ce1b... bytes=106429 records=770",
+  "summary": {
+    "records": 770,
+    "body_records": 768,
+    "final_tick": 2795,
+    "final_screen": "load",
+    "final_screen_note": "load (as pinned on final tree)",
+    "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+    "sha256_prefix": "a079ce1b51189c0b"
+  },
+  "agent47_scoring_flow_audit": "79/79 PASS"
+}

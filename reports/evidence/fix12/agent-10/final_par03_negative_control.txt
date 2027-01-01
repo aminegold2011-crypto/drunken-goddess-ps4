@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\dgps4-a10\work\wt_pv\tools\parity\par03_independent_exe_audit.py", line 708, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\dgps4-a10\work\wt_pv\tools\parity\par03_independent_exe_audit.py", line 344, in main
+    actual = pe.read_va(va, length)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dgps4-a10\work\wt_pv\tools\parity\par03_independent_exe_audit.py", line 168, in read_va
+    off = self.va_to_off(va)
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\dgps4-a10\work\wt_pv\tools\parity\par03_independent_exe_audit.py", line 165, in va_to_off
+    raise ValueError(f"VA 0x{va:x} not mapped")
+ValueError: VA 0x14695a190 not mapped

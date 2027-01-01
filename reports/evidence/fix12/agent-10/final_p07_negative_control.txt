@@ -1,0 +1,37 @@
+[data]     hashes 5/5 PASS
+[vectors]  476/476 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS
+[constants] 111/111 PASS
+[exe]      sha256/size + image_base + fingerprints 0/88 + data_checks 0/14 FAIL
+FAIL (104 errors)
+  - exe size mismatch: 736048 != 151393064
+  - exe sha256 mismatch: dfbaba080d024d80800c4b28fb36b13369e474a72083ab16439cbe0223a7c41a != 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  - fingerprint mismatch AddBattleXP@0x144e05570: VA 0x144e05570 not in any section
+  - fingerprint mismatch AddCoinHelper@0x144e12820: VA 0x144e12820 not in any section
+  - fingerprint mismatch AddCoin_thunk@0x144d1b310: VA 0x144d1b310 not in any section
+  - fingerprint mismatch AddCoin_wrapper@0x144e12810: VA 0x144e12810 not in any section
+  - fingerprint mismatch AdvanceClearedRoundIndex@0x144e05c10: VA 0x144e05c10 not in any section
+  - fingerprint mismatch ApplyCoinGainedMultiplier@0x144deb5f0: VA 0x144deb5f0 not in any section
+  - fingerprint mismatch ApplyGameOverGrowth@0x144e05ce0: VA 0x144e05ce0 not in any section
+  - fingerprint mismatch ApplyLevelRow@0x144e05e50: VA 0x144e05e50 not in any section
+  - fingerprint mismatch ApproveLevelAdvance@0x144e29b80: VA 0x144e29b80 not in any section
+  - fingerprint mismatch BCS_OverkillBonusWidget_ctor@0x144d0f480: VA 0x144d0f480 not in any section
+  - fingerprint mismatch BCS_StatusCheckButton_HandleClicked@0x144e88f00: VA 0x144e88f00 not in any section
+  - fingerprint mismatch BuildRankThresholds@0x144dcfc10: VA 0x144dcfc10 not in any section
+  - fingerprint mismatch CalcDrinkDeckBonus@0x144decde0: VA 0x144decde0 not in any section
+  - fingerprint mismatch CalcLevelForXP@0x144e07fb0: VA 0x144e07fb0 not in any section
+  - fingerprint mismatch CalcVictoryCoinReward@0x144ded2b0: VA 0x144ded2b0 not in any section
+  - fingerprint mismatch CanAdvanceChallengeRounds@0x144e08170: VA 0x144e08170 not in any section
+  - fingerprint mismatch ChallengeCheck@0x144e0c370: VA 0x144e0c370 not in any section
+  - fingerprint mismatch ChallengeSkipLookup@0x144e0a690: VA 0x144e0a690 not in any section
+  - fingerprint mismatch DeleteOldSave_0x144e11540@0x144e11540: VA 0x144e11540 not in any section
+  - fingerprint mismatch EvaluateAdvanceCondition@0x144e2e820: VA 0x144e2e820 not in any section
+  - fingerprint mismatch GetChallengeBGMGameLevel@0x144e0a460: VA 0x144e0a460 not in any section
+  - fingerprint mismatch GetCumulativeXPTable@0x144e0a7b0: VA 0x144e0a7b0 not in any section
+  - fingerprint mismatch GetDefaultDifficultyModifiers@0x144de61c0: VA 0x144de61c0 not in any section
+  - fingerprint mismatch GetDifficulty@0x144e0aad0: VA 0x144e0aad0 not in any section
+  - fingerprint mismatch GetDifficultyPreview@0x144e0abb0: VA 0x144e0abb0 not in any section
+  - fingerprint mismatch GetEffectiveTotalXP@0x144e0ad70: VA 0x144e0ad70 not in any section
+  - fingerprint mismatch GetEffectiveTotalXP_impl@0x144e07f00: VA 0x144e07f00 not in any section
+  - fingerprint mismatch GetEffectiveTrickRank@0x144dce5f0: VA 0x144dce5f0 not in any section
+  ... 74 more

@@ -1,0 +1,115 @@
+{
+  "positive_control_final_head": {
+    "verdict": "PASS",
+    "pins_checked": 40,
+    "mismatches": [],
+    "artifacts": [
+      {
+        "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+        "ok": true,
+        "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+      },
+      {
+        "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "ok": true,
+        "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+      },
+      {
+        "artifact": "analysis/parity/p20_trace_golden.json",
+        "ok": true,
+        "detail": null
+      }
+    ]
+  },
+  "negative_control_registered_pin_tampered": {
+    "mutation": "tests/gameplay/test_main_game_session_scenario.cpp r15 pin 84d8b725fc947348 -> 0000000000000000 (one occurrence)",
+    "result": {
+      "verdict": "FAIL",
+      "pins_checked": 40,
+      "mismatches": [
+        {
+          "captured": "0000000000000000",
+          "expected": "84d8b725fc947348",
+          "file": "tests/gameplay/test_main_game_session_scenario.cpp",
+          "key": "r15.hash",
+          "line": 106,
+          "mismatch": "stale",
+          "pattern": "first\\.trace_hash, std::string\\(\"([0-9a-f]{16})\"\\)"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+          "ok": true,
+          "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+        },
+        {
+          "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+          "ok": true,
+          "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+        },
+        {
+          "artifact": "analysis/parity/p20_trace_golden.json",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "passed": true
+  },
+  "negative_control_unregistered_pin_tampered": {
+    "mutation": "tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp 7 x 84d8b725fc947348 -> 0000000000000000 (file not in PINS registry)",
+    "result": {
+      "verdict": "PASS",
+      "pins_checked": 40,
+      "mismatches": [],
+      "artifacts": [
+        {
+          "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+          "ok": true,
+          "detail": "committed 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+        },
+        {
+          "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+          "ok": true,
+          "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+        },
+        {
+          "artifact": "analysis/parity/p20_trace_golden.json",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    "expected": "PASS = pin-audit false-negative / registry gap proof",
+    "passed": true
+  },
+  "negative_control_registered_artifact_tampered": {
+    "mutation": "analysis/gameplay/r15_full_round_trace.txt appended '#tamper\\n'",
+    "result": {
+      "verdict": "FAIL",
+      "pins_checked": 40,
+      "mismatches": [],
+      "artifacts": [
+        {
+          "artifact": "analysis/gameplay/r15_full_round_trace.txt",
+          "ok": false,
+          "detail": "committed 146397ebbc109eeb8c990dd9ed934ec1bd2afd3cdf08e2470eb97ab471886f19 expected 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
+        },
+        {
+          "artifact": "analysis/parity/p20_full_playthrough.trace.jsonl",
+          "ok": true,
+          "detail": "committed a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 expected a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77"
+        },
+        {
+          "artifact": "analysis/parity/p20_trace_golden.json",
+          "ok": true,
+          "detail": null
+        }
+      ]
+    },
+    "expected": "FAIL",
+    "passed": true
+  }
+}

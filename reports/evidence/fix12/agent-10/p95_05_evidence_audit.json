@@ -1,0 +1,186 @@
+{
+  "schema": "dgps4.p95_05.agent10.audit/1",
+  "generated_utc": "2027-01-01T11:32:34Z",
+  "row": "P95-05 Final ELF/entry/scoring evidence audit. Verify p92 final ELF d6942f9a, p91 wiring 6d4211a, p86 scoring 3249452b in final gate evidence; negative controls; compare original logic.",
+  "auditor": "agent-10 (helper on fix12; branch agent-10/help-fix12)",
+  "verdicts": {
+    "p92_elf_d6942f9a_in_final_gate_evidence": false,
+    "p92_elf_d6942f9a_canonical": false,
+    "canonical_final_pkg_c1d9a22a_elf_a1b86d9f": true,
+    "p91_wiring_6d4211a_in_final_tree": true,
+    "p91_wiring_6d4211a_in_p95_head": true,
+    "p86_scoring_3249452b_in_final_tree": true,
+    "p86_scoring_3249452b_in_p95_head": true,
+    "p95_head_committed_final_gate_bundle_generated_from_p95_head": false,
+    "p95_head_committed_final_verdict_generated_from_final_candidate": false,
+    "p28_runtime_audit_blocker_false_negative": true,
+    "is_fam_overkill_busted_gate_open_in_af2": true,
+    "console_hardware_evidence": "PENDING (0/12 gates)"
+  },
+  "p92_elf_d6942f9a": {
+    "claim": "reports/tasks/p92.md:10-11 reports 'Final ELF: drunken_goddess.elf, 7,950,664 bytes, sha256 d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35' on branch agent-48/p92",
+    "git_ancestry": {
+      "p92_evidence_078516f5_in_af2ddd78": false,
+      "p92_evidence_078516f5_in_origin/agent-2/p95": false,
+      "p92_evidence_078516f5_in_5ad3c14a": false,
+      "p92_code_aa3d7fbe_in_af2ddd78": false,
+      "p92_code_aa3d7fbe_in_origin/agent-2/p95": false,
+      "p92_code_aa3d7fbe_in_5ad3c14a": false
+    },
+    "branch_evidence_commit": "origin/agent-48/p92 078516f5 (evidence commit; code aa3d7fbe not ancestor of af2ddd78 / origin/agent-2/p95 / 5ad3c14a)",
+    "superseded_by": {
+      "pkg": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_bytes": 2784952320,
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "elf_bytes": 8561560,
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "build_flags_note": "OpenH264 OFF / null decode hook (truthfully documented in p95/p93 reports)"
+    },
+    "p93_supersession_evidence": [
+      "reports/tasks/p93.md:31-35 lists d6942f9a among 'Rejected ELFs never uploaded' (host shader path) alongside be81fbd2, ef7b95f4, 277b75e1, 796913c1",
+      "reports/evidence/p93/agent27/closure_ledger_a44_c1d9a22a.json pins.elf_sha256 = a1b86d9f..., pins.source_commit = 5ad3c14a..., rows CR-3 evidence elf sha256 = a1b86d9f...",
+      "reports/evidence/p93/final_delivery.json sha256 = c1d9a22a...",
+      "reports/evidence/p92/SHA256SUMS.txt vs committed files: 5 entries match, 2 mismatch (drunken_goddess.readelf-header.txt, shader-manifest.json), 14 binary/log entries not committed (pkg/elf/oelf/eboot/shaders) -> p92 evidence dir is not self-consistent with its own sums"
+    ],
+    "p92_committed_static_checks": {
+      "audit_source": "10/10 passed",
+      "audit_state": "5/5 passed",
+      "audit_elf": "7/7 passed",
+      "audit_verify": "22/22 passed",
+      "p91_verify": "19/19 passed",
+      "note": "static claims only; p92 ELF not rebuilt here (cross-build requires PS4 toolchain) and is superseded by a1b86d9f"
+    },
+    "conclusion": "p92 final ELF d6942f9a is NOT the final ELF and does not appear in the canonical final package. Any audit row expecting d6942f9a as 'the final ELF' is stale/wrong; canonical identity is PKG c1d9a22a / ELF a1b86d9f / source 5ad3c14a (OpenH264 OFF). The final gate evidence bundle does not reference d6942f9a (grep only finds it in docs/parity audit/closure ledger/p92 evidence/reports)."
+  },
+  "p91_wiring_6d4211a": {
+    "commit": "6d4211a677f80b335d576c0be6a12a5e36df1bd3",
+    "ancestry_in_af2": true,
+    "ancestry_in_p95_head": true,
+    "files": [
+      "src/ps4_app/ps4_entry.cpp (+389)",
+      "src/ps4_app/ps4_runtime_ports.{h,cpp}",
+      "tests/ps4_app/test_entry_real_flow.cpp (+277)",
+      "docs/ps4/runtime_entry_v2.md",
+      "reports/tasks/p91.md"
+    ],
+    "host_verification_on_af2": {
+      "ctest_dg_ps4_entry_real_flow_tests": "Passed (#190)",
+      "ctest_dg_ps4_runtime_engine_tests": "Passed (#189)",
+      "ctest_dg_ps4_runtime_real_flow_tests": "Passed (#188)",
+      "entry_tokens_ps4_entry.cpp": {
+        "RuntimeEngine": 6,
+        "RuntimeFlowState": 3,
+        "attachTelemetry": 2,
+        "finishStateTelemetry": 1,
+        "D04RenderSink": 7,
+        "parse_cli": 1,
+        "options.console_commands_check": 1,
+        "options.simulate_fatal": 1,
+        "run_console_commands_check_cli": 1
+      },
+      "p91_verify_committed_json": "19/19 passed (static; tool not present on af2 to re-run)"
+    },
+    "conclusion": "p91 wiring commit IS an ancestor of final tree af2ddd78 and of p95 head; wiring is exercised by passing ctest suites and host CLI behavioral checks. Not a stale/phantom commit."
+  },
+  "p86_scoring_3249452b": {
+    "commit": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+    "ancestry_in_af2": true,
+    "ancestry_in_p95_head": true,
+    "host_and_original_verification_on_af2": {
+      "p07_validate_exe": "OVERALL PASS (476/476 vectors, 111/111 constants, 88/88 fingerprints, 14/14 data; exe sha256 9c657b78...)",
+      "par03_boundary_audit": "171/171 boundary, 178 checks, 7/7 defect probes fixed, open=0, BOUNDARY_PASS",
+      "par03_independent_exe_audit": "216/216 PASS",
+      "fix12_agent57_overkill_exe_audit": "8/8 PASS",
+      "dg_gameplay_session_tests": "69/69 tests passed",
+      "ctest": "205/205 passed"
+    },
+    "residual_original_vs_port_mismatch": "IsFamOverkill/CalcVictoryCoinReward player-busted (+0x120) gate: original requires player status byte 0x120 == 0; af2 scoring.cpp:2151-2154 and :1886-1888 hardcode byte_0x120=0 and main_game_session.cpp:2203 evaluates before player_busted (:2242); a16 1a51af47 and a47 e00655ac fix branches exist but are NOT in af2. See final_head_af2_audit.json residual_issues_in_af2.is_fam_overkill_player_busted_gate_open.",
+    "conclusion": "p86 scoring commit IS in the final tree and its host/static/exe audits are green, but the final tree still carries the open player-busted overkill mismatch; p86 'scoring verified' claims must not be read as closing that defect."
+  },
+  "p95_final_gate_evidence_staleness": {
+    "p95_head": {
+      "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+      "utc": "2027-01-01 02:09:36 +0000",
+      "subject": "reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)",
+      "files_changed": [
+        "docs/ps4/release_signoff.md",
+        "docs/ps4/runtime_constraints.md"
+      ]
+    },
+    "p95_head_ancestor_of_af2": true,
+    "af2_includes_p95_head": true,
+    "committed_bundle": {
+      "analysis/release_gate/final_verdict.json": {
+        "generated_utc": "2026-12-30T15:41:38Z",
+        "tree": "df88f5dd0d5d06f03e421d0278679261cf76d727",
+        "branch": "agent-2/p85",
+        "status": "BLOCKED",
+        "exit_code": 2,
+        "blockers": 15,
+        "note": "p85 report-only final verdict; never regenerated for p95 candidate"
+      },
+      "analysis/release_gate/final/components.json": {
+        "generated_utc": "2027-01-01T01:17:33Z",
+        "tree": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+        "components": 13,
+        "statuses": {
+          "BLOCKED": 5,
+          "FAIL": 4,
+          "PASS": 4
+        }
+      },
+      "analysis/release_gate/final/truth_gate.json": {
+        "generated_utc": "2027-01-01T01:40:52Z",
+        "tree": {
+          "root": "C:\\dgps4-a2\\repo",
+          "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+          "dirty": true
+        }
+      },
+      "analysis/release_gate/final/p28_runtime_audit.json": {
+        "generated_utc": "2027-01-01T01:48:26Z",
+        "status": "BLOCKED",
+        "checks": 6,
+        "ok": 5,
+        "blockers": [
+          "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens"
+        ],
+        "entry_audit_agent16": null
+      },
+      "analysis/release_gate/final/p29_verify.json": {
+        "generated_utc": "2027-01-01T01:42:59Z",
+        "overall": "FAIL",
+        "summary": {
+          "PASS": 5,
+          "FAIL": 1,
+          "PENDING": 0
+        },
+        "fail": "docs_stale_contract STALE-10/STALE-11 release_signoff.md + STALE-13 runtime_constraints.md (fixed by a520f1f1 after this run)"
+      }
+    },
+    "commit_provenance": [
+      "2c594d42 (01:51:16Z) refreshed final evidence bundle from candidate 4bf6eace; p95 head a520f1f1 only edited release_signoff.md/runtime_constraints.md afterwards without regenerating the gate bundle",
+      "fixed 4bf6eace in af2 (git merge-base origin/agent-2/p95 af2ddd78 = a520f1f1)"
+    ],
+    "fresh_rerun_on_af2": {
+      "verify_p29": "PASS_WITH_PENDING (5 PASS, 0 FAIL, 1 PENDING docs_stale_contract STALE-16 scripts/ps4/device/device_run.py:58 DEFAULT_TITLE_ID shared owner p29,p30,p31)"
+    },
+    "conclusion": "The committed 'final gate' bundle is NOT a measured verdict on p95 head a520f1f1 or on final tree af2ddd78: final_verdict JSON is still the 2026-12-30 p85 report (tree df88f5dd), components/truth_gate/p28/p29 are from 4bf6eace (truth_gate dirty=true), and the committed p29 FAIL is stale (docs fixed at a520f1f1; fresh verify_p29 = PASS_WITH_PENDING). p95 report wording 'refreshed evidence bundle from exact candidate' must be read as 4bf6eace, not head/final tree. It must be regenerated on the final tree before release signoff."
+  },
+  "p28_false_negative": {
+    "committed_blocker": "entry_has_console_command_support: ps4_entry.cpp missing console-commands-check/simulate-fatal tokens",
+    "root_cause": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py:791 literal token scan `all(tok in entry_text for tok in ('console-commands-check','simulate-fatal'))` on src/ps4_app/ps4_entry.cpp; the entry delegates CLI parsing to dg::core::parse_cli at src/core/cli.cpp:136/140, where both flags live, and consumes options.console_commands_check (:331-335) / options.simulate_fatal (:378).",
+    "behavioral_proof_on_af2": "drunken_goddess.exe --console-commands-check --log-file ... -> rc 0, stdout+log 'console_commands: RESULT PASS --version --help --self-test --telemetry-file --no-telemetry --log-file'; --simulate-fatal --telemetry-file ... -> '[FATAL] simulated fatal: --simulate-fatal' on stderr and telemetry '[FATAL] crash: FATAL message=simulated fatal: --simulate-fatal'",
+    "missing_tool": "tools/ps4/p28/ is entirely absent from af2ddd78 and origin/agent-2/p95; p92 branch (origin/agent-48/p92) carries tools/ps4/p28/verify_p28.py + agent16/entry_audit.py. p28_runtime_audit.json has entry_audit_agent16=null.",
+    "conclusion": "This p28 blocker is a tool false negative, not a wiring gap in the final tree."
+  },
+  "recommendations_for_owners": [
+    "a20/a25/a2: merge one player-busted overkill fix (a16 1a51af47 or a47 e00655ac, cross-reviewed) into the final tree + keep the BustBoth both-bust regression test; rerun ctest/pins if session traces change (r15/p20 pins may shift).",
+    "a2 (p95): regenerate analysis/release_gate/final_verdict.json + components/truth_gate/p28_runtime_audit/p29_verify from the actual final tree (after merging new fixes) or explicitly label the bundle as 4bf6eace snapshot; fix refresh tool token check to follow parse_cli or check options usage; vendor tools/ps4/p28 (or note it absent).",
+    "a20: optionally fast-forward fix12b doc/tool tail (1ea063f7, e3bfee98, 2d999c83) or cherry-pick tools/gameplay/check_duplicate_dg_tests.py.",
+    "a10/harness: extend fix12_pin_consistency_audit.py PINS registry to tests/ps4_app/test_fix12_agent9_saved_progress_bridge.cpp (7 literals) so the pin audit covers it (tamper currently passes).",
+    "p95/p93: canonical artifact remains PKG c1d9a22a / ELF a1b86d9f (source 5ad3c14a, OpenH264 OFF); do not cite p92 d6942f9a as final ELF."
+  ]
+}

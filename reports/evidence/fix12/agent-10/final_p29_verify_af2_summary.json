@@ -1,0 +1,58 @@
+{
+  "generated_utc": "2027-01-01T11:26:25Z",
+  "overall": "PASS_WITH_PENDING",
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "PENDING": 1,
+    "SKIP": 0,
+    "BLOCKED": 0
+  },
+  "checks": [
+    {
+      "id": "p29_report",
+      "status": "PASS"
+    },
+    {
+      "id": "selftests",
+      "status": "PASS"
+    },
+    {
+      "id": "evaluator_truth",
+      "status": "PASS"
+    },
+    {
+      "id": "emitter_contract",
+      "status": "PASS"
+    },
+    {
+      "id": "docs_stale_contract",
+      "status": "PENDING",
+      "non_pass_items": [
+        {
+          "id": "STALE-16",
+          "file": "scripts/ps4/device/device_run.py",
+          "owners": [
+            "p29",
+            "p30",
+            "p31"
+          ],
+          "expected": "confirm title/content IDs and staging with p30 artifacts",
+          "status": "PENDING",
+          "detail": "stale text still present at scripts/ps4/device/device_run.py:58 (owners p29,p30,p31)",
+          "hit": {
+            "line": 58,
+            "text": "DEFAULT_TITLE_ID = \"DGOD00001\""
+          }
+        }
+      ],
+      "resolved": 15,
+      "p29_failures": 0,
+      "shared_pending": 1
+    },
+    {
+      "id": "signoff_truth",
+      "status": "PASS"
+    }
+  ]
+}
