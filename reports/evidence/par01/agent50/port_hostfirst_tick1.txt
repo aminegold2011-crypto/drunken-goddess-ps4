@@ -1,0 +1,15 @@
+dg_runtime_trace_v1
+config ticks=1 dt=0.016666667 backend=software width=960 height=540 windowed=0 script_frames=0 data=localization assets=none save=memory boot_flow=1 skip_boot_flow=0 system_language=- strict_assets=0 video_manifest=none framebuffer=requested
+tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31
+boot 1|1|enter|boot_checks
+boot 2|1|load_system_data|boot_checks|not_found_defaults
+boot 3|1|online_init|boot_checks|skipped_offline
+boot 4|1|gate|boot_checks|boot_flow=play language_select=show splash=skip
+boot 5|1|exit|boot_checks
+boot 6|1|enter|loading
+assets status=none
+summary ticks_run=1 ticks_requested=1 quit=0 final_state=loading final_stack=loading score=0 confirms=0 cancels=0 gameplay_ticks=0 pause_opens=0 settings_opens=0 title_actions=0 last_title_action=none entered_gameplay=0 opened_pause=0 opened_settings=0 last_ui_event=- boot_phase=Loading boot_title_reached=0 boot_flow_persisted=0 boot_save_writes=0 boot_active_language=en boot_trace_hash=d5cc1ad1be185069 boot_trace_entries=6 boot_error=None boot_error_detail=-
+summary_audio blocks=1 nonzero_blocks=0 frames=800 one_shots=0 voices_started=0 voices_finished=0 peak=0.0000 manifest=loaded cue_requests=0 missing_assets=0 bgm_started=0 voice_started=0 last_cue=- last_status=- bus_master=1.0000 bus_bgm=1.0000 bus_sfx=1.0000 bus_voice=1.0000 bus_ui=1.0000
+summary_render backend=software width=960 height=540 frames=1 draw_calls=38 triangles=76 scene_frames=1 framebuffer_sha256=6085683dcacf08c27dc66c5d83ab8ca90421eafd234bfcadc07855ee523c5bc5 framebuffer_width=960 framebuffer_height=540 windowed=0 window_active=0 window_events=0 window_resizes=0
+summary_save kind=memory loads=1 saves=0 system_present=0 system_version=0 refused_newer=0 settings_found=0 settings_parse_ok=0 settings_recovered=0 settings_written=0 settings_unknown=0 last_detail=-
+summary_video checked=0 ok=0 videos=0 sha256=-

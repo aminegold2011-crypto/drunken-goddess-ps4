@@ -1,0 +1,988 @@
+{
+ "schema": "par01.agent50.port_startup_evidence/1",
+ "candidate": {
+  "note": "Candidate scratch worktree = origin/agent-2/p95 (2c594d42) + origin/agent-51/p93 (d8d0a25f), scratch merge 86bdaae3; repo evidence pins are recorded in the helper report."
+ },
+ "bootslice": {
+  "hashes": {
+   "summary.json": {
+    "sha256": "f76a703dc051b4da7e16ed74e0c0fd0c3febdb679970c159d2a2314f497d4f6d",
+    "bytes": 17714
+   },
+   "trace.txt": {
+    "sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+    "bytes": 1323
+   },
+   "golden.txt": {
+    "sha256": "1f09f5741bde71fd57808d56f97a117dde9b5980a3602e9b94fb7f364c3467de",
+    "bytes": 11761
+   }
+  },
+  "ok": true,
+  "reached_title": true,
+  "error": "",
+  "final_phase": "title",
+  "entered_states": [
+   "boot_checks",
+   "loading",
+   "boot_notice",
+   "boot_logo",
+   "language_select",
+   "title"
+  ],
+  "ticks": 2482,
+  "simulated_seconds": 41.366667,
+  "active_language": "en",
+  "ui_language": "en",
+  "logo": {
+   "variant": "EN",
+   "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+   "played": true,
+   "finished": true,
+   "duration_seconds": 40.541667
+  },
+  "media": [
+   {
+    "name": "T_PRERENDER_OP_EN",
+    "variant": "EN",
+    "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "data_size": 83715183,
+    "duration_seconds": 40.541667,
+    "width": 1920,
+    "height": 1080,
+    "metadata_verified": true,
+    "payload_present": false,
+    "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+   },
+   {
+    "name": "T_PRERENDER_OP_JP",
+    "variant": "JP",
+    "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+    "data_size": 83685215,
+    "duration_seconds": 40.541667,
+    "width": 1920,
+    "height": 1080,
+    "metadata_verified": true,
+    "payload_present": false,
+    "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+   },
+   {
+    "name": "T_PRERENDER_OP_SC",
+    "variant": "SC",
+    "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4",
+    "data_size": 53918832,
+    "duration_seconds": 40.541667,
+    "width": 1920,
+    "height": 1080,
+    "metadata_verified": true,
+    "payload_present": false,
+    "detail": "metadata verified from video_inventory.json + boot_config.json; MP4 payload is original media and not committed"
+   }
+  ],
+  "title": {
+   "new_game_label": "New Game",
+   "continue_label": "Continue",
+   "settings_label": "Settings",
+   "exit_label": "Quit Game"
+  },
+  "notice_heading": "A Request from Hell's Bar",
+  "save": {
+   "mode": "persistence",
+   "recovered": false,
+   "has_played_boot_flow": true,
+   "has_saved_language": true,
+   "saved_language": "en",
+   "has_game_save": false,
+   "writes": 2,
+   "system_present": true,
+   "system_bytes": 172,
+   "system_sha256": "306e05d33ec4c611347b70b79dd856ce4161ab3a26c9d6a153fe8c5202649254",
+   "settings_present": true,
+   "settings_bytes": 1144,
+   "settings_sha256": "f8dd4a451784af77ee562b340cf2f8e9e23df89120ce5d85f3a8411c57449bdb"
+  },
+  "assets_total": 12,
+  "assets_loaded": 12,
+  "warnings": [],
+  "golden_entry_count": 319,
+  "ui_screens": [
+   {
+    "phase": "notice",
+    "asset": "WB_Boot",
+    "language": "en",
+    "node_count": 12,
+    "drawn_count": 11,
+    "focusable_count": 0,
+    "text_count": 3,
+    "appended_language_buttons": 0,
+    "missing_glyph_count": null
+   },
+   {
+    "phase": "logo",
+    "asset": "WB_Title_Logo",
+    "language": "en",
+    "node_count": 4,
+    "drawn_count": 2,
+    "focusable_count": 0,
+    "text_count": 0,
+    "appended_language_buttons": 0,
+    "missing_glyph_count": null
+   },
+   {
+    "phase": "language_select",
+    "asset": "WB_LanguageSelect",
+    "language": "en",
+    "node_count": 84,
+    "drawn_count": 69,
+    "focusable_count": 16,
+    "text_count": 16,
+    "appended_language_buttons": 15,
+    "missing_glyph_count": null
+   },
+   {
+    "phase": "title",
+    "asset": "WB_Title",
+    "language": "en",
+    "node_count": 73,
+    "drawn_count": 54,
+    "focusable_count": 10,
+    "text_count": 17,
+    "appended_language_buttons": 0,
+    "missing_glyph_count": null
+   }
+  ],
+  "language_labels": [
+   {
+    "order": 0,
+    "boot_code": "en",
+    "label": "English"
+   },
+   {
+    "order": 1,
+    "boot_code": "ja",
+    "label": "日本語"
+   },
+   {
+    "order": 2,
+    "boot_code": "zh-Hans",
+    "label": "简体中文"
+   },
+   {
+    "order": 3,
+    "boot_code": "zh-Hant",
+    "label": "繁體中文"
+   },
+   {
+    "order": 4,
+    "boot_code": "ko",
+    "label": "한국어"
+   },
+   {
+    "order": 5,
+    "boot_code": "ru",
+    "label": "Русский"
+   },
+   {
+    "order": 6,
+    "boot_code": "fr",
+    "label": "Français"
+   },
+   {
+    "order": 7,
+    "boot_code": "de",
+    "label": "Deutsch"
+   },
+   {
+    "order": 8,
+    "boot_code": "es-ES",
+    "label": "Español (España)"
+   },
+   {
+    "order": 9,
+    "boot_code": "es-419",
+    "label": "Español (Latinoamérica)"
+   },
+   {
+    "order": 10,
+    "boot_code": "it",
+    "label": "Italiano"
+   },
+   {
+    "order": 11,
+    "boot_code": "pt-BR",
+    "label": "Português (Brasil)"
+   },
+   {
+    "order": 12,
+    "boot_code": "pl",
+    "label": "Polski"
+   },
+   {
+    "order": 13,
+    "boot_code": "tr",
+    "label": "Türkçe"
+   },
+   {
+    "order": 14,
+    "boot_code": "th",
+    "label": "ไทย"
+   }
+  ],
+  "trace_lines": [
+   "1|1|enter|boot_checks",
+   "2|1|load_system_data|boot_checks|not_found_defaults",
+   "3|1|online_init|boot_checks|skipped_offline",
+   "4|1|gate|boot_checks|boot_flow=play language_select=show splash=skip",
+   "5|1|exit|boot_checks",
+   "6|1|enter|loading",
+   "7|3|advance|loading|assets_loaded=12/12",
+   "8|3|exit|loading",
+   "9|3|enter|boot_notice",
+   "10|3|notice_text|boot_notice|text=A Request from Hell's Bar",
+   "",
+   "This game contains depictions of alcohol and drinking.",
+   "",
+   "When it comes to Hell's liquor, drink as much as you like.",
+   "With real alcohol, however, please follow the law and enjoy it in moderation, at your own pace and within your limits.",
+   "",
+   "In your match against the demon, wager your soul if you must, but never your life.",
+   "",
+   "And now, cheers to Hell.",
+   "11|3|auto_advance|boot_notice|on",
+   "12|48|advance|boot_notice|hold_time",
+   "13|48|exit|boot_notice",
+   "14|48|enter|boot_logo",
+   "15|48|play_media|boot_logo|uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 variant=EN",
+   "16|2481|logo_finished|boot_logo|elapsed=40.550000",
+   "17|2481|complete_flow|boot_logo|media_finished",
+   "18|2481|save|boot_logo|has_played_boot_flow=1",
+   "19|2481|exit|boot_logo",
+   "20|2481|enter|language_select",
+   "21|2481|highlight|language_select|en",
+   "22|2482|language_selected|language_select|en",
+   "23|2482|save|language_select|language=en",
+   "24|2482|exit|language_select",
+   "25|2482|enter|title",
+   "26|2482|title_ready|title|language=en continue=disabled"
+  ]
+ },
+ "boot_config": {
+  "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+  "bytes": 43321,
+  "show_splash": false,
+  "splash_skippable": true,
+  "notice_auto_advance": true,
+  "timing_seconds": {
+   "fade_in_seconds": 0.25,
+   "hold_seconds": 0.75,
+   "load_timeout_seconds": 10.0,
+   "logo_fallback_duration_seconds": 40.541667,
+   "min_input_seconds": 0.5,
+   "min_loading_seconds": 0.05,
+   "splash_seconds": 0.1,
+   "timeout_seconds": 5.0
+  },
+  "timing_status": "logo_fallback_duration_seconds=40.541667 confirmed from T_PRERENDER_OP_* containers (b18); remaining BootTiming values are synthetic/inferred deterministic defaults from g06 and BCS_GameUserSettings/BootNotice CDO defaults remain unresolved (b18 u2/u5)",
+  "notice_timeline": {
+   "display_rate": "20/1",
+   "fade_in_end_ticks": 30000,
+   "fade_in_seconds": 0.5,
+   "fade_out_seconds": 0.5,
+   "fade_out_start_ticks": 300000,
+   "fam_clip": "T_FAM_STANDBY_A_TYPEC_07",
+   "fam_clip_seconds": 1.0,
+   "fam_transform": {
+    "rotation_end_deg": 90.0,
+    "rotation_hold_deg": 0.0,
+    "rotation_start_deg": 0.0,
+    "scale_end": 0.0,
+    "scale_hold": 1.0,
+    "scale_start": 1.0
+   },
+   "hold_end_ticks": 300000,
+   "hold_seconds": 4.5,
+   "playback_range_end_exclusive_ticks": 330001,
+   "source": "WB_Boot Start_INST export 41",
+   "ticks_per_second": 60000,
+   "total_seconds": 5.5,
+   "widgets": {
+    "AA_logo": {
+     "initial_visibility": "Collapsed",
+     "material": "MP_Logo_Video_Mat"
+    },
+    "Attention": {
+     "initial_opacity": 0.0
+    },
+    "Fam": {
+     "initial_opacity": 0.0,
+     "material": "MI_Boot_Fam_ChromaKey"
+    },
+    "SkipButton": "WB_Common_SkipButton_C"
+   }
+  },
+  "first_run_vs_subsequent_run_confidence": {
+   "first_run": "hypothesis grounded in confirmed strings/assets",
+   "subsequent_run": "hypothesis grounded in confirmed strings/assets"
+  },
+  "provenance_notes": [
+   "Constants, language table, logo mapping, switches, events and asset IDs are mirrored from src/gameplay/boot_sequence.{h,cpp} (g06).",
+   "logo_fallback_duration_seconds is confirmed from the T_PRERENDER_OP_* containers (b18); other timing values are synthetic/inferred defaults and are labelled as such.",
+   "Confirmed notice text keys/strings, WB_Boot Start_INST timeline, logo media, WB_Title_Logo culture switch, save-system class reflection, window-title strings and engine media notes are copied from analysis/gameplay/boot_b18_evidence.json (b18).",
+   "Open questions u1..u7 and evidence summaries are copied from analysis/gameplay/boot_sequence.json (b15); b18 resolution/narrowing status is recorded in question_resolution."
+  ]
+ },
+ "boot_harness_first_run": {
+  "hashes": {
+   "summary.json": {
+    "sha256": "709d29f5754f9e9dac39a78c9924a8d1f3c96c241ff815671a2c176ed0e888b8",
+    "bytes": 5197
+   },
+   "trace.jsonl": {
+    "sha256": "33eaadf0b9d24bf9f07eb7fe8312aecde9e04842ccb6bed2ba76910d79859764",
+    "bytes": 19299
+   },
+   "golden.txt": {
+    "sha256": "3944bc6df1c56b66cac8a357c48561797c461f015ef14a5260288c04898cadf8",
+    "bytes": 2928
+   }
+  },
+  "description": "Fresh profile (no save): first-run 15-language selection (ja) -> notice skipped at the min-input gate -> JP logo skipped -> Title in ja -> Settings (Text Speed Normal -> Fast, Apply YES, settings save) -> Title -> Quit Game. Memory boot save store; real r28 settings store.",
+  "result": "quit",
+  "ok": true,
+  "final_state": "title",
+  "final_screen": "title",
+  "ticks": 161,
+  "last_tick": 160,
+  "logo": {
+   "asset": "T_PRERENDER_OP_JP",
+   "finish_reason": "input_skip",
+   "finish_tick": 91,
+   "play_tick": 61,
+   "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+   "variant": "JP"
+  },
+  "counters": {
+   "assets_loaded": 1,
+   "events": 32,
+   "input_presses": 31,
+   "input_releases": 30,
+   "language_select_confirms": 1,
+   "logo_skips": 1,
+   "notice_skips": 1,
+   "save_writes": 2,
+   "saves": 4,
+   "script_keys": 31,
+   "script_notes": 15,
+   "settings_applies": 1,
+   "settings_opens": 1,
+   "snapshots": 6,
+   "states": 7,
+   "ticks": 161,
+   "title_actions": 2,
+   "ui": 23,
+   "videos": 2
+  },
+  "snapshots": [
+   {
+    "drawn": 69,
+    "focus": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_0/Overlay_Root/NavButton",
+    "focusable": 16,
+    "id": "01_language_select",
+    "label": "language_select",
+    "nodes": 84,
+    "path": "screens/01_language_select.json",
+    "phase": "language_select",
+    "screen": "boot",
+    "sha256": "7d217734607e6ecdb5e4d04a2a77959db1b94ce075bbf408f878ed7c6ddb1e71",
+    "tick": 11
+   },
+   {
+    "drawn": 11,
+    "focus": "",
+    "focusable": 0,
+    "id": "02_boot_notice",
+    "label": "boot_notice",
+    "nodes": 12,
+    "path": "screens/02_boot_notice.json",
+    "phase": "boot_notice",
+    "screen": "boot",
+    "sha256": "4581e5f67ea783f260a428ec4e7512b95d0fa77b220c9189421717a02a5c080a",
+    "tick": 31
+   },
+   {
+    "drawn": 2,
+    "focus": "",
+    "focusable": 0,
+    "id": "03_boot_logo",
+    "label": "boot_logo",
+    "nodes": 4,
+    "path": "screens/03_boot_logo.json",
+    "phase": "boot_logo",
+    "screen": "video",
+    "sha256": "c48e99d6520be88eba08f3c3ce23787cb099705c997a3021c4383b5906aceddf",
+    "tick": 61
+   },
+   {
+    "drawn": 54,
+    "focus": "Root/VerticalBox_0/Button_NewGame/NavButton",
+    "focusable": 10,
+    "id": "04_title",
+    "label": "title",
+    "nodes": 73,
+    "path": "screens/04_title.json",
+    "phase": "title",
+    "screen": "title",
+    "sha256": "0e22835ee0b1421b502b8749dae4afac112dd0473b023f424b53e74d973e542a",
+    "tick": 91
+   },
+   {
+    "drawn": 76,
+    "focus": "SettingsRoot/MainContent/TabGeneralButton",
+    "focusable": 22,
+    "id": "05_settings",
+    "label": "settings",
+    "nodes": 143,
+    "path": "screens/05_settings.json",
+    "phase": "settings",
+    "screen": "settings",
+    "sha256": "dab9e4484136927fbbb343ca478c0fa94aabd0c9423f014e05ca5c29d2b70507",
+    "tick": 98
+   },
+   {
+    "drawn": 54,
+    "focus": "Root/VerticalBox_0/Button_Setting/NavButton",
+    "focusable": 10,
+    "id": "06_title",
+    "label": "title",
+    "nodes": 73,
+    "path": "screens/06_title.json",
+    "phase": "title",
+    "screen": "title",
+    "sha256": "001c053268c932ef29eef739636c7954dfef8249416eb0b5452f64d47366b72d",
+    "tick": 153
+   }
+  ],
+  "state_transitions": [
+   {
+    "tick": 0,
+    "phase": "enter",
+    "raw": "boot_checks",
+    "from": null,
+    "screen": "boot",
+    "stack_depth": 1
+   },
+   {
+    "tick": 11,
+    "phase": "replace",
+    "raw": "language_select",
+    "from": "boot",
+    "screen": "boot",
+    "stack_depth": 1
+   },
+   {
+    "tick": 31,
+    "phase": "replace",
+    "raw": "boot_notice",
+    "from": "boot",
+    "screen": "boot",
+    "stack_depth": 1
+   },
+   {
+    "tick": 61,
+    "phase": "replace",
+    "raw": "boot_logo",
+    "from": "boot",
+    "screen": "video",
+    "stack_depth": 1
+   },
+   {
+    "tick": 91,
+    "phase": "replace",
+    "raw": "title",
+    "from": "video",
+    "screen": "title",
+    "stack_depth": 1
+   },
+   {
+    "tick": 98,
+    "phase": "push",
+    "raw": "settings",
+    "from": "title",
+    "screen": "settings",
+    "stack_depth": 2
+   },
+   {
+    "tick": 153,
+    "phase": "pop",
+    "raw": "title",
+    "from": "settings",
+    "screen": "title",
+    "stack_depth": 1
+   }
+  ],
+  "snapshot_events": []
+ },
+ "p49_replay": {
+  "hashes": {
+   "trace.jsonl": {
+    "sha256": "ba36a83fbfe8050ade8864b30d51ecac4d06a736e1bdd7c9d8a31752bf025e54",
+    "bytes": 8388
+   }
+  },
+  "replay_spec": "analysis/parity/p89_port_replays/p89.port.p49_boot_title.replay.json",
+  "header": {
+   "capture_tool": "dg_runtime",
+   "description": "p89 audit-only port replay probe: dg_runtime host driven by the curated keyboard input ticks of original golden p49.boot_title (ENTER@43536, SPACE@98124), 102399 ticks at tick_rate=1000, null render backend. NOT a gate golden; header source=port.",
+   "provenance": "dg_runtime host trace (dg_runtime_trace_v1)",
+   "scenario": "p89_port_p49_boot_title",
+   "schema": "dg-parity-trace-v1",
+   "screens": [
+    "boot",
+    "title",
+    "gameplay"
+   ],
+   "session": "p89.port.p49_boot_title",
+   "source": "port",
+   "tick_rate": 1000,
+   "type": "header"
+  },
+  "records": 60,
+  "record_types": {
+   "event": 49,
+   "header": 1,
+   "input": 2,
+   "score": 1,
+   "state": 6,
+   "summary": 1
+  },
+  "state_transitions": [
+   {
+    "phase": "enter",
+    "raw": "loading",
+    "screen": "boot",
+    "tick": 1,
+    "type": "state"
+   },
+   {
+    "phase": "enter",
+    "raw": "boot_notice",
+    "screen": "boot",
+    "tick": 50,
+    "type": "state"
+   },
+   {
+    "phase": "enter",
+    "raw": "boot_logo",
+    "screen": "boot",
+    "tick": 800,
+    "type": "state"
+   },
+   {
+    "phase": "enter",
+    "raw": "language_select",
+    "screen": "boot",
+    "tick": 41342,
+    "type": "state"
+   },
+   {
+    "from": "boot",
+    "phase": "enter",
+    "raw": "title",
+    "screen": "title",
+    "tick": 43537,
+    "type": "state"
+   },
+   {
+    "from": "title",
+    "phase": "enter",
+    "raw": "gameplay",
+    "screen": "gameplay",
+    "tick": 98125,
+    "type": "state"
+   }
+  ],
+  "inputs": [
+   {
+    "device": "keyboard",
+    "key": "Enter",
+    "state": "hold",
+    "tick": 43537,
+    "type": "input"
+   },
+   {
+    "device": "keyboard",
+    "key": "Space",
+    "state": "hold",
+    "tick": 98125,
+    "type": "input"
+   }
+  ],
+  "score": [
+   {
+    "target": "score",
+    "tick": 1,
+    "type": "score",
+    "value": 0
+   }
+  ],
+  "summary_result": "ok",
+  "summary_final_state": null,
+  "summary_final_screen": "gameplay",
+  "summary_counters": {
+   "assets_status": "none",
+   "audio_bgm_started": 0,
+   "audio_blocks": 102399,
+   "audio_bus_bgm": 1.0,
+   "audio_bus_master": 1.0,
+   "audio_bus_sfx": 1.0,
+   "audio_bus_ui": 1.0,
+   "audio_bus_voice": 1.0,
+   "audio_cue_requests": 2,
+   "audio_frames": 4915152,
+   "audio_last_cue": "se/ClickButton",
+   "audio_last_status": "AssetUnavailable",
+   "audio_manifest": "loaded",
+   "audio_missing_assets": 2,
+   "audio_nonzero_blocks": 0,
+   "audio_one_shots": 0,
+   "audio_peak": 0.0,
+   "audio_voice_started": 0,
+   "audio_voices_finished": 0,
+   "audio_voices_started": 0,
+   "boot_active_language": "en",
+   "boot_error": "None",
+   "boot_error_detail": "-",
+   "boot_flow_persisted": 1,
+   "boot_phase": "Title",
+   "boot_save_writes": 2,
+   "boot_title_reached": 1,
+   "boot_trace_entries": 28,
+   "boot_trace_hash": "45c4ba98ec696c4f",
+   "cancels": 0,
+   "config_assets": "none",
+   "config_backend": "null",
+   "config_boot_flow": 1,
+   "config_data": "localization",
+   "config_dt": 0.001,
+   "config_framebuffer": "off",
+   "config_height": 90,
+   "config_save": "memory",
+   "config_script_frames": 102399,
+   "config_skip_boot_flow": 0,
+   "config_strict_assets": 0,
+   "config_system_language": "-",
+   "config_ticks": 102399,
+   "config_video_manifest": "none",
+   "config_width": 160,
+   "config_windowed": 0,
+   "confirms": 0,
+   "entered_gameplay": 1,
+   "final_stack": "gameplay",
+   "final_state": "gameplay",
+   "gameplay_ticks": 4275,
+   "last_title_action": "NewGame",
+   "last_ui_event": "-",
+   "opened_pause": 0,
+   "opened_settings": 0,
+   "pause_opens": 0,
+   "quit": 0,
+   "render_backend": "null",
+   "render_draw_calls": 5371940,
+   "render_framebuffer_height": 0,
+   "render_framebuffer_sha256": "-",
+   "render_framebuffer_width": 0,
+   "render_frames": 102399,
+   "render_height": 90,
+   "render_scene_frames": 102399,
+   "render_triangles": 10743880,
+   "render_width": 160,
+   "render_window_active": 0,
+   "render_window_events": 0,
+   "render_window_resizes": 0,
+   "render_windowed": 0,
+   "save_kind": "memory",
+   "save_last_detail": "-",
+   "save_loads": 1,
+   "save_refused_newer": 0,
+   "save_saves": 2,
+   "save_settings_found": 0,
+   "save_settings_parse_ok": 0,
+   "save_settings_recovered": 0,
+   "save_settings_unknown": 0,
+   "save_settings_written": 0,
+   "save_system_present": 0,
+   "save_system_version": 0,
+   "score": 0,
+   "settings_opens": 0,
+   "ticks_requested": 102399,
+   "ticks_run": 102399,
+   "title_actions": 1,
+   "video_checked": 0,
+   "video_ok": 0,
+   "video_sha256": "-",
+   "video_videos": 0
+  }
+ },
+ "host_first_frame": {
+  "command_flags": "--ticks 1 --backend software --width 960 --height 540 --framebuffer <ppm> --jsonl-trace <jsonl> --trace <txt> --perf --telemetry-file <log> --log-level info",
+  "hashes": {
+   "tick1.jsonl": {
+    "sha256": "88e67e477053d7ba1187223146bf6b28e71dd6137d2ee3f157321ed3bdfb8fe4",
+    "bytes": 2775
+   },
+   "tick1.txt": {
+    "sha256": "0adc62ac999f42e51dea7b3b090b04ee5d97e00a9b4a91cbebb37687616d6004",
+    "bytes": 2022
+   },
+   "tick1.telemetry.log": {
+    "sha256": "ad6c610492903e0076e3a668d40c71de453c9458230786a92d7a917c1b00cd89",
+    "bytes": 5922
+   },
+   "tick1.ppm": {
+    "sha256": "f7b150055fbaba640131a48adddb151663ecdb59d50fc6e7f32594c46825b51a",
+    "bytes": 1555215
+   }
+  },
+  "trace_summary_lines": [
+   "dg_runtime_trace_v1",
+   "config ticks=1 dt=0.016666667 backend=software width=960 height=540 windowed=0 script_frames=0 data=localization assets=none save=memory boot_flow=1 skip_boot_flow=0 system_language=- strict_assets=0 video_manifest=none framebuffer=requested",
+   "tick=000001 state=loading stack=loading phase=Loading input=- pushes=0 events=0 transitions=2 score=0 action=- audio_frames=800 audio_nz=0 audio_blocks=1 draws=38 tris=76 rects=7 textq=31",
+   "boot 1|1|enter|boot_checks",
+   "boot 2|1|load_system_data|boot_checks|not_found_defaults",
+   "boot 3|1|online_init|boot_checks|skipped_offline",
+   "boot 4|1|gate|boot_checks|boot_flow=play language_select=show splash=skip",
+   "boot 5|1|exit|boot_checks",
+   "boot 6|1|enter|loading",
+   "summary ticks_run=1 ticks_requested=1 quit=0 final_state=loading final_stack=loading score=0 confirms=0 cancels=0 gameplay_ticks=0 pause_opens=0 settings_opens=0 title_actions=0 last_title_action=none entered_gameplay=0 opened_pause=0 opened_settings=0 last_ui_event=- boot_phase=Loading boot_title_reached=0 boot_flow_persisted=0 boot_save_writes=0 boot_active_language=en boot_trace_hash=d5cc1ad1be185069 boot_trace_entries=6 boot_error=None boot_error_detail=-",
+   "summary_audio blocks=1 nonzero_blocks=0 frames=800 one_shots=0 voices_started=0 voices_finished=0 peak=0.0000 manifest=loaded cue_requests=0 missing_assets=0 bgm_started=0 voice_started=0 last_cue=- last_status=- bus_master=1.0000 bus_bgm=1.0000 bus_sfx=1.0000 bus_voice=1.0000 bus_ui=1.0000",
+   "summary_render backend=software width=960 height=540 frames=1 draw_calls=38 triangles=76 scene_frames=1 framebuffer_sha256=6085683dcacf08c27dc66c5d83ab8ca90421eafd234bfcadc07855ee523c5bc5 framebuffer_width=960 framebuffer_height=540 windowed=0 window_active=0 window_events=0 window_resizes=0",
+   "summary_save kind=memory loads=1 saves=0 system_present=0 system_version=0 refused_newer=0 settings_found=0 settings_parse_ok=0 settings_recovered=0 settings_written=0 settings_unknown=0 last_detail=-",
+   "summary_video checked=0 ok=0 videos=0 sha256=-"
+  ],
+  "jsonl_summary": {
+   "audio": {
+    "blocks": 1,
+    "frames": 800,
+    "nonzero_blocks": 0,
+    "one_shots": 0,
+    "peak": 0,
+    "voices_finished": 0,
+    "voices_started": 0
+   },
+   "boot": {
+    "active_language": "en",
+    "error_code": "None",
+    "error_detail": "",
+    "flow_persisted": false,
+    "phase": "Loading",
+    "save_writes": 0,
+    "title_reached": false,
+    "trace_entries": 6,
+    "trace_hash": "d5cc1ad1be185069"
+   },
+   "counts": {
+    "cancels": 0,
+    "confirms": 0,
+    "gameplay_ticks": 0,
+    "pause_opens": 0,
+    "settings_opens": 0,
+    "title_actions": 0
+   },
+   "entered_gameplay": false,
+   "final_stack": "loading",
+   "final_state": "loading",
+   "hashes": {
+    "boot_trace_hash": "d5cc1ad1be185069",
+    "framebuffer_sha256": "6085683dcacf08c27dc66c5d83ab8ca90421eafd234bfcadc07855ee523c5bc5",
+    "trace_text_sha256": "0adc62ac999f42e51dea7b3b090b04ee5d97e00a9b4a91cbebb37687616d6004"
+   },
+   "last_title_action": "none",
+   "last_ui_event": "-",
+   "opened_pause": false,
+   "opened_settings": false,
+   "quit": false,
+   "record_counts": {
+    "header": 1,
+    "input": 1,
+    "screen": 2,
+    "state_transition": 2,
+    "summary": 1
+   },
+   "records_total": 7,
+   "render": {
+    "backend": "software",
+    "draw_calls": 38,
+    "framebuffer_height": 540,
+    "framebuffer_sha256": "6085683dcacf08c27dc66c5d83ab8ca90421eafd234bfcadc07855ee523c5bc5",
+    "framebuffer_width": 960,
+    "frames": 1,
+    "height": 540,
+    "scene_frames": 1,
+    "triangles": 76,
+    "width": 960
+   },
+   "rng_draws": 0,
+   "save": {
+    "kind": "memory",
+    "last_detail": "",
+    "loads": 1,
+    "saves": 0
+   },
+   "schema": "dg-parity-trace-v1",
+   "score": 0,
+   "seq": 6,
+   "tick": 1,
+   "ticks_requested": 1,
+   "ticks_run": 1,
+   "type": "summary",
+   "video": {
+    "manifest_checked": false,
+    "manifest_ok": false,
+    "manifest_sha256": "",
+    "videos": 0
+   }
+  },
+  "jsonl_state_transitions": [
+   {
+    "depth_after": 1,
+    "depth_before": 0,
+    "kind": "push",
+    "rejected": false,
+    "replaced": "-",
+    "schema": "dg-parity-trace-v1",
+    "seq": 2,
+    "stack": [
+     "boot_checks"
+    ],
+    "state": "boot_checks",
+    "tick": 1,
+    "top": "boot_checks",
+    "type": "state_transition"
+   },
+   {
+    "depth_after": 1,
+    "depth_before": 1,
+    "kind": "replace",
+    "rejected": false,
+    "replaced": "boot_checks",
+    "schema": "dg-parity-trace-v1",
+    "seq": 4,
+    "stack": [
+     "loading"
+    ],
+    "state": "loading",
+    "tick": 1,
+    "top": "loading",
+    "type": "state_transition"
+   }
+  ],
+  "telemetry_key_lines": [
+   "2027-01-01T02:32:50Z [INFO ] telemetry: MILESTONE name=process_start seq=1 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0",
+   "2027-01-01T02:32:50Z [INFO ] telemetry: MILESTONE name=platform_ready seq=2 t_ms=0 delta_ms=0 frames=0 mem_total_bytes=0 over_budget=0",
+   "2027-01-01T02:32:50Z [INFO ] perf: PERF_SESSION schema=dg.perf.session/1 workload=runtime-session target=host backend=software width=960 height=540 profile=base_ps4_8gb console_memory_total_bytes=8589934592 game_pool_bytes=5368709120 frame_budget_ms=16.667 frame_hard_cap_ms=33.333",
+   "2027-01-01T02:32:50Z [INFO ] perf: PERF_FRAME frame=1 total_ms=5.871 input_ms=0.058 update_ms=0.069 ui_ms=0.000 render_ms=5.704 present_ms=0.000 audio_ms=0.026 stream_ms=0.000 draws=38 tris=76 verts=228 tex_binds=0 tex_switches=0 pipe_switches=0 rt_switches=0 over_target=0 over_cap=0",
+   "2027-01-01T02:32:50Z [INFO ] perf: PERF_MEMORY_TOTAL profile=base_ps4_8gb current_bytes=2073600 peak_bytes=2073600 target_bytes=1753219072 cap_bytes=2483027968 video_active=0 over_target=0 over_cap=0 process_rss_bytes=49086464 process_rss_peak_bytes=50094080 process_rss_available=1",
+   "2027-01-01T02:32:50Z [INFO ] perf: PERF_BUDGET profile=base_ps4_8gb frames=1 ok=1 warnings=1 failures=0 frame_over_budget=0 frame_over_hard_cap=0 stage_over_target=1 stage_over_cap=0 draw_over_target=0 draw_over_cap=0 tex_switch_over_target=0 tex_switch_over_cap=0 mem_over_target=0 mem_over_cap=0 load_over_target=0 load_over_cap=0 process_rss_peak_bytes=50094080 process_rss_available=1",
+   "2027-01-01T02:32:50Z [INFO ] telemetry: MILESTONE name=startup_complete seq=3 t_ms=330 delta_ms=330 frames=1 mem_total_bytes=2073600 over_budget=0"
+  ],
+  "framebuffer_stats": {
+   "width": 960,
+   "height": 540,
+   "maxval": 255,
+   "file_bytes": 1555215,
+   "file_sha256": "f7b150055fbaba640131a48adddb151663ecdb59d50fc6e7f32594c46825b51a",
+   "pixels": 518400,
+   "mean_rgb": [
+    22.615,
+    37.915,
+    37.212
+   ],
+   "mean_luma_bt709": 34.612,
+   "nonzero_pixels": 518400,
+   "unique_colors": 514,
+   "top_colors": [
+    {
+     "rgb": [
+      10,
+      15,
+      21
+     ],
+     "pixels": 256986,
+     "fraction": 0.49573
+    },
+    {
+     "rgb": [
+      15,
+      24,
+      25
+     ],
+     "pixels": 203792,
+     "fraction": 0.39312
+    },
+    {
+     "rgb": [
+      110,
+      200,
+      160
+     ],
+     "pixels": 44498,
+     "fraction": 0.08584
+    },
+    {
+     "rgb": [
+      75,
+      134,
+      110
+     ],
+     "pixels": 5761,
+     "fraction": 0.01111
+    },
+    {
+     "rgb": [
+      96,
+      175,
+      141
+     ],
+     "pixels": 5735,
+     "fraction": 0.01106
+    }
+   ]
+  }
+ },
+ "ps4_entry_flow_tests": {
+  "entry_real_flow": {
+   "source": "entry/entry_real_flow_telemetry.log",
+   "sha256": "52197af54490d1a1616d3c5ad039ba13121db4e0068ce10714c09dc47f5c045c",
+   "bytes": 1730,
+   "lines": [
+    "2027-01-01T02:32:50Z [INFO ] telemetry: STATE seq=1 name=boot prev=none trigger=boot_flow detail=start frame=0 elapsed_ms=1 dwell_ms=0 visits=1 coverage=1/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=2 name=title prev=boot trigger=boot_title_reached detail=WB_Title frame=0 elapsed_ms=2 dwell_ms=1 visits=1 coverage=2/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=3 name=menu prev=title trigger=title_new_game detail=title frame=1 elapsed_ms=3 dwell_ms=1 visits=1 coverage=3/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=4 name=bar prev=menu trigger=launch_gameplay detail=main_game frame=2 elapsed_ms=4 dwell_ms=1 visits=1 coverage=4/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=5 name=search prev=bar trigger=open_search detail=search_mode frame=3 elapsed_ms=5 dwell_ms=1 visits=1 coverage=5/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=6 name=result prev=search trigger=search_result_win detail=win frame=4 elapsed_ms=6 dwell_ms=1 visits=1 coverage=6/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=7 name=pause prev=result trigger=pause_game detail=game_menu frame=5 elapsed_ms=7 dwell_ms=1 visits=1 coverage=7/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=8 name=settings prev=pause trigger=open_settings detail=settings_basic frame=6 elapsed_ms=8 dwell_ms=1 visits=1 coverage=8/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=9 name=save_load prev=settings trigger=open_save_load detail=profile_roundtrip frame=7 elapsed_ms=9 dwell_ms=1 visits=1 coverage=9/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE_SUMMARY transitions=9 coverage=9/9 missing=none current=save_load frame=8 elapsed_ms=10 visits=boot:1,title:1,menu:1,bar:1,search:1,result:1,pause:1,settings:1,save_load:1"
+   ]
+  },
+  "runtime_entry_flow": {
+   "source": "entry/runtime_entry_flow_telemetry.log",
+   "sha256": "73375906581a041187ca0c57debdb9e7157e5b7ac2ec469afeb1ab48b239756b",
+   "bytes": 1756,
+   "lines": [
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=1 name=boot prev=none trigger=boot_flow detail=start frame=0 elapsed_ms=416 dwell_ms=0 visits=1 coverage=1/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=2 name=title prev=boot trigger=boot_title_reached detail=WB_Title frame=0 elapsed_ms=681 dwell_ms=265 visits=1 coverage=2/9",
+    "2027-01-01T02:32:51Z [INFO ] telemetry: STATE seq=3 name=menu prev=title trigger=title_new_game detail=title frame=1 elapsed_ms=681 dwell_ms=0 visits=1 coverage=3/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE seq=4 name=bar prev=menu trigger=launch_gameplay detail=main_game frame=2 elapsed_ms=715 dwell_ms=33 visits=1 coverage=4/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE seq=5 name=search prev=bar trigger=open_search detail=search_mode frame=3 elapsed_ms=725 dwell_ms=10 visits=1 coverage=5/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE seq=6 name=result prev=search trigger=search_result_win detail=win frame=4 elapsed_ms=729 dwell_ms=3 visits=1 coverage=6/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE seq=7 name=pause prev=result trigger=pause_game detail=game_menu frame=5 elapsed_ms=758 dwell_ms=28 visits=1 coverage=7/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE seq=8 name=settings prev=pause trigger=open_settings detail=settings_basic frame=6 elapsed_ms=782 dwell_ms=24 visits=1 coverage=8/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE seq=9 name=save_load prev=settings trigger=open_save_load detail=profile_roundtrip frame=7 elapsed_ms=815 dwell_ms=32 visits=1 coverage=9/9",
+    "2027-01-01T02:32:52Z [INFO ] telemetry: STATE_SUMMARY transitions=9 coverage=9/9 missing=none current=save_load frame=9 elapsed_ms=844 visits=boot:1,title:1,menu:1,bar:1,search:1,result:1,pause:1,settings:1,save_load:1"
+   ]
+  }
+ }
+}
