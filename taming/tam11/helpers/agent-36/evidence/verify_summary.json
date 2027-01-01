@@ -1,0 +1,162 @@
+{
+ "agent": "agent-36",
+ "task": "tam11",
+ "role": "helper",
+ "verified_at_utc": "2027-01-01T06:15:20Z",
+ "owner_tip": "origin/agent-18/tam11 @ 5478b0fcec6db6ca043245b73aa30b001ff7bfc8",
+ "recovered_dll_sha256": "2B28D3016B0C2FDFA91C6BE8B4D6A93BD07C0222724F1FC929C0A7995C6C3F8D",
+ "baseline": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226
+ },
+ "standalone_posechangetalk": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13958,
+  "files_with_errors": 138,
+  "files_zero_error": 250,
+  "files_zero_error_zero_markers": 227
+ },
+ "standalone_versionlabel": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13936,
+  "files_with_errors": 138,
+  "files_zero_error": 250,
+  "files_zero_error_zero_markers": 227
+ },
+ "combo10_owner_5478b0fc": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13762,
+  "files_with_errors": 131,
+  "files_zero_error": 257,
+  "files_zero_error_zero_markers": 235
+ },
+ "combo10_owner_plus_a52_toweloffer_cleanup": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13762,
+  "files_with_errors": 131,
+  "files_zero_error": 257,
+  "files_zero_error_zero_markers": 235
+ },
+ "a10_unpushed_snapshot_plus_owner8": {
+  "sources": 388,
+  "refs": 167,
+  "errors": 13926,
+  "files_with_errors": 137,
+  "files_zero_error": 251,
+  "files_zero_error_zero_markers": 228
+ },
+ "regressions_combo10": [],
+ "marker_regressions_combo10": [],
+ "regressions_combo10_a52patch": [],
+ "marker_regressions_combo10_a52patch": [],
+ "targets": [
+  {
+   "file": "GambleRoulette.cs",
+   "bytes": 5258,
+   "sha256": "918f6f655bbf10723a49b54c3b79e63c46decc58ed7c587636c7199cd926a3cd",
+   "matches_owner_manifest": true,
+   "baseline_errors": 2,
+   "after_errors": 0,
+   "baseline_markers": 20,
+   "after_markers": 0
+  },
+  {
+   "file": "LockerMiniGame/LockerHotspot.cs",
+   "bytes": 1465,
+   "sha256": "cbbec6b15d00e7f492fe26c9793cb58bb6692a1b6816d9b8102cd100be8b902c",
+   "matches_owner_manifest": true,
+   "baseline_errors": 0,
+   "after_errors": 0,
+   "baseline_markers": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "LockerMiniGame/LockerCutscene.cs",
+   "bytes": 23101,
+   "sha256": "928e6f47051d1bb805edd78b36844173025c0c46d0b10447923233ce14402cab",
+   "matches_owner_manifest": true,
+   "baseline_errors": 32,
+   "after_errors": 0,
+   "baseline_markers": 127,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/TouchMenuBuilder.cs",
+   "bytes": 3427,
+   "sha256": "db6f30c61d4706af80a772000aca68b5b7dee67afd2839cc30569c0ac4c280f6",
+   "matches_owner_manifest": true,
+   "baseline_errors": 2,
+   "after_errors": 0,
+   "baseline_markers": 8,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/UI/HeartGauge.cs",
+   "bytes": 3327,
+   "sha256": "9558028946052556b35d62cb6bdf8edb0a043d04a2d05150808937db46bdceb0",
+   "matches_owner_manifest": true,
+   "baseline_errors": 1,
+   "after_errors": 0,
+   "baseline_markers": 12,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/UI/StatusHeartsUI.cs",
+   "bytes": 6871,
+   "sha256": "e2ec6b83191468886b0e5d2a768c9726e8a235b147ce938e4655db0b4db97862",
+   "matches_owner_manifest": true,
+   "baseline_errors": 0,
+   "after_errors": 0,
+   "baseline_markers": 40,
+   "after_markers": 0
+  },
+  {
+   "file": "WRMY/Lobby/HintTooltip.cs",
+   "bytes": 6704,
+   "sha256": "88eb6145067c3d0b099a08ca63271b60cf295a3bc5884606bceda365c43f18ce",
+   "matches_owner_manifest": true,
+   "baseline_errors": 75,
+   "after_errors": 0,
+   "baseline_markers": 167,
+   "after_markers": 0
+  },
+  {
+   "file": "WRMY/Lobby/LobbyEasterEggs.cs",
+   "bytes": 17892,
+   "sha256": "0a0edadf6f5785c5016661bec1f63f56caa7e24f35aee25a45041c6af7c665a1",
+   "matches_owner_manifest": true,
+   "baseline_errors": 52,
+   "after_errors": 0,
+   "baseline_markers": 119,
+   "after_markers": 0
+  },
+  {
+   "file": "WRMY/VersionLabel.cs",
+   "bytes": 8080,
+   "sha256": "e4aeef7de80d23cdb2dbf12b8c3f5e73da0b4a875208cf2f560c73463f069989",
+   "matches_owner_manifest": true,
+   "baseline_errors": 32,
+   "after_errors": 0,
+   "baseline_markers": 47,
+   "after_markers": 0
+  },
+  {
+   "file": "PoseChangeTalk.cs",
+   "bytes": 10680,
+   "sha256": "8c739cea804373c325ac69814e4edb5462c7881db72e24c5f202d74364eaa75f",
+   "matches_owner_manifest": true,
+   "baseline_errors": 10,
+   "after_errors": 0,
+   "baseline_markers": 53,
+   "after_markers": 0
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+C:\taming\tools\check_a36.py:7: SyntaxWarning: invalid escape sequence '\c'
+  Copies C:\taming\combined -> C:\taming\out_<tag>, overlays mapped files,
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13762, "files_with_errors": 131, "files_zero_error": 257, "files_zero_error_zero_markers": 235}
+top codes: [('CS0030', 7885), ('CS1061', 1567), ('CS0019', 1361), ('CS0266', 863), ('CS0037', 797), ('CS0029', 354), ('CS1503', 322), ('CS0023', 229), ('CS1510', 79), ('CS1950', 43), ('CS1678', 32), ('CS1661', 29)]
+--- baseline: 13968 139 249 226
+--- after   : 13762 131 257 235
+--- mapped files (err/markers before -> after)
+  GambleRoulette.cs: errors 2->0  markers 20->0
+  LockerMiniGame/LockerCutscene.cs: errors 32->0  markers 127->0
+  LockerMiniGame/LockerHotspot.cs: errors 0->0  markers 0->0
+  Reception/Controllers/TouchMenuBuilder.cs: errors 2->0  markers 8->0
+  Reception/UI/HeartGauge.cs: errors 1->0  markers 12->0
+  Reception/UI/StatusHeartsUI.cs: errors 0->0  markers 40->0
+  WRMY/Lobby/HintTooltip.cs: errors 75->0  markers 167->0
+  WRMY/Lobby/LobbyEasterEggs.cs: errors 52->0  markers 119->0
+  PoseChangeTalk.cs: errors 10->0  markers 53->0
+  WRMY/VersionLabel.cs: errors 32->0  markers 47->0
+--- regressions (errors increased vs base): 0 []
+--- marker regressions (count increased): 0 []
+--- files whose error count changed: 8
+    GambleRoulette.cs: 2->0
+    LockerMiniGame/LockerCutscene.cs: 32->0
+    PoseChangeTalk.cs: 10->0
+    Reception/Controllers/TouchMenuBuilder.cs: 2->0
+    Reception/UI/HeartGauge.cs: 1->0
+    WRMY/Lobby/HintTooltip.cs: 75->0
+    WRMY/Lobby/LobbyEasterEggs.cs: 52->0
+    WRMY/VersionLabel.cs: 32->0
+--- total error delta: -206
+--- error/warning lines for ['GambleRoulette.cs', 'LockerCutscene.cs', 'LockerHotspot.cs', 'TouchMenuBuilder.cs', 'HeartGauge.cs', 'StatusHeartsUI.cs', 'HintTooltip.cs', 'LobbyEasterEggs.cs', 'PoseChangeTalk.cs', 'VersionLabel.cs']
+  NONE

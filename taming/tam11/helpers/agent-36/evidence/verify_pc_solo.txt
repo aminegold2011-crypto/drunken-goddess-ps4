@@ -1,0 +1,15 @@
+C:\taming\tools\check_a36.py:7: SyntaxWarning: invalid escape sequence '\c'
+  Copies C:\taming\combined -> C:\taming\out_<tag>, overlays mapped files,
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13958, "files_with_errors": 138, "files_zero_error": 250, "files_zero_error_zero_markers": 227}
+top codes: [('CS0030', 8028), ('CS1061', 1571), ('CS0019', 1381), ('CS0266', 874), ('CS0037', 798), ('CS0029', 360), ('CS1503', 322), ('CS0023', 233), ('CS1510', 82), ('CS1950', 43), ('CS1678', 32), ('CS1661', 29)]
+--- baseline: 13968 139 249 226
+--- after   : 13958 138 250 227
+--- mapped files (err/markers before -> after)
+  PoseChangeTalk.cs: errors 10->0  markers 53->0
+--- regressions (errors increased vs base): 0 []
+--- marker regressions (count increased): 0 []
+--- files whose error count changed: 1
+    PoseChangeTalk.cs: 10->0
+--- total error delta: -10
+--- error/warning lines for ['PoseChangeTalk.cs']
+  NONE
