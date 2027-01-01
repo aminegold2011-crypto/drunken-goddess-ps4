@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-8",
   "branch": "agent-8/session-log",
-  "latest": "20270101T002357Z-sesd3181",
-  "updated_at": "2027-01-01T00:23:58Z",
+  "latest": "20270101T005525Z-sesd315c",
+  "updated_at": "2027-01-01T00:55:26Z",
   "seasons": [
     {
       "id": "20261231T134205Z-sesd33aa",
@@ -32,6 +32,20 @@
       "json": "history/20270101T002357Z-sesd3181.json",
       "md_bytes": 1180317,
       "json_bytes": 1262782
+    },
+    {
+      "id": "20270101T005525Z-sesd315c",
+      "archived_at": "2027-01-01T00:55:25Z",
+      "session_id": "ses_d315c629effeLINznRtOeVK6Ri",
+      "title": "DG p93 PS4 crash fix",
+      "reason": "task_complete:p93",
+      "run_id": "53056519757",
+      "session_updated": "2027-01-01T00:54:35Z",
+      "message_count": 120,
+      "md": "history/20270101T005525Z-sesd315c.md",
+      "json": "history/20270101T005525Z-sesd315c.json",
+      "md_bytes": 750156,
+      "json_bytes": 803024
     }
   ]
 }
