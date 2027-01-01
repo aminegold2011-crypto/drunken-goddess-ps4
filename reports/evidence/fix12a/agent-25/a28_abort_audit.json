@@ -3,7 +3,7 @@
     {
       "name": "BustBothState_call_found",
       "ok": true,
-      "detail": "1 ctx.run_script call(s) with CS_Battle_Draw at lines [2772]"
+      "detail": "1 ctx.run_script call(s) with CS_Battle_Draw at lines [2934]"
     },
     {
       "name": "BustBothState_async_true",
@@ -23,7 +23,7 @@
     {
       "name": "BustBothState_abort_lambda_present",
       "ok": true,
-      "detail": "offset=166883"
+      "detail": "offset=174507"
     },
     {
       "name": "BustBothState_abort_lambda_no_continuation",
@@ -43,7 +43,7 @@
     {
       "name": "BustBothState_completion_lambda_present",
       "ok": true,
-      "detail": "body_offset=164204"
+      "detail": "body_offset=171828"
     },
     {
       "name": "BustBothState_completion_lambda_real_work",
@@ -58,7 +58,7 @@
     {
       "name": "BustBothState_completion_continuation_real_work",
       "ok": true,
-      "detail": "continuation (offset=165702) tokens missing=[]"
+      "detail": "continuation (offset=173326) tokens missing=[]"
     },
     {
       "name": "BustBothState_completion_continuation_not_abort",
@@ -68,7 +68,7 @@
     {
       "name": "BustBartenderState_call_found",
       "ok": true,
-      "detail": "1 ctx.run_script call(s) with script_id at lines [2673]"
+      "detail": "1 ctx.run_script call(s) with script_id at lines [2835]"
     },
     {
       "name": "BustBartenderState_async_true",
@@ -88,7 +88,7 @@
     {
       "name": "BustBartenderState_abort_lambda_present",
       "ok": true,
-      "detail": "offset=161449"
+      "detail": "offset=169073"
     },
     {
       "name": "BustBartenderState_abort_lambda_no_continuation",
@@ -108,7 +108,7 @@
     {
       "name": "BustBartenderState_completion_lambda_present",
       "ok": true,
-      "detail": "body_offset=158962"
+      "detail": "body_offset=166586"
     },
     {
       "name": "BustBartenderState_completion_lambda_real_work",
@@ -123,7 +123,7 @@
     {
       "name": "BustBartenderState_completion_continuation_real_work",
       "ok": true,
-      "detail": "continuation (offset=159671) tokens missing=[]"
+      "detail": "continuation (offset=167295) tokens missing=[]"
     },
     {
       "name": "BustBartenderState_completion_continuation_not_abort",
@@ -153,7 +153,7 @@
     {
       "name": "bust_player_event020_call_found",
       "ok": true,
-      "detail": "1 ctx.run_script call(s) with CS_EVENT_020_00 at lines [2200]"
+      "detail": "1 ctx.run_script call(s) with CS_EVENT_020_00 at lines [2358]"
     },
     {
       "name": "bust_player_event020_callbacks",
@@ -168,7 +168,7 @@
     {
       "name": "bust_player_lose_call_found",
       "ok": true,
-      "detail": "1 ctx.run_script call(s) with CS_Battle_Lose at lines [2219]"
+      "detail": "1 ctx.run_script call(s) with CS_Battle_Lose at lines [2377]"
     },
     {
       "name": "bust_player_lose_callbacks",
@@ -183,12 +183,12 @@
     {
       "name": "gameover_call_found",
       "ok": true,
-      "detail": "1 ctx.run_script call(s) with CS_Battle_GameOver at lines [2825]"
+      "detail": "1 ctx.run_script call(s) with CS_Battle_GameOver at lines [3150]"
     },
     {
       "name": "gameover_callbacks_shared_completion",
       "ok": true,
-      "detail": "complete=on_done aborted=on_done (Kismet all callbacks -> @508)"
+      "detail": "complete=on_done aborted=on_done failed=on_done (Kismet all callbacks -> @508; argc=6)"
     },
     {
       "name": "gameover_completion_real_work",
@@ -198,7 +198,7 @@
     {
       "name": "map_entry_plan_script_call_found",
       "ok": true,
-      "detail": "calls=1 at lines [1249]"
+      "detail": "calls=1 at lines [1402]"
     },
     {
       "name": "map_entry_completion_real_work",
@@ -230,7 +230,7 @@
   "total": 45,
   "callable_run_script_sites": [
     {
-      "line": 1249,
+      "line": 1402,
       "class": "MapEntryState",
       "n_args": 3,
       "script": "plan.script",
@@ -241,7 +241,7 @@
       "classification": "complete=clear bStartNewGame (real progress mutation)"
     },
     {
-      "line": 2200,
+      "line": 2358,
       "class": "BustPlayerState",
       "n_args": 6,
       "script": "\"CS_EVENT_020_00\"",
@@ -252,7 +252,7 @@
       "classification": "abort/complete=GameOver T23; failed=Kismet no-op @41"
     },
     {
-      "line": 2219,
+      "line": 2377,
       "class": "BustPlayerState",
       "n_args": 6,
       "script": "\"CS_Battle_Lose\"",
@@ -263,7 +263,7 @@
       "classification": "abort=Kismet no-op @383; complete/failed=EndAbility @368"
     },
     {
-      "line": 2673,
+      "line": 2835,
       "class": "BustBartenderState",
       "n_args": 7,
       "script": "script_id",
@@ -274,7 +274,7 @@
       "classification": "abort=Kismet-noop-stub(store Instance + PopExecutionFlow); complete=decoded commands+Turn.End+T26"
     },
     {
-      "line": 2772,
+      "line": 2934,
       "class": "BustBothState",
       "n_args": 7,
       "script": "\"CS_Battle_Draw\"",
@@ -285,15 +285,15 @@
       "classification": "abort=Kismet-noop-stub(store Instance + K2_EndAbility @10); complete=decoded commands+restart"
     },
     {
-      "line": 2825,
+      "line": 3150,
       "class": "GameOverState",
-      "n_args": 5,
+      "n_args": 6,
       "script": "\"CS_Battle_GameOver\"",
       "complete": "on_done",
       "aborted": "on_done",
-      "failed": "",
+      "failed": "on_done",
       "executed": "",
-      "classification": "abort/complete=shared @508 completion block"
+      "classification": "abort/complete/failed=shared @508 completion block"
     }
   ],
   "decoded_scripts": [
