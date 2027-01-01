@@ -1,0 +1,74 @@
+{
+ "original_dir": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK",
+ "original": {
+  "exe": {
+   "bytes": 151393064,
+   "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "pak": {
+   "bytes": 592471391,
+   "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+  },
+  "ucas": {
+   "bytes": 390163568,
+   "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+  },
+  "utoc": {
+   "bytes": 849459,
+   "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+  }
+ },
+ "original_boot_anchor_strings": {
+  "utoc_Boot.umap": 1,
+  "utoc_CS_Title_NewGame": 1,
+  "utoc_T_PRERENDER_OP_EN": 1,
+  "utoc_T_EVENT_010_090": 1,
+  "pak_T_PRERENDER_OP_EN": 1
+ },
+ "movies": {
+  "video_inventory_count": 85,
+  "original_pak_bytes_match_sha256": 85,
+  "original_pak_mismatch": [],
+  "original_pak_total_bytes_read": 484012981,
+  "video_inventory_vs_uniform720_manifest_input_match": 85,
+  "shipped_movie_copies_bytes_match_manifest_output": 170,
+  "shipped_movie_copies_expected": 170,
+  "shipped_movie_bytes_checked": 236772738,
+  "manifest_summary": {
+   "inputs": 85,
+   "outputs": 85,
+   "passed": 85,
+   "failed": 0,
+   "actions": {
+    "transcode": 85
+   },
+   "escalated": 0,
+   "input_audio_tracks": 84,
+   "input_bytes": 484012981,
+   "output_bytes": 118386369,
+   "output_ratio": 0.244593,
+   "input_duration_seconds": 354.18329,
+   "output_duration_seconds": 354.183332,
+   "output_resolutions": {
+    "1280x720": 85
+   },
+   "output_video_profiles": {
+    "High@L4.0": 85
+   },
+   "checks": {
+    "probe_ok": 85,
+    "faststart_ok": 85,
+    "decode_ok": 85,
+    "frames_ok": 85,
+    "fps_ok": 85,
+    "duration_ok": 85,
+    "audio_ok": 85,
+    "no_ctts_ok": 85
+   },
+   "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+   "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+   "wall_seconds": 14.341
+  }
+ },
+ "innovative_note": "Original pak bytes at video_inventory data_offset/data_size (85 entries) hash to video_inventory sha256; that sha256 equals uniform720 manifest input sha256; manifest output sha256/bytes equal both shipped copies (movies/ and assets/video/) of all 85 transcoded 1280x720 movies."
+}

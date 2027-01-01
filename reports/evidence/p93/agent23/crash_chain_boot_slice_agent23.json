@@ -1,0 +1,167 @@
+{
+  "cases": [
+    {
+      "case": "full_uroot",
+      "exit": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "error_code": "",
+      "error": "",
+      "error_detail": "",
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=2",
+        "error_code=",
+        "error="
+      ]
+    },
+    {
+      "case": "minus_3_boot_files",
+      "exit": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "error_detail": "missing asset: Boot.umap",
+      "trace_hash": "8aa089cfd8f274bd",
+      "trace_lines": 9,
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "trace_file_sha256": "2d19630483d0700adc43689d5e7ee6f3a7e31b086e713eb62c7e99bcbbb2f3dd",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=",
+        "logo_played=false",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=AssetMissing",
+        "error=AssetMissing: missing asset: Boot.umap"
+      ]
+    },
+    {
+      "case": "plus_blueprint_probe",
+      "exit": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 1,
+      "error_code": "AssetMissing",
+      "error": "AssetMissing: missing asset: CS_Title_NewGame",
+      "error_detail": "missing asset: CS_Title_NewGame",
+      "trace_hash": "7a16c07247bdba74",
+      "trace_lines": 9,
+      "assets_loaded": 0,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "error"
+      ],
+      "trace_file_sha256": "ca531ebf58d8708f4dbdcd459c6b49cc5a41e9b90d46ed1f8192038065714bfb",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=",
+        "logo_played=false",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=AssetMissing",
+        "error=AssetMissing: missing asset: CS_Title_NewGame"
+      ]
+    },
+    {
+      "case": "plus_title_json",
+      "exit": 1,
+      "ok": false,
+      "reached_title": false,
+      "final_phase": "error",
+      "ticks": 48,
+      "error_code": "MediaPlaybackFailed",
+      "error": "MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a23/work/crash_ctrl/plus_blueprint_title/analysis/video/video_inventory.json",
+      "error_detail": "logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a23/work/crash_ctrl/plus_blueprint_title/analysis/video/video_inventory.json",
+      "trace_hash": "7bc2d5531429033a",
+      "trace_lines": 26,
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "error"
+      ],
+      "trace_file_sha256": "13389ae2d33b99e0fa97e69003366ce5b43db1322d792b5cff696ca0e4adb23d",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=0",
+        "error_code=MediaPlaybackFailed",
+        "error=MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a23/work/crash_ctrl/plus_blueprint_title/analysis/video/video_inventory.json"
+      ]
+    },
+    {
+      "case": "restored_all_3_boot_files",
+      "exit": 0,
+      "ok": true,
+      "reached_title": true,
+      "final_phase": "title",
+      "ticks": 2482,
+      "error_code": "",
+      "error": "",
+      "error_detail": "",
+      "trace_hash": "f476557f2ade1144",
+      "trace_lines": 35,
+      "assets_loaded": 12,
+      "assets_total": 12,
+      "entered_states": [
+        "boot_checks",
+        "loading",
+        "boot_notice",
+        "boot_logo",
+        "language_select",
+        "title"
+      ],
+      "trace_file_sha256": "1e64558cd25f5af6f90db85abdf7d3ffce87bbeb86bb0389eb79fe8e33e70ffb",
+      "stdout_tail": [
+        "ui_language=en",
+        "logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4",
+        "logo_played=true",
+        "save_mode=persistence",
+        "save_recovered=false",
+        "save_writes=2",
+        "error_code=",
+        "error="
+      ]
+    }
+  ]
+}

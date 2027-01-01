@@ -1,0 +1,118 @@
+{
+ "agent": "agent-23",
+ "task": "p93",
+ "slice": "P93-06 FINAL GNM-ON ELF + SHADER INTEGRATION / ELF-crash-fix verification of final v2.1",
+ "build": "independent local rebuild on agent-23 with fixed a1b86d9f ELF, ef7b95f4 tree + a30 packaging scripts, bundle-uniform720-v2, 370f53cf manifest, 7 shaders, 313-entry extra list (321 staged extras), split=0",
+ "pkg": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "ef46de0348d2bfc944677f74f1bf0444035d00765e466e35333711dff3f99be9",
+  "magic": "7f434e54"
+ },
+ "elf": {
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "bytes": 8561560,
+  "path": "C:\\dgps4-a23\\work\\elfs\\fixed_a1b86d9f.elf"
+ },
+ "eboot": {
+  "sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6",
+  "bytes": 6904240
+ },
+ "oelf": {
+  "sha256": "b31df277504081fd350b4ce44a86f08a078adece1483f0747db3c7c73f5fcd9a",
+  "bytes": 8797320
+ },
+ "build_info": {
+  "packaging": "ok",
+  "report_status": "ok",
+  "render_ps4_gnm": "ON",
+  "package_mode": "full",
+  "split_release": "0",
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "eboot_sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6",
+  "extra_asset_file_count": "321",
+  "extra_asset_total_bytes": "191388946",
+  "prepared_movies_manifest": "/c/dgps4-a23/work/final_inputs/prepared_movies_manifest.uniform720.370f53cf.json",
+  "extra_file_list_count": "313",
+  "bundle_build_id": "game-bundle-v2",
+  "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+  "pkg_validate_ok_checks": "28",
+  "pkg_validate_fail_checks": "0",
+  "pkg_listentries_entries": "14",
+  "pkg_extract_checked_files": "421",
+  "pkg_extract_matched_files": "421",
+  "app_fself": "created-from-elf"
+ },
+ "sha256sums": {
+  "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": "ef46de0348d2bfc944677f74f1bf0444035d00765e466e35333711dff3f99be9",
+  "build-info.txt": "0b3d3e242ff983579b0afd66d6d47a837366a0b21bf6e6244353ce984bd9d2f8",
+  "create-fself.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "drunken_goddess.eboot.bin": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6",
+  "drunken_goddess.elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "drunken_goddess.oelf": "b31df277504081fd350b4ce44a86f08a078adece1483f0747db3c7c73f5fcd9a",
+  "drunken_goddess.oelf-header.txt": "1fbda8f9c9c43dabe28f187430906ca3d797ce33be5d303c39db4a2c22162353",
+  "drunken_goddess.readelf-header.txt": "8703fb54f16395990b1bb3f1772a37ea58986e1db04d26020aa33ebccb2f167c",
+  "full-package.pkg-build.txt": "0bd41eff05ab95a01dc1084fe8f5dc3c88be89dc071ce366a0167e2362f34951",
+  "icon.log": "d1f6abf5c4dc86551f68a45e25f7441dc7a0b03f11821ead3873719458419974",
+  "manifest-validator.log": "d78346039a26341709897169acd3d804ecc2fb5bfdb9dc77d1c95292be419427",
+  "package-full.log": "61fd345003f771bf7665ff6730109c39fed64eca85d1f402906c1db1962a57ec",
+  "package-report.json": "3e9f031bf38790e63c1d7df82f5766fec45685ad9dc965369064217c5c62c45a",
+  "pkg-extract.log": "5e010995c61405d2103c542527ee4ced9900d32d52ecd6f4c2cb0d49e67065c8",
+  "pkg-listentries.txt": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0",
+  "pkg.gp4": "435fccd52dfba34b2c3d90a4d423d550edf3d4991acdef1779ecde19c77b821f",
+  "reproduce.sh": "927675528b4020abdc0be2ef3c449d210ba9946a9b427d43e37d6e1a4c16615d"
+ },
+ "a44_canonical_comparison": {
+  "a44_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "a44_pkg_bytes": 2784952320,
+  "staged_files_compared": 423,
+  "staged_files_identical_to_a44": 422,
+  "staged_files_differing": [
+   "eboot.bin"
+  ],
+  "reason_eboot_differs": "create-fself embeds the -in ELF path in SELF metadata; local rebuild used C:/dgps4-a23/work/final_build/out/drunken_goddess.elf, a44 used C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf (a12 verifier reproduced local eboot byte-identically from that path)",
+  "extras_compared": 321,
+  "extras_identical_to_a44": 321,
+  "a44_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "local_eboot_sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6"
+ },
+ "payload_pins": {
+  "boot_pins": {
+   "analysis/gameplay/blueprint_probe.json": [
+    "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+    119926
+   ],
+   "analysis/gameplay/extracted/event_scripts/title.json": [
+    "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+    8457
+   ],
+   "analysis/video/video_inventory.json": [
+    "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    491557
+   ]
+  },
+  "manifests_3x_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+  "manifest_bytes": 292017,
+  "shaders": {
+   "assets/shaders/clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+   "assets/shaders/dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+   "assets/shaders/dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+   "assets/shaders/dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+   "assets/shaders/dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+   "assets/shaders/tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+   "assets/shaders/tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c"
+  },
+  "shader_manifest_regenerated_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+  "movie_manifest_files": 85,
+  "movie_output_byte_checks": "170/170 (movies/ + assets/video/)"
+ },
+ "evidence_files": [
+  "local_rebuild_audit_agent23.json",
+  "elf_compare_agent23.json",
+  "crash_chain_boot_slice_agent23.json",
+  "boot_slice_full_summary_agent23.json",
+  "orig_game_byte_compare_agent23.json",
+  "agent12_verifier_local_rebuild_agent23.json",
+  "shader_manifest_agent23.json"
+ ]
+}

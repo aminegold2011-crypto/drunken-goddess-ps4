@@ -1,0 +1,907 @@
+{
+ "pkg": {
+  "path": "C:\\dgps4-a23\\work\\final_build\\out\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "ef46de0348d2bfc944677f74f1bf0444035d00765e466e35333711dff3f99be9",
+  "magic": "7f434e54"
+ },
+ "report": {
+  "status": "ok",
+  "mode": "full",
+  "dry_run": false,
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "validation": {
+   "budget": {
+    "budget_bytes": 2684354560,
+    "compliant": true,
+    "headroom_bytes": 121164769,
+    "total_bytes": 2563189791
+   },
+   "bundle_manifest": {
+    "exit_code": 0,
+    "line": "OK C:\\dgps4-a23\\work\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a23\\work\\bundle_v2 payloads=verified",
+    "script": "C:\\dgps4-a23\\work\\tree\\tools\\ps4\\validate_asset_manifest.py",
+    "verify_payloads": true
+   },
+   "pkg_extract": {
+    "checked_files": 421,
+    "exit_code": 0,
+    "extract_dir": "C:\\dgps4-a23\\work\\final_build\\work\\package-work\\extract",
+    "extract_removed": false,
+    "log": "pkg-extract.log",
+    "log_sha256": "5e010995c61405d2103c542527ee4ced9900d32d52ecd6f4c2cb0d49e67065c8",
+    "matched_files": 421,
+    "mismatches": [],
+    "root": "uroot"
+   },
+   "pkg_listentries": {
+    "entries": 14,
+    "has_icon0_png": true,
+    "has_param_sfo": true,
+    "log": "pkg-listentries.txt",
+    "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+   },
+   "pkg_validate": {
+    "exit_code": 0,
+    "fail_checks": 0,
+    "log": "full-package.pkg-build.txt",
+    "log_sha256": "0bd41eff05ab95a01dc1084fe8f5dc3c88be89dc071ce366a0167e2362f34951",
+    "ok_checks": 28,
+    "ok_types": {
+     "Hash": 25,
+     "Limit": 1,
+     "Signature": 2
+    }
+   },
+   "reference_verified": true
+  },
+  "staging_files": 423,
+  "staging_extras": 321,
+  "peer_staging_files": 423,
+  "peer_staging_extras": 321,
+  "files_missing_vs_peer": [],
+  "files_extra_vs_peer": [],
+  "files_hash_diff_vs_peer": [
+   "eboot.bin"
+  ],
+  "extras_missing_vs_peer": [],
+  "extras_extra_vs_peer": [],
+  "extras_hash_diff_vs_peer": [],
+  "extra_kinds": {
+   "shader": 7,
+   "extra": 314
+  },
+  "files_hash_diff_vs_peer_detail": [
+   [
+    "eboot.bin",
+    "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6",
+    6904240,
+    "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    6904240
+   ]
+  ],
+  "extra_top_dirs": {
+   "assets": 8,
+   "analysis": 184,
+   "data": 43,
+   "movies": 86
+  }
+ },
+ "uroot": {
+  "count": 422,
+  "bytes": 2762823233,
+  "in_report_not_uroot": [
+   "sce_sys/icon0.png",
+   "sce_sys/param.sfo"
+  ],
+  "in_uroot_not_report": [
+   "sce_sys/keystone"
+  ],
+  "hashed_against_report": 421,
+  "hash_mismatches": [],
+  "not_in_report_sample": [
+   "sce_sys/keystone"
+  ],
+  "top_dirs": {
+   "eboot.bin": 1,
+   "analysis": 184,
+   "assets": 104,
+   "data": 43,
+   "movies": 86,
+   "sce_module": 2,
+   "sce_sys": 2
+  }
+ },
+ "boot_pins": {
+  "analysis/gameplay/blueprint_probe.json": {
+   "found_at": "analysis/gameplay/blueprint_probe.json",
+   "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+   "bytes": 119926,
+   "ok": true
+  },
+  "analysis/gameplay/extracted/event_scripts/title.json": {
+   "found_at": "analysis/gameplay/extracted/event_scripts/title.json",
+   "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+   "bytes": 8457,
+   "ok": true
+  },
+  "analysis/video/video_inventory.json": {
+   "found_at": "analysis/video/video_inventory.json",
+   "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+   "bytes": 491557,
+   "ok": true
+  }
+ },
+ "manifests": {
+  "analysis/video/prepared_movies_manifest.json": {
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017
+  },
+  "assets/prepared_movies_manifest.json": {
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017
+  },
+  "movies/prepared_movies_manifest.json": {
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "bytes": 292017
+  }
+ },
+ "manifest_summary": {
+  "inputs": 85,
+  "outputs": 85,
+  "passed": 85,
+  "failed": 0,
+  "actions": {
+   "transcode": 85
+  },
+  "escalated": 0,
+  "input_audio_tracks": 84,
+  "input_bytes": 484012981,
+  "output_bytes": 118386369,
+  "output_ratio": 0.244593,
+  "input_duration_seconds": 354.18329,
+  "output_duration_seconds": 354.183332,
+  "output_resolutions": {
+   "1280x720": 85
+  },
+  "output_video_profiles": {
+   "High@L4.0": 85
+  },
+  "checks": {
+   "probe_ok": 85,
+   "faststart_ok": 85,
+   "decode_ok": 85,
+   "frames_ok": 85,
+   "fps_ok": 85,
+   "duration_ok": 85,
+   "audio_ok": 85,
+   "no_ctts_ok": 85
+  },
+  "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+  "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+  "wall_seconds": 14.341
+ },
+ "manifest_schema": "dgps4.prepared-movies.v1",
+ "manifest_policy": "uniform720",
+ "manifest_top_keys": [
+  "generated_utc",
+  "generator",
+  "output",
+  "policy",
+  "recipe",
+  "schema",
+  "source_manifest",
+  "summary",
+  "task",
+  "tools",
+  "videos"
+ ],
+ "manifest_videos_count": 85,
+ "manifest_video_keys": [
+  "action",
+  "app0_path",
+  "category",
+  "e04_action",
+  "e04_reasons",
+  "errors",
+  "ffmpeg_args",
+  "filename",
+  "index",
+  "input",
+  "ok",
+  "output",
+  "output_relpath",
+  "plan_notes",
+  "source_relpath",
+  "verify"
+ ],
+ "manifest_all_1280x720": true,
+ "video_inventory": {
+  "summary": {
+   "movie_count": 85,
+   "total_bytes": 484012981,
+   "total_duration_seconds": 354.18329,
+   "total_video_frames": 8811,
+   "all_mp4_entries_in_pak": true,
+   "video_extensions_found": {
+    ".mp4": 85
+   },
+   "by_category": {
+    "Event": {
+     "movie_count": 14,
+     "total_bytes": 114515253,
+     "total_duration_seconds": 74.566666
+    },
+    "Fam": {
+     "movie_count": 54,
+     "total_bytes": 70432027,
+     "total_duration_seconds": 91.08329
+    },
+    "Logo": {
+     "movie_count": 3,
+     "total_bytes": 221319230,
+     "total_duration_seconds": 121.625001
+    },
+    "Player": {
+     "movie_count": 14,
+     "total_bytes": 77746471,
+     "total_duration_seconds": 66.908333
+    }
+   },
+   "video": {
+    "container": "ISO BMFF / MP4; 84x major mp42 + compatible mp42,mp41; 1x major mp42 + compatible mp41,isom",
+    "codec": "h264 (avc1)",
+    "profiles_codec_tag_pix_fmt": {
+     "h264/avc1/High/yuv420p": 17,
+     "h264/avc1/Main/yuv420p": 68
+    },
+    "profile_levels": {
+     "High@L4.2": 17,
+     "Main@L3.1": 1,
+     "Main@L4.2": 1,
+     "Main@L5.0": 66
+    },
+    "level_values": {
+     "High@L4.2 (42)": 17,
+     "Main@L3.1 (31)": 1,
+     "Main@L4.2 (42)": 1,
+     "Main@L5.0 (50)": 66
+    },
+    "resolutions": {
+     "2560x1440": 66,
+     "1920x1080": 18,
+     "1320x600": 1
+    },
+    "frame_rates": {
+     "24/1": 75,
+     "30/1": 10
+    },
+    "category_resolution_profile_level_fps_audio": {
+     "Event | 1320x600 | Main@L3.1 | 24/1 | aac": 1,
+     "Event | 1920x1080 | High@L4.2 | 24/1 | aac": 4,
+     "Event | 1920x1080 | High@L4.2 | 30/1 | aac": 8,
+     "Event | 2560x1440 | Main@L5.0 | 24/1 | aac": 1,
+     "Fam | 1920x1080 | Main@L4.2 | 24/1 | none": 1,
+     "Fam | 2560x1440 | Main@L5.0 | 24/1 | aac": 53,
+     "Logo | 1920x1080 | High@L4.2 | 24/1 | aac": 3,
+     "Player | 1920x1080 | High@L4.2 | 30/1 | aac": 2,
+     "Player | 2560x1440 | Main@L5.0 | 24/1 | aac": 12
+    },
+    "durations_seconds": {
+     "min": 0.083333,
+     "max": 40.541667,
+     "sum": 354.18329,
+     "mean": 4.166862
+    },
+    "video_bitrate_bps": {
+     "min": 1841795,
+     "max": 17724740,
+     "mean": 7823671,
+     "median": 7342712
+    },
+    "format_bitrate_bps": {
+     "min": 2265920,
+     "max": 18076290,
+     "mean": 8235033,
+     "median": 7757744
+    },
+    "total_video_frames": {
+     "min": 2,
+     "max": 973,
+     "sum": 8811
+    },
+    "has_b_frames": [
+     {
+      "name": "T_EVENT_010_090",
+      "has_b_frames": 1
+     }
+    ],
+    "color_metadata_present": {
+     "T_EVENT_010_090": {
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709"
+     },
+     "T_SPECIALART_030": {
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": null,
+      "color_primaries": null
+     }
+    },
+    "video_encoder_tags": {
+     "AVC Coding": 85
+    },
+    "video_handler_names": {
+     "Mainconcept Video Media Handler": 84,
+     "VideoHandler": 1
+    }
+   },
+   "audio": {
+    "present_distribution": {
+     "aac/LC/48000Hz/2ch/stereo/fltp": 84,
+     "none": 1
+    },
+    "files_without_audio": [
+     "T_FAM_RULE_CUTIN"
+    ],
+    "codec": "aac (mp4a)",
+    "profile": "LC",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "channel_layout": "stereo",
+    "sample_fmt": "fltp",
+    "bitrate_bps": {
+     "min": 266400,
+     "max": 317240,
+     "mean": 312788,
+     "median": 314692
+    },
+    "handler_names": {
+     "#Mainconcept MP4 Sound Media Handler": 84
+    }
+   },
+   "container": {
+    "top_level_box_layouts": {
+     "ftyp moov uuid free mdat": 65,
+     "ftyp moov uuid mdat": 15,
+     "ftyp moov skip mdat": 4,
+     "ftyp uuid mdat moov": 1
+    },
+    "moov_before_mdat": 84,
+    "faststart_missing": [
+     "T_FAM_RULE_CUTIN"
+    ],
+    "fragmented_mvex": [],
+    "xmp_uuid_metadata_files_count": 80,
+    "non_xmp_uuid_files": {
+     "T_FAM_RULE_CUTIN": [
+      "5ca708fb328e4205a861650eca0a9596"
+     ]
+    }
+   },
+   "largest_files": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "data_size": 83715183,
+     "duration_seconds": 40.541667,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "data_size": 83685215,
+     "duration_seconds": 40.541667,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "data_size": 53918832,
+     "duration_seconds": 40.541667,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_PAINFUL",
+     "data_size": 21125210,
+     "duration_seconds": 10.033333,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+     "data_size": 15337586,
+     "duration_seconds": 9.0,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_SPECIALART_030",
+     "data_size": 13557218,
+     "duration_seconds": 6.0,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PLAYER_PUKEYKISS_A",
+     "data_size": 13224699,
+     "duration_seconds": 12.25,
+     "resolution": "2560x1440",
+     "profile_level": "Main@L5.0"
+    },
+    {
+     "name": "T_PRERENDER_PUNISHMENT",
+     "data_size": 11977261,
+     "duration_seconds": 6.466667,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_CRIME",
+     "data_size": 11957809,
+     "duration_seconds": 6.233333,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_SPECIALART_010",
+     "data_size": 11856031,
+     "duration_seconds": 10.041667,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_SPECIALART_020",
+     "data_size": 11255570,
+     "duration_seconds": 10.041667,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_TOILET_STAIRS",
+     "data_size": 8685704,
+     "duration_seconds": 4.633333,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    }
+   ],
+   "longest_durations": [
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "duration_seconds": 40.541667,
+     "data_size": 83715183
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "duration_seconds": 40.541667,
+     "data_size": 83685215
+    },
+    {
+     "name": "T_PRERENDER_OP_SC",
+     "duration_seconds": 40.541667,
+     "data_size": 53918832
+    },
+    {
+     "name": "T_PLAYER_PUKEYKISS_A",
+     "duration_seconds": 12.25,
+     "data_size": 13224699
+    },
+    {
+     "name": "T_SPECIALART_010",
+     "duration_seconds": 10.041667,
+     "data_size": 11856031
+    },
+    {
+     "name": "T_SPECIALART_020",
+     "duration_seconds": 10.041667,
+     "data_size": 11255570
+    },
+    {
+     "name": "T_PRERENDER_PAINFUL",
+     "duration_seconds": 10.033333,
+     "data_size": 21125210
+    },
+    {
+     "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+     "duration_seconds": 9.0,
+     "data_size": 15337586
+    },
+    {
+     "name": "T_PRERENDER_PUNISHMENT",
+     "duration_seconds": 6.466667,
+     "data_size": 11977261
+    },
+    {
+     "name": "T_PRERENDER_CRIME",
+     "duration_seconds": 6.233333,
+     "data_size": 11957809
+    }
+   ],
+   "highest_bitrates": [
+    {
+     "name": "T_SPECIALART_030",
+     "format_bit_rate_bps": 18076290,
+     "video_bit_rate_bps": 17724740,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_PAINFUL",
+     "format_bit_rate_bps": 16844021,
+     "video_bit_rate_bps": 16513647,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_OP_EN",
+     "format_bit_rate_bps": 16519337,
+     "video_bit_rate_bps": 16196683,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_OP_JP",
+     "format_bit_rate_bps": 16513423,
+     "video_bit_rate_bps": 16190769,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_PUKEY_CORRIDO",
+     "format_bit_rate_bps": 15868113,
+     "video_bit_rate_bps": 15505484,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_CRIME",
+     "format_bit_rate_bps": 15346921,
+     "video_bit_rate_bps": 15010414,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_TOILET_STAIRS",
+     "format_bit_rate_bps": 14996900,
+     "video_bit_rate_bps": 14654883,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_PUNISHMENT",
+     "format_bit_rate_bps": 14817229,
+     "video_bit_rate_bps": 14481227,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_PUKEY",
+     "format_bit_rate_bps": 14762120,
+     "video_bit_rate_bps": 14399492,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_TOILET_STAIRS_DEATH",
+     "format_bit_rate_bps": 13633409,
+     "video_bit_rate_bps": 13302368,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_PRERENDER_CORRIDO",
+     "format_bit_rate_bps": 13073248,
+     "video_bit_rate_bps": 12728924,
+     "resolution": "1920x1080",
+     "profile_level": "High@L4.2"
+    },
+    {
+     "name": "T_FAM_YES_A_TYPEC",
+     "format_bit_rate_bps": 12271668,
+     "video_bit_rate_bps": 11662104,
+     "resolution": "2560x1440",
+     "profile_level": "Main@L5.0"
+    }
+   ]
+  },
+  "top_keys": [
+   "companion_assets",
+   "description",
+   "movies",
+   "playback",
+   "reference_scan",
+   "schema",
+   "source",
+   "summary",
+   "task"
+  ],
+  "movie_count": 85
+ },
+ "manifest_vs_video_inventory": {
+  "matched": 85,
+  "total": 85,
+  "diffs": []
+ },
+ "manifest_outputs": {
+  "missing": [],
+  "mismatch": [],
+  "n_missing": 0,
+  "n_mismatch": 0
+ },
+ "movie_dirs": {
+  "movies/": 86,
+  "assets/video/": 85
+ },
+ "video_output_byte_checks": {
+  "ok": 170,
+  "expected": 170,
+  "bad": []
+ },
+ "manifest_input_resolutions": {
+  "1320x600": 1,
+  "2560x1440": 66,
+  "1920x1080": 18
+ },
+ "sample_video": {
+  "index": 0,
+  "filename": "T_EVENT_010_090.mp4",
+  "category": "Event",
+  "source_relpath": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+  "output_relpath": "movies/movie_00.mp4",
+  "app0_path": "/app0/movies/movie_00.mp4",
+  "e04_action": "copy",
+  "action": "transcode",
+  "e04_reasons": [],
+  "input": {
+   "bytes": 1265876,
+   "sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+   "width": 1320,
+   "height": 600,
+   "video_codec": "h264",
+   "profile": "Main",
+   "level": 31,
+   "pix_fmt": "yuv420p",
+   "fps": "24/1",
+   "nb_frames": 26,
+   "duration": 1.083333,
+   "video_bit_rate": 8573915,
+   "faststart": true,
+   "has_audio": true,
+   "audio_codec": "aac",
+   "audio_profile": "LC",
+   "audio_sample_rate": 48000,
+   "audio_channels": 2,
+   "audio_duration": 1.083333,
+   "audio_bit_rate": 312468
+  },
+  "plan_notes": [
+   "uniform720 policy: transcode all movies with section 5.1 recipe"
+  ],
+  "output": {
+   "bytes": 129552,
+   "sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+   "width": 1280,
+   "height": 720,
+   "video_codec": "h264",
+   "profile": "High",
+   "level": 40,
+   "pix_fmt": "yuv420p",
+   "fps": "24/1",
+   "nb_frames": 26,
+   "duration": 1.083333,
+   "video_bit_rate": 939330,
+   "faststart": true,
+   "has_ctts": false,
+   "top_level_boxes": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+   ],
+   "sync_samples": 1,
+   "has_audio": true,
+   "audio_codec": "aac",
+   "audio_profile": "LC",
+   "audio_sample_rate": 48000,
+   "audio_channels": 2,
+   "audio_duration": 1.083333,
+   "audio_bit_rate": 2372
+  },
+  "verify": {
+   "probe": true,
+   "decode": true,
+   "faststart": true,
+   "no_ctts": true,
+   "frames": true,
+   "fps": true,
+   "duration": true,
+   "audio": true,
+   "duration_delta_ms": 0.0,
+   "decode_errors": [],
+   "errors": []
+  },
+  "ffmpeg_args": [
+   "-hide_banner",
+   "-nostdin",
+   "-y",
+   "-loglevel",
+   "error",
+   "-i",
+   "{src}",
+   "-map",
+   "0:v:0",
+   "-map",
+   "0:a:0",
+   "-vf",
+   "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2:black",
+   "-c:v",
+   "libx264",
+   "-preset",
+   "fast",
+   "-crf",
+   "23",
+   "-profile:v",
+   "high",
+   "-level",
+   "4.0",
+   "-pix_fmt",
+   "yuv420p",
+   "-g",
+   "48",
+   "-bf",
+   "0",
+   "-threads",
+   "1",
+   "-c:a",
+   "aac",
+   "-b:a",
+   "128k",
+   "-ar",
+   "48000",
+   "-ac",
+   "2",
+   "-movflags",
+   "+faststart",
+   "{dst}"
+  ],
+  "ok": true,
+  "errors": []
+ },
+ "shaders": {
+  "assets/shaders/clear.frag.sb": {
+   "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+   "bytes": 240
+  },
+  "assets/shaders/dg_2d.frag.sb": {
+   "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+   "bytes": 340
+  },
+  "assets/shaders/dg_2d.vert.sb": {
+   "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+   "bytes": 228
+  },
+  "assets/shaders/dg_scene3d.frag.sb": {
+   "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+   "bytes": 384
+  },
+  "assets/shaders/dg_scene3d.vert.sb": {
+   "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+   "bytes": 308
+  },
+  "assets/shaders/tri_static.frag.sb": {
+   "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+   "bytes": 248
+  },
+  "assets/shaders/tri_static.vert.sb": {
+   "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+   "bytes": 304
+  }
+ },
+ "elf": {
+  "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "bytes": 8561560,
+  "magic": "7f454c46",
+  "count_C_slash": 0,
+  "count_program_files": 0,
+  "count_git_app0": 0,
+  "occurrences_app0_shader_dir": [
+   5527989
+  ],
+  "app0_shader_dir_nul_wrapped": [
+   true
+  ],
+  "distinct_app0_refs": [
+   "/app0/asH",
+   "/app0/asI",
+   "/app0/assets",
+   "/app0/assets/prepared_movies_manifest.json",
+   "/app0/assets/shaders",
+   "/app0/ebH",
+   "/app0/eboot.bin",
+   "/app0/movies/prepared_movies_manifest.json",
+   "/app0/prepared_movies_manifest.json"
+  ],
+  "count_app0_refs": 16,
+  "count_WelsCreateDecoder": 0,
+  "count_ps4OpenH264": 1,
+  "count_createPs4VideoDecodeHook": 2
+ },
+ "eboot": {
+  "sha256": "0d435234fc02046a4321919b78e71f9117faff07cb39331ada013c06b9b532e6",
+  "bytes": 6904240,
+  "magic": "4f153d1d",
+  "count_git_app0": 0,
+  "count_program_files": 0,
+  "count_C_slash": 1,
+  "C_slash_contexts": [
+   "Out\u0000drunken_goddess\u0000C:/dgps4-a23/work/final_build/out/drunken_goddess.elf\u0000mkawd0NA9ts#B#B\u0000aPcyptbOiZs#B#B\u0000mqQM"
+  ],
+  "app0_shader_dir_offsets": [
+   5526261
+  ],
+  "app0_shader_dir_nul_wrapped": [
+   true
+  ],
+  "count_WelsCreateDecoder": 0
+ },
+ "peer_a44": {
+  "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "pkg_bytes": 2784952320,
+  "pkg_md5_note": null,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "elf_bytes": 8561560,
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+  "eboot_bytes": 6904240,
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "gp4_sha256": "5a7e923507cb4799c9a8440f97db4d27e5d89d3f055f06bd983522cb0e54e8b8",
+  "validation": {
+   "budget": {
+    "budget_bytes": 2684354560,
+    "compliant": true,
+    "headroom_bytes": 121164769,
+    "total_bytes": 2563189791
+   },
+   "bundle_manifest": {
+    "exit_code": 0,
+    "line": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+    "script": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\tree\\tools\\ps4\\validate_asset_manifest.py",
+    "verify_payloads": true
+   },
+   "pkg_extract": {
+    "checked_files": 421,
+    "exit_code": 0,
+    "extract_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract",
+    "extract_removed": false,
+    "log": "pkg-extract.log",
+    "log_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+    "matched_files": 421,
+    "mismatches": [],
+    "root": "uroot"
+   },
+   "pkg_listentries": {
+    "entries": 14,
+    "has_icon0_png": true,
+    "has_param_sfo": true,
+    "log": "pkg-listentries.txt",
+    "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+   },
+   "pkg_validate": {
+    "exit_code": 0,
+    "fail_checks": 0,
+    "log": "full-package.pkg-build.txt",
+    "log_sha256": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+    "ok_checks": 28,
+    "ok_types": {
+     "Hash": 25,
+     "Limit": 1,
+     "Signature": 2
+    }
+   },
+   "reference_verified": true
+  }
+ }
+}
