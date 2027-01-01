@@ -100,6 +100,8 @@ usage:
   set-progress.sh step  "<note>"             advance active task by STEP_PCT; fuction resets to 0%
   set-progress.sh note  "<note>"             refresh active task note without changing % or step progress
   set-progress.sh done  "<note>"             mark active task 100% (needs >= 100-STEP_PCT); fuction = 100%
+  set-progress.sh baseline <pct> "<evidence>" one-time audited start for a fresh 0% task (<100)
+  set-progress.sh replan <new_step> <pct> "<reason>" split remaining work into finer units (new_step<=old, pct<=current)
   set-progress.sh use   <n|taskN.txt>        switch active task (1=task.txt, 2=task2.txt, ...)
   set-progress.sh list                       list all task files (* = active)
   set-progress.sh overall <pct> "<note>"     set overall.txt (ports / reconstructions) explicitly
@@ -150,14 +152,61 @@ normalize_pct() {
 	printf '%s\n' "$p"
 }
 
-step_size() {
-	s="${PROGRESS_STEP:-5}"
-	case "$s" in
-		''|*[!0-9]*) fail "invalid PROGRESS_STEP: $s (expected 1-100)" ;;
+valid_step() {
+	case "$1" in
+		''|*[!0-9]*) return 1 ;;
 	esac
-	s="$(normalize_pct "$s")" || fail "invalid PROGRESS_STEP: $s (expected 1-100)"
-	[ "$s" -ge 1 ] || fail "invalid PROGRESS_STEP: expected 1-100"
-	printf '%s\n' "$s"
+	[ "$1" -ge 1 ] && [ "$1" -le 100 ] || return 1
+	[ $((100 % $1)) -eq 0 ] || return 1
+	return 0
+}
+
+# Per-task step size is stored at start/replan so a later PROGRESS_STEP value
+# cannot silently change what a task's percent means (anti-jump guard).
+step_file() {
+	printf '%s/step-%s\n' "$AV" "$1"
+}
+
+stored_step() {
+	sname="$(active_name 2>/dev/null || true)"
+	[ -n "${sname:-}" ] || sname="task.txt"
+	sf="$(step_file "$sname")"
+	if [ -f "$sf" ]; then
+		ss="$(tr -cd '0-9' < "$sf")"
+		if valid_step "${ss:-}"; then
+			printf '%s\n' "$ss"
+			return 0
+		fi
+	fi
+	ss="${PROGRESS_STEP:-5}"
+	ss="$(normalize_pct "$ss" 2>/dev/null || true)"
+	valid_step "${ss:-}" || ss=5
+	printf '%s\n' "$ss"
+}
+
+check_step_env() {
+	cse_stored="$(stored_step)"
+	cse_name="$(active_name 2>/dev/null || true)"
+	[ -n "${cse_name:-}" ] || cse_name="task.txt"
+	cse_sf="$(step_file "$cse_name")"
+	if [ ! -f "$cse_sf" ]; then
+		mkdir -p "$AV"
+		printf '%s\n' "$cse_stored" > "$cse_sf"
+	fi
+	if [ -n "${PROGRESS_STEP:-}" ]; then
+		cse_env="$(normalize_pct "$PROGRESS_STEP" 2>/dev/null || true)"
+		if [ -n "${cse_env:-}" ] && [ "$cse_env" != "$cse_stored" ]; then
+			fail "PROGRESS_STEP=$PROGRESS_STEP differs from stored step ${cse_stored}% for $cse_name; step size is fixed per task — use 'replan <new_step> <pct> \"<reason>\"' to switch to a finer step"
+		fi
+	fi
+}
+
+file_mtime() {
+	stat -c %Y "$1" 2>/dev/null || echo 0
+}
+
+step_size() {
+	stored_step
 }
 
 task_name() {
@@ -312,6 +361,7 @@ write_overall() {
 	mkdir -p "$BASE" "$AV"
 	printf '%s\n' "$pct" > "$OVERALL_PCT_FILE"
 	printf '%s\n' "overall $pct% - $note" > "$OVERALL"
+	printf '%s\n' "$ts | overall | $pct% | $note" >> "$AV/history.log"
 	printf '%s\n' "$ts | overall $pct% | $note"
 }
 
@@ -332,8 +382,9 @@ write_task() {
 	printf '%s\n' "$pct% - $note" > "$f"
 	printf '%s\n' "$within" > "$(within_file "$name")"
 	printf '%s%%\n' "$within" > "$FUCTION"
+	printf '%s | %s | %s%% | fuction %s%% | %s\n' "$ts" "$name" "$pct" "$within" "$note" >> "$AV/history.log"
 	printf '%s\n' "$ts | $name | $pct% | $note"
-	printf 'fuction.txt: %s%% (current +%s%% step progress)\n' "$within" "$(step_size)"
+	printf 'fuction.txt: %s%% (current +%s%% step progress)\n' "$within" "$(stored_step)"
 }
 
 [ $# -gt 0 ] || usage
@@ -354,7 +405,14 @@ case "$cmd" in
 		done
 		[ $# -ge 1 ] && [ -n "$1" ] || usage
 		slot="$(next_slot)"
-		set_active "$(task_name "$slot")"
+		sname_new="$(task_name "$slot")"
+		set_active "$sname_new"
+		nstep="${PROGRESS_STEP:-5}"
+		nstep="$(normalize_pct "$nstep" 2>/dev/null || true)"
+		if ! valid_step "${nstep:-}"; then
+			fail "invalid PROGRESS_STEP: ${PROGRESS_STEP:-} (expected a divisor of 100, e.g. 1, 2, 5, 10, 25)"
+		fi
+		printf '%s\n' "$nstep" > "$(step_file "$sname_new")"
 		write_task 0 "$1" 0
 		;;
 	part)
@@ -392,7 +450,8 @@ case "$cmd" in
 		f="$(active_path)" || fail "no current task; use 'start --new-task \"<task>\"' first"
 		cur="$(current_pct)" || fail "no current progress in $f"
 		[ "$cur" -lt 100 ] || fail "active task $(active_name) is already at 100%; resume another task with 'use <n>' or start a new task with 'start --new-task'"
-		inc="$(step_size)"
+		check_step_env
+		inc="$(stored_step)"
 		next="$((cur + inc))"
 		if [ "$next" -gt 100 ]; then next=100; fi
 		if [ "$next" -ge 100 ]; then within=100; else within=0; fi
@@ -412,12 +471,44 @@ case "$cmd" in
 		[ $# -ge 2 ] && [ -n "$2" ] || usage
 		acquire_lock
 		cur="$(current_pct)" || fail "no current task; use 'start --new-task \"<task>\"' first"
-		inc="$(step_size)"
+		check_step_env
+		inc="$(stored_step)"
 		min_done=$((100 - inc))
 		if [ "$cur" -lt "$min_done" ]; then
-			fail "refusing fake jump from ${cur}% to 100% (step ${inc}%): call 'step' once per completed work unit until >= ${min_done}% first; for a genuinely small task use PROGRESS_STEP=N (e.g. PROGRESS_STEP=25 done ...)"
+			fail "refusing fake jump from ${cur}% to 100% (step ${inc}%): call 'step' once per completed work unit until >= ${min_done}% first; for a genuinely small task create it with PROGRESS_STEP=N (e.g. PROGRESS_STEP=25) and use the same N for every step/done"
 		fi
 		write_task 100 "$2" 100
+		;;
+	baseline)
+		[ $# -ge 3 ] && [ -n "$3" ] || usage
+		acquire_lock
+		check_step_env
+		cur="$(current_pct)" || fail "no current task; use 'start --new-task \"<task>\"' first"
+		bname="$(active_name)"
+		[ "$cur" -eq 0 ] || fail "baseline is only for a fresh task at 0% (current ${cur}%); record later units with 'step'"
+		[ ! -f "$AV/baseline-$bname" ] || fail "baseline already recorded once for $bname; record later units with 'step'"
+		bstep="$(stored_step)"
+		bpct="$(normalize_pct "$2")" || fail "invalid baseline percent: $2"
+		[ "$bpct" -lt 100 ] || fail "baseline cannot be 100%; finish validated plans with done"
+		[ $((bpct % bstep)) -eq 0 ] || fail "baseline percent must be a multiple of step ${bstep}% (got ${bpct}%)"
+		printf '%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S')" > "$AV/baseline-$bname"
+		write_task "$bpct" "baseline (audited mid-project start, one-time): $3" 0
+		;;
+	replan)
+		[ $# -ge 4 ] && [ -n "$2" ] && [ -n "$3" ] && [ -n "$4" ] || usage
+		acquire_lock
+		cur="$(current_pct)" || fail "no current task; use 'start --new-task \"<task>\"' first"
+		old="$(stored_step)"
+		new="$(normalize_pct "$2")" || fail "invalid step: $2"
+		valid_step "$new" || fail "replan step must divide 100 (1, 2, 4, 5, 10, 20, 25, 50)"
+		[ "$new" -le "$old" ] || fail "replan can only keep or reduce the step for finer units (current ${old}% -> requested ${new}%)"
+		rpct="$(normalize_pct "$3")" || fail "invalid percent: $3"
+		[ "$rpct" -le "$cur" ] || fail "replan cannot raise the task percent (current ${cur}%, requested ${rpct}%)"
+		[ $((rpct % new)) -eq 0 ] || fail "replan percent must be a multiple of new step ${new}% (got ${rpct}%; pass the largest multiple at or below ${cur}%)"
+		rname="$(active_name)"
+		printf '%s\n' "$new" > "$(step_file "$rname")"
+		printf '%s\n' "replan" > "$AV/replan-$rname"
+		write_task "$rpct" "replanned ${old}%->${new}% step: $4" 0
 		;;
 	use)
 		[ $# -ge 2 ] && [ -n "$2" ] || usage
@@ -491,20 +582,39 @@ case "$cmd" in
 		if [ -f "$FUCTION" ]; then
 			filew="$(tr -cd '0-9' < "$FUCTION")"
 		fi
-		printf 'fuction.txt: %s%% (active task %s current +%s%% step progress; stored=%s%%)\n' "${filew:-0}" "$(active_name)" "$(step_size)" "$w"
+		stp="$(stored_step)"
+		snow="$(date -u '+%Y-%m-%d %H:%M:%S')"
+		snows="$(date -u '+%s')"
+		sta="$(file_mtime "$f")"; stage=$((snows - sta)); [ "$stage" -lt 0 ] && stage=0
+		sfa="$(file_mtime "$FUCTION")"; sfage=$((snows - sfa)); [ "$sfage" -lt 0 ] && sfage=0
+		scur="$(current_pct 2>/dev/null || true)"
+		[ -n "${scur:-}" ] || scur=0
+		printf 'now: %s UTC | step: %s%% | task updated %sm ago | fuction updated %sm ago\n' "$snow" "$stp" "$((stage / 60))" "$((sfage / 60))"
+		printf 'fuction.txt: %s%% (active task %s current +%s%% step progress; stored=%s%%)\n' "${filew:-0}" "$(active_name)" "$stp" "$w"
 		if [ -n "$filew" ] && [ "$filew" != "$w" ]; then
 			printf 'set-progress.sh: WARNING: shared fuction.txt shows %s%% from another session/task but active %s stored progress is %s%%; restore with: set-progress.sh use <n> (or part %s) before replying.\n' "$filew" "$(active_name)" "$w" "$w" >&2
+		fi
+		if [ "$scur" -lt 100 ] && [ "$stage" -gt 3600 ]; then
+			printf 'set-progress.sh: STALE WARNING: task file unchanged for %sm while unfinished — if work happened, complete a finer planned unit (step) or split remaining units (replan) and record part milestones.\n' "$((stage / 60))" >&2
+		fi
+		if [ "$scur" -lt 100 ] && [ "${filew:-0}" -lt 95 ] && [ "$sfage" -gt 1800 ]; then
+			printf 'set-progress.sh: STALE WARNING: fuction.txt unchanged for %sm during an unfinished task — call part +5 at each real sub-progress milestone.\n' "$((sfage / 60))" >&2
 		fi
 		;;
 	*)
 		[ $# -ge 2 ] && [ -n "$2" ] || usage
 		acquire_lock
-		pct="$(normalize_pct "$cmd")" || fail "invalid percent or command: $cmd (expected 0-100 or start/part/step/note/done/use/list/overall/status)"
-		inc="$(step_size)"
-		if [ "$pct" -ne 100 ] && [ $((pct % inc)) -ne 0 ]; then
-			fail "task.txt % is completed units x ${inc}% (must be a multiple of ${inc}): got ${pct}% (e.g. 5 units = 25%); use 'part' for progress inside the current +${inc}% jump"
+		check_step_env
+		pct="$(normalize_pct "$cmd")" || fail "invalid percent or command: $cmd (expected 0-100 or start/part/step/note/done/use/list/overall/status/baseline/replan)"
+		[ "$pct" -lt 100 ] || fail "explicit set cannot write 100%; finish validated plans with 'done' (requires >= 100-step)"
+		inc="$(stored_step)"
+		if [ $((pct % inc)) -ne 0 ]; then
+			fail "task.txt % is completed units x ${inc}% (must be a multiple of ${inc}): got ${pct}%; use 'part' for progress inside the current +${inc}% jump or 'replan' for a finer step"
 		fi
-		if [ "$pct" -ge 100 ]; then within=100; else within=0; fi
-		write_task "$pct" "$2" "$within"
+		cur="$(current_pct 2>/dev/null || echo 0)"
+		if [ "$pct" -gt "$cur" ] && [ "$pct" -gt $((cur + inc)) ]; then
+			fail "explicit set cannot raise the task by more than one step (${cur}% -> max $((cur + inc))%); record units with 'step', or use 'baseline' once on a fresh task to set an audited mid-project starting point"
+		fi
+		write_task "$pct" "$2" 0
 		;;
 esac
