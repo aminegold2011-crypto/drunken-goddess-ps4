@@ -41,15 +41,20 @@ another helper's verifier.
   entries; fresh `pkg_extract` into an empty directory; extracted `uroot/`
   hashed 1:1 against the report's staged files (421 non-header files + 96-byte
   `sce_sys/keystone`), rejecting missing/unexpected/mismatched files.
-* **Final ELF + fSELF:** report/build-info ELF is an allowed final identity
-  (`be81fbd2...` 8,424,520 B or `277b75e1...` 8,422,760 B, or explicit
-  `--declared-elf-sha256`) and never a forbidden ELF (p21 `796913c1`,
-  interim `d6942f9a`, auto-flow `931aa31a`); extracted `eboot.bin` has
-  fSELF magic `4f153d1d` and matches report/build-info, not forbidden eboot
-  identities. With `--elf PATH`, the embedded ELF path string is recovered
-  from the shipped eboot, the ELF is placed at that path, and
-  `create-fself.exe` is re-run to reproduce `eboot.bin` and `.oelf`
-  **byte-for-byte** (forward-slash paths, as produced by the MSYS build).
+* **Final ELF + fSELF:** report/build-info ELF is the allowed clean final
+  identity `f5f288ed...` 8,424,520 B (GNM-ON ELF rebuilt with the console
+  shader dir `/app0/assets/shaders`), or an explicit `--declared-elf-sha256`,
+  and never a forbidden ELF (p21 `796913c1`, interim `d6942f9a`, auto-flow
+  `931aa31a`, the pre-fix `be81fbd2` whose compile-time shader dir is the host
+  path `C:/Program Files/Git/app0/assets/shaders` that fails GNM init on PS4,
+  and the unreviewed `277b75e1`); extracted `eboot.bin` has fSELF magic
+  `4f153d1d` and matches report/build-info, not forbidden eboot identities.
+  With `--elf PATH` the ELF bytes are scanned: zero Windows host-path tokens
+  (`C:/`, `C:\`, `D:/`, `Program Files`, `\Users\`) and exactly one
+  `/app0/assets/shaders` token; the embedded ELF path string is recovered from
+  the shipped eboot, the ELF is placed at that path, and `create-fself.exe` is
+  re-run to reproduce `eboot.bin` and `.oelf` **byte-for-byte** (forward-slash
+  paths, as produced by the MSYS build).
 
 ## Usage
 

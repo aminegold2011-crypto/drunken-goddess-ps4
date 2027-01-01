@@ -155,9 +155,24 @@ class TestPins(unittest.TestCase):
         self.assertEqual(len({p for p, _, _ in v.SHADERS}), 7)
 
     def test_allowed_elfs(self) -> None:
-        self.assertIn("be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8", v.ALLOWED_FINAL_ELFS)
-        self.assertEqual(v.ALLOWED_FINAL_ELFS["be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"][0], 8424520)
-        self.assertEqual(v.ALLOWED_FINAL_ELFS["277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478"][0], 8422760)
+        clean = "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208"
+        self.assertIn(clean, v.ALLOWED_FINAL_ELFS)
+        self.assertEqual(v.ALLOWED_FINAL_ELFS[clean][0], 8424520)
+        # pre-fix ELFs must be rejected, not allowed
+        self.assertNotIn("be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8", v.ALLOWED_FINAL_ELFS)
+        self.assertNotIn("277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478", v.ALLOWED_FINAL_ELFS)
+        self.assertEqual(v.FORBIDDEN_ELF_PREFIXES.get("be81fbd2") is not None, True)
+        self.assertEqual(v.FORBIDDEN_ELF_PREFIXES.get("277b75e1") is not None, True)
+
+    def test_host_path_tokens_and_clean_shader_dir(self) -> None:
+        self.assertIn(b"C:/", v.HOST_PATH_TOKENS)
+        self.assertIn(b"Program Files", v.HOST_PATH_TOKENS)
+        self.assertEqual(v.CLEAN_SHADER_DIR_TOKEN, b"/app0/assets/shaders")
+        bad = b"x\x00C:/Program Files/Git/app0/assets/shaders\x00"
+        self.assertTrue(any(t in bad for t in v.HOST_PATH_TOKENS))
+        good = b"x\x00/app0/assets/shaders\x00"
+        self.assertFalse(any(t in good for t in v.HOST_PATH_TOKENS))
+        self.assertEqual(good.count(v.CLEAN_SHADER_DIR_TOKEN), 1)
 
     def test_forbidden_prefixes_cover_rejected_identities(self) -> None:
         for p in ("796913c1", "d6942f9a", "931aa31a"):

@@ -38,14 +38,21 @@ Scope: independently verify the corrected *final* single-file v2.1 deliverable
       - all 85 movie files carry real MP4 ``tkhd`` dimensions 1280x720;
       - 47 font atlas pages ``analysis/fonts/atlas/font_atlas_000..046.r8``.
   * Final ELF identity: report/build-info ELF SHA-256 is the declared final
-    (allowed set ``be81fbd2...`` 8,424,520 B or ``277b75e1...`` 8,422,760 B, or
-    an explicit ``--declared-elf-sha256``) and is NOT any forbidden identity
-    (old p21 ``796913c1`` v2.0, interim ``d6942f9a``, auto-flow ``931aa31a``).
+    (allowed set ``f5f288ed...`` 8,424,520 B -- the GNM-ON ELF with the clean
+    console shader dir ``/app0/assets/shaders`` -- or an explicit
+    ``--declared-elf-sha256``) and is NOT any forbidden identity (old p21
+    ``796913c1`` v2.0, interim ``d6942f9a``, auto-flow ``931aa31a``, the
+    pre-fix ``be81fbd2`` whose compile-time shader dir is the host path
+    ``C:/Program Files/Git/app0/assets/shaders`` that fails GNM init on PS4,
+    and the unreviewed ``277b75e1``).  With ``--elf PATH`` the ELF bytes must
+    also contain zero Windows host-path tokens (``C:/``, ``C:\\``, ``D:/``,
+    ``Program Files``, ``\\Users\\``) and the single console token
+    ``/app0/assets/shaders``.
   * Extracted ``eboot.bin``: fSELF magic, hash == report/build-info, NOT v2.0
-    ``b4efa12f`` / interim ``7922a2a2`` / auto-flow ``d79edd0e``.  With
-    ``--elf PATH`` the verifier also proves the embedded ELF is the captured
-    one by reproducing ``eboot.bin`` byte-identically with ``create-fself``
-    using the ELF path string embedded in the shipped eboot.
+    ``b4efa12f`` / interim ``7922a2a2`` / auto-flow ``d79edd0e`` / pre-fix
+    be81fbd2 eboots.  With ``--elf PATH`` the verifier also proves the embedded
+    ELF is the captured one by reproducing ``eboot.bin`` byte-identically with
+    ``create-fself`` using the ELF path string embedded in the shipped eboot.
   * 7 GNM ``.sb`` shaders pinned (manifest SHA ``8cfd506e...``) in report extras
     + extracted tree.
   * Forbidden identities: PKG SHA-256 must not be v2.0 ``9fa31ab5``, interim
@@ -93,26 +100,37 @@ EXPECTED_EXTRACT_CHECKED = 421
 EXTRAS_PREFIX_COUNTS = {"analysis": 184, "movies": 86, "data": 43, "assets": 8}
 
 # --- Allowed final ELF identities (hash -> bytes/label) ----------------------
+# 2027-01-01 correction (a17/a25/a44/a45/a47/a59 + independently reconfirmed by
+# agent-12 on the bytes): the old be81fbd2 ELF was compiled with the MSYS host
+# path "C:/Program Files/Git/app0/assets/shaders" baked in as the default GNM
+# shader dir, so Ps4GnmBackend::initialize fails before title on a real PS4.
+# f5f288ed is the same source rebuilt with DG_PS4_SHADER_DIR=/app0/assets/shaders
+# (0 host-path tokens, exactly one /app0/assets/shaders token).
 ALLOWED_FINAL_ELFS: dict[str, tuple[int, str]] = {
-    "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8": (
+    "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208": (
         8424520,
-        "be81fbd2 (p92 final GNM-ON input-driven ELF)",
-    ),
-    "277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478": (
-        8422760,
-        "277b75e1 (agent-38/help-p92 input-driven ELF with inputError)",
+        "f5f288ed (p92 final GNM-ON ELF with clean /app0/assets/shaders default)",
     ),
 }
 FORBIDDEN_ELF_PREFIXES = {
     "796913c1": "v2.0 p21 GNM-ON ELF",
     "d6942f9a": "interim TEST-ONLY d6942f9a ELF",
     "931aa31a": "rejected auto-flow ELF (a51 19:12Z rebuild)",
+    "be81fbd2": "be81fbd2 pre-fix ELF (host shader dir C:/Program Files/Git/app0/assets/shaders)",
+    "277b75e1": "277b75e1 unreviewed pre-fix ELF (not verified clean shader path)",
 }
 FORBIDDEN_EBOOT_PREFIXES = {
     "b4efa12f": "v2.0 eboot",
     "7922a2a2": "interim TEST-ONLY eboot",
     "d79edd0e": "rejected auto-flow 931aa31a eboot",
+    "ccda518a": "be81fbd2 pre-fix eboot (host shader path)",
+    "2f68c5f5": "be81fbd2 pre-fix eboot (a13 rebuild, host shader path)",
+    "c1780dc1": "be81fbd2 pre-fix eboot (a14 final_out2, host shader path)",
 }
+# Strings that must never appear in a final console ELF (compile-time host
+# paths), and the one console shader dir token that must appear.
+HOST_PATH_TOKENS: tuple[bytes, ...] = (b"C:/", b"C:\\", b"D:/", b"D:\\", b"Program Files", b"\\Users\\")
+CLEAN_SHADER_DIR_TOKEN = b"/app0/assets/shaders"
 FORBIDDEN_PKG_PREFIXES = {
     "9fa31ab5": "v2.0 PKG",
     "6c411665": "interim TEST-ONLY PKG",
@@ -1048,6 +1066,24 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     if declared:
         checks.eq("final", "final.elf.matches_declared", elf_sha, declared)
     evidence["final_identity"]["elf_label"] = allowed_elfs.get(elf_sha, (None, "unknown"))[1]
+
+    # Host-path token invariant on the provided final ELF bytes (the --elf
+    # file whose sha256 must equal report/build-info elf_sha256).
+    if args.elf:
+        _scan_elf_path = Path(args.elf).expanduser().resolve()
+        if _scan_elf_path.is_file():
+            _scan_bytes = _scan_elf_path.read_bytes()
+            _host_found = sorted({t.decode("latin1") for t in HOST_PATH_TOKENS if t in _scan_bytes})
+            _shader_token_count = _scan_bytes.count(CLEAN_SHADER_DIR_TOKEN)
+            evidence["final_identity"]["elf_bytes_scan"] = {
+                "path": str(_scan_elf_path),
+                "bytes": len(_scan_bytes),
+                "host_path_tokens_found": _host_found,
+                "clean_shader_dir_token_count": _shader_token_count,
+                "host_program_files_token_count": _scan_bytes.count(b"C:/Program Files"),
+            }
+            checks.eq("final", "final.elf.host_path_tokens_absent", _host_found, [])
+            checks.eq("final", "final.elf.clean_shader_dir_token_once", _shader_token_count, 1)
 
     ext_eboot = extracted.get("eboot.bin")
     checks.add("final", "final.eboot.extracted", ext_eboot is not None, f"{ext_eboot}")
