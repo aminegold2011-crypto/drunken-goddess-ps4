@@ -3,8 +3,7 @@
 // Expectations are grounded in docs/gameplay/search_mode.md (b10),
 // analysis/gameplay/extracted/data/*.json (b02/e08) and the generated default
 // catalog. Synthetic states exercise the RuleHooks boundaries for mechanics
-// that remain unresolved (13 entries; U03/U06/U13/U14/U15/U16/U17/U20 are
-// resolved against the p06 recovered rules and removed from the table).
+// that remain unresolved (U01-U21).
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -176,10 +175,10 @@ DG_TEST(catalog_defaults_and_lookups) {
 
 DG_TEST(unresolved_mechanics_table) {
     const auto& unresolved = unresolved_mechanics();
-    DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(13));
+    DG_CHECK_EQ(unresolved.size(), static_cast<std::size_t>(21));
     for (std::size_t i = 0; i < unresolved.size(); ++i) {
         const auto& item = unresolved[i];
-        DG_CHECK(!item.id.empty());
+        DG_CHECK_EQ(item.id, "U" + std::string(i + 1 < 10 ? "0" : "") + std::to_string(i + 1));
         DG_CHECK(!item.title.empty());
         DG_CHECK(!item.unknown.empty());
         DG_CHECK(!item.handling.empty());
@@ -192,16 +191,6 @@ DG_TEST(unresolved_mechanics_table) {
     }
     DG_CHECK(find_unresolved("U00") == nullptr);
     DG_CHECK(find_unresolved("U22") == nullptr);
-    // Resolved against p06 recovered rules (original-exe evidence in
-    // analysis/gameplay/search_rules_recovered.json): removed from the table.
-    DG_CHECK(find_unresolved("U03") == nullptr);  // omitted AppearOn + fixed spots
-    DG_CHECK(find_unresolved("U06") == nullptr);  // SetFamInRoom/SetPlayerInFamRoom
-    DG_CHECK(find_unresolved("U13") == nullptr);  // Data_PlayerSearch + speed quantizer
-    DG_CHECK(find_unresolved("U14") == nullptr);  // CS_EVENT_060_00 unreachable / texture present
-    DG_CHECK(find_unresolved("U15") == nullptr);  // bRequireScriptApproval gate
-    DG_CHECK(find_unresolved("U16") == nullptr);  // sole Base FText literal "1"
-    DG_CHECK(find_unresolved("U17") == nullptr);  // ResultIndex/compare defaults
-    DG_CHECK(find_unresolved("U20") == nullptr);  // key loss/return timing
     DG_CHECK(find_unresolved("U10") != nullptr);
     DG_CHECK_EQ(find_unresolved("U10")->title,
                 "Challenge skip/advance rounds, coin costs, and gates");
