@@ -1,0 +1,2669 @@
+{
+  "schema": "dg-ps4-input-mapping-v1",
+  "task": "c07",
+  "title": "DualShock 4 direct input mapping and OpenOrbis PS4 input implementation plan",
+  "generated_by": "tools/input/ps4_mapping.py",
+  "status": {
+    "vdf_extraction": "verified against original cache by this generator",
+    "ds4_mapping": "complete for all 21 VDF actions with bitmasks/API fields and citations",
+    "openorbis_headers": "read from public OpenOrbis v0.5.4; constants cross-checked against d07 tests/headers",
+    "hardware_and_sdk_compile": "NOT run in c07: no PS4 hardware and no OpenOrbis compile on this Windows host; see implementation.hardware_verification_required"
+  },
+  "evidence_labels": {
+    "verified_local_vdf": "Parsed from C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Config\\SteamInput by tools/input/ps4_mapping.py",
+    "verified_local_container_scan": "Observed by raw byte/string scan of original cache files; not a cooked-asset property decode",
+    "verified_public": "Read from public OpenOrbis v0.5.4 headers/docs/samples cited by path:line and sha256",
+    "clean_room_design": "Chosen by this port (deadzones, repeat, host keyboard/mouse defaults); not extracted from original game",
+    "hypothesis_or_blocker": "Not yet proven on hardware/CI; listed explicitly"
+  },
+  "source": {
+    "cache_relative_dir": "PUKEY_GODDESS_SHOT_TRICK/Config/SteamInput",
+    "manifest": {
+      "file": "game_actions_4150720.vdf",
+      "bytes": 2961,
+      "sha256": "008b6a2eb3fdcb00e7524b8034a604c5dd355b1ea40fbb19983433328a1e55b4"
+    },
+    "controller": {
+      "file": "ps4_controller.vdf",
+      "controller_type": "controller_ps4",
+      "title": "DUALSHOCK 4",
+      "version": "3",
+      "revision": "3",
+      "bytes": 7989,
+      "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17"
+    },
+    "vdf_profile": {
+      "groups": 10,
+      "presets": [
+        {
+          "preset_id": "0",
+          "name": "GameControls",
+          "group_source_bindings": [
+            {
+              "group_id": "0",
+              "vdf_source": "button_diamond",
+              "mode": "four_buttons",
+              "inputs": [
+                "button_a",
+                "button_b"
+              ],
+              "gameactions": {},
+              "settings": {}
+            },
+            {
+              "group_id": "1",
+              "vdf_source": "joystick",
+              "mode": "dpad",
+              "inputs": [
+                "dpad_north",
+                "dpad_south",
+                "dpad_east",
+                "dpad_west"
+              ],
+              "gameactions": {},
+              "settings": {
+                "requires_click": "0"
+              }
+            },
+            {
+              "group_id": "2",
+              "vdf_source": "right_joystick",
+              "mode": "joystick_move",
+              "inputs": [],
+              "gameactions": {
+                "GameControls": "Camera"
+              },
+              "settings": {}
+            },
+            {
+              "group_id": "3",
+              "vdf_source": "dpad",
+              "mode": "dpad",
+              "inputs": [
+                "dpad_north",
+                "dpad_south",
+                "dpad_east",
+                "dpad_west"
+              ],
+              "gameactions": {},
+              "settings": {
+                "requires_click": "0"
+              }
+            },
+            {
+              "group_id": "4",
+              "vdf_source": "switch",
+              "mode": "switches",
+              "inputs": [
+                "button_escape",
+                "left_bumper",
+                "right_bumper"
+              ],
+              "gameactions": {},
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "preset_id": "1",
+          "name": "SearchControls",
+          "group_source_bindings": [
+            {
+              "group_id": "5",
+              "vdf_source": "button_diamond",
+              "mode": "four_buttons",
+              "inputs": [
+                "button_a",
+                "button_b"
+              ],
+              "gameactions": {},
+              "settings": {}
+            },
+            {
+              "group_id": "6",
+              "vdf_source": "joystick",
+              "mode": "joystick_move",
+              "inputs": [],
+              "gameactions": {
+                "SearchControls": "Move"
+              },
+              "settings": {}
+            },
+            {
+              "group_id": "7",
+              "vdf_source": "right_joystick",
+              "mode": "joystick_move",
+              "inputs": [],
+              "gameactions": {
+                "SearchControls": "Search_Camera"
+              },
+              "settings": {}
+            },
+            {
+              "group_id": "8",
+              "vdf_source": "dpad",
+              "mode": "dpad",
+              "inputs": [
+                "dpad_north",
+                "dpad_south",
+                "dpad_east",
+                "dpad_west"
+              ],
+              "gameactions": {},
+              "settings": {
+                "requires_click": "0"
+              }
+            },
+            {
+              "group_id": "9",
+              "vdf_source": "switch",
+              "mode": "switches",
+              "inputs": [
+                "button_escape",
+                "left_bumper",
+                "right_bumper"
+              ],
+              "gameactions": {},
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    },
+    "controller_vdf_comparison": [
+      {
+        "file": "xbox_controller.vdf",
+        "controller_type": "controller_xboxone",
+        "title": "Xbox",
+        "version": "3",
+        "revision": "3",
+        "bytes": 7979,
+        "sha256": "300d3e2375c5bf2a514ce8e205debabe51ea940f0087ed919ea5442089c8e903",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "ps4_controller.vdf",
+        "controller_type": "controller_ps4",
+        "title": "DUALSHOCK 4",
+        "version": "3",
+        "revision": "3",
+        "bytes": 7989,
+        "sha256": "5cf4468388333de4d2f38412456e804faac6e7d9b9a11ccc03b4cfaf6cf7af17",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "ps5_controller.vdf",
+        "controller_type": "controller_ps5",
+        "title": "DualSense",
+        "version": "3",
+        "revision": "3",
+        "bytes": 7985,
+        "sha256": "e69dda08803e511d490b07d57373fd92d2f36caa6da8e171e86cb987446f6711",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "ps5_edge_controller.vdf",
+        "controller_type": "controller_ps5_edge",
+        "title": "DualSense Edge",
+        "version": "3",
+        "revision": "3",
+        "bytes": 8000,
+        "sha256": "6575f7d33cb984a7e5fefa5afe090685220b4621380f7e31dbc9d4e163e6355b",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "switch_pro_controller.vdf",
+        "controller_type": "controller_switch_pro",
+        "title": "Nintendo Switch Pro",
+        "version": "3",
+        "revision": "3",
+        "bytes": 8012,
+        "sha256": "829adce8dd4bd35f84afc307d970c2cea9521a92fe580f7d334d66f1db8c3e81",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "switch2_pro_controller.vdf",
+        "controller_type": "controller_switch2_pro",
+        "title": "Nintendo Switch 2 Pro",
+        "version": "3",
+        "revision": "3",
+        "bytes": 8017,
+        "sha256": "a1e926d1ff6a9a1b1c1058895ea72c3d2f5000291bfb3b2b79ebec36a47713e3",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "switch_joycon_pair_controller.vdf",
+        "controller_type": "controller_switch_joycon_pair",
+        "title": "Joy-Con pair",
+        "version": "3",
+        "revision": "3",
+        "bytes": 8006,
+        "sha256": "e698341749b116d2ab0421590963506229e014f12e49e3d557e4ef0be060217d",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": []
+      },
+      {
+        "file": "steam_controller_2026.vdf",
+        "controller_type": "controller_triton",
+        "title": "Steam Controller (2026)",
+        "version": "3",
+        "revision": "3",
+        "bytes": 8580,
+        "sha256": "4cae2d80b8d6f1aff0ab6f452eccdefae2b3fb53094e4b6f208495b39eeb1202",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": [
+          {
+            "preset": "GameControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          },
+          {
+            "preset": "SearchControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          }
+        ]
+      },
+      {
+        "file": "steam_deck_controller.vdf",
+        "controller_type": "controller_neptune",
+        "title": "Steam Deck",
+        "version": "3",
+        "revision": "3",
+        "bytes": 8555,
+        "sha256": "0dac56d379e543b2d9acd1bd781d0f9c8d0abbbef01b2ba68f7ef65fc3140055",
+        "preset_names": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "canonical_binding_count": 25,
+        "logical_match_to_ps4": true,
+        "extra_bindings": [
+          {
+            "preset": "GameControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          },
+          {
+            "preset": "SearchControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          }
+        ]
+      }
+    ],
+    "vdf_equivalence": {
+      "controller_vdfs_checked": 9,
+      "canonical_binding_count": 25,
+      "all_canonical_bindings_equal_to_ps4": true,
+      "extra_non_game_bindings": {
+        "steam_controller_2026.vdf": [
+          {
+            "preset": "GameControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          },
+          {
+            "preset": "SearchControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          }
+        ],
+        "steam_deck_controller.vdf": [
+          {
+            "preset": "GameControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          },
+          {
+            "preset": "SearchControls",
+            "source": "right_trackpad",
+            "input": "click",
+            "binding": "mouse_button LEFT"
+          }
+        ]
+      },
+      "note": "Canonical game-action bindings are logically identical across all 9 controller VDFs; only Steam Deck / Steam Controller (2026) add right_trackpad click -> mouse_button LEFT as an extra non-game binding."
+    },
+    "manifest_configurations": [
+      {
+        "controller_type": "controller_xboxone",
+        "slot": "0",
+        "path": "xbox_controller.vdf"
+      },
+      {
+        "controller_type": "controller_ps4",
+        "slot": "0",
+        "path": "ps4_controller.vdf"
+      },
+      {
+        "controller_type": "controller_ps5",
+        "slot": "0",
+        "path": "ps5_controller.vdf"
+      },
+      {
+        "controller_type": "controller_ps5_edge",
+        "slot": "0",
+        "path": "ps5_edge_controller.vdf"
+      },
+      {
+        "controller_type": "controller_switch_pro",
+        "slot": "0",
+        "path": "switch_pro_controller.vdf"
+      },
+      {
+        "controller_type": "controller_switch2_pro",
+        "slot": "0",
+        "path": "switch2_pro_controller.vdf"
+      },
+      {
+        "controller_type": "controller_switch_joycon_pair",
+        "slot": "0",
+        "path": "switch_joycon_pair_controller.vdf"
+      },
+      {
+        "controller_type": "controller_triton",
+        "slot": "0",
+        "path": "steam_controller_2026.vdf"
+      },
+      {
+        "controller_type": "controller_neptune",
+        "slot": "0",
+        "path": "steam_deck_controller.vdf"
+      }
+    ],
+    "localization_languages": [
+      "english",
+      "japanese"
+    ]
+  },
+  "action_sets": [
+    {
+      "name": "GameControls",
+      "title_key": "#Set_Game",
+      "title_english": "Game",
+      "title_japanese": "ゲーム",
+      "legacy_set": false,
+      "action_count": 10,
+      "actions": [
+        {
+          "name": "Camera",
+          "kind": "StickPadGyro",
+          "title_key": "#Action_Camera",
+          "title_english": "Camera",
+          "title_japanese": "カメラ操作",
+          "input_mode": "joystick_move",
+          "logical_action": "CameraStick",
+          "signal": "analog",
+          "ds4_sources": [
+            "right_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "right_stick",
+              "vdf_binding_kind": "stick_analog",
+              "direction": "none",
+              "vdf_activator": null,
+              "ds4_control": "Right stick (analog; R3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.rightStick.x, state.rightStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "right_x",
+                "right_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.right_x/right_y -> GamepadState.right_stick (same normalization as left stick)",
+              "processing_rule": "normalize rightStick.x/.y to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; output analog x/y + magnitude each frame; no repeat",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :86 (OrbisPadData.rightStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Up",
+          "kind": "Button",
+          "title_key": "#Action_Up",
+          "title_english": "Up",
+          "title_japanese": "上",
+          "input_mode": "button",
+          "logical_action": "Up",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_north",
+            "left_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "dpad_north",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Up",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_UP",
+              "openorbis_mask_hex": "0x00000010",
+              "bit": 4,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_UP",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::up (0x00000010) -> PadButton::DpadNorth",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000010) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:20 (enum), :84 (OrbisPadData.buttons)"
+            },
+            {
+              "preset": "GameControls",
+              "vdf_source": "left_stick",
+              "vdf_binding_kind": "stick_digital",
+              "direction": "up",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "left_x",
+                "left_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+              "processing_rule": "normalize leftStick to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; digital up = post-deadzone y >= +0.50 (per-axis; diagonals may assert two directions)",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :85 (OrbisPadData.leftStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Down",
+          "kind": "Button",
+          "title_key": "#Action_Down",
+          "title_english": "Down",
+          "title_japanese": "下",
+          "input_mode": "button",
+          "logical_action": "Down",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_south",
+            "left_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "dpad_south",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Down",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_DOWN",
+              "openorbis_mask_hex": "0x00000040",
+              "bit": 6,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_DOWN",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::down (0x00000040) -> PadButton::DpadSouth",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000040) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:22 (enum), :84 (OrbisPadData.buttons)"
+            },
+            {
+              "preset": "GameControls",
+              "vdf_source": "left_stick",
+              "vdf_binding_kind": "stick_digital",
+              "direction": "down",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "left_x",
+                "left_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+              "processing_rule": "normalize leftStick to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; digital down = post-deadzone y <= -0.50 (per-axis; diagonals may assert two directions)",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :85 (OrbisPadData.leftStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Left",
+          "kind": "Button",
+          "title_key": "#Action_Left",
+          "title_english": "Left",
+          "title_japanese": "左",
+          "input_mode": "button",
+          "logical_action": "Left",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_west",
+            "left_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "dpad_west",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Left",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_LEFT",
+              "openorbis_mask_hex": "0x00000080",
+              "bit": 7,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_LEFT",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::left (0x00000080) -> PadButton::DpadWest",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000080) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:23 (enum), :84 (OrbisPadData.buttons)"
+            },
+            {
+              "preset": "GameControls",
+              "vdf_source": "left_stick",
+              "vdf_binding_kind": "stick_digital",
+              "direction": "left",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "left_x",
+                "left_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+              "processing_rule": "normalize leftStick to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; digital left = post-deadzone x <= -0.50 (per-axis; diagonals may assert two directions)",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :85 (OrbisPadData.leftStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Right",
+          "kind": "Button",
+          "title_key": "#Action_Right",
+          "title_english": "Right",
+          "title_japanese": "右",
+          "input_mode": "button",
+          "logical_action": "Right",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_east",
+            "left_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "dpad_east",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Right",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_RIGHT",
+              "openorbis_mask_hex": "0x00000020",
+              "bit": 5,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_RIGHT",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::right (0x00000020) -> PadButton::DpadEast",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000020) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:21 (enum), :84 (OrbisPadData.buttons)"
+            },
+            {
+              "preset": "GameControls",
+              "vdf_source": "left_stick",
+              "vdf_binding_kind": "stick_digital",
+              "direction": "right",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "left_x",
+                "left_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+              "processing_rule": "normalize leftStick to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; digital right = post-deadzone x >= +0.50 (per-axis; diagonals may assert two directions)",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :85 (OrbisPadData.leftStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Interact",
+          "kind": "Button",
+          "title_key": "#Action_Interact",
+          "title_english": "Interact / Confirm",
+          "title_japanese": "インタラクト / 決定",
+          "input_mode": "button",
+          "logical_action": "Confirm",
+          "signal": "digital",
+          "ds4_sources": [
+            "button_a"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "button_a",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Cross (south/bottom face button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_CROSS",
+              "openorbis_mask_hex": "0x00004000",
+              "bit": 14,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CROSS",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::cross (0x00004000) -> PadButton::ButtonA",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00004000) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:32 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Back",
+          "kind": "Button",
+          "title_key": "#Action_Back",
+          "title_english": "Back",
+          "title_japanese": "戻る",
+          "input_mode": "button",
+          "logical_action": "Cancel",
+          "signal": "digital",
+          "ds4_sources": [
+            "button_b"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "button_b",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Circle (east/right face button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_CIRCLE",
+              "openorbis_mask_hex": "0x00002000",
+              "bit": 13,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CIRCLE",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::circle (0x00002000) -> PadButton::ButtonB",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00002000) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:31 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Menu",
+          "kind": "Button",
+          "title_key": "#Action_Menu",
+          "title_english": "Menu",
+          "title_japanese": "メニュー",
+          "input_mode": "button",
+          "logical_action": "Menu",
+          "signal": "digital",
+          "ds4_sources": [
+            "button_escape"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "button_escape",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "OPTIONS (Start/Menu button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+              "openorbis_mask_hex": "0x00000008",
+              "bit": 3,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_OPTIONS",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::options (0x00000008) -> PadButton::ButtonEscape",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000008) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:19 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "TabLeft",
+          "kind": "Button",
+          "title_key": "#Action_TabLeft",
+          "title_english": "Previous Tab",
+          "title_japanese": "前のタブ",
+          "input_mode": "button",
+          "logical_action": "TabLeft",
+          "signal": "digital",
+          "ds4_sources": [
+            "left_bumper"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "left_bumper",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "L1 (left shoulder button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_L1",
+              "openorbis_mask_hex": "0x00000400",
+              "bit": 10,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_L1",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::l1 (0x00000400) -> PadButton::LeftBumper",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000400) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:27 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "TabRight",
+          "kind": "Button",
+          "title_key": "#Action_TabRight",
+          "title_english": "Next Tab",
+          "title_japanese": "次のタブ",
+          "input_mode": "button",
+          "logical_action": "TabRight",
+          "signal": "digital",
+          "ds4_sources": [
+            "right_bumper"
+          ],
+          "bindings": [
+            {
+              "preset": "GameControls",
+              "vdf_source": "right_bumper",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "R1 (right shoulder button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_R1",
+              "openorbis_mask_hex": "0x00000800",
+              "bit": 11,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_R1",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::r1 (0x00000800) -> PadButton::RightBumper",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000800) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:28 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        }
+      ]
+    },
+    {
+      "name": "SearchControls",
+      "title_key": "#Set_Search",
+      "title_english": "Exploration",
+      "title_japanese": "探索",
+      "legacy_set": false,
+      "action_count": 11,
+      "actions": [
+        {
+          "name": "Move",
+          "kind": "StickPadGyro",
+          "title_key": "#Action_Move",
+          "title_english": "Move",
+          "title_japanese": "移動",
+          "input_mode": "joystick_move",
+          "logical_action": "MoveStick",
+          "signal": "analog",
+          "ds4_sources": [
+            "left_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "left_stick",
+              "vdf_binding_kind": "stick_analog",
+              "direction": "none",
+              "vdf_activator": null,
+              "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "left_x",
+                "left_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+              "processing_rule": "normalize leftStick.x/.y to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; output analog x/y + magnitude each frame; no repeat",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :85 (OrbisPadData.leftStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Camera",
+          "kind": "StickPadGyro",
+          "title_key": "#Action_Camera",
+          "title_english": "Camera",
+          "title_japanese": "カメラ操作",
+          "input_mode": "joystick_move",
+          "logical_action": "CameraStick",
+          "signal": "analog",
+          "ds4_sources": [
+            "right_stick"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "right_stick",
+              "vdf_binding_kind": "stick_analog",
+              "direction": "none",
+              "vdf_activator": null,
+              "ds4_control": "Right stick (analog; R3 click is a separate unbound control)",
+              "openorbis_constant": null,
+              "openorbis_mask_hex": null,
+              "bit": null,
+              "openorbis_read": "state.rightStick.x, state.rightStick.y (uint8 0..255)",
+              "ps4_pad_sample_fields": [
+                "right_x",
+                "right_y"
+              ],
+              "neutral_mapping": "Ps4PadSample.right_x/right_y -> GamepadState.right_stick (same normalization as left stick)",
+              "processing_rule": "normalize rightStick.x/.y to [-1,1] (+x right, +y up); radial deadzone 0.20/0.95 with linear rescale; output analog x/y + magnitude each frame; no repeat",
+              "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :86 (OrbisPadData.rightStick)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Up",
+          "kind": "Button",
+          "title_key": "#Action_Up",
+          "title_english": "Up",
+          "title_japanese": "上",
+          "input_mode": "button",
+          "logical_action": "Up",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_north"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "dpad_north",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Up",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_UP",
+              "openorbis_mask_hex": "0x00000010",
+              "bit": 4,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_UP",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::up (0x00000010) -> PadButton::DpadNorth",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000010) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:20 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Down",
+          "kind": "Button",
+          "title_key": "#Action_Down",
+          "title_english": "Down",
+          "title_japanese": "下",
+          "input_mode": "button",
+          "logical_action": "Down",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_south"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "dpad_south",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Down",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_DOWN",
+              "openorbis_mask_hex": "0x00000040",
+              "bit": 6,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_DOWN",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::down (0x00000040) -> PadButton::DpadSouth",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000040) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:22 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Left",
+          "kind": "Button",
+          "title_key": "#Action_Left",
+          "title_english": "Left",
+          "title_japanese": "左",
+          "input_mode": "button",
+          "logical_action": "Left",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_west"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "dpad_west",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Left",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_LEFT",
+              "openorbis_mask_hex": "0x00000080",
+              "bit": 7,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_LEFT",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::left (0x00000080) -> PadButton::DpadWest",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000080) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:23 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Right",
+          "kind": "Button",
+          "title_key": "#Action_Right",
+          "title_english": "Right",
+          "title_japanese": "右",
+          "input_mode": "button",
+          "logical_action": "Right",
+          "signal": "digital",
+          "ds4_sources": [
+            "dpad_east"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "dpad_east",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "D-pad Right",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_RIGHT",
+              "openorbis_mask_hex": "0x00000020",
+              "bit": 5,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_RIGHT",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::right (0x00000020) -> PadButton::DpadEast",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000020) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:21 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Interact",
+          "kind": "Button",
+          "title_key": "#Action_Interact",
+          "title_english": "Interact / Confirm",
+          "title_japanese": "インタラクト / 決定",
+          "input_mode": "button",
+          "logical_action": "Confirm",
+          "signal": "digital",
+          "ds4_sources": [
+            "button_a"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "button_a",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Cross (south/bottom face button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_CROSS",
+              "openorbis_mask_hex": "0x00004000",
+              "bit": 14,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CROSS",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::cross (0x00004000) -> PadButton::ButtonA",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00004000) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:32 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Back",
+          "kind": "Button",
+          "title_key": "#Action_Back",
+          "title_english": "Back",
+          "title_japanese": "戻る",
+          "input_mode": "button",
+          "logical_action": "Cancel",
+          "signal": "digital",
+          "ds4_sources": [
+            "button_b"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "button_b",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "Circle (east/right face button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_CIRCLE",
+              "openorbis_mask_hex": "0x00002000",
+              "bit": 13,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CIRCLE",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::circle (0x00002000) -> PadButton::ButtonB",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00002000) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:31 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_Menu",
+          "kind": "Button",
+          "title_key": "#Action_Menu",
+          "title_english": "Menu",
+          "title_japanese": "メニュー",
+          "input_mode": "button",
+          "logical_action": "Menu",
+          "signal": "digital",
+          "ds4_sources": [
+            "button_escape"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "button_escape",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "OPTIONS (Start/Menu button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+              "openorbis_mask_hex": "0x00000008",
+              "bit": 3,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_OPTIONS",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::options (0x00000008) -> PadButton::ButtonEscape",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000008) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:19 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_TabLeft",
+          "kind": "Button",
+          "title_key": "#Action_TabLeft",
+          "title_english": "Previous Tab",
+          "title_japanese": "前のタブ",
+          "input_mode": "button",
+          "logical_action": "TabLeft",
+          "signal": "digital",
+          "ds4_sources": [
+            "left_bumper"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "left_bumper",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "L1 (left shoulder button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_L1",
+              "openorbis_mask_hex": "0x00000400",
+              "bit": 10,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_L1",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::l1 (0x00000400) -> PadButton::LeftBumper",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000400) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:27 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        },
+        {
+          "name": "Search_TabRight",
+          "kind": "Button",
+          "title_key": "#Action_TabRight",
+          "title_english": "Next Tab",
+          "title_japanese": "次のタブ",
+          "input_mode": "button",
+          "logical_action": "TabRight",
+          "signal": "digital",
+          "ds4_sources": [
+            "right_bumper"
+          ],
+          "bindings": [
+            {
+              "preset": "SearchControls",
+              "vdf_source": "right_bumper",
+              "vdf_binding_kind": "button",
+              "direction": "none",
+              "vdf_activator": "Full_Press",
+              "ds4_control": "R1 (right shoulder button)",
+              "openorbis_constant": "ORBIS_PAD_BUTTON_R1",
+              "openorbis_mask_hex": "0x00000800",
+              "bit": 11,
+              "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_R1",
+              "ps4_pad_sample_fields": [
+                "buttons"
+              ],
+              "neutral_mapping": "Ps4PadLayout::r1 (0x00000800) -> PadButton::RightBumper",
+              "processing_rule": "Full_Press: held = (state.buttons & 0x00000800) != 0; edges (just_pressed/just_released) and repeat flags are computed by InputManager",
+              "openorbis_ref": "include/orbis/_types/pad.h:28 (enum), :84 (OrbisPadData.buttons)"
+            }
+          ],
+          "covered": true
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "action_set_count": 2,
+    "vdf_actions_total": 21,
+    "vdf_actions_digital": 18,
+    "vdf_actions_analog": 3,
+    "vdf_actions_covered": 21,
+    "vdf_actions_uncovered": [],
+    "vdf_bindings_total": 25,
+    "vdf_bindings_mapped_to_ds4": 25,
+    "vdf_bindings_without_ds4_mapping": [],
+    "unbound_ds4_controls_are_not_vdf_actions": [
+      "square",
+      "triangle",
+      "l3",
+      "r3",
+      "l2",
+      "r2",
+      "touchpad_click",
+      "touchpad_surface",
+      "motion_gyro_accel"
+    ],
+    "unavailable_system_buttons": [
+      "share_ps"
+    ],
+    "checks": [
+      {
+        "id": "manifest_action_sets",
+        "passed": true,
+        "detail": "2 action sets: GameControls, SearchControls"
+      },
+      {
+        "id": "every_vdf_action_has_ds4_source",
+        "passed": true,
+        "detail": "21/21 actions covered"
+      },
+      {
+        "id": "every_ps4_binding_has_ds4_conversion",
+        "passed": true,
+        "detail": "25/25 canonical bindings mapped"
+      },
+      {
+        "id": "all_controller_vdfs_logically_equal",
+        "passed": true,
+        "detail": "9 controller VDFs compared; extras tracked separately"
+      },
+      {
+        "id": "ps4_activators_full_press_only",
+        "passed": true,
+        "detail": "ps4_controller.vdf uses Full_Press activators only: 22 Full_Press digital bindings + 3 analog joystick_move links = 25 canonical bindings"
+      },
+      {
+        "id": "all_logical_actions_are_valid_engine_actions",
+        "passed": true,
+        "detail": "logical names match src/input/actions.hpp (d07)"
+      }
+    ],
+    "checklist": [
+      "[x] GameControls / Camera (StickPadGyro) -> right_stick -> CameraStick",
+      "[x] GameControls / Up (Button) -> dpad_north, left_stick -> Up",
+      "[x] GameControls / Down (Button) -> dpad_south, left_stick -> Down",
+      "[x] GameControls / Left (Button) -> dpad_west, left_stick -> Left",
+      "[x] GameControls / Right (Button) -> dpad_east, left_stick -> Right",
+      "[x] GameControls / Interact (Button) -> button_a -> Confirm",
+      "[x] GameControls / Back (Button) -> button_b -> Cancel",
+      "[x] GameControls / Menu (Button) -> button_escape -> Menu",
+      "[x] GameControls / TabLeft (Button) -> left_bumper -> TabLeft",
+      "[x] GameControls / TabRight (Button) -> right_bumper -> TabRight",
+      "[x] SearchControls / Move (StickPadGyro) -> left_stick -> MoveStick",
+      "[x] SearchControls / Search_Camera (StickPadGyro) -> right_stick -> CameraStick",
+      "[x] SearchControls / Search_Up (Button) -> dpad_north -> Up",
+      "[x] SearchControls / Search_Down (Button) -> dpad_south -> Down",
+      "[x] SearchControls / Search_Left (Button) -> dpad_west -> Left",
+      "[x] SearchControls / Search_Right (Button) -> dpad_east -> Right",
+      "[x] SearchControls / Search_Interact (Button) -> button_a -> Confirm",
+      "[x] SearchControls / Search_Back (Button) -> button_b -> Cancel",
+      "[x] SearchControls / Search_Menu (Button) -> button_escape -> Menu",
+      "[x] SearchControls / Search_TabLeft (Button) -> left_bumper -> TabLeft",
+      "[x] SearchControls / Search_TabRight (Button) -> right_bumper -> TabRight",
+      "[x] All 21 VDF actions covered across 2 action sets (25 canonical physical bindings mapped)"
+    ],
+    "actions": [
+      {
+        "set": "GameControls",
+        "action": "Camera",
+        "kind": "StickPadGyro",
+        "logical_action": "CameraStick",
+        "signal": "analog",
+        "ds4_sources": [
+          "right_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Up",
+        "kind": "Button",
+        "logical_action": "Up",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_north",
+          "left_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Down",
+        "kind": "Button",
+        "logical_action": "Down",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_south",
+          "left_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Left",
+        "kind": "Button",
+        "logical_action": "Left",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_west",
+          "left_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Right",
+        "kind": "Button",
+        "logical_action": "Right",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_east",
+          "left_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Interact",
+        "kind": "Button",
+        "logical_action": "Confirm",
+        "signal": "digital",
+        "ds4_sources": [
+          "button_a"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Back",
+        "kind": "Button",
+        "logical_action": "Cancel",
+        "signal": "digital",
+        "ds4_sources": [
+          "button_b"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "Menu",
+        "kind": "Button",
+        "logical_action": "Menu",
+        "signal": "digital",
+        "ds4_sources": [
+          "button_escape"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "TabLeft",
+        "kind": "Button",
+        "logical_action": "TabLeft",
+        "signal": "digital",
+        "ds4_sources": [
+          "left_bumper"
+        ],
+        "covered": true
+      },
+      {
+        "set": "GameControls",
+        "action": "TabRight",
+        "kind": "Button",
+        "logical_action": "TabRight",
+        "signal": "digital",
+        "ds4_sources": [
+          "right_bumper"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Move",
+        "kind": "StickPadGyro",
+        "logical_action": "MoveStick",
+        "signal": "analog",
+        "ds4_sources": [
+          "left_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Camera",
+        "kind": "StickPadGyro",
+        "logical_action": "CameraStick",
+        "signal": "analog",
+        "ds4_sources": [
+          "right_stick"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Up",
+        "kind": "Button",
+        "logical_action": "Up",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_north"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Down",
+        "kind": "Button",
+        "logical_action": "Down",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_south"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Left",
+        "kind": "Button",
+        "logical_action": "Left",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_west"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Right",
+        "kind": "Button",
+        "logical_action": "Right",
+        "signal": "digital",
+        "ds4_sources": [
+          "dpad_east"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Interact",
+        "kind": "Button",
+        "logical_action": "Confirm",
+        "signal": "digital",
+        "ds4_sources": [
+          "button_a"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Back",
+        "kind": "Button",
+        "logical_action": "Cancel",
+        "signal": "digital",
+        "ds4_sources": [
+          "button_b"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_Menu",
+        "kind": "Button",
+        "logical_action": "Menu",
+        "signal": "digital",
+        "ds4_sources": [
+          "button_escape"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_TabLeft",
+        "kind": "Button",
+        "logical_action": "TabLeft",
+        "signal": "digital",
+        "ds4_sources": [
+          "left_bumper"
+        ],
+        "covered": true
+      },
+      {
+        "set": "SearchControls",
+        "action": "Search_TabRight",
+        "kind": "Button",
+        "logical_action": "TabRight",
+        "signal": "digital",
+        "ds4_sources": [
+          "right_bumper"
+        ],
+        "covered": true
+      }
+    ]
+  },
+  "ds4_controls": {
+    "mapped_controls": [
+      {
+        "vdf_source": "button_a",
+        "control_id": "cross",
+        "ds4_control": "Cross (south/bottom face button)",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_CROSS",
+        "openorbis_mask_hex": "0x00004000",
+        "bit": 14,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CROSS",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::ButtonA",
+        "ps4_pad_layout_field": "cross",
+        "hook_mapping": "Ps4PadLayout::cross (0x00004000) -> PadButton::ButtonA",
+        "openorbis_ref": "include/orbis/_types/pad.h:32 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF source button_a is confirmed; button_a = south face button = Cross follows the Steam Input DS4 convention and d07's hook (Ps4PadLayout::cross -> ButtonA); raw native string Gamepad_FaceButton_Bottom corroborates Cross for confirm. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Interact",
+          "SearchControls.Search_Interact"
+        ]
+      },
+      {
+        "vdf_source": "button_b",
+        "control_id": "circle",
+        "ds4_control": "Circle (east/right face button)",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_CIRCLE",
+        "openorbis_mask_hex": "0x00002000",
+        "bit": 13,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_CIRCLE",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::ButtonB",
+        "ps4_pad_layout_field": "circle",
+        "hook_mapping": "Ps4PadLayout::circle (0x00002000) -> PadButton::ButtonB",
+        "openorbis_ref": "include/orbis/_types/pad.h:31 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF source button_b is confirmed; button_b = east face button = Circle follows the Steam Input DS4 convention (east -> Back/Cancel) and d07's hook (Ps4PadLayout::circle -> ButtonB). Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Back",
+          "SearchControls.Search_Back"
+        ]
+      },
+      {
+        "vdf_source": "dpad_north",
+        "control_id": "dpad_up",
+        "ds4_control": "D-pad Up",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_UP",
+        "openorbis_mask_hex": "0x00000010",
+        "bit": 4,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_UP",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::DpadNorth",
+        "ps4_pad_layout_field": "up",
+        "hook_mapping": "Ps4PadLayout::up (0x00000010) -> PadButton::DpadNorth",
+        "openorbis_ref": "include/orbis/_types/pad.h:20 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF dpad_north is confirmed in dpad groups 3/8; D-pad Up = ORBIS_PAD_BUTTON_UP (0x0010) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Up",
+          "SearchControls.Search_Up"
+        ]
+      },
+      {
+        "vdf_source": "dpad_south",
+        "control_id": "dpad_down",
+        "ds4_control": "D-pad Down",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_DOWN",
+        "openorbis_mask_hex": "0x00000040",
+        "bit": 6,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_DOWN",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::DpadSouth",
+        "ps4_pad_layout_field": "down",
+        "hook_mapping": "Ps4PadLayout::down (0x00000040) -> PadButton::DpadSouth",
+        "openorbis_ref": "include/orbis/_types/pad.h:22 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF dpad_south is confirmed in dpad groups 3/8; D-pad Down = ORBIS_PAD_BUTTON_DOWN (0x0040) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Down",
+          "SearchControls.Search_Down"
+        ]
+      },
+      {
+        "vdf_source": "dpad_east",
+        "control_id": "dpad_right",
+        "ds4_control": "D-pad Right",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_RIGHT",
+        "openorbis_mask_hex": "0x00000020",
+        "bit": 5,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_RIGHT",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::DpadEast",
+        "ps4_pad_layout_field": "right",
+        "hook_mapping": "Ps4PadLayout::right (0x00000020) -> PadButton::DpadEast",
+        "openorbis_ref": "include/orbis/_types/pad.h:21 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF dpad_east is confirmed in dpad groups 3/8; D-pad Right = ORBIS_PAD_BUTTON_RIGHT (0x0020) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Right",
+          "SearchControls.Search_Right"
+        ]
+      },
+      {
+        "vdf_source": "dpad_west",
+        "control_id": "dpad_left",
+        "ds4_control": "D-pad Left",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_LEFT",
+        "openorbis_mask_hex": "0x00000080",
+        "bit": 7,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_LEFT",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::DpadWest",
+        "ps4_pad_layout_field": "left",
+        "hook_mapping": "Ps4PadLayout::left (0x00000080) -> PadButton::DpadWest",
+        "openorbis_ref": "include/orbis/_types/pad.h:23 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF dpad_west is confirmed in dpad groups 3/8; D-pad Left = ORBIS_PAD_BUTTON_LEFT (0x0080) follows OpenOrbis naming and d07 hook/test. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Left",
+          "SearchControls.Search_Left"
+        ]
+      },
+      {
+        "vdf_source": "left_bumper",
+        "control_id": "l1",
+        "ds4_control": "L1 (left shoulder button)",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_L1",
+        "openorbis_mask_hex": "0x00000400",
+        "bit": 10,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_L1",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::LeftBumper",
+        "ps4_pad_layout_field": "l1",
+        "hook_mapping": "Ps4PadLayout::l1 (0x00000400) -> PadButton::LeftBumper",
+        "openorbis_ref": "include/orbis/_types/pad.h:27 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF switch left_bumper is confirmed in groups 4/9; left_bumper = L1 follows the Steam Input DS4 convention, with ORBIS_PAD_BUTTON_L1 (0x0400) and d07 hook/test. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.TabLeft",
+          "SearchControls.Search_TabLeft"
+        ]
+      },
+      {
+        "vdf_source": "right_bumper",
+        "control_id": "r1",
+        "ds4_control": "R1 (right shoulder button)",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_R1",
+        "openorbis_mask_hex": "0x00000800",
+        "bit": 11,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_R1",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::RightBumper",
+        "ps4_pad_layout_field": "r1",
+        "hook_mapping": "Ps4PadLayout::r1 (0x00000800) -> PadButton::RightBumper",
+        "openorbis_ref": "include/orbis/_types/pad.h:28 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF switch right_bumper is confirmed in groups 4/9; right_bumper = R1 follows the Steam Input DS4 convention, with ORBIS_PAD_BUTTON_R1 (0x0800) and d07 hook/test. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.TabRight",
+          "SearchControls.Search_TabRight"
+        ]
+      },
+      {
+        "vdf_source": "button_escape",
+        "control_id": "options",
+        "ds4_control": "OPTIONS (Start/Menu button)",
+        "kind": "button",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_OPTIONS",
+        "openorbis_mask_hex": "0x00000008",
+        "bit": 3,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_OPTIONS",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_pad_button": "PadButton::ButtonEscape",
+        "ps4_pad_layout_field": "options",
+        "hook_mapping": "Ps4PadLayout::options (0x00000008) -> PadButton::ButtonEscape",
+        "openorbis_ref": "include/orbis/_types/pad.h:19 (enum), :84 (OrbisPadData.buttons)",
+        "confidence": "VDF switch button_escape -> Menu is confirmed; button_escape = OPTIONS follows Steam Input's DS4 convention, OpenOrbis ORBIS_PAD_BUTTON_OPTIONS (0x0008) and d07 hook; raw native name Gamepad_Special_Right corroborates the menu/special role. Physical press still unverified on PS4 hardware.",
+        "used_by": [
+          "GameControls.Menu",
+          "SearchControls.Search_Menu"
+        ]
+      },
+      {
+        "vdf_source": "left_stick",
+        "control_id": "left_stick",
+        "ds4_control": "Left stick (analog; L3 click is a separate unbound control)",
+        "kind": "stick",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "bit": null,
+        "openorbis_read": "state.leftStick.x, state.leftStick.y (uint8 0..255)",
+        "ps4_pad_sample_fields": [
+          "left_x",
+          "left_y"
+        ],
+        "neutral_pad_button": null,
+        "ps4_pad_layout_field": null,
+        "hook_mapping": "Ps4PadSample.left_x/left_y -> GamepadState.left_stick (x=(raw-128)/127, y=(128-raw)/127; +x right, +y up)",
+        "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :85 (OrbisPadData.leftStick)",
+        "confidence": "VDF left-stick roles are confirmed (group 1 digital D-pad in GameControls; group 6 analog Move in SearchControls); OpenOrbis leftStick field and d07 normalization are confirmed in code/tests. Raw byte range, center drift and GameControls threshold feel need PS4 hardware measurement.",
+        "used_by": [
+          "GameControls.Up",
+          "GameControls.Down",
+          "GameControls.Left",
+          "GameControls.Right",
+          "SearchControls.Move"
+        ]
+      },
+      {
+        "vdf_source": "right_stick",
+        "control_id": "right_stick",
+        "ds4_control": "Right stick (analog; R3 click is a separate unbound control)",
+        "kind": "stick",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "bit": null,
+        "openorbis_read": "state.rightStick.x, state.rightStick.y (uint8 0..255)",
+        "ps4_pad_sample_fields": [
+          "right_x",
+          "right_y"
+        ],
+        "neutral_pad_button": null,
+        "ps4_pad_layout_field": null,
+        "hook_mapping": "Ps4PadSample.right_x/right_y -> GamepadState.right_stick (same normalization as left stick)",
+        "openorbis_ref": "include/orbis/_types/pad.h:56-60 (stick), :86 (OrbisPadData.rightStick)",
+        "confidence": "VDF right-stick role is confirmed (groups 2/7 analog Camera/Search_Camera); OpenOrbis rightStick field and d07 normalization are confirmed in code/tests. Raw byte range, center drift and camera sensitivity need PS4 hardware validation.",
+        "used_by": [
+          "GameControls.Camera",
+          "SearchControls.Search_Camera"
+        ]
+      }
+    ],
+    "unbound_controls": [
+      {
+        "control_id": "square",
+        "ds4_control": "Square (west/left face button)",
+        "vdf_source": "button_x (VDF input name, never bound)",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_SQUARE",
+        "openorbis_mask_hex": "0x00008000",
+        "bit": 15,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_SQUARE",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_mapping": "Ps4PadLayout::square (0x00008000) -> PadButton::ButtonX",
+        "openorbis_ref": "include/orbis/_types/pad.h:33 (enum), :84",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+      },
+      {
+        "control_id": "triangle",
+        "ds4_control": "Triangle (north/top face button)",
+        "vdf_source": "button_y (VDF input name, never bound)",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_TRIANGLE",
+        "openorbis_mask_hex": "0x00001000",
+        "bit": 12,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_TRIANGLE",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_mapping": "Ps4PadLayout::triangle (0x00001000) -> PadButton::ButtonY",
+        "openorbis_ref": "include/orbis/_types/pad.h:30 (enum), :84",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+      },
+      {
+        "control_id": "l3",
+        "ds4_control": "L3 (left stick click)",
+        "vdf_source": "left_stick_click / VDF L3 click (never bound)",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_L3",
+        "openorbis_mask_hex": "0x00000002",
+        "bit": 1,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_L3",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_mapping": "Ps4PadLayout::l3 (0x00000002) -> PadButton::LeftStickClick",
+        "openorbis_ref": "include/orbis/_types/pad.h:17 (enum), :84",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+      },
+      {
+        "control_id": "r3",
+        "ds4_control": "R3 (right stick click)",
+        "vdf_source": "right_stick_click / VDF R3 click (never bound)",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_R3",
+        "openorbis_mask_hex": "0x00000004",
+        "bit": 2,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_R3",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_mapping": "Ps4PadLayout::r3 (0x00000004) -> PadButton::RightStickClick",
+        "openorbis_ref": "include/orbis/_types/pad.h:18 (enum), :84",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "converted by d07 hook for completeness; no VDF/logical action; do not invent a binding"
+      },
+      {
+        "control_id": "l2",
+        "ds4_control": "L2 (analog trigger + digital button bit)",
+        "vdf_source": "left_trigger / VDF L2 (never bound)",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_L2",
+        "openorbis_mask_hex": "0x00000100",
+        "bit": 8,
+        "openorbis_read": "state.analogButtons.l2 (uint8 0..255; state.buttons & ORBIS_PAD_BUTTON_L2 is the digital bit)",
+        "ps4_pad_sample_fields": [
+          "l2"
+        ],
+        "neutral_mapping": "Ps4PadLayout::l2 digital bit (0x00000100) is present; d07 samples analogButtons.l2 -> GamepadState.left_trigger (raw/255)",
+        "openorbis_ref": "include/orbis/_types/pad.h:25 (enum), :62-66 (analog), :87 (OrbisPadData.analogButtons)",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "preserve analog trigger byte for future consumers; apply InputConfig trigger deadzone 0.10 only if a future consumer requests it; no VDF action in this port"
+      },
+      {
+        "control_id": "r2",
+        "ds4_control": "R2 (analog trigger + digital button bit)",
+        "vdf_source": "right_trigger / VDF R2 (never bound)",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_R2",
+        "openorbis_mask_hex": "0x00000200",
+        "bit": 9,
+        "openorbis_read": "state.analogButtons.r2 (uint8 0..255; state.buttons & ORBIS_PAD_BUTTON_R2 is the digital bit)",
+        "ps4_pad_sample_fields": [
+          "r2"
+        ],
+        "neutral_mapping": "Ps4PadLayout::r2 digital bit (0x00000200) is present; d07 samples analogButtons.r2 -> GamepadState.right_trigger (raw/255)",
+        "openorbis_ref": "include/orbis/_types/pad.h:26 (enum), :62-66 (analog), :87 (OrbisPadData.analogButtons)",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "preserve analog trigger byte for future consumers; apply InputConfig trigger deadzone 0.10 only if a future consumer requests it; no VDF action in this port"
+      },
+      {
+        "control_id": "touchpad_click",
+        "ds4_control": "Touchpad click",
+        "vdf_source": "not referenced by any VDF",
+        "openorbis_constant": "ORBIS_PAD_BUTTON_TOUCH_PAD",
+        "openorbis_mask_hex": "0x00100000",
+        "bit": 20,
+        "openorbis_read": "state.buttons & ORBIS_PAD_BUTTON_TOUCH_PAD",
+        "ps4_pad_sample_fields": [
+          "buttons"
+        ],
+        "neutral_mapping": "Ps4PadLayout::touchpad exists (0x00100000); ps4_pad_sample_to_gamepad intentionally does not convert it (no neutral PadButton)",
+        "openorbis_ref": "include/orbis/_types/pad.h:35 (enum), :84",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "not converted to GamepadState (d07 test asserts this); reserved for an optional future menu pointer, disabled by default"
+      },
+      {
+        "control_id": "touchpad_surface",
+        "ds4_control": "Touchpad surface (up to 2 touches)",
+        "vdf_source": "not referenced by any VDF",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "bit": null,
+        "openorbis_read": "state.touch.fingers (0..2), state.touch.touch[0..1].x / .y / .finger",
+        "ps4_pad_sample_fields": [],
+        "neutral_mapping": null,
+        "openorbis_ref": "include/orbis/_types/pad.h:38-39, :68-79 (OrbisPadTouch/OrbisPadTouchData), :92 (OrbisPadData.touch), :121-132 (touch resolution in OrbisPadInformation)",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "not polled/mapped by core input; optional future menu-only pointer behind a feature flag (touch resolution from scePadGetControllerInformation); never required for parity"
+      },
+      {
+        "control_id": "motion_gyro_accel",
+        "ds4_control": "Motion sensors (gyroscope orientation/angular velocity + accelerometer)",
+        "vdf_source": "not referenced by any VDF (the StickPadGyro action kind is satisfied by sticks only)",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "bit": null,
+        "openorbis_read": "state.orientation (vec_float4 quaternion), state.acceleration (vec_float3), state.angularVelocity (vec_float3)",
+        "ps4_pad_sample_fields": [],
+        "neutral_mapping": null,
+        "openorbis_ref": "include/orbis/_types/pad.h:41-54 (vec_float3/vec_float4), :89-91 (OrbisPadData)",
+        "status": "unbound_in_all_shipped_vdfs",
+        "port_policy": "ignored; no motion enable/calibration calls (several Pad.h motion setters are unreversed, Pad.h:39-108); no VDF action"
+      }
+    ],
+    "unavailable_system_buttons": [
+      {
+        "control_id": "share_ps",
+        "ds4_control": "SHARE and PS buttons",
+        "vdf_source": "not exposed in OrbisPadData button mask per OpenOrbis Pad.md",
+        "openorbis_constant": null,
+        "openorbis_mask_hex": null,
+        "bit": null,
+        "openorbis_read": "unavailable (system-owned; not tracked in normal button state)",
+        "ps4_pad_sample_fields": [],
+        "neutral_mapping": null,
+        "openorbis_ref": "docs/MD/PS4 Libraries/Pad.md:29",
+        "status": "unavailable_via_public_pad_state",
+        "port_policy": "not mapped; PS button is reserved by the system UI, SHARE is not tracked by the pad library"
+      }
+    ],
+    "note": "Mapped controls are exactly the 11 VDF sources referenced by ps4_controller.vdf. Unbound controls are exposed by OrbisPadData (or their VDF input names exist) but referenced by no shipped VDF; they are not assigned invented actions. Unavailable system buttons are not exposed by the public pad state at all."
+  },
+  "input_processing": {
+    "reference_implementation": "src/input/mappings.hpp (InputConfig), src/input/deadzone.cpp, src/input/ps4_pad_hook.cpp (d07)",
+    "status": "clean-room design/policy aligned with d07; configurable; NOT extracted from original game files",
+    "stick_normalization": {
+      "x": "clamp((raw_x - 128) / 127.0, -1.0, 1.0)",
+      "y": "clamp((128 - raw_y) / 127.0, -1.0, 1.0)",
+      "convention": "+x = right, +y = up; raw byte 0 = left/up, 128 = center, 255 = right/down",
+      "source_refs": [
+        "OpenOrbis include/orbis/_types/pad.h:56-60 (stick), :85-86 (OrbisPadData.leftStick/rightStick)",
+        "src/input/ps4_pad_hook.cpp:6-15, :45-58 (d07 conversion)"
+      ]
+    },
+    "sticks": {
+      "inner_deadzone": 0.2,
+      "outer_deadzone": 0.95,
+      "shape": "radial (Euclidean magnitude in the normalized 2D stick plane)",
+      "rescale": "if |raw| <= 0.20 -> (0,0); if 0.20 < |raw| < 0.95 -> direction * ((|raw| - 0.20) / (0.95 - 0.20)); if |raw| >= 0.95 -> unit direction vector",
+      "source_refs": [
+        "src/input/mappings.hpp:13-26 (InputConfig defaults)",
+        "src/input/deadzone.cpp (apply_radial_deadzone)",
+        "sanity check: public OpenOrbis ootk sample default stickDeadzone = 0.2f (samples/_common/ootk/ootk_InputManager.hpp:44) - simple radial magnitude cutoff without angle-aware scaling"
+      ],
+      "left_stick": {
+        "GameControls": "Digital D-pad source (VDF group 1 mode dpad, requires_click=0): after radial deadzone/rescale, per-axis threshold 0.50 selects Up/Down/Left/Right; analog vector is not exposed as Move in this set.",
+        "SearchControls": "Analog Move (VDF group 6 mode joystick_move -> logical MoveStick): continuous post-deadzone x/y and magnitude; no repeat."
+      },
+      "right_stick": {
+        "GameControls": "Analog Camera (VDF group 2 mode joystick_move -> logical CameraStick).",
+        "SearchControls": "Analog Camera (VDF group 7 mode joystick_move -> logical CameraStick / VDF Search_Camera)."
+      }
+    },
+    "left_stick_as_dpad": {
+      "threshold": 0.5,
+      "applied_after_deadzone": true,
+      "per_axis": true,
+      "diagonal": "two directions can be active on the same frame (e.g. Up + Right); no 8-way quantization in InputManager",
+      "conditions": {
+        "up": "post-deadzone y >= +0.50",
+        "down": "post-deadzone y <= -0.50",
+        "left": "post-deadzone x <= -0.50",
+        "right": "post-deadzone x >= +0.50"
+      },
+      "source_ref": "src/input/mappings.cpp:235-258; src/input/mappings.hpp:18-20"
+    },
+    "triggers": {
+      "normalization": "raw byte / 255.0 -> [0.0, 1.0]",
+      "deadzone": 0.1,
+      "rescale_helper": "apply_trigger_deadzone: v <= 0.10 -> 0; else (v - 0.10) / (1 - 0.10); NOT applied by Ps4PadSample -> GamepadState conversion",
+      "vdf_bindings": "none (L2/R2 unbound in every shipped controller VDF)",
+      "policy": "copy analogButtons.l2/r2 to left_trigger/right_trigger for future consumers; map no action and never trigger a UI action from a trigger in this port",
+      "source_ref": "src/input/mappings.hpp:21-23; src/input/deadzone.cpp (apply_trigger_deadzone); src/input/ps4_pad_hook.cpp:17-19, :60-61"
+    },
+    "digital_buttons": {
+      "activation": "all PS4 VDF button/stick_digital bindings use the Full_Press activator; generator verifies there are no Hold/Chord/Toggle activators in ps4_controller.vdf",
+      "sampling": "level sampled once per simulation frame; held/just_pressed/just_released edges computed by InputManager",
+      "debounce": "no timer debounce; edge logic and release-based re-arm prevent duplicate confirmation"
+    }
+  },
+  "hold_repeat": {
+    "clock": "fixed simulation frames (InputManager::frame_index_ / held_frames); frame-counted for deterministic tests and replays",
+    "defaults": {
+      "repeat_delay_frames": 12,
+      "repeat_interval_frames": 4,
+      "disabled_when": "repeat_delay_frames == 0 or repeat_interval_frames == 0",
+      "at_60hz": {
+        "delay_ms": 200.0,
+        "interval_ms": 66.667
+      },
+      "note": "If the runtime runs at another fixed rate, convert menu seconds to frames: frames = max(1, round(seconds * fixed_hz)). The shipped InputConfig defaults assume the 60 FPS target."
+    },
+    "algorithm": "A digital action is held starting on its first frame (held_frames=1, just_pressed=true). InputManager sets repeated=true only when held && !just_pressed && held_frames > delay && ((held_frames - delay - 1) % interval == 0). just_pressed never also sets repeated. Analog actions never set repeated.",
+    "source_ref": "src/input/input_manager.cpp:46-47, :80-93; src/input/mappings.hpp:24-26; tests/input/test_gamepad.cpp / test_scripted.cpp",
+    "consumer_rules": [
+      {
+        "actions": [
+          "Up",
+          "Down",
+          "Left",
+          "Right"
+        ],
+        "sets": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "use": "Menu/list navigation: move focus once on just_pressed, then once per repeated (hold-to-repeat). Do not also treat held as a new move every frame."
+      },
+      {
+        "actions": [
+          "Confirm (Interact/Search_Interact)"
+        ],
+        "sets": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "use": "Edge-triggered only: act on just_pressed; ignore repeated. Holding Cross/Enter must not auto-confirm repeatedly."
+      },
+      {
+        "actions": [
+          "Cancel (Back/Search_Back)"
+        ],
+        "sets": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "use": "Edge-triggered only: just_pressed; ignore repeated. Opening/closing a screen consumes exactly one edge."
+      },
+      {
+        "actions": [
+          "Menu (Menu/Search_Menu)"
+        ],
+        "sets": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "use": "Edge-triggered only: just_pressed toggles pause/menu; ignore repeated. Route Escape/Options to one handler per screen so it does not both close and reopen or both cancel and toggle."
+      },
+      {
+        "actions": [
+          "TabLeft",
+          "TabRight"
+        ],
+        "sets": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "use": "Edge-triggered only: just_pressed; ignore repeated. Holding L1/R1 must not spin through tabs unless a future UI explicitly opts in."
+      },
+      {
+        "actions": [
+          "Move",
+          "Camera"
+        ],
+        "sets": [
+          "GameControls",
+          "SearchControls"
+        ],
+        "use": "Analog: read x/y and magnitude every frame while held; never use repeated. Move only exists in SearchControls; Camera exists in both sets."
+      }
+    ],
+    "note": "InputManager computes repeated for every digital action; consumers select which actions honor it (navigation only by default)."
+  },
+  "action_set_switching": {
+    "sets": [
+      "GameControls",
+      "SearchControls"
+    ],
+    "default_set": "GameControls",
+    "search_transition": "Call InputManager::set_action_set(ActionSetId::SearchControls) when entering exploration/search mode (VDF SearchControls title_english is 'Exploration'), and switch back to GameControls on exit.",
+    "menu_behavior": "The action manifest defines no third menu set; menus reuse GameControls actions. Do not invent MenuControls actions not present in the VDF.",
+    "edge_suppression": "If at least one update has run, set_action_set() suppresses just_pressed/just_released/repeated on the next update (held state carries, held_frames restarts at 1 or 0). Switch before the first update does not suppress first-frame edges.",
+    "source_ref": "src/input/input_manager.cpp:23-31, :65-77; src/input/input_manager.hpp",
+    "native_bridge_hint": "Shipping exe contains ActionSet:%s plus Steam Input settings names; manifests expose only GameControls and SearchControls.",
+    "hotplug": "On read error or state.connected == 0, call InputManager::update() with an idle frame so held->released edges fire, close/reopen the handle with backoff, and never skip update()."
+  },
+  "keyboard_mouse_menu_translation": {
+    "native_enhanced_input_evidence": {
+      "status": "raw container evidence only (see engine_fallback_evidence); exact original binding graph not decoded",
+      "confirmed_clues": [
+        "Menu/UI Enhanced Input assets exist: IA_MenuUp/Down/Left/Right/Next/Previous/Select/Return, IA_Select_*, IA_OpenSettingMenu, IA_Common_Next, IA_MouseMove.",
+        "Raw name batches around IMC_Menu/IMC_Common/IMC_Search include Enter, Escape, Gamepad_DPad_*, Gamepad_FaceButton_Bottom, Gamepad_Special_Right, Mouse2D, Q, W, E, S, Tab.",
+        "DefaultInput.ini exists inside the pak (8954 bytes uncompressed, Oodle-compressed) but is not decoded."
+      ],
+      "caution": "Do not present the clean-room host defaults below as extracted original key bindings until DefaultInput.ini and the IMC assets are actually decoded."
+    },
+    "recommended_host_defaults": {
+      "status": "clean-room host/ui policy; extends d07 default_keyboard_config(); not extracted from original game",
+      "keyboard": [
+        {
+          "keys": [
+            "Arrow Up",
+            "Arrow Down",
+            "Arrow Left",
+            "Arrow Right"
+          ],
+          "virtual_pad": [
+            "DpadNorth",
+            "DpadSouth",
+            "DpadWest",
+            "DpadEast"
+          ],
+          "menu_result": "navigate/focus Up, Down, Left, Right",
+          "gamepad_equivalent": "D-pad"
+        },
+        {
+          "keys": [
+            "W",
+            "S",
+            "A",
+            "D"
+          ],
+          "virtual_pad": [
+            "LeftStickUp",
+            "LeftStickDown",
+            "LeftStickLeft",
+            "LeftStickRight"
+          ],
+          "menu_result": "navigate/focus Up, Down, Left, Right (same as arrows via left stick D-pad mode)",
+          "gamepad_equivalent": "Left stick in GameControls; analog MoveStick in SearchControls"
+        },
+        {
+          "keys": [
+            "I",
+            "K",
+            "J",
+            "L"
+          ],
+          "virtual_pad": [
+            "RightStickUp",
+            "RightStickDown",
+            "RightStickLeft",
+            "RightStickRight"
+          ],
+          "menu_result": "not used for menu focus; camera in gameplay",
+          "gamepad_equivalent": "Right stick CameraStick"
+        },
+        {
+          "keys": [
+            "Enter",
+            "Space",
+            "E"
+          ],
+          "virtual_pad": [
+            "ButtonA"
+          ],
+          "menu_result": "Confirm / activate focused item",
+          "gamepad_equivalent": "Cross (0x00004000)"
+        },
+        {
+          "keys": [
+            "Backspace",
+            "X"
+          ],
+          "virtual_pad": [
+            "ButtonB"
+          ],
+          "menu_result": "Cancel / back",
+          "gamepad_equivalent": "Circle (0x00002000)"
+        },
+        {
+          "keys": [
+            "Escape",
+            "M"
+          ],
+          "virtual_pad": [
+            "ButtonEscape"
+          ],
+          "menu_result": "Toggle menu / pause",
+          "gamepad_equivalent": "OPTIONS (0x00000008)"
+        },
+        {
+          "keys": [
+            "Q",
+            "Page Up"
+          ],
+          "virtual_pad": [
+            "LeftBumper"
+          ],
+          "menu_result": "Previous tab",
+          "gamepad_equivalent": "L1 (0x00000400)"
+        },
+        {
+          "keys": [
+            "R",
+            "Page Down"
+          ],
+          "virtual_pad": [
+            "RightBumper"
+          ],
+          "menu_result": "Next tab",
+          "gamepad_equivalent": "R1 (0x00000800)"
+        },
+        {
+          "keys": [
+            "Tab",
+            "B",
+            "C",
+            "F",
+            "G",
+            "H",
+            "N",
+            "O",
+            "P",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Z"
+          ],
+          "virtual_pad": [],
+          "menu_result": "unmapped by d07 default keyboard config",
+          "gamepad_equivalent": "none"
+        }
+      ],
+      "mouse": [
+        {
+          "input": "Left button click",
+          "menu_result": "Confirm: hover/click hit-tests to a menu item, gives it focus if needed, then emits one synthetic ButtonA/Confirm edge",
+          "repeat": "edge only; ignore InputManager repeated",
+          "notes": "Host UI extension; d07 InputManager has no pointer state today."
+        },
+        {
+          "input": "Right button click",
+          "menu_result": "Cancel/back: emits one synthetic ButtonB/Cancel edge",
+          "repeat": "edge only",
+          "notes": "Host UI extension."
+        },
+        {
+          "input": "Wheel Up / Wheel Down",
+          "menu_result": "Move focus previous/next item by emitting one synthetic DpadNorth/DpadSouth edge per wheel notch",
+          "repeat": "none per notch; OS wheel accumulation handled by host UI",
+          "notes": "Host UI extension."
+        },
+        {
+          "input": "Pointer motion (mouse X/Y)",
+          "menu_result": "Menu cursor/hover only; never converted into CameraStick while a menu is open",
+          "repeat": "continuous hover",
+          "notes": "Host UI extension; gameplay camera-with-mouse is optional host-only (raw delta -> CameraStick) and is not part of the PS4 target mapping."
+        },
+        {
+          "input": "Middle button",
+          "menu_result": "unmapped",
+          "repeat": "none",
+          "notes": "Reserved; no VDF action."
+        }
+      ],
+      "not_implemented_in_d07": "RawInputFrame exposes only KeyboardState + GamepadState; mouse fields/pointer UI belong to the host frontend/backend extension. Keyboard defaults are implemented by KeyboardMapper.",
+      "ps4_scope": "PS4 target has no mouse; controller or optional touchpad pointer only. Touchpad is unbound in VDF and off by default."
+    },
+    "menu_semantics": [
+      "Navigation (Up/Down/Left/Right): act on just_pressed and repeated; one focus move per event.",
+      "Confirm (Cross / Enter / Space / E / left click): just_pressed only; ignore repeated.",
+      "Cancel (Circle / Backspace / X / right click): just_pressed only; ignore repeated.",
+      "Menu (Options / Escape / M): just_pressed only; one handler per screen; do not double-handle as both Cancel and Menu.",
+      "Tabs (L1/R1 / Q/R / PageUp/PageDown): just_pressed only; ignore repeated.",
+      "Reset focus/cooldowns whenever a screen opens/closes or the action set switches; InputManager already suppresses the switch frame edges.",
+      "When a modal menu is open, gameplay stick actions (Move/Camera) remain in the state but must not drive the paused game world."
+    ]
+  },
+  "engine_fallback_evidence": {
+    "status": "raw byte/name-table scan only, not a cooked-asset property decode",
+    "purpose": "Corroborates the Steam Input bridge and a native Enhanced Input fallback; also gives directional keyboard/mouse clues for menus. The authoritative PS4 direct mapping still comes from the VDFs.",
+    "observed_file_hashes": {
+      "Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe": {
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.utoc": {
+        "bytes": 849459,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+      },
+      "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas": {
+        "bytes": 390163568,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+      },
+      "Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak": {
+        "bytes": 592471391,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      "Content/Paks/global.ucas": {
+        "bytes": 3485872,
+        "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+      }
+    },
+    "exe_strings": [
+      {
+        "offset": 125916672,
+        "text": "SIB_SteamDigitalMapping",
+        "encoding": "ascii"
+      },
+      {
+        "offset": 125917144,
+        "text": "SIB_SteamAnalogMapping",
+        "encoding": "ascii"
+      },
+      {
+        "offset": 125918528,
+        "text": "bEnableSteamInput",
+        "encoding": "ascii"
+      },
+      {
+        "offset": 125918568,
+        "text": "ActionManifestRelativePath",
+        "encoding": "ascii"
+      },
+      {
+        "offset": 125920888,
+        "text": "GameControls",
+        "encoding": "utf-16le"
+      },
+      {
+        "offset": 125920920,
+        "text": "SearchControls",
+        "encoding": "utf-16le"
+      },
+      {
+        "offset": 125922552,
+        "text": "/Script/SteamInputBridge",
+        "encoding": "ascii"
+      },
+      {
+        "offset": 125922752,
+        "text": "Steam DLLs are not loaded. Falling back to standard Enhanced Input.",
+        "encoding": "utf-16le"
+      },
+      {
+        "offset": 125923312,
+        "text": "Steam Input rejected Action Manifest: %s. Initialization will be retried.",
+        "encoding": "utf-16le"
+      },
+      {
+        "offset": 125923600,
+        "text": "ActionSet:%s",
+        "encoding": "utf-16le"
+      }
+    ],
+    "utoc_native_enhanced_input_assets": {
+      "input_actions_IA": [
+        "IA_Common_Next.uasset",
+        "IA_Interact.uasset",
+        "IA_Look.uasset",
+        "IA_LookGamepad.uasset",
+        "IA_MenuDown.uasset",
+        "IA_MenuLeft.uasset",
+        "IA_MenuNext.uasset",
+        "IA_MenuPrevious.uasset",
+        "IA_MenuReturn.uasset",
+        "IA_MenuRight.uasset",
+        "IA_MenuSelect.uasset",
+        "IA_MenuUp.uasset",
+        "IA_MouseMove.uasset",
+        "IA_Move.uasset",
+        "IA_OpenSettingMenu.uasset",
+        "IA_Select_Down.uasset",
+        "IA_Select_Left.uasset",
+        "IA_Select_Right.uasset",
+        "IA_Select_Up.uasset",
+        "IA_ToggleDebugMenu_Hold.uasset",
+        "IA_ToggleDebugMenu_Trigger.uasset"
+      ],
+      "input_mapping_contexts_IMC": [
+        "IMC_Common.uasset",
+        "IMC_Debug.uasset",
+        "IMC_MainGame.uasset",
+        "IMC_Menu.uasset",
+        "IMC_Search.uasset",
+        "IMC_SettingMenu.uasset"
+      ],
+      "related_assets": [
+        "DA_SteamInputMappings_Player.uasset",
+        "Data_InputConfig_Player.uasset",
+        "UINavEnhancedInputActions.uasset",
+        "IC_UINav.uasset"
+      ]
+    },
+    "ucas_name_batch_observations": [
+      {
+        "offset": 38042013,
+        "excerpt": "BackCameraDownGControlspad_DPad_LeftRighUpFaceButton_BottomShoulderXYXYSpecialInteractMenuMoveearch_TabUpUpDA_SteamInputMappings_Player",
+        "note": "Raw printable run (leading length byte omitted) of concatenated FName strings ending in the asset name DA_SteamInputMappings_Player; contains fragments such as Back, Camera, GameControlspad, DPad_*, FaceButton_Bottom, Special, Interact, Menu, Move, Tab. Not a decoded binding graph."
+      },
+      {
+        "offset": 38553776,
+        "excerpt": "IA_Interact/Game/Bacchus/Gameplay/Input/IA_Interact",
+        "note": "Exact asset-path string for IA_Interact/Game/Bacchus/Gameplay/Input/IA_Interact."
+      },
+      {
+        "offset": 38554162,
+        "excerpt": "EnterGamepad_FaceButton_BottomRight2DMouse2DSparIMC_Main",
+        "note": "Raw printable run adjacent to IMC_Main (leading length byte omitted); concatenated FName fragments include Enter, Gamepad_FaceButton_Bottom, Right2D, Mouse2D and IMC_Main. IA_Interact asset path is at offset 38553776."
+      },
+      {
+        "offset": 38708448,
+        "excerpt": "IA_Move/Game/Bacchus/Gameplay/Input/IA_Move",
+        "note": "Exact asset-path string for IA_Move/Game/Bacchus/Gameplay/Input/IA_Move."
+      },
+      {
+        "offset": 38709510,
+        "excerpt": "ADDownEEnterGamepad_FaceButton_BottomLeft2DRighMouse2DSSparUpWBCS_Inpudifier_LookSettingsIMC_Search",
+        "note": "Raw printable run adjacent to IMC_Search (leading length byte omitted); concatenated FName fragments include Down/E/Enter, Gamepad_FaceButton_Bottom, Left2D, Right, Mouse2D, Up, LookSettings and IMC_Search. Not a decoded binding graph."
+      },
+      {
+        "offset": 92088918,
+        "excerpt": "ADDownEnterGamepad_DPad_LeftRighUpFaceButton_BottomStickUpLeftMous2DSSparWIMC_Common",
+        "note": "Raw printable run adjacent to IMC_Common (leading length byte omitted); concatenated FName fragments include Down/Enter, Gamepad_DPad_Left/Right/Up, FaceButton_Bottom, Stick, Up, Left, Mouse2D and IMC_Common."
+      },
+      {
+        "offset": 109812926,
+        "excerpt": "ADEEnterEscapeGamepad_DPad_DownLeftRighUpFaceButton_BottomShoulderQSSarTabWIMC_Menu",
+        "note": "Raw printable run adjacent to IMC_Menu (leading length byte omitted); concatenated FName fragments include Enter/Escape, Gamepad_DPad_Down/Left/Right/Up, FaceButton_Bottom, Shoulder, Q/S/Tab/W and IMC_Menu."
+      },
+      {
+        "offset": 135035006,
+        "excerpt": "EnterLeftShiftRighIMC_DebugInputTriggerChordActionHoldPressed",
+        "note": "Raw printable run adjacent to IMC_Debug (leading length byte omitted); fragments include Enter, LeftShift, Right, IMC_Debug, InputTrigger, ChordAction, Hold, Pressed. IA_ToggleDebugMenu_Hold exists in the .utoc name table."
+      },
+      {
+        "offset": 139695166,
+        "excerpt": "EscapeGamepad_Special_RightOIMC_SettingMenu",
+        "note": "Raw printable run adjacent to IMC_SettingMenu (leading length byte omitted); fragments include Escape, Gamepad_Special_Right and IMC_SettingMenu. Exact IMC_SettingMenu asset path continues after this excerpt; IA_OpenSettingMenu path is at offset 139695457."
+      },
+      {
+        "offset": 139695457,
+        "excerpt": "//Game/Bacchus/Gameplay/Input/IA_OpenSettingMenu",
+        "note": "Exact asset-path suffix for IA_OpenSettingMenu in the same name batch as IMC_SettingMenu."
+      }
+    ],
+    "pak_default_input_ini": {
+      "path": "PUKEY_GODDESS_SHOT_TRICK/Config/DefaultInput.ini",
+      "pak_offset": 45008896,
+      "data_offset": 45008969,
+      "compressed_size": 966,
+      "uncompressed_size": 8954,
+      "compression_method": "Oodle",
+      "sha1_from_pak_index": "7d6df5e77885092008ae78459cee768be04564d3",
+      "sha1_verified": false,
+      "status": "present in analysis/pak/pak_entries.tsv and pak_manifest.json; Oodle-compressed and NOT decoded in c07",
+      "note": "Potential source of the original native keyboard/mouse bindings; Oodle decompression is a separate asset-pipeline task."
+    },
+    "confirmed": [
+      "Original containers reference a complete Enhanced Input fallback set: 21 IA_* actions, 6 IMC_* mapping contexts, DA_SteamInputMappings_Player, Data_InputConfig_Player and UINavEnhancedInputActions.",
+      "Raw string batches include Enter, Escape, Gamepad_FaceButton_Bottom, Gamepad_Special_Right, Gamepad_DPad_*, Mouse2D, LeftShift, Q, S, Tab, W, E.",
+      "The shipping executable contains Steam Input bridge strings including bEnableSteamInput, ActionManifestRelativePath, /Script/SteamInputBridge, and the fallback message 'Steam DLLs are not loaded. Falling back to standard Enhanced Input.'"
+    ],
+    "not_confirmed": [
+      "Exact per-IMC property-level key/button bindings and modifiers are not decoded by a cooked-asset parser in c07.",
+      "DefaultInput.ini content is not decoded (Oodle-compressed in the legacy pak)."
+    ]
+  },
+  "openorbis_implementation": {
+    "repository": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain",
+    "release": "v0.5.4",
+    "commit": "b458dfd9d2f5c40aa249b127c9b9b4488afdc686",
+    "master_crosscheck_commit": "0a1aaf9dd4a92695538bdeb09fb056d06dd11725",
+    "cited_files": {
+      "pad_api": {
+        "path": "include/orbis/Pad.h",
+        "sha256": "aba1a03c45155d6a4a926ee78f3cc8261a270e4254b6d0e4ba81b552e9448c0c",
+        "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/include/orbis/Pad.h"
+      },
+      "pad_types": {
+        "path": "include/orbis/_types/pad.h",
+        "sha256": "4b71d30c7f070bd8574c0b9b5d00a876fa7767501aa033fbb67402fa871151fc",
+        "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/include/orbis/_types/pad.h"
+      },
+      "pad_docs": {
+        "path": "docs/MD/PS4 Libraries/Pad.md",
+        "sha256": "e1ece4b53955e23a6d8a82c513b8678413c6bd98582e7f16cc5fecc60f9ddaa7",
+        "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/docs/MD/PS4%20Libraries/Pad.md"
+      },
+      "sample_controller": {
+        "path": "samples/input/input/controller.cpp",
+        "sha256": "c91c83928d47d04996099d9c34a1eba1f0e37664f303ed556df7be916f5784ca",
+        "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/samples/input/input/controller.cpp"
+      },
+      "sample_ootk_cpp": {
+        "path": "samples/_common/ootk/ootk_InputManager.cpp",
+        "sha256": "062f32e53eb17f7c4c62e96db4bed39033e084749216c3b8dbf8af2b98e10b2f",
+        "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/samples/_common/ootk/ootk_InputManager.cpp"
+      },
+      "sample_ootk_hpp": {
+        "path": "samples/_common/ootk/ootk_InputManager.hpp",
+        "sha256": "5241cba1ddfa4d74c2050b3c332a7c4725436a96eedbd88344f70f333f88b8bb",
+        "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/v0.5.4/samples/_common/ootk/ootk_InputManager.hpp"
+      }
+    },
+    "platform_layer": "PS4-only translation unit under src/platform/ps4/ (c05 isolation rule) includes <orbis/Pad.h> and calls the OpenOrbis scePad* API; shared src/input/ never includes PS4 headers. The exact OpenOrbis link library/archive name is not verified by this task (repo only references lib/libkernel.so and lib/libSceVideoOut.so in scripts/ps4/ci/install-openorbis-ci.sh) and must be confirmed in the CI sysroot.",
+    "include": "<orbis/Pad.h> (OpenOrbis v0.5.4; matches samples/_common/ootk/ootk_InputManager.hpp:3)",
+    "api_calls": [
+      {
+        "name": "scePadInit",
+        "prototype": "int32_t scePadInit(void);",
+        "header_ref": "include/orbis/Pad.h:22",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:70-76",
+        "sample_ref": "samples/input/input/controller.cpp:15; samples/_common/ootk/ootk_InputManager.cpp:6-10",
+        "call": "if (scePadInit() != 0) { log error; keep feeding idle frames; retry/disable }",
+        "notes": "Call once at startup after the Pad system module is loaded (c05 runtime rule). Pad.md says 0=success, non-zero=failure; public samples inconsistently test != 0 vs < 0, so treat any non-zero as failure and log the return code."
+      },
+      {
+        "name": "scePadOpen",
+        "prototype": "int32_t scePadOpen(int32_t userID, int32_t type, int32_t index, void *param);",
+        "header_ref": "include/orbis/Pad.h:23",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:78-84",
+        "sample_ref": "samples/input/input/controller.cpp:22-41; samples/_common/ootk/ootk_InputManager.cpp:27-43",
+        "call": "handle = scePadOpen(userId, ORBIS_PAD_PORT_TYPE_STANDARD, 0, nullptr);",
+        "notes": "Resolve userId via sceUserServiceGetInitialUser (sample controller.cpp:27; ootk sample :31) or foreground user when c03/c09 user-service flow exists. ORBIS_PAD_PORT_TYPE_STANDARD == 0 (include/orbis/_types/pad.h:5); sample controller.cpp:35 passes literal 0. index 0 = first standard DualShock 4. Returns negative on failure; keep handle int32_t, retry with backoff on hotplug. scePadGetHandle(userID, controller_type, controller_index) also exists (Pad.h:32, Pad.md:126-132) but Pad.md says it is 'not clear when this is invoked', so use scePadOpen for a deterministic open/close lifecycle."
+      },
+      {
+        "name": "scePadReadState",
+        "prototype": "int32_t scePadReadState(int32_t handle, OrbisPadData *data);",
+        "header_ref": "include/orbis/Pad.h:27",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:102-108",
+        "sample_ref": "samples/input/input/controller.cpp:54; samples/_common/ootk/ootk_InputManager.cpp:46-55, :77-116",
+        "call": "OrbisPadData state{}; if (scePadReadState(handle, &state) == 0) { copy fields } else { treat as disconnected }",
+        "notes": "Zero state before each call (ootk sample does std::memset at :50). The ootk sample reads sticks and analogButtons.l2/r2 from the state filled by scePadReadState (:51 then :83-110), while Pad.md:108 claims scePadReadState 'only reads the button state, not any of the analogue data' - documentation drift. Verify on hardware/CI; if sticks/triggers stay zero, switch to scePadRead(handle, &state, 1) (same fields, batched count 1) without changing the rest of the pipeline."
+      },
+      {
+        "name": "scePadRead",
+        "prototype": "int32_t scePadRead(int32_t handle, OrbisPadData *data, int32_t count);",
+        "header_ref": "include/orbis/Pad.h:26",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:94-100",
+        "sample_ref": "none in public OpenOrbis input/ootk samples",
+        "call": "OrbisPadData state{}; scePadRead(handle, &state, 1);",
+        "notes": "Documented fallback if scePadReadState does not populate analog fields. ORBIS_PAD_MAX_DATA_NUM is 0x40 (include/orbis/_types/pad.h:39); pass count=1 for per-frame state."
+      },
+      {
+        "name": "scePadClose",
+        "prototype": "int32_t scePadClose(int32_t handle);",
+        "header_ref": "include/orbis/Pad.h:25",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:86-92",
+        "sample_ref": "samples/_common/ootk/ootk_InputManager.cpp:14",
+        "call": "if (handle >= 0) { scePadClose(handle); handle = -1; }",
+        "notes": "Call on shutdown and before reopening a dead handle after a disconnect."
+      },
+      {
+        "name": "scePadGetControllerInformation",
+        "prototype": "int32_t scePadGetControllerInformation(int32_t handle, OrbisPadInformation *info);",
+        "header_ref": "include/orbis/Pad.h:30",
+        "doc_ref": "none specific in Pad.md",
+        "sample_ref": "none",
+        "call": "OrbisPadInformation info{}; scePadGetControllerInformation(handle, &info);",
+        "notes": "Optional startup diagnostic: log stickDeadzoneL/R, connectionType, deviceClass, touchpadDensity and touchResolutionX/Y (include/orbis/_types/pad.h:121-132). Do not replace InputConfig deadzones with these values without hardware evidence."
+      },
+      {
+        "name": "scePadSetVibration",
+        "prototype": "int32_t scePadSetVibration(int32_t handle, const OrbisPadVibeParam *param);",
+        "header_ref": "include/orbis/Pad.h:34",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:142-148",
+        "sample_ref": "none",
+        "call": "optional: OrbisPadVibeParam vibe{lg, sm}; scePadSetVibration(handle, &vibe);",
+        "notes": "Optional output feature only; no VDF action triggers rumble in this port. OrbisPadVibeParam fields are lgMotor/smMotor (uint8) in _types/pad.h:108-111; Pad.md:64-68 calls them largeMotor/smallMotor (doc drift, trust the header). Stop with {0,0} on disconnect/shutdown. Value range is not documented in Pad.md; treat as unverified."
+      },
+      {
+        "name": "scePadSetLightBar",
+        "prototype": "int32_t scePadSetLightBar(int32_t handle, OrbisPadColor *inputColor);",
+        "header_ref": "include/orbis/Pad.h:29",
+        "doc_ref": "docs/MD/PS4 Libraries/Pad.md:118-124",
+        "sample_ref": "none",
+        "call": "optional: OrbisPadColor color{r,g,b,a}; scePadSetLightBar(handle, &color);",
+        "notes": "Optional cosmetic output (e.g. neutral player color); OrbisPadColor {r,g,b,a} per _types/pad.h:100-106. Reset with scePadResetLightBar(handle) (Pad.h:28) on shutdown. No VDF binding."
+      }
+    ],
+    "frame_flow": [
+      "Startup: load/ensure Pad system module; call scePadInit(); get userId (sceUserServiceGetInitialUser); call scePadOpen(userId, ORBIS_PAD_PORT_TYPE_STANDARD, 0, nullptr); handle < 0 => log and retry with backoff while feeding idle frames.",
+      "Each simulation frame on the main thread: OrbisPadData state{}; call scePadReadState(handle, &state); if return != 0 or state.connected == 0 => sample.connected = false, close/reopen after threshold, and still call InputManager::update() with an idle frame.",
+      "If read OK: copy state.buttons, state.leftStick.x/.y, state.rightStick.x/.y, state.analogButtons.l2/.r2 (NOT state.l2/.r2), state.connected into dg::input::Ps4PadSample.",
+      "Call dg::input::ps4_pad_sample_to_gamepad(sample) -> RawInputFrame.gamepad -> InputManager::update(raw). Do not apply deadzone/threshold a second time in platform code.",
+      "Switch action set only at gameplay/search mode boundaries (InputManager::set_action_set); suppress edges on the switch frame by d07 behavior.",
+      "Shutdown: optional vibration {0,0} / lightbar reset, then scePadClose(handle)."
+    ],
+    "hotplug_and_disconnect": [
+      "A failed read or connected == 0 produces an idle sample; never skip InputManager::update(), so held buttons release cleanly and all just_released edges fire.",
+      "After a failed read/open, close the stale handle and retry scePadOpen with a small backoff (e.g. every 60 frames / 1 s at 60 FPS); log once per state transition.",
+      "Only slot index 0 (first standard pad) is modeled; multiple controllers would require extending RawInputFrame/InputManager in a future task."
+    ],
+    "optional_outputs": {
+      "vibration": "Optional only; no VDF action; OrbisPadVibeParam{lgMotor,smMotor} via scePadSetVibration; zero motors on disconnect/shutdown.",
+      "lightbar": "Optional cosmetic/player color via scePadSetLightBar(OrbisPadColor{r,g,b,a}); reset with scePadResetLightBar on shutdown.",
+      "touchpad_gyro": "Not required; touchpad/gyro/accel fields are returned in OrbisPadData but unbound by VDF and ignored by the core mapping."
+    },
+    "corrections_to_existing_d07_docs": [
+      "docs/input_ps4_hookup.md adapter sketch uses ScePadData/SCE_PAD_PORT_TYPE_STANDARD and data.l2/data.r2. Public OpenOrbis v0.5.4 uses OrbisPadData, ORBIS_PAD_PORT_TYPE_STANDARD (0), and state.analogButtons.l2/.r2; fix the sketch before compiling it in CI.",
+      "The sketch includes <pad.h>; OpenOrbis sample includes <orbis/Pad.h>. Verify the include prefix in the CI sysroot.",
+      "Pad.md:108 says scePadReadState does not read analogue data, but OpenOrbis samples use it for buttons + analog; hardware/CI must settle this and fall back to scePadRead(handle,&state,1) if needed.",
+      "d07 Ps4PadLayout masks and Ps4PadSample conversion match OpenOrbis v0.5.4 headers in this review; no mask override is needed for v0.5.4."
+    ],
+    "hardware_verification_required": [
+      "Compile the PS4 adapter in the pinned OpenOrbis v0.5.4 CI sysroot (c01/c03) and resolve any stub/link differences.",
+      "On real hardware, verify: Cross/Circle/Options -> Confirm/Cancel/Menu; D-pad; left stick dpad directions in GameControls; left stick analog Move in SearchControls; right stick Camera in both sets.",
+      "Measure raw stick byte range, center drift and trigger byte range; confirm 0.20/0.95 and 0.50 thresholds feel acceptable or tune InputConfig.",
+      "Confirm whether scePadReadState fills analog sticks/triggers on the pinned firmware; otherwise switch to scePadRead(handle,&state,1).",
+      "Confirm OPTIONS press arrives in state.buttons & 0x00000008 and that VDF button_escape physical correspondence is correct."
+    ]
+  },
+  "confirmed_findings": [
+    "VDF manifest has 2 action sets (GameControls, SearchControls) and 21 actions: 18 Button + 3 StickPadGyro; PS4 VDF binds all 21 through 25 canonical bindings.",
+    "All 9 controller VDFs have logically identical canonical bindings (25); only Steam Deck and Steam Controller (2026) add right_trackpad click -> mouse_button LEFT.",
+    "PS4 VDF uses four_buttons, dpad, joystick_move and switches modes only; no touchpad, gyro, accelerometer or trigger binding exists in it.",
+    "GameControls left stick is a digital D-pad source (group 1, mode dpad, joystick source, requires_click=0); SearchControls left stick is analog Move (group 6, joystick_move); right stick is analog Camera / Search_Camera in both sets.",
+    "OpenOrbis v0.5.4 include/orbis/_types/pad.h contains all DS4 button bitmasks at 0x0002..0x00100000; d07 Ps4PadLayout matches them exactly.",
+    "Original containers contain native Enhanced Input fallback assets (21 IA_*, 6 IMC_*, DA_SteamInputMappings_Player, Data_InputConfig_Player, UINavEnhancedInputActions) and raw names such as Enter/Escape/Gamepad_FaceButton_Bottom/Gamepad_Special_Right/Mouse2D."
+  ],
+  "hypotheses_and_blockers": [
+    "No OpenOrbis compilation or PS4 hardware execution was possible in c07; adapter field names/signatures are verified only against public v0.5.4 headers and samples.",
+    "button_escape -> OPTIONS is the standard Steam Input DS4 switch convention and matches d07's hook plus native Special_Right raw name, but has not been observed by pressing a physical controller under the port.",
+    "Pad.md:108 says scePadReadState does not read analog data while OpenOrbis samples use it for analog state; verify on hardware and fall back to scePadRead(handle,&state,1) if needed.",
+    "The original native keyboard/mouse binding table is not fully decoded; DefaultInput.ini is Oodle-compressed in the legacy pak and the IMC assets were only seen in raw name tables.",
+    "d07 docs/input_ps4_hookup.md adapter sketch must be corrected from ScePadData/SCE_PAD_PORT_TYPE_STANDARD/data.l2/data.r2 to OrbisPadData/ORBIS_PAD_PORT_TYPE_STANDARD/state.analogButtons.l2/.r2 and <orbis/Pad.h> before CI compile.",
+    "Deadzones (0.20/0.95), stick-as-dpad threshold (0.50), trigger deadzone (0.10) and repeat timing (12/4 frames) are clean-room defaults aligned with d07; hardware feel/tuning is still required."
+  ]
+}

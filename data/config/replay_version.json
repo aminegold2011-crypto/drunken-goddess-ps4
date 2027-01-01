@@ -1,0 +1,562 @@
+{
+  "cross_references": {
+    "action_set_names": [
+      "GameControls",
+      "SearchControls"
+    ],
+    "checks": {
+      "action_sets_match_input_manifest": true,
+      "binary_end_magic_matches_hex": true,
+      "binary_magic_matches_hex": true,
+      "event_json_kinds_unique": true,
+      "event_kind_ids_dense_1_to_5": true
+    },
+    "counts": {
+      "action_sets": 2,
+      "event_kinds": 5,
+      "header_fields": 18,
+      "json_root_keys": 6,
+      "logical_actions": 11
+    },
+    "input_payload_file": "data/config/input_map.json",
+    "logical_action_names": [
+      "Up",
+      "Down",
+      "Left",
+      "Right",
+      "Confirm",
+      "Cancel",
+      "Menu",
+      "TabLeft",
+      "TabRight",
+      "CameraStick",
+      "MoveStick"
+    ]
+  },
+  "dataset": "replay_version",
+  "event_kinds": [
+    {
+      "binary_payload_fields": [
+        {
+          "name": "keyboard_bits",
+          "type": "u64"
+        }
+      ],
+      "enum": "RawKeyboard",
+      "id": 1,
+      "json_fields": [
+        "bits"
+      ],
+      "json_kind": "keyboard"
+    },
+    {
+      "binary_payload_fields": [
+        {
+          "name": "buttons",
+          "type": "u32"
+        },
+        {
+          "name": "lx",
+          "type": "f32"
+        },
+        {
+          "name": "ly",
+          "type": "f32"
+        },
+        {
+          "name": "rx",
+          "type": "f32"
+        },
+        {
+          "name": "ry",
+          "type": "f32"
+        },
+        {
+          "name": "lt",
+          "type": "f32"
+        },
+        {
+          "name": "rt",
+          "type": "f32"
+        },
+        {
+          "name": "connected",
+          "type": "u8"
+        }
+      ],
+      "enum": "RawGamepad",
+      "id": 2,
+      "json_fields": [
+        "buttons",
+        "lx",
+        "ly",
+        "rx",
+        "ry",
+        "lt",
+        "rt",
+        "connected"
+      ],
+      "json_kind": "gamepad"
+    },
+    {
+      "binary_payload_fields": [
+        {
+          "name": "action_set",
+          "type": "u8"
+        }
+      ],
+      "enum": "ActionSet",
+      "id": 3,
+      "json_fields": [
+        "set"
+      ],
+      "json_kind": "action_set"
+    },
+    {
+      "binary_payload_fields": [
+        {
+          "name": "logical_action",
+          "type": "u8"
+        },
+        {
+          "name": "action_set",
+          "type": "u8"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "held_frames",
+          "type": "u32"
+        },
+        {
+          "name": "x",
+          "type": "f32"
+        },
+        {
+          "name": "y",
+          "type": "f32"
+        },
+        {
+          "name": "magnitude",
+          "type": "f32"
+        }
+      ],
+      "enum": "LogicalAction",
+      "id": 4,
+      "json_fields": [
+        "action",
+        "set",
+        "held",
+        "just_pressed",
+        "just_released",
+        "repeated",
+        "held_frames",
+        "x",
+        "y",
+        "magnitude"
+      ],
+      "json_kind": "logical"
+    },
+    {
+      "binary_payload_fields": [
+        {
+          "name": "type",
+          "type": "u32"
+        },
+        {
+          "name": "payload_size",
+          "type": "u8"
+        },
+        {
+          "name": "payload",
+          "type": "bytes[payload_size]"
+        }
+      ],
+      "enum": "CoreEvent",
+      "id": 5,
+      "json_fields": [
+        "type",
+        "payload"
+      ],
+      "json_kind": "core_event"
+    }
+  ],
+  "formats": {
+    "binary": {
+      "body_crc32": "standard CRC-32 (polynomial 0xEDB88320) over body bytes only",
+      "end_magic_ascii_prefix": "DGRPEND",
+      "end_magic_bytes": 8,
+      "end_magic_hex": "44475250454e4400",
+      "end_magic_nul_terminated": true,
+      "endianness": "little-endian",
+      "event_prefix_fields": [
+        {
+          "name": "timestamp_ns",
+          "type": "u64"
+        },
+        {
+          "name": "kind",
+          "type": "u8",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "extension": ".dgrp",
+      "float_encoding": "raw IEEE-754 bit pattern (f32/f64)",
+      "format_version": 1,
+      "frame_fields": [
+        {
+          "name": "timestamp_ns",
+          "type": "u64"
+        },
+        {
+          "name": "real_dt",
+          "type": "f64"
+        },
+        {
+          "bits": "bit0=paused; bits1..7 must be 0",
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "maximum": 4096,
+          "name": "event_count",
+          "type": "u16"
+        },
+        {
+          "name": "events",
+          "type": "event[event_count]"
+        }
+      ],
+      "header_fields": [
+        {
+          "name": "magic",
+          "offset": 0,
+          "type": "bytes[4]",
+          "value": "DGRP"
+        },
+        {
+          "name": "format_version",
+          "offset": 4,
+          "type": "u16",
+          "value": 1
+        },
+        {
+          "name": "reserved",
+          "offset": 6,
+          "type": "u16",
+          "value": 0
+        },
+        {
+          "name": "scenario",
+          "type": "str"
+        },
+        {
+          "name": "fixed_dt",
+          "type": "f64"
+        },
+        {
+          "name": "max_fixed_steps_per_frame",
+          "type": "u32"
+        },
+        {
+          "name": "max_frame_dt",
+          "type": "f64"
+        },
+        {
+          "name": "stop_on_empty_stack",
+          "type": "u8",
+          "values": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "stick_deadzone",
+          "type": "f32"
+        },
+        {
+          "name": "stick_outer_deadzone",
+          "type": "f32"
+        },
+        {
+          "name": "stick_as_dpad_threshold",
+          "type": "f32"
+        },
+        {
+          "name": "trigger_deadzone",
+          "type": "f32"
+        },
+        {
+          "name": "repeat_delay_frames",
+          "type": "u32"
+        },
+        {
+          "name": "repeat_interval_frames",
+          "type": "u32"
+        },
+        {
+          "name": "expected_trace_hash",
+          "type": "str"
+        },
+        {
+          "name": "frame_count",
+          "type": "u32"
+        },
+        {
+          "name": "body_size",
+          "type": "u32"
+        },
+        {
+          "name": "body_crc32",
+          "type": "u32"
+        }
+      ],
+      "magic_ascii": "DGRP",
+      "magic_hex": "44475250",
+      "reserved": 0,
+      "string_encoding": "u16 byte length followed by bytes (no NUL)",
+      "trailer_fields": [
+        {
+          "name": "body",
+          "type": "bytes[body_size]"
+        },
+        {
+          "hex": "44475250454e4400",
+          "name": "end_marker",
+          "type": "bytes[8]"
+        }
+      ]
+    },
+    "json": {
+      "config_keys": [
+        "fixed_dt",
+        "max_fixed_steps_per_frame",
+        "max_frame_dt",
+        "stop_on_empty_stack",
+        "input"
+      ],
+      "core_event_payload": "lowercase hex, even length, at most 64 hex chars (32 bytes)",
+      "double_format": "%.17g",
+      "duplicate_keys_rejected": true,
+      "event_common_keys": [
+        "t_ns",
+        "kind"
+      ],
+      "event_kind_fields": {
+        "action_set": [
+          "set"
+        ],
+        "core_event": [
+          "type",
+          "payload"
+        ],
+        "gamepad": [
+          "buttons",
+          "lx",
+          "ly",
+          "rx",
+          "ry",
+          "lt",
+          "rt",
+          "connected"
+        ],
+        "keyboard": [
+          "bits"
+        ],
+        "logical": [
+          "action",
+          "set",
+          "held",
+          "just_pressed",
+          "just_released",
+          "repeated",
+          "held_frames",
+          "x",
+          "y",
+          "magnitude"
+        ]
+      },
+      "float_format": "%.9g",
+      "format_string": "dg-replay",
+      "frame_keys": [
+        "t_ns",
+        "real_dt",
+        "paused",
+        "events"
+      ],
+      "input_keys": [
+        "stick_deadzone",
+        "stick_outer_deadzone",
+        "stick_as_dpad_threshold",
+        "trigger_deadzone",
+        "repeat_delay_frames",
+        "repeat_interval_frames"
+      ],
+      "key_order_fixed": true,
+      "root_keys": [
+        "format",
+        "version",
+        "scenario",
+        "config",
+        "expected_trace_hash",
+        "frames"
+      ],
+      "unknown_or_missing_keys_rejected": true,
+      "version": 1
+    }
+  },
+  "generator": "tools/assets/compile_config_data.py",
+  "generator_version": "1.0.0",
+  "header_defaults": {
+    "expected_trace_hash": "",
+    "fixed_dt": 0.016666666666666666,
+    "input_config": {
+      "repeat_delay_frames": 12,
+      "repeat_interval_frames": 4,
+      "stick_as_dpad_threshold": 0.5,
+      "stick_deadzone": 0.2,
+      "stick_outer_deadzone": 0.95,
+      "trigger_deadzone": 0.1
+    },
+    "max_fixed_steps_per_frame": 8,
+    "max_frame_dt": 0.25,
+    "scenario": "default",
+    "stop_on_empty_stack": true
+  },
+  "input_config_defaults": {
+    "repeat_delay_frames": 12,
+    "repeat_interval_frames": 4,
+    "stick_as_dpad_threshold": 0.5,
+    "stick_deadzone": 0.2,
+    "stick_outer_deadzone": 0.95,
+    "trigger_deadzone": 0.1
+  },
+  "input_config_defaults_note": "InputConfig f32 defaults from src/input/mappings.hpp; canonical JSON %.9g serialization prints stick_deadzone=0.200000003, stick_outer_deadzone=0.949999988, stick_as_dpad_threshold=0.5, trigger_deadzone=0.100000001",
+  "limits": {
+    "max_events_per_frame": 4096,
+    "max_frames": 1000000,
+    "max_scenario_length": 128
+  },
+  "project": {
+    "name": "drunken_goddess",
+    "version": "0.1.0",
+    "version_source": "CMakeLists.txt project(drunken_goddess VERSION ...)"
+  },
+  "provenance": {
+    "notes": [
+      "Constants and layouts mirrored from src/replay/** and docs/replay_format.md (r07).",
+      "Project version is parsed from the root CMakeLists.txt project() declaration.",
+      "Action set and logical action names mirror src/input generated manifest and actions.cpp."
+    ],
+    "sources": [
+      {
+        "bytes": 4761,
+        "path": "src/replay/include/dg/replay/replay_types.hpp",
+        "sha256": "ff26bc133c7b0737c92caab187693da99b5f950b8d4f6249aba4480dcbf7065f"
+      },
+      {
+        "bytes": 1600,
+        "path": "src/replay/include/dg/replay/replay_codec.hpp",
+        "sha256": "e6932b6e6d2c4b4436a2e5ff9dea2f615942043d544935e119aae326e239046b"
+      },
+      {
+        "bytes": 10419,
+        "path": "src/replay/src/replay_types.cpp",
+        "sha256": "0fa447f95085444fbfb8d013300fb5ca5ae6f57f9313265d2730d678a7d6e675"
+      },
+      {
+        "bytes": 54567,
+        "path": "src/replay/src/replay_codec.cpp",
+        "sha256": "3e6a3af28ca3692e8fe50d924a2e477734204dd3f53769d7990ea64b914b10d8"
+      },
+      {
+        "bytes": 3694,
+        "path": "src/input/mappings.hpp",
+        "sha256": "6a08247f437e11eef22707fdaf53f8e0b8951e077a095ce16f8ddcd8b9601538"
+      },
+      {
+        "bytes": 5665,
+        "path": "src/input/actions.cpp",
+        "sha256": "70270489ad2edfda545bbd0890360d826ef93144155b8ffdae8af3ca450cc773"
+      },
+      {
+        "bytes": 11347,
+        "path": "src/input/steaminput_manifest_generated.hpp",
+        "sha256": "8db6369d96c7afa0d3498105002c2a038887cd9b2f84d441d1aabc734286e7fb"
+      },
+      {
+        "bytes": 6583,
+        "path": "CMakeLists.txt",
+        "sha256": "2429d2cfa145945ccb7dc7f7713eaad5d5e03f4541c696de6ba4a00a80af59cc"
+      },
+      {
+        "bytes": 18886,
+        "path": "docs/replay_format.md",
+        "sha256": "f4f9684d03587c93c54ff210108ed9a9483b376e20f3e0cb8c2f3716abcd41a5"
+      }
+    ]
+  },
+  "replay_format_version": 1,
+  "schema": "dg.config.replay_version/1",
+  "trace": {
+    "float_encoding": "big-endian-style lowercase hex of IEEE-754 bits (16 hex digits for double, 8 for float)",
+    "hash": "lowercase SHA-256 of complete canonical trace text including trailing newline after END",
+    "header_line": "trace=1 format=1 scenario=<name> fixed_dt=<hex64> max_steps=<n> max_frame_dt=<hex64> stop_on_empty=<0/1> dz=<f32>:<f32>:<f32>:<f32> repeat=<delay>:<interval>",
+    "line_types": [
+      "HDR",
+      "FB",
+      "IN",
+      "LOG",
+      "EVT",
+      "TXN",
+      "RND",
+      "FE",
+      "END"
+    ]
+  },
+  "validation_rules": {
+    "core_event": "type != 0; payload <= 32 bytes",
+    "expected_trace_hash": "empty or exactly 64 lowercase hex characters",
+    "fixed_dt": {
+      "exclusive_minimum": 0.0,
+      "finite": true,
+      "maximum": 10.0
+    },
+    "frames": "at most 1000000 frames, at most 4096 events per frame",
+    "input_config": {
+      "deadzone_maximum": 1.0,
+      "deadzone_minimum": 0.0,
+      "repeat_frames_maximum": 1000000
+    },
+    "logical_action": "ids/sets within enums; x,y in [-1.001,1.001]; magnitude in [0,2]; held_frames <= 1000000000",
+    "max_fixed_steps_per_frame": {
+      "maximum": 1024,
+      "minimum": 1
+    },
+    "max_frame_dt": {
+      "finite": true,
+      "maximum": 60.0,
+      "minimum": 0.0
+    },
+    "raw_gamepad": "defined button bits only; axes finite in [-1,1] (small float tolerance); triggers in [0,1]",
+    "raw_keyboard": "bits masked to input::kKeyCount keys",
+    "real_dt": {
+      "finite": true,
+      "maximum": 3600.0,
+      "minimum": 0.0
+    },
+    "scenario": {
+      "charset": "[A-Za-z0-9_.:/-]",
+      "max_bytes": 128
+    },
+    "timestamps": "frame timestamps non-decreasing; event timestamps >= frame timestamp and non-decreasing"
+  }
+}
