@@ -1571,6 +1571,12 @@ struct ChallengeRecord {
   bool enabled = false;
   int required_wins = 0;
   std::map<int, int> skip_options;
+  // p06 oracle semantics: the default {5:400, 10:800} applies only when the
+  // skip_options KEY is absent from the record, not when it is present but
+  // empty (the native GetSkipCost 0x144e0a690 walks the record array at
+  // +0x40/+0x48 and returns -1 for an empty array; there are no defaults in
+  // the original executable).
+  bool has_skip_options = false;
 };
 
 struct ChallengeData {
@@ -1587,11 +1593,14 @@ struct ChallengePlayer {
 };
 
 int skip_option_cost(const ChallengeRecord& record, int rounds) {
-  if (!record.skip_options.empty()) {
+  if (record.has_skip_options) {
+    // Present map (possibly empty): native GetSkipCost 0x144e0a690 scans the
+    // record's {key,cost} pairs and returns -1 (0x144e0a6cd) when not found.
     const auto it = record.skip_options.find(rounds);
     return it == record.skip_options.end() ? -1 : it->second;
   }
-  // p06 DEFAULT_SKIP_OPTIONS {5: 400, 10: 800} when skip_options is absent.
+  // p06 DEFAULT_SKIP_OPTIONS {5: 400, 10: 800} only when the skip_options
+  // key is absent from the recovered record dict.
   if (rounds == 5) return 400;
   if (rounds == 10) return 800;
   return -1;
@@ -1633,7 +1642,7 @@ struct ChallengeAdvanceResult {
 };
 
 ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
-                                                const ChallengeData& data,
+                                                const ChallengeData* data_ptr,
                                                 int rounds, int cost_arg) {
   // Mirrors recovered native_advance_challenge_rounds (0x144e13590): every
   // gate is checked before any mutation, and failure returns al=0 with a
@@ -1642,6 +1651,11 @@ ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
   result.coins = player.coins;
   result.win_count = player.win_count;
   result.touched_41a = player.touched_41a;
+  if (data_ptr == nullptr) {
+    result.reason = "no_data";
+    return result;
+  }
+  const ChallengeData& data = *data_ptr;
   if (data.max_level <= 1) {
     result.reason = "max_level_le_1";
     return result;
@@ -1660,8 +1674,11 @@ ChallengeAdvanceResult advance_challenge_rounds(ChallengePlayer& player,
     result.reason = "disabled";
     return result;
   }
-  const int cost = skip_option_cost(record, rounds);
-  if (cost < 0 || cost != cost_arg) {
+  // Native gate order 0x144e1360d..0x144e13614: compare the RAW GetSkipCost
+  // result against cost_arg (missing option returns -1, so cost_arg=-1 passes
+  // this gate and is rejected later at 0x144e13637 as negative_cost).
+  const int lookup = skip_option_cost(record, rounds);
+  if (lookup != cost_arg) {
     result.reason = "cost_mismatch";
     return result;
   }
@@ -2169,6 +2186,7 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
     record3.enabled = true;
     record3.required_wins = 10;
     record3.skip_options = {{5, 400}, {10, 800}};
+    record3.has_skip_options = true;
     challenge_data.records.emplace(3, record3);
     ChallengePlayer challenge_player;
     challenge_player.level = 3;
@@ -2185,7 +2203,7 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
               can_advance_challenge(challenge_player, challenge_data, 10)}});
 
     const ChallengeAdvanceResult mismatch =
-        advance_challenge_rounds(challenge_player, challenge_data, 10, 399);
+        advance_challenge_rounds(challenge_player, &challenge_data, 10, 399);
     b.event("search.advance_challenge",
             {{"case", "cost_mismatch"},
              {"ok", mismatch.ok},
@@ -2196,7 +2214,7 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
     const int before_first_coins = challenge_player.coins;
     const int before_first_win = challenge_player.win_count;
     const ChallengeAdvanceResult skip_first =
-        advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
+        advance_challenge_rounds(challenge_player, &challenge_data, 5, 400);
     if (skip_first.ok) ++challenge_advances;
     b.event("search.advance_challenge",
             {{"case", "skip_5"},
@@ -2216,7 +2234,7 @@ bool emit_search_flow(const HostOptions&, std::string& trace_text,
     const int before_second_coins = challenge_player.coins;
     const int before_second_win = challenge_player.win_count;
     const ChallengeAdvanceResult skip_second =
-        advance_challenge_rounds(challenge_player, challenge_data, 5, 400);
+        advance_challenge_rounds(challenge_player, &challenge_data, 5, 400);
     if (skip_second.ok) ++challenge_advances;
     b.event("search.advance_challenge",
             {{"case", "skip_5_second"},

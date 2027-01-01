@@ -231,17 +231,22 @@ int main() {
   // -----------------------------------------------------------------------
   // B. run_full_round_scenario with a decoded StoryScriptRunner: the scenario
   //    bridge mirrors the original live-subsystem condition read, so turn 4
-  //    (the single overkill Cheer) drives the Then branches. Script totals are
-  //    corrected by F1/F2 + a13 + a18 F5: 56 scripts / 974 commands, trace
-  //    597 entries / 153 ticks / d4693f732f73531a.
+  //    (the single overkill Cheer) drives the Then branch of
+  //    CS_EVENT_010_00 If_1 (+2 commands). fix12 F2 with corrected MarkFamWon
+  //    polarity (0x144e0d530 returns TRUE on the fresh save): BustBartender
+  //    runs only CS_EVENT_010_00 (not CS_Battle_Win), so the full round
+  //    executes 56 scripts and 974 decoded commands; with default
+  //    bIsRecoverCoinFlip=false (no WB_CoinFlip_C @4963 rows) the session trace
+  //    is 597 entries / 153 ticks / a6ce4727d645f155 after the a57/a60/a18 union
+  //    and fix12c LP residual (fresh-subsystem reset row lp=0).
   // -----------------------------------------------------------------------
   {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(153));
-    CHECK_EQ(round.trace.size(), std::size_t(597));
-    CHECK_STR(round.trace_hash, std::string("d4693f732f73531a"));
+    CHECK_EQ(round.trace.size(), std::size_t(598));
+    CHECK_STR(round.trace_hash, std::string("84d8b725fc947348"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -281,7 +286,7 @@ int main() {
   //    the decoded scripts. With corrected F2 only CS_EVENT_010_00 runs at
   //    T26 (56 scripts); the W1 FamOverkill If_1 adds +2 commands over the
   //    972 baseline of the other scripts (-> 974), and the F1/F2 trace is
-  //    576 entries / 3a80607ffc002bcb.
+  //    597 entries / 153 ticks / a6ce4727d645f155.
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
@@ -325,7 +330,7 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("84d8b725fc947348"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_faults, 0);

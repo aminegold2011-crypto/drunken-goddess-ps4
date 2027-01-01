@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "golden": "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "golden_bytes": 106429,
+  "golden_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "identical_bytes": true,
+  "identical_sha256": true,
+  "mismatches": [],
+  "pass": true,
+  "records": 770,
+  "schema": "dg-p20-trace-golden-check-v1",
+  "tool_version": "p20-trace-tool-v1",
+  "trace": "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "trace_bytes": 106429,
+  "trace_sha256": "a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77",
+  "validation_pass": true
+}

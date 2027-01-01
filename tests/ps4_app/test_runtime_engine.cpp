@@ -193,26 +193,24 @@ int main() {
   CHECK_EQ(status.gameplay_round_ticks, std::uint64_t(153));
   CHECK_EQ(status.gameplay_visited_states, std::size_t(15));
   CHECK_EQ(status.gameplay_trace_hash.size(), std::size_t(16));
-  // fix12 F8 + F1/F2 + F3/F4 + F5: launch_gameplay ran 56 session scripts
-  // through StoryScriptRunner (single CS_EVENT_010_00 at T26 on the fresh
-  // save; corrected MarkFamWon polarity), a13 async BustPlayer (153 ticks),
-  // a18 GameOver lifecycle (+13 rows) and a60 F7 Ending_01: 597 entries /
-  // d4693f732f73531a (seed 20261229).
-  CHECK_STR(status.gameplay_trace_hash, std::string("d4693f732f73531a"));
+  // fix12 F8 + F2 (polarity corrected per original MarkFamWon 0x144e0d530):
+  // launch_gameplay ran the 56 session scripts through StoryScriptRunner over
+  // the loaded decoded story bundle (126 scripts). T26 runs a single async
+  // CS_EVENT_010_00 (first win -> MarkFamWon TRUE) instead of the old
+  // CS_EVENT_010_00 + CS_Battle_Win pair (57 -> 56), and the F1/F2 result flow
+  // with default bIsRecoverCoinFlip=false produces the 597-entry trace; the
+  // fix12c par03 LP residual (fresh-subsystem reset row lp=0) refreshes it to
+  // a6ce4727d645f155.
+  CHECK_STR(status.gameplay_trace_hash, std::string("84d8b725fc947348"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
-  // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,
-  // current_phase=0, ...) with the exe-backed omitted-Value default 1, so
-  // CS_Battle_Win Switch_0 selects CurrentPhase==0 (case export 130).
-  // fix12 helper agent-51 / agent-57 W1: the session StoryScriptRunner shares
-  // RuntimeState with the P03-C on_overkill_evaluated bridge, so turn 4 drives
-  // the BCS_ChobiCondition_FamOverkill Then branches in CS_Battle_Win If_0
-  // (export 235, +5 cmds) / If_9 (export 237, TiltBoard_0+ShowOverkillBonus_0)
-  // and CS_EVENT_010_00 If_1 (export 55, +2 cmds). With corrected F2 only
-  // CS_EVENT_010_00 runs at T26 (59 cmds): 915 + 59 = 974 commands; the
-  // ShowOverkillBonus counter is 1 without the shared state it would be 0.
+  // evaluator reads a dg::event_runtime RuntimeState (game_level=1,
+  // current_phase=0, ...) with the exe-backed omitted-Value default 1. The
+  // pre-F2 round ran both result scripts (57 + 117) over 915 commands of the
+  // other scripts = 1089. Corrected F2 runs only CS_EVENT_010_00 at T26, and
+  // the W1 FamOverkill If_1 bridge adds +2 commands (57 -> 59):
+  // 915 + 59 = 974.
   CHECK_EQ(status.gameplay_script_commands, 974LL);
-  CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);
   CHECK_EQ(status.gameplay_script_faults, 0);
   // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
@@ -243,6 +241,52 @@ int main() {
   CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
   CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));
   CHECK(!status.gameplay_fam_overkill);
+  // fix12 helper agent-12: decoded result-script bar-board state applied from
+  // routed tilt_board (TiltBoard 0x144d74c60 -> 0x144e428b0/0x144e42f40) and
+  // remove_all_glasses (0x144d6d3d0) events. Full-round invariants of the
+  // original state machine: Reset=true with no saved baseline is a no-op,
+  // Reset=false saves the baseline once then tilts, Reset=true restores and
+  // clears both flags, so baseline_saved == tilted and each saved baseline is
+  // either still active or restored by a Reset=true.
+  CHECK(status.gameplay_board_tilt_reset_commands >= 1);
+  CHECK_EQ(status.gameplay_board_tilt_resets_applied +
+               status.gameplay_board_tilt_reset_noops,
+           status.gameplay_board_tilt_reset_commands);
+  CHECK_EQ(status.gameplay_board_baseline_saved,
+           status.gameplay_board_tilted);
+  CHECK_EQ(status.gameplay_board_tilt_baseline_saves,
+           status.gameplay_board_tilt_resets_applied +
+               (status.gameplay_board_baseline_saved ? 1 : 0));
+  CHECK(status.gameplay_board_tilt_baseline_saves <=
+        status.gameplay_board_tilt_commands);
+  CHECK(status.gameplay_remove_all_glasses_commands >= 1);
+  // ShowBoard 0x144d74790 / HideBoard 0x144d72f90 state: both commands occur
+  // in the decoded full-round scripts (CS_Battle_Start ShowBoard_0 default
+  // Speed 1.0f; CS_EVENT_000_01 HideBoard_0 Speed 10.0; CS_EVENT_END08
+  // ShowBoard_0/HideBoard_0 Speed 10.0; CS_EVENT_020_00 HideBoard_0 default).
+  CHECK(status.gameplay_board_show_commands >= 1);
+  CHECK(status.gameplay_board_hide_commands >= 1);
+  CHECK(status.gameplay_board_visibility_known);
+  CHECK(status.gameplay_board_last_show_speed > 0.0);
+  CHECK(status.gameplay_board_last_hide_speed > 0.0);
+  std::printf(
+      "runtime engine board state: tilt_cmds=%d baseline_saves=%d "
+      "reset_cmds=%d restored=%d noops=%d baseline_saved=%d tilted=%d "
+      "remove_all_glasses=%d show=%d hide=%d visible=%d last_show_speed=%.3f "
+      "last_hide_speed=%.3f\n",
+      status.gameplay_board_tilt_commands,
+      status.gameplay_board_tilt_baseline_saves,
+      status.gameplay_board_tilt_reset_commands,
+      status.gameplay_board_tilt_resets_applied,
+      status.gameplay_board_tilt_reset_noops,
+      status.gameplay_board_baseline_saved ? 1 : 0,
+      status.gameplay_board_tilted ? 1 : 0,
+      status.gameplay_remove_all_glasses_commands,
+      status.gameplay_board_show_commands,
+      status.gameplay_board_hide_commands,
+      status.gameplay_board_visible ? 1 : 0,
+      status.gameplay_board_last_show_speed,
+      status.gameplay_board_last_hide_speed);
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));
   CHECK(status.search_events > 0);

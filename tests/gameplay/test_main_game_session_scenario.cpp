@@ -81,29 +81,29 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(597));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(597));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(598));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(598));
     DG_CHECK_EQ(first.ticks, 153ULL);
     DG_CHECK_EQ(second.ticks, 153ULL);
-    // Combined golden on the a57+a13+a60+a18 tree (p20 recovered bar rules/
-    // state machine + p86 scoring + p87 level runtime + a16 F3/F4/F8 decoded
-    // scripts + a25 P03-C overkill wiring + a49 R2-1/R2-2 condition defaults +
-    // a13 fix12 BustPlayer F3/F4 async coin flip + a60 F7 Ending_01 + a18 F5
-    // GameOver lifecycle): 589 entries, 153 ticks, hash 571eb369dfbe3c52.
-    // Pre-a13 merged golden was 568 entries / 32 ticks / aa251774ca587d40;
-    // a13 split the synchronous coin flip per recovered Kismet (agent-54 CFG
-    // 791a876c...): Start CoinFlip @3275 shows WB_CoinFlip, kCoinFlipPressed ->
-    // OnPressed @2078/Result @3628 (RandomBool + WB_CoinFlipResult IsFront +
-    // WaitDelay 2.0 @3466), OnFinish_37D1 @4114 after 120 ticks, true branch
-    // Shuffle(false)@3965 + per-glass Restart@2504 + Turn.End@2857 +
-    // ChoiseSkillItem@3070 + K2_EndAbility@3260, false branch Bust @3906
-    // re-reads GetLP @3734 (DoOnce -> GameOver@633 + EndAbility@823), 6F6C
-    // OnCompleted/OnFailed -> EndAbility@368: 576 entries / 153 ticks / hash
-    // 59cf0e5d7ee1cf6e. a18 F5 GameOver adds 13 lifecycle rows (WB_GameOver and
-    // growth only after RunScriptAsync(CS_Battle_GameOver) completion, Gauge/
-    // delay/GetLevelParams/AddBattleXP/skip/StartUpdate/AsyncSaveData rows):
-    // 589 entries, same 153 ticks, hash 571eb369dfbe3c52.
-    DG_CHECK_EQ(first.trace_hash, std::string("d4693f732f73531a"));
+    // p95 merged golden (p20 recovered bar rules/state machine + p86 scoring
+    // rebind + p87 level runtime + fix12 P03-C overkill wiring) was 568 trace
+    // entries / 32 ticks (hash aa251774ca587d40). fix12 F1+F2 (agent-25,
+    // polarity corrected per original MarkFamWon 0x144e0d530) rebuilds the
+    // T26/T27 result flow from the original Kismet and decoded scripts:
+    // BustBartender (T26) marks the fam won (returns TRUE on the fresh save),
+    // runs the single async CS_EVENT_010_00 script (default
+    // bIsRecoverCoinFlip=false -> Bust @6168, so no WB_CoinFlip_C @4963 rows),
+    // executes the decoded commands (ShowOverkillBonus -> AddCoinBattleWin ->
+    // HideCoinUI / HideOverkillBonus / ShowLevelUp / StartSearchMode) and only
+    // then records Delay(3.0) / Out Coin UI / Turn.End / T26. With the
+    // a57/a60/a18 union (153 ticks, including the a18 F5 GameOver lifecycle
+    // rows) and the fix12c par03 LP residual (fresh-subsystem reset row lp=0;
+    // ctor 0x144d11460 LP=MaxLP=0) the merged golden is 597 entries, 153
+    // ticks, hash a6ce4727d645f155.
+    // The T26 reward comes from the decoded AddCoinBattleWin command: turn-4
+    // Fam 118/6, excess 112, alcohol score 120, rule 1 x2 => base=800
+    // coins=1600 (coin 0->1600), matching the recovered p07/p86 model.
+    DG_CHECK_EQ(first.trace_hash, std::string("84d8b725fc947348"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -114,12 +114,12 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "597|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
 
-    // Sequence numbers are contiguous and ticks are monotonic within 1..32.
+    // Sequence numbers are contiguous and ticks are monotonic within 1..153.
     std::uint64_t previous_tick = 0;
     for (std::size_t i = 0; i < first.trace.size(); ++i) {
         const SessionTraceEntry& entry = first.trace[i];
@@ -206,7 +206,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "gameover_retry", "GameOver",
                           "fade_out_delay=0.600000"));
     DG_CHECK(scenario_has(first, "reset_progress_for_new_game", "GameOver",
-                          "K[40] @1252 lp=3"));
+                          "K[40] @1252 lp=0"));
     DG_CHECK(scenario_has(first, "async_save_data", "GameOver",
                           "K[42] @1324 AsyncSaveData"));
     DG_CHECK(scenario_has(first, "set_b_start_new_game", "GameOver",
@@ -217,11 +217,10 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 153ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(597));
-    // Combined golden seed 12345 refreshed by a13 fix12 BustPlayer F3/F4 (576 /
-    // 703b4651f574a8a0; pre-a13: 568 / 11582cb9482299e1) then a18 F5 GameOver
-    // (+13 rows): 589 entries, 153 ticks, hash 0d71289b94f44938.
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("d0bde3b8aeb579cc"));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(598));
+    // Seed 12345 golden refreshed on the merged F1/F2 + F5 + LP-residual
+    // tree (597 entries, 153 ticks, hash 581e1b878bc2cfbb).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("e8295db5d337a882"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

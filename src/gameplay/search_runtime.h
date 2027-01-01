@@ -299,6 +299,27 @@ class SearchRuntime {
   void set_skip_next_search_cost_reduction(bool value);
   void set_lock_drink(std::string value);
   void set_reset_glass_location(bool value);
+  // fix12 helper agent-9: New Game reset of the save-persisted
+  // bHasWonAgainstFam flag (BCS_SaveGame [save+0x1b8]). Original
+  // StartNewGameWithDifficulty 0x144e13350 calls reset 0x144e106f0, which
+  // clears +0x1b8 at 0x144e1075a (same reset as WB_GameOver Retry); it does
+  // not clear AchievedEndingIDs (+0x168). Continue never calls it.
+  void reset_saved_fam_won_for_new_game();
+  // fix12 helper agent-17 (round 3 write-back): apply the persisted fields
+  // produced by a completed session round back into base_profile_ (the save
+  // mirror written by export_profile()/persist()). Original MarkFamWon
+  // 0x144e0d530 sets BCS_SaveGame.bHasWonAgainstFam [save+0x1b8] to 1 when
+  // newly won, ResetProgressForNewGame 0x144e106f0 clears the same byte at
+  // 0x144e1075a (New Game / WB_GameOver Retry), and AchieveEnding
+  // 0x144e051a0 dedup-appends the EndingID to AchievedEndingIDs [save+0x168];
+  // all three live in BCS_SaveGame and are persisted by SaveGame. The session
+  // core is seeded from the saved byte before the round, so its final
+  // fam_won is authoritative: true after a first win that was not reset,
+  // false after a Retry/New Game reset. Existing ending tokens are compared
+  // by parsed int32 id (a canonical decimal token is appended when absent).
+  // Does not reset the search state_ or any other imported profile field.
+  void apply_round_progress_to_saved_profile(
+      bool has_won_against_fam, const std::vector<int>& achieved_ending_ids);
 
   // ---- recovered native search counter / alcohol rules (p06 U09/P08) -----
   // OnUpdateAlcohol 0x144e20da0: uses catalog.main.max_search_available_count
@@ -430,7 +451,10 @@ class SearchRuntime {
   bool has_acquired_rabbit_memo_ = false;
 
   // Sanitized copy of the last imported profile; source of pass-through fields
-  // and lastSavedTime for export_profile(). Not modified by wrappers.
+  // and lastSavedTime for export_profile(). Not modified by wrappers (except
+  // reset_saved_fam_won_for_new_game(), which mirrors the original New Game
+  // reset of BCS_SaveGame.bHasWonAgainstFam at +0x1b8, and
+  // apply_round_progress_to_saved_profile() for the post-round write-back).
   dg::save::ProfileSave base_profile_;
 };
 

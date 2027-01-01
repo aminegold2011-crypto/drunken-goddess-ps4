@@ -1,0 +1,13 @@
+r15 base lines 601 fix lines 601
+r15 base size/sha 37533 162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c
+r15 fix size/sha 37533 77f0aa16c444021c19f6d985bfa8bb5683ced0e3f90aed4249e7e15edbb6c0e3
+r15 multiset equal after dropping seq column and footer hash: True
+r15 differing lines (seq-free, excluding hash footer): 10 file lines (364, 373)
+r15 base footers: hash=d4693f732f73531a | fix footers: hash=f0f93c9e53e82cc6
+p20 base lines 769 fix lines 769
+p20 base size/sha 106311 a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7
+p20 fix size/sha 106311 14f0cf69d27eb7c6fb9512acf1f7b27eb2de11ca206093a528d3bf8039efbb2d
+p20 normalized order equal after removing moved BustBartender script_completed: True (removed base/fix: 1 1 )
+p20 base summary session_trace_hash: d4693f732f73531a
+p20 fix  summary session_trace_hash: f0f93c9e53e82cc6
+p20 summary counter diffs: {'session_trace_hash': ('d4693f732f73531a', 'f0f93c9e53e82cc6')}
