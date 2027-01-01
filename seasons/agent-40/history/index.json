@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-40",
   "branch": "agent-40/session-log",
-  "latest": "20270101T031608Z-sesd30d6",
-  "updated_at": "2027-01-01T03:16:09Z",
+  "latest": "20270101T035415Z-sesd30bf",
+  "updated_at": "2027-01-01T03:54:16Z",
   "seasons": [
     {
       "id": "20261231T134151Z-sesd33aa",
@@ -74,6 +74,20 @@
       "json": "history/20270101T031608Z-sesd30d6.json",
       "md_bytes": 428047,
       "json_bytes": 454826
+    },
+    {
+      "id": "20270101T035415Z-sesd30bf",
+      "archived_at": "2027-01-01T03:54:15Z",
+      "session_id": "ses_d30bf5df2ffeJPBiZzDWcd9sXF",
+      "title": "fix01 helper boot flow recompile",
+      "reason": "free_limit_replace",
+      "run_id": "53077488316",
+      "session_updated": "2027-01-01T03:54:07Z",
+      "message_count": 164,
+      "md": "history/20270101T035415Z-sesd30bf.md",
+      "json": "history/20270101T035415Z-sesd30bf.json",
+      "md_bytes": 1613435,
+      "json_bytes": 1707885
     }
   ]
 }
