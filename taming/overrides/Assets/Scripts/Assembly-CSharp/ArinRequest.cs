@@ -4263,576 +4263,116 @@ public class ArinRequest : MonoBehaviour
 		talkButton.interactable = text != null && shownTalkKey == text;
 	}
 
-	private unsafe void BuildTalkButton()
+	private void BuildTalkButton()
 	{
-		UnityEngine.Object obj = RageReaction.Instance;
-		if (!(RageReaction.Instance != null))
+		RectTransform parent = null;
+		if (RageReaction.Instance != null && RageReaction.Instance.arinText != null)
 		{
-			goto IL_018d;
+			parent = RageReaction.Instance.arinText.transform.parent as RectTransform;
 		}
-		bool flag = (object)RageReaction.Instance == null;
-		UnityEngine.Object obj2 = null;
-		nint num = unchecked((nint)null);
-		UnityEngine.Object obj3 = RageReaction.Instance;
-		UnityEngine.Object obj4;
-		Transform transform2;
-		if (!flag)
-		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-			if (!((UnityEngine.Object)0 != null))
-			{
-				goto IL_018d;
-			}
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-			bool flag2 = (nint)0 == 0;
-			obj2 = null;
-			num = unchecked((nint)null);
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-			obj3 = (UnityEngine.Object)0;
-			if (!flag2)
-			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-				Transform transform = ((Component)0).transform;
-				bool flag3 = (object)transform == null;
-				obj2 = null;
-				num = unchecked((nint)null);
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-				obj3 = (UnityEngine.Object)0;
-				if (!flag3)
-				{
-					Transform parent = transform.parent;
-					bool flag4 = (object)parent == null;
-					obj4 = null;
-					transform2 = null;
-					if (!flag4)
-					{
-						bool flag5 = (object)parent.GetType() != typeof(RectTransform);
-						Transform transform3 = null;
-						if (!flag5)
-						{
-							transform3 = parent;
-						}
-						obj4 = transform3;
-						transform2 = null;
-					}
-					goto IL_019c;
-				}
-			}
-		}
-		goto IL_109e;
-		IL_02fb:
-		Graphic graphic;
-		graphic.raycastTarget = true;
-		Button component = ((Component)obj4).GetComponent<Button>();
-		talkButton = component;
-		bool flag6 = talkButton == null;
-		bool flag7 = !flag6;
-		obj2 = null;
-		Vector2 vector2;
-		Vector2 vector = default;
-		if (!flag7)
-		{
-			GameObject gameObject = ((Component)obj4).gameObject;
-			bool flag8 = (object)gameObject == null;
-			vector = vector2;
-			obj2 = null;
-			num = unchecked((nint)null);
-			obj3 = obj4;
-			if (flag8)
-			{
-				goto IL_109e;
-			}
-			obj2 = (talkButton = gameObject.AddComponent<Button>());
-		}
-		bool flag9 = (object)talkButton == null;
-		vector = vector2;
-		num = unchecked((nint)null);
-		obj3 = talkButton;
-		object obj10 = default;
-		if (!flag9)
-		{
-			talkButton.transition = Selectable.Transition.None;
-			bool flag10 = (object)talkButton == null;
-			vector = vector2;
-			obj2 = null;
-			num = unchecked((nint)null);
-			obj3 = talkButton;
-			if (!flag10)
-			{
-				talkButton.targetGraphic = graphic;
-				bool flag11 = (object)talkButton == null;
-				vector = vector2;
-				obj2 = graphic;
-				num = unchecked((nint)null);
-				obj3 = talkButton;
-				if (!flag11)
-				{
-					talkButton.interactable = false;
-					Button button = talkButton;
-					bool flag12 = (object)talkButton == null;
-					vector = vector2;
-					obj2 = null;
-					num = unchecked((nint)null);
-					obj3 = talkButton;
-					if (!flag12)
-					{
-						UnityAction unityAction = () =>
-						{
-							if (talkShown)
-							{
-								Action action = onTalkClicked;
-								onTalkClicked = null;
-								talkShown = false;
-								talkGroup.alpha = 0f;
-								shownTalkKey = null;
-								float time = Time.time;
-								talkHiddenAt = time;
-								if (onTalkClicked != null)
-								{
-									Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: v16.invoke_impl (System.IntPtr) (should have been resolved before IL gen)");
-								}
-							}
-						};
-						bool flag13 = button.onClick == null;
-						object obj5 = 0;
-						vector = vector2;
-						obj2 = this;
-						num = 0;
-						obj3 = (UnityEngine.Object)(object)unityAction;
-						if (!flag13)
-						{
-							button.onClick.AddListener(unityAction);
-							ButtonHoverScale component2 = ((Component)obj4).GetComponent<ButtonHoverScale>();
-							bool flag14 = component2 == null;
-							bool flag15 = !flag14;
-							ButtonHoverScale buttonHoverScale = component2;
-							obj2 = null;
-							obj3 = component2;
-							if (!flag15)
-							{
-								GameObject gameObject2 = ((Component)obj4).gameObject;
-								bool flag16 = (object)gameObject2 == null;
-								obj5 = 0;
-								vector = vector2;
-								obj2 = null;
-								num = unchecked((nint)null);
-								obj3 = obj4;
-								if (flag16)
-								{
-									goto IL_109e;
-								}
-								ButtonHoverScale buttonHoverScale2 = gameObject2.AddComponent<ButtonHoverScale>();
-								buttonHoverScale = buttonHoverScale2;
-								obj2 = (UnityEngine.Object)0;
-								obj3 = gameObject2;
-							}
-							bool flag17 = (object)buttonHoverScale == null;
-							obj5 = 0;
-							vector = vector2;
-							num = unchecked((nint)null);
-							if (!flag17)
-							{
-								buttonHoverScale.selectable = talkButton;
-								buttonHoverScale.hoverScale = 1.05f;
-								EventTrigger component3 = ((Component)obj4).GetComponent<EventTrigger>();
-								bool flag18 = component3 == null;
-								bool flag19 = !flag18;
-								EventTrigger eventTrigger = component3;
-								if (!flag19)
-								{
-									GameObject gameObject3 = ((Component)obj4).gameObject;
-									bool flag20 = (object)gameObject3 == null;
-									obj5 = 0;
-									vector = vector2;
-									obj2 = null;
-									num = unchecked((nint)null);
-									obj3 = obj4;
-									if (flag20)
-									{
-										goto IL_109e;
-									}
-									EventTrigger eventTrigger2 = gameObject3.AddComponent<EventTrigger>();
-									eventTrigger = eventTrigger2;
-								}
-								EventTrigger.Entry entry = new EventTrigger.Entry();
-								bool flag21 = entry == null;
-								obj5 = 0;
-								vector = vector2;
-								obj2 = null;
-								num = unchecked((nint)null);
-								obj3 = (UnityEngine.Object)(object)entry;
-								if (!flag21)
-								{
-									entry.eventID = (EventTriggerType)transform2;
-									UnityAction<BaseEventData> unityAction2 = (BaseEventData _) =>
-									{
-										talkHovered = true;
-									};
-									bool flag22 = entry.callback == null;
-									obj5 = 0;
-									vector = vector2;
-									obj2 = this;
-									num = 0;
-									obj3 = (UnityEngine.Object)(object)unityAction2;
-									if (!flag22)
-									{
-										entry.callback.AddListener(unityAction2);
-										bool flag23 = (object)eventTrigger == null;
-										obj5 = 0;
-										vector = vector2;
-										obj2 = (UnityEngine.Object)(object)unityAction2;
-										num = 0;
-										obj3 = (UnityEngine.Object)(object)entry.callback;
-										if (!flag23)
-										{
-											List<EventTrigger.Entry> triggers = eventTrigger.triggers;
-											bool flag24 = triggers == null;
-											obj5 = 0;
-											vector = vector2;
-											obj2 = null;
-											num = 0;
-											obj3 = eventTrigger;
-											if (!flag24)
-											{
-												triggers.Add(entry);
-												EventTrigger.Entry entry2 = new EventTrigger.Entry();
-												bool flag25 = entry2 == null;
-												obj5 = 0;
-												vector = vector2;
-												obj2 = null;
-												num = 0;
-												obj3 = (UnityEngine.Object)(object)entry2;
-												if (!flag25)
-												{
-													entry2.eventID = EventTriggerType.PointerExit;
-													UnityAction<BaseEventData> unityAction3 = (BaseEventData _) =>
-													{
-														talkHovered = false;
-													};
-													bool flag26 = entry2.callback == null;
-													obj5 = 0;
-													vector = vector2;
-													obj2 = this;
-													num = 0;
-													obj3 = (UnityEngine.Object)(object)unityAction3;
-													if (!flag26)
-													{
-														entry2.callback.AddListener(unityAction3);
-														List<EventTrigger.Entry> triggers2 = eventTrigger.triggers;
-														bool flag27 = triggers2 == null;
-														obj5 = 0;
-														vector = vector2;
-														obj2 = null;
-														num = 0;
-														obj3 = eventTrigger;
-														if (!flag27)
-														{
-															triggers2.Add(entry2);
-															bool flag28 = (object)RageReaction.Instance == null;
-															obj5 = 0;
-															vector = vector2;
-															obj2 = (UnityEngine.Object)(object)entry2;
-															num = 0;
-															obj3 = (UnityEngine.Object)(object)triggers2;
-															if (!flag28)
-															{
-																Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-																Text text = (Text)0;
-																Type[] array = new Type[3];
-																Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
-																bool flag29 = array == null;
-																obj5 = 0;
-																vector = vector2;
-																obj2 = null;
-																num = 0;
-																obj3 = (UnityEngine.Object)(object)typeof(RectTransform);
-																if (!flag29)
-																{
-																	if ((object)typeFromHandle != null)
-																	{
-																		nint num2 = (nint)array;
-																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1410 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]");
-																		((List<EventTrigger.Entry>)(object)typeFromHandle).Add((EventTrigger.Entry)0);
-																		object obj6 = default;
-																		bool flag30 = obj6 == null;
-																		obj5 = 0;
-																		vector = vector2;
-																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1410 @ rdx_v79 (Il2CppClass<System.Type[]>)+40]");
-																		obj2 = (UnityEngine.Object)0;
-																		num = 0;
-																		obj3 = (UnityEngine.Object)(object)typeFromHandle;
-																		if (flag30)
-																		{
-																			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-																			List<EventTrigger.Entry> list = default;
-																			throw list;
-																		}
-																	}
-																	array[0] = typeFromHandle;
-																	Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Text));
-																	if ((object)typeFromHandle2 != null)
-																	{
-																		nint num3 = (nint)array;
-																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1438 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]");
-																		EventTrigger.Entry entry3 = (EventTrigger.Entry)0;
-																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1438 @ rdx_v77 (Il2CppClass<System.Type[]>)+40]");
-																		((List<EventTrigger.Entry>)(object)typeFromHandle2).Add((EventTrigger.Entry)0);
-																		object obj7 = default;
-																		bool flag31 = obj7 == null;
-																		obj5 = 0;
-																		vector = vector2;
-																		num = 0;
-																		List<EventTrigger.Entry> list2 = (List<EventTrigger.Entry>)(object)typeFromHandle2;
-																		if (flag31)
-																		{
-																			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-																			List<EventTrigger.Entry> list3 = default;
-																			throw list3;
-																		}
-																	}
-																	array[1] = typeFromHandle2;
-																	Type typeFromHandle3 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(CanvasGroup));
-																	if ((object)typeFromHandle3 != null)
-																	{
-																		nint num4 = (nint)array;
-																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1466 @ rdx_v75 (Il2CppClass<System.Type[]>)+40]");
-																		EventTrigger.Entry entry4 = (EventTrigger.Entry)0;
-																		Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1466 @ rdx_v75 (Il2CppClass<System.Type[]>)+40]");
-																		((List<EventTrigger.Entry>)(object)typeFromHandle3).Add((EventTrigger.Entry)0);
-																		object obj8 = default;
-																		bool flag32 = obj8 == null;
-																		obj5 = 0;
-																		vector = vector2;
-																		num = 0;
-																		List<EventTrigger.Entry> list4 = (List<EventTrigger.Entry>)(object)typeFromHandle3;
-																		if (flag32)
-																		{
-																			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-																			object obj9 = default;
-																			throw obj9;
-																		}
-																	}
-																	array[2] = typeFromHandle3;
-																	GameObject gameObject4 = new GameObject("TalkLabel", array);
-																	bool flag33 = (object)gameObject4 == null;
-																	obj5 = 0;
-																	vector = vector2;
-																	obj2 = (UnityEngine.Object)(object)"TalkLabel";
-																	num = (nint)array;
-																	obj3 = gameObject4;
-																	if (!flag33)
-																	{
-																		Transform transform4 = gameObject4.transform;
-																		bool flag34 = (object)transform4 == null;
-																		obj5 = 0;
-																		vector = vector2;
-																		obj2 = (UnityEngine.Object)(object)typeof(RectTransform);
-																		num = (nint)array;
-																		obj3 = gameObject4;
-																		if (!flag34)
-																		{
-																			if ((object)transform4.GetType() == typeof(RectTransform))
-																			{
-																				transform2 = transform4;
-																			}
-																			bool flag35 = (object)transform2 == null;
-																			obj5 = 0;
-																			vector = vector2;
-																			nint num5 = (nint)typeof(RectTransform);
-																			num = (nint)array;
-																			if (flag35)
-																			{
-																				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9E0");
-																				throw new IndexOutOfRangeException();
-																			}
-																			transform2.SetParent((Transform)obj4, worldPositionStays: false);
-																			transform2.SetAsLastSibling();
-																			float num6 = default;
-																			((RectTransform)transform2).anchorMin = (Vector2)num6;
-																			((RectTransform)transform2).anchorMax = (Vector2)num6;
-																			((RectTransform)transform2).offsetMin = (Vector2)num6;
-																			((RectTransform)transform2).offsetMax = (Vector2)num6;
-																			Text text2 = (talkLabel = gameObject4.GetComponent<Text>());
-																			bool flag36 = (object)talkLabel == null;
-																			float num7 = 20f;
-																			obj5 = 0;
-																			vector = (Vector2)num6;
-																			obj2 = text2;
-																			num = unchecked((nint)null);
-																			obj3 = talkLabel;
-																			if (!flag36)
-																			{
-																				talkLabel.fontSize = 30;
-																				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-																				bool flag37 = (nint)0 == 0;
-																				num7 = 20f;
-																				obj5 = 0;
-																				vector = (Vector2)num6;
-																				obj2 = (UnityEngine.Object)30;
-																				num = unchecked((nint)null);
-																				obj3 = talkLabel;
-																				if (!flag37)
-																				{
-																					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-																					FontStyle fontStyle = ((Text)0).fontStyle;
-																					bool flag38 = (object)talkLabel == null;
-																					num7 = 20f;
-																					obj5 = 0;
-																					vector = (Vector2)num6;
-																					obj2 = null;
-																					num = unchecked((nint)null);
-																					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-																					obj3 = (UnityEngine.Object)0;
-																					if (!flag38)
-																					{
-																						talkLabel.fontStyle = fontStyle;
-																						nint num8 = (nint)text;
-																						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1598 @ r8_v36 (Il2CppClass<UnityEngine.UI.Text>)+2A0]");
-																						num = 0;
-																						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-																						Color color = ((Graphic)0).color;
-																						obj3 = talkLabel;
-																						bool flag39 = (object)talkLabel == null;
-																						num7 = 20f;
-																						obj5 = 0;
-																						vector = (Vector2)num6;
-																						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v50 @ r14_v1 (UnityEngine.Object)+38]");
-																						obj2 = (UnityEngine.Object)0;
-																						if (!flag39)
-																						{
-																							nint num9 = (nint)obj3;
-																							Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1601 @ r8_v38 (Il2CppClass<UnityEngine.Object>)+2B0]");
-																							num = 0;
-																							Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v1601 @ r8_v38 (Il2CppClass<UnityEngine.Object>)+2A8] (should have been resolved before IL gen)");
-																							bool flag40 = (object)talkLabel == null;
-																							float num10 = num6;
-																							num7 = num6;
-																							obj5 = 0;
-																							vector = (Vector2)num6;
-																							obj2 = (UnityEngine.Object)(&obj10);
-																							obj3 = talkLabel;
-																							if (!flag40)
-																							{
-																								talkLabel.alignment = TextAnchor.MiddleCenter;
-																								obj3 = talkLabel;
-																								bool flag41 = (object)talkLabel == null;
-																								num10 = num6;
-																								num7 = num6;
-																								obj5 = 0;
-																								vector = (Vector2)num6;
-																								obj2 = (UnityEngine.Object)4;
-																								num = unchecked((nint)null);
-																								if (!flag41)
-																								{
-																									nint num11 = (nint)obj3;
-																									Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v1634 @ r8_v41 (Il2CppClass<UnityEngine.Object>)+2D0]");
-																									num = 0;
-																									Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v1634 @ r8_v41 (Il2CppClass<UnityEngine.Object>)+2C8] (should have been resolved before IL gen)");
-																									CanvasGroup canvasGroup = (talkGroup = gameObject4.GetComponent<CanvasGroup>());
-																									bool flag42 = (object)talkGroup == null;
-																									num10 = num6;
-																									num7 = num6;
-																									obj5 = 0;
-																									vector = (Vector2)num6;
-																									obj2 = canvasGroup;
-																									obj3 = talkGroup;
-																									if (!flag42)
-																									{
-																										talkGroup.alpha = 0f;
-																										bool flag43 = (object)talkGroup == null;
-																										num10 = num6;
-																										num7 = 0f;
-																										obj5 = 0;
-																										vector = (Vector2)num6;
-																										obj2 = canvasGroup;
-																										num = unchecked((nint)null);
-																										obj3 = talkGroup;
-																										if (!flag43)
-																										{
-																											talkGroup.blocksRaycasts = false;
-																											return;
-																										}
-																									}
-																								}
-																							}
-																						}
-																					}
-																				}
-																			}
-																		}
-																	}
-																}
-															}
-														}
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		goto IL_109e;
-		IL_109e:
-		throw new NullReferenceException();
-		IL_018d:
-		obj4 = null;
-		transform2 = null;
-		goto IL_019c;
-		IL_019c:
-		if (!(obj4 != null))
+		if (parent == null)
 		{
 			return;
 		}
-		bool flag44 = (object)obj4 == null;
-		obj2 = null;
-		num = unchecked((nint)null);
-		obj3 = obj4;
-		if (!flag44)
+		Graphic graphic = parent.GetComponent<Graphic>();
+		if (graphic == null)
 		{
-			Graphic component4 = ((Component)obj4).GetComponent<Graphic>();
-			if (component4 == null)
-			{
-				GameObject gameObject5 = ((Component)obj4).gameObject;
-				bool flag45 = (object)gameObject5 == null;
-				obj2 = null;
-				num = unchecked((nint)null);
-				obj3 = obj4;
-				if (!flag45)
-				{
-					Image image = gameObject5.AddComponent<Image>();
-					bool flag46 = (object)image == null;
-					obj2 = (UnityEngine.Object)0;
-					num = unchecked((nint)null);
-					obj3 = gameObject5;
-					if (!flag46)
-					{
-						image.color = (Color)(&obj10);
-						vector2 = (Vector2)0;
-						graphic = image;
-						goto IL_02fb;
-					}
-				}
-			}
-			else
-			{
-				bool flag47 = (object)component4 == null;
-				vector2 = vector;
-				graphic = component4;
-				obj2 = null;
-				num = unchecked((nint)null);
-				obj3 = component4;
-				if (!flag47)
-				{
-					goto IL_02fb;
-				}
-			}
+			Image image = parent.gameObject.AddComponent<Image>();
+			// INFERENCE (Cpp2IL lost the Color operand: raw388 line 4814
+			// "image.color = (Color)(&obj10);"): transparent hit-area colour.
+			image.color = new Color(0f, 0f, 0f, 0f);
+			graphic = image;
 		}
-		goto IL_109e;
+		graphic.raycastTarget = true;
+		talkButton = parent.GetComponent<Button>();
+		if (talkButton == null)
+		{
+			talkButton = parent.gameObject.AddComponent<Button>();
+		}
+		if (talkButton == null)
+		{
+			return;
+		}
+		talkButton.transition = Selectable.Transition.None;
+		talkButton.targetGraphic = graphic;
+		talkButton.interactable = false;
+		talkButton.onClick.AddListener(delegate
+		{
+			if (talkShown)
+			{
+				Action action = onTalkClicked;
+				onTalkClicked = null;
+				talkShown = false;
+				talkGroup.alpha = 0f;
+				shownTalkKey = null;
+				talkHiddenAt = Time.time;
+				// INFERENCE: raw388 lost the invoke target as "Indirect call:
+				// v16.invoke_impl"; v16 is the saved action local.
+				action?.Invoke();
+			}
+		});
+		ButtonHoverScale hoverScale = parent.GetComponent<ButtonHoverScale>();
+		if (hoverScale == null)
+		{
+			hoverScale = parent.gameObject.AddComponent<ButtonHoverScale>();
+		}
+		if (hoverScale == null)
+		{
+			return;
+		}
+		hoverScale.selectable = talkButton;
+		hoverScale.hoverScale = 1.05f;
+		EventTrigger eventTrigger = parent.GetComponent<EventTrigger>();
+		if (eventTrigger == null)
+		{
+			eventTrigger = parent.gameObject.AddComponent<EventTrigger>();
+		}
+		if (eventTrigger == null)
+		{
+			return;
+		}
+		EventTrigger.Entry entry = new EventTrigger.Entry();
+		// INFERENCE: raw388 line 4466 cast an unset local to EventTriggerType
+		// (Cpp2IL lost the enum constant). The paired lambda sets
+		// talkHovered = true, so this is PointerEnter (enum value 0); the
+		// second entry is PointerExit (value 1, present in raw388 line 4507).
+		entry.eventID = EventTriggerType.PointerEnter;
+		entry.callback.AddListener(delegate(BaseEventData _)
+		{
+			talkHovered = true;
+		});
+		eventTrigger.triggers.Add(entry);
+		EventTrigger.Entry entry2 = new EventTrigger.Entry();
+		entry2.eventID = EventTriggerType.PointerExit;
+		entry2.callback.AddListener(delegate(BaseEventData _)
+		{
+			talkHovered = false;
+		});
+		eventTrigger.triggers.Add(entry2);
+		GameObject labelObject = new GameObject("TalkLabel", typeof(RectTransform), typeof(Text), typeof(CanvasGroup));
+		RectTransform labelRect = labelObject.transform as RectTransform;
+		labelRect.SetParent(parent, false);
+		labelRect.SetAsLastSibling();
+		// INFERENCE: raw388 collapsed all four RectTransform offsets to one
+		// lost Vector2 (float num6). A stretch-fill rect is required for the
+		// label to render; raw serialized anchorMin=anchorMax=offsetMin=
+		// offsetMax=(Vector2)num6.
+		labelRect.anchorMin = Vector2.zero;
+		labelRect.anchorMax = Vector2.one;
+		labelRect.offsetMin = Vector2.zero;
+		labelRect.offsetMax = Vector2.zero;
+		talkLabel = labelObject.GetComponent<Text>();
+		talkLabel.fontSize = 30;
+		talkLabel.fontStyle = RageReaction.Instance.arinText.fontStyle;
+		talkLabel.color = RageReaction.Instance.arinText.color;
+		talkLabel.alignment = TextAnchor.MiddleCenter;
+		// INFERENCE: raw388 lost two statements after set_alignment as
+		// "Indirect call ... Object+2A8/+2C8"; CreateText's convention and
+		// talk-label layering imply colour assignment + raycastTarget=false.
+		talkLabel.raycastTarget = false;
+		talkGroup = labelObject.GetComponent<CanvasGroup>();
+		talkGroup.alpha = 0f;
+		talkGroup.blocksRaycasts = false;
 	}
 
 	private void Cancel()

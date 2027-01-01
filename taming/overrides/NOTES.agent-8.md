@@ -15,7 +15,49 @@ counts only; full tree measured after each batch.
 | WIP @35effa65 | 212 | 162 | CutRoutine/OnActionPlayed/RequestList/MemoResultRoutine/BuildTalkOptions/TrackPose |
 | WIP @ba69210a | 206 | 152 | + UpdateIdleTalkButton, FadeTalkButton |
 | @ed8e15c2 | 177 | 123 | + MemoOutRoutine.MoveNext (13e/22mk -> 0/0), TalkRoutine.MoveNext (16e/7mk -> 0/0) |
-| this snapshot | 118 | 89 | + Generate() (33e/11mk -> 0/0), Generate(string) (20e/18mk -> 0/0), CanRepeat (6e/5mk -> 0/0) |
+| @641b7e77 | 118 | 89 | + Generate() (33e/11mk -> 0/0), Generate(string) (20e/18mk -> 0/0), CanRepeat (6e/5mk -> 0/0) |
+| this snapshot | 45 | 58 | + BuildTalkButton (73e/31mk -> 0/0); full tree 13934 -> 13605 errors |
+
+## BuildTalkButton reconstruction (this snapshot, 73e/31mk -> 0/0)
+
+Rewrote `BuildTalkButton` (IL 16961..18498; raw388 lines 4266..4836)
+from the IL and the surrounding UI conventions. Confirmed structure:
+`parent = RageReaction.Instance.arinText.transform.parent as RectTransform`
+with early returns; `parent.GetComponent<Graphic>()` else add `Image`
+(assign colour); `graphic.raycastTarget = true`; get/add `Button`, set
+`transition = Selectable.Transition.None`, `targetGraphic = graphic`,
+`interactable = false`, register `onClick` lambda
+(`talkShown` -> save `Action action = onTalkClicked`, clear `onTalkClicked`,
+`talkShown=false`, `talkGroup.alpha=0`, `shownTalkKey=null`,
+`talkHiddenAt=Time.time`, invoke saved action); get/add `ButtonHoverScale`
+(`selectable = talkButton`, `hoverScale = 1.05f`); get/add `EventTrigger`,
+add two entries (`PointerEnter` sets `talkHovered=true`, `PointerExit` sets
+`talkHovered=false`); create `new GameObject("TalkLabel", typeof(RectTransform),
+typeof(Text), typeof(CanvasGroup))`, `SetParent(parent,false)`,
+`SetAsLastSibling()`, set rect anchors/offsets, `fontSize=30`,
+`fontStyle`/`color` from `RageReaction.Instance.arinText`,
+`alignment=MiddleCenter`, `raycastTarget=false`; `CanvasGroup` `alpha=0`,
+`blocksRaycasts=false`.
+
+Explicit inferences (Cpp2IL-lost operands in raw388; cannot be recovered from
+the recovered DLL IL):
+- `Image.color` when adding the image: raw388 line 4814 had a lost Color
+  operand `(Color)(&obj10)`. Reconstructed as transparent hit-area
+  `new Color(0f,0f,0f,0f)` (an alpha-0 `Graphic` still receives raycasts).
+- `onClick` invoke: raw388 lost the call target as `Indirect call:
+  v16.invoke_impl`; the IL saves `Action action = onTalkClicked` before
+  clearing the field, so restored `action?.Invoke()`.
+- First `EventTrigger.Entry.eventID`: raw388 cast an unset local to
+  `EventTriggerType`; paired lambda sets `talkHovered = true`, so restored
+  `PointerEnter` (value 0); second entry is `PointerExit` (value 1 explicit in
+  raw388 line 4507).
+- RectTransform anchors/offsets: raw388 collapsed all four setters to one
+  lost `Vector2` (`float num6`); restored stretch-fill (`anchorMin=zero`,
+  `anchorMax=one`, `offsetMin=zero`, `offsetMax=zero`), required for the
+  label to render inside the parent bubble.
+- Two lost statements after `set_alignment` (`Indirect call ... Object+2A8/
+  +2C8`): restored `talkLabel.color` is set from `arinText.color` above and
+  `raycastTarget = false` per `CreateText` convention.
 
 ## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
 
@@ -150,13 +192,23 @@ counts only; full tree measured after each batch.
   (MassageState layout: 0x14 totalTime, 0x18 time; PoseOrderDue uses
   `poseEnterTime - State.time`). `poseBudget = Session.time / parts` (1->3, 2->2, else 1).
 
-## Still blocked / not done (visible markers)
+## Still blocked / not done (measured on the current candidate, 45e/58mk)
 
-- `_003CIssueRoutine_003Ed__122.MoveNext` is an unrecovered switch jump table
-  (Cpp2IL: "Indirect jump ... v54 @ rcx_v3", whole body lost; only markers remain).
-- `_003CMemoInRoutine_003Ed__174.MoveNext`: localScale/anchoredPosition struct
-  initializers were lost by Cpp2IL (`object obj = default; ... (Vector3)(&obj)`);
-  cannot invent the pop-in scale/offset values. 1 error remains.
-- MemoOutRoutine, LateUpdate, BuildTalkButton, Generate, CanRepeat, TalkRoutine,
-  GreetingRoutine, UpdateIdleTalkButton, FadeTalkButton/ShowTalkButton, CanIssue,
-  NagBeforeCombo, ResumeRoutine, SayOrder, SayParts, StartFace, CanIssue markers.
+- `LateUpdate` (42e/7mk): Cpp2IL pseudo-IL has lost struct operands
+  (`&num17..20`), a lost native call `@18101C140`, lost `memoPosition`
+  components, and `Unsafe.As`-style lifted comparisons; several control-flow
+  merges throw artificial `NullReferenceException`s. Reconstructing it exactly
+  requires recovering the lost native callee/operands, so it is left untouched
+  rather than guessed. `SubPoseTogglePill.All`, `SubPoseTogglePill.OwnerVisible`,
+  `Transform.TransformPoint/InverseTransformPoint`, and the final
+  `memo.anchoredPosition` assignment are visible in the IL, but the numeric
+  expressions are not reliably recoverable.
+- `CanIssue` (0e/20mk), `CancelForNext` (0e/6mk), `OnControlsRestored` (0e/6mk):
+  compile but contain `NoteDecompilerIssue` markers for lost members/calls.
+- `MoveNext` iterator state machines: `MoveNext@2068` 0e/5mk, `MoveNext@312`
+  0e/5mk, `MoveNext@2544` 0e/2mk, `MoveNext@991` 0e/2mk, `MoveNext@1575` 0e/1mk,
+  `MoveNext@1819` 0e/1mk, `MoveNext@2323` 0e/1mk, `MoveNext@1168` 1e/0mk,
+  `MoveNext@623` 2e/2mk.
+- `_003CIssueRoutine_003Ed__122.MoveNext` switch jump table and
+  `_003CMemoInRoutine_003Ed__174.MoveNext` struct initializers remain lost in
+  the recovered IL (see prior notes above).
