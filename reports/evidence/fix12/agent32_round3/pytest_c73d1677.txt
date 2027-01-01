@@ -1,0 +1,182 @@
+................................................................................................................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+......................................................s................. [ 41%]
+.................................................... [ 47%]
+..................................................... [ 53%]
+....s................................F.................................. [ 61%]
+....................................................................................F.........FFF......................ssssssssssssss [ 76%]
+ss............................. [ 80%]
+..........s........................................................ [ 87%]
+................................................................. [ 94%]
+........s...................................s..                                    [100%]
+================================== FAILURES ===================================
+_______ P17Agent36BcsStateTest.test_probe_check_regenerates_byte_exact ________
+
+self = <test_p17_agent36_bcs_state_handlers.P17Agent36BcsStateTest testMethod=test_probe_check_regenerates_byte_exact>
+
+    def test_probe_check_regenerates_byte_exact(self):
+        proc = subprocess.run(
+            [sys.executable, str(PROBE_PATH), "--check"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=300,
+        )
+>       self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+E       AssertionError: 1 != 0 :
+E       pefile and capstone are required: No module named 'pefile'
+
+tests\gameplay\test_p17_agent36_bcs_state_handlers.py:227: AssertionError
+___ HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged ____
+
+self = <test_p16_agent38_host.HostHookCompileTests testMethod=test_fam_binding_when_recovered_runtime_is_merged>
+
+    def test_fam_binding_when_recovered_runtime_is_merged(self) -> None:
+        header = REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.h"
+        impl = REPO_ROOT / "src" / "gameplay" / "fam_skill_runtime.cpp"
+        if not (header.is_file() and impl.is_file()):
+            self.skipTest(
+                "recovered Fam runtime not merged in this tree "
+                "(agent-15/help-p16 @ 2a0b3a4); binding compile is evidenced in "
+                "reports/helpers/p16-agent-38.md"
+            )
+        exe = self.tmp_dir / (
+            "p16_agent38_host_fam.exe"
+            if sys.platform == "win32"
+            else "p16_agent38_host_fam"
+        )
+        proc = compile_cpp(
+            self.compiler,
+            [HOST_SRC, *self._runtime_sources()],
+            include_dirs=[REPO_ROOT / "tools" / "parity", REPO_ROOT / "src"],
+            output=exe,
+            cwd=REPO_ROOT,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        listed = subprocess.run(
+            [str(exe), "--p16-list-scenarios"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(listed.returncode, 0, listed.stderr)
+        by_scenario = {
+            parts[0]: parts[1]
+            for parts in (line.split("\t") for line in listed.stdout.splitlines() if line.strip())
+        }
+        self.assertEqual(by_scenario["p16_agent38_fam_flow"], "available")
+        rc, out, err = call_runner(
+            [
+                "run",
+                "--scenario",
+                "p16_agent38_fam_flow",
+                "--host-binary",
+                str(exe),
+                "--json",
+            ]
+        )
+>       self.assertEqual(rc, 0, err)
+E       AssertionError: 1 != 0 :
+
+tests\parity\test_p16_agent38_host.py:429: AssertionError
+___ ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens ___
+
+self = <test_p16_agent38_parity.ManifestAndCorpusTests testMethod=test_replays_execute_byte_identically_to_goldens>
+
+    def test_replays_execute_byte_identically_to_goldens(self) -> None:
+        manifest = parity_goldens.load_manifest(P16_MANIFEST)
+        for entry in manifest["entries"]:
+            replay_path = PARITY_DIR / entry["replay"]
+            records, meta = parity_runner.execute_replay(
+                replay_path, repo_root=REPO_ROOT
+            )
+            self.assertEqual(meta["producer"], "command")
+            self.assertEqual(meta["id"], entry["scenario"])
+            self.assertEqual(parity_schema.validate_trace(records), [])
+            self.assertEqual(len(records), entry["records"])
+>           self.assertEqual(parity_schema.trace_sha256(records), entry["sha256"])
+E           AssertionError: '159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d' != '0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96'
+E           - 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
+E           + 0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96
+
+tests\parity\test_p16_agent38_parity.py:215: AssertionError
+_ ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps _
+
+self = <test_p16_agent38_parity.ManifestAndCorpusTests testMethod=test_separate_manifest_gate_passes_with_documented_coverage_gaps>
+
+    def test_separate_manifest_gate_passes_with_documented_coverage_gaps(self) -> None:
+        manifest = parity_goldens.load_manifest(P16_MANIFEST)
+        gaps = parity_goldens.coverage_gaps(manifest)
+        self.assertEqual(
+            set(gaps), {"boot", "title", "menu", "save", "load", "settings"}
+        )
+        matrix = parity_goldens.coverage(manifest["entries"])
+        covered = {screen for screen, data in matrix.items() if data["gate"]}
+        self.assertEqual(covered, {"search", "bar_round", "result"})
+        rc, out, err = call_run_parity(
+            [
+                "gate",
+                "--manifest",
+                str(P16_MANIFEST),
+                "--allow-coverage-gaps",
+            ]
+        )
+>       self.assertEqual(rc, 0, err)
+E       AssertionError: 1 != 0 :
+
+tests\parity\test_p16_agent38_parity.py:243: AssertionError
+_ ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte _
+
+self = <test_p16_agent38_parity.ManifestAndCorpusTests testMethod=test_write_corpus_regenerates_committed_files_byte_for_byte>
+
+    def test_write_corpus_regenerates_committed_files_byte_for_byte(self) -> None:
+        committed = [P16_MANIFEST]
+        committed += sorted(P16_GOLDENS.glob("*.jsonl"))
+        committed += sorted(P16_REPLAYS.glob("*.replay.json"))
+        self.assertEqual(len(committed), 7)
+        with tempfile.TemporaryDirectory(prefix="p16-a38-regen-") as tmp:
+            repo = make_minimal_repo(Path(tmp))
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(repo / "tools" / "parity" / "p16_agent38_emit.py"),
+                    "--write-corpus",
+                    "--repo",
+                    str(repo),
+                ],
+                cwd=str(repo),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=120,
+                check=False,
+            )
+>           self.assertEqual(proc.returncode, 0, proc.stderr)
+E           AssertionError: 1 != 0 : Traceback (most recent call last):
+E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-crt1ft_m\tools\parity\p16_agent38_emit.py", line 2202, in <module>
+E               sys.exit(main())
+E                        ^^^^^^
+E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-crt1ft_m\tools\parity\p16_agent38_emit.py", line 2167, in main
+E               result = write_corpus(repo_root)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^
+E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-crt1ft_m\tools\parity\p16_agent38_emit.py", line 2053, in write_corpus
+E               records = build_trace(provisional, repo_root)
+E                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-crt1ft_m\tools\parity\p16_agent38_emit.py", line 1939, in build_trace
+E               counters = meta["builder"](builder, model)
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-crt1ft_m\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow
+E               "coins": advanced_ch["coins"],
+E                        ~~~~~~~~~~~^^^^^^^^^
+E           KeyError: 'coins'
+
+tests\parity\test_p16_agent38_parity.py:280: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gameplay/test_p17_agent36_bcs_state_handlers.py::P17Agent36BcsStateTest::test_probe_check_regenerates_byte_exact
+FAILED tests/parity/test_p16_agent38_host.py::HostHookCompileTests::test_fam_binding_when_recovered_runtime_is_merged
+FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_replays_execute_byte_identically_to_goldens
+FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_separate_manifest_gate_passes_with_documented_coverage_gaps
+FAILED tests/parity/test_p16_agent38_parity.py::ManifestAndCorpusTests::test_write_corpus_regenerates_committed_files_byte_for_byte
+5 failed, 870 passed, 21 skipped, 725 subtests passed in 170.62s (0:02:50)

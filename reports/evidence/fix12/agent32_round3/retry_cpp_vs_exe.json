@@ -1,0 +1,96 @@
+{
+ "probe": "fix12_agent38_retry_cpp_vs_exe",
+ "verdict": "PASS",
+ "exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pin_ok": true,
+  "image_base": "0x140000000"
+ },
+ "oracle": {
+  "tool": "tools/rev/fix12_agent38_retry_open_level_options_emulation.py",
+  "function_va": "0x144e65a70",
+  "method": "Unicorn emulation of original Shipping exe bytes",
+  "unicorn_version": "2.1.4"
+ },
+ "candidate_harnesses": {
+  "gameplay": {
+   "path": "C:\\dgps4-a32\\work\\fix12-32e-build\\bin\\dg_p16_agent5_scoring_conformance.exe",
+   "sha256": "18ef84fd557aa8a5c3ecde2f1540bafd12a4f8cc27e3cb42d7124e0560533b13",
+   "runner": "get_retry_open_level_options",
+   "mode": "dg_p16_agent5_scoring_conformance --vectors",
+   "returncode": 0,
+   "emitted": 1792,
+   "parse_issues": []
+  },
+  "scoring_ui": {
+   "path": "C:\\dgps4-a32\\work\\fix12-32e-build\\bin\\dg_fix12_agent38_retry_ui_harness.exe",
+   "sha256": "feed8364986c912a40e6bfdd1e256518931951cd59ec72c1ce2c31fad06c98d3",
+   "runner": "get_retry_open_level_options",
+   "mode": "stdin rows -> id<TAB>result",
+   "returncode": 0,
+   "emitted": 1792,
+   "parse_issues": []
+  }
+ },
+ "grid_vectors": {
+  "canonical_rows": 192,
+  "extended_rows": 1600,
+  "total_rows": 1792,
+  "vectors_json_sha256": "a45a8b5db8f98881ba57f9291bb276dbd2a873e2facae8023f92fd9019a5d6ca"
+ },
+ "grids": {
+  "canonical": {
+   "rows": 192,
+   "gameplay_mismatches": 0,
+   "scoring_ui_mismatches": 0,
+   "exe_vs_python_model_mismatches": 0,
+   "counts_by_result": {
+    "": 23,
+    "From=Continue?": 20,
+    "From=NewGame?": 149
+   },
+   "grid": "has_gi(2) x has_subsystem(2) x demo_build(2) x f3f0{0,1,2} x f1b7{0,1} x f1d4{0,1} x f1b5{0,1}"
+  },
+  "extended": {
+   "rows": 1600,
+   "gameplay_mismatches": 0,
+   "scoring_ui_mismatches": 0,
+   "exe_vs_python_model_mismatches": 0,
+   "counts_by_result": {
+    "": 215,
+    "From=Continue?": 576,
+    "From=NewGame?": 809
+   },
+   "grid": "has_gi=1 x has_subsystem{0,1} x demo_build{0,1} x f3f0{0,1,2,0x80,0xFF} x f1b7{0,1,0x7F,0x80,0xFF} x f1d4{0,1,0x80,0xFF} x f1b5{0,1,0x80,0xFF}"
+  }
+ },
+ "totals": {
+  "rows": 1792,
+  "gameplay_mismatches": 0,
+  "scoring_ui_mismatches": 0,
+  "exe_vs_python_model_mismatches": 0,
+  "rows_with_any_mismatch": 0
+ },
+ "mismatch_samples": [],
+ "checks": {
+  "pin_ok": true,
+  "oracle_row_errors": 0,
+  "gameplay_harness_rc": 0,
+  "gameplay_harness_emitted": 1792,
+  "gameplay_parse_issues": 0,
+  "scoring_ui_harness_rc": 0,
+  "scoring_ui_harness_emitted": 1792,
+  "scoring_ui_parse_issues": 0,
+  "gameplay_mismatches": 0,
+  "scoring_ui_mismatches": 0,
+  "exe_vs_python_model_mismatches": 0,
+  "rows": 1792
+ },
+ "elapsed_seconds": {
+  "emulation": 0.912,
+  "harnesses": 0.211,
+  "total": 1.129
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "schema": "dgps4.fix12.agent32.round3-verification/1",
+ "task": "fix12",
+ "helper": "agent-32",
+ "round": 3,
+ "date": "2027-01-01",
+ "original_exe": {
+  "path": "C:/dgps4-cache/original/PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "fresh_extraction": {
+  "tool": "tools/gameplay/run_extract.ps1 (dotnet 8/11 SDK, CUE4Parse GameplayExtractor)",
+  "out": "C:/dgps4-a32/work/ge_out",
+  "data_files": 59,
+  "json_files_under_data": 23,
+  "validate_checks": 11778,
+  "json_byte_identical_to_candidate_analysis_data": "23/23 (0 diffs)"
+ },
+ "candidates": {
+  "a9db40f0": {
+   "branch": "origin/agent-56/help-fix12",
+   "build_dir": "C:/dgps4-a32/work/fix12-32c-build",
+   "scoring_harness_sha256": "ad8dfe1effeffdd9c5d961df430d7148fbebb3b91fa8f7650f5592138c1366e5",
+   "ctest": "201/201 passed",
+   "p07_validate_exe": "OVERALL PASS (vectors 414/414, constants 111/111, fingerprints 88/88, data_checks 14/14)",
+   "par03_independent_exe_audit": {
+    "checks_passed": 216,
+    "checks_total": 216,
+    "verdict": "PASS"
+   },
+   "par03_boundary_audit_agent60_original": {
+    "boundary": "171/171",
+    "defect_probes_fixed": "0/7",
+    "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+   },
+   "probe_v2": {
+    "f5_gameover": {
+     "checks": 8,
+     "passed": 8
+    },
+    "f7_ending_01": {
+     "checks": 6,
+     "passed": 6
+    },
+    "f1_f7_bustboth_t27": {
+     "checks": 11,
+     "passed": 8
+    },
+    "f2_bustbartender_t26": {
+     "checks": 18,
+     "passed": 14
+    },
+    "f2_bustbartender_t26_fam_already_won": {
+     "checks": 18,
+     "passed": 14
+    },
+    "total": {
+     "checks": 61,
+     "passed": 50,
+     "failed": 11
+    }
+   },
+   "a43_cpp_exe_conformance": "FAIL KeyError cached_alcohol (scoring_recovered lacks fix03 cached_alcohol state)"
+  },
+  "c73d1677": {
+   "branch": "origin/agent-20/fix12 (owner a20)",
+   "build_dir": "C:/dgps4-a32/work/fix12-32d-build",
+   "scoring_harness_sha256": "c9e012202dd8f62bf0a0229fe0ef7d34bc366d465fa774b7f08a4482f030c138",
+   "ctest": "195/201 passed; 6 failed: gameplay.session_controller (48/50 tests, 12 failed checks), dg_ps4_runtime_real_flow_tests (2), dg_ps4_runtime_engine_tests (1), dg_fix12_agent51_overkill_bridge_tests (4), dg_playthrough_tests (playthrough.compose_full_flow session_entries 597 != 576), dg_playthrough_cli (records=769 body=767 vs regex 748/746)",
+   "p07_validate_exe": "OVERALL PASS (vectors 414/414, constants 111/111, fingerprints 88/88, data_checks 14/14)",
+   "par03_independent_exe_audit": {
+    "checks_passed": 216,
+    "checks_total": 216,
+    "verdict": "PASS"
+   },
+   "par03_boundary_audit_agent60_original": {
+    "boundary": "171/171",
+    "defect_probes_fixed": "0/7",
+    "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+   },
+   "probe_v2": {
+    "f5_gameover": {
+     "checks": 8,
+     "passed": 8
+    },
+    "f7_ending_01": {
+     "checks": 6,
+     "passed": 6
+    },
+    "f1_f7_bustboth_t27": {
+     "checks": 11,
+     "passed": 11
+    },
+    "f2_bustbartender_t26": {
+     "checks": 18,
+     "passed": 18
+    },
+    "f2_bustbartender_t26_fam_already_won": {
+     "checks": 18,
+     "passed": 18
+    },
+    "total": {
+     "checks": 61,
+     "passed": 61,
+     "failed": 0
+    }
+   },
+   "a43_cpp_exe_conformance": "FAIL KeyError cached_alcohol (no fix03)",
+   "actual_r15_default_seed_20261229": {
+    "entries": 597,
+    "ticks": 153,
+    "hash": "d4693f732f73531a",
+    "committed_file": {
+     "entries": 580,
+     "last_line": "hash=3a80607ffc002bcb"
+    }
+   },
+   "actual_r15_seed_12345": {
+    "entries": 597,
+    "ticks": 153,
+    "hash": "d0bde3b8aeb579cc"
+   },
+   "actual_p20_playthrough": {
+    "records": 769,
+    "body_records": 767,
+    "bytes": 106311,
+    "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+    "final_tick": 2795,
+    "two_runs_identical": true,
+    "summary_json_sha256": "1dcc168ba05d7c7156702816fc96eb77a32306ecd493913a6db88a478b569d23",
+    "committed_pins": {
+     "records": 748,
+     "body_records": 746,
+     "bytes": 102233,
+     "sha256": "b4422c30a78f493ab985f260ba1e7420dd216bd249787661c225c0e9d9d0e7dc"
+    }
+   },
+   "pytest_tests_gameplay_tests_parity": "initial 5 failed / 870 passed / 21 skipped / 725 subtests passed; 1 failure was env-only (pefile missing; test_p17_agent36_bcs_state_handlers passes 8/8 after pip install pefile); remaining 4 p16_agent38 failures: test_p16_agent38_host.py::HostHookCompileTests::test_fam_binding_when_recovered_runtime_is_merged (sha 159be268.. != 0a69921f..), test_p16_agent38_parity.py test_replays_execute_byte_identically_to_goldens, test_separate_manifest_gate_passes_with_documented_coverage_gaps, test_write_corpus_regenerates_committed_files_byte_for_byte (KeyError coins in p16_agent38_emit.py build_search_flow)"
+  },
+  "2ea1bd8d": {
+   "branch": "origin/agent-38/help-fix12 (fix03 68d3eaf5 + a43 1406a37c + a38 retry)",
+   "build_dir": "C:/dgps4-a32/work/fix12-32e-build",
+   "scoring_harness_sha256": "18ef84fd557aa8a5c3ecde2f1540bafd12a4f8cc27e3cb42d7124e0560533b13",
+   "ui_harness_sha256": "feed8364986c912a40e6bfdd1e256518931951cd59ec72c1ce2c31fad06c98d3",
+   "ctest": "201/201 passed",
+   "p07_validate_exe": "OVERALL PASS (vectors 476/476, constants 111/111, fingerprints 88/88, data_checks 14/14)",
+   "par03_independent_exe_audit": {
+    "checks_passed": 216,
+    "checks_total": 216,
+    "verdict": "PASS"
+   },
+   "par03_boundary_audit_intree_adapted_15722584": {
+    "boundary_total": 171,
+    "boundary_passed": 171,
+    "boundary_failed": 0,
+    "defect_probes_total": 7,
+    "defect_probes_fixed": 7,
+    "defect_probes_open": 0,
+    "defect_by_class": {
+     "M1": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     },
+     "M5": {
+      "total": 3,
+      "pass": 3,
+      "open": 0
+     },
+     "M6": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     },
+     "M2": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     },
+     "M3": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     }
+    },
+    "checks_total": 178,
+    "mismatch_count": 0,
+    "verdict": "BOUNDARY_PASS"
+   },
+   "par03_boundary_audit_agent60_original_b498f1e0": {
+    "boundary_total": 171,
+    "boundary_passed": 171,
+    "boundary_failed": 0,
+    "defect_probes_total": 7,
+    "defect_probes_fixed": 6,
+    "defect_probes_open": 1,
+    "defect_by_class": {
+     "M1": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     },
+     "M5": {
+      "total": 3,
+      "pass": 3,
+      "open": 0
+     },
+     "M6": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     },
+     "M2": {
+      "total": 1,
+      "pass": 1,
+      "open": 0
+     },
+     "M3": {
+      "total": 1,
+      "pass": 0,
+      "open": 1
+     }
+    },
+    "checks_total": 178,
+    "mismatch_count": 1,
+    "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+   },
+   "boundary_adaptation": "single 2-line change in B148_xp_exact_level2 M3 expected events: alcohol_max_changed -> cached_alcohol_changed [0,16] (fix03 harness schema; vectors unchanged sha256 c960b677c6358d666e32e2ea9999e8d999313c67b7762f3b2965c5dde790de14)",
+   "a43_cpp_exe_conformance": {
+    "probe_summary": {
+     "MATCH": 197
+    },
+    "cpp_summary": {
+     "MATCH": 193
+    },
+    "mismatch_reasons": {
+     "probe_static_not_cpp_runner": 4
+    },
+    "register_residuals_count": 5,
+    "vector_count": 198,
+    "harness_sha256": "18ef84fd557aa8a5c3ecde2f1540bafd12a4f8cc27e3cb42d7124e0560533b13",
+    "matches_committed_evidence": "probe 197 MATCH; cpp 193 MATCH + 4 static not-cpp-runner; 0 mismatch; 5 register residuals; identical field values to committed reports/evidence/fix12/agent43/cpp_vs_exe_conformance.json"
+   },
+   "a38_retry_cpp_vs_exe": {
+    "verdict": "PASS",
+    "exe_pin_ok": true,
+    "rows": 1792,
+    "rows_with_any_mismatch": 0,
+    "gameplay_mismatches": 0,
+    "scoring_ui_mismatches": 0,
+    "exe_vs_python_model_mismatches": 0,
+    "canonical_rows": 192,
+    "extended_rows": 1600
+   }
+  }
+ },
+ "par03_independent_exe_audit_summary_total": {
+  "a9db40f0": 216,
+  "c73d1677": 216,
+  "2ea1bd8d": 216
+ },
+ "fleet_context": {
+  "a47_b590bd1f": "independently refreshed pins/goldens on the same c73d1677 production code to r15 597/d4693f732f73531a and p20 769/a419bbc5... (matches this report actuals)",
+  "a15_6775a737": "r2 adds only audit tool/tests/evidence over 68d3eaf5 (no production change)"
+ },
+ "blocked": [
+  "PS4 console / live original runtime capture: BLOCKED/PENDING (no hardware/live capture)",
+  "double-award PopCoin vs AddCoinBattleWin original runtime capture: BLOCKED/PENDING"
+ ]
+}

@@ -1,0 +1,9 @@
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 pin_ok True
+grid rows canonical 192 extended 1600 total 1792 oracle_row_errors 0
+gameplay harness dg_p16_agent5_scoring_conformance.exe sha256 18ef84fd557aa8a5c3ecde2f1540bafd12a4f8cc27e3cb42d7124e0560533b13 rc 0 emitted 1792 parse_issues 0
+scoring_ui harness dg_fix12_agent38_retry_ui_harness.exe sha256 feed8364986c912a40e6bfdd1e256518931951cd59ec72c1ce2c31fad06c98d3 rc 0 emitted 1792 parse_issues 0
+canonical rows 192 gameplay_mismatches 0 scoring_ui_mismatches 0 exe_vs_python_model_mismatches 0 counts {"": 23, "From=Continue?": 20, "From=NewGame?": 149}
+extended rows 1600 gameplay_mismatches 0 scoring_ui_mismatches 0 exe_vs_python_model_mismatches 0 counts {"": 215, "From=Continue?": 576, "From=NewGame?": 809}
+totals {"exe_vs_python_model_mismatches": 0, "gameplay_mismatches": 0, "rows": 1792, "rows_with_any_mismatch": 0, "scoring_ui_mismatches": 0}
+elapsed emulation 0.91s harnesses 0.21s total 1.13s
+verdict PASS evidence C:\dgps4-a32\work\a32-tools\agent38_out\retry_cpp_vs_exe.json
