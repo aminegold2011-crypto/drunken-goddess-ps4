@@ -1,104 +1,104 @@
-Baseline compiler errors for WRMY/Lobby/StandingFace.cs from C:\dgps4-a47\work\baseline.log
+Baseline compiler errors for WRMY/Lobby/StandingFace.cs from C:\dgps4-a47\work\tam22\baseline.log
 total lines: 100
 per code: CS0019=4, CS0023=1, CS0030=54, CS0037=21, CS0104=1, CS0122=4, CS0266=9, CS1061=6
 
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(405,10): error CS0122: 'StandingFace._003CBlinkLoop_003Ed__14._003C_003E1__state' is inaccessible due to its protection level
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(427,8): error CS0122: 'StandingFace._003CBlinkLoop_003Ed__14._003C_003E1__state' is inaccessible due to its protection level
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(494,20): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(498,16): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(499,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(504,30): error CS0030: Cannot convert type 'UnityEngine.Object' to 'System.StringSplitOptions'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(512,16): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(513,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(519,28): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(521,17): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(522,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(528,18): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(529,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(541,20): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(542,30): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(554,21): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(569,21): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(572,22): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(578,14): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(604,44): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(607,39): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(614,36): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(619,15): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(624,15): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(626,16): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(629,26): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(631,33): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(640,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(643,42): error CS0019: Operator '+' cannot be applied to operands of type 'Object' and 'int'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(711,11): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(751,25): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(752,14): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(755,18): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(758,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(805,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(820,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(826,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(827,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(832,26): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(832,48): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(835,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(842,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(846,45): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(851,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(859,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(865,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(872,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(892,26): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(894,28): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(896,21): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(901,22): error CS0030: Cannot convert type 'nint' to 'UnityEngine.Object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(904,20): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(911,21): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(919,34): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(920,22): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(927,23): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(937,25): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(940,34): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(956,26): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(959,27): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(978,17): error CS0122: 'StandingFace._003CPop_003Ed__25._003C_003E1__state' is inaccessible due to its protection level
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(993,15): error CS0030: Cannot convert type 'int' to 'string'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(994,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1005,8): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1014,14): error CS0030: Cannot convert type 'int' to 'string'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1016,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1023,12): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1027,42): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1029,33): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1031,52): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1033,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1034,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1039,45): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1042,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1043,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1050,56): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1053,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1054,27): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1062,33): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1071,11): error CS0030: Cannot convert type 'string' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1107,19): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1110,22): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1111,20): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1117,15): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1124,15): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1125,15): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1132,27): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1133,16): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1134,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1157,20): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1160,20): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(1177,8): error CS0122: 'StandingFace._003CPop_003Ed__25._003C_003E1__state' is inaccessible due to its protection level
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(249,34): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector3'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(262,36): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(310,23): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(322,22): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(332,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(76,21): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(109,18): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
-work\baseline_w3\WRMY\Lobby\StandingFace.cs(136,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(405,10): error CS0122: 'StandingFace._003CBlinkLoop_003Ed__14._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(427,8): error CS0122: 'StandingFace._003CBlinkLoop_003Ed__14._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(494,20): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(498,16): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(499,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(504,30): error CS0030: Cannot convert type 'UnityEngine.Object' to 'System.StringSplitOptions'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(512,16): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(513,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(519,28): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(521,17): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(522,17): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(528,18): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(529,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(541,20): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(542,30): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(554,21): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(569,21): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(572,22): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(578,14): error CS0030: Cannot convert type 'System.StringSplitOptions*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(604,44): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(607,39): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(614,36): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(619,15): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(624,15): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(626,16): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(629,26): error CS0030: Cannot convert type 'System.IndexOutOfRangeException' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(631,33): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(640,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(643,42): error CS0019: Operator '+' cannot be applied to operands of type 'Object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(711,11): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(751,25): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(752,14): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(755,18): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(758,5): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(805,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(820,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(826,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(827,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(832,26): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(832,48): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(835,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(842,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(846,45): error CS1061: 'string' does not contain a definition for '_stringLength' and no accessible extension method '_stringLength' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(851,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(859,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(865,24): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(872,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(892,26): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(894,28): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(896,21): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(901,22): error CS0030: Cannot convert type 'nint' to 'UnityEngine.Object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(904,20): error CS0030: Cannot convert type 'UnityEngine.Object' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(911,21): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(919,34): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(920,22): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(927,23): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(937,25): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(940,34): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(956,26): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(959,27): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(978,17): error CS0122: 'StandingFace._003CPop_003Ed__25._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(993,15): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(994,23): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1005,8): error CS0104: 'Debug' is an ambiguous reference between 'UnityEngine.Debug' and 'System.Diagnostics.Debug'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1014,14): error CS0030: Cannot convert type 'int' to 'string'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1016,28): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1023,12): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1027,42): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1029,33): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1031,52): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1033,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1034,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1039,45): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1042,25): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1043,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1050,56): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1053,26): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1054,27): error CS0037: Cannot convert null to 'nint' because it is a non-nullable value type
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1062,33): error CS0019: Operator '+' cannot be applied to operands of type 'Transform' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1071,11): error CS0030: Cannot convert type 'string' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1107,19): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1110,22): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1111,20): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1117,15): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1124,15): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1125,15): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1132,27): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1133,16): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1134,16): error CS0030: Cannot convert type 'System.Type' to 'nint'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1157,20): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1160,20): error CS0030: Cannot convert type 'System.IntPtr*' to 'object'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(1177,8): error CS0122: 'StandingFace._003CPop_003Ed__25._003C_003E1__state' is inaccessible due to its protection level
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(249,34): error CS0030: Cannot convert type 'float' to 'UnityEngine.Vector3'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(262,36): error CS0030: Cannot convert type 'UnityEngine.Vector2' to 'float'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(310,23): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(322,22): error CS0030: Cannot convert type 'UnityEngine.Vector3*' to 'UnityEngine.Vector3'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(332,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(76,21): error CS0019: Operator '-' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(109,18): error CS0019: Operator '+' cannot be applied to operands of type 'object' and 'int'
+C:\taming\baseline_wave3\WRMY\Lobby\StandingFace.cs(136,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'

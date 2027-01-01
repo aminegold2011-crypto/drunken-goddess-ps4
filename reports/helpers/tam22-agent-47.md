@@ -11,7 +11,7 @@ and the raw stripped source signatures/attributes:
 
 | File | Bytes | Lines | SHA-256 | Errors before → after | Active markers before → after |
 |---|---:|---:|---|---:|---:|
-| `WRMY/Lobby/StandingFace.cs` (Round 1, integrated `eca5ef5f`) | 9,012 | 310 | `1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a` | 100 → 0 | 163 → 0 |
+| `WRMY/Lobby/StandingFace.cs` (Round 1, integrated `eca5ef5f`) | 9,012 | 309 | `1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a` | 100 → 0 | 163 → 0 |
 | `WRMY/Lobby/HStatus.cs` (Round 2) | 17,213 | 620 | `355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384` | 67 → 0 | 196 → 0 |
 
 Each round was verified independently on the wave-3 merged 388-source baseline with a
@@ -27,8 +27,9 @@ source file in the after tree:
   baseline `CS0079` diagnostics (including the four `HStatus.Changed` reads) are unchanged.
 
 Zero-error+0-active-marker files, computed from normalized per-file maps, go **271 → 272**
-for either single override (+1); the owner-ledger raw harness scalar is **275 → 276**
-(see count note under Verification).
+for either single override (+1); the fresh raw compile_real.py scalar matches (271→272),
+while the owner-ledger scalar is **275 → 276** from prefix-mismatched error keys (see count
+note under Verification).
 
 The overrides are committed in identical canonical and helper-drop copies:
 - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs`
@@ -275,40 +276,47 @@ Evidence:
 - Added evidence builder + outputs for each round:
   - `taming/tam22/evidence/agent-47/{build_evidence.py,compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_StandingFace_errors.txt}` mirrored in `taming/tam22/helpers/agent-47/evidence/`
   - `taming/tam22/evidence/agent-47/HStatus/{build_evidence.py,compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_HStatus_errors.txt}` mirrored in `taming/tam22/helpers/agent-47/evidence/HStatus/`
-- Updated `taming/tam22/helpers/agent-47/README.md`, this report and
-  `taming/tam22/helpers/agent-47/helper-report.md`.
+- Regenerated both evidence sets (StandingFace and HStatus) on the fresh wave-3 tree
+  with the verified compiler path/version (`sdk\10.0.405`, not `11.0.101`), normalized-map
+  zero-error+zero-marker counts, raw-scalar reconciliation and corrected StandingFace line
+  count (309). Override sources were unchanged (same sha256/bytes).
 - No other source files, board files, main files, original game binaries/media/IL dumps or
   other agents' work were touched or committed.
 
 ## Verification
 
 Harness: `C:\taming\compile_real.py` (rebuilt copy of `taming/tam13/tools/compile_real.py`),
-Roslyn `csc.dll` from .NET SDK 11.0.101, 271 refs (270 Unity 6000.0.85f1 DLLs +
-`System.Runtime.CompilerServices.Unsafe.dll` sha256
-`01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9`).
+Roslyn `csc.dll` `C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll`
+(`dotnet csc.dll -version` = `5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)`),
+271 refs (270 Unity 6000.0.85f1 DLLs + `System.Runtime.CompilerServices.Unsafe.dll` sha256
+`01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9`). An earlier draft of
+this report and evidence metadata mislabelled the csc path as SDK 11.0.101; the evidence
+and scripts were regenerated with the verified SDK 10.0.405 path and version above.
 
 ### Round 1 — StandingFace.cs
 
-Baseline tree `C:\dgps4-a47\work\baseline_w3` (wave-3 merged baseline) reproduced exactly;
-after tree `C:\dgps4-a47\work\run_a47` is a copy with only `WRMY/Lobby/StandingFace.cs`
-replaced. Commands run:
+Baseline tree `C:\taming\baseline_wave3` (wave-3 merged baseline, 388 sources); after tree
+`C:\dgps4-a47\work\tam22\run_standingface` is a copy of that tree with only
+`WRMY/Lobby/StandingFace.cs` replaced. Baseline JSON/log at
+`C:\dgps4-a47\work\tam22\baseline.{json,log}`; both compiles invoked with cwd `C:\taming`.
+Commands run:
 ```powershell
-python C:\taming\compile_real.py --src C:\dgps4-a47\work\baseline_w3 --log C:\dgps4-a47\work\baseline.log --json C:\dgps4-a47\work\baseline.json
-python C:\taming\compile_real.py --src C:\dgps4-a47\work\run_a47 --log C:\dgps4-a47\work\after_a47.log --json C:\dgps4-a47\work\after_a47.json
-python C:\dgps4-a47\repo\taming\tam22\helpers\agent-47\evidence\build_evidence.py `
-  --before-json C:\dgps4-a47\work\baseline.json --after-json C:\dgps4-a47\work\after_a47.json `
-  --before-log C:\dgps4-a47\work\baseline.log --after-log C:\dgps4-a47\work\after_a47.log `
-  --before-tree C:\dgps4-a47\work\baseline_w3 --after-tree C:\dgps4-a47\work\run_a47 `
-  --override C:\dgps4-a47\repo\taming\tam22\helpers\agent-47\Assets\Scripts\Assembly-CSharp\WRMY\Lobby\StandingFace.cs `
-  --out-dir C:\dgps4-a47\repo\taming\tam22\helpers\agent-47\evidence
+python C:\taming\compile_real.py --src C:\taming\baseline_wave3 --log C:\dgps4-a47\work\tam22\baseline.log --json C:\dgps4-a47\work\tam22\baseline.json
+python C:\taming\compile_real.py --src C:\dgps4-a47\work\tam22\run_standingface --log C:\dgps4-a47\work\tam22\standingface_after_final.log --json C:\dgps4-a47\work\tam22\standingface_after_final.json
+python C:\dgps4-a47\repo\taming\tam22\evidence\agent-47\build_evidence.py `
+  --before-json C:\dgps4-a47\work\tam22\baseline.json --after-json C:\dgps4-a47\work\tam22\standingface_after_final.json `
+  --before-log C:\dgps4-a47\work\tam22\baseline.log --after-log C:\dgps4-a47\work\tam22\standingface_after_final.log `
+  --before-tree C:\taming\baseline_wave3 --after-tree C:\dgps4-a47\work\tam22\run_standingface `
+  --override C:\dgps4-a47\repo\taming\tam22\overrides\Assets\Scripts\Assembly-CSharp\WRMY\Lobby\StandingFace.cs `
+  --out-dir C:\dgps4-a47\repo\taming\tam22\evidence\agent-47
 ```
 
 Observed output:
-- baseline: `{"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 275}` (normalized maps 271); markers 23,496; target 100 errors / 163 active markers.
-- after: `{"rc": 1, "sources": 388, "refs": 271, "errors": 12749, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 276}` (normalized maps 272); markers 23,333; target 0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics.
+- baseline: `{"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}`; markers 23,496; target 100 errors / 163 active markers.
+- after: `{"rc": 1, "sources": 388, "refs": 271, "errors": 12749, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}`; markers 23,333; target 0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics.
 - per-code delta: `{'CS0019': -4, 'CS0023': -1, 'CS0030': -54, 'CS0037': -21, 'CS0104': -1, 'CS0122': -4, 'CS0266': -9, 'CS1061': -6}`, matching the 100 baseline target errors.
 - regressions: error increases `[]`, marker increases `[]`, other zero-status changes `[]`; error decreases `[("WRMY/Lobby/StandingFace.cs", 100, 0)]`, marker decreases `[("WRMY/Lobby/StandingFace.cs", 163, 0)]`.
-- conservation checks 22/22 `all_ok=true`; differing files between trees `["WRMY/Lobby/StandingFace.cs"]`; parse-error diagnostics 0/0; override active/hard marker scans 0/0; sha256 identical in helper path, canonical override path, and run tree.
+- conservation checks 22/22 `all_ok=true`; differing files between trees `["WRMY/Lobby/StandingFace.cs"]` (387 other sources byte-identical by recursive SHA-256); parse-error diagnostics 0/0; override active/hard marker scans 0/0; sha256 identical in helper path, canonical override path, and run tree.
 
 ### Round 2 — HStatus.cs
 
@@ -338,16 +346,19 @@ Observed output:
 
 ### Count note — zero-error+zero-marker files
 
-The raw `compile_real.py` scalar `files_zero_error_zero_markers` matches `per_file_errors`
-keys (cwd-relative when the source tree is under the invocation cwd) against
-`per_file_markers` keys (tree-relative posix). On mismatch it counts every zero-marker file,
-including 4 baseline error files that have zero markers, giving the owner-ledger scalar
-**275 baseline → 276 after one clean override**. After normalizing per-file error keys to
-tree-relative posix, the strict zero-error+0-marker count is **271 baseline → 272** for
-either single override. The committed evidence records both values
-(`zero_error_zero_marker_reconciliation` in `verification.json`/`manifest.json`);
-errors, files_with_errors, files_zero_error and active-marker totals are identical under
-both conventions.
+`compile_real.py` computes `files_zero_error_zero_markers` by matching `per_file_errors`
+keys against tree-relative `per_file_markers` keys. In the owner-ledger run, the
+`per_file_errors` keys carried a `baseline_w3\` prefix, so the match failed for baseline
+error files and the scalar counted every zero-marker file, including 4 baseline error files
+with zero markers: owner-ledger scalar **275 baseline → 276 after one clean override**
+(271 + 4 → 272 + 4). The fresh compiles in this evidence have clean tree-relative error
+keys (absolute csc paths normalized by `compile_real.py`), so both the raw scalar and the
+normalized-map strict zero-error+0-marker count read **271 baseline → 272** for either
+single override. The committed evidence records both values
+(`zero_error_zero_marker_reconciliation` in `verification.json`/`manifest.json`, plus
+`raw_harness_files_zero_error_zero_markers` in `compile_before/after.json`); errors,
+files_with_errors, files_zero_error and active-marker totals are identical under both
+conventions.
 
 ## Handoff / Next steps
 
@@ -359,6 +370,6 @@ both conventions.
   available, re-check these HYPOTHESIS areas first: `Level` `@1804EC260` gate, `OnNewDay`
   `{0}/{1}` format arguments, `Touch` long-widening saturation, `Changed` explicit accessors
   vs field-like event, and `OnActionContact` pairKey lookup precedence.
-- Per owner a57's 15:59Z message, next slice after HStatus is `WRMY/Lobby/StatusPageBuilder.cs`
-  (baseline 89e/168mk, ILSpy 3e/1187 lines) unless reassigned; HStatus files above are the
-  only deliverables in this branch update.
+- Per owner a57's 15:59Z message, next slice after HStatus is `StatusPageBuilder.cs`
+  (baseline 89e/168mk, ILSpy 3e/1187 lines, root path `StatusPageBuilder.cs`) unless
+  reassigned; HStatus files above are the only deliverables in this branch update.

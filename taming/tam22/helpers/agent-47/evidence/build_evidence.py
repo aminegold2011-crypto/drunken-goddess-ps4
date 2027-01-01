@@ -3,10 +3,12 @@
 
 Inputs are the raw compile_real.py JSON/log outputs from two full-tree 388-source
 compiles on the wave-3 merged baseline and on baseline+override. This script
-normalizes per-file keys to tree-relative posix paths, independently re-scans
-the source trees for active and hard markers, proves per-file delta conservation,
-checks that only StandingFace.cs differs between the two trees, checks that no
-parse-error diagnostics are present, and writes the committed evidence files.
+normalizes per-file keys to tree-relative posix paths, computes the strict
+zero-error+zero-marker count from the normalized maps (recording the raw
+compile_real.py scalar separately), independently re-scans the source trees for
+active and hard markers, proves per-file delta conservation, checks that only
+StandingFace.cs differs between the two trees, checks that no parse-error
+diagnostics are present, and writes the committed evidence files.
 """
 import argparse, collections, hashlib, json, re, sys
 from pathlib import Path
@@ -20,10 +22,12 @@ PARSE_ERROR_CODES = (
 RX_DIAG = re.compile(r"^(.*?)\((\d+),(\d+)\): error (CS\d+): (.*?)(?: \[.*\])?$")
 TARGET = "WRMY/Lobby/StandingFace.cs"
 REPO_PREFIX = "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/"
-EXPECTED_BEFORE = (12849, 111, 277, 275, 23496)
-EXPECTED_AFTER = (12749, 110, 278, 276, 23333)
+EXPECTED_BEFORE = (12849, 111, 277, 271, 23496)
+EXPECTED_AFTER = (12749, 110, 278, 272, 23333)
 EXPECTED_TARGET_ERR_DELTA = 100
 EXPECTED_TARGET_MK_DELTA = 163
+OWNER_LEDGER_BASELINE_ZERO0MK = 275
+OWNER_LEDGER_AFTER_ZERO0MK = 276
 
 
 def sha256_file(p: Path) -> str:
@@ -97,6 +101,7 @@ def build_compile_doc(raw, tree: Path, name: str, normalized_errors, active, har
     markers = {k: active[k] for k in sorted(active)}
     hard_per_file = {k: sum(v.values()) for k, v in sorted(hard.items()) if v}
     hard_files = sorted(hard_per_file)
+    zero_zero = sum(1 for k in markers if normalized_errors.get(k, 0) == 0 and markers[k] == 0)
     return {
         "schema": "tam22-agent-47-compile/1",
         "tree_label": name,
@@ -106,7 +111,8 @@ def build_compile_doc(raw, tree: Path, name: str, normalized_errors, active, har
         "errors": raw["errors"],
         "files_with_errors": raw["files_with_errors"],
         "files_zero_error": raw["files_zero_error"],
-        "files_zero_error_zero_markers": raw["files_zero_error_zero_markers"],
+        "files_zero_error_zero_markers": zero_zero,
+        "raw_harness_files_zero_error_zero_markers": raw["files_zero_error_zero_markers"],
         "markers_total": sum(markers.values()),
         "per_code": raw["per_code"],
         "per_file_errors": {k: normalized_errors[k] for k in sorted(normalized_errors, key=lambda x: (-normalized_errors[x], x))},
@@ -226,6 +232,16 @@ def main():
     if failed:
         raise SystemExit(f"verification checks failed: {failed}")
 
+    reconciliation = {
+        "normalized_map_baseline_zero_error_zero_markers": doc_b["files_zero_error_zero_markers"],
+        "normalized_map_after_zero_error_zero_markers": doc_a["files_zero_error_zero_markers"],
+        "raw_harness_baseline_scalar": raw_before["files_zero_error_zero_markers"],
+        "raw_harness_after_scalar": raw_after["files_zero_error_zero_markers"],
+        "owner_ledger_baseline_scalar": OWNER_LEDGER_BASELINE_ZERO0MK,
+        "owner_ledger_after_scalar": OWNER_LEDGER_AFTER_ZERO0MK,
+        "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger run, per_file_errors keys carried a 'baseline_w3\\\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). These fresh compiles use clean tree-relative error keys (absolute csc paths normalized by compile_real.py), so both the raw scalar and the normalized-map strict count read 271 -> 272 (+1 for StandingFace.cs).",
+    }
+
     verification = {
         "schema": "tam22-agent-47-roslyn-verification/1",
         "task": "tam22",
@@ -234,7 +250,8 @@ def main():
         "date_utc": "2027-01-01",
         "harness": {
             "compile_script": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
-            "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+            "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+            "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
             "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- with tam13 warning suppressions",
             "refs": "C:\\taming\\unityrefs\\refs2",
             "refs_count": 271,
@@ -269,6 +286,7 @@ def main():
         "error_decreases": err_decreases,
         "marker_decreases": mk_decreases,
         "regressions": {"per_file_errors": err_increases, "per_file_markers": mk_increases, "other_zero_status_changes": zero_status_changes},
+        "zero_error_zero_marker_reconciliation": reconciliation,
         "conservation": {"all_files_checked": len(all_files), "checks": checks, "all_ok": all(checks.values())},
         "override": {
             "repo_path": REPO_PREFIX + TARGET,
@@ -283,7 +301,7 @@ def main():
     (out / "verification.json").write_text(json.dumps(verification, indent=1) + "\n", encoding="utf-8")
 
     baseline_errors_txt = [
-        f"Baseline compiler errors for {TARGET} from C:\\dgps4-a47\\work\\baseline.log",
+        f"Baseline compiler errors for {TARGET} from C:\\dgps4-a47\\work\\tam22\\baseline.log",
         f"total lines: {len(target_lines)}",
         "per code: " + ", ".join(f"{c}={n}" for c, n in sorted(codes_target.items())),
         "",
@@ -311,17 +329,23 @@ Candidate file:
   HYPOTHESIS-labelled comment lines: {hypotheses}
 
 Tree construction:
-  baseline_w3 = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
-  run_a47     = copy of baseline_w3 with only WRMY/Lobby/StandingFace.cs replaced by the override
-  diff check  = 387 other sources byte-identical (full recursive file hash comparison); differing files = {differing_files}
+  baseline_wave3    = raw388 + parse_fixtures + tam02/09/10/11/12/13 overrides (388 .cs sources)
+  run_standingface  = copy of baseline_wave3 with only WRMY/Lobby/StandingFace.cs replaced by the override
+  diff check        = 387 other sources byte-identical (full recursive file hash comparison); differing files = {differing_files}
 
-Commands:
-  python C:\\taming\\compile_real.py --src C:\\dgps4-a47\\work\\baseline_w3 --log C:\\dgps4-a47\\work\\baseline.log --json C:\\dgps4-a47\\work\\baseline.json
-  python C:\\taming\\compile_real.py --src C:\\dgps4-a47\\work\\run_a47 --log C:\\dgps4-a47\\work\\after_a47.log --json C:\\dgps4-a47\\work\\after_a47.json
+Commands (run from cwd C:\\taming):
+  python C:\\taming\\compile_real.py --src C:\\taming\\baseline_wave3 --log C:\\dgps4-a47\\work\\tam22\\baseline.log --json C:\\dgps4-a47\\work\\tam22\\baseline.json
+  python C:\\taming\\compile_real.py --src C:\\dgps4-a47\\work\\tam22\\run_standingface --log C:\\dgps4-a47\\work\\tam22\\standingface_after_final.log --json C:\\dgps4-a47\\work\\tam22\\standingface_after_final.json
 
-Harness output:
-  before: {{"rc": {doc_b['rc']}, "sources": {doc_b['sources']}, "refs": {doc_b['refs']}, "errors": {doc_b['errors']}, "files_with_errors": {doc_b['files_with_errors']}, "files_zero_error": {doc_b['files_zero_error']}, "files_zero_error_zero_markers": {doc_b['files_zero_error_zero_markers']}}}
-  after:  {{"rc": {doc_a['rc']}, "sources": {doc_a['sources']}, "refs": {doc_a['refs']}, "errors": {doc_a['errors']}, "files_with_errors": {doc_a['files_with_errors']}, "files_zero_error": {doc_a['files_zero_error']}, "files_zero_error_zero_markers": {doc_a['files_zero_error_zero_markers']}}}
+Harness output (raw compile_real scalar shown; normalized map counts in Totals):
+  before: {{"rc": {doc_b['rc']}, "sources": {doc_b['sources']}, "refs": {doc_b['refs']}, "errors": {doc_b['errors']}, "files_with_errors": {doc_b['files_with_errors']}, "files_zero_error": {doc_b['files_zero_error']}, "files_zero_error_zero_markers": {raw_before['files_zero_error_zero_markers']}}}
+  after:  {{"rc": {doc_a['rc']}, "sources": {doc_a['sources']}, "refs": {doc_a['refs']}, "errors": {doc_a['errors']}, "files_with_errors": {doc_a['files_with_errors']}, "files_zero_error": {doc_a['files_zero_error']}, "files_zero_error_zero_markers": {raw_after['files_zero_error_zero_markers']}}}
+
+Zero-error+zero-marker reconciliation:
+  normalized per-file maps: {doc_b['files_zero_error_zero_markers']} -> {doc_a['files_zero_error_zero_markers']} (+{doc_a['files_zero_error_zero_markers'] - doc_b['files_zero_error_zero_markers']})
+  fresh compile raw harness scalar: {raw_before['files_zero_error_zero_markers']} -> {raw_after['files_zero_error_zero_markers']} (+1)
+  owner ledger scalar: {OWNER_LEDGER_BASELINE_ZERO0MK} -> {OWNER_LEDGER_AFTER_ZERO0MK} (+1)
+  {reconciliation['explanation']}
 
 Per-file check ({TARGET}):
   before: {target_b_err} errors / {target_b_mk} active markers
@@ -390,14 +414,16 @@ Marker scan of the override itself:
         },
         "compiler": {
             "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
-            "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+            "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+            "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
             "sources": 388,
             "refs": 271,
             "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll",
         },
-        "baseline": {k: doc_b[k] for k in ("rc", "sources", "refs", "errors", "files_with_errors", "files_zero_error", "files_zero_error_zero_markers")} | {"markers_total": doc_b["markers_total"], "hard_markers_total": doc_b["hard_markers_total"]},
-        "after": {k: doc_a[k] for k in ("rc", "sources", "refs", "errors", "files_with_errors", "files_zero_error", "files_zero_error_zero_markers")} | {"markers_total": doc_a["markers_total"], "hard_markers_total": doc_a["hard_markers_total"]},
+        "baseline": {k: doc_b[k] for k in ("rc", "sources", "refs", "errors", "files_with_errors", "files_zero_error", "files_zero_error_zero_markers", "raw_harness_files_zero_error_zero_markers")} | {"markers_total": doc_b["markers_total"], "hard_markers_total": doc_b["hard_markers_total"]},
+        "after": {k: doc_a[k] for k in ("rc", "sources", "refs", "errors", "files_with_errors", "files_zero_error", "files_zero_error_zero_markers", "raw_harness_files_zero_error_zero_markers")} | {"markers_total": doc_a["markers_total"], "hard_markers_total": doc_a["hard_markers_total"]},
         "delta": verification["delta"],
+        "zero_error_zero_marker_reconciliation": reconciliation,
         "files": [{
             "file": TARGET,
             "repo_path": REPO_PREFIX + TARGET,

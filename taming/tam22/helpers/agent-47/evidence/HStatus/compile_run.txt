@@ -29,14 +29,15 @@ Commands:
   baseline: python C:\taming\compile_real.py --src C:\taming\baseline_wave3 --log C:\dgps4-a47\work\tam22\baseline.log --json C:\dgps4-a47\work\tam22\baseline.json
   after:    python C:\taming\compile_real.py --src C:\dgps4-a47\work\tam22\run_hstatus --log C:\dgps4-a47\work\tam22\hstatus_after_final.log --json C:\dgps4-a47\work\tam22\hstatus_after_final.json  (run from cwd C:\taming)
 
-Harness output:
+Harness output (fresh clean-key compile; raw scalar equals normalized map count):
   before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
   after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12782, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
 
 Zero-error+zero-marker reconciliation:
   normalized per-file maps: 271 -> 272 (+1)
-  owner ledger scalar: 275 -> 276 (+1); compile_real.py scalar counts zero-marker files (including 4 error files with zero markers) when error keys are cwd-relative
-  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys (csc cwd-relative paths when the source tree is under the invocation cwd) against per_file_markers keys (tree-relative posix); on mismatch it counts every zero-marker file, including 4 baseline error files with zero markers, giving 275/276. The normalized maps give the strict zero-error+zero-marker count 271 -> 272 (+1 for HStatus.cs).
+  fresh compile raw harness scalar: 271 -> 272 (+1)
+  owner ledger scalar: 275 -> 276 (+1)
+  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger run, per_file_errors keys carried a 'baseline_w3\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). These fresh compiles use clean tree-relative error keys (absolute csc paths normalized by compile_real.py), so both the raw scalar and the normalized-map strict count read 271 -> 272 (+1 for HStatus.cs).
 
 Per-file check (WRMY/Lobby/HStatus.cs):
   before: 67 errors / 196 active markers

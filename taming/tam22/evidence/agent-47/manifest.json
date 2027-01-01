@@ -30,7 +30,8 @@
  },
  "compiler": {
   "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
-  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
   "sources": 388,
   "refs": 271,
   "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
@@ -42,7 +43,8 @@
   "errors": 12849,
   "files_with_errors": 111,
   "files_zero_error": 277,
-  "files_zero_error_zero_markers": 275,
+  "files_zero_error_zero_markers": 271,
+  "raw_harness_files_zero_error_zero_markers": 271,
   "markers_total": 23496,
   "hard_markers_total": 0
  },
@@ -53,7 +55,8 @@
   "errors": 12749,
   "files_with_errors": 110,
   "files_zero_error": 278,
-  "files_zero_error_zero_markers": 276,
+  "files_zero_error_zero_markers": 272,
+  "raw_harness_files_zero_error_zero_markers": 272,
   "markers_total": 23333,
   "hard_markers_total": 0
  },
@@ -66,6 +69,15 @@
   "hard_markers": 0,
   "target_errors": -100,
   "target_markers": -163
+ },
+ "zero_error_zero_marker_reconciliation": {
+  "normalized_map_baseline_zero_error_zero_markers": 271,
+  "normalized_map_after_zero_error_zero_markers": 272,
+  "raw_harness_baseline_scalar": 271,
+  "raw_harness_after_scalar": 272,
+  "owner_ledger_baseline_scalar": 275,
+  "owner_ledger_after_scalar": 276,
+  "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger run, per_file_errors keys carried a 'baseline_w3\\\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). These fresh compiles use clean tree-relative error keys (absolute csc paths normalized by compile_real.py), so both the raw scalar and the normalized-map strict count read 271 -> 272 (+1 for StandingFace.cs)."
  },
  "files": [
   {
@@ -139,28 +151,28 @@
  ],
  "evidence_files": {
   "compile_before.json": {
-   "bytes": 19107,
-   "sha256": "b1b31c4685b2896d64048915b684da877253b1c30dcf5111af9d48c97ac71ecb"
+   "bytes": 19162,
+   "sha256": "350861cc653fe1a5a84fddbcf6681a87bf96b490e494d8e09618f5a1ac14257f"
   },
   "compile_after.json": {
-   "bytes": 19063,
-   "sha256": "447c38de1f3b22f5f7067223ef7d8919d61d89d2176d3f12c717a7be54cc909b"
+   "bytes": 19124,
+   "sha256": "29bb76484db3ce3bf576cc94bf78bf4b7a0b85275ba78f63c2df9220225ac9dc"
   },
   "verification.json": {
-   "bytes": 4938,
-   "sha256": "c1a92510563cfb8c0f6e4cc54337f348b288b7b06d4865c7f8ac21d75f10aeda"
+   "bytes": 5964,
+   "sha256": "a342b564ed5a9ec36a0d60cbac4f913e63ce731941ec0e3c24e0b1aa5471f612"
   },
   "compile_run.txt": {
-   "bytes": 3671,
-   "sha256": "5290682306383d9392c9d595b98045e80d0cb9d7f603a2989d7889f90ff740a0"
+   "bytes": 4627,
+   "sha256": "86ba720af73498d687ae0abd7c1d65b8e47c733edd5cbccaa2d28870fea1ea4d"
   },
   "baseline_StandingFace_errors.txt": {
-   "bytes": 14461,
-   "sha256": "6eeace6f6da6edbbf813d539071550e48950120e0924e674749609e8984d49ec"
+   "bytes": 15267,
+   "sha256": "d18425dbbdcd4574eb26cac60b4a9573c626a98df7f1b2e4df9f607fdfea1d23"
   },
   "build_evidence.py": {
-   "bytes": 29622,
-   "sha256": "49062bdb53fc94df3f876b818d06c1a770b1f00b28a7ea4c26c670c76a57127d"
+   "bytes": 32235,
+   "sha256": "fe25b626166bac213b4fe26a81c54065407b5a5e9f223a4453d9f1eb4aca6a50"
   }
  }
 }

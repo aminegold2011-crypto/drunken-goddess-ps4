@@ -8,7 +8,7 @@ plus the raw stripped source (field/method signatures and custom attributes). Br
 ## Round 1 — `WRMY/Lobby/StandingFace.cs` (delivered; integrated by owner at `eca5ef5f`)
 
 - `Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs` — **100 -> 0 errors**,
-  **163 -> 0 active markers**, 9,012 bytes, 310 lines, sha256
+  **163 -> 0 active markers**, 9,012 bytes, 309 lines, sha256
   `1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a`.
 - Identical copies committed at:
   - `taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/StandingFace.cs`
@@ -78,15 +78,19 @@ HYPOTHESIS-labelled spots (header notes and `evidence/HStatus/manifest.json`):
 
 ## Count note — zero-error+zero-marker files
 
-`compile_real.py`'s scalar `files_zero_error_zero_markers` matches `per_file_errors` keys
-(which are cwd-relative when the source tree sits under the invocation cwd) against
-`per_file_markers` keys (tree-relative posix). On mismatch it counts every zero-marker file,
-including 4 baseline error files with zero markers, so the owner ledger scalar reads
-**275 baseline / 276 after one clean override**. Normalizing the per-file error keys to
-tree-relative posix gives the strict zero-error+zero-marker count **271 baseline -> 272**
-for either single override. Both round evidence sets record the normalized value and the
-raw harness scalar; errors (12,849), files_with_errors (111), files_zero_error (277) and
-active markers (23,496) are identical under both conventions.
+`compile_real.py` computes `files_zero_error_zero_markers` by matching `per_file_errors`
+keys against tree-relative `per_file_markers` keys. In the owner-ledger run the error keys
+carried a `baseline_w3\` prefix, so matching failed and the scalar counted every zero-marker
+file, including 4 baseline error files with zero markers: owner-ledger scalar
+**275 baseline / 276 after one clean override** (271 + 4 / 272 + 4). The fresh compiles in
+both evidence sets have clean tree-relative error keys (absolute csc paths normalized by
+`compile_real.py`), so both the raw scalar and the strict normalized-map count read
+**271 baseline -> 272** for either single override. Both evidence sets record the normalized
+map count, raw harness scalar and owner-ledger scalar
+(`zero_error_zero_marker_reconciliation`); errors (12,849), files_with_errors (111),
+files_zero_error (277) and active markers (23,496) are identical under both conventions.
+Compiler used: `C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll` version
+`5.9.0-1.26570.119` (verified path; earlier SDK 11.0.101 label in metadata was corrected).
 
 Evidence:
 - Round 1 canonical: `taming/tam22/evidence/agent-47/{compile_before.json,compile_after.json,verification.json,manifest.json,compile_run.txt,baseline_StandingFace_errors.txt,build_evidence.py}`; mirrored under this helper drop's `evidence/`.

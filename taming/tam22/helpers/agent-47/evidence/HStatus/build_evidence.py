@@ -255,9 +255,11 @@ def main():
     reconciliation = {
         "normalized_map_baseline_zero_error_zero_markers": doc_b["files_zero_error_zero_markers"],
         "normalized_map_after_zero_error_zero_markers": doc_a["files_zero_error_zero_markers"],
+        "raw_harness_baseline_scalar": raw_before["files_zero_error_zero_markers"],
+        "raw_harness_after_scalar": raw_after["files_zero_error_zero_markers"],
         "owner_ledger_baseline_scalar": OWNER_LEDGER_BASELINE_ZERO0MK,
         "owner_ledger_after_scalar": OWNER_LEDGER_AFTER_ZERO0MK,
-        "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys (csc cwd-relative paths when the source tree is under the invocation cwd) against per_file_markers keys (tree-relative posix); on mismatch it counts every zero-marker file, including 4 baseline error files with zero markers, giving 275/276. The normalized maps give the strict zero-error+zero-marker count 271 -> 272 (+1 for HStatus.cs).",
+        "explanation": "compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. In the owner-ledger run, per_file_errors keys carried a 'baseline_w3\\\\' prefix, so matching failed and the scalar counted every zero-marker file, including 4 baseline error files with zero markers (271 + 4 = 275 baseline; 272 + 4 = 276 after one clean override). These fresh compiles use clean tree-relative error keys (absolute csc paths normalized by compile_real.py), so both the raw scalar and the normalized-map strict count read 271 -> 272 (+1 for HStatus.cs).",
     }
 
     verification = {
@@ -269,7 +271,8 @@ def main():
         "target": TARGET,
         "harness": {
             "compile_script": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
-            "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+            "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+            "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
             "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- with tam13 warning suppressions",
             "refs": "C:\\taming\\unityrefs\\refs2",
             "refs_count": 271,
@@ -364,13 +367,14 @@ Commands:
   baseline: python C:\\taming\\compile_real.py --src C:\\taming\\baseline_wave3 --log C:\\dgps4-a47\\work\\tam22\\baseline.log --json C:\\dgps4-a47\\work\\tam22\\baseline.json
   after:    python C:\\taming\\compile_real.py --src C:\\dgps4-a47\\work\\tam22\\run_hstatus --log C:\\dgps4-a47\\work\\tam22\\hstatus_after_final.log --json C:\\dgps4-a47\\work\\tam22\\hstatus_after_final.json  (run from cwd C:\\taming)
 
-Harness output:
+Harness output (fresh clean-key compile; raw scalar equals normalized map count):
   before: {{"rc": {doc_b['rc']}, "sources": {doc_b['sources']}, "refs": {doc_b['refs']}, "errors": {doc_b['errors']}, "files_with_errors": {doc_b['files_with_errors']}, "files_zero_error": {doc_b['files_zero_error']}, "files_zero_error_zero_markers": {doc_b['files_zero_error_zero_markers']}}}
   after:  {{"rc": {doc_a['rc']}, "sources": {doc_a['sources']}, "refs": {doc_a['refs']}, "errors": {doc_a['errors']}, "files_with_errors": {doc_a['files_with_errors']}, "files_zero_error": {doc_a['files_zero_error']}, "files_zero_error_zero_markers": {doc_a['files_zero_error_zero_markers']}}}
 
 Zero-error+zero-marker reconciliation:
   normalized per-file maps: {doc_b['files_zero_error_zero_markers']} -> {doc_a['files_zero_error_zero_markers']} (+{doc_a['files_zero_error_zero_markers'] - doc_b['files_zero_error_zero_markers']})
-  owner ledger scalar: {OWNER_LEDGER_BASELINE_ZERO0MK} -> {OWNER_LEDGER_AFTER_ZERO0MK} (+1); compile_real.py scalar counts zero-marker files (including 4 error files with zero markers) when error keys are cwd-relative
+  fresh compile raw harness scalar: {raw_before['files_zero_error_zero_markers']} -> {raw_after['files_zero_error_zero_markers']} (+1)
+  owner ledger scalar: {OWNER_LEDGER_BASELINE_ZERO0MK} -> {OWNER_LEDGER_AFTER_ZERO0MK} (+1)
   {reconciliation['explanation']}
 
 Per-file check ({TARGET}):
@@ -451,7 +455,8 @@ Marker scan of the override itself:
         },
         "compiler": {
             "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
-            "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+            "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+            "csc_version": "5.9.0-1.26570.119 (13555f31c663b9fca05fc48a172e8be68c334d5c)",
             "sources": 388,
             "refs": 271,
             "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll",
