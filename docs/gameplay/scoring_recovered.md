@@ -56,8 +56,8 @@ Latest run result (observed):
 
 ```text
 [data]     hashes 5/5 PASS
-[vectors]  414/414 PASS units=30
-[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS
+[vectors]  474/474 PASS units=30
+[dossier]  items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=474 PASS
 [constants] 111/111 PASS
 [exe]      sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS
 OVERALL PASS
@@ -86,8 +86,10 @@ forces Normal. Missing row stops the loop. Index `k` is total XP to reach level 
 * Normal (20 rows): `[0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372]`
 * Hard (20 rows): `[0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]`
 * `rule+0x180` `MaxPlayerLevelOverride > 0` truncates the row count.
+* Difficulty is read from the uint8 low byte (`r8b`) only: `0x101`/`0x201` select Hard,
+  `0x100`/`0x1ff` select Normal (fix03, exe-emulated).
 
-Vectors: `H1_U01_001..008` (8).
+Vectors: `H1_U01_001..012` (12).
 
 ### H2 — Level indexing and maximum (resolved; U02)
 
@@ -96,18 +98,27 @@ Vectors: `H1_U01_001..008` (8).
 * `GetLevelRow` `0x144e0b130`: 1-based lookup; null outside `1..row_count`.
 * `CalcLevelForXP` `0x144e07fb0`: sums per-row XP column directly (not the cumulative
   array); returns `max(1, i-1)` at first row `i` where `xp < running_sum`; returns
-  `max_level` if all rows cleared; missing table → 1; invalid difficulty enum → Normal.
+  `max_level` if all rows cleared; missing table → 1; difficulty is a uint8
+  (`movzx`/`r8b`): Hard iff `(difficulty & 0xFF) == 1` (other low bytes behave as Normal).
 * Boundaries (real table): Normal `xp 0/29→1, 30/62→2, 63→3, 100→4`; Hard `32→1, 33→2, 70→2, 71→3`.
+  Low-byte difficulty: `0x101`/`0x201`/`0x301` are Hard; `0x100`/`0x1ff` are Normal.
 
-Vectors: `H2_U02_001..026` (26).
+Vectors: `H2_U02_001..031` (31).
 
 ### H3 — Run XP source / `AddBattleXP` (resolved; U03)
 
 `GetEffectiveTotalXP` (thunk `0x144e0ad70` → impl `0x144e07f00`):
 
-* Normal: `max(0, total_xp)`.
-* Hard: `m = rule+0x84` (`HardModifiers.XPMultiplier`), non-finite/negative → `1.0f`;
-  `floor(max(0,total_xp) * m)` clamped to `INT_MAX`.
+* Difficulty is the uint8 low byte (`movzx ebx, dl` at `0x144e07f17`): Hard iff
+  `(difficulty & 0xFF) == 1` and `rule != null`.
+* Normal: `max(0, int32(total_xp+0x250))`.
+* Hard: `m = f32[rule+0x84]` (`HardModifiers.XPMultiplier`). The guard is
+  `xorpd xmm0,xmm0; comiss xmm6,xmm0; jae` (`0x144e07f61`), i.e. every ordered
+  value `>= 0` is kept, including `+inf` and `-0.0`; only NaN, negative and `-inf`
+  fall back to `1.0f`.
+* `floor(double(max(0,total_xp)) * double(m))` with `minsd(_, 2147483647.0)` then
+  `maxsd(_, 0.0)` and `cvttsd2si`: NaN or `+inf` (including `0 * +inf`) and values
+  above `INT_MAX` saturate to `INT_MAX` (fix03: exe `hard_posinf_37/0/-5` = 2147483647).
 * Shipped `main_game_rule.json` omits `XPMultiplier`, so CDO default `1.0f` applies
   (`GetDefaultDifficultyModifiers` `0x144de61c0` → rodata `0x14874f600`: 3 empty TArrays
   + 7 float fields `1.0f`). Shipped Hard therefore grants the same XP as Normal.
@@ -116,19 +127,23 @@ Vectors: `H2_U02_001..026` (26).
 
 1. Reads and zeroes `RunAlcoholConsumed` (`+0x258`); negative `amount` clamps to 0.
 2. Early-out if `amount <= 0` or `DataTable(+0x2d8) == null`: no XP/level change,
-   empty param list; one-shot `+0x41a`/`+0xb0` broadcast fires only if saved
-   run-alcohol was nonzero and the flag was 0.
-3. `total_xp = min(INT_MAX, int32(total_xp + amount))` (no lower clamp; negative
-   results persist).
-4. `eff = GetEffectiveTotalXP(...)`; `diff = GetDifficulty` (`0x144e0aad0`, internal —
+   empty param list; one-shot `+0x41a`/`+0xb0` broadcast (payload byte 1) fires only
+   if saved run-alcohol was nonzero and the flag was 0.
+3. `total64 = sext(total_xp) + sext(amount)`; `total_xp = (total64 < INT_MAX) ? low32 : INT_MAX`
+   stored at `+0x250` (no lower clamp; negative results persist). Broadcasts `+0x158`
+   dword effective XP immediately.
+4. `eff = GetEffectiveTotalXP(...)`; `diff = GetDifficulty` (`0x144e0aad0`, internal -
    the call-site difficulty argument is ignored); `new_level = CalcLevelForXP(eff, diff)`.
-5. If `new_level > old_level`: store level; `ApplyLevelRow(new_row)`; LP carry
+5. If `new_level > old_level`: store level at `+0x24c`; `ApplyLevelRow(new_row)`
+   (which itself emits `+0xb0`/`+0xa0` in exe order, see H5); LP carry
    `new_lp = max(0, min(new_max_lp, old_lp + max(0, new_max_lp - old_max_lp)))` with
    `+0xc0` event when changed; `MakeLevelUpParamDiff(old_row,new_row)` only when old
-   row exists; `+0x148` level-changed event.
-6. Once-ever `+0x41a` flag / `+0xb0` broadcast.
+   row exists; `+0x148` level-changed event `{old,new}` (even if the new row is null).
+6. After the level-up block: if `byte[+0x41a] == 0` set 1 and broadcast `+0xb0` payload
+   byte 1 (so level-up with flag 0 emits a trailing `+0xb0` unless ApplyLevelRow already
+   consumed the flag).
 
-Vectors: `H3_U03_001..028` (28).
+Vectors: `H3_U03_001..047` (47).
 
 ### H4 — `GetLevelParams` / `GetLevelUpParamDiff` (resolved; U04)
 
@@ -162,11 +177,20 @@ Vectors: `H4_U04_001..007` (7) + shared U04 vectors (8 total).
 
 ### H5 — LP column interpretation (static recovery complete; runtime capture pending `B_RUNTIME_CAPTURE`)
 
-`ApplyLevelRow` `0x144e05e50` copies `row.LP` (`row+0x1c`) directly into both MaxLP
-(`+0x248`) and current LP (`+0x244`); TrickCount clamped `[0,5]`; HandLimit
-`max(0, ...)`; AlcoholMax `max(0, min(rule+0xf8 MaxAlcoholMax or INT_MAX,
-row.AlcoholMax))`; SoulCapacity/Variety raw. Level-up carry adds only the max-LP gain
-(see H3). Real LP column: rows 1–2 = 0, row 3 = 1, …, row 20 = 3.
+`ApplyLevelRow` `0x144e05e50` (exact order, fix03 verified by real-body emulation):
+(1) `new_alcohol_max = max(0, min(rule ? int32[rule+0xf8] : INT_MAX, row.AlcoholMax))`;
+if changed store `+0x23c` and if `byte[+0x41a]==0` set 1 and broadcast `+0xb0` payload
+byte 1. (2) If `byte[+0x1ec]==0`: `new = CalcCachedAlcohol(state)` (`0x144e07e80`:
+`sum = sext(s32[+0x240]) + sext(s32[+0x23c])`; if lookup `0x144e0b870(state)` returns
+non-null add `sext(s32[+0x2b0]) + sext(s32[+0x248])`; `cap = rule ? int32[+0xf8] : INT_MAX`
+with negative cap clamped to 0; result `max(0, min(sum, cap))` as int32); if
+`new != s32[+0x1e8]` store `+0x1e8` and broadcast `+0xa0` pair `{old,new}`.
+(3) `+0x248 = +0x244 = row.LP`; `+0x278 = clamp_signed(row.TrickCount, 0, 5)`.
+(4) Second check `byte[+0x41a]==0` -> set 1 and broadcast `+0xb0` payload byte 1
+(fires when alcohol was unchanged and step 1 did not consume the flag).
+(5) `+0x234 = max(0, row.HandLimit)`, `+0x264 = row.SoulCapacity`, `+0x268 = row.SoulVariety`.
+SoulCapacity/Variety raw. Level-up carry adds only the max-LP gain (see H3). Real LP
+column: rows 1-2 = 0, row 3 = 1, ., row 20 = 3.
 
 Initial LP (`B_LP_START`, recovered by agent-10 from
 `analysis/gameplay/p16_agent10_lp_start_evidence.json`): UFunction exec thunk
@@ -187,7 +211,8 @@ the `StartNewGameWithDifficulty` path.
 Remaining caveat: static recovery only. Live capture should confirm no external
 gameplay code calls `SetLP 0x144e12ae0` after new-game creation (`B_RUNTIME_CAPTURE`).
 
-Vectors: `H5_U05_001..005` (5) + agent-10 fresh/level/table vectors in
+Vectors: `H5_U05_001..027` (27, incl. 10 CalcCachedAlcohol + 17 ApplyLevelRow
+matrix vectors) + agent-10 fresh/level/table vectors in
 `p16_agent10_lp_start_evidence.json`.
 
 ### H6 — Difficulty effect scope (partial; blockers `B_RULE_UNSERIALIZED`, `B_DIFFICULTY_FINAL_LEVEL`, `B_DIFFICULTY_SAVE`)
@@ -208,9 +233,10 @@ Shipped `HardModifiers`: `FamAlcoholMaxMultiplier=1.5`,
 `SoulCost`, `XPMultiplier`, `FamAlcoholMaxMultiplier`) are all `1.0f` in the CDO
 default block (`0x30..0x48`); rule offsets are `+0x70..+0x88`.
 
-`GetDifficultyPreview` fully recovered (H4). Live DA CDO dump remains pending.
+`GetDifficultyPreview` fully recovered (H4). Difficulty comparisons mask to the
+uint8 low byte (fix03). Live DA CDO dump remains pending.
 
-Vectors: `H6_U06_001..010` (10) + `H6_U07_001..003` (3).
+Vectors: `H6_U06_001..019` (19) + `H6_U07_001..003` (3).
 
 ### H7 — Victory/Battle coin reward (resolved; U08)
 

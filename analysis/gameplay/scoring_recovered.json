@@ -123,7 +123,8 @@
     "GetCumulativeXPTable 0x144e0a7b0",
     "ShippingDemoFlag 0x144480680",
     "DT_PlayerLevelStatus.json (20 rows; XPToThisLevel / XPToThisLevelHard)",
-    "analysis/gameplay/scoring_vectors.json H1/U01"
+    "analysis/gameplay/scoring_vectors.json H1/U01",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "get_cumulative_xp_table",
@@ -133,7 +134,7 @@
    "helper_refs": [],
    "id": "H1",
    "native_functions": {},
-   "recovered": "GetCumulativeXPTable 0x144e0a7b0 emits a prefix-sum array for rows 1..GetMaxPlayerLevel(): out[0]=0 and out[i]=out[i-1]+row_i.XP (or XPToThisLevelHard when Hard and that column >= 0; ShippingDemoFlag 0x144480680 forces Normal). Output index k is total XP required to reach level k+1. Real 20-row DT_PlayerLevelStatus: Normal=[0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372]; Hard=[0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]. MaxPlayerLevelOverride (rule+0x180 > 0) truncates the row count; out-of-range difficulty enum falls back to Normal.",
+   "recovered": "GetCumulativeXPTable 0x144e0a7b0 emits a prefix-sum array for rows 1..GetMaxPlayerLevel(): out[0]=0 and out[i]=out[i-1]+row_i.XP (or XPToThisLevelHard when Hard and that column >= 0; ShippingDemoFlag 0x144480680 forces Normal). Output index k is total XP required to reach level k+1. Real 20-row DT_PlayerLevelStatus: Normal=[0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372]; Hard=[0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]. MaxPlayerLevelOverride (rule+0x180 > 0) truncates the row count; out-of-range difficulty enum falls back to Normal. GetCumulativeXPTable 0x144e0a7b0 compares the low byte of the difficulty argument (r8b) against 1; fix03 verified 0x101/0x201 are Hard and 0x100/0x1ff Normal.",
    "status": "resolved",
    "title": "Cumulative XP table construction (GetCumulativeXPTable)",
    "vectors": [
@@ -144,7 +145,11 @@
     "H1_U01_005_cumulative_override_above_count",
     "H1_U01_006_cumulative_override_zero_ignored",
     "H1_U01_007_cumulative_rows_null",
-    "H1_U01_008_cumulative_synthetic_hard_negative_fallback"
+    "H1_U01_008_cumulative_synthetic_hard_negative_fallback",
+    "H1_U01_009_cumulative_difficulty_0x101_hard_lowbyte",
+    "H1_U01_010_cumulative_difficulty_0x100_normal_lowbyte",
+    "H1_U01_011_cumulative_difficulty_0x201_hard_lowbyte",
+    "H1_U01_012_cumulative_difficulty_0x1ff_normal_lowbyte"
    ]
   },
   "H10": {
@@ -203,7 +208,8 @@
     "GetLevelRow 0x144e0b130",
     "CalcLevelForXP 0x144e07fb0",
     "DT_PlayerLevelStatus.json rows 1-20",
-    "analysis/gameplay/scoring_vectors.json H2/U02"
+    "analysis/gameplay/scoring_vectors.json H2/U02",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "max_player_level",
@@ -214,7 +220,7 @@
    "helper_refs": [],
    "id": "H2",
    "native_functions": {},
-   "recovered": "Levels are 1-based. GetMaxPlayerLevel 0x144e0b670 = min(row count, rule+0x180 override) when override>0, else row count; null table falls back to 20. GetLevelRow 0x144e0b130 returns row for 1..row count, else null. CalcLevelForXP 0x144e07fb0 sums the per-row XP column directly (not the cumulative table) for rows 1..max_level and returns max(1, i-1) at the first row i where xp < running_sum; if xp clears every row it returns max_level; missing DataTable returns 1; invalid difficulty enum falls back Normal. Boundary checks: Normal xp 0/29->1, 30/62->2, 63->3, 100->4; Hard 32->1, 33->2, 70->2, 71->3.",
+   "recovered": "Levels are 1-based. GetMaxPlayerLevel 0x144e0b670 = min(row count, rule+0x180 override) when override>0, else row count; null table falls back to 20. GetLevelRow 0x144e0b130 returns row for 1..row count, else null. CalcLevelForXP 0x144e07fb0 sums the per-row XP column directly (not the cumulative table) for rows 1..max_level and returns max(1, i-1) at the first row i where xp < running_sum; if xp clears every row it returns max_level; missing DataTable returns 1; invalid difficulty enum falls back Normal. Boundary checks: Normal xp 0/29->1, 30/62->2, 63->3, 100->4; Hard 32->1, 33->2, 70->2, 71->3. CalcLevelForXP 0x144e07fb0 selects the Hard table iff the uint8 low byte of difficulty == 1 (fix03 verified 0x101/0x201/0x301 Hard, 0x100/0x1ff Normal).",
    "status": "resolved",
    "title": "Player level indexing and maximum (GetMaxPlayerLevel / CalcLevelForXP)",
    "vectors": [
@@ -243,7 +249,12 @@
     "H2_U02_023_calc_level_xp71_hard",
     "H2_U02_024_calc_level_invalid_enum_normal",
     "H2_U02_025_calc_level_rows_null",
-    "H2_U02_026_calc_level_synthetic_override"
+    "H2_U02_026_calc_level_synthetic_override",
+    "H2_U02_027_calc_level_difficulty_0x101_xp30",
+    "H2_U02_028_calc_level_difficulty_0x201_xp33",
+    "H2_U02_029_calc_level_difficulty_0x1ff_xp30",
+    "H2_U02_030_calc_level_difficulty_0x100_xp30",
+    "H2_U02_031_calc_level_difficulty_0x301_xp33"
    ]
   },
   "H3": {
@@ -257,9 +268,11 @@
     "AddBattleXP 0x144e05570",
     "GetDefaultDifficultyModifiers 0x144de61c0 (rodata 0x14874f600: 3 empty TArrays + 7 x 1.0f)",
     "MainGameRule ctor 0x144de7ff0 CDO defaults",
-    "analysis/gameplay/scoring_vectors.json H3/U03"
+    "analysis/gameplay/scoring_vectors.json H3/U03",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
+    "calc_cached_alcohol",
     "effective_total_xp",
     "add_battle_xp",
     "apply_level_row",
@@ -271,7 +284,7 @@
    ],
    "id": "H3",
    "native_functions": {},
-   "recovered": "GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00): Normal returns max(0,total_xp); Hard reads HardModifiers.XPMultiplier at rule+0x84, falls back to 1.0f when non-finite/negative, computes floor(max(0,total_xp)*mult) clamped to INT_MAX; ShippingDemoFlag forces Normal. Shipped HardModifiers omits XPMultiplier so CDO default 1.0f (GetDefaultDifficultyModifiers 0x144de61c0 returns 7 float fields = 1.0) applies. AddBattleXP 0x144e05570 first reads+zeros RunAlcoholConsumed (+0x258), clamps negative amount to 0; if amount<=0 or DataTable(+0x2d8)==null returns empty param list (one-shot +0x41a/+0xb0 broadcast only if saved run-alcohol !=0 and flag was 0). Otherwise total_xp = min(INT_MAX, total_xp+amount) (low 32-bit add, no lower clamp, so negative results persist), eff=GetEffectiveTotalXP, diff=GetDifficulty 0x144e0aad0 (internal; call-site difficulty argument ignored), new_level=CalcLevelForXP(eff,diff). On level-up: stores level, ApplyLevelRow(new row), LP = max(0, min(new_max_lp, old_lp + max(0, new_max_lp-old_max_lp))) with +0xc0 event if changed, MakeLevelUpParamDiff(old,new) only if old row exists, +0x148 level event; finally one-shot +0xb0 once. AddBattleXP returns total_xp/effective_xp/level/level_up_params (Status Up Param).",
+   "recovered": "GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00): difficulty is a uint8 (movzx ebx,dl) and Hard means (difficulty & 0xFF) == 1 with non-null rule; multiplier = f32[rule+0x84] (HardModifiers.XPMultiplier) else 1.0f. The guard xorpd/comiss against 0.0 + jae keeps every ordered value >= 0 including +inf and -0.0, and replaces only NaN, negative and -inf with 1.0f. total_xp is the signed int32 +0x250 clamped to max(0,total); floor(double(total) * double(mult)) is clamped to [0, INT_MAX] with minsd(_,2147483647.0) and cvttsd2si, so +inf or NaN (e.g. 0*+inf) saturates to INT_MAX. ShippingDemoFlag forces Normal. Shipped HardModifiers omits XPMultiplier so the CDO default 1.0f applies (GetDefaultDifficultyModifiers 0x144de61c0 returns 7 float fields = 1.0). AddBattleXP 0x144e05570 reads+zeros RunAlcoholConsumed (+0x258), clamps negative amount to 0; if amount<=0 or DataTable(+0x2d8)==null it returns an empty TArray, broadcasting one-shot +0x41a/+0xb0 (payload byte 1) only if saved run-alcohol != 0 and the flag was 0. Otherwise total64 = sext(total_xp)+sext(amount); total_xp = (total64 < INT_MAX) ? low32 : INT_MAX (lower clamp absent, negative totals persist), store +0x250; broadcast +0x158 dword effective_xp; eff=GetEffectiveTotalXP(state); diff=GetDifficulty 0x144e0aad0 (internal; call-site difficulty ignored, returns byte[+0x254], final game level forces Hard); new_level=CalcLevelForXP(eff,diff). On new_level>old_level: store +0x24c; ApplyLevelRow(new row, 0x144e05e50) which itself emits +0xb0/+0xa0; LP = max(0, min(new_max_lp, old_lp + max(0,new_max_lp-old_max_lp))) stored at +0x244 with +0xc0 pair broadcast if changed; MakeLevelUpParamDiff(old_row,new_row) only if old row exists; broadcast +0x148 level-change pair {old,new} even when the new row is null. Finally, after the level-up block, if byte[+0x41a]==0 set it to 1 and broadcast +0xb0 payload byte 1 (so a level-up with flag 0 gets a trailing +0xb0). Returns total_xp/effective_xp/level/level_up_params.",
    "status": "resolved",
    "title": "Run XP source and AddBattleXP (GetEffectiveTotalXP / AddBattleXP)",
    "vectors": [
@@ -302,7 +315,26 @@
     "H3_U03_025_add_xp_negative_total_stays_negative",
     "H3_U03_026_add_xp_one_shot_flag_already_set",
     "H3_U03_027_add_xp_difficulty_arg_ignored",
-    "H3_U03_028_add_xp_synthetic_hard_custom"
+    "H3_U03_028_add_xp_synthetic_hard_custom",
+    "H3_U03_029_effective_xp_hard_posinf_total37",
+    "H3_U03_030_effective_xp_hard_posinf_total0",
+    "H3_U03_031_effective_xp_hard_posinf_neg5",
+    "H3_U03_032_effective_xp_hard_nan_fallback",
+    "H3_U03_033_effective_xp_hard_neginf_fallback",
+    "H3_U03_034_effective_xp_hard_negzero_kept",
+    "H3_U03_035_effective_xp_difficulty_0x201_lowbyte_hard",
+    "H3_U03_036_effective_xp_difficulty_0x1ff_normal",
+    "H3_U03_037_effective_xp_difficulty_0x100_normal",
+    "H3_U03_038_effective_xp_hard_rule_null",
+    "H3_U03_039_add_xp_levelup_flag0_f1ec0_a0_b0_order",
+    "H3_U03_040_add_xp_levelup_flag1_f1ec0_cached_same",
+    "H3_U03_041_add_xp_levelup_flag0_f1ec1_alc_changed",
+    "H3_U03_042_add_xp_levelup_flag1_f1ec0_base5",
+    "H3_U03_043_add_xp_xp150_flag0_f1ec0_lp_c0_order",
+    "H3_U03_044_add_xp_posinf_mult_hard_levelup",
+    "H3_U03_045_add_xp_final_level_forces_hard_mult1_5",
+    "H3_U03_046_add_xp_posinf_hard_flag0_f1ec0_order",
+    "H3_U03_047_add_xp_levelup_flag1_f1ec1_unchanged"
    ]
   },
   "H4": {
@@ -328,7 +360,7 @@
    ],
    "id": "H4",
    "native_functions": {},
-   "recovered": "MakeLevelParamsFromRow 0x144e03bd0 (flag=0, all 4 descriptors, old==new) and MakeLevelUpParamDiff 0x144e03bf0 -> raw builder 0x144e03c10 (flag=1, only descriptors whose old != new) iterate the 4-entry descriptor table at 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax row+0x10/key SYS_05BTN_MNU_020, LP row+0x1c/key SYS_05BTN_MNU_021, TrickCount row+0x14/key SYS_05BTN_MNU_022, HandLimit row+0x18/key SYS_05BTN_MNU_023. Element fields: ParameterName +0x00 (JP fallback), DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. SoulCapacity/SoulVariety/XP are NOT emitted. GetLevelParams 0x144e0b060 and GetLevelUpParamDiff 0x144e0b1c0 wrap the builders; GetDifficultyPreview 0x144e0abb0 emits 12 int32: level, max_level, effective_xp, coin, clamped AlcoholMax, raw LP, raw TrickCount (unclamped, observed 9 in synthetic vector), max(0,HandLimit), then 4 clamped bonuses = preview[4..7] - level-1 row values. Descriptor table qword @0x14793ca28 (entry 4 fallback) = 0x14793caf0 (JP fallback \u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09); 0x14793cae0 is the interior of HandLimit key SYS_05BTN_MNU_023 (\"U_023\"), not a fallback pointer.",
+   "recovered": "MakeLevelParamsFromRow 0x144e03bd0 (flag=0, all 4 descriptors, old==new) and MakeLevelUpParamDiff 0x144e03bf0 -> raw builder 0x144e03c10 (flag=1, only descriptors whose old != new) iterate the 4-entry descriptor table at 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax row+0x10/key SYS_05BTN_MNU_020, LP row+0x1c/key SYS_05BTN_MNU_021, TrickCount row+0x14/key SYS_05BTN_MNU_022, HandLimit row+0x18/key SYS_05BTN_MNU_023. Element fields: ParameterName +0x00 (JP fallback), DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. SoulCapacity/SoulVariety/XP are NOT emitted. GetLevelParams 0x144e0b060 and GetLevelUpParamDiff 0x144e0b1c0 wrap the builders; GetDifficultyPreview 0x144e0abb0 emits 12 int32: level, max_level, effective_xp, coin, clamped AlcoholMax, raw LP, raw TrickCount (unclamped, observed 9 in synthetic vector), max(0,HandLimit), then 4 clamped bonuses = preview[4..7] - level-1 row values. Descriptor table qword @0x14793ca28 (entry 4 fallback) = 0x14793caf0 (JP fallback 残機（ロウソクの数）); 0x14793cae0 is the interior of HandLimit key SYS_05BTN_MNU_023 (\"U_023\"), not a fallback pointer.",
    "status": "resolved",
    "title": "GetLevelParams / GetLevelUpParamDiff descriptor semantics",
    "vectors": [
@@ -354,9 +386,11 @@
     "p16_agent10_lp_start_evidence.json",
     "StartNewGameWithDifficulty 0x144d2a650/0x144e13350",
     "ResetOrTransitionCore 0x144e106f0",
-    "PlayerProgressSubsystem ctor 0x144d11460"
+    "PlayerProgressSubsystem ctor 0x144d11460",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
+    "calc_cached_alcohol",
     "apply_level_row",
     "add_battle_xp",
     "load_level_rows"
@@ -366,7 +400,7 @@
    ],
    "id": "H5",
    "native_functions": {},
-   "recovered": "ApplyLevelRow 0x144e05e50 copies row.LP raw to MaxLP(+0x248) and LP(+0x244); startup path StartNewGameWithDifficulty 0x144d2a650 -> 0x144e13350 -> reset core 0x144e106f0: fresh ctor (0x144d11460) level=1, XP=0, LP=MaxLP=0, difficulty=0, pending flag +0x1b4=0, mode +0x3f0=0; reset sets XP=max(0,0)=0, CalcLevelForXP 0x144e07fb0(threshold 0, difficulty)=1 (Normal and Hard), level=1, ApplyLevelRow row 1 => LP=MaxLP=0. DataTable-null fallback: old level=1, no ApplyLevelRow, LP=MaxLP=0. No additive base LP in this path. Static only; live capture pending.",
+   "recovered": "ApplyLevelRow 0x144e05e50 exact order: (1) new_alcohol_max = max(0, min(rule ? int32[rule+0xf8] : INT_MAX, row.AlcoholMax)); if changed store +0x23c and if byte[+0x41a]==0 set it to 1 and broadcast +0xb0 payload byte 1. (2) If byte[+0x1ec]==0: new=CalcCachedAlcohol(state) (0x144e07e80: sum = sext(s32[+0x240]) + sext(s32[+0x23c]); if lookup 0x144e0b870(state) returns non-null add sext(s32[+0x2b0]) + sext(s32[+0x248]); cap = rule ? int32[+0xf8] : INT_MAX with negative cap clamped to 0; result = max(0, min(sum, cap)) as int32); if new != s32[+0x1e8] store +0x1e8 and broadcast +0xa0 pair {old,new}. (3) +0x248=+0x244=row.LP; +0x278=clamp_signed(row.TrickCount,0,5). (4) second check byte[+0x41a]==0 -> set 1 and broadcast +0xb0 payload byte 1 (fires when alcohol did not change so step 1 did not consume it). (5) +0x234=max(0,row.HandLimit), +0x264=row.SoulCapacity, +0x268=row.SoulVariety. Startup path StartNewGameWithDifficulty 0x144d2a650 -> 0x144e13350 -> reset core 0x144e106f0: fresh ctor (0x144d11460) level=1, XP=0, LP=MaxLP=0, difficulty=0, pending flag +0x1b4=0, mode +0x3f0=0; reset sets XP=max(0,0)=0, CalcLevelForXP 0x144e07fb0 returns 1 (Normal and Hard), level=1, ApplyLevelRow row 1 => LP=MaxLP=0. DataTable-null fallback: old level=1, no ApplyLevelRow, LP=MaxLP=0. Fresh-state defaults from agent-10: +0x238=100, +0x23c=10, +0x240=0, +0x19c=1, +0x264=3, +0x268=7. Static only; live capture pending.",
    "status": "resolved",
    "title": "LP column interpretation and level-up carry",
    "vectors": [
@@ -374,7 +408,29 @@
     "H5_U05_002_apply_row3_lp1",
     "H5_U05_003_apply_row6_lp2_trick1",
     "H5_U05_004_apply_synthetic_caps",
-    "H5_U05_005_apply_synthetic_alcohol_unchanged"
+    "H5_U05_005_apply_synthetic_alcohol_unchanged",
+    "H5_U05_006_calc_cached_zero_default",
+    "H5_U05_007_calc_cached_base_plus_alc",
+    "H5_U05_008_calc_cached_progress_terms_nonzero",
+    "H5_U05_009_calc_cached_progress_negative_floor0",
+    "H5_U05_010_calc_cached_cap_clamp",
+    "H5_U05_011_calc_cached_cap_negative_zero",
+    "H5_U05_012_calc_cached_rule_null_sum",
+    "H5_U05_013_calc_cached_int_overflow_saturates",
+    "H5_U05_014_calc_cached_intmax_cap_rule",
+    "H5_U05_015_calc_cached_progress_cap_clamp",
+    "H5_U05_016_apply_flag0_f1ec0_change_broadcast_order",
+    "H5_U05_017_apply_flag1_f1ec0_cached_changed",
+    "H5_U05_018_apply_flag1_f1ec0_cached_same_no_events",
+    "H5_U05_019_apply_flag0_f1ec1_alc_unchanged_second_b0",
+    "H5_U05_020_apply_flag0_f1ec1_alc_changed_first_b0",
+    "H5_U05_021_apply_flag1_f1ec1_alc_changed_no_events",
+    "H5_U05_022_apply_progress_terms_calc",
+    "H5_U05_023_apply_progress_cap_clamp",
+    "H5_U05_024_apply_rule_cap_negative",
+    "H5_U05_025_apply_rule_null_cap",
+    "H5_U05_026_apply_synthetic_negative_fields",
+    "H5_U05_027_apply_row1_defaults_cached_init"
    ]
   },
   "H6": {
@@ -389,7 +445,8 @@
     "GetDefaultDifficultyModifiers 0x144de61c0",
     "GetDifficultyPreview 0x144e0abb0",
     "main_game_rule.json HardModifiers",
-    "analysis/gameplay/scoring_vectors.json H6/U06/U07"
+    "analysis/gameplay/scoring_vectors.json H6/U06/U07",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "get_difficulty",
@@ -402,7 +459,7 @@
    ],
    "id": "H6",
    "native_functions": {},
-   "recovered": "GetDifficulty 0x144e0aad0: if ShippingDemoFlag (0x144480680, shipped 0) return Normal(0); if rule != null and int32[rule+0x120] > 1 and state.current_game_level(+0x19c) == rule+0x120 then return Hard(1) (final level forced Hard); else return byte[state+0x254] persisted difficulty selection. Shipped serialized HardModifiers: FamAlcoholMaxMultiplier=1.5, FamSkillsIgnoringFamAlcoholCondition=['0006'], FamSkillComboWeightMultipliers [{0006:2.0}]; the 7 scalar DifficultyModifiers fields are un-serialized and default to 1.0f in the CDO block (GetDefaultDifficultyModifiers 0x144de61c0 -> 0x14874f600). GetDifficultyPreview 0x144e0abb0 fully decoded (see H4). Full scope of every modifier (drink special rate, reroll cost, Fam rule cost, trick coin cost, soul cost, XP multiplier, FamSkillWeight) is constrained only by declared CDO defaults; live CDO dump pending.",
+   "recovered": "GetDifficulty 0x144e0aad0: if ShippingDemoFlag (0x144480680, shipped 0) return Normal(0); if rule != null and int32[rule+0x120] > 1 and state.current_game_level(+0x19c) == rule+0x120 then return Hard(1) (final level forced Hard); else return byte[state+0x254] persisted difficulty selection. Shipped serialized HardModifiers: FamAlcoholMaxMultiplier=1.5, FamSkillsIgnoringFamAlcoholCondition=['0006'], FamSkillComboWeightMultipliers [{0006:2.0}]; the 7 scalar DifficultyModifiers fields are un-serialized and default to 1.0f in the CDO block (GetDefaultDifficultyModifiers 0x144de61c0 -> 0x14874f600). GetDifficultyPreview 0x144e0abb0 fully decoded (see H4). Full scope of every modifier (drink special rate, reroll cost, Fam rule cost, trick coin cost, soul cost, XP multiplier, FamSkillWeight) is constrained only by declared CDO defaults; live CDO dump pending. Difficulty comparisons use the uint8 low byte of difficulty (fix03), and GetDifficultyPreview propagates the saturated INT_MAX effective XP when Hard XPMultiplier=+inf.",
    "status": "partial",
    "title": "Difficulty effect scope and GetDifficulty/GetDifficultyPreview",
    "vectors": [
@@ -418,7 +475,13 @@
     "H6_U06_010_preview_coin_field_negative",
     "H6_U07_001_rule_and_modifier_defaults",
     "H6_U07_002_rule_asset_serialized_fields",
-    "H6_U07_003_data_audit_all_sources"
+    "H6_U07_003_data_audit_all_sources",
+    "H6_U06_011_preview_difficulty_0x101_hard_lowbyte",
+    "H6_U06_012_preview_difficulty_0x201_mult1_5",
+    "H6_U06_013_preview_posinf_mult_total37",
+    "H6_U06_014_preview_posinf_mult_total0",
+    "H6_U06_015_preview_posinf_normal_ignored",
+    "H6_U06_016_preview_difficulty_0x1ff_mult1_5"
    ]
   },
   "H7": {
@@ -584,7 +647,8 @@
    "evidence": [
     "GetCumulativeXPTable 0x144e0a7b0",
     "DT_PlayerLevelStatus.json",
-    "analysis/gameplay/scoring_vectors.json H1/U01"
+    "analysis/gameplay/scoring_vectors.json H1/U01",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "get_cumulative_xp_table",
@@ -593,7 +657,7 @@
    "helper_refs": [],
    "id": "U01",
    "native_functions": {},
-   "recovered": "Same evidence as H1: GetCumulativeXPTable 0x144e0a7b0 prefix-sums per-row XP into 20 int32 values (Normal uses XPToThisLevel; Hard uses XPToThisLevelHard when >=0; ShippingDemoFlag forces Normal; MaxPlayerLevelOverride truncates; missing rows stop the loop).",
+   "recovered": "Same evidence as H1: GetCumulativeXPTable 0x144e0a7b0 prefix-sums per-row XP into 20 int32 values (Normal uses XPToThisLevel; Hard uses XPToThisLevelHard when >=0; ShippingDemoFlag forces Normal; MaxPlayerLevelOverride truncates; missing rows stop the loop). GetCumulativeXPTable compares only the low byte (uint8) of difficulty against 1.",
    "status": "resolved",
    "title": "GetCumulativeXPTable arithmetic",
    "vectors": [
@@ -604,7 +668,11 @@
     "H1_U01_005_cumulative_override_above_count",
     "H1_U01_006_cumulative_override_zero_ignored",
     "H1_U01_007_cumulative_rows_null",
-    "H1_U01_008_cumulative_synthetic_hard_negative_fallback"
+    "H1_U01_008_cumulative_synthetic_hard_negative_fallback",
+    "H1_U01_009_cumulative_difficulty_0x101_hard_lowbyte",
+    "H1_U01_010_cumulative_difficulty_0x100_normal_lowbyte",
+    "H1_U01_011_cumulative_difficulty_0x201_hard_lowbyte",
+    "H1_U01_012_cumulative_difficulty_0x1ff_normal_lowbyte"
    ]
   },
   "U02": {
@@ -614,7 +682,8 @@
     "GetMaxPlayerLevel 0x144e0b670",
     "GetLevelRow 0x144e0b130",
     "CalcLevelForXP 0x144e07fb0",
-    "analysis/gameplay/scoring_vectors.json H2/U02"
+    "analysis/gameplay/scoring_vectors.json H2/U02",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "max_player_level",
@@ -624,7 +693,7 @@
    "helper_refs": [],
    "id": "U02",
    "native_functions": {},
-   "recovered": "GetMaxPlayerLevel 0x144e0b670 = effective max level (row count, capped by rule+0x180 when >0; null table -> 20); GetLevelRow 0x144e0b130 uses 1-based indexing; CalcLevelForXP 0x144e07fb0 uses direct per-row cumulative sums and returns max(1, i-1); real table 1..20, Normal/Hard boundaries verified by vectors.",
+   "recovered": "GetMaxPlayerLevel 0x144e0b670 = effective max level (row count, capped by rule+0x180 when >0; null table -> 20); GetLevelRow 0x144e0b130 uses 1-based indexing; CalcLevelForXP 0x144e07fb0 uses direct per-row cumulative sums and returns max(1, i-1); real table 1..20, Normal/Hard boundaries verified by vectors. CalcLevelForXP selects Hard iff uint8(difficulty)==1 (full-int 0x101 no longer misroutes to Normal).",
    "status": "resolved",
    "title": "1-based level indexing and GetMaxPlayerLevel override",
    "vectors": [
@@ -653,7 +722,12 @@
     "H2_U02_023_calc_level_xp71_hard",
     "H2_U02_024_calc_level_invalid_enum_normal",
     "H2_U02_025_calc_level_rows_null",
-    "H2_U02_026_calc_level_synthetic_override"
+    "H2_U02_026_calc_level_synthetic_override",
+    "H2_U02_027_calc_level_difficulty_0x101_xp30",
+    "H2_U02_028_calc_level_difficulty_0x201_xp33",
+    "H2_U02_029_calc_level_difficulty_0x1ff_xp30",
+    "H2_U02_030_calc_level_difficulty_0x100_xp30",
+    "H2_U02_031_calc_level_difficulty_0x301_xp33"
    ]
   },
   "U03": {
@@ -666,9 +740,11 @@
     "AddBattleXP 0x144e05570",
     "GetEffectiveTotalXP 0x144e07f00",
     "GetDefaultDifficultyModifiers 0x144de61c0",
-    "analysis/gameplay/scoring_vectors.json H3/U03"
+    "analysis/gameplay/scoring_vectors.json H3/U03",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
+    "calc_cached_alcohol",
     "effective_total_xp",
     "add_battle_xp",
     "apply_level_row",
@@ -679,7 +755,7 @@
    ],
    "id": "U03",
    "native_functions": {},
-   "recovered": "AddBattleXP 0x144e05570 recovered in full (run-alcohol consume/zero, amount clamp, total_xp int32 add capped at INT_MAX, GetEffectiveTotalXP, CalcLevelForXP with internal GetDifficulty, ApplyLevelRow, LP carry formula, param diff, events). Hard XPMultiplier comes from rule+0x84 (HardModifiers.XPMultiplier); shipped asset omits it and CDO default block is 1.0f, so shipped Hard grants the same XP as Normal until a custom multiplier is set.",
+   "recovered": "AddBattleXP 0x144e05570 recovered in full: run-alcohol consume/zero, amount clamp, total_xp 64-bit add capped at INT_MAX (no lower clamp), +0x158 effective-XP broadcast, GetEffectiveTotalXP (Hard iff uint8 difficulty==1 and multiplier kept when ordered >=0 incl +inf/-0.0, NaN/negative/-inf -> 1.0f, product floored and saturated to [0,INT_MAX]), GetDifficulty (low byte +0x254, final game level forces Hard), CalcLevelForXP (low-byte difficulty), ApplyLevelRow (+0xb0/+0xa0 broadcasts in its own order), LP carry formula, MakeLevelUpParamDiff, +0xc0 LP event, +0x148 level event, trailing one-shot +0xb0. Shipped HardModifiers omits XPMultiplier and the CDO block is 1.0f, so shipped Hard grants the same XP as Normal until a custom multiplier is set. fix03 differential: 0 MISMATCH over the extended exe-emulation suite (201 cases incl. 1 MODEL_ONLY demo).",
    "status": "resolved",
    "title": "AddBattleXP result and Hard XPMultiplier",
    "vectors": [
@@ -710,7 +786,26 @@
     "H3_U03_025_add_xp_negative_total_stays_negative",
     "H3_U03_026_add_xp_one_shot_flag_already_set",
     "H3_U03_027_add_xp_difficulty_arg_ignored",
-    "H3_U03_028_add_xp_synthetic_hard_custom"
+    "H3_U03_028_add_xp_synthetic_hard_custom",
+    "H3_U03_029_effective_xp_hard_posinf_total37",
+    "H3_U03_030_effective_xp_hard_posinf_total0",
+    "H3_U03_031_effective_xp_hard_posinf_neg5",
+    "H3_U03_032_effective_xp_hard_nan_fallback",
+    "H3_U03_033_effective_xp_hard_neginf_fallback",
+    "H3_U03_034_effective_xp_hard_negzero_kept",
+    "H3_U03_035_effective_xp_difficulty_0x201_lowbyte_hard",
+    "H3_U03_036_effective_xp_difficulty_0x1ff_normal",
+    "H3_U03_037_effective_xp_difficulty_0x100_normal",
+    "H3_U03_038_effective_xp_hard_rule_null",
+    "H3_U03_039_add_xp_levelup_flag0_f1ec0_a0_b0_order",
+    "H3_U03_040_add_xp_levelup_flag1_f1ec0_cached_same",
+    "H3_U03_041_add_xp_levelup_flag0_f1ec1_alc_changed",
+    "H3_U03_042_add_xp_levelup_flag1_f1ec0_base5",
+    "H3_U03_043_add_xp_xp150_flag0_f1ec0_lp_c0_order",
+    "H3_U03_044_add_xp_posinf_mult_hard_levelup",
+    "H3_U03_045_add_xp_final_level_forces_hard_mult1_5",
+    "H3_U03_046_add_xp_posinf_hard_flag0_f1ec0_order",
+    "H3_U03_047_add_xp_levelup_flag1_f1ec1_unchanged"
    ]
   },
   "U04": {
@@ -733,7 +828,7 @@
    ],
    "id": "U04",
    "native_functions": {},
-   "recovered": "Descriptor table 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax (+0x10, key SYS_05BTN_MNU_020), TrickCount (+0x14, key SYS_05BTN_MNU_022), HandLimit (+0x18, key SYS_05BTN_MNU_023), LP (+0x1c, key SYS_05BTN_MNU_021). Element layout: ParameterName +0x00, DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. No XP/SoulCapacity/SoulVariety entries. MakeLevelParamsFromRow emits all 4 with old==new; MakeLevelUpParamDiff emits only changed values; GetDifficultyPreview returns 12 int32 including raw TrickCount. LP fallback pointer raw qword @0x14793ca28 = 0x14793caf0 (\"\u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09\"); 0x14793cae0 is not a pointer target (it decodes to \"U_023\", interior of key SYS_05BTN_MNU_023).",
+   "recovered": "Descriptor table 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax (+0x10, key SYS_05BTN_MNU_020), TrickCount (+0x14, key SYS_05BTN_MNU_022), HandLimit (+0x18, key SYS_05BTN_MNU_023), LP (+0x1c, key SYS_05BTN_MNU_021). Element layout: ParameterName +0x00, DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. No XP/SoulCapacity/SoulVariety entries. MakeLevelParamsFromRow emits all 4 with old==new; MakeLevelUpParamDiff emits only changed values; GetDifficultyPreview returns 12 int32 including raw TrickCount. LP fallback pointer raw qword @0x14793ca28 = 0x14793caf0 (\"残機（ロウソクの数）\"); 0x14793cae0 is not a pointer target (it decodes to \"U_023\", interior of key SYS_05BTN_MNU_023).",
    "status": "resolved",
    "title": "GetLevelParams / GetLevelUpParamDiff row + display key contents",
    "vectors": [
@@ -755,9 +850,11 @@
    "evidence": [
     "ApplyLevelRow 0x144e05e50",
     "DT_PlayerLevelStatus.json LP column",
-    "analysis/gameplay/scoring_vectors.json H5/U05"
+    "analysis/gameplay/scoring_vectors.json H5/U05",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
+    "calc_cached_alcohol",
     "apply_level_row",
     "add_battle_xp"
    ],
@@ -766,7 +863,7 @@
    ],
    "id": "U05",
    "native_functions": {},
-   "recovered": "LP column is the raw life capacity: ApplyLevelRow writes row.LP into both MaxLP and current LP; fresh new game level 1 => LP=MaxLP=0 (agent-10 decompile); rows 1-2=0, 3-5=1, 6-9=2, 10-20=3.",
+   "recovered": "LP column is the raw life capacity: ApplyLevelRow stores row.LP into both MaxLP(+0x248) and LP(+0x244); fresh new game level 1 => LP=MaxLP=0 (agent-10 decompile); rows 1-2=0, 3-5=1, 6-9=2, 10-20=3. ApplyLevelRow also clamps alcohol_max at +0x23c to [0, rule+0xf8 or INT_MAX], maintains the cached alcohol (+0x1ec/+0x1e8) via CalcCachedAlcohol 0x144e07e80 and emits one-shot +0x41a/+0xb0 broadcasts plus +0xa0 cached-alcohol change pairs in exact exe order (see H5).",
    "status": "resolved",
    "title": "LP column interpretation (0/1/2/3 vs base lives delta)",
    "vectors": [
@@ -774,7 +871,29 @@
     "H5_U05_002_apply_row3_lp1",
     "H5_U05_003_apply_row6_lp2_trick1",
     "H5_U05_004_apply_synthetic_caps",
-    "H5_U05_005_apply_synthetic_alcohol_unchanged"
+    "H5_U05_005_apply_synthetic_alcohol_unchanged",
+    "H5_U05_006_calc_cached_zero_default",
+    "H5_U05_007_calc_cached_base_plus_alc",
+    "H5_U05_008_calc_cached_progress_terms_nonzero",
+    "H5_U05_009_calc_cached_progress_negative_floor0",
+    "H5_U05_010_calc_cached_cap_clamp",
+    "H5_U05_011_calc_cached_cap_negative_zero",
+    "H5_U05_012_calc_cached_rule_null_sum",
+    "H5_U05_013_calc_cached_int_overflow_saturates",
+    "H5_U05_014_calc_cached_intmax_cap_rule",
+    "H5_U05_015_calc_cached_progress_cap_clamp",
+    "H5_U05_016_apply_flag0_f1ec0_change_broadcast_order",
+    "H5_U05_017_apply_flag1_f1ec0_cached_changed",
+    "H5_U05_018_apply_flag1_f1ec0_cached_same_no_events",
+    "H5_U05_019_apply_flag0_f1ec1_alc_unchanged_second_b0",
+    "H5_U05_020_apply_flag0_f1ec1_alc_changed_first_b0",
+    "H5_U05_021_apply_flag1_f1ec1_alc_changed_no_events",
+    "H5_U05_022_apply_progress_terms_calc",
+    "H5_U05_023_apply_progress_cap_clamp",
+    "H5_U05_024_apply_rule_cap_negative",
+    "H5_U05_025_apply_rule_null_cap",
+    "H5_U05_026_apply_synthetic_negative_fields",
+    "H5_U05_027_apply_row1_defaults_cached_init"
    ]
   },
   "U06": {
@@ -783,7 +902,8 @@
    "evidence": [
     "GetDifficultyPreview 0x144e0abb0",
     "CalcLevelForXP 0x144e07fb0",
-    "analysis/gameplay/scoring_vectors.json H6/U06"
+    "analysis/gameplay/scoring_vectors.json H6/U06",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "get_difficulty_preview",
@@ -793,7 +913,7 @@
    "helper_refs": [],
    "id": "U06",
    "native_functions": {},
-   "recovered": "GetDifficultyPreview 0x144e0abb0 returns 12 ints: [level=clamp(CalcLevelForXP(eff) or state.level,1,max_level), max_level, effective_xp, coin, max(0,min(rule+0xf8 or INT_MAX,row.AlcoholMax)), raw row.LP, raw row.TrickCount (unclamped), max(0,row.HandLimit), 4x max(0, preview[4..7]-level1 row values)]. Invalid difficulty enum falls back to Normal in CalcLevelForXP/GetEffectiveTotalXP.",
+   "recovered": "GetDifficultyPreview 0x144e0abb0 returns 12 ints: [level=clamp(CalcLevelForXP(eff) or state.level,1,max_level), max_level, effective_xp, coin, max(0,min(rule+0xf8 or INT_MAX,row.AlcoholMax)), raw row.LP, raw row.TrickCount (unclamped), max(0,row.HandLimit), 4x max(0, preview[4..7]-level1 row values)]. Invalid difficulty enum falls back to Normal in CalcLevelForXP/GetEffectiveTotalXP. GetDifficultyPreview/CalcLevelForXP use the uint8 low byte of difficulty; Hard +inf XPMultiplier yields effective_xp=INT_MAX via GetEffectiveTotalXP.",
    "status": "resolved",
    "title": "Difficulty preview arithmetic and invalid raw enum",
    "vectors": [
@@ -814,7 +934,17 @@
     "U06_U17_005_difficulty_demo_forces_normal",
     "U06_U17_006_difficulty_rule_null_reads_state",
     "U06_U17_007_difficulty_rule_count1_no_force",
-    "U06_U17_008_difficulty_rule_count3_current3_force"
+    "U06_U17_008_difficulty_rule_count3_current3_force",
+    "H6_U06_011_preview_difficulty_0x101_hard_lowbyte",
+    "H6_U06_012_preview_difficulty_0x201_mult1_5",
+    "H6_U06_013_preview_posinf_mult_total37",
+    "H6_U06_014_preview_posinf_mult_total0",
+    "H6_U06_015_preview_posinf_normal_ignored",
+    "H6_U06_016_preview_difficulty_0x1ff_mult1_5",
+    "U06_U17_009_difficulty_saved_0x101_lowbyte1",
+    "U06_U17_010_difficulty_saved_0x100_lowbyte0",
+    "U06_U17_011_difficulty_saved_0x201_lowbyte1",
+    "U06_U17_012_difficulty_saved_0x1ff_lowbyte255"
    ]
   },
   "U07": {
@@ -1374,7 +1504,8 @@
    "evidence": [
     "GetDifficulty 0x144e0aad0",
     "ShippingDemoFlag 0x144480680",
-    "analysis/gameplay/scoring_vectors.json U06/U17"
+    "analysis/gameplay/scoring_vectors.json U06/U17",
+    "reports/evidence/fix03/fix03_probe_results.json (exe-emulated differential, 0 MISMATCH)"
    ],
    "functions": [
     "get_difficulty"
@@ -1385,7 +1516,7 @@
    ],
    "id": "U17",
    "native_functions": {},
-   "recovered": "GetDifficulty 0x144e0aad0 reads state byte +0x254; forces Hard(1) when rule GameLevelDatas count +0x120 > 1 and state.current_game_level +0x19c equals that count (final level); ShippingDemoFlag 0x144480680 (0 shipped) forces Normal. Save writer/reader for the persisted difficulty byte and its save-game property name are not located in the scoring functions; live confirmation of forced-Hard on level 5 is pending.",
+   "recovered": "GetDifficulty 0x144e0aad0 reads state byte +0x254; forces Hard(1) when rule GameLevelDatas count +0x120 > 1 and state.current_game_level +0x19c equals that count (final level); ShippingDemoFlag 0x144480680 (0 shipped) forces Normal. Save writer/reader for the persisted difficulty byte and its save-game property name are not located in the scoring functions; live confirmation of forced-Hard on level 5 is pending. GetDifficulty 0x144e0aad0 returns byte[state+0x254] (low byte); the preview/persisted difficulty helpers also mask to uint8 (fix03).",
    "status": "partial",
    "title": "Save Difficulty field schema and final-level forced Hard",
    "vectors": [
@@ -1396,7 +1527,11 @@
     "U06_U17_005_difficulty_demo_forces_normal",
     "U06_U17_006_difficulty_rule_null_reads_state",
     "U06_U17_007_difficulty_rule_count1_no_force",
-    "U06_U17_008_difficulty_rule_count3_current3_force"
+    "U06_U17_008_difficulty_rule_count3_current3_force",
+    "U06_U17_009_difficulty_saved_0x101_lowbyte1",
+    "U06_U17_010_difficulty_saved_0x100_lowbyte0",
+    "U06_U17_011_difficulty_saved_0x201_lowbyte1",
+    "U06_U17_012_difficulty_saved_0x1ff_lowbyte255"
    ]
   },
   "U18": {
@@ -1577,7 +1712,7 @@
    ]
   }
  },
- "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 414 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
+ "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 474 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
  "schema": "dgps4.p07.scoring-recovered.v1",
  "source_of_truth": {
   "cooked_data": "analysis/gameplay/extracted/data (extracted from original C:\\dgps4-cache\\original)",
@@ -1599,8 +1734,8 @@
   "items": 30,
   "partial": 12,
   "resolved": 18,
-  "vectors": 414,
-  "vectors_referenced": 414
+  "vectors": 474,
+  "vectors_referenced": 474
  },
  "task": "p07",
  "title": "Scoring, difficulty, rank and result-screen logic recovered from the original shipping exe",

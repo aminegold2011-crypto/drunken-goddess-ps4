@@ -488,6 +488,19 @@ def _f32_finite_nonneg_or_one(x: float) -> float:
     return v
 
 
+def _f32_keep_nonneg_or_one(x: float) -> float:
+    """GetEffectiveTotalXP_impl 0x144e07f61-0x144e07f69 predicate.
+
+    ``xorps xmm0, xmm0; comiss xmm6, xmm0; jae keep`` keeps every ordered value
+    >= 0.0 (including +inf and -0.0); only NaN, negative values and -inf fall
+    through to ``movss xmm6, 1.0f``.
+    """
+    v = f32(x)
+    if math.isnan(v) or v < 0.0:
+        return 1.0
+    return v
+
+
 def _floor_clamp_i32(x: float) -> int:
     """roundpd imm=1 (floor), clamp [0, 2147483647.0], cvttsd2si."""
     if math.isnan(x):
@@ -554,22 +567,28 @@ class Rule:
         for name, off in MODIFIER_FLOAT_OFFSETS.items():
             self.values[0x40 + off] = self.modifiers[name]
         if overrides:
+            def _num(x: Any) -> Any:
+                # Strict-JSON vector inputs encode non-finite floats as
+                # "nan"/"inf"/"-inf" strings.
+                if isinstance(x, str) and x in ("nan", "inf", "-inf"):
+                    return float(x)
+                return x
             for k, v in overrides.items():
                 if k == "modifiers":
-                    self.modifiers.update(v)
+                    self.modifiers.update({mk: _num(mv) for mk, mv in v.items()})
                     for name, off in MODIFIER_FLOAT_OFFSETS.items():
                         if name in v:
-                            self.values[0x40 + off] = v[name]
+                            self.values[0x40 + off] = _num(v[name])
                 elif isinstance(k, int):
-                    self.values[k] = v
+                    self.values[k] = _num(v)
                 elif isinstance(k, str) and k.startswith("0x"):
-                    self.values[int(k, 16)] = v
+                    self.values[int(k, 16)] = _num(v)
                 elif k in MODIFIER_RULE_OFFSETS:
-                    self.values[MODIFIER_RULE_OFFSETS[k]] = v
+                    self.values[MODIFIER_RULE_OFFSETS[k]] = _num(v)
                 elif k in MODIFIER_FLOAT_OFFSETS:
-                    self.values[0x40 + MODIFIER_FLOAT_OFFSETS[k]] = v
+                    self.values[0x40 + MODIFIER_FLOAT_OFFSETS[k]] = _num(v)
                 else:
-                    self.modifiers[k] = v
+                    self.modifiers[k] = _num(v)
 
     def i32(self, offset: int) -> int:
         return int(self.values[offset])
@@ -631,6 +650,9 @@ class PlayerState:
         current_game_level: int = 1,
         run_alcohol_consumed: int = 0,
         broadcast_flag: int = 0,
+        cached_alcohol_flag: int = 0,
+        cached_alcohol: int = 0,
+        alcohol_max_base: int = 0,
     ):
         self.total_xp = total_xp              # +0x250
         self.level = level                    # +0x24c
@@ -646,6 +668,9 @@ class PlayerState:
         self.current_game_level = current_game_level  # +0x19c (1-based GameLevel)
         self.run_alcohol_consumed = run_alcohol_consumed  # +0x258
         self.broadcast_flag = broadcast_flag  # +0x41a
+        self.cached_alcohol_flag = cached_alcohol_flag  # +0x1ec (byte)
+        self.cached_alcohol = cached_alcohol  # +0x1e8
+        self.alcohol_max_base = alcohol_max_base  # +0x240 (BaseAlcoholMax)
         self.events: List[Tuple[str, Any]] = []
 
     def as_dict(self) -> Dict[str, int]:
@@ -658,6 +683,9 @@ class PlayerState:
             "current_game_level": self.current_game_level,
             "run_alcohol_consumed": self.run_alcohol_consumed,
             "broadcast_flag": self.broadcast_flag,
+            "cached_alcohol_flag": self.cached_alcohol_flag,
+            "cached_alcohol": self.cached_alcohol,
+            "alcohol_max_base": self.alcohol_max_base,
         }
 
 
@@ -872,7 +900,7 @@ def get_cumulative_xp_table(
     out: List[int] = []
     if rows is None:
         return out
-    hard = (difficulty == DIFFICULTY_HARD)
+    hard = ((int(difficulty) & 0xFF) == DIFFICULTY_HARD)  # movzx esi, r8b
     max_level = max_player_level(rows, rule)
     acc = 0
     for i in range(1, max_level + 1):
@@ -889,14 +917,29 @@ def get_cumulative_xp_table(
 
 
 def effective_total_xp(total_xp: int, difficulty: int, rule: Optional[Rule]) -> int:
-    """GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00)."""
-    if difficulty == DIFFICULTY_HARD and rule is not None:
+    """GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00).
+
+    exe 0x144e07f17 ``movzx ebx, dl`` (uint8 difficulty) -> Hard when low
+    byte == 1 and rule != null, multiplier = f32[rule+0x84], else default 1.0f.
+    0x144e07f61 ``xorps xmm0,xmm0; comiss xmm6,xmm0; jae`` keeps +inf/-0.0 and
+    replaces only NaN/negative/-inf with 1.0f.  Product is double(raw) * double(m)
+    (so 0 * +inf = NaN).  0x144e07f97 ``minsd xmm3, 2147483647.0`` returns the
+    source INT_MAX for NaN and caps +inf/>INT_MAX; ``maxsd xmm3, 0.0`` floors
+    negatives at 0; ``cvttsd2si`` truncates.
+    """
+    diff = int(difficulty) & 0xFF
+    if diff == DIFFICULTY_HARD and rule is not None:
         m = rule.xp_multiplier  # HardModifiers.XPMultiplier (rule+0x84)
     else:
         m = 1.0  # GetDefaultDifficultyModifiers() +0x44 == 1.0f
-    m = _f32_finite_nonneg_or_one(m)
+    m = _f32_keep_nonneg_or_one(m)
     raw = total_xp if total_xp >= 0 else 0
-    return _floor_clamp_i32(float(raw) * float(m))
+    prod = float(raw) * float(m)
+    if math.isnan(prod) or math.isinf(prod) or prod >= float(INT_MAX):
+        return INT_MAX
+    if prod <= 0.0:
+        return 0
+    return int(math.floor(prod))
 
 
 def calc_level_for_xp(
@@ -914,13 +957,14 @@ def calc_level_for_xp(
     """
     if rows is None:
         return 1
+    diff = int(difficulty) & 0xFF  # movzx r8b
     max_level = max_player_level(rows, rule)
     acc = 0
     for i in range(1, max_level + 1):
         row = get_level_row(rows, i)
         if row is None:
             break
-        if difficulty == DIFFICULTY_HARD and row["XPToThisLevelHard"] >= 0:
+        if diff == DIFFICULTY_HARD and row["XPToThisLevelHard"] >= 0:
             inc = row["XPToThisLevelHard"]
         else:
             inc = row["XPToThisLevel"]
@@ -930,17 +974,73 @@ def calc_level_for_xp(
     return max_level
 
 
-def apply_level_row(state: PlayerState, row: Dict[str, int], rule: Optional[Rule]) -> None:
-    """ApplyLevelRow 0x144e05e50 (without UE delegate broadcasts except state fields)."""
+def calc_cached_alcohol(
+    state: PlayerState,
+    rule: Optional[Rule],
+    progress_2b0: int = 0,
+    progress_248: int = 0,
+) -> int:
+    """CalcCachedAlcohol 0x144e07e80 (wrapper 0x144e0a180 jmp).
+
+    sum (int64) = s32[state+0x240] + s32[state+0x23c]
+                  + (lookup 0x144e0b870(state) != 0
+                     ? s32[progress+0x2b0] + s32[progress+0x248] : 0)
+    cap = rule ? s32[rule+0xf8] : INT_MAX; negative cap -> 0
+    result = max(0, min(sum, cap))   (<= INT_MAX, returned as int32).
+    The caller-supplied progress_2b0/progress_248 model the external
+    BCS progress object (0 when the lookup returns null).
+    """
+    total = int(state.alcohol_max_base) + int(state.alcohol_max)
+    total += int(progress_2b0) + int(progress_248)
+    cap = int(rule.max_alcohol_max) if rule is not None else INT_MAX
+    if cap < 0:
+        cap = 0
+    if total > cap:
+        total = cap
+    return total if total > 0 else 0
+
+
+def apply_level_row(
+    state: PlayerState,
+    row: Dict[str, int],
+    rule: Optional[Rule],
+    progress_2b0: int = 0,
+    progress_248: int = 0,
+) -> None:
+    """ApplyLevelRow 0x144e05e50 (state + ordered delegate broadcasts).
+
+    Order of side effects from the exe body:
+      1. alcohol_max = max(0, min(rule+0xf8 or INT_MAX, row+0x10)); on change
+         store +0x23c and, if byte[+0x41a] == 0, set it to 1 and broadcast
+         delegate +0xb0 with byte 1.
+      2. if byte[+0x1ec] == 0: call CalcCachedAlcohol 0x144e07e80; if the result
+         differs from s32[+0x1e8], store +0x1e8 and broadcast delegate +0xa0
+         with pair {old, new}.
+      3. max_lp(+0x248) = lp(+0x244) = row+0x1c; trick_count(+0x278) =
+         clamp(row+0x14, 0, 5) (signed).
+      4. if byte[+0x41a] == 0 (still): set to 1 and broadcast +0xb0 byte 1.
+      5. hand_limit(+0x234) = max(0, row+0x18); soul_capacity(+0x264) =
+         row+0x20; soul_variety(+0x268) = row+0x24.
+    """
     cap = rule.max_alcohol_max if rule is not None else INT_MAX
     new_alcohol_max = max(0, min(cap, row["AlcoholMax"]))
     if state.alcohol_max != new_alcohol_max:
-        old = state.alcohol_max
         state.alcohol_max = new_alcohol_max
-        state.events.append(("alcohol_max_changed", (old, new_alcohol_max)))
+        if state.broadcast_flag == 0:
+            state.broadcast_flag = 1
+            state.events.append(("one_shot_flag_broadcast", True))
+    if state.cached_alcohol_flag == 0:
+        old_cached = state.cached_alcohol
+        new_cached = calc_cached_alcohol(state, rule, progress_2b0, progress_248)
+        if old_cached != new_cached:
+            state.cached_alcohol = new_cached
+            state.events.append(("cached_alcohol_changed", (old_cached, new_cached)))
     state.max_lp = row["LP"]               # +0x248
     state.lp = row["LP"]                   # +0x244
     state.trick_count = max(0, min(5, row["TrickCount"]))  # +0x278
+    if state.broadcast_flag == 0:
+        state.broadcast_flag = 1
+        state.events.append(("one_shot_flag_broadcast", True))
     state.hand_limit = max(0, row["HandLimit"])            # +0x234
     state.soul_capacity = row["SoulCapacity"]              # +0x264
     state.soul_variety = row["SoulVariety"]                # +0x268
@@ -1012,20 +1112,22 @@ def add_battle_xp(
       * Main path:
           sum64 = signext(int32 total_xp) + signext(int32 amount);
           total_xp = (sum64 < INT_MAX) ? low32(sum64) : INT_MAX   (no lower clamp!)
-          eff = GetEffectiveTotalXP(this)
-          new_level = CalcLevelForXP(this, eff, GetDifficulty(this))
+          eff = GetEffectiveTotalXP(this)          -> broadcast +0x158 {eff}
+          diff = GetDifficulty(this); new_level = CalcLevelForXP(this, eff, diff)
           if new_level > old_level:
               old_row = GetLevelRow(old_level)
               state.level = new_level
               new_row = GetLevelRow(new_level)
               if new_row:
                   old_lp = state.lp; old_max_lp = state.max_lp
-                  ApplyLevelRow(new_row)
+                  ApplyLevelRow(new_row)    -> +0xb0 (byte 1) and/or +0xa0 {old,new}
+                                               emitted in ApplyLevelRow order
                   lp = max(0, min(new_max_lp, old_lp + max(0, new_max_lp-old_max_lp)))
-                  broadcast LP change (+0xc0) if changed
+                  store +0x244; broadcast LP change (+0xc0) {old,lp} if changed
                   if old_row: diff = MakeLevelUpParamDiff(old_row, new_row)
-              broadcast level change (+0x148) whenever new_level > old_level
-          if byte[+0x41a] == 0: set 1 and broadcast +0xb0 byte 1.
+              broadcast level change (+0x148) {old,new}
+          if byte[+0x41a] == 0: set 1 and broadcast +0xb0 byte 1
+          (only possible when no new row ran, since ApplyLevelRow sets it).
     """
     diff: List[Dict[str, Any]] = []
     old_run = state.run_alcohol_consumed
@@ -1104,6 +1206,7 @@ def get_difficulty_preview(
                             HandLimit level-1 is clamped >=0; LP/Trick raw)
     If the preview or level-1 row is null, remaining fields are 0.
     """
+    difficulty = int(difficulty) & 0xFF  # movzx esi, r8b at 0x144e0abd0
     cap = rule.max_alcohol_max if rule is not None else INT_MAX
     max_level = max_player_level(rows, rule)
     eff = effective_total_xp(state.total_xp, difficulty, rule)

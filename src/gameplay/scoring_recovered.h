@@ -179,6 +179,9 @@ struct PlayerState {
   long long current_game_level = 1;
   long long run_alcohol_consumed = 0;
   long long broadcast_flag = 0;
+  long long cached_alcohol_flag = 0;  // +0x1ec (byte)
+  long long cached_alcohol = 0;       // +0x1e8 (int32)
+  long long alcohol_max_base = 0;     // +0x240 (BaseAlcoholMax)
   std::vector<JsonValue> events;
 
   JsonValue as_json() const;  // excludes events (model PlayerState.as_dict)
@@ -229,8 +232,14 @@ long long effective_total_xp(long long total_xp, long long difficulty,
 long long calc_level_for_xp(long long xp, long long difficulty,
                             const std::vector<PlayerLevelRow>* rows,
                             const Rule* rule);
+// CalcCachedAlcohol 0x144e07e80.  progress_2b0/progress_248 model the
+// external 0x144e0b870 progress object terms (0 when the lookup returns null).
+long long calc_cached_alcohol(const PlayerState& state, const Rule* rule,
+                              long long progress_2b0 = 0,
+                              long long progress_248 = 0);
 void apply_level_row(PlayerState& state, const PlayerLevelRow& row,
-                     const Rule* rule);
+                     const Rule* rule, long long progress_2b0 = 0,
+                     long long progress_248 = 0);
 JsonValue make_level_params_from_row(const PlayerLevelRow& row);
 JsonValue make_level_up_param_diff(const PlayerLevelRow& old_row,
                                    const PlayerLevelRow& new_row);

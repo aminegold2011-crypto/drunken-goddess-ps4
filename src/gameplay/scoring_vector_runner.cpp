@@ -1,4 +1,4 @@
-// Vector adapter for the 414 committed p07 scoring vectors
+// Vector adapter for the 474 committed p07 scoring vectors
 // (analysis/gameplay/scoring_vectors.json).  Mirrors tools/gameplay/p07_vectors.py
 // runner semantics on top of the recovered C++ scoring runtime.
 #include "gameplay/scoring_vector_runner.h"
@@ -234,6 +234,9 @@ PlayerState state_from(const JsonValue* obj) {
   if (auto v = obj->find("current_game_level")) s.current_game_level = ll_of(*v);
   if (auto v = obj->find("run_alcohol_consumed")) s.run_alcohol_consumed = ll_of(*v);
   if (auto v = obj->find("broadcast_flag")) s.broadcast_flag = ll_of(*v);
+  if (auto v = obj->find("cached_alcohol_flag")) s.cached_alcohol_flag = ll_of(*v);
+  if (auto v = obj->find("cached_alcohol")) s.cached_alcohol = ll_of(*v);
+  if (auto v = obj->find("alcohol_max_base")) s.alcohol_max_base = ll_of(*v);
   return s;
 }
 
@@ -497,11 +500,19 @@ JsonValue r_apply_level_row(const JsonValue& inp) {
     row = rows[static_cast<std::size_t>(idx - 1)];
   }
   auto rule = rule_from(inp);
-  apply_level_row(st, row, rule.get());
+  apply_level_row(st, row, rule.get(), opt_ll(inp, "progress_2b0", 0),
+                  opt_ll(inp, "progress_248", 0));
   JsonValue::Object out;
   out["state"] = st.as_json();
   out["events"] = events_json(st.events);
   return jobj(std::move(out));
+}
+
+JsonValue r_calc_cached_alcohol(const JsonValue& inp) {
+  PlayerState st = state_from_input(inp);
+  auto rule = rule_from(inp);
+  return jint(calc_cached_alcohol(st, rule.get(), opt_ll(inp, "progress_2b0", 0),
+                                  opt_ll(inp, "progress_248", 0)));
 }
 
 JsonValue r_make_level_params_from_row(const JsonValue& inp) {
@@ -1251,6 +1262,7 @@ bool run_scoring_vector(const std::string& runner, const JsonValue& inputs,
     else if (runner == "effective_total_xp") out = r_effective_total_xp(inputs);
     else if (runner == "calc_level_for_xp") out = r_calc_level_for_xp(inputs);
     else if (runner == "apply_level_row") out = r_apply_level_row(inputs);
+    else if (runner == "calc_cached_alcohol") out = r_calc_cached_alcohol(inputs);
     else if (runner == "make_level_params_from_row") out = r_make_level_params_from_row(inputs);
     else if (runner == "make_level_up_param_diff") out = r_make_level_up_param_diff(inputs);
     else if (runner == "add_battle_xp") out = r_add_battle_xp(inputs);

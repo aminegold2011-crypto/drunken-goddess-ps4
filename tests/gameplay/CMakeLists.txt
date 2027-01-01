@@ -102,7 +102,7 @@ add_executable(dg_scoring_tests
 target_include_directories(dg_scoring_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(dg_scoring_tests PRIVATE dg_scoring dg_warnings)
 
-# p16/p07 recovered scoring runtime 414-vector conformance test.
+# p16/p07 recovered scoring runtime 474-vector conformance test.
 add_executable(dg_scoring_recovered_tests
   test_scoring_recovered_vectors.cpp)
 target_include_directories(dg_scoring_recovered_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
