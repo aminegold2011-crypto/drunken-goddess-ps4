@@ -1,0 +1,480 @@
+{
+  "ancestry": {
+    "2c594d42 -> 2c594d42": true,
+    "2c594d42 -> 35e15dee": false,
+    "2c594d42 -> 5ad3c14a": false,
+    "2c594d42 -> a520f1f1": true,
+    "2c594d42 -> c3630011": false,
+    "2c594d42 -> d8d0a25f": false,
+    "2c594d42 -> origin/main": false,
+    "35e15dee -> 2c594d42": false,
+    "35e15dee -> 35e15dee": true,
+    "35e15dee -> 5ad3c14a": false,
+    "35e15dee -> a520f1f1": true,
+    "35e15dee -> c3630011": true,
+    "35e15dee -> d8d0a25f": true,
+    "35e15dee -> origin/main": false,
+    "5ad3c14a -> 2c594d42": true,
+    "5ad3c14a -> 35e15dee": false,
+    "5ad3c14a -> 5ad3c14a": true,
+    "5ad3c14a -> a520f1f1": true,
+    "5ad3c14a -> c3630011": true,
+    "5ad3c14a -> d8d0a25f": false,
+    "5ad3c14a -> origin/main": false,
+    "a520f1f1 -> 2c594d42": false,
+    "a520f1f1 -> 35e15dee": false,
+    "a520f1f1 -> 5ad3c14a": false,
+    "a520f1f1 -> a520f1f1": true,
+    "a520f1f1 -> c3630011": false,
+    "a520f1f1 -> d8d0a25f": false,
+    "a520f1f1 -> origin/main": false,
+    "c3630011 -> 2c594d42": false,
+    "c3630011 -> 35e15dee": false,
+    "c3630011 -> 5ad3c14a": false,
+    "c3630011 -> a520f1f1": false,
+    "c3630011 -> c3630011": true,
+    "c3630011 -> d8d0a25f": false,
+    "c3630011 -> origin/main": false,
+    "d8d0a25f -> 2c594d42": false,
+    "d8d0a25f -> 35e15dee": false,
+    "d8d0a25f -> 5ad3c14a": false,
+    "d8d0a25f -> a520f1f1": true,
+    "d8d0a25f -> c3630011": true,
+    "d8d0a25f -> d8d0a25f": true,
+    "d8d0a25f -> origin/main": false,
+    "origin/main -> 2c594d42": false,
+    "origin/main -> 35e15dee": false,
+    "origin/main -> 5ad3c14a": false,
+    "origin/main -> a520f1f1": false,
+    "origin/main -> c3630011": false,
+    "origin/main -> d8d0a25f": false,
+    "origin/main -> origin/main": true
+  },
+  "main_merge": {
+    "cand_only_changed_files": 1566,
+    "changed_on_both_sides": [],
+    "files_added_by_cand": 1305,
+    "files_in_main_absent_in_cand": 92,
+    "key_file_sources": {
+      "board/tasks.json": {
+        "cand": "138772ea4c6b",
+        "main": "7d6ad3cbe389",
+        "merged": "7d6ad3cbe389"
+      },
+      "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md": {
+        "cand": null,
+        "main": "2cd2df77f748",
+        "merged": "2cd2df77f748"
+      },
+      "reports/tasks/p93.md": {
+        "cand": "3bf7343f82e8",
+        "main": null,
+        "merged": "3bf7343f82e8"
+      },
+      "reports/tasks/p95.md": {
+        "cand": "1526d5f80aeb",
+        "main": null,
+        "merged": "1526d5f80aeb"
+      },
+      "scripts/ps4/ci/build-ps4-full-package.sh": {
+        "cand": "f59d6afb6c20",
+        "main": "d26dc07f0c35",
+        "merged": "f59d6afb6c20"
+      },
+      "scripts/ps4/package_full.py": {
+        "cand": "fb33f1ba8262",
+        "main": "8cceb0a5bb14",
+        "merged": "fb33f1ba8262"
+      },
+      "src/ps4_app/CMakeLists.txt": {
+        "cand": "b84d11b507c1",
+        "main": "8708f30eded5",
+        "merged": "b84d11b507c1"
+      },
+      "src/ps4_app/runtime_engine.cpp": {
+        "cand": "11fd15c8e396",
+        "main": null,
+        "merged": "11fd15c8e396"
+      },
+      "src/ps4_app/runtime_engine.h": {
+        "cand": "7f8733825aa7",
+        "main": null,
+        "merged": "7f8733825aa7"
+      },
+      "src/ui/bitmap_fallback_font.cpp": {
+        "cand": null,
+        "main": "0a7d9eda3e0a",
+        "merged": null
+      },
+      "tests/ps4_app/CMakeLists.txt": {
+        "cand": "7f6daf9ec390",
+        "main": "7fb0740d84a4",
+        "merged": "7f6daf9ec390"
+      },
+      "tests/ps4_app/test_runtime_engine.cpp": {
+        "cand": "c78af744e510",
+        "main": null,
+        "merged": "c78af744e510"
+      },
+      "tests/replay/golden/placeholder_demo.replay.json": {
+        "cand": null,
+        "main": "75b7037445cb",
+        "merged": null
+      }
+    },
+    "main_absent_from_cand_added_after_merge_base": [
+      "agent-kit/GLOBAL_AGENTS.md",
+      "agent-kit/bin/session_archive.py",
+      "agent-kit/files/docs/AUDIO_ASSET_MANIFEST.md",
+      "agent-kit/files/docs/spine-live2d-safe-asset-downscale.md",
+      "agent-kit/files/memory/ACTIVE_TASK.md",
+      "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-27-and-earlier.md",
+      "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-28.md",
+      "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-29-morning.md",
+      "agent-kit/files/memory/archive/status-2026-12-26-and-earlier.md",
+      "agent-kit/files/memory/github-accounts.md",
+      "agent-kit/files/memory/projects/DrunkenGoddess-PS4/overview.md",
+      "agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md",
+      "agent-kit/files/memory/projects/Goddess/agent-orchestration.md",
+      "agent-kit/files/memory/projects/Goddess/evidence-ledger.md",
+      "agent-kit/files/memory/projects/Goddess/overall-faithful-plan.md",
+      "agent-kit/files/memory/projects/Goddess/reports/2026-12-25-fleet/U15_VERSION_TEXT_VERIFY.agent-1.md",
+      "agent-kit/files/memory/projects/Goddess/reports/2026-12-25-fleet/U15_VERSION_TEXT_VERIFY.agent-3.md",
+      "agent-kit/files/memory/projects/Goddess/reports/2026-12-25-fleet/U16_SIM_SETTINGS_VERIFY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/2026-12-25-fleet/U17_SIM_MATCH_E2E.md",
+      "agent-kit/files/memory/projects/Goddess/reports/2026-12-25-fleet/U20_FINAL_AUDIT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G01_AUDIO_FIDELITY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G02_SEARCH_SCENE.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G04_EVENT_SCRIPT_RUNTIME.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G05_ENDINGS_CREDITS.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G06_META_SCREENS_SAVE.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G07_MATCH_ASSET_FIDELITY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G08_INTRO_3D_FIDELITY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G09_VERIFICATION_DELIVERY_wave1_run51882907442.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G10_TEXT_LOCALIZATION_FIDELITY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G11_MENU_COMICS_GALLERY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G12_PROGRESSION_MECHANICS.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G13_MATCH_HUD_FIDELITY.md",
+      "agent-kit/files/memory/projects/Goddess/reports/G14_PLATFORM_INPUT_LIFECYCLE.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H02_G01_AUDIO_VOLUME_AUDIT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H03_G07_MATCH_INTEGRATION.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H04_G06_STATIC_COMPILE_AUDIT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H05_G02_SEARCH_INPUT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H06_G10_TEXT_AUDIT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H07_G11_FRONTEND_WIRING.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H08_G12_PROGRESSION_SAVE_AUDIT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H09_G13_MATCH_HUD_AUDIT.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H10_G14_TOUCH_BRIDGE.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H11_G05_INTEGRATION_DEBUG.md",
+      "agent-kit/files/memory/projects/Goddess/reports/H12_G08_FLOW_LIFECYCLE.md",
+      "agent-kit/files/memory/projects/Goddess/reports/U20_FINAL_AUDIT_51874048469.md",
+      "agent-kit/files/memory/projects/Goddess/status.md",
+      "agent-kit/files/memory/projects/Goddess/ue-rewrite-plan.md",
+      "agent-kit/files/memory/projects/Goddess/v12-unit-plan.md",
+      "agent-kit/files/memory/projects/Madeira/status.md",
+      "agent-kit/files/memory/projects/MyDystopianRobotGirlfriend-Unity-iOS/content-recovery.md",
+      "agent-kit/files/memory/projects/MyDystopianRobotGirlfriend-Unity-iOS/mac-access.md",
+      "agent-kit/files/memory/projects/MyDystopianRobotGirlfriend-Unity-iOS/overview.md",
+      "agent-kit/files/memory/projects/MyDystopianRobotGirlfriend-Unity-iOS/pipeline.md",
+      "agent-kit/files/memory/projects/MyDystopianRobotGirlfriend-Unity-iOS/status.md",
+      "agent-kit/files/memory/projects/TamingMassageParlor-iOS/status.md",
+      "agent-kit/files/memory/projects/work-accounts/notes.md",
+      "agent-kit/files/memory/rdp-agent-access.md",
+      "agent-kit/files/memory/user-preferences.md",
+      "agent-kit/files/scripts/collect-agent.py",
+      "agent-kit/files/scripts/extract_audio.py",
+      "agent-kit/files/scripts/fleet-ps.py",
+      "agent-kit/files/scripts/mdrg-fleet2.sh",
+      "agent-kit/files/scripts/mdrg_harvest.py",
+      "agent-kit/files/scripts/ps4-fleet-monitor.py",
+      "agent-kit/files/scripts/ps4-fleet-stats.py",
+      "agent-kit/files/scripts/ps4-rdp-keepalive.py",
+      "agent-kit/files/scripts/ps4-stats-daemon.py",
+      "agent-kit/files/scripts/ps4-task-dispenser.py",
+      "agent-kit/files/scripts/rdp-fleet.sh",
+      "agent-kit/files/scripts/rdp-force-recovery.ps1",
+      "agent-kit/files/scripts/rdp-ssh.sh",
+      "agent-kit/files/scripts/refresh-stats-wave2.py",
+      "agent-kit/files/scripts/set-progress.sh",
+      "agent-kit/files/scripts/sync-sim-to-goddess.py",
+      "agent-kit/files/scripts/tailscale-clean-offline.py",
+      "agent-kit/files/scripts/watch-goddess-fleet.py",
+      "agent-kit/files/scripts/watch-ue13-fleet.py",
+      "agent-kit/files/scripts/watch-ue20-fleet.py",
+      "agent-kit/files/scripts/wave3-scan.py",
+      "agent-kit/skills/faithful-reconstruction/SKILL.md",
+      "agent-kit/skills/faithful-reconstruction/references/evidence-ledger-template.md",
+      "agent-kit/skills/ios-port-playbook/SKILL.md",
+      "agent-kit/skills/monitor-agents/SKILL.md",
+      "agent-kit/skills/session-continuity/SKILL.md",
+      "agent-kit/skills/task-progress/SKILL.md",
+      "agent-kit/skills/user-instructions-first/SKILL.md",
+      "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md",
+      "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md"
+    ],
+    "main_absent_from_cand_present_at_merge_base_deleted": [
+      "src/ui/bitmap_fallback_font.cpp",
+      "src/ui/bitmap_fallback_font.h",
+      "src/ui/tests/test_bitmap_font.cpp",
+      "tests/replay/golden/placeholder_demo.replay.json"
+    ],
+    "main_only_changed_files": 104,
+    "merge_base": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+    "merged_contains_key_files": {
+      "reports/tasks/p93.md": true,
+      "reports/tasks/p95.md": true,
+      "src/ps4_app/runtime_engine.cpp": true,
+      "tests/ps4_app/test_runtime_engine.cpp": true
+    },
+    "merged_tree_file_count": 2932,
+    "target": "a520f1f1",
+    "target_sha": "a520f1f10b4615923f5560f90e2937974afea171"
+  },
+  "main_ref": "origin/main",
+  "main_sha": "46cf8cffe04dbccd5544a96d176d4814a83b0082",
+  "merge_tree": {
+    "2c594d42 + c3630011": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "95861e52087986d196a885df8afd9a98689c2b5b"
+    },
+    "35e15dee + 2c594d42": {
+      "conflict_files": [
+        ".gitattributes"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "tree": "e5dff4a856841dfcc0bf9b530c06d487b18a6d02"
+    },
+    "35e15dee + 5ad3c14a": {
+      "conflict_files": [
+        ".gitattributes"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "tree": "ffb74e52edbfb17ef392e7177f9fa56a6c0eb6fb"
+    },
+    "a520f1f1 + c3630011": {
+      "conflict_files": [
+        ".gitattributes"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "tree": "f1c15e462d7b2b28fa72a7215284af1acab85c89"
+    },
+    "d8d0a25f + 2c594d42": {
+      "conflict_files": [
+        ".gitattributes"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "tree": "7f7809d534994f900aa67dd379d37ed708c93649"
+    },
+    "d8d0a25f + 5ad3c14a": {
+      "conflict_files": [
+        ".gitattributes"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "tree": "d4dfa9880de2341327cb45bdd61202e545146297"
+    },
+    "origin/main + 2c594d42": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "1e3a3c11286c7787ddc76ac2bd20aa463ab842de"
+    },
+    "origin/main + 35e15dee": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "8ed03ccf9a071eb8cb73c18c6be03de561375c22"
+    },
+    "origin/main + 5ad3c14a": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "19feec4f04a7c3c6df1a2a16fb951d6aa794c450"
+    },
+    "origin/main + a520f1f1": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "1f79bf7cc4e7dde78120295a28c123e0cea4b896"
+    },
+    "origin/main + c3630011": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "d6168d1291e4b9db4d745b6874b352ad6cc52efb"
+    },
+    "origin/main + d8d0a25f": {
+      "conflict_files": [],
+      "exit": 0,
+      "stderr": "",
+      "tree": "af7304925fc14b2ea4ba2706cc8e5a27c08c62bd"
+    }
+  },
+  "refs": {
+    "2c594d42": {
+      "ahead_main_behind_ref": "53\t267",
+      "files": 2837,
+      "label": "p95_owner_pretip",
+      "merge_base_with_main": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+      "package_full_py": {
+        "allowed_prefixes_comment": false,
+        "blob_bytes": 75874,
+        "blob_sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "present": true
+      },
+      "runtime_engine_cmake_refs": [
+        "src/ps4_app/CMakeLists.txt:10:runtime_engine.cpp",
+        "tests/ps4_app/CMakeLists.txt:72:add_executable(dg_ps4_runtime_engine_tests test_runtime_engine.cpp)",
+        "tests/ps4_app/CMakeLists.txt:73:target_link_libraries(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:78:target_compile_features(dg_ps4_runtime_engine_tests PRIVATE cxx_std_17)",
+        "tests/ps4_app/CMakeLists.txt:79:set_target_properties(dg_ps4_runtime_engine_tests PROPERTIES CXX_EXTENSIONS OFF)",
+        "tests/ps4_app/CMakeLists.txt:80:target_compile_definitions(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:84:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE /W4 /utf-8)",
+        "tests/ps4_app/CMakeLists.txt:86:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)",
+        "tests/ps4_app/CMakeLists.txt:89:add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)"
+      ],
+      "runtime_engine_files": [
+        "src/ps4_app/runtime_engine.cpp",
+        "src/ps4_app/runtime_engine.h",
+        "tests/ps4_app/test_runtime_engine.cpp"
+      ],
+      "sha": "2c594d427ecd8ce812937b0572227aa940326d69",
+      "subject": "2027-01-01 01:51:16 +0000 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence"
+    },
+    "35e15dee": {
+      "ahead_main_behind_ref": "53\t3",
+      "files": 1588,
+      "label": "tag_ps4-fake-pkg-v2.1",
+      "merge_base_with_main": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+      "package_full_py": {
+        "allowed_prefixes_comment": false,
+        "blob_bytes": 75874,
+        "blob_sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "present": true
+      },
+      "runtime_engine_cmake_refs": [],
+      "runtime_engine_files": [],
+      "sha": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "subject": "2027-01-01 00:59:59 +0000 p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report"
+    },
+    "5ad3c14a": {
+      "ahead_main_behind_ref": "53\t262",
+      "files": 2821,
+      "label": "declared_source_p95_helper",
+      "merge_base_with_main": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+      "package_full_py": {
+        "allowed_prefixes_comment": false,
+        "blob_bytes": 75874,
+        "blob_sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "present": true
+      },
+      "runtime_engine_cmake_refs": [
+        "src/ps4_app/CMakeLists.txt:10:runtime_engine.cpp",
+        "tests/ps4_app/CMakeLists.txt:72:add_executable(dg_ps4_runtime_engine_tests test_runtime_engine.cpp)",
+        "tests/ps4_app/CMakeLists.txt:73:target_link_libraries(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:78:target_compile_features(dg_ps4_runtime_engine_tests PRIVATE cxx_std_17)",
+        "tests/ps4_app/CMakeLists.txt:79:set_target_properties(dg_ps4_runtime_engine_tests PROPERTIES CXX_EXTENSIONS OFF)",
+        "tests/ps4_app/CMakeLists.txt:80:target_compile_definitions(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:84:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE /W4 /utf-8)",
+        "tests/ps4_app/CMakeLists.txt:86:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)",
+        "tests/ps4_app/CMakeLists.txt:89:add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)"
+      ],
+      "runtime_engine_files": [
+        "src/ps4_app/runtime_engine.cpp",
+        "src/ps4_app/runtime_engine.h",
+        "tests/ps4_app/test_runtime_engine.cpp"
+      ],
+      "sha": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "subject": "2027-01-01 00:06:11 +0000 p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED"
+    },
+    "a520f1f1": {
+      "ahead_main_behind_ref": "53\t271",
+      "files": 2844,
+      "label": "p95_tip_candidate",
+      "merge_base_with_main": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+      "package_full_py": {
+        "allowed_prefixes_comment": false,
+        "blob_bytes": 75874,
+        "blob_sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "present": true
+      },
+      "runtime_engine_cmake_refs": [
+        "src/ps4_app/CMakeLists.txt:10:runtime_engine.cpp",
+        "tests/ps4_app/CMakeLists.txt:72:add_executable(dg_ps4_runtime_engine_tests test_runtime_engine.cpp)",
+        "tests/ps4_app/CMakeLists.txt:73:target_link_libraries(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:78:target_compile_features(dg_ps4_runtime_engine_tests PRIVATE cxx_std_17)",
+        "tests/ps4_app/CMakeLists.txt:79:set_target_properties(dg_ps4_runtime_engine_tests PROPERTIES CXX_EXTENSIONS OFF)",
+        "tests/ps4_app/CMakeLists.txt:80:target_compile_definitions(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:84:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE /W4 /utf-8)",
+        "tests/ps4_app/CMakeLists.txt:86:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)",
+        "tests/ps4_app/CMakeLists.txt:89:add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)"
+      ],
+      "runtime_engine_files": [
+        "src/ps4_app/runtime_engine.cpp",
+        "src/ps4_app/runtime_engine.h",
+        "tests/ps4_app/test_runtime_engine.cpp"
+      ],
+      "sha": "a520f1f10b4615923f5560f90e2937974afea171",
+      "subject": "2027-01-01 02:09:36 +0000 p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)"
+    },
+    "c3630011": {
+      "ahead_main_behind_ref": "8\t294",
+      "files": 2940,
+      "label": "a30_successor_help_p95",
+      "merge_base_with_main": "c695d93cfa1d169a58234315fee9f743e4204e69",
+      "package_full_py": {
+        "allowed_prefixes_comment": true,
+        "blob_bytes": 76868,
+        "blob_sha256": "ad441057537d769d00744ed4ca051eced790c95796eec3eda8b2f90f4a8cafc9",
+        "has_extra_file_list": true,
+        "present": true
+      },
+      "runtime_engine_cmake_refs": [
+        "src/ps4_app/CMakeLists.txt:10:runtime_engine.cpp",
+        "tests/ps4_app/CMakeLists.txt:72:add_executable(dg_ps4_runtime_engine_tests test_runtime_engine.cpp)",
+        "tests/ps4_app/CMakeLists.txt:73:target_link_libraries(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:78:target_compile_features(dg_ps4_runtime_engine_tests PRIVATE cxx_std_17)",
+        "tests/ps4_app/CMakeLists.txt:79:set_target_properties(dg_ps4_runtime_engine_tests PROPERTIES CXX_EXTENSIONS OFF)",
+        "tests/ps4_app/CMakeLists.txt:80:target_compile_definitions(dg_ps4_runtime_engine_tests PRIVATE",
+        "tests/ps4_app/CMakeLists.txt:84:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE /W4 /utf-8)",
+        "tests/ps4_app/CMakeLists.txt:86:target_compile_options(dg_ps4_runtime_engine_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)",
+        "tests/ps4_app/CMakeLists.txt:89:add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)"
+      ],
+      "runtime_engine_files": [
+        "src/ps4_app/runtime_engine.cpp",
+        "src/ps4_app/runtime_engine.h",
+        "tests/ps4_app/test_runtime_engine.cpp"
+      ],
+      "sha": "c36300114485cf1ad792fda2ec7eca527e2cc92a",
+      "subject": "2027-01-01 01:48:55 +0000 p95 helper a30: clean-worktree successor v2.1 rebuild evidence (PKG 284a21a2 2,785,411,072 B, p30 160/160 PASS, audit 20/20 PASS, boot-slice title vs interim crash differential, original citations) + report"
+    },
+    "d8d0a25f": {
+      "ahead_main_behind_ref": "53\t4",
+      "files": 1588,
+      "label": "p93_tip",
+      "merge_base_with_main": "f585f5dc9a8c41484d01be2769638dcebfec9efd",
+      "package_full_py": {
+        "allowed_prefixes_comment": false,
+        "blob_bytes": 75874,
+        "blob_sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "present": true
+      },
+      "runtime_engine_cmake_refs": [],
+      "runtime_engine_files": [],
+      "sha": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "subject": "2027-01-01 01:03:51 +0000 p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance"
+    }
+  },
+  "schema": "dgps4.fix11.agent60.git_lineage.v1"
+}

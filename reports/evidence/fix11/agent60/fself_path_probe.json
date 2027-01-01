@@ -1,0 +1,51 @@
+{
+  "create_fself_bytes": 2720256,
+  "create_fself_sha256": "fb3cfbe5883e5a0827600d9cee24bfe019894c8897cd0a33fe71bbbc50f65718",
+  "elf_bytes": 8561560,
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "ok": true,
+  "schema": "dgps4.fix11.agent60.fself_probe.v1",
+  "toolchain": "C:\\dgps4-a60\\work\\a60-oo",
+  "variants": {
+    "A_foreign_abs": {
+      "eboot_bytes": 6904240,
+      "eboot_host_paths": [
+        {
+          "offset": "0x65c1a9",
+          "text": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+        }
+      ],
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "foreign_fixture_created": true,
+      "in": "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+      "msg": "",
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "rc": 0
+    },
+    "B_relative": {
+      "cwd": "C:\\dgps4-a60\\work\\fix11-a60\\fself-probe\\rel",
+      "eboot_bytes": 6904208,
+      "eboot_host_paths": [],
+      "eboot_sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+      "in": "drunken_goddess.elf",
+      "msg": "",
+      "oelf_bytes": 8797288,
+      "oelf_sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+      "rc": 0
+    },
+    "C_local_abs": {
+      "eboot_bytes": 6904256,
+      "eboot_host_paths": [
+        {
+          "offset": "0x65c1a9",
+          "text": "C:/dgps4-a60/work/fix11-a60/fself-probe/abs_local/drunken_goddess.elf"
+        }
+      ],
+      "eboot_sha256": "323b909d85585308d8f002f826865a1b791f27404552a419e6f5c8d061ebbd4c",
+      "in": "C:/dgps4-a60/work/fix11-a60/fself-probe/abs_local/drunken_goddess.elf",
+      "msg": "",
+      "oelf_sha256": "8d5a061c1054d716282eaf8647b524e62a0ccd25db0a95c16d9ab60cb0873f84",
+      "rc": 0
+    }
+  }
+}

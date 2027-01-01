@@ -1,0 +1,2240 @@
+{
+  "host_paths_in_extracted_pkg": {},
+  "patterns": {
+    "canonical_manifest_370f53cf": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "370f53cf"
+    },
+    "declared_source_5ad3c14a": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "5ad3c14a"
+    },
+    "eboot_38ff5b9e": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "38ff5b9e"
+    },
+    "elf_a1b86d9f": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "a1b86d9f"
+    },
+    "host_dgps4_a30": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 3
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": [
+          "reports/tasks/a11.md",
+          "reports/tasks/p33.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "reports",
+          "file": "reports/tasks/a11.md",
+          "line": 130,
+          "text": "Commands actually run (working directory `C:\\dgps4-a30` or `C:\\dgps4-a30\\repo` as shown):"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/a11.md",
+          "line": 135,
+          "text": "python C:\\dgps4-a30\\repo\\tools\\video\\extract_video.py --if-missing --ffprobe auto --json-out C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\verify_probe.json"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/p33.md",
+          "line": 157,
+          "text": "All commands were run from `C:\\dgps4-a30\\repo` on agent-30 (Windows Server 2022,"
+        }
+      ],
+      "regex": "dgps4-a30"
+    },
+    "host_p93_a44_tree": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "p93_a44_final_p95p87"
+    },
+    "main_branch_claim": {
+      "counts": {
+        "analysis_evidence": 59,
+        "live": 90,
+        "reports": 182
+      },
+      "files": {
+        "analysis_evidence": [
+          "analysis/release_gate/device_evaluator_negatives_agent16.json",
+          "analysis/release_gate/doc_audit_agent8.json",
+          "analysis/release_gate/docs_claims_agent11.json",
+          "analysis/release_gate/final/components.json",
+          "analysis/release_gate/final/device_evaluator_negatives_agent16.json",
+          "analysis/release_gate/final/device_evaluator_negatives_agent16.txt",
+          "analysis/release_gate/final/doc_audit_agent8.json",
+          "analysis/release_gate/final/docs_claims_agent11.json",
+          "analysis/release_gate/final/p31_verify.json",
+          "analysis/release_gate/final/parity_placeholder_evidence.json",
+          "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+          "analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json",
+          "analysis/release_gate/final_verdict.json",
+          "analysis/release_gate/p31_verify.json",
+          "analysis/release_gate/p94_doc_audit_agent8.json",
+          "analysis/release_gate/p94_p85_blocker_audit.json",
+          "analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json",
+          "analysis/release_gate/p94_p85_snapshot/docs/ps4/release_gaps_wave5_reconciliation.md",
+          "analysis/release_gate/p94_p85_snapshot/p30.md",
+          "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5.json",
+          "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5_reconciliation.md",
+          "analysis/release_gate/p94_p85_snapshot/reports/tasks/p30.md",
+          "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "analysis/release_gate/p95_agent4/baseline/summary.md",
+          "analysis/release_gate/parity_placeholder_evidence.json",
+          "analysis/release_gate/release_gaps_wave5_agent11.json",
+          "analysis/release_gate/release_gaps_wave5_evidence_agent11.json",
+          "analysis/release_gate/truth_gate.json"
+        ],
+        "live": [
+          "README.md",
+          "agent-kit/bin/fleet-board.py",
+          "agent-kit/bin/fleet-talk.py",
+          "agent-kit/bin/ps4-git.py",
+          "analysis/ps4/p31/cli_transcript.txt",
+          "analysis/release/wave5_branch_inventory.json",
+          "analysis/release_gaps.json",
+          "analysis/release_gaps_wave5.json",
+          "board/tasks.json",
+          "docs/RELEASE_GAPS.md",
+          "docs/RELEASE_NOTES.md",
+          "docs/architecture/av_runtime.md",
+          "docs/architecture/ui_text.md",
+          "docs/assets/bundle_v2_plan.md",
+          "docs/audio/audio_service.md",
+          "docs/formats/localization_bundle.md",
+          "docs/gameplay/p06_agent50_conformance_audit.md",
+          "docs/project_status.md",
+          "docs/ps4/packaging.md",
+          "docs/ps4/real_port_plan.md",
+          "docs/ps4/release_gaps_wave5_reconciliation.md",
+          "docs/ps4/release_signoff.md",
+          "tests/ps4/test_p95_final_gate_rerun_agent4.py",
+          "tools/assets/bundle_v2_plan.py",
+          "tools/ci/README.md",
+          "tools/ci/audit_repo.py",
+          "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "tools/ps4/release_gate/device_evaluator_negatives_agent16.py",
+          "tools/ps4/release_gate/device_signoff_agent58.py",
+          "tools/ps4/release_gate/doc_claim_audit_agent8.py",
+          "tools/ps4/release_gate/host_gate_evidence_agent12.json",
+          "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "tools/ps4/release_gate/reconcile_release_gaps_agent11.py",
+          "tools/ps4/release_gate/test_doc_claim_audit_agent8.py",
+          "tools/ps4/release_gate/test_verify_p31.py",
+          "tools/ps4/release_gate/test_verify_release_gate_agent35.py",
+          "tools/ps4/release_gate/verify_p29.py",
+          "tools/ps4/release_gate/verify_p31.py"
+        ],
+        "reports": [
+          "reports/helpers/p15-agent-21.md",
+          "reports/helpers/p15-agent-48.md",
+          "reports/helpers/p15-agent-57.md",
+          "reports/helpers/p29-agent-11.md",
+          "reports/helpers/p30-agent-37.md",
+          "reports/helpers/p85-agent-1.md",
+          "reports/helpers/p85-agent-11.md",
+          "reports/helpers/p85-agent-12.md",
+          "reports/helpers/p85-agent-16.md",
+          "reports/helpers/p85-agent-19.md",
+          "reports/helpers/p85-agent-21.md",
+          "reports/helpers/p85-agent-23.md",
+          "reports/helpers/p85-agent-26.md",
+          "reports/helpers/p85-agent-29.md",
+          "reports/helpers/p85-agent-35.md",
+          "reports/helpers/p85-agent-41.md",
+          "reports/helpers/p85-agent-48.md",
+          "reports/helpers/p85-agent-51.md",
+          "reports/helpers/p85-agent-56.md",
+          "reports/helpers/p85-agent-57.md",
+          "reports/helpers/p85-agent-58.md",
+          "reports/helpers/p85-agent-8.md",
+          "reports/helpers/p90-agent-53.md",
+          "reports/helpers/p90-agent-7.md",
+          "reports/helpers/p92-agent-54.md",
+          "reports/helpers/p94-agent-25.md",
+          "reports/tasks/a05.md",
+          "reports/tasks/a08.md",
+          "reports/tasks/b04.md",
+          "reports/tasks/b05.md",
+          "reports/tasks/b10.md",
+          "reports/tasks/b13.md",
+          "reports/tasks/b14.md",
+          "reports/tasks/b18.md",
+          "reports/tasks/b20.md",
+          "reports/tasks/c03.md",
+          "reports/tasks/c08.md",
+          "reports/tasks/d01.md",
+          "reports/tasks/d05.md",
+          "reports/tasks/d06.md",
+          "reports/tasks/d07.md",
+          "reports/tasks/d10.md",
+          "reports/tasks/e12.md",
+          "reports/tasks/i01.md",
+          "reports/tasks/i02.md",
+          "reports/tasks/p18.md",
+          "reports/tasks/p19.md",
+          "reports/tasks/p30.md",
+          "reports/tasks/p31.md",
+          "reports/tasks/p32.md",
+          "reports/tasks/p33.md",
+          "reports/tasks/p34.md",
+          "reports/tasks/p36.md",
+          "reports/tasks/p52.md",
+          "reports/tasks/p66.md",
+          "reports/tasks/p73.md",
+          "reports/tasks/p84.md",
+          "reports/tasks/p85.md",
+          "reports/tasks/p94.md",
+          "reports/tasks/q02.md",
+          "reports/tasks/q03.md",
+          "reports/tasks/q04.md",
+          "reports/tasks/q08.md",
+          "reports/tasks/r02.md",
+          "reports/tasks/r05.md",
+          "reports/tasks/r11.md",
+          "reports/tasks/r12.md",
+          "reports/tasks/r13.md",
+          "reports/tasks/r14.md",
+          "reports/tasks/r15.md",
+          "reports/tasks/r16.md",
+          "reports/tasks/r17.md",
+          "reports/tasks/r18.md",
+          "reports/tasks/r19.md",
+          "reports/tasks/r20.md",
+          "reports/tasks/r21.md",
+          "reports/tasks/r22.md",
+          "reports/tasks/r23.md",
+          "reports/tasks/r24.md",
+          "reports/tasks/r25.md",
+          "reports/tasks/r26.md",
+          "reports/tasks/r27.md",
+          "reports/tasks/s03.md",
+          "reports/tasks/s04.md",
+          "reports/tasks/s09.md",
+          "reports/tasks/s12.md",
+          "reports/tasks/s13.md",
+          "reports/tasks/s14.md",
+          "reports/tasks/s15.md",
+          "reports/tasks/x03.md",
+          "reports/tasks/x04.md",
+          "reports/tasks/x05.md",
+          "reports/tasks/x07.md",
+          "reports/tasks/x08.md",
+          "reports/tasks/x12.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "README.md",
+          "line": 12,
+          "text": "> **Truthful status snapshot: 2026-12-30T17:15Z**, `origin/main` at"
+        },
+        {
+          "cls": "live",
+          "file": "README.md",
+          "line": 31,
+          "text": "| `origin/main` | Contains the wave 1-4 prototype/tooling and **139 task reports**. **No wave-5 task branch is merged to `main`; no `reports/tasks/p*.md` exists on `main`.** This p94 branch carries reconciled docs, froze"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 122,
+          "text": "run_git([\"fetch\", \"--no-tags\", \"origin\", \"+refs/heads/main:refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 134,
+          "text": "proc = run_git([\"show\", \"refs/remotes/origin/main:board/tasks.json\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 190,
+          "text": "tree = run_git([\"rev-parse\", \"refs/remotes/origin/main^{tree}\"], cwd=cwd).stdout.strip()"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 329,
+          "text": "p = run_git([\"show\", f\"refs/remotes/origin/main:{t['spec']}\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 530,
+          "text": "* branch has at least one commit ahead of origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 548,
+          "text": "main_ref = \"refs/remotes/origin/main\""
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 557,
+          "text": "errors.append(f\"branch {branch} has no commits ahead of origin/main\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 817,
+          "text": "print(f\"\\nFull spec on main: {task['spec']} (git show origin/main:{task['spec']})\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-talk.py",
+          "line": 119,
+          "text": "\"+refs/heads/main:refs/remotes/origin/main\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-talk.py",
+          "line": 134,
+          "text": "tree = git([\"rev-parse\", \"refs/remotes/origin/main^{tree}\"], cwd=cwd).stdout.strip()"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-talk.py",
+          "line": 135,
+          "text": "parent = git([\"rev-parse\", \"refs/remotes/origin/main\"], cwd=cwd).stdout.strip()"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 89,
+          "text": "\"+refs/heads/main:refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 101,
+          "text": "git([\"checkout\", \"-q\", \"-B\", \"main\", \"refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 115,
+          "text": "print(\"Fetched origin/main and board refs\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 140,
+          "text": "git([\"checkout\", \"-q\", \"-b\", br, \"refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 141,
+          "text": "print(f\"Created branch {br} from origin/main\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 233,
+          "text": "git([\"merge\", \"--ff-only\", \"refs/remotes/origin/main\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "analysis/ps4/p31/cli_transcript.txt",
+          "line": 2,
+          "text": "Repo base: origin/main 1a767a9, branch agent-7/p31"
+        },
+        {
+          "cls": "live",
+          "file": "analysis/release/wave5_branch_inventory.json",
+          "line": 937,
+          "text": "\"All 74 board-done wave-5 p tasks are delivered as origin task branches only; none is merged to origin/main at snapshot.\","
+        },
+        {
+          "cls": "live",
+          "file": "analysis/release_gaps.json",
+          "line": 8,
+          "text": "\"base_branch\": \"origin/main\","
+        },
+        {
+          "cls": "live",
+          "file": "analysis/release_gaps_wave5.json",
+          "line": 1,
+          "text": "{\"agent\":51,\"audit_basis\":{\"audit_branch\":\"agent-51/p32\",\"base_branch\":\"origin/main\",\"base_commit\":\"b4cdd43c996259a14821763893b747446bc8d85f\",\"base_commit_short\":\"b4cdd43\",\"base_commit_subject\":\"fleet: enforce 1 helper c"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/device_evaluator_negatives_agent16.json",
+          "line": 6,
+          "text": "\"verified_tree\": \"origin/main 1a767a9\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/doc_audit_agent8.json",
+          "line": 675,
+          "text": "\"excerpt\": \"Status snapshot: 2026-12-29, based on `origin/main` at commit `5409753` and a board\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/doc_audit_agent8.json",
+          "line": 755,
+          "text": "\"excerpt\": \"This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` "
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/doc_audit_agent8.json",
+          "line": 765,
+          "text": "\"excerpt\": \"> **Task:** `q08` (agent-32) \u00b7 **Audit date:** 2026-12-29 \u00b7 **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/docs_claims_agent11.json",
+          "line": 3,
+          "text": "\"0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches.\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/components.json",
+          "line": 342,
+          "text": "\"summary\": \"Wave-5 gap reconciliation (agent-11 tool + 21 tests; 79 pinned reports, 6 claimed tasks): 15 subsystems / 66 items / 8 top blockers mapped; dispositions 9 resolved_on_branch, 37 partially_addressed_on_branch,"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/components.json",
+          "line": 345,
+          "text": "\"canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/device_evaluator_negatives_agent16.json",
+          "line": 6,
+          "text": "\"verified_tree\": \"origin/main 1a767a9\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/device_evaluator_negatives_agent16.txt",
+          "line": 6,
+          "text": "\"verified_tree\": \"origin/main 1a767a9\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/doc_audit_agent8.json",
+          "line": 777,
+          "text": "\"excerpt\": \"This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` "
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/doc_audit_agent8.json",
+          "line": 787,
+          "text": "\"excerpt\": \"> **Task:** `q08` (agent-32) \u00b7 **Audit date:** 2026-12-29 \u00b7 **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/docs_claims_agent11.json",
+          "line": 3,
+          "text": "\"0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches.\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/p31_verify.json",
+          "line": 7,
+          "text": "\"base_ref\": \"refs/remotes/origin/main\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/parity_placeholder_evidence.json",
+          "line": 10,
+          "text": "\"note\": \"Branch agent-21/help-p85 fast-forwarded to origin/main b4cdd43 (one fleet-harness commit ahead of 1a767a9, agent-kit only; no src/scripts/docs delta). Wave-5 deliverables p28-p34 are on unmerged task branches; t"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+          "line": 281,
+          "text": "\"note\": \"origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+          "line": 408,
+          "text": "\"note\": \"origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+          "line": 3274,
+          "text": "\"0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches.\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json",
+          "line": 174,
+          "text": "\"note\": \"origin/main contains 0 reports/tasks/p*.md wave-5 reports and no wave-5 integration; all wave-5 deliverables cited here exist only on task branches.\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final_verdict.json",
+          "line": 304,
+          "text": "\"summary\": \"Wave-5 gap reconciliation (agent-11 tool + 21 tests; 79 pinned reports, 6 claimed tasks): 15 subsystems / 66 items / 8 top blockers mapped; dispositions 9 resolved_on_branch, 37 partially_addressed_on_branch,"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final_verdict.json",
+          "line": 307,
+          "text": "\"canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final_verdict.json",
+          "line": 464,
+          "text": "\"[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p31_verify.json",
+          "line": 7,
+          "text": "\"base_ref\": \"refs/remotes/origin/main\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_doc_audit_agent8.json",
+          "line": 906,
+          "text": "\"excerpt\": \"This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` "
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_doc_audit_agent8.json",
+          "line": 917,
+          "text": "\"excerpt\": \"> **Task:** `q08` (agent-32) \u00b7 **Audit date:** 2026-12-29 \u00b7 **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 1518,
+          "text": "\"blocker_text\": \"[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 1522,
+          "text": "\"closure_basis\": \"doc_audit_agent8.json (audited tree 9de56b1): wave5_deliverables_merged_on_tree=false, stale high-severity claims remain, WAVE5_NOT_ON_TREE blocker; agent-11 snapshots record origin/main b4cdd43 with 0 "
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/analysis/release_gaps_wave5.json",
+          "line": 1,
+          "text": "{\"agent\":51,\"audit_basis\":{\"audit_branch\":\"agent-51/p32\",\"base_branch\":\"origin/main\",\"base_commit\":\"b4cdd43c996259a14821763893b747446bc8d85f\",\"base_commit_short\":\"b4cdd43\",\"base_commit_subject\":\"fleet: enforce 1 helper c"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/docs/ps4/release_gaps_wave5_reconciliation.md",
+          "line": 345,
+          "text": "- 0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches."
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/p30.md",
+          "line": 21,
+          "text": "- **Merges required on branch (not yet on `origin/main`):** merged `origin/agent-31/p66` (`02754dd`, versioned-reference/split-release tooling) and `origin/agent-46/p84` (`51edaad`, bundle v2 tooling/plan/verifier). p84 "
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "line": 84,
+          "text": "`origin/main` `4d32e97` (`b4cdd43c` + 2 fleet doc commits, no wave-5 port branch"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "line": 112,
+          "text": "branch-local while `origin/main` `4d32e97` (b4cdd43c + 2 fleet docs commits) retains"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5.json",
+          "line": 1,
+          "text": "{\"agent\":51,\"audit_basis\":{\"audit_branch\":\"agent-51/p32\",\"base_branch\":\"origin/main\",\"base_commit\":\"b4cdd43c996259a14821763893b747446bc8d85f\",\"base_commit_short\":\"b4cdd43\",\"base_commit_subject\":\"fleet: enforce 1 helper c"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/release_gaps_wave5_reconciliation.md",
+          "line": 345,
+          "text": "- 0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches."
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p30.md",
+          "line": 21,
+          "text": "- **Merges required on branch (not yet on `origin/main`):** merged `origin/agent-31/p66` (`02754dd`, versioned-reference/split-release tooling) and `origin/agent-46/p84` (`51edaad`, bundle v2 tooling/plan/verifier). p84 "
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "line": 84,
+          "text": "`origin/main` `4d32e97` (`b4cdd43c` + 2 fleet doc commits, no wave-5 port branch"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "line": 112,
+          "text": "branch-local while `origin/main` `4d32e97` (b4cdd43c + 2 fleet docs commits) retains"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "line": 214,
+          "text": "\"detail\": \"p30 tip 75e58829e1b0 ancestor of refs/remotes/origin/main 3adb269aa148: False\""
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1408,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 (host runtime app shell) is still in progress. Start now from origin/main: build the real-data boot-to"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1422,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is still in progress. Start now from origin/main: build the screen manager/navigation and evidenced sc"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1437,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is still in progress. Start now from origin/main: integrate r02 ScriptVm with condition providers and "
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1451,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and r14 are in progress in parallel. Start now from origin/main: implement the gameplay session contro"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1464,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r15 (session controller) is in progress in parallel. Start now from origin/main: implement the bar/drink/s"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1477,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 and r15 are in progress in parallel. Start now from origin/main: implement the scoring/difficulty/resu"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1490,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r15 is in progress in parallel. Start now from origin/main: implement the search-mode/collection integrati"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1505,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 is in progress in parallel. Start now from origin/main: integrate the done g04 fam runtime and x08/x09"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1567,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 is in progress in parallel. Start now from origin/main: build the settings/pause screen bindings on th"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1581,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: build the replay/regression harness around the existing do"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1595,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and r20 are in progress in parallel. Start now from origin/main: implement and test A/V scheduler inte"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1610,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: implement the PS4 DualShock 4 input integration adapter an"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1713,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: implement the PS4 application entry point and ELF cross-bu"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1726,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and s12 are in progress in parallel. Start now from origin/main: implement telemetry/boot-milestone/fa"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1740,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream s12 is in progress in parallel. Start now from origin/main: extend packaging tooling and build-ps4.yml for"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1758,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream s10 is in progress in parallel. Start now from origin/main: build the standalone dg_ps4_probe payload, off"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 16,
+          "text": "> **Task:** `q08` (agent-32) \u00b7 **Audit date:** 2026-12-29 \u00b7 **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 22,
+          "text": "This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` at `c8edad6d"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 52,
+          "text": "| Committed task reports on `origin/main` | 137 `.md` reports (plus `repo/reports/tasks/d11-timing-report.txt`) |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 78,
+          "text": "**Method.** Every board-done task report on `origin/main`, the subsystem documentation, the generated analysis/manifests, the PS4 entry/ports sources, the release sign-off table and the device helper runbook were cross-c"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 3,
+          "text": "**Snapshot:** 2026-12-30T17:15Z, `origin/main` at"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 220,
+          "text": "| P85-B13 | docs_claims | Canonical docs reconciliation branch-local; `origin/main` retains stale wave-4 claims until merge |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/architecture/av_runtime.md",
+          "line": 279,
+          "text": "`origin/main` `2a6b14b` (r24 merged): 354 Ninja edges build;"
+        },
+        {
+          "cls": "live",
+          "file": "docs/architecture/ui_text.md",
+          "line": 474,
+          "text": "against `origin/main` `e69ae67`). No UI source changes were needed beyond"
+        },
+        {
+          "cls": "live",
+          "file": "docs/assets/bundle_v2_plan.md",
+          "line": 5,
+          "text": "- Plan date: 2026-12-30; base `origin/main` commit: `3465752bcd2e667b08ffd4f3a5f4b640377ec3fc`"
+        },
+        {
+          "cls": "live",
+          "file": "docs/audio/audio_service.md",
+          "line": 482,
+          "text": "after rebasing onto `origin/main` `e40ff99` the same targets were rebuilt and"
+        },
+        {
+          "cls": "live",
+          "file": "docs/formats/localization_bundle.md",
+          "line": 291,
+          "text": "not yet on `origin/main`; until e07 lands on `main`, the branch diff against"
+        },
+        {
+          "cls": "live",
+          "file": "docs/gameplay/p06_agent50_conformance_audit.md",
+          "line": 4,
+          "text": "**Branch:** `agent-50/help-p06` (base `origin/main` `6ed57abf0df3c502e2e0d39bbe39e04c95f47ef4`)"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 3,
+          "text": "**Snapshot:** 2026-12-30T17:15Z, based on `origin/main` at"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 41,
+          "text": "| Is the wave-5 real port integrated on `main`? | **NO.** `origin/main` (`1297c60f...`) still contains the wave 1-4 prototype plus tooling. It has **139 task reports and zero `reports/tasks/p*.md`**. All 82 board-done wa"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 93,
+          "text": "### 2.1 `origin/main` and the p94 branch"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 95,
+          "text": "- `origin/main` HEAD: `1297c60f10b3fec65565cb0f0a762b38254ef6d9` (\"board: add"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 266,
+          "text": "| P85-B13 | docs_claims | OPEN_BLOCKED | Canonical docs/register reconciliation was branch-local; `origin/main` at p85 retained stale wave-4 claims | `doc_audit_agent8.json` (`d7e95b18...`), `release_gaps_wave5_agent11.j"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/packaging.md",
+          "line": 715,
+          "text": "> The detailed run below was recorded on base `origin/main` `c4f5026`. Before delivery the branch"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 3,
+          "text": "Date: 2026-12-29 (plan); reconciled 2026-12-30T17:15Z against `origin/main`"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/real_port_plan.md",
+          "line": 20,
+          "text": "- `origin/main` has **no wave-5 work merged**: 139 task reports and zero"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/release_gaps_wave5_reconciliation.md",
+          "line": 345,
+          "text": "- 0 wave-5 task branches are merged to origin/main @ b4cdd43c996259a14821763893b747446bc8d85f; all 79 done task branches and 6 claimed tasks cited here exist only on unmerged branches."
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/release_signoff.md",
+          "line": 18,
+          "text": "**No physical PS4 hardware run has been executed.** `origin/main` at"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/release_signoff.md",
+          "line": 38,
+          "text": "| `p28` real runtime wired into PS4 entry | **Claimed (agent-13, 25%), branch `agent-13/p28` @ `20ad5406c69a530dd7d48cb55086854796d623eb`; WIP, no `reports/tasks/p28.md`** | p85 audit: PS4 entry on owner branch does not "
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4/test_p95_final_gate_rerun_agent4.py",
+          "line": 210,
+          "text": "git_ok = {\"available\": True, \"main_ref\": \"origin/main\", \"main_sha\": \"e\" * 40, \"p30_sha\": M.P30_TIP_FULL, \"p30_in_main\": True, \"candidate_in_main\": True, \"candidate_head\": \"e\" * 40, \"details\": []}"
+        },
+        {
+          "cls": "live",
+          "file": "tools/assets/bundle_v2_plan.py",
+          "line": 2003,
+          "text": "a(f\"- Plan date: {plan['plan_date']}; base `origin/main` commit: `{plan['base_main_commit']}`\")"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ci/README.md",
+          "line": 243,
+          "text": "python tools/ci/audit_repo.py --ref origin/main --history-ref origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ci/README.md",
+          "line": 279,
+          "text": "run: python3 tools/ci/audit_repo.py --ref origin/main --history-ref origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ci/audit_repo.py",
+          "line": 36,
+          "text": "python tools/ci/audit_repo.py --ref origin/main --history-ref origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 515,
+          "text": "\"canonical docs/register reconciliation is branch-local; origin/main 4d32e97 \""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 525,
+          "text": "\"origin/main b4cdd43 with 0 wave-5 merges/reports and canonical updates only on \""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/device_evaluator_negatives_agent16.py",
+          "line": 826,
+          "text": "\"verified_tree\": \"origin/main 1a767a9\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/device_signoff_agent58.py",
+          "line": 1488,
+          "text": "base = _git_output([\"git\", \"merge-base\", \"HEAD\", \"origin/main\"]).strip() or head"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/doc_claim_audit_agent8.py",
+          "line": 114,
+          "text": "\"regex\": r\"Status snapshot: 2026-12-29, based on `origin/main` at commit `5409753`\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/doc_claim_audit_agent8.py",
+          "line": 195,
+          "text": "\"regex\": r\"Base tree:\\*\\* `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/host_gate_evidence_agent12.json",
+          "line": 39,
+          "text": "\"source_note\": \"built from repo C++ tree identical to origin/main b4cdd43 (worktree was on agent-12/help-p31 whose delta is analysis/reports/tools only)\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/host_gate_evidence_agent12.json",
+          "line": 167,
+          "text": "\"Real wave-5 release artifacts (runtime ELF, bundle v2, full-mode fake PKG v2) are not present on origin/main b4cdd43 nor in the candidate branches; artifact verification is S1 (agent-32/57) and p28/p30 owner scope, not "
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/host_gate_evidence_agent12.json",
+          "line": 168,
+          "text": "\"origin/main does not yet contain wave-5 task merges; candidate evidence is for the explicit merge of p77+p78+p76+p39 (ef7955f2) plus p14 separately (99ff3779), and must be re-run by the integrator/owner on the final age"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 77,
+          "text": "\"[docs_claims] canonical docs/register reconciliation is branch-local; origin/main 4d32e97 (b4cdd43c + 2 fleet doc commits) retains stale wave-4 claims\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 247,
+          "text": "for ref in (\"refs/remotes/origin/main\", \"origin/main\", \"main\"):"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 254,
+          "text": "info[\"details\"].append(\"origin/main/main ref not resolvable in this worktree\")"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 1657,
+          "text": "git_ok = {\"available\": True, \"main_ref\": \"origin/main\", \"main_sha\": \"e\" * 40, \"p30_sha\": P30_TIP_FULL, \"p30_in_main\": True, \"candidate_in_main\": True, \"candidate_head\": \"e\" * 40, \"details\": []}"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/reconcile_release_gaps_agent11.py",
+          "line": 724,
+          "text": "f\"0 wave-5 task branches are merged to origin/main @ {ev['origin_main']['head_sha']}; all {len(ev['tasks'])} done task branches and {len(ev['in_progress_tasks'])} claimed tasks cited here exist only on unmerged branches."
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/test_doc_claim_audit_agent8.py",
+          "line": 160,
+          "text": "\"> **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/test_doc_claim_audit_agent8.py",
+          "line": 399,
+          "text": "\"> **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/test_verify_p31.py",
+          "line": 113,
+          "text": "git(repo, \"update-ref\", \"refs/remotes/origin/main\", base_sha)"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/test_verify_release_gate_agent35.py",
+          "line": 29,
+          "text": "for ref in (\"origin/agent-2/p85\", \"origin/main\", \"HEAD\"):"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p29.py",
+          "line": 348,
+          "text": "rc, cnt = git_out(root, [\"rev-list\", \"--count\", \"origin/main..HEAD\"])"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p29.py",
+          "line": 351,
+          "text": "rc, names = git_out(root, [\"diff\", \"--name-only\", \"origin/main...HEAD\"])"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p31.py",
+          "line": 12,
+          "text": "1. Branch presence: ref resolves, is at least one commit ahead of origin/main,"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p31.py",
+          "line": 14,
+          "text": "older main; commits are counted from merge-base and from origin/main)."
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p31.py",
+          "line": 526,
+          "text": "ap.add_argument(\"--base\", default=\"refs/remotes/origin/main\", help=\"base ref for commit counts\")"
+        }
+      ],
+      "regex": "origin/main"
+    },
+    "oelf_8314eaeb": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "8314eaeb"
+    },
+    "pathfree_eboot_438d8177": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "438d8177"
+    },
+    "pathfree_oelf_a4e1caf3": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "a4e1caf3"
+    },
+    "pkg_c1d9a22a": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "c1d9a22a"
+    },
+    "pkg_report_sha256_label": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 8,
+        "reports": 5
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "analysis/ps4/p30_agent37_final_release_verify.json",
+          "scripts/ps4/ci/build-ps4-full-package.sh",
+          "tests/ps4/test_p30_release_verifier.py",
+          "tools/ps4/release_gate/verify_p30_release.py"
+        ],
+        "reports": [
+          "reports/evidence/p93/release_metadata/build-info.txt",
+          "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+          "reports/helpers/p85-agent-23.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "analysis/ps4/p30_agent37_final_release_verify.json",
+          "line": 570,
+          "text": "\"name\": \"build_info.pkg_report_sha256.match\","
+        },
+        {
+          "cls": "live",
+          "file": "analysis/ps4/p30_agent37_final_release_verify.json",
+          "line": 944,
+          "text": "\"pkg_report_sha256\": \"9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p93/release_metadata/build-info.txt",
+          "line": 60,
+          "text": "pkg_report_sha256=50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+          "line": 540,
+          "text": "\"name\": \"build_info.pkg_report_sha256.match\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+          "line": 884,
+          "text": "\"pkg_report_sha256\": \"50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e9d2e\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/helpers/p85-agent-23.md",
+          "line": 32,
+          "text": "- `scripts/ps4/ci/build-ps4-full-package.sh` emits `build-info.txt` keys used by the verifier (`package_mode`, `package_dry_run`, `packaging`, `report_status`, `pkg_name`, `pkg_bytes`, `pkg_sha256`, `pkg_report_sha256`=p"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/helpers/p85-agent-23.md",
+          "line": 63,
+          "text": "- `build-info.txt`: `package_mode=full`, `package_dry_run=0/false`, `packaging=ok`, `report_status=ok`, `split_release=1`, `split_chunk_bytes` matches manifest, pkg name/bytes/sha/magic match, bundle build id/manifest sh"
+        },
+        {
+          "cls": "live",
+          "file": "scripts/ps4/ci/build-ps4-full-package.sh",
+          "line": 673,
+          "text": "emit(\"pkg_report_sha256\", package.get(\"sha256\"))"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4/test_p30_release_verifier.py",
+          "line": 270,
+          "text": "\"pkg_report_sha256\": self.pkg_sha,"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p30_release.py",
+          "line": 643,
+          "text": "if \"pkg_report_sha256\" in values:"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p30_release.py",
+          "line": 644,
+          "text": "v.check(\"build_info.pkg_report_sha256.match\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p30_release.py",
+          "line": 645,
+          "text": "values.get(\"pkg_report_sha256\") == report_pkg.get(\"sha256\"),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_p30_release.py",
+          "line": 646,
+          "text": "f\"got {values.get('pkg_report_sha256')!r}, report {report_pkg.get('sha256')!r}\")"
+        }
+      ],
+      "regex": "pkg_report_sha256"
+    },
+    "runtime_engine_symbol": {
+      "counts": {
+        "analysis_evidence": 37,
+        "live": 56,
+        "reports": 96
+      },
+      "files": {
+        "analysis_evidence": [
+          "analysis/release_gate/final/components.json",
+          "analysis/release_gate/final/p28_runtime_audit.json",
+          "analysis/release_gate/final_verdict.json",
+          "analysis/release_gate/p94_p85_blocker_audit.json",
+          "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "analysis/release_gate/p95_agent4/baseline/summary.md"
+        ],
+        "live": [
+          "board/tasks.json",
+          "docs/RELEASE_NOTES.md",
+          "docs/project_status.md",
+          "docs/ps4/release_signoff.md",
+          "docs/ps4/runtime_entry_v2.md",
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_entry_flow.h",
+          "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+          "tests/ps4_app/CMakeLists.txt",
+          "tests/ps4_app/test_entry_real_flow.cpp",
+          "tests/ps4_app/test_runtime_engine.cpp",
+          "tests/ps4_app/test_runtime_entry_flow.cpp",
+          "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py"
+        ],
+        "reports": [
+          "reports/evidence/p92-agent54/final/gnm-build.log",
+          "reports/evidence/p92-agent54/final/host-ctest-full.log",
+          "reports/evidence/p92-agent54/final/host-ctest.log",
+          "reports/evidence/p92-agent54/final/source_audit.json",
+          "reports/evidence/p92/audit_source.json",
+          "reports/evidence/p92/audit_verify.json",
+          "reports/evidence/p92/p91_verify.json",
+          "reports/evidence/p93/audit_source_elfsrc.json",
+          "reports/evidence/p93/input_driven_entry_patch.diff",
+          "reports/evidence/p93/tools/apply_input_flow_patch.py",
+          "reports/helpers/p91-agent-15.md",
+          "reports/helpers/p92-agent-54.md",
+          "reports/helpers/p94-agent-25.md",
+          "reports/tasks/p28.md",
+          "reports/tasks/p85.md",
+          "reports/tasks/p91.md",
+          "reports/tasks/p92.md",
+          "reports/tasks/p94.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/components.json",
+          "line": 241,
+          "text": "\"summary\": \"Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered modules (RuntimeStateTelemetry, bcs_runtime, sc"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/components.json",
+          "line": 246,
+          "text": "\"no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/p28_runtime_audit.json",
+          "line": 13,
+          "text": "\"runtime_engine\": \"absent on owner branch\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final/p28_runtime_audit.json",
+          "line": 36,
+          "text": "\"no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final_verdict.json",
+          "line": 236,
+          "text": "\"summary\": \"Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered modules (RuntimeStateTelemetry, bcs_runtime, sc"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final_verdict.json",
+          "line": 241,
+          "text": "\"no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/final_verdict.json",
+          "line": 460,
+          "text": "\"[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 916,
+          "text": "\"closure_basis\": \"p28_runtime_audit.json records agent-16/help-p28 strict entry audit against 20ad5406: source 2/10 with host_flow_tests, real_flow_symbols gaps remain (boot/gameplay/ui/story_event), and runtime_engine a"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 932,
+          "text": "\"src/ps4_app/runtime_engine.h\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 933,
+          "text": "\"src/ps4_app/runtime_engine.cpp\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 962,
+          "text": "\"path\": \"owner_branch_modules.runtime_engine\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 1060,
+          "text": "\"blocker_text\": \"[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 1064,
+          "text": "\"closure_basis\": \"p28_runtime_audit.json: runtime_engine and docs/ps4/runtime_entry_v2.md are absent on agent-13/p28 @ 20ad5406; agent-9/help-p28 @ de2a7564 (163/163 CTest on helper host) is 'not merged by owner'; the p8"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 1098,
+          "text": "\"path\": \"owner_branch_modules.runtime_engine\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 2024,
+          "text": "\"path\": \"src/ps4_app/runtime_engine.h\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 2028,
+          "text": "\"note\": \"no runtime_engine.h on p85 candidate tree\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 2031,
+          "text": "\"path\": \"src/ps4_app/runtime_engine.cpp\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_blocker_audit.json",
+          "line": 2035,
+          "text": "\"note\": \"no runtime_engine.cpp on p85 candidate tree\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "line": 101,
+          "text": "`scene3d`, `bcs_save`, but no `runtime_engine.*`, no"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/p85.md",
+          "line": 280,
+          "text": "2. **p28 runtime (owner agent-13):** finish `agent-13/p28`: add `runtime_engine.*` and"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "line": 101,
+          "text": "`scene3d`, `bcs_save`, but no `runtime_engine.*`, no"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p85.md",
+          "line": 280,
+          "text": "2. **p28 runtime (owner agent-13):** finish `agent-13/p28`: add `runtime_engine.*` and"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "line": 162,
+          "text": "\"prior_blocker\": \"[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "line": 171,
+          "text": "\"name\": \"p28_runtime_engine_files\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "line": 173,
+          "text": "\"detail\": \"runtime_engine files: []\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "line": 382,
+          "text": "\"p28_runtime_engine_files\": {"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_blocker_closure.json",
+          "line": 384,
+          "text": "\"detail\": \"runtime_engine files: []\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 198,
+          "text": "\"[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 271,
+          "text": "\"summary\": \"Real p28 runtime integration NOT delivered on the p85 candidate tree. origin/agent-13/p28 @ 20ad5406c6 is WIP without reports/tasks/p28.md; it defines recovered modules (RuntimeStateTelemetry, bcs_runtime, sc"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 276,
+          "text": "\"no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 504,
+          "text": "\"runtime_engine_files\": [],"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 770,
+          "text": "\"prior_blocker\": \"[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 779,
+          "text": "\"name\": \"p28_runtime_engine_files\","
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 781,
+          "text": "\"detail\": \"runtime_engine files: []\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 990,
+          "text": "\"p28_runtime_engine_files\": {"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/p95_rerun_summary.json",
+          "line": 992,
+          "text": "\"detail\": \"runtime_engine files: []\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p95_agent4/baseline/summary.md",
+          "line": 51,
+          "text": "| B09 | [p28_runtime] | REMAINING | component:p28_runtime=fail; p28_runtime_engine_files=fail; p28_runtime_entry_doc=fail; p28_real_flow_test=fail | [p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on ow"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 2180,
+          "text": "\"brief\": \"WAVE 5 SPLIT SLICE (2026-12-30): former p28 full scope was split into 13 slices; this task covers ONLY RuntimeEngine core + host real-flow integration. Implement runtime_engine.* and recovered runtime orchestra"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 2181,
+          "text": "\"acceptance\": \"runtime_engine.* exists and drives recovered runtime flow; agent-9 host real-flow tests integrated and passing on host (exact build+ctest log); strict audit real-flow symbols covered; remaining runtime gap"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 2939,
+          "text": "\"brief\": \"WAVE 5 SPLIT SLICE from former p28: replace Ps4RuntimePorts service shell/black-frame loop in src/ps4_app/ps4_entry.cpp + runtime ports with the real runtime flow (boot\u2192title\u2192menu\u2192bar\u2192search\u2192result\u2192pause/settin"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_NOTES.md",
+          "line": 216,
+          "text": "| P85-B09 | p28_runtime | No `runtime_engine.*` / `docs/ps4/runtime_entry_v2.md` on owner branch |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 262,
+          "text": "| P85-B09 | p28_runtime | OPEN_BLOCKED | No `runtime_engine.*` or `docs/ps4/runtime_entry_v2.md` on owner branch; agent-9 host test only on `agent-9/help-p28` | `p28_runtime_audit.json` (`36b3900a...`), `branch_heads.jso"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/release_signoff.md",
+          "line": 38,
+          "text": "| `p28` real runtime wired into PS4 entry | **Claimed (agent-13, 25%), branch `agent-13/p28` @ `20ad5406c69a530dd7d48cb55086854796d623eb`; WIP, no `reports/tasks/p28.md`** | p85 audit: PS4 entry on owner branch does not "
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/runtime_entry_v2.md",
+          "line": 20,
+          "text": "(`src/ps4_app/runtime_engine.{h,cpp}`) over the recovered boot slice, UI"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/runtime_entry_v2.md",
+          "line": 164,
+          "text": "`dg_ps4_runtime_engine_tests`, `dg_ps4_runtime_real_flow_tests`,"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/gnm-build.log",
+          "line": 489,
+          "text": "[233/235] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/host-ctest-full.log",
+          "line": 408,
+          "text": "Start 180: dg_ps4_runtime_engine_tests"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/host-ctest-full.log",
+          "line": 409,
+          "text": "180/189 Test #180: dg_ps4_runtime_engine_tests ......................................   Passed    0.54 sec"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/host-ctest.log",
+          "line": 358,
+          "text": "Start 179: dg_ps4_runtime_engine_tests"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/host-ctest.log",
+          "line": 359,
+          "text": "179/188 Test #179: dg_ps4_runtime_engine_tests ......................................   Passed    0.57 sec"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 10,
+          "text": "\"detail\": \"hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine,stateTelemetry\""
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 50,
+          "text": "\"detail\": \"real_test_sources=test_entry_real_flow.cpp,test_runtime_engine.cpp,test_runtime_real_flow.cpp registered=test_entry_real_flow.cpp,test_runtime_engine.cpp,test_runtime_real_flow.cpp\""
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 68,
+          "text": "\"runtime_engine.cpp\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 69,
+          "text": "\"runtime_engine.h\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 83,
+          "text": "\"runtime_engine.cpp\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 84,
+          "text": "\"runtime_engine.h\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 95,
+          "text": "\"runtime_engine\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 135,
+          "text": "\"runtime_engine\""
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92-agent54/final/source_audit.json",
+          "line": 206,
+          "text": "\"test_runtime_engine.cpp\","
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p92/audit_source.json",
+          "line": 10,
+          "text": "\"detail\": \"hooks=RuntimeEngine,RuntimeFlowState,attachTelemetry,finishStateTelemetry,identifier:*Engine*,overlay_callback,runtime_engine\""
+        },
+        {
+          "cls": "live",
+          "file": "src/ps4_app/CMakeLists.txt",
+          "line": 10,
+          "text": "runtime_engine.cpp"
+        },
+        {
+          "cls": "live",
+          "file": "src/ps4_app/ps4_entry.cpp",
+          "line": 49,
+          "text": "#include \"ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "src/ps4_app/runtime_engine.cpp",
+          "line": 6,
+          "text": "#include \"ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "src/ps4_app/runtime_entry_flow.h",
+          "line": 21,
+          "text": "#include \"ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+          "line": 102,
+          "text": "\"p28\": {\"checks\": [{\"id\": \"runtime_engine_sources\", \"ok\": False, \"detail\": \"absent\"}],"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+          "line": 103,
+          "text": "\"blockers\": [\"runtime_engine_sources: absent\"], \"status\": \"BLOCKED\"},"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4/test_p95_refresh_final_evidence_agent4.py",
+          "line": 159,
+          "text": "\"checks\": [{\"id\": \"runtime_engine_sources\", \"ok\": True, \"detail\": \"present\"}],"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 72,
+          "text": "add_executable(dg_ps4_runtime_engine_tests test_runtime_engine.cpp)"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 73,
+          "text": "target_link_libraries(dg_ps4_runtime_engine_tests PRIVATE"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 78,
+          "text": "target_compile_features(dg_ps4_runtime_engine_tests PRIVATE cxx_std_17)"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 79,
+          "text": "set_target_properties(dg_ps4_runtime_engine_tests PROPERTIES CXX_EXTENSIONS OFF)"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 80,
+          "text": "target_compile_definitions(dg_ps4_runtime_engine_tests PRIVATE"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 84,
+          "text": "target_compile_options(dg_ps4_runtime_engine_tests PRIVATE /W4 /utf-8)"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 86,
+          "text": "target_compile_options(dg_ps4_runtime_engine_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/CMakeLists.txt",
+          "line": 89,
+          "text": "add_test(NAME dg_ps4_runtime_engine_tests COMMAND dg_ps4_runtime_engine_tests)"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_entry_real_flow.cpp",
+          "line": 29,
+          "text": "#include \"ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "line": 2,
+          "text": "// (src/ps4_app/runtime_engine.{h,cpp})."
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "line": 14,
+          "text": "#include \"ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "line": 86,
+          "text": "std::filesystem::temp_directory_path() / \"dg_p28_runtime_engine_tests\";"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "line": 268,
+          "text": "std::printf(\"dg_ps4_runtime_engine_tests: PASS\\n\");"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_runtime_engine.cpp",
+          "line": 271,
+          "text": "std::printf(\"dg_ps4_runtime_engine_tests: %d failure(s)\\n\", g_failures);"
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4_app/test_runtime_entry_flow.cpp",
+          "line": 33,
+          "text": "#include \"ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 135,
+          "text": "(\"src/ps4_app/runtime_engine.h\", False, \"no runtime_engine.h on p85 candidate tree\"),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 136,
+          "text": "(\"src/ps4_app/runtime_engine.cpp\", False, \"no runtime_engine.cpp on p85 candidate tree\"),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 359,
+          "text": "\"tree_refs\": [\"src/ps4_app/runtime_engine.h\", \"src/ps4_app/runtime_engine.cpp\"],"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 363,
+          "text": "\"(boot/gameplay/ui/story_event), and runtime_engine absent on owner branch. OPEN until \""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 370,
+          "text": "(P28, [\"owner_branch_modules\", \"runtime_engine\"], \"eq\", \"absent on owner branch\"),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 408,
+          "text": "\"no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test \""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 419,
+          "text": "\"p28_runtime_audit.json: runtime_engine and docs/ps4/runtime_entry_v2.md are absent on \""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/audit_p85_blockers_agent25.py",
+          "line": 425,
+          "text": "(P28, [\"owner_branch_modules\", \"runtime_engine\"], \"eq\", \"absent on owner branch\"),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 73,
+          "text": "\"[p28_runtime] no runtime_engine.* or docs/ps4/runtime_entry_v2.md on owner branch; agent-9 host test exists only on agent-9/help-p28 and is not integrated\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 92,
+          "text": "(\"B09\", \"p28_runtime\", [\"component:p28_runtime\", \"p28_runtime_engine_files\", \"p28_runtime_entry_doc\", \"p28_real_flow_test\"]),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 577,
+          "text": "\"runtime_engine_files\": [],"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 602,
+          "text": "for p in sorted(src.rglob(\"runtime_engine.*\")):"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 604,
+          "text": "res[\"runtime_engine_files\"].append(p.relative_to(root).as_posix())"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 816,
+          "text": "eng = p28_scan[\"runtime_engine_files\"]"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 819,
+          "text": "checks[\"p28_runtime_engine_files\"] = {"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 821,
+          "text": "\"detail\": f\"runtime_engine files: {eng}\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 1108,
+          "text": "for nm in (\"p28_report\", \"p28_modules\", \"p28_runtime_engine_files\", \"p28_runtime_entry_doc\", \"p28_real_flow_test\", \"p28_entry_wired\"):"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 1551,
+          "text": "\"src/ps4_app/runtime_engine.h\": \"class RuntimeEngine;\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_final_gate_rerun_agent4.py",
+          "line": 1552,
+          "text": "\"src/ps4_app/runtime_engine.cpp\": \"RuntimeEngine::RuntimeEngine() {}\","
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 767,
+          "text": "engine_h = root / \"src/ps4_app/runtime_engine.h\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 768,
+          "text": "engine_cpp = root / \"src/ps4_app/runtime_engine.cpp\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 769,
+          "text": "add(\"runtime_engine_sources\", engine_h.is_file() and engine_cpp.is_file(),"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 770,
+          "text": "f\"runtime_engine.h={engine_h.is_file()} runtime_engine.cpp={engine_cpp.is_file()}\")"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 771,
+          "text": "add(\"entry_references_runtime_engine\", \"RuntimeEngine\" in entry_text,"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 779,
+          "text": "t_engine = root / \"tests/ps4_app/test_runtime_engine.cpp\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py",
+          "line": 782,
+          "text": "f\"test_runtime_engine.cpp={t_engine.is_file()} test_runtime_real_flow.cpp={t_flow.is_file()}\")"
+        }
+      ],
+      "regex": "runtime_engine"
+    },
+    "stale_manifest_1df0c144": {
+      "counts": {
+        "analysis_evidence": 2,
+        "live": 19,
+        "reports": 12
+      },
+      "files": {
+        "analysis_evidence": [
+          "analysis/release_gate/p94_p85_snapshot/p30.md",
+          "analysis/release_gate/p94_p85_snapshot/reports/tasks/p30.md"
+        ],
+        "live": [
+          "analysis/parity/p20_av_cue_table.json",
+          "analysis/perf/memory_footprint_model.json",
+          "analysis/perf/memory_footprint_model.md",
+          "analysis/perf/p34_agent34_resolution_budget.json",
+          "analysis/rev/av_cue_functions.json",
+          "docs/architecture/video_runtime.md",
+          "docs/gameplay/av_cues_recovered.md",
+          "docs/ps4/movie_preparation.md",
+          "docs/ps4/performance_baselines.md",
+          "docs/rev/av_cue_dossier.md",
+          "tests/assets/test_build_movie_pack.py",
+          "tests/runtime/runtime_tests.cpp",
+          "tools/ps4/release_gate/verify_live_release_agent51.py",
+          "tools/ps4/release_gate/verify_live_release_v21_agent51.py"
+        ],
+        "reports": [
+          "reports/tasks/e10.md",
+          "reports/tasks/p30.md",
+          "reports/tasks/r11.md",
+          "reports/tasks/r21.md",
+          "reports/tasks/x10.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "analysis/parity/p20_av_cue_table.json",
+          "line": 1,
+          "text": "{\"counts\":{\"entries\":109,\"play_bgm\":27,\"play_se\":82,\"scripts\":50},\"generator\":\"tools/parity/p20_build_av_cue_table.py\",\"generator_version\":\"1.0.0\",\"schema\":\"dgps4.p20-av-cue-table/1\",\"scripts\":{\"CS_Battle_Draw\":[{\"action"
+        },
+        {
+          "cls": "live",
+          "file": "analysis/perf/memory_footprint_model.json",
+          "line": 556,
+          "text": "\"sha256\": \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "live",
+          "file": "analysis/perf/memory_footprint_model.md",
+          "line": 15,
+          "text": "| `analysis/video/prepared_movies_manifest.json` | 165744 | `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab` |"
+        },
+        {
+          "cls": "live",
+          "file": "analysis/perf/p34_agent34_resolution_budget.json",
+          "line": 6004,
+          "text": "\"sha256\": \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/p30.md",
+          "line": 25,
+          "text": "- Staged inner-PFS layout: 108 staged entries (96 assets = manifest + 10 packs + 85 loose videos, 6 extras = 5 `.sb` shaders + `assets/prepared_movies_manifest.json` 165,744 B `1df0c14414401366c59c44a4c5a43f14fa69e60f957"
+        },
+        {
+          "cls": "analysis_evidence",
+          "file": "analysis/release_gate/p94_p85_snapshot/reports/tasks/p30.md",
+          "line": 25,
+          "text": "- Staged inner-PFS layout: 108 staged entries (96 assets = manifest + 10 packs + 85 loose videos, 6 extras = 5 `.sb` shaders + `assets/prepared_movies_manifest.json` 165,744 B `1df0c14414401366c59c44a4c5a43f14fa69e60f957"
+        },
+        {
+          "cls": "live",
+          "file": "analysis/rev/av_cue_functions.json",
+          "line": 114076,
+          "text": "\"sha256\": \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "live",
+          "file": "docs/architecture/video_runtime.md",
+          "line": 51,
+          "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`."
+        },
+        {
+          "cls": "live",
+          "file": "docs/gameplay/av_cues_recovered.md",
+          "line": 63,
+          "text": "| `analysis/video/prepared_movies_manifest.json` | 165744 | `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab` |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 88,
+          "text": "| Manifest bytes / SHA-256 | 165,744 / `1df0c144...a7fab` | 180,483 / `5ffc4d59...db92b` (temp run) |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 124,
+          "text": "`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`):"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 286,
+          "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 356,
+          "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/performance_baselines.md",
+          "line": 256,
+          "text": "| `analysis/video/prepared_movies_manifest.json` | 165,744 | `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab` |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/rev/av_cue_dossier.md",
+          "line": 47,
+          "text": "| analysis/video/prepared_movies_manifest.json | 165744 | 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab |"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/e10.md",
+          "line": 91,
+          "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`,"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/e10.md",
+          "line": 132,
+          "text": "manifest=C:\\dgps4-a3\\repo\\analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/e10.md",
+          "line": 139,
+          "text": "`manifest: 165744 bytes sha256=1df0c144... policy=action pack_digest=0ad3fad8...`;"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/p30.md",
+          "line": 25,
+          "text": "- Staged inner-PFS layout: 108 staged entries (96 assets = manifest + 10 packs + 85 loose videos, 6 extras = 5 `.sb` shaders + `assets/prepared_movies_manifest.json` 165,744 B `1df0c14414401366c59c44a4c5a43f14fa69e60f957"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r11.md",
+          "line": 191,
+          "text": "prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r11.md",
+          "line": 231,
+          "text": "sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`."
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r21.md",
+          "line": 32,
+          "text": "`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`,"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r21.md",
+          "line": 136,
+          "text": "prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r21.md",
+          "line": 167,
+          "text": "5. **Manifest hash check:** `Get-FileHash` reported `1df0c144...dea7fab`"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/x10.md",
+          "line": 20,
+          "text": "`analysis/video/prepared_movies_manifest.json` (SHA-256 `1df0c144...a7fab`) was"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/x10.md",
+          "line": 132,
+          "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`),"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/x10.md",
+          "line": 162,
+          "text": "165,744 SHA-256 `1df0c144...a7fab`, fragment bytes 57,973 SHA-256"
+        },
+        {
+          "cls": "live",
+          "file": "tests/assets/test_build_movie_pack.py",
+          "line": 46,
+          "text": "PINNED_MANIFEST_SHA256 = \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "live",
+          "file": "tests/runtime/runtime_tests.cpp",
+          "line": 79,
+          "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+        },
+        {
+          "cls": "live",
+          "file": "tests/runtime/runtime_tests.cpp",
+          "line": 102,
+          "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+        },
+        {
+          "cls": "live",
+          "file": "tests/runtime/runtime_tests.cpp",
+          "line": 1049,
+          "text": "<< \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_live_release_agent51.py",
+          "line": 674,
+          "text": "and staging_map.get(\"assets/prepared_movies_manifest.json\", {}).get(\"sha256\") == \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_live_release_v21_agent51.py",
+          "line": 420,
+          "text": "(\"assets/prepared_movies_manifest.json\", \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\"),"
+        }
+      ],
+      "regex": "1df0c144"
+    },
+    "tag_35e15dee": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "35e15dee"
+    },
+    "v21_tag_claim": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 4,
+        "reports": 3
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "tests/ps4/test_live_release_v21_verifier_agent51.py",
+          "tools/ps4/release_gate/verify_live_release_v21_agent51.py"
+        ],
+        "reports": [
+          "reports/evidence/p93/tools/make_expectation_v21.py",
+          "reports/evidence/p93/tools/make_release_body_v21.py",
+          "reports/helpers/p85-agent-51.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p93/tools/make_expectation_v21.py",
+          "line": 30,
+          "text": "ap.add_argument(\"--tag\", default=\"ps4-fake-pkg-v2.1\")"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/evidence/p93/tools/make_release_body_v21.py",
+          "line": 2,
+          "text": "\"\"\"Generate the GitHub release body for ps4-fake-pkg-v2.1 from measured artifacts.\"\"\""
+        },
+        {
+          "cls": "reports",
+          "file": "reports/helpers/p85-agent-51.md",
+          "line": 58,
+          "text": "- Required next step (v2.1 repack): merge `origin/agent-18/p29` + `origin/agent-13/p28` (once report/owner done) with the p21 GNM-ON tooling; run `bash scripts/ps4/ci/build-ps4-runtime.sh` to produce the final ELF + 5 `."
+        },
+        {
+          "cls": "live",
+          "file": "tests/ps4/test_live_release_v21_verifier_agent51.py",
+          "line": 28,
+          "text": "TAG = \"ps4-fake-pkg-v2.1\""
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_live_release_v21_agent51.py",
+          "line": 2,
+          "text": "\"\"\"Live-release verification for ps4-fake-pkg-v2.1 (p93, agent-51)."
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_live_release_v21_agent51.py",
+          "line": 55,
+          "text": "if not isinstance(tag, str) or not tag.startswith(\"ps4-fake-pkg-v2.1\"):"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ps4/release_gate/verify_live_release_v21_agent51.py",
+          "line": 56,
+          "text": "errs.append(f\"tag must be ps4-fake-pkg-v2.1*: {tag!r}\")"
+        }
+      ],
+      "regex": "ps4-fake-pkg-v2\\.1"
+    }
+  },
+  "schema": "dgps4.fix11.agent60.pin_scan.v1",
+  "worktree": "C:\\dgps4-a60\\work\\fix11-a60\\wt-5ad"
+}

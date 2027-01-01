@@ -1,0 +1,107 @@
+{
+  "checks": {
+    "extracted_manifest_sha": {
+      "bytes": 401626,
+      "ok": true,
+      "sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    },
+    "font_inventory_matches_original_extraction": {
+      "bad": [],
+      "comparable": 50,
+      "matched": 50,
+      "ok": true
+    },
+    "original_exe_hash": {
+      "bytes": 151393064,
+      "ok": true,
+      "pinned": "9c657b78... / 151393064 B (original exe cite)",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "original_mp4_carve_85": {
+      "bad": [],
+      "expected_total": 484012981,
+      "manifest_videos": 85,
+      "matched": 85,
+      "mismatched": 0,
+      "ok": true,
+      "overlaps": 0,
+      "total_bytes": 484012981
+    },
+    "original_pak_matches_committed_source": {
+      "bytes": 592471391,
+      "ok": true,
+      "pinned": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "pkg_font_pages_equal_manifest": {
+      "bad": [],
+      "expected_total": 49283072,
+      "manifest_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+      "matched": 47,
+      "ok": true,
+      "total": 47,
+      "total_bytes": 49283072
+    },
+    "pkg_manifest_copies_370f53cf": {
+      "copies": {
+        "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "ok": true
+    },
+    "pkg_movies_equal_uniform720_outputs": {
+      "bad": [],
+      "expected_total": 118386369,
+      "matched": 85,
+      "ok": true,
+      "outputs": 85,
+      "total_bytes": 118386369
+    },
+    "pkg_shaders_equal_p92_manifest": {
+      "bad": [],
+      "manifest_bytes": 2954,
+      "manifest_git_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "matched": 7,
+      "ok": true,
+      "total": 7
+    },
+    "staged_analysis_data_committed_at_ref": {
+      "absent_generated_font_pages": 47,
+      "absent_sample": [],
+      "absent_unexpected": 0,
+      "identical": 180,
+      "ok": true,
+      "staged": 227,
+      "stale": 0,
+      "stale_sample": []
+    },
+    "uniform720_inputs_equal_original_carves": {
+      "bad": [],
+      "inputs": 85,
+      "matched": 85,
+      "ok": true
+    },
+    "uniform720_manifest_pin": {
+      "actions": {
+        "transcode": 85
+      },
+      "bytes": 292017,
+      "ok": true,
+      "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "policy": "uniform720",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "source_manifest_sha": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    }
+  },
+  "ok": true,
+  "schema": "dgps4.fix11.agent60.original_chain.v1",
+  "staged_analysis_data": {
+    "absent_from_git": [],
+    "absent_from_git_generated_font_pages": 47,
+    "git_ref": "HEAD",
+    "identical_to_git": 180,
+    "staged_total": 227,
+    "stale_vs_git": []
+  }
+}

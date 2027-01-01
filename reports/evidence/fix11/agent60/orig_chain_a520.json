@@ -1,0 +1,361 @@
+{
+  "checks": {
+    "extracted_manifest_sha": {
+      "bytes": 401626,
+      "ok": true,
+      "sha256": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    },
+    "font_inventory_matches_original_extraction": {
+      "bad": [],
+      "comparable": 50,
+      "matched": 50,
+      "ok": true
+    },
+    "original_exe_hash": {
+      "bytes": 151393064,
+      "ok": true,
+      "pinned": "9c657b78... / 151393064 B (original exe cite)",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "original_mp4_carve_85": {
+      "bad": [],
+      "expected_total": 484012981,
+      "manifest_videos": 85,
+      "matched": 85,
+      "mismatched": 0,
+      "ok": true,
+      "overlaps": 0,
+      "total_bytes": 484012981
+    },
+    "original_pak_matches_committed_source": {
+      "bytes": 592471391,
+      "ok": true,
+      "pinned": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb",
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    },
+    "pkg_font_pages_equal_manifest": {
+      "bad": [],
+      "expected_total": 49283072,
+      "manifest_sha256": "85f200d7a74f738e80521fa01b5c737e90313b645600d1e8cbf8f94a0a818a7f",
+      "matched": 47,
+      "ok": true,
+      "total": 47,
+      "total_bytes": 49283072
+    },
+    "pkg_manifest_copies_370f53cf": {
+      "copies": {
+        "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+        "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "ok": true
+    },
+    "pkg_movies_equal_uniform720_outputs": {
+      "bad": [],
+      "expected_total": 118386369,
+      "matched": 85,
+      "ok": true,
+      "outputs": 85,
+      "total_bytes": 118386369
+    },
+    "pkg_shaders_equal_p92_manifest": {
+      "bad": [],
+      "manifest_bytes": 2954,
+      "manifest_git_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "matched": 7,
+      "ok": true,
+      "total": 7
+    },
+    "staged_analysis_data_committed_at_ref": {
+      "absent_generated_font_pages": 47,
+      "absent_sample": [],
+      "absent_unexpected": 0,
+      "identical": 154,
+      "ok": false,
+      "staged": 227,
+      "stale": 26,
+      "stale_sample": [
+        {
+          "git_bytes": 165744,
+          "git_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "path": "analysis/video/prepared_movies_manifest.json",
+          "staged_bytes": 292017,
+          "staged_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+        },
+        {
+          "git_bytes": 450339,
+          "git_sha256": "d820d367651c8b48e87d5490a348012c2bcd676b7474bf398209fe4da7f10f03",
+          "path": "data/gameplay/asset_census.json",
+          "staged_bytes": 450339,
+          "staged_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5"
+        },
+        {
+          "git_bytes": 578734,
+          "git_sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+          "path": "data/gameplay/audio_metadata.json",
+          "staged_bytes": 578734,
+          "staged_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+        },
+        {
+          "git_bytes": 5404,
+          "git_sha256": "6aff4d195c52da6c9f4acfe831de08839cbaffcef4cc3dc67896c9b5013b7ac0",
+          "path": "data/gameplay/bar_rules.json",
+          "staged_bytes": 5404,
+          "staged_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e"
+        },
+        {
+          "git_bytes": 1506,
+          "git_sha256": "6dd580ea00a184f08c597c9ae061443936633036cc64c6ef06033b524a364b13",
+          "path": "data/gameplay/chobi_assets.json",
+          "staged_bytes": 1506,
+          "staged_sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db"
+        },
+        {
+          "git_bytes": 8675,
+          "git_sha256": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77",
+          "path": "data/gameplay/config.json",
+          "staged_bytes": 8675,
+          "staged_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019"
+        },
+        {
+          "git_bytes": 4320,
+          "git_sha256": "5aeab4cc6b004861b7a99cd1cd9ad1adde5e289d19758f0bba68ae94e258dc68",
+          "path": "data/gameplay/curves.json",
+          "staged_bytes": 4320,
+          "staged_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3"
+        },
+        {
+          "git_bytes": 1624,
+          "git_sha256": "4235a0908931cb46c23fa70c31dccb985200c1a9478e0ea82d86d53cba746a9d",
+          "path": "data/gameplay/decks.json",
+          "staged_bytes": 1624,
+          "staged_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b"
+        },
+        {
+          "git_bytes": 142805,
+          "git_sha256": "53eb49515c208fa2303df89abd03228bf1c7ae6e31fa1da1da8f5a798eea993c",
+          "path": "data/gameplay/diagnostics.json",
+          "staged_bytes": 142805,
+          "staged_sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b"
+        },
+        {
+          "git_bytes": 9456,
+          "git_sha256": "74ac566c4dfbe72fbf27ddc221b168359735837d934b905aa46b3b7382f591ef",
+          "path": "data/gameplay/drinks.json",
+          "staged_bytes": 9456,
+          "staged_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821"
+        }
+      ]
+    },
+    "uniform720_inputs_equal_original_carves": {
+      "bad": [],
+      "inputs": 85,
+      "matched": 85,
+      "ok": true
+    },
+    "uniform720_manifest_pin": {
+      "actions": {
+        "transcode": 85
+      },
+      "bytes": 292017,
+      "ok": true,
+      "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "policy": "uniform720",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "source_manifest_sha": "5a3c8e2bcfc87cea16d02f59fcb49260259365f12ca03a1c0518b3669f0f7a9b"
+    }
+  },
+  "ok": false,
+  "schema": "dgps4.fix11.agent60.original_chain.v1",
+  "staged_analysis_data": {
+    "absent_from_git": [],
+    "absent_from_git_generated_font_pages": 47,
+    "git_ref": "HEAD",
+    "identical_to_git": 154,
+    "staged_total": 227,
+    "stale_vs_git": [
+      {
+        "git_bytes": 165744,
+        "git_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+        "path": "analysis/video/prepared_movies_manifest.json",
+        "staged_bytes": 292017,
+        "staged_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      {
+        "git_bytes": 450339,
+        "git_sha256": "d820d367651c8b48e87d5490a348012c2bcd676b7474bf398209fe4da7f10f03",
+        "path": "data/gameplay/asset_census.json",
+        "staged_bytes": 450339,
+        "staged_sha256": "d6cd968f5fc1ce3d3158471839102b168967577a2a1a1f6697e2fada2f8bdae5"
+      },
+      {
+        "git_bytes": 578734,
+        "git_sha256": "3a7a1f46c01b20ee329ab88c771cc4e404c0a2a6978f2452b3eec9afe22bd83c",
+        "path": "data/gameplay/audio_metadata.json",
+        "staged_bytes": 578734,
+        "staged_sha256": "c2f3c9e6a9a647e5638ac1735ddf2a022c8f66657a8ee69853f519ef51ba38a2"
+      },
+      {
+        "git_bytes": 5404,
+        "git_sha256": "6aff4d195c52da6c9f4acfe831de08839cbaffcef4cc3dc67896c9b5013b7ac0",
+        "path": "data/gameplay/bar_rules.json",
+        "staged_bytes": 5404,
+        "staged_sha256": "d2aca2308614e02492b70e1f1d53db882273270802b92a0df1170df90355061e"
+      },
+      {
+        "git_bytes": 1506,
+        "git_sha256": "6dd580ea00a184f08c597c9ae061443936633036cc64c6ef06033b524a364b13",
+        "path": "data/gameplay/chobi_assets.json",
+        "staged_bytes": 1506,
+        "staged_sha256": "c9e5d0a2da09c11a5ec6b3417b85f1984a6a83602879df1a6216ded3435c73db"
+      },
+      {
+        "git_bytes": 8675,
+        "git_sha256": "175e363cd5b400238541768d7fdf9dc1b847139612b8efeebd14b5497d196f77",
+        "path": "data/gameplay/config.json",
+        "staged_bytes": 8675,
+        "staged_sha256": "6e3e8cdd3e1d62ce2f79d9c229f50eaa1f0985d52f7968623a808b4eac521019"
+      },
+      {
+        "git_bytes": 4320,
+        "git_sha256": "5aeab4cc6b004861b7a99cd1cd9ad1adde5e289d19758f0bba68ae94e258dc68",
+        "path": "data/gameplay/curves.json",
+        "staged_bytes": 4320,
+        "staged_sha256": "7e9109bc5a215ce52e22dcac87064a85ca24f82c22f9cc3b22f83689ac86abf3"
+      },
+      {
+        "git_bytes": 1624,
+        "git_sha256": "4235a0908931cb46c23fa70c31dccb985200c1a9478e0ea82d86d53cba746a9d",
+        "path": "data/gameplay/decks.json",
+        "staged_bytes": 1624,
+        "staged_sha256": "606a3be3e3055ca57e69fb6a9e1d865fdae2fd7d5d8bcba1ee66a96af439e30b"
+      },
+      {
+        "git_bytes": 142805,
+        "git_sha256": "53eb49515c208fa2303df89abd03228bf1c7ae6e31fa1da1da8f5a798eea993c",
+        "path": "data/gameplay/diagnostics.json",
+        "staged_bytes": 142805,
+        "staged_sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b"
+      },
+      {
+        "git_bytes": 9456,
+        "git_sha256": "74ac566c4dfbe72fbf27ddc221b168359735837d934b905aa46b3b7382f591ef",
+        "path": "data/gameplay/drinks.json",
+        "staged_bytes": 9456,
+        "staged_sha256": "597694c3f56fd0c8ee02516890844204175fb85cfc4a7db3614a7f7418baf821"
+      },
+      {
+        "git_bytes": 67610,
+        "git_sha256": "36dde1345a0e6d7804ed42e747b7de2383e4443e6b6645fc20072ce719bd49a5",
+        "path": "data/gameplay/fam_animations.json",
+        "staged_bytes": 67610,
+        "staged_sha256": "ac551a13b054b918d30c05162bed8e561a2fc45a2d2bcd1609d2fb91f3e9fdc2"
+      },
+      {
+        "git_bytes": 13822,
+        "git_sha256": "04f2f4088a92c7c5a173cf065bf22918a3d4d0ac8063ef726cd8bf276beb2229",
+        "path": "data/gameplay/fam_mouth_table.json",
+        "staged_bytes": 13822,
+        "staged_sha256": "7adb5747c8fd1989f803cbcaf15a2abe0a70d5dabb0d93de3da47233f8baa20c"
+      },
+      {
+        "git_bytes": 30122,
+        "git_sha256": "debe67f115d1c5cb738c7dd8c6730e3b79c8945dea39db61f287e0e64d235e6d",
+        "path": "data/gameplay/fam_rules.json",
+        "staged_bytes": 30122,
+        "staged_sha256": "8f66b12ccbd21f9230068e0db96036a62b0cdab409545e7088b668d44911e8a9"
+      },
+      {
+        "git_bytes": 13794,
+        "git_sha256": "ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb",
+        "path": "data/gameplay/index.json",
+        "staged_bytes": 13794,
+        "staged_sha256": "7599992a0de8129b9009191c5d107bb824410f89f42651c2ba57e0ac7ed55686"
+      },
+      {
+        "git_bytes": 2491,
+        "git_sha256": "0fd9d2ef710c2806582e3f2f3d6e5fa9b0975a2a2f32c853d6ea0819f9a9d831",
+        "path": "data/gameplay/level_looks.json",
+        "staged_bytes": 2491,
+        "staged_sha256": "84ecc5dbd6f5c38e9c1d93de1dc1ca6cf6f69addcbb2add019b009f404a9f215"
+      },
+      {
+        "git_bytes": 31352,
+        "git_sha256": "51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e",
+        "path": "data/gameplay/levels.json",
+        "staged_bytes": 31352,
+        "staged_sha256": "a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"
+      },
+      {
+        "git_bytes": 101397,
+        "git_sha256": "1aec737600fa8c6d374f23cc4cfac3292c941c1f954d89098815d329e9759fdf",
+        "path": "data/gameplay/localization_keys.json",
+        "staged_bytes": 101397,
+        "staged_sha256": "b08ac7f84d97e58056e6687636737f65c7e57269b30902742f3fecdb5b003714"
+      },
+      {
+        "git_bytes": 1004,
+        "git_sha256": "a4a01fff123bf6644fe1e8349cfc2791379131f7455b2d0f6cbfff45aae1a482",
+        "path": "data/gameplay/nega_pulse.json",
+        "staged_bytes": 1004,
+        "staged_sha256": "dfc98491999212e4886f12fbfc62912a3a1265bbcd376d30766760d1ca87bfbe"
+      },
+      {
+        "git_bytes": 4235,
+        "git_sha256": "128103c91b5f4e9450a6f858da82164295a06af2b65ddd7378f93b7613c4d884",
+        "path": "data/gameplay/scoring.json",
+        "staged_bytes": 4235,
+        "staged_sha256": "5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea"
+      },
+      {
+        "git_bytes": 379214,
+        "git_sha256": "d61284d3809d052d57c6eeac11cf62a8cdd6a7a4fc97e0c2e18a59dbc135c6f3",
+        "path": "data/gameplay/script_metadata.json",
+        "staged_bytes": 379214,
+        "staged_sha256": "95829a6a84a36672ce5fd2f5fe4c0e33a3750c9f33b40fbca0d7ca54f82ef21b"
+      },
+      {
+        "git_bytes": 13958,
+        "git_sha256": "89096382f248bb7c0df4d7cb0c6f7d52cfd801fc7dd6d822685c70f1bc66169b",
+        "path": "data/gameplay/search_mode.json",
+        "staged_bytes": 13958,
+        "staged_sha256": "ead5c46df23b6f9ff9e9a4ef10887ec0450b598f65bf117b93b20f608e7449bd"
+      },
+      {
+        "git_bytes": 55156,
+        "git_sha256": "88aff2304b2a3ae2a0506b6016aa5c9295ffa22eeb9f6c6728830f33c1cdb1c3",
+        "path": "data/gameplay/skill_items.json",
+        "staged_bytes": 55156,
+        "staged_sha256": "d50503484e060094f6188b1bed39f99c510de87b328f9321218a6af2e42d78b2"
+      },
+      {
+        "git_bytes": 72380,
+        "git_sha256": "d31ebaa49c56775cb40f829901070149d5d734b78b9d3df963f99b5baba7af6c",
+        "path": "data/gameplay/souls.json",
+        "staged_bytes": 72380,
+        "staged_sha256": "4f308eaf0b5e4bb79f86c37ae8895904c4897029e5272cdec61d5de090a75ed6"
+      },
+      {
+        "git_bytes": 1500726,
+        "git_sha256": "fdbfbb21c193823472b4d1da4310ccfa7744bb2154ffcdcc882b3ecec7f5600c",
+        "path": "data/gameplay/text.json",
+        "staged_bytes": 1500726,
+        "staged_sha256": "10ef04679e05efc51d7cfcd814fd539b1264a37bc20f264367833fcb8cbdbd5f"
+      },
+      {
+        "git_bytes": 4329,
+        "git_sha256": "b956e03678abd9db34e8e616e4721b3a389f1dced147d6237097db6110645b96",
+        "path": "data/gameplay/tips.json",
+        "staged_bytes": 4329,
+        "staged_sha256": "4e5f9be80fabcfb77a01d2ac971bf5f6906760b7b17c65616175fea5df82df2d"
+      },
+      {
+        "git_bytes": 151490,
+        "git_sha256": "771fc0a21af286fcd7bd89533491a0f6d4fa25c62cbebc11d2e463f3b3af32cf",
+        "path": "data/gameplay/ui_metadata.json",
+        "staged_bytes": 151490,
+        "staged_sha256": "e6cafada3073ec2f10d87eb44ec40f448ca2cab23343ecb102de04e484a4f862"
+      }
+    ]
+  }
+}

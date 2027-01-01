@@ -1,0 +1,73 @@
+test_faststart_and_ctts_detection (tests.assets.test_build_movie_pack.BoxScanTest.test_faststart_and_ctts_detection) ... ok
+test_truncated_and_invalid_boxes_report_error (tests.assets.test_build_movie_pack.BoxScanTest.test_truncated_and_invalid_boxes_report_error) ... ok
+test_fragment_validates_against_manifest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_fragment_validates_against_manifest) ... FAIL
+test_manifest_summary_and_digest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_manifest_summary_and_digest) ... FAIL
+test_pinned_hashes_and_source_manifest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_pinned_hashes_and_source_manifest) ... FAIL
+test_prepared_manifest_validator_with_synthetic_binaries (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_prepared_manifest_validator_with_synthetic_binaries) ... FAIL
+setUpClass (tests.assets.test_build_movie_pack.FfmpegSyntheticTest) ... skipped 'host ffmpeg/ffprobe not available'
+test_negative_cases_fail_validation (tests.assets.test_build_movie_pack.FragmentNegativeTest.test_negative_cases_fail_validation) ... ok
+test_build_fragment_entry_meta_shapes (tests.assets.test_build_movie_pack.PathAndMetaRulesTest.test_build_fragment_entry_meta_shapes) ... ok
+test_fps_number (tests.assets.test_build_movie_pack.PathAndMetaRulesTest.test_fps_number) ... ok
+test_path_problem_rules (tests.assets.test_build_movie_pack.PathAndMetaRulesTest.test_path_problem_rules) ... ok
+setUpClass (tests.assets.test_build_movie_pack.RealPayloadsTest) ... skipped 'prepared payload cache not present: C:\\dgps4-cache\\analysis\\video_prepared'
+
+======================================================================
+FAIL: test_fragment_validates_against_manifest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_fragment_validates_against_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a60\work\fix11-a60\wt-c363\tests\assets\test_build_movie_pack.py", line 151, in test_fragment_validates_against_manifest
+    self.assertEqual(bmp.validate_fragment_doc(frag, self.manifest), [])
+AssertionError: Lists differ: ['entries[0] (video/movie_00.mp4) raw_size[15055 chars]c'}"] != []
+
+First list contains 114 additional elements.
+First extra element 0:
+'entries[0] (video/movie_00.mp4) raw_size=1265876 != expected 129552'
+
+Diff is 16127 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_manifest_summary_and_digest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_manifest_summary_and_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a60\work\fix11-a60\wt-c363\tests\assets\test_build_movie_pack.py", line 104, in test_manifest_summary_and_digest
+    self.assertEqual(m["policy"], "action")
+AssertionError: 'uniform720' != 'action'
+- uniform720
++ action
+
+
+======================================================================
+FAIL: test_pinned_hashes_and_source_manifest (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_pinned_hashes_and_source_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a60\work\fix11-a60\wt-c363\tests\assets\test_build_movie_pack.py", line 94, in test_pinned_hashes_and_source_manifest
+    self.assertEqual(sha256_file(MANIFEST_PATH), PINNED_MANIFEST_SHA256)
+AssertionError: '370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' != '1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab'
+- 370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f
++ 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+
+
+======================================================================
+FAIL: test_prepared_manifest_validator_with_synthetic_binaries (tests.assets.test_build_movie_pack.CommittedArtifactsTest.test_prepared_manifest_validator_with_synthetic_binaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a60\work\fix11-a60\wt-c363\tests\assets\test_build_movie_pack.py", line 204, in test_prepared_manifest_validator_with_synthetic_binaries
+    self.assertEqual(errs, [])
+AssertionError: Lists differ: ["prepared policy 'uniform720' != requeste[238 chars] 66'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+"prepared policy 'uniform720' != requested 'action'"
+
++ []
+- ["prepared policy 'uniform720' != requested 'action'",
+-  "summary actions {'transcode': 85} != expected {'copy': 18, "
+-  "'remux_faststart': 1, 'transcode': 66}",
+-  "summary.actions {'transcode': 85} != {'copy': 18, 'remux_faststart': 1, "
+-  "'transcode': 66}",
+-  'summary.checks.no_ctts_ok 85 != 66']
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.222s
+
+FAILED (failures=4, skipped=2)

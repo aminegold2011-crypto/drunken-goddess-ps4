@@ -1,0 +1,362 @@
+{
+  "pairs": {
+    "2c594d42+c3630011": {
+      "build_sh_create_fself_in_line": "\"-in=$(native \"$APP_ELF\")\" \\",
+      "build_sh_emits_pkg_report_sha256_from": "package.sha256",
+      "conflict_files": [],
+      "merge_tree_exit": 0,
+      "package_full_has_extra_file_list": true,
+      "pin_tests": {
+        "tests/assets/test_build_movie_pack.py": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "fd7cc9f71ec0ea14516c54e1354e9730d5e590dac8246c4fdbd81e5c100cbed7"
+        },
+        "tests/runtime/runtime_tests.cpp": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "8de5fd37e384c21c610366a8ca56a666d433b1fe5259fa3b9d42e4d10da2edcb"
+        }
+      },
+      "prepared_manifest": {
+        "bytes": 292017,
+        "policy": "uniform720",
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "staged_inputs_reproduced": 155,
+      "staged_inputs_stale": 25,
+      "stale_files": [
+        "data/gameplay/asset_census.json",
+        "data/gameplay/audio_metadata.json",
+        "data/gameplay/bar_rules.json",
+        "data/gameplay/chobi_assets.json",
+        "data/gameplay/config.json",
+        "data/gameplay/curves.json",
+        "data/gameplay/decks.json",
+        "data/gameplay/diagnostics.json",
+        "data/gameplay/drinks.json",
+        "data/gameplay/fam_animations.json",
+        "data/gameplay/fam_mouth_table.json",
+        "data/gameplay/fam_rules.json",
+        "data/gameplay/index.json",
+        "data/gameplay/level_looks.json",
+        "data/gameplay/levels.json",
+        "data/gameplay/localization_keys.json",
+        "data/gameplay/nega_pulse.json",
+        "data/gameplay/scoring.json",
+        "data/gameplay/script_metadata.json",
+        "data/gameplay/search_mode.json",
+        "data/gameplay/skill_items.json",
+        "data/gameplay/souls.json",
+        "data/gameplay/text.json",
+        "data/gameplay/tips.json",
+        "data/gameplay/ui_metadata.json"
+      ],
+      "tree": "95861e52087986d196a885df8afd9a98689c2b5b"
+    },
+    "a520f1f1+c3630011": {
+      "build_sh_create_fself_in_line": "\"-in=$(native \"$APP_ELF\")\" \\",
+      "build_sh_emits_pkg_report_sha256_from": "package.sha256",
+      "conflict_files": [
+        "100644 554181c33513bda0fb194d3de13b025dd7f1bcf4 1\t.gitattributes",
+        "100644 a7c4e270516322bcb7cafa264bef683f51bc9ec9 2\t.gitattributes",
+        "100644 22c2cb447440f3da94071f1823c14702078efbc1 3\t.gitattributes"
+      ],
+      "merge_tree_exit": 1,
+      "package_full_has_extra_file_list": true,
+      "pin_tests": {
+        "tests/assets/test_build_movie_pack.py": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "fd7cc9f71ec0ea14516c54e1354e9730d5e590dac8246c4fdbd81e5c100cbed7"
+        },
+        "tests/runtime/runtime_tests.cpp": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "8de5fd37e384c21c610366a8ca56a666d433b1fe5259fa3b9d42e4d10da2edcb"
+        }
+      },
+      "prepared_manifest": {
+        "bytes": 292017,
+        "policy": "uniform720",
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "staged_inputs_reproduced": 155,
+      "staged_inputs_stale": 25,
+      "stale_files": [
+        "data/gameplay/asset_census.json",
+        "data/gameplay/audio_metadata.json",
+        "data/gameplay/bar_rules.json",
+        "data/gameplay/chobi_assets.json",
+        "data/gameplay/config.json",
+        "data/gameplay/curves.json",
+        "data/gameplay/decks.json",
+        "data/gameplay/diagnostics.json",
+        "data/gameplay/drinks.json",
+        "data/gameplay/fam_animations.json",
+        "data/gameplay/fam_mouth_table.json",
+        "data/gameplay/fam_rules.json",
+        "data/gameplay/index.json",
+        "data/gameplay/level_looks.json",
+        "data/gameplay/levels.json",
+        "data/gameplay/localization_keys.json",
+        "data/gameplay/nega_pulse.json",
+        "data/gameplay/scoring.json",
+        "data/gameplay/script_metadata.json",
+        "data/gameplay/search_mode.json",
+        "data/gameplay/skill_items.json",
+        "data/gameplay/souls.json",
+        "data/gameplay/text.json",
+        "data/gameplay/tips.json",
+        "data/gameplay/ui_metadata.json"
+      ],
+      "tree": "f1c15e462d7b2b28fa72a7215284af1acab85c89"
+    },
+    "origin/main+35e15dee": {
+      "build_sh_create_fself_in_line": "\"-in=$(native \"$APP_ELF\")\" \\",
+      "build_sh_emits_pkg_report_sha256_from": "package.sha256",
+      "conflict_files": [],
+      "merge_tree_exit": 0,
+      "package_full_has_extra_file_list": false,
+      "pin_tests": {
+        "tests/assets/test_build_movie_pack.py": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "fd7cc9f71ec0ea14516c54e1354e9730d5e590dac8246c4fdbd81e5c100cbed7"
+        },
+        "tests/runtime/runtime_tests.cpp": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "8de5fd37e384c21c610366a8ca56a666d433b1fe5259fa3b9d42e4d10da2edcb"
+        }
+      },
+      "prepared_manifest": {
+        "bytes": 165744,
+        "policy": "action",
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "staged_inputs_reproduced": 175,
+      "staged_inputs_stale": 5,
+      "stale_files": [
+        "analysis/ui/inputs/p44/ui_nav_rules.json",
+        "analysis/ui/runtime/p18_flow_bindings.json",
+        "analysis/ui/runtime/ui_texture_index.json",
+        "analysis/video/prepared_movies_manifest.json",
+        "data/config/boot_harness_scenarios.json"
+      ],
+      "tree": "8ed03ccf9a071eb8cb73c18c6be03de561375c22"
+    },
+    "origin/main+5ad3c14a": {
+      "build_sh_create_fself_in_line": "\"-in=$(native \"$APP_ELF\")\" \\",
+      "build_sh_emits_pkg_report_sha256_from": "package.sha256",
+      "conflict_files": [],
+      "merge_tree_exit": 0,
+      "package_full_has_extra_file_list": false,
+      "pin_tests": {
+        "tests/assets/test_build_movie_pack.py": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "fd7cc9f71ec0ea14516c54e1354e9730d5e590dac8246c4fdbd81e5c100cbed7"
+        },
+        "tests/runtime/runtime_tests.cpp": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "8de5fd37e384c21c610366a8ca56a666d433b1fe5259fa3b9d42e4d10da2edcb"
+        }
+      },
+      "prepared_manifest": {
+        "bytes": 165744,
+        "policy": "action",
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "staged_inputs_reproduced": 179,
+      "staged_inputs_stale": 1,
+      "stale_files": [
+        "analysis/video/prepared_movies_manifest.json"
+      ],
+      "tree": "19feec4f04a7c3c6df1a2a16fb951d6aa794c450"
+    },
+    "origin/main+a520f1f1": {
+      "build_sh_create_fself_in_line": "\"-in=$(native \"$APP_ELF\")\" \\",
+      "build_sh_emits_pkg_report_sha256_from": "package.sha256",
+      "conflict_files": [],
+      "merge_tree_exit": 0,
+      "package_full_has_extra_file_list": false,
+      "pin_tests": {
+        "tests/assets/test_build_movie_pack.py": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "fd7cc9f71ec0ea14516c54e1354e9730d5e590dac8246c4fdbd81e5c100cbed7"
+        },
+        "tests/runtime/runtime_tests.cpp": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "8de5fd37e384c21c610366a8ca56a666d433b1fe5259fa3b9d42e4d10da2edcb"
+        }
+      },
+      "prepared_manifest": {
+        "bytes": 165744,
+        "policy": "action",
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "staged_inputs_reproduced": 154,
+      "staged_inputs_stale": 26,
+      "stale_files": [
+        "analysis/video/prepared_movies_manifest.json",
+        "data/gameplay/asset_census.json",
+        "data/gameplay/audio_metadata.json",
+        "data/gameplay/bar_rules.json",
+        "data/gameplay/chobi_assets.json",
+        "data/gameplay/config.json",
+        "data/gameplay/curves.json",
+        "data/gameplay/decks.json",
+        "data/gameplay/diagnostics.json",
+        "data/gameplay/drinks.json",
+        "data/gameplay/fam_animations.json",
+        "data/gameplay/fam_mouth_table.json",
+        "data/gameplay/fam_rules.json",
+        "data/gameplay/index.json",
+        "data/gameplay/level_looks.json",
+        "data/gameplay/levels.json",
+        "data/gameplay/localization_keys.json",
+        "data/gameplay/nega_pulse.json",
+        "data/gameplay/scoring.json",
+        "data/gameplay/script_metadata.json",
+        "data/gameplay/search_mode.json",
+        "data/gameplay/skill_items.json",
+        "data/gameplay/souls.json",
+        "data/gameplay/text.json",
+        "data/gameplay/tips.json",
+        "data/gameplay/ui_metadata.json"
+      ],
+      "tree": "1f79bf7cc4e7dde78120295a28c123e0cea4b896"
+    },
+    "origin/main+c3630011": {
+      "build_sh_create_fself_in_line": "\"-in=$(native \"$APP_ELF\")\" \\",
+      "build_sh_emits_pkg_report_sha256_from": "package.sha256",
+      "conflict_files": [],
+      "merge_tree_exit": 0,
+      "package_full_has_extra_file_list": true,
+      "pin_tests": {
+        "tests/assets/test_build_movie_pack.py": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "fd7cc9f71ec0ea14516c54e1354e9730d5e590dac8246c4fdbd81e5c100cbed7"
+        },
+        "tests/runtime/runtime_tests.cpp": {
+          "pins_canonical_370f53cf": false,
+          "pins_old_manifest_1df0c144": true,
+          "sha256": "8de5fd37e384c21c610366a8ca56a666d433b1fe5259fa3b9d42e4d10da2edcb"
+        }
+      },
+      "prepared_manifest": {
+        "bytes": 292017,
+        "policy": "uniform720",
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "staged_inputs_reproduced": 180,
+      "staged_inputs_stale": 0,
+      "stale_files": [],
+      "tree": "d6168d1291e4b9db4d745b6874b352ad6cc52efb"
+    }
+  },
+  "pkg_eboot": {
+    "bytes": 6904240,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "pkg_eboot_host_paths": [
+    "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+  ],
+  "pkg_text_host_paths": {
+    "analysis/fonts/font_atlas_fragment.json": {
+      "distinct": [
+        "C:/dgps4-cache/analysis/fonts\""
+      ],
+      "occurrences": 1,
+      "sha256": "6790d7488b66bc095031d5c0ebeacb352ae0d770aaae9a91664694d0da7d9aa8"
+    },
+    "analysis/fonts/font_fragment.json": {
+      "distinct": [
+        "C:/dgps4-cache/analysis/fonts\","
+      ],
+      "occurrences": 1,
+      "sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+    },
+    "analysis/fonts/font_inventory.json": {
+      "distinct": [
+        "C:\\\\Users\\\\pafuhana1213\\\\Downloads\\\\Noto_Serif,Noto_Serif_JP\\\\Noto_Serif_JP\\\\static\\\\NotoSerifJP-Black.ttf\"",
+        "C:\\\\Users\\\\pafuhana1213\\\\Downloads\\\\Noto_Serif,Noto_Serif_JP\\\\Noto_Serif_JP\\\\static\\\\NotoSerifJP-Black.ttf\",",
+        "C:\\\\Users\\\\pafuhana1213\\\\Downloads\\\\Noto_Serif\\\\static\\\\NotoSerif-Black.ttf\"",
+        "C:\\\\Users\\\\pafuhana1213\\\\Downloads\\\\Noto_Serif\\\\static\\\\NotoSerif-Black.ttf\",",
+        "C:\\\\dgps4-cache\\\\analysis\\\\fonts\",",
+        "C:\\\\dgps4-cache\\\\original\","
+      ],
+      "occurrences": 79,
+      "sha256": "f915cf2fb50aa34838ed367002c65799aa5878e6612693d2ec7c4700a294f8e4"
+    },
+    "analysis/gameplay/blueprint_probe.json": {
+      "distinct": [
+        "C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\","
+      ],
+      "occurrences": 1,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/ui/inputs/p44/ui_nav_rules.json": {
+      "distinct": [
+        "C:/dgps4-cache/work/ui_kismet_allpackages.json\",",
+        "C:/dgps4-cache/work/ui_probe_raw.json --blueprint analysis/rev/ui_blueprint_behavior.json --out analysis/rev/ui_nav_rules.json\""
+      ],
+      "occurrences": 2,
+      "sha256": "493e71edfe2f0023e11ab3a450d67947857ae9179aba3ec418994c40a62fede5"
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+      "distinct": [
+        "C:/dgps4-cache/analysis/video_prepared_720\","
+      ],
+      "occurrences": 1,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "analysis/video/video_inventory.json": {
+      "distinct": [
+        "C:\\\\dgps4-cache\\\\analysis\\\\utoc_unpacked\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\",",
+        "C:\\\\dgps4-cache\\\\analysis\\\\video\",",
+        "C:\\\\dgps4-cache\\\\analysis\\\\video\\\\Event\\\\T_EVENT_010_090.mp4\",",
+        "C:\\\\dgps4-cache\\\\analysis\\\\video\\\\Event\\\\T_EVENT_030_030.mp4\",",
+        "C:\\\\dgps4-cache\\\\analysis\\\\video\\\\Event\\\\T_PRERENDER_CORRIDO.mp4\",",
+        "C:\\\\dgps4-cache\\\\analysis\\\\video\\\\Event\\\\T_PRERENDER_DOOR_OPEN.mp4\","
+      ],
+      "occurrences": 91,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "assets/prepared_movies_manifest.json": {
+      "distinct": [
+        "C:/dgps4-cache/analysis/video_prepared_720\","
+      ],
+      "occurrences": 1,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "data/config/save_schema.json": {
+      "distinct": [
+        "C:\\\\dgps4-cache\\\\original). No iOS-port artifacts were used. EOS credential values are redacted and never included.\""
+      ],
+      "occurrences": 1,
+      "sha256": "8b48817ed3b462fcf8281f791d86784580ce01d0220c468b50c8778d67a157b7"
+    },
+    "data/gameplay/diagnostics.json": {
+      "distinct": [
+        "C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\",\"paksDir\":\"C:\\\\dgps4-cache\\\\original\\\\PUKEY_GODDESS_SHOT_TRICK\\\\Content\\\\Paks\"},\"stats\":{\"ba"
+      ],
+      "occurrences": 1,
+      "sha256": "baf2c3ce9e435bb156940ed0be18647f25af1c8ceb6bba3242b06c8e5d988b5b"
+    },
+    "movies/prepared_movies_manifest.json": {
+      "distinct": [
+        "C:/dgps4-cache/analysis/video_prepared_720\","
+      ],
+      "occurrences": 1,
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    }
+  },
+  "schema": "dgps4.fix11.agent60.merge_outcome.v1",
+  "staged_tracked_inputs": 180
+}

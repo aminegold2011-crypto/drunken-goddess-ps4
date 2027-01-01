@@ -1,0 +1,960 @@
+{
+  "host_paths_in_extracted_pkg": {},
+  "patterns": {
+    "canonical_manifest_370f53cf": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 1,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "board/tasks.json"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3851,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        }
+      ],
+      "regex": "370f53cf"
+    },
+    "declared_source_5ad3c14a": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 2,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "board/tasks.json"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3851,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3875,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        }
+      ],
+      "regex": "5ad3c14a"
+    },
+    "eboot_38ff5b9e": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "38ff5b9e"
+    },
+    "elf_a1b86d9f": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 2,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "board/tasks.json",
+          "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3875,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md",
+          "line": 99,
+          "text": "a1b86d9f / current); explain any diff or confirm byte-identical."
+        }
+      ],
+      "regex": "a1b86d9f"
+    },
+    "host_dgps4_a30": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 2
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": [
+          "reports/tasks/a11.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "reports",
+          "file": "reports/tasks/a11.md",
+          "line": 130,
+          "text": "Commands actually run (working directory `C:\\dgps4-a30` or `C:\\dgps4-a30\\repo` as shown):"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/a11.md",
+          "line": 135,
+          "text": "python C:\\dgps4-a30\\repo\\tools\\video\\extract_video.py --if-missing --ffprobe auto --json-out C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\verify_probe.json"
+        }
+      ],
+      "regex": "dgps4-a30"
+    },
+    "host_p93_a44_tree": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "p93_a44_final_p95p87"
+    },
+    "main_branch_claim": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 64,
+        "reports": 106
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "agent-kit/bin/fleet-board.py",
+          "agent-kit/bin/fleet-talk.py",
+          "agent-kit/bin/ps4-git.py",
+          "agent-kit/files/memory/ACTIVE_TASK.md",
+          "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-27-and-earlier.md",
+          "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-29-morning.md",
+          "agent-kit/files/memory/projects/Goddess/status.md",
+          "agent-kit/files/scripts/ps4-fleet-stats.py",
+          "agent-kit/skills/monitor-agents/SKILL.md",
+          "analysis/release_gaps.json",
+          "board/tasks.json",
+          "docs/RELEASE_GAPS.md",
+          "docs/architecture/av_runtime.md",
+          "docs/architecture/ui_text.md",
+          "docs/audio/audio_service.md",
+          "docs/formats/localization_bundle.md",
+          "docs/project_status.md",
+          "docs/ps4/packaging.md",
+          "tools/ci/README.md",
+          "tools/ci/audit_repo.py"
+        ],
+        "reports": [
+          "reports/tasks/a05.md",
+          "reports/tasks/a08.md",
+          "reports/tasks/b04.md",
+          "reports/tasks/b05.md",
+          "reports/tasks/b10.md",
+          "reports/tasks/b13.md",
+          "reports/tasks/b14.md",
+          "reports/tasks/b18.md",
+          "reports/tasks/b20.md",
+          "reports/tasks/c03.md",
+          "reports/tasks/c08.md",
+          "reports/tasks/d01.md",
+          "reports/tasks/d05.md",
+          "reports/tasks/d06.md",
+          "reports/tasks/d07.md",
+          "reports/tasks/d10.md",
+          "reports/tasks/e12.md",
+          "reports/tasks/i01.md",
+          "reports/tasks/i02.md",
+          "reports/tasks/q02.md",
+          "reports/tasks/q03.md",
+          "reports/tasks/q04.md",
+          "reports/tasks/q08.md",
+          "reports/tasks/r02.md",
+          "reports/tasks/r05.md",
+          "reports/tasks/r11.md",
+          "reports/tasks/r12.md",
+          "reports/tasks/r13.md",
+          "reports/tasks/r14.md",
+          "reports/tasks/r15.md",
+          "reports/tasks/r16.md",
+          "reports/tasks/r17.md",
+          "reports/tasks/r18.md",
+          "reports/tasks/r19.md",
+          "reports/tasks/r20.md",
+          "reports/tasks/r21.md",
+          "reports/tasks/r22.md",
+          "reports/tasks/r23.md",
+          "reports/tasks/r24.md",
+          "reports/tasks/r25.md",
+          "reports/tasks/r26.md",
+          "reports/tasks/r27.md",
+          "reports/tasks/s03.md",
+          "reports/tasks/s04.md",
+          "reports/tasks/s09.md",
+          "reports/tasks/s12.md",
+          "reports/tasks/s13.md",
+          "reports/tasks/s14.md",
+          "reports/tasks/s15.md",
+          "reports/tasks/x03.md",
+          "reports/tasks/x04.md",
+          "reports/tasks/x05.md",
+          "reports/tasks/x07.md",
+          "reports/tasks/x08.md",
+          "reports/tasks/x12.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 122,
+          "text": "run_git([\"fetch\", \"--no-tags\", \"origin\", \"+refs/heads/main:refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 134,
+          "text": "proc = run_git([\"show\", \"refs/remotes/origin/main:board/tasks.json\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 190,
+          "text": "tree = run_git([\"rev-parse\", \"refs/remotes/origin/main^{tree}\"], cwd=cwd).stdout.strip()"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 329,
+          "text": "p = run_git([\"show\", f\"refs/remotes/origin/main:{t['spec']}\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 530,
+          "text": "* branch has at least one commit ahead of origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 548,
+          "text": "main_ref = \"refs/remotes/origin/main\""
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 557,
+          "text": "errors.append(f\"branch {branch} has no commits ahead of origin/main\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-board.py",
+          "line": 832,
+          "text": "print(f\"\\nFull spec on main: {task['spec']} (git show origin/main:{task['spec']})\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-talk.py",
+          "line": 119,
+          "text": "\"+refs/heads/main:refs/remotes/origin/main\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-talk.py",
+          "line": 134,
+          "text": "tree = git([\"rev-parse\", \"refs/remotes/origin/main^{tree}\"], cwd=cwd).stdout.strip()"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/fleet-talk.py",
+          "line": 135,
+          "text": "parent = git([\"rev-parse\", \"refs/remotes/origin/main\"], cwd=cwd).stdout.strip()"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 89,
+          "text": "\"+refs/heads/main:refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 124,
+          "text": "co = git([\"checkout\", \"-q\", \"-f\", \"-B\", \"main\", \"refs/remotes/origin/main\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 127,
+          "text": "git([\"checkout\", \"-q\", \"-f\", \"-B\", \"main\", \"refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 141,
+          "text": "print(\"Fetched origin/main and board refs\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 166,
+          "text": "git([\"checkout\", \"-q\", \"-b\", br, \"refs/remotes/origin/main\"], cwd=cwd)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 167,
+          "text": "print(f\"Created branch {br} from origin/main\")"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/bin/ps4-git.py",
+          "line": 259,
+          "text": "git([\"merge\", \"--ff-only\", \"refs/remotes/origin/main\"], cwd=cwd, check=False)"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/ACTIVE_TASK.md",
+          "line": 350,
+          "text": "- quick gate25 PASS (20 passed / 0 failed / 15 skipped, 374.9s, `/var/jb/tmp/opencode/dg-quick-merge25.log`) \u2192 pushed `379c891..a9d0fe5` (r11 merge 5408618 + s10 merge a9d0fe5) to origin/main."
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/ACTIVE_TASK.md",
+          "line": 359,
+          "text": "- **Local integ/wave2 (ahead 4 of origin/main 379c891):** r11 merge `5408618` (clean, made 18:19); s10 merge `a9d0fe5` (conflict in `scripts/ps4/ci/ps4_cross_compile_audit.py` resolved keeping both `dg_ps4_probe.elf` + `"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-27-and-earlier.md",
+          "line": 70,
+          "text": "- **Wave complete:** all 20 reports delivered, synced, merged; **67/67 reports** in `ue-merged` and `ue-reports-branch` (reports 67 + tasks 67). `ue-repo` main HEAD **`e880fe4`** pushed to `origin/main`; `wave-reports` H"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-27-and-earlier.md",
+          "line": 112,
+          "text": "- **GitHub repo created + pushed (user said yes):** public `https://github.com/aminegold202-crypto/DrunkenGoddess-UE-iOS`. Local `ue-repo` remotes: `origin` = new repo (tracks origin/main), `bot` = old read-only bot repo"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-27-and-earlier.md",
+          "line": 482,
+          "text": "- **Wave 4 completed + merged on `main`:** `e0016e6` + `2a0731a` (Y01\u2013Y18 + X03/X16 deliverables/reports; static PASS 55; bundle validator 90 passed/0 failed/1 warning `plist.icons`/3 skipped; worktree clean = origin/mai"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-29-morning.md",
+          "line": 7,
+          "text": "- **s15** (agent-34, standalone dg_ps4_probe payload + host tests + offline runner + cross-compile registration, 18 files +5019): merged clean onto integ/wave2 (ahead 2 of origin/main, base 5c92bca), quick gate24 running"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-29-morning.md",
+          "line": 148,
+          "text": "- **Local canonical clone `/var/jb/var/mobile/deepseek/ps4-drunken-goddess/project` branch `integ/wave2` (ahead of origin/main 280e14b by 2 commits):** `1c7a860` Merge origin/agent-31/x12 (conflict in tools/assets/README"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-29-morning.md",
+          "line": 156,
+          "text": "- **Local canonical clone `/var/jb/var/mobile/deepseek/ps4-drunken-goddess/project` branch `integ/wave2`:** merged r28 (846e323, CMake conflict resolved adding r03/r28 sources+tests), x04 (88483a9), x13 (afb5f04), s08 (4"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/archive/ACTIVE_TASK-2026-12-29-morning.md",
+          "line": 160,
+          "text": "- **Next:** wait gate4 result \u2192 push integ/wave2 to origin/main \u2192 watch CI runs on new main \u2192 refresh stats + set-progress note/status; keep merging new done/* refs as automation ticks arrive; hardware PS4 validation rem"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/projects/Goddess/status.md",
+          "line": 58,
+          "text": "- **Wave 4 completed + merged on `main`:** `e0016e6` + `2a0731a` (Y01\u2013Y18 + X03/X16 deliverables/reports; static PASS 55; bundle validator 90 passed/0 failed/1 warning `plist.icons`/3 skipped; worktree clean = origin/mai"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/scripts/ps4-fleet-stats.py",
+          "line": 109,
+          "text": "[\"git\", \"-C\", str(REPO_DIR), \"show\", \"origin/main:board/tasks.json\"],"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/skills/monitor-agents/SKILL.md",
+          "line": 49,
+          "text": "- **Push live-buildhost main:** gh credential helper fails on rootless iOS; use env extraheader with `gh auth token` (never print/store token): `TOK=$(gh auth token); GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0='http.https://git"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/skills/monitor-agents/SKILL.md",
+          "line": 59,
+          "text": "- **UE repo publishing (LIVE since 19:44 UTC, user approved):** public `https://github.com/aminegold202-crypto/DrunkenGoddess-UE-iOS`. `ue-repo` remotes: `origin` = new repo (main tracks origin/main), `bot` = old read-on"
+        },
+        {
+          "cls": "live",
+          "file": "analysis/release_gaps.json",
+          "line": 8,
+          "text": "\"base_branch\": \"origin/main\","
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1408,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 (host runtime app shell) is still in progress. Start now from origin/main: build the real-data boot-to"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1422,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is still in progress. Start now from origin/main: build the screen manager/navigation and evidenced sc"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1437,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is still in progress. Start now from origin/main: integrate r02 ScriptVm with condition providers and "
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1451,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and r14 are in progress in parallel. Start now from origin/main: implement the gameplay session contro"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1464,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r15 (session controller) is in progress in parallel. Start now from origin/main: implement the bar/drink/s"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1477,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 and r15 are in progress in parallel. Start now from origin/main: implement the scoring/difficulty/resu"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1490,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r15 is in progress in parallel. Start now from origin/main: implement the search-mode/collection integrati"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1505,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 is in progress in parallel. Start now from origin/main: integrate the done g04 fam runtime and x08/x09"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1567,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r13 is in progress in parallel. Start now from origin/main: build the settings/pause screen bindings on th"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1581,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: build the replay/regression harness around the existing do"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1595,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and r20 are in progress in parallel. Start now from origin/main: implement and test A/V scheduler inte"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1610,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: implement the PS4 DualShock 4 input integration adapter an"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1713,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 is in progress. Start now from origin/main: implement the PS4 application entry point and ELF cross-bu"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1726,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream r11 and s12 are in progress in parallel. Start now from origin/main: implement telemetry/boot-milestone/fa"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1740,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream s12 is in progress in parallel. Start now from origin/main: extend packaging tooling and build-ps4.yml for"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 1758,
+          "text": "\"brief\": \"PARALLEL START (lead, 2026-12-29): unblocked early so idle fleet agents can work concurrently. Upstream s10 is in progress in parallel. Start now from origin/main: build the standalone dg_ps4_probe payload, off"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3875,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 3,
+          "text": "> **Task:** `q08` (agent-32) \u00b7 **Audit date:** 2026-12-29 \u00b7 **Base tree:** `origin/main` @ `c8edad6d8d31fed35eca24fefcb8597af090f761`"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 9,
+          "text": "This is the final feature-by-feature gap audit of the clean-room PS4 port of *Drunken Goddess Reflux* against the original Windows UE5.8 build evidence and all committed reports and analysis on `origin/main` at `c8edad6d"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 39,
+          "text": "| Committed task reports on `origin/main` | 137 `.md` reports (plus `repo/reports/tasks/d11-timing-report.txt`) |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/RELEASE_GAPS.md",
+          "line": 65,
+          "text": "**Method.** Every board-done task report on `origin/main`, the subsystem documentation, the generated analysis/manifests, the PS4 entry/ports sources, the release sign-off table and the device helper runbook were cross-c"
+        },
+        {
+          "cls": "live",
+          "file": "docs/architecture/av_runtime.md",
+          "line": 279,
+          "text": "`origin/main` `2a6b14b` (r24 merged): 354 Ninja edges build;"
+        },
+        {
+          "cls": "live",
+          "file": "docs/architecture/ui_text.md",
+          "line": 464,
+          "text": "against `origin/main` `e69ae67`). No UI source changes were needed beyond"
+        },
+        {
+          "cls": "live",
+          "file": "docs/audio/audio_service.md",
+          "line": 482,
+          "text": "after rebasing onto `origin/main` `e40ff99` the same targets were rebuilt and"
+        },
+        {
+          "cls": "live",
+          "file": "docs/formats/localization_bundle.md",
+          "line": 291,
+          "text": "not yet on `origin/main`; until e07 lands on `main`, the branch diff against"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 3,
+          "text": "Status snapshot: 2026-12-29, based on `origin/main` at commit `5409753` and a board"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 26,
+          "text": "## 2. Work integrated on `origin/main`"
+        },
+        {
+          "cls": "live",
+          "file": "docs/project_status.md",
+          "line": 43,
+          "text": "`origin/main` at `5409753`; re-check before depending on them:"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/packaging.md",
+          "line": 680,
+          "text": "> The detailed run below was recorded on base `origin/main` `c4f5026`. Before delivery the branch"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ci/README.md",
+          "line": 243,
+          "text": "python tools/ci/audit_repo.py --ref origin/main --history-ref origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ci/README.md",
+          "line": 279,
+          "text": "run: python3 tools/ci/audit_repo.py --ref origin/main --history-ref origin/main"
+        },
+        {
+          "cls": "live",
+          "file": "tools/ci/audit_repo.py",
+          "line": 36,
+          "text": "python tools/ci/audit_repo.py --ref origin/main --history-ref origin/main"
+        }
+      ],
+      "regex": "origin/main"
+    },
+    "oelf_8314eaeb": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "8314eaeb"
+    },
+    "pathfree_eboot_438d8177": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "438d8177"
+    },
+    "pathfree_oelf_a4e1caf3": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "a4e1caf3"
+    },
+    "pkg_c1d9a22a": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 0,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [],
+        "reports": []
+      },
+      "hits": [],
+      "regex": "c1d9a22a"
+    },
+    "pkg_report_sha256_label": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 1,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "scripts/ps4/ci/build-ps4-full-package.sh"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "scripts/ps4/ci/build-ps4-full-package.sh",
+          "line": 539,
+          "text": "emit(\"pkg_report_sha256\", package.get(\"sha256\"))"
+        }
+      ],
+      "regex": "pkg_report_sha256"
+    },
+    "runtime_engine_symbol": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 6,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "agent-kit/files/memory/ACTIVE_TASK.md",
+          "board/tasks.json"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/ACTIVE_TASK.md",
+          "line": 92,
+          "text": "- **Helper deliveries 18:04\u201318:19:** a21 p20 reference-flow oracle @30ca71a0 (779 recs, 16/16 tests, 63 checks); a55 p28 verify @ba9c5cb6 (verify_runtime_engine 24 checks/23 tests, 167/167); a38 p86 verify @c86f30e5 (246"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/ACTIVE_TASK.md",
+          "line": 149,
+          "text": "- **p85 DONE 15:45 (agent-2 @f32138b)** \u2014 truthful verdict **BLOCKED (exit 2, 15 blockers)**: 8 PASS / 5 BLOCKED / 1 FAIL; 15 blockers incl. p28 runtime WIP (no runtime_engine/runtime_entry_v2, entry not wired, a9/help-p"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 2180,
+          "text": "\"brief\": \"WAVE 5 SPLIT SLICE (2026-12-30): former p28 full scope was split into 13 slices; this task covers ONLY RuntimeEngine core + host real-flow integration. Implement runtime_engine.* and recovered runtime orchestra"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 2181,
+          "text": "\"acceptance\": \"runtime_engine.* exists and drives recovered runtime flow; agent-9 host real-flow tests integrated and passing on host (exact build+ctest log); strict audit real-flow symbols covered; remaining runtime gap"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 2939,
+          "text": "\"brief\": \"WAVE 5 SPLIT SLICE from former p28: replace Ps4RuntimePorts service shell/black-frame loop in src/ps4_app/ps4_entry.cpp + runtime ports with the real runtime flow (boot\u2192title\u2192menu\u2192bar\u2192search\u2192result\u2192pause/settin"
+        },
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3767,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        }
+      ],
+      "regex": "runtime_engine"
+    },
+    "stale_manifest_1df0c144": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 10,
+        "reports": 11
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "board/tasks.json",
+          "docs/architecture/video_runtime.md",
+          "docs/ps4/movie_preparation.md",
+          "tests/assets/test_build_movie_pack.py",
+          "tests/runtime/runtime_tests.cpp"
+        ],
+        "reports": [
+          "reports/tasks/e10.md",
+          "reports/tasks/r11.md",
+          "reports/tasks/r21.md",
+          "reports/tasks/x10.md"
+        ]
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3851,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        },
+        {
+          "cls": "live",
+          "file": "docs/architecture/video_runtime.md",
+          "line": 51,
+          "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`."
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 88,
+          "text": "| Manifest bytes / SHA-256 | 165,744 / `1df0c144...a7fab` | 180,483 / `5ffc4d59...db92b` (temp run) |"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 124,
+          "text": "`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`):"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 286,
+          "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "live",
+          "file": "docs/ps4/movie_preparation.md",
+          "line": 356,
+          "text": "manifest=analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/e10.md",
+          "line": 91,
+          "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`,"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/e10.md",
+          "line": 132,
+          "text": "manifest=C:\\dgps4-a3\\repo\\analysis\\video\\prepared_movies_manifest.json bytes=165744 sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/e10.md",
+          "line": 139,
+          "text": "`manifest: 165744 bytes sha256=1df0c144... policy=action pack_digest=0ad3fad8...`;"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r11.md",
+          "line": 191,
+          "text": "prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r11.md",
+          "line": 231,
+          "text": "sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`."
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r21.md",
+          "line": 32,
+          "text": "`1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`,"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r21.md",
+          "line": 136,
+          "text": "prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/r21.md",
+          "line": 167,
+          "text": "5. **Manifest hash check:** `Get-FileHash` reported `1df0c144...dea7fab`"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/x10.md",
+          "line": 20,
+          "text": "`analysis/video/prepared_movies_manifest.json` (SHA-256 `1df0c144...a7fab`) was"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/x10.md",
+          "line": 132,
+          "text": "SHA-256 `1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab`),"
+        },
+        {
+          "cls": "reports",
+          "file": "reports/tasks/x10.md",
+          "line": 162,
+          "text": "165,744 SHA-256 `1df0c144...a7fab`, fragment bytes 57,973 SHA-256"
+        },
+        {
+          "cls": "live",
+          "file": "tests/assets/test_build_movie_pack.py",
+          "line": 46,
+          "text": "PINNED_MANIFEST_SHA256 = \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        },
+        {
+          "cls": "live",
+          "file": "tests/runtime/runtime_tests.cpp",
+          "line": 79,
+          "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+        },
+        {
+          "cls": "live",
+          "file": "tests/runtime/runtime_tests.cpp",
+          "line": 102,
+          "text": "\"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\");"
+        },
+        {
+          "cls": "live",
+          "file": "tests/runtime/runtime_tests.cpp",
+          "line": 1049,
+          "text": "<< \"1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab\""
+        }
+      ],
+      "regex": "1df0c144"
+    },
+    "tag_35e15dee": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 1,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "board/tasks.json"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "board/tasks.json",
+          "line": 3875,
+          "text": "\"brief\": \"PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity "
+        }
+      ],
+      "regex": "35e15dee"
+    },
+    "v21_tag_claim": {
+      "counts": {
+        "analysis_evidence": 0,
+        "live": 2,
+        "reports": 0
+      },
+      "files": {
+        "analysis_evidence": [],
+        "live": [
+          "agent-kit/files/memory/ACTIVE_TASK.md",
+          "agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md"
+        ],
+        "reports": []
+      },
+      "hits": [
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/ACTIVE_TASK.md",
+          "line": 52,
+          "text": "- Deleted leftover split part `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa` (asset 973413383, 1,992,294,400 B) from unpublished draft release `ps4-fake-pkg-v2.1` (id 504364633); draft now contains only build-info.tx"
+        },
+        {
+          "cls": "live",
+          "file": "agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md",
+          "line": 28,
+          "text": "- Deleted leftover split part `IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa` (asset 973413383, 1,992,294,400 B) from unpublished draft release `ps4-fake-pkg-v2.1` (id 504364633); draft now contains only build-info.tx"
+        }
+      ],
+      "regex": "ps4-fake-pkg-v2\\.1"
+    }
+  },
+  "schema": "dgps4.fix11.agent60.pin_scan.v1",
+  "worktree": "C:\\dgps4-a60\\work\\fix11-a60\\wt-main"
+}
