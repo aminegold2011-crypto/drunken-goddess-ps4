@@ -1,0 +1,597 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard",
+  "file": "Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.uasset",
+  "asset_name": "WB_MainGame_DrawCard",
+  "counts": {
+    "exports": 39,
+    "widgets": 5,
+    "widgets_reachable": 5,
+    "slot_exports": 4,
+    "widget_slots": 4,
+    "texts": 0,
+    "animations": 2,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_MainGame_DrawCard_C",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_MainGame_DrawCard_C",
+    "class_export_index": 37,
+    "parent_class": "UserWidget",
+    "class_hierarchy": [
+      "WB_MainGame_DrawCard_C",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 38,
+    "root_widget_export": "CanvasPanel_55",
+    "animation_names": [
+      "FadeIn_INST",
+      "FadeOut_INST"
+    ],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "Cards": "D93D7CD54EE8F6A0160E65860226FE71",
+      "DiscardCoin": "4ECD0AAD4DDB81846E35ACA41648C2B0",
+      "Drink Datas Normal": "5A650B1C408688DE68802D92F2897D36",
+      "Drink Datas Special": "4905CA7B48860A527E2B659B12996C2C",
+      "FadeIn": "A5F787514B922203D4964D97C7F31421",
+      "FadeOut": "2E495545485915DC7EE334AAFAEC3865",
+      "HorizontalBox_Card": "9D20ED614300726CAC93AC9586F45E9A",
+      "OnFinishDraw": "8D241F02456E6F37061135AFF12A270C",
+      "Skill Item Datas Normal": "27EB3DAA4D798F84F4ABAA9E6123E3E2",
+      "Skill Item Datas Special": "C6EADFEC4B3227BB0D30FF9B2F122501",
+      "Skill Item Datas V2": "B3E56A014867CAE260E758BF1F905F63"
+    },
+    "default_class_object_export": "Default__WB_MainGame_DrawCard_C",
+    "default_class_object_export_index": 34,
+    "defaults": {
+      "UberGraphFrame": {},
+      "OnFinishDraw": [],
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_MainGame_DrawCard",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.WB_MainGame_DrawCard_C:ExecuteUbergraph_WB_MainGame_DrawCard",
+      "kind": "export",
+      "export_index": 7
+    }
+  },
+  "root_widget": "CanvasPanel_55",
+  "widgets": [
+    {
+      "path": "CanvasPanel_55",
+      "name": "CanvasPanel_55",
+      "export_index": 0,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "CanvasPanel_55/Dark",
+        "CanvasPanel_55/DiscardCoin",
+        "CanvasPanel_55/WB_Common_Frame",
+        "CanvasPanel_55/HorizontalBox_Card"
+      ],
+      "children_count": 4
+    },
+    {
+      "path": "CanvasPanel_55/Dark",
+      "name": "Dark",
+      "export_index": 19,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_55",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_2",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.75,
+          "hex": "BF000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_55/DiscardCoin",
+      "name": "DiscardCoin",
+      "export_index": 32,
+      "class": "WB_Coin_C",
+      "class_hierarchy": [
+        "WB_Coin_C",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_55",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 2,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 0.0,
+              "y": 0.0
+            }
+          },
+          "offsets": {
+            "left": 40.0,
+            "top": 250.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Collapsed",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_55/WB_Common_Frame",
+      "name": "WB_Common_Frame",
+      "export_index": 33,
+      "class": "WB_Common_Frame_C",
+      "class_hierarchy": [
+        "WB_Common_Frame_C",
+        "BCS_CommonFrameWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_55",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 1,
+        "class": "CanvasPanelSlot",
+        "order": 2,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "CanvasPanel_55/HorizontalBox_Card",
+      "name": "HorizontalBox_Card",
+      "export_index": 18,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "CanvasPanel_55",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_5",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 3,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 1500.0,
+            "bottom": 380.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": false,
+        "z_order": 0
+      },
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "render_transform": {
+        "Translation": {
+          "x": 0.0,
+          "y": -50.0
+        }
+      },
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [
+    {
+      "name": "FadeIn_INST",
+      "export_index": 35,
+      "display_label": "FadeIn",
+      "signature": "0762CDEC434E10C08EFC0E8D540A1E1A",
+      "movie_scene": {
+        "export": "FadeIn",
+        "export_index": 20
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "Dark",
+          "slot_widget_name": null,
+          "animation_guid": "D035DB604C46710B132424992A88662D",
+          "is_root_widget": false,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 15001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "Dark",
+          "guid": "D035DB604C46710B132424992A88662D",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "D035DB604C46710B132424992A88662D",
+          "widget_name": "Dark",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_1",
+              "export_index": 30,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 28,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 15000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.WB_MainGame_DrawCard_C:FadeIn_INST.FadeIn.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 22
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.WB_MainGame_DrawCard_C:FadeIn_INST.FadeIn.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 23
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 15000,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "C4AA70164372BB74FB91DC936B5B51C8"
+                }
+              ],
+              "signature": "7767EE094A7F78F050B8B3B7F4C3A2D3"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    },
+    {
+      "name": "FadeOut_INST",
+      "export_index": 36,
+      "display_label": "FadeOut",
+      "signature": "A80B25A04C97B1166339F99FDF9E89CD",
+      "movie_scene": {
+        "export": "FadeOut",
+        "export_index": 21
+      },
+      "animation_bindings": [
+        {
+          "widget_name": "WB_MainGame_DrawCard_C_5",
+          "slot_widget_name": null,
+          "animation_guid": "74128A564302157EFD7A0EB9CF4AC81E",
+          "is_root_widget": true,
+          "dynamic_binding": {
+            "function": null,
+            "resolve_params_property": {
+              "path": [],
+              "resolved_owner": null
+            }
+          }
+        }
+      ],
+      "playback_range": {
+        "start_frame": 0,
+        "end_frame": 18001,
+        "start_bound": "Inclusive",
+        "end_bound": "Exclusive"
+      },
+      "display_rate": {
+        "numerator": 20,
+        "denominator": 1
+      },
+      "possessables": [
+        {
+          "name": "WB_MainGame_DrawCard_C_5",
+          "guid": "74128A564302157EFD7A0EB9CF4AC81E",
+          "parent_guid": "00000000000000000000000000000000",
+          "tags": []
+        }
+      ],
+      "bindings": [
+        {
+          "object_guid": "74128A564302157EFD7A0EB9CF4AC81E",
+          "widget_name": "WB_MainGame_DrawCard_C_5",
+          "track_count": 1,
+          "tracks": [
+            {
+              "export": "MovieSceneFloatTrack_0",
+              "export_index": 31,
+              "class": "MovieSceneFloatTrack",
+              "property_binding": {
+                "property_name": "RenderOpacity",
+                "property_path": "RenderOpacity",
+                "use_class_lookup": true
+              },
+              "section_count": 1,
+              "sections": [
+                {
+                  "export": "MovieSceneFloatSection_0",
+                  "export_index": 29,
+                  "class": "MovieSceneFloatSection",
+                  "range": {
+                    "start_frame": 0,
+                    "end_frame": 18000,
+                    "start_bound": "Inclusive",
+                    "end_bound": "Inclusive"
+                  },
+                  "easing": {
+                    "ease_in": {
+                      "name": "EaseInFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.WB_MainGame_DrawCard_C:FadeOut_INST.FadeOut.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction",
+                      "kind": "export",
+                      "export_index": 24
+                    },
+                    "ease_out": {
+                      "name": "EaseOutFunction",
+                      "class": "MovieSceneBuiltInEasingFunction",
+                      "path": "/Game/Bacchus/Art/UI/MainGame/DrawCard/WB_MainGame_DrawCard.WB_MainGame_DrawCard_C:FadeOut_INST.FadeOut.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction",
+                      "kind": "export",
+                      "export_index": 25
+                    }
+                  },
+                  "channels": {
+                    "FloatCurve": [
+                      {
+                        "pre_infinity_extrap": "RCCE_Constant",
+                        "post_infinity_extrap": "RCCE_Constant",
+                        "keys": [
+                          {
+                            "frame": 0,
+                            "value": 1.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          },
+                          {
+                            "frame": 18000,
+                            "value": 0.0,
+                            "interp_mode": "RCIM_Cubic",
+                            "tangent_mode": "RCTM_Auto"
+                          }
+                        ],
+                        "default_value": 0.0,
+                        "has_default_value": false,
+                        "tick_resolution": {
+                          "numerator": 60000,
+                          "denominator": 1
+                        }
+                      }
+                    ]
+                  },
+                  "properties": {},
+                  "signature": "CE5D5FEB407F031BCC8467A9D100F90C"
+                }
+              ],
+              "signature": "86FB488C433FDF0176952B86A51B726F"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "animation_bindings": 1,
+        "possessables": 1,
+        "bindings": 1,
+        "tracks": 1
+      }
+    }
+  ],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "main_hud",
+    "groups": [
+      "main_hud"
+    ]
+  }
+}
