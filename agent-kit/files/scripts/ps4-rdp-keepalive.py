@@ -111,9 +111,15 @@ def board_state(token):
             continue
         if all(str(d) in done for d in (t.get("deps") or [])):
             open_ready.append(tid)
+    dg_ids = {i for i in ids if not i.startswith("tam")}
+    tam_ids = {i for i in ids if i.startswith("tam")}
     return {
         "total": len(ids),
         "done": len(done),
+        "dg_total": len(dg_ids),
+        "dg_done": len(done & dg_ids),
+        "tam_total": len(tam_ids),
+        "tam_done": len(done & tam_ids),
         "open_ready": sorted(open_ready),
         "claimed": sorted(claims - done),
         "unfinished": sorted(ids - done),
@@ -236,7 +242,13 @@ def main():
             return
         bs = board_state(canon)
         if bs is not None:
-            summary = (f"done={bs['done']}/{bs['total']} open_ready={len(bs['open_ready'])} "
+            def _pct(d, t):
+                return f"{100.0 * d / t:.1f}%" if t else "0.0%"
+            summary = (f"DG {_pct(bs.get('dg_done', 0), bs.get('dg_total', 0))} "
+                       f"({bs.get('dg_done', 0)}/{bs.get('dg_total', 0)}) · "
+                       f"Taming {_pct(bs.get('tam_done', 0), bs.get('tam_total', 0))} "
+                       f"({bs.get('tam_done', 0)}/{bs.get('tam_total', 0)}) · "
+                       f"open_ready={len(bs['open_ready'])} "
                        f"claimed={len(bs['claimed'])} unfinished={len(bs['unfinished'])}")
             if state.get("last_board_summary") != summary:
                 state["last_board_summary"] = summary
