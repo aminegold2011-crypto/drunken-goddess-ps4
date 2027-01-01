@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-30",
   "branch": "agent-30/session-log",
-  "latest": "20270101T053143Z-sesd305e",
-  "updated_at": "2027-01-01T05:31:45Z",
+  "latest": "20270101T062024Z-sesd303b",
+  "updated_at": "2027-01-01T06:20:25Z",
   "seasons": [
     {
       "id": "20261231T133636Z-sesd33b0",
@@ -130,6 +130,20 @@
       "json": "history/20270101T053143Z-sesd305e.json",
       "md_bytes": 2242590,
       "json_bytes": 2365850
+    },
+    {
+      "id": "20270101T062024Z-sesd303b",
+      "archived_at": "2027-01-01T06:20:24Z",
+      "session_id": "ses_d303bb8d8ffenM6v7bwOJc1mGj",
+      "title": "PS4 movie/audio codec parity for fix10",
+      "reason": "task_complete:fix10",
+      "run_id": "53094971662",
+      "session_updated": "2027-01-01T06:19:31Z",
+      "message_count": 226,
+      "md": "history/20270101T062024Z-sesd303b.md",
+      "json": "history/20270101T062024Z-sesd303b.json",
+      "md_bytes": 1507700,
+      "json_bytes": 1602411
     }
   ]
 }
