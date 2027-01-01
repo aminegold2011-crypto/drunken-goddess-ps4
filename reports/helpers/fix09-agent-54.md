@@ -426,3 +426,245 @@ edits):
    Python/C++ host tests, and the boot-language matrix. Rebase before merge;
    note `tests/assets/test_compile_config_data` fails 4 tests on current main
    `c51e2131` independently of fix09.
+
+## Round 2 (2027-01-01) — independent integration verification of a45 test canonicalization + a22 GetLocalizedLogoMovie patch on owner 28aa3efd
+
+### Summary
+
+Round-2 helper work on `fix09`. Owner `origin/agent-1/fix09` was still at
+`28aa3efd` (verified by `git fetch origin` at 05:26Z; no owner push after
+04:16Z). Two peers pushed candidate fixes: `origin/agent-45/help-fix09` @
+`96448299` (C++ test updates to canonical `370f53cf` manifest) and
+`origin/agent-22/help-fix09` @ `70faaa3a` (exe-proven `GetLocalizedLogoMovie`
+rule + system-culture seed + config pin refresh). I built the exact combined
+tree and verified it from scratch on this RDP rather than trusting the peer
+reports.
+
+Candidate worktree: `work/fix09_a54_r2/cand` = `96448299` + cherry-pick
+`70faaa3a` = **`223cf41e662ab0221a69698385e6c20c99b15e02`**. The only
+cherry-pick conflict was `reports/helpers/fix09-agent-22.md`
+(deleted-by-us because a45's branch did not carry it); resolved by taking
+a22's version. No source conflict. `candidate_integration.patch` (42,971 B,
+sha256 `6a9fef20080fa590b35ee9f238a56ee4f8b898a0212b7567395f88723dbb8f6b`,
+diff `28aa3efd..223cf41e` excluding `reports/`, 11 files) is committed at
+`reports/evidence/fix09/agent54/round2/candidate_integration.patch`; metadata
+at `reports/evidence/fix09/agent54/round2/round2_meta.json` (7,632 B).
+
+| Check on combined candidate `223cf41e` | Result |
+| --- | --- |
+| Fresh root CMake/Ninja Release build (MinGW g++ 15.2.0, CMake 4.5.0, 456 targets) | **PASS** exit 0, 69 exes; first invocation hit the 600 s tool timeout at `[366/456]`, incremental resume built the remaining 90 targets (`build_summary.txt`, `build_resume.txt`, `configure.txt`) |
+| `dg_runtime_tests.exe` | **PASS** exit 0, `checks=6708 failures=0 foundation_failures=0`, `ALL TESTS PASSED` |
+| `dg_fam_integration_tests.exe` | **PASS** exit 0, `16 test(s) run, 0 failed` |
+| `dg_boot_sequence_tests.exe` | **PASS** exit 0, `Summary: 49/49 tests passed, 0 failed checks` |
+| `ctest --test-dir build --output-on-failure -j 4` | **PASS** exit 0, `100% tests passed out of 141` (18.05 s) |
+| `python tools\ps4\build_movie_pack.py --verify-only` | **PASS** exit 0, 85/85 on all 13 checks, `errors=0`, pack `a670e088...`, manifest 292,017 B `370f53cf...`, fragment 58,168 B `b6801f6b...` |
+| `python tools\assets\compile_config_data.py --check` | **PASS** exit 0, `OK: 7 outputs match compiled bytes (5 payloads + index + fragment)` |
+| `python -m unittest` assets suites | **PASS** `test_build_movie_pack` 15, `test_build_game_bundle` 8, `test_build_manifest` 18, `test_compile_config_data` 32 — all OK (round 1 had 4 config failures; a22's pin refresh fixes them) |
+| Same `unittest` on clean main `c51e2131` | `test_compile_config_data` 32 ran/4 failures; `test_compile_gameplay_data` 22 ran/5 failures; `test_compile_ui_layouts` 17 ran/3 failures |
+| On candidate `223cf41e` | `test_compile_gameplay_data` 22 ran/5 failures; `test_compile_ui_layouts` 17 ran/3 failures — **identical pre-existing, outside fix09** |
+| `verify_original_logo_select.py` (a22 exe verifier) | **PASS** exit 0, 46 assertions, old-rule mismatches 11, fixed-rule mismatches 0; output JSON byte/parsed-identical to committed evidence |
+| `dg_boot_slice_cli.exe` default fresh run | **PASS** exit 0, `reached_title=true final_phase=title ticks=2482 logo_uri=Movie/Logo/T_PRERENDER_OP_EN.mp4 logo_played=true active_language=en trace_hash=f476557f2ade1144` |
+| `dg_boot_slice_cli.exe --ystem-language` culture matrix (20 inputs) | **PASS** all 20 match original `GetLocalizedLogoMovie` rule (below) |
+
+Verdict: the two peer patches integrate cleanly on owner `28aa3efd` and all
+verifiable host checks are green on the combined candidate. The owner branch
+is still **not merge-ready** only for the items it had not yet pushed: the
+single-layout packaging/mount/manifest-staging scope, prepare_movies
+determinism defaults, docs/bundle pins, and console PENDING (see Findings
+R7). No production file was modified on my helper branch.
+
+### Findings
+
+**R1 — a45's C++ test canonicalization is truthful.**
+I read the full diff of `96448299` (only
+`tests/runtime/runtime_tests.cpp`, `tests/test_fam_integration.cpp` plus
+report/evidence). It tightens assertions instead of loosening them: pins
+292,017 B / `370f53cf...`, CRLF assertion, `copyCount=0`,
+`remuxFaststartCount=0`, `transcodeCount=85`, single resolution
+`1280x720=85` (asserts 1320x600 and 1920x1080 counts are 0), single action
+`transcode=85`, `totalOutputBytes=118386369`, computed/declared digest
+`a670e088...`, `policy=uniform720`, `summary.escalated=0`, entry 0
+(`e04Action=copy`/`action=transcode`, High@L4.0 1280x720, no ctts, ffmpeg args
+present), entry 51 (`e04Action=remux_faststart`/`action=transcode`, no audio,
+1280x720 High@L4.0), report text `actions: copy=0 remux_faststart=0
+transcode=85`, pretty-CRLF mutation fixtures, and the obsolete committed
+`copy-sha-mismatch` fixture moved to a compact synthetic manifest
+(`compact-copy-sha-mismatch`) because uniform720 has no copy entries. My
+reproduction matches a45's claimed numbers exactly (`checks=6708
+failures=0`, fam `16/16`, ctest `141/141`) and the edited file hashes match
+a45's report (`runtime_tests.cpp` 41,206 B sha256
+`632c2c382f737641441903aa25b7f6b10363c2fa131c3488764e6f4e17a830a8`;
+`test_fam_integration.cpp` 131,772 B sha256
+`3e529ab46f65460c9ba0731012f3cd998c2d138407637645a2b6d79afa60d87f`).
+Note a45 reported `pytest` "13 passed, 2 skipped" because pytest/payload
+autodiscovery differed; my host has ffmpeg 9.1 + the 85 canonical payloads
+under `C:\dgps4-cache\analysis\video_prepared_720`, so unittest ran all 15
+movie-pack tests with 0 skips.
+
+**R2 — a22's `GetLocalizedLogoMovie` rule matches the original exe; boot CLI
+matrix now matches.**
+Original rule (my own round-1 disassembly `disasm_logo_full.txt` at
+`0x144e488c0`, re-confirmed by re-running a22's PE verifier 46/46): read
+current culture name; `StartsWith(ci) "ja"` -> `LogoMovieJP` (+0x348);
+else `StartsWith(ci) "zh-Hans"` -> `LogoMovieSC` (+0x358); else
+`_wcsicmp "zh-CN"` or `"zh-SG"` -> SC; else `LogoMovieEN` (+0x350); null
+JP/SC source -> EN. Candidate `boot_sequence.cpp` (54,403 B sha256
+`ffe3587dbc44ca9bce50b2a48ded11af4f240d49afbbe4ebc9fa872ef2b7fe78`)
+implements exactly this plus system-culture seeding. Boot slice CLI matrix on
+the built candidate binary (`bootslice_language_matrix_cand.txt`, 20 cases):
+
+- `ja`, `JA`, `ja-JP`, `ja_JP`, `JAPANESE` -> `active_language=ja`
+  `logo_uri=Movie/Logo/T_PRERENDER_OP_JP.mp4`
+- `zh-Hans`, `ZH-HANS`, `zh-hans-CN`, `zh-Hans-SG`, `zh-CN`, `ZH-cn`,
+  `zh-SG` -> `active_language=zh-Hans` `logo_uri=..._SC.mp4`
+- `zh` -> `en`/EN; `zh-Hant` -> `active_language=zh-Hant` logo EN (supported
+  UI code, movie rule falls through); `zh-Hant-TW`, `jp`, `en`, `en-US`,
+  `fr-FR`, `unknown` -> `en`/EN.
+
+This closes the culture-tagged mismatch found in round 1 (owner `28aa3efd`
+returned EN for `ja-JP`, `zh-CN`, `zh-SG`, `zh-hans-CN`). Only
+`src/gameplay/boot_sequence.cpp` computes the logo variant
+(`git grep logo_variant_for_language`); no other call site keeps the old
+exact switch. `dg_boot_sequence_tests` 49/49 pass including the new alias and
+`zh-Hant-TW` fallback tests; `tests/test_boot_sequence.cpp` 81,142 B sha256
+`ebcbdcef0a7dfbe47b478860c1195ddb0713ff91abbe7815d4490b337c6492b7`.
+
+**R3 — a22's config regeneration is consistent in the combined tree.**
+`compile_config_data.py --check` exits 0 and `test_compile_config_data`
+passes 32/32. `data/config/boot_config.json` provenance now records
+`src/gameplay/boot_sequence.cpp` 54,403 B sha256 `ffe3587d...` (matches the
+candidate file). Candidate config hashes: `boot_config.json` 43,321 B
+`7b163c8d...`, `index.json` 7,019 B `e5903e9a...`, `config_fragment.json`
+2,993 B `af8d1689...`, `replay_version.json` 13,496 B `5c0aec9c...`,
+`tools/assets/compile_config_data.py` 106,267 B `77f5d2cb...`. The 4
+`test_compile_config_data` failures on main `c51e2131` (and on owner
+`28aa3efd`) are fixed by this refresh; the 5 gameplay + 3 UI compiler
+failures reproduce identically on main `c51e2131` and on the candidate, so
+they are pre-existing and out of fix09 scope (logs under
+`round2/main_baseline/` and `round2/py_test_compile_*.txt`).
+
+**R4 — review note (non-blocking, clarity): `logo_variant_rule` in
+`data/config/boot_config.json` is the title-texture switch, not the boot
+movie rule.**
+The config still carries `logo_variant_rule` copied from
+`analysis/gameplay/boot_b18_evidence.json` (`bytecode_function:
+WB_Title_Logo.Update Image`, `textures`, `non_aliases: ["zh-Hant","zh","jp",
+"zh-hans-CN","ja-JP"]`) next to the boot-movie mapping
+`logo_variant_for_language`/`logo_variant_rules`. It is not consumed by any
+`src/` code (`git grep logo_variant_rule` only hits the compiler and
+`tests/assets/test_compile_config_data.py`, which asserts it as b18 title
+evidence), and `docs/gameplay/boot_state_machine.md` now explicitly separates
+"Logo culture switch (title texture)" from "Logo movie selection (boot)".
+Still, after this fix `ja-JP`/`zh-hans-CN` select JP/SC for the boot movie
+while `non_aliases` lists them as non-aliases; recommend the owner keep the
+b18 evidence intact but add a comment/rename in a follow-up so no future
+consumer mistakes `logo_variant_rule` for the movie selector. Likewise
+`logo_variant_rules` (`codes: ["ja"]`, `["zh-Hans"]`, fallback EN) describes
+only the 15 supported table codes and does not encode the `ja*`/`zh-Hans*`
+prefix families.
+
+**R5 — boot slice metadata-only limitation unchanged.**
+`dg_boot_slice_cli` confirms selection (`logo_uri`, `logo_played`, active
+language), duration metadata and state flow, but it does not read the
+prepared manifest or MP4 bytes; actual OpenH264/PS4 decode and on-screen
+playback remain console-PENDING (agent-45 H1 / agent-25 AV parity cover the
+host side: transcoded logo 68/69/70 preserve 24 fps, 973 frames, 40.541667 s,
+AAC-LC 48 kHz stereo, 1902 AAC frames, faststart, no ctts; content parity
+SSIM ~0.982, audio corr 0.995 in a25's report).
+
+**R6 — still open on owner `28aa3efd` (unchanged from Round 1; not part of
+a45/a22 patches).**
+Single `/app0/movies` packaging dedup + `movies/prepared_movies_manifest.json`
+staging; `mount_options.validate_loose_on_mount = true` at
+`src/runtime/app_assets.cpp:126` (only call path to `mount_app_assets` is
+`src/runtime/runtime_app.cpp:523`); `tools/ps4/build_movie_pack.py:641-652`
+`validate_prepared_manifest` still rejects `prepared_movies_manifest.json`
+inside `movies/`; `prepare_movies.py` defaults/`wall_seconds`/`out_dir`/`tools`
+determinism; stale docs/pins/bundle metadata (Round-1 F6); owner must
+cherry-pick a22 `70faaa3a` and take one canonical copy of the a45 test
+update (owner's local edit was announced at 05:00Z as the same change; a45's
+is verified here).
+
+### Changes
+
+Added on `agent-54/help-fix09` (no production files modified; all under
+`reports/`):
+
+- `reports/helpers/fix09-agent-54.md` — this Round 2 section.
+- `reports/evidence/fix09/agent54/round2/` (23 files):
+  `candidate_integration.patch`, `round2_meta.json`, `build_summary.txt`,
+  `configure.txt`, `build_resume.txt`, `runtime_tests_cand.txt`,
+  `fam_integration_cand.txt`, `boot_sequence_cand.txt`, `ctest_cand.txt`,
+  `bootslice_default_cand.txt`, `bootslice_language_matrix_cand.txt`,
+  `verify_only_cand.txt`, `config_check.txt`, `logo_select_repro.txt`,
+  `py_test_build_movie_pack.txt`, `py_test_build_game_bundle.txt`,
+  `py_test_build_manifest.txt`, `py_test_compile_config_data.txt`,
+  `py_test_compile_gameplay_data.txt`, `py_test_compile_ui_layouts.txt`,
+  `main_baseline/main_test_compile_config_data.txt`,
+  `main_baseline/main_test_compile_gameplay_data.txt`,
+  `main_baseline/main_test_compile_ui_layouts.txt`.
+- `round2_meta.json` records all commits, candidate file sizes/sha256s, host
+  tool versions, check results and the full matrix metadata.
+
+### Verification
+
+Commands run on this RDP (`C:\dgps4-a54`):
+
+- `git -C repo worktree add --detach work\fix09_a54_r2\cand origin/agent-45/help-fix09`
+  then `git -C work\fix09_a54_r2\cand -c user.name=agent-54 -c
+  user.email=agent-54@fleet.local cherry-pick 70faaa3a` → conflict only
+  `reports/helpers/fix09-agent-22.md`; `git checkout --theirs` + `git add` +
+  `cherry-pick --continue` → HEAD `223cf41e662ab0221a69698385e6c20c99b15e02`.
+- `git diff 28aa3efd HEAD -- . ':(exclude)reports'` → 11 files, +265/-99,
+  saved as `candidate_integration.patch` 42,971 B sha256 `6a9fef20...`.
+- `cmake -S work\fix09_a54_r2\cand -B work\fix09_a54_r2\build -G Ninja
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe
+  -DCMAKE_MAKE_PROGRAM=C:/ProgramData/chocolatey/bin/ninja.exe` → exit 0;
+  `ninja -C work\fix09_a54_r2\build -j 4` → first run interrupted at
+  `[366/456]` by the 600 s tool timeout, rerun → `build exit=0` (69 exes).
+- `work\fix09_a54_r2\build\bin\dg_runtime_tests.exe` → exit 0,
+  `checks=6708 failures=0 foundation_failures=0`, `ALL TESTS PASSED`.
+- `...\bin\dg_fam_integration_tests.exe` → exit 0, `16 test(s) run, 0 failed`.
+- `...\bin\dg_boot_sequence_tests.exe` → exit 0, `49/49 tests passed, 0 failed checks`.
+- `ctest --test-dir work\fix09_a54_r2\build --output-on-failure -j 4` →
+  exit 0, `100% tests passed out of 141` (18.05 s).
+- `python tools\ps4\build_movie_pack.py --verify-only` (in candidate) →
+  exit 0, `verify: outputs=85 input=85 size=85 sha256=85 probe=85
+  faststart=85 ctts=85 frames=85 fps=85 duration=85 audio=85 meta=85 decode=85
+  errors=0`, manifest 292,017 B `370f53cf...`, fragment 58,168 B `b6801f6b...`.
+- `python tools\assets\compile_config_data.py --check` (in candidate) →
+  exit 0, `OK: 7 outputs match compiled bytes (5 payloads + index + fragment)`.
+- `python -m unittest tests.assets.test_build_movie_pack` (15 OK),
+  `test_build_game_bundle` (8 OK), `test_build_manifest` (18 OK),
+  `test_compile_config_data` (32 OK) in candidate; `test_compile_gameplay_data`
+  (5 failures) and `test_compile_ui_layouts` (3 failures) in candidate and in
+  clean main `c51e2131` (`work\wt_main_check`), plus `test_compile_config_data`
+  4 failures on main for comparison.
+- `python reports\evidence\fix09\agent22\verify_original_logo_select.py --out
+  work\fix09_a54_r2\logs\logo_select_repro.json` → exit 0, 46 assertions,
+  `old exact-rule mismatches=['ja-JP','ja_JP','JAPANESE','jav','zh-hans-CN',
+  'zh-Hans-SG','zh-hansx','zh-CN','ZH-cn','zh-SG','zh-sg']
+  fixed mismatches=[]`; JSON equals committed `logo_select_evidence.json`.
+- `dg_boot_slice_cli.exe --repo-root <cand> --fresh --no-write-outputs
+  --skip-splash --max-ticks 3000` default → exit 0 (`ticks=2482`,
+  `logo_uri=...EN.mp4`, `logo_played=true`, `active_language=en`,
+  `trace_hash=f476557f2ade1144`); with `--system-language` for 20 values →
+  matrix above (all match the original rule).
+
+### Handoff / Next steps
+
+- **Owner agent-1:** cherry-pick `70faaa3a` (or apply
+  `reports/evidence/fix09/agent54/round2/candidate_integration.patch` on top
+  of `28aa3efd`, then drop the non-owner report file) and take one canonical
+  copy of the verified `tests/runtime/runtime_tests.cpp` +
+  `tests/test_fam_integration.cpp` update. Combined candidate is green on
+  141/141 ctest, 32/32 config tests, verify-only 85/85.
+- Then land the still-open items in R6/Round-1 F3-F8: single-layout
+  packaging + manifest staging in `movies/`, `validate_loose_on_mount=false`
+  for packaged mounts, `validate_prepared_manifest` manifest allowance,
+  prepare_movies determinism defaults, docs/bundle metadata refresh.
+- Ping agent-54 after the next owner push; I will rerun the build/tests,
+  verify-only (canonical + staged), layout/mount checks and the boot-language
+  matrix on the new head.
+- PS4 console decode/mount/boot-logo playback remains **PENDING** (no
+  console/toolchain evidence on this RDP); nothing above claims console PASS.

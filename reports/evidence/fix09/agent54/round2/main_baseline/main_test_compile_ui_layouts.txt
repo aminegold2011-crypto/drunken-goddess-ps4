@@ -1,0 +1,33 @@
+.FF......F.......
+======================================================================
+FAIL: test_cli_check_mode_passes (tests.assets.test_compile_ui_layouts.CompileUiLayoutsTests.test_cli_check_mode_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_ui_layouts.py", line 158, in test_cli_check_mode_passes
+    self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+AssertionError: 1 != 0 : out-of-date outputs (rerun tools/assets/compile_ui_layouts.py):
+  C:\dgps4-a54\work\wt_main_check\analysis\ui\runtime\ui_layouts_bundle.json
+  C:\dgps4-a54\work\wt_main_check\analysis\ui\runtime\reference_integrity.json
+  C:\dgps4-a54\work\wt_main_check\analysis\ui\ui_fragment.json
+
+
+======================================================================
+FAIL: test_compiler_output_is_deterministic_and_matches_committed (tests.assets.test_compile_ui_layouts.CompileUiLayoutsTests.test_compiler_output_is_deterministic_and_matches_committed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_ui_layouts.py", line 148, in test_compiler_output_is_deterministic_and_matches_committed
+    self.assertEqual(first["outputs"][rel], data, f"{rel}: committed output is stale")
+AssertionError: b'{\n[3399037 chars]6": "b8ef110816c530f1c87d2918c7d8ca96c746779fa[47548 chars]n}\n' != b'{\n[3399037 chars]6": "58b0a4eefe193c6c0d2d1ce8cb3b199e4412e752d[47548 chars]n}\n' : analysis/ui/runtime/ui_layouts_bundle.json: committed output is stale
+
+======================================================================
+FAIL: test_provenance_is_deterministic_and_relative (tests.assets.test_compile_ui_layouts.CompileUiLayoutsTests.test_provenance_is_deterministic_and_relative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_ui_layouts.py", line 224, in test_provenance_is_deterministic_and_relative
+    self.assertEqual(rec["bytes"], len(data), rec["path"])
+AssertionError: 1373649 != 1339186 : analysis/audio/extracted_manifest.json
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.897s
+
+FAILED (failures=3)

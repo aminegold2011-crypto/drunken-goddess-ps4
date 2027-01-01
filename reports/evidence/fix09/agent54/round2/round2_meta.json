@@ -1,0 +1,168 @@
+{
+  "artifact_bytes": {
+    "analysis/config/config_fragment.json": 2993,
+    "analysis/video/prepared_movies_manifest.json": 292017,
+    "analysis/video/video_fragment.json": 58168,
+    "analysis/video/video_fragment_uniform720.json": 58168,
+    "data/config/boot_config.json": 43321,
+    "data/config/index.json": 7019,
+    "data/config/replay_version.json": 13496,
+    "docs/formats/config_data.md": 16163,
+    "docs/gameplay/boot_state_machine.md": 36205,
+    "src/gameplay/boot_sequence.cpp": 54403,
+    "tests/runtime/runtime_tests.cpp": 41206,
+    "tests/test_boot_sequence.cpp": 81142,
+    "tests/test_fam_integration.cpp": 131772,
+    "tools/assets/compile_config_data.py": 106267
+  },
+  "artifact_sha256": {
+    "analysis/config/config_fragment.json": "af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c",
+    "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "analysis/video/video_fragment.json": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+    "analysis/video/video_fragment_uniform720.json": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+    "data/config/boot_config.json": "7b163c8db9ffb2b4586cc64c665e35e8272dd0aeed81614710c33afd63e8d8d0",
+    "data/config/index.json": "e5903e9a42d521d557665c0e746a6889aa6ccd0650494929e632ea0129cbb41a",
+    "data/config/replay_version.json": "5c0aec9cf9f6e7ec070d692ab0725c5203365c63cae34fda3c0524fe531d3c71",
+    "docs/formats/config_data.md": "551c25354da9ae2996d7c82abb7e204371472341b255d4e4f8962799b84e228e",
+    "docs/gameplay/boot_state_machine.md": "34efcbef705b14d15ddf9f1c60187b27b5377c70980bfb1ae0752791c8e24798",
+    "src/gameplay/boot_sequence.cpp": "ffe3587dbc44ca9bce50b2a48ded11af4f240d49afbbe4ebc9fa872ef2b7fe78",
+    "tests/runtime/runtime_tests.cpp": "632c2c382f737641441903aa25b7f6b10363c2fa131c3488764e6f4e17a830a8",
+    "tests/test_boot_sequence.cpp": "ebcbdcef0a7dfbe47b478860c1195ddb0713ff91abbe7815d4490b337c6492b7",
+    "tests/test_fam_integration.cpp": "3e529ab46f65460c9ba0731012f3cd998c2d138407637645a2b6d79afa60d87f",
+    "tools/assets/compile_config_data.py": "77f5d2cb81a0860983032655c2df67e84ef2d0d618e5b6e105b49e11f4f816b9"
+  },
+  "bootslice_cli": {
+    "all_match_original": true,
+    "args": "--repo-root <cand> --fresh --no-write-outputs --skip-splash --max-ticks 3000",
+    "binary": "build/bin/dg_boot_slice_cli.exe",
+    "default_fresh": {
+      "active_language": "en",
+      "exit": 0,
+      "logo_played": true,
+      "logo_uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "reached_title": true,
+      "ticks": 2482,
+      "trace_hash": "f476557f2ade1144"
+    },
+    "matrix_cases": 20,
+    "matrix_file": "bootslice_language_matrix_cand.txt",
+    "rule": "ja* (ci) -> JP ; zh-Hans* (ci) or zh-CN/zh-SG (ci exact) -> SC ; else EN"
+  },
+  "build": {
+    "build_exit": 0,
+    "configure_exit": 0,
+    "note": "root CMake/Ninja Release build; first invocation interrupted at 366/456 by 600s tool timeout, resumed incrementally; final ninja exit 0 (90 remaining targets in resume log)"
+  },
+  "candidate": {
+    "base_owner": {
+      "commit": "28aa3efddec47b59c20b23cf1b5eea4e3e058ede",
+      "note": "owner head unchanged at review time (latest git fetch origin 05:26Z)",
+      "ref": "origin/agent-1/fix09"
+    },
+    "commits": [
+      "223cf41e helper round2: exe-proven GetLocalizedLogoMovie rule fix + system culture seed + owner 28aa3efd review",
+      "96448299 fix09 helper agent-45 R3: update C++ tests to canonical 370f53cf manifest (runtime_tests, fam_integration) + host verification evidence",
+      "792edae5 Merge owner agent-1/fix09 28aa3efd into agent-45/help-fix09 helper branch",
+      "28aa3efd fix09: canonical uniform720 prepared-movies manifest/fragments (370f53cf), prepare_movies determinism/escalated=0, canonical pins and movie-pack tests"
+    ],
+    "head": "223cf41e662ab0221a69698385e6c20c99b15e02",
+    "integration_patch": {
+      "bytes": 42971,
+      "file": "candidate_integration.patch",
+      "scope": "git diff 28aa3efd..223cf41e excluding reports/ (11 files)",
+      "sha256": "6a9fef20080fa590b35ee9f238a56ee4f8b898a0212b7567395f88723dbb8f6b"
+    },
+    "merged_sources": {
+      "agent-22/help-fix09": {
+        "cherry_picked_as": "223cf41e662ab0221a69698385e6c20c99b15e02",
+        "commit": "70faaa3a4a324f1284147ac75bc67355074fdcad",
+        "conflict": "only reports/helpers/fix09-agent-22.md (deleted-by-us); resolved by taking a22 version, no source conflict",
+        "content": "exe-proven GetLocalizedLogoMovie rule + system culture seed + config pins + tests/docs"
+      },
+      "agent-45/help-fix09": {
+        "commit": "9644829911f8d5bf00d9b62e7f61e965f4b617e9",
+        "content": "test-only update of tests/runtime/runtime_tests.cpp + tests/test_fam_integration.cpp + report/evidence (parent merge 792edae5 = owner 28aa3efd + helper evidence)"
+      }
+    },
+    "worktree": "C:\\dgps4-a54\\work\\fix09_a54_r2\\cand"
+  },
+  "checks": {
+    "build_movie_pack_verify_only": {
+      "errors": 0,
+      "exit": 0,
+      "fragment_sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e",
+      "manifest_bytes": 292017,
+      "manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "videos": 85
+    },
+    "compile_config_data_check": {
+      "exit": 0,
+      "summary": "OK: 7 outputs match compiled bytes (5 payloads + index + fragment)"
+    },
+    "ctest_full": {
+      "exit": 0,
+      "summary": "100% tests passed out of 141",
+      "wall_seconds": 18.05
+    },
+    "dg_boot_sequence_tests": {
+      "exit": 0,
+      "summary": "49/49 tests passed, 0 failed checks"
+    },
+    "dg_fam_integration_tests": {
+      "exit": 0,
+      "failed": 0,
+      "tests_run": 16
+    },
+    "dg_runtime_tests": {
+      "checks": 6708,
+      "exit": 0,
+      "failures": 0,
+      "foundation_failures": 0
+    },
+    "logo_select_exe_verifier": {
+      "assertions_passed": 46,
+      "exit": 0,
+      "fixed_rule_mismatches": [],
+      "old_rule_mismatches": [
+        "ja-JP",
+        "ja_JP",
+        "JAPANESE",
+        "jav",
+        "zh-hans-CN",
+        "zh-Hans-SG",
+        "zh-hansx",
+        "zh-CN",
+        "ZH-cn",
+        "zh-SG",
+        "zh-sg"
+      ],
+      "reproduced_json_identical_to_committed": true
+    },
+    "python_unittest_candidate": {
+      "all_ok": true,
+      "test_build_game_bundle": 8,
+      "test_build_manifest": 18,
+      "test_build_movie_pack": 15,
+      "test_compile_config_data": 32,
+      "test_compile_gameplay_data": "22 ran, 5 failures (pre-existing on main c51e2131)",
+      "test_compile_ui_layouts": "17 ran, 3 failures (pre-existing on main c51e2131)"
+    },
+    "python_unittest_main_c51e2131_baseline": {
+      "test_compile_config_data": "32 ran, 4 failures",
+      "test_compile_gameplay_data": "22 ran, 5 failures",
+      "test_compile_ui_layouts": "17 ran, 3 failures"
+    }
+  },
+  "generated_utc": "2027-01-01T05:25:36Z",
+  "helper": "agent-54 (round 2)",
+  "host": {
+    "cmake": "cmake version 4.5.0",
+    "compiler": "g++.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor (4 logical CPUs)",
+    "os": "Windows Server 2025 build 26100",
+    "python": "Python 3.12.10"
+  },
+  "schema": "dg.fix09.agent54.round2/1",
+  "task": "fix09"
+}

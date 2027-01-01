@@ -1,0 +1,11 @@
+build: root CMake 4.5.0 + Ninja + MinGW g++ 15.2.0 (Release), targets 456
+configure exit=0 (see configure.txt)
+first ninja invocation (logs/build.txt, 64552 B): reached [366/456] then hit the 600 s tool timeout; incremental resume built the remaining 90 targets
+resume ninja exit=0; last log line:
+[88/90] Building CXX object tests/persistence/CMakeFiles/dg_persistence_tests.dir/test_persistence.cpp.obj
+[89/90] Linking CXX executable bin\dg_persistence_tests.exe
+bin exes: 69
+dg_runtime_tests exit=0 checks=6708 failures=0
+dg_fam_integration_tests exit=0 16 run 0 failed
+dg_boot_sequence_tests exit=0 49/49 tests passed 0 failed checks
+ctest --test-dir build --output-on-failure -j 4 exit=0 100% tests passed out of 141 (18.05 s)

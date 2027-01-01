@@ -1,0 +1,40 @@
+..........FF.F.F................
+======================================================================
+FAIL: test_check_cli_succeeds (tests.assets.test_compile_config_data.CompileOutputTests.test_check_cli_succeeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_config_data.py", line 79, in test_check_cli_succeeds
+    self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+AssertionError: 1 != 0 : MISMATCH differs: analysis/config/config_fragment.json
+MISMATCH differs: data/config/index.json
+MISMATCH differs: data/config/replay_version.json
+
+
+======================================================================
+FAIL: test_committed_outputs_match_compiler (tests.assets.test_compile_config_data.CompileOutputTests.test_committed_outputs_match_compiler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_config_data.py", line 68, in test_committed_outputs_match_compiler
+    self.assertEqual(
+AssertionError: b'{\n[2621 chars]6": "68c9660a3aa3d7363501da804d0f2fc787583a5f4[408 chars]n}\n' != b'{\n[2621 chars]6": "5c0aec9cf9f6e7ec070d692ab0725c5203365c63c[408 chars]n}\n' : analysis/config/config_fragment.json differs from compiler output
+
+======================================================================
+FAIL: test_index_matches_payload_files_and_sources (tests.assets.test_compile_config_data.CompileOutputTests.test_index_matches_payload_files_and_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_config_data.py", line 148, in test_index_matches_payload_files_and_sources
+    self.assertEqual(source["bytes"], len(data), source["path"])
+AssertionError: 6583 != 9891 : CMakeLists.txt
+
+======================================================================
+FAIL: test_provenance_hashes_match_current_sources (tests.assets.test_compile_config_data.CompileOutputTests.test_provenance_hashes_match_current_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a54\work\wt_main_check\tests\assets\test_compile_config_data.py", line 173, in test_provenance_hashes_match_current_sources
+    self.assertEqual(ref["bytes"], len(data), ref["path"])
+AssertionError: 6583 != 9891 : CMakeLists.txt
+
+----------------------------------------------------------------------
+Ran 32 tests in 5.385s
+
+FAILED (failures=4)
