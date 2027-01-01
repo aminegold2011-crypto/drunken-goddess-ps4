@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-23",
   "branch": "agent-23/session-log",
-  "latest": "20270101T040840Z-sesd309d",
-  "updated_at": "2027-01-01T04:08:41Z",
+  "latest": "20270101T051116Z-sesd308e",
+  "updated_at": "2027-01-01T05:11:18Z",
   "seasons": [
     {
       "id": "20261231T134113Z-sesd33aa",
@@ -116,6 +116,20 @@
       "json": "history/20270101T040840Z-sesd309d.json",
       "md_bytes": 209676,
       "json_bytes": 227236
+    },
+    {
+      "id": "20270101T051116Z-sesd308e",
+      "archived_at": "2027-01-01T05:11:16Z",
+      "session_id": "ses_d308ec6b2ffeaA40VlGgEp2xp1",
+      "title": "fix11 provenance and PS4 crash",
+      "reason": "free_limit_replace",
+      "run_id": "53083529652",
+      "session_updated": "2027-01-01T05:10:45Z",
+      "message_count": 283,
+      "md": "history/20270101T051116Z-sesd308e.md",
+      "json": "history/20270101T051116Z-sesd308e.json",
+      "md_bytes": 1885597,
+      "json_bytes": 2013425
     }
   ]
 }
