@@ -417,7 +417,7 @@ def audit_bundle(bundle_path: Path):
 def audit_exe(exe_path: Path):
     raw = exe_path.read_bytes()
     result = {
-        "path": str(exe_path),
+        "path": exe_path.name,
         "bytes": len(raw),
         "sha256": sha256_bytes(raw),
         "image_base": None,
@@ -623,7 +623,7 @@ def audit_cpp(repo_root: Path, harness: str | None, harness_args):
         lines = proc.stdout.splitlines()
         summary = next((l for l in lines if l.startswith("Summary:")), None)
         result["harness"] = {
-            "path": str(hpath),
+            "path": hpath.name,
             "exit_code": proc.returncode,
             "summary": summary,
             "output": lines,
