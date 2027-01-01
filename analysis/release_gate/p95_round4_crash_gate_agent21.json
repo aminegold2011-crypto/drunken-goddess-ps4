@@ -1,0 +1,259 @@
+{
+  "schema": "dgps4.p95.crash-gate.agent21.v1",
+  "tool": "tools/ps4/release_gate/p95_crash_gate_agent21.py",
+  "helper": "agent-21",
+  "task": "p95",
+  "interim_package": {
+    "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "url": "https://gofile.io/d/izfkEH6A"
+  },
+  "checks": [
+    {
+      "id": "interim_missing_three_boot_files",
+      "ok": true,
+      "detail": {
+        "required": [
+          "analysis/gameplay/blueprint_probe.json",
+          "analysis/gameplay/extracted/event_scripts/title.json",
+          "analysis/video/video_inventory.json"
+        ],
+        "fixed_files": 413,
+        "interim_files": 415
+      }
+    },
+    {
+      "id": "root_vs_interim_diff_exact",
+      "ok": true,
+      "detail": {
+        "fixed_only": [
+          "analysis/gameplay/blueprint_probe.json",
+          "analysis/gameplay/extracted/event_scripts/title.json",
+          "analysis/video/video_inventory.json"
+        ],
+        "interim_only": [
+          "eboot.bin",
+          "sce_module/libSceFios2.prx",
+          "sce_module/libc.prx",
+          "sce_sys/about/right.sprx",
+          "sce_sys/keystone"
+        ],
+        "expected_interim_only": [
+          "eboot.bin",
+          "sce_module/libSceFios2.prx",
+          "sce_module/libc.prx",
+          "sce_sys/about/right.sprx",
+          "sce_sys/keystone"
+        ]
+      }
+    },
+    {
+      "id": "interim_closure_fails_boot_umap",
+      "ok": true,
+      "detail": {
+        "passed": false,
+        "checks_passed": 14,
+        "checks_total": 20,
+        "init_error": "",
+        "start_error": "boot slice failed: AssetMissing: missing asset: Boot.umap: AssetMissing: missing asset: Boot.umap",
+        "boot_slice_ok": false,
+        "boot_reached_title": false,
+        "boot_phase": "error",
+        "boot_ticks": 1,
+        "stages": 0,
+        "renders": 0,
+        "assets_mounted_entries": 2681
+      }
+    },
+    {
+      "id": "no_title_control_fails_cs_title_newgame",
+      "ok": true,
+      "detail": {
+        "passed": false,
+        "checks_passed": 14,
+        "checks_total": 20,
+        "init_error": "",
+        "start_error": "boot slice failed: AssetMissing: missing asset: CS_Title_NewGame: AssetMissing: missing asset: CS_Title_NewGame",
+        "boot_slice_ok": false,
+        "boot_reached_title": false,
+        "boot_phase": "error",
+        "boot_ticks": 1,
+        "stages": 0,
+        "renders": 0,
+        "assets_mounted_entries": 2681
+      }
+    },
+    {
+      "id": "no_video_inventory_control_fails_mediaplayback",
+      "ok": true,
+      "detail": {
+        "passed": false,
+        "checks_passed": 14,
+        "checks_total": 20,
+        "init_error": "",
+        "start_error": "boot slice failed: MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a30/work/p93/agent15_root/analysis/video/video_inventory.json: MediaPlaybackFailed: logo Movie/Logo/T_PRERENDER_OP_EN.mp4: load analysis/video/video_inventory.json: cannot open file: C:/dgps4-a30/work/p93/agent15_root/analysis/video/video_inventory.json",
+        "boot_slice_ok": false,
+        "boot_reached_title": false,
+        "boot_phase": "error",
+        "boot_ticks": 48,
+        "stages": 0,
+        "renders": 0,
+        "assets_mounted_entries": 2681
+      }
+    },
+    {
+      "id": "fixed_root_closure_passes",
+      "ok": true,
+      "detail": {
+        "passed": true,
+        "checks_passed": 50,
+        "checks_total": 50,
+        "init_error": "",
+        "start_error": "",
+        "boot_slice_ok": true,
+        "boot_reached_title": true,
+        "boot_phase": "title",
+        "boot_ticks": 2482,
+        "stages": 8,
+        "renders": 16,
+        "assets_mounted_entries": 2681
+      }
+    },
+    {
+      "id": "interim_elf_identity",
+      "ok": true,
+      "detail": {
+        "path": "work\\round4_agent21\\elfs\\interim_d6942f9a.elf",
+        "bytes": 7950664,
+        "sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "strings": {
+          "analysis/gameplay/blueprint_probe.json": 1,
+          "analysis/gameplay/extracted/event_scripts/title.json": 1,
+          "analysis/video/video_inventory.json": 1,
+          "Boot.umap": 7,
+          "CS_Title_NewGame": 1,
+          "/analysis/video/prepared_movies_manifest.json": 0
+        }
+      }
+    },
+    {
+      "id": "final_elf_identity",
+      "ok": true,
+      "detail": {
+        "path": "work\\round4_agent21\\elfs\\drunken_goddess_final_be81fbd2.elf",
+        "bytes": 8424520,
+        "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "strings": {
+          "analysis/gameplay/blueprint_probe.json": 1,
+          "analysis/gameplay/extracted/event_scripts/title.json": 1,
+          "analysis/video/video_inventory.json": 1,
+          "Boot.umap": 8,
+          "CS_Title_NewGame": 1,
+          "/analysis/video/prepared_movies_manifest.json": 1
+        }
+      }
+    },
+    {
+      "id": "both_elfs_embed_three_boot_paths",
+      "ok": true,
+      "detail": {
+        "interim": {
+          "analysis/gameplay/blueprint_probe.json": 1,
+          "analysis/gameplay/extracted/event_scripts/title.json": 1,
+          "analysis/video/video_inventory.json": 1,
+          "Boot.umap": 7,
+          "CS_Title_NewGame": 1,
+          "/analysis/video/prepared_movies_manifest.json": 0
+        },
+        "final": {
+          "analysis/gameplay/blueprint_probe.json": 1,
+          "analysis/gameplay/extracted/event_scripts/title.json": 1,
+          "analysis/video/video_inventory.json": 1,
+          "Boot.umap": 8,
+          "CS_Title_NewGame": 1,
+          "/analysis/video/prepared_movies_manifest.json": 1
+        }
+      }
+    },
+    {
+      "id": "final_elf_adds_analysis_manifest_path",
+      "ok": true,
+      "detail": {
+        "final": 1,
+        "interim": 0
+      }
+    },
+    {
+      "id": "shader_manifest_pin_8cfd506e",
+      "ok": true,
+      "detail": {
+        "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+        "bytes": 3059,
+        "shaders": 7
+      }
+    },
+    {
+      "id": "candidate_tree_boot_pins_match",
+      "ok": true,
+      "detail": {
+        "boot_pins": {
+          "analysis/gameplay/blueprint_probe.json": {
+            "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9",
+            "matches_pin": true
+          },
+          "analysis/gameplay/extracted/event_scripts/title.json": {
+            "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d",
+            "matches_pin": true
+          },
+          "analysis/video/video_inventory.json": {
+            "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+            "matches_pin": true
+          }
+        },
+        "candidate_prepared_movies_manifest": {
+          "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+          "policy": "action",
+          "is_uniform720_pin": false,
+          "is_stale_action_1df0c144": true
+        }
+      }
+    },
+    {
+      "id": "final_pkg_boot_files_pinned",
+      "ok": false,
+      "detail": {
+        "error": "no --final-pkg-root-dir supplied; no published final package extract verified"
+      }
+    },
+    {
+      "id": "final_pkg_uniform720_manifests",
+      "ok": false,
+      "detail": {
+        "error": "no --final-pkg-root-dir supplied"
+      }
+    },
+    {
+      "id": "final_pkg_closure_passes",
+      "ok": false,
+      "detail": {
+        "error": "no --final-closure supplied"
+      }
+    }
+  ],
+  "summary": {
+    "checks_total": 15,
+    "checks_passed": 12,
+    "checks_failed": 3,
+    "failed_ids": [
+      "final_pkg_boot_files_pinned",
+      "final_pkg_uniform720_manifests",
+      "final_pkg_closure_passes"
+    ],
+    "crash_root_cause_proven": true,
+    "final_package_fix_verified": false,
+    "require_final_package": false,
+    "verdict": "ROOT_CAUSE_PROVEN_FINAL_PKG_PENDING",
+    "gate_exit_zero": true
+  }
+}

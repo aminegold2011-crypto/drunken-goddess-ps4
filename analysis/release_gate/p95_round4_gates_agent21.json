@@ -1,0 +1,283 @@
+{
+ "schema": "dgps4.p95.round4-gates.agent21.v1",
+ "helper": "agent-21",
+ "task": "p95",
+ "generated_utc": "2026-12-31T23:58:30Z",
+ "candidate": {
+  "head": "a900566a502579624460917ada274978ec62195b",
+  "branch": "origin/agent-2/p95",
+  "head_observed_live": true,
+  "owner_claim_note_stale": true,
+  "commit_time_utc": "2026-12-30T19:30:02Z",
+  "audited_worktree": "C:/dgps4-a21/work/p95-cand-a900-r4 (clean detached worktree at a900566a, dirty=False)"
+ },
+ "live_release_state": {
+  "ps4_fake_pkg_v21_tag": "absent",
+  "ps4_fake_pkg_v21_release": "absent",
+  "github_releases_observed": [
+   "ps4-fake-pkg-v2.0",
+   "bundle-uniform720-v2",
+   "ps4-fake-pkg-v1.0",
+   "originals",
+   "bundle-uniform720-v1",
+   "agent-state"
+  ],
+  "final_single_file_pkg_path": null,
+  "note": "No final single-file v2.1 PKG exists on origin/GitHub as of 2027-01-01T00:0xZ; agent-2/p95 owner head unchanged since 2026-12-30T19:30:02Z.",
+  "observed_utc": "2026-12-31T23:57:00Z"
+ },
+ "gates": {
+  "release_gate": {
+   "command": "python tools/ps4/release_gate/release_gate.py --evidence-dir analysis/release_gate/final --json-out <external>/final_verdict.json",
+   "rc": 2,
+   "verdict": "BLOCKED",
+   "exit_code": 2,
+   "release_ready": false,
+   "components": [
+    {
+     "id": "evidence_integrity",
+     "status": "PASS"
+    },
+    {
+     "id": "host_build_tests",
+     "status": "PASS"
+    },
+    {
+     "id": "release_artifacts",
+     "status": "BLOCKED"
+    },
+    {
+     "id": "parity_original",
+     "status": "BLOCKED"
+    },
+    {
+     "id": "no_placeholder",
+     "status": "FAIL"
+    },
+    {
+     "id": "device_evaluator_machinery",
+     "status": "PASS"
+    },
+    {
+     "id": "signoff_truth",
+     "status": "PASS"
+    },
+    {
+     "id": "release_pipeline",
+     "status": "PASS"
+    },
+    {
+     "id": "p28_runtime",
+     "status": "BLOCKED"
+    },
+    {
+     "id": "p29_device_markers",
+     "status": "PASS"
+    },
+    {
+     "id": "p30_release",
+     "status": "BLOCKED"
+    },
+    {
+     "id": "p31_hardware_attempt",
+     "status": "PASS"
+    },
+    {
+     "id": "p34_performance",
+     "status": "PASS"
+    },
+    {
+     "id": "docs_claims",
+     "status": "BLOCKED"
+    }
+   ],
+   "console_gates": {
+    "pass": 0,
+    "pending": 12,
+    "fail": 0
+   },
+   "blockers_count": 15,
+   "output_sha256": "6bad3d3dc4d9f043443c1d6b54301fe436b82d376b2984ef5ceb3d2c46df6512",
+   "generated_utc": "2026-12-31T23:57:04Z"
+  },
+  "release_truth_gate": {
+   "command": "python tools/ci/release_truth_gate.py --json --out <external>/truth_gate.json --with-device-selftest",
+   "rc": 3,
+   "verdict": "pending",
+   "exit_code": 3,
+   "truth_error_count": 0,
+   "doc_counts": {
+    "pass": 0,
+    "pending": 12,
+    "fail": 0,
+    "unknown": 0
+   },
+   "verified_passes": 0,
+   "static_marker_all_full": true,
+   "device_selftest": {
+    "returncode": 0,
+    "passed": 116,
+    "total": 116,
+    "ok": true,
+    "tail": "PASS static:ascii_and_syntax\nPASS static:no_secret_literals\nSELFTEST 116/116 checks passed"
+   },
+   "output_sha256": "9b62233050138a7919c95ecbcca5dd2c42431ead14e6fbe053961a152c00ef9a",
+   "generated_utc": "2026-12-31T23:57:05Z"
+  },
+  "verify_p30_release_reference": {
+   "command": "python tools/ps4/release_gate/verify_p30_release.py --reference-dir analysis/bundle_v2 --json-out <external>/p30_reference.json",
+   "rc": 0,
+   "mode": "reference",
+   "ok": true,
+   "verdict": "PASS",
+   "passed": 37,
+   "total": 37,
+   "counts": {
+    "failed": 0,
+    "passed": 37,
+    "total": 37
+   },
+   "output_sha256": "61da91022ac1acf9bdbad03651be99710da6e60cefa5af7ed2ae67e6b4b17ca1"
+  },
+  "check_wave5_no_placeholders_strict": {
+   "command": "python tools/ci/check_wave5_no_placeholders.py --strict --json-out <external>/w5_strict.json",
+   "rc": 0,
+   "summary": {
+    "strict": true,
+    "status": "PASS",
+    "rules": 10,
+    "rules_triggered": 0,
+    "blockers": 0,
+    "warnings": 0,
+    "findings": 0,
+    "files_scanned": 290
+   },
+   "output_sha256": "3697b1f7c1dbc8bb5573fe616a72e65370fa87228bdc786f2af3d7f16cf33af3"
+  },
+  "ctest_live_build_dir": {
+   "command": "ctest --output-on-failure -j 4",
+   "work_dir": "C:/dgps4-a21/work/build-a900",
+   "rc": 0,
+   "total": 197,
+   "passed": 197,
+   "failed": 0,
+   "tail": "100% tests passed, 0 tests failed out of 197",
+   "output_sha256": "5384d75ff9fd874d9f919f8f3c70ad9c7ce67277eb66c608aa5d6097792e03dc"
+  }
+ },
+ "independent_audit_agent21": {
+  "tool": "tools/ps4/release_gate/p95_verify_agent21.py",
+  "rc": 1,
+  "verification_ok": false,
+  "overall": "VERIFICATION_FAILED",
+  "checks_passed": 35,
+  "checks_total": 36,
+  "failed_ids": [
+   "signoff_sha_matches_verdict_input"
+  ],
+  "verdict_status": "BLOCKED",
+  "verdict_exit_code": 2,
+  "blocker_summary": {
+   "total": 15,
+   "closed": 7,
+   "remaining": 8,
+   "closed_ids": [
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B13"
+   ],
+   "remaining_ids": [
+    "B01",
+    "B02",
+    "B03",
+    "B10",
+    "B11",
+    "B12",
+    "B14",
+    "B15"
+   ]
+  },
+  "signoff_sha256_in_candidate": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666",
+  "output_sha256": "16822bf329662684dbf8d5761c27cf06f07c8e9f66cbb333e0934b25550fed78",
+  "pinned_signoff_sha256_in_committed_evidence_bundle": "636bcce186ca60465957b5d26ac7b2044d6bbf090ec7e0251bb3a199c23ced3b",
+  "actual_signoff_sha256_in_candidate_tree": "f40e13b3e0d8303be2ea62981be338f90559ea4071a6a2a89f303cab64cf5666"
+ },
+ "adversarial_negative_controls_agent21": {
+  "tool": "tools/ps4/release_gate/p95_verify_agent21.py --negative-controls",
+  "rc": 0,
+  "summary": {
+   "controls_passed": 7,
+   "controls_total": 7,
+   "all_controls_ok": true
+  },
+  "controls": [
+   {
+    "id": "forged_release_ready_status",
+    "control_ok": true
+   },
+   {
+    "id": "forged_blocked_exit0",
+    "control_ok": true
+   },
+   {
+    "id": "forged_console_12_pass_without_run_dir",
+    "control_ok": true
+   },
+   {
+    "id": "tampered_evidence_file_bytes",
+    "control_ok": true
+   },
+   {
+    "id": "unlisted_evidence_file",
+    "control_ok": true
+   },
+   {
+    "id": "forged_signoff_row_pass_matching_hash",
+    "control_ok": true
+   },
+   {
+    "id": "forged_v21_evidence_without_component_pass",
+    "control_ok": true
+   }
+  ],
+  "output_sha256": "8563aae16fe72478876722eea9e6d5563b376d31c38ff9f4c7bda56f8c4cf3da",
+  "generated_utc": "2026-12-31T23:57:52Z"
+ },
+ "crash_gate_agent21": {
+  "tool": "tools/ps4/release_gate/p95_crash_gate_agent21.py",
+  "root_cause_exit_code_without_require_final": 0,
+  "root_cause_exit_code_with_require_final": 2,
+  "negative_controls": "5/5 passed",
+  "summary": {
+   "checks_total": 15,
+   "checks_passed": 12,
+   "checks_failed": 3,
+   "failed_ids": [
+    "final_pkg_boot_files_pinned",
+    "final_pkg_uniform720_manifests",
+    "final_pkg_closure_passes"
+   ],
+   "crash_root_cause_proven": true,
+   "final_package_fix_verified": false,
+   "require_final_package": false,
+   "verdict": "ROOT_CAUSE_PROVEN_FINAL_PKG_PENDING",
+   "gate_exit_zero": true
+  },
+  "interim_package": {
+   "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+   "bytes": 2783248384,
+   "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+   "url": "https://gofile.io/d/izfkEH6A"
+  },
+  "output_sha256": "10d15e86380a342e1c0fef8333c14ab6f829db75cc86888e215116d1c4df01a0"
+ },
+ "owner_gate_recommendation": "BLOCKED (exit 2) - do not mark release_ready or sign off; final single-file v2.1 PKG and refreshed evidence bundle required.",
+ "observed_gate_window_utc": [
+  "2026-12-31T23:57:04Z",
+  "2026-12-31T23:57:52Z"
+ ]
+}

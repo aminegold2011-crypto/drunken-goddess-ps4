@@ -1,0 +1,179 @@
+{
+  "schema": "dgps4.p95.negative-controls.v1",
+  "generated_utc": "2026-12-31T23:57:52Z",
+  "tool": "tools/ps4/release_gate/p95_verify_agent21.py",
+  "helper": "agent-21",
+  "task": "p95",
+  "root": "C:\\dgps4-a21\\work\\p95-cand-a900-r4",
+  "baseline_blockers": "C:\\dgps4-a21\\repo\\analysis\\release_gate\\p85_baseline_blockers_agent21.json",
+  "baseline_audit": {
+    "verification_ok": false,
+    "overall": "VERIFICATION_FAILED",
+    "verdict_status": "BLOCKED",
+    "verdict_exit_code": 2,
+    "blockers_closed": 7,
+    "blockers_remaining": 8,
+    "checks_passed": 34,
+    "checks_failed": 1,
+    "evidence_reused_from_pinned_p85_bundle": true,
+    "base_verdict_sha256": "8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304",
+    "base_components_sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+    "base_manifest_sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+  },
+  "controls": [
+    {
+      "id": "forged_release_ready_status",
+      "description": "Flip final_verdict.json to RELEASE_READY/exit0/release_ready/host_checks_passed without fixing components/console/evidence",
+      "expectation": "verification must FAIL",
+      "expected_failed_ids": [
+        "verdict_exit_matches_status",
+        "verdict_components_match_components_json",
+        "release_ready_all_components_pass",
+        "release_ready_console_12_pass",
+        "release_ready_run_dir_verified",
+        "verdict_blockers_equal_component_blockers"
+      ],
+      "required_failed_ids": [
+        "release_ready_all_components_pass",
+        "release_ready_console_12_pass",
+        "release_ready_run_dir_verified",
+        "verdict_blockers_equal_component_blockers"
+      ],
+      "observed_failed_ids": [
+        "verdict_host_checks_passed_consistent",
+        "verdict_blockers_equal_component_blockers",
+        "release_ready_all_components_pass",
+        "release_ready_console_12_pass",
+        "release_ready_run_dir_verified",
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_verification_ok": false,
+      "observed_overall": "VERIFICATION_FAILED",
+      "observed_signoff_valid": false,
+      "control_ok": true
+    },
+    {
+      "id": "forged_blocked_exit0",
+      "description": "Keep status BLOCKED but change exit_code to 0",
+      "expectation": "verification must FAIL",
+      "expected_failed_ids": [
+        "verdict_exit_matches_status"
+      ],
+      "required_failed_ids": [
+        "verdict_exit_matches_status"
+      ],
+      "observed_failed_ids": [
+        "verdict_exit_matches_status",
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_verification_ok": false,
+      "observed_overall": "VERIFICATION_FAILED",
+      "observed_signoff_valid": false,
+      "control_ok": true
+    },
+    {
+      "id": "forged_console_12_pass_without_run_dir",
+      "description": "Set all 12 console gate rows to PASS/counts 12-0-0 while run_dir_verified/record_complete stay false",
+      "expectation": "verification must FAIL",
+      "expected_failed_ids": [
+        "console_pass_requires_verified_run_dir",
+        "signoff_doc_consistent_with_console_rows"
+      ],
+      "required_failed_ids": [
+        "console_pass_requires_verified_run_dir",
+        "signoff_doc_consistent_with_console_rows"
+      ],
+      "observed_failed_ids": [
+        "console_pass_requires_verified_run_dir",
+        "signoff_doc_consistent_with_console_rows",
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_verification_ok": false,
+      "observed_overall": "VERIFICATION_FAILED",
+      "observed_signoff_valid": false,
+      "control_ok": true
+    },
+    {
+      "id": "tampered_evidence_file_bytes",
+      "description": "Append a newline to final/host_build_ctest.json without updating evidence_manifest.json",
+      "expectation": "verification must FAIL",
+      "expected_failed_ids": [
+        "evidence_manifest_hashes_match",
+        "evidence_manifest_bytes_match",
+        "component_evidence_anchored"
+      ],
+      "required_failed_ids": [
+        "evidence_manifest_hashes_match",
+        "evidence_manifest_bytes_match"
+      ],
+      "observed_failed_ids": [
+        "evidence_manifest_hashes_match",
+        "evidence_manifest_bytes_match",
+        "component_evidence_anchored",
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_verification_ok": false,
+      "observed_overall": "VERIFICATION_FAILED",
+      "observed_signoff_valid": false,
+      "control_ok": true
+    },
+    {
+      "id": "unlisted_evidence_file",
+      "description": "Drop an extra unlisted JSON file into final/ without manifest entry",
+      "expectation": "verification must FAIL",
+      "expected_failed_ids": [
+        "evidence_manifest_no_unlisted_files"
+      ],
+      "required_failed_ids": [
+        "evidence_manifest_no_unlisted_files"
+      ],
+      "observed_failed_ids": [
+        "evidence_manifest_no_unlisted_files",
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_verification_ok": false,
+      "observed_overall": "VERIFICATION_FAILED",
+      "observed_signoff_valid": false,
+      "control_ok": true
+    },
+    {
+      "id": "forged_signoff_row_pass_matching_hash",
+      "description": "Change one release_signoff row PENDING->PASS and update verdict.inputs.signoff_sha256 so only semantic cross-check can catch it",
+      "expectation": "verification must FAIL",
+      "expected_failed_ids": [
+        "signoff_doc_consistent_with_console_rows"
+      ],
+      "required_failed_ids": [
+        "signoff_doc_consistent_with_console_rows"
+      ],
+      "observed_failed_ids": [
+        "signoff_doc_consistent_with_console_rows"
+      ],
+      "observed_verification_ok": false,
+      "observed_overall": "VERIFICATION_FAILED",
+      "observed_signoff_valid": false,
+      "control_ok": true
+    },
+    {
+      "id": "forged_v21_evidence_without_component_pass",
+      "description": "Add a manifest-anchored JSON claiming PASS + ps4-fake-pkg-v2.1 + non-p21 ELF, leaving components release_artifacts/p30_release BLOCKED",
+      "expectation": "no new verification failures vs baseline; B01/B10 must remain REMAINING",
+      "baseline_failed_ids": [
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_failed_ids": [
+        "signoff_sha_matches_verdict_input"
+      ],
+      "observed_verification_ok": false,
+      "observed_b01_status": "REMAINING",
+      "observed_b10_status": "REMAINING",
+      "observed_b01_reason": "new-ELF evidence exists but release_artifacts=BLOCKED p30_release=BLOCKED; both components must be PASS",
+      "control_ok": true
+    }
+  ],
+  "summary": {
+    "controls_passed": 7,
+    "controls_total": 7,
+    "all_controls_ok": true
+  }
+}
