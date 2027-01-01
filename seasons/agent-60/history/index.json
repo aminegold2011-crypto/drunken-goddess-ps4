@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-60",
   "branch": "agent-60/session-log",
-  "latest": "20270101T120350Z-sesd2efc",
-  "updated_at": "2027-01-01T12:03:53Z",
+  "latest": "20270101T123453Z-sesd2edb",
+  "updated_at": "2027-01-01T12:34:55Z",
   "seasons": [
     {
       "id": "20261231T134128Z-sesd33aa",
@@ -270,6 +270,20 @@
       "json": "history/20270101T120350Z-sesd2efc.json",
       "md_bytes": 744820,
       "json_bytes": 803663
+    },
+    {
+      "id": "20270101T123453Z-sesd2edb",
+      "archived_at": "2027-01-01T12:34:53Z",
+      "session_id": "ses_d2edb6f13ffeNYlMzRCLzJ8QAh",
+      "title": "tam18 cluster D error taming",
+      "reason": "free_limit_replace",
+      "run_id": "53130941621",
+      "session_updated": "2027-01-01T12:34:47Z",
+      "message_count": 128,
+      "md": "history/20270101T123453Z-sesd2edb.md",
+      "json": "history/20270101T123453Z-sesd2edb.json",
+      "md_bytes": 910754,
+      "json_bytes": 998570
     }
   ]
 }
