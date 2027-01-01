@@ -2929,10 +2929,17 @@ namespace {
 // Shared by GameOverState and WB_GameOver On Retry in Ending_01/Ending_02/
 // Ending: the original handler lives on the WB_GameOver widget itself, so all
 // states must run the identical reset transition (fix12d integration, a33/a49).
-void project_retry_save_state(SessionContext& ctx, StateMachine& sm,
-                              std::string_view trace_state) {
+struct RetryStateApplication {
+    bool applied = false;
+    bool returned_true = false;
+    RetryResetBranch branch = RetryResetBranch::ClearedToNewGame;
+    std::string trace_detail;
+};
+
+RetryStateApplication apply_retry_save_state(SessionContext& ctx) {
+    RetryStateApplication out;
     if (!(ctx.retry_state && ctx.retry_state->engaged)) {
-        return;
+        return out;
     }
     RetrySaveState& rs = *ctx.retry_state;
     rs.challenge_flag_3f0 =
@@ -2942,13 +2949,17 @@ void project_retry_save_state(SessionContext& ctx, StateMachine& sm,
     ctx.retry_continue_flag_1b7 = rs.byte_1b7;
     ctx.retry_block_flag_1d4 = rs.byte_1d4;
     ctx.retry_block_flag_1b5 = rs.byte_1b5;
-    ctx.record("retry_reset_state", trace_state, sm.tick_index(),
-               std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
-                   retry_reset_branch_name(retry_reset.branch) +
-                   " returned=" + bool_text(retry_reset.returned_true) +
-                   " continue_1b7=" + bool_text(rs.byte_1b7) +
-                   " block_1d4=" + bool_text(rs.byte_1d4) +
-                   " block_1b5=" + bool_text(rs.byte_1b5));
+    out.applied = true;
+    out.returned_true = retry_reset.returned_true;
+    out.branch = retry_reset.branch;
+    out.trace_detail =
+        std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
+        retry_reset_branch_name(retry_reset.branch) +
+        " returned=" + bool_text(retry_reset.returned_true) +
+        " continue_1b7=" + bool_text(rs.byte_1b7) +
+        " block_1d4=" + bool_text(rs.byte_1d4) +
+        " block_1b5=" + bool_text(rs.byte_1b5);
+    return out;
 }
 
 // WB_GameOver UMG bytecode "On Retry" (G10) / "On Title" (G11): the handlers
@@ -2982,10 +2993,38 @@ EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
                        " fade_out_choice=" +
                        std::to_string(layout.fade_out_choice_seconds) +
                        " K@3956 FadeOut K@4276 WB_Choise.FadeOut K@4312 Delay");
-        ctx.progress->reset_progress_for_new_game();
+        // Original ResetProgressForNewGame 0x144e106f0 (called through the
+        // UMG thunk 0x144d273e0) only reaches the new-game rebuild at
+        // 0x144e10ca9 (DeleteOldSave 0x144e11540 at 0x144e11135, baseline
+        // recompute 0x144e10cb7..0x144e111ff) on ClearedToNewGame. The
+        // Challenge tail 0x144e0e970 rebuilds the save and writes
+        // save+0x1b8=1 at 0x144e0ea8a. Blocked and the three retry-restore
+        // branches return before 0x144e10ca9 (0x144e10773 PendingToken1b0,
+        // 0x144e1082f ConsumedContinue, 0x144e10ca4 RestoredLastBattle) and
+        // leave the progress baseline / fam_won untouched (fix12 helper a49;
+        // see tools/parity/fix12_agent49_retry_branch_progress_audit.py).
+        const RetryStateApplication retry_apply = apply_retry_save_state(ctx);
+        const bool challenge_rebuilt =
+            retry_apply.applied &&
+            retry_apply.branch == RetryResetBranch::Challenge &&
+            retry_apply.returned_true;
+        const bool rebuild_progress =
+            !retry_apply.applied ||
+            retry_apply.branch == RetryResetBranch::ClearedToNewGame ||
+            challenge_rebuilt;
+        if (rebuild_progress) {
+            ctx.progress->reset_progress_for_new_game();
+            if (challenge_rebuilt) {
+                // 0x144e0ea8a: mov BYTE PTR [save+0x1b8], 1 (bHasWonAgainstFam)
+                (void)ctx.progress->mark_fam_won();
+            }
+        }
         ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
                    "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
-        project_retry_save_state(ctx, sm, trace_state);
+        if (retry_apply.applied) {
+            ctx.record("retry_reset_state", trace_state, sm.tick_index(),
+                       retry_apply.trace_detail);
+        }
         ctx.progress->async_save_data();
         ctx.record("async_save_data", trace_state, sm.tick_index(),
                    "K[42] @1324 AsyncSaveData");

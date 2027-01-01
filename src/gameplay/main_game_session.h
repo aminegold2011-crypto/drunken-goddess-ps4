@@ -453,12 +453,17 @@ public:
     // restores the two BCS_SaveGame-persisted progress fields loaded from a
     // save into this session:
     //   * bHasWonAgainstFam [save+0x1b8] -> snapshot_.fam_won. Original
-    //     MarkFamWon 0x144e0d530 tests/updates that save byte and returns true
-    //     only on 0->1, so a Continue from a save with bFamWon=true must see
-    //     fam_won()==true before the next T26 (CS_Battle_Win, not
-    //     CS_EVENT_010_00). Continue (PrepareNormalContinueFromTitle) never
-    //     clears the byte; New Game / Retry reset 0x144e106f0 clears it
-    //     (start_new_game_with_difficulty / reset_progress_for_new_game).
+    //     MarkFamWon 0x144e0d530 tests/updates that save byte (via save
+    //     pointer [this+0x3d8]) and returns true only on 0->1, so a Continue
+    //     from a save with bFamWon=true must see fam_won()==true before the
+    //     next T26 (CS_Battle_Win, not CS_EVENT_010_00). Continue
+    //     (PrepareNormalContinueFromTitle) never clears the byte. New Game
+    //     and Retry's ClearedToNewGame rebuild DeleteOldSave 0x144e11540 and
+    //     recreate the save (default false); Retry's retry-restore branches
+    //     (PendingToken1b0 / ConsumedContinue / RestoredLastBattle early
+    //     returns in 0x144e106f0) preserve save+0x1b8 and the progress
+    //     baseline; the Challenge tail 0x144e0e970 sets save+0x1b8=1 at
+    //     0x144e0ea8a (fix12 helper a49 audit).
     //   * AchievedEndingIDs [save+0x168] -> snapshot_.achieved_endings with
     //     order-preserving dedupe (AchieveEnding 0x144e051a0 appends only when
     //     absent; the arrays survive New Game / Retry reset 0x144e106f0).
