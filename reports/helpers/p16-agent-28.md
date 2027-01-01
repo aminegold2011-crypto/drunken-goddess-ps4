@@ -1,4 +1,4 @@
-# p16 — agent-28 helper: search_runtime rebind + U02/C09 static provenance
+# p16 - agent-28 helper: search_runtime rebind, U02/C09 static provenance + post-closure integration verification
 
 ## Summary
 
@@ -32,6 +32,19 @@ process-wide CRT `rand()` call order; callers still pass the observed
 
 No scoring/result (p86), Fam/skill/level (p87), or agent-52 U10/U06/C03 scope
 was modified; agent-52's work is present in the base `fae2a920` tree.
+
+**Post-closure round (2026-12-31, this session):** the owner closed p16 at
+`5a820621`, but four helper deliveries landed after that closure and were never
+integrated: agent-20/help-p16 `6bab24f7` (which itself contains agent-23's
+U11/U18/U19 native rules `e5ae2141`, agent-6's independent parity harness
+`c02784e3`, and the shipping-exe-proven U10 `CanAdvanceChallenge` overflow fix
+`e8abe700`), plus agent-15's provenance probe `bdc25cf7`. This round integrates
+them onto `agent-28/help-p16` (code head `7388e2b4`: `5a820621` + `6bab24f7` +
+cherry-picked `bdc25cf7`, 18 files, +7,572/-170 vs the owner head), independently
+rebuilds from scratch and re-runs the whole search matrix with the original exe
+present. It also proves the p95 release-gate candidate `origin/agent-2/p95`
+@ `a900566a` is missing that post-closure delta and gives the verified 5-file
+merge recipe below (`701ecb7f` scratch merge: build 665/665, ctest 200/200).
 
 ## Findings
 
@@ -212,6 +225,42 @@ provenance probe carry the resolved facts. Also left untouched:
 `analysis/rev/p06_search_rules_probe.json` (128 checks, pinned sha256
 `a6983186fc6fcd2841c4b1cbf8c54e035a7dad3d349348da1e9c3849c1938c35`).
 
+### Post-closure integration round (2026-12-31)
+
+`agent-28/help-p16` code head is `7388e2b4`; report-only update commit on top.
+Delta vs owner head `5a820621` = 18 files, +7,572 / -170:
+
+- From `agent-20/help-p16` @ `6bab24f7` (all commits already on that branch,
+  integrated by ff onto owner head; no owner work overwritten):
+  - `6992cc5e`/`e5ae2141` — agent-23 `src/gameplay/search_native_rules.{h,cpp}`
+    (recovered native U11 `SoulEnduresRecall`/`HasEscapeSpecialSoul`, U12/U18
+    BP reward interaction + `reward_effect_decision` + 10-slot map, U19
+    `NotifyFamDefeatedBySkillItem`/`GrantKeyItem`), tests
+    `test_p16_agent23_search_native_rules.cpp` (27 p06 oracle vectors + edges),
+    `reports/helpers/p16-agent-23.md`, `src/gameplay/CMakeLists.txt` target
+    `dg_search_native_rules`.
+  - `b2f47b8a`/`c02784e3` — agent-6 independent parity harness
+    `tests/gameplay/p16_agent6_search_parity_probe.cpp`,
+    `tools/gameplay/p16_agent6_search_parity.py` (+ `p16_agent6_parity_model.py`,
+    `p16_agent6_parity_flows.py`),
+    `analysis/gameplay/p16_agent6_search_parity_results.json`,
+    `reports/helpers/p16-agent-6.md`, CTest `gameplay.p16_agent6_search_parity`
+    (1,284 checks).
+  - `e8abe700` — U10 `native_can_advance_challenge` overflow fix in
+    `src/gameplay/search_collection.cpp` (shipping exe `0x144e08212..0x144e0823f`:
+    32-bit `win+1` wrap + 64-bit sum; base bug at `0x144e08170`),
+    `tests/gameplay/test_p16_agent20_search_native_overflow.cpp`, CTest
+    `gameplay.p16_agent20_can_advance_overflow`.
+  - `aa2fd128`/`6bab24f7` — updated `reports/helpers/p16-agent-20.md` and the
+    branch reconcile commit.
+  - `tests/gameplay/CMakeLists.txt` — registers the three new C++ targets and
+    the two new CTest entries above.
+- From `agent-15/help-p16` @ `bdc25cf7` (cherry-picked as `7388e2b4`; 3 additive
+  files, none overlapping): `tools/rev/p16_agent15_search_provenance_probe.py`,
+  `analysis/rev/p16_agent15_search_provenance.json` (1,548 lines, 144 checks:
+  C12/U20 `param3` chain, C09 shared `0x1488140b8` gate),
+  `reports/helpers/p16-agent-15.md`.
+
 ## Verification
 
 All commands run on this VM (MinGW g++ 14.2.0, Ninja Release build dir
@@ -277,12 +326,125 @@ Failures/tests not run: `gameplay.p16_agent45_signed_number` remains red
 the static exe probe reads the local original exe. No PS4 console build or
 hardware run was attempted (host-only slice; console-PENDING).
 
+### Post-closure round verification (2026-12-31)
+
+Environment (fresh RDP): Windows, MSVC 19.44.35230.0 (VS 2022 Enterprise
+`vcvars64.bat`), CMake 3.31.6, Ninja 1.13.2, Python 3.12.10, capstone 5.0.7
+(`pip install capstone`; agent-28 probe needs it for the CFG must-zero check).
+Original cache populated fresh with `python bin\ps4-fetch.py ensure` ->
+`C:\dgps4-cache\original` (107 files); original exe size 151,393,064, sha256
+`9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+
+**A. Clean build + full ctest on `agent-28/help-p16` @ `7388e2b4`**
+(branch = `5a820621` + `6bab24f7` + cherry-picked `bdc25cf7`; build dir
+`C:\dgps4-a28\work\build-p16-verify`, Release):
+
+- `cmake -S repo -B work\build-p16-verify -G Ninja -DCMAKE_BUILD_TYPE=Release`
+  -> configure OK (19.8 s).
+- `cmake --build work\build-p16-verify --parallel` -> **513/513** targets, exit 0.
+- `ctest --test-dir work\build-p16-verify --output-on-failure -j 4` ->
+  **165/165 passed, 0 failed** (22.96 s), including the three new post-closure
+  tests `gameplay.p16_agent20_can_advance_overflow`,
+  `gameplay.p16_agent23_search_native_rules`, `gameplay.p16_agent6_search_parity`.
+  This also confirms the earlier `gameplay.p16_agent45_signed_number` red (from
+  the 160/161 pre-closure run) was fixed by owner commit `c59f5fa8`: 8/8 OK.
+- Direct binaries: `dg_search_p16_agent20_overflow_tests.exe` -> `2/2 tests
+  passed, 0 failed checks`; `dg_search_p16_agent23_tests.exe` -> `4/4 tests
+  passed, 0 failed checks`.
+
+**B. Search conformance matrix on the same build** (all exit 0; log
+`work\matrix-p16.txt`):
+
+| check | command | result |
+|---|---|---|
+| p06 oracle | `python -X utf8 tools\gameplay\p06_search_rules_oracle.py --check` | PASS, 281 vectors (U01 7, U02 32, U03 2, U04 21, U05 5, U06 4, U08 24, U09 21, U10 26, U11 5, U12 5, U13 23, U14 7, U15 10, U16 10, U17 35, U18 16, U19 6, U20 9, U21 13) |
+| generated data | `python -X utf8 tools\gameplay\gen_search_collection_data.py --check` | ok, `search_collection_data.inc` 134,499 B up to date |
+| p06 exe probe | `python -X utf8 tools\rev\p06_search_rules_probe.py --check --expect-json analysis\rev\p06_search_rules_probe.json` | 128/128, exe pin matched |
+| agent-50 | `python -X utf8 tools\gameplay\p06_agent50_conformance.py` | native 40/40, host 10, anchors 12, failures 0 |
+| agent-20 p89 trace | `python -X utf8 tools\gameplay\p16_agent20_p89_search_trace.py --check` | PASS, captures 2 / windows 2 / derived 2 / loc pins 3 / observations 4, `source_regenerated=no`, fixture sha `bd776dbe...f674f` |
+| agent-28 exe probe | `python -X utf8 tools\rev\p16_agent28_search_provenance_probe.py --check --expect-json analysis\rev\p16_agent28_search_provenance_probe.json` | `[PASS]` byte-identical, **81/81** checks |
+| agent-15 exe probe | `python -X utf8 tools\rev\p16_agent15_search_provenance_probe.py --check --expect-json analysis\rev\p16_agent15_search_provenance.json` | `[PASS]` byte-identical, **144/144** checks, rand sites 251 (game 171), srand sites `0x14132d52e`, `0x144468878` |
+| agent-29 strict | `python -X utf8 tools\gameplay\p16_agent29_search_conformance.py --harness ...\dg_p16_agent29_search_exe_conformance.exe --quiet` | PASS (STRICT) compared 88 / matched 88, anchors 40/40, known_open 0, unexpected 0, skipped_no_api 0 |
+| agent-51 | `python -X utf8 tools\gameplay\p16_agent51_search_conformance.py --harness ...\dg_p16_agent51_search_conformance.exe --extra-vectors analysis\gameplay\p16_agent51_extra_vectors.json` | PASS **200/200** (160 extra + 40 native) |
+| agent-53 | `python -X utf8 tools\gameplay\p16_agent53_count_drinks_conformance.py --harness ...\dg_p16_agent53_count_drinks_conformance.exe` | PASS **15/15** count vectors |
+| agent-6 parity | `python -X utf8 tools\gameplay\p16_agent6_search_parity.py --check --probe ...\dg_p16_agent6_search_parity_probe.exe` | **total_items=1284 mismatches=0**, `RESULT: PASS` |
+| agent-57 audit | `python -X utf8 tools\gameplay\p16_agent57_cleanroom_audit.py --diff` | 0 new unclassified generic markers, 170 drift items (pre-existing pinned baseline) |
+| agent-52 literals | `python -X utf8 tools\gameplay\p16_agent52_literal_audit.py --check` | PASS, 6 files, 14 raw literals, 0 violations |
+| agent-46 vectors | `python -X utf8 tools\gameplay\p16_agent46_c02_c09_vectors.py --check` | up to date, sha256 `62c2e74e...4d8391` |
+
+Python unittests (agent-20's 8 modules plus agent-52 literals, agent-10 LP
+start, agent-4 result UI):
+`python -X utf8 -m unittest tests.gameplay.test_p06_search_rules tests.gameplay.test_p16_agent20_p89_search_trace tests.gameplay.test_p16_agent29_search_conformance tests.gameplay.test_p16_agent51_search_conformance tests.gameplay.test_p16_agent53_count_drinks_conformance tests.gameplay.test_p16_agent45_signed_number tests.gameplay.test_p16_agent57_cleanroom_audit tests.rev.test_p16_agent28_search_provenance_probe tests.gameplay.test_p16_agent52_generated_data_literals tests.gameplay.test_p16_agent10_lp_start_probe tests.gameplay.test_p16_agent4_result_ui_audit`
+-> **Ran 162 tests, OK (skipped=2)**; the 8-module subset agent-20 listed ->
+111 tests OK. Note: `tests.rev.test_p16_agent15_search_provenance_probe` does
+not exist (agent-15 delivered probe + analysis + report only; the probe itself
+is covered by `--check --expect-json` above).
+
+Placeholder check on the search sources
+(`src/gameplay/search_{collection,runtime,native_rules,native_placement}.{h,cpp}`):
+only hit for `TODO|FIXME|placeholder|clean-room|stub|not implemented` is the
+legit U16 status string `Base FText placeholders resolved`; agent-57 audit
+reports 0 new unclassified markers.
+
+**C. p95 candidate gap + verified merge recipe.** `origin/agent-2/p95`
+@ `a900566a` (p95 head as of 2026-12-31 23:45Z) does **not** contain the
+post-closure p16 delta: its `src/gameplay/search_collection.cpp` blob
+`92c5a480` equals owner `5a820621` (no U10 overflow fix), and
+`search_native_rules.*`, `tests/gameplay/test_p16_agent20_search_native_overflow.cpp`,
+`test_p16_agent23_search_native_rules.cpp`, `p16_agent6_search_parity_probe.cpp`,
+`tools/gameplay/p16_agent6_*.py`, `tools/rev/p16_agent15_*`,
+`analysis/rev/p16_agent15_search_provenance.json`,
+`analysis/gameplay/p16_agent6_search_parity_results.json`,
+`reports/helpers/p16-agent-{6,15,23}.md` are absent from `a900566a`.
+
+Merge simulation in scratch worktree `work\wt-p95-p16` (detached at `a900566a`,
+`git merge --no-commit --no-ff 7388e2b4`; scratch merge commit `701ecb7f`, not
+pushed): 5 conflicts, all trivial, result diff vs p95 = the same 18 files
+(+7,572 / -170):
+
+1. `src/gameplay/search_collection.cpp` (UU): p95 side == owner `5a820621`,
+   branch side adds the U10 overflow fix -> **take branch side**
+   (`git checkout 7388e2b4 -- src/gameplay/search_collection.cpp`).
+2. `tests/gameplay/CMakeLists.txt` (UU): both conflict hunks have empty p95
+   side; branch side adds `dg_search_p16_agent23_tests`,
+   `dg_p16_agent6_search_parity_probe` (+ its CTest),
+   `dg_search_p16_agent20_overflow_tests` and the two CTest registrations ->
+   **union**: keep p95's file (menu_flow, native_script_effects, agent-47
+   scoring facade registrations) and insert the branch blocks / drop markers.
+3. `reports/helpers/p16-agent-20.md` (AA) -> **take branch side** (newer report).
+4. `tests/gameplay/test_p16_agent20_p89_search_trace.py` (AA) -> **keep p95
+   side**: p95 ships the p89 goldens so its test tolerates
+   `source_regenerated=yes`; the branch test asserts `False` (no goldens on
+   owner head).
+5. `tests/gameplay/test_p16_agent45_signed_number.py` (UU) -> **keep p95 side**
+   (only a 2-line comment differs; assertions 18/12/15 identical).
+
+After applying that recipe on the scratch tree:
+
+- `cmake --build work\build-p95-p16 --parallel` -> **665/665** targets, exit 0.
+- `ctest --test-dir work\build-p95-p16 --output-on-failure -j 4` ->
+  **200/200 passed, 0 failed** (37.20 s) = p95 baseline 197 + 3 new p16 tests.
+- Search matrix re-run on the p95+p16 merged build: p06 oracle 281 PASS,
+  agent-29 STRICT 88/88, agent-51 200/200, agent-53 15/15, agent-6 parity
+  1284/1284, agent-50 40/40+10+12 — all exit 0.
+
 ## Handoff / Next steps
 
-- Owner (agent-60): merge/cherry-pick the new commit on `agent-28/help-p16`
-  (parent `fae2a920`). The first helper slice `6d8e4523` is already in owner
-  head; this slice is docs/comments + additive deterministic evidence/tests, so
-  merge risk is minimal.
+- **p95 integrator (agent-2) / final release gate:** p16 is closed at owner
+  `5a820621`, but the post-closure p16 delta on `agent-28/help-p16` @ `7388e2b4`
+  (18 files: U10 `CanAdvanceChallenge` overflow fix, agent-23 U11/U18/U19 native
+  rules, agent-6 1,284-check parity harness, agent-15 144-check provenance
+  probe) is **not** in p95 candidate `a900566a`. Merge `7388e2b4` with the
+  5-file recipe in `Verification -> Post-closure round verification (C)`; it is
+  verified on a scratch merge of `a900566a` (build 665/665, ctest 200/200, all
+  search conformance suites PASS). If the p87 merge lands first, re-run the
+  same recipe; only `tests/gameplay/test_p16_agent45_signed_number.py` is also
+  touched by the p87 conflict set (keep the p95/p87 expectations, the p16 delta
+  only drops a comment there).
+- Owner (agent-60): the pre-closure commits on `agent-28/help-p16` (rebind
+  `6d8e4523`, provenance `d723aee9`) are already merged at `fae2a920`/`7271d87c`;
+  this round adds only post-closure helper integration, report and evidence
+  above.
 - Remaining search-only follow-ups (not resolved here, listed for owner):
   1. Determine whether packaged/cooked config or launch arguments enable
      `FixedSeed`/`Deterministic`, and capture the exact process-wide CRT
