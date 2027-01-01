@@ -381,14 +381,16 @@ TEST_CASE("fam_integration.catalog_loads_and_joins_compiled_manifests") {
   CHECK_EQ(rule_join->prepared_index, 51u);
   CHECK_EQ(rule_join->output_relpath, std::string("movies/movie_51.mp4"));
   CHECK_EQ(rule_join->app0_path, std::string("/app0/movies/movie_51.mp4"));
-  CHECK_EQ(rule_join->prepared_action, std::string("remux_faststart"));
+  // Canonical uniform720 manifest: e04 action was remux_faststart but the
+  // prepared output is a 1280x720 High@L4.0 transcode.
+  CHECK_EQ(rule_join->prepared_action, std::string("transcode"));
   CHECK_EQ(rule_join->width, 1920u);
   CHECK_EQ(rule_join->height, 1080u);
   CHECK_EQ(rule_join->frame_count, 42u);
   CHECK(near(rule_join->fps, 24.0, 1e-9));
   CHECK(near(rule_join->duration_seconds, 1.749958, 1e-6));
-  CHECK_EQ(rule_join->output_width, 1920u);
-  CHECK_EQ(rule_join->output_height, 1080u);
+  CHECK_EQ(rule_join->output_width, 1280u);
+  CHECK_EQ(rule_join->output_height, 720u);
   CHECK_EQ(rule_join->input_bytes, static_cast<std::uint64_t>(653707));
   CHECK_EQ(rule_join->input_sha256.size(), static_cast<std::size_t>(64));
   CHECK_EQ(rule_join->output_sha256.size(), static_cast<std::size_t>(64));
@@ -403,7 +405,8 @@ TEST_CASE("fam_integration.catalog_loads_and_joins_compiled_manifests") {
   CHECK_EQ(rule_movie->filename, std::string("T_FAM_RULE_CUTIN.mp4"));
   CHECK_EQ(rule_movie->category, std::string("Fam"));
   CHECK_EQ(rule_movie->outputRelpath, std::string("movies/movie_51.mp4"));
-  CHECK_EQ(rule_movie->action, std::string("remux_faststart"));
+  CHECK_EQ(rule_movie->e04Action, std::string("remux_faststart"));
+  CHECK_EQ(rule_movie->action, std::string("transcode"));
   CHECK(rule_movie->ok);
   CHECK(cat.movies().byFilename("T_FAM_RULE_CUTIN.mp4") == rule_movie);
   CHECK(cat.movies().byIndex(51) == rule_movie);

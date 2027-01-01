@@ -74,9 +74,12 @@ void testCommittedManifest() {
   const std::string path = DG_PREPARED_MANIFEST_PATH;
   const std::string json = readFile(path);
   CHECK_MSG(!json.empty(), "failed to read committed manifest: " + path);
-  CHECK(json.size() == 165744);
+  // Canonical uniform720 manifest: 2-space pretty JSON, CRLF line endings,
+  // 85/85 transcodes, pinned byte-for-byte (see .gitattributes).
+  CHECK(json.size() == 292017);
+  CHECK(json.find("\r\n") != std::string::npos);
   CHECK(sha256Hex(json) ==
-        "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab");
+        "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f");
 
   PreparedManifest manifest;
   ManifestValidationReport report;
@@ -93,34 +96,37 @@ void testCommittedManifest() {
   CHECK(report.totalErrors == 0);
   CHECK(report.errors.empty());
   CHECK(report.videosChecked == 85);
-  CHECK(report.copyCount == 18);
-  CHECK(report.remuxFaststartCount == 1);
-  CHECK(report.transcodeCount == 66);
+  CHECK(report.copyCount == 0);
+  CHECK(report.remuxFaststartCount == 0);
+  CHECK(report.transcodeCount == 85);
   CHECK(report.audioTrackCount == 84);
-  CHECK(report.manifestBytes == 165744);
+  CHECK(report.manifestBytes == 292017);
   CHECK(report.manifestSha256 ==
-        "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab");
+        "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f");
   CHECK(report.categoryCounts["Event"] == 14);
   CHECK(report.categoryCounts["Fam"] == 54);
   CHECK(report.categoryCounts["Logo"] == 3);
   CHECK(report.categoryCounts["Player"] == 14);
-  CHECK(report.resolutionCounts["1280x720"] == 66);
-  CHECK(report.resolutionCounts["1320x600"] == 1);
-  CHECK(report.resolutionCounts["1920x1080"] == 18);
-  CHECK(report.actionCounts["copy"] == 18);
-  CHECK(report.actionCounts["remux_faststart"] == 1);
-  CHECK(report.actionCounts["transcode"] == 66);
+  CHECK(report.resolutionCounts.size() == 1);
+  CHECK(report.resolutionCounts["1280x720"] == 85);
+  CHECK(report.resolutionCounts.count("1320x600") == 0);
+  CHECK(report.resolutionCounts.count("1920x1080") == 0);
+  CHECK(report.actionCounts.size() == 1);
+  CHECK(report.actionCounts.count("copy") == 0);
+  CHECK(report.actionCounts.count("remux_faststart") == 0);
+  CHECK(report.actionCounts["transcode"] == 85);
   CHECK(report.totalInputBytes == 484012981);
-  CHECK(report.totalOutputBytes == 376766973);
+  CHECK(report.totalOutputBytes == 118386369);
   CHECK_NEAR(report.totalInputDurationSeconds, 354.18329, 1e-4);
   CHECK_NEAR(report.totalOutputDurationSeconds, 354.183332, 1e-4);
   CHECK(report.packDigestChecked);
   CHECK(report.packDigestMatched);
   CHECK(report.computedPackDigest ==
-        "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d");
+        "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa");
   CHECK(report.declaredPackDigest == report.computedPackDigest);
   CHECK(manifest.schema == "dgps4.prepared-movies.v1");
   CHECK(manifest.task == "e10");
+  CHECK(manifest.policy == "uniform720");
   CHECK(manifest.videos.size() == 85);
   CHECK(manifest.output.payloadCommitted == false);
   CHECK(manifest.output.moviesSubdir == "movies");
@@ -128,22 +134,30 @@ void testCommittedManifest() {
   CHECK(manifest.output.app0Prefix == "/app0/movies");
   CHECK(manifest.output.indexRange == "00..84");
   CHECK(manifest.summary.inputAudioTracks == 84);
+  CHECK(manifest.summary.escalated == 0);
 
-  // Spot-check representative entries: copy with B-frames, transcode, no audio.
+  // Spot-check representative entries: uniform720 policy transcodes every
+  // movie, including inputs whose e04 action was copy/remux (entry 0 and 51).
   const PreparedMovieInfo& e0 = manifest.videos[0];
   CHECK(e0.index == 0);
   CHECK(e0.filename == "T_EVENT_010_090.mp4");
   CHECK(e0.category == "Event");
   CHECK(e0.logicalId == "/Game/Bacchus/Movie/Event/T_EVENT_010_090");
-  CHECK(e0.action == "copy");
+  CHECK(e0.e04Action == "copy");
+  CHECK(e0.action == "transcode");
   CHECK(e0.input.fpsRational == "24/1");
   CHECK_NEAR(e0.input.fps, 24.0, 1e-9);
   CHECK(e0.input.nbFrames == 26);
   CHECK(e0.output.hasAudio);
-  CHECK(e0.output.hasCtts);
+  CHECK(!e0.output.hasCtts);
+  CHECK(e0.output.profile == "High");
+  CHECK(e0.output.level == 40);
+  CHECK(e0.output.width == 1280);
+  CHECK(e0.output.height == 720);
   CHECK(e0.verify.hasNoCttsField);
-  CHECK(e0.verify.noCtts == -1);
-  CHECK(!e0.hasFfmpegArgs);
+  CHECK(e0.verify.noCtts == 1);
+  CHECK(e0.hasFfmpegArgs);
+  CHECK(!e0.ffmpegArgs.empty());
 
   const PreparedMovieInfo& e1 = manifest.videos[1];
   CHECK(e1.filename == "T_EVENT_030_030.mp4");
@@ -175,13 +189,16 @@ void testCommittedManifest() {
   CHECK(e51.output.audioChannels == 0);
   CHECK(e51.output.audioBitRate == 0);
   CHECK(e51.verify.hasNoCttsField);
-  CHECK(e51.verify.noCtts == -1);
-  // e10 pack update: T_FAM_RULE_CUTIN.mp4 (moov after mdat, no audio) is a
-  // lossless remux_faststart rather than a byte copy.
-  CHECK(e51.action == "remux_faststart");
+  CHECK(e51.verify.noCtts == 1);
+  // Canonical uniform720: T_FAM_RULE_CUTIN.mp4 (e04 remux_faststart, no
+  // audio) is transcoded to 1280x720 High@L4.0 with the section 5.1 recipe.
   CHECK(e51.e04Action == "remux_faststart");
+  CHECK(e51.action == "transcode");
   CHECK(e51.hasFfmpegArgs);
   CHECK(!e51.ffmpegArgs.empty());
+  CHECK(e51.output.width == 1280 && e51.output.height == 720);
+  CHECK(e51.output.profile == "High" && e51.output.level == 40);
+  CHECK(!e51.output.hasCtts);
   CHECK(!e51.input.faststart);
   CHECK(e51.output.faststart);
 
@@ -216,14 +233,14 @@ void testCommittedManifest() {
   CHECK(computePreparedPackDigest(manifest, &computed, &digestError));
   CHECK(computed == manifest.summary.packDigestSha256);
   CHECK(computed ==
-        "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d");
+        "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa");
 
   const std::string reportText = formatManifestValidationReport(report);
   CHECK(containsText(reportText, "ok=true\n"));
   CHECK(containsText(reportText, "total_errors=0\n"));
   CHECK(containsText(reportText, "videos_checked=85\n"));
-  CHECK(containsText(reportText, "actions: copy=18 remux_faststart=1 "
-                                 "transcode=66\n"));
+  CHECK(containsText(reportText, "actions: copy=0 remux_faststart=0 "
+                                 "transcode=85\n"));
   CHECK(containsText(reportText, "categories=Event=14,Fam=54,Logo=3,"
                                  "Player=14\n"));
   CHECK(containsText(reportText, "audio_tracks=84\n"));
@@ -296,65 +313,63 @@ void testManifestMutations() {
     CHECK_MSG(!error.empty(), name);
   };
 
+  // Canonical manifest is pretty-printed (2-space indent, CRLF) so the
+  // committed-mutation fixtures match the formatted JSON tokens.
   expectFailure(
       "bad-schema",
-      replaceFirstOrDie(base, "\"schema\":\"dgps4.prepared-movies.v1\"",
-                        "\"schema\":\"dgps4.prepared-movies.v9\"",
+      replaceFirstOrDie(base, "\"schema\": \"dgps4.prepared-movies.v1\"",
+                        "\"schema\": \"dgps4.prepared-movies.v9\"",
                         "bad-schema"),
       "schema");
   expectFailure(
       "payload-committed",
-      replaceFirstOrDie(base, "\"payload_committed\":false",
-                        "\"payload_committed\":true", "payload-committed"),
+      replaceFirstOrDie(base, "\"payload_committed\": false",
+                        "\"payload_committed\": true", "payload-committed"),
       "payload_committed");
   expectFailure(
       "pack-digest-mismatch",
-      replaceFirstOrDie(base, "\"pack_digest_sha256\":\"0ad3fad8",
-                        "\"pack_digest_sha256\":\"1ad3fad8",
+      replaceFirstOrDie(base, "\"pack_digest_sha256\": \"a670e088",
+                        "\"pack_digest_sha256\": \"b670e088",
                         "pack-digest-mismatch"),
       "pack_digest_sha256 mismatch");
   expectFailure(
       "output-relpath-traversal",
-      replaceFirstOrDie(base, "\"output_relpath\":\"movies/movie_00.mp4\"",
-                        "\"output_relpath\":\"movies/../movie_00.mp4\"",
+      replaceFirstOrDie(base, "\"output_relpath\": \"movies/movie_00.mp4\"",
+                        "\"output_relpath\": \"movies/../movie_00.mp4\"",
                         "output-relpath-traversal"),
       "output_relpath");
-  expectFailure(
-      "copy-sha-mismatch",
-      replaceFirstOrDie(
-          base,
-          "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
-          std::string(64, '0'), "copy-sha-mismatch"),
-      "copy action");
+  // Note: the canonical uniform720 manifest has no copy entries, so the
+  // copy-hash relation is exercised with a compact synthetic manifest below.
   expectFailure(
       "fps-zero-denominator",
-      replaceFirstOrDie(base, "\"fps\":\"24/1\"", "\"fps\":\"24/0\"",
+      replaceFirstOrDie(base, "\"fps\": \"24/1\"", "\"fps\": \"24/0\"",
                         "fps-zero-denominator"),
       "fps");
   expectFailure(
       "unknown-action",
-      replaceFirstOrDie(base, "\"action\":\"transcode\"",
-                        "\"action\":\"teleport\"", "unknown-action"),
+      replaceFirstOrDie(base, "\"action\": \"transcode\"",
+                        "\"action\": \"teleport\"", "unknown-action"),
       "unsupported action");
   expectFailure(
       "missing-no-ctts",
-      replaceFirstOrDie(base, "\"no_ctts\":null,", "", "missing-no-ctts"),
+      replaceFirstOrDie(base, "\"no_ctts\": true,", "", "missing-no-ctts"),
       "no_ctts");
   expectFailure(
       "faststart-box-order",
-      replaceFirstOrDie(base,
-                        "\"top_level_boxes\":[\"ftyp\",\"moov\",\"uuid\","
-                        "\"free\",\"mdat\"]",
-                        "\"top_level_boxes\":[\"ftyp\",\"mdat\",\"uuid\","
-                        "\"free\",\"moov\"]",
-                        "faststart-box-order"),
+      replaceFirstOrDie(
+          base,
+          "\"top_level_boxes\": [\r\n          \"ftyp\",\r\n          "
+          "\"moov\",\r\n          \"free\",\r\n          \"mdat\"\r\n        ]",
+          "\"top_level_boxes\": [\r\n          \"ftyp\",\r\n          "
+          "\"mdat\",\r\n          \"free\",\r\n          \"moov\"\r\n        ]",
+          "faststart-box-order"),
       "moov' must appear before 'mdat'");
 
   // Digest check can be disabled explicitly.
   {
     const std::string text = replaceFirstOrDie(
-        base, "\"pack_digest_sha256\":\"0ad3fad8",
-        "\"pack_digest_sha256\":\"1ad3fad8", "digest-disabled");
+        base, "\"pack_digest_sha256\": \"a670e088",
+        "\"pack_digest_sha256\": \"b670e088", "digest-disabled");
     PreparedManifest manifest;
     ManifestValidationReport report;
     std::string error;
@@ -412,6 +427,20 @@ void testManifestMutations() {
       CHECK(report.ok);
       CHECK(report.videosChecked == 1);
       CHECK(report.copyCount == 1);
+    }
+
+    // Copy action requires byte-identical input/output hashes.
+    {
+      CompactMovieSpec copyBad;
+      copyBad.filename = "T_EVENT_COPY_SHA_BAD.mp4";
+      copyBad.shaOutput = std::string(64, '0');
+      expectFailure("compact-copy-sha-mismatch",
+                    buildCompactManifestJson({copyBad}), "copy action",
+                    [] {
+                      PreparedManifestValidationOptions o;
+                      o.expectedVideoCount = 0;
+                      return o;
+                    }());
     }
 
     expectFailure(
@@ -1046,10 +1075,10 @@ int main(int argc, char** argv) {
   report << "av_runtime_failures=" << avRuntimeFailures << "\n";
   report << "r25_av_runtime_session_hash=" << g_av_runtime_session_hash << "\n";
   report << "prepared_manifest_sha256="
-         << "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+         << "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
          << "\n";
   report << "pack_digest="
-         << "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"
+         << "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa"
          << "\n";
   g_timingReport = report.str();
 

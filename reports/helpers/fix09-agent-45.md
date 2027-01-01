@@ -350,3 +350,115 @@ For owner agent-1 (`fix09`):
 6. Address the separate PS4 playback gap (decoder hooks compiled out) via the
    relevant decoder/port task, not by manifest edits; console evidence remains
    pending.
+
+## Round 3 (2027-01-01) — independent C++ test canonicalization + host verification
+
+This is a new session (RDP replaced after the provider free limit) continuing the
+same helper assignment on `agent-45/help-fix09`. Owner `agent-1/fix09` was at
+`28aa3efd` ("canonical uniform720 prepared-movies manifest/fragments
+(370f53cf), prepare_movies determinism/escalated=0, canonical pins and
+movie-pack tests"). The branch was merged forward onto that owner commit
+(merge commit `792edae`, base `origin/main` `c51e2131`) so the C++ tests could
+run against the new canonical manifest.
+
+Reproduced failures on `28aa3efd` before any edit (independent MinGW g++ 14.2.0
+/ CMake 3.31.6 / Ninja 1.13.2 host build in
+`C:\dgps4-a45\work\fix09\hostbuild_a45`, Release, `CMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe`):
+
+- `dg_runtime_tests.exe`: `checks=6694 failures=73 foundation_failures=73` —
+  64 FAILs from stale pins (`1df0c144`, `165744`, `376766973`, `0ad3fad8`,
+  copy=18/remux=1/transcode=66, copy entry 0, remux entry 51) at
+  `tests/runtime/runtime_tests.cpp:77-225`, plus 9 FATAL mutation fixtures
+  looking for the old compact JSON tokens at lines 301-357 and the stale
+  reported pins at lines 1048-1053.
+- `dg_fam_integration_tests.exe`: 1/16 test failed
+  (`fam_integration.catalog_loads_and_joins_compiled_manifests`), 4 checks at
+  `tests/test_fam_integration.cpp:384,390,391,406` expecting index 51
+  `remux_faststart` 1920x1080 instead of canonical `transcode` 1280x720.
+
+Changes (only `tests/runtime/runtime_tests.cpp` and
+`tests/test_fam_integration.cpp`; diff archived at
+`reports/evidence/fix09/agent45/round3/test_patch.diff`, 14,572 B):
+
+- `testCommittedManifest`: pins canonical manifest 292,017 B sha256
+  `370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f` and asserts
+  CRLF formatting; `copyCount=0`, `remuxFaststartCount=0`, `transcodeCount=85`,
+  single resolution `1280x720=85` (no 1320x600/1920x1080 entries), single action
+  `transcode=85`, `totalOutputBytes=118386369`, computed/declared pack digest
+  `a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa`,
+  `policy=uniform720`, `summary.escalated=0` (assertions tightened, not loosened).
+- Entry 0 now asserts truthfulness of the policy override: `e04Action=copy`,
+  `action=transcode`, High@L4.0 1280x720, `output.hasCtts=false`,
+  `verify.noCtts=1`, ffmpeg args present. Entry 51 asserts
+  `e04Action=remux_faststart`, `action=transcode`, 1280x720 High@L4.0, no ctts,
+  audio-less fields still zero, `verify.noCtts=1`. Report text asserts
+  `actions: copy=0 remux_faststart=0 transcode=85`.
+- `testManifestMutations`: fixtures updated to the canonical pretty-printed
+  CRLF JSON tokens (`"schema": "..."`, `"payload_committed": false`,
+  `"pack_digest_sha256": "a670e088..."`, `"output_relpath": "movies/movie_00.mp4"`,
+  `"fps": "24/1"`, `"action": "transcode"`, `"no_ctts": true,`, multiline
+  `top_level_boxes`); the obsolete committed-manifest `copy-sha-mismatch`
+  fixture was replaced by a compact synthetic copy manifest with a mismatched
+  output sha (`compact-copy-sha-mismatch`) because canonical uniform720 has no
+  copy entries. `digest-disabled` uses the canonical `a670e088` prefix.
+- `main()` timing report pins `prepared_manifest_sha256=370f53cf...` and
+  `pack_digest=a670e088...`.
+- `test_fam_integration.cpp`: index 51 join `prepared_action=transcode`,
+  `output_width=1280`, `output_height=720`, `rule_movie->action=transcode`
+  (input 1920x1080 and `e04Action=remux_faststart` still asserted).
+
+Round 3 verification (commands + exact results):
+
+- `cmake -S repo -B work\fix09\hostbuild_a45 -G Ninja -DCMAKE_BUILD_TYPE=Release
+  -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe -DCMAKE_MAKE_PROGRAM=C:/ProgramData/chocolatey/bin/ninja.exe`
+  then `ninja -C work\fix09\hostbuild_a45` -> 357 targets built, 0 errors.
+- `work\fix09\hostbuild_a45\bin\dg_runtime_tests.exe` -> exit 0,
+  `checks=6708 failures=0` (`ALL TESTS PASSED`; all sub-suites 0 failures) —
+  log `reports/evidence/fix09/agent45/round3/runtime_tests_after.txt` (sha256
+  `53fe634bad0e2d5e5c3789afcb5eb6932bad989bb8be569ce78057ef8b560b25`).
+- `work\fix09\hostbuild_a45\bin\dg_fam_integration_tests.exe` -> exit 0,
+  `[==========] 16 test(s) run, 0 failed` — log
+  `reports/evidence/fix09/agent45/round3/fam_integration_after.txt` (sha256
+  `85305d5f21fe31ce5e2b7087ee522b00da631ff1291a1619fd7e10d9539aece9`).
+- `ctest --test-dir work\fix09\hostbuild_a45 --output-on-failure -j 8` -> exit
+  0, `100% tests passed, 0 tests failed out of 141` (19.53 s) — log
+  `reports/evidence/fix09/agent45/round3/ctest_after.txt` (sha256
+  `5b5b25ffcc014697278ee671254f771fad1dd5dc477cc123065e1a812844c010`).
+- `python -m pytest tests\assets\test_build_movie_pack.py -q` -> `13 passed, 2
+  skipped, 33 subtests passed in 0.72s` (pytest 9.2.0 installed on this RDP;
+  the 2 skips are the payload/ffmpeg-cache dependent checks).
+- `python -m pytest tests\assets -q` -> `12 failed, 215 passed, 17 skipped`:
+  the 12 failures are the `test_compile_config_data.py` (4),
+  `test_compile_gameplay_data.py` (5) and `test_compile_ui_layouts.py` (3)
+  compiler-provenance checks. The same 4 config failures reproduce identically
+  on a clean detached `origin/main` `c51e2131` worktree
+  (`work\fix09\wt_main_check`), and this branch changes no files under
+  `data/`, `analysis/config`, `analysis/gameplay`, `analysis/ui`, `scripts/`
+  or `tools/` relative to `origin/main` except owner `28aa3efd`'s
+  `tools/ps4/{prepare_movies,build_movie_pack}.py`. They are pre-existing on
+  main and outside fix09 scope (runtime config/gameplay/UI compiler
+  provenance), reported here for truthfulness.
+- Artifact hashes: canonical manifest `analysis/video/prepared_movies_manifest.json`
+  370f53cf...; edited `tests/runtime/runtime_tests.cpp` sha256
+  `632c2c382f737641441903aa25b7f6b10363c2fa131c3488764e6f4e17a830a8`;
+  `tests/test_fam_integration.cpp` sha256
+  `3e529ab46f65460c9ba0731012f3cd998c2d138407637645a2b6d79afa60d87f`.
+
+Round 3 review notes / still open on `28aa3efd` (not fixed by this test-only
+change; owner and other helpers own these):
+
+- `tests/` C++ stale-pin breakage is now closed on this branch (141/141 ctest).
+  Owner `agent-1` announced at 05:00 UTC that they made the same updates
+  locally and will push after their build passes; this branch's commits are an
+  independently verified reference (keep one canonical copy when merging).
+- Still open in owner `28aa3efd` per `agent-54`/`agent-25`/`agent-48` evidence
+  and confirmed by file inspection here: `scripts/ps4/package_full.py` still
+  stages duplicate loose `assets/video/*.mp4` and no `/app0/movies` manifest;
+  `tools/ps4/build_movie_pack.py` `validate_prepared_manifest` still rejects
+  `prepared_movies_manifest.json` inside `movies/`;
+  `src/gameplay/app_assets.cpp:126` `validate_loose_on_mount=true` hazard;
+  stale doc/bundle pins (`docs/ps4/movie_preparation.md`,
+  `docs/architecture/video_runtime.md`, `analysis/release_gaps.json`,
+  `analysis/bundle/*`); `prepare_movies.py` `DEFAULT_OUT_DIR`/`wall_seconds`
+  determinism; boot-logo `GetLocalizedLogoMovie` rule patch (agent-22
+  `70faaa3a`) not yet cherry-picked into `boot_sequence.cpp`.
