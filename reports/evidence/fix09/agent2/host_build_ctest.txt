@@ -1,0 +1,37 @@
+commit=b20adc607229808af728649539623fd2677a76e0 (host build of agent-2/help-fix09 tree)
+
+Commands (Windows, clang++ from C:\Program Files\LLVM\bin, cmake 3.31.6, ninja):
+  cmake -S C:\dgps4-a2\repo -B C:\Users\RDP\AppData\Local\Temp\opencode\a2_fix09_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_FFMPEG=OFF -DDG_RENDER_PS4_GNM=OFF
+  -> configure_exit=0
+  cmake --build C:\Users\RDP\AppData\Local\Temp\opencode\a2_fix09_build
+  -> build_exit=0 ([455/456] Linking CXX executable bin\dg_persistence_tests.exe; 1 warning in existing tests/persistence/test_persistence.cpp)
+
+== ctest subset ==
+ctest --test-dir ... -R "^(dg_boot_sequence_tests|dg_boot_slice_tests|boot_slice_cli_golden|dg_runtime_app_tests)$" --output-on-failure
+    Start  69: dg_boot_sequence_tests
+1/4 Test  #69: dg_boot_sequence_tests ...........   Passed    0.01 sec
+    Start 133: dg_boot_slice_tests
+2/4 Test #133: dg_boot_slice_tests ..............   Passed    4.70 sec
+    Start 134: boot_slice_cli_golden
+3/4 Test #134: boot_slice_cli_golden ............   Passed    0.22 sec
+    Start 136: dg_runtime_app_tests
+4/4 Test #136: dg_runtime_app_tests .............   Passed    4.23 sec
+100% tests passed, 0 tests failed out of 4
+
+ctest --test-dir ... -j 4 --output-on-failure   (full output in ctest_full.txt)
+100% tests passed, 0 tests failed out of 141
+Total Test time (real) =  25.78 sec
+ctest_full_exit=0
+
+== direct test binaries (build/bin/*.exe) ==
+dg_runtime_tests.exe        exit=0  checks=6701  pack_digest=a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa  ALL TESTS PASSED
+dg_fam_integration_tests.exe exit=0  [==========] 16 test(s) run, 0 failed
+dg_fam_runtime_tests.exe    exit=0  [==========] 15 test(s) run, 0 failed
+dg_boot_sequence_tests.exe  exit=0  Summary: 49/49 tests passed, 0 failed checks
+dg_boot_slice_tests.exe     exit=0  [==========] 12 test(s) run, 0 failed
+dg_runtime_app_tests.exe    exit=0  Summary: 18/18 tests passed, 0 failed checks
+dg_tests.exe                exit=0  [==========] 29 test(s) run, 0 failed
+
+Notes:
+- The host build ran with DG_VIDEO_ENABLE_FFMPEG=OFF and DG_RENDER_PS4_GNM=OFF (no FFmpeg dev headers / PS4 SDK on this Windows RDP); the checked-in canonical manifest pack_digest a670e088... is reproduced by the host runtime tests.
+- No PS4 hardware/console was used; console decode/playback remains PENDING.

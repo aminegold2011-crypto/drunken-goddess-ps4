@@ -1,0 +1,30 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tests/assets/test_check_movie_pins.py
+exit=0
+--- stdout ---
+
+--- stderr ---
+test_cli_exit_codes_and_json (__main__.CheckMoviePinsTest.test_cli_exit_codes_and_json) ... ok
+test_fixture_copy_passes (__main__.CheckMoviePinsTest.test_fixture_copy_passes) ... ok
+test_rejects_fragment_drift (__main__.CheckMoviePinsTest.test_rejects_fragment_drift) ... ok
+test_rejects_manifest_pin_drift (__main__.CheckMoviePinsTest.test_rejects_manifest_pin_drift) ... ok
+test_rejects_pack_digest_mutation_even_if_rehashed (__main__.CheckMoviePinsTest.test_rejects_pack_digest_mutation_even_if_rehashed) ... ok
+test_rejects_package_full_reference_hash (__main__.CheckMoviePinsTest.test_rejects_package_full_reference_hash) ... ok
+test_rejects_release_gaps_action_variant_mismatch (__main__.CheckMoviePinsTest.test_rejects_release_gaps_action_variant_mismatch) ... ok
+test_rejects_release_gaps_artifact_hash (__main__.CheckMoviePinsTest.test_rejects_release_gaps_artifact_hash) ... ok
+test_rejects_stale_budget_report_md_row (__main__.CheckMoviePinsTest.test_rejects_stale_budget_report_md_row) ... ok
+test_rejects_stale_bundle_metadata_hashes (__main__.CheckMoviePinsTest.test_rejects_stale_bundle_metadata_hashes) ... ok
+test_rejects_stale_doc_pin (__main__.CheckMoviePinsTest.test_rejects_stale_doc_pin) ... ok
+test_rejects_stale_x10_budget_report_pin (__main__.CheckMoviePinsTest.test_rejects_stale_x10_budget_report_pin) ... ok
+test_rejects_stale_x10_bundle_lock_pin (__main__.CheckMoviePinsTest.test_rejects_stale_x10_bundle_lock_pin) ... ok
+test_rejects_stale_x10_bundle_report_pin (__main__.CheckMoviePinsTest.test_rejects_stale_x10_bundle_report_pin) ... ok
+test_rejects_stale_x11_pin (__main__.CheckMoviePinsTest.test_rejects_stale_x11_pin) ... ok
+test_repo_pins_pass (__main__.CheckMoviePinsTest.test_repo_pins_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 10.899s
+
+OK
+

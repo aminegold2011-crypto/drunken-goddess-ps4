@@ -1,0 +1,419 @@
+{
+  "boot_config_logo_variant_for_language": {
+    "de": "EN",
+    "en": "EN",
+    "es-419": "EN",
+    "es-ES": "EN",
+    "fr": "EN",
+    "it": "EN",
+    "ja": "JP",
+    "ko": "EN",
+    "pl": "EN",
+    "pt-BR": "EN",
+    "ru": "EN",
+    "th": "EN",
+    "tr": "EN",
+    "zh-Hans": "SC",
+    "zh-Hant": "EN"
+  },
+  "budget_totals": {
+    "all_packs_within_2gib": true,
+    "budget_bytes": 2684354560,
+    "budget_compliant": true,
+    "entries_loose": 85,
+    "entries_packed": 2548,
+    "entries_total": 2633,
+    "headroom_bytes": 141078737,
+    "loose_bytes": 118386369,
+    "max_pack_bytes_observed": 1064824576,
+    "pack_bytes": 2424889454,
+    "packs": 10,
+    "total_bytes": 2543275823
+  },
+  "bundle_lock_fragments": {
+    "x01": {
+      "actual": [
+        843707,
+        "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+      ],
+      "claim": [
+        843707,
+        "13ce8727008d037faf111c517f1781dfa1c56979171cf0431501fe32c4effb80"
+      ]
+    },
+    "x02": {
+      "actual": [
+        509104,
+        "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+      ],
+      "claim": [
+        509104,
+        "aa328659d8e1ac15a6a9f4680ef2da583080b86c3c8ad52bcb6b4e8c870b9c85"
+      ]
+    },
+    "x03": {
+      "actual": [
+        10723,
+        "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+      ],
+      "claim": [
+        10723,
+        "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+      ]
+    },
+    "x04": {
+      "actual": [
+        824,
+        "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63"
+      ],
+      "claim": [
+        824,
+        "d3033aea9229afa099de061bb2b2b1c436ea31932cfea84276792ed5011b3a63"
+      ]
+    },
+    "x05": {
+      "actual": [
+        9607,
+        "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c"
+      ],
+      "claim": [
+        9607,
+        "d1ce65b07b69cfc6784a85b2e95c20de10abccadc02fa6ae2a9a504e4720415c"
+      ]
+    },
+    "x06": {
+      "actual": [
+        629,
+        "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce"
+      ],
+      "claim": [
+        629,
+        "fff14f14cae0b33b1b7161e15e5513f711909276b171a288a414fa7bb0afd3ce"
+      ]
+    },
+    "x07": {
+      "actual": [
+        713,
+        "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2"
+      ],
+      "claim": [
+        713,
+        "6dd535c4634ecf1f7909cf6e9847c17767ea21ca40134beb6742f8b438076ef2"
+      ]
+    },
+    "x08": {
+      "actual": [
+        128186,
+        "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23"
+      ],
+      "claim": [
+        128186,
+        "223a50e048e98b321beb8b54977836227ced9a85036c161e890726253a4afd23"
+      ]
+    },
+    "x09": {
+      "actual": [
+        98510,
+        "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6"
+      ],
+      "claim": [
+        98510,
+        "0ccae13a6c0c147c71508790977d7b66abeb79857afa745418a1c2e83b9fbea6"
+      ]
+    },
+    "x10": {
+      "actual": [
+        58168,
+        "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+      ],
+      "claim": [
+        58168,
+        "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+      ]
+    },
+    "x11": {
+      "actual": [
+        2993,
+        "af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c"
+      ],
+      "claim": [
+        2993,
+        "af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c"
+      ]
+    }
+  },
+  "bundle_report_local_artifacts": {
+    "checked": 6,
+    "mismatches": [],
+    "total_artifacts": 101
+  },
+  "checks": 654,
+  "errors": [],
+  "logo_rule_matrix": {
+    "JA-jp": {
+      "got": "JP",
+      "want": "JP"
+    },
+    "ZH-HANS": {
+      "got": "SC",
+      "want": "SC"
+    },
+    "de": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "en": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "en-US": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "fr": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "ja": {
+      "got": "JP",
+      "want": "JP"
+    },
+    "ja-JP": {
+      "got": "JP",
+      "want": "JP"
+    },
+    "ja_JP": {
+      "got": "JP",
+      "want": "JP"
+    },
+    "jp": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "ko": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "xja": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "zh": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "zh-CN": {
+      "got": "SC",
+      "want": "SC"
+    },
+    "zh-CN-x": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "zh-Hans": {
+      "got": "SC",
+      "want": "SC"
+    },
+    "zh-Hans-CN": {
+      "got": "SC",
+      "want": "SC"
+    },
+    "zh-Hant": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "zh-SG": {
+      "got": "SC",
+      "want": "SC"
+    },
+    "zh-TW": {
+      "got": "EN",
+      "want": "EN"
+    },
+    "zh-cn": {
+      "got": "SC",
+      "want": "SC"
+    },
+    "zh-sg": {
+      "got": "SC",
+      "want": "SC"
+    }
+  },
+  "logos": {
+    "68": {
+      "category": "Logo",
+      "input_meta": {
+        "bytes": 83715183,
+        "duration": 40.541667,
+        "fps": "24/1",
+        "height": 1080,
+        "level": 42,
+        "nb_frames": 973,
+        "profile": "High",
+        "width": 1920
+      },
+      "input_resolution": null,
+      "input_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "out_meta": {
+        "duration": 40.541667,
+        "fps": "24/1",
+        "has_ctts": false,
+        "height": 720,
+        "level": 40,
+        "nb_frames": 973,
+        "profile": "High",
+        "width": 1280
+      },
+      "output_app0_path": "/app0/movies/movie_68.mp4",
+      "output_bytes": 20567661,
+      "output_relpath": "movies/movie_68.mp4",
+      "output_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"
+    },
+    "69": {
+      "category": "Logo",
+      "input_meta": {
+        "bytes": 83685215,
+        "duration": 40.541667,
+        "fps": "24/1",
+        "height": 1080,
+        "level": 42,
+        "nb_frames": 973,
+        "profile": "High",
+        "width": 1920
+      },
+      "input_resolution": null,
+      "input_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "out_meta": {
+        "duration": 40.541667,
+        "fps": "24/1",
+        "has_ctts": false,
+        "height": 720,
+        "level": 40,
+        "nb_frames": 973,
+        "profile": "High",
+        "width": 1280
+      },
+      "output_app0_path": "/app0/movies/movie_69.mp4",
+      "output_bytes": 20693764,
+      "output_relpath": "movies/movie_69.mp4",
+      "output_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974"
+    },
+    "70": {
+      "category": "Logo",
+      "input_meta": {
+        "bytes": 53918832,
+        "duration": 40.541667,
+        "fps": "24/1",
+        "height": 1080,
+        "level": 42,
+        "nb_frames": 973,
+        "profile": "High",
+        "width": 1920
+      },
+      "input_resolution": null,
+      "input_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "out_meta": {
+        "duration": 40.541667,
+        "fps": "24/1",
+        "has_ctts": false,
+        "height": 720,
+        "level": 40,
+        "nb_frames": 973,
+        "profile": "High",
+        "width": 1280
+      },
+      "output_app0_path": "/app0/movies/movie_70.mp4",
+      "output_bytes": 20171956,
+      "output_relpath": "movies/movie_70.mp4",
+      "output_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a"
+    }
+  },
+  "manifest_summary": {
+    "crlf_lines": 10923,
+    "policy": "uniform720",
+    "recomputed_pack_digest": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+    "schema": "dgps4.prepared-movies.v1",
+    "summary": {
+      "actions": {
+        "transcode": 85
+      },
+      "checks": {
+        "audio_ok": 85,
+        "decode_ok": 85,
+        "duration_ok": 85,
+        "faststart_ok": 85,
+        "fps_ok": 85,
+        "frames_ok": 85,
+        "no_ctts_ok": 85,
+        "probe_ok": 85
+      },
+      "escalated": 0,
+      "failed": 0,
+      "input_audio_tracks": 84,
+      "input_bytes": 484012981,
+      "input_duration_seconds": 354.18329,
+      "inputs": 85,
+      "output_bytes": 118386369,
+      "output_duration_seconds": 354.183332,
+      "output_ratio": 0.244593,
+      "output_resolutions": {
+        "1280x720": 85
+      },
+      "output_video_profiles": {
+        "High@L4.0": 85
+      },
+      "outputs": 85,
+      "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "passed": 85,
+      "wall_seconds": 14.341
+    },
+    "videos": 85
+  },
+  "ok": true,
+  "package_full_constants": {
+    "REFERENCE_ENTRY_COUNT": 2633,
+    "REFERENCE_LOOSE_COUNT": 85,
+    "REFERENCE_PACK_COUNT": 10,
+    "REFERENCE_SHA256": {
+      "SHA256SUMS": "25e61b00f802a3c49f21b3b5e66f3f05cde853cdaff8b311952ac5df61a5271e",
+      "bundle_lock.json": "796a2fa3856ea90a7df7178b2115a72933250ac849410f2abd43b53d99540246",
+      "manifest.json": "2e4720f653ec92861d2d9f07afed606812882a5b48cb08c47b95482b79afd4c8",
+      "sha256_index.json": "7a8e888e32fcfda8e15de4906a3c4cee6f203943efa65d64083d2d8cb1f64d8a"
+    },
+    "REFERENCE_TOTAL_BYTES": 2543275823
+  },
+  "pins": {
+    "analysis/config/config_fragment.json": {
+      "bytes": 2993,
+      "path": "analysis/config/config_fragment.json",
+      "sha256": "af8d1689d59af8ef4a7c9d955f0c138863e3d45219ae0236aa2e9bc1cb59ab3c"
+    },
+    "analysis/video/prepared_movies_manifest.json": {
+      "bytes": 292017,
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+    },
+    "analysis/video/video_fragment.json": {
+      "bytes": 58168,
+      "path": "analysis/video/video_fragment.json",
+      "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+    },
+    "analysis/video/video_fragment_uniform720.json": {
+      "bytes": 58168,
+      "path": "analysis/video/video_fragment_uniform720.json",
+      "sha256": "b6801f6b473da8977bf0d850b4508d3d8fe31f9eb403a5292c948f507c223f6e"
+    }
+  },
+  "release_gaps_action_variant": {
+    "over_budget_bytes": -141078737,
+    "projected_total_bytes": 2543275823,
+    "raw_video_bytes": 118386369
+  },
+  "release_gaps_artifacts": {
+    "checked": 13,
+    "mismatches": []
+  },
+  "repo_root": "C:\\dgps4-a2\\repo",
+  "stale_token_hits_active_files": []
+}

@@ -1,0 +1,63 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tests/assets/test_build_movie_pack.py
+exit=0
+--- stdout ---
+
+--- stderr ---
+test_faststart_and_ctts_detection (__main__.BoxScanTest.test_faststart_and_ctts_detection) ... ok
+test_truncated_and_invalid_boxes_report_error (__main__.BoxScanTest.test_truncated_and_invalid_boxes_report_error) ... ok
+test_fragment_validates_against_manifest (__main__.CommittedArtifactsTest.test_fragment_validates_against_manifest) ... ok
+test_manifest_summary_and_digest (__main__.CommittedArtifactsTest.test_manifest_summary_and_digest) ... ok
+test_pinned_hashes_and_source_manifest (__main__.CommittedArtifactsTest.test_pinned_hashes_and_source_manifest) ... ok
+test_prepared_manifest_validator_with_synthetic_binaries (__main__.CommittedArtifactsTest.test_prepared_manifest_validator_with_synthetic_binaries) ... ok
+setUpClass (__main__.FfmpegSyntheticTest) ... skipped 'host ffmpeg/ffprobe not available'
+test_negative_cases_fail_validation (__main__.FragmentNegativeTest.test_negative_cases_fail_validation) ... ok
+test_build_fragment_entry_meta_shapes (__main__.PathAndMetaRulesTest.test_build_fragment_entry_meta_shapes) ... ok
+test_fps_number (__main__.PathAndMetaRulesTest.test_fps_number) ... ok
+test_path_problem_rules (__main__.PathAndMetaRulesTest.test_path_problem_rules) ... ok
+test_canonical_manifest_contains_pinned_wall_seconds (__main__.PrepareMoviesCliPinsTest.test_canonical_manifest_contains_pinned_wall_seconds) ... ok
+test_defaults_match_canonical_policy_and_protect_committed_manifest (__main__.PrepareMoviesCliPinsTest.test_defaults_match_canonical_policy_and_protect_committed_manifest) ... ok
+test_wall_seconds_flag_pins_manifest_summary_value (__main__.PrepareMoviesCliPinsTest.test_wall_seconds_flag_pins_manifest_summary_value) ... ok
+test_wall_seconds_flag_rejects_negative_and_nan (__main__.PrepareMoviesCliPinsTest.test_wall_seconds_flag_rejects_negative_and_nan) ... usage: test_build_movie_pack.py [-h] [--source-manifest SOURCE_MANIFEST]
+                                [--source-dir SOURCE_DIR] [--out-dir OUT_DIR]
+                                [--output-manifest OUTPUT_MANIFEST]
+                                [--policy {action,uniform720}]
+                                [--ffmpeg FFMPEG] [--ffprobe FFPROBE]
+                                [--x264-threads X264_THREADS] [--jobs JOBS]
+                                [--verify-only] [--no-decode-check]
+                                [--generated-utc GENERATED_UTC]
+                                [--wall-seconds WALL_SECONDS]
+test_build_movie_pack.py: error: --wall-seconds must be a non-negative finite number
+usage: test_build_movie_pack.py [-h] [--source-manifest SOURCE_MANIFEST]
+                                [--source-dir SOURCE_DIR] [--out-dir OUT_DIR]
+                                [--output-manifest OUTPUT_MANIFEST]
+                                [--policy {action,uniform720}]
+                                [--ffmpeg FFMPEG] [--ffprobe FFPROBE]
+                                [--x264-threads X264_THREADS] [--jobs JOBS]
+                                [--verify-only] [--no-decode-check]
+                                [--generated-utc GENERATED_UTC]
+                                [--wall-seconds WALL_SECONDS]
+test_build_movie_pack.py: error: --wall-seconds must be a non-negative finite number
+usage: test_build_movie_pack.py [-h] [--source-manifest SOURCE_MANIFEST]
+                                [--source-dir SOURCE_DIR] [--out-dir OUT_DIR]
+                                [--output-manifest OUTPUT_MANIFEST]
+                                [--policy {action,uniform720}]
+                                [--ffmpeg FFMPEG] [--ffprobe FFPROBE]
+                                [--x264-threads X264_THREADS] [--jobs JOBS]
+                                [--verify-only] [--no-decode-check]
+                                [--generated-utc GENERATED_UTC]
+                                [--wall-seconds WALL_SECONDS]
+test_build_movie_pack.py: error: --wall-seconds must be a non-negative finite number
+ok
+setUpClass (__main__.RealPayloadsTest) ... skipped 'prepared payload cache not present: C:\\dgps4-cache\\analysis\\video_prepared_720'
+test_uniform720_build_manifest_escalated_zero_and_recipe (__main__.Uniform720ContractTest.test_uniform720_build_manifest_escalated_zero_and_recipe) ... ok
+test_uniform720_contract_negatives (__main__.Uniform720ContractTest.test_uniform720_contract_negatives) ... ok
+test_uniform720_serializer_contract (__main__.Uniform720ContractTest.test_uniform720_serializer_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.562s
+
+OK (skipped=2)
+

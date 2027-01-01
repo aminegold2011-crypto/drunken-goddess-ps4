@@ -1,0 +1,10 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tools/assets/compile_config_data.py --check
+exit=0
+--- stdout ---
+OK: 7 outputs match compiled bytes (5 payloads + index + fragment)
+
+--- stderr ---
+

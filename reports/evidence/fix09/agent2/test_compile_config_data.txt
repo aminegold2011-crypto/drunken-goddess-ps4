@@ -1,0 +1,14 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tests/assets/test_compile_config_data.py
+exit=0
+--- stdout ---
+
+--- stderr ---
+................................
+----------------------------------------------------------------------
+Ran 32 tests in 2.133s
+
+OK
+

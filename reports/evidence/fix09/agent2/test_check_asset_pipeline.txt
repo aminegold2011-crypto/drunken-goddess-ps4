@@ -1,0 +1,14 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tests/assets/test_check_asset_pipeline.py
+exit=0
+--- stdout ---
+
+--- stderr ---
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 1.019s
+
+OK
+

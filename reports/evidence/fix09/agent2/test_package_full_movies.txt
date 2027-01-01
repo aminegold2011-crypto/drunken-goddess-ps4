@@ -1,0 +1,21 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tests/ps4/test_package_full_movies.py
+exit=0
+--- stdout ---
+
+--- stderr ---
+test_canonical_bundle_stages_single_movies_layout (__main__.CanonicalSingleLayoutTest.test_canonical_bundle_stages_single_movies_layout) ... ok
+test_plan_assets_without_manifest_keeps_movies_only (__main__.CanonicalSingleLayoutTest.test_plan_assets_without_manifest_keeps_movies_only) ... ok
+test_plan_rejects_manifest_mismatches (__main__.CanonicalSingleLayoutTest.test_plan_rejects_manifest_mismatches) ... ok
+test_stage_assets_single_layout_and_manifest_tamper (__main__.CanonicalSingleLayoutTest.test_stage_assets_single_layout_and_manifest_tamper) ... ok
+test_fixture_build_report_single_layout_counts (__main__.FixtureBundleLayoutTest.test_fixture_build_report_single_layout_counts) ... ok
+test_fixture_video_maps_to_movies_single_copy (__main__.FixtureBundleLayoutTest.test_fixture_video_maps_to_movies_single_copy) ... ok
+test_verify_pkg_extract_single_layout_checks (__main__.VerifyPkgExtractMoviesTest.test_verify_pkg_extract_single_layout_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.635s
+
+OK
+

@@ -1,0 +1,10 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tools/assets/check_movie_pins.py
+exit=0
+--- stdout ---
+[PASS] check_movie_pins v1.0: checks=6945 errors=0
+
+--- stderr ---
+

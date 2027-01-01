@@ -1,0 +1,32 @@
+commit=b20adc607229808af728649539623fd2677a76e0
+branch=agent-2/help-fix09
+python=Python 3.12.10
+cmd=python tests/assets/test_build_manifest.py
+exit=0
+--- stdout ---
+
+--- stderr ---
+test_cli_usage_and_option_errors (__main__.FragmentValidationTests.test_cli_usage_and_option_errors) ... ok
+test_dependency_merge_and_budget_errors (__main__.FragmentValidationTests.test_dependency_merge_and_budget_errors) ... ok
+test_fail_fast_type_meta_schema_errors (__main__.FragmentValidationTests.test_fail_fast_type_meta_schema_errors) ... ok
+test_field_and_type_errors (__main__.FragmentValidationTests.test_field_and_type_errors) ... ok
+test_fragment_structure_errors (__main__.FragmentValidationTests.test_fragment_structure_errors) ... ok
+test_path_validation_errors (__main__.FragmentValidationTests.test_path_validation_errors) ... ok
+test_storage_codec_alignment_errors (__main__.FragmentValidationTests.test_storage_codec_alignment_errors) ... ok
+test_assets_root_separate_and_source_root_override (__main__.FullPipelineTests.test_assets_root_separate_and_source_root_override) ... ok
+test_deterministic_rebuild_and_fragment_order (__main__.FullPipelineTests.test_deterministic_rebuild_and_fragment_order) ... ok
+test_fixture_build_verify_and_outputs (__main__.FullPipelineTests.test_fixture_build_verify_and_outputs) ... ok
+test_source_date_epoch_gives_reproducible_timestamp (__main__.FullPipelineTests.test_source_date_epoch_gives_reproducible_timestamp) ... ok
+test_verify_tamper_detection (__main__.FullPipelineTests.test_verify_tamper_detection) ... ok
+test_codec_policy_and_min_align (__main__.PositiveFeatureTests.test_codec_policy_and_min_align) ... ok
+test_emit_pack_manifests_and_rebuild_overwrites_cleanly (__main__.PositiveFeatureTests.test_emit_pack_manifests_and_rebuild_overwrites_cleanly) ... ok
+test_exact_duplicate_across_sources_dedupes_and_is_order_independent (__main__.PositiveFeatureTests.test_exact_duplicate_across_sources_dedupes_and_is_order_independent) ... ok
+test_loose_only_fragment_is_rejected_because_packs_is_required (__main__.PositiveFeatureTests.test_loose_only_fragment_is_rejected_because_packs_is_required) ... ok
+test_pack_hard_cap_enforced_after_build (__main__.PositiveFeatureTests.test_pack_hard_cap_enforced_after_build) ... ok
+test_split_pack_group_and_single_entry_pack (__main__.PositiveFeatureTests.test_split_pack_group_and_single_entry_pack) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 11.235s
+
+OK
+
