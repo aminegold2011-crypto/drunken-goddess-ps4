@@ -4,8 +4,8 @@
 - Title: Agent 44 DG recompile helper
 - Directory: `C:/dgps4-a44`
 - Session updated: 2027-01-01T18:05:17Z
-- Exported: 2027-01-01T18:06:21Z
-- Reason: task_complete:tam22
+- Exported: 2027-01-01T18:09:01Z
+- Reason: no_assignable_work
 - Run: 53171321677
 - Messages: 147 (assistant=133, compaction=5, idle=1, synthetic=7, user=1)
 - Repo archive: `seasons/agent-44/latest.md` + `seasons/agent-44/history/` (previous seasons; branch `agent-44/session-log`)
