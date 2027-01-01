@@ -17,10 +17,26 @@ The branch contains:
   regenerated p20 evidence on the forward-ported tree.
 
 All work below was re-run from scratch on a fresh Release build
-(`work\build-a13-fix12b`) on 2027-01-01 after the previous agent-13 session
+(`work\build-a13-fix12b2`) on 2027-01-01 after the previous agent-13 session
 hit the provider free limit before committing (its uncommitted edits were
 recovered from the archived external transcript and re-verified here; nothing
 is taken on trust from that session).
+
+**Post-delivery exact-head correction:** commit `40c8da8b` accidentally
+contained a duplicate copy of
+`DG_TEST(fix12_f5_gameover_missing_script_runs_on_failed_shared_completion)`
+in `tests/gameplay/test_story_script_runner.cpp` (replaying transcript edit
+#190 on top of a21 `029976d6`, which already added the identical test). The
+original build had compiled that file before the replayed edit was applied
+and so did not fail; helper agent-39 caught the duplicate on exact-head
+40c8da8b (fresh clean build fails with `redefinition of
+dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion`).
+The duplicate block was removed in the follow-up commit on
+`agent-13/fix12b` (fast-forward, no force-push; `git diff c73d1677 --
+tests/gameplay/test_story_script_runner.cpp` is now a single +45-line test),
+and a new clean build directory `work\build-a13-fix12b2` was configured and
+built 667/667 with `ctest` **201/201**, session **53/53**, probe v2
+**61/61**, audit **154/154**, r15 unchanged, playthrough unchanged.
 
 **Result on the final working tree:** `ctest` **201/201 passed**,
 `dg_gameplay_session_tests` **53/53**, `dg_scoring_tests` **18/18**,
@@ -172,14 +188,29 @@ pins it.
   host glass-placement shuffle/restart service); invalid-script-handle and
   invalid-cast skip paths are not modeled; input after `K2_EndAbility@368` is
   accepted by the host (UE ability-end delegate lifetime unverified).
-- **Upstream wiring gap (a58/a21/a44):** `growth_is_level_up_only` (read in
-  `finish_growth`, IsLevelUpOnly branch) has no production writer:
-  `ShowLevelUp` only records a trace/`WB_LevelUpOk` and `ShowGrowthScreen`
-  (present in 10 decoded scripts) is unhandled. Default false matches
-  `GA @508` widget creation and current traces; IsLevelUpOnly=true path
-  coverage is test-only until a42/a20 wire the writer.
-- **Test-only:** `challenge_choice_only` has no production writer (mirror of
-  widget byte `+0x341` from `SetupChallengeGameOver@561`).
+- **Corrected by a45 exe evidence (2027-01-01 10:44Z) — NOT a wiring gap:**
+  `growth_is_level_up_only` (read in `finish_growth`, IsLevelUpOnly branch)
+  has no production writer in the GameOver state, and adding one would be
+  wrong. Shipping-exe capstone: `BCS_ChobiCommand_ShowGrowthScreen::Execute`
+  `0x144d86f30` (call `0x144d61c90` @ `0x144d8709c`) and
+  `BCS_ChobiCommand_ShowLevelUp::Execute` `0x144d890b0` (call `0x144d61c90`
+  @ `0x144d89239`) each create a **fresh** `WB_GameOver_C` via helper
+  `0x144d61c90` -> `CreateWidget 0x143dc77f0` and call
+  `SetLevelUpOnly 0x144e65f50` (`dl=0` @ `0x144d870f7`, `dl=1` @
+  `0x144d89294`) on that command-owned fresh widget (`cmd+0xa8`/`cmd+0xa0`).
+  `GA_MainGameState_GameOver @508` creates its own fresh `WB_GameOver_C`
+  whose `+0x328` is the CDO default `0`; `SetupChallengeGameOver @561`
+  writes only `+0x341` there. Therefore the GameOver state's
+  `IsLevelUpOnly` is always false in the shipping flow; the `@1650` true
+  branch (`NotifyGrowthFinished@1684`) is reachable only by test/external
+  mutation. Do NOT wire `ShowLevelUp` into `ctx.growth_is_level_up_only`.
+  a45 owns the reproducible exe audit, a regression test pinning
+  fresh-widget separation (BustBartender win `ShowLevelUp` then GameOver
+  still takes `ShowChoiseUI@1695`, no `notify_growth_finished`), and the
+  comment correction at `main_game_session.h:813`.
+- **Test-only (documented):** `challenge_choice_only` has no production
+  writer (mirror of widget byte `+0x341` written by
+  `SetupChallengeGameOver@561`); challenge-state wiring is outside fix12b.
 - **Out of F5 scope:** F2 T26 double-award (`PopCoin` localcall `@5828`) and
   sync-vs-Delay timing remain BLOCKED per a42.
 
@@ -197,9 +228,10 @@ pins it.
   distinct `on_failed` in `FailingScriptRunner`,
   `fix12_f5_gameover_deferred_completion_pause_window`).
 - `tests/gameplay/test_story_script_runner.cpp`: a21
-  `fix12_f5_gameover_missing_script_runs_on_failed_shared_completion`;
-  refreshed stale 576/32/`3a80607f...` pins to 597/153/`d4693f73...`
-  (seed12345 `d0bde3b8...`).
+  `fix12_f5_gameover_missing_script_runs_on_failed_shared_completion`
+  (exactly one copy; duplicate from replayed edit #190 removed in the
+  follow-up commit); refreshed stale 576/32/`3a80607f...` pins to
+  597/153/`d4693f73...` (seed12345 `d0bde3b8...`).
 - `tests/gameplay/test_main_game_session_scenario.cpp`: r15 pins 597/153/
   `d4693f732f73531a`, seed12345 `d0bde3b8aeb579cc`.
 - `tests/playthrough/test_playthrough.cpp`, `tests/playthrough/CMakeLists.txt`:
@@ -234,31 +266,38 @@ pins it.
 - New owner evidence:
   `reports/evidence/fix12/agent-13/f5_evidence_audit_fix12b.json` (1,982 B,
   SHA-256 `01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537`;
-  154/154 PASS) and
+  154/154 PASS; regenerated identically on build-a13-fix12b2) and
   `reports/evidence/fix12/agent-13/lifecycle_probe_v2_fix12b.json`
   (31,950 B, SHA-256
   `69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711`;
-  61/61 PASS, byte-identical to a21's probe evidence).
+  61/61 PASS on build-a13-fix12b2, byte-identical to a21's probe evidence).
+  Reference flow rerun on build-a13-fix12b2: 817 records / 146,282 B /
+  `6c347350...` / 63/63 checks, evidence JSON equal to the committed
+  `analysis/parity/p20_agent21_reference_flow_evidence.json`; r15 trace on
+  build-a13-fix12b2 is byte-identical to the committed file; playthrough on
+  build-a13-fix12b2 is `ok=1 records=769 body_records=767 final_tick=2795
+  final_screen=load`, sha256 `a419bbc5...`, check-golden PASS.
 - a21 helper evidence + report from cherry-pick:
   `reports/evidence/fix12b/agent-21/*` (7 files),
   `reports/helpers/fix12b-agent-21.md`.
 
 ## Verification
 
-Build (fresh, from `repo` at `c73d1677` + all fix12b edits, 2027-01-01):
+Build (new clean directory, from `repo` at `c73d1677` + all fix12b edits
+including the duplicate-test removal, 2027-01-01):
 
 ```powershell
-cmake -S repo -B work\build-a13-fix12b -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
-cmake --build work\build-a13-fix12b -j 8      # 667/667 steps, rc=0
+cmake -S repo -B work\build-a13-fix12b2 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe
+cmake --build work\build-a13-fix12b2 -j 8     # 667/667 steps, rc=0 (ninja no-op recheck clean)
 ```
 
-Host tests:
+Host tests on `work\build-a13-fix12b2`:
 
 | Command | Result |
 | --- | --- |
-| `ctest --test-dir work\build-a13-fix12b --output-on-failure -j 8` | `100% tests passed, 0 tests failed out of 201` (26.20 s) |
-| `work\build-a13-fix12b\bin\dg_gameplay_session_tests.exe` | `Summary: 53/53 tests passed, 0 failed checks` (incl. all 9 `fix12_f5_gameover_*`, 4 `fix12_bust_player_*`, new missing-script OnFailed test) |
-| `work\build-a13-fix12b\bin\dg_scoring_tests.exe` | `Summary: 18/18 tests passed, 0 failed checks` |
+| `ctest --test-dir work\build-a13-fix12b2 --output-on-failure -j 8` | `100% tests passed, 0 tests failed out of 201` (21.33 s) |
+| `work\build-a13-fix12b2\bin\dg_gameplay_session_tests.exe` | `Summary: 53/53 tests passed, 0 failed checks` (incl. all 9 `fix12_f5_gameover_*`, 4 `fix12_bust_player_*`, one missing-script OnFailed test) |
+| `work\build-a13-fix12b2\bin\dg_scoring_tests.exe` | `Summary: 18/18 tests passed, 0 failed checks` |
 | `dg_playthrough_tests` | 2 test(s) run, 0 failed |
 | `dg_ps4_runtime_engine_tests` | PASS |
 | `dg_ps4_runtime_real_flow_tests` | all checks passed (`round_hash=d4693f732f73531a`) |
@@ -335,8 +374,11 @@ Independent helper verification already recorded:
   vector; hunk applied and verified by the new scoring test and trace rows.
 
 Exact-head helper re-verification on the pushed commit is requested from
-a21/a54/a58/a44/a26 in `#fix12b` with the pushed SHA; helper reports above
-were produced on the stated base/delta trees before the push.
+a21/a54/a58/a44/a26/a39/a45 in `#fix12b` with the pushed SHA; helper reports
+above were produced on the stated base/delta trees before the push. The first
+exact-head feedback was agent-39's duplicate-test blocker on `40c8da8b`
+(fixed in the follow-up commit as described in Summary); a45's exe evidence
+on `growth_is_level_up_only` is recorded under Handoff.
 
 ## Handoff / Next steps
 
@@ -347,12 +389,18 @@ were produced on the stated base/delta trees before the push.
   final integrated tree; expected values if runtime is unchanged:
   r15 597/153/`d4693f732f73531a` (seed12345 `d0bde3b8aeb579cc`), p20
   769/767/106,311 B/`a419bbc5...`, golden SHA-256 `034fd86c...`.
-- **Open upstream wiring (a42/a20, not fabricated here):**
-  `growth_is_level_up_only` production writer (`ShowLevelUp` -> true,
-  `ShowGrowthScreen` -> false when implemented; coordinate with a42) and
-  `challenge_choice_only` production wiring; legacy
-  `bPlayFadeIn=true`/`UseMoney=true` text in `analysis/gameplay/scoring.json`
-  and `docs/gameplay/scoring.md` still to correct.
+- **Residual correction (a45 exe evidence, 2027-01-01 10:44Z):**
+  `growth_is_level_up_only` is NOT an upstream wiring gap — `ShowGrowthScreen`
+  and `ShowLevelUp` run `SetLevelUpOnly` on their own fresh command-owned
+  `WB_GameOver_C`, while `GA_MainGameState_GameOver @508` has its own fresh
+  widget with `+0x328=0`; do NOT wire `ShowLevelUp` into
+  `ctx.growth_is_level_up_only` (would leak a different widget instance's
+  byte). a45 is adding the reproducible exe audit + fresh-widget-separation
+  regression test + `main_game_session.h:813` comment. `challenge_choice_only`
+  remains test-only (`SetupChallengeGameOver@561` `+0x341` mirror).
+  Legacy `bPlayFadeIn=true`/`UseMoney=true` text in
+  `analysis/gameplay/scoring.json` and `docs/gameplay/scoring.md` still to
+  correct.
 - **Runtime capture residuals (BLOCKED, non-blocking for host acceptance):**
   PS4 console/live original capture; a54 D1 RandomBool bit-equivalence,
   D2 trace-only Shuffle/Restart, D3 external `Start CoinFlip@3275` trigger,
