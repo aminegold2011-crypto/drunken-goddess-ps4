@@ -346,6 +346,30 @@ int main() {
     CHECK(error.find("overlay render unavailable") != std::string::npos);
   }
 
+  // fix12 helper agent-27 (independently reproduces agent-2 r4 finding):
+  // gameplay_endings_recorded must be a per-launch delta, not the lifetime
+  // counter of the EventRouter-owned RuntimeSaveService. Each launchGameplay
+  // in the same engine re-dispatches CS_Battle_GameOver's achieve_ending(1);
+  // the original AchieveEnding (0x144e051a0) de-duplicates ids already in the
+  // profile. Launch 2 may legitimately record 0 (profile write-back kept the
+  // ending) or 1 (profile round-trip dropped it), so it must stay in [0, 1].
+  // Launch 3 immediately follows launch 2 with no reload, so ending 1 is
+  // guaranteed present and the per-launch delta must be 0 (the old lifetime
+  // read reports the cumulative save-service count).
+  error.clear();
+  CHECK(engine.launchGameplay(&error));
+  const int second_launch_endings = engine.status().gameplay_endings_recorded;
+  std::printf("second launch gameplay_endings_recorded=%d\n",
+              second_launch_endings);
+  CHECK(second_launch_endings >= 0);
+  CHECK(second_launch_endings <= 1);
+  error.clear();
+  CHECK(engine.launchGameplay(&error));
+  const int third_launch_endings = engine.status().gameplay_endings_recorded;
+  std::printf("third launch gameplay_endings_recorded=%d\n",
+              third_launch_endings);
+  CHECK_EQ(third_launch_endings, 0);
+
   // Shutdown finishes state telemetry once and is idempotent.
   engine.shutdown();
   CHECK(!engine.initialized());
