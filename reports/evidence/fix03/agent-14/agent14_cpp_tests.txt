@@ -1,0 +1,75 @@
+=== dg_scoring_recovered_tests.exe (exit 0) ===
+scoring recovered conformance vectors: 476/476 matched (0 failed)
+scoring recovered Overkill NaN/SSE behavior checks: 19/19 passed
+=== dg_scoring_tests.exe (exit 0) ===
+Running 17 dg_scoring tests
+[ RUN  ] evidence_unresolved_and_sources_invariants
+[  OK  ] evidence_unresolved_and_sources_invariants
+[ RUN  ] catalog_difficulty_rules_and_hard_modifiers
+[  OK  ] catalog_difficulty_rules_and_hard_modifiers
+[ RUN  ] difficulty_selection_and_preview
+[  OK  ] difficulty_selection_and_preview
+[ RUN  ] xp_table_prefix_sums_and_level_lookup
+[  OK  ] xp_table_prefix_sums_and_level_lookup
+[ RUN  ] battle_xp_and_level_param_rows
+[  OK  ] battle_xp_and_level_param_rows
+[ RUN  ] gauge_increment_finish_and_state
+[  OK  ] gauge_increment_finish_and_state
+[ RUN  ] gauge_level_up_cap_and_difficulty_switch
+[  OK  ] gauge_level_up_cap_and_difficulty_switch
+[ RUN  ] gauge_skip_to_end_behaviour
+[  OK  ] gauge_skip_to_end_behaviour
+[ RUN  ] growth_status_up_and_display_names
+[  OK  ] growth_status_up_and_display_names
+[ RUN  ] growth_choice_dialog_layout_and_plan
+[  OK  ] growth_choice_dialog_layout_and_plan
+[ RUN  ] endings_table_follow_up_and_layouts
+[  OK  ] endings_table_follow_up_and_layouts
+[ RUN  ] coin_step_plan_and_animator
+[  OK  ] coin_step_plan_and_animator
+[ RUN  ] victory_coin_reward_and_battle_flow
+[  OK  ] victory_coin_reward_and_battle_flow
+[ RUN  ] deck_bonus_overkill_and_board_score
+[  OK  ] deck_bonus_overkill_and_board_score
+[ RUN  ] progression_unlocks_and_level_advance
+[  OK  ] progression_unlocks_and_level_advance
+[ RUN  ] trick_ranks_and_required_text
+[  OK  ] trick_ranks_and_required_text
+[ RUN  ] end_to_end_growth_transition_and_event_helpers
+[  OK  ] end_to_end_growth_transition_and_event_helpers
+Summary: 17/17 tests passed, 0 failed checks
+=== dg_p16_agent47_scoring_facade_tests.exe (exit 0) ===
+Running 8 dg_p16_agent47_scoring_facade tests
+[ RUN  ] p16_agent47_rule_defaults_and_xp_table_parity
+[  OK  ] p16_agent47_rule_defaults_and_xp_table_parity
+[ RUN  ] p16_agent47_battle_xp_and_preview_parity
+[  OK  ] p16_agent47_battle_xp_and_preview_parity
+[ RUN  ] p16_agent47_level_rows_lp_and_display_key_parity
+[  OK  ] p16_agent47_level_rows_lp_and_display_key_parity
+[ RUN  ] p16_agent47_coin_signed_step_and_victory_parity
+[  OK  ] p16_agent47_coin_signed_step_and_victory_parity
+[ RUN  ] p16_agent47_deck_bonus_and_overkill_parity
+[  OK  ] p16_agent47_deck_bonus_and_overkill_parity
+[ RUN  ] p16_agent47_advance_and_key_item_parity
+[  OK  ] p16_agent47_advance_and_key_item_parity
+[ RUN  ] p16_agent47_trick_rank_parity
+[  OK  ] p16_agent47_trick_rank_parity
+[ RUN  ] p16_agent47_growth_gauge_and_transition_parity
+[  OK  ] p16_agent47_growth_gauge_and_transition_parity
+Summary: 8/8 tests passed, 0 failed checks
+=== dg_scoring_ui_recovered_tests.exe (exit 0) ===
+Running 2 p16_agent48_result_composition tests
+[ RUN  ] recovered_result_vectors_h8_h9_u12_u16_u18
+p16_agent48 result-UI slice vectors matched: 96/476 (deck=15 signed=9 excess=4 overkill=8 retry=5 levelup=4 setlevel=3 challenge=5 options=10 plans=3 seq=16 coin_step=6 coin_tick=3 snapshots=5; 380 out-of-slice handled by agent-36 runner)
+[  OK  ] recovered_result_vectors_h8_h9_u12_u16_u18
+[ RUN  ] recovered_result_edge_cases_and_visuals
+[  OK  ] recovered_result_edge_cases_and_visuals
+Summary: 2/2 tests passed, 0 failed checks
+=== dg_scoring_ui_p16_agent7_crosscheck.exe (exit 0) ===
+Running 2 p16_agent7_result_ui_crosscheck tests
+[ RUN  ] p16_agent7_agent4_result_ui_vectors_crosscheck
+p16_agent7 agent-4 crosscheck: 121/121 handled vectors matched, 0 mismatched (118 executable + 3 contract/metadata; 24/145 outside recovered_result_composition)
+[  OK  ] p16_agent7_agent4_result_ui_vectors_crosscheck
+[ RUN  ] p16_agent7_native_nan_and_double_precision_edges
+[  OK  ] p16_agent7_native_nan_and_double_precision_edges
+Summary: 2/2 tests passed, 0 failed checks

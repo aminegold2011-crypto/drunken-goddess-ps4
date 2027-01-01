@@ -1,0 +1,49 @@
+{
+ "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+ "exe_sha256_matches_pin": true,
+ "exe_bytes": 151393064,
+ "image_base": "0x140000000",
+ "iat_0x1468f2910_import": "api-ms-win-crt-math-l1-1-0.dll!_finite",
+ "m1_call_site_0x144e07f57_bytes": "ff15b3a9ae01",
+ "m1_call_target": "0x1468f2910",
+ "m1_fallback_rodata_0x146926338_f32": "0x3f800000",
+ "m1_disasm_window": [
+  "0000000144e07f44 8b9f50020000 mov ebx, dword ptr [rdi + 0x250]",
+  "0000000144e07f4a 85db test ebx, ebx",
+  "0000000144e07f4c f30f107044 movss xmm6, dword ptr [rax + 0x44]",
+  "0000000144e07f51 0f5ac6 cvtps2pd xmm0, xmm6",
+  "0000000144e07f54 0f48de cmovs ebx, esi",
+  "0000000144e07f57 ff15b3a9ae01 call qword ptr [rip + 0x1aea9b3]",
+  "0000000144e07f5d 85c0 test eax, eax",
+  "0000000144e07f5f 7408 je 0x144e07f69",
+  "0000000144e07f61 0f57c0 xorps xmm0, xmm0",
+  "0000000144e07f64 0f2ff0 comiss xmm6, xmm0",
+  "0000000144e07f67 7308 jae 0x144e07f71",
+  "0000000144e07f69 f30f1035c7e3b101 movss xmm6, dword ptr [rip + 0x1b1e3c7]",
+  "0000000144e07f71 488b742448 mov rsi, qword ptr [rsp + 0x48]"
+ ],
+ "m5_0x144e128c6_bytes": "41b801000000",
+ "m5_disasm_helper_head": [
+  "0000000144e128b5 488d151ca3b202 lea rdx, [rip + 0x2b2a31c]",
+  "0000000144e128bc 488d4c2440 lea rcx, [rsp + 0x40]",
+  "0000000144e128c1 e85a1e4ffc call 0x141304720",
+  "0000000144e128c6 41b801000000 mov r8d, 1",
+  "0000000144e128cc 488bcd mov rcx, rbp",
+  "0000000144e128cf 488b10 mov rdx, qword ptr [rax]",
+  "0000000144e128d2 e80975fcff call 0x144dd9de0"
+ ],
+ "m5_disasm_setcoin_wrapper": [
+  "0000000144e12810 41b001 mov r8b, 1",
+  "0000000144e12813 e908000000 jmp 0x144e12820"
+ ],
+ "m6_0x144deceb6_bytes": "807e48007403",
+ "m6_disasm_window": [
+  "0000000144deceb6 807e4800 cmp byte ptr [rsi + 0x48], 0",
+  "0000000144deceba 7403 je 0x144decebf",
+  "0000000144decebc 41ff07 inc dword ptr [r15]",
+  "0000000144decebf 8b7e4c mov edi, dword ptr [rsi + 0x4c]",
+  "0000000144decec2 3bca cmp ecx, edx",
+  "0000000144decec4 7437 je 0x144decefd"
+ ]
+}
+ANCHOR_VERIFY PASS

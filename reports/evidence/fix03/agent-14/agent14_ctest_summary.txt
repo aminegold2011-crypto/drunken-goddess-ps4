@@ -1,0 +1,22 @@
+        Start 195: dg_perf_tests
+        Start 196: dg_playthrough_tests
+189/198 Test #184: dg_ps4_runtime_engine_tests ......................................   Passed    1.87 sec
+        Start 197: dg_playthrough_cli
+190/198 Test #195: dg_perf_tests ....................................................   Passed    0.47 sec
+        Start 198: dg_p20_edge_flows_tests
+191/198 Test #191: dg_runtime_cli_self_test .........................................   Passed    1.12 sec
+192/198 Test #171: dg_persistence_tests .............................................   Passed    8.16 sec
+193/198 Test #194: dg_runtime_parity_trace_python_tests .............................   Passed    1.14 sec
+194/198 Test #197: dg_playthrough_cli ...............................................   Passed    1.00 sec
+195/198 Test #196: dg_playthrough_tests .............................................   Passed    1.34 sec
+196/198 Test #198: dg_p20_edge_flows_tests ..........................................   Passed    2.19 sec
+197/198 Test #173: dg_boot_slice_tests ..............................................   Passed   10.08 sec
+198/198 Test #188: dg_runtime_app_tests .............................................   Passed   10.50 sec
+
+100% tests passed, 0 tests failed out of 198
+
+Label Time Summary:
+platform    =   2.07 sec*proc (7 tests)
+unit        =   2.07 sec*proc (7 tests)
+
+Total Test time (real) =  27.02 sec

@@ -1,0 +1,10 @@
+agent-14 fix03 verification environment (2027-01-01)
+python: Python 3.12.10
+unicorn: 2.1.4  capstone: 5.0.7  pefile: 2024.8.26  pytest installed
+g++: 14.2.0 (MinGW-w64 x86_64-posix-seh)  cmake: 3.31.6  ninja: 1.13.2
+exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+exe sha256: 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size 151393064 image_base 0x140000000
+owner branch verified: agent-37/fix03 @ 8a4bf1317a0d870c5e085b37bda5af19b97a8685 (clean worktree C:\dgps4-a14\work\fix03-8a4bf131)
+baseline negative control: fa616d3c56a9136029187b50a4b85e1a694a45bb (worktree C:\dgps4-a14\work\baseline-fa616d3c)
+my branch: agent-14/help-fix03 based on origin/main c51e21314b54c6527e39877aeffbe926511fe54d
+build dir: C:\dgps4-a14\work\build-fix03-a14 (cmake -S <worktree> -B <build> -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON)
