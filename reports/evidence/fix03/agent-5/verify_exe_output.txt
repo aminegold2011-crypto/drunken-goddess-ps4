@@ -1,0 +1,60 @@
+exe C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+size 151393064 sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+image_base 0x140000000
+code_section .text va_range 0x140001000 0x1468f0c00
+--- GetEffectiveTotalXP _finite gate @ 0x144e07f4c bytes=f30f1070440f5ac60f48deff15b3a9ae0185c074080f57c00f2ff07308f30f1035c7e3b101488b7424480f57
+  0x144e07f4c: movss xmm6, dword ptr [rax + 0x44]
+  0x144e07f51: cvtps2pd xmm0, xmm6
+  0x144e07f54: cmovs ebx, esi
+  0x144e07f57: call qword ptr [rip + 0x1aea9b3]
+  0x144e07f5d: test eax, eax
+  0x144e07f5f: je 0x144e07f69
+  0x144e07f61: xorps xmm0, xmm0
+  0x144e07f64: comiss xmm6, xmm0
+  0x144e07f67: jae 0x144e07f71
+  0x144e07f69: movss xmm6, dword ptr [rip + 0x1b1e3c7]
+  0x144e07f71: mov rsi, qword ptr [rsp + 0x48]
+call_target_slot 0x1468f2910 expected 0x1468f2910 match True
+slot_value 0x862b314
+import_resolution ('0x1468f2910', 'api-ms-win-crt-math-l1-1-0.dll', '_finite')
+all_finite_imports [('0x1468f2910', 'api-ms-win-crt-math-l1-1-0.dll', '_finite')]
+fallback_float_bytes 0000803f value 1.0
+--- SetCoin wrapper @ 0x144e12810 bytes=41b001e908000000cccccccccccccccc
+  0x144e12810: mov r8b, 1
+  0x144e12813: jmp 0x144e12820
+  0x144e12818: int3 
+  0x144e12819: int3 
+  0x144e1281a: int3 
+  0x144e1281b: int3 
+  0x144e1281c: int3 
+  0x144e1281d: int3 
+  0x144e1281e: int3 
+  0x144e1281f: int3 
+--- AddCoinHelper COIN_ZERO stat region @ 0x144e128a0 bytes=e81b76fdff488be84885c0745485f67e2685ff7522488d151ca3b202488d4c2440e85a1e4ffc41b801000000488bcd488b10e80975fc
+  0x144e128a0: call 0x144de9ec0
+  0x144e128a5: mov rbp, rax
+  0x144e128a8: test rax, rax
+  0x144e128ab: je 0x144e12901
+  0x144e128ad: test esi, esi
+  0x144e128af: jle 0x144e128d7
+  0x144e128b1: test edi, edi
+  0x144e128b3: jne 0x144e128d7
+  0x144e128b5: lea rdx, [rip + 0x2b2a31c]
+  0x144e128bc: lea rcx, [rsp + 0x40]
+  0x144e128c1: call 0x141304720
+  0x144e128c6: mov r8d, 1
+  0x144e128cc: mov rcx, rbp
+  0x144e128cf: mov rdx, qword ptr [rax]
+COIN_ZERO_utf16_hits ['0x14793cbd8']
+--- CalcDrinkDeckBonus is_special byte test @ 0x144decea0 bytes=010000498b364885f60f84d70000008b464c41014500807e4800740341ff078b7e4c
+  0x144decea0: add dword ptr [rax], eax
+  0x144decea2: add byte ptr [rcx - 0x75], cl
+  0x144decea5: test rsi, rsi
+  0x144decea9: je 0x144decf86
+  0x144deceaf: mov eax, dword ptr [rsi + 0x4c]
+  0x144deceb2: add dword ptr [r13], eax
+  0x144deceb6: cmp byte ptr [rsi + 0x48], 0
+  0x144deceba: je 0x144decebf
+  0x144decebc: inc dword ptr [r15]
+  0x144decebf: mov edi, dword ptr [rsi + 0x4c]
+ucrtbase _finite: [('+inf', 0), ('-inf', 0), ('nan', 0), ('-0.0', 1), ('0.0', 1), ('-1.0', 1), ('1.5', 1), ('1e30', 1)]

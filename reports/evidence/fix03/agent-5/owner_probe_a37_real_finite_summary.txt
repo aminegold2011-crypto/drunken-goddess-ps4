@@ -1,0 +1,54 @@
+{
+ "total": 203,
+ "match": 191,
+ "mismatch": 11,
+ "other": 1
+}
+MISMATCH effective_total_xp hard_posinf_37
+  exe : 37
+  port: 2147483647
+  note: exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f
+MISMATCH effective_total_xp hard_posinf_0
+  exe : 0
+  port: 2147483647
+  note: exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f
+MISMATCH effective_total_xp hard_posinf_neg5
+  exe : 0
+  port: 2147483647
+  note: exe 0x144e07f57 call qword [rip+0x1aea9b3] -> IAT 0x1468f2910 _finite: _finite(+inf)=0 -> je 0x144e07f69 loads 1.0f at 0x146926338; port f32_finite_nonneg_or_one also replaces +inf with 1.0f
+MODEL_ONLY_PARAM get_difficulty demo_build_model_only
+  exe : 0
+  port: 0
+  note: shipped ShippingDemoFlag 0x144480680 is constant xor al,al;ret; port demo_build param tests unreachable demo branch
+MISMATCH get_difficulty_preview posinf_mult
+  exe : [2, 20, 37, 50, 16, 0, 0, 3, 1, 0, 0, 1]
+  port: [20, 20, 2147483647, 50, 34, 3, 2, 7, 19, 3, 2, 5]
+  note: +inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview
+MISMATCH get_difficulty_preview posinf_mult_zero
+  exe : [1, 20, 0, 50, 15, 0, 0, 2, 0, 0, 0, 0]
+  port: [20, 20, 2147483647, 50, 34, 3, 2, 7, 19, 3, 2, 5]
+  note: +inf XPMultiplier: real _finite(+inf)=0 -> 1.0f fallback; effective_total_xp=total propagated into preview
+MISMATCH add_battle_xp posinf_mult_hard_state
+  exe : {"total_xp": 47, "level": 2, "coin": 300, "lp": 0, "max_lp": 0, "alcohol_max": 16, "trick_count": 0, "hand_limit": 3, "soul_capacity": 3, "soul_variety": 7, "difficulty": 1, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alcoh
+  port: {"total_xp": 47, "level": 20, "coin": 300, "lp": 3, "max_lp": 3, "alcohol_max": 34, "trick_count": 2, "hand_limit": 7, "soul_capacity": 7, "soul_variety": 13, "difficulty": 1, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 1, "cached_alcohol": 0, "alc
+  note: field-equal={'total_xp': True, 'level': False, 'coin': True, 'lp': False, 'max_lp': False, 'alcohol_max': False, 'trick_count': False, 'hand_limit': False, 'soul_capacity': False, 'soul_variety': False, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': T
+MISMATCH add_battle_xp posinf_mult_hard_result
+  exe : {"effective_xp": 47, "leveled_up": true}
+  port: {"effective_xp": 2147483647, "leveled_up": true}
+  note: propagated effective_xp mismatch
+MISMATCH add_battle_xp posinf_mult_hard_broadcast_sequence
+  exe : [["0x158", [47]], ["0xb0", 1], ["0x148", [1, 2]]]
+  port: [["0x158", [2147483647]], ["0xb0", 1], ["0xc0", [0, 3]], ["0x148", [1, 20]]]
+  note: progress_lookup_calls=0
+MISMATCH add_battle_xp posinf_mult_hard_flag0_f1ec0_state
+  exe : {"total_xp": 47, "level": 2, "coin": 300, "lp": 0, "max_lp": 0, "alcohol_max": 16, "trick_count": 0, "hand_limit": 3, "soul_capacity": 3, "soul_variety": 7, "difficulty": 1, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 0, "cached_alcohol": 16, "alco
+  port: {"total_xp": 47, "level": 20, "coin": 300, "lp": 3, "max_lp": 3, "alcohol_max": 34, "trick_count": 2, "hand_limit": 7, "soul_capacity": 7, "soul_variety": 13, "difficulty": 1, "current_game_level": 1, "run_alcohol_consumed": 0, "broadcast_flag": 1, "cached_alcohol_flag": 0, "cached_alcohol": 34, "al
+  note: field-equal={'total_xp': True, 'level': False, 'coin': True, 'lp': False, 'max_lp': False, 'alcohol_max': False, 'trick_count': False, 'hand_limit': False, 'soul_capacity': False, 'soul_variety': False, 'difficulty': True, 'current_game_level': True, 'run_alcohol_consumed': True, 'broadcast_flag': T
+MISMATCH add_battle_xp posinf_mult_hard_flag0_f1ec0_result
+  exe : {"effective_xp": 47, "leveled_up": true}
+  port: {"effective_xp": 2147483647, "leveled_up": true}
+  note: propagated effective_xp mismatch
+MISMATCH add_battle_xp posinf_mult_hard_flag0_f1ec0_broadcast_sequence
+  exe : [["0x158", [47]], ["0xb0", 1], ["0xa0", [0, 16]], ["0x148", [1, 2]]]
+  port: [["0x158", [2147483647]], ["0xb0", 1], ["0xa0", [0, 34]], ["0xc0", [0, 3]], ["0x148", [1, 20]]]
+  note: progress_lookup_calls=1

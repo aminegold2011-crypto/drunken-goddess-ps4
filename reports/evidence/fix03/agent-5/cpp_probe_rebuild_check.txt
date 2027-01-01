@@ -1,0 +1,13 @@
+cpp_probe_fix03 check on candidate 04653811 (tree 3ac74434)
+command: g++ -std=c++17 -O2 -I work/wt_fix03_a60/src reports/evidence/fix03/cpp_probe_fix03.cpp libdg_scoring.a libdg_gameplay_data.a
+stored cpp_probe_fix03_output.txt lines=40, rebuilt lines=40
+
+Different lines (line no: stored => rebuilt):
+  L1: M1_inf_37=2147483647  =>  M1_inf_37=37
+  L2: M1_inf_0=2147483647  =>  M1_inf_0=0
+  L3: M1_inf_neg5=2147483647  =>  M1_inf_neg5=0
+  L18: M4_preview_posinf_lvl_maxlvl_eff_coin_alc=20,20,2147483647,50,34  =>  M4_preview_posinf_lvl_maxlvl_eff_coin_alc=2,20,37,50,16
+  L38: M3_posinf_hard: total=47 eff=2147483647 level=20 events=[["effective_xp_changed",2147483647],["one_shot_flag_broadcast",true],["lp_changed",[0,3]],["level_changed",[1,20]]]  =>  M3_posinf_hard: total=47 eff=47 level=2 events=[["effective_xp_changed",47],["one_shot_flag_broadcast",true],["level_changed",[1,2]]]
+
+Conclusion: the checked-in cpp_probe_fix03_output.txt predates the fix (old +inf->INT_MAX results);
+recompiling the same cpp_probe_fix03.cpp against candidate libdg_scoring reproduces exe emulation (37/0/0).

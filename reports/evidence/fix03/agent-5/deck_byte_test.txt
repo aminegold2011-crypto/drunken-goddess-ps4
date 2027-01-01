@@ -1,0 +1,16 @@
+M6 independent exe emulation vs candidate model, CalcDrinkDeckBonus 0x144decde0
+(exe reads byte [component+0x48]; probe writes raw&0xFF; model gets raw is_special int)
+is_special=0 exe=[30, 0, 1, 30] port=[30, 0, 1, 30] match=True
+is_special=1 exe=[30, 1, 1, 35] port=[30, 1, 1, 35] match=True
+is_special=255 exe=[30, 1, 1, 35] port=[30, 1, 1, 35] match=True
+is_special=256 exe=[30, 0, 1, 30] port=[30, 0, 1, 30] match=True
+is_special=257 exe=[30, 1, 1, 35] port=[30, 1, 1, 35] match=True
+is_special=512 exe=[30, 0, 1, 30] port=[30, 0, 1, 30] match=True
+is_special=65535 exe=[30, 1, 1, 35] port=[30, 1, 1, 35] match=True
+is_special=65536 exe=[30, 0, 1, 30] port=[30, 0, 1, 30] match=True
+is_special=65537 exe=[30, 1, 1, 35] port=[30, 1, 1, 35] match=True
+is_special=-1 exe=[30, 1, 1, 35] port=[30, 1, 1, 35] match=True
+3comp is_special=0 exe=[60, 0, 1, 60] port=[60, 0, 1, 60] match=True
+3comp is_special=1 exe=[60, 1, 1, 65] port=[60, 1, 1, 65] match=True
+3comp is_special=256 exe=[60, 0, 1, 60] port=[60, 0, 1, 60] match=True
+3comp is_special=257 exe=[60, 1, 1, 65] port=[60, 1, 1, 65] match=True

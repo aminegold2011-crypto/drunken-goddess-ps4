@@ -1,0 +1,62 @@
+SUMMARY {'MATCH': 186, 'MISMATCH': 11} total 197
+  static {'MATCH': 4}
+  effective_total_xp {'MATCH': 16, 'MISMATCH': 3}
+  effective_total_xp_thunk_0x144e0ad70 {'MATCH': 5}
+  get_difficulty {'MATCH': 8}
+  calc_level_for_xp {'MATCH': 26}
+  get_cumulative_xp_table {'MATCH': 6}
+  get_difficulty_preview {'MATCH': 5, 'MISMATCH': 1}
+  apply_level_row {'MATCH': 11}
+  add_battle_xp {'MATCH': 18, 'MISMATCH': 1}
+  apply_coin_gained_multiplier {'MATCH': 16}
+  get_excess_alcohol {'MATCH': 6}
+  is_fam_overkill {'MATCH': 9}
+  calc_victory_coin_reward {'MATCH': 18}
+  add_coin_helper {'MATCH': 16, 'MISMATCH': 3}
+  set_coin_wrapper {'MATCH': 2, 'MISMATCH': 2}
+  calc_drink_deck_bonus {'MATCH': 20, 'MISMATCH': 1}
+--- non-MATCH ---
+MISMATCH | effective_total_xp | hard_posinf_37
+   exe : 37
+   port: 2147483647
+   note: real _finite(+inf)=0 -> fallback 1.0f -> matches port
+MISMATCH | effective_total_xp | hard_posinf_0
+   exe : 0
+   port: 2147483647
+   note: real _finite(+inf)=0 -> fallback 1.0f -> matches port
+MISMATCH | effective_total_xp | hard_posinf_neg5
+   exe : 0
+   port: 2147483647
+   note: real _finite(+inf)=0 -> fallback 1.0f -> matches port
+MISMATCH | get_difficulty_preview | posinf_mult
+   exe : [2, 20, 37, 50, 16, 0, 0, 3, 1, 0, 0, 1]
+   port: [20, 20, 2147483647, 50, 34, 3, 2, 7, 19, 3, 2, 5]
+   note: real _finite(+inf)=0 -> 1.0f matches port
+MISMATCH | add_battle_xp | posinf_mult_hard_broadcast_sequence
+   exe : {'total_xp': 47, 'level': 2, 'lp': 0, 'max_lp': 0, 'alcohol_max': 16, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'effective_xp': 47, 'cached_
+   port: {'total_xp': 47, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0, 'effectiv
+   note: state diff: {'level': (2, 20), 'lp': (0, 3), 'max_lp': (0, 3), 'alcohol_max': (16, 34), 'trick_count': (0, 2), 'hand_limit': (3, 7), 'soul_capacity': (3, 7), 'soul_variety': (7, 13)}; effective_xp exe=47 port=2147483647; broadcast order exe=['0x158', '0xb0', '0x148'] port=['0x158', '0xb0', '0xc0', '
+MISMATCH | add_coin_helper | old100_to_0_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe sequence=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]; port=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)] | COIN_ZERO payload: exe r8d=1 (mov r8d,1 at 0x144e128c6) vs port value=0
+MISMATCH | add_coin_helper | old100_neg10_to_0_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe sequence=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]; port=[('broadcast', '0x40', [100, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)] | COIN_ZERO payload: exe r8d=1 (mov r8d,1 at 0x144e128c6) vs port value=0
+MISMATCH | add_coin_helper | old50_neg_cap_to_0_store
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe sequence=[('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]; port=[('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)] | COIN_ZERO payload: exe r8d=1 (mov r8d,1 at 0x144e128c6) vs port value=0
+MISMATCH | set_coin_wrapper | set_0_from_300_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [300, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [300, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: wrapper 0x144e12810 sets r8b=1 then jumps to helper
+MISMATCH | set_coin_wrapper | set_neg5_clamp0
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [50, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: wrapper 0x144e12810 sets r8b=1 then jumps to helper
+MISMATCH | calc_drink_deck_bonus | special_raw_256_byte0
+   exe : [30, 0, 1, 30]
+   port: [30, 1, 1, 35]
+   note: exe checks byte [comp+0x48] != 0 (256&0xff=0 -> not special); model checks int != 0 (counts special)
