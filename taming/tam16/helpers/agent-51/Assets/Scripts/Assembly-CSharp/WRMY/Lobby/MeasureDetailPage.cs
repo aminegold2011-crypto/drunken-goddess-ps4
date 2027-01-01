@@ -556,402 +556,140 @@ namespace WRMY.Lobby
 			return c;
 		}
 
-		private unsafe void Refresh()
+		// Refresh reconstructs the detail panel from the recovered IL (RVA 0x182a1c,
+		// code size 5236, 1395 lifted instructions). String keys, field accesses, control
+		// flow, row table access and value formatting follow the IL; the few operands
+		// that Cpp2IL dropped are marked HYPOTHESIS below and listed in the evidence
+		// hypothesis ledger.
+		private void Refresh()
 		{
-			object obj2 = default;
-			object obj = (object)(&obj2);
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			_ = 0;
-			UnityEngine.Object instance = DataManager.instance;
-			Font font;
-			if (DataManager.instance != null)
+			// HYPOTHESIS: the leading DataManager.instance null checks read nowPlayer
+			// (DataManager instance offset +0x28) into a local player and then call
+			// GetCurrentFont(). The player is the object whose age (+0xA0) and
+			// currentMonth/currentDay (+0x1C/+0x20) fields are read further down.
+			PlayerData player = ((DataManager.instance != null) ? DataManager.instance.nowPlayer : null);
+			Font font = ((DataManager.instance != null) ? DataManager.instance.GetCurrentFont() : null);
+			if (font != null && font != _font)
 			{
-				font = (Font)0;
-			}
-			else
-			{
-				font = null;
-			}
-			Font font2;
-			if (DataManager.instance != null)
-			{
-				Font currentFont = DataManager.instance.GetCurrentFont();
-				font2 = currentFont;
-			}
-			else
-			{
-				font2 = null;
-			}
-			if (font2 != null && font2 != _font)
-			{
-				_font = font2;
-				Text[] componentsInChildren = _root.GetComponentsInChildren<Text>(includeInactive: true);
-				_ = 0;
-				Font font3 = null;
-				Font font4 = null;
-				while ((nint)font3 < componentsInChildren.Length)
+				_font = font;
+				Text[] texts = _root.GetComponentsInChildren<Text>(true);
+				for (int i = 0; i < texts.Length; i++)
 				{
-					string text = componentsInChildren[(object)font4].name;
-					if (text != "NameLabel")
+					if (texts[i].name != "NameLabel" && texts[i].name != "DataLabel" && texts[i].name != "PageText")
 					{
-						string text2 = componentsInChildren[(object)font4].name;
-						if (text2 != "DataLabel")
-						{
-							string text3 = componentsInChildren[(object)font4].name;
-							if (text3 != "PageText")
-							{
-								componentsInChildren[(object)font4].font = font2;
-							}
-						}
+						texts[i].font = font;
 					}
-					font4 = (Font)((nint)0 + (nint)1);
-					font3 = font4;
 				}
 			}
-			bool active = _page == 0;
+			bool isUpper = _page == 0;
 			if (_popupUpper != null)
 			{
-				GameObject gameObject = _popupUpper.gameObject;
-				gameObject.SetActive(active);
+				_popupUpper.gameObject.SetActive(isUpper);
 			}
 			if (_popupLower != null)
 			{
-				GameObject gameObject2 = _popupLower.gameObject;
-				bool flag = _page == 0;
-				bool active2 = !flag;
-				gameObject2.SetActive(active2);
+				_popupLower.gameObject.SetActive(!isUpper);
 			}
-			UnityEngine.Object fileName = _fileName;
-			bool flag2 = _page != 0;
-			string key = "measure.file.lower";
-			if (!flag2)
-			{
-				key = "measure.file.upper";
-			}
-			string text4 = UIText.Get(key);
-			if (_fileName != null)
-			{
-				nint num = (nint)fileName;
-			}
-			Sprite sprite;
-			if (_part != Part.BreastLeft)
-			{
-				if (_part == Part.BreastRight)
-				{
-					sprite = zoomBreastRight;
-				}
-				else
-				{
-					sprite = ((_part != Part.Pussy) ? zoomAnal : zoomPussy);
-				}
-			}
-			else
-			{
-				sprite = zoomBreastLeft;
-			}
+			Set(_fileName, UIText.Get((_page != 0) ? "measure.file.lower" : "measure.file.upper"));
+			Sprite sprite = ((_part == Part.BreastLeft) ? zoomBreastLeft : ((_part == Part.BreastRight) ? zoomBreastRight : ((_part == Part.Pussy) ? zoomPussy : zoomAnal)));
 			if (_zoom != null)
 			{
 				_zoom.sprite = sprite;
 				if (_analPulse != null)
 				{
-					AnalPulse analPulse;
-					AnalPulse.Shape shape;
-					if (_part != Part.Anal)
+					if (_part == Part.Anal)
 					{
-						if (_part != Part.Pussy)
-						{
-							goto IL_0504;
-						}
-						analPulse = _analPulse;
-						shape = AnalPulse.Shape.Pussy;
+						_analPulse.Use(AnalPulse.Shape.Anal);
 					}
-					else
+					else if (_part == Part.Pussy)
 					{
-						analPulse = _analPulse;
-						shape = AnalPulse.Shape.Anal;
+						_analPulse.Use(AnalPulse.Shape.Pussy);
 					}
-					analPulse.Use(shape);
-					goto IL_0504;
+					_analPulse.enabled = _part == Part.Anal || _part == Part.Pussy;
 				}
-				goto IL_0579;
-			}
-			goto IL_05d8;
-			IL_0504:
-			bool flag3;
-			if (_part == Part.Anal)
-			{
-				flag3 = true;
-			}
-			else
-			{
-				object obj3 = _part - 2;
-				bool flag4 = obj3 == null;
-				flag3 = flag4;
-			}
-			_analPulse.enabled = flag3;
-			goto IL_0579;
-			IL_05d8:
-			UnityEngine.Object obj4 = _name;
-			string text5 = UIText.Get("measure.arin");
-			if (_name != null)
-			{
-				nint num2 = (nint)obj4;
-			}
-			UnityEngine.Object age = _age;
-			if ((object)font != null)
-			{
-				Font font5 = (Font)0;
-			}
-			else
-			{
-				Font font5 = null;
-			}
-			int num3 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 119));
-			string text6 = ((int*)num3)->ToString();
-			string text7 = "(" + text6 + ")";
-			if (_age != null)
-			{
-				nint num4 = (nint)age;
-			}
-			UnityEngine.Object partName = _partName;
-			string[] partKeys = PartKeys;
-			Part part = _part;
-			string text8 = UIText.Get(partKeys[(int)part]);
-			if (_partName != null)
-			{
-				nint num5 = (nint)partName;
-			}
-			bool flag5;
-			if (_page != 0)
-			{
-				ref float reference = ref *(float*)null;
-				flag5 = false;
-			}
-			else
-			{
-				bool flag6 = EroUnlocks.MeasureSnapshot(out System.Runtime.CompilerServices.Unsafe.As<object, int>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 105)), out System.Runtime.CompilerServices.Unsafe.As<object, int>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 101)), out System.Runtime.CompilerServices.Unsafe.As<object, float>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 93)), out System.Runtime.CompilerServices.Unsafe.As<object, float>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 97)));
-				bool flag7 = !flag6;
-				flag5 = flag6;
-				if (!flag7)
+				if (sprite != null)
 				{
-					_ = 0;
-					bool flag8 = false;
-					flag5 = flag6;
-					goto IL_12ac;
+					// HYPOTHESIS: the Vector2 constructor and Rect field loads between
+					// Sprite.get_rect and RectTransform.set_sizeDelta are dropped by the
+					// lifted IL; the zoom image uses the sprite rect size.
+					Rect rect = sprite.rect;
+					_zoom.rectTransform.sizeDelta = new Vector2(rect.width, rect.height);
 				}
 			}
-			if ((object)font != null)
+			Set(_name, UIText.Get("measure.arin"));
+			// HYPOTHESIS: the age int is read from PlayerData.age (+0xA0) with a 0
+			// fallback when player is null; Cpp2IL dropped the store into the spill slot
+			// that the lifted IL then converts with Int32.ToString().
+			int age = ((player != null) ? player.age : 0);
+			Set(_age, "(" + age.ToString() + ")");
+			Set(_partName, UIText.Get(PartKeys[(int)_part]));
+			bool hasSnapshot = false;
+			string dateText;
+			if (_page == 0 && EroUnlocks.MeasureSnapshot(out int month, out int day, out float boobs, out float nipples))
 			{
-				_ = 0;
-				bool flag8 = false;
+				hasSnapshot = true;
+				dateText = string.Format(UIText.Get("ui.date.month_day"), UIText.Get("ui.month." + month.ToString()), day);
 			}
 			else
 			{
-				_ = 1;
-				bool flag8 = true;
+				// HYPOTHESIS: without a snapshot (lower page or MeasureSnapshot failed)
+				// the header date falls back to the current in-game date from
+				// PlayerData.currentMonth/currentDay (+0x1C/+0x20), defaulting to
+				// month 1 and day 1 when the player is null.
+				int currentMonth = ((player != null) ? player.currentMonth : 1);
+				int currentDay = ((player != null) ? player.currentDay : 1);
+				dateText = string.Format(UIText.Get("ui.date.month_day"), UIText.Get("ui.month." + currentMonth.ToString()), currentDay);
 			}
-			goto IL_12ac;
-			IL_12ac:
-			string format = UIText.Get("ui.date.month_day");
-			int num6 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 127));
-			string text9 = ((int*)num6)->ToString();
-			string key2 = "ui.month." + text9;
-			string arg = UIText.Get(key2);
-			object obj5 = (object)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 89));
-			object arg2 = default;
-			string text10 = string.Format(format, arg, arg2);
-			Text[] head = _head;
-			UnityEngine.Object obj6 = head[0];
-			string text11 = UIText.Get("measure.table.item");
-			if (head[0] != null)
+			Set(_head[0], UIText.Get("measure.table.item"));
+			Set(_head[1], UIText.Get("measure.table.first"));
+			// HYPOTHESIS: the lifted IL builds the " (" + "measure.table.now" + ")"
+			// suffix only when hasSnapshot is false; the head[2] set_text operand itself
+			// is dropped, so the combined string is inferred from the two constructed
+			// locals.
+			Set(_head[2], hasSnapshot ? dateText : (dateText + " (" + UIText.Get("measure.table.now") + ")"));
+			string[] rowKeys = Rows(_part);
+			for (int r = 0; r < 4; r++)
 			{
-				nint num7 = (nint)obj6;
-			}
-			Text[] head2 = _head;
-			UnityEngine.Object obj7 = head2[1];
-			string text12 = UIText.Get("measure.table.first");
-			if (head2[1] != null)
-			{
-				nint num8 = (nint)obj7;
-			}
-			Text[] head3 = _head;
-			UnityEngine.Object obj8 = head3[2];
-			string text13 = null;
-			string text14 = text10;
-			if (!flag5)
-			{
-				string text15 = UIText.Get("measure.table.now");
-				string text16 = text10 + " (" + text15 + ")";
-				text13 = ")";
-				text14 = text16;
-			}
-			if (head3[2] != null)
-			{
-				nint num9 = (nint)obj8;
-			}
-			string[] array;
-			if (_part == Part.Pussy)
-			{
-				array = PussyRows;
-			}
-			else
-			{
-				array = ((_part != Part.Anal) ? BreastRows : AnalRows);
-			}
-			Vector2 vector = default;
-			float num10 = (float)vector;
-			int num11 = 0;
-			do
-			{
-				Text[,] cells = _cells;
-				object obj9 = 0;
-				int num12 = num11;
-				object obj10 = (nint)num12 * (nint)0;
-				string s;
-				if (num11 < array.Length)
+				Set(_cells[r, 0], (r < rowKeys.Length) ? UIText.Get(rowKeys[r]) : "");
+				if (r < rowKeys.Length)
 				{
-					string text17 = UIText.Get(array[num11]);
-					s = text17;
-				}
-				else
-				{
-					s = "";
-				}
-				Set((Text)0, s);
-				if (num11 < array.Length)
-				{
-					float num13 = Value(_part, num11, now: false, out System.Runtime.CompilerServices.Unsafe.As<object, string>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 81)));
-					num10 = Value(_part, num11, now: true, out System.Runtime.CompilerServices.Unsafe.As<object, string>(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 73)));
-					Text[,] cells2 = _cells;
-					object obj11 = 0;
-					int num14 = num11;
-					object obj12 = (nint)num14 * (nint)0;
-					string text18 = Format(num13);
-					string text19 = text18 + (string)0;
-					string s2 = WithSize(_part, num11, num13, text19);
-					Set((Text)0, s2);
-					float num15 = num13 + 0.0001f;
-					string text22;
-					if (num10 > num15)
+					float first = Value(_part, r, false, out string firstUnit);
+					float now = Value(_part, r, true, out string nowUnit);
+					Set(_cells[r, 1], WithSize(_part, r, first, Format(first) + firstUnit));
+					string suffix = ((now > first + 0.0001f) ? (" (+" + Format(now - first) + ")") : "");
+					Text nowCell = _cells[r, 2];
+					Set(nowCell, WithSize(_part, r, now, Format(now) + nowUnit) + suffix);
+					if (nowCell != null)
 					{
-						float v = num10 - num13;
-						string text20 = Format(v);
-						string text21 = " (+" + text20 + ")";
-						text22 = text21;
-					}
-					else
-					{
-						text22 = "";
-					}
-					Text[,] cells3 = _cells;
-					object obj13 = 0;
-					int num16 = num11;
-					object obj14 = (nint)num16 * (nint)0;
-					string text23 = Format(num10);
-					string text24 = text23 + (string)0;
-					string text25 = WithSize(_part, num11, num10, text24);
-					string s3 = text25 + text22;
-					Set((Text)0, s3);
-					Text[,] cells4 = _cells;
-					object obj15 = 0;
-					int num17 = num11;
-					object obj16 = (nint)num17 * (nint)0;
-					if ((UnityEngine.Object)0 != null)
-					{
-						Text[,] cells5 = _cells;
-						object obj17 = 0;
-						int num18 = num11;
-						object obj18 = (nint)num18 * (nint)0;
-						object obj19 = 0;
-						float num19 = ((text22.Length <= 0) ? ((float)Navy) : ((float)Pink));
-						object obj20 = obj19;
-						object obj21 = (object)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 57));
-						num10 = num19;
+						// HYPOTHESIS: the unresolved indirect call at Graphic slot +2A8 is
+						// the Graphic.color setter (same slot as the cell color call); the
+						// third column turns Pink when a delta suffix exists, Navy otherwise.
+						nowCell.color = ((suffix.Length > 0) ? Pink : Navy);
 					}
 				}
 				else
 				{
-					Text[,] cells6 = _cells;
-					object obj22 = 0;
-					int num20 = num11;
-					object obj23 = (nint)num20 * (nint)0;
-					Set((Text)0, "");
-					string cells7 = (string)(object)_cells;
-					int stringLength = cells7.Length;
-					int num21 = num11;
-					object obj24 = (nint)num21 * (nint)0;
-					Set((Text)0, "");
+					Set(_cells[r, 1], "");
+					Set(_cells[r, 2], "");
 				}
-				num11++;
 			}
-			while (num11 < 4);
-			if (_pageText != null)
-			{
-				int num22 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 119));
-				object obj25 = _page + 1;
-				string text26 = ((int*)num22)->ToString();
-				Part[][] pages = Pages;
-				int num23 = (int)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 119));
-				_ = pages.Length;
-				string text27 = ((int*)num23)->ToString();
-				string text28 = "PAGE  <color=#D62873>" + text26 + "</color> / " + text27;
-				_pageText.text = text28;
-			}
+			Set(_pageText, "PAGE  <color=#D62873>" + (_page + 1).ToString() + "</color> / " + Pages.Length.ToString());
 			if (_pagePrev != null)
 			{
-				if (_page > 0)
-				{
-					object obj26 = _page - 1;
-					bool flag9 = obj26 != null;
-					string id = "measure_lower";
-					if (!flag9)
-					{
-						id = "measure_upper";
-					}
-					if (!EroUnlocks.IsUnlocked(id))
-					{
-					}
-				}
-				Color color = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 57));
-				_pagePrev.color = color;
+				// HYPOTHESIS: the Pink/Navy selection for the prev/next arrows is dropped
+				// from the lifted IL (the IsUnlocked result is computed and both branches
+				// converge on one set_color call); Pink = open/active target, Navy = disabled.
+				bool prevOpen = _page > 0 && PageOpen(_page - 1);
+				_pagePrev.color = (prevOpen ? Pink : Navy);
 			}
 			if (_pageNext != null)
 			{
-				Part[][] pages2 = Pages;
-				object obj27 = pages2.Length - 1;
-				if (_page < (nint)obj27)
-				{
-					object obj28 = _page + 1;
-					bool flag10 = obj28 != null;
-					string id2 = "measure_lower";
-					if (!flag10)
-					{
-						id2 = "measure_upper";
-					}
-					if (!EroUnlocks.IsUnlocked(id2))
-					{
-					}
-				}
-				Color color2 = (Color)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.SubtractByteOffset(ref obj2, 57));
-				_pageNext.color = color2;
+				bool nextOpen = _page < Pages.Length - 1 && PageOpen(_page + 1);
+				_pageNext.color = (nextOpen ? Pink : Navy);
 			}
 			FitColumns();
 			PlaceLine();
 			Animate();
-			return;
-			IL_0579:
-			if (sprite != null)
-			{
-				RectTransform rectTransform = _zoom.rectTransform;
-				Rect rect = sprite.rect;
-				rectTransform.sizeDelta = vector;
-			}
-			goto IL_05d8;
 		}
 
 		// HYPOTHESIS: the lifted FitColumns IL (Cpp2IL) keeps the guard, the max-right scan,

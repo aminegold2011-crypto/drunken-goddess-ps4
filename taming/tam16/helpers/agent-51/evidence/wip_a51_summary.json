@@ -1,13 +1,14 @@
 {
   "agent": 51,
   "task": "tam16",
-  "slice": "WRMY/Lobby/MeasureDetailPage.cs CreateLayout",
+  "slice": "WRMY/Lobby/MeasureDetailPage.cs CreateLayout + Refresh",
   "branch": "agent-51/help-tam16",
   "base": "a58 candidate (18347fead5cae0568c9d52c0507105d3417ba13f1cf690e28fc8c239c983b987)",
   "candidate": {
     "path": "wip/MeasureDetailPage.wip_a51.cs",
-    "sha256": "7d16c7425a61198cdd6b242bff8dfefbf08cb1be53cc672a13d939975ac5ed8d",
-    "bytes": 92834,
+    "sha256": "890246bdb5810bb3ef7da9bfa96130ae413b87a14165165ede8771637cb193de",
+    "bytes": 88027,
+    "lines": 2522,
     "override_copy": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs"
   },
   "createLayout_method": {
@@ -15,22 +16,65 @@
     "sha256": "482878b30f960ff71d032c9b28d722109ca9092e5ab3ea1497619e80f81908a7",
     "bytes": 6029,
     "lines_in_full_file": [
-      2478,
-      2593
+      2216,
+      2331
     ],
     "diagnostics": [],
     "hypothesis_labels": 6
   },
+  "refresh_method": {
+    "file": "wip/Refresh.cs",
+    "sha256": "c87137ab37e560a9b658c931e5f9b6186209fd2860caea0030f639aa01095c86",
+    "bytes": 5758,
+    "lines_in_full_file": [
+      564,
+      693
+    ],
+    "diagnostics": [],
+    "hypothesis_labels": 8,
+    "il_evidence": "out/refresh_skel.txt + out/il_Refresh.txt (RVA 0x182a1c, code size 5236, 1395 lifted instructions); frame-slot/call decoding documented in report"
+  },
   "forbidden_token_scan": {
-    "//IL_": false,
-    "NoteDecompilerIssue": false,
-    "Method not found @": false,
-    "NotImplemented": false,
-    "TODO": false,
-    "FIXME": false,
-    "placeholder": false,
-    "stub": false,
-    "Cpp2ILHelpers": false
+    "full_file": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "NotImplemented": 0,
+      "TODO": 0,
+      "FIXME": 0,
+      "placeholder": 0,
+      "stub": 0,
+      "Cpp2ILHelpers": 0
+    },
+    "CreateLayout_block": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "NotImplemented": 0,
+      "TODO": 0,
+      "FIXME": 0,
+      "placeholder": 0,
+      "stub": 0,
+      "Cpp2ILHelpers": 0
+    },
+    "Refresh_block": {
+      "//IL_": 0,
+      "NoteDecompilerIssue": 0,
+      "Method not found @": 0,
+      "NotImplemented": 0,
+      "TODO": 0,
+      "FIXME": 0,
+      "placeholder": 0,
+      "stub": 0,
+      "Cpp2ILHelpers": 0
+    },
+    "hard_tokens_full_file": {
+      "/*Error": 0,
+      "Error near IL_": 0,
+      "Stack underflow": 0,
+      "ILSpy could not decompile": 0,
+      "Error decompiling": 0
+    }
   },
   "roslyn": {
     "baseline_wave3": {
@@ -47,40 +91,53 @@
       "mdp_errors": 260,
       "mdp_markers": 0
     },
-    "a51_wip": {
+    "a51_stage1_createlayout": {
       "errors": 12600,
       "files_with_errors": 111,
       "files_zero_error_zero_markers": 276,
       "mdp_errors": 154,
+      "mdp_markers": 0
+    },
+    "a51_wip_createLayout_refresh": {
+      "errors": 12568,
+      "files_with_errors": 111,
+      "files_zero_error_zero_markers": 276,
+      "mdp_errors": 122,
       "mdp_markers": 0,
       "mdp_errors_by_method": {
         "CreateLayout": 0,
         "Bind": 122,
-        "Refresh": 32,
+        "Refresh": 0,
+        "FitColumns": 0,
         "other": 0
       }
     },
     "delta_a58_to_a51_wip": {
-      "errors": -106,
-      "mdp_errors": -106,
+      "errors": -138,
+      "mdp_errors": -138,
+      "mdp_markers": 0
+    },
+    "delta_stage1_to_a51_wip": {
+      "errors": -32,
+      "mdp_errors": -32,
       "mdp_markers": 0
     },
     "delta_baseline_to_a51_wip": {
-      "errors": -249,
-      "mdp_errors": -249,
+      "errors": -281,
+      "mdp_errors": -281,
       "mdp_markers": -717
     },
     "error_diffs_a58_to_a51_wip": {
       "WRMY/Lobby/MeasureDetailPage.cs": [
         260,
-        154
+        122
       ]
     },
     "marker_diffs_a58_to_a51_wip": {},
     "error_diffs_baseline_to_a51_wip": {
       "WRMY/Lobby/MeasureDetailPage.cs": [
         403,
-        154
+        122
       ]
     },
     "marker_diffs_baseline_to_a51_wip": {
