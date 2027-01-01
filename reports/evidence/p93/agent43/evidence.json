@@ -1,0 +1,312 @@
+{
+  "schema": "dgps4.p93.agent43.p86_conformance_recheck/1",
+  "agent": 43,
+  "task": "p93",
+  "row": "P93-48",
+  "generated_utc": "2027-01-01T01:00:41Z",
+  "verdict": {
+    "scoring_result_session_conformance": "PASS",
+    "canonical_candidate_pinned": "tree 5ad3c14af19980e608cbaf7f840f82773c52d967 / ELF a1b86d9f / PKG c1d9a22a",
+    "runtime_scoring_result_regression_found": false,
+    "failing_conformance_artifact": "stale p20 golden + p20 scoring-flow audit constants + docs pins (pre-p87 559 entries / f142f4ea); p20 scoring/result checks still 78/79 on fresh trace with the sole failure session.entries expected 559 got 560, 79/79 after in-memory 560 override",
+    "console_hardware_tested": false
+  },
+  "canonical_candidate": {
+    "tree_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+    "oelf_bytes": 8797320,
+    "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "pkg_bytes": 2784952320,
+    "build_info_sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "reproduce_sh_sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+    "reproduce_repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "sha256sums_sha256": "769eb36cdfbba95a3f2b825a502f6e9fececa3098af33e4fbda3738407109023",
+    "sha256sums_entries": 17,
+    "sha256sums_verified": "17/17 ok, 0 bad, 0 missing",
+    "source": "own scp copy from agent-30 C:/dgps4-a30/work/p93_a44_final_p95p87/out (same bytes as build/package-work/pkg-out)"
+  },
+  "host_build": {
+    "worktree": "C:\\dgps4-a43\\work\\p93_5ad3 (detached 5ad3c14a)",
+    "compiler": "C:/mingw64/bin/g++.exe (GCC), Ninja, Release, -DDG_BUILD_TESTS=ON",
+    "build_rc": 0,
+    "ctest": "198/198 passed, 0 failed, 17.06 s"
+  },
+  "original_game_grounding": {
+    "shipping_exe": {
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "bytes": 151393064,
+      "image_base": "0x140000000",
+      "re_executed": false
+    },
+    "p07_validate": {
+      "rc": 0,
+      "overall": "PASS",
+      "hashes": "5/5 PASS",
+      "vectors": "414/414 PASS units=30",
+      "dossier": "30/30 resolved=18 partial=12 blocked=0 referenced_vectors=414 PASS",
+      "constants": "111/111 PASS",
+      "exe_fingerprints": "88/88 PASS",
+      "data_checks": "14/14 PASS"
+    },
+    "p16_agent5_scoring_conformance": {
+      "rc": 0,
+      "records": 486,
+      "parse_errors": 0,
+      "p07_414": "414/414 exact PASS",
+      "extra_72": "72/72 exact PASS",
+      "result": "PASS"
+    },
+    "p86_source_identity": {
+      "p86_head": "3249452b2fa56f4ab10db2e13459453a72c566f4",
+      "canonical": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "scoring_sources_and_data_identical": true,
+      "only_diff_between_p86_head_and_canonical_in_scoring_paths": "tests/scoring_ui/test_scoring_ui.cpp (+87/-31, later merge; no scoring source/data/vector changes)",
+      "scoring_files_checked": [
+        "src/gameplay/scoring.cpp",
+        "src/gameplay/scoring.h",
+        "src/gameplay/scoring_recovered.cpp",
+        "src/gameplay/scoring_recovered.h",
+        "src/scoring_ui/*",
+        "tests/scoring_ui/*",
+        "tests/gameplay/test_scoring.cpp",
+        "tests/gameplay/test_scoring_recovered_vectors.cpp",
+        "tests/gameplay/p16_agent5_scoring_conformance.cpp",
+        "data/gameplay/scoring.json",
+        "analysis/gameplay/scoring_vectors.json",
+        "analysis/gameplay/p16_agent5_extra_vectors.json"
+      ]
+    },
+    "p87_level_data_grounding": {
+      "source": "analysis/gameplay/extracted/data/game_levels.json",
+      "source_sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "source_bytes": 31339,
+      "DA_GameLevel_01_rounds_FamAlcoholMax": [6, 12, 18],
+      "DA_GameLevel_01_RerollCostBase_serialized": false,
+      "L1R1_runtime_values": {
+        "fam_alcohol_max": 6,
+        "round_cost_base": 10,
+        "hard": false,
+        "FamTableLevel": 0,
+        "InternalLevel": 0
+      },
+      "native_evidence": "src/gameplay/p87_agent43_fam_level_state.h cites GetCurrentFamAlcoholMax 0x144df0df0, GetRoundData 0x144de6b00, GetRoundCostBase 0x144de6ab0, GetRerollCost 0x144df0c30, GetActiveDifficultyModifiers 0x144e0ab30; p16_agent39_level_data_evidence.json all_ok 122/122",
+      "p87_agent43_level_state_tests": "4075 checks, 0 failures (rule_change_sequences 27/46, hud_snapshots 6)"
+    },
+    "documented_partial_mechanics": {
+      "dossier_partial_items": 12,
+      "scoring_unresolved_ids": ["U10", "U11", "U12", "U13", "U14", "U16", "U17", "U19", "U20"],
+      "note": "Not blockers for vector conformance; remaining live-capture/bytecode probes are listed in src/gameplay/scoring.cpp unresolved_mechanics()."
+    }
+  },
+  "test_binaries_run": {
+    "dg_scoring_tests": "17/17 tests passed, 0 failed checks",
+    "dg_scoring_recovered_tests": "414/414 conformance vectors matched, 19/19 Overkill NaN/SSE checks passed",
+    "dg_p16_agent47_scoring_facade_tests": "8/8 tests passed, 0 failed checks",
+    "dg_scoring_ui_tests": "11/11 tests passed, 0 failed checks",
+    "dg_scoring_ui_recovered_tests": "2/2 tests passed; p16_agent48 result-UI slice vectors 94/414 matched",
+    "dg_scoring_ui_p16_agent29_tests": "10/10 tests passed, 0 failed checks",
+    "dg_scoring_ui_p16_agent7_crosscheck": "2/2 tests passed, 0 failed checks",
+    "dg_gameplay_session_tests": "29/29 tests passed, 0 failed checks",
+    "dg_p16_agent37_fam_session_test": "9/9 tests passed, 0 failed checks",
+    "dg_p16_agent12_fam_session_test": "12/12 tests passed, 0 failed checks",
+    "dg_fam_integration_tests": "16 test(s) run, 0 failed",
+    "dg_p16_agent59_fam_conformance": "275/275 vectors PASS_NATIVE, 0 known_open_divergence, 0 unexpected; negative controls 275/275 rejected",
+    "dg_p16_agent32_fam_conformance": "867/867 passed, 0 failed",
+    "dg_p87_agent43_level_state_tests": "checks=4075 failures=0",
+    "scoring_generators_check": {
+      "gen_scoring_data.py --check": "up to date src/gameplay/scoring_data.inc 52699 bytes sha256 45ebc740f4c3197e10a934d7f63861acc1585475bb09da7e1ad8aa913b0572a4",
+      "gen_scoring_recovered_data.py --check": "ok src/gameplay/scoring_recovered_data.inc sha256 0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c"
+    },
+    "parity_unit_tests": "python -m unittest tests/parity/test_p20_agent47_scoring_flow_audit.py -> 9 tests OK"
+  },
+  "session_traces": {
+    "r15_full_round_fresh_5ad3c14a": {
+      "seed": 20261229,
+      "entries": 560,
+      "ticks": 32,
+      "hash": "be9a6e1aeb039f74",
+      "cli_output_crlf_bytes": 33869,
+      "lf_bytes": 33305,
+      "lf_sha256": "67354120b0b0a0e008dce64db2f0f6f3255f35c808c21044056040e29b3da3f2",
+      "committed_r15_trace_byte_identical": true
+    },
+    "r15_seed12345": {
+      "entries": 560,
+      "ticks": 32,
+      "hash": "59fceb22cffdb6e5"
+    },
+    "baseline_a900566a_pre_p87": {
+      "entries": 559,
+      "hash": "f142f4eacaa64e57",
+      "seed12345_hash": "9e84f08d4bc2958c",
+      "p20_trace_sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708",
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+    },
+    "p20_full_playthrough_fresh_5ad3c14a": {
+      "records": 733,
+      "bytes": 99258,
+      "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+      "deterministic_two_runs_identical": true,
+      "p20_trace_tool_validate": "PASS",
+      "session_entries": 560,
+      "session_ticks": 32,
+      "session_trace_hash": "be9a6e1aeb039f74",
+      "session_score_records": 1,
+      "result_status_rows": 4,
+      "result_bound": 37,
+      "search_coins": 50,
+      "final_screen": "load",
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "save_settings_bytes": 464,
+      "save_system_bytes": 1869
+    },
+    "normalized_diff_fresh_vs_committed_golden": {
+      "method": "removed data.seq then difflib sequence diff",
+      "hunks": 11,
+      "changes": [
+        "header evidence string updated to 560-entry reference trace hash be9a6e1aeb039f74",
+        "inserted event level_runtime tick=2571 state=Start detail='level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false'",
+        "6 Fam drink events in Cheer changed denominator 14 -> 6: 1/6, 2/6, 3/6, 118/6 (Busted), 2/6, 2/6; deltas/outcomes otherwise unchanged",
+        "GameData save/load size/sha 5752/7a3a1ba2 -> 4623/7d65aa32 (already changed on pre-p87 a900566a, so not caused by p87)",
+        "summary counters records 732->733, body_records 730->731, session 559/f142f4ea -> 560/be9a6e1a, save_profile 5752/7a3a1ba2 -> 4623/7d65aa32"
+      ],
+      "scoring_result_choice_ui_records_changed": 0
+    }
+  },
+  "p20_audit_results": {
+    "tool": "tools/parity/p20_agent47_scoring_flow_audit.py",
+    "constants_in_canonical_tree": {
+      "P86_SESSION_TRACE_HASH": "9b591e95711a7b4e",
+      "P86_SESSION_ENTRIES": 559,
+      "P86_SESSION_TICKS": 32,
+      "P86_SEED12345_HASH": "2107e5fbaadcf063",
+      "P86_SEED12345_ENTRIES": 547
+    },
+    "golden_committed_trace_with_override_hash": {
+      "trace": "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "trace_bytes": 99102,
+      "trace_sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "records": 732,
+      "session_entries": 559,
+      "session_trace_hash": "f142f4eacaa64e57",
+      "cmd": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace analysis/parity/p20_full_playthrough.trace.jsonl --session-trace-hash f142f4eacaa64e57",
+      "result": "79/79 PASS"
+    },
+    "fresh_trace_with_new_hash_unpatched_tool": {
+      "cmd": "python tools/parity/p20_agent47_scoring_flow_audit.py --trace build-a43/tests/playthrough/cli_out/trace.jsonl --session-trace-hash be9a6e1aeb039f74",
+      "checks_passed": 78,
+      "checks_total": 79,
+      "ok": false,
+      "sole_failure": {"id": "session.entries", "detail": "expected 559, got 560"}
+    },
+    "fresh_trace_in_memory_override_entries_560_plus_hash": {
+      "note": "imported module, set P86_SESSION_ENTRIES=560, P86_SESSION_TRACE_HASH=be9a6e1aeb039f74; no repo file modified",
+      "checks_passed": 79,
+      "checks_total": 79,
+      "ok": true
+    },
+    "negative_control_old_hash_on_fresh_trace": {
+      "checks_passed": 78,
+      "checks_total": 79,
+      "ok": false,
+      "failure": {"id": "session.trace_hash", "detail": "expected 'f142f4eacaa64e57', got 'be9a6e1aeb039f74'"}
+    },
+    "p20_trace_tool_check_golden_on_fresh": {
+      "rc": 1,
+      "errors": [
+        "trace_sha256 golden=8b579471... actual=47417b66...",
+        "trace_bytes golden=99102 actual=99258",
+        "records golden=732 actual=733",
+        "record_counts event golden=557 actual=558",
+        "save_load digest/matches differ from golden"
+      ]
+    },
+    "stale_pins_confirmed": [
+      "tools/parity/p20_agent47_scoring_flow_audit.py P86_SESSION_ENTRIES=559 / P86_SESSION_TRACE_HASH=9b591e95... / unused P86_SEED12345 547/2107e5fb...",
+      "analysis/parity/p20_full_playthrough.trace.jsonl (732 records, 99102 B, sha 8b579471..., 559/f142f4ea)",
+      "analysis/parity/p20_trace_golden.json (2595 B, sha 48d78693...)",
+      "docs/parity_playthrough.md lines 141, 153-154, 266 (f142f4ea / 559 / 5752 / 8b579471 / 99102 / 732)",
+      "analysis/parity/p20_agent31_full_run_acceptance.json, p20_agent35_acceptance_audit.json, p20_agent9_host_integration.json (historical pre-p87 pins)"
+    ],
+    "documented_r15_and_session_docs_are_fresh": [
+      "docs/gameplay/session_controller.md pins 560 entries / be9a6e1aeb039f74 / seed12345 59fceb22cffdb6e5 / r15 sha 67354120... verified",
+      "analysis/gameplay/r15_full_round_trace.txt sha 67354120... byte-identical to fresh LF output"
+    ]
+  },
+  "canonical_pkg_extract_a43": {
+    "pkgtool": "PkgTool.Core.dll from a30 OpenOrbis PS4Toolchain (dotnet roll-forward Major, invariant globalization)",
+    "pkg_validate": "rc=0, 28 OK / 0 FAIL",
+    "pkg_listentries": "rc=0, 14 entries",
+    "pkg_extract": "rc=0, 422 files, 2762823233 bytes, 18 s",
+    "extracted_eboot": {
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "matches_build_info": true
+    },
+    "boot_pins_verified_on_own_extract": {
+      "analysis/gameplay/blueprint_probe.json": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9 (119926 B)",
+      "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d (8457 B)",
+      "analysis/video/video_inventory.json": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817 (491557 B)"
+    },
+    "manifests": {
+      "analysis/video/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+      "movies/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+      "assets/prepared_movies_manifest.json": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (292017 B)",
+      "assets/manifest.json": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953 (1131680 B)"
+    },
+    "shader_blobs_observed": {
+      "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630 (240 B)",
+      "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192 (340 B)",
+      "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d (228 B)",
+      "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb (384 B)",
+      "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 (308 B)",
+      "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f (248 B)",
+      "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c (304 B)",
+      "note": "7 files present; agent-6 stage/extract audits report 43/43 and 43/43 checks PASS including shader pins"
+    },
+    "uroot_vs_5ad3c14a_worktree": {
+      "uroot_files": 422,
+      "compared_with_repo_path": 180,
+      "identical": 179,
+      "different": 1,
+      "different_detail": "analysis/video/prepared_movies_manifest.json: staged 370f53cf (292017 B) vs git 1df0c144 (165744 B); intentional uniform720 shipped manifest per build-info/a6",
+      "not_in_repo": 242,
+      "not_in_repo_examples": "eboot.bin, assets/packs, assets/video, movies, analysis/fonts/atlas, analysis/gameplay/extracted, analysis/ui/layouts, data/ui/font_atlas, data/ui/layouts",
+      "scoring_data_identical": "data/gameplay/scoring.json sha 5a9e1baaf6411134c04f265ea8d65d65920c10f5c03cc9c9211d5ab4ec9340ea (4235 B) identical to tree"
+    },
+    "agent6_audits_copied": {
+      "agent6_stage_audit.json": "cae88dafdcfab16508e07b9f68fccf5a00c73f78f9a9aa214aadf4ae3b614b74, verdict PASS 43/43",
+      "agent6_extract_audit.json": "6466be040d0f1cfce72aa279eba0a60e2183ec92799e8f6609223e5a8ac2bdfd, verdict PASS 43/43"
+    }
+  },
+  "gaps_and_notes": [
+    "p20 golden trace, p20 scoring-flow audit constants, p20 trace golden summary and docs/parity_playthrough.md were not refreshed when p87 changed the session trace from 559/f142f4ea to 560/be9a6e1a; check-golden fails and the audit tool returns 78/79 until P86_SESSION_ENTRIES becomes 560.",
+    "p20 golden's GameData save digest was already stale before p87 (a900566a fresh trace produced 4623/7d65aa32 while committed golden kept 5752/7a3a1ba2).",
+    "p86 scoring dossier retains 12 partial items (9 unresolved scoring mechanics U10-U14,U16,U17,U19,U20); all 414 p07 vectors and 72 extra vectors pass.",
+    "Canonical 5ad3c14a does not include the p16 post-closure search-rule delta (agent-19 reports b713d4ef; src delta search_collection.cpp + search_native_rules.{h,cpp} + CMakeLists) and a1b86d9f is reported by fleet peers as OPENH264=OFF; these are outside P93-48 scoring/result/session scope but affect final canonical choice.",
+    "No runtime source was changed by this helper; this branch adds evidence/report only."
+  ],
+  "commands_high_level": [
+    "cmake --build build-a43 -j 8",
+    "ctest --test-dir build-a43 -C Release --output-on-failure -j 8",
+    "build-a43/bin/dg_scoring_tests.exe (and scoring_ui/session/fam/p87 binaries listed above)",
+    "python -X utf8 tools/gameplay/p07_validate.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "python -X utf8 tools/gameplay/p16_agent5_scoring_conformance.py --harness build-a43\\bin\\dg_p16_agent5_scoring_conformance.exe --extra-vectors analysis\\gameplay\\p16_agent5_extra_vectors.json",
+    "build-a43/bin/dg_gameplay_session_trace.exe full_round [--seed 12345]",
+    "build-a43/bin/dg_playthrough.exe --repo-root C:\\dgps4-a43\\work\\p93_5ad3 --out ... --trace ... --summary ...",
+    "python -X utf8 tools/parity/p20_agent47_scoring_flow_audit.py --trace ... --session-trace-hash ...",
+    "python -X utf8 tools/parity/p20_trace_tool.py validate|check-golden --trace ...",
+    "dotnet PkgTool.Core.dll pkg_validate|pkg_listentries|pkg_extract <pkg>",
+    "build-a43/bin/dg_p16_agent59_fam_conformance.exe analysis/gameplay/p16_agent59_fam_edge_vectors.json",
+    "python -X utf8 tools/gameplay/gen_scoring_data.py --check",
+    "python -X utf8 tools/gameplay/gen_scoring_recovered_data.py --check"
+  ]
+}
