@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-53",
   "branch": "agent-53/session-log",
-  "latest": "20270101T134038Z-sesd2ea5",
-  "updated_at": "2027-01-01T13:40:41Z",
+  "latest": "20270101T154309Z-sesd2e42",
+  "updated_at": "2027-01-01T15:43:11Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -256,6 +256,20 @@
       "json": "history/20270101T134038Z-sesd2ea5.json",
       "md_bytes": 1270940,
       "json_bytes": 1368697
+    },
+    {
+      "id": "20270101T154309Z-sesd2e42",
+      "archived_at": "2027-01-01T15:43:09Z",
+      "session_id": "ses_d2e424d46ffek6LwXfmObYtn4u",
+      "title": "tam23 helper: DG recompile crash",
+      "reason": "free_limit_replace",
+      "run_id": "53152818544",
+      "session_updated": "2027-01-01T15:43:02Z",
+      "message_count": 221,
+      "md": "history/20270101T154309Z-sesd2e42.md",
+      "json": "history/20270101T154309Z-sesd2e42.json",
+      "md_bytes": 1611266,
+      "json_bytes": 1732482
     }
   ]
 }
