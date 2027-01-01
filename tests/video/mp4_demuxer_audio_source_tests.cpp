@@ -1,4 +1,4 @@
-// Host tests for Mp4MovieAudioPcmSource (fix05): adapts Mp4Demuxer + the
+// Host tests for Mp4DemuxerAudioPcmSource (fix05): adapts Mp4Demuxer + the
 // FDK-AAC wrapper to MovieAudioPcmSource and is wired into
 // MovieAudioGrainFeeder + Ps4AudioOutClock for the production movie audio path.
 //
@@ -20,13 +20,13 @@
 #include <vector>
 
 #include "mp4_demuxer.h"
-#include "mp4_movie_audio_source.h"
+#include "mp4_demuxer_audio_source.h"
 #include "movie_audio_output.h"
 
 namespace {
 
 using dg::video::Mp4Demuxer;
-using dg::video::Mp4MovieAudioPcmSource;
+using dg::video::Mp4DemuxerAudioPcmSource;
 using dg::video::MovieAudioGrainConfig;
 using dg::video::MovieAudioGrainFeeder;
 using dg::video::MovieAudioGrainFeederStats;
@@ -193,7 +193,7 @@ std::string findMovie(const std::string& dir, const std::string& filename) {
   return {};
 }
 
-std::vector<int16_t> readAll(Mp4MovieAudioPcmSource& source,
+std::vector<int16_t> readAll(Mp4DemuxerAudioPcmSource& source,
                              uint32_t chunkFrames = 256) {
   std::vector<int16_t> out;
   std::vector<int16_t> chunk(static_cast<size_t>(chunkFrames) * 2u);
@@ -258,7 +258,7 @@ void testOriginalLogoAndMovies() {
   CHECK(logoDemux.audio().editMediaTime == 0);
   CHECK(logoDemux.audioSamples().size() == 1902u);
 
-  Mp4MovieAudioPcmSource logoSource;
+  Mp4DemuxerAudioPcmSource logoSource;
   CHECK_MSG(logoSource.open(logoDemux, &error), error);
   if (!logoSource.isOpen()) return;
   CHECK(logoSource.sampleRate() == 48000u);
@@ -339,7 +339,7 @@ void testOriginalLogoAndMovies() {
 
   // Full feeder + clock path (production 256-frame grain budget).
   {
-    Mp4MovieAudioPcmSource src;
+    Mp4DemuxerAudioPcmSource src;
     CHECK_MSG(src.open(logoDemux, &error), error);
     MovieAudioGrainFeeder feeder;
     CHECK(feeder.setSource(&src, &error));
@@ -372,7 +372,7 @@ void testOriginalLogoAndMovies() {
 
   // Seek: bit-exact slice match against the continuous decode.
   {
-    Mp4MovieAudioPcmSource src;
+    Mp4DemuxerAudioPcmSource src;
     CHECK_MSG(src.open(logoDemux, &error), error);
     CHECK_MSG(src.seekTo(20.0, &error), error);
     const std::vector<int16_t> tail = readAll(src);
@@ -404,7 +404,7 @@ void testOriginalLogoAndMovies() {
     if (!moviePath.empty()) {
       Mp4Demuxer demux;
       CHECK_MSG(demux.openFile(moviePath, &error), error);
-      Mp4MovieAudioPcmSource src;
+      Mp4DemuxerAudioPcmSource src;
       CHECK_MSG(src.open(demux, &error), error);
       CHECK(src.totalPresentationFrames() == 52000u);
       CHECK(src.accessUnitCount() == 52u);
@@ -429,7 +429,7 @@ void testOriginalLogoAndMovies() {
       Mp4Demuxer demux;
       CHECK_MSG(demux.openFile(path, &error), error);
       CHECK(!demux.audio().present);
-      Mp4MovieAudioPcmSource src;
+      Mp4DemuxerAudioPcmSource src;
       error.clear();
       CHECK(!src.open(demux, &error));
       CHECK_MSG(error.find("no audio track") != std::string::npos,
@@ -464,7 +464,7 @@ void testPreparedPack() {
     Mp4Demuxer demux;
     CHECK_MSG(demux.openFile(movie0Path, &error), error);
     if (demux.isOpen() && demux.audio().present) {
-      Mp4MovieAudioPcmSource src;
+      Mp4DemuxerAudioPcmSource src;
       CHECK_MSG(src.open(demux, &error), error);
       CHECK(demux.audio().editMediaTime == 1024);
       CHECK(src.headTrimFrames() == 2048u);
@@ -486,7 +486,7 @@ void testPreparedPack() {
     Mp4Demuxer demux;
     CHECK_MSG(demux.openFile(logoPath, &error), error);
     CHECK(demux.audio().present);
-    Mp4MovieAudioPcmSource src;
+    Mp4DemuxerAudioPcmSource src;
     CHECK_MSG(src.open(demux, &error), error);
     CHECK(demux.audio().editMediaTime == 1024);
     CHECK(src.headTrimFrames() == 2048u);
@@ -514,7 +514,7 @@ void testPreparedPack() {
 }  // namespace
 
 int main() {
-  std::cout << "dg_movie_audio_source_tests (fix05 Mp4MovieAudioPcmSource)\n";
+  std::cout << "dg_movie_audio_source_tests (fix05 Mp4DemuxerAudioPcmSource)\n";
   testOriginalLogoAndMovies();
   testPreparedPack();
   std::cout << (g_failures == 0 ? "PASS " : "FAILED ") << g_checks

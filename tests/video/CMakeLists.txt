@@ -80,9 +80,11 @@ else()
 endif()
 add_test(NAME dg_movie_audio_tests COMMAND dg_movie_audio_tests)
 
-# Real MP4 -> FDK-AAC -> MovieAudioPcmSource -> grain feeder + clock tests
-# (fix05, owner agent-44).
-add_executable(dg_movie_audio_source_tests movie_audio_source_tests.cpp)
+# fix05 agent-43: production MovieAudioPcmSource over Mp4Demuxer + AacDecoder
+# (path-based; drives VideoService movie audio). Real-media checks are
+# env-gated (DG_VIDEO_ORIGINAL_DIR, DG_VIDEO_MOVIE_DIR); without a decoder
+# build the binary still runs the fail-closed contract.
+add_executable(dg_movie_audio_source_tests mp4_movie_audio_source_tests.cpp)
 target_link_libraries(dg_movie_audio_source_tests PRIVATE dg_video)
 target_compile_features(dg_movie_audio_source_tests PRIVATE cxx_std_17)
 if (MSVC)
@@ -91,6 +93,19 @@ else()
   target_compile_options(dg_movie_audio_source_tests PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 add_test(NAME dg_movie_audio_source_tests COMMAND dg_movie_audio_source_tests)
+
+# fix05 owner agent-44: Mp4DemuxerAudioPcmSource (opened Mp4Demuxer + AacDecoder
+# adapter) -> MovieAudioGrainFeeder + Ps4AudioOutClock tests. Renamed from
+# mp4_movie_audio_source.* when merging agent-43's path-based production source.
+add_executable(dg_movie_demuxer_audio_source_tests mp4_demuxer_audio_source_tests.cpp)
+target_link_libraries(dg_movie_demuxer_audio_source_tests PRIVATE dg_video)
+target_compile_features(dg_movie_demuxer_audio_source_tests PRIVATE cxx_std_17)
+if (MSVC)
+  target_compile_options(dg_movie_demuxer_audio_source_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_movie_demuxer_audio_source_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+add_test(NAME dg_movie_demuxer_audio_source_tests COMMAND dg_movie_demuxer_audio_source_tests)
 
 # Production audio-runtime callback integration test (fix05, agent-10): only
 # when the root build has already defined dg_audio (tests/video is added after

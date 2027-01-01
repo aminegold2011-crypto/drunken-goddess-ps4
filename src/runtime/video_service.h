@@ -34,6 +34,7 @@
 #include "avsync/renderer_video_uploader.h"
 #include "avsync/video_clock_bridge.h"
 #include "render/renderer.h"
+#include "runtime/movie_audio_playback.h"
 #include "video/audio_clock.h"
 #include "video/host_sources.h"
 #include "video/ps4_audio_clock.h"
@@ -451,6 +452,14 @@ struct VideoServiceConfig {
   dg::video::Ps4AudioOutClockConfig ps4AudioConfig{};
   // Caller-owned clock for AudioSyncMode::External.
   dg::video::AudioClock* externalAudioClock = nullptr;
+  // fix05 agent-43: decode the prepared movie's AAC-LC track through
+  // MovieAudioPlayback (Mp4MovieAudioPcmSource + MovieAudioGrainFeeder) and
+  // drive it from the VideoService lifecycle. Requires
+  // AudioSyncMode::Ps4AudioOutClock (the feeder submits grains to the
+  // service's Ps4AudioOutClock). Default false keeps existing behaviour and
+  // tests unchanged; the PS4 runtime enables it and renders the decoded PCM
+  // from its audio callback via movieAudio().renderFloat().
+  bool movieAudioEnabled = false;
   // When true (default), update(dt) calls audioMasterClock().update() before
   // player.update() in AudioSyncMode::AudioMaster. Disable if another owner
   // (e.g. r09 PresentationScheduler) already calls clock.update().
@@ -590,6 +599,13 @@ class VideoService {
   dg::video::Ps4AudioOutClock& ps4AudioClock() noexcept {
     return ps4AudioClock_;
   }
+  // Production movie audio playback chain (fix05 agent-43). Prepared during
+  // preload when config().movieAudioEnabled is true and the movie has audio;
+  // the audio callback renders it through renderFloat() using the service's
+  // Ps4AudioOutClock. When disabled/no source is attached renderFloat()
+  // produces silence.
+  MovieAudioPlayback& movieAudio() noexcept { return movieAudio_; }
+  const MovieAudioPlayback& movieAudio() const noexcept { return movieAudio_; }
 
   const VideoServiceStats& stats() const noexcept { return stats_; }
   const std::string& lastError() const noexcept { return lastError_; }
@@ -628,6 +644,7 @@ class VideoService {
   dg::video::AudioClock* activeClock_ = nullptr;
 
   dg::video::VideoPlayer player_;
+  MovieAudioPlayback movieAudio_;
   VideoServiceState state_ = VideoServiceState::Idle;
   double opacity_ = 0.0;
   double fadeFromOpacity_ = 0.0;

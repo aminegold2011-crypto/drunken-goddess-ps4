@@ -75,6 +75,7 @@ set(_dg_video_sources
   host_sources.cpp
   movie_audio_output.cpp
   mp4_demuxer.cpp
+  mp4_demuxer_audio_source.cpp
   mp4_movie_audio_source.cpp
   ps4_audio_clock.cpp
   ps4_decode_hook.cpp
