@@ -1,0 +1,92 @@
+{
+ "candidate": "C:\\dgps4-a28\\work\\wt_a60",
+ "call_site_bytes_0x144e07f57": "ff15b3a9ae01",
+ "expected_ff15b3a9ae01": true,
+ "iat_0x1468f2910_qword": "0x61000000",
+ "iat_points_to_mapped_stub": true,
+ "stub_bytes": "c300",
+ "abi": [
+  {
+   "name": "finite_1.0",
+   "input": "1.0",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "name": "finite_1.5",
+   "input": "1.5",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "name": "finite_neg2",
+   "input": "-2.0",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "name": "finite_negzero",
+   "input": "-0.0",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "name": "finite_0",
+   "input": "0.0",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "name": "finite_subnormal",
+   "input": "1.401298464e-45",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "name": "posinf",
+   "input": "inf",
+   "eax": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "name": "neginf",
+   "input": "-inf",
+   "eax": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "name": "nan",
+   "input": "nan",
+   "eax": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "name": "snan_bits",
+   "input": "nan",
+   "eax": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "name": "f32_1.0_as_double",
+   "input": "1.0",
+   "eax": 1,
+   "expected": 1,
+   "ok": true
+  }
+ ],
+ "abi_all_ok": true,
+ "V_ATTRS": [
+  "FINITE_STUB",
+  "V_FINITE_IAT"
+ ]
+}

@@ -1,0 +1,685 @@
+{
+ "agent": "agent-28",
+ "role": "fix03 helper independent verification (reopened fix03)",
+ "generated_utc": "2027-01-01T05:53:17Z",
+ "original_exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "size": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000"
+ },
+ "exe_audit": {
+  "F1_finite_gate_GetEffectiveTotalXP": {
+   "fn": "0x144e07f00",
+   "0x144e07f4c": "f30f107044 movss xmm6, dword ptr [rax + 0x44]",
+   "0x144e07f51": "0f5ac6 cvtps2pd xmm0, xmm6",
+   "0x144e07f57": "ff15b3a9ae01 call qword ptr [rip + 0x1aea9b3]",
+   "call_slot": "0x1468f2910",
+   "iat_symbol": "api-ms-win-crt-math-l1-1-0.dll!_finite",
+   "0x144e07f5d": "85c0 test eax, eax",
+   "0x144e07f5f": "7408 je 0x144e07f69",
+   "0x144e07f61": "0f57c0 xorps xmm0, xmm0",
+   "0x144e07f64": "0f2ff0 comiss xmm6, xmm0",
+   "0x144e07f67": "7308 jae 0x144e07f71",
+   "0x144e07f69": "f30f1035c7e3b101 movss xmm6, dword ptr [rip + 0x1b1e3c7] -> 0x146926338",
+   "fallback_0x146926338_raw": "0000803f",
+   "fallback_f32": 1.0,
+   "semantics": "call _finite(double(m)); 0 -> fallback 1.0f; else keep iff m >= 0.0 (-0.0 kept); finite negatives -> 1.0f"
+  },
+  "F2_COIN_ZERO_AddCoinHelper": {
+   "fn": "0x144e12820",
+   "0x144e128c6": "41b801000000 mov r8d, 1",
+   "0x144e128cb_note": "then call 0x144dd9de0 (AddSaveStat) with FName 0x14793cbd8 = UTF-16LE 'COIN_ZERO'",
+   "fname_0x14793cbd8_utf16le_hex": "43004f0049004e005f005a0045005200",
+   "wrapper_0x144e12810": "41b001 mov r8b, 1; e908000000 jmp 0x144e12820"
+  },
+  "F3_is_special_CalcDrinkDeckBonus": {
+   "0x144deceb6": "807e4800 cmp byte ptr [rsi + 0x48], 0",
+   "0x144deceba": "7403 je 0x144decebf",
+   "0x144decebc": "41ff07 inc dword ptr [r15]",
+   "semantics": "isSpecial is tested as a byte; only is_special & 0xFF counts"
+  }
+ },
+ "candidates": {
+  "base_fa616d3c": {
+   "ref": "origin/agent-37/fix03",
+   "sha": "fa616d3c56a9136029187b50a4b85e1a694a45bb",
+   "note": "owner old head (reopened baseline; stale, no corrected push yet as of 2027-01-01T05:53Z)"
+  },
+  "agent60_04653811": {
+   "ref": "origin/agent-60/help-fix03",
+   "sha": "046538116b8b05ac838e299887f47fa443bc7ed3",
+   "tested_tree": "same as 60187dd4 / 3ac74434",
+   "verdict": "RECOMMENDED: all gates pass; repairs stale p16_agent5_extra_vectors.json"
+  },
+  "agent13_f6fb3c4c": {
+   "ref": "origin/agent-13/help-fix03",
+   "sha": "f6fb3c4cc998065d1cd2675fca320ed52bb045b2",
+   "verdict": "INCOMPLETE: code/vectors fixed and differential 269/269, but p16_agent5_extra_vectors.json left stale -> ctest p16_agent5_scoring_conformance FAIL 15/72"
+  },
+  "agent55_ad053605": {
+   "ref": "origin/agent-55/help-fix03",
+   "sha": "ad05360527fa07a055500c103d654e586b06c92b",
+   "verdict": "ALTERNATIVE PASS: all gates pass; 477 vectors (adds is_special=-1 vector), extra-vector json equal to agent-60's; downstream pins updated for 477/120"
+  }
+ },
+ "independent_differential": {
+  "harness": "agent-43 adapted par03 197-case probe re-run by agent-28 (run_{base,a60,a13,a55}_a28.py) + agent-28 72-case edge probe; par03_emu43.py emulator with real _finite hook at IAT 0x1468f2910",
+  "results": {
+   "base": {
+    "candidate": "fa616d3c (owner old head)",
+    "adapted_197": {
+     "total": 197,
+     "summary": {
+      "MATCH": 186,
+      "MISMATCH": 11
+     }
+    },
+    "extra_72": {
+     "total": 72,
+     "summary": {
+      "MISMATCH": 20,
+      "MATCH": 52
+     }
+    },
+    "all_269": {
+     "total": 269,
+     "summary": {
+      "MATCH": 238,
+      "MISMATCH": 31
+     }
+    }
+   },
+   "a60": {
+    "candidate": "04653811 (agent-60/help-fix03)",
+    "adapted_197": {
+     "total": 197,
+     "summary": {
+      "MATCH": 197
+     }
+    },
+    "extra_72": {
+     "total": 72,
+     "summary": {
+      "MATCH": 72
+     }
+    },
+    "all_269": {
+     "total": 269,
+     "summary": {
+      "MATCH": 269
+     }
+    }
+   },
+   "a13": {
+    "candidate": "f6fb3c4c (agent-13/help-fix03)",
+    "adapted_197": {
+     "total": 197,
+     "summary": {
+      "MATCH": 197
+     }
+    },
+    "extra_72": {
+     "total": 72,
+     "summary": {
+      "MATCH": 72
+     }
+    },
+    "all_269": {
+     "total": 269,
+     "summary": {
+      "MATCH": 269
+     }
+    }
+   },
+   "a55": {
+    "candidate": "ad053605 (agent-55/help-fix03)",
+    "adapted_197": {
+     "total": 197,
+     "summary": {
+      "MATCH": 197
+     }
+    },
+    "extra_72": {
+     "total": 72,
+     "summary": {
+      "MATCH": 72
+     }
+    },
+    "all_269": {
+     "total": 269,
+     "summary": {
+      "MATCH": 269
+     }
+    }
+   }
+  },
+  "baseline_31_mismatches": [
+   "effective_total_xp|hard_posinf_37",
+   "effective_total_xp|hard_posinf_0",
+   "effective_total_xp|hard_posinf_neg5",
+   "get_difficulty_preview|posinf_mult",
+   "add_battle_xp|posinf_mult_hard_broadcast_sequence",
+   "add_coin_helper|old100_to_0_coin_zero",
+   "add_coin_helper|old100_neg10_to_0_coin_zero",
+   "add_coin_helper|old50_neg_cap_to_0_store",
+   "set_coin_wrapper|set_0_from_300_coin_zero",
+   "set_coin_wrapper|set_neg5_clamp0",
+   "calc_drink_deck_bonus|special_raw_256_byte0",
+   "x_effective_total_xp|posinf_1",
+   "x_effective_total_xp|posinf_100",
+   "x_effective_total_xp|posinf_diff_0x201",
+   "x_get_difficulty_preview|prev_posinf_mult",
+   "x_add_battle_xp|x_posinf_mult_total0",
+   "x_add_battle_xp|x_posinf_mult_total100",
+   "x_add_battle_xp|x_posinf_hard_below_lvl2",
+   "x_calc_drink_deck_bonus|special_65536_byte0",
+   "x_calc_drink_deck_bonus|special_neg256_byte0",
+   "x_calc_drink_deck_bonus|special_512_byte0",
+   "x_calc_drink_deck_bonus|special_3_256_1",
+   "x_calc_drink_deck_bonus|special_256_pair",
+   "x_add_coin_helper|x_old1_neg1_to_0_coin_zero",
+   "x_add_coin_helper|x_old1_to_0_nogain",
+   "x_add_coin_helper|x_old777_to_0_gain",
+   "x_add_coin_helper|x_old200_to_0_flag1",
+   "x_add_coin_helper|x_old3_to_0_rule_cap0",
+   "x_set_coin_wrapper|x_set_0_from_1_coin_zero",
+   "x_set_coin_wrapper|x_set_intmin_clamp0",
+   "x_set_coin_wrapper|x_set_0_rulecap0_from_5"
+  ]
+ },
+ "owner_probe_rerun": {
+  "a60": {
+   "rerun_summary": {
+    "total": null,
+    "match": null,
+    "mismatch": null,
+    "other": null
+   },
+   "committed_file_sha256": "f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125",
+   "committed_summary": {
+    "total": null,
+    "match": null,
+    "mismatch": null,
+    "other": null
+   },
+   "results_equal_to_committed": true
+  },
+  "a13": {
+   "rerun_summary": {
+    "total": null,
+    "match": null,
+    "mismatch": null,
+    "other": null
+   },
+   "committed_file_sha256": "48fce3f1e862372f27d7804b369c151359181614b6ce941cfac71e6832df34fa",
+   "committed_summary": {
+    "total": null,
+    "match": null,
+    "mismatch": null,
+    "other": null
+   },
+   "results_equal_to_committed": true
+  },
+  "a55": {
+   "rerun_summary": {
+    "total": null,
+    "match": null,
+    "mismatch": null,
+    "other": null
+   },
+   "committed_file_sha256": "6ca108c3f2ead6aee3f1efbf77dbd76ec5df631743e623266471685124bb1dd4",
+   "committed_summary": {
+    "total": null,
+    "match": null,
+    "mismatch": null,
+    "other": null
+   },
+   "results_equal_to_committed": true
+  }
+ },
+ "p07_validate_exe": {
+  "a60_04653811": "OVERALL PASS: hashes 5/5, vectors 476/476 (units=30), dossier 30/30 (resolved=18 partial=12 blocked=0 referenced=476), constants 111/111, exe 88/88 + data_checks 14/14, sha256=9c657b78 size=151393064 image_base=0x140000000; gen_scoring_recovered_data --check ok",
+  "a13_f6fb3c4c": "OVERALL PASS: same as a60 (476/476, constants 111/111, exe 88/88+14/14); gen check ok",
+  "a55_ad053605": "OVERALL PASS: vectors 477/477 (units=30), dossier 30/30 referenced=477, constants 120/120, exe 88/88+14/14; gen check ok sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c"
+ },
+ "cpp_scoring_tests": {
+  "build": "cmake -S work/wt_<tag>/tests/gameplay -B work/build_<tag> -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe; targets dg_scoring_recovered_tests dg_scoring_tests dg_p16_agent47_scoring_facade_tests dg_p16_agent5_scoring_conformance",
+  "a60_04653811": {
+   "ctest_R_scoring": "4/4 passed (gameplay.scoring 17/17; gameplay.scoring_recovered 476/476 + Overkill 19/19; gameplay.p16_agent47_scoring_facade 8/8; gameplay.p16_agent5_scoring_conformance 476/476 + extra 72/72, 548 records)",
+   "direct_probe_cpp_probe_fix03_compiled_against_a60_lib": "exit 0, output identical to agent-13 committed cpp_probe_fix03_output.txt: M1_inf_37=37, M1_inf_0=0, M1_inf_neg5=0, M5_coin_zero COIN_ZERO value=1, M6 special 255/256/257 = 35/30/35"
+  },
+  "a13_f6fb3c4c": {
+   "ctest_R_scoring": "3/4 passed; gameplay.p16_agent5_scoring_conformance FAILED: compare:p07_414 476/476 PASS, compare:extra 57/72 PASS 15 FAIL (H10=10, H3=3, H5=2; add_coin=7, set_coin=3, add_battle_xp=3, apply_level_row=2)"
+  },
+  "a55_ad053605": {
+   "ctest_R_scoring": "4/4 passed; conformance 477/477 + extra 72/72 PASS"
+  },
+  "base_fa616d3c": {
+   "conformance": "p07 474/474 PASS; extra 57/72 PASS 15 FAIL (same 15 IDs as a13) -> stale p16_agent5_extra_vectors.json pre-existed; a60 repairs it"
+  }
+ },
+ "emu_real_finite_hook": {
+  "a60": {
+   "call_site_bytes_0x144e07f57": "ff15b3a9ae01",
+   "call_site_preserved_ff15b3a9ae01": true,
+   "iat_0x1468f2910_qword": "0x61000000",
+   "iat_points_to_mapped_stub": true,
+   "stub_bytes": "c300",
+   "abi_all_ok": true,
+   "abi_cases": [
+    {
+     "name": "finite_1.0",
+     "input": "1.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_1.5",
+     "input": "1.5",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_neg2",
+     "input": "-2.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_negzero",
+     "input": "-0.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_0",
+     "input": "0.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_subnormal",
+     "input": "1.401298464e-45",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "posinf",
+     "input": "inf",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "neginf",
+     "input": "-inf",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "nan",
+     "input": "nan",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "snan_bits",
+     "input": "nan",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "f32_1.0_as_double",
+     "input": "1.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    }
+   ]
+  },
+  "a13": {
+   "call_site_bytes_0x144e07f57": "ff15b3a9ae01",
+   "call_site_preserved_ff15b3a9ae01": true,
+   "iat_0x1468f2910_qword": "0x51000100",
+   "iat_points_to_mapped_stub": true,
+   "stub_bytes": "c300",
+   "abi_all_ok": true,
+   "abi_cases": [
+    {
+     "name": "finite_1.0",
+     "input": "1.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_1.5",
+     "input": "1.5",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_neg2",
+     "input": "-2.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_negzero",
+     "input": "-0.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_0",
+     "input": "0.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_subnormal",
+     "input": "1.401298464e-45",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "posinf",
+     "input": "inf",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "neginf",
+     "input": "-inf",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "nan",
+     "input": "nan",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "snan_bits",
+     "input": "nan",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "f32_1.0_as_double",
+     "input": "1.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    }
+   ]
+  },
+  "a55": {
+   "call_site_bytes_0x144e07f57": "ff15b3a9ae01",
+   "call_site_preserved_ff15b3a9ae01": true,
+   "iat_0x1468f2910_qword": "0x6000f800",
+   "iat_points_to_mapped_stub": true,
+   "stub_bytes": "c300",
+   "abi_all_ok": true,
+   "abi_cases": [
+    {
+     "name": "finite_1.0",
+     "input": "1.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_1.5",
+     "input": "1.5",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_neg2",
+     "input": "-2.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_negzero",
+     "input": "-0.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_0",
+     "input": "0.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "finite_subnormal",
+     "input": "1.401298464e-45",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    },
+    {
+     "name": "posinf",
+     "input": "inf",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "neginf",
+     "input": "-inf",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "nan",
+     "input": "nan",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "snan_bits",
+     "input": "nan",
+     "eax": 0,
+     "expected": 0,
+     "ok": true
+    },
+    {
+     "name": "f32_1.0_as_double",
+     "input": "1.0",
+     "eax": 1,
+     "expected": 1,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "vectors": {
+  "fa616d3c_vectors": 474,
+  "a60_04653811_vectors": 476,
+  "a55_ad053605_vectors": 477,
+  "a13_f6fb3c4c_vectors": 476,
+  "changed_from_base_in_a60": {
+   "H3_U03_029_effective_xp_hard_posinf_total37": {
+    "old": 2147483647,
+    "new": 37
+   },
+   "H3_U03_030_effective_xp_hard_posinf_total0": {
+    "old": 2147483647,
+    "new": 0
+   },
+   "H3_U03_031_effective_xp_hard_posinf_neg5": {
+    "old": 2147483647,
+    "new": 0
+   },
+   "H3_U03_044_add_xp_posinf_mult_hard_levelup": {
+    "effective_xp": [
+     2147483647,
+     47
+    ],
+    "level": [
+     20,
+     2
+    ]
+   },
+   "H3_U03_046_add_xp_posinf_hard_flag0_f1ec0_order": {
+    "effective_xp": [
+     2147483647,
+     47
+    ],
+    "level": [
+     20,
+     2
+    ]
+   },
+   "H6_U06_013_preview_posinf_mult_total37": {
+    "old": [
+     20,
+     20,
+     2147483647,
+     50,
+     34,
+     3,
+     2,
+     7,
+     19,
+     3,
+     2,
+     5
+    ],
+    "new": [
+     2,
+     20,
+     37,
+     50,
+     16,
+     0,
+     0,
+     3,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "H6_U06_014_preview_posinf_mult_total0": {
+    "old": [
+     20,
+     20,
+     2147483647,
+     50,
+     34,
+     3,
+     2,
+     7,
+     19,
+     3,
+     2,
+     5
+    ],
+    "new": [
+     1,
+     20,
+     0,
+     50,
+     15,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "H10_U14_003_add_coin_clamp_zero": {
+    "COIN_ZERO.value": [
+     0,
+     1
+    ]
+   },
+   "H10_U14_004_add_coin_zero_event": {
+    "COIN_ZERO.value": [
+     0,
+     1
+    ]
+   },
+   "H10_U14_011_set_coin_negative_clamp0_event": {
+    "COIN_ZERO.value": [
+     0,
+     1
+    ]
+   }
+  },
+  "added_in_a60": [
+   "H8_U09_014_deck_special_raw_256_lowbyte0",
+   "H8_U09_015_deck_special_raw_257_lowbyte1"
+  ],
+  "added_in_a55": [
+   "H8_U09_014_deck_special_256_lowbyte_zero",
+   "H8_U09_015_deck_special_257_lowbyte_one",
+   "H8_U09_016_deck_special_neg1_lowbyte_ff"
+  ]
+ },
+ "extra_vectors": {
+  "base_extra_vectors": 72,
+  "a60_changed": 15,
+  "a55_extra_vectors_equal_a60": true,
+  "categories": {
+   "state_keys_added_only": 9,
+   "events_plus_state_keys": 4,
+   "events_plus_state_keys_plus_broadcast_flag": 2
+  },
+  "state_keys_added": [
+   "alcohol_max_base",
+   "cached_alcohol",
+   "cached_alcohol_flag"
+  ],
+  "event_fix_description": "A5_X49/X51/X53 COIN_ZERO value 0->1; A5_X65/X66/A5_X70 old alcohol_max_changed removed -> one_shot_flag_broadcast+cached_alcohol_changed, broadcast_flag 1 (matches exe-verified M2/M3 semantics)",
+  "a13_status": "extra vectors NOT fixed (same 15 stale as fa616d3c): conformance 57/72"
+ },
+ "key_sha256_on_a60_04653811": {
+  "tools/gameplay/p07_scoring_model.py": "6cd5664296fea3a5d3b5a02ba162217d958420434b0ce9bb03c3df6607160081",
+  "src/gameplay/scoring_recovered.cpp": "154c0faa431c2246bdb672353e9d826f64b556e747e99de6af15c5ae242e0a77",
+  "analysis/gameplay/scoring_vectors.json": "fca682672d049ac408e2218db10a9cef68993b454fdc0169532e336b074d9c51",
+  "analysis/gameplay/p16_agent5_extra_vectors.json": "52181bb535811b7c4fcd9fa4289ac9935889884efbaca85d8a4bc04696fad11e",
+  "reports/evidence/fix03/emu_lib.py": "d5f6eebb8177f2372670aa197796e8c5fec7aa3c80299fa0e2f4b8bc6c5894d2",
+  "reports/evidence/fix03/fix03_probe_results.json": "f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125"
+ },
+ "residuals": [
+  "origin/agent-37/fix03 still fa616d3c56a9136029187b50a4b85e1a694a45bb (no corrected owner push as of 2027-01-01T05:53Z): owner a37 must adopt/cherry-pick corrected candidate (a60 04653811 tree) or push own equivalent.",
+  "reports/tasks/fix03.md on a60/main tree is stale (still describes old 129-case/105-match run, _f32_keep_nonneg_or_one, 474 vectors): owner a37 must rewrite it with reopened before/after counts, _finite gate, M5/M6, 476 vectors and new evidence.",
+  "a13 f6fb3c4c leaves analysis/gameplay/p16_agent5_extra_vectors.json stale (15/72 fail, ctest p16_agent5_scoring_conformance fails).",
+  "docs/parity row for fix03 (ORIGINAL_VS_PORT_PARITY_AUDIT) must be re-checked/marked FIXED by the owner/parity track after the owner branch lands.",
+  "Console/PS4 hardware execution of the scoring core remains PENDING (host-testable core only).",
+  "Pre-existing non-blocking comment in a60 src/gameplay/scoring_recovered.cpp still says '0 * +inf = NaN' though +inf multiplier is now gated to 1.0f; no behavioral effect (a55 cleaned wording)."
+ ]
+}

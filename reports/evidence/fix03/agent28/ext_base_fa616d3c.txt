@@ -1,0 +1,83 @@
+BASE  {'MATCH': 186, 'MISMATCH': 11} total 197
+EXTRA {'MISMATCH': 20, 'MATCH': 52} total 72
+ALL   {'MATCH': 238, 'MISMATCH': 31} total 269
+   x_effective_total_xp {'MISMATCH': 3, 'MATCH': 23}
+   x_calc_level_for_xp {'MATCH': 6}
+   x_get_cumulative_xp_table {'MATCH': 5}
+   x_get_difficulty_preview {'MISMATCH': 1, 'MATCH': 5}
+   x_add_battle_xp {'MISMATCH': 3, 'MATCH': 4}
+   x_calc_drink_deck_bonus {'MATCH': 5, 'MISMATCH': 5}
+   x_add_coin_helper {'MISMATCH': 5, 'MATCH': 2}
+   x_set_coin_wrapper {'MISMATCH': 3, 'MATCH': 2}
+--- non-MATCH (extra) ---
+MISMATCH | x_effective_total_xp | posinf_1
+   exe : 1
+   port: 2147483647
+MISMATCH | x_effective_total_xp | posinf_100
+   exe : 100
+   port: 2147483647
+MISMATCH | x_effective_total_xp | posinf_diff_0x201
+   exe : 37
+   port: 2147483647
+MISMATCH | x_get_difficulty_preview | prev_posinf_mult
+   exe : [2, 20, 37, 50, 16, 0, 0, 3, 1, 0, 0, 1]
+   port: [20, 20, 2147483647, 50, 34, 3, 2, 7, 19, 3, 2, 5]
+MISMATCH | x_add_battle_xp | x_posinf_mult_total0
+   exe : {'state': {'total_xp': 10, 'level': 1, 'lp': 0, 'max_lp': 0, 'alcohol_max': 15, 'trick_count': 0, 'hand_limit': 0, 'soul_capacity': 0, 'soul_variety': 0, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0}, 'effective_xp': 10, 
+   port: {'state': {'total_xp': 10, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0}, 'effective_xp': 21
+   note: state {'level': (1, 20), 'lp': (0, 3), 'max_lp': (0, 3), 'alcohol_max': (15, 34), 'trick_count': (0, 2), 'hand_limit': (0, 7), 'soul_capacity': (0, 7), 'soul_variety': (0, 13)}; eff exe=10 port=2147483647; seq exe=['0x158', '0xb0'] port=['0x158', '0xb0', '0xc0', '0x148']
+MISMATCH | x_add_battle_xp | x_posinf_mult_total100
+   exe : {'state': {'total_xp': 110, 'level': 3, 'lp': 1, 'max_lp': 1, 'alcohol_max': 17, 'trick_count': 0, 'hand_limit': 3, 'soul_capacity': 3, 'soul_variety': 7, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0}, 'effective_xp': 110
+   port: {'state': {'total_xp': 110, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0}, 'effective_xp': 2
+   note: state {'level': (3, 20), 'lp': (1, 3), 'max_lp': (1, 3), 'alcohol_max': (17, 34), 'trick_count': (0, 2), 'hand_limit': (3, 7), 'soul_capacity': (3, 7), 'soul_variety': (7, 13)}; eff exe=110 port=2147483647
+MISMATCH | x_add_battle_xp | x_posinf_hard_below_lvl2
+   exe : {'state': {'total_xp': 11, 'level': 1, 'lp': 0, 'max_lp': 0, 'alcohol_max': 15, 'trick_count': 0, 'hand_limit': 0, 'soul_capacity': 0, 'soul_variety': 0, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0}, 'effective_xp': 11, 
+   port: {'state': {'total_xp': 11, 'level': 20, 'lp': 3, 'max_lp': 3, 'alcohol_max': 34, 'trick_count': 2, 'hand_limit': 7, 'soul_capacity': 7, 'soul_variety': 13, 'run_alcohol_consumed': 0, 'broadcast_flag': 1, 'cached_1e8': 0}, 'effective_xp': 21
+   note: state {'level': (1, 20), 'lp': (0, 3), 'max_lp': (0, 3), 'alcohol_max': (15, 34), 'trick_count': (0, 2), 'hand_limit': (0, 7), 'soul_capacity': (0, 7), 'soul_variety': (0, 13)}; eff exe=11 port=2147483647; seq exe=['0x158', '0xb0'] port=['0x158', '0xb0', '0xc0', '0x148']
+MISMATCH | x_calc_drink_deck_bonus | special_65536_byte0
+   exe : [30, 0, 1, 30]
+   port: [30, 1, 1, 35]
+MISMATCH | x_calc_drink_deck_bonus | special_neg256_byte0
+   exe : [30, 0, 1, 30]
+   port: [30, 1, 1, 35]
+MISMATCH | x_calc_drink_deck_bonus | special_512_byte0
+   exe : [30, 0, 1, 30]
+   port: [30, 1, 1, 35]
+MISMATCH | x_calc_drink_deck_bonus | special_3_256_1
+   exe : [4, 1, 2, 13]
+   port: [4, 2, 2, 21]
+MISMATCH | x_calc_drink_deck_bonus | special_256_pair
+   exe : [20, 0, 2, 30]
+   port: [20, 2, 2, 45]
+MISMATCH | x_add_coin_helper | x_old1_neg1_to_0_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe=[('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]
+MISMATCH | x_add_coin_helper | x_old1_to_0_nogain
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe=[('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]
+MISMATCH | x_add_coin_helper | x_old777_to_0_gain
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [777, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [777, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe=[('broadcast', '0x40', [777, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [777, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]
+MISMATCH | x_add_coin_helper | x_old200_to_0_flag1
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [200, 0]), ('stat', 'COIN_ZERO', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [200, 0]), ('stat', 'COIN_ZERO', 0)], 'early_return': None}
+   note: exe=[('broadcast', '0x40', [200, 0]), ('stat', 'COIN_ZERO', 1)] port=[('broadcast', '0x40', [200, 0]), ('stat', 'COIN_ZERO', 0)]
+MISMATCH | x_add_coin_helper | x_old3_to_0_rule_cap0
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [3, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)], 'early_return': None}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [3, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)], 'early_return': None}
+   note: exe=[('broadcast', '0x40', [3, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [3, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]
+MISMATCH | x_set_coin_wrapper | x_set_0_from_1_coin_zero
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: exe=[('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [1, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]
+MISMATCH | x_set_coin_wrapper | x_set_intmin_clamp0
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: exe=[('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]
+MISMATCH | x_set_coin_wrapper | x_set_0_rulecap0_from_5
+   exe : {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)]}
+   port: {'coin': 0, 'flag': 1, 'sequence': [('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]}
+   note: exe=[('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 1), ('broadcast', '0xb0', 1)] port=[('broadcast', '0x40', [5, 0]), ('stat', 'COIN_ZERO', 0), ('broadcast', '0xb0', 1)]

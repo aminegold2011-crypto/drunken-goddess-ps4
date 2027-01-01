@@ -1,0 +1,59 @@
+ImageBase 0x140000000 SizeOfImage 0x93de000
+IMPORT api-ms-win-crt-math-l1-1-0.dll _finite iat_va 0x1468f2910
+IAT slot section b'.rdata' rva 0x68f2910 raw 0x68f1b10
+IAT raw qword at slot: 14b3620800000000 0x862b314
+0x144e07f00: 48895c2408           mov qword ptr [rsp + 8], rbx
+0x144e07f05: 4889742410           mov qword ptr [rsp + 0x10], rsi
+0x144e07f0a: 57                   push rdi
+0x144e07f0b: 4883ec30             sub rsp, 0x30
+0x144e07f0f: 0f29742420           movaps xmmword ptr [rsp + 0x20], xmm6
+0x144e07f14: 488bf9               mov rdi, rcx
+0x144e07f17: 0fb6da               movzx ebx, dl
+0x144e07f1a: e8618767ff           call 0x144480680
+0x144e07f1f: 33f6                 xor esi, esi
+0x144e07f21: 8bd3                 mov edx, ebx
+0x144e07f23: 84c0                 test al, al
+0x144e07f25: 0f45d6               cmovne edx, esi
+0x144e07f28: 80fa01               cmp dl, 1
+0x144e07f2b: 7512                 jne 0x144e07f3f
+0x144e07f2d: 488b87d0020000       mov rax, qword ptr [rdi + 0x2d0]
+0x144e07f34: 4885c0               test rax, rax
+0x144e07f37: 7406                 je 0x144e07f3f
+0x144e07f39: 4883c040             add rax, 0x40
+0x144e07f3d: eb05                 jmp 0x144e07f44
+0x144e07f3f: e87ce2fdff           call 0x144de61c0
+0x144e07f44: 8b9f50020000         mov ebx, dword ptr [rdi + 0x250]
+0x144e07f4a: 85db                 test ebx, ebx
+0x144e07f4c: f30f107044           movss xmm6, dword ptr [rax + 0x44]
+0x144e07f51: 0f5ac6               cvtps2pd xmm0, xmm6
+0x144e07f54: 0f48de               cmovs ebx, esi
+0x144e07f57: ff15b3a9ae01         call qword ptr [rip + 0x1aea9b3]
+0x144e07f5d: 85c0                 test eax, eax
+0x144e07f5f: 7408                 je 0x144e07f69
+0x144e07f61: 0f57c0               xorps xmm0, xmm0
+0x144e07f64: 0f2ff0               comiss xmm6, xmm0
+0x144e07f67: 7308                 jae 0x144e07f71
+0x144e07f69: f30f1035c7e3b101     movss xmm6, dword ptr [rip + 0x1b1e3c7]
+0x144e07f71: 488b742448           mov rsi, qword ptr [rsp + 0x48]
+0x144e07f76: 0f57d2               xorps xmm2, xmm2
+0x144e07f79: f20f2ad3             cvtsi2sd xmm2, ebx
+0x144e07f7d: 488b5c2440           mov rbx, qword ptr [rsp + 0x40]
+0x144e07f82: 0f5ac6               cvtps2pd xmm0, xmm6
+0x144e07f85: 0f28742420           movaps xmm6, xmmword ptr [rsp + 0x20]
+0x144e07f8a: f20f59d0             mulsd xmm2, xmm0
+0x144e07f8e: 0f57c0               xorps xmm0, xmm0
+0x144e07f91: 660f3a09da01         roundpd xmm3, xmm2, 1
+0x144e07f97: f20f5d1df121b501     minsd xmm3, qword ptr [rip + 0x1b521f1]
+0x144e07f9f: f20f5fd8             maxsd xmm3, xmm0
+0x144e07fa3: f20f2cc3             cvttsd2si eax, xmm3
+0x144e07fa7: 4883c430             add rsp, 0x30
+0x144e07fab: 5f                   pop rdi
+0x144e07fac: c3                   ret 
+0x144e07fad: cc                   int3 
+0x144e07fae: cc                   int3 
+0x144e07faf: cc                   int3 
+0x144e07fb0: 89542410             mov dword ptr [rsp + 0x10], edx
+0x144e07fb4: 53                   push rbx
+0x144e07fb5: 4155                 push r13
+0x144e07fb7: 4157                 push r15
+0x144e07fb9: 4883ec60             sub rsp, 0x60

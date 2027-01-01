@@ -1,0 +1,53 @@
+exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 size 151393064
+== M5 AddCoinHelper 0x144e128b8..0x144e128f0 ==
+   0x144e128b0  2685ff  test edi, edi
+   0x144e128b3  7522  jne 0x144e128d7
+   0x144e128b5  488d151ca3b202  lea rdx, [rip + 0x2b2a31c]
+   0x144e128bc  488d4c2440  lea rcx, [rsp + 0x40]
+   0x144e128c1  e85a1e4ffc  call 0x141304720
+   0x144e128c6  41b801000000  mov r8d, 1
+   0x144e128cc  488bcd  mov rcx, rbp
+   0x144e128cf  488b10  mov rdx, qword ptr [rax]
+   0x144e128d2  e80975fcff  call 0x144dd9de0
+   0x144e128d7  4584f6  test r14b, r14b
+   0x144e128da  7425  je 0x144e12901
+   0x144e128dc  3bfe  cmp edi, esi
+   0x144e128de  7e21  jle 0x144e12901
+   0x144e128e0  488d1509a3b202  lea rdx, [rip + 0x2b2a309]
+   0x144e128e7  488d4c2440  lea rcx, [rsp + 0x40]
+== M5 SetCoin wrapper 0x144e12810 ==
+   0x144e12810  41b001  mov r8b, 1
+   0x144e12813  e908000000  jmp 0x144e12820
+   0x144e12818  cc  int3 
+   0x144e12819  cc  int3 
+   0x144e1281a  cc  int3 
+   0x144e1281b  cc  int3 
+   0x144e1281c  cc  int3 
+   0x144e1281d  cc  int3 
+   0x144e1281e  cc  int3 
+   0x144e1281f  cc  int3 
+== M6 CalcDrinkDeckBonus 0x144decea0..0x144deced8 ==
+   0x144decea0  0100  add dword ptr [rax], eax
+   0x144decea2  00498b  add byte ptr [rcx - 0x75], cl
+   0x144decea5  364885f6  test rsi, rsi
+   0x144decea9  0f84d7000000  je 0x144decf86
+   0x144deceaf  8b464c  mov eax, dword ptr [rsi + 0x4c]
+   0x144deceb2  41014500  add dword ptr [r13], eax
+   0x144deceb6  807e4800  cmp byte ptr [rsi + 0x48], 0
+   0x144deceba  7403  je 0x144decebf
+   0x144decebc  41ff07  inc dword ptr [r15]
+   0x144decebf  8b7e4c  mov edi, dword ptr [rsi + 0x4c]
+   0x144decec2  3bca  cmp ecx, edx
+   0x144decec4  7437  je 0x144decefd
+   0x144decec6  4d85c9  test r9, r9
+   0x144decec9  488d55d8  lea rdx, [rbp - 0x28]
+   0x144dececd  418d4bff  lea ecx, [r11 - 1]
+   0x144deced1  490f45d1  cmovne rdx, r9
+   0x144deced5  4823cf  and rcx, rdi
+== raw bytes ==
+  0x144e07f57 call _finite: ff15b3a9ae01
+  0x144e128c6 mov r8d,1: 41b801000000
+  0x144deceb6 cmp byte [rsi+0x48],0: 807e4800
+  0x146926338 fallback 1.0f: 0000803f
+  0x14793cbd8 COIN_ZERO FName str?: 43004f0049004e005f005a0045005200
+  fallback f32 = 1.0
