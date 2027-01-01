@@ -69,6 +69,22 @@ class Mp4MovieAudioPcmSource final : public MovieAudioPcmSource {
   const Mp4MovieAudioSourceStats& stats() const noexcept { return stats_; }
   const std::string& lastError() const noexcept { return error_; }
 
+  // Diagnostics used by MovieAudioPlayback/VideoService reports and tests.
+  // framesDelivered()/tailZeroFrames() are cumulative since open();
+  // timelinePositionFrames() is the presentation-frame cursor of the current
+  // epoch (reset by seekTo()).
+  uint64_t editMediaTime() const noexcept { return editMediaTime_; }
+  uint64_t framesDelivered() const noexcept { return framesDelivered_; }
+  uint64_t timelinePositionFrames() const noexcept {
+    return timelinePositionFrames_;
+  }
+  uint64_t tailZeroFrames() const noexcept { return tailZeroFrames_; }
+  uint64_t accessUnitsDecoded() const noexcept {
+    return stats_.decodedAccessUnits;
+  }
+  uint64_t decodeErrors() const noexcept { return stats_.decodeErrors; }
+  uint64_t seeks() const noexcept { return stats_.seeks; }
+
   // MovieAudioPcmSource.
   bool seekTo(double mediaSeconds, std::string* error) override;
   size_t readPcm(int16_t* dstStereo, size_t maxFrames) override;
@@ -91,7 +107,11 @@ class Mp4MovieAudioPcmSource final : public MovieAudioPcmSource {
   uint32_t frameSize_ = 0;
   uint32_t outputDelay_ = 0;
   uint64_t headTrim_ = 0;
+  uint64_t editMediaTime_ = 0;
   uint64_t targetFrames_ = 0;  // 0 = container reports no duration
+  uint64_t framesDelivered_ = 0;
+  uint64_t timelinePositionFrames_ = 0;
+  uint64_t tailZeroFrames_ = 0;
 
   // Stream cursor for the current epoch.
   uint32_t nextAu_ = 0;

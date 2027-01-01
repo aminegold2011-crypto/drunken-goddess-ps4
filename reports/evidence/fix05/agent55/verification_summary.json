@@ -1,0 +1,93 @@
+{
+  "schema": "dgps4.fix05.agent55.verification.v1",
+  "helper": "agent-55",
+  "owner": "agent-44",
+  "date_utc": "2027-01-01",
+  "base_owner_commit": "58eb89f8",
+  "integrated_helpers": {
+    "agent-33": "d78ed761 (boot-logo presentation fix; cherry-picked cleanly -> d364a7cd)",
+    "agent-43": "a676018f (production movie audio playback/VideoService/ps4_runtime_ports; adapted to owner Mp4MovieAudioPcmSource open(const Mp4Demuxer&) API)"
+  },
+  "host_build": {
+    "generator": "Ninja",
+    "build_type": "Release",
+    "compiler": "C:/mingw64/bin/g++.exe (GCC 15.2.0 MinGW-w64)",
+    "cmake": "4.5.0",
+    "flags": [
+      "-DDG_BUILD_TESTS=ON",
+      "-DDG_VIDEO_ENABLE_OPENH264=ON",
+      "-DDG_VIDEO_ENABLE_AAC=ON",
+      "-DDG_VIDEO_ENABLE_FFMPEG=OFF"
+    ],
+    "openh264": "v2.6.0 pinned commit 652bdb7719f30b52b08e506645a7322ff1b2cc6f (host lib libdg_openh264.a 621582 B sha256 9b17b3ae...)",
+    "fdk_aac": "v2.0.3 (host lib libdg_aac.a 1268994 B)",
+    "ffmpeg_reference": "9.0.2 (imageio-ffmpeg 0.8.2 binary)"
+  },
+  "media": {
+    "originals": {
+      "dir": "C:/dgps4-a55/work/orig_video",
+      "movies": 85,
+      "with_audio": 84,
+      "without_audio": 1,
+      "logo_en_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "movie0_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d"
+    },
+    "prepared_pack_files": {
+      "movie_00.mp4": {"bytes": 129552, "sha256": "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275"},
+      "movie_01.mp4": {"bytes": 331536, "sha256": "5d57f5efb4da72881a7f9655278f424d59936911486e7ea345a6b86e62409c42"},
+      "movie_68.mp4": {"bytes": 20567661, "sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05"}
+    },
+    "ffmpeg_reference_pcm": {
+      "logo_en.s16le": {"frames": 1946000, "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"},
+      "movie0.s16le": {"frames": 52000, "sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"}
+    }
+  },
+  "tests": [
+    {"name": "dg_video_tests", "rc": 0, "checks": 1117, "failures": 0, "wall_s": 0.2},
+    {"name": "dg_runtime_tests", "rc": 0, "checks": 6694, "failures": 0, "wall_s": 0.3, "prepared_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab", "pack_digest": "0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d"},
+    {"name": "dg_movie_audio_tests", "rc": 0, "checks": 2755, "failures": 0, "wall_s": 0.5},
+    {"name": "dg_movie_audio_source_tests", "rc": 0, "checks": 84, "failures": 0, "wall_s": 0.9},
+    {"name": "dg_movie_audio_runtime_tests", "rc": 0, "checks": 35, "failures": 0, "wall_s": 0.1},
+    {"name": "dg_movie_audio_playback_tests", "rc": 0, "checks": 9780, "failures": 0, "wall_s": 0.4},
+    {"name": "dg_mp4_movie_audio_source_tests", "rc": 0, "checks": 16476, "failures": 0, "wall_s": 2.7, "note": "agent-43 exhaustive suite adapted to owner open(demux) API by agent-55; +2 checks/movie for invalid-seek lastError consistency (84 audio movies)"},
+    {"name": "dg_ps4_video_presentation_tests", "rc": 0, "checks": 683, "failures": 0, "wall_s": 0.1},
+    {"name": "dg_video_ps4_tests", "rc": 0, "checks": 7014, "failures": 0, "wall_s": 89.8, "note": "includes original-movies: movies=85 failed_movies=0 frames_decoded=1665"},
+    {"name": "dg_ps4_boot_logo_video_tests", "rc": 0, "checks": 168, "failures": 0, "wall_s": 43.1, "note": "real original boot logo decode OpenH264: 1920x1080 24fps 973 frames duration=40.5417 boot_ticks=2482 presented=973"},
+    {"name": "dg_ps4_boot_logo_present_tests", "rc": 0, "checks": 126, "failures": 0, "wall_s": 44.6, "note": "a33 real original logo through unified presenter: boot_ticks=2482 uploads=962 presents=2433 movie_draws=2433 movie_skips=0 service_dropped=11 ends=1; fake path 60 presents"}
+  ],
+  "parity": {
+    "logo_en_fdk_sha256": "ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc",
+    "logo_en_fdk_hash64": "0xe744a402548cecd6",
+    "logo_en_fdk_vs_ffmpeg_max_abs_diff": 4,
+    "logo_en_fdk_vs_ffmpeg_exact_pct": 68.14,
+    "logo_en_fdk_vs_ffmpeg_snr_db": 87.09,
+    "movie0_fdk_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+    "movie0_fdk_vs_ffmpeg": "bit-identical (52,000 silent frames)",
+    "originals_exhaustive": {
+      "movies": 85,
+      "with_audio": 84,
+      "without_audio": 1,
+      "total_presented_frames": 16916800,
+      "total_access_units": 16642,
+      "seek_comparisons": 333,
+      "tail_zero_frames_originals": 0,
+      "decode_errors": 0
+    },
+    "prepared_pack": {
+      "head_trim_frames": 2048,
+      "edit_media_time": 1024,
+      "movie_00": {"frames": 52000, "tail_zero_frames": 800, "fnv1a64": "65f1b509c0659983", "pcm_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"},
+      "movie_01": {"frames": 112000, "tail_zero_frames": 384, "fnv1a64": "a2d00c698de50b83"},
+      "movie_68": {"frames": 1946000, "tail_zero_frames": 400, "fnv1a64": "b0ce52ee0aa98ed8", "pcm_sha256": "fc891522032e428b2ee8ee31fc8d114fe34ee27e375e842ee7cc820e09cfc4f4"},
+      "source_suite_seek_comparisons": 12
+    }
+  },
+  "fail_closed_fixes": [
+    "Mp4MovieAudioPcmSource::open() and seekTo() now populate error_ so lastError() equals the returned error on every failure (independent of decode path).",
+    "Mp4MovieAudioPcmSource::seekTo() decoder-reopen failure now sets failed_+finished_, clears queue_/queuePos_, and returns false so readPcm() cannot emit stale pre-seek frames (matches agent-34 481981cc)."
+  ],
+  "console_pending": [
+    "PS4/Orbis ELF build with DG_VIDEO_ENABLE_AAC=ON + FDK-AAC link (a50 D6 build closure)",
+    "PS4 runtime compile of src/ps4_app/ps4_runtime_ports.cpp (DG_TARGET_PS4 TU, not compiled on host) and on-device sceAudioOut callback movie-audio playback verification"
+  ]
+}

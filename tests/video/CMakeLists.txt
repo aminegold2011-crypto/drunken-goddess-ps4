@@ -81,7 +81,10 @@ endif()
 add_test(NAME dg_movie_audio_tests COMMAND dg_movie_audio_tests)
 
 # Real MP4 -> FDK-AAC -> MovieAudioPcmSource -> grain feeder + clock tests
-# (fix05, owner agent-44).
+# (fix05, owner agent-44). agent-43's duplicate adapter test is superseded by
+# this suite; its MovieAudioPlayback/VideoService tests live in
+# tests/runtime/movie_audio_playback_tests.cpp and now exercise the owner
+# adapter through MovieAudioPlayback.
 add_executable(dg_movie_audio_source_tests movie_audio_source_tests.cpp)
 target_link_libraries(dg_movie_audio_source_tests PRIVATE dg_video)
 target_compile_features(dg_movie_audio_source_tests PRIVATE cxx_std_17)
@@ -91,6 +94,19 @@ else()
   target_compile_options(dg_movie_audio_source_tests PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 add_test(NAME dg_movie_audio_source_tests COMMAND dg_movie_audio_source_tests)
+
+# Helper agent-55 independent adapter suite (from agent-43's exhaustive
+# all-85-originals reference/seek matrix + prepared-pack contract, adapted to
+# the owner agent-44 open(const Mp4Demuxer&) API).
+add_executable(dg_mp4_movie_audio_source_tests mp4_movie_audio_source_tests.cpp)
+target_link_libraries(dg_mp4_movie_audio_source_tests PRIVATE dg_video)
+target_compile_features(dg_mp4_movie_audio_source_tests PRIVATE cxx_std_17)
+if (MSVC)
+  target_compile_options(dg_mp4_movie_audio_source_tests PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(dg_mp4_movie_audio_source_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+add_test(NAME dg_mp4_movie_audio_source_tests COMMAND dg_mp4_movie_audio_source_tests)
 
 # Production audio-runtime callback integration test (fix05, agent-10): only
 # when the root build has already defined dg_audio (tests/video is added after
