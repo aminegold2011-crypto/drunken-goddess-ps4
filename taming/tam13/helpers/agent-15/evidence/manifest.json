@@ -2,7 +2,7 @@
   "task": "tam13",
   "helper": "agent-15",
   "il_dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
-  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_a15b --log C:\\taming\\logs\\trial_a15b.log --json C:\\taming\\logs\\trial_a15b.json",
+  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_a15d --log C:\\taming\\logs\\trial_a15d.log --json C:\\taming\\logs\\trial_a15d.json",
   "baseline": {
     "rc": 1,
     "sources": 388,
@@ -16,10 +16,10 @@
     "rc": 1,
     "sources": 388,
     "refs": 271,
-    "errors": 11901,
-    "files_with_errors": 102,
-    "files_zero_error": 286,
-    "files_zero_error_zero_markers": 265
+    "errors": 11479,
+    "files_with_errors": 101,
+    "files_zero_error": 287,
+    "files_zero_error_zero_markers": 266
   },
   "intermediate_3_fresh_files": {
     "rc": 1,
@@ -62,7 +62,7 @@
       "provenance": "new IL reconstruction by agent-15 on tam13"
     }
   ],
-  "carried_forward_tam02_overrides_reverified_here": [
+  "carried_forward_clean_overrides_reverified_here": [
     {
       "file": "BubbleLine.cs",
       "baseline_errors": 17,
@@ -231,6 +231,20 @@
       "source_commit": "3edc9244bf",
       "source_helper": "agent-agent-46",
       "source_subject": "tam02 agent-46 final: TimerGauge 51->0, TMP_TextSelector_A 23->0, Benchmark01_UGUI 18->0"
+    },
+    {
+      "file": "LockerMiniGame/ChangingRoomManager.cs",
+      "baseline_errors": 422,
+      "baseline_markers": 825,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "187cd2604d618e09da4d84be67ef1ef8c3a54c405d7ff293fafe0fb9e893c507",
+      "bytes": 43776,
+      "provenance": "tam08 helper agent-21 commit bda3208322 clean override; carried forward unchanged and re-verified in tam13 full tree",
+      "source_commit": "bda320832220ed26c68189f3d6b85f134b213173",
+      "source_helper": "agent-21",
+      "source_subject": "Reconstruct LockerMiniGame/ChangingRoomManager.cs: 422 errors/825 markers -> 0/0, clean override + evidence + helper report",
+      "source_path": "taming/tam08/helpers/agent-21/Assets/Scripts/Assembly-CSharp/LockerMiniGame/ChangingRoomManager.cs"
     }
   ],
   "regressions": {
