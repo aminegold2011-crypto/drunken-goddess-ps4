@@ -1,0 +1,180 @@
+{
+ "assets": {
+  "SHA256SUMS.txt": {
+   "api_digest": "sha256:ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+   "api_size": 646,
+   "api_size_digest_match": true,
+   "bytes": 646,
+   "downloaded": true,
+   "sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3",
+   "tag_tree_bytes_equal": true,
+   "tag_tree_path": "reports/evidence/p93/release_metadata/SHA256SUMS.txt",
+   "tag_tree_present": true
+  },
+  "build-info.txt": {
+   "api_digest": "sha256:2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "api_size": 2776,
+   "api_size_digest_match": true,
+   "bytes": 2776,
+   "downloaded": true,
+   "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "tag_tree_bytes_equal": true,
+   "tag_tree_path": "reports/evidence/p93/release_metadata/build-info.txt",
+   "tag_tree_present": true
+  },
+  "final_delivery.json": {
+   "api_digest": "sha256:c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+   "api_size": 2383,
+   "api_size_digest_match": true,
+   "bytes": 2383,
+   "downloaded": true,
+   "json_semantically_equal": true,
+   "sha256": "c0cc0e1b055ecdb4847fee4ce379b8417e9f89cf97dc56d49c955b2d1e8cc43b",
+   "tag_tree_bytes_equal": false,
+   "tag_tree_path": "reports/evidence/p93/final_delivery.json",
+   "tag_tree_present": true
+  },
+  "live_release_verification_v21.json": {
+   "api_digest": "sha256:d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+   "api_size": 14826,
+   "api_size_digest_match": true,
+   "bytes": 14826,
+   "downloaded": true,
+   "json_semantically_equal": true,
+   "sha256": "d3caf85c06a8aaa51a9cd10a3f1406101ec1dfe735ccebfa565c7e53d6fec3d1",
+   "tag_tree_bytes_equal": false,
+   "tag_tree_path": "reports/evidence/p93/live_release_verification_v21.json",
+   "tag_tree_present": true
+  },
+  "package-report.json": {
+   "api_digest": "sha256:acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "api_size": 272190,
+   "api_size_digest_match": true,
+   "bytes": 272190,
+   "downloaded": true,
+   "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "tag_tree_bytes_equal": true,
+   "tag_tree_path": "reports/evidence/p93/release_metadata/package-report.json",
+   "tag_tree_present": true
+  },
+  "release-manifest.json": {
+   "api_digest": "sha256:732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+   "api_size": 789,
+   "api_size_digest_match": true,
+   "bytes": 789,
+   "downloaded": true,
+   "sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+   "tag_tree_bytes_equal": true,
+   "tag_tree_path": "reports/evidence/p93/release_metadata/release-manifest.json",
+   "tag_tree_present": true
+  },
+  "reproduce.sh": {
+   "api_digest": "sha256:7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+   "api_size": 96268,
+   "api_size_digest_match": true,
+   "bytes": 96268,
+   "downloaded": true,
+   "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c",
+   "tag_tree_bytes_equal": true,
+   "tag_tree_path": "reports/evidence/p93/release_metadata/reproduce.sh",
+   "tag_tree_present": true
+  },
+  "verify_p30_release_v21_artifact.json": {
+   "api_digest": "sha256:18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127",
+   "api_size": 38239,
+   "api_size_digest_match": true,
+   "bytes": 38239,
+   "downloaded": true,
+   "json_semantically_equal": true,
+   "sha256": "18245bd2ab5e898c37550461df99c12366eceea06aee5d8465f1062925724127",
+   "tag_tree_bytes_equal": false,
+   "tag_tree_path": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+   "tag_tree_present": true
+  }
+ },
+ "release": {
+  "asset_count": 8,
+  "body_head": "# Drunken Goddess Reflux PS4 fake PKG v2.1 - final single-file release\n\nUnsigned **fake PKG** repack for the Drunken Goddess Reflux PS4 port (wave 5,\nreal runtime payload). This release **supersedes `ps4-fake-pkg-v2.0`**\n(`9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866`, split\nparts) and retires the old split candidate\n`50899a05d768fdf0506a2ab271d79dea1bc23dc1eeebfa0601ae2f2c126e",
+  "body_tail": "llow-up.\n\n## Attached files\n\n- `build-info.txt`, `package-report.json`, `release-manifest.json` (schema\n  `dg.ps4-release-single/1`, no split parts), `SHA256SUMS.txt`, `reproduce.sh`\n- `final_delivery.json` (official gofile link + final identity)\n- `verify_p30_release_v21_artifact.json` (p30 single-file PASS 160/160)\n- `live_release_verification_v21.json` (fresh-download live verifier PASS 64/64)\n",
+  "draft": false,
+  "html_url": "https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/tag/ps4-fake-pkg-v2.1",
+  "prerelease": true,
+  "published_at": "2027-01-01T01:00:42Z",
+  "tag_name": "ps4-fake-pkg-v2.1",
+  "target_commitish": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+ },
+ "schema": "dgps4.p95.agent13.release-assets-audit/1",
+ "sha256sums": {
+  "declared": {
+   "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+   "build-info.txt": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+   "package-report.json": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+   "release-manifest.json": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf",
+   "reproduce.sh": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  "downloaded_check": {
+   "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg": {
+    "expected_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "match": null,
+    "present": false
+   },
+   "build-info.txt": {
+    "match": true,
+    "present": true,
+    "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+   },
+   "package-report.json": {
+    "match": true,
+    "present": true,
+    "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+   },
+   "release-manifest.json": {
+    "match": true,
+    "present": true,
+    "sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+   },
+   "reproduce.sh": {
+    "match": true,
+    "present": true,
+    "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+   }
+  },
+  "missing_pkg_expected": null
+ },
+ "tag_rev": "35e15dee",
+ "tag_tree_metadata": {
+  "reports/evidence/p93/final_delivery.json": {
+   "bytes": 2331,
+   "sha256": "4bdaa760aa33062f362061b4599c3cce8b50b00b70cb47b1ff0be5024092620a"
+  },
+  "reports/evidence/p93/live_release_verification_v21.json": {
+   "bytes": 14358,
+   "sha256": "aa60cfe684a5641ae753a4416bd04710c7b9d939dbfc6657b052ab834a44251c"
+  },
+  "reports/evidence/p93/release_metadata/SHA256SUMS.txt": {
+   "bytes": 646,
+   "sha256": "ff70bcb4a9e05008a731c495dda0beeb688d80c46061f2c70627a821096d96b3"
+  },
+  "reports/evidence/p93/release_metadata/build-info.txt": {
+   "bytes": 2776,
+   "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc"
+  },
+  "reports/evidence/p93/release_metadata/package-report.json": {
+   "bytes": 272190,
+   "sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51"
+  },
+  "reports/evidence/p93/release_metadata/release-manifest.json": {
+   "bytes": 789,
+   "sha256": "732400311ee014b32faa07e1c0f5b8e9f8665f1b0a27bd663e92b7624fd87cdf"
+  },
+  "reports/evidence/p93/release_metadata/reproduce.sh": {
+   "bytes": 96268,
+   "sha256": "7f539d3abfed7ecc0e49f8297d17907ff3d958964d04ba1f30d02d4c4b1ec30c"
+  },
+  "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+   "bytes": 37201,
+   "sha256": "624cb67f8d2cc18f709be38f7043052cff53f7e5a6d89d4c8426c00b20f28605"
+  }
+ },
+ "tool": "tools/ps4/p95/agent13/audit_release_assets_agent13.py"
+}

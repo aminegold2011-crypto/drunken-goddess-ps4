@@ -1,0 +1,786 @@
+{
+ "ahead_behind": {
+  "393df311...4bf6eace": {
+   "left_only": 0,
+   "right_only": 2
+  },
+  "393df311...origin/agent-51/p93": {
+   "left_only": 262,
+   "right_only": 2
+  },
+  "5ad3c14a...393df311": {
+   "left_only": 0,
+   "right_only": 2
+  },
+  "origin/agent-2/p95...5ad3c14a": {
+   "left_only": 4,
+   "right_only": 0
+  },
+  "origin/agent-2/p95...origin/agent-51/p93": {
+   "left_only": 264,
+   "right_only": 2
+  },
+  "origin/main...origin/agent-2/p95": {
+   "left_only": 48,
+   "right_only": 266
+  },
+  "origin/main...origin/agent-51/p93": {
+   "left_only": 48,
+   "right_only": 4
+  }
+ },
+ "ancestry": {
+  "393df311": {
+   "393df311": true,
+   "4bf6eace": true,
+   "5ad3c14a": false,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": false,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "4bf6eace": {
+   "393df311": false,
+   "4bf6eace": true,
+   "5ad3c14a": false,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": false,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "5ad3c14a": {
+   "393df311": true,
+   "4bf6eace": true,
+   "5ad3c14a": true,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": false,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "7ffbe084": {
+   "393df311": true,
+   "4bf6eace": true,
+   "5ad3c14a": true,
+   "7ffbe084": true,
+   "a8fc9f2a": false,
+   "a900566a": true,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": false,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "a8fc9f2a": {
+   "393df311": true,
+   "4bf6eace": true,
+   "5ad3c14a": true,
+   "7ffbe084": true,
+   "a8fc9f2a": true,
+   "a900566a": true,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": true,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": true
+  },
+  "a900566a": {
+   "393df311": true,
+   "4bf6eace": true,
+   "5ad3c14a": true,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": true,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": false,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "origin/agent-2/p95": {
+   "393df311": false,
+   "4bf6eace": true,
+   "5ad3c14a": false,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": true,
+   "origin/agent-51/p93": false,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "origin/agent-51/p93": {
+   "393df311": false,
+   "4bf6eace": false,
+   "5ad3c14a": false,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": false,
+   "origin/agent-51/p93": true,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "origin/main": {
+   "393df311": false,
+   "4bf6eace": false,
+   "5ad3c14a": false,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": false,
+   "origin/agent-51/p93": false,
+   "origin/main": true,
+   "refs/tags/ps4-fake-pkg-v2.1": false
+  },
+  "refs/tags/ps4-fake-pkg-v2.1": {
+   "393df311": false,
+   "4bf6eace": false,
+   "5ad3c14a": false,
+   "7ffbe084": false,
+   "a8fc9f2a": false,
+   "a900566a": false,
+   "origin/agent-2/p95": false,
+   "origin/agent-51/p93": true,
+   "origin/main": false,
+   "refs/tags/ps4-fake-pkg-v2.1": true
+  }
+ },
+ "committed_final_bundle": {
+  "393df311": {
+   "components.json": {
+    "bytes": 26192,
+    "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+   },
+   "evidence_manifest.json": {
+    "bytes": 5933,
+    "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+   },
+   "final_verdict.json": null,
+   "host_build_ctest.json": {
+    "bytes": 1869,
+    "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+   },
+   "refresh_run_agent4.json": null
+  },
+  "4bf6eace": {
+   "components.json": {
+    "bytes": 26192,
+    "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+   },
+   "evidence_manifest.json": {
+    "bytes": 5933,
+    "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+   },
+   "final_verdict.json": null,
+   "host_build_ctest.json": {
+    "bytes": 1869,
+    "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+   },
+   "refresh_run_agent4.json": null
+  },
+  "origin/agent-2/p95": {
+   "components.json": {
+    "bytes": 26192,
+    "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937"
+   },
+   "evidence_manifest.json": {
+    "bytes": 5933,
+    "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2"
+   },
+   "final_verdict.json": null,
+   "host_build_ctest.json": {
+    "bytes": 1869,
+    "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44"
+   },
+   "refresh_run_agent4.json": null
+  }
+ },
+ "manual_manifest_sha256": {
+  "393df311": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "4bf6eace": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "5ad3c14a": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "7ffbe084": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "a8fc9f2a": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "a900566a": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "origin/agent-2/p95": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "origin/agent-51/p93": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "origin/main": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  },
+  "refs/tags/ps4-fake-pkg-v2.1": {
+   "bytes": 165744,
+   "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+  }
+ },
+ "pin_tokens": {
+  "393df311": {
+   "analysis/release_gate/final/components.json": {
+    "bytes": 26192,
+    "tokens": {}
+   },
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": null
+  },
+  "4bf6eace": {
+   "analysis/release_gate/final/components.json": {
+    "bytes": 26192,
+    "tokens": {}
+   },
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": {
+    "bytes": 9759,
+    "tokens": {
+     "1df0c144": 2,
+     "370f53cf": 3,
+     "6c411665": 3,
+     "a1b86d9f": 3,
+     "be81fbd2": 2,
+     "c1d9a22a": 4
+    }
+   }
+  },
+  "5ad3c14a": {
+   "analysis/release_gate/final/components.json": {
+    "bytes": 26192,
+    "tokens": {}
+   },
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": null
+  },
+  "7ffbe084": {
+   "analysis/release_gate/final/components.json": {
+    "bytes": 26192,
+    "tokens": {}
+   },
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": null
+  },
+  "a8fc9f2a": {
+   "analysis/release_gate/final/components.json": null,
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": null
+  },
+  "a900566a": {
+   "analysis/release_gate/final/components.json": {
+    "bytes": 26192,
+    "tokens": {}
+   },
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": null
+  },
+  "origin/agent-2/p95": {
+   "analysis/release_gate/final/components.json": {
+    "bytes": 26192,
+    "tokens": {}
+   },
+   "reports/evidence/p93/final_elf_build_info.json": {
+    "bytes": 3283,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2547,
+    "tokens": {
+     "be81fbd2": 1
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37734,
+    "tokens": {
+     "be81fbd2": 5
+    }
+   },
+   "reports/tasks/p95.md": {
+    "bytes": 9759,
+    "tokens": {
+     "1df0c144": 2,
+     "370f53cf": 3,
+     "6c411665": 3,
+     "a1b86d9f": 3,
+     "be81fbd2": 2,
+     "c1d9a22a": 4
+    }
+   }
+  },
+  "origin/agent-51/p93": {
+   "analysis/release_gate/final/components.json": null,
+   "reports/evidence/p93/final_elf_build_info.json": null,
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2776,
+    "tokens": {
+     "370f53cf": 2,
+     "a1b86d9f": 1,
+     "c1d9a22a": 2
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37201,
+    "tokens": {
+     "370f53cf": 2,
+     "a1b86d9f": 5,
+     "c1d9a22a": 22
+    }
+   },
+   "reports/tasks/p95.md": null
+  },
+  "origin/main": {
+   "analysis/release_gate/final/components.json": null,
+   "reports/evidence/p93/final_elf_build_info.json": null,
+   "reports/evidence/p93/release_metadata/build-info.txt": null,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": null,
+   "reports/tasks/p95.md": null
+  },
+  "refs/tags/ps4-fake-pkg-v2.1": {
+   "analysis/release_gate/final/components.json": null,
+   "reports/evidence/p93/final_elf_build_info.json": null,
+   "reports/evidence/p93/release_metadata/build-info.txt": {
+    "bytes": 2776,
+    "tokens": {
+     "370f53cf": 2,
+     "a1b86d9f": 1,
+     "c1d9a22a": 2
+    }
+   },
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": {
+    "bytes": 37201,
+    "tokens": {
+     "370f53cf": 2,
+     "a1b86d9f": 5,
+     "c1d9a22a": 22
+    }
+   },
+   "reports/tasks/p95.md": null
+  }
+ },
+ "repo": ".",
+ "revisions": {
+  "393df311": {
+   "date": "2027-01-01T00:55:18Z",
+   "sha": "393df311c31d61910f020ac22d059e5ecaea4d24",
+   "subject": "p95 owner: refresh data/gameplay source pins from current extracted index/census (P95-30; content unchanged, compile_gameplay_data --check rc0)"
+  },
+  "4bf6eace": {
+   "date": "2027-01-01T01:17:13Z",
+   "sha": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "subject": "p95 owner: refresh claim reconciliation pins, truthful release_signoff/signoff docs (BLOCKED, 12/12 console PENDING), gameplay docs pins, and p95 report draft"
+  },
+  "5ad3c14a": {
+   "date": "2027-01-01T00:06:11Z",
+   "sha": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+   "subject": "p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED"
+  },
+  "7ffbe084": {
+   "date": "2026-12-30T19:16:03Z",
+   "sha": "7ffbe0847add2425dfe26c30f720e4146fff11cd",
+   "subject": "Merge remote-tracking branch 'origin/agent-51/p93' into agent-2/p95"
+  },
+  "a8fc9f2a": {
+   "date": "2026-12-30T18:39:05Z",
+   "sha": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf",
+   "subject": "p93: final v2.1 ELF build evidence, artifact verifier PASS 161/161, live v2.1 verifier + 9 tests"
+  },
+  "a900566a": {
+   "date": "2026-12-30T19:30:02Z",
+   "sha": "a900566a502579624460917ada274978ec62195b",
+   "subject": "p95: import helper a4 deterministic fail-closed final evidence refresh tool + 10 tests"
+  },
+  "origin/agent-2/p95": {
+   "date": "2027-01-01T01:17:13Z",
+   "sha": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+   "subject": "p95 owner: refresh claim reconciliation pins, truthful release_signoff/signoff docs (BLOCKED, 12/12 console PENDING), gameplay docs pins, and p95 report draft"
+  },
+  "origin/agent-51/p93": {
+   "date": "2027-01-01T01:03:51Z",
+   "sha": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+   "subject": "p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance"
+  },
+  "origin/main": {
+   "date": "2027-01-01T00:39:51Z",
+   "sha": "71fa26fe62f4ff2fd6e7493c4dd74038e96b9e97",
+   "subject": "ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion"
+  },
+  "refs/tags/ps4-fake-pkg-v2.1": {
+   "date": "2027-01-01T00:59:59Z",
+   "sha": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+   "subject": "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report"
+  }
+ },
+ "schema": "dgps4.p95.agent13.topology/1",
+ "tool": "tools/ps4/p95/agent13/audit_topology_agent13.py",
+ "tree_presence": {
+  "393df311": {
+   "analysis/release_gate/final/components.json": true,
+   "analysis/release_gate/final/evidence_manifest.json": true,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": true,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": true,
+   "tools/ci/release_truth_gate.py": true,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": true,
+   "tools/ps4/release_gate/release_gate.py": true,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "4bf6eace": {
+   "analysis/release_gate/final/components.json": true,
+   "analysis/release_gate/final/evidence_manifest.json": true,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": true,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": true,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": true,
+   "tools/ci/release_truth_gate.py": true,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": true,
+   "tools/ps4/release_gate/release_gate.py": true,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "5ad3c14a": {
+   "analysis/release_gate/final/components.json": true,
+   "analysis/release_gate/final/evidence_manifest.json": true,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": true,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": true,
+   "tools/ci/release_truth_gate.py": true,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": true,
+   "tools/ps4/release_gate/release_gate.py": true,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "7ffbe084": {
+   "analysis/release_gate/final/components.json": true,
+   "analysis/release_gate/final/evidence_manifest.json": true,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": true,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": true,
+   "tools/ci/release_truth_gate.py": true,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": false,
+   "tools/ps4/release_gate/release_gate.py": true,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "a8fc9f2a": {
+   "analysis/release_gate/final/components.json": false,
+   "analysis/release_gate/final/evidence_manifest.json": false,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": false,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": false,
+   "tools/ci/release_truth_gate.py": false,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": false,
+   "tools/ps4/release_gate/release_gate.py": false,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "a900566a": {
+   "analysis/release_gate/final/components.json": true,
+   "analysis/release_gate/final/evidence_manifest.json": true,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": true,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": true,
+   "tools/ci/release_truth_gate.py": true,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": true,
+   "tools/ps4/release_gate/release_gate.py": true,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "origin/agent-2/p95": {
+   "analysis/release_gate/final/components.json": true,
+   "analysis/release_gate/final/evidence_manifest.json": true,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": true,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": true,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": true,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": true,
+   "tools/ci/release_truth_gate.py": true,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": true,
+   "tools/ps4/release_gate/release_gate.py": true,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "origin/agent-51/p93": {
+   "analysis/release_gate/final/components.json": false,
+   "analysis/release_gate/final/evidence_manifest.json": false,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": false,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": false,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": true,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": false,
+   "tools/ci/release_truth_gate.py": false,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": false,
+   "tools/ps4/release_gate/release_gate.py": false,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  },
+  "origin/main": {
+   "analysis/release_gate/final/components.json": false,
+   "analysis/release_gate/final/evidence_manifest.json": false,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": false,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": false,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": false,
+   "reports/evidence/p93/release_metadata/build-info.txt": false,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": false,
+   "reports/tasks/p93.md": false,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": false,
+   "tools/ci/release_truth_gate.py": false,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": false,
+   "tools/ps4/release_gate/release_gate.py": false,
+   "tools/ps4/release_gate/verify_p30_release.py": false
+  },
+  "refs/tags/ps4-fake-pkg-v2.1": {
+   "analysis/release_gate/final/components.json": false,
+   "analysis/release_gate/final/evidence_manifest.json": false,
+   "analysis/release_gate/final/final_verdict.json": false,
+   "analysis/release_gate/final/host_build_ctest.json": false,
+   "analysis/release_gate/final/refresh_run_agent4.json": false,
+   "analysis/video/prepared_movies_manifest.json": true,
+   "reports/evidence/p93/final_elf_build_info.json": false,
+   "reports/evidence/p93/release_metadata/SHA256SUMS.txt": true,
+   "reports/evidence/p93/release_metadata/build-info.txt": true,
+   "reports/evidence/p93/verify_p30_release_v21_artifact.json": true,
+   "reports/tasks/p93.md": true,
+   "reports/tasks/p95.md": false,
+   "src/gameplay/search_collection.cpp": true,
+   "src/gameplay/search_native_rules.cpp": false,
+   "src/gameplay/search_native_rules.h": false,
+   "tests/gameplay/p16_agent6_search_parity_probe.cpp": false,
+   "tests/gameplay/test_p16_agent20_search_native_overflow.cpp": false,
+   "tools/ci/check_wave5_no_placeholders.py": false,
+   "tools/ci/release_truth_gate.py": false,
+   "tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py": false,
+   "tools/ps4/release_gate/release_gate.py": false,
+   "tools/ps4/release_gate/verify_p30_release.py": true
+  }
+ }
+}

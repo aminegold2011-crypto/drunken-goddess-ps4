@@ -1,0 +1,29 @@
+tag 35e15dee (35e15deebadc) vs build source 5ad3c14a (5ad3c14af199)
+files: tag=1588 build_source=2821 only_tag=22 only_build_source=1255 changed_common=235
+src: tag=520 build_source=680 only_build_source=163 changed=128
+shortstat tag->build_source: 1512 files changed, 1795203 insertions(+), 19824 deletions(-)
+key files:
+  src/playthrough/playthrough.cpp: tag=- build=Y same=None
+  src/playthrough/CMakeLists.txt: tag=- build=Y same=None
+  src/gameplay/search_collection.cpp: tag=Y build=Y same=False
+  src/gameplay/search_native_rules.h: tag=- build=- same=None
+  src/gameplay/search_native_rules.cpp: tag=- build=- same=None
+  src/gameplay/fam_runtime.cpp: tag=Y build=Y same=False
+  src/gameplay/fam_skill_runtime.cpp: tag=- build=Y same=None
+  src/gameplay/p87_agent43_level_cost.cpp: tag=- build=- same=None
+  src/gameplay/p87_agent43_level_cost.h: tag=- build=- same=None
+  src/ui/font_atlas.cpp: tag=- build=- same=None
+  src/render/renderer_gnm.cpp: tag=- build=- same=None
+  src/ps4_app/ps4_entry.cpp: tag=Y build=Y same=False
+  src/boot_harness/boot_harness.cpp: tag=- build=Y same=None
+  tools/ps4/release_gate/release_gate.py: tag=- build=Y same=None
+  tools/ps4/release_gate/p95_refresh_final_evidence_agent4.py: tag=- build=Y same=None
+  tools/ps4/release_gate/verify_p30_release.py: tag=Y build=Y same=False
+  tools/ci/release_truth_gate.py: tag=- build=Y same=None
+  tools/ci/check_wave5_no_placeholders.py: tag=- build=Y same=None
+  analysis/release_gate/final/components.json: tag=- build=Y same=None
+  analysis/release_gate/final/final_verdict.json: tag=- build=- same=None
+  analysis/video/prepared_movies_manifest.json: tag=Y build=Y same=True
+  reports/tasks/p93.md: tag=Y build=- same=None
+  reports/tasks/p95.md: tag=- build=- same=None
+only-in-build-source src sample: src/boot_harness/CMakeLists.txt, src/boot_harness/boot_harness.cpp, src/boot_harness/boot_harness.h, src/boot_harness/harness_main.cpp, src/boot_harness/scenarios.cpp, src/boot_harness/trace_json.cpp, src/boot_harness/trace_json.h, src/event_runtime/include/dg/event_runtime/trace_harness.hpp, src/event_runtime/src/trace_harness.cpp, src/event_runtime/tools/eventscript_harness_cli.cpp, src/gameplay/fam_skill_runtime.cpp, src/gameplay/fam_skill_runtime.h, src/gameplay/fam_skill_runtime_data.inc, src/gameplay/game_menu_flow.cpp, src/gameplay/game_menu_flow.h, src/gameplay/native_script_effects.cpp, src/gameplay/native_script_effects.h, src/gameplay/native_script_effects_data.inc, src/gameplay/p16_agent12_fam_levels_data.inc, src/gameplay/p16_agent12_fam_session.cpp, src/gameplay/p16_agent12_fam_session.h, src/gameplay/p16_agent37_fam_session.cpp, src/gameplay/p16_agent37_fam_session.h, src/gameplay/p16_agent39_level_data.cpp, src/gameplay/p16_agent39_level_data.h, src/gameplay/p87_agent43_fam_level_state.cpp, src/gameplay/p87_agent43_fam_level_state.h, src/gameplay/scoring_recovered.cpp, src/gameplay/scoring_recovered.h, src/gameplay/scoring_recovered_data.inc, src/gameplay/scoring_vector_runner.cpp, src/gameplay/scoring_vector_runner.h, src/gameplay/search_native_placement.cpp, src/gameplay/search_native_placement.h, src/host_av/CMakeLists.txt, src/host_av/host_av_cli.cpp, src/host_av/host_av_player.cpp, src/host_av/host_av_player.h, src/host_av/host_movie_audio.cpp, src/host_av/host_movie_audio.h

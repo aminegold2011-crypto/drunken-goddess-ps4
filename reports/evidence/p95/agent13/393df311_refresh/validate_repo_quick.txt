@@ -1,0 +1,252 @@
+$ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe validate_repo.py --quick --json-out validate_repo_quick.json
+validate_repo: root=. python=3.12.10 mode=quick checks=45
+
+[PASS] py-compile                     436 Python files compiled (5.66s)
+[FAIL] json-files                     1 JSON/JSONL error(s) (1.59s)
+    | analysis/parity/p89_live_capture_a34/run_config.json: JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+[PASS] markdown-reports               190 task reports + 123 helper reports passed gate (>= 900/400 B, required headings, no unchecked boxes) (0.12s)
+[SKIP] workflow-validator             PyYAML not installed (pip install pyyaml to enable scripts/ps4/ci/validate-workflow.py) (0.00s)
+[PASS] ps-scripts-pwsh                9 scripts parsed, agent-kit compiles, board tasks: 247 (0.83s)
+[PASS] ps-scripts-winps51             9 scripts parsed (0.63s)
+[FAIL] asset-pipeline-gate            exit 1 (18.65s)
+    | [FAIL] metadata: 1 metadata error(s) across 22 fragment(s), 2788 entries, 3 manifest(s)
+    |     analysis/parity/p89_live_capture_a34/run_config.json: cannot parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+    | [PASS] determinism.generated: 7 generated fragments -> 2 builds byte-identical (manifest 3ff11ec8579de5a4..., 6888 B, 14 entries, 9 packs, 1 loose, 4 zlib, 10 files compared, 9 packs repacked identically)
+    | [PASS] determinism.committed: 8 committed fixture fragments -> 2 builds byte-identical (manifest 1fbea4a1f0556fc9..., 6603 B, 13 entries, 9 packs, 1 loose, 3 zlib, 10 files compared, 9 packs repacked identically)
+    | [SKIP] dgpack-cpp-crosscheck: disabled by --no-cpp
+    | [PASS] x-compiler-selftests: 5 selftest(s) passed: tests/assets/test_convert_audio.py, tests/assets/test_convert_flipbooks.py, tests/assets/test_convert_fonts.py, tests/assets/test_convert_models.py, tests/assets/test_convert_textures.py
+    | ASSET-PIPELINE-GATE: FAIL subchecks=5 failed=1 skipped=1 elapsed=18.49s
+[FAIL] asset-pipeline-unittest        exit 1 (1.93s)
+    | test_expected_min_align_policy (__main__.GateMetadataTests.test_expected_min_align_policy) ... ok
+    | test_generated_fixtures_validate_and_cover_types (__main__.GateMetadataTests.test_generated_fixtures_validate_and_cover_types) ... ok
+    | test_metadata_gate_rejects_bad_and_malformed (__main__.GateMetadataTests.test_metadata_gate_rejects_bad_and_malformed) ... ok
+    | test_rejects_bad_meta (__main__.GateMetadataTests.test_rejects_bad_meta) ... ok
+    | test_rejects_bad_path_and_unknown_field (__main__.GateMetadataTests.test_rejects_bad_path_and_unknown_field) ... ok
+    | test_rejects_loose_non_video (__main__.GateMetadataTests.test_rejects_loose_non_video) ... ok
+    | test_rejects_stream_without_chunk_size_and_zlib (__main__.GateMetadataTests.test_rejects_stream_without_chunk_size_and_zlib) ... ok
+    | test_rejects_zlib_resident_and_gpu_direct_non_texture (__main__.GateMetadataTests.test_rejects_zlib_resident_and_gpu_direct_non_texture) ... ok
+    | test_x_compiler_selftest_discovery (__main__.GateMetadataTests.test_x_compiler_selftest_discovery) ... ok
+    | 
+    | ======================================================================
+    | FAIL: test_committed_metadata_gate_passes (__main__.GateMetadataTests.test_committed_metadata_gate_passes)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File ".\tests\assets\test_check_asset_pipeline.py", line 45, in test_committed_metadata_gate_passes
+    |     self.assertEqual(result.status, "PASS", result.logs)
+    | AssertionError: 'FAIL' != 'PASS'
+    | - FAIL
+    | + PASS
+    |  : ['analysis/parity/p89_live_capture_a34/run_config.json: cannot parse JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)']
+    | 
+    | ----------------------------------------------------------------------
+    | Ran 14 tests in 1.792s
+    | 
+    | FAILED (failures=1)
+[PASS] bar-state-machine-validate     checks=870 failures=0 vectors=46/46 cites=153 anchors=30 scripts=29 commands=774 (0.13s)
+[PASS] bar-state-machine-unittest     32 tests OK (0.20s)
+[PASS] build-manifest-unittest        18 tests OK (13.75s)
+[PASS] build-game-bundle-unittest     8 tests OK (16.67s)
+[PASS] release-split-unittest         17 tests OK (3.31s)
+[PASS] bundle-reference-unittest      15 tests OK (8.56s)
+[PASS] dgpack-unittest                9 tests OK (1.37s)
+[PASS] dgpack-fixture-check           FIXTURE CHECK OK dir=tests/fixtures/dgpack entries=13 semantic_match=True exact_pack_bytes_equal=True (0.67s)
+[PASS] dgpack-verify-fixture          OK tests/fixtures/dgpack/sample.dgpack entries=13 stored=2 zlib=11 raw_bytes=84173 stored_bytes=15529 padding_bytes=99 total_size=16607 s... (0.10s)
+[PASS] manifest-builder-fixtures      dir=tests\fixtures\manifest_builder fragments=8 entries=14 binaries=10 source_json=3 files=21 bytes=16250 (0.08s)
+[FAIL] repo-hygiene-tests             exit 1 (206.08s)
+    | ======================================================================
+    | FAIL: test_cli_working_tree_clean (__main__.RepoIntegrationTests.test_cli_working_tree_clean)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File ".\tools\ci\test_audit_repo.py", line 140, in test_cli_working_tree_clean
+    |     self.assertEqual(code, 0, msg=out)
+    | AssertionError: 1 != 0 : {
+    |   "root": "C:\\dgps4-a13\\work\\p95_a13_cand",
+    |   "tree": {
+    |     "label": "working tree",
+    |     {
+    |       "kind": "ios-reference",
+    |       "path": "third_party/stb/stb_image.h",
+    |       "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+    |       "rule": "ios-platform-reference",
+    |       "line": 7888
+    |     },
+    |     {
+    |       "kind": "ios-reference",
+    |       "path": "third_party/stb/stb_image.h",
+    |       "message": "forbidden iOS-port code/reference detected (ios-platform-reference)",
+    |       "rule": "ios-platform-reference",
+    |       "line": 7893
+    |     }
+    |   ],
+    |   "history_violations": [],
+    |   "notes": [],
+    |   "passed": false
+    | }
+    | 
+    | 
+    | ----------------------------------------------------------------------
+    | Ran 22 tests in 205.931s
+    | 
+    | FAILED (failures=1)
+[FAIL] repo-hygiene-audit             exit 1 (268.50s)
+    |     },
+    |     {
+    |       "kind": "history-forbidden-artifact",
+    |       "path": "analysis/rev/captures/shots/162_search_bar_choose5.png",
+    |       "message": "forbidden artifact exists in git history: image (.png) (696379 bytes)",
+    |       "blob": "d1dc8f72bd5b"
+    |     },
+    |     {
+    |       "kind": "history-allowlist",
+    |       "path": "docs/artifacts/d05_sample_text.ppm",
+    |       "message": "allowlisted historical synthetic fixture failed verification: sha256 b2f37d8f4989f2f7caa773cbeee5bffb536b60152d388b900bff8849bc4f1aad != pinned a261806a57fe3b74091995a1f7d095eb680fe0fd7bf2bf2ea8223338a3067ed0",
+    |       "blob": "871bd2473564"
+    |     },
+    |     {
+    |       "kind": "history-allowlist",
+    |       "path": "docs/artifacts/d05_sample_text_d04.ppm",
+    |       "message": "allowlisted historical synthetic fixture failed verification: sha256 17cf16205ea2728319b5d4c909ad06a2aaee579e2f363fd61ee2382e83ec6534 != pinned a0c6bf6f6bd2788a83c437b383fa539286107eebdbb3e6cfc87578609517fdf9",
+    |       "blob": "2a2155312861"
+    |     }
+    |   ],
+    |   "notes": [
+    |     "shallow clone detected; history scan covers only locally available commits"
+    |   ],
+    |   "passed": false
+    | }
+[PASS] asset-manifest-selftest        20 checks: RESULT: ALL PASS (0.16s)
+[PASS] asset-manifest-example         schema=dg.asset-manifest/1, 3 packs, 11 entries, 5242880 bytes, validator=builtin-only (0.07s)
+[PASS] audio-nid-verify               23 curated, 71/71 shadPS4, 10/10 fpPS4 NIDs matched (0.03s)
+[PASS] iostore-utoc-selftest          SELFTEST OK (0.07s)
+[PASS] decompress-probe-selftest      self-test: passed=22 failed=0 blake3_backend=pure-python (0.36s)
+[PASS] input-manifest-unittest        6 tests OK (1 skipped) (0.13s)
+[FAIL] ui-recovery-validate           exit 1 (1.52s)
+    | PASS packages-101: map=101 index=101
+    | PASS nodes-1028: total=1028 unique=1028
+    | PASS node-trees-consistent: 101 package trees consistent
+    | PASS layout-sha256: 101 layout digests match
+    | PASS package-index-complete: index=101 map=101
+    | PASS screens-18: screens=18
+    | PASS flows-37: flows=37
+    | PASS bundle-groups-17: groups=17
+    | PASS screen-flow-consistency: 18 screens / 37 flows / 17 groups consistent
+    | PASS golden-consistent: golden matches flow groups and map counts
+    | PASS text-resolution: 279 static sites + 35 runtime keys resolved
+    | PASS navigation-rules: 14 owners / 22 configured / 34 unset / 18 edges / 5 runtime overrides
+    | PASS resolutions-register: 19 r13 (11 resolved, 1 data-only, 7 partial with gaps+probes) + 4 r17 resolved
+    | PASS remaining-unknowns: 16 explicit unknowns with next probes
+    | PASS native-evidence: r17/native evidence blocks present with recovered addresses
+    | PASS native-functions: 123 classes / 497 functions indexed
+    | PASS umg-bytecode-lift: packages=101 functions=451 expressions=4616
+    | PASS urls-and-datasets: 4 external URLs and 9 external datasets bound
+    | PASS widget-asset-map: 279 assets / 381 refs / 583 bindings / 435 node bindings consistent
+    | PASS asset-gaps: 6 map gaps + 3 p53 gaps + 43 non-bound assets documented with probes
+    | PASS no-absolute-host-paths: no drive-letter or home paths in JSON outputs
+    | PASS doc-complete: docs/ui/recovered_ui_flow.md 145,987 bytes, 11 sections
+    | FAIL determinism-build: MISMATCH tests/ui/goldens/screen_trees.json expected_sha256=cf3ce81b4265e93ff7811fc5d8d3109d868253cc50484c7db6282a0108b9f0b6 on_disk_sha256=abe9336b317e97569414d53ea2c69a02d5866482
+    | PASS determinism-doc: OK docs/ui/recovered_ui_flow.md bytes=145987 sha256=229e21ec7dd6c7a76dbbe861eb897aba0b3ae421c639ce1c1710eda0bbb769d0
+    | SELFTEST 32/33 checks passed FAILED=1
+[PASS] parity-trace-unittest          19 tests OK (1 skipped) (0.42s)
+[PASS] device-helper-selftest         116/116 checks passed (13.63s)
+[FAIL] parity-harness-tests           exit 1 (146.04s)
+    | ======================================================================
+    | FAIL: test_fam_binding_when_recovered_runtime_is_merged (test_p16_agent38_host.HostHookCompileTests.test_fam_binding_when_recovered_runtime_is_merged)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File ".\tests\parity\test_p16_agent38_host.py", line 429, in test_fam_binding_when_recovered_runtime_is_merged
+    |     self.assertEqual(rc, 0, err)
+    | AssertionError: 1 != 0 :
+    | 
+    | ======================================================================
+    | FAIL: test_replays_execute_byte_identically_to_goldens (test_p16_agent38_parity.ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File ".\tests\parity\test_p16_agent38_parity.py", line 215, in test_replays_execute_byte_identically_to_goldens
+    |     self.assertEqual(parity_schema.trace_sha256(records), entry["sha256"])
+    | AssertionError: '159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d' != '0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96'
+    | - 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
+    | + 0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96
+    | 
+    | ======================================================================
+    | FAIL: test_separate_manifest_gate_passes_with_documented_coverage_gaps (test_p16_agent38_parity.ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File ".\tests\parity\test_p16_agent38_parity.py", line 243, in test_separate_manifest_gate_passes_with_documented_coverage_gaps
+    |     self.assertEqual(rc, 0, err)
+    | AssertionError: 1 != 0 :
+    | 
+    | ======================================================================
+    | FAIL: test_write_corpus_regenerates_committed_files_byte_for_byte (test_p16_agent38_parity.ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte)
+    | ----------------------------------------------------------------------
+    | Traceback (most recent call last):
+    |   File ".\tests\parity\test_p16_agent38_parity.py", line 280, in test_write_corpus_regenerates_committed_files_byte_for_byte
+    |     self.assertEqual(proc.returncode, 0, proc.stderr)
+    | AssertionError: 1 != 0 : Traceback (most recent call last):
+    |   File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-l1zg1z0d\tools\parity\p16_agent38_emit.py", line 2202, in <module>
+    |     sys.exit(main())
+    |              ^^^^^^
+    |   File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-l1zg1z0d\tools\parity\p16_agent38_emit.py", line 2167, in main
+    |     result = write_corpus(repo_root)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-l1zg1z0d\tools\parity\p16_agent38_emit.py", line 2053, in write_corpus
+    |     records = build_trace(provisional, repo_root)
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-l1zg1z0d\tools\parity\p16_agent38_emit.py", line 1939, in build_trace
+    |     counters = meta["builder"](builder, model)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-l1zg1z0d\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow
+    |     "coins": advanced_ch["coins"],
+    |              ~~~~~~~~~~~^^^^^^^^^
+    | KeyError: 'coins'
+    | 
+    | 
+    | ----------------------------------------------------------------------
+    | Ran 309 tests in 145.498s
+    | 
+    | FAILED (failures=4, skipped=4)
+[PASS] parity-gate                    PASS total=9 gate_passed=6 gate_failed=0 loaded_only=3 sources={'original': 3, 'synthetic': 6}, coverage_ok=True (0.12s)
+[PASS] placeholder-scan-tests         35 tests OK (0.33s)
+[FAIL] placeholder-gate               exit 1 (4.28s)
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::board_play_rate; reference fallback is 1.0.",
+    |   STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='hypothesis' | "BP_ChobiCommand_AddCoinBattleWin_C and HideCoinUI_C graphs are generic unknowns; draw/lose consequences hypothesis H10.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::level_advance; reference checks required keys, script approval and RequiredLevelWinCount.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::resolve_retry_text; reference uses the supplied override key else SYS_05BTN_TTL_000.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::format_signed_number; reference uses +N / -N for signed text and +N for positive coin delta.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | "Isolated behind ScoringHooks::trick_rank_thresholds and ScoringHooks::trick_rank; default exposes table-derived thresholds.",
+    |   STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room scoring, difficulty and
+    |   STALE [GAME-HYPOTHESIS] GAME-HYPOTHESIS [GAME-01,GAME-02,SCORE-01,EVT-03] match='Confidence::Low' | // * Confidence::Low/Blocked - hypothesis or untraced native method, always
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // isolated behind ScoringHooks and listed in unresolved_mechanics().
+    |   STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "SearchState carries search_active/suspended_search/search_resumed; RuleHooks::can_resume_search can override CanResumeSearch.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "Caller supplies trace_hit/occluded/side_ok/front_ok per candidate; RuleHooks::front_facing_ok replaces the facing rule.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | "Reference policy advances 5/10 rounds, deducts 400/800 coins and fails when coins are insufficient; RuleHooks::challenge_advance replaces it.",
+    |   STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | {"U16", "Unresolved Base FText placeholders",
+    |   STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | "Bar glass label Base:c4ca4238a0b923820dcc509a6f75849b and BP_InteractObjectReward CDO action text are placeholders without text-table entries.",
+    |   STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | "Check original localization tables at runtime; supply clean-room fallback labels if placeholders are intentional.",
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='RuleHooks' | // advertised coins, replaceable through RuleHooks::challenge_advance.
+    |   STALE [GAME-CLEANROOM-MARKER] GAME-CLEANROOM-MARKER [GAME-01,GAME-02,GAME-03] match='clean-room' | // Drunken Goddess Reflux PS4 port - clean-room search-mode and collection
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='unresolved_mechanics' | // unresolved_mechanics() and replaceable via RuleHooks).
+    |   STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | std::string_view unresolved_glass_label; // Base FText placeholder token from b10
+    |   STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | catalog.limitations = {"BlueprintGeneratedClass Kismet bytecode was not disassembled; only class defaults, component defaults, function names, imports and the referenced Chobi script assets are extracted.", "CBS_Command_Co
+    |   STALE [GAME-RULEHOOK] GAME-RULEHOOK [GAME-01,GAME-02,SEARCH-01,SCORE-01,SEARCH-03] match='ScoringHooks' | // precedence with the existing ScoringHooks kept as overrides. Non-result
+    |   STALE [PH-GENERIC-PLACEHOLDER] PH-GENERIC-PLACEHOLDER match='placeholder' | // "+28" placeholder. `hooks.deck_bonus_result` / `hooks.format_signed_number`
+    |   ERROR: --strict-stale is set; refresh the baseline
+    | placeholder gate: FAIL
+[SKIP] steaminput-manifest-check      requires originals: Config/SteamInput/game_actions_4150720.vdf not found (set DG_ORIGINAL_CACHE or extract C:\dgps4-cache\original (python bin/ps4-fetch.py ensure)) (0.00s)
+[SKIP] iostore-package-index-verify   requires originals: PUKEY_GODDESS_SHOT_TRICK/Content/Paks/*.utoc/.ucas not found (set DG_ORIGINAL_CACHE or extract C:\dgps4-cache\original (python bin/ps4-fetch.py ensure)) (0.00s)
+[SKIP] pak-legacy-parse               requires originals: PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.pak not found (set DG_ORIGINAL_CACHE or extract C:\dgps4-cache\original (python bin/ps4-fetch.py ensure)) (0.00s)
+[SKIP] video-extract-verify           requires originals: extracted video cache (C:\dgps4-cache\analysis\video or $DGPS4_CACHE/analysis/video) not found (0.00s)
+[SKIP] video-repak-crosscheck         repak module not installed (pip install repak) (0.00s)
+[SKIP] opengnm-evaluate               third-party OpenGNM clones not found (set DG_THIRD_PARTY_DIR or clone into C:\dgps4-cache\third_party) (0.00s)
+[SKIP] cpp-top-level-tests            skipped (--quick) (0.00s)
+[SKIP] cpp-top-level-tests-cxx17      skipped (--quick) (0.00s)
+[SKIP] cpp-audio-tests                skipped (--quick) (0.00s)
+[SKIP] cpp-video-tests                skipped (--quick) (0.00s)
+[SKIP] cpp-save-tests                 skipped (--quick) (0.00s)
+[SKIP] cpp-input-tests                skipped (--quick) (0.00s)
+
+Summary: 24 passed, 8 failed, 13 skipped (45 checks, 716.0s)
+JSON report: .\analysis\release_gate\final.refresh_staging\validate_repo_quick.json
+RESULT: FAIL
+
+[exit_code=1]
