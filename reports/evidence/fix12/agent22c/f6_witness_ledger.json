@@ -1861,8 +1861,8 @@
     "ctest_output": {
       "path": "reports/evidence/fix12/agent22c/f6_witness_ctest.txt",
       "exists": true,
-      "bytes": 5556,
-      "sha256": "2cad39ab039ca7230266e52c39f7861103efcff49dff016f83a68c6df862b4f0"
+      "bytes": 5451,
+      "sha256": "e02c0693e28ab1866c9255a002408d3fb8d9fe909627ea1d72cd632d77d10faf"
     },
     "checked": true,
     "notes": "C++ sweeps 64 base rows (32 flags x has_gi) through rec_scoring, scoring_ui duplicate and SessionContext default policy, plus the challenge_choice_only forcing, 210 raw-byte rows and precedence edges."
@@ -1961,8 +1961,8 @@
     {
       "path": "tests/gameplay/test_main_game_session_results.cpp",
       "exists": true,
-      "bytes": 128636,
-      "sha256": "e75eb061287cfc6f3a56a3e5f9c16ad85872befbbc3c8f253aa517037e73f215"
+      "bytes": 130150,
+      "sha256": "0a82fef285db899547a6b419346a87a3e1d2c873732b14fd42315131c67be57a"
     },
     {
       "path": "tests/playthrough/test_playthrough.cpp",

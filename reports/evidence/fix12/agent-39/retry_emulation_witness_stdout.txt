@@ -1,0 +1,16 @@
+exe: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe (151393064 B, sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)
+pdata impl: {'begin_va': '0x144e65a70', 'end_va': '0x144e65be6', 'unwind_va': '0x1481efe1c'}
+pdata challenge: {'begin_va': '0x144e0c370', 'end_va': '0x144e0c39b', 'unwind_va': '0x148175954'}
+pdata thunk: {'begin_va': '0x144d208e0', 'end_va': '0x144d2095a', 'unwind_va': '0x148175e24'}
+pdata demo_flag: None
+anchors: 19/19
+related anchors: 18/18
+literals: From=Continue? From=NewGame?
+shipping demo flag: 32c0c3
+challenge_check emulation: 12/12
+emulation witness rows: 384 mismatches: 0 counts: {"": 33, "From=Continue?": 56, "From=NewGame?": 295} steps[min,max]: 47 94
+raw argument masking rows: 24 mismatches: 0
+agent22 crosscheck: {"a22_counts": {"": 11, "From=Continue?": 4, "From=NewGame?": 17}, "a22_extra_cases": 13, "emulated_vs_a22_rows_matched": 32, "file": "reports/evidence/fix12/agent22/retry_open_level_options_probe.json", "mismatches": [], "rows_checked": 32, "rows_matched": 32, "status": "checked"}
+u16 vectors: 15 / 15
+canonical_sha256: 4da3f7a7f8ac6564ea3918e9ea4c78e6563643c03ff2967f3854a1f6324940f7
+VERDICT: PASS

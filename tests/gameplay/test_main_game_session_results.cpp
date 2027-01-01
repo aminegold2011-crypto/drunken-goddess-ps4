@@ -1674,6 +1674,35 @@ DG_TEST(r15_progress_add_battle_xp_recovered_semantics) {
             DG_CHECK_EQ(progress.get_lp(), 0);
             DG_CHECK_EQ(progress.max_lp(), 0);
         }
+        {
+            // Reset recompute uses GetDifficulty semantics: final game level
+            // (current_game_level == Rule GameLevelCount 5) forces Hard even
+            // when the stored difficulty byte is Normal.  XP=63: Normal would
+            // reach level 3 -> row LP=1; Hard keeps level 2 -> row LP=0.
+            ProgressSnapshot snap;
+            snap.total_xp = 63;
+            snap.player_level = 3;
+            snap.lp = 2;
+            snap.max_lp = 3;
+            snap.difficulty = scoring::Difficulty::Normal;
+            snap.current_game_level = 5;
+            MemoryProgressService progress(snap);
+            progress.reset_progress_for_new_game();
+            DG_CHECK_EQ(progress.total_xp(), 63);
+            DG_CHECK_EQ(progress.player_level(), 2);
+            DG_CHECK_EQ(progress.get_lp(), 0);
+            DG_CHECK_EQ(progress.max_lp(), 0);
+            // ResetOrTransitionCore 0x144e106f0 does not write +0x19c
+            // (current_game_level is only read at 0x144e11198).
+            DG_CHECK_EQ(progress.current_game_level(), 5);
+            // StartNewGameWithDifficulty writes only the difficulty byte
+            // (+0x254) before the same core recompute; final-level force still
+            // applies because +0x19c is unchanged.
+            progress.start_new_game_with_difficulty(scoring::Difficulty::Normal);
+            DG_CHECK_EQ(progress.player_level(), 2);
+            DG_CHECK_EQ(progress.get_lp(), 0);
+            DG_CHECK_EQ(progress.max_lp(), 0);
+        }
     }
     {
         // GameOver end-to-end: WB_GameOver calls AddBattleXP(GetRunAlcoholConsumed()).
