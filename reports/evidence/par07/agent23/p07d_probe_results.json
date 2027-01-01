@@ -1,0 +1,2846 @@
+{
+  "probe": "par07 P07-D corrupt/missing/legacy save handling",
+  "agent": "agent-23",
+  "task": "par07",
+  "candidate": {
+    "path": "C:\\dgps4-a23\\work\\par07_a23\\cand",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+    "subject": "p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)"
+  },
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "exists": true,
+    "size": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "cpp_probe_build": {
+    "exit": 0,
+    "cmd": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-I",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\src\\save\\include",
+      "-I",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\src\\core\\include",
+      "-I",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\src\\persistence\\include",
+      "C:\\dgps4-a23\\repo\\tools\\ps4\\par07\\agent23\\probe_cpp.cpp",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\lib\\libdg_save.a",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\lib\\libdg_persistence.a",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\lib\\libdg_platform.a",
+      "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\lib\\libdg_core.a",
+      "-o",
+      "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\bin\\probe_cpp.exe"
+    ]
+  },
+  "runtime_exe": "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+  "vectors_dir": "C:\\dgps4-a23\\work\\par07_a23\\cand\\tests\\gameplay\\save_vectors",
+  "variants": [
+    {
+      "id": "fx_savegame_default",
+      "base": "bcs_savegame_default.sav",
+      "transform": "none",
+      "size": 1763,
+      "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+      "cpp_modes": [
+        "generic",
+        "savegame",
+        "system"
+      ],
+      "expected_original": "parses generic GVAS and instantiates /Script/Bacchus.BCS_SaveGame",
+      "basis": "static-disasm+owner-probe31",
+      "evidence": "0x142890130 loader core; probe31/32 baseline accepted",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_savegame_default.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 0,
+          "properties": [],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_savegame_default.sav",
+          "mode": "savegame",
+          "ok": true,
+          "save_data_version": 0,
+          "unknown_properties": 0
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_savegame_default.sav",
+          "mode": "system",
+          "ok": false,
+          "code": "KindMismatch",
+          "message": "unexpected save game class \"/Script/Bacchus.BCS_SaveGame\" (expected \"/Script/Bacchus.BCS_SystemSaveGame\")"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fx_system_default",
+      "base": "bcs_system_default.sav",
+      "transform": "none",
+      "size": 1769,
+      "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+      "cpp_modes": [
+        "generic",
+        "system",
+        "savegame"
+      ],
+      "expected_original": "parses generic GVAS and instantiates /Script/Bacchus.BCS_SystemSaveGame",
+      "basis": "static-disasm+owner-probe31",
+      "evidence": "0x142890130; probe31 accepted SystemData",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_system_default.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SystemSaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 0,
+          "properties": [],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_system_default.sav",
+          "mode": "system",
+          "ok": true,
+          "save_data_version": 0
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_system_default.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "KindMismatch",
+          "message": "unexpected save game class \"/Script/Bacchus.BCS_SystemSaveGame\" (expected \"/Script/Bacchus.BCS_SaveGame\")"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 0,
+              "CultureName": ""
+            }
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 0,
+              "CultureName": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fx_file_version4",
+      "base": "bcs_savegame_file_version4.sav",
+      "transform": "none",
+      "size": 1763,
+      "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "FileVersion=4 takes the same >=3 branch (no upper bound) -> accepted",
+      "basis": "static-disasm+owner-probe31",
+      "evidence": "cmp [rsp+0x54],3; jl legacy at 0x1428902f1 (no >3 check); probe31 c_ver4 accepted",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_file_version4.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_file_version4.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 4,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fx_future_data_version",
+      "base": "bcs_savegame_future_data_version.sav",
+      "transform": "none",
+      "size": 1812,
+      "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+      "cpp_modes": [
+        "generic",
+        "savegame",
+        "system"
+      ],
+      "expected_original": "loader accepts generic GVAS; SaveDataVersion=4 is a property value; game-level version gate (if any) is outside 0x142890130 and unprobed",
+      "basis": "static-disasm",
+      "evidence": "0x142890130 only parses properties",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_future_data_version.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 1,
+          "properties": [
+            {
+              "name": "SaveDataVersion",
+              "type": "IntProperty",
+              "kind": "Int",
+              "unknown_type": false,
+              "int": 4
+            }
+          ],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_future_data_version.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported version 3"
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_future_data_version.sav",
+          "mode": "system",
+          "ok": false,
+          "code": "KindMismatch",
+          "message": "unexpected save game class \"/Script/Bacchus.BCS_SaveGame\" (expected \"/Script/Bacchus.BCS_SystemSaveGame\")"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 1,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 1,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+          }
+        }
+      }
+    },
+    {
+      "id": "fx_p12_file_version2",
+      "base": "p12_file_version2.sav",
+      "transform": "none",
+      "size": 44,
+      "sha256": "e15e75999d406595df3d003df87e2b352c9464d5403d6ed7735ebc645065f87c",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "FileVersion=2 enters the legacy branch at 0x142890308 (single i32 package version, fmt-2 container); this 44-byte all-zero body then fails in the legacy parser / empty class resolution (indirect reject)",
+      "basis": "static-disasm",
+      "evidence": "cmp [rsp+0x54],3; jl 0x142890308; branch reads 1 i32 then 0x1412a1690; no explicit version reject",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_p12_file_version2.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_p12_file_version2.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        }
+      }
+    },
+    {
+      "id": "fx_system_culture",
+      "base": "bcs_system_culture.sav",
+      "transform": "none",
+      "size": 1869,
+      "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "cpp_modes": [
+        "generic",
+        "system"
+      ],
+      "expected_original": "accepted; SaveDataVersion=3, CultureName=en-US",
+      "basis": "static-disasm",
+      "evidence": "0x142890130",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_system_culture.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SystemSaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 2,
+          "properties": [
+            {
+              "name": "SaveDataVersion",
+              "type": "IntProperty",
+              "kind": "Int",
+              "unknown_type": false,
+              "int": 3
+            },
+            {
+              "name": "CultureName",
+              "type": "StrProperty",
+              "kind": "Str",
+              "unknown_type": false
+            }
+          ],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\fx_system_culture.sav",
+          "mode": "system",
+          "ok": true,
+          "save_data_version": 3
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 3,
+              "CultureName": "en-US"
+            }
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 3,
+              "CultureName": "en-US"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_fv4_patched",
+      "base": "bcs_savegame_default.sav",
+      "transform": "FileVersion@0x04 -> 4 (v3 body unchanged)",
+      "size": 1763,
+      "sha256": "37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "accepted (same >=3 path; no upper bound)",
+      "basis": "static-disasm+owner-probe31",
+      "evidence": "0x1428902f1 cmp 3 / jl only; probe31 c_ver4 accepted",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv4_patched.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv4_patched.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 4,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_fv5_patched",
+      "base": "bcs_savegame_default.sav",
+      "transform": "FileVersion@0x04 -> 5 (v3 body unchanged)",
+      "size": 1763,
+      "sha256": "9d7cfa34ae8b60afabea860d1959946a60813c61cebce07b68ad5e2624e71dd4",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "accepted (same >=3 path; no upper bound)",
+      "basis": "static-disasm",
+      "evidence": "0x1428902f1 only compares against 3; no >3 path differs",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv5_patched.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 5 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv5_patched.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 5 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 5 refused by strict policy (expected 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 5 refused by strict policy (expected 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 5,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_fv2_v3layout",
+      "base": "bcs_savegame_default.sav",
+      "transform": "FileVersion@0x04 -> 2 (v3 body unchanged)",
+      "size": 1763,
+      "sha256": "fc59258cdcb469567997a763cdaf271eb20c4ec4577c09ae04647ca68d4e4ef5",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "no explicit reject: legacy branch reads ONE i32 package version instead of two, so the v3 body is misaligned by 4 bytes and later parsing fails (indirect); a true fv2 layout does not take this path",
+      "basis": "static-disasm",
+      "evidence": "0x1428902f1 jl 0x142890308 -> 0x142890319 single i32 vs 0x1412a15c0 pair",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv2_v3layout.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv2_v3layout.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_fv2_legacy_crafted",
+      "base": "synthetic legacy fv2 header",
+      "transform": "magic+FileVersion=2+single i32 package version+engine version+cvf=2+count=0+class BCS_SaveGame+None+trailer",
+      "size": 100,
+      "sha256": "9b4ecb443ad7e57ed672013d85d2f18e422a420b983c479b96ab8cefbc7d48fb",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "no version rejection at 0x1428902f1; legacy branch executes. Whether the fmt-2 custom-version container body (0x1412fb29c) matches count=0 is NOT decoded, so final accept is unproven (port refuses before reading body)",
+      "basis": "static-disasm (partial; fmt-2 body layout undecoded)",
+      "evidence": "0x142890308..0x142890379; 0x1428903ad jl only skips fv<2; 0x1412fb250 dispatch",
+      "confidence": "low",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv2_legacy_crafted.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv2_legacy_crafted.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 2 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 2 is older than the recovered v3 layout"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_fv4_low_ue",
+      "base": "bcs_savegame_default.sav",
+      "transform": "FileVersion->4, UE4Version->400, UE5Version->900",
+      "size": 1763,
+      "sha256": "aad33f69eb403975719c6c59975b20ab400e68a290f4a9ae3ee8ca8913b1d8d9",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "accepted (package versions are passed to archive via 0x1412a15c0 and vtable +0x100/+0x110; no floor check in loader)",
+      "basis": "static-disasm+owner-probe31",
+      "evidence": "0x142890301 0x1412a15c0 -> [rsp+0x58] -> vtable +0x100; probe31 accepted 523/1019",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv4_low_ue.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_fv4_low_ue.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 4,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_cvf_lowbyte3_0x103",
+      "base": "bcs_savegame_default.sav",
+      "transform": "CustomVersionFormat@0x30 -> 259 (0x00000103)",
+      "size": 1763,
+      "sha256": "656501c03a0b485854c960fa539704ed5872f40d61b761023823bbf1a94ccb3e",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "accepted by the v3 parser: loader passes only the LOW BYTE (movzx r8d, byte [rbp-0x80]) to 0x1412fb1f0; low byte 3 selects the same v3 custom-version container -> body parses normally",
+      "basis": "static-disasm",
+      "evidence": "0x142890405 movzx r8d, byte [rbp-0x80]; 0x142890412 call 0x1412fb1f0; dispatch 0x1412fb250",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_lowbyte3_0x103.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 259"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_lowbyte3_0x103.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 259"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 259 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 259 not supported (only 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 259 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 259 not supported (only 3)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_cvf_highbit_low3",
+      "base": "bcs_savegame_default.sav",
+      "transform": "CustomVersionFormat@0x30 -> -2147483645 (0x80000003)",
+      "size": 1763,
+      "sha256": "2aa49944df8ddaa5be2b9dbb73627d4931f72107e423c1b09b7762b64f8cfbd0",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "accepted: low byte 3 selects the v3 custom-version container (same as 0x103)",
+      "basis": "static-disasm",
+      "evidence": "0x142890405 movzx r8d, byte [rbp-0x80]; 0x142890412 call 0x1412fb1f0; dispatch 0x1412fb250",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_highbit_low3.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat -2147483645"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_highbit_low3.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat -2147483645"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat -2147483645 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat -2147483645 not supported (only 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat -2147483645 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat -2147483645 not supported (only 3)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_cvf_1",
+      "base": "bcs_savegame_default.sav",
+      "transform": "CustomVersionFormat@0x30 -> 1 (0x00000001)",
+      "size": 1763,
+      "sha256": "97a9fe17c3f52d1d72dc0d8d1845231bb8ef05e6d641d863fe382424c7887078",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "no reject: low byte 1 selects the fmt-1 container parser (0x1412fb3d8); final result depends on fmt-1 body layout (not decoded)",
+      "basis": "static-disasm",
+      "evidence": "0x142890405 movzx r8d, byte [rbp-0x80]; 0x142890412 call 0x1412fb1f0; dispatch 0x1412fb250",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_1.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 1"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_1.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 1"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 1 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 1 not supported (only 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 1 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 1 not supported (only 3)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_cvf_2",
+      "base": "bcs_savegame_default.sav",
+      "transform": "CustomVersionFormat@0x30 -> 2 (0x00000002)",
+      "size": 1763,
+      "sha256": "7f91464d0db2219481c652567c5c16192c5592c3e320fc75838aaaee7b651441",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "no reject: low byte 2 selects the fmt-2 container parser (0x1412fb29c); final result depends on fmt-2 body layout (not decoded)",
+      "basis": "static-disasm",
+      "evidence": "0x142890405 movzx r8d, byte [rbp-0x80]; 0x142890412 call 0x1412fb1f0; dispatch 0x1412fb250",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_2.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 2"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_2.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 2"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 2 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 2 not supported (only 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 2 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 2 not supported (only 3)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_cvf_0",
+      "base": "bcs_savegame_default.sav",
+      "transform": "CustomVersionFormat@0x30 -> 0 (0x00000000)",
+      "size": 1763,
+      "sha256": "492fa9bb7d2eed668b1e8a0dba01bf5dfcfe314f7154c24bc3fe6ec7f8937639",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "no reject: low byte 0 takes the 'other' branch to the fmt-2 parser (cmp edx,1; jne 0x1412fb29c); final result depends on fmt-2 body layout (not decoded)",
+      "basis": "static-disasm",
+      "evidence": "0x142890405 movzx r8d, byte [rbp-0x80]; 0x142890412 call 0x1412fb1f0; dispatch 0x1412fb250",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_0.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 0"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_cvf_0.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported CustomVersionFormat 0"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 0 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 0 not supported (only 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 0 not supported (only 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "CustomVersionFormat 0 not supported (only 3)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_badmagic",
+      "base": "bcs_savegame_default.sav",
+      "transform": "magic 'GVAS' -> 'XXXX' (header/body valid)",
+      "size": 1763,
+      "sha256": "e858058025a78c1ac886628bfdc8333623a23e0b0060379a422315c07eab4995",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "no immediate reject at 0x142890283: sets error flag and jumps to class FString read at 0x142890426 (stream at offset 4 = FileVersion 03 00 00 00 read as FString length 3 -> garbage class name -> resolve fails -> null); reject is INDIRECT via class resolution",
+      "basis": "static-disasm",
+      "evidence": "0x14289028d..0x142890299 jmp 0x142890426; 0x14289042e FString; 0x1413f7c00",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_badmagic.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "InvalidEnvelope",
+          "message": "bad GVAS magic (expected 47 56 41 53)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_badmagic.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "InvalidEnvelope",
+          "message": "bad GVAS magic (expected 47 56 41 53)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_badmagic_class_at4",
+      "base": "bcs_savegame_default.sav",
+      "transform": "magic 'XXXX' + class FString moved to offset 4 + leading byte + None + trailer (header skipped by the bad-magic jump)",
+      "size": 51,
+      "sha256": "271979cbc5249023ff85313816d0eb9acc6acb4581a2597e88bab86ba9b2fbfb",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "statically predicted ACCEPT: bad-magic path jumps to 0x142890426 with the stream at offset 4, reads the class FString placed there, resolves BCS_SaveGame, allocates and deserializes the empty property list",
+      "basis": "static-disasm (prediction; not live-validated)",
+      "evidence": "0x142890299 jmp 0x142890426; class/NewObject path 0x142890426..0x142890546",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_badmagic_class_at4.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "InvalidEnvelope",
+          "message": "bad GVAS magic (expected 47 56 41 53)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_badmagic_class_at4.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "InvalidEnvelope",
+          "message": "bad GVAS magic (expected 47 56 41 53)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "bad magic b'XXXX' (expected b'GVAS', dword 0x53415647)"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_trailing_4",
+      "base": "bcs_savegame_default.sav",
+      "transform": "4 trailing bytes after the 4-byte trailer",
+      "size": 1767,
+      "sha256": "1a150af3c81aa81b076989c3d24546a2f297dc2a813750e073f5d271c2e82ebd",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "statically predicted ACCEPT: loader has no end-of-stream check after the object serializer vtable+0xc8 call at 0x142890546; trailing bytes are never inspected",
+      "basis": "static-disasm (prediction; not live-validated)",
+      "evidence": "0x142890546 call [rax+0xc8]; no remaining-length compare before return",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_trailing_4.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "ParseError",
+          "message": "trailing bytes after GVAS trailer"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_trailing_4.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "ParseError",
+          "message": "trailing bytes after GVAS trailer"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "4 unexpected trailing bytes after 4-byte trailer"
+          },
+          "typed": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "4 unexpected trailing bytes after 4-byte trailer"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "4 unexpected trailing bytes after 4-byte trailer"
+          },
+          "typed": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "4 unexpected trailing bytes after 4-byte trailer"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_trailing_1",
+      "base": "bcs_savegame_default.sav",
+      "transform": "1 trailing zero byte",
+      "size": 1764,
+      "sha256": "242c0f3974850e07c16804a5b67a2f84c5898d8dac6fd703c1afc6cfc26f2b2e",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "same as dv_trailing_4: predicted accepted",
+      "basis": "static-disasm",
+      "evidence": "no remaining-length check after 0x142890546",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_trailing_1.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "ParseError",
+          "message": "trailing bytes after GVAS trailer"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_trailing_1.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "ParseError",
+          "message": "trailing bytes after GVAS trailer"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "1 unexpected trailing bytes after 4-byte trailer"
+          },
+          "typed": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "1 unexpected trailing bytes after 4-byte trailer"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "1 unexpected trailing bytes after 4-byte trailer"
+          },
+          "typed": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "1 unexpected trailing bytes after 4-byte trailer"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_truncated_100",
+      "base": "bcs_savegame_default.sav",
+      "transform": "truncate to 100 bytes",
+      "size": 100,
+      "sha256": "6df5e2046390992a92e1821763f3fac8357e5f41bea17beae241e87172942f76",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "reject (stream read past end while parsing custom-version table)",
+      "basis": "static-disasm",
+      "evidence": "loader reads header fields sequentially; EOF fails read",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_truncated_100.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "ParseError",
+          "message": "invalid custom version count"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_truncated_100.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "ParseError",
+          "message": "invalid custom version count"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "custom version table truncated: count 83 needs 1660 bytes, have 44"
+          },
+          "typed": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "custom version table truncated: count 83 needs 1660 bytes, have 44"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "custom version table truncated: count 83 needs 1660 bytes, have 44"
+          },
+          "typed": {
+            "ok": false,
+            "code": "PARSE_ERROR",
+            "message": "custom version table truncated: count 83 needs 1660 bytes, have 44"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_empty",
+      "base": "empty",
+      "transform": "0 bytes",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "reject (empty reader guard at loader entry)",
+      "basis": "static-disasm",
+      "evidence": "0x142890130 entry guard [rcx+8]==0",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_empty.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "InvalidEnvelope",
+          "message": "bad GVAS magic (expected 47 56 41 53)"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_empty.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "InvalidEnvelope",
+          "message": "bad GVAS magic (expected 47 56 41 53)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "file shorter than 4-byte magic"
+          },
+          "typed": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "file shorter than 4-byte magic"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "file shorter than 4-byte magic"
+          },
+          "typed": {
+            "ok": false,
+            "code": "INVALID_ENVELOPE",
+            "message": "file shorter than 4-byte magic"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_class_empty",
+      "base": "bcs_savegame_default.sav",
+      "transform": "SaveGameClassName FString -> empty",
+      "size": 1734,
+      "sha256": "49308c60e2cadf90deffe096ec5fd1ff4deae66a75b15b232b9cf42c87b6e81b",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "reject: ReadFString returns empty class name; 0x1413f7c00 resolve fails -> null (log path 0x142890475..)",
+      "basis": "static-disasm",
+      "evidence": "0x142890426..0x142890473",
+      "confidence": "high",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_class_empty.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "ParseError",
+          "message": "empty save game class name"
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_class_empty.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "ParseError",
+          "message": "empty save game class name"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "KIND_MISMATCH",
+            "message": "unrecognized save class ''; expected one of /Script/Bacchus.BCS_GameUserSettings, /Script/Bacchus.BCS_SaveGame, /Script/Bacchus.BCS_SystemSaveGame"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "KIND_MISMATCH",
+            "message": "unrecognized save class ''; expected one of /Script/Bacchus.BCS_GameUserSettings, /Script/Bacchus.BCS_SaveGame, /Script/Bacchus.BCS_SystemSaveGame"
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_system_via_savegame_loader",
+      "base": "bcs_system_default.sav",
+      "transform": "file declares /Script/Bacchus.BCS_SystemSaveGame, passed to savegame loader",
+      "size": 1769,
+      "sha256": "4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a",
+      "cpp_modes": [
+        "generic",
+        "savegame"
+      ],
+      "expected_original": "loader instantiates the class named in the file (BCS_SystemSaveGame); a caller-side cast/expectation is outside 0x142890130 (not inspected)",
+      "basis": "static-disasm",
+      "evidence": "0x142890433..0x1428904f2 class resolve + NewObject",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_system_via_savegame_loader.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SystemSaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 0,
+          "properties": [],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_system_via_savegame_loader.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "KindMismatch",
+          "message": "unexpected save game class \"/Script/Bacchus.BCS_SystemSaveGame\" (expected \"/Script/Bacchus.BCS_SaveGame\")"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 0,
+              "CultureName": ""
+            }
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 0,
+              "CultureName": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_savegame_via_system_loader",
+      "base": "bcs_savegame_default.sav",
+      "transform": "file declares BCS_SaveGame, passed to system loader",
+      "size": 1763,
+      "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2",
+      "cpp_modes": [
+        "generic",
+        "system"
+      ],
+      "expected_original": "same: loader instantiates BCS_SaveGame; caller-side cast not inspected",
+      "basis": "static-disasm",
+      "evidence": "class resolve 0x1413f7c00",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_savegame_via_system_loader.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 0,
+          "properties": [],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_savegame_via_system_loader.sav",
+          "mode": "system",
+          "ok": false,
+          "code": "KindMismatch",
+          "message": "unexpected save game class \"/Script/Bacchus.BCS_SaveGame\" (expected \"/Script/Bacchus.BCS_SystemSaveGame\")"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 0,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SaveGame",
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "values": {
+              "SaveDataVersion": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dv_future_via_system_loader",
+      "base": "bcs_savegame_future_data_version.sav",
+      "transform": "BCS_SaveGame file with SaveDataVersion=4 passed to system loader",
+      "size": 1812,
+      "sha256": "908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343",
+      "cpp_modes": [
+        "generic",
+        "savegame",
+        "system"
+      ],
+      "expected_original": "loader accepts the GVAS body (class BCS_SaveGame); caller-side class and SaveDataVersion checks are outside the loader",
+      "basis": "static-disasm",
+      "evidence": "0x142890130 parses properties only",
+      "confidence": "medium",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_future_via_system_loader.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 1,
+          "properties": [
+            {
+              "name": "SaveDataVersion",
+              "type": "IntProperty",
+              "kind": "Int",
+              "unknown_type": false,
+              "int": 4
+            }
+          ],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "savegame": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_future_via_system_loader.sav",
+          "mode": "savegame",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported version 3"
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\dv_future_via_system_loader.sav",
+          "mode": "system",
+          "ok": false,
+          "code": "KindMismatch",
+          "message": "unexpected save game class \"/Script/Bacchus.BCS_SaveGame\" (expected \"/Script/Bacchus.BCS_SystemSaveGame\")"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 1,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 1,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "BCS_SaveGame.SaveDataVersion 4 is newer than supported 3"
+          }
+        }
+      }
+    }
+  ],
+  "crafted_system": [
+    {
+      "id": "crafted_system_ja",
+      "size": 1866,
+      "sha256": "9820d1ca5f415be56f1944cc54fed2b218f5b6dae189304fa651dba6027a68c7",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\crafted_system_ja.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SystemSaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 2,
+          "properties": [
+            {
+              "name": "SaveDataVersion",
+              "type": "IntProperty",
+              "kind": "Int",
+              "unknown_type": false,
+              "int": 3
+            },
+            {
+              "name": "CultureName",
+              "type": "StrProperty",
+              "kind": "Str",
+              "unknown_type": false
+            }
+          ],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\crafted_system_ja.sav",
+          "mode": "system",
+          "ok": true,
+          "save_data_version": 3
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 3,
+              "CultureName": "ja"
+            }
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 3,
+              "CultureName": "ja"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "crafted_system_sdv4",
+      "size": 1869,
+      "sha256": "ea38229a36f7a0632680d8fea54b466037b2c55866d159706d70933334d073b6",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\crafted_system_sdv4.sav",
+          "mode": "generic",
+          "ok": true,
+          "class": "/Script/Bacchus.BCS_SystemSaveGame",
+          "file_version": 3,
+          "ue4_version": 522,
+          "ue5_version": 1018,
+          "custom_version_format": 3,
+          "custom_version_count": 83,
+          "property_count": 2,
+          "properties": [
+            {
+              "name": "SaveDataVersion",
+              "type": "IntProperty",
+              "kind": "Int",
+              "unknown_type": false,
+              "int": 4
+            },
+            {
+              "name": "CultureName",
+              "type": "StrProperty",
+              "kind": "Str",
+              "unknown_type": false
+            }
+          ],
+          "serialize_ok": true,
+          "roundtrip": true
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\crafted_system_sdv4.sav",
+          "mode": "system",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "BCS_SystemSaveGame.SaveDataVersion 4 is newer than supported version 3"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "BCS_SystemSaveGame.SaveDataVersion 4 is newer than supported 3"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 3,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "BCS_SystemSaveGame.SaveDataVersion 4 is newer than supported 3"
+          }
+        }
+      }
+    },
+    {
+      "id": "crafted_system_fv4",
+      "size": 1869,
+      "sha256": "37175469005eb6cf3d81e817071bd41368cebcc25110c873a8347da898f8bfee",
+      "cpp": {
+        "generic": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\crafted_system_fv4.sav",
+          "mode": "generic",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        },
+        "system": {
+          "file": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\variants\\crafted_system_fv4.sav",
+          "mode": "system",
+          "ok": false,
+          "code": "UnsupportedVersion",
+          "message": "unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+        }
+      },
+      "python": {
+        "strict": {
+          "generic": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          },
+          "typed": {
+            "ok": false,
+            "code": "UNSUPPORTED_VERSION",
+            "message": "FileVersion 4 refused by strict policy (expected 3)"
+          }
+        },
+        "tolerant": {
+          "generic": {
+            "ok": true,
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "file_version": 4,
+            "custom_version_format": 3,
+            "property_count": 2,
+            "roundtrip": true
+          },
+          "typed": {
+            "ok": true,
+            "schema": "BCS_SystemSaveGame",
+            "class": "/Script/Bacchus.BCS_SystemSaveGame",
+            "values": {
+              "SaveDataVersion": 3,
+              "CultureName": "en-US"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "paths": {
+    "mode": "paths",
+    "local_appdata": "C:/Users/x/AppData/Local",
+    "host": {
+      "save_root": "C:/Users/x/AppData/Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK",
+      "settings_ini": "C:/Users/x/AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+      "legacy_save_root": "C:/Users/x/AppData/Local/../LocalLow/AllianceArts/DrunkenGoddessReflux",
+      "system_data_path": "C:/Users/x/AppData/Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/SystemData.sav",
+      "game_data_path": "C:/Users/x/AppData/Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/GameData.sav",
+      "challenge_data_path": "C:/Users/x/AppData/Local/../LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/ChallengeData.sav"
+    },
+    "ps4": {
+      "save_root": "/data/DrunkenGoddessReflux",
+      "settings_ini": "/data/DrunkenGoddessReflux/GameUserSettings.ini",
+      "legacy_save_root": "",
+      "system_data_path": "/data/DrunkenGoddessReflux/SystemData.sav",
+      "game_data_path": "/data/DrunkenGoddessReflux/GameData.sav",
+      "challenge_data_path": "/data/DrunkenGoddessReflux/ChallengeData.sav"
+    },
+    "ps4_persistence_default_root": "/data/DrunkenGoddessReflux/save",
+    "ps4_persistence_profile_path": "/data/DrunkenGoddessReflux/save/save/profile.sav",
+    "ps4_persistence_challenge_path": "/data/DrunkenGoddessReflux/save/save/challenge.sav",
+    "ps4_persistence_system_path": "/data/DrunkenGoddessReflux/save/save/system.sav",
+    "ps4_persistence_settings_path": "/data/DrunkenGoddessReflux/save/config/settings.sav",
+    "ps4_persistence_slot0_path": "/data/DrunkenGoddessReflux/save/save/slots/slot_0.sav",
+    "ps4_legacy_root": "/data/drunken-goddess-reflux",
+    "ps4_legacy_settings_path": "/data/drunken-goddess-reflux/settings.json",
+    "ps4_legacy_slot0_path": "/data/drunken-goddess-reflux/saves/slot_0.json"
+  },
+  "runtime_cases": {
+    "rt_missing": {
+      "case": "rt_missing",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--save-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_missing\\saves",
+        "--config-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_missing\\cfg",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_missing.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=gameplay final_stack=gameplay score=60 boot_error=None boot_trace_hash=4e8ffbb06986c863 audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=90b53dbbb51a7b5f921f6e82a0830a5acb96f1eb14f4709510ce97dcade96254 trace_sha256=cc7fab23776bb0f436e189a793ce6f68a8cb24d0629fdf0b6f9c9906764af80c golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "cc7fab23776bb0f436e189a793ce6f68a8cb24d0629fdf0b6f9c9906764af80c",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "gameplay",
+        "final_stack": "gameplay",
+        "score": "60",
+        "confirms": "6",
+        "cancels": "0",
+        "gameplay_ticks": "18",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "1",
+        "last_title_action": "NewGame",
+        "entered_gameplay": "1",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "gameplay_confirm",
+        "boot_phase": "Title",
+        "boot_title_reached": "1",
+        "boot_flow_persisted": "1",
+        "boot_save_writes": "2",
+        "boot_active_language": "en",
+        "boot_trace_hash": "4e8ffbb06986c863",
+        "boot_trace_entries": "41",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "1",
+        "saves": "2",
+        "system_present": "1",
+        "system_version": "3",
+        "refused_newer": "0",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "bcs:SystemData.sav",
+        "version": "3",
+        "culture": "en"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|not_found_defaults"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "cfg/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "saves/SystemData.sav",
+            "size": 1866,
+            "sha256": "4f779c2556ab23f669b610600fbe303cbce2785cd7659bbf0017f3d672686be1"
+          }
+        ]
+      },
+      "before": {
+        "exists": true,
+        "files": []
+      },
+      "dirs": {
+        "saves": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_missing\\saves",
+        "cfg": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_missing\\cfg"
+      }
+    },
+    "rt_legacy": {
+      "case": "rt_legacy",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--local-app-data",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_legacy\\AppData\\Local",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_legacy.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=gameplay final_stack=gameplay score=60 boot_error=None boot_trace_hash=4e8ffbb06986c863 audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=90b53dbbb51a7b5f921f6e82a0830a5acb96f1eb14f4709510ce97dcade96254 trace_sha256=cc7fab23776bb0f436e189a793ce6f68a8cb24d0629fdf0b6f9c9906764af80c golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "cc7fab23776bb0f436e189a793ce6f68a8cb24d0629fdf0b6f9c9906764af80c",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "gameplay",
+        "final_stack": "gameplay",
+        "score": "60",
+        "confirms": "6",
+        "cancels": "0",
+        "gameplay_ticks": "18",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "1",
+        "last_title_action": "NewGame",
+        "entered_gameplay": "1",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "gameplay_confirm",
+        "boot_phase": "Title",
+        "boot_title_reached": "1",
+        "boot_flow_persisted": "1",
+        "boot_save_writes": "2",
+        "boot_active_language": "en",
+        "boot_trace_hash": "4e8ffbb06986c863",
+        "boot_trace_entries": "41",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "1",
+        "saves": "2",
+        "system_present": "1",
+        "system_version": "3",
+        "refused_newer": "0",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "bcs:SystemData.sav",
+        "version": "3",
+        "culture": "en"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|not_found_defaults"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "AppData/LocalLow/AllianceArts/DrunkenGoddessReflux/GameData.sav",
+            "size": 2327,
+            "sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be"
+          },
+          {
+            "rel": "AppData/LocalLow/AllianceArts/DrunkenGoddessReflux/SystemData.sav",
+            "size": 1866,
+            "sha256": "9820d1ca5f415be56f1944cc54fed2b218f5b6dae189304fa651dba6027a68c7"
+          },
+          {
+            "rel": "AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/SystemData.sav",
+            "size": 1866,
+            "sha256": "4f779c2556ab23f669b610600fbe303cbce2785cd7659bbf0017f3d672686be1"
+          }
+        ]
+      },
+      "paths": {
+        "fake_local": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_legacy\\AppData\\Local",
+        "legacy_dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_legacy\\AppData\\LocalLow\\AllianceArts\\DrunkenGoddessReflux",
+        "active_dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_legacy\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK"
+      },
+      "before": {
+        "legacy": {
+          "exists": true,
+          "files": [
+            {
+              "rel": "GameData.sav",
+              "size": 2327,
+              "sha256": "1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be"
+            },
+            {
+              "rel": "SystemData.sav",
+              "size": 1866,
+              "sha256": "9820d1ca5f415be56f1944cc54fed2b218f5b6dae189304fa651dba6027a68c7"
+            }
+          ]
+        },
+        "active": {
+          "exists": false,
+          "files": []
+        }
+      }
+    },
+    "rt_control_active": {
+      "case": "rt_control_active",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--local-app-data",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_control_active\\AppData\\Local",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_control_active.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=gameplay final_stack=gameplay score=210 boot_error=None boot_trace_hash=d36751ed830752f7 audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=06256563c9d72aa207b83a1441be278b4eabff1172d62821050a85cf3c15665e trace_sha256=2d2cb9e096d8fe29976dfbe3694bd1a9004316ec5752f0ff6171b2861146ffc0 golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "2d2cb9e096d8fe29976dfbe3694bd1a9004316ec5752f0ff6171b2861146ffc0",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "gameplay",
+        "final_stack": "gameplay",
+        "score": "210",
+        "confirms": "21",
+        "cancels": "0",
+        "gameplay_ticks": "48",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "1",
+        "last_title_action": "NewGame",
+        "entered_gameplay": "1",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "gameplay_confirm",
+        "boot_phase": "Title",
+        "boot_title_reached": "1",
+        "boot_flow_persisted": "0",
+        "boot_save_writes": "0",
+        "boot_active_language": "ja",
+        "boot_trace_hash": "d36751ed830752f7",
+        "boot_trace_entries": "12",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "1",
+        "saves": "0",
+        "system_present": "1",
+        "system_version": "3",
+        "refused_newer": "0",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "-"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|ok"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "AppData/Local/PUKEY_GODDESS_SHOT_TRICK/Saved/Config/Windows/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "AppData/LocalLow/AllianceArts/PUKEY_GODDESS_SHOT_TRICK/SystemData.sav",
+            "size": 1866,
+            "sha256": "9820d1ca5f415be56f1944cc54fed2b218f5b6dae189304fa651dba6027a68c7"
+          }
+        ]
+      },
+      "paths": {
+        "fake_local": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_control_active\\AppData\\Local",
+        "active_dir": "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_control_active\\AppData\\LocalLow\\AllianceArts\\PUKEY_GODDESS_SHOT_TRICK"
+      },
+      "before": {
+        "active": {
+          "exists": true,
+          "files": [
+            {
+              "rel": "SystemData.sav",
+              "size": 1866,
+              "sha256": "9820d1ca5f415be56f1944cc54fed2b218f5b6dae189304fa651dba6027a68c7"
+            }
+          ]
+        },
+        "system_sha256": "9820d1ca5f415be56f1944cc54fed2b218f5b6dae189304fa651dba6027a68c7"
+      }
+    },
+    "rt_corrupt": {
+      "case": "rt_corrupt",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--save-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_corrupt\\saves",
+        "--config-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_corrupt\\cfg",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_corrupt.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=gameplay final_stack=gameplay score=60 boot_error=None boot_trace_hash=f6ed59e0bd09ba91 audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=90b53dbbb51a7b5f921f6e82a0830a5acb96f1eb14f4709510ce97dcade96254 trace_sha256=823405cb38c5fd2571acbb8a90de1b9c5234f97364e915abb7cb67ca789ad8af golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "823405cb38c5fd2571acbb8a90de1b9c5234f97364e915abb7cb67ca789ad8af",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "gameplay",
+        "final_stack": "gameplay",
+        "score": "60",
+        "confirms": "6",
+        "cancels": "0",
+        "gameplay_ticks": "18",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "1",
+        "last_title_action": "NewGame",
+        "entered_gameplay": "1",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "gameplay_confirm",
+        "boot_phase": "Title",
+        "boot_title_reached": "1",
+        "boot_flow_persisted": "1",
+        "boot_save_writes": "2",
+        "boot_active_language": "en",
+        "boot_trace_hash": "f6ed59e0bd09ba91",
+        "boot_trace_entries": "41",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "1",
+        "saves": "2",
+        "system_present": "1",
+        "system_version": "3",
+        "refused_newer": "0",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "bcs:SystemData.sav",
+        "version": "3",
+        "culture": "en"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|recovered_corrupt:ParseError: invalid custom version count"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "cfg/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "saves/SystemData.sav",
+            "size": 1866,
+            "sha256": "4f779c2556ab23f669b610600fbe303cbce2785cd7659bbf0017f3d672686be1"
+          }
+        ]
+      },
+      "before": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "SystemData.sav",
+            "size": 100,
+            "sha256": "6df5e2046390992a92e1821763f3fac8357e5f41bea17beae241e87172942f76"
+          }
+        ]
+      }
+    },
+    "rt_corrupt_badmagic": {
+      "case": "rt_corrupt_badmagic",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--save-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_corrupt_badmagic\\saves",
+        "--config-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_corrupt_badmagic\\cfg",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_corrupt_badmagic.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=gameplay final_stack=gameplay score=60 boot_error=None boot_trace_hash=0a402ec8924fc49b audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=90b53dbbb51a7b5f921f6e82a0830a5acb96f1eb14f4709510ce97dcade96254 trace_sha256=dfbf50da9f10977ea22e86bec67003f70a1a52a28e59be35417d1ea1969d0d54 golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "dfbf50da9f10977ea22e86bec67003f70a1a52a28e59be35417d1ea1969d0d54",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "gameplay",
+        "final_stack": "gameplay",
+        "score": "60",
+        "confirms": "6",
+        "cancels": "0",
+        "gameplay_ticks": "18",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "1",
+        "last_title_action": "NewGame",
+        "entered_gameplay": "1",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "gameplay_confirm",
+        "boot_phase": "Title",
+        "boot_title_reached": "1",
+        "boot_flow_persisted": "1",
+        "boot_save_writes": "2",
+        "boot_active_language": "en",
+        "boot_trace_hash": "0a402ec8924fc49b",
+        "boot_trace_entries": "41",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "1",
+        "saves": "2",
+        "system_present": "1",
+        "system_version": "3",
+        "refused_newer": "0",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "bcs:SystemData.sav",
+        "version": "3",
+        "culture": "en"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|recovered_corrupt:InvalidEnvelope: bad GVAS magic (expected 47 56 41 53)"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "cfg/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "saves/SystemData.sav",
+            "size": 1866,
+            "sha256": "4f779c2556ab23f669b610600fbe303cbce2785cd7659bbf0017f3d672686be1"
+          }
+        ]
+      },
+      "before": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "SystemData.sav",
+            "size": 68,
+            "sha256": "189adb6eea8763b2f364df906202a6fdd2436d1809314724252e7665e536e4db"
+          }
+        ]
+      }
+    },
+    "rt_newer_system": {
+      "case": "rt_newer_system",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--save-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_newer_system\\saves",
+        "--config-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_newer_system\\cfg",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_newer_system.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=boot_notice final_stack=boot_notice score=0 boot_error=None boot_trace_hash=ad127fb463d9fbbc audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=93c5d515416f4174eaf4f134c7d0e622bf893272498765eec63981079b6d2c9f trace_sha256=e6cc0040e8af28697f239c6d37cda3d118796b6bd9fceefc4ae4a480094a0b8d golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "e6cc0040e8af28697f239c6d37cda3d118796b6bd9fceefc4ae4a480094a0b8d",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "boot_notice",
+        "final_stack": "boot_notice",
+        "score": "0",
+        "confirms": "0",
+        "cancels": "0",
+        "gameplay_ticks": "0",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "0",
+        "last_title_action": "none",
+        "entered_gameplay": "0",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "-",
+        "boot_phase": "Notice",
+        "boot_title_reached": "0",
+        "boot_flow_persisted": "0",
+        "boot_save_writes": "0",
+        "boot_active_language": "en",
+        "boot_trace_hash": "ad127fb463d9fbbc",
+        "boot_trace_entries": "52",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "2",
+        "saves": "1",
+        "system_present": "1",
+        "system_version": "0",
+        "refused_newer": "1",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "refusing"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|recovered_corrupt:unsupported newer BCS_SystemSaveGame: UnsupportedVersion: BCS_SystemSaveGame.SaveDataVersion 4 is newer than supported version 3",
+        "boot 37|81|load_system_data|boot_checks|recovered_corrupt:unsupported newer BCS_SystemSaveGame: UnsupportedVersion: BCS_SystemSaveGame.SaveDataVersion 4 is newer than supported version 3"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "cfg/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "saves/SystemData.sav",
+            "size": 1869,
+            "sha256": "ea38229a36f7a0632680d8fea54b466037b2c55866d159706d70933334d073b6"
+          }
+        ]
+      },
+      "before": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "SystemData.sav",
+            "size": 1869,
+            "sha256": "ea38229a36f7a0632680d8fea54b466037b2c55866d159706d70933334d073b6"
+          }
+        ]
+      }
+    },
+    "rt_fv4_system": {
+      "case": "rt_fv4_system",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--save-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_fv4_system\\saves",
+        "--config-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_fv4_system\\cfg",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_fv4_system.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=boot_notice final_stack=boot_notice score=0 boot_error=None boot_trace_hash=086f9599266bb276 audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=93c5d515416f4174eaf4f134c7d0e622bf893272498765eec63981079b6d2c9f trace_sha256=4c4573a2da8f42deb7d5b6f1dcd3a8f93640be87d7212a53afe2252db166a89e golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "4c4573a2da8f42deb7d5b6f1dcd3a8f93640be87d7212a53afe2252db166a89e",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "boot_notice",
+        "final_stack": "boot_notice",
+        "score": "0",
+        "confirms": "0",
+        "cancels": "0",
+        "gameplay_ticks": "0",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "0",
+        "last_title_action": "none",
+        "entered_gameplay": "0",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "-",
+        "boot_phase": "Notice",
+        "boot_title_reached": "0",
+        "boot_flow_persisted": "0",
+        "boot_save_writes": "0",
+        "boot_active_language": "en",
+        "boot_trace_hash": "086f9599266bb276",
+        "boot_trace_entries": "52",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "2",
+        "saves": "1",
+        "system_present": "1",
+        "system_version": "0",
+        "refused_newer": "1",
+        "settings_found": "0",
+        "settings_parse_ok": "0",
+        "settings_recovered": "0",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "refusing"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|recovered_corrupt:unsupported newer BCS_SystemSaveGame: UnsupportedVersion: unsupported GVAS FileVersion 4 (host loader accepts only 3)",
+        "boot 37|81|load_system_data|boot_checks|recovered_corrupt:unsupported newer BCS_SystemSaveGame: UnsupportedVersion: unsupported GVAS FileVersion 4 (host loader accepts only 3)"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "cfg/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "saves/SystemData.sav",
+            "size": 1869,
+            "sha256": "37175469005eb6cf3d81e817071bd41368cebcc25110c873a8347da898f8bfee"
+          }
+        ]
+      },
+      "before": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "SystemData.sav",
+            "size": 1869,
+            "sha256": "37175469005eb6cf3d81e817071bd41368cebcc25110c873a8347da898f8bfee"
+          }
+        ]
+      }
+    },
+    "rt_malformed_ini": {
+      "case": "rt_malformed_ini",
+      "cmd": [
+        "C:\\dgps4-a23\\work\\par07_a23\\cand\\build-par07\\bin\\dg_runtime.exe",
+        "--save-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_malformed_ini\\saves",
+        "--config-dir",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_malformed_ini\\cfg",
+        "--script",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\boot.script",
+        "--ticks",
+        "100",
+        "--width",
+        "64",
+        "--height",
+        "36",
+        "--no-telemetry",
+        "--log-level",
+        "off",
+        "--trace",
+        "C:\\Users\\RDP\\AppData\\Local\\Temp\\opencode\\par07_a23\\run\\rt_malformed_ini.trace"
+      ],
+      "exit": 0,
+      "stdout": [
+        "dg_runtime: ticks_run=100 final_state=gameplay final_stack=gameplay score=60 boot_error=None boot_trace_hash=4e8ffbb06986c863 audio_blocks=100 audio_nonzero_blocks=0 framebuffer_sha256=90b53dbbb51a7b5f921f6e82a0830a5acb96f1eb14f4709510ce97dcade96254 trace_sha256=9db6321f292adc60b46aa5fa00a018e880785d07b1ed7a19d58f196707b8a08b golden=none"
+      ],
+      "stderr": "",
+      "trace_present": true,
+      "trace_sha256": "9db6321f292adc60b46aa5fa00a018e880785d07b1ed7a19d58f196707b8a08b",
+      "summary": {
+        "ticks_run": "100",
+        "ticks_requested": "100",
+        "quit": "0",
+        "final_state": "gameplay",
+        "final_stack": "gameplay",
+        "score": "60",
+        "confirms": "6",
+        "cancels": "0",
+        "gameplay_ticks": "18",
+        "pause_opens": "0",
+        "settings_opens": "0",
+        "title_actions": "1",
+        "last_title_action": "NewGame",
+        "entered_gameplay": "1",
+        "opened_pause": "0",
+        "opened_settings": "0",
+        "last_ui_event": "gameplay_confirm",
+        "boot_phase": "Title",
+        "boot_title_reached": "1",
+        "boot_flow_persisted": "1",
+        "boot_save_writes": "2",
+        "boot_active_language": "en",
+        "boot_trace_hash": "4e8ffbb06986c863",
+        "boot_trace_entries": "41",
+        "boot_error": "None",
+        "boot_error_detail": "-"
+      },
+      "summary_save": {
+        "kind": "disk",
+        "loads": "1",
+        "saves": "2",
+        "system_present": "1",
+        "system_version": "3",
+        "refused_newer": "0",
+        "settings_found": "1",
+        "settings_parse_ok": "0",
+        "settings_recovered": "1",
+        "settings_written": "1",
+        "settings_unknown": "0",
+        "last_detail": "bcs:SystemData.sav",
+        "version": "3",
+        "culture": "en"
+      },
+      "boot_load_lines": [
+        "boot 2|1|load_system_data|boot_checks|not_found_defaults"
+      ],
+      "files_after": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "cfg/GameUserSettings.ini",
+            "size": 464,
+            "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+          },
+          {
+            "rel": "saves/SystemData.sav",
+            "size": 1866,
+            "sha256": "4f779c2556ab23f669b610600fbe303cbce2785cd7659bbf0017f3d672686be1"
+          }
+        ]
+      },
+      "before": {
+        "exists": true,
+        "files": [
+          {
+            "rel": "GameUserSettings.ini",
+            "size": 74,
+            "sha256": "9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589"
+          }
+        ]
+      }
+    }
+  },
+  "ini_probe": {
+    "malformed_parse": {
+      "ok": false,
+      "code": "PARSE_ERROR",
+      "message": "INI line 3: malformed line 'this line has no equals sign' (expected section, key=value, comment or blank)"
+    }
+  },
+  "python_unittest": {
+    "exit": 0,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 73 tests in 0.092s",
+      "",
+      "OK"
+    ]
+  }
+}

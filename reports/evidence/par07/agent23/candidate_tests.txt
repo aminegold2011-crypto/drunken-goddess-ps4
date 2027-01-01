@@ -1,0 +1,79 @@
+== candidate: a520f1f10b4615923f5560f90e2937974afea171 p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)
+== toolchain: g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0 / cmake version 3.31.6 / python Python 3.12.10
+
+== dg_save_bcs_tests.exe
+[PASS] game_user_settings_gvas (74 checks)
+[PASS] settings_ini_roundtrip_and_typed (69 checks)
+[PASS] settings_ini_new_and_errors (82 checks)
+[PASS] enum_spellings (27 checks)
+[PASS] paths_host_ps4_and_overrides (40 checks)
+bcs_save tests: 693 checks, 0 failures
+exit=0
+
+== dg_save_tests.exe
+[PASS] ProfileSaveV1Migration
+[PASS] ChallengeSaveRoundTripAndValidation
+[PASS] SystemSaveRoundTripAndValidation
+[PASS] AchievementsSaveRoundTripAndValidation
+[PASS] PathLayoutsAndPs4Selection
+Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0
+exit=0
+
+== dg_persistence_tests.exe
+[  OK  ] boot_flow_skips_logo_but_asks_for_language
+[ RUN  ] boot_flow_honors_boot_config_default_language
+[  OK  ] boot_flow_honors_boot_config_default_language
+[ RUN  ] boot_adapter_direct_save_never_persists_language_without_flag
+[  OK  ] boot_adapter_direct_save_never_persists_language_without_flag
+Summary: 25/25 tests passed, 0 failed checks
+exit=0
+
+== dg_runtime_app_tests.exe
+[  OK  ] recovered_audio_cues_wav_assets_and_volumes
+[ RUN  ] runtime_uinav_timed_repeat_matches_recovered_timing
+[  OK  ] runtime_uinav_timed_repeat_matches_recovered_timing
+[ RUN  ] runtime_replay_record_verify_determinism_and_tamper
+[  OK  ] runtime_replay_record_verify_determinism_and_tamper
+Summary: 26/26 tests passed, 0 failed checks
+exit=0
+
+== dg_ps4_runtime_engine_tests.exe
+dg_ps4_runtime_engine_tests: PASS
+exit=0
+
+== dg_save_bcs_tests_ps4sim.exe
+[PASS] game_user_settings_gvas (74 checks)
+[PASS] settings_ini_roundtrip_and_typed (69 checks)
+[PASS] settings_ini_new_and_errors (82 checks)
+[PASS] enum_spellings (27 checks)
+[PASS] paths_host_ps4_and_overrides (40 checks)
+bcs_save tests: 693 checks, 0 failures
+exit=0
+
+== dg_save_tests_ps4sim.exe
+[PASS] ProfileSaveV1Migration
+[PASS] ChallengeSaveRoundTripAndValidation
+[PASS] SystemSaveRoundTripAndValidation
+[PASS] AchievementsSaveRoundTripAndValidation
+[PASS] PathLayoutsAndPs4Selection
+Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0
+exit=0
+
+== python -m unittest tests.gameplay.test_bcs_save_codec
+.........................................................................
+----------------------------------------------------------------------
+Ran 73 tests in 0.095s
+OK
+exit=0
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API
+-- Performing Test DG_P16_AGENT51_HAVE_NATIVE_SEARCH_API - Success
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=OFF tests=ON
+-- Configuring done (9.5s)
+-- Generating done (0.8s)
+-- Build files have been written to: C:/dgps4-a23/work/par07_a23/cand/build-par07
+[652/658] Linking CXX executable bin\dg_ps4_runtime_entry_flow_tests.exe
+[653/658] Building CXX object tests/p20_edge_flows/CMakeFiles/dg_p20_edge_flows_tests.dir/test_p20_edge_flows.cpp.obj
+[654/658] Linking CXX executable bin\dg_playthrough_tests.exe
+[655/658] Linking CXX executable bin\dg_p20_edge_flows_tests.exe
+[656/658] Building CXX object tests/runtime_app/CMakeFiles/dg_runtime_app_tests.dir/test_runtime_app.cpp.obj
+[657/658] Linking CXX executable bin\dg_runtime_app_tests.exe
