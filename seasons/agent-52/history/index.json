@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-52",
   "branch": "agent-52/session-log",
-  "latest": "20270101T094413Z-sesd2f78",
-  "updated_at": "2027-01-01T09:44:15Z",
+  "latest": "20270101T102606Z-sesd2f5a",
+  "updated_at": "2027-01-01T10:26:09Z",
   "seasons": [
     {
       "id": "20261231T134242Z-sesd33a9",
@@ -228,6 +228,20 @@
       "json": "history/20270101T094413Z-sesd2f78.json",
       "md_bytes": 501593,
       "json_bytes": 540188
+    },
+    {
+      "id": "20270101T102606Z-sesd2f5a",
+      "archived_at": "2027-01-01T10:26:06Z",
+      "session_id": "ses_d2f5aeac5ffe12N0wJtYg5PnnE",
+      "title": "fix12a coin flow debugging",
+      "reason": "free_limit_replace",
+      "run_id": "53116644196",
+      "session_updated": "2027-01-01T10:26:02Z",
+      "message_count": 121,
+      "md": "history/20270101T102606Z-sesd2f5a.md",
+      "json": "history/20270101T102606Z-sesd2f5a.json",
+      "md_bytes": 785451,
+      "json_bytes": 830879
     }
   ]
 }
