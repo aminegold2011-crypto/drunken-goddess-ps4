@@ -1,0 +1,25 @@
+test_committed_include_matches_generator (test_p16_agent52_generated_data_literals.TestGeneratedScoringInclude.test_committed_include_matches_generator) ... ok
+test_every_literal_and_line_under_msvc_limit (test_p16_agent52_generated_data_literals.TestGeneratedScoringInclude.test_every_literal_and_line_under_msvc_limit) ... ok
+test_generator_check_passes (test_p16_agent52_generated_data_literals.TestGeneratedScoringInclude.test_generator_check_passes) ... ok
+test_klevels_json_is_split_and_payload_exact (test_p16_agent52_generated_data_literals.TestGeneratedScoringInclude.test_klevels_json_is_split_and_payload_exact) ... ok
+test_other_named_payloads_parse_as_json (test_p16_agent52_generated_data_literals.TestGeneratedScoringInclude.test_other_named_payloads_parse_as_json) ... ok
+test_build_output_passes_validation (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_build_output_passes_validation) ... ok
+test_chunk_size_fits_msvc_limit (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_chunk_size_fits_msvc_limit) ... ok
+test_raw_chunks_boundaries (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_raw_chunks_boundaries) ... ok
+test_raw_multichunk_emits_adjacent_raw_literals (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_raw_multichunk_emits_adjacent_raw_literals) ... ok
+test_raw_rejects_payload_over_concatenated_limit (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_raw_rejects_payload_over_concatenated_limit) ... ok
+test_raw_rejects_terminator_injection (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_raw_rejects_terminator_injection) ... ok
+test_raw_single_literal_unchanged_format (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_raw_single_literal_unchanged_format) ... ok
+test_validate_generated_boundary (test_p16_agent52_generated_data_literals.TestGeneratorChunking.test_validate_generated_boundary) ... ok
+test_all_src_inc_files_within_limits (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_all_src_inc_files_within_limits) ... ok
+test_cli_json_is_canonical_and_deterministic (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_cli_json_is_canonical_and_deterministic) ... ok
+test_cli_subprocess_check_passes (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_cli_subprocess_check_passes) ... ok
+test_missing_file_fails (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_missing_file_fails) ... ok
+test_repo_generated_gameplay_includes_pass (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_repo_generated_gameplay_includes_pass) ... ok
+test_synthetic_chunked_literal_passes (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_synthetic_chunked_literal_passes) ... ok
+test_synthetic_oversized_literal_is_flagged (test_p16_agent52_generated_data_literals.TestLiteralAudit.test_synthetic_oversized_literal_is_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.159s
+
+OK

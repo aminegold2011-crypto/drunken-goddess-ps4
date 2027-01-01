@@ -1,0 +1,7 @@
+merge-tree --write-tree c73d1677 92ee66dc -> c (exit 0; empty conflict list = clean)
+Preview worktree git log:
+285f6c1c Merge branch 'agent-12/help-fix12' into HEAD
+a8fda1c4 fix12 agent-12 r2: ShowBoard/HideBoard board visibility+Speed state (0x144d74790/0x144d72f90, ctor Speed 1.0f) + tick-agnostic full-round test
+fc55a743 preview: merge a12 board slice onto owner c73d1677 (local only)
+c73d1677 owner a20: integrate base a57 R3 F3/F4 F5 F7 + F1/F2 union (a50/a30 polarity+gates, out_coin_ui sink); build OK
+Build: 669 steps exit 0 (dg-build-a12r2), incremental 54 steps exit 0 after r2 extension
