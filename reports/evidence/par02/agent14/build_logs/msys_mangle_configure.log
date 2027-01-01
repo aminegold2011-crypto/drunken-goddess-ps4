@@ -1,0 +1,21 @@
+-- PS4 toolchain root: C:/dgps4-a14/work/p93/tools/OpenOrbis/PS4Toolchain
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- PS4 toolchain root: C:/dgps4-a14/work/p93/tools/OpenOrbis/PS4Toolchain
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- The CXX compiler identification is Clang 20.1.8
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a14/work/p93/tools/OpenOrbis/PS4Toolchain/include
+-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a14/work/p93/tools/OpenOrbis/PS4Toolchain)
+-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a14/work/a14_par02/src_5ad3c14a/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- dg_runtime_app: skipped (host app shell requires the full root module set)
+-- dg_host_av: skipped on PS4 target (host FFmpeg CLI path)
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF
+-- Configuring done (7.6s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/dgps4-a14/work/a14_par02/variants/msys_mangle_configure

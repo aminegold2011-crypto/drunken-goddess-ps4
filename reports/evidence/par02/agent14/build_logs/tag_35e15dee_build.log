@@ -1,0 +1,230 @@
+[1/137] Building CXX object src/video/CMakeFiles/dg_video.dir/audio_clock.cpp.obj
+[2/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_decode_hook.cpp.obj
+[3/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_audio_clock.cpp.obj
+[4/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_frame_pacer.cpp.obj
+[5/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_ffmpeg_hook.cpp.obj
+[6/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_timing.cpp.obj
+[7/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_video_decoder_selection.cpp.obj
+[8/137] Building CXX object src/video/CMakeFiles/dg_video.dir/video_convert.cpp.obj
+[9/137] Building CXX object src/video/CMakeFiles/dg_video.dir/host_sources.cpp.obj
+[10/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout.cpp.obj
+[11/137] Building CXX object src/video/CMakeFiles/dg_video.dir/video_types.cpp.obj
+[12/137] Building CXX object src/video/CMakeFiles/dg_video.dir/video_player.cpp.obj
+[13/137] Building CXX object src/video/CMakeFiles/dg_video.dir/video_uploader.cpp.obj
+[14/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform.cpp.obj
+[15/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer.cpp.obj
+[16/137] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout_orbis.cpp.obj
+[17/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file.cpp.obj
+[18/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library.cpp.obj
+[19/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal.cpp.obj
+[20/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths.cpp.obj
+[21/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer_ps4.cpp.obj
+[22/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window.cpp.obj
+[23/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform_ps4.cpp.obj
+[24/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file_ps4.cpp.obj
+[25/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal_ps4.cpp.obj
+[26/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths_ps4.cpp.obj
+[27/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_types.cpp.obj
+[28/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library_ps4.cpp.obj
+[29/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/thread_ps4.cpp.obj
+[30/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_clip.cpp.obj
+[31/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_stream.cpp.obj
+[32/137] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window_ps4.cpp.obj
+[33/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/mixer.cpp.obj
+[34/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_backend.cpp.obj
+[35/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_io.cpp.obj
+[36/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out.cpp.obj
+[37/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_runtime.cpp.obj
+[38/137] Linking CXX static library lib\libdg_video.a
+[39/137] Building CXX object src/CMakeFiles/dg_core_state.dir/core/event_queue.cpp.obj
+[40/137] Building CXX object src/CMakeFiles/dg_core_state.dir/core/game_loop.cpp.obj
+[41/137] Building CXX object src/CMakeFiles/dg_core_state.dir/core/state_machine.cpp.obj
+[42/137] Building CXX object src/CMakeFiles/dg_core_state.dir/core/placeholder_states.cpp.obj
+[43/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_manifest.cpp.obj
+[44/137] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_controller.cpp.obj
+[45/137] Building CXX object src/CMakeFiles/dg_core_state.dir/core/headless_host.cpp.obj
+[46/137] Building CXX object src/render/CMakeFiles/dg_render.dir/renderer.cpp.obj
+[47/137] Building CXX object src/render/CMakeFiles/dg_render.dir/null_backend.cpp.obj
+[48/137] Building CXX object src/render/CMakeFiles/dg_render.dir/image_io.cpp.obj
+[49/137] Building CXX object src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj
+[50/137] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_backend.cpp.obj
+[51/137] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/gnm_videoout_ps4.cpp.obj
+[52/137] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_device_ps4.cpp.obj
+In file included from C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:26:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_dataformat.h:11:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   11 |         struct {
+      |         ^
+In file included from C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:29:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_buffer.h:101:20: warning: missing field 'baseaddresshi' initializer [-Wmissing-field-initializers]
+  101 |         GnmBuffer res = {0};
+      |                           ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_buffer.h:132:20: warning: missing field 'baseaddresshi' initializer [-Wmissing-field-initializers]
+  132 |         GnmBuffer res = {0};
+      |                           ^
+In file included from C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:31:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_texture.h:9:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\pm4/gpuaddr_types.h:123:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  123 |         struct {
+      |         ^
+In file included from C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:32:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:42:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   42 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:52:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   52 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:60:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   60 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:70:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   70 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:93:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   93 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:106:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  106 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:121:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  121 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:130:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  130 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:145:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  145 |                 struct {
+      |                 ^
+In file included from C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:33:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:34:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   34 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:52:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   52 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:73:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   73 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:82:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   82 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:90:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   90 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:102:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  102 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:112:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  112 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:126:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  126 |                 struct {
+      |                 ^
+In file included from C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:36:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:43:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   43 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:43:3: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:91:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   91 |         struct {
+      |         ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:100:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  100 |         struct {
+      |         ^
+C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:948:17: warning: private field 'cur_buffer_' is not used [-Wunused-private-field]
+  948 |   std::uint32_t cur_buffer_ = 0;
+      |                 ^
+C:/dgps4-a14/work/a14_par02/src_tag_35e15dee/src/render/ps4/ps4_gnm_device_ps4.cpp:949:17: warning: private field 'frame_counter_' is not used [-Wunused-private-field]
+  949 |   std::uint64_t frame_counter_ = 0;
+      |                 ^
+27 warnings generated.
+[53/137] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_vulkan_hooks.cpp.obj
+[54/137] Linking CXX static library lib\libdg_platform.a
+[55/137] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_video_presenter.cpp.obj
+[56/137] Building CXX object src/text/CMakeFiles/dg_text.dir/utf8.cpp.obj
+[57/137] Building CXX object src/text/CMakeFiles/dg_text.dir/unicode.cpp.obj
+[58/137] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_error.cpp.obj
+[59/137] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_language.cpp.obj
+[60/137] Building CXX object src/text/CMakeFiles/dg_text.dir/json_lite.cpp.obj
+[61/137] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_formatter.cpp.obj
+[62/137] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_validation.cpp.obj
+[63/137] Building CXX object src/text/CMakeFiles/dg_text.dir/line_wrap.cpp.obj
+[64/137] Linking CXX static library lib\libdg_audio.a
+[65/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/save_io.cpp.obj
+[66/137] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_runtime.cpp.obj
+[67/137] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_table.cpp.obj
+[68/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/json.cpp.obj
+[69/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/codec.cpp.obj
+[70/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/dgrs.cpp.obj
+[71/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings.cpp.obj
+[72/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings_store.cpp.obj
+[73/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/store.cpp.obj
+[74/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/game_user_settings.cpp.obj
+[75/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/paths.cpp.obj
+[76/137] Linking CXX static library lib\libdg_core_state.a
+[77/137] Linking CXX static library lib\libdg_render.a
+[78/137] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/platform_timer.cpp.obj
+[79/137] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/video_clock_bridge.cpp.obj
+[80/137] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/audio_master_clock.cpp.obj
+[81/137] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/renderer_video_uploader.cpp.obj
+[82/137] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/presentation_scheduler.cpp.obj
+[83/137] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gameplay.cpp.obj
+[84/137] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/runtime_integration.cpp.obj
+[85/137] Building CXX object src/CMakeFiles/dg_boot_sequence.dir/gameplay/boot_sequence.cpp.obj
+[86/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/crc32.cpp.obj
+[87/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/sha256.cpp.obj
+[88/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/inflate.cpp.obj
+[89/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/manifest_json.cpp.obj
+[90/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/dgpack.cpp.obj
+[91/137] Building CXX object src/input/CMakeFiles/dg_input.dir/actions.cpp.obj
+[92/137] Building CXX object src/input/CMakeFiles/dg_input.dir/deadzone.cpp.obj
+[93/137] Building CXX object src/input/CMakeFiles/dg_input.dir/input_manager.cpp.obj
+[94/137] Linking CXX static library lib\libdg_text.a
+[95/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_registry.cpp.obj
+[96/137] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_manifest.cpp.obj
+[97/137] Building CXX object src/input/CMakeFiles/dg_input.dir/mappings.cpp.obj
+[98/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service.cpp.obj
+[99/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_core.cpp.obj
+[100/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_pad_hook.cpp.obj
+[101/137] Building CXX object src/input/CMakeFiles/dg_input.dir/raw_input.cpp.obj
+[102/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_integration.cpp.obj
+[103/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service_sce.cpp.obj
+[104/137] Building CXX object src/input/CMakeFiles/dg_input.dir/scripted_backend.cpp.obj
+[105/137] Linking CXX static library lib\libdg_save.a
+[106/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input.cpp.obj
+[107/137] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_runtime_input_sce.cpp.obj
+[108/137] Building CXX object src/CMakeFiles/dg_core.dir/core/version.cpp.obj
+[109/137] Building CXX object src/CMakeFiles/dg_core.dir/core/cli.cpp.obj
+[110/137] Building CXX object src/CMakeFiles/dg_core.dir/core/selftest.cpp.obj
+[111/137] Building CXX object src/CMakeFiles/dg_core.dir/core/log.cpp.obj
+[112/137] Linking CXX static library lib\libdg_boot_sequence.a
+[113/137] Linking CXX static library lib\libdg_avsync.a
+[114/137] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/paths.cpp.obj
+[115/137] Building CXX object src/CMakeFiles/dg_core.dir/core/app_telemetry.cpp.obj
+[116/137] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/language.cpp.obj
+[117/137] Building CXX object src/CMakeFiles/dg_core.dir/core/telemetry.cpp.obj
+[118/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[119/137] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/boot_adapter.cpp.obj
+[120/137] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/slot.cpp.obj
+[121/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[122/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[123/137] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/service.cpp.obj
+[124/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[125/137] Linking CXX static library lib\libdgpack.a
+[126/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[127/137] Linking CXX static library lib\libdg_input.a
+[128/137] Linking CXX static library lib\libdg_core.a
+[129/137] Linking CXX static library lib\libdg_persistence.a
+[130/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[131/137] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj
+[132/137] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[133/137] Linking CXX static library lib\libdg_video_runtime.a
+[134/137] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[135/137] Linking CXX static library lib\libdg_ps4_app.a
+[136/137] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[137/137] Linking CXX executable bin\drunken_goddess

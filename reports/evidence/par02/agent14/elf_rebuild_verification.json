@@ -1,0 +1,931 @@
+{
+  "schema": "dgps4.par02.agent14.elf-rebuild-verification/1",
+  "task": "par02",
+  "row": "P02-B",
+  "agent": 14,
+  "role": "helper / independent ELF rebuild verifier",
+  "generated_utc": "2027-01-01T02:42:30Z",
+  "host": "runnervm4wwbs",
+  "verdict": "PASS",
+  "row_verdict": "PASS_REBUILD_WITH_RELEASE_SOURCE_MISMATCH_FINDING",
+  "checks_total": 20,
+  "checks_passed": 20,
+  "checks_failed": 0,
+  "failed_checks": [],
+  "pin": {
+    "canonical_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "canonical_pkg_bytes": 2784952320,
+    "declared_source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "elf_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "elf_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3"
+  },
+  "builds": {
+    "clean_5ad3c14a": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\build\\out\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "clean_tip_2c594d42": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\tip_2c594d42\\out\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+    },
+    "mutated_5ad3c14a_version_cpp": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\mut\\out\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 8561560,
+      "sha256": "f035d4aceaf24e68a6048da756a12ae574fb02f496fa6e3c36b1f9200b0759ee"
+    },
+    "tag_35e15dee": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\tag_35e15dee\\out\\drunken_goddess.elf",
+      "exists": true,
+      "bytes": 4212768,
+      "sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca"
+    }
+  },
+  "checks": {
+    "canonical_elf_pin": {
+      "path": "C:\\dgps4-a14\\work\\p93\\canonical_meta\\drunken_goddess.elf",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "expected_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "expected_bytes": 8561560,
+      "ok": true
+    },
+    "canonical_elf_header": {
+      "header": {
+        "elf_magic": true,
+        "class": 2,
+        "data_encoding": 1,
+        "version": 1,
+        "e_type": 3,
+        "e_machine": 62,
+        "e_entry": "0xb9b98",
+        "e_phnum": 9,
+        "e_shnum": 562,
+        "e_shstrndx": 560
+      },
+      "ok": true
+    },
+    "clean_rebuild_matches_pin": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\build\\out\\drunken_goddess.elf",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "byte_identical_to_canonical": true,
+      "build_log": "C:\\dgps4-a14\\work\\a14_par02\\build\\out\\cmake-build.log",
+      "build_log_last_line": "[243/243] Linking CXX executable bin\\drunken_goddess",
+      "ok": true
+    },
+    "clean_build_ninja_scan": {
+      "build_ninja": "C:\\dgps4-a14\\work\\a14_par02\\build\\cmake-build\\build.ninja",
+      "dgps4_cache_refs": 0,
+      "original_refs": 0,
+      "shader_define_refs": 10,
+      "configure_log": "C:\\dgps4-a14\\work\\a14_par02\\build\\out\\cmake-configure.log",
+      "ok": true
+    },
+    "msys_path_mangling_root_cause": {
+      "witness_ninja": "C:\\dgps4-a14\\work\\a14_par02\\variants\\msys_mangle_configure\\build.ninja",
+      "witness_log": "C:\\dgps4-a14\\work\\a14_par02\\variants\\msys_mangle_configure.log",
+      "msys_without_env_converts_define_to": "C:/Program Files/Git/app0/assets/shaders",
+      "msys_converted_occurrences": 10,
+      "clean_with_env_mangled_occurrences": 0,
+      "clean_define_occurrences": 10,
+      "ok": true
+    },
+    "source_archive_sha256": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\src_5ad3c14a.tar",
+      "sha256": "88d35544ff8ecfc1b5312a9b6094cd3dc13e7869fd35eb603c199894a3dbb787",
+      "expected": "88d35544ff8ecfc1b5312a9b6094cd3dc13e7869fd35eb603c199894a3dbb787",
+      "ok": true
+    },
+    "source_tree_blob_audit": {
+      "tree_entries": 2821,
+      "files_on_disk": 2821,
+      "matched_git_blob_sha1": 2821,
+      "mismatched": [],
+      "mismatched_count": 0,
+      "missing": [],
+      "missing_count": 0,
+      "extra": [],
+      "extra_count": 0,
+      "ok": true
+    },
+    "source_archive_content_audit": {
+      "file_count": 2821,
+      "forbidden_extension_hit_total": 0,
+      "bin_fixture_count": 21,
+      "bin_all_under_tests_fixtures": true,
+      "png_count": 32,
+      "png_all_under_analysis_rev_captures": true,
+      "forbidden_extension_hits": {},
+      "ok": true
+    },
+    "tip_archive_sha256": {
+      "commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+      "tree": "051ec9e00c89211bd31c99d8bb94e38c12c24a53",
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\src_2c594d42.tar",
+      "sha256": "5777f44678e4d3f24f5ecb07dd5b4807de52898660b887f05ea6ed1cbfa99b2b",
+      "expected": "5777f44678e4d3f24f5ecb07dd5b4807de52898660b887f05ea6ed1cbfa99b2b",
+      "ok": true
+    },
+    "tip_rebuild_matches_pin": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\tip_2c594d42\\out\\drunken_goddess.elf",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560,
+      "compile_input_drift_files": 0,
+      "data_drift_files": 25,
+      "tip_ancestor_of_source": true,
+      "ok": true
+    },
+    "tip_tree_blob_audit": {
+      "tree_entries": 2837,
+      "files_on_disk": 2837,
+      "matched_git_blob_sha1": 2837,
+      "mismatched": [],
+      "mismatched_count": 0,
+      "missing": [],
+      "missing_count": 0,
+      "extra": [],
+      "extra_count": 0,
+      "ok": true
+    },
+    "canonical_elf_token_scan": {
+      "size": 8561560,
+      "required_shader_dir": {
+        "token": "/app0/assets/shaders",
+        "count": 1,
+        "offsets": [
+          5527989
+        ]
+      },
+      "mangled_shader_dir_count": 0,
+      "host_tokens": {
+        "C:/": {
+          "count": 0,
+          "offsets": []
+        },
+        "C:\\": {
+          "count": 0,
+          "offsets": []
+        },
+        "Program Files": {
+          "count": 0,
+          "offsets": []
+        },
+        "Git/app0": {
+          "count": 0,
+          "offsets": []
+        },
+        "dgps4-a": {
+          "count": 0,
+          "offsets": []
+        },
+        "dgps4-cache": {
+          "count": 0,
+          "offsets": []
+        },
+        "\\Users\\": {
+          "count": 0,
+          "offsets": []
+        },
+        "AppData": {
+          "count": 0,
+          "offsets": []
+        },
+        "/cygdrive/": {
+          "count": 0,
+          "offsets": []
+        },
+        "PUKEY_GODDESS": {
+          "count": 0,
+          "offsets": []
+        }
+      },
+      "host_tokens_total": 0,
+      "home_slash": {
+        "count": 4,
+        "all_allowlisted_llvm_project": true,
+        "contexts": [
+          {
+            "offset": 5422975,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+          },
+          {
+            "offset": 5454762,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+          },
+          {
+            "offset": 5464162,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+          },
+          {
+            "offset": 5538462,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+          }
+        ]
+      },
+      "ok": true
+    },
+    "rebuilt_elf_token_scan": {
+      "size": 8561560,
+      "required_shader_dir": {
+        "token": "/app0/assets/shaders",
+        "count": 1,
+        "offsets": [
+          5527989
+        ]
+      },
+      "mangled_shader_dir_count": 0,
+      "host_tokens": {
+        "C:/": {
+          "count": 0,
+          "offsets": []
+        },
+        "C:\\": {
+          "count": 0,
+          "offsets": []
+        },
+        "Program Files": {
+          "count": 0,
+          "offsets": []
+        },
+        "Git/app0": {
+          "count": 0,
+          "offsets": []
+        },
+        "dgps4-a": {
+          "count": 0,
+          "offsets": []
+        },
+        "dgps4-cache": {
+          "count": 0,
+          "offsets": []
+        },
+        "\\Users\\": {
+          "count": 0,
+          "offsets": []
+        },
+        "AppData": {
+          "count": 0,
+          "offsets": []
+        },
+        "/cygdrive/": {
+          "count": 0,
+          "offsets": []
+        },
+        "PUKEY_GODDESS": {
+          "count": 0,
+          "offsets": []
+        }
+      },
+      "host_tokens_total": 0,
+      "home_slash": {
+        "count": 4,
+        "all_allowlisted_llvm_project": true,
+        "contexts": [
+          {
+            "offset": 5422975,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+          },
+          {
+            "offset": 5454762,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+          },
+          {
+            "offset": 5464162,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+          },
+          {
+            "offset": 5538462,
+            "allowlisted_toolchain_path": true,
+            "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+          }
+        ]
+      },
+      "ok": true
+    },
+    "negative_control_source_mutation": {
+      "mutated_file": "src/core/version.cpp",
+      "committed_blob": "8a058f4b3a705bacb10181059fcaaac6dda66858",
+      "mutated_blob": "271ed9d7058e3327b437f791539627f65b90bdfb",
+      "changed_lines": [
+        {
+          "line": 6,
+          "original": "return std::to_string(value.major) + \".\" + std::to_string(value.minor) + \".\" +",
+          "mutated": "return std::to_string(value.major) + \"-\" + std::to_string(value.minor) + \"-\" +"
+        }
+      ],
+      "mutated_elf": "C:\\dgps4-a14\\work\\a14_par02\\variants\\mut\\out\\drunken_goddess.elf",
+      "sha256": "f035d4aceaf24e68a6048da756a12ae574fb02f496fa6e3c36b1f9200b0759ee",
+      "bytes": 8561560,
+      "differs_from_pin": true,
+      "gate": {
+        "accept": false,
+        "reasons": [
+          "sha256_not_canonical_pin"
+        ]
+      },
+      "ok": true
+    },
+    "negative_control_rejected_local_lineage": {
+      "binaries": {
+        "interim_be81fbd2": {
+          "path": "C:\\dgps4-a14\\work\\p93\\elf_build\\out\\drunken_goddess.elf",
+          "exists": true,
+          "bytes": 8424520,
+          "sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+          "elf_header": {
+            "elf_magic": true,
+            "class": 2,
+            "data_encoding": 1,
+            "version": 1,
+            "e_type": 3,
+            "e_machine": 62,
+            "e_entry": "0xb9658",
+            "e_phnum": 9,
+            "e_shnum": 556,
+            "e_shstrndx": 554
+          },
+          "tokens": {
+            "size": 8424520,
+            "required_shader_dir": {
+              "token": "/app0/assets/shaders",
+              "count": 1,
+              "offsets": [
+                5443652
+              ]
+            },
+            "mangled_shader_dir_count": 1,
+            "host_tokens": {
+              "C:/": {
+                "count": 1,
+                "offsets": [
+                  5443632
+                ]
+              },
+              "C:\\": {
+                "count": 0,
+                "offsets": []
+              },
+              "Program Files": {
+                "count": 1,
+                "offsets": [
+                  5443635
+                ]
+              },
+              "Git/app0": {
+                "count": 1,
+                "offsets": [
+                  5443649
+                ]
+              },
+              "dgps4-a": {
+                "count": 0,
+                "offsets": []
+              },
+              "dgps4-cache": {
+                "count": 0,
+                "offsets": []
+              },
+              "\\Users\\": {
+                "count": 0,
+                "offsets": []
+              },
+              "AppData": {
+                "count": 0,
+                "offsets": []
+              },
+              "/cygdrive/": {
+                "count": 0,
+                "offsets": []
+              },
+              "PUKEY_GODDESS": {
+                "count": 0,
+                "offsets": []
+              }
+            },
+            "host_tokens_total": 3,
+            "home_slash": {
+              "count": 4,
+              "all_allowlisted_llvm_project": true,
+              "contexts": [
+                {
+                  "offset": 5353576,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+                },
+                {
+                  "offset": 5382526,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+                },
+                {
+                  "offset": 5392719,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+                },
+                {
+                  "offset": 5464742,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+                }
+              ]
+            },
+            "ok": false
+          },
+          "gate": {
+            "accept": false,
+            "reasons": [
+              "sha256_not_canonical_pin",
+              "size_not_canonical_pin"
+            ]
+          }
+        },
+        "fixed_f5f288ed": {
+          "path": "C:\\dgps4-a14\\work\\p93\\fixed_elf_input\\f5f288ed.elf",
+          "exists": true,
+          "bytes": 8424520,
+          "sha256": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+          "elf_header": {
+            "elf_magic": true,
+            "class": 2,
+            "data_encoding": 1,
+            "version": 1,
+            "e_type": 3,
+            "e_machine": 62,
+            "e_entry": "0xb9658",
+            "e_phnum": 9,
+            "e_shnum": 556,
+            "e_shstrndx": 554
+          },
+          "tokens": {
+            "size": 8424520,
+            "required_shader_dir": {
+              "token": "/app0/assets/shaders",
+              "count": 1,
+              "offsets": [
+                5454434
+              ]
+            },
+            "mangled_shader_dir_count": 0,
+            "host_tokens": {
+              "C:/": {
+                "count": 0,
+                "offsets": []
+              },
+              "C:\\": {
+                "count": 0,
+                "offsets": []
+              },
+              "Program Files": {
+                "count": 0,
+                "offsets": []
+              },
+              "Git/app0": {
+                "count": 0,
+                "offsets": []
+              },
+              "dgps4-a": {
+                "count": 0,
+                "offsets": []
+              },
+              "dgps4-cache": {
+                "count": 0,
+                "offsets": []
+              },
+              "\\Users\\": {
+                "count": 0,
+                "offsets": []
+              },
+              "AppData": {
+                "count": 0,
+                "offsets": []
+              },
+              "/cygdrive/": {
+                "count": 0,
+                "offsets": []
+              },
+              "PUKEY_GODDESS": {
+                "count": 0,
+                "offsets": []
+              }
+            },
+            "host_tokens_total": 0,
+            "home_slash": {
+              "count": 4,
+              "all_allowlisted_llvm_project": true,
+              "contexts": [
+                {
+                  "offset": 5353752,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+                },
+                {
+                  "offset": 5382702,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+                },
+                {
+                  "offset": 5392895,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+                },
+                {
+                  "offset": 5464898,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+                }
+              ]
+            },
+            "ok": true
+          },
+          "gate": {
+            "accept": false,
+            "reasons": [
+              "sha256_not_canonical_pin",
+              "size_not_canonical_pin"
+            ]
+          }
+        },
+        "p95_snapshot_950c7ed0": {
+          "path": "C:\\dgps4-a14\\work\\p93\\elf_p95_build\\out\\drunken_goddess.elf",
+          "exists": true,
+          "bytes": 8539832,
+          "sha256": "950c7ed01da72b40268826968eca36d7fdfcbfb4eff0fd9558c3f1b8835ca3f8",
+          "elf_header": {
+            "elf_magic": true,
+            "class": 2,
+            "data_encoding": 1,
+            "version": 1,
+            "e_type": 3,
+            "e_machine": 62,
+            "e_entry": "0xb9b98",
+            "e_phnum": 9,
+            "e_shnum": 558,
+            "e_shstrndx": 556
+          },
+          "tokens": {
+            "size": 8539832,
+            "required_shader_dir": {
+              "token": "/app0/assets/shaders",
+              "count": 1,
+              "offsets": [
+                5517167
+              ]
+            },
+            "mangled_shader_dir_count": 0,
+            "host_tokens": {
+              "C:/": {
+                "count": 0,
+                "offsets": []
+              },
+              "C:\\": {
+                "count": 0,
+                "offsets": []
+              },
+              "Program Files": {
+                "count": 0,
+                "offsets": []
+              },
+              "Git/app0": {
+                "count": 0,
+                "offsets": []
+              },
+              "dgps4-a": {
+                "count": 0,
+                "offsets": []
+              },
+              "dgps4-cache": {
+                "count": 0,
+                "offsets": []
+              },
+              "\\Users\\": {
+                "count": 0,
+                "offsets": []
+              },
+              "AppData": {
+                "count": 0,
+                "offsets": []
+              },
+              "/cygdrive/": {
+                "count": 0,
+                "offsets": []
+              },
+              "PUKEY_GODDESS": {
+                "count": 0,
+                "offsets": []
+              }
+            },
+            "host_tokens_total": 0,
+            "home_slash": {
+              "count": 4,
+              "all_allowlisted_llvm_project": true,
+              "contexts": [
+                {
+                  "offset": 5411806,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h"
+                },
+                {
+                  "offset": 5443459,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp"
+                },
+                {
+                  "offset": 5453358,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp"
+                },
+                {
+                  "offset": 5527640,
+                  "allowlisted_toolchain_path": true,
+                  "window": "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+                }
+              ]
+            },
+            "ok": true
+          },
+          "gate": {
+            "accept": false,
+            "reasons": [
+              "sha256_not_canonical_pin",
+              "size_not_canonical_pin"
+            ]
+          }
+        }
+      },
+      "known_rejected": {
+        "be81fbd2": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+        "d6942f9a": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+        "f5f288ed": "f5f288edf3b9f7bea12ad4fd78e1ccd5cc23053589c19e994a5f3bd908822208",
+        "277b75e1": "277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478",
+        "796913c1": "796913c1cd43c978765925d1bd8e4a6f176817a3401493d58fce56aed5aca92c"
+      },
+      "ok": true
+    },
+    "hash_gate_truth_table": {
+      "cases": {
+        "canonical_pin": {
+          "accept": true,
+          "reasons": []
+        },
+        "clean_rebuild": {
+          "accept": true,
+          "reasons": []
+        },
+        "tip_rebuild": {
+          "accept": true,
+          "reasons": []
+        },
+        "mutated_rebuild": {
+          "accept": false,
+          "reasons": [
+            "sha256_not_canonical_pin"
+          ]
+        },
+        "symbolic_d6942f9a": {
+          "accept": false,
+          "reasons": [
+            "sha256_not_canonical_pin",
+            "size_not_canonical_pin"
+          ]
+        },
+        "symbolic_be81fbd2": {
+          "accept": false,
+          "reasons": [
+            "sha256_not_canonical_pin",
+            "size_not_canonical_pin"
+          ]
+        }
+      },
+      "ok": true
+    },
+    "release_tag_source_provenance": {
+      "finding": "MISMATCH: release tag 35e15dee / main eb38eb2d do not contain declared source commit 5ad3c14a; clean tag export builds a different ELF",
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "main_commit": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+      "source_ancestor_of_tag": false,
+      "source_ancestor_of_main": false,
+      "source_tree": "0576619f9d7aa97218b7aaedb7f7ce29d9a9e4c0",
+      "tag_tree": "30a2c259d81eb6e067e978544547a274639e2d16",
+      "main_tree": "cc148b592635c12ea24c9cca2ddcb75a8702dd28",
+      "tag_archive": "C:\\dgps4-a14\\work\\a14_par02\\src_tag_35e15dee.tar",
+      "tag_archive_sha256": "727883e9ddca6cb1bfb3bf4a15d5cb11d8460b346906f1c5c77d379a214fe9c8",
+      "tag_tree_blob_audit": {
+        "tree_entries": 1588,
+        "files_on_disk": 1588,
+        "matched_git_blob_sha1": 1588,
+        "mismatched": [],
+        "mismatched_count": 0,
+        "missing": [],
+        "missing_count": 0,
+        "extra": [],
+        "extra_count": 0,
+        "ok": true
+      },
+      "compile_input_files_differing": 299,
+      "tag_rebuild_elf": "C:\\dgps4-a14\\work\\a14_par02\\variants\\tag_35e15dee\\out\\drunken_goddess.elf",
+      "tag_rebuild_sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca",
+      "tag_rebuild_bytes": 4212768,
+      "tag_rebuild_expected_observed_sha256": "cbf7fdd32b9b0d12109b7cf6081eeba4cf5db454b50c94c6a3f920ada247dbca",
+      "tag_rebuild_matches_expected_observation": true,
+      "tag_build_log_last_line": "[137/137] Linking CXX executable bin\\drunken_goddess",
+      "tag_gate": {
+        "accept": false,
+        "reasons": [
+          "sha256_not_canonical_pin",
+          "size_not_canonical_pin"
+        ]
+      },
+      "ok": true
+    },
+    "toolchain_and_library_pins": {
+      "toolchain_tar": {
+        "path": "C:\\dgps4-a14\\work\\p93\\dl\\toolchain-llvm-18.tar.gz",
+        "exists": true,
+        "bytes": 158688666,
+        "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526"
+      },
+      "expected_toolchain_tar_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "libopengnm": {
+        "path": "C:\\dgps4-a14\\work\\p93\\opengnm-build\\libopengnm.a",
+        "exists": true,
+        "bytes": 440932,
+        "sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f"
+      },
+      "expected_libopengnm_sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+      "psbc": {
+        "path": "C:\\dgps4-a14\\work\\p93\\psbc-dist\\opengnm-psbc.exe",
+        "exists": true,
+        "bytes": 91371125,
+        "sha256": "8790caf8ea3808c939c84ca74f5e2a7af5bd1c5ade70a9923dd5ad7bad8b6485"
+      },
+      "expected_psbc_sha256": "8790caf8ea3808c939c84ca74f5e2a7af5bd1c5ade70a9923dd5ad7bad8b6485",
+      "llvm_tools": {
+        "clang.exe": {
+          "bytes": 101879296,
+          "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c"
+        },
+        "clang++.exe": {
+          "bytes": 101879296,
+          "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c"
+        },
+        "ld.lld.exe": {
+          "bytes": 67509760,
+          "sha256": "6590ac0122cd5e11fcd05cc9cd5b7ad01cb89961487b9b81c4330fb59abcb5d9"
+        },
+        "llvm-ar.exe": {
+          "bytes": 16904704,
+          "sha256": "ac241b193d1954102c9282caa1fb0f2faf0331c6b3d137bc704a04b0f8763e76"
+        },
+        "llvm-ranlib.exe": {
+          "bytes": 16904704,
+          "sha256": "ac241b193d1954102c9282caa1fb0f2faf0331c6b3d137bc704a04b0f8763e76"
+        }
+      },
+      "clang_version": [
+        "clang version 20.1.8",
+        "Target: x86_64-pc-windows-msvc"
+      ],
+      "lld_version": "LLD 20.1.8 (compatible with GNU linkers)",
+      "cmake_version": "cmake version 3.31.6",
+      "ninja_version": "1.13.2",
+      "toolchain_files": {
+        "link.x": {
+          "bytes": 1736,
+          "sha256": "e52b4bf39ecf6db66c861d130fe89a67aec6e34c5af394faf60331a1655769c1"
+        },
+        "lib/libc++.a": {
+          "bytes": 5412224,
+          "sha256": "9c0ddc37ccba2ab11b2a61a330af941c1bc0c806c8f6fade92db682049836e9a"
+        },
+        "lib/libc.a": {
+          "bytes": 2466712,
+          "sha256": "dd3f25830490bc0aab6a87a1bce890a502e2ec874ac8c3169e37210c4e49aef7"
+        },
+        "lib/libkernel.so": {
+          "bytes": 147608,
+          "sha256": "0b52fd74a9ec02eed0e03a691b087cc2910f0901d0bcdd643c5d666aaa76d9c3"
+        },
+        "lib/crt1.o": {
+          "bytes": 3624,
+          "sha256": "4173c4401c0b5d0a72c2641f712982bb38a78e346515278a32fa99d4bbf9dd86"
+        },
+        "bin/windows/PkgTool.Core.exe": {
+          "bytes": 159744,
+          "sha256": "0e689d8f03f45a9bdeceb832398c278e4f0989a0776fcf0e240e8a86ca8d1a65"
+        },
+        "bin/windows/create-fself.exe": {
+          "bytes": 2720256,
+          "sha256": "fb3cfbe5883e5a0827600d9cee24bfe019894c8897cd0a33fe71bbbc50f65718"
+        },
+        "bin/windows/readoelf.exe": {
+          "bytes": 2287104,
+          "sha256": "90105ac7a6f9f2e8e9afaad7620dcc3fb77dfe886ec4eaef8526528c2515f269"
+        }
+      },
+      "ok": true
+    },
+    "original_exe_reference": {
+      "original_exe": {
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+        "exists": true,
+        "bytes": 151393064,
+        "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      },
+      "expected_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "expected_bytes": 151393064,
+      "port_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "port_elf_bytes": 8561560,
+      "port_elf_is_ps4_elf64": true,
+      "original_is_pe": true,
+      "source_archive_original_binary_hits": 0,
+      "note": "Original is a 151,393,064 B Windows PE UE5 shipping exe; port ELF is an 8,561,560 B PS4 ELF64 rebuilt from a 2,821-file git archive with zero .exe/.dll/.pak/.ucas/.utoc/.mp4/.wav/.sb/.elf files, and the clean build.ninja has zero references to dgps4-cache/original.",
+      "ok": true
+    },
+    "source_lineage_facts": {
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "source_tree": "0576619f9d7aa97218b7aaedb7f7ce29d9a9e4c0",
+      "source_archive_sha256": "88d35544ff8ecfc1b5312a9b6094cd3dc13e7869fd35eb603c199894a3dbb787",
+      "source_archive_bytes": 238940160,
+      "tip_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+      "tip_tree": "051ec9e00c89211bd31c99d8bb94e38c12c24a53",
+      "tip_archive_sha256": "5777f44678e4d3f24f5ecb07dd5b4807de52898660b887f05ea6ed1cbfa99b2b",
+      "tip_archive_bytes": 239534080,
+      "source_is_ancestor_of_tip": true,
+      "full_diff_files_source_to_tip": 98,
+      "compile_input_diff_files_source_to_tip": 0,
+      "data_diff_files_source_to_tip": 25,
+      "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "tag_tree": "30a2c259d81eb6e067e978544547a274639e2d16",
+      "main_commit": "eb38eb2d671d5b76367386ca4295f88bed61cb78",
+      "main_tree": "cc148b592635c12ea24c9cca2ddcb75a8702dd28",
+      "main_diff_compile_input_files": 299,
+      "ok": true
+    }
+  },
+  "build_logs": {
+    "clean_configure": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\build\\out\\cmake-configure.log",
+      "exists": true,
+      "bytes": 1865,
+      "sha256": "e1ffe768036b8010e12d10a4bbf7da09aa91a2f187a5e88c55c818025832833d"
+    },
+    "clean_build": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\build\\out\\cmake-build.log",
+      "exists": true,
+      "bytes": 28418,
+      "sha256": "0d01e284c902def13aa992010f0b93844ceadc68fc615b5999240a4e701e218b"
+    },
+    "tip_build": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\tip_2c594d42\\out\\cmake-build.log",
+      "exists": true,
+      "bytes": 28418,
+      "sha256": "e0a4a438ebe856da10f916bf1333e8d8ba48c6845cac830700368a79d1d007f4"
+    },
+    "mut_build": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\mut\\out\\cmake-build.log",
+      "exists": true,
+      "bytes": 28462,
+      "sha256": "e974ab4f8ce8fd7e28a6b726d72cf7d742ce82152a76b2e8c2df936ddb36927d"
+    },
+    "tag_build": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\tag_35e15dee\\out\\cmake-build.log",
+      "exists": true,
+      "bytes": 18409,
+      "sha256": "44cac07422798890e16fde7699a5fbddc45bd93837c1978d2616a77eb8c0465f"
+    },
+    "msys_mangle_configure": {
+      "path": "C:\\dgps4-a14\\work\\a14_par02\\variants\\msys_mangle_configure.log",
+      "exists": true,
+      "bytes": 1878,
+      "sha256": "b5b3005dad371c0ec373d219c22552cf4d36846876da21640804c03c7e697e8b"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "MISMATCH_RELEASE_SOURCE_PROVENANCE",
+      "summary": "Release tag 35e15dee and origin/main eb38eb2d do not contain the declared ELF source commit 5ad3c14a; a clean export of tag 35e15dee builds a different 4,212,768 B ELF (cbf7fdd3...), not canonical a1b86d9f (8,561,560 B). Shipped artifact rebuilds only from 5ad3c14a / its descendant candidate 2c594d42.",
+      "owner": "agent-31 / agent-23 (P02-B/P02-E)"
+    },
+    {
+      "id": "F2",
+      "severity": "REJECTED_LINEAGE",
+      "summary": "Interim be81fbd2 (8,424,520 B) embeds host-mangled C:/Program Files/Git/app0/assets/shaders; d6942f9a (7,950,664 B, not present on this host) is the p92 old-chain ELF cited as the interim package ELF; f5f288ed and 950c7ed0 also differ from pin."
+    }
+  ]
+}

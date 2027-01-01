@@ -1,0 +1,347 @@
+[1/243] Building CXX object src/video/CMakeFiles/dg_video.dir/audio_clock.cpp.obj
+[2/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_audio_clock.cpp.obj
+[3/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_decode_hook.cpp.obj
+[4/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_ffmpeg_hook.cpp.obj
+[5/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_frame_pacer.cpp.obj
+[6/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_timing.cpp.obj
+[7/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_openh264_hook.cpp.obj
+[8/243] Building CXX object src/video/CMakeFiles/dg_video.dir/mp4_demuxer.cpp.obj
+[9/243] Building CXX object src/video/CMakeFiles/dg_video.dir/host_sources.cpp.obj
+[10/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_video_decoder_selection.cpp.obj
+[11/243] Building CXX object src/video/CMakeFiles/dg_video.dir/video_convert.cpp.obj
+[12/243] Building CXX object src/video/CMakeFiles/dg_video.dir/video_types.cpp.obj
+[13/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout.cpp.obj
+[14/243] Building CXX object src/video/CMakeFiles/dg_video.dir/video_player.cpp.obj
+[15/243] Building CXX object src/video/CMakeFiles/dg_video.dir/video_uploader.cpp.obj
+[16/243] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout_orbis.cpp.obj
+[17/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/crc32.cpp.obj
+[18/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/sha256.cpp.obj
+[19/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/inflate.cpp.obj
+[20/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/manifest_json.cpp.obj
+[21/243] Linking CXX static library lib\libdg_video.a
+[22/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/dgpack.cpp.obj
+[23/243] Building CXX object src/render/CMakeFiles/dg_render.dir/renderer.cpp.obj
+[24/243] Building CXX object src/render/CMakeFiles/dg_render.dir/image_io.cpp.obj
+[25/243] Building CXX object src/render/CMakeFiles/dg_render.dir/texture_decode.cpp.obj
+[26/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_manifest.cpp.obj
+[27/243] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_registry.cpp.obj
+[28/243] Building CXX object src/render/CMakeFiles/dg_render.dir/null_backend.cpp.obj
+[29/243] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_device_ps4.cpp.obj
+In file included from C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:26:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_dataformat.h:11:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   11 |         struct {
+      |         ^
+In file included from C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:29:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_buffer.h:101:20: warning: missing field 'baseaddresshi' initializer [-Wmissing-field-initializers]
+  101 |         GnmBuffer res = {0};
+      |                           ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_buffer.h:132:20: warning: missing field 'baseaddresshi' initializer [-Wmissing-field-initializers]
+  132 |         GnmBuffer res = {0};
+      |                           ^
+In file included from C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:31:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_texture.h:9:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\pm4/gpuaddr_types.h:123:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  123 |         struct {
+      |         ^
+In file included from C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:32:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:42:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   42 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:52:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   52 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:60:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   60 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:70:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   70 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:93:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   93 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:106:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  106 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:121:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  121 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:130:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  130 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_rendertarget.h:145:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  145 |                 struct {
+      |                 ^
+In file included from C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:33:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:34:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   34 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:52:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   52 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:73:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   73 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:82:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   82 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:90:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   90 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:102:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  102 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:112:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  112 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_depthrendertarget.h:126:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  126 |                 struct {
+      |                 ^
+In file included from C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:33:
+In file included from C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm.h:36:
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:43:3: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   43 |                 struct {
+      |                 ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:43:3: warning: anonymous types declared in an anonymous union are an extension [-Wnested-anon-types]
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:91:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+   91 |         struct {
+      |         ^
+C:/dgps4-a14/work/p93/psbc-work/opengnm/include\gnm_shader.h:100:2: warning: anonymous structs are a GNU extension [-Wgnu-anonymous-struct]
+  100 |         struct {
+      |         ^
+C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:1006:17: warning: private field 'cur_buffer_' is not used [-Wunused-private-field]
+ 1006 |   std::uint32_t cur_buffer_ = 0;
+      |                 ^
+C:/dgps4-a14/work/a14_par02/src_2c594d42/src/render/ps4/ps4_gnm_device_ps4.cpp:1007:17: warning: private field 'frame_counter_' is not used [-Wunused-private-field]
+ 1007 |   std::uint64_t frame_counter_ = 0;
+      |                 ^
+27 warnings generated.
+[30/243] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_backend.cpp.obj
+[31/243] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/gnm_videoout_ps4.cpp.obj
+[32/243] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_vulkan_hooks.cpp.obj
+[33/243] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_video_presenter.cpp.obj
+[34/243] Building CXX object src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj
+[35/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform.cpp.obj
+[36/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer.cpp.obj
+[37/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file.cpp.obj
+[38/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library.cpp.obj
+[39/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal.cpp.obj
+[40/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths.cpp.obj
+[41/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer_ps4.cpp.obj
+[42/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform_ps4.cpp.obj
+[43/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window.cpp.obj
+[44/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file_ps4.cpp.obj
+[45/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths_ps4.cpp.obj
+[46/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal_ps4.cpp.obj
+[47/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library_ps4.cpp.obj
+[48/243] Linking CXX static library lib\libdgpack.a
+[49/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/thread_ps4.cpp.obj
+[50/243] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window_ps4.cpp.obj
+[51/243] Building CXX object src/text/CMakeFiles/dg_text.dir/unicode.cpp.obj
+[52/243] Building CXX object src/text/CMakeFiles/dg_text.dir/utf8.cpp.obj
+[53/243] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_error.cpp.obj
+[54/243] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_language.cpp.obj
+[55/243] Building CXX object src/text/CMakeFiles/dg_text.dir/json_lite.cpp.obj
+[56/243] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_formatter.cpp.obj
+[57/243] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_validation.cpp.obj
+[58/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_types.cpp.obj
+[59/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_clip.cpp.obj
+[60/243] Building CXX object src/text/CMakeFiles/dg_text.dir/line_wrap.cpp.obj
+[61/243] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_runtime.cpp.obj
+[62/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_stream.cpp.obj
+[63/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_io.cpp.obj
+[64/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/mixer.cpp.obj
+[65/243] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_table.cpp.obj
+[66/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_backend.cpp.obj
+[67/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_runtime.cpp.obj
+[68/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out.cpp.obj
+[69/243] Building CXX object src/CMakeFiles/dg_core_state.dir/core/event_queue.cpp.obj
+[70/243] Building CXX object src/CMakeFiles/dg_core_state.dir/core/state_machine.cpp.obj
+[71/243] Building CXX object src/CMakeFiles/dg_core_state.dir/core/game_loop.cpp.obj
+[72/243] Building CXX object src/CMakeFiles/dg_core_state.dir/core/placeholder_states.cpp.obj
+[73/243] Linking CXX static library lib\libdg_render.a
+[74/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_manifest.cpp.obj
+[75/243] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_controller.cpp.obj
+[76/243] Building CXX object src/CMakeFiles/dg_core_state.dir/core/headless_host.cpp.obj
+[77/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/utf8.cpp.obj
+[78/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_stack.cpp.obj
+[79/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/glyph_atlas.cpp.obj
+[80/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/text_renderer.cpp.obj
+[81/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/software_quad_sink.cpp.obj
+[82/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_json.cpp.obj
+[83/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_face.cpp.obj
+[84/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_parse.cpp.obj
+[85/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_model.cpp.obj
+[86/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_native_overkill_bonus.cpp.obj
+[87/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_catalog.cpp.obj
+[88/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_extracted.cpp.obj
+[89/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_layout_engine.cpp.obj
+C:/dgps4-a14/work/a14_par02/src_2c594d42/src/ui/runtime/ui_layout_engine.cpp:668:31: warning: private field 'opacity_' is not used [-Wunused-private-field]
+  668 |     const std::vector<float>& opacity_;
+      |                               ^
+1 warning generated.
+[90/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_renderer.cpp.obj
+[91/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_navigation.cpp.obj
+[92/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_animation.cpp.obj
+[93/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_title_state_agent12.cpp.obj
+[94/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_runtime.cpp.obj
+[95/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_runtime_content.cpp.obj
+[96/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/x07_bundle.cpp.obj
+[97/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_flow_runtime.cpp.obj
+[98/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/d04_render_sink.cpp.obj
+[99/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/ui2d_scene.cpp.obj
+[100/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/ui_bindings.cpp.obj
+[101/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/ui_texture_index.cpp.obj
+[102/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/dg_texture_library.cpp.obj
+[103/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/screen_manager.cpp.obj
+[104/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_manifest.cpp.obj
+[105/243] Linking CXX static library lib\libdg_platform.a
+[106/243] Linking CXX static library lib\libdg_text.a
+[107/243] Linking CXX static library lib\libdg_audio.a
+[108/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/real_screen_renderer.cpp.obj
+[109/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/save_io.cpp.obj
+[110/243] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_runtime.cpp.obj
+[111/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/json.cpp.obj
+[112/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/codec.cpp.obj
+[113/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/dgrs.cpp.obj
+[114/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings.cpp.obj
+[115/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/store.cpp.obj
+[116/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/game_user_settings.cpp.obj
+[117/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings_store.cpp.obj
+[118/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/paths.cpp.obj
+[119/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gvas.cpp.obj
+[120/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gameplay.cpp.obj
+[121/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_paths.cpp.obj
+[122/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_settings_ini.cpp.obj
+[123/243] Linking CXX static library lib\libdg_core_state.a
+[124/243] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/platform_timer.cpp.obj
+[125/243] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/video_clock_bridge.cpp.obj
+[126/243] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/audio_master_clock.cpp.obj
+[127/243] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/renderer_video_uploader.cpp.obj
+[128/243] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/presentation_scheduler.cpp.obj
+[129/243] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/runtime_integration.cpp.obj
+[130/243] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_save.cpp.obj
+[131/243] Building CXX object src/CMakeFiles/dg_boot_sequence.dir/gameplay/boot_sequence.cpp.obj
+[132/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/json.cpp.obj
+[133/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/model.cpp.obj
+[134/243] Building CXX object src/gameplay/CMakeFiles/dg_search_p16_agent39.dir/p16_agent39_level_data.cpp.obj
+[135/243] Linking CXX static library lib\libdg_ui.a
+[136/243] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_catalog.cpp.obj
+[137/243] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_atlas_reader.cpp.obj
+[138/243] Building CXX object src/input/CMakeFiles/dg_input.dir/actions.cpp.obj
+[139/243] Building CXX object src/input/CMakeFiles/dg_input.dir/deadzone.cpp.obj
+[140/243] Building CXX object src/input/CMakeFiles/dg_input.dir/input_manager.cpp.obj
+[141/243] Building CXX object src/input/CMakeFiles/dg_input.dir/mappings.cpp.obj
+[142/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/loader.cpp.obj
+[143/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_core.cpp.obj
+[144/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_integration.cpp.obj
+[145/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service.cpp.obj
+[146/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_pad_hook.cpp.obj
+[147/243] Building CXX object src/gameplay/CMakeFiles/dg_search_collection.dir/search_collection.cpp.obj
+[148/243] Building CXX object src/input/CMakeFiles/dg_input.dir/raw_input.cpp.obj
+[149/243] Building CXX object src/input/CMakeFiles/dg_input.dir/scripted_backend.cpp.obj
+[150/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service_sce.cpp.obj
+[151/243] Linking CXX static library lib\libdg_save.a
+[152/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input.cpp.obj
+[153/243] Linking CXX static library lib\libdg_boot_sequence.a
+[154/243] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_runtime_input_sce.cpp.obj
+[155/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/command_table.cpp.obj
+[156/243] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/loc_ui_runtime.cpp.obj
+[157/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/script.cpp.obj
+[158/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/vm.cpp.obj
+[159/243] Building CXX object src/CMakeFiles/dg_bar_rules.dir/gameplay/bar_rules.cpp.obj
+[160/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_core_handlers.cpp.obj
+[161/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_condition_classes.cpp.obj
+[162/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_handlers.cpp.obj
+[163/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_state_handlers.cpp.obj
+[164/243] Linking CXX static library lib\libdg_avsync.a
+[165/243] Linking CXX static library lib\libdg_gameplay_data.a
+[166/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_cbs_control.cpp.obj
+[167/243] Linking CXX static library lib\libdg_search_collection.a
+[168/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_vm.cpp.obj
+[169/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_rules.dir/rules/rules.cpp.obj
+[170/243] Linking CXX static library lib\libdg_search_p16_agent39.a
+[171/243] Building CXX object src/gameplay/CMakeFiles/dg_search_native_placement.dir/search_native_placement.cpp.obj
+[172/243] Building CXX object src/story/CMakeFiles/dg_story.dir/src/bundle.cpp.obj
+[173/243] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_recovered.cpp.obj
+[174/243] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring.cpp.obj
+[175/243] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_vector_runner.cpp.obj
+C:/dgps4-a14/work/a14_par02/src_2c594d42/src/gameplay/scoring_vector_runner.cpp:26:15: warning: unused variable 'kIntMax' [-Wunused-const-variable]
+   26 | constexpr int kIntMax = 2147483647;
+      |               ^~~~~~~
+C:/dgps4-a14/work/a14_par02/src_2c594d42/src/gameplay/scoring_vector_runner.cpp:27:15: warning: unused variable 'kIntMin' [-Wunused-const-variable]
+   27 | constexpr int kIntMin = -2147483648;
+      |               ^~~~~~~
+2 warnings generated.
+[176/243] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_runtime.cpp.obj
+[177/243] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/p87_agent43_fam_level_state.cpp.obj
+[178/243] Linking CXX static library lib\libdg_loc_ui.a
+[179/243] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_skill_runtime.cpp.obj
+[180/243] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/paths.cpp.obj
+[181/243] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_manifest.cpp.obj
+[182/243] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui_boot.dir/loc_ui_boot.cpp.obj
+[183/243] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/language.cpp.obj
+[184/243] Linking CXX static library lib\libdg_input.a
+[185/243] Building CXX object src/CMakeFiles/dg_core.dir/core/version.cpp.obj
+[186/243] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/slot.cpp.obj
+[187/243] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/boot_adapter.cpp.obj
+[188/243] Building CXX object src/CMakeFiles/dg_core.dir/core/cli.cpp.obj
+[189/243] Building CXX object src/CMakeFiles/dg_core.dir/core/log.cpp.obj
+[190/243] Building CXX object src/CMakeFiles/dg_core.dir/core/selftest.cpp.obj
+[191/243] Linking CXX static library lib\libdg_bar_rules.a
+[192/243] Linking CXX static library lib\libdg_story.a
+[193/243] Building CXX object src/CMakeFiles/dg_core.dir/core/app_telemetry.cpp.obj
+[194/243] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/service.cpp.obj
+[195/243] Building CXX object src/CMakeFiles/dg_core.dir/core/telemetry.cpp.obj
+[196/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/harness.cpp.obj
+[197/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/player.cpp.obj
+[198/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/recorder.cpp.obj
+[199/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_types.cpp.obj
+[200/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/sha256.cpp.obj
+[201/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/shell_adapter.cpp.obj
+[202/243] Linking CXX static library lib\libdg_gameplay_rules.a
+[203/243] Linking CXX static library lib\libdg_search_native_placement.a
+[204/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/trace.cpp.obj
+[205/243] Linking CXX static library lib\libdg_scoring.a
+[206/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_codec.cpp.obj
+[207/243] Linking CXX static library lib\libdg_fam_runtime.a
+[208/243] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/regression.cpp.obj
+[209/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent37_fam_session.cpp.obj
+[210/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent12_fam_session.cpp.obj
+[211/243] Building CXX object src/gameplay/CMakeFiles/dg_search_runtime.dir/search_runtime.cpp.obj
+[212/243] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/event_router.cpp.obj
+[213/243] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/condition_providers.cpp.obj
+[214/243] Linking CXX static library lib\libdg_loc_ui_boot.a
+[215/243] Linking CXX static library lib\libdg_persistence.a
+[216/243] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/runtime_adapter.cpp.obj
+[217/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[218/243] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[219/243] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/trace_harness.cpp.obj
+[220/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[221/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[222/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[223/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[224/243] Linking CXX static library lib\libdg_core.a
+[225/243] Linking CXX static library lib\libdg_replay.a
+[226/243] Linking CXX static library lib\libdg_search_runtime.a
+[227/243] Linking CXX static library lib\libdg_gameplay_session.a
+[228/243] Linking CXX static library lib\libdg_event_runtime.a
+[229/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[230/243] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[231/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj
+[232/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_entry_flow.cpp.obj
+[233/243] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj
+[234/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj
+[235/243] Linking CXX static library lib\libdg_boot_slice.a
+[236/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj
+[237/243] Linking CXX static library lib\libdg_video_runtime.a
+[238/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj
+[239/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[240/243] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj
+[241/243] Linking CXX static library lib\libdg_ps4_app.a
+[242/243] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[243/243] Linking CXX executable bin\drunken_goddess
