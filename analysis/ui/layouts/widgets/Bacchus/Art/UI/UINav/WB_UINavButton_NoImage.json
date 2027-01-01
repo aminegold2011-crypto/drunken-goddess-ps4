@@ -1,0 +1,163 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage",
+  "file": "Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.uasset",
+  "asset_name": "WB_UINavButton_NoImage",
+  "counts": {
+    "exports": 9,
+    "widgets": 2,
+    "widgets_reachable": 2,
+    "slot_exports": 1,
+    "widget_slots": 1,
+    "texts": 0,
+    "animations": 0,
+    "asset_refs": 0,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_UINavButton_NoImage_C",
+    "UINavComponent",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_UINavButton_NoImage_C",
+    "class_export_index": 7,
+    "parent_class": "UINavComponent",
+    "class_hierarchy": [
+      "WB_UINavButton_NoImage_C",
+      "UINavComponent",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 8,
+    "root_widget_export": "SizeBox_0",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {
+      "In Height Override": "645020914B0100470CAC89962E368119",
+      "In Width Override": "40CDAA2A4272900A1CE9E0A1CC7790F4",
+      "SizeBox_0": "6A0673D44EECBB6BDAB670BAE7A9FD1B"
+    },
+    "default_class_object_export": "Default__WB_UINavButton_NoImage_C",
+    "default_class_object_export_index": 6,
+    "defaults": {
+      "UberGraphFrame": {},
+      "In Width Override": 200.0,
+      "In Height Override": 100.0,
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "uber_graph_function": {
+      "name": "ExecuteUbergraph_WB_UINavButton_NoImage",
+      "class": "Function",
+      "path": "/Game/Bacchus/Art/UI/UINav/WB_UINavButton_NoImage.WB_UINavButton_NoImage_C:ExecuteUbergraph_WB_UINavButton_NoImage",
+      "kind": "export",
+      "export_index": 1
+    }
+  },
+  "root_widget": "SizeBox_0",
+  "widgets": [
+    {
+      "path": "SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 3,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": true,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 200.0,
+        "HeightOverride": 200.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "SizeBox_0/NavButton"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "SizeBox_0/NavButton",
+      "name": "NavButton",
+      "export_index": 5,
+      "class": "UINavButtonBase",
+      "class_hierarchy": [
+        "UINavButtonBase",
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "SizeBox_0",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 4,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "DrawAs": "ESlateBrushDrawType::NoDrawType"
+          },
+          "Hovered": {
+            "DrawAs": "ESlateBrushDrawType::NoDrawType"
+          },
+          "Pressed": {
+            "DrawAs": "ESlateBrushDrawType::NoDrawType"
+          }
+        },
+        "bOverride_Cursor": true
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [],
+  "animations": [],
+  "asset_refs": [],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
