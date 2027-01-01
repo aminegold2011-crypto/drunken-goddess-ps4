@@ -2,15 +2,15 @@
   "tool": "fix12a_agent19_result_command_audit.py",
   "schema": "fix12a.agent19.result_command_audit.v1",
   "source": {
-    "scripts_json": "C:\\dgps4-a19\\repo\\analysis\\gameplay\\event_scripts_decoded.json",
+    "scripts_json": "C:\\dgps4-a25\\repo\\analysis\\gameplay\\event_scripts_decoded.json",
     "scripts_json_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
-    "trace": "C:\\dgps4-a19\\work\\r15-a19-postfix.txt",
-    "trace_sha256": "b00095ad093d881f0fca2deb2a7ea2d9a1e96cb6a4f7871259397de309db25e4"
+    "trace": "C:\\dgps4-a25\\repo\\analysis\\gameplay\\r15_full_round_trace.txt",
+    "trace_sha256": "4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2"
   },
   "trace_summary": {
     "scenario": "full_round",
     "ticks": 153,
-    "hash": "4ad6ae2c8637439e",
+    "hash": "84d8b725fc947348",
     "rows": 541,
     "observed_scripts": [
       "CS_EVENT_010_00"
@@ -219,11 +219,11 @@
         "StartSearchMode"
       ],
       "script_completed_row_seqs": [
-        363
+        373
       ],
       "script_aborted_row_seq": null,
       "script_failed_row_seq": null,
-      "commands_before_script_completed": false,
+      "commands_before_script_completed": true,
       "expected_tokens": [
         "ShowOverkillBonus",
         "AddCoinBattleWin",
@@ -290,7 +290,7 @@
         "ShowLevelUp",
         "StartSearchMode win=true"
       ],
-      "commands_before_script_completed": false
+      "commands_before_script_completed": true
     },
     {
       "kind": "script_observed_in_trace",
