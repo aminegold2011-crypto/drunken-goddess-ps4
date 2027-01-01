@@ -1,0 +1,124 @@
+{
+ "schema": "tam13-roslyn-verification/1",
+ "harness": {
+  "compile_script": "C:\\dgps4-a56\\work\\tam13_tools\\taming\\tam13\\tools\\compile_real.py",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "fixture_files": 4,
+  "baseline_override_counts": {
+   "tam02": 2,
+   "tam12": 253
+  },
+  "baseline_tree": "raw388 + parse fixtures + --baseline overrides (both trees), 388 sources",
+  "after_tree": "baseline + tam13 overrides"
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 13389,
+  "files_with_errors": 122,
+  "files_zero_error": 266,
+  "files_zero_error_zero_markers": 249,
+  "markers_total": 24393,
+  "hard_markers_total": 0,
+  "hard_marker_files": [],
+  "per_code_top": {
+   "CS0030": 7107,
+   "CS1061": 1517,
+   "CS0019": 1286,
+   "CS0266": 803,
+   "CS0037": 718,
+   "CS0122": 691,
+   "CS0029": 320,
+   "CS0023": 218,
+   "CS0104": 169,
+   "CS0117": 148,
+   "CS1503": 77,
+   "CS1510": 72
+  }
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 13354,
+  "files_with_errors": 121,
+  "files_zero_error": 267,
+  "files_zero_error_zero_markers": 250,
+  "markers_total": 24344,
+  "hard_markers_total": 0,
+  "hard_marker_files": [],
+  "per_code_top": {
+   "CS0030": 7097,
+   "CS1061": 1506,
+   "CS0019": 1280,
+   "CS0266": 803,
+   "CS0037": 718,
+   "CS0122": 686,
+   "CS0029": 320,
+   "CS0023": 218,
+   "CS0104": 169,
+   "CS0117": 147,
+   "CS1503": 77,
+   "CS1510": 72
+  }
+ },
+ "delta": {
+  "errors": -35,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -49,
+  "hard_markers": 0
+ },
+ "applied_overrides": 1,
+ "applied_list": [
+  "LockerMiniGame/LobbyLockerDoors.cs"
+ ],
+ "targets": {
+  "LockerMiniGame/LobbyLockerDoors.cs": {
+   "source": "tam13",
+   "before_errors": 35,
+   "after_errors": 0,
+   "before_markers": 49,
+   "after_markers": 0,
+   "before_hard": 0,
+   "after_hard": 0,
+   "delta_errors": -35,
+   "delta_markers": -49,
+   "delta_hard": 0
+  }
+ },
+ "targets_clean_zero_err_zero_markers_zero_hard": 1,
+ "targets_clean_list": [
+  "LockerMiniGame/LobbyLockerDoors.cs"
+ ],
+ "targets_with_remaining": {},
+ "error_regressions": [],
+ "marker_regressions": [],
+ "hard_marker_regressions": [],
+ "non_target_error_improvements": [],
+ "non_target_marker_improvements": [],
+ "non_target_hard_marker_improvements": [],
+ "conservation": {
+  "total_error_delta": -35,
+  "sum_target_error_delta": -35,
+  "sum_non_target_error_delta": 0,
+  "error_delta_conserved": true,
+  "total_marker_delta": -49,
+  "sum_target_marker_delta": -49,
+  "sum_non_target_marker_delta": 0,
+  "marker_delta_conserved": true,
+  "total_hard_marker_delta": 0,
+  "sum_target_hard_marker_delta": 0,
+  "sum_non_target_hard_marker_delta": 0,
+  "hard_marker_delta_conserved": true,
+  "zero_regressions": true,
+  "zero_marker_regressions": true,
+  "zero_hard_marker_regressions": true,
+  "all_deltas_conserved_with_0_regressions": true
+ }
+}

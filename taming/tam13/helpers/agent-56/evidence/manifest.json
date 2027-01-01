@@ -1,0 +1,164 @@
+{
+  "schema": "tam13-helper-agent-56/1",
+  "task": "tam13",
+  "owner": "agent-59",
+  "agent": 56,
+  "role": "helper",
+  "branch": "agent-56/help-tam13",
+  "base": "origin/main 38e504c5",
+  "date": "2027-01-01",
+  "source_dll": {
+    "path": "C:\\taming\\GameAssemblies\\Assembly-CSharp.dll",
+    "bytes": 3726848,
+    "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9"
+  },
+  "tools": {
+    "ilspycmd": "11.3.0.10298",
+    "il_dump": "C:\\taming\\out56\\LobbyLockerDoors.il.txt (2467 lines, sha256 43476d853b6390fa6f40514eeb53645ea699dcfda2d2ce3c5638597dbb800a96)",
+    "roslyn_csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+    "refs": "C:\\taming\\unityrefs\\refs2 (271 refs)",
+    "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+    "python": "3.12.10"
+  },
+  "targets": [
+    {
+      "path": "LockerMiniGame/LobbyLockerDoors.cs",
+      "raw_bytes": 17034,
+      "raw_lines": 659,
+      "raw_sha256": "85c92d956bfb70c163b999f6b300d45182271ca89b9432c76459ccba9473ffc0",
+      "override_bytes": 8455,
+      "override_lines": 325,
+      "override_sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+      "before_errors": 35,
+      "after_errors": 0,
+      "before_markers": 49,
+      "after_markers": 0,
+      "before_hard_markers": 0,
+      "after_hard_markers": 0,
+      "hypothesis_labels": 4,
+      "marker_tokens": {
+        "//IL_": 0,
+        "NoteDecompilerIssue": 0,
+        "Method not found @": 0,
+        "Cpp2IL": 0,
+        "unsafe": 0,
+        "/*Error": 0,
+        "Error near IL_": 0,
+        "Stack underflow": 0,
+        "void x =": 0
+      },
+      "rvas": {
+        "Start": "0x135f48 (919 B)",
+        "IsInUseToday": "0x1362ec (666 B)",
+        "IsInUse": "0x136594 (216 B)",
+        "InUseNow": "0x136678 (501 B)",
+        "OnClicked": "0x13687c (345 B)",
+        "GuestAtLocker": "0x1369e4 (390 B)",
+        "LateUpdate": "0x136b78 (473 B)",
+        "ClickRoutine": "0x136d60 (67 B)",
+        "PlaySe": "0x136db0 (82 B)",
+        "Roll": "0x136e10 (261 B)",
+        ".ctor": "0x136f24 (162 B)",
+        "<Start>b__0": "0x210718 (400 B)",
+        "<IsInUse>b__0": "0x2108c8 (69 B)",
+        "<ClickRoutine>d__24.MoveNext": "0x21093c (1017 B)"
+      },
+      "hypotheses": [
+        "Roll tail: lifted IL keeps only a cvtsi2sd conversion and a float multiply by 2^-24 (5.9604645E-08f); restored as (hash & 0xFFFFFF) / 16777216f.",
+        "Start day test: currentDay & 0x80000003 with signed-modulo fixup and (num - 1) == 0; restored as normalized currentDay % 4 == 1.",
+        "IsInUse predicate: lost d.id load (unmanaged memory load marker at Door+0x10); restored as d != null && d.id == id.",
+        "Start _inUse[i] element store: lifted IL loads _inUse and calls IsInUseToday, then pops the result; restored as the direct array assignment."
+      ],
+      "adaptations": [
+        "Lifted IL reads Button::m_OnClick directly; override uses the public Button.onClick property (same UnityEvent instance).",
+        "Lifted IL reads DialogueManager::isDialogue directly; override uses the public IsOpen property (returns isDialogue).",
+        "Lifted IL reads PlayerData::_shopState directly; override uses the public shopState property (returns _shopState).",
+        "Lifted IL uses List<T>._size; override uses the equivalent List<T>.Count property.",
+        "Lifted IL has redundant null checks on the doors list in GuestAtLocker; override uses normal list indexing (doors is initialized in the ctor)."
+      ]
+    }
+  ],
+  "full_tree_verification": {
+    "harness": "taming/tam13/tools/verify_compile.py (owner agent-59 canonical, copied to work/tam13_tools)",
+    "baseline": "raw388 + parse_fixtures + tam02_clean + tam09 + tam10 + tam11 + tam12_cand",
+    "baseline_override_counts": {
+      "tam02": 2,
+      "tam12": 253
+    },
+    "fixture_files": 4,
+    "before": {
+      "sources": 388,
+      "refs": 271,
+      "errors": 13389,
+      "files_with_errors": 122,
+      "files_zero_error": 266,
+      "files_zero_error_zero_markers": 249,
+      "markers_total": 24393,
+      "hard_markers_total": 0
+    },
+    "after": {
+      "sources": 388,
+      "refs": 271,
+      "errors": 13354,
+      "files_with_errors": 121,
+      "files_zero_error": 267,
+      "files_zero_error_zero_markers": 250,
+      "markers_total": 24344,
+      "hard_markers_total": 0
+    },
+    "delta": {
+      "errors": -35,
+      "files_with_errors": -1,
+      "files_zero_error": 1,
+      "files_zero_error_zero_markers": 1,
+      "markers": -49,
+      "hard_markers": 0
+    },
+    "targets_clean": 1,
+    "targets_total": 1,
+    "targets_with_remaining": {},
+    "error_regressions": [],
+    "marker_regressions": [],
+    "hard_marker_regressions": [],
+    "non_target_improvements": [],
+    "conservation": {
+      "total_error_delta": -35,
+      "sum_target_error_delta": -35,
+      "sum_non_target_error_delta": 0,
+      "error_delta_conserved": true,
+      "total_marker_delta": -49,
+      "sum_target_marker_delta": -49,
+      "sum_non_target_marker_delta": 0,
+      "marker_delta_conserved": true,
+      "hard_marker_delta_conserved": true,
+      "zero_regressions": true,
+      "all_deltas_conserved_with_0_regressions": true
+    }
+  },
+  "deliverables": [
+    {
+      "path": "taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs",
+      "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941"
+    },
+    {
+      "path": "taming/tam13/helpers/agent-56/Assets/Scripts/Assembly-CSharp/LockerMiniGame/LobbyLockerDoors.cs",
+      "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941"
+    },
+    {
+      "path": "taming/tam13/helpers/agent-56/evidence/verification.json",
+      "sha256": "0d7437c7fa863c3b4789af14099d823f10c8d3f9699aed629901413aab086fd6"
+    },
+    {
+      "path": "taming/tam13/helpers/agent-56/evidence/compile_before.json",
+      "sha256": "d5977882ca487e602e00e5aaab7d8b2152c52e8db0bd839ceb6fce385b8a1cab"
+    },
+    {
+      "path": "taming/tam13/helpers/agent-56/evidence/compile_after.json",
+      "sha256": "01598feb3d476f4946d6d1a32d9c8f7bca43dab4c514ecb5ad9ddabb1c4573f1"
+    },
+    {
+      "path": "taming/tam13/helpers/agent-56/evidence/il_evidence.txt",
+      "sha256": "1abd3c512ab37a959d03550e5ba149e7c172dd04eb6b55cc5dee7498545d2724"
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+IL evidence for LockerMiniGame.LobbyLockerDoors clean override (agent-56, tam13)
+Source: recovered C:\taming\GameAssemblies\Assembly-CSharp.dll, 3726848 B, sha256 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+Tool: ilspycmd 11.3.0.10298 -> C:\taming\out56\LobbyLockerDoors.il.txt, 2467 lines, sha256 43476d853b6390fa6f40514eeb53645ea699dcfda2d2ce3c5638597dbb800a96
+Method RVA table (from the IL dump):
+  <Start>b__0 lambda        RVA 0x210718  code 400 (0x190)
+  <IsInUse>b__0 predicate   RVA 0x2108c8  code 69 (0x45)
+  <ClickRoutine>d__24.MoveNext RVA 0x21093c code 1017 (0x3f9)
+  Start                     RVA 0x135f48  code 919 (0x397)
+  IsInUseToday              RVA 0x1362ec  code 666 (0x29a)
+  IsInUse                   RVA 0x136594  code 216 (0xd8)
+  InUseNow                  RVA 0x136678  code 501 (0x1f5)
+  OnClicked                 RVA 0x13687c  code 345 (0x159)
+  GuestAtLocker             RVA 0x1369e4  code 390 (0x186)
+  LateUpdate                RVA 0x136b78  code 473 (0x1d9)
+  ClickRoutine              RVA 0x136d60  code 67 (0x43)
+  PlaySe                    RVA 0x136db0  code 82 (0x52)
+  Roll                      RVA 0x136e10  code 261 (0x105)
+  .ctor                     RVA 0x136f24  code 162 (0xa2)
+
+===== Start: day = daysSinceArinArrived, currentDay signed-modulo-4 fixup, num-1 == 0 => aloneDay (LobbyLockerDoors.il.txt lines 955-996) =====
+
+		IL_0061: ldloc 3
+		IL_0065: ldfld int32 PlayerData::daysSinceArinArrived
+		IL_006a: stloc 15
+		IL_006e: ldloc 3
+		IL_0072: ldfld int32 PlayerData::currentDay
+		IL_0077: ldc.i8 2147483651
+		IL_0080: and
+		IL_0081: stloc 8
+		IL_0085: ldloc 5
+		IL_0089: ldfld class PlayerData DataManager::nowPlayer
+		IL_008e: ldc.i4 0
+		IL_0093: clt
+		IL_0095: ldc.i4.0
+		IL_0096: ceq
+		IL_0098: stloc 9
+		IL_009c: ldloc 9
+		IL_00a0: brtrue IL_0351
+
+		IL_00a5: br IL_00aa
+
+		IL_00aa: ldloc 8
+		IL_00ae: ldc.i4 1
+		IL_00b3: sub
+		IL_00b4: stloc 20
+		IL_00b8: ldloc 20
+		IL_00bc: ldc.i4 -4 // 0xfffffffc
+		IL_00c1: or
+		IL_00c2: stloc 21
+		IL_00c6: ldloc 21
+		IL_00ca: ldc.i4 1
+		IL_00cf: add
+		IL_00d0: stloc 8
+		IL_00d4: br IL_0351
+
+		IL_00d9: ldc.i4 0
+		IL_00de: stloc 6
+		IL_00e2: ldc.i4 0
+		IL_00e7: stloc 7
+		IL_00eb: ldc.i4 0
+		IL_00f0: stloc 15
+		IL_00f4: br IL_0388
+
+===== Start: arrays sized doors._size, loop, IsInUseToday call with dropped element store (result popped) (LobbyLockerDoors.il.txt lines 998-1066) =====
+		IL_00f9: ldloc 12
+		IL_00fd: ldfld int32 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::_size
+		IL_0102: newarr [mscorlib]System.Boolean
+		IL_0107: stloc 19
+		IL_010b: ldarg.0
+		IL_010c: ldloc 19
+		IL_0110: stfld bool[] LockerMiniGame.LobbyLockerDoors::_inUse
+		IL_0115: br IL_011a
+
+		IL_011a: ldloc 12
+		IL_011e: ldfld int32 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::_size
+		IL_0123: newarr [mscorlib]System.Boolean
+		IL_0128: stloc 22
+		IL_012c: ldarg.0
+		IL_012d: ldloc 22
+		IL_0131: stfld bool[] LockerMiniGame.LobbyLockerDoors::_open
+		IL_0136: br IL_013b
+
+		IL_013b: ldloc 12
+		IL_013f: ldfld int32 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::_size
+		IL_0144: newarr [mscorlib]System.Boolean
+		IL_0149: stloc 23
+		IL_014d: ldarg.0
+		IL_014e: ldloc 23
+		IL_0152: stfld bool[] LockerMiniGame.LobbyLockerDoors::_busy
+		IL_0157: br IL_015c
+
+		IL_015c: ldloc 12
+		IL_0160: ldfld int32 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::_size
+		IL_0165: ldc.i4 0
+		IL_016a: cgt
+		IL_016c: ldc.i4.0
+		IL_016d: ceq
+		IL_016f: stloc 24
+		IL_0173: ldc.i4 0
+		IL_0178: stloc 14
+		IL_017c: ldloc 24
+		IL_0180: brtrue IL_033d
+
+		IL_0185: br IL_018a
+		// loop start (head: IL_018a)
+			IL_018a: ldarg.0
+			IL_018b: ldfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+			IL_0190: ldloc 14
+			IL_0194: call instance !0 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::get_Item(int32)
+			IL_0199: stloc 26
+			IL_019d: ldloc 26
+			IL_01a1: ldc.i4 0
+			IL_01a6: ceq
+			IL_01a8: stloc 27
+			IL_01ac: ldloc 27
+			IL_01b0: brtrue IL_02fe
+
+			IL_01b5: br IL_01ba
+
+			IL_01ba: ldarg.0
+			IL_01bb: ldfld bool[] LockerMiniGame.LobbyLockerDoors::_inUse
+			IL_01c0: stloc 13
+			IL_01c4: ldarg.0
+			IL_01c5: ldloc 26
+			IL_01c9: ldloc 15
+			IL_01cd: ldloc 6
+			IL_01d1: call instance bool LockerMiniGame.LobbyLockerDoors::IsInUseToday(class LockerMiniGame.LobbyLockerDoors/Door, int32, bool)
+			IL_01d6: stloc 16
+			IL_01da: br IL_01df
+
+			IL_01df: ldloc 16
+			IL_01e3: pop
+			IL_01e4: br IL_01e9
+
+===== Start: door.button != null, capture index, m_OnClick.AddListener (LobbyLockerDoors.il.txt lines 1107-1160) =====
+			IL_0267: ldloc 26
+			IL_026b: ldfld class [UnityEngine.UI]UnityEngine.UI.Button LockerMiniGame.LobbyLockerDoors/Door::button
+			IL_0270: ldnull
+			IL_0271: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0276: stloc 28
+			IL_027a: ldloc 28
+			IL_027e: ldc.i4.0
+			IL_027f: ceq
+			IL_0281: stloc 29
+			IL_0285: nop
+			IL_0286: ldloc 29
+			IL_028a: brtrue IL_02fe
+
+			IL_028f: br IL_0294
+
+			IL_0294: newobj instance void LockerMiniGame.LobbyLockerDoors/'<>c__DisplayClass17_0'::.ctor()
+			IL_0299: stloc 33
+			IL_029d: nop
+			IL_029e: br IL_02a3
+
+			IL_02a3: ldloc 33
+			IL_02a7: ldarg.0
+			IL_02a8: stfld class LockerMiniGame.LobbyLockerDoors LockerMiniGame.LobbyLockerDoors/'<>c__DisplayClass17_0'::'<>4__this'
+			IL_02ad: ldloc 33
+			IL_02b1: ldloc 14
+			IL_02b5: stfld int32 LockerMiniGame.LobbyLockerDoors/'<>c__DisplayClass17_0'::index
+			IL_02ba: ldloc 26
+			IL_02be: ldfld class [UnityEngine.UI]UnityEngine.UI.Button LockerMiniGame.LobbyLockerDoors/Door::button
+			IL_02c3: stloc 18
+			IL_02c7: br IL_02cc
+
+			IL_02cc: ldloc 33
+			IL_02d0: ldftn instance void LockerMiniGame.LobbyLockerDoors/'<>c__DisplayClass17_0'::'<Start>b__0'()
+			IL_02d6: newobj instance void [UnityEngine.CoreModule]UnityEngine.Events.UnityAction::.ctor(object, native int)
+			IL_02db: stloc 34
+			IL_02df: nop
+			IL_02e0: br IL_02e5
+
+			IL_02e5: ldloc 18
+			IL_02e9: ldfld class [UnityEngine.UI]UnityEngine.UI.Button/ButtonClickedEvent [UnityEngine.UI]UnityEngine.UI.Button::m_OnClick
+			IL_02ee: ldloc 34
+			IL_02f2: call instance void [UnityEngine.CoreModule]UnityEngine.Events.UnityEvent::AddListener(class [UnityEngine.CoreModule]UnityEngine.Events.UnityAction)
+			IL_02f7: nop
+			IL_02f8: nop
+			IL_02f9: br IL_02fe
+
+			IL_02fe: ldloc 14
+			IL_0302: ldc.i4 1
+			IL_0307: add
+			IL_0308: stloc 14
+			IL_030c: ldloc 14
+			IL_0310: ldloc 12
+			IL_0314: ldfld int32 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::_size
+			IL_0319: clt
+
+===== ClickRoutine.MoveNext: state 0, _busy[i] bounds check (store lost), FindAnyObjectByType<PlayerManager> (LobbyLockerDoors.il.txt lines 386-430) =====
+			IL_0005: ldarg.0
+			IL_0006: ldc.i8 4294967295
+			IL_000f: stfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::'<>1__state'
+			IL_0014: br IL_0019
+
+			IL_0019: ldloc 0
+			IL_001d: ldfld bool[] LockerMiniGame.LobbyLockerDoors::_busy
+			IL_0022: stloc 3
+			IL_0026: br IL_002b
+
+			IL_002b: ldarg.0
+			IL_002c: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_0031: ldloc 3
+			IL_0035: ldlen
+			IL_0036: conv.i4
+			IL_0037: clt
+			IL_0039: ldc.i4.0
+			IL_003a: ceq
+			IL_003c: stloc 17
+			IL_0040: ldloc 17
+			IL_0044: brtrue IL_03d3
+
+			IL_0049: br IL_004e
+
+			IL_004e: ldc.i4 1
+			IL_0053: pop
+			IL_0054: br IL_0059
+
+			IL_0059: call !!0 [UnityEngine.CoreModule]UnityEngine.Object::FindAnyObjectByType<class PlayerManager>()
+			IL_005e: stloc 22
+			IL_0062: ldloc 22
+			IL_0066: ldnull
+			IL_0067: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_006c: stloc 6
+			IL_0070: br IL_0075
+
+			IL_0075: ldloc 6
+			IL_0079: ldc.i4.0
+			IL_007a: ceq
+			IL_007c: stloc 18
+			IL_0080: ldloc 18
+			IL_0084: brtrue IL_00f1
+
+			IL_0089: br IL_008e
+
+
+===== ClickRoutine.MoveNext: InUseNow(i) branch, _open[i] load (flip store lost), sprite selection (LobbyLockerDoors.il.txt lines 460-535) =====
+			IL_00ec: br IL_00f1
+
+			IL_00f1: ldloc 0
+			IL_00f5: ldfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+			IL_00fa: ldarg.0
+			IL_00fb: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_0100: call instance !0 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::get_Item(int32)
+			IL_0105: stloc 21
+			IL_0109: ldloc 0
+			IL_010d: ldarg.0
+			IL_010e: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_0113: call instance bool LockerMiniGame.LobbyLockerDoors::InUseNow(int32)
+			IL_0118: stloc 7
+			IL_011c: br IL_0121
+
+			IL_0121: ldloc 7
+			IL_0125: brtrue IL_02b9
+
+			IL_012a: br IL_012f
+
+			IL_012f: ldloc 0
+			IL_0133: ldfld bool[] LockerMiniGame.LobbyLockerDoors::_open
+			IL_0138: stloc 4
+			IL_013c: br IL_0141
+
+			IL_0141: ldarg.0
+			IL_0142: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_0147: stloc 20
+			IL_014b: ldarg.0
+			IL_014c: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_0151: ldloc 4
+			IL_0155: ldlen
+			IL_0156: conv.i4
+			IL_0157: clt
+			IL_0159: ldc.i4.0
+			IL_015a: ceq
+			IL_015c: stloc 14
+			IL_0160: ldloc 14
+			IL_0164: brtrue IL_03d3
+
+			IL_0169: br IL_016e
+
+			IL_016e: ldstr "Unmanaged memory load: [v376 @ rax_v20 (System.Int32)+20+v100 @ rdx_v14 (System.Boolean[])]"
+			IL_0173: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0178: ldc.i4.0
+			IL_0179: conv.i
+			IL_017a: ldc.i4 0
+			IL_017f: ceq
+			IL_0181: stloc 25
+			IL_0185: ldarg.0
+			IL_0186: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_018b: stloc 8
+			IL_018f: ldloc 25
+			IL_0193: pop
+			IL_0194: br IL_0199
+
+			IL_0199: br IL_019e
+
+			IL_019e: ldloc 21
+			IL_01a2: ldfld class [UnityEngine.UI]UnityEngine.UI.Image LockerMiniGame.LobbyLockerDoors/Door::image
+			IL_01a7: ldnull
+			IL_01a8: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_01ad: stloc 9
+			IL_01b1: ldloc 9
+			IL_01b5: ldc.i4.0
+			IL_01b6: ceq
+			IL_01b8: stloc 27
+			IL_01bc: ldloc 27
+			IL_01c0: brtrue IL_0269
+
+			IL_01c5: br IL_01ca
+
+			IL_01ca: ldloc 0
+			IL_01ce: ldfld bool[] LockerMiniGame.LobbyLockerDoors::_open
+			IL_01d3: stloc 12
+			IL_01d7: br IL_01dc
+
+===== ClickRoutine.MoveNext: image.sprite, wood open/locked SE selection, locked dialogue, _busy[i] bounds check (store lost) (LobbyLockerDoors.il.txt lines 576-675) =====
+			IL_0252: ldloc 21
+			IL_0256: ldfld class [UnityEngine.UI]UnityEngine.UI.Image LockerMiniGame.LobbyLockerDoors/Door::image
+			IL_025b: ldloc 5
+			IL_025f: call instance void [UnityEngine.UI]UnityEngine.UI.Image::set_sprite(class [UnityEngine.CoreModule]UnityEngine.Sprite)
+			IL_0264: br IL_0269
+
+			IL_0269: ldloc 21
+			IL_026d: ldfld bool LockerMiniGame.LobbyLockerDoors/Door::wood
+			IL_0272: ldc.i4 0
+			IL_0277: ceq
+			IL_0279: stloc 29
+			IL_027d: ldloc 29
+			IL_0281: brtrue IL_02a2
+
+			IL_0286: br IL_028b
+
+			IL_028b: ldloc 0
+			IL_028f: ldloc 0
+			IL_0293: ldfld int32 LockerMiniGame.LobbyLockerDoors::woodOpenSe
+			IL_0298: call instance void LockerMiniGame.LobbyLockerDoors::PlaySe(int32)
+			IL_029d: br IL_0367
+
+			IL_02a2: ldloc 0
+			IL_02a6: ldloc 0
+			IL_02aa: ldfld int32 LockerMiniGame.LobbyLockerDoors::metalOpenSe
+			IL_02af: call instance void LockerMiniGame.LobbyLockerDoors::PlaySe(int32)
+			IL_02b4: br IL_0367
+
+			IL_02b9: ldloc 21
+			IL_02bd: ldfld bool LockerMiniGame.LobbyLockerDoors/Door::wood
+			IL_02c2: ldc.i4 0
+			IL_02c7: ceq
+			IL_02c9: stloc 23
+			IL_02cd: ldloc 23
+			IL_02d1: brtrue IL_02ed
+
+			IL_02d6: br IL_02db
+
+			IL_02db: ldloc 0
+			IL_02df: ldfld int32 LockerMiniGame.LobbyLockerDoors::woodLockedSe
+			IL_02e4: stloc 26
+			IL_02e8: br IL_03e7
+
+			IL_02ed: ldloc 0
+			IL_02f1: ldfld int32 LockerMiniGame.LobbyLockerDoors::metalLockedSe
+			IL_02f6: stloc 26
+			IL_02fa: br IL_03e7
+
+			IL_02ff: ldloc 0
+			IL_0303: ldfld class DialogueManager LockerMiniGame.LobbyLockerDoors::dialogueManager
+			IL_0308: ldnull
+			IL_0309: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_030e: stloc 28
+			IL_0312: ldloc 28
+			IL_0316: ldc.i4.0
+			IL_0317: ceq
+			IL_0319: stloc 30
+			IL_031d: ldloc 30
+			IL_0321: brtrue IL_0367
+
+			IL_0326: br IL_032b
+
+			IL_032b: ldloc 0
+			IL_032f: ldfld string LockerMiniGame.LobbyLockerDoors::lockedDialogue
+			IL_0334: call bool [mscorlib]System.String::IsNullOrEmpty(string)
+			IL_0339: stloc 10
+			IL_033d: ldloc 10
+			IL_0341: brtrue IL_0367
+
+			IL_0346: br IL_034b
+
+			IL_034b: ldloc 0
+			IL_034f: ldfld class DialogueManager LockerMiniGame.LobbyLockerDoors::dialogueManager
+			IL_0354: ldloc 0
+			IL_0358: ldfld string LockerMiniGame.LobbyLockerDoors::lockedDialogue
+			IL_035d: call instance void DialogueManager::ShowDialogue(string)
+			IL_0362: br IL_0367
+
+			IL_0367: ldloc 0
+			IL_036b: ldfld bool[] LockerMiniGame.LobbyLockerDoors::_busy
+			IL_0370: stloc 13
+			IL_0374: br IL_0379
+
+			IL_0379: ldarg.0
+			IL_037a: ldfld int32 LockerMiniGame.LobbyLockerDoors/'<ClickRoutine>d__24'::i
+			IL_037f: ldloc 13
+			IL_0383: ldlen
+			IL_0384: conv.i4
+			IL_0385: clt
+			IL_0387: ldc.i4.0
+			IL_0388: ceq
+			IL_038a: stloc 16
+			IL_038e: ldloc 16
+			IL_0392: brtrue IL_03d3
+
+			IL_0397: br IL_039c
+
+			IL_039c: ldc.i4 0
+			IL_03a1: pop
+			IL_03a2: br IL_03e1
+
+===== IsInUse predicate <IsInUse>b__0: d != null then lost d.id load compared to id (LobbyLockerDoors.il.txt lines 243-278) =====
+			// Method begins at RVA 0x2108c8
+			// Header size: 12
+			// Code size: 69 (0x45)
+			.maxstack 0
+			.locals init (
+				[0] class LockerMiniGame.LobbyLockerDoors/Door,
+				[1] bool,
+				[2] bool,
+				[3] class LockerMiniGame.LobbyLockerDoors/'<>c__DisplayClass19_0'
+			)
+
+			IL_0000: ldarg d
+			IL_0004: ldc.i4 0
+			IL_0009: ceq
+			IL_000b: ldc.i4.0
+			IL_000c: ceq
+			IL_000e: stloc 1
+			IL_0012: ldloc 1
+			IL_0016: brtrue IL_0025
+
+			IL_001b: br IL_0020
+
+			IL_0020: ldarg d
+			IL_0024: ret
+
+			IL_0025: ldstr "Unmanaged memory load: [d @ rdx (LockerMiniGame.LobbyLockerDoors+Door)+10]"
+			IL_002a: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_002f: ldc.i4.0
+			IL_0030: conv.i
+			IL_0031: ldarg.0
+			IL_0032: ldfld string LockerMiniGame.LobbyLockerDoors/'<>c__DisplayClass19_0'::id
+			IL_0037: call bool [mscorlib]System.String::op_Equality(string, string)
+			IL_003c: stloc 2
+			IL_0040: ldloc 2
+			IL_0044: ret
+		} // end of method '<>c__DisplayClass19_0'::'<IsInUse>b__0'
+
+===== IsInUseToday: Roll tail (2^-24 multiply), comparison inUseChance > roll, flag && aloneDay return false (LobbyLockerDoors.il.txt lines 1343-1405) =====
+		IL_013a: ldstr "Not implemented instruction: \"cvtsi2sd xmm0,rax\""
+		IL_013f: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0144: ldc.i4 0
+		IL_0149: conv.r4
+		IL_014a: ldc.r4 5.9604645E-08
+		IL_014f: conv.r4
+		IL_0150: mul
+		IL_0151: stloc 6
+		IL_0155: ldarg.0
+		IL_0156: ldfld float32 LockerMiniGame.LobbyLockerDoors::inUseChance
+		IL_015b: ldloc 6
+		IL_015f: clt
+		IL_0161: stloc 15
+		IL_0165: ldarg.0
+		IL_0166: ldfld float32 LockerMiniGame.LobbyLockerDoors::inUseChance
+		IL_016b: conv.r4
+		IL_016c: ldloc 6
+		IL_0170: conv.r4
+		IL_0171: sub
+		IL_0172: stloc 14
+		IL_0176: ldloc 14
+		IL_017a: ldc.i4 0
+		IL_017f: conv.r4
+		IL_0180: ceq
+		IL_0182: stloc 12
+		IL_0186: ldloc 15
+		IL_018a: ldc.i4.0
+		IL_018b: ceq
+		IL_018d: stloc 9
+		IL_0191: ldloc 12
+		IL_0195: ldc.i4.0
+		IL_0196: ceq
+		IL_0198: stloc 25
+		IL_019c: ldloc 25
+		IL_01a0: ldloc 9
+		IL_01a4: and
+		IL_01a5: stloc 8
+		IL_01a9: br IL_0295
+
+		IL_01ae: ldc.i4 0
+		IL_01b3: stloc 8
+		IL_01b7: br IL_0295
+
+		IL_01bc: ldc.i4 1
+		IL_01c1: stloc 8
+		IL_01c5: br IL_0295
+
+		IL_01ca: ldloc 18
+		IL_01ce: ldarg aloneDay
+		IL_01d2: and
+		IL_01d3: stloc 19
+		IL_01d7: ldloc 19
+		IL_01db: ldc.i4 0
+		IL_01e0: ceq
+		IL_01e2: stloc 13
+		IL_01e6: ldloc 13
+		IL_01ea: ldc.i4.0
+		IL_01eb: ceq
+		IL_01ed: stloc 10
+		IL_01f1: ldloc 10
+		IL_01f5: brtrue IL_01ae
+
+		IL_01fa: br IL_00c0
+
+===== IsInUseToday: Roll inlined loop tail and return (LobbyLockerDoors.il.txt lines 1410-1450) =====
+		IL_020c: ldarg d
+		IL_0210: ldfld string LockerMiniGame.LobbyLockerDoors/Door::id
+		IL_0215: ldstr "#"
+		IL_021a: ldloc 20
+		IL_021e: call string [mscorlib]System.String::Concat(string, string, string)
+		IL_0223: stloc 21
+		IL_0227: ldloc 21
+		IL_022b: ldc.i4 0
+		IL_0230: ceq
+		IL_0232: stloc 3
+		IL_0236: ldc.i4 0
+		IL_023b: stloc 7
+		IL_023f: ldc.i4 0
+		IL_0244: stloc 22
+		IL_0248: ldc.i8 2166136261
+		IL_0251: stloc 11
+		IL_0255: ldloc 3
+		IL_0259: brtrue IL_0263
+
+		IL_025e: br IL_0271
+
+		IL_0263: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+		IL_0268: stloc 4
+		IL_026c: ldloc 4
+		IL_0270: ret
+
+		IL_0271: ldloc 22
+		IL_0275: ldloc 21
+		IL_0279: ldfld int32 [mscorlib]System.String::_stringLength
+		IL_027e: clt
+		IL_0280: ldc.i4.0
+		IL_0281: ceq
+		IL_0283: stloc 23
+		IL_0287: ldloc 23
+		IL_028b: brtrue IL_013a
+
+		IL_0290: br IL_00f3
+
+		IL_0295: ldloc 8
+		IL_0299: ret
+	} // end of method LobbyLockerDoors::IsInUseToday
+
+===== InUseNow: _inUse field null/entry check (LobbyLockerDoors.il.txt lines 1578-1605) =====
+		)
+
+		IL_0000: br IL_019c
+
+		IL_0005: ldarg.0
+		IL_0006: ldfld bool[] LockerMiniGame.LobbyLockerDoors::_inUse
+		IL_000b: stloc 2
+		IL_000f: br IL_0014
+
+		IL_0014: ldstr "Unmanaged memory load: [i @ rdx (System.Int32)+20+v44 @ rcx_v3 (System.Boolean[])]"
+		IL_0019: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_001e: ldc.i4.0
+		IL_001f: conv.i
+		IL_0020: ldc.i4 0
+		IL_0025: ceq
+		IL_0027: stloc 3
+		IL_002b: ldloc 3
+		IL_002f: brtrue IL_0196
+
+		IL_0034: br IL_0039
+
+		IL_0039: ldarg.0
+		IL_003a: ldfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+		IL_003f: ldc.i4 0
+		IL_0044: ceq
+		IL_0046: stloc 8
+		IL_004a: ldloc 8
+		IL_004e: brtrue IL_01bb
+
+===== InUseNow: DataManager.instance/nowPlayer checks and _shopState != 2 (LobbyLockerDoors.il.txt lines 1659-1705) =====
+		IL_00fd: br IL_01c9
+
+		IL_0102: ldsfld class DataManager DataManager::'instance'
+		IL_0107: ldnull
+		IL_0108: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+		IL_010d: stloc 17
+		IL_0111: ldloc 17
+		IL_0115: ldc.i4.0
+		IL_0116: ceq
+		IL_0118: stloc 19
+		IL_011c: ldloc 19
+		IL_0120: brtrue IL_0190
+
+		IL_0125: br IL_012a
+
+		IL_012a: br IL_01ce
+
+		IL_012f: ldloc 11
+		IL_0133: ldfld class PlayerData DataManager::nowPlayer
+		IL_0138: stloc 18
+		IL_013c: ldloc 11
+		IL_0140: ldfld class PlayerData DataManager::nowPlayer
+		IL_0145: ldc.i4 0
+		IL_014a: ceq
+		IL_014c: stloc 20
+		IL_0150: ldloc 20
+		IL_0154: brtrue IL_0190
+
+		IL_0159: br IL_015e
+
+		IL_015e: ldloc 18
+		IL_0162: ldfld int32 PlayerData::_shopState
+		IL_0167: ldc.i4 2
+		IL_016c: sub
+		IL_016d: stloc 7
+		IL_0171: ldloc 7
+		IL_0175: ldc.i4 0
+		IL_017a: ceq
+		IL_017c: stloc 6
+		IL_0180: ldloc 6
+		IL_0184: ldc.i4.0
+		IL_0185: ceq
+		IL_0187: stloc 4
+		IL_018b: ldloc 4
+		IL_018f: ret
+
+		IL_0190: ldc.i4 1
+
+===== GuestAtLocker: doors[i] checks and id == lateGuestLockerId (LobbyLockerDoors.il.txt lines 1960-2016) =====
+
+			IL_00a0: br IL_00a5
+
+			IL_00a5: ldarg.0
+			IL_00a6: ldfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+			IL_00ab: ldarg i
+			IL_00af: call instance !0 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::get_Item(int32)
+			IL_00b4: stloc 4
+			IL_00b8: ldloc 4
+			IL_00bc: ldc.i4 0
+			IL_00c1: ceq
+			IL_00c3: stloc 7
+			IL_00c7: ldloc 7
+			IL_00cb: brtrue IL_0141
+
+			IL_00d0: br IL_00d5
+
+			IL_00d5: ldarg.0
+			IL_00d6: ldfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+			IL_00db: ldc.i4 0
+			IL_00e0: ceq
+			IL_00e2: stloc 15
+			IL_00e6: ldloc 15
+			IL_00ea: brtrue IL_0147
+
+			IL_00ef: br IL_00f4
+
+			IL_00f4: ldarg.0
+			IL_00f5: ldfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+			IL_00fa: ldarg i
+			IL_00fe: call instance !0 class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::get_Item(int32)
+			IL_0103: stloc 13
+			IL_0107: ldloc 13
+			IL_010b: ldc.i4 0
+			IL_0110: ceq
+			IL_0112: stloc 12
+			IL_0116: ldloc 12
+			IL_011a: brtrue IL_0147
+
+			IL_011f: br IL_0124
+
+			IL_0124: ldloc 13
+			IL_0128: ldfld string LockerMiniGame.LobbyLockerDoors/Door::id
+			IL_012d: ldarg.0
+			IL_012e: ldfld string LockerMiniGame.LobbyLockerDoors::lateGuestLockerId
+			IL_0133: call bool [mscorlib]System.String::op_Equality(string, string)
+			IL_0138: stloc 10
+			IL_013c: ldloc 10
+			IL_0140: ret
+
+			IL_0141: ldc.i4 0
+			IL_0146: ret
+
+			IL_0147: newobj instance void [mscorlib]System.NullReferenceException::.ctor()
+			IL_014c: stloc 11
+			IL_0150: ldloc 11
+			IL_0154: ret
+
+===== LateUpdate: lateGuestLockerId match, GuestAtLocker state (xor 1), m_OnClick.GetPersistentEventCount/SetPersistentListenerState (LobbyLockerDoors.il.txt lines 2100-2158) =====
+
+		IL_0084: br IL_014f
+
+		IL_0089: ldloc 11
+		IL_008d: ldfld string LockerMiniGame.LobbyLockerDoors/Door::id
+		IL_0092: ldarg.0
+		IL_0093: ldfld string LockerMiniGame.LobbyLockerDoors::lateGuestLockerId
+		IL_0098: call bool [mscorlib]System.String::op_Equality(string, string)
+		IL_009d: stloc 14
+		IL_00a1: ldloc 14
+		IL_00a5: brtrue IL_00af
+
+		IL_00aa: br IL_014f
+
+		IL_00af: ldarg.0
+		IL_00b0: ldloc 7
+		IL_00b4: call instance bool LockerMiniGame.LobbyLockerDoors::GuestAtLocker(int32)
+		IL_00b9: stloc 16
+		IL_00bd: ldloc 16
+		IL_00c1: ldc.i4 1
+		IL_00c6: xor
+		IL_00c7: stloc 17
+		IL_00cb: ldloc 17
+		IL_00cf: ldloc 17
+		IL_00d3: add
+		IL_00d4: stloc 5
+		IL_00d8: ldnull
+		IL_00d9: stloc 6
+		IL_00dd: br IL_0198
+
+		IL_00e2: ldloc 8
+		IL_00e6: ldfld class [UnityEngine.UI]UnityEngine.UI.Button/ButtonClickedEvent [UnityEngine.UI]UnityEngine.UI.Button::m_OnClick
+		IL_00eb: call instance int32 [UnityEngine.CoreModule]UnityEngine.Events.UnityEventBase::GetPersistentEventCount()
+		IL_00f0: stloc 15
+		IL_00f4: ldloc 6
+		IL_00f8: ldloc 15
+		IL_00fc: clt
+		IL_00fe: ldc.i4.0
+		IL_00ff: ceq
+		IL_0101: stloc 10
+		IL_0105: ldloc 10
+		IL_0109: brtrue IL_014f
+
+		IL_010e: br IL_0113
+
+		IL_0113: ldloc 11
+		IL_0117: ldfld class [UnityEngine.UI]UnityEngine.UI.Button LockerMiniGame.LobbyLockerDoors/Door::button
+		IL_011c: stloc 9
+		IL_0120: br IL_0125
+
+		IL_0125: ldloc 9
+		IL_0129: ldfld class [UnityEngine.UI]UnityEngine.UI.Button/ButtonClickedEvent [UnityEngine.UI]UnityEngine.UI.Button::m_OnClick
+		IL_012e: ldloc 6
+		IL_0132: ldloc 5
+		IL_0136: call instance void [UnityEngine.CoreModule]UnityEngine.Events.UnityEventBase::SetPersistentListenerState(int32, valuetype [UnityEngine.CoreModule]UnityEngine.Events.UnityEventCallState)
+		IL_013b: ldloc 6
+		IL_013f: ldc.i4 1
+		IL_0144: add
+		IL_0145: stloc 6
+
+===== Roll: FNV-1a loop (2166136261, 16777619) and lost cvtsi2sd tail (0 * 5.9604645E-08f) (LobbyLockerDoors.il.txt lines 2298-2390) =====
+	.method private hidebysig static 
+		float32 Roll (
+			int32 day,
+			string id
+		) cil managed 
+	{
+		// Method begins at RVA 0x136e10
+		// Header size: 12
+		// Code size: 261 (0x105)
+		.maxstack 0
+		.locals init (
+			[0] string,
+			[1] bool,
+			[2] string,
+			[3] string,
+			[4] object,
+			[5] int32,
+			[6] bool,
+			[7] int32,
+			[8] char,
+			[9] float32,
+			[10] int32,
+			[11] int32
+		)
+
+		IL_0000: ldstr "Unmanaged memory load: [1829A6C75]"
+		IL_0005: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_000a: ldc.i4.0
+		IL_000b: conv.i
+		IL_000c: ldc.i4 0
+		IL_0011: ceq
+		IL_0013: ldc.i4.0
+		IL_0014: ceq
+		IL_0016: stloc 1
+		IL_001a: ldloc 1
+		IL_001e: brtrue IL_00be
+
+		IL_0023: br IL_0028
+
+		IL_0028: ldc.i4 1
+		IL_002d: pop
+		IL_002e: br IL_00be
+		// loop start (head: IL_00be)
+			IL_0033: ldloc 5
+			IL_0037: ldloc 3
+			IL_003b: ldfld int32 [mscorlib]System.String::_stringLength
+			IL_0040: clt
+			IL_0042: ldc.i4.0
+			IL_0043: ceq
+			IL_0045: stloc 6
+			IL_0049: ldloc 6
+			IL_004d: brtrue IL_009e
+
+			IL_0052: br IL_0057
+
+			IL_0057: ldloc 3
+			IL_005b: ldloc 7
+			IL_005f: call instance char [mscorlib]System.String::get_Chars(int32)
+			IL_0064: stloc 8
+			IL_0068: ldloc 8
+			IL_006c: ldloc 4
+			IL_0070: xor
+			IL_0071: stloc 10
+			IL_0075: ldloc 10
+			IL_0079: ldc.i4 16777619
+			IL_007e: mul
+			IL_007f: stloc 4
+			IL_0083: ldloc 7
+			IL_0087: ldc.i4 1
+			IL_008c: add
+			IL_008d: stloc 7
+			IL_0091: ldloc 7
+			IL_0095: stloc 5
+			IL_0099: br IL_0033
+
+			IL_009e: ldstr "Not implemented instruction: \"cvtsi2sd xmm0,rax\""
+			IL_00a3: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00a8: ldc.i4 0
+			IL_00ad: conv.r4
+			IL_00ae: ldc.r4 5.9604645E-08
+			IL_00b3: conv.r4
+			IL_00b4: mul
+			IL_00b5: stloc 9
+			IL_00b9: ldloc 9
+			IL_00bd: ret
+
+			IL_00be: ldloca 11
+			IL_00c2: call instance string [mscorlib]System.Int32::ToString()
+			IL_00c7: stloc 2
+			IL_00cb: ldarg id
+			IL_00cf: ldstr "#"
+			IL_00d4: ldloc 2
+			IL_00d8: call string [mscorlib]System.String::Concat(string, string, string)
+
+===== .ctor: defaults doors/lockedDialogue/womenPrefix/arinLockerId/lateGuestLockerId/lateGuestDialogue/inUseChance/SE indexes (LobbyLockerDoors.il.txt lines 2414-2462) =====
+		IL_0000: br IL_0089
+		// loop start (head: IL_0089)
+			IL_0005: ldarg.0
+			IL_0006: ldstr "Locker/locker_in_use"
+			IL_000b: stfld string LockerMiniGame.LobbyLockerDoors::lockedDialogue
+			IL_0010: ldarg.0
+			IL_0011: ldstr "WL"
+			IL_0016: stfld string LockerMiniGame.LobbyLockerDoors::womenPrefix
+			IL_001b: br IL_0020
+
+			IL_0020: ldarg.0
+			IL_0021: ldstr "WL345_4"
+			IL_0026: stfld string LockerMiniGame.LobbyLockerDoors::arinLockerId
+			IL_002b: ldarg.0
+			IL_002c: ldstr "ML345_4"
+			IL_0031: stfld string LockerMiniGame.LobbyLockerDoors::lateGuestLockerId
+			IL_0036: br IL_003b
+
+			IL_003b: ldarg.0
+			IL_003c: ldstr "Locker/late_guest_locker"
+			IL_0041: stfld string LockerMiniGame.LobbyLockerDoors::lateGuestDialogue
+			IL_0046: ldarg.0
+			IL_0047: ldc.r4 0.4
+			IL_004c: stfld float32 LockerMiniGame.LobbyLockerDoors::inUseChance
+			IL_0051: ldarg.0
+			IL_0052: ldc.i4 2
+			IL_0057: stfld int32 LockerMiniGame.LobbyLockerDoors::metalLockedSe
+			IL_005c: ldarg.0
+			IL_005d: ldc.i4 3
+			IL_0062: stfld int32 LockerMiniGame.LobbyLockerDoors::metalOpenSe
+			IL_0067: ldarg.0
+			IL_0068: ldc.i4 4
+			IL_006d: stfld int32 LockerMiniGame.LobbyLockerDoors::woodLockedSe
+			IL_0072: ldarg.0
+			IL_0073: ldc.i4 5
+			IL_0078: stfld int32 LockerMiniGame.LobbyLockerDoors::woodOpenSe
+			IL_007d: ldarg.0
+			IL_007e: call instance void [UnityEngine.CoreModule]UnityEngine.MonoBehaviour::.ctor()
+			IL_0083: br IL_0088
+
+			IL_0088: ret
+
+			IL_0089: newobj instance void class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door>::.ctor()
+			IL_008e: stloc 1
+			IL_0092: nop
+			IL_0093: ldarg.0
+			IL_0094: ldloc 1
+			IL_0098: stfld class [mscorlib]System.Collections.Generic.List`1<class LockerMiniGame.LobbyLockerDoors/Door> LockerMiniGame.LobbyLockerDoors::doors
+			IL_009d: br IL_0005
