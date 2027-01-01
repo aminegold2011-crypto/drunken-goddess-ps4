@@ -1,0 +1,306 @@
+{
+ "schema": "tam10-helper-acceptance-manifest-v1",
+ "task": "tam10",
+ "helper": "agent-42",
+ "owner": "agent-9",
+ "generated_at_utc": "2027-01-01T06:57:21Z",
+ "harness": {
+  "tool": "C:/taming/tools/compile_real.py (Roslyn csc)",
+  "sources": 388,
+  "refs": 167,
+  "raw_tree": "C:/taming/combined",
+  "candidate_tree": "C:/taming/cand_a42 + a29 ActionOrderManager.cs"
+ },
+ "recommended_final_delivery": {
+  "files": 12,
+  "eleven_clean_overrides": "origin/agent-9/tam10 @7a5a3db5 (taming/overrides/Assets/Scripts/Assembly-CSharp/...)",
+  "ActionOrderManager": "use agent-29 fixed cb1c89c8 (copy at taming/tam10/helpers/agent-42/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs); does NOT include the two owner-a9 defects",
+  "evidence": "per-file before/after + full verification in taming/tam10/helpers/agent-42/evidence/"
+ },
+ "tree_totals": {
+  "raw_pass5_before": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "candidate_owner_aom": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238
+  },
+  "candidate_a29_fixed_aom": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238
+  }
+ },
+ "totals_delta_vs_raw": {
+  "errors": -841,
+  "files_with_errors": -11,
+  "files_zero_error": 11,
+  "files_zero_error_zero_markers": 12,
+  "markers": -1418
+ },
+ "marker_totals": {
+  "raw": 27540,
+  "owner_candidate": 26122,
+  "a29_candidate": 26122
+ },
+ "regressions": {
+  "non_target_files_changed_vs_raw": 0,
+  "a29_candidate_non_target_changed": 0,
+  "a29_vs_owner_non_target_changed": 0
+ },
+ "targets": [
+  {
+   "file": "ActionOrderManager.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+   "bytes": 53313,
+   "lines": 2078,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs",
+   "before": {
+    "errors": 264,
+    "markers": 400
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT (fixed a29 copy cb1c89c8; supersedes owner 2ddca348 which stored default rageContext/caughtIndex in ConfirmRoutine and returned a NullReferenceException cast to Text in GetOrderLabel); source-level HYPOTHESIS comments remain",
+   "recommended_sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+   "recommended_bytes": 53313,
+   "recommended_lines": 2078,
+   "recommended_source": "origin/agent-29/help-tam10@f5370204:taming/tam10/helpers/agent-29/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs (identical copy committed in this helper bundle)",
+   "superseded_owner_aom": {
+    "sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810",
+    "bytes": 52617,
+    "lines": 2070,
+    "defects": [
+     "ConfirmRoutine stores default(string)/default(int) into state-machine fields rageContext/caughtIndex (a9 lines 1455-1460)",
+     "GetOrderLabel returns (Text)(object)new NullReferenceException() (a9 line 1997)"
+    ]
+   },
+   "owner_branch_sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810"
+  },
+  {
+   "file": "ArinIdleTalk.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+   "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+   "bytes": 2571,
+   "lines": 125,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs",
+   "before": {
+    "errors": 5,
+    "markers": 34
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "ConfirmWindowManager.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+   "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+   "bytes": 4872,
+   "lines": 181,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs",
+   "before": {
+    "errors": 8,
+    "markers": 6
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+   "bytes": 12098,
+   "lines": 511,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs",
+   "before": {
+    "errors": 71,
+    "markers": 103
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "MTimingBar.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+   "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+   "bytes": 11032,
+   "lines": 400,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/MTimingBar.cs",
+   "before": {
+    "errors": 278,
+    "markers": 357
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "Reception/Utils/DanaVoiceManager.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+   "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+   "bytes": 3767,
+   "lines": 178,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs",
+   "before": {
+    "errors": 9,
+    "markers": 23
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "Reception/Controllers/CommandRegistry.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+   "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+   "bytes": 10365,
+   "lines": 219,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandRegistry.cs",
+   "before": {
+    "errors": 46,
+    "markers": 186
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; HYPOTHESIS defaults for costSeconds/reaction/isLewd in non-touch builders (dropped native call @18044ED40 etc.); ids/labels/categories are IL-backed"
+  },
+  {
+   "file": "Reception/Controllers/DanaController.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+   "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+   "bytes": 25651,
+   "lines": 1114,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/DanaController.cs",
+   "before": {
+    "errors": 45,
+    "markers": 57
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "Reception/Controllers/OrderMenuBuilder.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+   "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+   "bytes": 9524,
+   "lines": 317,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Controllers/OrderMenuBuilder.cs",
+   "before": {
+    "errors": 3,
+    "markers": 29
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT-WITH-CAVEAT compile+markers 0/0; 3 switch methods (AddPoseTransitions/AddIfAllowed/IsPoseAllowed) are HYPOTHESIS because the Cpp2IL jump tables were lost; 3 state-dependent ids omitted"
+  },
+  {
+   "file": "Reception/Data/CommandDefinition.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+   "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+   "bytes": 796,
+   "lines": 43,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Data/CommandDefinition.cs",
+   "before": {
+    "errors": 0,
+    "markers": 2
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT-WITH-CAVEAT compile+markers 0/0; ctor stores id/labelKey/category and assigns costSeconds/reaction/isLewd from params (HYPOTHESIS for the 3 lost operands)"
+  },
+  {
+   "file": "Reception/UI/CommandBox.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/Reception/UI/CommandBox.cs",
+   "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+   "bytes": 19701,
+   "lines": 791,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/UI/CommandBox.cs",
+   "before": {
+    "errors": 70,
+    "markers": 144
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  },
+  {
+   "file": "LockerMiniGame/WomenRoomGate.cs",
+   "target_path": "Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+   "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+   "bytes": 16878,
+   "lines": 634,
+   "source": "origin/agent-9/tam10@7a5a3db5:taming/overrides/Assets/Scripts/Assembly-CSharp/LockerMiniGame/WomenRoomGate.cs",
+   "before": {
+    "errors": 42,
+    "markers": 77
+   },
+   "after": {
+    "errors": 0,
+    "markers": 0
+   },
+   "status": "ACCEPT compile+markers 0/0; owner override; IL cross-reviewed by agent-51"
+  }
+ ],
+ "caveats": [
+  {
+   "id": "CAV-1",
+   "file": "Reception/Controllers/OrderMenuBuilder.cs",
+   "severity": "open-hypothesis",
+   "summary": "AddPoseTransitions/AddIfAllowed/IsPoseAllowed switch arms are lost jump tables in the recovered IL (unmanaged memory load + indirect jump in OrderMenuBuilder.il.txt lines 1851-1893, 1923-1948, 2032-2059); reconstruction is HYPOTHESIS. State-dependent ids order.B_to_B1_voluntary, order.B1_to_B_voluntary, order.B_decline_blowjob are intentionally omitted.",
+   "evidence": "evidence/IL_AUDIT.md"
+  },
+  {
+   "id": "CAV-2",
+   "file": "Reception/Data/CommandDefinition.cs",
+   "severity": "open-hypothesis",
+   "summary": "Ctor costSeconds/reaction/isLewd operands are left uninitialized by Cpp2IL (raw combined file markers); assigning params is HYPOTHESIS. CommandRegistry non-touch builders use uniform HYPOTHESIS defaults costSeconds=5, reaction=default, isLewd=true because the native call before each CommandDefinition::.ctor is dropped (CommandRegistry.il.txt lines 75-83).",
+   "evidence": "evidence/IL_AUDIT.md"
+  },
+  {
+   "id": "CAV-3",
+   "file": "ActionOrderManager.cs",
+   "severity": "documented-hypotheses",
+   "summary": "a29 cb1c89c8 includes HYPOTHESIS comments for dropped native calls/elided literals; compiles 0/0 and fixes two verified defects in a9 2ddca348.",
+   "evidence": "evidence/IL_AUDIT.md"
+  }
+ ]
+}

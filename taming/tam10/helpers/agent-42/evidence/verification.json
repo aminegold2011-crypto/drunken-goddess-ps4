@@ -1,0 +1,236 @@
+{
+ "schema": "tam10-acceptance-evidence-v1",
+ "generated_by": "agent-42 (tam10 helper)",
+ "tool": "C:/taming/tools/compile_real.py (Roslyn csc, 388 sources, 167 refs)",
+ "trees": {
+  "raw_pass5_before": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "candidate_owner_aom": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238
+  },
+  "candidate_a29_fixed_aom": {
+   "sources": 388,
+   "refs": 167,
+   "errors": 13127,
+   "files_with_errors": 128,
+   "files_zero_error": 260,
+   "files_zero_error_zero_markers": 238
+  }
+ },
+ "targets_before_vs_owner_candidate": [
+  {
+   "file": "ActionOrderManager.cs",
+   "before_errors": 264,
+   "before_markers": 400,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "ArinIdleTalk.cs",
+   "before_errors": 5,
+   "before_markers": 34,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "ConfirmWindowManager.cs",
+   "before_errors": 8,
+   "before_markers": 6,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "before_errors": 71,
+   "before_markers": 103,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "MTimingBar.cs",
+   "before_errors": 278,
+   "before_markers": 357,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Utils/DanaVoiceManager.cs",
+   "before_errors": 9,
+   "before_markers": 23,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/CommandRegistry.cs",
+   "before_errors": 46,
+   "before_markers": 186,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/DanaController.cs",
+   "before_errors": 45,
+   "before_markers": 57,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Controllers/OrderMenuBuilder.cs",
+   "before_errors": 3,
+   "before_markers": 29,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/Data/CommandDefinition.cs",
+   "before_errors": 0,
+   "before_markers": 2,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "Reception/UI/CommandBox.cs",
+   "before_errors": 70,
+   "before_markers": 144,
+   "after_errors": 0,
+   "after_markers": 0
+  },
+  {
+   "file": "LockerMiniGame/WomenRoomGate.cs",
+   "before_errors": 42,
+   "before_markers": 77,
+   "after_errors": 0,
+   "after_markers": 0
+  }
+ ],
+ "regressions_owner_candidate": [],
+ "regressions_a29_candidate": [],
+ "a29_vs_owner_tree_diff": [],
+ "totals_delta_owner": {
+  "errors": -841,
+  "files_with_errors": -11,
+  "files_zero_error": 11,
+  "files_zero_error_zero_markers": 12,
+  "markers": -1418
+ },
+ "marker_totals": {
+  "raw": 27540,
+  "owner_candidate": 26122,
+  "a29_candidate": 26122
+ },
+ "files": {
+  "ActionOrderManager.cs": {
+   "owner_branch": {
+    "bytes": 52617,
+    "sha256": "2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810",
+    "lines": 2070,
+    "crlf": 0
+   },
+   "a29_fixed": {
+    "bytes": 53313,
+    "sha256": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+    "lines": 2078,
+    "crlf": 0
+   }
+  },
+  "ArinIdleTalk.cs": {
+   "owner_branch": {
+    "bytes": 2571,
+    "sha256": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+    "lines": 125,
+    "crlf": 0
+   }
+  },
+  "ConfirmWindowManager.cs": {
+   "owner_branch": {
+    "bytes": 4872,
+    "sha256": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+    "lines": 181,
+    "crlf": 0
+   }
+  },
+  "CharacterInteractionMenu.cs": {
+   "owner_branch": {
+    "bytes": 12098,
+    "sha256": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+    "lines": 511,
+    "crlf": 0
+   }
+  },
+  "MTimingBar.cs": {
+   "owner_branch": {
+    "bytes": 11032,
+    "sha256": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+    "lines": 400,
+    "crlf": 0
+   }
+  },
+  "Reception/Utils/DanaVoiceManager.cs": {
+   "owner_branch": {
+    "bytes": 3767,
+    "sha256": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+    "lines": 178,
+    "crlf": 0
+   }
+  },
+  "Reception/Controllers/CommandRegistry.cs": {
+   "owner_branch": {
+    "bytes": 10365,
+    "sha256": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+    "lines": 219,
+    "crlf": 0
+   }
+  },
+  "Reception/Controllers/DanaController.cs": {
+   "owner_branch": {
+    "bytes": 25651,
+    "sha256": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+    "lines": 1114,
+    "crlf": 0
+   }
+  },
+  "Reception/Controllers/OrderMenuBuilder.cs": {
+   "owner_branch": {
+    "bytes": 9524,
+    "sha256": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+    "lines": 317,
+    "crlf": 0
+   }
+  },
+  "Reception/Data/CommandDefinition.cs": {
+   "owner_branch": {
+    "bytes": 796,
+    "sha256": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+    "lines": 43,
+    "crlf": 0
+   }
+  },
+  "Reception/UI/CommandBox.cs": {
+   "owner_branch": {
+    "bytes": 19701,
+    "sha256": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+    "lines": 791,
+    "crlf": 0
+   }
+  },
+  "LockerMiniGame/WomenRoomGate.cs": {
+   "owner_branch": {
+    "bytes": 16878,
+    "sha256": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+    "lines": 634,
+    "crlf": 0
+   }
+  }
+ }
+}

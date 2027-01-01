@@ -1,0 +1,38 @@
+agent-42 tam10 independent cold verification (compile_real.py, Roslyn csc)
+
+RAW pass5 combined: errors=13968 files_with_errors=139 zero_error=249 zero_error_zero_markers=226 marker_total=27540
+owner candidate (11 overrides + owner AOM 2ddca348): errors=13127 files_with_errors=128 zero_error=260 zero_error_zero_markers=238 marker_total=26122
+a29-fixed candidate (11 overrides + a29 AOM cb1c89c8): errors=13127 files_with_errors=128 zero_error=260 zero_error_zero_markers=238 marker_total=26122
+
+target file                                            before e/m  owner e/m   a29 e/m
+ActionOrderManager.cs                                 264/400      0/0       0/0  
+ArinIdleTalk.cs                                         5/34       0/0       0/0  
+ConfirmWindowManager.cs                                 8/6        0/0       0/0  
+CharacterInteractionMenu.cs                            71/103      0/0       0/0  
+MTimingBar.cs                                         278/357      0/0       0/0  
+Reception/Utils/DanaVoiceManager.cs                     9/23       0/0       0/0  
+Reception/Controllers/CommandRegistry.cs               46/186      0/0       0/0  
+Reception/Controllers/DanaController.cs                45/57       0/0       0/0  
+Reception/Controllers/OrderMenuBuilder.cs               3/29       0/0       0/0  
+Reception/Data/CommandDefinition.cs                     0/2        0/0       0/0  
+Reception/UI/CommandBox.cs                             70/144      0/0       0/0  
+LockerMiniGame/WomenRoomGate.cs                        42/77       0/0       0/0  
+
+regressions (non-target files) owner candidate: 0
+regressions (non-target files) a29 candidate: 0
+a29 vs owner candidate tree diff (non-target files): 0
+
+sha256 overrides:
+  ActionOrderManager.cs: owner=2ddca3487603bade930b41941dce8896950833ed2f05289134ef615683ac4810 (52617B, 2070 lines)
+                         a29  =cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927 (53313B, 2078 lines)
+  ArinIdleTalk.cs: owner=58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac (2571B, 125 lines)
+  ConfirmWindowManager.cs: owner=f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2 (4872B, 181 lines)
+  CharacterInteractionMenu.cs: owner=6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923 (12098B, 511 lines)
+  MTimingBar.cs: owner=f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271 (11032B, 400 lines)
+  Reception/Utils/DanaVoiceManager.cs: owner=a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e (3767B, 178 lines)
+  Reception/Controllers/CommandRegistry.cs: owner=804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361 (10365B, 219 lines)
+  Reception/Controllers/DanaController.cs: owner=81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f (25651B, 1114 lines)
+  Reception/Controllers/OrderMenuBuilder.cs: owner=2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9 (9524B, 317 lines)
+  Reception/Data/CommandDefinition.cs: owner=c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40 (796B, 43 lines)
+  Reception/UI/CommandBox.cs: owner=f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c (19701B, 791 lines)
+  LockerMiniGame/WomenRoomGate.cs: owner=e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679 (16878B, 634 lines)
