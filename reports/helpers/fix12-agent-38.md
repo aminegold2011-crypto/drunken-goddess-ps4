@@ -1,4 +1,13 @@
-# fix12 — agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)
+# fix12 - agent-38 helper report (F6 GetRetryOpenLevelOptions: original-exe emulation + subsystem writer ledger)
+
+> **Round 2 (2027-01-01):** branch `agent-38/help-fix12` now also merges the
+> integrated candidate `origin/agent-43/help-fix12` @ `1406a37c` (owner
+> `e2019bb3` + a2 `cebc9b0f` + a15 `68d3eaf5`) and adds a new differential
+> conformance slice that closes the F6 C++-vs-exe gap left by agent-43: the
+> shipped gameplay C++ copy **and** the independent `scoring_ui` copy of
+> `GetRetryOpenLevelOptions` were driven over all 192 canonical + 1600 extended
+> rows and matched the Unicorn-emulated original exe with **0 mismatches**.
+> See "Round 2" sections at the end of this report.
 
 ## Summary
 
@@ -417,3 +426,132 @@ Capstone 5.0.7. All commands run from `C:\dgps4-a38\repo` with
   traces or PS4 console evidence before marking those PASS. The
   emulator/ledger tools can be re-run against the pinned exe any time and
   are safe to include in CI as deterministic evidence generators.
+
+---
+
+# Round 2 - agent-38 (integrated candidate a43 `1406a37c`): direct C++ vs original-exe conformance for F6
+
+## Round 2 Summary
+
+Base: merged `origin/agent-43/help-fix12` @ `1406a37c` (a2 `cebc9b0f` + a15
+`68d3eaf5`, on owner `e2019bb3`) into `agent-38/help-fix12` (merge commit
+`423a6a95`; round-1 `798bb3f8` is preserved in history). One new, additive
+slice on top: **differential conformance of both shipped C++ copies of
+`GetRetryOpenLevelOptions` against the Unicorn-emulated original exe over the
+full 192-row canonical grid and 1600-row extended edge grid (1792 rows).**
+Result: **PASS - 0 mismatches for the gameplay C++ copy, 0 for the
+scoring_ui C++ copy, 0 for the Python model against the original exe bytes.**
+
+## Round 2 Findings
+
+- **Coverage gap found in agent-43's direct C++-vs-exe probe:**
+  `tools/parity/fix12_agent43_cpp_exe_scoring_conformance.py` maps 14 scoring
+  groups (193/193 cases) and its evidence
+  `reports/evidence/fix12/agent43/cpp_probe43_results.json` contains neither
+  `get_retry_open_level_options` nor `challenge_check` (grep: 0 hits for both).
+  Before this slice the F6 C++ code was only checked by 10 committed corpus
+  vectors, a 32-row truth table (a22) and the round-1 Python truth table
+  emulation - never by running the shipped C++ against the emulated original
+  exe over the full grid.
+- **Two independent C++ implementations of the F6 contract exist** and both
+  had to be checked: `src/gameplay/scoring_recovered.cpp:1425` (used by
+  `main_game_session.cpp:580` session policy and the scoring vector runner) and
+  `src/scoring_ui/recovered_result_composition.cpp:475` (r17 result UI copy).
+  Static inspection shows both use the corrected F6 precedence
+  (has_gi/has_subsystem -> `From=NewGame?`; challenge (+0x3f0 & 0xFF)==1 ->
+  empty; (+0x1b7 & 0xFF)!=0 -> `From=Continue?`; (+0x1d4|+0x1b5)&0xFF ->
+  empty; else `From=NewGame?`); this slice proves it dynamically row-by-row.
+- **Result counts (identical for exe emulation, gameplay C++, scoring_ui C++,
+  Python model):**
+  - canonical 192 rows: `{"": 23, "From=Continue?": 20, "From=NewGame?": 149}`
+  - extended 1600 rows: `{"": 215, "From=Continue?": 576, "From=NewGame?": 809}`
+  - total 1792 rows, 0 mismatches, 0 parse/schema issues, both harnesses
+    returned rc=0 and emitted 1792 records each.
+- **Residuals unchanged / BLOCKED (not claimed as PASS):** live original
+  runtime capture and PS4 console execution of the GameOver retry flow remain
+  BLOCKED; `B_RETRY_OPTION_BYTES` (live writer ordering and runtime values of
+  +0x1b7/+0x1b5/+0x3f0) still needs runtime/console evidence. This slice proves
+  the recovered C++ function matches the emulated original exe instruction
+  stream for all 1792 grid rows, not the live actor wiring.
+
+## Round 2 Changes
+
+New files only (plus one CMake target and this report):
+- `tests/scoring_ui/fix12_agent38_retry_ui_harness.cpp` - stdin-driven harness
+  exposing `dg::scoring_ui::recovered::get_retry_open_level_options`
+  (`<id> <has_gi> <has_sub> <f3f0> <f1b7> <f1d4> <f1b5> <demo>` in,
+  `<id>\t<result>` out).
+- `tests/scoring_ui/CMakeLists.txt` - additive target
+  `dg_fix12_agent38_retry_ui_harness` linking `dg_scoring_ui` + `dg_warnings`.
+- `tools/parity/fix12_agent38_retry_cpp_vs_exe.py` - pin-checks the original
+  exe (size 151,393,064; sha256 `9c657b78...aa082`), re-emulates
+  `0x144e65a70` through the round-1 Unicorn module over the same 192 + 1600
+  grid, builds the vectors JSON, runs the gameplay harness
+  (`dg_p16_agent5_scoring_conformance --vectors`) and the scoring_ui harness,
+  and compares every row's exact output string against the emulated exe.
+  Emits `retry_cpp_vs_exe.json` + stdout capture, exits 1 on any mismatch.
+- `tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py` - 15 pure-Python tests
+  (grid sizes/order/input types, gameplay/UI output parsers incl. malformed and
+  duplicate records, row comparison incl. divergence/missing/errored/python
+  model mismatch, committed evidence pins, cross-check against round-1
+  evidence counts, harness/CMake wiring).
+- `reports/evidence/fix12/agent38/retry_cpp_vs_exe.json` and
+  `retry_cpp_vs_exe_stdout.txt` - committed evidence from the PASS run.
+
+## Round 2 Verification
+
+Commands run on the merged tree at `423a6a95` + this slice (MinGW g++ via
+C:/mingw64/bin/g++.exe, CMake Release, Ninja, `-DDG_BUILD_TESTS=ON`):
+
+1. **Build:** `cmake --build work\a38_r2_build --target
+   dg_fix12_agent38_retry_ui_harness dg_p16_agent5_scoring_conformance -j 8`
+   -> rc 0; full build of the merged tree earlier in this round: 662/662
+   targets, exit 0.
+2. **ctest:** `ctest --test-dir work\a38_r2_build --output-on-failure -j 8`
+   -> `100% tests passed, 0 tests failed out of 201` (14.36 s).
+3. **Differential conformance:**
+   `python tools\parity\fix12_agent38_retry_cpp_vs_exe.py --gameplay-harness
+   work\a38_r2_build\bin\dg_p16_agent5_scoring_conformance.exe --ui-harness
+   work\a38_r2_build\bin\dg_fix12_agent38_retry_ui_harness.exe --out
+   reports\evidence\fix12\agent38`
+   -> `pin_ok True`; canonical 192 rows (0 mismatch), extended 1600 rows
+   (0 mismatch), totals rows 1792 / 0 mismatch; gameplay harness sha256
+   `5d1b7b7cfd547aa9b6a6a40c7c51b09ceee96a158561be3ff538057b0f883539`,
+   scoring_ui harness sha256
+   `12ecff692433fa9a40265b662315660b0c2d6d7ec2a75df334cd7d1eb4ec0642`;
+   elapsed emulation 0.43 s, harnesses 0.03 s; `verdict PASS`.
+4. **New tests:** `python -m pytest
+   tests/parity/test_fix12_agent38_retry_cpp_vs_exe.py -q` -> `15 passed`.
+5. **Existing F1-F8 / boundary gates on the merged candidate** (real runs,
+   tools/parity from the merged tree):
+   - `par03_boundary_audit.py --harness <dg_p16_agent5_scoring_conformance>`
+     -> `vectors=171 checks=178 boundary=171/171 pass (0 fail)
+     defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS`.
+   - `par03_independent_exe_audit.py --exe <pinned exe> --candidate-root .
+     --data-dir analysis\gameplay\extracted\data` -> `checks=216 passed=216
+     failed=0 verdict=PASS` (all 7 groups: exe_identity 5/5, instruction_anchor
+     32/32, rodata 31/31, cooked_data 93/93, fresh_data_hash 24/24,
+     source_of_truth 10/10, defect_anchor 4/4).
+   - `p07_validate.py --exe ...` -> `OVERALL PASS` (476/476 vectors, 111/111
+     constants, exe 88/88 fingerprints + 14/14 data checks, sha256
+     `9c657b78...aa082`, size 151393064, image_base 0x140000000).
+6. **Independent peer checks on the same merged tree:**
+   - `python -m pytest tests\parity tests\gameplay -q` -> see "Combined pytest"
+     note below (15 new tests included; standalone re-run of
+     `tests/gameplay/test_p17_agent36_bcs_state_handlers.py` -> 8 passed).
+
+## Round 2 Handoff / Next steps
+
+- Owner agent-31 / integrator: the new files are additive on top of
+  `1406a37c`; the only shared-file edit is one target appended to
+  `tests/scoring_ui/CMakeLists.txt` (merge conflict only if another branch edits
+  the same tail region). The tool is deterministic (only elapsed-time fields
+  differ between runs) and can be added to CI as a fast (<1 s) F6 gate given the
+  pinned original exe + built harnesses.
+- If the owner's final superset branch (e.g. a2's or a20's combined F1/F2
+  candidate) changes either `get_retry_open_level_options` implementation,
+  re-run the tool on that build; it takes under a second after build.
+- Remaining F6 residual is unchanged: live retry-flow writer ordering and
+  runtime values (`B_RETRY_OPTION_BYTES`) need original runtime capture or PS4
+  console evidence; do not upgrade those to PASS from this static/emulation
+  evidence alone.

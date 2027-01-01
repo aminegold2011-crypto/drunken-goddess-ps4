@@ -59,6 +59,14 @@ target_link_libraries(dg_scoring_ui_p16_agent7_crosscheck
 target_compile_features(dg_scoring_ui_p16_agent7_crosscheck PRIVATE cxx_std_17)
 set_target_properties(dg_scoring_ui_p16_agent7_crosscheck PROPERTIES CXX_EXTENSIONS OFF)
 
+# fix12 agent-38: stdin-driven harness exposing the scoring_ui copy of
+# GetRetryOpenLevelOptions (0x144e65a70) for differential conformance against
+# the Unicorn-emulated original exe (tools/parity/fix12_agent38_retry_cpp_vs_exe.py).
+add_executable(dg_fix12_agent38_retry_ui_harness fix12_agent38_retry_ui_harness.cpp)
+target_link_libraries(dg_fix12_agent38_retry_ui_harness PRIVATE dg_scoring_ui dg_warnings)
+target_compile_features(dg_fix12_agent38_retry_ui_harness PRIVATE cxx_std_17)
+set_target_properties(dg_fix12_agent38_retry_ui_harness PROPERTIES CXX_EXTENSIONS OFF)
+
 if(NOT DG_TARGET_PS4)
   add_test(NAME gameplay.scoring_ui_p16_agent7_crosscheck
            COMMAND dg_scoring_ui_p16_agent7_crosscheck)
