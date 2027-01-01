@@ -987,11 +987,10 @@ public:
     // Direct G09 entry: queues GA_MainGameState_Start without MapEntry.
     void install(dg::core::StateMachine& machine);
 
-    // Q2 hook: pushes 1 -> Ending_01, 2 -> Ending_02, anything else -> Ending.
-    void enter_ending(dg::core::StateMachine& machine, int ending_id);
-
     // Variant/debug hook: pushes a single gameplay state (CustomDeck,
     // ReduceAlcohol, CoinFlip, ...). Does not touch the map-entry flow.
+    // The legacy T29 enter_ending hook was removed in fix12d; tests/tools that
+    // need an ending state push Ending_01 / Ending_02 / Ending through here.
     void enter_state(dg::core::StateMachine& machine, StateIndex index);
 
     // Completes deferred async scripts and then applies maybe_start_game_phase.
