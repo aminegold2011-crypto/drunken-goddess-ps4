@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-11",
   "branch": "agent-11/session-log",
-  "latest": "20270101T034712Z-sesd30b8",
-  "updated_at": "2027-01-01T03:47:13Z",
+  "latest": "20270101T040508Z-sesd30a2",
+  "updated_at": "2027-01-01T04:05:09Z",
   "seasons": [
     {
       "id": "20261231T134047Z-sesd33ab",
@@ -88,6 +88,20 @@
       "json": "history/20270101T034712Z-sesd30b8.json",
       "md_bytes": 562392,
       "json_bytes": 603164
+    },
+    {
+      "id": "20270101T040508Z-sesd30a2",
+      "archived_at": "2027-01-01T04:05:08Z",
+      "session_id": "ses_d30a2f638ffejQKYZr1SJlE6oq",
+      "title": "Tam10 recompile and crash fix",
+      "reason": "free_limit_replace",
+      "run_id": "53077964314",
+      "session_updated": "2027-01-01T04:04:52Z",
+      "message_count": 40,
+      "md": "history/20270101T040508Z-sesd30a2.md",
+      "json": "history/20270101T040508Z-sesd30a2.json",
+      "md_bytes": 326117,
+      "json_bytes": 349566
     }
   ]
 }
