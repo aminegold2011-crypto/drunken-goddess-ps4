@@ -1,0 +1,447 @@
+{
+  "schema": "fix12b.agent21.original_f3_f4_bustplayer_kismet_evidence.v1",
+  "provenance": {
+    "original_cache": "C:\\dgps4-cache\\original",
+    "original_exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "original_exe_size": 151393064,
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "state_probe": "tools/gameplay/state_probe (CUE4Parse 1.2.2.202612, net10.0)",
+    "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "state_probe_raw_sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+    "ubergraph_statement_count": 162,
+    "export_count": 19,
+    "reproduce_commands": [
+      "dotnet build repo/tools/gameplay/state_probe/StateProbe.csproj -c Release -o work/fix12b/probe",
+      "dotnet work/fix12b/probe/StateProbe.dll --paks C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks --out work/fix12b/fresh_state_probe.json --assets <9 assets>",
+      "python -X utf8 repo/reports/evidence/fix12b/agent-21/build_f3_f4_evidence.py work/fix12b/fresh_state_probe.json repo/reports/evidence/fix12b/agent-21/original_f3_f4_bustplayer_kismet_evidence.json"
+    ]
+  },
+  "checks": {
+    "bustplayer": [
+      {
+        "offset": 1089,
+        "meaning": "LP==0: RunScriptAsync(CS_EVENT_020_00) with empty script args",
+        "required_tokens": [
+          "RunScriptAsync",
+          "CS_EVENT_020_00"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@1089 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Event/EVENT_020/CS_EVENT_020_00.CS_EVENT_020_00'), EX_Self(), EX_NoObject(), EX_LocalVariable(Variable={New:{Path:[Temp_struct_Variable] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer"
+      },
+      {
+        "offset": 1169,
+        "meaning": "LP==0 bind OnStarted_8DE",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnStarted_8DE477744C469914F1D5CBAECEB8B11F"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1169 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnStarted_8DE477744C469914F1D5CBAECEB8B11F ObjectTerm="
+      },
+      {
+        "offset": 1233,
+        "meaning": "LP==0 bind OnCompleted_8DE",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnCompleted_8DE477744C469914F1D5CBAECEB8B11F"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1233 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnCompleted_8DE477744C469914F1D5CBAECEB8B11F ObjectTer"
+      },
+      {
+        "offset": 1297,
+        "meaning": "LP==0 bind OnAborted_8DE",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnAborted_8DE477744C469914F1D5CBAECEB8B11F"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1297 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnAborted_8DE477744C469914F1D5CBAECEB8B11F ObjectTerm=EX"
+      },
+      {
+        "offset": 1361,
+        "meaning": "LP==0 bind OnFailed_8DE",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnFailed_8DE477744C469914F1D5CBAECEB8B11F"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1361 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_7] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnFailed_8DE477744C469914F1D5CBAECEB8B11F ObjectTerm=E"
+      },
+      {
+        "offset": 1425,
+        "meaning": "LP==0 RunScriptAsync Activate",
+        "required_tokens": [
+          "Activate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@1425 ContextExpression=EX_VirtualFunction(Parameters=[] VirtualFunctionName=Activate) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_Bust"
+      },
+      {
+        "offset": 61,
+        "meaning": "OnAborted_8DE handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_6"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@61 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_6] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Funct"
+      },
+      {
+        "offset": 305,
+        "meaning": "OnCompleted_8DE handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_5"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@305 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_5] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Func"
+      },
+      {
+        "offset": 324,
+        "meaning": "OnCompleted_8DE jump to @80",
+        "required_tokens": [
+          "EX_Jump",
+          "CodeOffset=80"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Jump<EX_Jump>@324 CodeOffset=80 ObjectName=\"ExecuteUbergraph_GA_MainGameState_BustPlayer\""
+      },
+      {
+        "offset": 100,
+        "meaning": "GiveAbilityAndActivateOnce(GA_MainGameState_GameOver_C)",
+        "required_tokens": [
+          "GiveAbilityAndActivateOnce",
+          "GA_MainGameState_GameOver"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@100 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetAbilitySystemComponentFromActorInfo_ReturnValue_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}), EX_ObjectConst(Value=BlueprintGenera"
+      },
+      {
+        "offset": 290,
+        "meaning": "K2_EndAbility@290",
+        "required_tokens": [
+          "K2_EndAbility"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_VirtualFunction<EX_VirtualFunction>@290 Parameters=[] VirtualFunctionName=K2_EndAbility"
+      },
+      {
+        "offset": 329,
+        "meaning": "OnStarted_8DE handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_4"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@329 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_4] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Func"
+      },
+      {
+        "offset": 348,
+        "meaning": "OnStarted_8DE no-op pop",
+        "required_tokens": [
+          "PopExecutionFlow"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@348"
+      },
+      {
+        "offset": 41,
+        "meaning": "OnFailed_8DE handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_7"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@41 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_7] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable] ResolvedOwner:Funct"
+      },
+      {
+        "offset": 60,
+        "meaning": "OnFailed_8DE no-op pop",
+        "required_tokens": [
+          "PopExecutionFlow"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@60"
+      },
+      {
+        "offset": 943,
+        "meaning": "EqualEqual_IntInt(GetLP, 0)",
+        "required_tokens": [
+          "EqualEqual_IntInt",
+          "Value=0"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@943 Assignment=EX_CallMath(Parameters=[EX_LocalVariable(Variable={New:{Path:[CallFunc_GetLP_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}), EX_IntConst(Value=0)] StackNode=Class'/Script/Engine.KismetMath"
+      },
+      {
+        "offset": 977,
+        "meaning": "LP==0 JumpIfNot else branch @1462",
+        "required_tokens": [
+          "JumpIfNot",
+          "CodeOffset=1462"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_JumpIfNot<EX_JumpIfNot>@977 BooleanExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_EqualEqual_IntInt_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) CodeOffset=1462 ObjectName=\"ExecuteUbergraph_GA_MainGameState_Bus"
+      },
+      {
+        "offset": 1462,
+        "meaning": "LP!=0 branch entry",
+        "required_tokens": [
+          "GetGameInstanceSubsystem"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@1462 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem')] StackNode=Class'/Script/Engine.SubsystemBlueprintLibrary:GetGameInstanceSubsystem') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus"
+      },
+      {
+        "offset": 1492,
+        "meaning": "LP!=0 read GetLP",
+        "required_tokens": [
+          "GetLP"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Let<EX_Let>@1492 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[] StackNode=Class'/Script/Bacchus.BCS_PlayerProgressSubsystem:GetLP') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_GetGameInstanceSubsystem_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGam"
+      },
+      {
+        "offset": 1542,
+        "meaning": "ScriptArgs Map RemainLife = GetLP",
+        "required_tokens": [
+          "RemainLife",
+          "GetLP"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_SetMap<EX_SetMap>@1542 Elements=[EX_NameConst(Value=RemainLife), EX_LocalVariable(Variable={New:{Path:[CallFunc_GetLP_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}})] MapProperty=EX_LocalVariable(Variable={New:{Path:[K2Node_"
+      },
+      {
+        "offset": 1615,
+        "meaning": "LP!=0: RunScriptAsync(CS_Battle_Lose) with RemainLife args",
+        "required_tokens": [
+          "RunScriptAsync",
+          "CS_Battle_Lose"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@1615 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_ObjectConst(Value=CBS_ScriptAsset'/Game/Bacchus/EventScript/Battle/CS_Battle_Lose.CS_Battle_Lose'), EX_Self(), EX_NoObject(), EX_LocalVariable(Variable={New:{Path:[K2Node_MakeStruct_CBS_ScriptArgs] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlaye"
+      },
+      {
+        "offset": 1695,
+        "meaning": "LP!=0 bind OnStarted_6F6C",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnStarted_6F6C47534C391EF16726079CE92C9E31"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1695 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_6] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnStarted_6F6C47534C391EF16726079CE92C9E31 ObjectTerm="
+      },
+      {
+        "offset": 1759,
+        "meaning": "LP!=0 bind OnCompleted_6F6C",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnCompleted_6F6C47534C391EF16726079CE92C9E31"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1759 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_5] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnCompleted_6F6C47534C391EF16726079CE92C9E31 ObjectTer"
+      },
+      {
+        "offset": 1823,
+        "meaning": "LP!=0 bind OnAborted_6F6C",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnAborted_6F6C47534C391EF16726079CE92C9E31"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1823 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_4] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnAborted_6F6C47534C391EF16726079CE92C9E31 ObjectTerm="
+      },
+      {
+        "offset": 1887,
+        "meaning": "LP!=0 bind OnFailed_6F6C",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnFailed_6F6C47534C391EF16726079CE92C9E31"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@1887 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_3] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnFailed_6F6C47534C391EF16726079CE92C9E31 ObjectTerm=E"
+      },
+      {
+        "offset": 1951,
+        "meaning": "LP!=0 RunScriptAsync Activate",
+        "required_tokens": [
+          "Activate"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Context<EX_Context>@1951 ContextExpression=EX_VirtualFunction(Parameters=[] VirtualFunctionName=Activate) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_RunScriptAsync_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPl"
+      },
+      {
+        "offset": 349,
+        "meaning": "OnFailed_6F6C handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_3"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@349 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_3] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_1] ResolvedOwner:Fu"
+      },
+      {
+        "offset": 368,
+        "meaning": "K2_EndAbility@368",
+        "required_tokens": [
+          "K2_EndAbility"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_VirtualFunction<EX_VirtualFunction>@368 Parameters=[] VirtualFunctionName=K2_EndAbility"
+      },
+      {
+        "offset": 383,
+        "meaning": "OnAborted_6F6C handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_2"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@383 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_2] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_1] ResolvedOwner:Fu"
+      },
+      {
+        "offset": 402,
+        "meaning": "OnAborted_6F6C no-op pop",
+        "required_tokens": [
+          "PopExecutionFlow"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@402"
+      },
+      {
+        "offset": 403,
+        "meaning": "OnCompleted_6F6C handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance_1"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@403 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_1] ResolvedOwner:Fu"
+      },
+      {
+        "offset": 422,
+        "meaning": "OnCompleted_6F6C jump to @368",
+        "required_tokens": [
+          "EX_Jump",
+          "CodeOffset=368"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_Jump<EX_Jump>@422 CodeOffset=368 ObjectName=\"ExecuteUbergraph_GA_MainGameState_BustPlayer\""
+      },
+      {
+        "offset": 427,
+        "meaning": "OnStarted_6F6C handler entry",
+        "required_tokens": [
+          "K2Node_CustomEvent_Instance"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@427 Assignment=EX_LocalVariable(Variable={New:{Path:[K2Node_CustomEvent_Instance] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) Variable=EX_LocalVariable(Variable={New:{Path:[Temp_object_Variable_1] ResolvedOwner:Func"
+      },
+      {
+        "offset": 446,
+        "meaning": "OnStarted_6F6C no-op pop",
+        "required_tokens": [
+          "PopExecutionFlow"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_PopExecutionFlow<EX_PopExecutionFlow>@446"
+      },
+      {
+        "offset": 3285,
+        "meaning": "Start CoinFlip RandomBool (RNG)",
+        "required_tokens": [
+          "RandomBool"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@3285 Assignment=EX_CallMath(Parameters=[] StackNode=Class'/Script/Engine.KismetMathLibrary:RandomBool') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_RandomBool_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_"
+      },
+      {
+        "offset": 3325,
+        "meaning": "Create WB_CoinFlipResult_C",
+        "required_tokens": [
+          "Create",
+          "WB_CoinFlipResult"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@3325 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_Self(), EX_ObjectConst(Value=WidgetBlueprintGeneratedClass'/Game/Bacchus/Art/UI/MainGame/CoinFlip/WB_CoinFlipResult.WB_CoinFlipResult_C'), EX_NoObject()] StackNode=Class'/Script/UMG.WidgetBlueprintLibrary:Create') ObjectExpression=EX_ObjectConst(Value=Class'/Scr"
+      },
+      {
+        "offset": 3419,
+        "meaning": "AddToPlayerScreen(0)",
+        "required_tokens": [
+          "AddToPlayerScreen"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetBool<EX_LetBool>@3419 Assignment=EX_Context(ContextExpression=EX_FinalFunction(Parameters=[EX_IntConst(Value=0)] StackNode=Class'/Script/UMG.UserWidget:AddToPlayerScreen') ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_Create_ReturnValue_1] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_Main"
+      },
+      {
+        "offset": 3466,
+        "meaning": "WaitDelay 2.0 s",
+        "required_tokens": [
+          "WaitDelay",
+          "EX_FloatConst(Value=2)"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_LetObj<EX_LetObj>@3466 Assignment=EX_CallMath(Parameters=[EX_Self(), EX_FloatConst(Value=2)] StackNode=Class'/Script/GameplayAbilities.AbilityTask_WaitDelay:WaitDelay') Variable=EX_LocalVariable(Variable={New:{Path:[CallFunc_WaitDelay_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_Bus"
+      },
+      {
+        "offset": 3531,
+        "meaning": "Bind OnFinish",
+        "required_tokens": [
+          "EX_BindDelegate",
+          "OnFinish"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_BindDelegate<EX_BindDelegate>@3531 Delegate=EX_LocalVariable(Variable={New:{Path:[K2Node_CreateDelegate_OutputDelegate_9] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.GA_MainGameState_BustPlayer_C:ExecuteUbergraph_GA_MainGameState_BustPlayer'}}) FunctionName=OnFinish_37D1A22146FBFCF2625FB7B1BE50022B ObjectTerm=E"
+      },
+      {
+        "offset": 3554,
+        "meaning": "OnFinish += handler",
+        "required_tokens": [
+          "EX_AddMulticastDelegate",
+          "OnFinish"
+        ],
+        "verified": true,
+        "statement_excerpt": "EX_AddMulticastDelegate<EX_AddMulticastDelegate>@3554 Delegate=EX_Context(ContextExpression=EX_InstanceVariable(Variable={New:{Path:[OnFinish] ResolvedOwner:Class'/Script/GameplayAbilities.AbilityTask_WaitDelay'}}) ObjectExpression=EX_LocalVariable(Variable={New:{Path:[CallFunc_WaitDelay_ReturnValue] ResolvedOwner:Function'/Game/Bacchus/Gameplay/MainGame/Sta"
+      },
+      {
+        "offset": null,
+        "meaning": "Function -> ubergraph entry offsets",
+        "required_tokens": [],
+        "verified": true,
+        "function_entries": {
+          "K2_ActivateAbility": 863,
+          "Bust": 3704,
+          "OnStarted_8DE": 329,
+          "OnCompleted_8DE": 305,
+          "OnAborted_8DE": 61,
+          "OnFailed_8DE": 41,
+          "OnStarted_6F6C": 427,
+          "OnCompleted_6F6C": 403,
+          "OnAborted_6F6C": 383,
+          "OnFailed_6F6C": 349,
+          "Start CoinFlip": 3275,
+          "OnFinish_37D1": 4114,
+          "OnPressed_Event": 2078,
+          "Result": 3628
+        }
+      }
+    ],
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "f3_f4_summary": {
+    "LP_eq_0_path": [
+      "K2_ActivateAbility @863 GetLP @893 -> EqualEqual_IntInt(GetLP,0) @943 -> JumpIfNot @977",
+      "RunScriptAsync(CS_EVENT_020_00, empty args) @1089; bind 8DE OnStarted@1169 OnCompleted@1233 OnAborted@1297 OnFailed@1361; Activate @1425",
+      "OnCompleted_8DE entry @305 -> Jump @324 to @80 -> GiveAbilityAndActivateOnce(GameOver_C) @100 -> K2_EndAbility@290",
+      "OnAborted_8DE entry @61 -> fallthrough @80 -> GiveAbilityAndActivateOnce(GameOver_C) @100 -> K2_EndAbility@290",
+      "OnStarted_8DE @329 -> pop @348 (no-op); OnFailed_8DE @41 -> pop @60 (no-op)"
+    ],
+    "LP_ne_0_path": [
+      "GetLP @1492 -> Map RemainLife=GetLP @1542/@1579 -> RunScriptAsync(CS_Battle_Lose, args) @1615; bind 6F6C OnStarted@1695 OnCompleted@1759 OnAborted@1823 OnFailed@1887; Activate @1951",
+      "OnCompleted_6F6C @403 -> Jump @422 to @368 K2_EndAbility@368",
+      "OnFailed_6F6C @349 -> K2_EndAbility@368",
+      "OnAborted_6F6C @383 -> pop @402 (no-op); OnStarted_6F6C @427 -> pop @446 (no-op)"
+    ],
+    "coin_flip": [
+      "Start CoinFlip entry @3275 -> RandomBool @3285 -> Create WB_CoinFlipResult_C @3325 -> AddToPlayerScreen @3419 -> WaitDelay(2.0) @3466 -> Bind OnFinish @3531/@3554",
+      "OnPressed_Event entry @2078 removes WB_CoinFlip -> Result entry @3628 (DoOnce)"
+    ]
+  }
+}

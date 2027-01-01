@@ -1,0 +1,19 @@
+wrote C:\dgps4-a30\work\a30_ev_head\overkill_branch_audit.json bytes=14549 sha256=539755931f9f7aa752be826739401ce558227075ec1935e6c2001118703f3629
+checks=17 passed=17 failed=0 verdict=PASS
+  [PASS] decoded_json_pin
+  [PASS] famoverkill_condition_inventory
+  [PASS] show_overkill_bonus_inventory
+  [PASS] tilt_board_inventory_count
+  [PASS] battle_win_root
+  [PASS] battle_win_if0_235_condition_famoverkill
+  [PASS] battle_win_if0_235_then_has_236_famtablelevel_and_else_is_non_overkill
+  [PASS] battle_win_if0_236_condition_famtablelevel
+  [PASS] battle_win_if9_237_condition_famoverkill
+  [PASS] battle_win_if9_237_then_exactly_tiltboard0_showoverkillbonus0
+  [PASS] battle_win_if9_237_has_no_else_commands
+  [PASS] battle_win_case1_128_condition_famoverkill_95
+  [PASS] battle_win_case0_140_condition_famoverkill_98
+  [PASS] event010_if1_55_condition_famoverkill_33
+  [PASS] event010_if1_55_then_exactly_tiltboard0_showoverkillbonus0
+  [PASS] event110_if1_75_condition_famoverkill_27_then_jump76
+  [PASS] showoverkillbonus_reachable_from_famoverkill_then

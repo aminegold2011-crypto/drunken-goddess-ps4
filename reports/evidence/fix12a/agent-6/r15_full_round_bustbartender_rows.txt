@@ -1,0 +1,23 @@
+358|20|tag|BustBartender|Bacchus.MainGame.Camera.Mode.Near
+359|20|camera_mode|BustBartender|Near
+360|20|mark_fam_won|BustBartender|MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)
+361|20|script_select|BustBartender|MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)
+362|20|script|BustBartender|CS_EVENT_010_00 async
+363|20|script_completed|BustBartender|CS_EVENT_010_00
+364|20|script_command|BustBartender|ShowOverkillBonus
+365|20|script_command|BustBartender|AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin
+366|20|victory_coin|BustBartender|base=800 coins=1600 resolved=true unresolved=
+367|20|add_coin|BustBartender|amount=1600 coin=0->1600
+368|20|script_command|BustBartender|HideCoinUI
+369|20|script_command|BustBartender|HideOverkillBonus
+370|20|script_command|BustBartender|HideCoinUI
+371|20|script_command|BustBartender|ShowLevelUp
+372|20|script_command|BustBartender|StartSearchMode win=true
+373|20|search_mode_start|BustBartender|SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode
+374|20|wait_delay|BustBartender|Delay=3.000000 SkipOffset=1367
+375|20|coin_ui|BustBartender|WB_MainGame Out Coin UI -> OnPressedAccept
+376|20|send_event|BustBartender|Turn.End
+598|153|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
+ticks=153
+states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
+hash=4ad6ae2c8637439e

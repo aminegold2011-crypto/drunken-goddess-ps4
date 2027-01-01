@@ -1,0 +1,319 @@
+{
+  "schema": "dgps4.fix12a-agent52-polarity-bridge-audit/1",
+  "tool": "tools/parity/fix12a_agent52_polarity_bridge_audit.py",
+  "summary": {
+    "checks_total": 42,
+    "checks_passed": 42,
+    "checks_failed": 0,
+    "failed": [],
+    "pass": true
+  },
+  "checks": [
+    {
+      "id": "exe.present",
+      "pass": true,
+      "detail": "original shipping exe read"
+    },
+    {
+      "id": "exe.sha256",
+      "pass": true,
+      "detail": "shipping exe sha256 pinned",
+      "actual": {
+        "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+        "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+      }
+    },
+    {
+      "id": "exe.table_entry_markfamwon",
+      "pass": true,
+      "detail": "exec table entry 101 = MarkFamWon -> thunk 0x144d248f0",
+      "actual": {
+        "name": "MarkFamWon",
+        "thunk": "0x144d248f0"
+      }
+    },
+    {
+      "id": "exe.thunk_calls_impl",
+      "pass": true,
+      "detail": "thunk 0x144d248f0 callq rel32 resolves to impl 0x144e0d530"
+    },
+    {
+      "id": "exe.thunk_stores_return_bool",
+      "pass": true,
+      "detail": "movb %al,(%rbx) after call returns MarkFamWon bool"
+    },
+    {
+      "id": "exe.impl.load_save_ptr",
+      "pass": true,
+      "detail": "movq 0x3d8(%rcx),%rbx (load save data ptr) @ 0x144e0d53a",
+      "actual": {
+        "expected": "488b99d8030000",
+        "actual": "488b99d8030000"
+      }
+    },
+    {
+      "id": "exe.impl.cmp_bfamwon",
+      "pass": true,
+      "detail": "cmpb $0x0,0x1b8(%rbx) (test bFamWon) @ 0x144e0d5d2",
+      "actual": {
+        "expected": "80bbb801000000",
+        "actual": "80bbb801000000"
+      }
+    },
+    {
+      "id": "exe.impl.je_set_path",
+      "pass": true,
+      "detail": "je 0x144e0d5e8 (not set -> set path) @ 0x144e0d5d9",
+      "actual": {
+        "expected": "740d",
+        "actual": "740d"
+      }
+    },
+    {
+      "id": "exe.impl.already_set_returns_false",
+      "pass": true,
+      "detail": "xor al,al (already set -> return false) @ 0x144e0d5db",
+      "actual": {
+        "expected": "32c0",
+        "actual": "32c0"
+      }
+    },
+    {
+      "id": "exe.impl.already_set_ret",
+      "pass": true,
+      "detail": "retq after xor al,al @ 0x144e0d5e7",
+      "actual": {
+        "expected": "c3",
+        "actual": "c3"
+      }
+    },
+    {
+      "id": "exe.impl.newly_sets_bfamwon",
+      "pass": true,
+      "detail": "movb $0x1,0x1b8(%rbx) (set bFamWon) @ 0x144e0d5e8",
+      "actual": {
+        "expected": "c683b801000001",
+        "actual": "c683b801000001"
+      }
+    },
+    {
+      "id": "exe.impl.jne_return_true",
+      "pass": true,
+      "detail": "jne 0x144e0d615 (return true after set/broadcast) @ 0x144e0d5f6",
+      "actual": {
+        "expected": "751d",
+        "actual": "751d"
+      }
+    },
+    {
+      "id": "exe.impl.newly_returns_true",
+      "pass": true,
+      "detail": "movb $0x1,%al (newly set -> return true) @ 0x144e0d61a",
+      "actual": {
+        "expected": "b001",
+        "actual": "b001"
+      }
+    },
+    {
+      "id": "exe.impl.ret_true",
+      "pass": true,
+      "detail": "retq after mov al,1 @ 0x144e0d621",
+      "actual": {
+        "expected": "c3",
+        "actual": "c3"
+      }
+    },
+    {
+      "id": "exe.reset.xor_esi",
+      "pass": true,
+      "detail": "xorl %esi,%esi (reset zero value) @ 0x144e10700",
+      "actual": {
+        "expected": "33f6",
+        "actual": "33f6"
+      }
+    },
+    {
+      "id": "exe.reset.clears_bfamwon",
+      "pass": true,
+      "detail": "movb %sil,0x1b8(%rdi) (bFamWon = 0) @ 0x144e1075a",
+      "actual": {
+        "expected": "4088b7b8010000",
+        "actual": "4088b7b8010000"
+      }
+    },
+    {
+      "id": "exe.impl.branch_targets",
+      "pass": true,
+      "detail": "je -> 0x144e0d5e8 (set path), jne -> 0x144e0d615 (true return)"
+    },
+    {
+      "id": "exe.reset_fn",
+      "pass": true,
+      "detail": "ResetOrTransitionCore impl VA 0x144e106f0 maps to file bytes"
+    },
+    {
+      "id": "kismet.provenance_matches_a53",
+      "pass": true,
+      "detail": "state_probe excerpt source blob matches a53 polarity audit provenance"
+    },
+    {
+      "id": "kismet.4349_markfamwon_into_return_var",
+      "pass": true,
+      "detail": "@4349 calls MarkFamWon into CallFunc_MarkFamWon_ReturnValue"
+    },
+    {
+      "id": "kismet.4391_temp_bool_gets_return",
+      "pass": true,
+      "detail": "@4391 Temp_bool_Variable = MarkFamWon return"
+    },
+    {
+      "id": "kismet.4410_var1_event010",
+      "pass": true,
+      "detail": "@4410 Temp_object_Variable_1 = CS_EVENT_010_00"
+    },
+    {
+      "id": "kismet.4429_var2_battlewin",
+      "pass": true,
+      "detail": "@4429 Temp_object_Variable_2 = CS_Battle_Win"
+    },
+    {
+      "id": "kismet.4546_switch_true_event010_false_battlewin",
+      "pass": true,
+      "detail": "@4546 SwitchValue(Temp_bool_Variable): true->CS_EVENT_010_00, false->CS_Battle_Win, RunScriptAsync"
+    },
+    {
+      "id": "kismet.recover_gate_default_skips_coinflip",
+      "pass": true,
+      "detail": "@6117 JumpIfNot bIsRecoverCoinFlip -> @6168 Bust (Start CoinFlip @6153 opt-in only)"
+    },
+    {
+      "id": "kismet.a53_evidence_consistent",
+      "pass": true,
+      "detail": "a53 polarity audit evidence: 36/36 checks pass, mapping true->CS_EVENT_010_00 false->CS_Battle_Win"
+    },
+    {
+      "id": "port.bustbartender_block_found",
+      "pass": true,
+      "detail": "BustBartenderState::on_enter body extracted"
+    },
+    {
+      "id": "port.single_markfamwon_call_assigned_to_bool",
+      "pass": true,
+      "detail": "exactly one MarkFamWon call sampled once into a named bool",
+      "actual": {
+        "assigned": [
+          "mark_fam_won_result"
+        ],
+        "call_count": 1
+      }
+    },
+    {
+      "id": "port.selector_newly_won_true_cs_event_010_00",
+      "pass": true,
+      "detail": "script_id = mark_fam_won_result ? CS_EVENT_010_00 : CS_Battle_Win; trace records MarkFamWon=<mark_fam_won_result> -> <script>",
+      "actual": {
+        "selector_ok": true,
+        "trace_ok": true,
+        "sampled_var": "mark_fam_won_result"
+      }
+    },
+    {
+      "id": "port.no_inverted_selector",
+      "pass": true,
+      "detail": "no already-won / negated selector maps to CS_Battle_Win on MarkFamWon true"
+    },
+    {
+      "id": "port.recover_gate_before_mark_path",
+      "pass": true,
+      "detail": "bIsRecoverCoinFlip opt-in Start CoinFlip branch precedes MarkFamWon; default path creates no WB_CoinFlip",
+      "actual": {
+        "mark_pos": 5121,
+        "last_wb_coinflip_pos": 3756
+      }
+    },
+    {
+      "id": "port.out_coin_ui_sink",
+      "pass": true,
+      "detail": "HideCoinUI decoded command reaches out_coin_ui(WB_MainGame) sink"
+    },
+    {
+      "id": "bridge.restore_impl_semantics",
+      "pass": true,
+      "detail": "MemoryProgressService::restore_saved_progress sets fam_won and dedup-appends endings"
+    },
+    {
+      "id": "bridge.reset_clears_fam_won_keeps_endings",
+      "pass": true,
+      "detail": "ResetProgressForNewGame / StartNewGameWithDifficulty clear fam_won only (endings persist)"
+    },
+    {
+      "id": "bridge.search_apply_round_progress_semantics",
+      "pass": true,
+      "detail": "SearchRuntime::apply_round_progress_to_saved_profile writes fam_won both ways + appends endings"
+    },
+    {
+      "id": "bridge.search_reset_helper",
+      "pass": true,
+      "detail": "SearchRuntime::reset_saved_fam_won_for_new_game clears only has_won_against_fam"
+    },
+    {
+      "id": "bridge.header_contract",
+      "pass": true,
+      "detail": "saved_progress_bridge.h provides BCS/Profile mappers + restore_saved_progress"
+    },
+    {
+      "id": "bridge.runtime_newgame_resets_before_save",
+      "pass": true,
+      "detail": "begin_new_game resets saved fam_won before persistence->save_profile"
+    },
+    {
+      "id": "bridge.runtime_launch_seeds_progress",
+      "pass": true,
+      "detail": "launch_gameplay seeds MemoryProgressService from saved profile before run_full_round_scenario"
+    },
+    {
+      "id": "bridge.runtime_round_writeback_persists",
+      "pass": true,
+      "detail": "launch_gameplay writes round fam_won/endings back to SearchRuntime, syncs story_state, persists profile"
+    },
+    {
+      "id": "bridge.status_fields",
+      "pass": true,
+      "detail": "RuntimeEngineStatus exposes seeded + persisted bridge fields"
+    },
+    {
+      "id": "bridge.test_pins_bridge_and_writeback",
+      "pass": true,
+      "detail": "bridge regression test pins polarity, GVAS roundtrip, engine seeding/reset + post-round write-back"
+    }
+  ],
+  "result": {
+    "exe": {
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "pe_image_base": "0x140000000",
+      "table": {
+        "entry_index": 101,
+        "entry_file_offset": "0x7918b60",
+        "name": "MarkFamWon",
+        "name_va": "0x1478e2c00",
+        "exec_thunk_va": "0x144d248f0"
+      },
+      "thunk": {
+        "va": "0x144d248f0",
+        "call_va": "0x144d2490e",
+        "calls_impl": true,
+        "stores_al_to_ptr": true
+      }
+    },
+    "kismet": {
+      "excerpt": "reports/evidence/fix12/agent-53/bustbartender_markfamwon_kismet_excerpt.json",
+      "excerpt_sha256": "842061bcab216e5e6953c21b39e004a45130ad2257c3246c9af10bea657ea8a8",
+      "source_blob_sha256": "6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334"
+    },
+    "port": {
+      "sampled_var": "mark_fam_won_result"
+    }
+  }
+}

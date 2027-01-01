@@ -58,11 +58,11 @@ original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`597` trace entries, `153` ticks, hash `a6ce4727d645f155`, other seed `581e1b878bc2cfbb`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win; fix12c par03 LP residual models ctor `0x144d11460` LP=MaxLP=0 and the fresh-subsystem reset row `lp=0` from DT row 1) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`598` trace entries, `153` ticks, hash `84d8b725fc947348`, other seed `e8295db5d337a882`; fix12a adds the decoded result-script body-before-`script_completed` ordering, `CS_EVENT_010_00` `HideCoinUI -> HideOverkillBonus -> HideCoinUI` interleave, `AddCoinBattleWin` `pop_coin_ui(WB_MainGame)` sink and `CS_EVENT_110_00` FamOverkill AddCoin gate, distinct abort/fail handlers and saved-progress bridge/write-back; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win; fix12c par03 LP residual models ctor `0x144d11460` LP=MaxLP=0 and the fresh-subsystem reset row `lp=0` from DT row 1) |
 | `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands, BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
 | `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 57-execution bridge summary (`unrouted_events == 0`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (597 entries, 153 ticks, hash `a6ce4727d645f155`, normalized LF file 37,533 bytes, SHA-256 `c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606`; raw Windows CLI stdout redirect is CRLF 38,134 bytes, SHA-256 `bc828fb2121874f03cec3ebdba5a91af22ed528fcca4c88b6c26df6260f14c51`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (598 entries, 153 ticks, hash `84d8b725fc947348`, LF file 37,580 bytes, SHA-256 `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2`; fix12a merged tree) |
 | `tools/parity/fix12_agent22c_retry_witness_ledger.py` | fix12c F6 witness ledger + evidence cross-check (PASS): 64 base rows / 210 raw-byte rows model, `tests/gameplay/test_main_game_session_evidence.cpp` output line, a22 reader probe and a40 writer probe cross-check, evidence/blocker ledger; artifacts under `reports/evidence/fix12/agent22c/` |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
@@ -196,7 +196,7 @@ parity.
 | 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`/`WB_CoinFlipResult`/`Start CoinFlip`, broadcasts `CoinFlip.Finish`; `rand = fix_result_front ? 6 : coin_flip_rand_result`; `rand < 4` -> T19 `SelectGlassBartender`, else T18 `SelectGlassPlayer`. |
 | 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks via p04 bar rules (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge` scaling the gauge step by the active rule's recovered MultiplyGlassAlcohol magnitude: 0001 x2, 0002 x3); broadcasts `Glass.ReturnToDeck`/`Drank`, sets `b_is_finished_1st_cheer=true`; Busted selector T20/T21/T22; if safe records `cheer_safe` and pops to caller. |
 | 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `GetLP == 0` -> T23 `CS_EVENT_020_00` async, waits OnCompleted/OnAborted then `GameOver`; `LP != 0` -> `CS_Battle_Lose` async with `RemainLife=GetLP()`, `WB_CoinFlip -> WB_CoinFlipResult IsFront=RandomBool()` + `WaitDelay(2.0)`, `bust_coin_flip_result`: false -> T24 record SearchMode transition, `SearchModeService::start(false, false)@3867`, `end_ability`, pop; true -> T25 `Shuffle(false)`, restart glasses, broadcast `Turn.End`, replace `ChoiseSkillItem`. |
-| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; default `bIsRecoverCoinFlip=false` takes Bust @6168: `mark_fam_won` returns true on the fresh save (original exe 0x144e0d530) and SwitchValue @4546 selects the single async `CS_EVENT_010_00` (@4410; repeat win false -> `CS_Battle_Win` @4429); WB_CoinFlip_C @4963 is only on the `bIsRecoverCoinFlip=true` recover path; decoded result commands run `ShowOverkillBonus`/`AddCoinBattleWin` (victory coin via scoring `evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`, `add_coin`, coin display, no `CurveFloat_WinItemDrop`)/`HideCoinUI` (calls `WB_MainGame.OutCoinUI`, not hiding the widget)/`HideOverkillBonus`/`ShowLevelUp`/`StartSearchMode`, then `Delay(3.0)`/Out Coin UI/`Turn.End`; T26 replace `ChoiseSkillItem`. |
+| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; default `bIsRecoverCoinFlip=false` takes Bust @6168: `mark_fam_won` returns true on the fresh save (original exe 0x144e0d530) and SwitchValue @4546 selects the single async `CS_EVENT_010_00` (@4410; repeat win false -> `CS_Battle_Win` @4429); WB_CoinFlip_C @4963 is only on the `bIsRecoverCoinFlip=true` recover path; decoded result commands execute inside the script body before `script_completed` (fix12a a34; abort/fail run only the Kismet no-op handlers a28): `ShowOverkillBonus`/`AddCoinBattleWin` (pop `WB_MainGame` coin UI via `pop_coin_ui` a30, victory coin via scoring `evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`, `add_coin`, coin display, no `CurveFloat_WinItemDrop`)/`HideCoinUI` @20 -> `HideOverkillBonus` @21 -> `HideCoinUI` @41 (each calls `WB_MainGame.OutCoinUI`, not hiding the widget)/`ShowLevelUp`/`StartSearchMode`, then OnCompleted `Delay(3.0)`/Out Coin UI/`Turn.End`; T26 replace `ChoiseSkillItem`. |
 | 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
 | 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default F6 recovered precedence via `SessionContext::retry_*`: no GI/subsystem -> `From=NewGame?`, challenge (`challenge_choice_only` or `+0x3f0 == 1`) -> `""`, continue `+0x1b7` -> `From=Continue?`, block `+0x1d4`/`+0x1b5` -> `""`, else `From=NewGame?`), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
 | 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered for unknown ids via `enter_ending`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
@@ -345,23 +345,30 @@ Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 ..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed merged p87+p95+fix12+fix12c output (LF bytes, header `scenario=full_round` + 597 entries +
+Observed merged p87+p95+fix12+fix12c+fix12a output (LF bytes, header `scenario=full_round` + 598 entries +
 trailers `ticks=153`, `states=...`, `hash=...`):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 597 (`format_trace` lines) |
+| Trace entries | 598 (`format_trace` lines) |
 | Ticks | 153 |
-| Trace hash (FNV-1a 64) | `a6ce4727d645f155` |
-| CLI file size / SHA-256 (committed LF) | 37,533 bytes / `c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606` (raw Windows stdout CRLF 38,134 bytes / `bc828fb2121874f03cec3ebdba5a91af22ed528fcca4c88b6c26df6260f14c51`) |
-| Seed 12345 hash | `581e1b878bc2cfbb` (same 597 entries/153 ticks; normalized LF file 37,533 bytes / `befad2421247dd0b355a3fcfed26dca86a03928780b3efcf2cf937c2e21bc9d2`; raw CRLF 38,134 bytes / `d7b06596f087874f2b4d67f8c8451286d8cd3800be0d260a97d84691fb6beee7`) |
+| Trace hash (FNV-1a 64) | `84d8b725fc947348` |
+| CLI file size / SHA-256 (committed LF) | 37,580 bytes / `4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2` |
+| Seed 12345 hash | `e8295db5d337a882` (same 598 entries/153 ticks) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
 `analysis/gameplay/r15_full_round_trace.txt` is refreshed from the merged
-p87+p95+fix12+fix12c CLI (`dg_gameplay_session_trace full_round`) to the
-597-entry golden above. This tree combines agent-50's corrected F2 MarkFamWon polarity (fresh
+p87+p95+fix12+fix12c+fix12a CLI (`dg_gameplay_session_trace full_round`) to the
+598-entry golden above. fix12a integrates the decoded command body inside
+`RunScriptAsync` before `OnCompleted`/`script_completed` (agent-34 adapted to
+the 7-argument `run_script` contract), separate Kismet no-op `OnAborted`/
+`OnFailed` handlers (agent-28), the decoded `HideCoinUI -> HideOverkillBonus ->
+HideCoinUI` interleave for `CS_EVENT_010_00` (agent-19/agent-47/agent-6),
+`AddCoinBattleWin` `pop_coin_ui(WB_MainGame)` sink plus `CS_EVENT_110_00`
+FamOverkill AddCoin gate (agent-30), and the saved-progress -> session bridge
+with post-round write-back (agent-9/agent-17/agent-52/agent-47). This tree also combines agent-50's corrected F2 MarkFamWon polarity (fresh
 save returns TRUE -> CS_EVENT_010_00 @4410), agent-30's F2 gate/cross-review
 (default `bIsRecoverCoinFlip=false` takes @6168 Bust -> MarkFamWon @4349 ->
 RunScriptAsync @4546 and never creates `WB_CoinFlip_C` @4963; HideOverkillBonus
@@ -391,19 +398,22 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
 
 ## 10. Tests and verification
 
-- `ctest --test-dir work\build_fix12c --output-on-failure -j 8`: **201/201
-  passed** (full host suite on the merged fix12 F1/F2 + fix12c LP residual
-  tree; output saved in `reports/evidence/fix12/agent22c/ctest_full_fix12c.txt`).
+- `ctest --test-dir work\build-a20-final --output-on-failure -j 8`: **205/205
+  passed** (full host suite on the final fix12 owner integration tree merging
+  fix12a-fix12e; output saved in `reports/evidence/fix12/agent-20/ctest.txt`;
+  the fix12a slice tree evidence remains in
+  `reports/evidence/fix12a/agent-25/ctest.txt`).
 - fix12c F6 witness ledger: `python tools\parity\fix12_agent22c_retry_witness_ledger.py`
   -> `verdict: PASS`, base rows 64 (new=49, continue=4, empty=11), raw-byte
   rows 210, a22 reader probe ok, a40 writer probe outcome rows 16 (empty=8,
   new=6, continue=2), C++ witness line observed; evidence
   `reports/evidence/fix12/agent22c/f6_witness_ledger.{json,txt}`.
-- Session target `dg_gameplay_session_tests`: **51/51** tests; evidence,
+- Session target `dg_gameplay_session_tests`: **69/69** tests on the final
+  fix12 integration tree (62/62 on the fix12a slice tree); evidence,
   flow, results, decoded-script runner (fix12 F8), the fix12c F6 witness
   table (64 base rows + 210 raw-byte rows across `rec_scoring`, the
   `scoring_ui` duplicate and the `SessionContext` policy) and scenario golden
-  with 597 entries/153 ticks/hash `a6ce4727d645f155`, seed sensitivity, all 57
+  with 598 entries/153 ticks/hash `84d8b725fc947348`, seed sensitivity, all 57
   transition counts. `dg_scoring_tests` **17/17** tests (overkill
   Show/Hide flag checks).
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,

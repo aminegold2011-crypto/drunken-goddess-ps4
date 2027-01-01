@@ -1,7 +1,0 @@
-FAIL C:/dgps4-a2/repo/tests/ps4_app/test_runtime_engine.cpp:204: status.gameplay_trace_hash == std::string("a6ce4727d645f155")
-  actual:   c187ff5fc44a2794
-  expected: a6ce4727d645f155
-runtime engine board state: tilt_cmds=1 baseline_saves=1 reset_cmds=1 restored=1 noops=0 baseline_saved=0 tilted=0 remove_all_glasses=3 show=2 hide=3 visible=0 last_show_speed=1.000 last_hide_speed=1.000
-second launch gameplay_endings_recorded=1
-third launch gameplay_endings_recorded=0
-dg_ps4_runtime_engine_tests: 1 failure(s)
