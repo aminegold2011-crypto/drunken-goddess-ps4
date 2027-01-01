@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-53",
   "branch": "agent-53/session-log",
-  "latest": "20270101T062839Z-sesd3036",
-  "updated_at": "2027-01-01T06:28:41Z",
+  "latest": "20270101T071351Z-sesd3004",
+  "updated_at": "2027-01-01T07:13:52Z",
   "seasons": [
     {
       "id": "20261231T134050Z-sesd33ab",
@@ -130,6 +130,20 @@
       "json": "history/20270101T062839Z-sesd3036.json",
       "md_bytes": 1540096,
       "json_bytes": 1656246
+    },
+    {
+      "id": "20270101T071351Z-sesd3004",
+      "archived_at": "2027-01-01T07:13:51Z",
+      "session_id": "ses_d300459b9ffef2517hF9CEV3tZ",
+      "title": "tam10 helper: reverted marker clusters",
+      "reason": "task_complete:tam10",
+      "run_id": "53100748432",
+      "session_updated": "2027-01-01T07:12:43Z",
+      "message_count": 138,
+      "md": "history/20270101T071351Z-sesd3004.md",
+      "json": "history/20270101T071351Z-sesd3004.json",
+      "md_bytes": 934937,
+      "json_bytes": 998084
     }
   ]
 }
