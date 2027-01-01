@@ -467,10 +467,17 @@ def main() -> int:
     check("gameover_call_found", r is not None, detail)
     if r is not None:
         a = r["args"]
-        ok = (len(a) == 5 and a[1] == "true" and a[2] == "on_done" and
-              a[4] == "on_done")
+        # a21 F5: original GA_MainGameState_GameOver OnFailed @384/407 also
+        # routes to the shared @508 block, so GameOver passes on_done for
+        # OnCompleted, OnAborted and OnFailed (6-arg call: plan, async, on_done,
+        # ScriptRunArgs{}, on_done, on_done; final tree line 3095).
+        # fix12 helper a29 r3: the committed audit still expected the pre-F5
+        # 5-arg form (44/45 on af2ddd78); accept the 6-arg contract.
+        ok = (len(a) == 6 and a[1] == "true" and a[2] == "on_done" and
+              a[4] == "on_done" and a[5] == "on_done")
         check("gameover_callbacks_shared_completion", ok,
-              f"complete={a[2]} aborted={a[4]} (Kismet all callbacks -> @508)")
+              f"complete={a[2]} aborted={a[4]} failed={a[5] if len(a) > 5 else ''} "
+              "(Kismet all callbacks -> @508)")
         pos, body = find_lambda_body(text, "on_done", offset_of_line(r["line"]))
         check("gameover_completion_real_work",
               pos >= 0 and "run_completion(" in body,
