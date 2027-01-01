@@ -1,0 +1,146 @@
+{
+  "schema": "par12-agent56-rebuild-toolchain/1",
+  "candidate_worktree": {
+    "path": "C:\\dgps4-a56\\work\\wt_cand_par04",
+    "commit": "2c594d42",
+    "note": "p95 evidence bundle commit; a520f1f1 tip differs in packaging/repro scripts/tests only for ELF inputs"
+  },
+  "glslang": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\tools\\glslang-16.7.0\\bin\\glslang.exe",
+    "bytes": 5184512,
+    "sha256": "df70126aa068f81fcd6e09103465e558d440756d9aeddf7195c57ad077685d66",
+    "version": [
+      "Glslang Version: 11:16.7.0",
+      "ESSL Version: OpenGL ES GLSL 3.20 glslang Khronos. 16.7.0",
+      "GLSL Version: 4.60 glslang Khronos. 16.7.0"
+    ]
+  },
+  "opengnm_psbc": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\psbc-dist\\opengnm-psbc.exe",
+    "bytes": 92303767,
+    "sha256": "598d6944916dcc7a85c8d930aff9938763224e4856f995fdc3bcc407d28d0ddb",
+    "build_info": "opengnm-psbc host CLI build (scripts/ps4/opengnm/build_psbc.py)\nbinary: opengnm-psbc.exe\nsize: 92303767\nsha256: 598d6944916dcc7a85c8d930aff9938763224e4856f995fdc3bcc407d28d0ddb\nopengnm-psbc: https://github.com/PS4-OpenGNM/opengnm-psbc.git @ 28697f007862427ebec54388ec972ce6e3545912\nopengnm: https://github.com/PS4-OpenGNM/opengnm.git @ 4b295ca54c82c83acf308d1c646a2dfa9ae57350\nSPIRV-Headers: https://github.com/KhronosGroup/SPIRV-Headers.git @ ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e\nVulkan-Headers: https://github.com/KhronosGroup/Vulkan-Headers.git @ b32b336a4e540ca06c830c48deee337b6f5bca20\n"
+  },
+  "libopengnm": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\opengnm-ps4\\libopengnm.a",
+    "bytes": 440932,
+    "sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f",
+    "build_info": "OpenGNM Orbis static library build (scripts/ps4/opengnm/build_opengnm_ps4.py)\nopengnm_commit: 4b295ca54c82c83acf308d1c646a2dfa9ae57350\nsource_count: 27\ntarget: x86_64-pc-freebsd12-elf\ncompiler: C:\\Program Files\\LLVM\\bin\\clang.exe\narchiver: C:\\Program Files\\LLVM\\bin\\llvm-ar.exe\nlibrary: libopengnm.a\nsize: 440932\nsha256: fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f\n"
+  },
+  "compile_log": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\shaders\\compile.log",
+    "bytes": 5674,
+    "sha256": "316244fc02021cfe26a665070122d62be920738d13f5bace76b4775ab0f95b60"
+  },
+  "psbc_build_log": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\psbc-build.log",
+    "bytes": 927986,
+    "sha256": "1028da217caaad8c5507a374464e2eb59f112ba6c79b9e3efc4b926c69a38551"
+  },
+  "elf_configure_log": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\elf-configure.log",
+    "bytes": 1929,
+    "sha256": "765d255a914477903c44dbab98d25610c4d577f4a7e99e2328c33e1f678c6ec0"
+  },
+  "elf_build_log": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\elf-build.log",
+    "bytes": 58648,
+    "sha256": "5f137a68970c93eb6c4befe0d08b1570c55088231b36e93a74071207fe093bab"
+  },
+  "shader_sources": {
+    "clear.frag.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\clear.frag.glsl",
+      "bytes": 430,
+      "sha256": "21318695330b5be840d8c48c210bd877220857bd79eacf1664134ef4173c5791"
+    },
+    "dg_2d.frag.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\dg_2d.frag.glsl",
+      "bytes": 615,
+      "sha256": "79e1135d7c657cac4a9824df34bcedaba9a6fcefef1951a0cac2db0cb33d63e4"
+    },
+    "dg_2d.vert.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\dg_2d.vert.glsl",
+      "bytes": 1092,
+      "sha256": "fe2a40fd20e6a204af387342cf9b294f917e73a26cb11f6cf93e350b620a1c01"
+    },
+    "dg_scene3d.frag.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\dg_scene3d.frag.glsl",
+      "bytes": 1496,
+      "sha256": "92c9523e377cfe80bdd9f2fb7ff6ba9f581abf0c98308157e276354bf95c9b8e"
+    },
+    "dg_scene3d.vert.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\dg_scene3d.vert.glsl",
+      "bytes": 2478,
+      "sha256": "7c6532a6d5a034496b8df61abc2ded567a318a121ead64db935f4f53d4c6b50c"
+    },
+    "tri_static.frag.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\tri_static.frag.glsl",
+      "bytes": 262,
+      "sha256": "8f9c2464aa5da4270e5dd228b87f030cd5ba769f49321532a5f316962951d3f0"
+    },
+    "tri_static.vert.glsl": {
+      "path": "C:\\dgps4-a56\\work\\wt_cand_par04\\src\\render\\ps4\\shaders\\tri_static.vert.glsl",
+      "bytes": 712,
+      "sha256": "540a38e574f6a728dd76feab6a5b5d1ff60cebf9c9bd1bdf28505b2e4c1a58bd"
+    }
+  },
+  "source_snapshot_verification": {
+    "source_tree": "C:\\dgps4-a56\\work\\wt_cand_par04",
+    "note": "work/wt_cand_par04 is an out-of-tree source snapshot; its .git worktree metadata is stale, so files were compared by raw git blob hash against candidate commit a520f1f1.",
+    "src_cmake_root_vs_a520f1f1": {
+      "entries": 683,
+      "identical_blob_hashes": 683,
+      "different": [],
+      "missing": []
+    },
+    "third_party_vs_a520f1f1": {
+      "entries": 5,
+      "identical_blob_hashes": 5,
+      "different": [],
+      "missing": []
+    },
+    "scripts_vs_a520f1f1": {
+      "entries": 67,
+      "identical_blob_hashes": 65,
+      "different": [
+        "scripts/ps4/ci/build-ps4-full-package.sh",
+        "scripts/ps4/ci/write_reproduce.py"
+      ],
+      "missing": []
+    },
+    "scripts_vs_2c594d42": {
+      "entries": 67,
+      "identical_blob_hashes": 67,
+      "different": [],
+      "missing": []
+    },
+    "commits": {
+      "candidate_tip_a520f1f1": "a520f1f10b4615923f5560f90e2937974afea171 p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)",
+      "evidence_bundle_2c594d42": "2c594d427ecd8ce812937b0572227aa940326d69 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence"
+    }
+  },
+  "canonical_artifacts": {
+    "package": {
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "bytes": 2784952320
+    },
+    "elf": {
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "bytes": 8561560
+    },
+    "eboot": {
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "bytes": 6904240
+    },
+    "shader_manifest_crlf": {
+      "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "bytes": 3059
+    },
+    "shader_manifest_lf_git_blob": {
+      "sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+      "bytes": 2954
+    },
+    "staged_files": 423,
+    "staged_shader_extras": 7
+  }
+}

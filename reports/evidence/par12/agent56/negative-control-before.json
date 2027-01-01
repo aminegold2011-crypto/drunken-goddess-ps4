@@ -1,0 +1,322 @@
+{
+  "schema": "par12-agent56-stale-shader-negative-control/2",
+  "validator": "C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py",
+  "validator_sha256": "7ebb240104cd99f3bb412f2d5a0025042bafe485f2622ad7b7af06458c9a7b15",
+  "src_sb_dir": "C:\\dgps4-a56\\work\\par12_agent56\\shaders\\sb",
+  "src_sb_sha256": {
+    "clear.frag.sb": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+    "dg_2d.vert.sb": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+    "dg_2d.frag.sb": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+    "tri_static.vert.sb": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+    "tri_static.frag.sb": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+    "dg_scene3d.vert.sb": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+    "dg_scene3d.frag.sb": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb"
+  },
+  "cases": [
+    {
+      "case": "valid7_base",
+      "expect_rc": 0,
+      "rc": 0,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 7,
+      "manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\valid7_base.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\valid7_base --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\valid7_base.manifest.json"
+    },
+    {
+      "case": "stale5_base",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 5,
+      "manifest_sha256": "604c4ca89e5b971cc2f485aea58580ab4a712ac14f82412fb706db6766322da2",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 5 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale5_base.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale5_base --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale5_base.manifest.json"
+    },
+    {
+      "case": "stale5_allow_missing",
+      "expect_rc": 0,
+      "rc": 0,
+      "pass": true,
+      "target": "base",
+      "extra": [
+        "--allow-missing-required"
+      ],
+      "manifest_entries": 5,
+      "manifest_sha256": "604c4ca89e5b971cc2f485aea58580ab4a712ac14f82412fb706db6766322da2",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 5 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale5_allow_missing.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale5_allow_missing --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale5_allow_missing.manifest.json --allow-missing-required"
+    },
+    {
+      "case": "missing_clear_base",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "validate_sb: missing required shader(s): clear.frag.sb"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\missing_clear --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\missing_clear_base.manifest.json"
+    },
+    {
+      "case": "corrupt_clear_gcn_byte_0x78",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [
+        "OK dg_scene3d.vert.sb: 308 bytes sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 stage=1 target=1 gcn=116B crc=0x6fd7c30e",
+        "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0"
+      ],
+      "stderr_tail": [
+        "validate_sb: 1 failure(s)",
+        "  FAIL clear.frag.sb: PS4 CRC32 mismatch (stored 0xeb175efc, computed 0xff68cae0)"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\corrupt_clear --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\corrupt_clear_gcn_byte_0x78.manifest.json"
+    },
+    {
+      "case": "corrupt_clear_orbshdr_hash",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [
+        "OK dg_scene3d.vert.sb: 308 bytes sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 stage=1 target=1 gcn=116B crc=0x6fd7c30e",
+        "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0"
+      ],
+      "stderr_tail": [
+        "validate_sb: 1 failure(s)",
+        "  FAIL clear.frag.sb: PS4 CRC32 mismatch (stored 0xeb175efc, computed 0xeb1ee850)"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\corrupt_clear_orbshdr --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\corrupt_clear_orbshdr_hash.manifest.json"
+    },
+    {
+      "case": "pssl_shadertype_0x0c_flip",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 7,
+      "manifest_sha256": "133d082e365dfbdb210daff8318f1b0699281b604adbbb5e490cdb00eca92564",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_shadertype_0x0c_flip.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_shadertype --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_shadertype_0x0c_flip.manifest.json"
+    },
+    {
+      "case": "pssl_codesize_0x10_flip",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 7,
+      "manifest_sha256": "baadfcc1fe7aec994548db00719a23b873ee791db0bd2c642d039919519d5a5c",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_codesize_0x10_flip.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_codesize --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_codesize_0x10_flip.manifest.json"
+    },
+    {
+      "case": "pssl_header_byte_0x20_flip",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 7,
+      "manifest_sha256": "8d92ce3d9024c5dbf0b6cc05c5745dd2620129b4ea69599f55f1e183e093eca6",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_header_byte_0x20_flip.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_header_byte --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\pssl_header_byte_0x20_flip.manifest.json"
+    },
+    {
+      "case": "gnm_header_verminor_0x2a_flip",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 7,
+      "manifest_sha256": "4baeae3c06d5ee99669e1cba74e0bf1f6d36e1b97ff6a2b139d96a1c1b59e2a9",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\gnm_header_verminor_0x2a_flip.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\gnm_header_verminor --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\gnm_header_verminor_0x2a_flip.manifest.json"
+    },
+    {
+      "case": "gnm_header_auxdata_0x2e_flip",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 7,
+      "manifest_sha256": "a5ecba8e1b48848b4763ebc9eabd7b8e2dc9ab677034426ed2569c9f454d433d",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 7 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\gnm_header_auxdata_0x2e_flip.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\gnm_header_auxdata --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\gnm_header_auxdata_0x2e_flip.manifest.json"
+    },
+    {
+      "case": "orbshdr_version_0xbf_flip",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [
+        "OK dg_scene3d.vert.sb: 308 bytes sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 stage=1 target=1 gcn=116B crc=0x6fd7c30e",
+        "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0"
+      ],
+      "stderr_tail": [
+        "validate_sb: 1 failure(s)",
+        "  FAIL clear.frag.sb: PS4 CRC32 mismatch (stored 0xeb175efc, computed 0x0b383523)"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\orbshdr_version --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\orbshdr_version_0xbf_flip.manifest.json"
+    },
+    {
+      "case": "truncate_clear",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [
+        "OK dg_scene3d.vert.sb: 308 bytes sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 stage=1 target=1 gcn=116B crc=0x6fd7c30e",
+        "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0"
+      ],
+      "stderr_tail": [
+        "validate_sb: 1 failure(s)",
+        "  FAIL clear.frag.sb: 'OrbShdr' binary info signature not found"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\truncate_clear --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\truncate_clear.manifest.json"
+    },
+    {
+      "case": "valid7_wrong_target_neo",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "neo",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  FAIL dg_scene3d.vert.sb: GNM target GPU mode 1 != expected 2",
+        "  FAIL tri_static.frag.sb: GNM target GPU mode 1 != expected 2",
+        "  FAIL tri_static.vert.sb: GNM target GPU mode 1 != expected 2"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\valid7_wrong_target_neo --target neo --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\valid7_wrong_target_neo.manifest.json"
+    },
+    {
+      "case": "stage_swap_dg2d",
+      "expect_rc": 1,
+      "rc": 1,
+      "pass": true,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": null,
+      "manifest_sha256": null,
+      "manifest_crlf": null,
+      "stdout_tail": [
+        "OK dg_scene3d.vert.sb: 308 bytes sha256=7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3 stage=1 target=1 gcn=116B crc=0x6fd7c30e",
+        "OK tri_static.frag.sb: 248 bytes sha256=a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f stage=2 target=1 gcn=76B crc=0x05ed0bb7",
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0"
+      ],
+      "stderr_tail": [
+        "validate_sb: 2 failure(s)",
+        "  FAIL dg_2d.frag.sb: GNM stage type 1 != expected 2",
+        "  FAIL dg_2d.vert.sb: GNM stage type 2 != expected 1"
+      ],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stage_swap --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stage_swap_dg2d.manifest.json"
+    },
+    {
+      "case": "extra_stale_blob_present",
+      "expect_rc": 1,
+      "rc": 0,
+      "pass": false,
+      "target": "base",
+      "extra": [],
+      "manifest_entries": 8,
+      "manifest_sha256": "387fc56ebda91adcfa2b99c1ce1f45e3bf0a9efbe7bc32de0f87dd22dc7097e4",
+      "manifest_crlf": true,
+      "stdout_tail": [
+        "OK tri_static.vert.sb: 304 bytes sha256=dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c stage=1 target=1 gcn=152B crc=0x95bb75e0",
+        "validate_sb: 8 shader binary(ies) valid for PS4 target=base (GNM target mode 1)",
+        "validate_sb: wrote manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\extra_stale_blob_present.manifest.json"
+      ],
+      "stderr_tail": [],
+      "cmd": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\scripts\\ps4\\opengnm\\validate_sb.py --sb-dir C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\stale_extra_old_blob --target base --manifest C:\\dgps4-a56\\work\\par12_agent56\\neg_before\\extra_stale_blob_present.manifest.json"
+    }
+  ],
+  "all_expectations_met": false
+}

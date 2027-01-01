@@ -284,7 +284,7 @@ if ! run_logged "$OUT_DIR/shader-compile.log" \
     die "shader compilation failed (log: $OUT_DIR/shader-compile.log)"
 fi
 
-for sb in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb; do
+for sb in clear.frag.sb dg_2d.vert.sb dg_2d.frag.sb tri_static.vert.sb tri_static.frag.sb dg_scene3d.vert.sb dg_scene3d.frag.sb; do
     [[ -s "$SHADER_SB/$sb" ]] || die "expected shader output missing or empty: $SHADER_SB/$sb"
 done
 
@@ -554,7 +554,7 @@ glslang_line="$("$GLSLANG_BIN" --version 2>&1 | sed -n '1p')"
         printf '%s_imports=%s\n' "$name" "$(wc -l < "$OUT_DIR/$name.imports.txt" | tr -d ' \r\n')"
         printf '%s_sce_imports=%s\n' "$name" "$(grep -c '^sce' "$OUT_DIR/$name.imports.txt" || true)"
     done
-    for sb in clear.frag.sb dg_2d.frag.sb dg_2d.vert.sb tri_static.frag.sb tri_static.vert.sb; do
+    for sb in clear.frag.sb dg_2d.frag.sb dg_2d.vert.sb tri_static.frag.sb tri_static.vert.sb dg_scene3d.vert.sb dg_scene3d.frag.sb; do
         printf 'shader_%s_bytes=%s\n' "${sb%.sb}" "$(size_of "$OUT_DIR/app0/assets/shaders/$sb")"
     done
     printf 'shader_manifest=shader-manifest.json (%s shaders)\n' \

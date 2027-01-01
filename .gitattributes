@@ -13,6 +13,11 @@ tests/text/fixtures/** -text
 analysis/**/*.json text eol=lf
 data/**/*.json text eol=lf
 
+# Generated GNM shader manifest is pinned byte-for-byte by sha256
+# 8cfd506e... (explicit CRLF written by validate_sb.py on every host); keep the
+# exact bytes in git and on every checkout.
+reports/evidence/**/shader-manifest.json -text
+
 # Raw/binary golden images and documentation artifacts are pinned by SHA-256
 # and must stay byte-identical across checkouts.
 *.ppm -text

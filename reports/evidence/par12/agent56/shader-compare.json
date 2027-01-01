@@ -1,0 +1,118 @@
+{
+  "schema": "par12-agent56-shader-compare/3",
+  "rebuilt_dir": "C:\\dgps4-a56\\work\\par12_agent56\\shaders\\sb",
+  "rebuilt_files": [
+    "clear.frag.sb",
+    "dg_2d.frag.sb",
+    "dg_2d.vert.sb",
+    "dg_scene3d.frag.sb",
+    "dg_scene3d.vert.sb",
+    "tri_static.frag.sb",
+    "tri_static.vert.sb"
+  ],
+  "manifest": "C:\\dgps4-a56\\work\\par12_agent56\\cand_a520\\reports\\evidence\\p92\\shader-manifest.json",
+  "manifest_bytes": 2954,
+  "manifest_sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073",
+  "manifest_newline_style": "lf",
+  "pinned_manifest": {
+    "path": "C:\\dgps4-a56\\repo\\reports\\evidence\\par12\\agent56\\shader-manifest.json",
+    "bytes": 3059,
+    "sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+    "newline_style": "crlf",
+    "json_equal_to_manifest": true,
+    "entries": 7
+  },
+  "expected_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+  "expected_manifest_match": true,
+  "manifest_target": "base",
+  "manifest_entries": 7,
+  "package_report": "C:\\dgps4-a56\\work\\p93_agent56\\fresh_assets\\package-report.json",
+  "pkg_shader_entries": 7,
+  "rows": [
+    {
+      "file": "clear.frag.sb",
+      "exists": true,
+      "bytes": 240,
+      "manifest_bytes": 240,
+      "manifest_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "match": true,
+      "pkg_staged_size": 240,
+      "pkg_staged_sha256": "be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630",
+      "pkg_staged_match": true
+    },
+    {
+      "file": "dg_2d.frag.sb",
+      "exists": true,
+      "bytes": 340,
+      "manifest_bytes": 340,
+      "manifest_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "match": true,
+      "pkg_staged_size": 340,
+      "pkg_staged_sha256": "411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192",
+      "pkg_staged_match": true
+    },
+    {
+      "file": "dg_2d.vert.sb",
+      "exists": true,
+      "bytes": 228,
+      "manifest_bytes": 228,
+      "manifest_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "match": true,
+      "pkg_staged_size": 228,
+      "pkg_staged_sha256": "7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d",
+      "pkg_staged_match": true
+    },
+    {
+      "file": "dg_scene3d.frag.sb",
+      "exists": true,
+      "bytes": 384,
+      "manifest_bytes": 384,
+      "manifest_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "match": true,
+      "pkg_staged_size": 384,
+      "pkg_staged_sha256": "3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb",
+      "pkg_staged_match": true
+    },
+    {
+      "file": "dg_scene3d.vert.sb",
+      "exists": true,
+      "bytes": 308,
+      "manifest_bytes": 308,
+      "manifest_sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "match": true,
+      "pkg_staged_size": 308,
+      "pkg_staged_sha256": "7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3",
+      "pkg_staged_match": true
+    },
+    {
+      "file": "tri_static.frag.sb",
+      "exists": true,
+      "bytes": 248,
+      "manifest_bytes": 248,
+      "manifest_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "match": true,
+      "pkg_staged_size": 248,
+      "pkg_staged_sha256": "a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f",
+      "pkg_staged_match": true
+    },
+    {
+      "file": "tri_static.vert.sb",
+      "exists": true,
+      "bytes": 304,
+      "manifest_bytes": 304,
+      "manifest_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "match": true,
+      "pkg_staged_size": 304,
+      "pkg_staged_sha256": "dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c",
+      "pkg_staged_match": true
+    }
+  ],
+  "all_ok": true
+}

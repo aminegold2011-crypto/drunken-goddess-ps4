@@ -1,0 +1,51 @@
+{
+  "schema": "par12-agent56-elf-pin-compare/1",
+  "rebuilt_elf": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\elf-build\\bin\\drunken_goddess",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "canonical_elf": {
+    "path": "C:\\dgps4-a56\\work\\p95_agent56\\a44_pkg\\drunken_goddess.elf",
+    "bytes": 8561560,
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "same_size": true,
+  "same_bytes": 8561560,
+  "first_diff_offset": null,
+  "byte_identical": true,
+  "canonical_elf_markers": {
+    "libSceGnmDriver.so": 1,
+    "libSceVideoOut.so": 1,
+    "Ps4GnmBackend": 25,
+    "Ps4GnmDeviceImpl": 21,
+    "/app0/assets/shaders": 1,
+    "clear.frag.sb": 1,
+    "dg_2d.vert.sb": 1,
+    "dg_2d.frag.sb": 1,
+    "dg_scene3d.vert.sb": 0,
+    "dg_scene3d.frag.sb": 0,
+    "tri_static.vert.sb": 0,
+    "tri_static.frag.sb": 0
+  },
+  "canonical_build_info": {
+    "path": "C:\\dgps4-a56\\work\\p95_agent56\\a44_pkg\\build-info.txt",
+    "sha256": "2f973fc08064ad81e73277c2a3b7f681da523a23ce2077e4524194f5923181dc",
+    "text": "openorbis_version=v0.5.4\nopenorbis_sha256=3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526\ntoolchain_root=/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain\nhost=MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64\nplatform_tools=windows\npython=Python 3.12.10\ncompiler=unused\nlinker=unused\ncmake=unused\ncmake_generator=n/a\ncmake_target=drunken_goddess\nrender_ps4_gnm=ON\npackage_mode=full\npackage_dry_run=0\ncontent_id=IV0000-DGOD00001_00-DRUNKENGODDESS00\ntitle_id=DGOD00001\ntitle=Drunken Goddess Reflux\nversion=1.00\nbundle_dir=/c/dgps4-a30/work/p93/bundle_v2\npkgtool_compat_libdir=none\ndotnet_roll_forward=Major\ndotnet_globalization_invariant=1\nelf_bytes=8561560\nelf_sha256=a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7\neboot_bytes=6904240\neboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70\noelf_bytes=8797320\noelf_sha256=8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3\npkg_name=IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg\npkg_bytes=2784952320\npkg_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\npackaging=ok\nsplit_release=0\nsplit_chunk_bytes=1992294400\nreproduce_script=reproduce.sh\nshader_dir=/c/dgps4-a30/work/p93_a48/shaders\nprepared_movies_manifest=/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json\nprepared_movies_manifest_sha256=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f\nextra_file_count=321\nextra_file_list=/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv\nextra_file_list_count=313\nreport_status=ok\nbundle_build_id=game-bundle-v2\nbundle_manifest_sha256=e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953\nbundle_packs=10\nbundle_entries=2681\nbundle_loose_entries=85\nbundle_loose_hashes_verified=85\nbundle_pack_bytes=2444803422\nbundle_loose_bytes=118386369\nbundle_total_bytes=2563189791\nbundle_budget_bytes=2684354560\nbundle_budget_headroom=121164769\nbundle_budget_compliant=true\nbundle_reference_verified=true\nbundle_reference_kind=versioned-reference-json\nbundle_reference_label=bundle-uniform720-v2\nbundle_manifest_validator=OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified\nextra_asset_file_count=321\nextra_asset_total_bytes=191388946\napp_fself=created-from-elf\napp_eboot_sha256=38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70\npkg_report_sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755\npkg_magic=7f434e54\npkg_validate_ok_checks=28\npkg_validate_fail_checks=0\npkg_listentries_entries=14\npkg_extract_checked_files=421\npkg_extract_matched_files=421\n"
+  },
+  "rebuild_log": {
+    "path": "C:\\dgps4-a56\\work\\par12_agent56\\elf-build.log",
+    "bytes": 58648,
+    "sha256": "5f137a68970c93eb6c4befe0d08b1570c55088231b36e93a74071207fe093bab",
+    "tail": [
+      "[237/244] Linking CXX static library lib\\libdg_video_runtime.a",
+      "[238/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj",
+      "[239/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj",
+      "[240/244] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj",
+      "[241/244] Linking CXX static library lib\\libdg_ps4_app.a",
+      "[242/244] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj",
+      "[243/244] Linking CXX executable bin\\drunken_goddess",
+      "exit=0 2027-01-01T03:34:34.3108449+00:00"
+    ]
+  }
+}
