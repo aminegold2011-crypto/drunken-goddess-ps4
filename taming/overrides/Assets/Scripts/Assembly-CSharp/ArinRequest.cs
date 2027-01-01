@@ -4285,56 +4285,7 @@ public class ArinRequest : MonoBehaviour
 
 	private void UpdateIdleTalkButton()
 	{
-		UnityEngine.Object obj = RageReaction.Instance;
-		object obj6;
-		if (flowRoutine == null && !IsSaying && CanIssue())
-		{
-			if (uiManager != null)
-			{
-				UIManager uIManager = uiManager;
-				if (uIManager.IsChangingPose)
-				{
-					goto IL_01fd;
-				}
-			}
-			if (RageReaction.Instance != null)
-			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v62 @ rdi_v1 (UnityEngine.Object)+38]");
-				if ((UnityEngine.Object)0 != null)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v62 @ rdi_v1 (UnityEngine.Object)+38]");
-					object obj2 = 0;
-					object obj3 = obj2;
-					Cpp2ILHelpers.NoteDecompilerIssue("Indirect call: [v499 @ rdx_v18+5D8] (should have been resolved before IL gen)");
-					string value = default;
-					if (string.IsNullOrEmpty(value))
-					{
-						List<(string, Func<IEnumerator>)> list = BuildTalkOptions();
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						nint num = 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						object obj4 = num ^ 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						object obj5 = 0 & obj4;
-						bool flag = (nint)obj5 < 0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						bool flag2 = (nint)0 < (nint)0;
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v175 @ rax_v36 (System.Collections.Generic.List`1<System.ValueTuple`2<System.String, System.Func`1<System.Collections.IEnumerator>>>)+18]");
-						bool flag3 = (nint)0 == 0;
-						bool flag4 = flag2 == flag;
-						bool flag5 = !flag3;
-						obj6 = flag5 & flag4;
-						goto IL_0305;
-					}
-				}
-			}
-		}
-		goto IL_01fd;
-		IL_01fd:
-		obj6 = 0;
-		goto IL_0305;
-		IL_0305:
-		if (obj6 != null)
+		if (flowRoutine == null && !IsSaying && CanIssue() && (uiManager == null || !uiManager.IsChangingPose) && RageReaction.Instance != null && RageReaction.Instance.arinText != null && string.IsNullOrEmpty(RageReaction.Instance.arinText.text) && BuildTalkOptions().Count > 0)
 		{
 			if (!talkShown)
 			{
@@ -4428,110 +4379,64 @@ public class ArinRequest : MonoBehaviour
 			return;
 		}
 		string text = ((!talkShown) ? null : talkKey);
-		Button button;
 		if (shownTalkKey != null && shownTalkKey != text)
 		{
 			float alpha = talkGroup.alpha;
-			float deltaTime = Time.deltaTime;
-			float num = deltaTime / 0.3f;
+			float num = Time.deltaTime / 0.3f;
 			float num2 = 0f - alpha;
-			Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44CD0]");
-			object obj = num2 & 0;
-			bool flag = System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref (object)num) >= System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref obj);
-			float alpha2 = 0f;
-			if (!flag)
+			float alpha2;
+			if (!(num < Mathf.Abs(num2)))
+			{
+				alpha2 = 0f;
+			}
+			else
 			{
 				float num3 = 0f - alpha;
 				float num4 = ((num3 < 0f) ? (-1f) : 1f);
-				float num5 = num4 * num;
-				alpha2 = num5 + alpha;
+				alpha2 = num4 * num + alpha;
 			}
 			talkGroup.alpha = alpha2;
-			float alpha3 = talkGroup.alpha;
-			if (!(0f < alpha3))
+			if (!(0f < talkGroup.alpha))
 			{
 				shownTalkKey = null;
-				float time = Time.time;
-				talkHiddenAt = time;
+				talkHiddenAt = Time.time;
 			}
 		}
 		else if (text != null)
 		{
-			float time2 = Time.time;
-			float num6 = time2 - talkHiddenAt;
-			if (!(num6 < 0.35f))
+			if (!(Time.time - talkHiddenAt < 0.35f))
 			{
 				if (shownTalkKey == null)
 				{
-					Font currentFont = LanguageManager.GetCurrentFont();
-					bool flag2 = currentFont == null;
-					Font font = currentFont;
-					if (flag2)
+					Font font = LanguageManager.GetCurrentFont();
+					if (font == null)
 					{
-						Font builtinResource = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-						font = builtinResource;
+						font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 					}
 					talkLabel.font = font;
-					string text2 = LanguageManager.GetText(text);
-					talkLabel.text = text2;
+					talkLabel.text = LanguageManager.GetText(text);
 					shownTalkKey = text;
 				}
-				float num7 = ((!(text == "talk_cut_button")) ? talkIdleAlpha : cutIdleAlpha);
+				float num7 = ((text == "talk_cut_button") ? cutIdleAlpha : talkIdleAlpha);
 				float num8 = ((!talkHovered) ? num7 : 1f);
-				float alpha4 = talkGroup.alpha;
-				float num9 = num7 - 0.001f;
-				bool flag3 = !(num9 > alpha4);
-				bool flag4 = false;
-				if (!flag3)
+				float alpha3 = talkGroup.alpha;
+				bool flag = num7 - 0.001f > alpha3 && !talkHovered;
+				float step = Time.deltaTime / ((!flag) ? 0.12f : 0.3f);
+				float diff = num8 - alpha3;
+				float alpha4;
+				if (!(step < Mathf.Abs(diff)))
 				{
-					bool flag5 = !talkHovered;
-					flag4 = flag5;
-				}
-				float alpha5 = talkGroup.alpha;
-				float deltaTime2 = Time.deltaTime;
-				float num10 = ((!flag4) ? 0.12f : 0.3f);
-				float num11 = deltaTime2 / num10;
-				float num12 = num8 - alpha5;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [181F44CD0]");
-				object obj2 = num12 & 0;
-				float alpha6;
-				if (System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref (object)num11) < System.Runtime.CompilerServices.Unsafe.As<object, UIntPtr>(ref obj2))
-				{
-					float num13 = num8 - alpha5;
-					bool flag6 = !(num13 < 0f);
-					float num14 = 1f;
-					if (!flag6)
-					{
-						num14 = -1f;
-					}
-					float num15 = num14 * num11;
-					alpha6 = num15 + alpha5;
+					alpha4 = num8;
 				}
 				else
 				{
-					alpha6 = num8;
+					float sign = ((diff < 0f) ? (-1f) : 1f);
+					alpha4 = sign * step + alpha3;
 				}
-				talkGroup.alpha = alpha6;
-				button = talkButton;
-				goto IL_055b;
+				talkGroup.alpha = alpha4;
 			}
 		}
-		button = talkButton;
-		Selectable selectable;
-		bool interactable;
-		if (text == null)
-		{
-			selectable = talkButton;
-			interactable = false;
-			goto IL_042f;
-		}
-		goto IL_055b;
-		IL_055b:
-		interactable = shownTalkKey == text;
-		selectable = button;
-		goto IL_042f;
-		IL_042f:
-		selectable.interactable = interactable;
+		talkButton.interactable = text != null && shownTalkKey == text;
 	}
 
 	private unsafe void BuildTalkButton()

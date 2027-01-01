@@ -12,7 +12,28 @@ counts only; full tree measured after each batch.
 | WIP @4b858324 | 334 | 309 | prior helper WIP |
 | WIP @69d3c1dc | 310 | 290 | CreateText/ClearEntries/BuildEntries + BuildMemo/RefreshMemo |
 | WIP @188c6591 | 227 | 174 | 15 clean methods |
-| this snapshot | 212 | 162 | see below |
+| WIP @35effa65 | 212 | 162 | CutRoutine/OnActionPlayed/RequestList/MemoResultRoutine/BuildTalkOptions/TrackPose |
+| this snapshot | 206 | 152 | + UpdateIdleTalkButton, FadeTalkButton |
+
+## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
+
+- `UpdateIdleTalkButton` (IL lines 15846..16185 + lambda IL 25094..25127):
+  condition `flowRoutine == null && !IsSaying && CanIssue() && (uiManager == null ||
+  !uiManager.IsChangingPose) && RageReaction.Instance != null &&
+  RageReaction.Instance.arinText != null &&
+  string.IsNullOrEmpty(RageReaction.Instance.arinText.text) &&
+  BuildTalkOptions().Count > 0`; then if !talkShown build lambda
+  `() => Restart(new TalkRoutine(0){this})`, ensure talkButton via BuildTalkButton,
+  if talkButton != null set talkKey/onTalkClicked/talkShown/idleTalkShown; else if
+  idleTalkShown clear talkShown/onTalkClicked. Note: `list.Count > 0` sense is
+  inferred from the Cpp2IL lifted flag pattern (xor/and/clt/clt/ceq on `_size`).
+- `FadeTalkButton` (IL lines 16421..16958): existing raw already had the outline but
+  with lifted `Mathf.MoveTowards` arithmetic (`Unmanaged memory load [181F44CD0]`
+  marker + `obj & 0` + Unsafe.As compares). Rewrote as two explicit
+  `if (!(step < Mathf.Abs(diff))) target else sign*step+current` blocks (the IL
+  inlines the sign/step/min arithmetic of MoveTowards; no call opcode exists),
+  and final `talkButton.interactable = text != null && shownTalkKey == text;`.
+  Removed 2 markers, 1 CS0019 + 1 CS1510.
 
 ## Methods reconstructed this snapshot (from `ArinRequest.il.txt`)
 
