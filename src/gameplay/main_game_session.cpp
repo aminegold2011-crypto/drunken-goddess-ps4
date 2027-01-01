@@ -550,6 +550,10 @@ void MemoryPresentationService::out_coin_ui(std::string_view widget) {
     push("out_coin_ui", std::string(widget));
 }
 
+void MemoryPresentationService::pop_coin_ui(std::string_view widget) {
+    push("pop_coin_ui", std::string(widget));
+}
+
 void MemoryPresentationService::set_text(std::string_view target, std::string_view value) {
     push("set_text", std::string(target) + "=" + std::string(value));
 }
@@ -2420,9 +2424,17 @@ void apply_battle_result_script_commands(SessionContext& ctx, std::string_view s
             ctx.presentation->show_widget("WB_OverkillBonus");
         }
     }
-    if (plan.runs_add_coin_battle_win) {
+    if (scoring::battle_coin_flow_runs_add_coin(plan, ctx.overkill_excess)) {
         ctx.record("script_command", state, tick,
                    "AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin");
+        if (ctx.presentation) {
+            // BP_ChobiCommand_AddCoinBattleWin_C: GetAllWidgetsOfClass(
+            // WB_MainGame_C) -> Array_Get(0) @255 -> local virtual Pop Coin UI
+            // @310 -> WB_MainGame pc60 -> WB_Coin.Start. The latent resume
+            // @26 (after Delay 0.5) then runs CalcVictoryCoinReward/AddCoin;
+            // the host grants synchronously in the same result tick.
+            ctx.presentation->pop_coin_ui("WB_MainGame");
+        }
         award_victory_coin(ctx, state, tick);
     }
     // CS_EVENT_010_00 runs HideCoinUI twice on its linear path (export 35 @20
