@@ -32,6 +32,29 @@ probes open), a23 lifecycle probe 61/61 PASS, p20 audit 79/79 PASS, a9 10/10
 PASS, a31 acceptance run PASS, a35 audit PASS, parity unittests 150 tests OK
 (1 skipped). PS4 console and live-original capture remain PENDING/BLOCKED.
 
+**Round 4 (2027-01-01, current head):** independent review found round-3
+`b353f198` lacked the reopened fix03 scoring fixes: on that tree the par03
+boundary corpus passed 171/171 only for the neutral boundary invariants while
+the original-exe defect probes were **0/7 fixed** (M1/M2/M3/M5/M6 open) and
+`scoring_recovered.cpp` had no `cached_alcohol`/broadcast/`is_special & 0xFF`
+semantics. I integrated the verified fix03 + par03 slice from
+`origin/agent-15/help-fix12` (owner a37 / helper a60: real CRT `_finite` gate,
+M5 `COIN_ZERO=1`, M6 `is_special & 0xFF`, 476-vector corpus, par03 audit tools)
+onto the combined superset without touching `src/gameplay/scoring.{h,cpp}`
+(a25 r3) or `main_game_session.*`, re-applied my three scoring-doc notes
+(host LP reset baseline, `current_game_level`, F6 U16 probe note), and rebuilt.
+Host outputs are byte-identical to round 3: r15 full-round 598 entries / 153
+ticks / `cceae237e5051ddf` (seed 12345 `3125f8a0ffcb1ae5`), p20 playthrough 770
+records / 768 body / 106402 B sha256 `49427749...`, reference flow 818 records
+sha `cf89313e...` / 63/63 oracle. Round-4 verification: build rc 0, ctest
+**201/201 passed**, `p07_validate.py --exe` **OVERALL PASS** (vectors 476/476,
+fingerprints 88/88, data 14/14, constants 111/111), conformance harness
+**476/476 + 72/72**, par03 independent-exe audit **216/216 PASS**, par03
+boundary audit **171/171 + defect probes 7/7 fixed / 0 open**, a23 lifecycle
+probe **61/61 PASS**, p20 audits (a9/a21/a31/a35/a47) all PASS, parity
+unittests 150 OK (1 skipped), `fix12_script_command_spec.py --exe` 81/81 + 7/7.
+PS4 console and live-original capture remain PENDING/BLOCKED.
+
 ### Round-1 history
 
 Helper increment on `agent-55/help-fix12` for task `fix12` (owner agent-31).
@@ -61,6 +84,50 @@ F1/F2 path so coins are not awarded twice). Verified on the combined tree:
 `dg_story_event_bridge_tests`.
 
 ## Findings
+
+### Round 4 (fix03 scoring + par03 audit integration, 2027-01-01)
+
+- Mismatch found by independent comparison against the original exe
+  (`C:\dgps4-cache\original\...\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
+  sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`,
+  151,393,064 B, image base `0x140000000`) and the par03 defect corpus: round-3
+  `b353f198` passed the neutral boundary invariants (171/171) but failed all
+  seven original-exe defect probes (`0/7 fixed`: M1/M2/M3/M5/M6 open), e.g.
+  `cached_alcohol` absent from `src/gameplay/scoring_recovered.cpp` and older
+  `p07_scoring_model.py`/`scoring_recovered.json` 414-vector corpus. This was
+  the reopened fix03 defect (the earlier `fa616d3c` attempt patched the
+  `0x144E07F57` call site instead of executing CRT `_finite`, causing an
+  `+inf` `XPMultiplier` regression; corrected by a60/a37 in `f8a5d236`/`0aafad13`).
+- Integrated the verified a15 slice from `origin/agent-15/help-fix12`:
+  `src/gameplay/scoring_recovered.{h,cpp}`, `scoring_vector_runner.{h,cpp}`,
+  `tools/gameplay/{p07_scoring_model,p07_vectors,p16_agent4_result_ui_oracle,
+  p16_agent4_static_audit,p16_agent5_scoring_conformance}.py`,
+  `analysis/gameplay/{scoring_recovered,scoring_vectors,p16_agent5_extra_vectors,
+  p16_agent4_result_ui_vectors,p16_agent57_cleanroom_inventory}.json`,
+  `analysis/parity/par03_boundary_vectors.json`,
+  `tools/parity/{par03_boundary_audit,par03_independent_exe_audit}.py`,
+  tests `test_scoring_recovered_vectors.cpp`, `test_p16_agent45_signed_number.py`,
+  `test_p16_agent4_result_ui_audit.py`, `test_p16_agent48_result_composition.cpp`,
+  docs `scoring_recovered.md`, `p16_agent57_cleanroom_audit.md`, task reports
+  `reports/tasks/{fix03,par03}.md` + `reports/evidence/fix03/**`.
+- Merge discipline: did NOT overwrite my a25 r3 `src/gameplay/scoring.{h,cpp}`
+  or `main_game_session.{h,cpp}`; kept my `tests/gameplay/CMakeLists.txt`
+  additions (`dg_story_event_bridge_tests`, `dg_fix12_agent20_r23_bridge_tests`)
+  and only updated the `414-vector` comment to `476-vector`; re-applied my
+  three §scoring doc notes on top of a15's doc (lines 215-222 host LP reset
+  baseline, 248-253 `current_game_level`, 402 U16 F6 re-probe note).
+- After the integration the original-exe defect probes are fixed: M1 1/1,
+  M2 1/1, M3 1/1, M5 3/3, M6 1/1 (`defect_probes_fixed=7/7 open=0`). Host trace
+  outputs did not change (fix03 is confined to the recovered scoring model /
+  vector runner; session flow already matched). New evidence committed in
+  `reports/evidence/fix12/agent-55/`: `par03_boundary_audit_r4.json`,
+  `scoring_conformance_476_72.jsonl`, `p20_trace_{validate,check_golden,
+  determinism}_r4.txt`, `p20_agent47_audit_r4.{json,txt}`,
+  `a23_lifecycle_probe_r4.json`.
+- Still-open review note (unchanged): the par03 independent-exe audit confirms
+  static anchors/fresh cooked data only; live original runtime capture for
+  scoring/result transitions (`B_RUNTIME_CAPTURE`, `B_RETRY_OPTION_BYTES`,
+  `B_SHOW_GROWTH_LEFT`, T26 award path, PS4 hardware) stays BLOCKED/PENDING.
 
 ### Round 3 (combined superset, 2027-01-01)
 
@@ -159,6 +226,30 @@ F1/F2 path so coins are not awarded twice). Verified on the combined tree:
   nullptr`. The test's own section A still probes `CS_EVENT_010_00` separately.
 
 ## Changes
+
+### Round 4 (on top of `b353f198`)
+
+- New/updated from the verified a15 fix03+par03 slice: recovered scoring
+  runtime `src/gameplay/scoring_recovered.{h,cpp}` and
+  `scoring_vector_runner.{h,cpp}` (real `_finite` gate, M5 `COIN_ZERO=1`,
+  M6 `is_special & 0xFF`, `cached_alcohol`/broadcast semantics), 476-vector
+  corpus + 72 extra vectors + result-UI vectors, p07/p16 tools and tests,
+  par03 boundary + independent-exe audit tools and boundary corpus, docs and
+  `reports/tasks/{fix03,par03}.md` + `reports/evidence/fix03/**`.
+- `docs/gameplay/scoring_recovered.md`: kept a15 doc plus my three notes
+  (host LP reset baseline mirror in `MemoryProgressService`, host
+  `current_game_level` final-level Hard force, U16 F6 option precedence probe).
+- `tests/gameplay/CMakeLists.txt`: quoted comments updated `414-vector` ->
+  `476-vector`; my round-1/3 test targets untouched.
+- Refreshed evidence outputs from the r4 build:
+  `analysis/parity/p20_agent21_reference_flow_evidence.json` (unchanged content
+  re-verified), `analysis/parity/p20_agent31_full_run_acceptance.json`,
+  `analysis/parity/p20_agent9_host_integration.json`,
+  `analysis/parity/p20_agent35_acceptance_audit.json`,
+  `reports/evidence/fix12/agent-55/*_r4.*` + `a23_lifecycle_probe_r4.json`.
+- Not touched: `src/gameplay/scoring.{h,cpp}` (a25 r3 BattleCoinFlowPlan),
+  `src/gameplay/main_game_session.{h,cpp}`, session/test pins (outputs
+  byte-identical, no pin churn needed).
 
 ### Round 3 (on top of local baseline `b7433a83`)
 
@@ -270,6 +361,67 @@ Included upstream helpers merged into this branch (not authored by me):
 
 ## Verification
 
+### Round 4 (fix03 + par03 on combined superset)
+
+Original game cache restored on this fresh RDP via `python bin\ps4-fetch.py ensure`
+(core zip 1,195,412,703 B sha `221beba2...` verified, 107 files extracted to
+`C:\dgps4-cache\original`; exe sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`).
+Build dir `C:\dgps4-a55\work\build-a55-fix12` (reconfigured: Ninja Release,
+MinGW g++ 15.2.0, `-DDG_BUILD_TESTS=ON`), repo `C:\dgps4-a55\repo`, branch
+`agent-55/fix12-r4` (committed, then fast-forwarded to `agent-55/help-fix12`):
+
+- `cmake --build ... -j 12` -> rc 0 (`work\build-a55-fix12-r4.log`, 667 steps).
+- `ctest --test-dir ... --output-on-failure -j 8` -> rc 0,
+  `100% tests passed out of 201` (`work\ctest-a55-r4.log`).
+- `python -X utf8 tools\gameplay\p07_validate.py --exe <original>` ->
+  `[data] hashes 5/5 PASS`, `[vectors] 476/476 PASS units=30`,
+  `[dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS`,
+  `[constants] 111/111 PASS`, `[exe] sha256/size + image_base + fingerprints
+  88/88 + data_checks 14/14 PASS` -> **OVERALL PASS**.
+- `python -X utf8 tools\parity\par03_independent_exe_audit.py --exe <original>
+  --candidate-root . --data-dir analysis\gameplay\extracted\data --out work\p03e_a55_r4.json`
+  -> `checks=216 passed=216 failed=0 verdict=PASS` (candidate_metadata 17/17,
+  cooked_data 93/93, defect_anchor 4/4, exe_identity 5/5, fresh_data_hash 24/24,
+  instruction_anchor 32/32, rodata 31/31, source_of_truth 10/10; capstone 5.0.7).
+- `dg_p16_agent5_scoring_conformance.exe --vectors analysis\gameplay\scoring_vectors.json
+  --extra-vectors analysis\gameplay\p16_agent5_extra_vectors.json` (548 records)
+  + `python -X utf8 tools\gameplay\p16_agent5_scoring_conformance.py ...` ->
+  `[compare:p07_476] total=476 passed=476 failed=0`, `[compare:extra] total=72
+  passed=72 failed=0` -> PASS.
+- `python -X utf8 tools\parity\par03_boundary_audit.py --harness
+  ...\bin\dg_p16_agent5_scoring_conformance.exe --vectors
+  analysis\parity\par03_boundary_vectors.json --out
+  reports\evidence\fix12\agent-55\par03_boundary_audit_r4.json` ->
+  `vectors=171 checks=178 boundary=171/171 pass (0 fail)
+  defect_probes_fixed=7/7 open=0 verdict=BOUNDARY_PASS`
+  (M1 1/1, M2 1/1, M3 1/1, M5 3/3, M6 1/1).
+- `dg_scoring_recovered_tests.exe` -> `476/476 matched (0 failed)`,
+  `19/19 Overkill NaN/SSE behavior checks passed`.
+- `dg_gameplay_session_trace.exe full_round` -> identical to committed
+  `analysis/gameplay/r15_full_round_trace.txt` (0 line differences, 598 entries,
+  153 ticks, `cceae237e5051ddf`); seed 12345 pin verified by ctest.
+- `dg_playthrough.exe` two fresh runs (`work\p20_r4_1`, `work\p20_r4_2`) ->
+  both `records=770 body_records=768 final_tick=2795 final_screen=load
+  sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d`,
+  106,402 B. `p20_trace_tool.py validate` PASS, `check-golden` PASS, `determinism`
+  PASS (`runs=2 identical=true`); `p20_agent47_scoring_flow_audit.py` -> 79/79
+  PASS; `p20_agent31_acceptance.py run --runs 2` -> PASS (identical traces);
+  `p20_agent9_host_integration_check.py --work-dir work\a9_check_r4` ->
+  `PASS checks=10 failed=[] skipped=[] gaps=[]`; `tools\qa\p20_agent35_acceptance_audit.py`
+  -> PASS (8 documented gaps unchanged); reference flow regenerated
+  (`work\ref_flow_work_r4`) -> bar_round 598/153/`cceae237e5051ddf`, trace 818
+  records 146,436 B sha `cf89313ec9e9e0dea6d96aa1429bbed1a7fb82952c2f7837001509f888c3efdb`,
+  oracle 63/63.
+- `python -m unittest discover -s tests\parity -p "test_p20*.py"` with
+  `DG_P20_21_BUILD_DIR=C:\dgps4-a55\work\build-a55-fix12` ->
+  `Ran 150 tests ... OK (skipped=1)`.
+- `python -X utf8 tools\parity\fix12_script_command_spec.py --exe <original>`
+  -> `script_checks=81/81 exe_checks=7/7 spec_canonical_sha256=9aeead55... PASS`.
+- agent-23 independent lifecycle probe v2 (extracted from commit `b1dd7501`,
+  patched only to drop the removed `ProgressSnapshot::initial_lp` field) ->
+  `summary {'checks': 61, 'passed': 61, 'failed': 0}`
+  (`reports/evidence/fix12/agent-55/a23_lifecycle_probe_r4.json`).
+
 ### Round 3 (combined superset)
 
 Build dir `C:\dgps4-a55\work\build-a55-fix12` (Ninja Release, MinGW g++ 15.2.0,
@@ -361,6 +513,23 @@ Release/Ninja build at `C:\dgps4-a55\work\build-a55-fix12`
   `reports/evidence/fix12/agent-55/verification_summary.json`.
 
 ## Handoff / Next steps
+
+### Round 4
+
+- Owner a20: `agent-55/help-fix12` now includes fix03 scoring + par03 audits
+  (476/476 p07 vectors, 216/216 independent exe audit, boundary 171/171 with
+  defect probes 7/7 fixed, conformance 476+72 PASS, ctest 201/201) on top of the
+  round-3 combined superset. Recommended to take agent-15's fix03/par03 slice
+  (or merge this branch) so the final tree does not ship the reopened scoring
+  defects; no host trace/golden pins changed.
+- Residuals unchanged: PS4 console + live-original capture BLOCKED/PENDING
+  (`B_RUNTIME_CAPTURE`, `B_RETRY_OPTION_BYTES`, `B_SHOW_GROWTH_LEFT`, T26 award
+  path); a60 F7 ending residuals handled by a41/a53/a11; fix12a-fix12e slices
+  not yet delivered at time of this round (board claimed 0-10%).
+- Fresh r4 evidence: `work\build-a55-fix12-r4.log`, `work\ctest-a55-r4.log`,
+  `work\p03e_a55_r4.json`, `work\a23_probe_r4\probe_r4.json`,
+  `reports\evidence\fix12\agent-55\{par03_boundary_audit_r4.json,
+  scoring_conformance_476_72.jsonl,p20_*_r4.*,a23_lifecycle_probe_r4.json}`.
 
 ### Round 3
 

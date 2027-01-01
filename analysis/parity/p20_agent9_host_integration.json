@@ -1,9 +1,9 @@
 {
   "binaries": {
     "boot_harness_cli": "C:\\dgps4-a55\\work\\build-a55-fix12\\bin\\dg_boot_harness_cli.exe",
-    "boot_harness_cli_sha256": "7872be0bf978800b8e9e007e6df7cb51a1333e2248a58ead34f98963d5bcf230",
+    "boot_harness_cli_sha256": "0ae741f48ac4a09cf778c545ab174ef2980ae0cd04fe48092401c823c367cfdc",
     "playthrough": "C:\\dgps4-a55\\work\\build-a55-fix12\\bin\\dg_playthrough.exe",
-    "playthrough_sha256": "ad0128198ba7f36153257bcf7739aa09d74dd86b7af5ec6e3cc63b0564ab87a7"
+    "playthrough_sha256": "38f0ca110fe1129b303183ab4302179b5e9340ec3e780238ddc9b69bc7cc70d4"
   },
   "checks": {
     "audio_provenance": {
@@ -129,7 +129,7 @@
       "pass": true,
       "returncode": 0,
       "stderr": "",
-      "stdout": "VALID trace=C:\\dgps4-a55\\work\\a9_check\\run1\\trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d"
+      "stdout": "VALID trace=C:\\dgps4-a55\\work\\a9_check_r4\\run1\\trace.jsonl records=770 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d"
     },
     "p20_profile": {
       "body_records": 768,
@@ -633,11 +633,11 @@
   "repo": "C:\\dgps4-a55\\repo",
   "runs": [
     {
-      "dir": "C:\\dgps4-a55\\work\\a9_check\\run1",
+      "dir": "C:\\dgps4-a55\\work\\a9_check_r4\\run1",
       "records": 770,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d trace=C:\\dgps4-a55\\work\\a9_check\\run1/trace.jsonl",
+      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d trace=C:\\dgps4-a55\\work\\a9_check_r4\\run1/trace.jsonl",
       "summary": {
         "body_records": 768,
         "counters": {
@@ -710,16 +710,16 @@
         ],
         "sha256": "49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d"
       },
-      "trace": "C:\\dgps4-a55\\work\\a9_check\\run1\\trace.jsonl",
+      "trace": "C:\\dgps4-a55\\work\\a9_check_r4\\run1\\trace.jsonl",
       "trace_bytes": 106402,
       "trace_sha256": "49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d"
     },
     {
-      "dir": "C:\\dgps4-a55\\work\\a9_check\\run2",
+      "dir": "C:\\dgps4-a55\\work\\a9_check_r4\\run2",
       "records": 770,
       "returncode": 0,
       "stderr": "",
-      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d trace=C:\\dgps4-a55\\work\\a9_check\\run2/trace.jsonl",
+      "stdout": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d trace=C:\\dgps4-a55\\work\\a9_check_r4\\run2/trace.jsonl",
       "summary": {
         "body_records": 768,
         "counters": {
@@ -792,7 +792,7 @@
         ],
         "sha256": "49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d"
       },
-      "trace": "C:\\dgps4-a55\\work\\a9_check\\run2\\trace.jsonl",
+      "trace": "C:\\dgps4-a55\\work\\a9_check_r4\\run2\\trace.jsonl",
       "trace_bytes": 106402,
       "trace_sha256": "49427749a5f34017216957794abde3c838e089c851d1e8224669e4c4abcde89d"
     }
@@ -800,30 +800,53 @@
   "schema": "dgps4.p20-agent9-host-integration/1",
   "source_state": {
     "dirty": [
-      " M analysis/gameplay/r15_full_round_trace.txt",
-      " M analysis/parity/p20_agent21_reference_flow_evidence.json",
+      "M  analysis/gameplay/p16_agent4_result_ui_vectors.json",
+      "M  analysis/gameplay/p16_agent57_cleanroom_inventory.json",
+      "M  analysis/gameplay/p16_agent5_extra_vectors.json",
+      "M  analysis/gameplay/scoring_recovered.json",
+      "M  analysis/gameplay/scoring_vectors.json",
       " M analysis/parity/p20_agent31_full_run_acceptance.json",
-      " M analysis/parity/p20_agent35_acceptance_audit.json",
-      " M analysis/parity/p20_full_playthrough.trace.jsonl",
-      " M analysis/parity/p20_trace_golden.json",
-      " M docs/gameplay/session_controller.md",
-      " M docs/parity_playthrough.md",
-      "M  src/gameplay/main_game_session.cpp",
-      "M  src/gameplay/main_game_session.h",
-      "M  src/gameplay/scoring.cpp",
-      "M  src/gameplay/scoring.h",
-      " M tests/gameplay/test_fix12_agent20_r23_bridge.cpp",
-      " M tests/gameplay/test_main_game_session_results.cpp",
-      " M tests/gameplay/test_main_game_session_scenario.cpp",
-      " M tests/gameplay/test_story_script_runner.cpp",
-      " M tests/parity/test_p20_agent21_reference_flow.py",
-      " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
-      " M tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
-      " M tests/ps4_app/test_runtime_engine.cpp",
-      " M tests/ps4_app/test_runtime_real_flow.cpp",
-      " M tools/parity/fix12_agent53_f2_markfamwon_polarity_audit.py",
-      " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
-      " M tools/parity/p20_agent47_scoring_flow_audit.py"
+      "A  analysis/parity/par03_boundary_vectors.json",
+      "M  docs/gameplay/p16_agent57_cleanroom_audit.md",
+      "MM docs/gameplay/scoring_recovered.md",
+      "A  reports/evidence/fix03/baseline_p02c_129.json",
+      "A  reports/evidence/fix03/cpp_probe_fix03.cpp",
+      "A  reports/evidence/fix03/cpp_probe_fix03_output.txt",
+      "A  reports/evidence/fix03/emu_lib.py",
+      "A  reports/evidence/fix03/exe_tools.py",
+      "A  reports/evidence/fix03/extra_m5_m6.py",
+      "A  reports/evidence/fix03/extra_m5_m6_results.json",
+      "A  reports/evidence/fix03/fix03_probe.py",
+      "A  reports/evidence/fix03/fix03_probe_results.json",
+      "A  reports/evidence/fix03/p07_validate_exe_output.txt",
+      "A  reports/evidence/fix03/par03_agent43_results_fix03b.json",
+      "A  reports/evidence/fix03/par03_emu43.py",
+      "A  reports/evidence/fix03/par03_probe43_fix03b.py",
+      "A  reports/tasks/fix03.md",
+      "A  reports/tasks/par03.md",
+      "M  src/gameplay/scoring_recovered.cpp",
+      "M  src/gameplay/scoring_recovered.h",
+      "M  src/gameplay/scoring_vector_runner.cpp",
+      "M  src/gameplay/scoring_vector_runner.h",
+      " M tests/gameplay/CMakeLists.txt",
+      "M  tests/gameplay/test_p16_agent45_signed_number.py",
+      "M  tests/gameplay/test_p16_agent4_result_ui_audit.py",
+      "M  tests/gameplay/test_scoring_recovered_vectors.cpp",
+      "M  tests/scoring_ui/test_p16_agent48_result_composition.cpp",
+      "M  tools/gameplay/p07_scoring_model.py",
+      "M  tools/gameplay/p07_vectors.py",
+      "M  tools/gameplay/p16_agent4_result_ui_oracle.py",
+      "M  tools/gameplay/p16_agent4_static_audit.py",
+      "M  tools/gameplay/p16_agent5_scoring_conformance.py",
+      "A  tools/parity/par03_boundary_audit.py",
+      "A  tools/parity/par03_independent_exe_audit.py",
+      "?? reports/evidence/fix12/agent-55/p20_agent47_audit_r4.json",
+      "?? reports/evidence/fix12/agent-55/p20_agent47_audit_r4.txt",
+      "?? reports/evidence/fix12/agent-55/p20_trace_check_golden_r4.txt",
+      "?? reports/evidence/fix12/agent-55/p20_trace_determinism_r4.txt",
+      "?? reports/evidence/fix12/agent-55/p20_trace_validate_r4.txt",
+      "?? reports/evidence/fix12/agent-55/par03_boundary_audit_r4.json",
+      "?? reports/evidence/fix12/agent-55/scoring_conformance_476_72.jsonl"
     ],
     "file_sha256": {
       "CMakeLists.txt": "53ba1d9a107bddfb822582653a44946d82386dbbaff51251b110155605885327",
@@ -834,7 +857,7 @@
       "src/playthrough/playthrough_main.cpp": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f",
       "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
     },
-    "head": "b7433a8306abb5ca7ad7429fb2c25a8dac161b45"
+    "head": "b353f1982bace9a2c888d13037a30b09fc82e7f2"
   },
   "tool": "tools/parity/p20_agent9_host_integration_check.py",
   "warnings": [
