@@ -1,0 +1,810 @@
+{
+  "checks": [
+    {
+      "detail": "reports/tasks/p93.md 15995 B sha256=81b0ab33610e1fd1d8ee0a7193a5e1153fc4339a0ce7375af6d999371efc82be",
+      "group": "report",
+      "id": "report.exists",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "bytes=15995 required>=900",
+      "group": "report",
+      "id": "report.min_bytes",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "missing=[]",
+      "group": "report",
+      "id": "report.headings",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "",
+      "group": "report",
+      "id": "report.no_unchecked_boxes",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "report must document the tools/ps4/release_gate/verify_p30_release.py artifact-mode command",
+      "group": "report",
+      "id": "report.commands.p30_verifier",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "report must document the live re-download verifier command/output",
+      "group": "report",
+      "id": "report.commands.live_verifier",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "gofile_links=['https://gofile.io/d/mIkbc6ge', 'https://gofile.io/d/shdjU7So', 'https://gofile.io/d/bIQhZEZ8']",
+      "group": "report",
+      "id": "report.delivery_link",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "must name ps4-fake-pkg-v2.0 and state supersession (hash 9fa31ab52e22...)",
+      "group": "report",
+      "id": "report.supersedes_v20",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "must state remaining console/hardware PENDING blockers explicitly",
+      "group": "report",
+      "id": "report.blockers_explicit",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "possible hardware/console PASS claim without PENDING qualifier",
+      "group": "report",
+      "id": "report.no_hardware_pass_claim",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reports/evidence/p93/final_delivery.json: name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' bytes=2784952320 sha256=c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 url=https://gofile.io/d/mIkbc6ge",
+      "group": "delivery",
+      "id": "delivery.present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "sha256='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "delivery",
+      "id": "delivery.sha256_hex",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "bytes=2784952320",
+      "group": "delivery",
+      "id": "delivery.bytes_positive",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' must be a single .pkg (no part-aa/part-ab)",
+      "group": "delivery",
+      "id": "delivery.name_pkg",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "name='IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg' label='ps4-fake-pkg-v2.1 final single-file' must not be TEST-INCOMPLETE/interim",
+      "group": "delivery",
+      "id": "delivery.no_test_label",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "sha256 is forbidden stale PKG: ok",
+      "group": "delivery",
+      "id": "delivery.not_stale_pkg",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "url='https://gofile.io/d/mIkbc6ge' (2.7+ GiB PKG must be hosted on a large-file host, not a GitHub release asset)",
+      "group": "delivery",
+      "id": "delivery.url_external",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "md5='2ff15c6578807a96f54cb398f18ca41a'",
+      "group": "delivery",
+      "id": "delivery.md5_hex",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "report must contain delivery url 'https://gofile.io/d/mIkbc6ge'",
+      "group": "report",
+      "id": "report.delivery_link_matches",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reports/evidence/p93/release_metadata/build-info.txt",
+      "group": "metadata",
+      "id": "build_info.present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "packaging='ok' report_status='ok'",
+      "group": "metadata",
+      "id": "build_info.packaging_ok",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "package_mode='full' dry_run='0'",
+      "group": "metadata",
+      "id": "build_info.full_mode",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "validate ok=28 fail=0",
+      "group": "metadata",
+      "id": "build_info.pkg_validate",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "magic='7f434e54'",
+      "group": "metadata",
+      "id": "build_info.pkg_magic",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "build-info='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' delivery='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "metadata",
+      "id": "build_info.pkg_sha256_matches_delivery",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "build-info='2784952320' delivery=2784952320",
+      "group": "metadata",
+      "id": "build_info.pkg_bytes_matches_delivery",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "split_release='0' must be 0 (single full .pkg, no split parts)",
+      "group": "metadata",
+      "id": "build_info.single_file",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "extra_asset_file_count='321' required 321",
+      "group": "metadata",
+      "id": "build_info.extras_321",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "elf_sha256='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' allowed=['277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478', 'be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8']",
+      "group": "metadata",
+      "id": "build_info.elf_final",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "elf is rejected identity: ok",
+      "group": "metadata",
+      "id": "build_info.elf_not_rejected",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "render_ps4_gnm='ON'",
+      "group": "metadata",
+      "id": "build_info.render_gnm_on",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "shader_dir='/c/dgps4-a30/work/p93_a48/shaders'",
+      "group": "metadata",
+      "id": "build_info.shader_dir_set",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "prepared_movies_manifest='/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json'",
+      "group": "metadata",
+      "id": "build_info.prepared_manifest_set",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "prepared_movies_manifest='/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json' points at the stale action-policy repo manifest 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "group": "metadata",
+      "id": "build_info.prepared_manifest_path_not_stale",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "extra_file_count='321' extra_asset_file_count='321'",
+      "group": "metadata",
+      "id": "build_info.extra_file_count_consistent",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "label='bundle-uniform720-v2' manifest='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'",
+      "group": "metadata",
+      "id": "build_info.bundle_v2",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "staged manifest is stale action-policy 1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "group": "metadata",
+      "id": "build_info.prepared_manifest_not_stale",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "staged prepared_movies_manifest sha256='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' expected regenerated uniform720 manifest 4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+      "group": "metadata",
+      "id": "build_info.prepared_manifest_uniform720",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "reproduce_script='reproduce.sh'",
+      "group": "metadata",
+      "id": "build_info.reproduce_script",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "app_fself='created-from-elf'",
+      "group": "metadata",
+      "id": "build_info.app_fself",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "release-manifest.json schema='dg.ps4-release-single/1' (expected single-file release manifest, not split schema)",
+      "group": "metadata",
+      "id": "release_manifest.schema",
+      "ok": false,
+      "status": "warning"
+    },
+    {
+      "detail": "reports/evidence/p93/verify_p30_release_v21_artifact.json",
+      "group": "verifier",
+      "id": "p30.final_result_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "verdict='PASS' ok=True",
+      "group": "verifier",
+      "id": "p30.verdict_pass",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "mode='release'",
+      "group": "verifier",
+      "id": "p30.mode_release",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "counts={'failed': 0, 'passed': 160, 'total': 160} errors=[]",
+      "group": "verifier",
+      "id": "p30.no_failures",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "p30='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' delivery='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "verifier",
+      "id": "p30.package_sha_matches",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "p30=2784952320 delivery=2784952320",
+      "group": "verifier",
+      "id": "p30.package_bytes_matches",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "full_pkg='C:\\\\dgps4-a30\\\\work\\\\p93_a44_final_p95p87\\\\release_stage_single\\\\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg'",
+      "group": "verifier",
+      "id": "p30.full_pkg_recorded",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "p30.summary.build_info.pkg_sha256='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'",
+      "group": "verifier",
+      "id": "p30.build_info_sha_matches",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "split_release='0'",
+      "group": "verifier",
+      "id": "p30.build_info_single_file",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "extra_asset_file_count='321'",
+      "group": "verifier",
+      "id": "p30.build_info_extras_321",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "elf_sha256='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'",
+      "group": "verifier",
+      "id": "p30.build_info_elf_final",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "p30 summary still describes split parts",
+      "group": "verifier",
+      "id": "p30.no_split_in_summary",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reports/evidence/p93/live_release_verification_v21.json",
+      "group": "verifier",
+      "id": "live.final_result_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "ok=True passed=True verdict='PASS' status=None exit_code=None",
+      "group": "verifier",
+      "id": "live.verdict_pass",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "live JSON still carries TEST-INCOMPLETE label",
+      "group": "verifier",
+      "id": "live.no_test_label",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "final pkg sha256 c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755 must appear in reports/tasks/p93.md",
+      "group": "report",
+      "id": "report.pkg_sha256_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "final pkg bytes 2784952320 (2784952320, 2,784,952,320) must appear in report",
+      "group": "report",
+      "id": "report.pkg_bytes_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "final ELF sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 must appear in report",
+      "group": "report",
+      "id": "report.elf_sha256_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "ELF bytes None must appear in report",
+      "group": "report",
+      "id": "report.elf_bytes_present",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "report must state the 321-extra runtime-complete staging",
+      "group": "report",
+      "id": "report.extras_321_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "report must pin shader manifest 8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "group": "report",
+      "id": "report.shader_manifest_present",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "missing boot-file sha256 in report: []",
+      "group": "report",
+      "id": "report.boot_files_pinned",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "report must state the uniform720 prepared-movies manifest (85/85) is staged",
+      "group": "report",
+      "id": "report.uniform720_manifest_claimed",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "1df0c144... appears in report; it must be marked as stale/action-policy/replaced, never as staged",
+      "group": "report",
+      "id": "report.stale_movie_manifest_context",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "checked=3 mismatches=[]",
+      "group": "metadata",
+      "id": "release_manifest.file_hashes_match",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "entries=5 checked=4 mismatches=[]",
+      "group": "metadata",
+      "id": "sha256sums.match_committed_files",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "missing_in_sums=[]",
+      "group": "metadata",
+      "id": "sha256sums.covers_manifest_files",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "repo_commit_at_build=found",
+      "group": "metadata",
+      "id": "reproduce.commit_recorded",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "group": "metadata",
+      "id": "reproduce.repo_commit",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reproduce.sh lacks PS4_PACKAGE_MODE='full'",
+      "group": "metadata",
+      "id": "reproduce.mode_full",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reproduce.sh must pin PS4_SPLIT_RELEASE='0' (single full .pkg, no split)",
+      "group": "metadata",
+      "id": "reproduce.single_file",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reproduce.sh must replay the regenerated uniform720 prepared_movies_manifest, not the stale action-policy analysis/video/prepared_movies_manifest.json (1df0c144...)",
+      "group": "metadata",
+      "id": "reproduce.prepared_manifest_uniform720",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "reproduce.sh must record the 321-extra runtime staging (PS4_EXTRA_FILES / extra_file_at_build)",
+      "group": "metadata",
+      "id": "reproduce.extras_recorded",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "tokens=26 unknown=[]",
+      "group": "claims",
+      "id": "claims.report_hashes_traceable",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "final pkg sha256 must appear in committed evidence under reports/evidence/p93",
+      "group": "claims",
+      "id": "claims.pkg_sha_in_committed_evidence",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "final ELF sha256 a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7 must appear in committed evidence under reports/evidence/p93",
+      "group": "claims",
+      "id": "claims.elf_sha_in_committed_evidence",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "id=504364633 draft=False prerelease=True",
+      "group": "github",
+      "id": "github.release_exists",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "draft=False",
+      "group": "github",
+      "id": "github.release_not_draft",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "prerelease=True (convention)",
+      "group": "github",
+      "id": "github.release_prerelease",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "split-part assets on GitHub release: []",
+      "group": "github",
+      "id": "github.release_no_split_parts",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "assets >2 GiB (GitHub limit): []",
+      "group": "github",
+      "id": "github.release_no_over_2gib_asset",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "release body must carry the final PKG sha256 and/or single-file delivery URL",
+      "group": "github",
+      "id": "github.body_has_final_pkg",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "release body should state the package is ONE single .pkg file (no split parts)",
+      "group": "github",
+      "id": "github.body_mentions_single_file",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "release body should state supersession of ps4-fake-pkg-v2.0",
+      "group": "github",
+      "id": "github.body_supersedes_v20",
+      "ok": true,
+      "status": "ok"
+    },
+    {
+      "detail": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "group": "github",
+      "id": "github.tag_commit_local",
+      "ok": true,
+      "status": "ok"
+    }
+  ],
+  "counts": {
+    "failed": 4,
+    "passed": 81,
+    "pending": 0,
+    "total": 86,
+    "warnings": 1
+  },
+  "declared_pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "evidence": {
+    "build_info": {
+      "app_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "app_fself": "created-from-elf",
+      "bundle_budget_bytes": "2684354560",
+      "bundle_budget_compliant": "true",
+      "bundle_budget_headroom": "121164769",
+      "bundle_build_id": "game-bundle-v2",
+      "bundle_dir": "/c/dgps4-a30/work/p93/bundle_v2",
+      "bundle_entries": "2681",
+      "bundle_loose_bytes": "118386369",
+      "bundle_loose_entries": "85",
+      "bundle_loose_hashes_verified": "85",
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "bundle_manifest_validator": "OK C:\\dgps4-a30\\work\\p93\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=C:\\dgps4-a30\\work\\p93\\bundle_v2 payloads=verified",
+      "bundle_pack_bytes": "2444803422",
+      "bundle_packs": "10",
+      "bundle_reference_kind": "versioned-reference-json",
+      "bundle_reference_label": "bundle-uniform720-v2",
+      "bundle_reference_verified": "true",
+      "bundle_total_bytes": "2563189791",
+      "cmake": "unused",
+      "cmake_generator": "n/a",
+      "cmake_target": "drunken_goddess",
+      "compiler": "unused",
+      "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+      "dotnet_globalization_invariant": "1",
+      "dotnet_roll_forward": "Major",
+      "eboot_bytes": "6904240",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "elf_bytes": "8561560",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "extra_asset_file_count": "321",
+      "extra_asset_total_bytes": "191388946",
+      "extra_file_count": "321",
+      "extra_file_list": "/c/dgps4-a30/work/p93/final_inputs/extra_files_313.agent12.tsv",
+      "extra_file_list_count": "313",
+      "host": "MINGW64_NT-10.0-20348 3.6.12-d25c02bd.x86_64 x86_64",
+      "linker": "unused",
+      "oelf_bytes": "8797320",
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "openorbis_version": "v0.5.4",
+      "package_dry_run": "0",
+      "package_mode": "full",
+      "packaging": "ok",
+      "pkg_bytes": "2784952320",
+      "pkg_extract_checked_files": "421",
+      "pkg_extract_matched_files": "421",
+      "pkg_listentries_entries": "14",
+      "pkg_magic": "7f434e54",
+      "pkg_name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_validate_fail_checks": "0",
+      "pkg_validate_ok_checks": "28",
+      "pkgtool_compat_libdir": "none",
+      "platform_tools": "windows",
+      "prepared_movies_manifest": "/c/dgps4-a30/work/p93/final_inputs/prepared_movies_manifest.uniform720.agent12-370f53cf.json",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "python": "Python 3.12.10",
+      "render_ps4_gnm": "ON",
+      "report_status": "ok",
+      "reproduce_script": "reproduce.sh",
+      "shader_dir": "/c/dgps4-a30/work/p93_a48/shaders",
+      "split_chunk_bytes": "1992294400",
+      "split_release": "0",
+      "title": "Drunken Goddess Reflux",
+      "title_id": "DGOD00001",
+      "toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+      "version": "1.00"
+    },
+    "delivery": {
+      "bundle_manifest_sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953",
+      "bundle_reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "bundle_reference_label": "bundle-uniform720-v2",
+      "bytes": 2784952320,
+      "content_code": "EEzPvoWF",
+      "downloadPage": "https://gofile.io/d/mIkbc6ge",
+      "embedded_eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "embedded_elf_bytes": 8561560,
+      "embedded_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "embedded_oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "extra_asset_file_count": 321,
+      "file_id": "e0e540b3-c54d-4588-8dbd-55a3aa9aa773",
+      "filename": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "folder_code": "mIkbc6ge",
+      "generated_utc": "2027-01-01T01:00:00Z",
+      "host": "gofile.io",
+      "label": "ps4-fake-pkg-v2.1 final single-file",
+      "magic": "7f434e54",
+      "md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "mirrors": [
+        {
+          "content_code": "RaahfQic",
+          "note": "identical bytes c1d9a22a (agent-25 upload)",
+          "url": "https://gofile.io/d/shdjU7So"
+        },
+        {
+          "content_code": "p5vuES7j",
+          "note": "identical bytes c1d9a22a (agent-38 upload)",
+          "url": "https://gofile.io/d/bIQhZEZ8"
+        }
+      ],
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "openorbis_sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "package_report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+      "prepared_movies_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "release_tag": "ps4-fake-pkg-v2.1",
+      "schema": "dgps4.p93.final-delivery/1",
+      "server": "store-eu-par-22",
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "shader_manifest_sha256": "8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2",
+      "single_file": true,
+      "size": 2784952320,
+      "source_commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "split_release": "0",
+      "supersedes": {
+        "sha256": "9fa31ab52e22639e3ba320b28d2e3f486b3faf64b1975ae69367c6b661994866",
+        "tag": "ps4-fake-pkg-v2.0"
+      },
+      "uploaded_utc": "2027-01-01T00:44:22Z",
+      "url": "https://gofile.io/d/mIkbc6ge"
+    },
+    "delivery_path": "reports/evidence/p93/final_delivery.json",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "live_result": "reports/evidence/p93/live_release_verification_v21.json",
+    "p30_result": "reports/evidence/p93/verify_p30_release_v21_artifact.json"
+  },
+  "exit_code": 1,
+  "extra": {
+    "github": {
+      "assets": [
+        "build-info.txt",
+        "final_delivery.json",
+        "live_release_verification_v21.json",
+        "package-report.json",
+        "release-manifest.json",
+        "reproduce.sh",
+        "SHA256SUMS.txt",
+        "verify_p30_release_v21_artifact.json"
+      ],
+      "body_len": 6444,
+      "release_http": 200,
+      "repo": "aminegold2011-crypto/drunken-goddess-ps4",
+      "tag": "ps4-fake-pkg-v2.1",
+      "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+    },
+    "pkg": null
+  },
+  "failures": [
+    {
+      "detail": "elf_sha256='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' allowed=['277b75e170ae039b78419cc4c40b9b083cd8cd45b801aef1e16086085fcaf478', 'be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8']",
+      "group": "metadata",
+      "id": "build_info.elf_final",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "staged prepared_movies_manifest sha256='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' expected regenerated uniform720 manifest 4525faa9e8c4c554a95fde7f6988a6722429f819573157cdd5551886eb6903da",
+      "group": "metadata",
+      "id": "build_info.prepared_manifest_uniform720",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "elf_sha256='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'",
+      "group": "verifier",
+      "id": "p30.build_info_elf_final",
+      "ok": false,
+      "status": "fail"
+    },
+    {
+      "detail": "ELF bytes None must appear in report",
+      "group": "report",
+      "id": "report.elf_bytes_present",
+      "ok": false,
+      "status": "fail"
+    }
+  ],
+  "final_release_checked": true,
+  "generated_utc": "2027-01-01T01:15:57Z",
+  "pending": [],
+  "report_hash_tokens": 26,
+  "schema": "dgps4.p93.agent1-release-consistency/1",
+  "target": "git-ref:ps4-fake-pkg-v2.1@35e15deebadc",
+  "verdict": "FAIL",
+  "warnings": [
+    {
+      "detail": "release-manifest.json schema='dg.ps4-release-single/1' (expected single-file release manifest, not split schema)",
+      "group": "metadata",
+      "id": "release_manifest.schema",
+      "ok": false,
+      "status": "warning"
+    }
+  ]
+}
