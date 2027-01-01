@@ -1,0 +1,30 @@
+E
+======================================================================
+ERROR: setUpClass (tests.parity.test_p16_agent38_gates_a24.TestChallengeGateTable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dgps4-a19\work\wt-a19-fix12-verify\tests\parity\test_p16_agent38_gates_a24.py", line 283, in setUpClass
+    raise AssertionError(f"gate harness compile failed:\n{proc.stderr}")
+AssertionError: gate harness compile failed:
+C:\Users\RDP\AppData\Local\Temp\p16_gate_ghd_tjxu\gate_harness.cpp: In function 'int main()':
+C:\Users\RDP\AppData\Local\Temp\p16_gate_ghd_tjxu\gate_harness.cpp:73:13: error: 'struct {anonymous}::ChallengeRecord' has no member named 'has_skip_options'; did you mean 'skip_options'?
+   73 |         rec.has_skip_options = false;  // key absent -> p06 default table
+      |             ^~~~~~~~~~~~~~~~
+      |             skip_options
+C:\Users\RDP\AppData\Local\Temp\p16_gate_ghd_tjxu\gate_harness.cpp:75:13: error: 'struct {anonymous}::ChallengeRecord' has no member named 'has_skip_options'; did you mean 'skip_options'?
+   75 |         rec.has_skip_options = true;
+      |             ^~~~~~~~~~~~~~~~
+      |             skip_options
+C:\Users\RDP\AppData\Local\Temp\p16_gate_ghd_tjxu\gate_harness.cpp:92:27: error: invalid initialization of reference of type 'const {anonymous}::ChallengeData&' from expression of type '{anonymous}::ChallengeData*'
+   92 |         p, c.variant == 3 ? nullptr : &data, c.N, c.cost);
+      |            ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+In file included from C:\Users\RDP\AppData\Local\Temp\p16_gate_ghd_tjxu\gate_harness.cpp:3:
+C:\dgps4-a19\work\wt-a19-fix12-verify\tools\parity/p16_agent38_host.cpp:1636:70: note: in passing argument 2 of '{anonymous}::ChallengeAdvanceResult {anonymous}::advance_challenge_rounds(ChallengePlayer&, const ChallengeData&, int, int)'
+ 1636 |                                                 const ChallengeData& data,
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~^~~~
+
+
+----------------------------------------------------------------------
+Ran 0 tests in 9.440s
+
+FAILED (errors=1)
