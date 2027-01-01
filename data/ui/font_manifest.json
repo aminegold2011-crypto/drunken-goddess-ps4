@@ -1,0 +1,2153 @@
+{
+  "schema": "dg.font-manifest/1",
+  "generator": "tools/assets/convert_fonts.py",
+  "generator_version": "1.0",
+  "generated_from": {
+    "inventory": "analysis/fonts/font_inventory.json",
+    "inventory_sha256": "f915cf2fb50aa34838ed367002c65799aa5878e6612693d2ec7c4700a294f8e4",
+    "localization_map": "analysis/text/localization_map.json",
+    "localization_map_sha256": "dd8b441cf019c900e478a63c702e0d80e757e2d041b15323a996356225d90429",
+    "fragment": "analysis/fonts/font_fragment.json",
+    "fragment_sha256": "c17f6ef249d5d825f96cc68b1bf675abe79148c8f5607752253c180e3b72766b"
+  },
+  "subsetting": {
+    "policy": "full_faces_v1",
+    "subsetting_applied": false,
+    "full_face_count": 17,
+    "full_face_raw_bytes": 79515272,
+    "by_residency": {
+      "resident": {
+        "faces": 2,
+        "bytes": 594168
+      },
+      "preload": {
+        "faces": 4,
+        "bytes": 2755896
+      },
+      "ondemand": {
+        "faces": 11,
+        "bytes": 76165208
+      }
+    },
+    "decision": "Ship the full evidenced sfnt faces (no subsetting) in v1. Resident faces are limited to the two default UI faces (Oswald-Medium, NotoSerif-Black); small shared symbol/emoji/accent/prompt faces are preload; language and script faces are ondemand and loaded lazily per language. This keeps core.dgpack far below 64 MiB, stays inside the 96 MiB data/UI/font cache even in the worst per-language load, and avoids external fontTools/sfnt rewriting and missing-glyph risk. Revisit subsetting when x04/r05 supply full per-language codepoint sets or if the fonts pack/cache budget tightens."
+  },
+  "stack_order": [
+    "default",
+    "culture_subtype",
+    "range_subtype",
+    "fallback",
+    "other_culture_subtype"
+  ],
+  "stack_order_note": "Derived Linear FontStack order per culture: default typefaces, subtypefaces matching the culture, culture-less range subtypefaces (decoded order), fallback typefaces (decoded order), remaining other-culture subtypefaces (decoded order), deduplicated by face id. d05 FontStack resolves by cmap in this order; decoded character ranges are kept in roles.*.subtypefaces for reference.",
+  "coverage_blocks": [
+    {
+      "name": "latin_basic",
+      "lower": 32,
+      "upper": 126,
+      "codepoints": 95
+    },
+    {
+      "name": "latin_1",
+      "lower": 160,
+      "upper": 255,
+      "codepoints": 96
+    },
+    {
+      "name": "latin_ext_a",
+      "lower": 256,
+      "upper": 383,
+      "codepoints": 128
+    },
+    {
+      "name": "latin_ext_b",
+      "lower": 384,
+      "upper": 591,
+      "codepoints": 208
+    },
+    {
+      "name": "greek",
+      "lower": 880,
+      "upper": 1023,
+      "codepoints": 144
+    },
+    {
+      "name": "cyrillic",
+      "lower": 1024,
+      "upper": 1279,
+      "codepoints": 256
+    },
+    {
+      "name": "thai",
+      "lower": 3584,
+      "upper": 3711,
+      "codepoints": 128
+    },
+    {
+      "name": "tibetan",
+      "lower": 3840,
+      "upper": 4095,
+      "codepoints": 256
+    },
+    {
+      "name": "punctuation",
+      "lower": 8192,
+      "upper": 8303,
+      "codepoints": 112
+    },
+    {
+      "name": "number_forms",
+      "lower": 8528,
+      "upper": 8591,
+      "codepoints": 64
+    },
+    {
+      "name": "arrows",
+      "lower": 8592,
+      "upper": 8703,
+      "codepoints": 112
+    },
+    {
+      "name": "math_operators",
+      "lower": 8704,
+      "upper": 8959,
+      "codepoints": 256
+    },
+    {
+      "name": "misc_symbols",
+      "lower": 9728,
+      "upper": 9983,
+      "codepoints": 256
+    },
+    {
+      "name": "dingbats",
+      "lower": 9984,
+      "upper": 10175,
+      "codepoints": 192
+    },
+    {
+      "name": "hiragana",
+      "lower": 12352,
+      "upper": 12447,
+      "codepoints": 96
+    },
+    {
+      "name": "katakana",
+      "lower": 12448,
+      "upper": 12543,
+      "codepoints": 96
+    },
+    {
+      "name": "cjk_ext_a",
+      "lower": 13312,
+      "upper": 19903,
+      "codepoints": 6592
+    },
+    {
+      "name": "cjk_unified",
+      "lower": 19968,
+      "upper": 40959,
+      "codepoints": 20992
+    },
+    {
+      "name": "hangul_syllables",
+      "lower": 44032,
+      "upper": 55203,
+      "codepoints": 11172
+    },
+    {
+      "name": "fullwidth_forms",
+      "lower": 65280,
+      "upper": 65519,
+      "codepoints": 240
+    },
+    {
+      "name": "emoji",
+      "lower": 127744,
+      "upper": 129791,
+      "codepoints": 2048
+    }
+  ],
+  "faces": {
+    "amarante_regular": {
+      "id": "amarante_regular",
+      "stem": "Amarante-Regular",
+      "asset_path": "fonts/amarante_regular",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Amarante",
+      "style": "Regular",
+      "glyph_count": 411,
+      "cmap_codepoints": 411,
+      "bytes": 144788,
+      "sha256": "33883758bd97923064ff9af521397fb616942346f8f949b8ecc061bfbb9c7373",
+      "residency": "preload",
+      "priority": 21,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Amarante-Regular/Amarante-Regular.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Amarante-Regular/Amarante-Regular.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 126,
+        "latin_ext_b": 6,
+        "greek": 4,
+        "punctuation": 16,
+        "math_operators": 12
+      },
+      "roles": [
+        "ui_role:accent"
+      ]
+    },
+    "mi_sans_demibold": {
+      "id": "mi_sans_demibold",
+      "stem": "MiSans-Demibold",
+      "asset_path": "fonts/mi_sans_demibold",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "MiSans",
+      "style": "Demibold",
+      "glyph_count": 29758,
+      "cmap_codepoints": 29571,
+      "bytes": 8066052,
+      "sha256": "209bc982dda59dc05f6dda1c6145b91dea8fd24a28f903fe7f009313b06dc8e3",
+      "residency": "ondemand",
+      "priority": 31,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSans-Demibold/MiSans-Demibold.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSans-Demibold/MiSans-Demibold.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 128,
+        "latin_ext_b": 59,
+        "greek": 80,
+        "cyrillic": 136,
+        "thai": 1,
+        "punctuation": 55,
+        "number_forms": 35,
+        "arrows": 9,
+        "math_operators": 41,
+        "misc_symbols": 5,
+        "dingbats": 26,
+        "hiragana": 90,
+        "katakana": 93,
+        "cjk_ext_a": 6582,
+        "cjk_unified": 20976,
+        "fullwidth_forms": 100
+      },
+      "roles": [
+        "main:culture:zh-Hans",
+        "ui_role:emphasis"
+      ]
+    },
+    "mi_sans_tc_demibold": {
+      "id": "mi_sans_tc_demibold",
+      "stem": "MiSansTC-Demibold",
+      "asset_path": "fonts/mi_sans_tc_demibold",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "MiSans TC",
+      "style": "Demibold",
+      "glyph_count": 15254,
+      "cmap_codepoints": 15068,
+      "bytes": 4037180,
+      "sha256": "3d1562c14c1f1677f389b4cc041bd9b45294215176a2742994c344241e5b05dd",
+      "residency": "ondemand",
+      "priority": 32,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansTC-Demibold/MiSansTC-Demibold.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansTC-Demibold/MiSansTC-Demibold.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 128,
+        "latin_ext_b": 59,
+        "greek": 80,
+        "cyrillic": 136,
+        "thai": 1,
+        "punctuation": 55,
+        "number_forms": 35,
+        "arrows": 9,
+        "math_operators": 41,
+        "misc_symbols": 5,
+        "dingbats": 26,
+        "hiragana": 90,
+        "katakana": 93,
+        "cjk_ext_a": 1,
+        "cjk_unified": 13075,
+        "fullwidth_forms": 100
+      },
+      "roles": [
+        "main:culture:zh-Hant"
+      ]
+    },
+    "mi_sans_thai_demibold": {
+      "id": "mi_sans_thai_demibold",
+      "stem": "MiSansThai-Demibold",
+      "asset_path": "fonts/mi_sans_thai_demibold",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "MiSans Thai",
+      "style": "Demibold",
+      "glyph_count": 152,
+      "cmap_codepoints": 99,
+      "bytes": 36728,
+      "sha256": "0f29697791b0f14c58e0465650f2db22511c2bb261c315025bc39a1b98f9064f",
+      "residency": "ondemand",
+      "priority": 34,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansThai-Demibold/MiSansThai-Demibold.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSansThai-Demibold/MiSansThai-Demibold.ufont",
+      "coverage": {
+        "latin_basic": 4,
+        "latin_1": 1,
+        "thai": 87
+      },
+      "roles": [
+        "main:range"
+      ]
+    },
+    "min_sans_semibold": {
+      "id": "min_sans_semibold",
+      "stem": "MinSans-SemiBold",
+      "asset_path": "fonts/min_sans_semibold",
+      "format": "otf",
+      "kind": "opentype",
+      "family": "Min Sans",
+      "style": "SemiBold",
+      "glyph_count": 23158,
+      "cmap_codepoints": 23424,
+      "bytes": 3810156,
+      "sha256": "be38facf4fd285e1e1c0d6b898e89e98e0aa2e4406cb23b11dfae44fdd358711",
+      "residency": "ondemand",
+      "priority": 33,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MinSans-SemiBold/MinSans-SemiBold.otf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MinSans-SemiBold/MinSans-SemiBold.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 126,
+        "latin_ext_b": 67,
+        "greek": 5,
+        "cyrillic": 220,
+        "punctuation": 36,
+        "arrows": 15,
+        "math_operators": 16,
+        "misc_symbols": 10,
+        "dingbats": 9,
+        "hiragana": 93,
+        "katakana": 96,
+        "cjk_ext_a": 2,
+        "cjk_unified": 9990,
+        "hangul_syllables": 11172,
+        "fullwidth_forms": 141
+      },
+      "roles": [
+        "main:range"
+      ]
+    },
+    "noto_emoji": {
+      "id": "noto_emoji",
+      "stem": "NotoEmoji",
+      "asset_path": "fonts/noto_emoji",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Emoji",
+      "style": "Regular",
+      "glyph_count": 1891,
+      "cmap_codepoints": 1489,
+      "bytes": 1982596,
+      "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551",
+      "residency": "preload",
+      "priority": 23,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoEmoji/NotoEmoji.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoEmoji/NotoEmoji.ufont",
+      "coverage": {
+        "latin_basic": 13,
+        "latin_1": 2,
+        "punctuation": 3,
+        "arrows": 8,
+        "misc_symbols": 83,
+        "dingbats": 33,
+        "emoji": 1184
+      },
+      "roles": [
+        "main:range"
+      ]
+    },
+    "noto_sans_symbols": {
+      "id": "noto_sans_symbols",
+      "stem": "NotoSansSymbols",
+      "asset_path": "fonts/noto_sans_symbols",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Sans Symbols",
+      "style": "Regular",
+      "glyph_count": 1115,
+      "cmap_codepoints": 1107,
+      "bytes": 372684,
+      "sha256": "f7e7e04b4a24b6c78893d50cbfd2b2f6cae49617ab047bfef668d252adb128f7",
+      "residency": "preload",
+      "priority": 22,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSansSymbols/NotoSansSymbols.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSansSymbols/NotoSansSymbols.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 84,
+        "latin_ext_a": 99,
+        "latin_ext_b": 5,
+        "punctuation": 12,
+        "number_forms": 42,
+        "arrows": 10,
+        "math_operators": 1,
+        "misc_symbols": 135,
+        "dingbats": 35,
+        "emoji": 122
+      },
+      "roles": [
+        "main:range"
+      ]
+    },
+    "noto_serif_black": {
+      "id": "noto_serif_black",
+      "stem": "NotoSerif-Black",
+      "asset_path": "fonts/noto_serif_black",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif",
+      "style": "Black",
+      "glyph_count": 3784,
+      "cmap_codepoints": 2965,
+      "bytes": 506576,
+      "sha256": "e4eabcacb66e365eebc3aa4a5fbf9ca672725e7cd99966a22b84ae5c60b739ec",
+      "residency": "resident",
+      "priority": 1,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerif-Black.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerif-Black.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 128,
+        "latin_ext_b": 208,
+        "greek": 121,
+        "cyrillic": 256,
+        "punctuation": 111,
+        "number_forms": 19,
+        "math_operators": 1
+      },
+      "roles": [
+        "heading:culture:en",
+        "heading:default"
+      ]
+    },
+    "noto_serif_jp_black": {
+      "id": "noto_serif_jp_black",
+      "stem": "NotoSerifJP-Black",
+      "asset_path": "fonts/noto_serif_jp_black",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif JP",
+      "style": "Black",
+      "glyph_count": 17082,
+      "cmap_codepoints": 16726,
+      "bytes": 7651204,
+      "sha256": "095f170409309962ab32abbbeade4c5675f17b27bd6e8ce3eda0280e6b941243",
+      "residency": "ondemand",
+      "priority": 37,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerifJP-Black.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerif/NotoSerifJP-Black.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 30,
+        "latin_ext_b": 23,
+        "greek": 49,
+        "cyrillic": 66,
+        "punctuation": 34,
+        "number_forms": 24,
+        "arrows": 25,
+        "math_operators": 74,
+        "misc_symbols": 50,
+        "dingbats": 38,
+        "hiragana": 93,
+        "katakana": 96,
+        "cjk_ext_a": 202,
+        "cjk_unified": 12744,
+        "fullwidth_forms": 224
+      },
+      "roles": [
+        "heading:culture:ja",
+        "heading:fallback"
+      ]
+    },
+    "noto_serif_kr_black": {
+      "id": "noto_serif_kr_black",
+      "stem": "NotoSerifKR-Black",
+      "asset_path": "fonts/noto_serif_kr_black",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif KR",
+      "style": "Black",
+      "glyph_count": 24825,
+      "cmap_codepoints": 23124,
+      "bytes": 14079148,
+      "sha256": "5bd66d49a493c05855bbace8d635022e53d32e731b7141088aba3bdb4c445d2b",
+      "residency": "ondemand",
+      "priority": 39,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifKR-Black/NotoSerifKR-Black.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifKR-Black/NotoSerifKR-Black.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 30,
+        "latin_ext_b": 23,
+        "greek": 49,
+        "cyrillic": 66,
+        "punctuation": 34,
+        "number_forms": 24,
+        "arrows": 25,
+        "math_operators": 74,
+        "misc_symbols": 50,
+        "dingbats": 38,
+        "hiragana": 93,
+        "katakana": 96,
+        "cjk_ext_a": 94,
+        "cjk_unified": 8138,
+        "hangul_syllables": 11172,
+        "fullwidth_forms": 225
+      },
+      "roles": [
+        "heading:range"
+      ]
+    },
+    "noto_serif_sc_black": {
+      "id": "noto_serif_sc_black",
+      "stem": "NotoSerifSC-Black",
+      "asset_path": "fonts/noto_serif_sc_black",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif SC",
+      "style": "Black",
+      "glyph_count": 30916,
+      "cmap_codepoints": 30928,
+      "bytes": 14808452,
+      "sha256": "723e9a6b062f1c6b85c274d1da8724c5d81094c9c8f45c9da8feeba7a60ac3bc",
+      "residency": "ondemand",
+      "priority": 36,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifSC-Black/NotoSerifSC-Black.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifSC-Black/NotoSerifSC-Black.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 30,
+        "latin_ext_b": 23,
+        "greek": 49,
+        "cyrillic": 66,
+        "punctuation": 34,
+        "number_forms": 24,
+        "arrows": 25,
+        "math_operators": 74,
+        "misc_symbols": 50,
+        "dingbats": 38,
+        "hiragana": 93,
+        "katakana": 96,
+        "cjk_ext_a": 6592,
+        "cjk_unified": 20992,
+        "fullwidth_forms": 224
+      },
+      "roles": [
+        "heading:culture:zh-Hans",
+        "heading:fallback",
+        "main:fallback"
+      ]
+    },
+    "noto_serif_tc_black": {
+      "id": "noto_serif_tc_black",
+      "stem": "NotoSerifTC-Black",
+      "asset_path": "fonts/noto_serif_tc_black",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif TC",
+      "style": "Black",
+      "glyph_count": 20803,
+      "cmap_codepoints": 20748,
+      "bytes": 9960964,
+      "sha256": "46a0371a479dd5984d0628f7d37c1cf9326bf781c602bd36775be75ff8beb72d",
+      "residency": "ondemand",
+      "priority": 38,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTC-Black/NotoSerifTC-Black.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTC-Black/NotoSerifTC-Black.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 30,
+        "latin_ext_b": 23,
+        "greek": 49,
+        "cyrillic": 66,
+        "punctuation": 34,
+        "number_forms": 24,
+        "arrows": 25,
+        "math_operators": 74,
+        "misc_symbols": 50,
+        "dingbats": 38,
+        "hiragana": 93,
+        "katakana": 96,
+        "cjk_ext_a": 574,
+        "cjk_unified": 15384,
+        "fullwidth_forms": 224
+      },
+      "roles": [
+        "heading:culture:zh-Hant"
+      ]
+    },
+    "noto_serif_thai_black": {
+      "id": "noto_serif_thai_black",
+      "stem": "NotoSerifThai-Black",
+      "asset_path": "fonts/noto_serif_thai_black",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif Thai",
+      "style": "Black",
+      "glyph_count": 459,
+      "cmap_codepoints": 426,
+      "bytes": 61744,
+      "sha256": "10e4de572992d04e5562f528bac1e6d6ab17d78291d69ac7b53658824ac5a625",
+      "residency": "ondemand",
+      "priority": 40,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifThai-Black/NotoSerifThai-Black.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifThai-Black/NotoSerifThai-Black.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 84,
+        "latin_ext_a": 97,
+        "latin_ext_b": 5,
+        "thai": 87,
+        "punctuation": 16,
+        "math_operators": 1
+      },
+      "roles": [
+        "heading:range"
+      ]
+    },
+    "noto_serif_tibetan": {
+      "id": "noto_serif_tibetan",
+      "stem": "NotoSerifTibetan",
+      "asset_path": "fonts/noto_serif_tibetan",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Noto Serif Tibetan",
+      "style": "Bold",
+      "glyph_count": 1895,
+      "cmap_codepoints": 223,
+      "bytes": 602368,
+      "sha256": "1e8ca12dff8bf6adee21f5b0a6ba827fc2f9b3c515655983438371d1275e1d53",
+      "residency": "ondemand",
+      "priority": 35,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTibetan/NotoSerifTibetan.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/NotoSerifTibetan/NotoSerifTibetan.ufont",
+      "coverage": {
+        "latin_basic": 3,
+        "latin_1": 1,
+        "tibetan": 211,
+        "punctuation": 4,
+        "misc_symbols": 1
+      },
+      "roles": [
+        "main:range"
+      ]
+    },
+    "oswald_medium": {
+      "id": "oswald_medium",
+      "stem": "Oswald-Medium",
+      "asset_path": "fonts/oswald_medium",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Oswald",
+      "style": "Medium",
+      "glyph_count": 869,
+      "cmap_codepoints": 850,
+      "bytes": 87592,
+      "sha256": "d59f15623d7920a75bfc1fbe2e0099d17fd98931fae8c268e3d1777b78c7a30f",
+      "residency": "resident",
+      "priority": 0,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Oswald-Medium/Oswald-Medium.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Oswald-Medium/Oswald-Medium.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 95,
+        "latin_ext_a": 128,
+        "latin_ext_b": 80,
+        "greek": 2,
+        "cyrillic": 222,
+        "punctuation": 20,
+        "math_operators": 14
+      },
+      "roles": [
+        "main:culture:en",
+        "main:default"
+      ]
+    },
+    "promptfont": {
+      "id": "promptfont",
+      "stem": "promptfont",
+      "asset_path": "fonts/promptfont",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "PromptFont",
+      "style": "Regular",
+      "glyph_count": 1342,
+      "cmap_codepoints": 1339,
+      "bytes": 255828,
+      "sha256": "a5fe3498acda95c12694ddb5c1b6eccd56a73826977bdda85756b24c7cf0eeb3",
+      "residency": "preload",
+      "priority": 20,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont/promptfont.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont/promptfont.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 95,
+        "latin_ext_a": 126,
+        "punctuation": 27,
+        "arrows": 107,
+        "math_operators": 91,
+        "misc_symbols": 48,
+        "dingbats": 26,
+        "fullwidth_forms": 81,
+        "emoji": 185
+      },
+      "roles": [
+        "ui_role:prompt"
+      ]
+    },
+    "shippori_antique_b1_regular": {
+      "id": "shippori_antique_b1_regular",
+      "stem": "ShipporiAntiqueB1-Regular",
+      "asset_path": "fonts/shippori_antique_b1_regular",
+      "format": "ttf",
+      "kind": "truetype",
+      "family": "Shippori Antique B1",
+      "style": "Regular",
+      "glyph_count": 16166,
+      "cmap_codepoints": 15367,
+      "bytes": 13051212,
+      "sha256": "ea16a672a1441fe2a18366de830b5643022c77f8fd90f9cc7471ff44593ebde0",
+      "residency": "ondemand",
+      "priority": 30,
+      "source_payload": "converted/pak/PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/ShipporiAntiqueB1/ShipporiAntiqueB1-Regular.ttf",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/ShipporiAntiqueB1/ShipporiAntiqueB1-Regular.ufont",
+      "coverage": {
+        "latin_basic": 95,
+        "latin_1": 96,
+        "latin_ext_a": 3,
+        "punctuation": 28,
+        "number_forms": 12,
+        "arrows": 4,
+        "math_operators": 2,
+        "misc_symbols": 17,
+        "hiragana": 92,
+        "katakana": 94,
+        "cjk_ext_a": 201,
+        "cjk_unified": 13586,
+        "fullwidth_forms": 80
+      },
+      "roles": [
+        "main:culture:ja",
+        "main:fallback"
+      ]
+    }
+  },
+  "roles": {
+    "main": {
+      "kind": "composite",
+      "source_composite": "Font_Main",
+      "asset_path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Composite/Font_Main.uasset",
+      "cache_type": "EFontCacheType::Runtime",
+      "default_face": "oswald_medium",
+      "fallback_faces": [
+        "noto_serif_sc_black",
+        "shippori_antique_b1_regular"
+      ],
+      "default_typeface": [
+        {
+          "name": "Main",
+          "face": "oswald_medium",
+          "sub_face_index": 0
+        }
+      ],
+      "fallback_typeface": [
+        {
+          "name": "SC",
+          "face": "noto_serif_sc_black",
+          "sub_face_index": 0
+        },
+        {
+          "name": "JA",
+          "face": "shippori_antique_b1_regular",
+          "sub_face_index": 0
+        }
+      ],
+      "subtypefaces": [
+        {
+          "order": 0,
+          "cultures": [
+            "ja"
+          ],
+          "face": "shippori_antique_b1_regular",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              8192,
+              8303
+            ],
+            [
+              8528,
+              8591
+            ],
+            [
+              8592,
+              8703
+            ],
+            [
+              9472,
+              9727
+            ],
+            [
+              9728,
+              9839
+            ],
+            [
+              9842,
+              9983
+            ],
+            [
+              12288,
+              12351
+            ],
+            [
+              12352,
+              12447
+            ],
+            [
+              12448,
+              12543
+            ],
+            [
+              12784,
+              12799
+            ],
+            [
+              13312,
+              19903
+            ],
+            [
+              19968,
+              40959
+            ],
+            [
+              63744,
+              64255
+            ],
+            [
+              65280,
+              65519
+            ]
+          ]
+        },
+        {
+          "order": 1,
+          "cultures": [
+            "zh-Hans"
+          ],
+          "face": "mi_sans_demibold",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              8192,
+              8303
+            ],
+            [
+              12288,
+              12351
+            ],
+            [
+              19968,
+              40959
+            ],
+            [
+              65280,
+              65519
+            ]
+          ]
+        },
+        {
+          "order": 2,
+          "cultures": [
+            "en"
+          ],
+          "face": "oswald_medium",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "order": 3,
+          "cultures": [
+            "zh-Hant"
+          ],
+          "face": "mi_sans_tc_demibold",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              8192,
+              8303
+            ],
+            [
+              12288,
+              12351
+            ],
+            [
+              19968,
+              40959
+            ],
+            [
+              65280,
+              65519
+            ]
+          ]
+        },
+        {
+          "order": 4,
+          "cultures": [],
+          "face": "min_sans_semibold",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              4352,
+              4607
+            ],
+            [
+              12592,
+              12687
+            ],
+            [
+              43360,
+              43391
+            ],
+            [
+              44032,
+              55215
+            ],
+            [
+              55216,
+              55295
+            ]
+          ]
+        },
+        {
+          "order": 5,
+          "cultures": [],
+          "face": "mi_sans_thai_demibold",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              3584,
+              3711
+            ]
+          ]
+        },
+        {
+          "order": 6,
+          "cultures": [],
+          "face": "noto_sans_symbols",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              9840,
+              9841
+            ]
+          ]
+        },
+        {
+          "order": 7,
+          "cultures": [],
+          "face": "noto_emoji",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              127744,
+              129791
+            ]
+          ]
+        },
+        {
+          "order": 8,
+          "cultures": [],
+          "face": "noto_serif_tibetan",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              3840,
+              4095
+            ]
+          ]
+        }
+      ]
+    },
+    "heading": {
+      "kind": "composite",
+      "source_composite": "Font_Heading",
+      "asset_path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Composite/Font_Heading.uasset",
+      "cache_type": "EFontCacheType::Runtime",
+      "default_face": "noto_serif_black",
+      "fallback_faces": [
+        "noto_serif_sc_black",
+        "noto_serif_jp_black"
+      ],
+      "default_typeface": [
+        {
+          "name": "Main",
+          "face": "noto_serif_black",
+          "sub_face_index": 0
+        }
+      ],
+      "fallback_typeface": [
+        {
+          "name": "SC",
+          "face": "noto_serif_sc_black",
+          "sub_face_index": 0
+        },
+        {
+          "name": "JP",
+          "face": "noto_serif_jp_black",
+          "sub_face_index": 0
+        }
+      ],
+      "subtypefaces": [
+        {
+          "order": 0,
+          "cultures": [
+            "ja"
+          ],
+          "face": "noto_serif_jp_black",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              8192,
+              8303
+            ],
+            [
+              8528,
+              8591
+            ],
+            [
+              8592,
+              8703
+            ],
+            [
+              9472,
+              9727
+            ],
+            [
+              9728,
+              9983
+            ],
+            [
+              12288,
+              12351
+            ],
+            [
+              12352,
+              12447
+            ],
+            [
+              12448,
+              12543
+            ],
+            [
+              12784,
+              12799
+            ],
+            [
+              13312,
+              19903
+            ],
+            [
+              19968,
+              40959
+            ],
+            [
+              63744,
+              64255
+            ],
+            [
+              65280,
+              65519
+            ]
+          ]
+        },
+        {
+          "order": 1,
+          "cultures": [
+            "zh-Hans"
+          ],
+          "face": "noto_serif_sc_black",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              8192,
+              8303
+            ],
+            [
+              12288,
+              12351
+            ],
+            [
+              19968,
+              40959
+            ],
+            [
+              65280,
+              65519
+            ]
+          ]
+        },
+        {
+          "order": 2,
+          "cultures": [
+            "en"
+          ],
+          "face": "noto_serif_black",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "order": 3,
+          "cultures": [
+            "zh-Hant"
+          ],
+          "face": "noto_serif_tc_black",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              8192,
+              8303
+            ],
+            [
+              12288,
+              12351
+            ],
+            [
+              19968,
+              40959
+            ],
+            [
+              65280,
+              65519
+            ]
+          ]
+        },
+        {
+          "order": 4,
+          "cultures": [],
+          "face": "noto_serif_kr_black",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              4352,
+              4607
+            ],
+            [
+              12592,
+              12687
+            ],
+            [
+              43360,
+              43391
+            ],
+            [
+              44032,
+              55215
+            ],
+            [
+              55216,
+              55295
+            ]
+          ]
+        },
+        {
+          "order": 5,
+          "cultures": [],
+          "face": "noto_serif_thai_black",
+          "scaling_factor": 1.0,
+          "character_ranges": [
+            [
+              3584,
+              3711
+            ]
+          ]
+        }
+      ]
+    },
+    "accent": {
+      "kind": "single_face",
+      "description": "score/coin/menu accent numerals and labels",
+      "wrapper": "Amarante-Regular_Font",
+      "asset_path": "/Game/Bacchus/Gameplay/Font/Amarante-Regular_Font",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/Amarante-Regular_Font.uasset",
+      "default_face": "amarante_regular",
+      "fallback_faces": [],
+      "subtypefaces": [],
+      "referenced_by": [
+        "/Game/Bacchus/Art/UI/Common/WB_Coin",
+        "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+        "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+        "/Game/Bacchus/Art/UI/MainGame/Board/WB_MainGame_Board_Score",
+        "/Game/Bacchus/Gameplay/MainGame/State/ED/WB_Ending_Kari"
+      ],
+      "usage_ref_count": 5
+    },
+    "prompt": {
+      "kind": "single_face",
+      "description": "controller/keyboard prompt glyphs",
+      "wrapper": "promptfont_Font",
+      "asset_path": "/Game/Bacchus/Gameplay/Font/promptfont_Font",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/promptfont_Font.uasset",
+      "default_face": "promptfont",
+      "fallback_faces": [],
+      "subtypefaces": [],
+      "referenced_by": [
+        "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+        "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu_OpenButton",
+        "/Game/Bacchus/Art/UI/GameMenu/WB_TrickList",
+        "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_HandCheck",
+        "/Game/Bacchus/Art/UI/MainGame/StatusCheck/WB_MainGame_StatusCheck",
+        "/Game/Bacchus/Art/UI/OperateGuide/WB_Common_OperateGuideItem",
+        "/Game/Bacchus/Art/UI/SeachMode/WB_InteractInputButton",
+        "/Game/Bacchus/Art/UI/SeachMode/WB_SoulTrickResult",
+        "/Game/Bacchus/Art/UI/Setting/WB_Setting",
+        "/Game/Bacchus/Art/UI/Tips/WB_TipsList",
+        "/Game/Bacchus/Art/UI/Title/WB_Credits"
+      ],
+      "usage_ref_count": 11
+    },
+    "emphasis": {
+      "kind": "single_face",
+      "description": "menu/game-over emphasis text",
+      "wrapper": "MiSans-Demibold_Font",
+      "asset_path": "/Game/Bacchus/Gameplay/Font/MiSans-Demibold_Font",
+      "source_asset": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Gameplay/Font/MiSans-Demibold_Font.uasset",
+      "default_face": "mi_sans_demibold",
+      "fallback_faces": [],
+      "subtypefaces": [],
+      "referenced_by": [
+        "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+        "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge",
+        "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_StatusUp",
+        "/Game/Bacchus/Art/UI/Title/WB_DifficultySelect"
+      ],
+      "usage_ref_count": 4
+    }
+  },
+  "wrappers": {
+    "Amarante-Regular_Font": "amarante_regular",
+    "MiSans-Demibold_Font": "mi_sans_demibold",
+    "MiSansTC-Demibold_Font": "mi_sans_tc_demibold",
+    "MiSansThai-Demibold_Font": "mi_sans_thai_demibold",
+    "MinSans-SemiBold_Font": "min_sans_semibold",
+    "NotoEmoji_Font": "noto_emoji",
+    "NotoSansSymbols_Font": "noto_sans_symbols",
+    "NotoSerif-Black_Font": "noto_serif_black",
+    "NotoSerifJP-Black_Font": "noto_serif_jp_black",
+    "NotoSerifKR-Black_Font": "noto_serif_kr_black",
+    "NotoSerifSC-Black_Font": "noto_serif_sc_black",
+    "NotoSerifTC-Black_Font": "noto_serif_tc_black",
+    "NotoSerifThai-Black_Font": "noto_serif_thai_black",
+    "NotoSerifTibetan_Font": "noto_serif_tibetan",
+    "Oswald-Medium_Font": "oswald_medium",
+    "ShipporiAntiqueB1-Regular_Font": "shippori_antique_b1_regular",
+    "promptfont_Font": "promptfont"
+  },
+  "stacks": {
+    "main": {
+      "default": [
+        {
+          "face": "oswald_medium",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "min_sans_semibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_thai_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_sans_symbols",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_emoji",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_serif_tibetan",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "shippori_antique_b1_regular",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_tc_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "en": [
+        {
+          "face": "oswald_medium",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "min_sans_semibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_thai_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_sans_symbols",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_emoji",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_serif_tibetan",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "shippori_antique_b1_regular",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_tc_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "ja": [
+        {
+          "face": "oswald_medium",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "shippori_antique_b1_regular",
+          "origin": "culture_subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "min_sans_semibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_thai_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_sans_symbols",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_emoji",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_serif_tibetan",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_tc_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "zh-Hans": [
+        {
+          "face": "oswald_medium",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "mi_sans_demibold",
+          "origin": "culture_subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "min_sans_semibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_thai_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_sans_symbols",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_emoji",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_serif_tibetan",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "shippori_antique_b1_regular",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_tc_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "zh-Hant": [
+        {
+          "face": "oswald_medium",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "mi_sans_tc_demibold",
+          "origin": "culture_subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "min_sans_semibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_thai_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_sans_symbols",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_emoji",
+          "origin": "subtype",
+          "load": "preload"
+        },
+        {
+          "face": "noto_serif_tibetan",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "shippori_antique_b1_regular",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "mi_sans_demibold",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ]
+    },
+    "heading": {
+      "default": [
+        {
+          "face": "noto_serif_black",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "noto_serif_kr_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_thai_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_jp_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_tc_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "en": [
+        {
+          "face": "noto_serif_black",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "noto_serif_kr_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_thai_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_jp_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_tc_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "ja": [
+        {
+          "face": "noto_serif_black",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "noto_serif_jp_black",
+          "origin": "culture_subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_kr_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_thai_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_tc_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "zh-Hans": [
+        {
+          "face": "noto_serif_black",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "culture_subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_kr_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_thai_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_jp_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_tc_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        }
+      ],
+      "zh-Hant": [
+        {
+          "face": "noto_serif_black",
+          "origin": "default",
+          "load": "resident"
+        },
+        {
+          "face": "noto_serif_tc_black",
+          "origin": "culture_subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_kr_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_thai_black",
+          "origin": "subtype",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_sc_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        },
+        {
+          "face": "noto_serif_jp_black",
+          "origin": "fallback",
+          "load": "ondemand"
+        }
+      ]
+    }
+  },
+  "languages": [
+    {
+      "id": "en",
+      "table_code": "en",
+      "order": 0,
+      "composite_culture": "en",
+      "stack_key": "en",
+      "smoke_text": "English Aa0\u2026\u2019\u201c\u201d\u2014!?\u2160\u2161\u2162\u2163\u2164",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium",
+            "noto_sans_symbols"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black",
+            "noto_serif_kr_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "ja",
+      "table_code": "ja",
+      "order": 1,
+      "composite_culture": "ja",
+      "stack_key": "ja",
+      "smoke_text": "\u65e5\u672c\u8a9e \u3042\u3044\u3046\u3048\u304a \u30ab\u30bf\u30ab\u30ca \u6f22\u5b57",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium",
+            "shippori_antique_b1_regular"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black",
+            "noto_serif_jp_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "zh-Hans",
+      "table_code": "zh-hans",
+      "order": 2,
+      "composite_culture": "zh-Hans",
+      "stack_key": "zh-Hans",
+      "smoke_text": "\u7b80\u4f53\u4e2d\u6587 \u6c49\u5b57\u6d4b\u8bd5",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium",
+            "mi_sans_demibold"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black",
+            "noto_serif_sc_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "zh-Hant",
+      "table_code": "zh-hant",
+      "order": 3,
+      "composite_culture": "zh-Hant",
+      "stack_key": "zh-Hant",
+      "smoke_text": "\u7e41\u9ad4\u4e2d\u6587 \u6f22\u5b57\u6e2c\u8a66",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium",
+            "mi_sans_tc_demibold"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black",
+            "noto_serif_tc_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "ko",
+      "table_code": "ko",
+      "order": 4,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "\ud55c\uad6d\uc5b4 \ud55c\uae00 \ud14c\uc2a4\ud2b8",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium",
+            "min_sans_semibold"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black",
+            "noto_serif_kr_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "ru",
+      "table_code": "ru",
+      "order": 5,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u0401\u0451\u0416\u0436\u0429\u0449\u042a\u044a\u042b\u044b\u042c\u044c\u042d\u044d\u042e\u044e\u042f\u044f",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "fr",
+      "table_code": "fr",
+      "order": 6,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Fran\u00e7ais \u00e9\u00e8\u00ea\u00eb\u00e0\u00e2\u00e7\u00f9\u00fb\u00f4\u00ee\u00ef\u0153",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "de",
+      "table_code": "de",
+      "order": 7,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Deutsch \u00e4\u00f6\u00fc\u00df\u00c4\u00d6\u00dc",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "es-ES",
+      "table_code": "es",
+      "order": 8,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Espa\u00f1ol (Espa\u00f1a) \u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00fc\u00bf\u00a1",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "es-419",
+      "table_code": "es-419",
+      "order": 9,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Espa\u00f1ol (Latinoam\u00e9rica) \u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00fc\u00bf\u00a1",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "it",
+      "table_code": "it",
+      "order": 10,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Italiano \u00e0\u00e8\u00e9\u00ec\u00f2\u00f9",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "pt-BR",
+      "table_code": "pt-br",
+      "order": 11,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Portugu\u00eas (Brasil) \u00e3\u00f5\u00e7\u00e1\u00e9\u00ed\u00f3\u00fa\u00e2\u00ea\u00f4",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "pl",
+      "table_code": "pl",
+      "order": 12,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "Polski Za\u017c\u00f3\u0142\u0107 g\u0119\u015bl\u0105 ja\u017a\u0144",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "tr",
+      "table_code": "tr",
+      "order": 13,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "T\u00fcrk\u00e7e \u00c7\u011e\u0130\u0131\u00d6\u015e\u00dc\u00e7\u011f\u0131\u00f6\u015f\u00fc",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "th",
+      "table_code": "th",
+      "order": 14,
+      "composite_culture": null,
+      "stack_key": "default",
+      "smoke_text": "\u0e44\u0e17\u0e22 \u0e01\u0e02\u0e04\u0e06\u0e07\u0e08\u0e09\u0e0a\u0e0b\u0e0c\u0e0d\u0e0e\u0e0f\u0e10\u0e11\u0e12\u0e13\u0e14\u0e15\u0e16\u0e17\u0e18\u0e19\u0e1a\u0e1b\u0e1c\u0e1d\u0e1e\u0e1f\u0e20\u0e21\u0e22\u0e23\u0e25\u0e27\u0e28\u0e29\u0e2a\u0e2b\u0e2c\u0e2d\u0e2e",
+      "smoke_coverage": {
+        "main": {
+          "ok": true,
+          "faces_used": [
+            "oswald_medium",
+            "mi_sans_thai_demibold"
+          ],
+          "missing": []
+        },
+        "heading": {
+          "ok": true,
+          "faces_used": [
+            "noto_serif_black",
+            "noto_serif_thai_black"
+          ],
+          "missing": []
+        }
+      }
+    }
+  ],
+  "validation": {
+    "all_language_smoke_tests_pass": true,
+    "all_selected_sfnt_checks_passed": true,
+    "selected_faces": 17,
+    "selected_unique_payloads": 17,
+    "languages": 15,
+    "stack_cultures": [
+      "default",
+      "en",
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ]
+  },
+  "excluded": {
+    "inventory_entries": 48,
+    "inventory_unique_payloads": 39,
+    "selected_unique_payloads": 17,
+    "excluded_entries": 31,
+    "excluded_unique_payloads": 22,
+    "excluded_bytes": 19633148,
+    "excluded_unique_bytes": 14462060,
+    "by_reason": {
+      "engine_font": {
+        "entries": 24,
+        "unique_payloads": 15,
+        "bytes": 11190432,
+        "unique_bytes": 6019344,
+        "stems": [
+          "DroidSansFallback",
+          "DroidSansMono",
+          "NotoNaskhArabicUI-Regular",
+          "NotoSansThai-Regular",
+          "Roboto-Black",
+          "Roboto-BlackItalic",
+          "Roboto-Bold",
+          "Roboto-BoldCondensed",
+          "Roboto-BoldCondensedItalic",
+          "Roboto-BoldItalic",
+          "Roboto-Italic",
+          "Roboto-Light",
+          "Roboto-Medium",
+          "Roboto-Regular",
+          "RobotoBold",
+          "RobotoBoldItalic",
+          "RobotoItalic",
+          "RobotoLight",
+          "RobotoRegular",
+          "RobotoTiny"
+        ]
+      },
+      "uinavigation_plugin_face": {
+        "entries": 6,
+        "unique_payloads": 6,
+        "bytes": 499212,
+        "unique_bytes": 499212,
+        "stems": [
+          "Jupiteroid-Bold",
+          "Jupiteroid-BoldItalic",
+          "Jupiteroid-Italic",
+          "Jupiteroid-Light",
+          "Jupiteroid-LightItalic",
+          "Jupiteroid-Regular"
+        ]
+      },
+      "unreferenced_game_face": {
+        "entries": 1,
+        "unique_payloads": 1,
+        "bytes": 7943504,
+        "unique_bytes": 7943504,
+        "stems": [
+          "MiSans-Normal"
+        ]
+      }
+    }
+  }
+}
