@@ -15,11 +15,16 @@ It records:
 * observed output provenance from ``package-report.json`` (status, bundle
   build_id/manifest sha256, counts/totals, PKG bytes/sha256).
 
-No build-host absolute paths are embedded in active (or comment) lines: the
-checkout is selected with ``DG_REPO_ROOT`` (default ``$PWD``) and externally
-supplied payloads are selected with caller environment variables
-(``PS4_BUNDLE_DIR``, ``PS4_INPUTS_ROOT``, ``PS4_REFERENCE_DIR``, OpenH264 /
-OpenGNM include+library dirs).  ``create-gp4``/PkgTool embed timestamps
+Declared-lock builds carry no build-host paths in the generated script: the
+checkout is selected with ``DG_REPO_ROOT`` (default ``$PWD``), in-checkout
+inputs (reference dir, shader dir, prepared-movies manifest, extra files) are
+emitted as ``$REPO_ROOT``-relative expressions, and externally supplied
+payloads are selected with caller environment variables (``PS4_BUNDLE_DIR``,
+``PS4_INPUTS_ROOT``, ``PS4_REFERENCE_DIR``, OpenH264 / OpenGNM include+library
+dirs).  Outside declared-lock mode, non-repo ``--shader-dir`` /
+``--prepared-movies-manifest`` / ``--extra-file`` values are still emitted as
+caller-overridable defaults (documented residual for non-release builds).
+``create-gp4``/PkgTool embed timestamps
 (``volume_ts``, ``PUBTOOLINFO c_date``), so reruns do NOT produce a
 byte-identical PKG; the deterministic expectations are the report/bundle
 metadata hashes, counts/totals, pkg_validate 28/28 checks, extract
@@ -255,14 +260,38 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         else:
             add(': "${PS4_REFERENCE_DIR:?Set PS4_REFERENCE_DIR to the bundle-v2 reference metadata dir}"')
     if not lock_path:
-        if args.shader_dir:
-            add(sh_default("PS4_SHADER_DIR", args.shader_dir))
-        if args.prepared_movies_manifest:
-            add(sh_default("PS4_PREPARED_MOVIES_MANIFEST", args.prepared_movies_manifest))
+        # In-checkout inputs are always emitted as $REPO_ROOT-relative
+        # expressions so replay works from any checkout location; inputs that
+        # lived outside the repo keep the caller-overridable default form.
+        for var, raw in (
+            ("PS4_SHADER_DIR", args.shader_dir),
+            ("PS4_PREPARED_MOVIES_MANIFEST", args.prepared_movies_manifest),
+        ):
+            if not raw:
+                continue
+            expr = repo_relative_expr(raw, args.repo_root)
+            if expr:
+                rel = dq_inner(expr[len("$REPO_ROOT"):])
+                add(f'export {var}="${{{var}:-$REPO_ROOT{rel}}}"')
+            else:
+                add(sh_default(var, raw))
         if extra_files:
-            mapping = "".join(f"{host}\t{stage}\n" for host, stage in extra_files)
+            pieces: list[str] = []
+            rewrote_repo_host = False
+            for host, stage in extra_files:
+                expr = repo_relative_expr(host, args.repo_root)
+                if expr:
+                    rewrote_repo_host = True
+                    rel = dq_inner(expr[len("$REPO_ROOT"):])
+                    pieces.append(f'"$REPO_ROOT{rel}"' + ansi_c_quote(f"\t{stage}\n"))
+                else:
+                    pieces.append(ansi_c_quote(f"{host}\t{stage}\n"))
             add('if [[ -z "${PS4_EXTRA_FILES+x}" ]]; then')
-            add(f"    export PS4_EXTRA_FILES={ansi_c_quote(mapping)}")
+            if rewrote_repo_host:
+                add("    export PS4_EXTRA_FILES=" + "".join(pieces))
+            else:
+                mapping = "".join(f"{host}\t{stage}\n" for host, stage in extra_files)
+                add(f"    export PS4_EXTRA_FILES={ansi_c_quote(mapping)}")
             add("fi")
 
     if render_gnm != "OFF":

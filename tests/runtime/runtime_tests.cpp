@@ -36,6 +36,39 @@ std::string replaceFirstOrDie(const std::string& text,
   return out;
 }
 
+// The committed manifest is pretty-printed CRLF JSON (pinned by exact bytes);
+// strip insignificant whitespace outside strings so the mutation fixtures can
+// use compact JSON patterns without depending on indentation/line endings.
+std::string compactJsonWhitespace(const std::string& text) {
+  std::string out;
+  out.reserve(text.size());
+  bool inString = false;
+  bool escape = false;
+  for (char c : text) {
+    if (inString) {
+      out.push_back(c);
+      if (escape) {
+        escape = false;
+      } else if (c == '\\') {
+        escape = true;
+      } else if (c == '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (c == '"') {
+      inString = true;
+      out.push_back(c);
+      continue;
+    }
+    if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
+      continue;
+    }
+    out.push_back(c);
+  }
+  return out;
+}
+
 void testSha256() {
   CHECK(sha256Hex("") ==
         "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
@@ -269,7 +302,11 @@ void testCommittedManifest() {
 }
 
 void testManifestMutations() {
-  const std::string base = readFile(DG_PREPARED_MANIFEST_PATH);
+  // Mutate a whitespace-compacted copy of the committed manifest so the
+  // fixtures stay independent of the pretty-printed CRLF layout (the exact
+  // committed bytes are pinned in testCommittedManifest above).
+  const std::string base =
+      compactJsonWhitespace(readFile(DG_PREPARED_MANIFEST_PATH));
   CHECK(!base.empty());
 
   const auto expectFailure = [](const std::string& name,
@@ -315,8 +352,8 @@ void testManifestMutations() {
       "payload_committed");
   expectFailure(
       "pack-digest-mismatch",
-      replaceFirstOrDie(base, "\"pack_digest_sha256\":\"0ad3fad8",
-                        "\"pack_digest_sha256\":\"1ad3fad8",
+      replaceFirstOrDie(base, "\"pack_digest_sha256\":\"a670e088",
+                        "\"pack_digest_sha256\":\"0ad3fad8",
                         "pack-digest-mismatch"),
       "pack_digest_sha256 mismatch");
   expectFailure(
@@ -326,12 +363,12 @@ void testManifestMutations() {
                         "output-relpath-traversal"),
       "output_relpath");
   expectFailure(
-      "copy-sha-mismatch",
-      replaceFirstOrDie(
-          base,
-          "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
-          std::string(64, '0'), "copy-sha-mismatch"),
-      "copy action");
+      "transcode-sha-equal",
+      replaceFirstOrDie(base,
+                        "2d677fa41f4a842f33502b3148766037e22ea1be4867f6e41b6a7b8b89925275",
+                        "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+                        "transcode-sha-equal"),
+      "must differ");
   expectFailure(
       "fps-zero-denominator",
       replaceFirstOrDie(base, "\"fps\":\"24/1\"", "\"fps\":\"24/0\"",
@@ -344,23 +381,23 @@ void testManifestMutations() {
       "unsupported action");
   expectFailure(
       "missing-no-ctts",
-      replaceFirstOrDie(base, "\"no_ctts\":null,", "", "missing-no-ctts"),
+      replaceFirstOrDie(base, "\"no_ctts\":true,", "", "missing-no-ctts"),
       "no_ctts");
   expectFailure(
       "faststart-box-order",
       replaceFirstOrDie(base,
-                        "\"top_level_boxes\":[\"ftyp\",\"moov\",\"uuid\","
-                        "\"free\",\"mdat\"]",
-                        "\"top_level_boxes\":[\"ftyp\",\"mdat\",\"uuid\","
-                        "\"free\",\"moov\"]",
+                        "\"top_level_boxes\":[\"ftyp\",\"moov\",\"free\","
+                        "\"mdat\"]",
+                        "\"top_level_boxes\":[\"ftyp\",\"mdat\",\"free\","
+                        "\"moov\"]",
                         "faststart-box-order"),
       "moov' must appear before 'mdat'");
 
   // Digest check can be disabled explicitly.
   {
     const std::string text = replaceFirstOrDie(
-        base, "\"pack_digest_sha256\":\"0ad3fad8",
-        "\"pack_digest_sha256\":\"1ad3fad8", "digest-disabled");
+        base, "\"pack_digest_sha256\":\"a670e088",
+        "\"pack_digest_sha256\":\"0ad3fad8", "digest-disabled");
     PreparedManifest manifest;
     ManifestValidationReport report;
     std::string error;

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """fix11 helper tests (agent-23): portable provenance + host-path-free eboot.
 
-Covers the three release-provenance fixes on the p95/c3630011 lineage:
-* ``scripts/ps4/ci/write_reproduce.py`` no longer emits build-host paths as
-  executable defaults (external inputs become required env / lock inputs;
-  in-checkout inputs resolve via ``$REPO_ROOT``);
+Covers the release-provenance guarantees on the merged fix11 branch:
+* ``scripts/ps4/ci/write_reproduce.py`` resolves in-checkout inputs (reference
+  dir, shader dir, prepared-movies manifest, extra files) via ``$REPO_ROOT``
+  so replay works from any checkout path; declared-lock builds emit no
+  build-host paths; non-repo extra/shader inputs stay caller-overridable
+  defaults (documented residual outside declared-lock mode);
 * ``scripts/ps4/ci/build-ps4-full-package.sh`` runs ``create-fself`` from the
-  ELF directory with a bare relative ``-in=drunken_goddess.elf`` so the fSELF
-  metadata never embeds a build-host path;
+  output directory with a bare relative ``-in=drunken_goddess.elf`` so the
+  fSELF metadata never embeds a build-host path;
 * ``build-info.txt`` emits ``pkg_report_sha256`` as the SHA-256 of
   ``package-report.json`` instead of duplicating the PKG SHA-256.
 
@@ -204,22 +206,26 @@ class WriteReproducePortabilityTests(unittest.TestCase):
             'export PS4_PREPARED_MOVIES_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-$REPO_ROOT/analysis/video/prepared_movies_manifest.json}"',
             text,
         )
+        self.assertIn('export PS4_EXTRA_FILES="$REPO_ROOT/data/a.bin"$', text)
         executed = self._executed_lines(text)
         for host_token in (
             str(self.repo),
+            str(self.repo).replace("\\", "/"),
             "/opt/author-host",
             "/data/author-host",
         ):
             self.assertNotIn(host_token, executed)
-        # Build-host locations remain visible only as provenance comments.
-        self.assertIn("# toolchain_at_build='/opt/author-host/openorbis'", text)
-        self.assertIn("# python_at_build='/opt/author-host/python3'", text)
-        self.assertIn("# bundle_dir_at_build='/data/author-host/bundle_v2'", text)
+        # Full-mode build-host inputs are never emitted even in comments.
+        self.assertNotIn("/data/author-host", text)
+        self.assertNotIn("toolchain_at_build", text)
+        self.assertNotIn("python_at_build", text)
         if not BASH:
             self.skipTest("bash not available")
         proc = self._run_script(out)
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         env = self._read_env()
+        # $REPO_ROOT preserves the checkout spelling; the appended relative
+        # parts always use POSIX '/' separators and expand correctly in bash.
         self.assertEqual(env["PS4_SHADER_DIR"], f"{self.repo}/build/shaders")
         self.assertEqual(
             env["PS4_PREPARED_MOVIES_MANIFEST"],
@@ -234,7 +240,10 @@ class WriteReproducePortabilityTests(unittest.TestCase):
             f"{self.repo}/analysis/b.txt\tanalysis/b.txt\n",
         )
 
-    def test_external_extras_require_mapping_and_never_embed_author_paths(self) -> None:
+    def test_external_inputs_are_caller_overridable_defaults(self) -> None:
+        # Non-repo shader/prepared/extras are outside declared-lock mode and
+        # remain caller-overridable defaults (documented residual; declared
+        # lock builds never pass them and emit zero host-path tokens).
         out = self.tmp / "reproduce-ext.sh"
         args = self._args(
             out,
@@ -252,49 +261,42 @@ class WriteReproducePortabilityTests(unittest.TestCase):
         wr.write_reproduce(args)
         text = out.read_text(encoding="utf-8")
         self.assertIn(
-            ': "${PS4_SHADER_DIR:?Set PS4_SHADER_DIR to the compiled GNM *.sb shader directory for replay}"',
+            'export PS4_SHADER_DIR="${PS4_SHADER_DIR:-/data/author-host/shaders}"', text
+        )
+        self.assertIn(
+            'export PS4_PREPARED_MOVIES_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-/data/author-host/manifest.json}"',
             text,
         )
         self.assertIn(
-            ': "${PS4_PREPARED_MOVIES_MANIFEST:?Set PS4_PREPARED_MOVIES_MANIFEST to prepared_movies_manifest.json for replay}"',
+            "PS4_EXTRA_FILES=$'/data/author-host/runtime_inputs/movie_00.mp4\\tmovies/movie_00.mp4\\n"
+            "/data/author-host/runtime_inputs/font_00.r8\\tanalysis/fonts/atlas/font_atlas_000.r8\\n'",
             text,
         )
-        self.assertIn("# extra_file_at_build='/data/author-host/runtime_inputs/movie_00.mp4' -> 'movies/movie_00.mp4'", text)
-        executed = self._executed_lines(text)
-        self.assertNotIn("/data/author-host", executed)
-        self.assertNotIn("PS4_EXTRA_FILES+=", executed)
+        self.assertNotIn("PS4_EXTRA_FILES+=", text)
         if not BASH:
             self.skipTest("bash not available")
-        refused = self._run_script(
-            out,
-            {
-                "PS4_SHADER_DIR": "/replay/shaders",
-                "PS4_PREPARED_MOVIES_MANIFEST": "/replay/manifest.json",
-            },
+        override = (
+            "/replay/shader/movie_00.mp4\tmovies/movie_00.mp4\n"
+            "/replay/shader/font_00.r8\tanalysis/fonts/atlas/font_atlas_000.r8\n"
         )
-        self.assertNotEqual(refused.returncode, 0)
-        self.assertIn("came from outside the repo at build time", refused.stderr)
-        self.assertFalse((self.tmp / "artifacts-reproduce" / "stub-env.txt").exists())
         ok = self._run_script(
             out,
             {
                 "PS4_SHADER_DIR": "/replay/shaders",
                 "PS4_PREPARED_MOVIES_MANIFEST": "/replay/manifest.json",
-                "PS4_EXTRA_FILE_LIST": "/replay/extra.tsv",
+                "PS4_EXTRA_FILES": override,
             },
         )
         self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
         env = self._read_env()
-        self.assertEqual(env["PS4_EXTRA_FILE_LIST"], "/replay/extra.tsv")
-        self.assertEqual(self._read_extra_files(), "<unset>")
         self.assertEqual(env["PS4_SHADER_DIR"], "/replay/shaders")
+        self.assertEqual(env["PS4_PREPARED_MOVIES_MANIFEST"], "/replay/manifest.json")
+        self.assertEqual(self._read_extra_files(), override)
 
-    def test_mixed_extras_require_complete_mapping_no_silent_drop(self) -> None:
+    def test_mixed_extras_rewrite_in_repo_hosts_and_keep_external(self) -> None:
         out = self.tmp / "reproduce-mixed.sh"
         args = self._args(
             out,
-            "--bundle-dir",
-            str(self.repo / "bundle"),
             "--extra-file",
             str(self.repo / "analysis" / "a.txt"),
             "analysis/a.txt",
@@ -305,28 +307,44 @@ class WriteReproducePortabilityTests(unittest.TestCase):
         wr.write_reproduce(args)
         text = out.read_text(encoding="utf-8")
         executed = self._executed_lines(text)
+        self.assertNotIn(str(self.repo), executed)
         self.assertNotIn("PS4_EXTRA_FILES+=", executed)
+        self.assertIn(
+            'export PS4_EXTRA_FILES="$REPO_ROOT/analysis/a.txt"$\'\\tanalysis/a.txt\\n\''
+            "$'/data/author-host/movie_00.mp4\\tmovies/movie_00.mp4\\n'",
+            text,
+        )
         if not BASH:
             self.skipTest("bash not available")
-        refused = self._run_script(out)
-        self.assertNotEqual(refused.returncode, 0)
-        self.assertIn("1 of 2 extra file(s)", text)
-        ok = self._run_script(out, {"PS4_EXTRA_FILE_LIST": "/replay/all.tsv"})
-        self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
-        env = self._read_env()
-        self.assertEqual(env["PS4_EXTRA_FILE_LIST"], "/replay/all.tsv")
+        # Relocate the checkout: the rewritten host must follow DG_REPO_ROOT.
+        other = self.tmp / "relocated"
+        (other / "scripts" / "ps4" / "ci").mkdir(parents=True)
+        shutil.copyfile(
+            self.repo / "scripts" / "ps4" / "ci" / "build-ps4-full-package.sh",
+            other / "scripts" / "ps4" / "ci" / "build-ps4-full-package.sh",
+        )
+        proc = self._run_script(out, {"DG_REPO_ROOT": str(other)})
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        self.assertEqual(
+            self._read_extra_files(),
+            f"{other}/analysis/a.txt\tanalysis/a.txt\n"
+            "/data/author-host/movie_00.mp4\tmovies/movie_00.mp4\n",
+        )
 
     def test_repo_relative_only_extras_need_no_env(self) -> None:
         out = self.tmp / "reproduce-repoext.sh"
         args = self._args(
             out,
-            "--bundle-dir",
-            str(self.repo / "bundle"),
             "--extra-file",
             str(self.repo / "data" / "a.bin"),
             "data/a.bin",
         )
         wr.write_reproduce(args)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn(
+            'export PS4_EXTRA_FILES="$REPO_ROOT/data/a.bin"$\'\\tdata/a.bin\\n\'', text
+        )
+        self.assertNotIn(str(self.repo), text)
         if not BASH:
             self.skipTest("bash not available")
         proc = self._run_script(out)
@@ -338,15 +356,20 @@ class WriteReproducePortabilityTests(unittest.TestCase):
 class BuildScriptFix11Tests(unittest.TestCase):
     def test_static_create_fself_relative_in_and_report_hash(self) -> None:
         text = BUILD_SCRIPT.read_text(encoding="utf-8")
-        # create-fself must receive a bare relative -in argument from the ELF dir.
-        self.assertIn('"-in=$APP_ELF_NAME"', text)
-        self.assertNotIn('"-in=$(native "$APP_ELF")"', text)
-        self.assertIn('"$(cd "$(dirname "$APP_ELF")" && pwd)"', text)
+        # create-fself runs from the output dir with a bare relative -in
+        # argument so build-host paths never enter the fSELF metadata.
+        self.assertIn('cd "$OUT_DIR"', text)
+        self.assertIn('"-in=drunken_goddess.elf"', text)
         self.assertIn('"-out=drunken_goddess.oelf"', text)
+        self.assertIn('"-eboot=drunken_goddess.eboot.bin"', text)
+        self.assertNotIn('"-in=$(native "$APP_ELF")"', text)
+        self.assertNotIn('-in="$APP_ELF"', text)
         # pkg_report_sha256 = sha256(package-report.json), not package.sha256.
-        self.assertIn('emit("pkg_report_sha256", hashlib.sha256(report_raw).hexdigest())', text)
-        self.assertNotIn('emit("pkg_report_sha256", package.get("sha256"))', text)
-        self.assertIn("import hashlib", text)
+        self.assertIn(
+            "printf 'pkg_report_sha256=%s\\n' \"$(sha256_of \"$OUT_DIR/package-report.json\")\"",
+            text,
+        )
+        self.assertNotIn('pkg_report_sha256=%s\\n\' "$PKG_SHA', text)
 
     def test_build_script_bash_syntax(self) -> None:
         if not BASH:

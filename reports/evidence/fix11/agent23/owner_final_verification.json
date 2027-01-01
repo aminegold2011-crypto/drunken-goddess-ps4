@@ -1,0 +1,302 @@
+{
+ "build_info_host_path_lines": [
+  "toolchain_root=/d/fix11/a22/openorbis/OpenOrbis/PS4Toolchain",
+  "opengnm_include_dir=D:/fix11/a45b/opengnm/include",
+  "opengnm_library=D:/fix11/a22/opengnm-ps4/libopengnm.a",
+  "openh264_include_dir=D:/fix11/a45b/p93_a19_oh264/wels",
+  "openh264_library=D:/fix11/a45b/p93_a19_oh264/libdg_openh264.a",
+  "bundle_dir=D:/fix11/bundle_v2",
+  "bundle_manifest_validator=OK D:\\fix11\\bundle_v2\\manifest.json: schema=dg.asset-manifest/1 packs=10 entries=2681 pack_bytes=2444803422 validator=builtin-only root_checked=D:\\fix11\\bundle_v2 payloads=verified"
+ ],
+ "evidence_files": {
+  "build-info.txt": {
+   "bytes": 3759,
+   "sha256": "a21dc0f89cb88dec5379172248e3d501143dda0181aa1b3d5a6fcccb89319f45"
+  },
+  "build.log": {
+   "bytes": 60359,
+   "sha256": "82b3191e68d1c8aeae1197862753045f7b05470cdf89fd3fa2df2eeb619a47d1"
+  },
+  "host_path_scan.json": {
+   "bytes": 4877,
+   "sha256": "933262a068a6e867d84b3c5275b576d2ee969e5f471ba672570e6f652c048ed4"
+  },
+  "lock_tamper_negative.log": {
+   "bytes": 554,
+   "sha256": "0688ec6641dd1e51381e0937c3901848006ae6ff38e49d89a4345b4467233c91"
+  },
+  "lock_verify.json": {
+   "bytes": 1158,
+   "sha256": "ebc13feec84a5cb064aef70b3eaea87425beba549a09eb156f7513a04a3ccece"
+  },
+  "negative_controls_summary.json": {
+   "bytes": 1569,
+   "sha256": "77624aad277be1875c1a63400dc7f584e720dd81c5158e55854308b37d83391a"
+  },
+  "out_successor_SHA256SUMS.txt": {
+   "bytes": 1650,
+   "sha256": "3b7fddb808e8dcea3801a8094c09a1c40c1eee768fddf920efbafbe5cfd7a32d"
+  },
+  "package-report.json": {
+   "bytes": 283462,
+   "sha256": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb"
+  },
+  "release-manifest.json": {
+   "bytes": 788,
+   "sha256": "3a803523abf09073b207ce9b0a0285c0d1121e05421ea60bd5e53c34e8d2adc9"
+  },
+  "release_SHA256SUMS.txt": {
+   "bytes": 646,
+   "sha256": "fee117819c95b3085580adabc0dee16f47fcc25f0b86267cd93625ae6341fe22"
+  },
+  "reproduce.sh": {
+   "bytes": 5498,
+   "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+  },
+  "verify_fix11_successor.json": {
+   "bytes": 40727,
+   "sha256": "209dd422cf09f68ec30517498d5109ad28fcd2a609a3a95cd797f45898c8d95b"
+  },
+  "verify_fix11_successor.log": {
+   "bytes": 76,
+   "sha256": "881f75c3c83b6b34caa0808f8ce8d05886db6fea35e0e0262145d81915cbae7f"
+  },
+  "wrapper_neg_commit.log": {
+   "bytes": 153,
+   "sha256": "cfc6c70fd9035816dfbde4a50b06ea8958dff7f13cfe32f2b57309e9f3e827b5"
+  },
+  "wrapper_neg_dirty.log": {
+   "bytes": 226,
+   "sha256": "7895930c5142f8f70e5f82054ad205f0c8ac1dfe7b3e39bbee14e0bcc6a71755"
+  }
+ },
+ "lock": {
+  "bytes": 90327,
+  "extras_by_origin": {
+   "bundle": 85,
+   "inputs": 47,
+   "repo": 182
+  },
+  "prepared_movies_manifest": {
+   "bytes": 292017,
+   "repo_path": "analysis/video/prepared_movies_manifest.json",
+   "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+   "stage_paths": [
+    "analysis/video/prepared_movies_manifest.json",
+    "assets/prepared_movies_manifest.json",
+    "movies/prepared_movies_manifest.json"
+   ]
+  },
+  "sha256": "57b81492bc6ee2e97d55b03b64db9821db965e2e708241b59ca3ce0227725f70",
+  "shader_entries": 7,
+  "size_match_report": true
+ },
+ "lock_repo_entries": {
+  "blob_sha_mismatch": [],
+  "by_repo_file": {
+   "analysis/fonts/font_atlas_fragment.json": 1,
+   "analysis/fonts/font_fragment.json": 1,
+   "analysis/fonts/font_inventory.json": 79,
+   "analysis/gameplay/blueprint_probe.json": 1,
+   "analysis/ui/inputs/p44/ui_nav_rules.json": 2,
+   "analysis/video/prepared_movies_manifest.json": 1,
+   "analysis/video/video_inventory.json": 91,
+   "data/config/save_schema.json": 1,
+   "data/gameplay/diagnostics.json": 2
+  },
+  "count": 182,
+  "staged_payload_token_total": 181,
+  "staged_payloads_detail": [
+   {
+    "repo_path": "analysis/fonts/font_atlas_fragment.json",
+    "stage_path": "analysis/fonts/font_atlas_fragment.json",
+    "tokens": 1
+   },
+   {
+    "repo_path": "analysis/fonts/font_fragment.json",
+    "stage_path": "analysis/fonts/font_fragment.json",
+    "tokens": 1
+   },
+   {
+    "repo_path": "analysis/fonts/font_inventory.json",
+    "stage_path": "analysis/fonts/font_inventory.json",
+    "tokens": 79
+   },
+   {
+    "repo_path": "analysis/gameplay/blueprint_probe.json",
+    "stage_path": "analysis/gameplay/blueprint_probe.json",
+    "tokens": 1
+   },
+   {
+    "repo_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+    "stage_path": "analysis/ui/inputs/p44/ui_nav_rules.json",
+    "tokens": 2
+   },
+   {
+    "repo_path": "analysis/video/prepared_movies_manifest.json",
+    "stage_path": "analysis/video/prepared_movies_manifest.json",
+    "tokens": 1
+   },
+   {
+    "repo_path": "analysis/video/video_inventory.json",
+    "stage_path": "analysis/video/video_inventory.json",
+    "tokens": 91
+   },
+   {
+    "repo_path": "analysis/video/prepared_movies_manifest.json",
+    "stage_path": "assets/prepared_movies_manifest.json",
+    "tokens": 1
+   },
+   {
+    "repo_path": "data/config/save_schema.json",
+    "stage_path": "data/config/save_schema.json",
+    "tokens": 1
+   },
+   {
+    "repo_path": "data/gameplay/diagnostics.json",
+    "stage_path": "data/gameplay/diagnostics.json",
+    "tokens": 2
+   },
+   {
+    "repo_path": "analysis/video/prepared_movies_manifest.json",
+    "stage_path": "movies/prepared_movies_manifest.json",
+    "tokens": 1
+   }
+  ],
+  "staged_payloads_with_host_tokens": 11,
+  "unique_file_token_total": 179,
+  "unique_files_with_host_tokens": 9
+ },
+ "merge_tree_main_owner": {
+  "rc": 0,
+  "tree": [
+   "a46857479b817421ff89558b92a079024c128634"
+  ]
+ },
+ "negative_controls": [
+  {
+   "case": "dirty_tree",
+   "failed": [
+    "build_info.repo_tree_dirty"
+   ],
+   "rc": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "case": "report_sha_is_pkg_sha",
+   "failed": [
+    "build_info.pkg_report_sha256.match"
+   ],
+   "rc": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "case": "reproduce_host_path",
+   "failed": [
+    "reproduce.no_build_host_paths"
+   ],
+   "rc": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "case": "reproduce_commit_mismatch",
+   "failed": [
+    "reproduce.repo_commit_recorded",
+    "provenance.reproduce_repo_commit"
+   ],
+   "rc": 1,
+   "verdict": "FAIL"
+  },
+  {
+   "case": "inputs_not_verified",
+   "failed": [
+    "build_info.packaging_inputs_verified"
+   ],
+   "rc": 1,
+   "verdict": "FAIL"
+  }
+ ],
+ "prepared_movies_manifest": {
+  "bytes": 292017,
+  "matches_lock": true,
+  "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+ },
+ "refs": {
+  "main_tip": "c51e21314b54c6527e39877aeffbe926511fe54d",
+  "owner_tip": "ec68a10c1d819a7841c9c7c6bad70a597103c5b6",
+  "tag_commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2"
+ },
+ "report_build_info_consistency": {
+  "build_info_pkg_report_sha256": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb",
+  "eboot_sha_matches": true,
+  "elf_bytes": 9092056,
+  "elf_origin": "built-from-source",
+  "elf_sha": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+  "extra_bytes_matches": true,
+  "extra_count_matches": true,
+  "lock_sha_matches": true,
+  "pkg_extract": [
+   "421",
+   "421"
+  ],
+  "pkg_sha_matches": true,
+  "pkg_validate": [
+   "28",
+   "0"
+  ],
+  "prepared_manifest_matches": true,
+  "repo_commit_at_build": "a780bf3f77d9eee62f098e61fd3b30e3cee55ae6",
+  "repo_head": "a780bf3f77d9eee62f098e61fd3b30e3cee55ae6",
+  "repo_tree_dirty": "0",
+  "report_sha256": "fc5b75a74fbf5e1f6e159123ba4f95322be569e371aed9395fdeadcda00b52eb",
+  "report_sha_matches_build_info": true,
+  "shader_manifest_matches": true,
+  "status": "ok"
+ },
+ "reproduce_sh": {
+  "active_host_token_matches": [],
+  "bytes": 5498,
+  "host_token_matches": [],
+  "sha256": "147eaa872e64bde06a56c375377901363799a9c3b8eed0bc1cefd5e881c292d0"
+ },
+ "runtime_engine_files": {
+  "src/ps4_app/runtime_engine.cpp": {
+   "main": false,
+   "owner": true,
+   "tag": false
+  },
+  "src/ps4_app/runtime_engine.h": {
+   "main": false,
+   "owner": true,
+   "tag": false
+  },
+  "tests/ps4_app/test_runtime_engine.cpp": {
+   "main": false,
+   "owner": true,
+   "tag": false
+  }
+ },
+ "shader_entries_verified": {
+  "count": 7,
+  "mismatch": []
+ },
+ "shader_manifest": {
+  "bytes": 2954,
+  "matches_evidence_lock_verify": true,
+  "sha256": "456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073"
+ },
+ "verify_p30_successor": {
+  "counts": {
+   "failed": 0,
+   "passed": 171,
+   "total": 171
+  },
+  "errors": 0,
+  "mode": "release",
+  "ok": true,
+  "release_layout": "single-file",
+  "tool": "tools/ps4/release_gate/verify_p30_release.py",
+  "verdict": "PASS",
+  "warnings": 0
+ }
+}
