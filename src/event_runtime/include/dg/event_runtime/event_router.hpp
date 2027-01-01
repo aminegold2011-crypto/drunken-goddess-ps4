@@ -280,11 +280,18 @@ class RuntimeSaveService final : public SaveService {
   const std::vector<std::string>& applied() const { return applied_; }
   const std::vector<story::OutputEvent>& events() const { return events_; }
   int count_kind(std::string_view kind) const;
+  // Number of achieve_ending events that added a genuinely new ending id to
+  // the persistent profile record (profile.achieved_ending_ids; the run-only
+  // search.endings_achieved mirror is updated at the same time). Repeated ids
+  // and ids already present in a loaded profile are dispatched and counted by
+  // count_kind("achieve_ending") but are not recorded again.
+  int new_endings_recorded() const { return new_endings_recorded_; }
 
  private:
   RuntimeState& state_;
   std::vector<std::string> applied_;
   std::vector<story::OutputEvent> events_;
+  int new_endings_recorded_ = 0;
 };
 
 // ---------------------------------------------------------------------------
@@ -316,7 +323,12 @@ class EventRouter {
     }
   }
   void set_gameplay_service(GameplayService* service) { gameplay_ = service; }
-  void set_save_service(SaveService* service) { save_ = service; }
+  void set_save_service(SaveService* service) {
+    save_ = service;
+    if (save_ != runtime_save_) {
+      runtime_save_ = nullptr;
+    }
+  }
 
   // Adopts ownership of a service and binds it to its routing slot.
   void adopt_dialogue_service(std::unique_ptr<DialogueService> service);
@@ -347,6 +359,7 @@ class EventRouter {
   const RuntimePresentationService* runtime_presentation() const {
     return runtime_presentation_;
   }
+  const RuntimeSaveService* runtime_save() const { return runtime_save_; }
 
   // Classifies and routes one VM OutputEvent. Returns its RouteCategory.
   RouteCategory dispatch(const story::OutputEvent& event);
@@ -369,6 +382,9 @@ class EventRouter {
   RuntimeDialogueService* runtime_dialogue_ = nullptr;
   RuntimeAudioService* runtime_audio_ = nullptr;
   RuntimePresentationService* runtime_presentation_ = nullptr;
+  // Non-null only while the save_ bound above is the router-owned
+  // RuntimeSaveService created by bind_runtime_services().
+  RuntimeSaveService* runtime_save_ = nullptr;
   RouterStats stats_;
 };
 

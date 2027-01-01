@@ -1,0 +1,13 @@
+Running 5 dg_story_event_bridge tests
+[ RUN  ] fix12_bridge_routes_gameover_ending_events_to_runtime_state
+[  OK  ] fix12_bridge_routes_gameover_ending_events_to_runtime_state
+[ RUN  ] fix12_bridge_routes_battle_lose_to_runtime_services
+[  OK  ] fix12_bridge_routes_battle_lose_to_runtime_services
+[ RUN  ] fix12_bridge_routes_full_round_scenario_events
+full-round bridge: executions=56 events=658 routed=333 lifecycle=167 control=158 typed=333 unrouted=0 endings=1 ending_shows=1 ending_hides=1 bgm_plays=6 bgm_stops=2 se_plays=17 dialogue=78 wait=13
+[  OK  ] fix12_bridge_routes_full_round_scenario_events
+[ RUN  ] fix12_bridge_full_round_endings_recorded_is_deduplicated
+[  OK  ] fix12_bridge_full_round_endings_recorded_is_deduplicated
+[ RUN  ] fix12_bridge_routes_dialogue_text_key_and_auto
+[  OK  ] fix12_bridge_routes_dialogue_text_key_and_auto
+Summary: 5/5 tests passed, 0 failed checks

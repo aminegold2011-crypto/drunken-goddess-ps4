@@ -1,0 +1,174 @@
+{
+  "BP_ChobiCommand_AddCoinBattleWin_C": {
+    "event_kind": "bp_addcoinbattlewin",
+    "curated_semantics": "Parent CBS_Command:Execute; find WB_MainGame_C widgets, take element 0 (no emptiness guard), call widget local virtual Pop Coin UI(); wait 0.5 s via KismetSystemLibrary:Delay latent continuation at bytecode offset 26; on resume compute victory coin reward from world subsystem BCS_MainGameSubsystem::CalcVictoryCoinReward(), add it through game-instance subsystem BCS_PlayerProgressSubsystem::AddCoin(reward), then call CBS_Command:FinishExecute and return.",
+    "bp_resolved": {
+      "package_short": "BP_ChobiCommand_AddCoinBattleWin",
+      "entry_offset": 182,
+      "functions": [
+        "Execute",
+        "ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin"
+      ],
+      "parent_execute_call": "Class'CBS_Command:Execute'",
+      "finish_call": "Class'CBS_Command:FinishExecute'",
+      "steps": [
+        {
+          "pc": 182,
+          "op": "call parent Class'CBS_Command:Execute'"
+        },
+        {
+          "pc": 192,
+          "op": "SetArray FoundWidgets = []"
+        },
+        {
+          "pc": 203,
+          "op": "WidgetBlueprintLibrary:GetAllWidgetsOfClass(self, FoundWidgets, WB_MainGame_C, true)"
+        },
+        {
+          "pc": 255,
+          "op": "KismetArrayLibrary:Array_Get(FoundWidgets, 0, Item) \u2014 unguarded; no Array_IsNotEmpty check"
+        },
+        {
+          "pc": 310,
+          "op": "local virtual Item.Pop Coin UI()"
+        },
+        {
+          "pc": 346,
+          "op": "KismetSystemLibrary:Delay(self, 0.5, LatentActionInfo{Linkage=SkipOffsetConst(26), Uid=1224517412, ExecutionFunction=ExecuteUbergraph_BP_ChobiCommand_AddCoinBattleWin, CallbackTarget=self})"
+        },
+        {
+          "pc": 400,
+          "op": "PopExecutionFlow -> 401"
+        },
+        {
+          "pc": 401,
+          "op": "Return"
+        },
+        {
+          "pc": 26,
+          "latent_resume": true,
+          "op": "SubsystemBlueprintLibrary:GetWorldSubsystem(self, BCS_MainGameSubsystem)"
+        },
+        {
+          "pc": 56,
+          "latent_resume": true,
+          "op": "BCS_MainGameSubsystem:CalcVictoryCoinReward() -> reward"
+        },
+        {
+          "pc": 106,
+          "latent_resume": true,
+          "op": "SubsystemBlueprintLibrary:GetGameInstanceSubsystem(self, BCS_PlayerProgressSubsystem)"
+        },
+        {
+          "pc": 136,
+          "latent_resume": true,
+          "op": "BCS_PlayerProgressSubsystem:AddCoin(reward)"
+        },
+        {
+          "pc": 177,
+          "latent_resume": true,
+          "op": "Jump(15) -> Class CBS_Command:FinishExecute @15"
+        },
+        {
+          "pc": 15,
+          "latent_resume": true,
+          "op": "call parent Class'CBS_Command:FinishExecute'"
+        },
+        {
+          "pc": 25,
+          "latent_resume": true,
+          "op": "PopExecutionFlow -> 401 Return"
+        }
+      ],
+      "summary": "Parent CBS_Command:Execute; find WB_MainGame_C widgets, take element 0 (no emptiness guard), call widget local virtual Pop Coin UI(); wait 0.5 s via KismetSystemLibrary:Delay latent continuation at bytecode offset 26; on resume compute victory coin reward from world subsystem BCS_MainGameSubsystem::CalcVictoryCoinReward(), add it through game-instance subsystem BCS_PlayerProgressSubsystem::AddCoin(reward), then call CBS_Command:FinishExecute and return.",
+      "confidence": "decoded_kismet_bytecode_exact",
+      "notes": [
+        "Ubergraph bytecode has 18 expressions; Execute has 3 (LocalFinalFunction ExecuteUbergraph(182), Return Nothing, EndOfScript).",
+        "Array_Get(FoundWidgets, 0, Item) has no guard when no WB_MainGame_C widget exists (unlike HideCoinUI / SelectGlassGuide classes which check Array_IsNotEmpty).",
+        "Delay uses Linkage=SkipOffsetConst(26) so the latent resume enters the ubergraph at offset 26; the main path pops the flow frame at 400 and returns at 401.",
+        "CBS_Command:FinishExecute is the parent completion call at the end of the resumed path; its native body was not separately reversed in p09 (see unknowns)."
+      ],
+      "evidence": "CUE4Parse 1.2.2.202612 Kismet bytecode dump of BP_ChobiCommand_AddCoinBattleWin.uasset (p54_event_bp_command_bytecode.json / work/p09/bp_cfg.txt); 18 ubergraph expressions decoded by p09."
+    }
+  },
+  "BP_ChobiCommand_HideCoinUI_C": {
+    "event_kind": "bp_hidecoinui",
+    "curated_semantics": "Parent CBS_Command:Execute; enumerate WB_MainGame_C widgets; if the array is non-empty, take element 0 and call widget local virtual Out Coin UI(); if empty skip; call CBS_Command:FinishExecute on both paths and return.",
+    "bp_resolved": {
+      "package_short": "BP_ChobiCommand_HideCoinUI",
+      "entry_offset": 279,
+      "functions": [
+        "Execute",
+        "ExecuteUbergraph_BP_ChobiCommand_HideCoinUI"
+      ],
+      "parent_execute_call": "Class'CBS_Command:Execute'",
+      "finish_call": "Class'CBS_Command:FinishExecute'",
+      "steps": [
+        {
+          "pc": 279,
+          "op": "Jump(264)"
+        },
+        {
+          "pc": 264,
+          "op": "call parent Class'CBS_Command:Execute'"
+        },
+        {
+          "pc": 274,
+          "op": "Jump(25)"
+        },
+        {
+          "pc": 25,
+          "op": "SetArray FoundWidgets = []"
+        },
+        {
+          "pc": 36,
+          "op": "WidgetBlueprintLibrary:GetAllWidgetsOfClass(self, FoundWidgets, WB_MainGame_C, true)"
+        },
+        {
+          "pc": 88,
+          "op": "Array_IsNotEmpty(FoundWidgets) -> bool"
+        },
+        {
+          "pc": 139,
+          "op": "JumpIfNot(249, IsNotEmpty)"
+        },
+        {
+          "pc": 153,
+          "op": "Array_Get(FoundWidgets, 0, Item)"
+        },
+        {
+          "pc": 208,
+          "op": "local virtual Item.Out Coin UI()"
+        },
+        {
+          "pc": 244,
+          "op": "Jump(10)"
+        },
+        {
+          "pc": 10,
+          "op": "call parent Class'CBS_Command:FinishExecute'"
+        },
+        {
+          "pc": 259,
+          "op": "Jump(284) -> Return"
+        },
+        {
+          "pc": 249,
+          "op": "empty path: call parent Class'CBS_Command:FinishExecute'"
+        },
+        {
+          "pc": 284,
+          "op": "Return"
+        }
+      ],
+      "summary": "Parent CBS_Command:Execute; enumerate WB_MainGame_C widgets; if the array is non-empty, take element 0 and call widget local virtual Out Coin UI(); if empty skip; call CBS_Command:FinishExecute on both paths and return.",
+      "confidence": "decoded_kismet_bytecode_exact",
+      "notes": [
+        "Ubergraph bytecode has 17 expressions; Execute has 3 (LocalFinalFunction ExecuteUbergraph(279)).",
+        "Guarded by KismetArrayLibrary:Array_IsNotEmpty before Array_Get.",
+        "Both non-empty (pc 244->10) and empty (pc 139->249) paths converge on CBS_Command:FinishExecute."
+      ],
+      "evidence": "CUE4Parse Kismet bytecode dump of BP_ChobiCommand_HideCoinUI.uasset; 17 ubergraph expressions decoded by p09."
+    }
+  }
+}

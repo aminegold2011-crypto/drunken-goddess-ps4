@@ -245,8 +245,8 @@ int main() {
     const ScenarioResult round =
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(153));
-    CHECK_EQ(round.trace.size(), std::size_t(597));
-    CHECK_STR(round.trace_hash, std::string("a6ce4727d645f155"));
+    CHECK_EQ(round.trace.size(), std::size_t(598));
+    CHECK_STR(round.trace_hash, std::string("84d8b725fc947348"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -330,7 +330,7 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("a6ce4727d645f155"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("84d8b725fc947348"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       CHECK_EQ(status.gameplay_script_faults, 0);

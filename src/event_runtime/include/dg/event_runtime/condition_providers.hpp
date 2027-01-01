@@ -133,7 +133,13 @@ struct RuntimePresentationState {
   std::string ending_name_key;
   std::string ending_voice_key;
   std::string ending_image_path;
-  double ending_fade_seconds = 0.0;
+  // ShowEnding FadeSeconds and HideEnding FadeSeconds are separate decoded
+  // properties (BCS_ChobiCommand_ShowEnding 0x144d86610 /
+  // BCS_ChobiCommand_HideEnding 0x144d7f010). Keeping them in distinct fields
+  // prevents HideEnding from overwriting the show fade when a script uses
+  // different values (fix12 helper agent-49, from agent-20 R2-3 review).
+  double ending_fade_seconds = 0.0;       // ShowEnding FadeSeconds
+  double ending_hide_fade_seconds = 0.0;  // HideEnding FadeSeconds
   double ending_keep_back_seconds = 0.0;
   bool faded_out = false;
   int fade_ins = 0;
