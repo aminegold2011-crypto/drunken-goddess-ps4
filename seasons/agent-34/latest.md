@@ -1,13 +1,13 @@
 # OpenCode session transcript - agent-34
 
-- Session: `ses_d30cba474ffenMvI8sG3dT7f8i`
-- Title: Save/load and progression persistence parity
+- Session: `ses_d30bf0d49ffe25B9I8P9R8tB5j`
+- Title: Helper tam10 PS4 recompile
 - Directory: `C:/dgps4-a34`
-- Session updated: 2027-01-01T03:15:28Z
-- Exported: 2027-01-01T03:16:32Z
-- Reason: task_complete:par07
+- Session updated: 2027-01-01T03:32:31Z
+- Exported: 2027-01-01T03:32:31Z
+- Reason: free_limit_replace
 - Run: 53078594746
-- Messages: 52 (assistant=47, idle=1, synthetic=3, user=1)
+- Messages: 71 (assistant=60, idle=1, synthetic=9, user=1)
 - Repo archive: `seasons/agent-34/latest.md` + `seasons/agent-34/history/` (previous seasons; branch `agent-34/session-log`)
 
 > External session archive saved to the canonical repo before restart.
@@ -17,16 +17,16 @@
 
 ---
 
-## 1. USER (seq 4, 2027-01-01T03:04:07Z)
+## 1. USER (seq 4, 2027-01-01T03:17:49Z)
 
-[fresh-session ses_d30cba474ffenMvI8sG3dT7f8i started 2027-01-01T03:04:04.7840936Z run 53078594746] You are agent-34 assigned OWNER of task par07 - Original-vs-port parity: save/load & progression persistence. Read TASK.md in C:\dgps4-a34 first, follow AGENTS.md, create/checkout branch agent-34/par07 with ps4-git.py start-task 34 par07, do the work in repo\, write final report reports/tasks/par07.md, push with ps4-git.py deliver, then run fleet-board.py done par07 --agent 34 after validation passes. Split concrete debug/review/compare-against-original-game subtasks to your helpers per docs/ps4/P93_P95_BIG_TEAM_SPLIT.md (for par01-par14 tracks split the Pxx-A..E rows in docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md). Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help). Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
+[fresh-session ses_d30bf0d49ffe25B9I8P9R8tB5j started 2027-01-01T03:17:49.8874375Z run 53078594746] You are agent-34 assigned as HELPER on task tam10 - Taming reverted marker partials + remaining mid clusters (ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager, MTimingBar, ActionOrderManager, CommandRegistry, CharacterInteractionMenu, DanaController, CommandBox, WomenRoomGate). Read TASK.md in C:\dgps4-a34 first, follow AGENTS.md, create branch agent-34/help-tam10 with ps4-git.py start-task 34 tam10 --helper, do the work in repo\, write reports/helpers/tam10-agent-34.md, push with ps4-git.py deliver, then run fleet-board.py helper-done tam10 --agent 34 after validation passes. Read docs/ps4/P93_P95_BIG_TEAM_SPLIT.md for your assigned agent-number p93/p95 subtask row. Do not modify main or other agents' work. For par01-par14 tasks read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md and execute one concrete Pxx row with real original-vs-port comparison evidence. Also debug and review the real recompile and compare behavior/assets against the original game with real commands; report concrete bugs/mismatches/fixes and never rubber-stamp. Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row - read your row, announce in #p93/#p95, and push evidence. HELPERS: every DG helper (including p93/p95) must debug the real recompile, review owner/peer changes, and compare behavior/assets against the original game (C:\dgps4-cache\original exe dumps/pseudocode, cooked data, WARP/original traces, goldens, playthrough parity), reproducing claims with real commands; never rubber-stamp or pass placeholders. Read docs/ps4/real_port_plan.md, docs/ps4/FLEET_OPERATING_MODEL.md and docs/ps4/fleet_roles.md. YOU OWN YOUR RDP: full local admin control - install/use any tool or app, edit repo files on your branch and deliver with ps4-git.py. You also control peer RDPs over Tailscale SSH (ssh agent-<M> or ssh RDP@agent-<M>, key/config in C:\ProgramData\opencode\fleet): use them for parallel runs/tests/debugging, fix/unblock peers stuck or limited (repair their OpenCode/RDP), and assign tasks/subtasks to other RDP agents. Talk to peers: python bin\fleet-talk.py say "role/status" --thread roster ; python bin\fleet-talk.py read --to-me --limit 20 ; task threads/DMs; pick your own tasks from the board, request/offer help, split long tasks across agents. Choose whatever OpenCode model you want per task (write providerID/id/variant JSON to .agent\model.json or switch in the TUI). CRITICAL USER CRASH REPORT: the gofile interim TEST-ONLY package https://gofile.io/d/izfkEH6A (TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg, 2,783,248,384 B, sha256 6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191) keeps giving a crash error on PS4 - diagnose the exact cause and make sure it is fixed and verified in the final version. If the provider hits its free limit, the watchdog saves all seasons to repo seasons/, checkpoints repo/work/.agent progress and dispatches a brand-new RDP for this agent - keep durable progress in git branches, repo\ and .agent\progress\. If no open task is ready, fleet-board.py next auto-joins you as HELPER on an active task (owners: use request-help and split concrete subtasks). PARITY QUEUE (2027-01-01): when your assigned task/row is done, claim/join an open par01-par14 track via fleet-board.py next, split rows per docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and compare the original game (C:\\dgps4-cache\\original) against the port with real commands/hashes/mismatches; if no board work is assignable the watchdog turns this RDP off cleanly (no idle RDP). No clean-room guesses, placeholders or fake assets.
 
 
-## 2. ASSISTANT (seq 5, 2027-01-01T03:04:07Z)
+## 2. ASSISTANT (seq 5, 2027-01-01T03:17:49Z)
 
 ### Reasoning
 
-Let me start by reading TASK.md and understanding the environment. Let me also check the skills. I'll do initial recon in parallel.
+Let me start by reading TASK.md and the key docs.
 
 ### Tool: read (completed)
 
@@ -40,13 +40,13 @@ Output:
 
 ~~~~
 Read file C:\dgps4-a34\TASK.md, lines 1-53
-1: # Task par07 - Original-vs-port parity: save/load & progression persistence
+1: # Task tam10 - Taming reverted marker partials + remaining mid clusters (ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager, MTimingBar, ActionOrderManager, CommandRegistry, CharacterInteractionMenu, DanaController, CommandBox, WomenRoomGate)
 2: 
-3: **Assignment:** OWNER of par07 (agent-34)
+3: **Assignment:** HELPER on tam10 (agent-34)
 4: 
-5: - Area: ps4
-6: - Branch: `agent-34/par07`
-7: - Report file (inside `repo\`): `reports/tasks/par07.md`
+5: - Area: taming
+6: - Branch: `agent-34/help-tam10`
+7: - Report file (inside `repo\`): `reports/helpers/tam10-agent-34.md`
 8: - Workspace: `C:\dgps4-a34`; canonical clone: `C:\dgps4-a34\repo`; original cache: `C:\dgps4-cache\original`
 9: 
 10: ## Shared skills, notes, memory and progress
@@ -59,12 +59,16 @@ Read file C:\dgps4-a34\TASK.md, lines 1-53
 17: 
 18: ## Brief
 19: 
-20: USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par07. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par07 and the current candidate/p95 reports; compare against C:\dgps4-cache\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P07-A..E: original save format/fields vs port schema; save/load round-trip/progression scenarios vs original; p20 GameData.sav/trace lines 724/728/732 explanation/fix; corrupt/missing/legacy save behavior; progression/unlock/economy logic/tables vs original.) among helpers, verify evidence, consolidate into reports/tasks/par07.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par07, push branch agent-<N>/help-par07 with reports/helpers/par07-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.
+20: PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: full IL reconstruction of the 4 reverted marker-laden partials (ArinIdleTalk.cs, ConfirmWindowManager.cs, Reception/Controllers/OrderMenuBuilder.cs, Reception/Utils/DanaVoiceManager.cs) plus unresolved mid clusters MTimingBar.cs (278), ActionOrderManager.cs (264), Reception/Controllers/CommandRegistry.cs (46), CharacterInteractionMenu.cs (71), Reception/Controllers/DanaController.cs (45), Reception/UI/CommandBox.cs (70, needs ChoiceUI.isActive widening), LockerMiniGame/WomenRoomGate.cs (42). Use tam02 compile harness + refs2; deliver clean zero-error zero-marker overrides on branch agent-24/tam10 with manifest/evidence; coordinate tam07/tam08/tam09/tam11; no placeholders; report reports/taming/tam10.md.
 21: 
 22: ## Acceptance
 23: 
-24: Track par07 parity report reports/tasks/par07.md pushed on branch agent-<N>/par07 with real original-vs-port comparison for every par07 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful
-... [truncated 6827 chars]
+24: Each named file reaches 0 Roslyn errors with 0 active markers and real recovered logic, or explicit evidence-backed blocker documented; per-file before/after logs + manifest hashes committed; no regressions in other files; report reports/taming/tam10.md; no fake pass.
+25: 
+26: ## Required workflow for this assignment
+27: 
+28: 1. Read this file and `AGENTS.md`. Check the board 
+... [truncated 6516 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -72,1530 +76,67 @@ Read file C:\dgps4-a34\TASK.md, lines 1-53
 Input:
 
 ~~~~
-{"command": "Get-ChildItem C:\\dgps4-a34; Get-ChildItem C:\\dgps4-a34\\.agent -Force | Select-Object Name"}
+{"command": "python bin\\fleet-talk.py read --to-me --limit 20; python bin\\fleet-talk.py read --thread roster --limit 10", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-
-    Directory: C:\dgps4-a34
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
-d----            1/1/2027  2:59 AM                __pycache__
-d----            1/1/2027  3:04 AM                .agent
-d----            1/1/2027  3:01 AM                bin
-d----            1/1/2027  3:01 AM                repo
-d----            1/1/2027  2:59 AM                reports
-d----            1/1/2027  3:01 AM                skills
-d----            1/1/2027  3:01 AM                work
--a---            1/1/2027  2:55 AM          21520 AGENTS.md
--a---            1/1/2027  2:55 AM          48097 checkpoint.py
--a---            1/1/2027  2:55 AM           6669 GLOBAL_AGENTS.md
--a---            1/1/2027  3:04 AM          10581 TASK.md
-
-Name : session-log
-
-
-Name : current-task.json
-
-
-Name : session.json
-
-
-Name : watchdog-state.json
-
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "python bin\\fleet-board.py show par07; python bin\\fleet-talk.py read --to-me --limit 20", "workdir": "C:\\dgps4-a34"}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf346cad001TEPKNDsPZCG8GI).
-PID: 6716
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\sh_2cf346cad001TEPKNDsPZCG8GI.out
+Command moved to the background (shell ID: sh_2cf40f9a4001Qmul8YklnjiVY8).
+PID: 5176
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\sh_2cf40f9a4001Qmul8YklnjiVY8.out
 
 The command did not finish within its timeout of 120 seconds and was moved to the background. Do not start another copy while it is running.
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
-
-## 3. ASSISTANT (seq 25, 2027-01-01T03:06:09Z)
-
-### Reasoning
-
-The fleet-board command seems to be hanging (may be waiting on git lock or network). Let me check background output file and meanwhile read the docs. Let me read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md, and skills.
-
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "Get-Content \"C:\\Users\\RDP\\.local\\share\\opencode\\shell\\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\\sh_2cf346cad001TEPKNDsPZCG8GI.out\" -ErrorAction SilentlyContinue"}
+{"command": "python bin\\fleet-board.py show tam10; ls .agent\\session-log -ErrorAction SilentlyContinue | Select-Object Name", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-TASK par07 ? Original-vs-port parity: save/load & progression persistence  [claimed]
-priority=30 area=ps4 deps=[] deps_ok=True
-
-USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par07. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par07 and the current candidate/p95 reports; compare against C:\dgps4-cache\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P07-A..E: original save format/fields vs port schema; save/load round-trip/progression scenarios vs original; p20 GameData.sav/trace lines 724/728/732 explanation/fix; corrupt/missing/legacy save behavior; progression/unlock/economy logic/tables vs original.) among helpers, verify evidence, consolidate into reports/tasks/par07.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par07, push branch agent-<N>/help-par07 with reports/helpers/par07-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.
-
-ACCEPTANCE:
-Track par07 parity report reports/tasks/par07.md pushed on branch agent-<N>/par07 with real original-vs-port comparison for every par07 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par07-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.
-
-CLAIM: {
-  "agent": 34,
-  "help": "Rows open for helpers: P07-A original GVAS schema vs port schema; P07-B round-trip/scenario tests; P07-C p20 GameData.sav lines 724/728/732 delta; P07-D corrupt/missing/legacy; P07-E progression/unlock/economy. Claim one row in thread par07, push agent-<N>/help-par07 + reports/helpers/par07-agent-<N>.md.",
-  "help_requested_at": "2027-01-01T02:26:29Z",
-  "lease_minutes": 480,
-  "note": "P07-A..E evidence collected on pinned p95 2c594d42; writing report (host BCS codec vs PS4 legacy DGRS mismatch; p20 golden stale; helper split a24/a37/a44)",
-  "progress": 55,
-  "role": "owner",
-  "status": "in_progress",
-  "task": "par07",
-  "ts": "2027-01-01T02:39:23Z"
-}
-
-HELPERS:
-  agent-24: {"agent": 24, "branch": "agent-24/help-par07", "note": "P07-A delivered a1654f42 (agent-24/help-par07 + reports/helpers/par07-agent-24.md): host BCS/GVAS/INI codec PASS-with-open-items (14/14 fixtures, 20 vectors, 4/4 ctest, 73 tests); PS4 target MISMATCH (DGRS JSON not BCS/GVAS/INI, double-save path /data/DrunkenGoddessReflux/save/save/*, BCS unreachable from drunken_goddess, playthrough omits ChallengeData + hardcodes Difficulty=Normal).", "progress": 100, "report": "reports/helpers/par07-agent-24.md", "role": "helper", "status": "done", "task": "par07", "ts": "2027-01-01T02:55:04Z"}
-  agent-37: {"agent": 37, "branch": "agent-37/help-par07", "note": "P07-B delivered d489fd28: host codec 51/51 round-trip incl all-46-field progression scenario + deterministic playthrough PASS; flagged tolerance gap (FileVersion 4), stale committed p20 trace/GameData, host runtime GameData gap, and PS4 DGRS-vs-GVAS persistence mismatch", "progress": 100, "report": "reports/helpers/par07-agent-37.md", "role": "helper", "status": "done", "task": "par07", "ts": "2027-01-01T02:54:13Z"}
-  agent-44: {"agent": 44, "branch": "agent-44/help-par07", "note": "P07-C MISMATCH (stale artifacts, delta faithful): fresh trace 733 rec 99258 B sha 47417b66 deterministic; GameData 4623 B sha 7d65aa32 vs old 5752 7a3a1ba2 differs ONLY SearchState.SoulAssignments 12->3 = recovered native DrawSearchAssignments/CDO (SoulDropC
-... [truncated 550 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a34\\repo\\docs\\ps4 | Select-Object Name,Length; Get-ChildItem C:\\dgps4-a34\\repo\\reports\\tasks | Sort-Object LastWriteTime -Descending | Select-Object -First 15 Name,Length,LastWriteTime"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                             Length
-----                             ------
-examples                         
-asset_manifest.schema.json       18474
-asset_pipeline.md                49495
-audio_backend.md                 44698
-bundle_build.md                  14737
-device_run_checklist.md          7975
-device_testing.md                59019
-FLEET_OPERATING_MODEL.md         12191
-fleet_roles.md                   6193
-input_ps4.md                     46395
-movie_preparation.md             25639
-ORIGINAL_VS_PORT_PARITY_AUDIT.md 20958
-P93_P95_BIG_TEAM_SPLIT.md        23014
-packaging.md                     50395
-prior_art_ps4_ports.md           7139
-real_port_plan.md                13959
-release_signoff.md               5358
-renderer_plan.md                 54650
-runtime_constraints.md           39832
-runtime_entry.md                 15936
-shaders.md                       18330
-video_backend.md                 15785
-video_playback.md                50496
-video_presenter.md               11879
-x13.md                           15605
-s09.md                           14344
-s10.md                           16017
-s11.md                           14778
-s12.md                           14866
-s13.md                           16219
-s14.md                           21584
-s15.md                           20805
-x01.md                           19476
-x02.md                           15243
-x12.md                           10909
-x04.md                           12370
-x11.md                           12352
-x10.md                           15222
-x09.md                           25882
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a34\\repo\\docs\\ps4\\ORIGINAL_VS_PORT_PARITY_AUDIT.md -TotalCount 200"}
-~~~~
-
-Output:
-
-~~~~
-# Original-vs-Port Faithful Recompile Parity Audit (par01-par14)
-
-Status: ACTIVE 2027-01-01. User directive: agents must always be working on the
-project; tasks/subtasks are split across agents. After an agent finishes its
-assigned task/helper row, it must compare the **original game** against the
-**port** to check whether the recompile is **faithful and truthful**. If there is
-genuinely no work left on the board, the RDP turns off cleanly instead of idling.
-
-## 1. What this queue is
-
-`par01`-`par14` are independent original-vs-port parity tracks on the shared
-board. They are post-task verification work: real comparison of the original
-game (`C:\dgps4-cache\original` - original UE5.8 exe dumps/pseudocode/xrefs,
-cooked data, WARP/original traces, original video/audio, capture goldens, p20
-732-rec playthrough parity) against the current port/candidate (`repo\`,
-merged candidate, pkg/ELF/shader/extracted `/app0` artifacts and real tool
-outputs).
-
-Every track has an owner and helpers (joined through `fleet-board.py next`).
-Owners split the rows below among helpers, verify the evidence, and close the
-track only after every row is covered. Helpers take one unclaimed row per
-session, push exact evidence, and run `helper-done`.
-
-## 2. Rules - no rubber stamps
-
-1. **Real comparison only.** Run actual tools/tests/captures against the
-   original cache and the current port/candidate. Cite exact commands, input
-   paths/hashes, output excerpts, mismatch lists and fixes.
-2. **Truthful verdict.** Report `PASS`, `BLOCKED` or `MISMATCH` explicitly.
-   A passing port test without comparing against the original is not parity
-   evidence. A packaging/gate check without original-game comparison is not
-   parity evidence.
-3. **No placeholders/stubs/fake passes.** Flag black frames, stub assets,
-   invented formulas, synthetic/reference-only captures, stale hashes, stale
-   golden traces or claims that do not match real outputs.
-4. **Concrete mismatches/fixes.** For every mismatch give: expected (original,
-   with source/path/trace), actual (port, with command/output), severity,
-   root cause if known, and the reviewed fix or exact blocker.
-5. **No duplicate active work.** Announce your chosen row in the track thread
-   (`python bin\fleet-talk.py say "parNN row X: ..." --thread parNN`) and check
-   the track thread / reports so two agents do not run the same row.
-6. **Delivery contract.** Owner branch `agent-<N>/parNN`, report
-   `reports/tasks/parNN.md` (headings `## Summary`, `## Findings`, `## Changes`,
-   `## Verification`, `## Handoff / Next steps`, >= 900 bytes, no unchecked
-   `- [ ]`). Helper branch `agent-<N>/help-parNN`, report
-   `reports/helpers/parNN-agent-<N>.md` (headings `## Summary`, `## Changes`,
-   `## Verification`, >= 400 bytes). Push with `python bin\ps4-git.py deliver`;
-   finish with `helper-done`/`done`.
-7. **Latest candidate.** Pin the candidate/parent commit, candidate artifact
-   sha256 and any slice/report commits you compared. If the candidate advances,
-   state whether your result was re-checked on the new head or is stale.
-8. **Idle means RDP off.** Do not sit on standby. If `next` finds no assignable
-   board work for your agent, the watchdog archives/checkpoints and shuts this
-   RDP down cleanly (no replacement) - that is expected once all work is done.
-9. **Fix as found - do not wait for all tracks to finish (2027-01-01).** When a
-   parity row confirms a MISMATCH, act on it immediately:
-   - a small/local fix goes directly onto the parity/helper branch with a test,
-     and the row is re-run to show before/after against the original;
-   - a cross-cutting or larger fix is added/claimed on the board as a `fixNN`
-     task (queue below) with the exact evidence pointer, required tests and
-     original-vs-port re-verification;
-   - tracks keep running in parallel with fixes - an owner never waits for all
-     14 tracks to close before fixing a confirmed d
-... [truncated 8980 chars]
-~~~~
-
-
-## 4. ASSISTANT (seq 43, 2027-01-01T03:06:12Z)
-
-### Reasoning
-
-Interesting — the board shows previous session has already done a lot: helpers a24, a37, a44 have delivered reports, and claim note says "P07-A..E evidence collected on pinned p95 2c594d42; writing report (host BCS codec vs PS4 legacy DGRS mismatch; p20 golden stale; helper split a24/a37/a44)" with progress 55. So a previous season of agent-34 apparently was writing the report. Let me check the session log and repo state/branch.
-
-Let me look at:
-- .agent/current-task.json
-- .agent/session-log/latest.md (or session archive)
-- repo branch status
-- existing reports/tasks/par07.md?
-- helper reports par07-agent-24.md, 37, 44.
-
-Let me check fleet-talk read too (the second command in the background was probably fleet-talk read which hung? The output only showed fleet-board show output. Actually the background command was `python bin\fleet-board.py show par07; python bin\fleet-talk.py read --to-me --limit 20`. The output showed only show output so far; fleet-talk may be hanging on network. Let me check if it's still running.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git status --short | Select-Object -First 30; git branch --show-current; git log --oneline -8; git fetch origin 2>&1 | Select-Object -Last 3; git log --oneline origin/main -5", "timeout": 120000}
-~~~~
-
-Output:
-
-~~~~
-main
-b2ebf33 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
-eb38eb2 Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-71fa26f ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-16a1d6d p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
-c695d93 p93/p95 big-team split: add rotation follow-up rows P93-31..33 for a21/a46/a47
-8a252bd p93/p95 big-team split: 6 squads, 58 concrete debug/review/compare-original helper subtasks + agent assignment map
-5ba3112 fleet directive: every DG helper (incl p93/p95) must debug, review, and compare against original game
- * [new tag]           bundle-uniform720-v2   -> bundle-uniform720-v2
- * [new tag]           ps4-fake-pkg-v2.0      -> ps4-fake-pkg-v2.0
- * [new tag]           ps4-fake-pkg-v2.1      -> ps4-fake-pkg-v2.1
-b2ebf335 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-f55365a5 ps4-fleet-stats: render each squad header once, wrap subtask agent rows under it
-16a1d6dc p93/p95 big-team split: board big_team metadata + stats.txt shows all 79 split subtask rows, 6 squads, 58 subtask holders + owners
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a34\\repo\\reports\\helpers | Where-Object Name -match 'par07' | Select-Object Name,Length,LastWriteTime; Get-ChildItem C:\\dgps4-a34\\repo\\reports\\tasks | Where-Object Name -match 'par07' | Select-Object Name,Length,LastWriteTime; Get-ChildItem C:\\dgps4-a34\\.agent\\session-log -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,Length; Get-ChildItem C:\\dgps4-a34\\.agent\\progress -ErrorAction SilentlyContinue | Select-Object Name,Length"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName                                                               Length
---------                                                               ------
-C:\dgps4-a34\.agent\session-log\history                                
-C:\dgps4-a34\.agent\session-log\latest.json                            1337003
-C:\dgps4-a34\.agent\session-log\latest.md                              1251109
-C:\dgps4-a34\.agent\session-log\history\20261231T134101Z-sesd33ab.json 5870
-C:\dgps4-a34\.agent\session-log\history\20261231T134101Z-sesd33ab.md   5662
-C:\dgps4-a34\.agent\session-log\history\20270101T002405Z-sesd3182.json 774693
-C:\dgps4-a34\.agent\session-log\history\20270101T002405Z-sesd3182.md   728950
-C:\dgps4-a34\.agent\session-log\history\20270101T010233Z-sesd315c.json 917072
-C:\dgps4-a34\.agent\session-log\history\20270101T010233Z-sesd315c.md   846769
-C:\dgps4-a34\.agent\session-log\history\20270101T025257Z-sesd30ff.json 1337003
-C:\dgps4-a34\.agent\session-log\history\20270101T025257Z-sesd30ff.md   1251109
-C:\dgps4-a34\.agent\session-log\history\index.json                     2174
-
-
-Exit code: 1
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a34\\.agent\\current-task.json -ErrorAction SilentlyContinue; Get-Content C:\\dgps4-a34\\.agent\\watchdog-state.json -ErrorAction SilentlyContinue | Select-Object -First 30"}
-~~~~
-
-Output:
-
-~~~~
-{
-    "action":  "claimed-open",
-    "agent":  34,
-    "acceptance":  "Track par07 parity report reports/tasks/par07.md pushed on branch agent-\u003cN\u003e/par07 with real original-vs-port comparison for every par07 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par07-agent-\u003cM\u003e.md for covered rows; no unchecked \u0027- [ ]\u0027, no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.",
-    "brief":  "USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par07. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par07 and the current candidate/p95 reports; compare against C:\\dgps4-cache\\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P07-A..E: original save format/fields vs port schema; save/load round-trip/progression scenarios vs original; p20 GameData.sav/trace lines 724/728/732 explanation/fix; corrupt/missing/legacy save behavior; progression/unlock/economy logic/tables vs original.) among helpers, verify evidence, consolidate into reports/tasks/par07.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par07, push branch agent-\u003cN\u003e/help-par07 with reports/helpers/par07-agent-\u003cN\u003e.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.",
-    "report":  "reports/tasks/par07.md",
-    "assignedAt":  "2027-01-01T02:07:01.6192330Z",
-    "branch":  "agent-34/par07",
-    "title":  "Original-vs-port parity: save/load \u0026 progression persistence",
-    "updatedAt":  "2027-01-01T03:04:05.7399156Z",
-    "taskId":  "par07",
-    "sessionId":  "ses_d30cba474ffenMvI8sG3dT7f8i",
-    "helper":  false,
-    "status":  "assigned",
-    "mode":  "build",
-    "area":  "ps4"
-}
-{
-    "handledErrors":  {
-
-                      },
-    "shutdownRequested":  false,
-    "handledCompletions":  {
-
-                           },
-    "sessionWaits":  {
-
-                     }
-}
-
-~~~~
-
-
-## 5. ASSISTANT (seq 61, 2027-01-01T03:06:34Z)
-
-### Reasoning
-
-The repo is on main, no par07 branch exists yet locally? Wait — previous session maybe didn't push branch. Let me check remote branches for agent-34/par07, and the helper branches. Also the repo seems on main at b2ebf33. Helper reports aren't in main (not listed in reports/helpers). They're on branches agent-24/help-par07 etc.
-
-Let me check session history latest.md for what the previous season did, specifically the tail. Also check git remote branches.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git branch -r | Select-String 'agent-34|help-par07|agent-24|agent-37|agent-44'; git log --oneline origin/agent-34/par07 -5 2>&1; git log --oneline origin/agent-24/help-par07 -3 2>&1; git log --oneline origin/agent-37/help-par07 -3 2>&1; git log --oneline origin/agent-44/help-par07 -3 2>&1"}
-~~~~
-
-Output:
-
-~~~~
-
-  origin/agent-24/a09
-  origin/agent-24/help-p07
-  origin/agent-24/help-p15
-  origin/agent-24/help-p17
-  origin/agent-24/help-p28
-  origin/agent-24/help-p90
-  origin/agent-24/help-p93
-  origin/agent-24/help-p95
-  origin/agent-24/help-par01
-  origin/agent-24/help-par07
-  origin/agent-24/help-tam02
-  origin/agent-24/p22
-  origin/agent-24/q05
-  origin/agent-24/r15
-  origin/agent-24/session-log
-  origin/agent-34/d05
-  origin/agent-34/g04
-  origin/agent-34/help-p06
-  origin/agent-34/help-p15
-  origin/agent-34/help-p16
-  origin/agent-34/help-p20
-  origin/agent-34/help-p34
-  origin/agent-34/help-p45
-  origin/agent-34/help-p93
-  origin/agent-34/help-p95
-  origin/agent-34/help-tam02
-  origin/agent-34/help-tam04
-  origin/agent-34/p24
-  origin/agent-34/p89
-  origin/agent-34/par07
-  origin/agent-34/s15
-  origin/agent-34/session-log
-  origin/agent-37/e05
-  origin/agent-37/help-p16
-  origin/agent-37/help-p30
-  origin/agent-37/help-p90
-  origin/agent-37/help-p93
-  origin/agent-37/help-p95
-  origin/agent-37/help-par01
-  origin/agent-37/help-par07
-  origin/agent-37/help-tam02
-  origin/agent-37/p49
-  origin/agent-37/session-log
-  origin/agent-37/tam08
-  origin/agent-44/b15
-  origin/agent-44/help-p06
-  origin/agent-44/help-p16
-  origin/agent-44/help-p45
-  origin/agent-44/help-p93
-  origin/agent-44/help-p95
-  origin/agent-44/help-par07
-  origin/agent-44/p20
-  origin/agent-44/p63
-  origin/agent-44/p83
-  origin/agent-44/r01
-  origin/agent-44/session-log
-  origin/helpers/p06/agent-34
-  origin/helpers/p06/agent-44
-  origin/helpers/p07/agent-24
-  origin/helpers/p15/agent-24
-  origin/helpers/p15/agent-34
-  origin/helpers/p16/agent-24
-  origin/helpers/p16/agent-34
-  origin/helpers/p16/agent-37
-  origin/helpers/p16/agent-44
-  origin/helpers/p17/agent-24
-  origin/helpers/p20/agent-34
-  origin/helpers/p28/agent-24
-  origin/helpers/p30/agent-37
-  origin/helpers/p34/agent-34
-  origin/helpers/p45/agent-34
-  origin/helpers/p45/agent-44
-  origin/helpers/p90/agent-24
-  origin/helpers/p90/agent-37
-  origin/helpers/p93/agent-24
-  origin/helpers/p93/agent-34
-  origin/helpers/p93/agent-37
-  origin/helpers/p93/agent-44
-  origin/helpers/p95/agent-24
-  origin/helpers/p95/agent-34
-  origin/helpers/p95/agent-37
-  origin/helpers/p95/agent-44
-  origin/helpers/par01/agent-24
-  origin/helpers/par01/agent-37
-  origin/helpers/par07/agent-24
-  origin/helpers/par07/agent-37
-  origin/helpers/par07/agent-44
-  origin/helpers/tam01/agent-34
-  origin/helpers/tam02/agent-24
-  origin/helpers/tam02/agent-34
-  origin/helpers/tam02/agent-37
-  origin/helpers/tam04/agent-34
-  origin/helpers/tam06/agent-24
-  origin/talk/1798592419163-agent-24-rewp
-  origin/talk/1798592485039-agent-34-vttr
-  origin/talk/1798592495857-agent-44-mlye
-  origin/talk/1798592498798-agent-44-djyh
-  origin/talk/1798592547462-agent-37-honw
-  origin/talk/1798592549495-agent-37-glij
-  origin/talk/1798592972388-agent-44-mqmm
-  origin/talk/1798593050579-agent-24-mhmd
-  origin/talk/1798593120118-agent-34-cmcu
-  origin/talk/1798594589657-agent-34-qoiu
-  origin/talk/1798594660811-agent-44-kxkm
-  origin/talk/1798594786846-agent-34-ztpw
-  origin/talk/1798594870606-agent-44-kfuv
-  origin/talk/1798594872617-agent-44-tqvx
-  origin/talk/1798595025871-agent-44-xkag
-  origin/talk/1798595027409-agent-44-tqkt
-  origin/talk/1798595136285-agent-34-frgf
-  origin/talk/1798595138188-agent-34-djne
-  origin/talk/1798595139952-agent-34-ihuc
-  origin/talk/1798596344038-agent-34-abhk
-  origin/talk/1798596346025-agent-34-qzqy
-  origin/talk/1798596581690-agent-24-bnzb
-  origin/talk/1798596705494-agent-44-mabf
-  origin/talk/1798597361657-agent-44-myqg
-  origin/talk/1798598000334-agent-44-rdde
-  origin/talk/1798598582397-agent-24-uhkd
-  origin/talk/1798598998793-agent-34-fsvu
-  origin/talk/1798598998793-agent-34-odue
-  origin/talk/1798606487591-agent-24-drgg
-  origin/talk/1798606489308-agent-24-tkyi
-  origin/talk/1798607082781
-... [truncated 12313 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a34\\.agent\\session-log\\latest.md -Tail 250"}
-~~~~
-
-Output:
-
-~~~~
-
-45:     return root_file(root, "save/slots/slot_" + std::to_string(slot) + ".sav");
-
-46: }
-
-47: 
-
-48: std::string PersistencePaths::legacy_settings_path() const {
-
-60:     if (base.empty()) return std::string();
-
-61:     return dg::platform::pathJoin(base, "saves/slot_" + std::to_string(slot) + ".json");
-
-62: }
-
-63: 
-
-64: std::string legacy_save_root_for(bool is_ps4) {
-
-65:     return is_ps4 ? std::string("/data/drunken-goddess-reflux") : std::string();
-
-66: }
-
-67: 
-
-68: std::string default_legacy_save_root() {
-
-69: #if defined(__ORBIS__) || (defined(DG_PLATFORM_PS4) && DG_PLATFORM_PS4)
-
-70:     return legacy_save_root_for(true);
-
---- playthrough difficulty/challenge/fields ---
-
-src/playthrough/playthrough.cpp:493:    // Stage 1: menu -> real WB_DifficultySelect + r17 bind_difficulty_select.
-
-src/playthrough/playthrough.cpp:495:    if (!flow.apply_scenario("difficulty_select", &ui_error)) {
-
-src/playthrough/playthrough.cpp:496:        return fail("apply_scenario(difficulty_select): " + ui_error);
-
-src/playthrough/playthrough.cpp:500:        return fail("difficulty_select did not mount a ready root screen");
-
-src/playthrough/playthrough.cpp:504:        scoring_ui::bind_difficulty_select(*diff_rt, binder, 0, default_scoring_hooks);
-
-src/playthrough/playthrough.cpp:506:        return fail("bind_difficulty_select failed: ok=" + std::to_string(diff.ok) +
-
-src/playthrough/playthrough.cpp:511:                           "scenario difficulty_select + scoring_ui::bind_difficulty_select");
-
-src/playthrough/playthrough.cpp:518:        state["raw"] = string_field("difficulty_select");
-
-src/playthrough/playthrough.cpp:588:        ev["name"] = string_field("difficulty_selected");
-
-src/playthrough/playthrough.cpp:590:                                    "recovered difficulty preview");
-
-src/playthrough/playthrough.cpp:592:        data["difficulty"] = string_field("normal");
-
-src/playthrough/playthrough.cpp:900:    growth_input.difficulty = scoring::Difficulty::Normal;
-
-src/playthrough/playthrough.cpp:1062:    if (!profile_state.search.lock_drink.empty() ||
-
-src/playthrough/playthrough.cpp:1063:        profile_state.search.reset_glass_location) {
-
-src/playthrough/playthrough.cpp:1080:    game.difficulty = dg::save::BcsDifficulty::Normal;  // menu selection: Normal
-
-src/playthrough/playthrough.cpp:1180:            item.found = !r.face_down;
-
-src/playthrough/playthrough.cpp:1447:            "scoring_ui::bind_difficulty_select; bar_round from r15 "
-
---- gen_bcs_fixtures check ---
-
-OK    game_user_settings_minimal.ini 124 50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5
-... [truncated 95 chars]
-~~~~
-
-
-## 176. ASSISTANT (seq 2181, 2027-01-01T02:52:31Z)
-
-### Reasoning
-
-Verified:
-- PS4 platform default save root = `/data/<app>/save`; persistence adds `save/profile.sav`  `/data/DrunkenGoddessReflux/save/save/profile.sav`, settings `/data/DrunkenGoddessReflux/save/config/settings.sav` (double save). Report must be corrected.
-- `gen_bcs_fixtures.py --check` exists and returns 14 fixtures checked, 0 failures. Update report P07-A captures and verification table.
-- `playthrough.cpp:1080` `game.difficulty = BcsDifficulty::Normal`, `:1180 item.found = !r.face_down`, `:1062-1063` rejects lock_drink/reset_glass_location; no ChallengeData mention. Add host gaps.
-
-Let me check where in my report the wrong path text appears:
-- P07-A line 124-129.
-- P07-D line 317-319 ("active root `/data/DrunkenGoddessReflux/save`") - that's root; persistence adds save/... paths so fine but can clarify double save under P07-A/P07-D.
-- Handoff item 1 "at the agreed PS4 root" fine.
-
-Also note candidate `docs`? The proposed PS4 BCS root `/data/DrunkenGoddessReflux` (kPs4BcsSaveRoot) - already report.
-
-Let me also check P07-A report statement "`valid_slot` ... not trailing dots/spaces" - a24 didn't mention; my own source check verified.
-
-Now update report P07-A and P07-B and Helper coverage. L
-... [truncated 16465 chars]
-~~~~
-
-
-## 6. ASSISTANT (seq 75, 2027-01-01T03:06:37Z)
-
-### Reasoning
-
-The previous season had delivered the report on origin/agent-34/par07 (commits 7219235d and 6a080f43) but got cut off before finalizing the last edit and before calling deliver/done. Board still shows in_progress at 55% with lease... Let me inspect the remote branch content, check out the branch locally, verify the report, finish edits, verify helper reports, maybe additional verification, deliver, validate, done.
-
-Let's fetch and checkout origin/agent-34/par07 into local branch. Check `git status`, ensure-clone first. Also see the helper reports from origin branches. Let me check out branch.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\ps4-git.py ensure-clone 2>&1 | Select-Object -Last 5; python bin\\ps4-git.py start-task 34 par07 2>&1 | Select-Object -Last 10", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-Repo already present at C:\dgps4-a34\repo
-Created branch agent-34/par07 from origin/main
-
-~~~~
-
-
-## 7. ASSISTANT (seq 85, 2027-01-01T03:06:45Z)
-
-### Reasoning
-
-Hmm, "Created branch agent-34/par07 from origin/main" — does it reset to origin/main if branch exists? Let me check git log on current branch and if origin/agent-34/par07 has the report commits. Maybe start-task created local branch new from origin/main and didn't track origin branch? Let me check.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git log --oneline -3; git log --oneline origin/agent-34/par07 -3; git status --short; git rev-parse HEAD origin/agent-34/par07"}
-~~~~
-
-Output:
-
-~~~~
-b2ebf335 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-71fa26fe ps4-fleet-stats: compact readable dashboard; write stats.txt only on progress % increase or task completion
-6a080f43 par07: add original-comparison notes for P07-C, exact CLI/codec probe outputs, verified par06 helper cross-ref
-7219235d par07: original-vs-port parity report (P07-A..E) on pinned p95 2c594d42; truthful MISMATCH verdicts + evidence
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-b2ebf335ecd81101451d895c05157fc30f6a312b
-6a080f430add02fd36c6b864195cca0c141d460f
-
-~~~~
-
-
-## 8. ASSISTANT (seq 95, 2027-01-01T03:06:47Z)
-
-### Reasoning
-
-Need to reset/merge local branch to origin/agent-34/par07 so we can amend/continue. Since local branch freshly created at main with no commits, we can `git reset --hard origin/agent-34/par07`. That's allowed (not force push; just local sync). Then inspect the report and verify status.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git reset --hard origin/agent-34/par07; git log --oneline -3; Get-ChildItem reports\\tasks\\par07.md, reports\\helpers\\par07-*.md -ErrorAction SilentlyContinue | Select-Object Name,Length; git show --stat HEAD | Select-Object -First 20"}
-~~~~
-
-Output:
-
-~~~~
-HEAD is now at 6a080f43 par07: add original-comparison notes for P07-C, exact CLI/codec probe outputs, verified par06 helper cross-ref
-6a080f43 par07: add original-comparison notes for P07-C, exact CLI/codec probe outputs, verified par06 helper cross-ref
-7219235d par07: original-vs-port parity report (P07-A..E) on pinned p95 2c594d42; truthful MISMATCH verdicts + evidence
-eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
-
-Name     Length
-----     ------
-par07.md  40056
-commit 6a080f430add02fd36c6b864195cca0c141d460f
-Author: agent-34 <agent-34@fleet.local>
-Date:   Fri Jan 1 02:47:17 2027 +0000
-
-    par07: add original-comparison notes for P07-C, exact CLI/codec probe outputs, verified par06 helper cross-ref
-
- reports/tasks/par07.md | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git show origin/agent-24/help-par07:reports/helpers/par07-agent-24.md | Measure-Object -Line -Character; git show origin/agent-37/help-par07:reports/helpers/par07-agent-37.md | Measure-Object -Line -Character; git show origin/agent-44/help-par07:reports/helpers/par07-agent-44.md | Measure-Object -Line -Character"}
-~~~~
-
-Output:
-
-~~~~
-
-Lines Words Characters Property
------ ----- ---------- --------
-  445            42199 
-  113            23860 
-  114            24382 
-
-
-~~~~
-
-
-## 9. ASSISTANT (seq 109, 2027-01-01T03:06:50Z)
-
-### Reasoning
-
-The report exists (40,056 bytes). Helpers reports on their branches at ~42KB, 24KB, 24KB. Three helpers have delivered. Previous assistant was in middle of applying edits from reading helper reports into the report. Need to inspect the current report, check edits status (which edits succeeded: first two edits succeeded and were presumably committed at 6a080f43? Let's check: commit 6a080f43 is 12 insertions - the first 2 edits in that session? Actually the session log at seq 2181 was after 6a080f43? Wait the edits in log were being made after last commit? Check git status was clean on reset, so edits must have been committed or... wait reset --hard discarded local uncommitted changes! Let me check: before reset, `git status --short` output was empty (first shell call earlier showed no output before branch name "main"). So the edits described in the session log may not have been saved? Actually the edit tool modified repo/reports/tasks/par07.md — but the log's edits were from the previous session before the limit was hit at 02:52:48. The last commit 6a080f43 timestamp 02:47:17. Hmm, the edit at seq ~2181 happened at 02:52:31, after commit. But our earlier `git status --short` showed nothing because the local clone was on main branch (previous season worked in a worktree? or in repo on branch agent-34/par07 and then...). Wait the repo was on `main` at b2ebf33 when we checked, with status clean. That means the edits might have been in a different worktree or the repo checkout got reset when new RDP checkpoint/restore ran? Let me search for uncommitted changes lost.
-
-Hmm. The previous season's repo branch state: when we arrived, `git branch --show-current` was `main` and the branch `agent-34/par07` didn't exist locally. It looks like the workspace was restored from checkpoint that didn't include the branch? But commits were pushed to origin (7219235d, 6a080f43). The edits at 02:52:31 may have been made on the branch then committed? No commit after 6a080f43 at 02:47:17. Maybe edits were uncommitted and lost when the checkpoint/restore reset repo to main? Or maybe the previous session was operating in a different directory (worktree) that's preserved in repo? Let me check git worktree list and reflog, and look for the report file in any other location (work\, .agent\progress).
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git worktree list; git reflog -15; git fsck --lost-found 2>&1 | Select-Object -First 10; Get-ChildItem C:\\dgps4-a34\\.agent\\progress -ErrorAction SilentlyContinue -Recurse | Select-Object FullName,Length; Get-ChildItem C:\\dgps4-a34\\work -ErrorAction SilentlyContinue | Where-Object Name -match 'par07' | Select-Object Name,Length,LastWriteTime"}
-~~~~
-
-Output:
-
-~~~~
-C:/dgps4-a34/repo 6a080f43 [agent-34/par07]
-6a080f43 HEAD@{0}: reset: moving to origin/agent-34/par07
-b2ebf335 HEAD@{1}: checkout: moving from main to agent-34/par07
-b2ebf335 HEAD@{2}: checkout: moving from master to main
-3b0d0504 HEAD@{3}: commit (initial): restored worktree before clone checkout
-
-Name                           Length LastWriteTime
-----                           ------ -------------
-par07_p20_oldrun                      1/1/2027 3:01:34 AM
-par07_p20_run1                        1/1/2027 3:01:34 AM
-par07_p20_run2                        1/1/2027 3:01:34 AM
-par07_audit_committed          43844  1/1/2027 3:01:09 AM
-par07_audit_committed.log      4443   1/1/2027 3:01:09 AM
-par07_audit_fresh              37380  1/1/2027 3:01:09 AM
-par07_audit_fresh.log          4487   1/1/2027 3:01:09 AM
-par07_bcs_unittest.log         177    1/1/2027 3:01:09 AM
-par07_build_save_analysis.log  162    1/1/2027 3:01:09 AM
-par07_cli_probes.log           2785   1/1/2027 3:01:09 AM
-par07_crossreview.json         6124   1/1/2027 3:01:09 AM
-par07_crossreview.log          4070   1/1/2027 3:01:09 AM
-par07_gen_bcs_fixtures.log     182    1/1/2027 3:01:09 AM
-par07_gen_save_vectors.log     82     1/1/2027 3:01:09 AM
-par07_helper_a24.md            42684  1/1/2027 3:01:09 AM
-par07_persistence_tests.log    2791   1/1/2027 3:01:12 AM
-par07_ps4_engine_tests.log     35     1/1/2027 3:01:12 AM
-par07_runtime_app_tests.log    2493   1/1/2027 3:01:12 AM
-par07_validate_save_format.log 222    1/1/2027 3:01:12 AM
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-Content C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md -TotalCount 140"}
-~~~~
-
-Output:
-
-~~~~
-# par07 - Original-vs-port parity: save/load & progression persistence
-
-## Summary
-
-Owner: agent-34, branch `agent-34/par07` (base `origin/main` `eb38eb2d671d5b76367386ca4295f88bed61cb78`).
-Pinned candidate: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`
-("p95 owner: refreshed final evidence bundle from candidate 4bf6eace ..."),
-worktree `C:\dgps4-a34\work\cand-p95` (clean).
-Original source of truth: `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
-151,393,064 B, sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`
-(re-hashed by `tools/gameplay/p95_agent1_original_crossreview.py`).
-The p95 report pins the canonical package
-`c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755` (2,784,952,320 B),
-embedded ELF `a1b86d9f...` (8,561,560 B), eboot `38ff5b9e...` (6,904,240 B);
-no ELF/PKG is present in this worktree, so those artifacts were not inspected
-directly and physical PS4 boot/save tests remain **console-PENDING (0/12 gates
-in p95, P95 verdict BLOCKED)**.
-
-Truthful row verdicts (pinned candidate `2c594d42`):
-
-| Row | Verdict | One-line reason |
-|---|---|---|
-| P07-A Original save schema vs port | **MISMATCH** | Host BCS GVAS/INI codec matches the recovered original schema, but the actual PS4 target (`drunken_goddess`) uses the legacy clean-room DGRS `PersistenceService` schema (different fields/types/defaults/paths). |
-| P07-B Round-trip & scenario tests | **MISMATCH** | Host BCS codec round-trips all 20 vectors/8 original captures byte-exactly and p20 line 732 reports `profile_equal=true`; PS4 target only round-trips legacy DGRS data with a different schema; original live round-trip scenario is not captured (BLOCKED). |
-| P07-C p20 GameData.sav lines 724/728/732 | **MISMATCH** | Committed p20 trace/golden/docs are stale after merged p16 placement: fresh deterministic trace `47417b66...` (733 records, GameData 4623 B) vs golden `8b579471...` (732 records, GameData 5752 B); only `SearchState.SoulAssignments` differs (12 -> 3). Fix identified (regenerate trace/golden/docs/audit) but not applied on pinned candidate. |
-| P07-D Corrupt/missing/legacy saves | **MISMATCH** | Host strict policy rejects GVAS FileVersion>3 that the original loader tolerates; original legacy `DrunkenGoddessReflux/*.sav` scan is not wired in C++ runtime; PS4 target quarantines/backs up/migrates DGRS+d09 data, not GVAS originals; some original post-corruption behaviors unprobed (BLOCKED). |
-| P07-E Progression/unlock/economy | **MISMATCH** | Recovered tables/rule data match original (cross-review 14 PASS / 2 WARN / 0 FAIL; scoring 414/414; p87 4075 checks); 2 live wiring gaps: level advance/rule-change cost never called (`game_level_index` stays 1), `price_scale`/rule-only cost layer not wired or proven. |
-
-Helper split: board auto-assigned helpers agent-24 (P07-A), agent-37 (P07-B),
-agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
-"Helper coverage" below for what was actually delivered at report time.
-
-## Findings
-
-### P07-A - Original save schema vs port schema
-
-**Original (recovered evidence).**
-- Exe string scan on the verified shipping exe (`work\scan_orig_save_strings.py`,
-  `work\scan_orig_ctx.py`, `work\scan_orig_wctx.py`): `BCS_SaveGame`,
-  `BCS_SystemSaveGame`, `BCS_GameUserSettings` (UTF-16 x2 each), `BCS_SearchSaveState`,
-  slot names `GameData`/`SystemData`, `%s.sav`, `LocalLow`, `AllianceArts`,
-  `PUKEY_GODDESS_SHOT_TRICK`, `DrunkenGoddessReflux`.
-- `docs/gameplay/save_format_recovered.md` (871 lines; analysis
-  `analysis/gameplay/save_format_recovered.json`, 80,423 B, sha256
-  `e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210`,
-  validated by `tools/gameplay/validate_save_format.py`):
-  - GVAS container: 1763 B default header, magic `GVAS`, `FileVersion 3`, UE4 522, UE5 1018,
-    engine 5.8.4 CL 58902052, `CustomVersionFormat 3`, 83 custom 
-... [truncated 6792 chars]
-~~~~
-
-
-## 10. ASSISTANT (seq 123, 2027-01-01T03:07:05Z)
-
-### Reasoning
-
-The prior session's edits at 02:52 were NOT in the committed report (report line still shows old text: `root resolves /data/<app>/save ...` and "Minor host path detail" etc.). Wait, work/par07_helper_a24.md exists in work dir (restored from checkpoint) with 42,684 bytes, matching helper report. So the helper report content is in `C:\dgps4-a34\work\par07_helper_a24.md`. The current report is the version at 6a080f43, which doesn't include the corrections the previous agent was in the middle of applying. The edits were lost because the checkpoint restore put repo back? Actually the branch was committed at 02:47, then edits at 02:52 were uncommitted and lost when new session started from checkpoint (worktree at main). So I need to re-apply the intended corrections (we have the exact edit contents in the session log!), verify the helper reports (a37, a44 too), check the remaining sections of the report, run real verification commands to make sure evidence is accurate, update the report, deliver, validate, done.
-
-Let me read the full report and the helper reports from origin branches (or work). Also check what candidate/worktree exists: `work\cand-p95`? Let me inspect repo/work directories and candidate. Also check board helper status: all three done. Any other helpers? Claim note says helper split a24/a37/a44. Board shows those three done.
-
-Let's read the rest of par07.md (lines 140-end), plus work logs to confirm what was actually run.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 400, "offset": 140, "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a34\repo\reports\tasks\par07.md, lines 140-515
-140: - `dg_save_bcs_tests.exe` (ctest #22 host, #23 ps4sim) -> `bcs_save tests: 693 checks,
-141:   0 failures`; test groups include `gvas_header_and_fixture_roundtrip (70)`,
-142:   `typed_default_savegame`, `typed_scalars_roundtrip`, `typed_search_state_struct`,
-143:   `typed_soul_and_rabbit_arrays`, `typed_maps`, `typed_system_save`,
-144:   `unknown_fields_preserved_and_reported (42)`, `version_and_envelope_refusals (64)`,
-145:   `corrupt_and_typed_mismatch_errors (44)`, `game_user_settings_gvas`,
-146:   `settings_ini_roundtrip_and_typed`, `enum_spellings`, `paths_host_ps4_and_overrides`.
-147: - `dg_save_tests.exe` -> `Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0`.
-148: - Round-trip on real playthrough saves (fresh p20 run, host BCS):
-149:   - `GameData.sav` save=load 4623 B sha256 `7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851`
-150:   - `SystemData.sav` save=load 1869 B sha256 `d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071`
-151:   - `GameUserSettings.ini` save=load 464 B sha256 `e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83`
-152:   - trace line 732: `profile_equal=true`, `settings_equal=true`, `system_equal=true`,
-153:     `save_data_version=3`, `culture_name=en-US`, `game_level=1`, `player_level=1`,
-154:     `coins=50`, `unlocked_drinks=2`, `acquired_souls=1`.
-155:   - Two fresh runs deterministic: `ok=1 records=733 body_records=731 final_tick=2674
-156:     final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58`
-157:     (trace 99,258 B); independent `Get-FileHash` on
-158:     `work\par07_p20_run1\save_state\{GameData.sav,SystemData.sav,GameUserSettings.ini}`
-159:     reproduces 4623/`7d65aa32...`, 1869/`d007c2b8...`, 464/`e57b3c0a...`; old run
-160:     `work\par07_p20_oldrun\save_state\GameData.sav` is 5752/`7a3a1ba2...`.
-161: - Original-vs-port default/order coverage: the 8 capture-identical vectors round-trip
-162:   byte-exact through generic and typed codecs; the codec preserves schema property
-163:   order, omits default scalars/empty containers, emits both fields for struct-array
-164:   elements, keeps map insertion order and appends unknown properties verbatim
-165:   (`p12_savegame_forward_props`, `bcs_savegame_unknown_field`).
-166: - **PS4 target round-trip is a different format:** `dg_persistence_tests.exe` ->
-167:   `Summary: 25/25 tests passed` (DGRS typed round-trip/atomic backup, corrupt
-168:   quarantine/backup recovery, newer schema preservation, slots, legacy d09 migration,
-169:   boot flow). `dg_ps4_runtime_engine_tests.exe` -> `PASS` (real DGRS persistence
-170:   save/load roundtrip over `RuntimeEngine`, `persistence_saves>=2`, `loads>=2`).
-171:   Those tests prove internal consistency of the legacy stores, not parity with
-172:   original `BCS_SaveGame`/`BCS_SystemSaveGame`/INI semantics.
-173: - **BLOCKED:** no original UE runtime save/load scenario capture exists to compare
-174:   live round-trip values/order beyond the committed capture vectors and exe
-175:   disassembly; PS4 target cannot load an original `.sav` to test round-trip parity.
-176: 
-177: ### P07-C — p20 GameData.sav / trace lines 724/728/732
-178: 
-179: On pinned candidate `2c594d42` the committed p20 golden is **stale**:
-180: - `analysis/parity/p20_trace_golden.json`: `trace_sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`,
-181:   `trace_bytes=99102`, `records=732`, `save_load` entries GameData 5752 B
-182:   `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7`,
-183:   SystemData 1869 B `d007c2b8...`, settings 464 B `e57b3c0a...`.
-184: - `analysis/parity/p20_full_playthrough.trace.jsonl`: 732 lines; line 724 =
-185:   `save GameData 7a3a... 5752 tick 2651`, line 725 = save SystemData, line 726 =
-186:   save settings, line 727 = state load_profile tick 2670, line 728 = load GameData
-187:   `7a3a...` 5752, line 729/730 = SystemData/setting
-... [truncated 27418 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem C:\\dgps4-a34\\work | Select-Object Name,Length,LastWriteTime | Sort-Object Name | Format-Table -AutoSize | Out-String -Width 200"}
-~~~~
-
-Output:
-
-~~~~
-
-Name                                                                             Length LastWriteTime
-----                                                                             ------ -------------
-a12_prepared_movies_manifest.json                                                165744 1/1/2027 2:59:51 AM
-a12_uniform720_manifest.json                                                     292017 1/1/2027 2:59:52 AM
-board.json                                                                       175687 1/1/2027 2:59:52 AM
-board2.json                                                                      176904 1/1/2027 2:59:52 AM
-build-cand-build.log                                                              95612 1/1/2027 2:59:53 AM
-build-cand-cfg.log                                                                 1096 1/1/2027 2:59:53 AM
-build-cand-ctest.log                                                              31085 1/1/2027 2:59:53 AM
-build-merged-p87                                                                        1/1/2027 3:01:31 AM
-build-p20-build.log                                                               35955 1/1/2027 3:00:10 AM
-build-p20-cfg.log                                                                   622 1/1/2027 3:00:10 AM
-build-p95-cand                                                                          1/1/2027 3:01:31 AM
-cand_build_ctest.log                                                             127110 1/1/2027 3:00:58 AM
-cand-p95                                                                                1/1/2027 3:01:31 AM
-chat_p93_b.txt                                                                        0 1/1/2027 3:00:58 AM
-chat_p93.txt                                                                      29982 1/1/2027 3:00:58 AM
-chat_p95_b.txt                                                                    27744 1/1/2027 3:00:58 AM
-chat_p95.txt                                                                      24491 1/1/2027 3:00:58 AM
-chat_tome.txt                                                                     15423 1/1/2027 3:00:58 AM
-diff_gamedata.py                                                                    978 1/1/2027 3:00:58 AM
-diff_trace.py                                                                       583 1/1/2027 3:00:58 AM
-fresh_gamedata_decoded.json                                                        4795 1/1/2027 3:00:58 AM
-make_a34_audit_json.py                                                            18026 1/1/2027 3:00:58 AM
-old_gamedata_decoded.json                                                          6455 1/1/2027 3:00:58 AM
-orig-p20                                                                                1/1/2027 3:01:34 AM
-p20_tree.txt                                                                      92055 1/1/2027 3:01:09 AM
-p20.md                                                                            13663 1/1/2027 3:01:09 AM
-p73.md                                                                            13960 1/1/2027 3:01:09 AM
-p87_merge_probe_summary.json                                                       3943 1/1/2027 3:01:09 AM
-p93-a47.md                                                                        11272 1/1/2027 3:01:09 AM
-p95_tree.txt                                                                     111489 1/1/2027 3:01:09 AM
-p95-a34-rerun                                                                           1/1/2027 3:01:34 AM
-par07_audit_committed                                                             43844 1/1/2027 3:01:09 AM
-par07_audit_committed.log                                                          4443 1/1/2027 3:01:09 AM
-par07_audit_fresh                                                                 37380 1/1/2027 3:01:09 AM
-par07_audit_fresh.log                                                              448
-... [truncated 3079 chars]
-~~~~
-
-
-## 11. ASSISTANT (seq 137, 2027-01-01T03:07:09Z)
-
-### Reasoning
-
-Good. Work dir preserved; cand-p95 exists. Let me check cand-p95 state and branch/head, plus verify the report's claims with quick re-runs. Also need to read helper reports (a37, a44) and reconcile findings. Let me first inspect `work\cand-p95` git status/head, and check whether the report is missing anything the helpers found. Also read helper reports in work or via git show.
-
-Let me view helper a37 and a44 reports and a24's key sections.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; git rev-parse HEAD; git status --short | Select-Object -First 10; cd C:\\dgps4-a34\\repo; git show origin/agent-37/help-par07:reports/helpers/par07-agent-37.md | Select-Object -First 130"}
-~~~~
-
-Output:
-
-~~~~
-fatal: gitfile does not point to a valid repository: C:/dgps4-a34/work/cand-p95/.git
-fatal: gitfile does not point to a valid repository: C:/dgps4-a34/work/cand-p95/.git
-# par07 — P07-B: save/load round-trip & progression scenarios vs original (agent-37 helper)
-
-Status: **host codec round-trip + full-field progression scenario PASS on the pinned candidate; deterministic host playthrough save/load self-consistency PASS; original-vs-port tolerance MISMATCH; PS4 target persistence wiring MISMATCH/BLOCKED; live original runtime save/load comparison BLOCKED (no original captures or probe harness on this RDP).**
-
-Pinned candidate: `origin/agent-2/p95` commit `2c594d427ecd8ce812937b0572227aa940326d69`
-(worktree `C:\dgps4-a37\work\a37\wt-par01-cand`, clean, detached).
-`origin/agent-2/p95` later moved to `a520f1f1` (release-signoff/p93 metadata only); `git diff --name-only 2c594d42..origin/agent-2/p95` shows **0 changed files** under `src/save`, `src/runtime`, `src/ps4_app`, `src/playthrough`, `src/persistence`, `tests/*`, `reports/tasks/p20.md`, `docs/gameplay`, `analysis/gameplay`, so the pinned evidence is not stale with respect to save/runtime code.
-
-## Summary
-
-| Area | Verdict | Evidence |
-|---|---|---|
-| Host GVAS/INI codec round-trip (C++ `dg_save`) | **PASS** | Official runner: 4/4 ctest; `dg_save_tests` 31 tests / 1186 checks 0 fail (host + ps4sim); `dg_save_bcs_tests` 16 cases / 693 checks 0 fail (host + ps4sim); custom helper driver 51/51 checks. |
-| Full-field progression round-trip scenario (all 46 `BCS_SaveGame` fields non-default, unsorted arrays/maps, nested SearchState) | **PASS** | Driver: load->edit->save->reload value equality, byte-exact re-save, all 46 properties emitted in schema order, map/array order preserved, nested struct arrays keep default fields, independent Python typed codec agrees and re-serializes byte-exact. |
-| Canonical omission / default semantics | **PASS** | Default capture-identical fixture (`f447f99c...`, 1763 B) load->save byte-exact; fresh default equals fixture; default fields omitted; partial object emits only non-default properties in schema order; reset-to-default returns fixture bytes. |
-| Unknown/forward field preservation | **PASS** | `bcs_savegame_unknown_field.sav` load->save byte-exact; after editing `Coins=77` wire order is `Coins,FutureFlag`, unknown property survives reload; Python accepts and round-trips. |
-| Validation / tolerance vs original | **MISMATCH (documented policy gap)** | Original loader tolerates `FileVersion=4` (p73 probe31 evidence cited in recovered spec); C++ host strict loader rejects it (`UnsupportedVersion`) and has no tolerant API. Python tolerant policy accepts v4. `SaveDataVersion=4` refusal is host policy (original behavior not probed). |
-| Host `dg_playthrough` save/load stage | **PASS for self-consistency; payload not original-captured** | Two fresh pinned runs byte-identical: trace `47417b66...` 733 records, GameData 4623 B `7d65aa...`, SystemData 1869 B `d007c2b8...`, settings 464 B `e57b3c0a...`; `save_load_verified` profile/system/settings equality true; independent Python decode matches reported values. Payload is host r18 scenario mapping (LastSavedTime=0, Difficulty Normal, culture en-US, defaults), not a live original save. |
-| Committed p20 trace/golden vs pinned candidate | **STALE (cross-ref P07-C)** | Committed `analysis/parity/p20_full_playthrough.trace.jsonl` is 732 records (730 body), 99,102 B, `8b579471...`, GameData 5752 B `7a3a1ba2...`; fresh pinned run is 733/731, 99,258 B, `47417b66...`, GameData 4623 B `7d65aa...`. `tests/playthrough/test_playthrough.cpp` does not pin those hashes, so it stays green. |
-| PS4 target persistence wiring | **MISMATCH / BLOCKED** | `src/ps4_app` still uses legacy DGRS `PersistenceService` (`save/profile.sav`, `save/system.sav`, `save/challenge.sav`, `config/settings.sav`, magic `DGRS`+JSON) and has zero BCS/`GameData.sav`/`SystemData.sav`/`GameUserSettings.ini` call sites. Original f
-... [truncated 17595 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git show origin/agent-44/help-par07:reports/helpers/par07-agent-44.md | Select-Object -First 130"}
-~~~~
-
-Output:
-
-~~~~
-# par07-agent-44 — P07-C: p20 `GameData.sav` / trace lines 724, 728, 732 delta
-
-- **Task / row:** `par07` helper, row **P07-C** (owner agent-34)
-- **Helper:** agent-44, branch `agent-44/help-par07`
-- **Candidate tested:** `origin/agent-2/p95` @ `a520f1f10b4615923f5560f90e2937974afea171` (owner-pinned baseline `2c594d42`; `git diff --stat 2c594d42 a520f1f1 -- src tools tests analysis/parity docs/parity_playthrough.md` shows only `tests/ps4/test_p30_release_verifier.py` and `tools/ps4/release_gate/verify_p30_release.py`, no gameplay/playthrough changes)
-- **Verdict:** **MISMATCH — stale committed p20 golden/docs/evidence pins.** The fresh candidate GameData/trace delta itself is deterministic, fully explained byte-for-byte, and faithful to the recovered original executable + cooked level data (host-scoped). No production-code fix is needed for this delta. However the committed trace/golden/docs/audit constants still pin the pre-p16/pre-p87 golden and fail `check-golden`, `p20_agent47_scoring_flow_audit.py` (77/79) and `p20_agent35_acceptance_audit.py` (`deliverables.reference_trace_and_golden`).
-
-## Summary
-
-- Fresh candidate run is deterministic across two runs: **733 records** (`body_records` 731), **99,258 bytes**, SHA-256 `47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58`, final tick 2674 / screen `load`.
-- Fresh `save_state/GameData.sav` is **4,623 bytes**, SHA-256 `7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851`; `SystemData.sav` (`d007c2b8…`, 1,869 B) and `GameUserSettings.ini` (`e57b3c0a…`, 464 B) are unchanged from the golden.
-- The committed golden trace (`732` records, `99,102` B, `8b579471…`) is a genuine stale artifact: rebuilding pre-merge commit `4838870172f38f0925c02722a5799bccef1c88cc` reproduces the committed trace and old 5,752-byte GameData (`7a3a1ba2…`) **byte-for-byte**.
-- The entire GameData delta is **only `SearchState.SoulAssignments`: 12 → 3 entries**. Typed GVAS re-serialization swapping only that field reproduces each file's exact bytes/hash in both directions. All other 45 top-level fields and all other `SearchState` fields (including 8 `RabbitAssignments`) are identical.
-- The 12-entry list came from the removed pre-p16 host-only builder (5 fixed specials + 7 shuffled plain-spot assignments). The 3 entry fresh list (`PaintingRight→SOULS_UNIQUE_GREED01`, `PaintingLeft→SOULS_UNIQUE_PRIDE01`, `Armor→SOULS_UNIQUE_CHARITY01`) is exactly the recovered native `DrawSearchAssignments` default-state result using original-exe CDO defaults `SoulDropCount=3`, `UniqueSoulDrawRate=80`, `SoulSpotCandidates={8,7,3,9}`.
-- The other trace changes are also faithful to recovered original data, not regressions: p87 added the `level_runtime` event at fresh line 140 (`fam_alcohol_max=6`, `round_cost_base=10`), changing 6 Fam intoxication denominators `/14 → /6`; cooked `DA_GameLevel_01` round 1 has `FamAlcoholMax=6` and `GetRoundCostBase=10`. The old `/14` was a removed host hardcode.
-- Requested golden lines 724/728/732 are shifted **+1** to fresh lines **725/729/733** by the inserted line-140 event. Existing golden/docs/audit pins are stale and must be regenerated/updated (exact scope below).
-
-## Findings
-
-### 1. Committed golden vs fresh candidate
-
-| Artifact | Committed golden (rebuilt at `48388701`) | Fresh `a520f1f1` | Delta |
-| --- | --- | --- | --- |
-| `trace.jsonl` records | 732 (body 730, header 1, summary 1) | **733** (body 731, header 1, summary 1) | +1 event (`level_runtime`) |
-| `trace.jsonl` bytes | 99,102 | **99,258** | +156 B |
-| `trace.jsonl` SHA-256 | `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8` | `47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58` | changed |
-| Record type counts | event 557, state 74, input 39, ui 32, audio 14, save 8, score 4, video 2 | event **558**, all others same | +1 event |
-| `GameData.sav` | 5,752 B, `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7` | **4,623 B**, 
-... [truncated 17356 chars]
-~~~~
-
-
-## 12. ASSISTANT (seq 151, 2027-01-01T03:07:12Z)
-
-### Reasoning
-
-Now we have the helper reports. Key additions from helpers to fold into the owner report:
-
-From a24 (P07-A helper, 42,684 B work\par07_helper_a24.md):
-- P07-A host BCS/GVAS/INI codec PASS-with-open-items: 14/14 fixtures, 20 vectors, 4/4 ctest, 73 tests.
-- PS4 target MISMATCH: DGRS JSON not BCS/GVAS/INI, double-save path `/data/DrunkenGoddessReflux/save/save/*`, BCS unreachable from drunken_goddess, playthrough omits ChallengeData + hardcodes Difficulty=Normal.
-
-From a37 (P07-B):
-- host codec 51/51 round-trip incl. all-46-field scenario + deterministic playthrough PASS; flagged tolerance gap (FileVersion 4), stale committed p20 trace/GameData, host runtime GameData gap, PS4 DGRS-vs-GVAS mismatch.
-- Host runtime gap: `BcsBootSaveStore` only existence-checks GameData.sav/ChallengeData.sav, never loads/saves profile.
-- Playthrough maps only subset; LastSavedTime=0, Difficulty Normal, CultureName en-US, 8 non-default top-level props.
-
-From a44 (P07-C):
-- fresh trace 733 rec 99258 B sha 47417b66 deterministic; GameData 4623 B sha 7d65aa32; delta ONLY SearchState.SoulAssignments 12->3; recovered native DrawSearchAssignments/CDO (SoulDropCount=3, candidates {8,7,3,9}, probes 81/81+122/122).
-- other trace deltas: p87 level_runtime + FamAlcoholMax 14->6 per cooked DA_GameLevel_01; 6 Fam drink denominators /14->/6 at ticks 2575..2601; proposed golden 75341afa; check-golden fail, agent47 77/79, agent35 hard 19/20; ctest 198/198.
-- residual caveat: SearchRuntime::start_search_from_lose doesn't call regenerate_assignments (normal pool vs ByLose param3=0) — flag for r18/p16 owner review.
-- candidate a520f1f1 vs 2c594d42: no gameplay changes (only tests/ps4 release verifier files).
-- Stale pins list: many files including P93_P95_BIG_TEAM_SPLIT.md P93-11, p20_agent21 etc.
-
-The previous owner session was applying these corrections when it hit the limit. I have the full intended edits from the session log for P07-A and P07-B and P07-D; need to re-apply them plus helper coverage update, P07-C caveats, P07-B host runtime gap, P07-D double-save path clarification, P07-E maybe fine.
-
-Also owner claim note says pinned p95 2c594d42; helper a44 tested a520f1f1 showing no gameplay diff. Could add note about candidate advancement (a520f1f1 only release verifier files; re-checked diff). Should we check current origin/agent-2/p95 head to see if it moved further? Let's fetch and check `git log origin/agent-2/p95 -1`, diff 2c594d42..origin/agent-2/p95 --stat. Also verify whether main has merged p95 or p93 more recently. We need "candidate head/artifact pinned and stale evidence flagged". Let's check remote branches.
-
-Also verify helper branches' current head commit hashes and reports. Let's get the commit hashes for helper branch heads: origin/agent-24/help-par07, agent-37, agent-44. Also ensure they match reports we read.
-
-Let me run a batch of verification commands now to independently reproduce key claims on this RDP (we have cand-p95 worktree? It seems .git file is broken because checkpoint restore changed paths? `git rev-parse HEAD` failed: "gitfile does not point to a valid repository: C:/dgps4-a34/work/cand-p95/.git". Let me inspect cand-p95/.git file; maybe worktree linked to a different main repo path. Could fix by removing .git file and treating as plain dir, or re-creating worktree. Check contents.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34; Get-Content work\\cand-p95\\.git -ErrorAction SilentlyContinue; Get-ChildItem work\\cand-p95 | Select-Object -First 15 Name; Get-ChildItem work\\cand-p95\\build-cand\\bin -ErrorAction SilentlyContinue | Select-Object -First 8 Name"}
-~~~~
-
-Output:
-
-~~~~
-gitdir: C:/dgps4-a34/repo/.git/worktrees/cand-p95
+ERROR: git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main failed (1): error: cannot lock ref 'refs/remotes/origin/main': is at b4908bf559c39cff1bac2c4f7f3b82df94692749 but expected b2ebf335ecd81101451d895c05157fc30f6a312b
+From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
+ ! b2ebf335..b4908bf5  main       -> origin/main  (unable to update local ref)
 
 Name
 ----
-.github
-agent-kit
-analysis
-board
-build
-build-cand
-cmake
-data
-docs
-reports
-schemas
-scripts
-src
-tests
-third_party
-asset_registry_tests.exe
-dg_audio_cue_tests.exe
-dg_audio_service_tests.exe
-dg_audio_tests.exe
-dg_avsync_tests.exe
-dg_bar_rules_tests.exe
-dg_bar_runtime_tests.exe
-dg_boot_harness_cli.exe
-
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git fetch origin 2>&1 | Select-Object -Last 2; git rev-parse origin/agent-2/p95 origin/agent-24/help-par07 origin/agent-37/help-par07 origin/agent-44/help-par07; git log --oneline -1 origin/agent-2/p95; git diff --stat 2c594d42..origin/agent-2/p95 | Select-Object -Last 15; git log --oneline origin/main -1", "timeout": 120000}
-~~~~
-
-Output:
-
-~~~~
- * [new branch]        claims/fix10         -> origin/claims/fix10
- * [new branch]        claims/fix11         -> origin/claims/fix11
-a520f1f10b4615923f5560f90e2937974afea171
-a1654f42eaf417f009c38100d629aa081c8aad74
-d489fd28b1dd1511339ce5644b754ab7e49a60cd
-e269c72e1ab6deb6a0f50d9118d082b27bb8f9ca
-a520f1f1 p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)
- .../p93/release_metadata/package-report.json       | 7041 ++++++++++++++++++++
- .../p93/release_metadata/release-manifest.json     |   79 +-
- reports/evidence/p93/release_metadata/reproduce.sh |  364 +-
- .../evidence/p93/tools/apply_input_flow_patch.py   |  238 -
- reports/evidence/p93/tools/make_expectation_v21.py |  116 -
- .../evidence/p93/tools/make_release_body_v21.py    |  127 -
- .../p93/tools/make_release_stage_single.py         |  109 +
- reports/evidence/p93/tools/run_final_package.sh    |   19 -
- .../p93/verify_p30_release_v21_artifact.json       |  426 +-
- reports/tasks/p93.md                               |  278 +
- scripts/ps4/ci/build-ps4-full-package.sh           |   35 +-
- scripts/ps4/ci/write_reproduce.py                  |    9 +
- tests/ps4/test_p30_release_verifier.py             |  139 +
- tools/ps4/release_gate/verify_p30_release.py       |  414 +-
- 41 files changed, 13604 insertions(+), 2285 deletions(-)
-b2ebf335 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git log --oneline -1 origin/agent-24/help-par07; git log --oneline -1 origin/agent-37/help-par07; git log --oneline -1 origin/agent-44/help-par07; git ls-tree -r --name-only origin/agent-24/help-par07 | Select-String 'reports/helpers/par07'; git ls-tree -r --name-only origin/agent-37/help-par07 | Select-String 'reports/helpers/par07'; git ls-tree -r --name-only origin/agent-44/help-par07 | Select-String 'reports/helpers/par07'"}
-~~~~
-
-Output:
-
-~~~~
-a1654f42 par07 P07-A helper report: required Summary/Findings sections; original GVAS/BCS/INI schema vs PS4 DGRS mismatch
-d489fd28 helper P07-B: save/load round-trip + full-field progression scenario + PS4 persistence mismatch evidence
-e269c72e par07 helper P07-C: trace/GameData delta explained; fresh 733 trace 47417b66, GameData 4623 7d65aa32 solely SoulAssignments 12->3 (native p16); stale golden/docs pins flagged; ctest 198/198
-
-reports/helpers/par07-agent-24.md
-reports/helpers/par07-agent-37.md
-reports/helpers/par07-agent-44.md
+history
+latest.json
+latest.md
 
 
 ~~~~
 
 
-## 13. ASSISTANT (seq 169, 2027-01-01T03:07:21Z)
+## 3. ASSISTANT (seq 25, 2027-01-01T03:19:51Z)
 
 ### Reasoning
 
-The worktree metadata was lost in restore (git worktrees dir missing), but cand-p95 directory exists with build-cand binaries. We can re-register the worktree or just use the directory for running tools; the binaries exist. Let's check if `git worktree repair` can fix, or simply `git -C repo worktree add`? We don't want to overwrite work/cand-p95 because it has build-cand untracked. `git worktree repair work/cand-p95` from repo might relink. Let's try `git worktree repair C:\dgps4-a34\work\cand-p95`. Actually repair only fixes gitdir files of existing worktrees if main repo moved; the admin dir was lost in restore. Could create admin dir manually by `git worktree add --no-checkout` then checkout? Simpler: `git worktree prune` won't know. We can create a new worktree at `work\cand-p95b` at 2c594d42 and copy/point build? But existing build-cand binaries were built from cand-p95; we can run the binaries with `--repo-root C:\dgps4-a34\work\cand-p95` even if .git file is broken (tools read files, might call git? Possibly p20 audit calls git). Let's check whether we can re-link cand-p95:
-- `git -C repo worktree add --detach C:\dgps4-a34\work\cand-p95` would fail since directory exists and non-empty.
-- Manually create `.git/worktrees/cand-p95/{gitdir,HEAD,commondir}`. Let's do that: gitdir = C:/dgps4-a34/work/cand-p95/.git, commondir=../.., HEAD=2c594d427ecd8ce812937b0572227aa940326d69. Then `git status` in worktree. That's easy.
-
-Let's do that and verify all binaries and rerun key checks (fast ones): hashes of p20 outputs, gen_bcs_fixtures --check, crossreview, tests. Also run `git -C work\cand-p95 rev-parse HEAD`.
-
-Then apply report edits. Let's re-link worktree.
+Let me look at some things. First, the session log, the docs, the repo state. Let me check the repo and the split doc. Also let me read prior seasons to understand context.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "$wt='C:\\dgps4-a34\\repo\\.git\\worktrees\\cand-p95'; New-Item -ItemType Directory -Force -Path $wt | Out-Null; Set-Content -NoNewline \"$wt\\gitdir\" \"C:/dgps4-a34/work/cand-p95/.git\"; Set-Content -NoNewline \"$wt\\commondir\" \"../..\"; Set-Content -NoNewline \"$wt\\HEAD\" \"2c594d427ecd8ce812937b0572227aa940326d69\"; cd C:\\dgps4-a34\\work\\cand-p95; git rev-parse HEAD; git status --short | Select-Object -First 5; git log --oneline -1"}
+{"command": "python bin\\fleet-board.py show tam10 2>&1 | Select-Object -First 60", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-Set-Content: Unable to clear content of 'C:\' because it is a directory. Clear-Content is only supported on files.
-fatal: invalid gitfile format: C:/dgps4-a34/work/cand-p95/.git
-fatal: invalid gitfile format: C:/dgps4-a34/work/cand-p95/.git
-fatal: invalid gitfile format: C:/dgps4-a34/work/cand-p95/.git
-
-Exit code: 1
-~~~~
-
-
-## 14. ASSISTANT (seq 179, 2027-01-01T03:07:27Z)
-
-### Reasoning
-
-PowerShell `Set-Content -NoNewline "$wt\gitdir"` parsed as variable `$wt\gitdir`? In PowerShell `"$wt\gitdir"` should expand variable $wt then literal \gitdir... Wait error "Unable to clear content of 'C:\'" suggests `$wt\gitdir` path was interpreted weirdly? Hmm `"$wt\gitdir"` should be "C:\...\cand-p95\gitdir". Actually maybe New-Item -ItemType Directory -Force -Path $wt when $wt contains `.git`? No, $wt is repo\.git\worktrees\cand-p95. In PowerShell, variable names can include backslash? No. Wait `Set-Content -NoNewline "$wt\gitdir"` — maybe `$wt` was not defined? It was `$wt='C:\dgps4-a34\repo\.git\worktrees\cand-p95'`. Hmm error says path 'C:\' — meaning `"$wt\gitdir"` string expanded as `C:\...\cand-p95\gitdir`; why 'C:\'? Ah, `Set-Content` has `-Path` and maybe `\\`? Let me use Join-Path explicitly. Also the gitfile format invalid because I possibly wrote content wrongly? Let me examine `.git/worktrees/cand-p95` contents.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Get-ChildItem 'C:\\dgps4-a34\\repo\\.git\\worktrees' -Recurse | Select-Object FullName,Length; Get-Content 'C:\\dgps4-a34\\work\\cand-p95\\.git'"}
-~~~~
-
-Output:
-
-~~~~
-
-FullName                                  Length
---------                                  ------
-C:\dgps4-a34\repo\.git\worktrees\cand-p95 
-C:\dgps4-a34\repo\.git\worktrees\cand-p95\gitdir
-
-
-~~~~
-
-
-## 15. ASSISTANT (seq 189, 2027-01-01T03:07:30Z)
-
-### Reasoning
-
-Only gitdir created with wrong content probably "C:\". PowerShell treated `"$wt\gitdir"`? Weird. Let me use `[IO.File]::WriteAllText`.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "$wt='C:\\dgps4-a34\\repo\\.git\\worktrees\\cand-p95'; [IO.File]::WriteAllText((Join-Path $wt 'gitdir'), 'C:/dgps4-a34/work/cand-p95/.git'); [IO.File]::WriteAllText((Join-Path $wt 'commondir'), '../..'); [IO.File]::WriteAllText((Join-Path $wt 'HEAD'), '2c594d427ecd8ce812937b0572227aa940326d69'); cd C:\\dgps4-a34\\work\\cand-p95; git rev-parse HEAD; git status --short | Select-Object -First 5"}
-~~~~
-
-Output:
-
-~~~~
-fatal: invalid gitfile format: C:/dgps4-a34/work/cand-p95/.git
-fatal: invalid gitfile format: C:/dgps4-a34/work/cand-p95/.git
-
-Exit code: 1
-~~~~
-
-
-## 16. ASSISTANT (seq 199, 2027-01-01T03:07:33Z)
-
-### Reasoning
-
-"invalid gitfile format" — the gitfile needs `gitdir: <path>` with forward slash? It currently has `gitdir: C:/dgps4-a34/repo/.git/worktrees/cand-p95` maybe missing newline? Git requires newline? Let's rewrite `work/cand-p95/.git` with proper content and newline: `gitdir: C:/dgps4-a34/repo/.git/worktrees/cand-p95/` maybe. Use LF.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "[IO.File]::WriteAllText('C:\\dgps4-a34\\work\\cand-p95\\.git', \"gitdir: C:/dgps4-a34/repo/.git/worktrees/cand-p95`n\"); cd C:\\dgps4-a34\\work\\cand-p95; git rev-parse HEAD; git status --short | Select-Object -First 5; git log --oneline -1"}
-~~~~
-
-Output:
-
-~~~~
-2c594d427ecd8ce812937b0572227aa940326d69
-D  .gitattributes
-D  .github/workflows/build-host.yml
-D  .github/workflows/build-ps4.yml
-D  .github/workflows/ps4-openorbis-ci.yml
-D  .github/workflows/validate-repo.yml
-2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
-
-~~~~
-
-
-## 17. ASSISTANT (seq 209, 2027-01-01T03:07:36Z)
-
-### Reasoning
-
-Now git status shows all deleted? Because the worktree index probably isn't populated (new admin dir has no index file). We need `git reset` to populate index? Don't want to touch the files. `git read-tree HEAD` in the worktree will populate index without touching working tree. Let's do `git read-tree HEAD` then git status.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; git read-tree HEAD; git status --short | Select-Object -First 10; git log --oneline -1"}
-~~~~
-
-Output:
-
-~~~~
-?? build-cand/
-2c594d42 p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence
-
-~~~~
-
-
-## 18. ASSISTANT (seq 219, 2027-01-01T03:07:41Z)
-
-### Reasoning
-
-Good, worktree clean except build-cand. Now let's verify key outputs quickly. Run a batch of fast checks:
-1. Hash work/par07_p20_run1 save_state files and compare with reports.
-2. Run gen_bcs_fixtures --check and gen_save_vectors --check, validate_save_format, build_save_format_analysis --check, unittest.
-3. Run crossreview script on cand-p95 with json-out to a fresh file and compare sha.
-4. Check p20 runs determinism by re-running dg_playthrough? Already have run1/run2; could re-run run3 quickly and hash.
-5. Check audits.
-
-Let's do parallel calls.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; Get-FileHash par07_p20_run1\\save_state\\GameData.sav,par07_p20_run1\\save_state\\SystemData.sav,par07_p20_run1\\save_state\\GameUserSettings.ini,par07_p20_run1\\trace.jsonl,par07_p20_run2\\trace.jsonl,par07_p20_oldrun\\save_state\\GameData.sav,par07_p20_oldrun\\trace.jsonl -Algorithm SHA256 | ForEach-Object { \"$($_.Hash.ToLower())  $($_.Path)\" }; Get-Item par07_p20_run1\\trace.jsonl,par07_p20_oldrun\\trace.jsonl,par07_p20_run1\\save_state\\GameData.sav,par07_p20_oldrun\\save_state\\GameData.sav | ForEach-Object { \"$($_.Length) $($_.Name) $($_.Directory.Name)\" }"}
-~~~~
-
-Output:
-
-~~~~
-7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851  C:\dgps4-a34\work\par07_p20_run1\save_state\GameData.sav
-d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071  C:\dgps4-a34\work\par07_p20_run1\save_state\SystemData.sav
-e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83  C:\dgps4-a34\work\par07_p20_run1\save_state\GameUserSettings.ini
-47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58  C:\dgps4-a34\work\par07_p20_run1\trace.jsonl
-47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58  C:\dgps4-a34\work\par07_p20_run2\trace.jsonl
-7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7  C:\dgps4-a34\work\par07_p20_oldrun\save_state\GameData.sav
-8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8  C:\dgps4-a34\work\par07_p20_oldrun\trace.jsonl
-99258 trace.jsonl par07_p20_run1
-99102 trace.jsonl par07_p20_oldrun
-4623 GameData.sav save_state
-5752 GameData.sav save_state
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; python tools\\save\\gen_bcs_fixtures.py --check; python tools\\gameplay\\gen_save_vectors.py --check; python tools\\gameplay\\validate_save_format.py; python tools\\gameplay\\build_save_format_analysis.py --check; python -m unittest tests.gameplay.test_bcs_save_codec 2>&1 | Select-Object -Last 4", "timeout": 180000}
-~~~~
-
-Output:
-
-~~~~
-OK    bcs_savegame_default.sav 1763 f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2 (on disk 1763 f447f99c8a5871bb)
-OK    bcs_savegame_file_version4.sav 1763 37655aea99ace9fc2e7f33651e1d9986cfd025cccabbd46581992a436e2128de (on disk 1763 37655aea99ace9fc)
-OK    bcs_savegame_future_data_version.sav 1812 908d832592b96003fbc0617b80bd45a00bbbe919ea6878a1a2d074630518e343 (on disk 1812 908d832592b96003)
-OK    bcs_savegame_map_int_int.sav 1924 a2236f0945be8f70a9bc045b351d531922bb8d4bbc4a43a00c8b6af860e634e4 (on disk 1924 a2236f0945be8f70)
-OK    bcs_savegame_map_name_int.sav 1876 128b69d5679e1c5a4e0af62eda892b24c6f80688f14acb1ee0cc54f412d4650e (on disk 1876 128b69d5679e1c5a)
-OK    bcs_savegame_scalars.sav 2327 1b01c3b02731f161bbe8987b8f4871c69084c80b17c807d8910212870a8bf2be (on disk 2327 1b01c3b02731f161)
-OK    bcs_savegame_search_state.sav 2208 f86d2d3be313ff9e3faa4258ca9bcd5892d34301640d8460e176ba08bba5d2ce (on disk 2208 f86d2d3be313ff9e)
-OK    bcs_savegame_soul_array.sav 2107 6fda7192c88bef905328602a61baabc5d77a6cc6a33f9855bbbde4534204f92e (on disk 2107 6fda7192c88bef90)
-OK    bcs_savegame_unknown_field.sav 1804 18063dfa9c5b2ffd0186a548e32919bc62aa7f29e086c0e446926fc7d4218b0c (on disk 1804 18063dfa9c5b2ffd)
-OK    bcs_system_culture.sav 1869 d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071 (on disk 1869 d007c2b837d04c27)
-OK    bcs_system_default.sav 1769 4bc2ebdeb2ec01d3b429e6a065b3fe0643d79061bf44d115fc489a2f55824b2a (on disk 1769 4bc2ebdeb2ec01d3)
-OK    game_user_settings.ini 1386 f0170b0810659efe1bb413205aac73003c869b82082a9c5c92931a77103215ce (on disk 1386 f0170b0810659efe)
-OK    game_user_settings_corrupt.ini 74 9c9de21b4dd66985a76e4c565ec0fdaea0537e6e481178872f7131c5971fc589 (on disk 74 9c9de21b4dd66985)
-OK    game_user_settings_minimal.ini 124 50c6bc8858d50e3455236231c97ebb25b7da5a9710467f5cebd9685d49ec5b85 (on disk 124 50c6bc8858d50e34)
-
-14 fixtures (checked), 0 failure(s)
-20 vectors + manifest.json checked, 0 failure(s), pinned spec hashes 11/11 match
-OK analysis/gameplay/save_format_recovered.json matches schema + builder; 20 vectors checked (32193 bytes), pinned spec hashes 11/11 match; analysis sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210
-OK C:\dgps4-a34\work\cand-p95\analysis\gameplay\save_format_recovered.json (80423 bytes sha256 e17cac06410f27babd20c8908154e2696798253b3b486ebc12aea24ee37bd210)
-----------------------------------------------------------------------
-Ran 73 tests in 0.143s
-
-OK
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; python tools\\gameplay\\p95_agent1_original_crossreview.py --root . --json-out C:\\dgps4-a34\\work\\par07_crossreview_recheck.json 2>&1 | Select-Object -Last 8; Get-FileHash C:\\dgps4-a34\\work\\par07_crossreview_recheck.json,C:\\dgps4-a34\\work\\par07_crossreview.json -Algorithm SHA256 | ForEach-Object { \"$($_.Hash.ToLower())  $($_.Path)\" }", "timeout": 240000}
-~~~~
-
-Output:
-
-~~~~
-[PASS] code.no_synthetic_victory_coin_hook: hook assignments found=0; recovered default calc_victory_coin_reward present=True; hook branch present(read-only)=True
-[PASS] code.session_recovered_wiring: 8/8 recovered call sites present in main_game_session.cpp
-[WARN] code.level_advance_and_rule_change_cost_wiring: recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider
-[WARN] code.reroll_cost_rule_multiplier_layer: handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs
-[PASS] code.legacy_fam_divergent_functions_not_live: legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)
-[PASS] code.session_defaults_match_cooked: player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h
-SUMMARY verdict=PASS pass=10 warn=3 fail=0 total=13
-wrote C:\dgps4-a34\work\par07_crossreview_recheck.json (5726 B sha256=807366b7ee6000e2b5ba1325398762512cfe19f3caea53c02ee85817cdd1aad9)
-807366b7ee6000e2b5ba1325398762512cfe19f3caea53c02ee85817cdd1aad9  C:\dgps4-a34\work\par07_crossreview_recheck.json
-11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab  C:\dgps4-a34\work\par07_crossreview.json
-
-~~~~
-
-
-## 19. ASSISTANT (seq 237, 2027-01-01T03:07:48Z)
-
-### Reasoning
-
-Whoa! The crossreview now shows pass=10 warn=3 fail=0 total=13, while the report says pass=14 warn=2 fail=0 total=16 with json sha 11c9fa0b... Same commit cand-p95? The script changed? Wait, we ran from cand-p95 worktree at 2c594d42, and earlier run gave 16 checks. Now 13 checks, 3 warnings. Why? Maybe the script `tools/gameplay/p95_agent1_original_crossreview.py` reads from `--root .` but some original cache files missing? No, the number of checks changed (16 -> 13), meaning the script itself differs? Wait — is the `work/cand-p95` directory at 2c594d42? Yes. But perhaps files in worktree got modified? git status only showed `?? build-cand/`. Hmm, maybe the script conditionally adds checks depending on something found — e.g., `if not exists(original)` skips checks? Let me compare output logs: work\par07_crossreview.log vs current output. Let's diff json keys. Also check script maybe depends on current working directory or original cache. Wait the original checks: exe.identity, exe.real_body_pins, exe.function_entry_bytes, exe.cdo_default_reroll_base, cooked.fam_skills_vs_dossier, cooked.main_game_rule_vs_dossier_runtime, cooked.game_levels_vs_dossier_runtime, data_repro.source_pins, data_repro.compile_semantics, data_repro.index_dataset_hashes, code.no_synthetic_victory_coin_hook, code.session_recovered_wiring, code.legacy_fam_divergent_functions_not_live, code.session_defaults_match_cooked = 14 PASS + 2 WARN = 16. Now 10 PASS + 3 WARN = 13: missing 3 PASS checks and 1 extra WARN? Maybe exe checks skipped because C:\dgps4-cache\original path missing? Let me check whether original cache exists in this restored RDP. `C:\dgps4-cache\original` — likely not restored (outside workspace)? Earlier `ps4-fetch.py ensure` could fetch. Let's check json diff.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; python -X utf8 -c \"import json; a=json.load(open('par07_crossreview.json')); b=json.load(open('par07_crossreview_recheck.json')); print('old keys',len(a.get('checks',[]))); [print('OLD',c.get('id') or c.get('check'),c.get('status') or c.get('verdict'),str(c.get('detail'))[:120]) for c in a.get('checks',[])]; print(); [print('NEW',c.get('id') or c.get('check'),c.get('status') or c.get('verdict'),str(c.get('detail'))[:120]) for c in b.get('checks',[])]\""}
-~~~~
-
-Output:
-
-~~~~
-old keys 16
-OLD exe.identity PASS size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
-OLD exe.real_body_pins PASS 8/8 real-body sha256 pins match
-OLD exe.function_entry_bytes PASS 5/5 entry16 pins match (CalcVictoryCoinReward/AddCoin path)
-OLD exe.cdo_default_reroll_base PASS VA 0x144de68a8 bytes=c743500a000000 expected=c743500a000000 (mov dword [rbx+0x50],0xa)
-OLD cooked.fam_skills_vs_dossier PASS 19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'e
-OLD cooked.main_game_rule_vs_dossier_runtime PASS InitialAlcoholMax=14, hard=1.5/0006/2.0, search=4/5, selfdestruct=3, unlocked=2; issues=0
-OLD cooked.game_levels_vs_dossier_runtime PASS levels=5 rounds=111 items=51 combos=30; L1 serialized-absent defaults={'levelIndex': None, 'rerollCostBase': None, 'doss
-OLD data_repro.source_pins PASS actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5
-OLD data_repro.compile_semantics PASS fresh compile rc=0; semantic diffs=0; pin-only diffs=0; missing=0
-OLD data_repro.index_dataset_hashes PASS index.json dataset sha256 entries vs data/gameplay files: 0 mismatch
-OLD code.no_synthetic_victory_coin_hook PASS hook assignments found=0; recovered default calc_victory_coin_reward present=True; hook branch present(read-only)=True
-OLD code.session_recovered_wiring PASS 8/8 recovered call sites present in main_game_session.cpp
-OLD code.level_advance_and_rule_change_cost_wiring WARN recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_
-OLD code.reroll_cost_rule_multiplier_layer WARN handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficul
-OLD code.legacy_fam_divergent_functions_not_live PASS legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSele
-OLD code.session_defaults_match_cooked PASS player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h
-
-NEW exe.identity WARN exe not present at C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shippi
-NEW cooked.fam_skills_vs_dossier PASS 19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'e
-NEW cooked.main_game_rule_vs_dossier_runtime PASS InitialAlcoholMax=14, hard=1.5/0006/2.0, search=4/5, selfdestruct=3, unlocked=2; issues=0
-NEW cooked.game_levels_vs_dossier_runtime PASS levels=5 rounds=111 items=51 combos=30; L1 serialized-absent defaults={'levelIndex': None, 'rerollCostBase': None, 'doss
-NEW data_repro.source_pins PASS actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5
-NEW data_repro.compile_semantics PASS fresh compile rc=0; semantic diffs=0; pin-only diffs=0; missing=0
-NEW data_repro.index_dataset_hashes PASS index.json dataset sha256 entries vs data/gameplay files: 0 mismatch
-NEW code.no_synthetic_victory_coin_hook PASS hook assignments found=0; recovered default calc_victory_coin_reward present=True; hook branch present(read-only)=True
-NEW code.session_recovered_wiring PASS 8/8 recovered call sites present in main_game_session.cpp
-NEW code.level_advance_and_rule_change_cost_wiring WARN recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_
-NEW code.reroll_cost_rule_multiplier_layer WARN handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficul
-NEW code.legacy_fam_divergent_functions_not_live PASS legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSele
-NEW code.session_defaults_match
-... [truncated 134 chars]
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "Test-Path 'C:\\dgps4-cache\\original'; Get-ChildItem 'C:\\dgps4-cache' -ErrorAction SilentlyContinue | Select-Object Name; Get-Content C:\\dgps4-a34\\work\\par07_crossreview.log -TotalCount 30"}
-~~~~
-
-Output:
-
-~~~~
-False
-[PASS] exe.identity: size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
-[PASS] exe.real_body_pins: 8/8 real-body sha256 pins match
-[PASS] exe.function_entry_bytes: 5/5 entry16 pins match (CalcVictoryCoinReward/AddCoin path)
-[PASS] exe.cdo_default_reroll_base: VA 0x144de68a8 bytes=c743500a000000 expected=c743500a000000 (mov dword [rbx+0x50],0xa)
-[PASS] cooked.fam_skills_vs_dossier: 19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 2.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 2.0)]}, 2: {'gauge_multiplier': 3, 'coin_multiplier': 3, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 3.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 3.0)]}}
-[PASS] cooked.main_game_rule_vs_dossier_runtime: InitialAlcoholMax=14, hard=1.5/0006/2.0, search=4/5, selfdestruct=3, unlocked=2; issues=0
-[PASS] cooked.game_levels_vs_dossier_runtime: levels=5 rounds=111 items=51 combos=30; L1 serialized-absent defaults={'levelIndex': None, 'rerollCostBase': None, 'dossier_reroll_cost_base': 10}; issues=0
-[PASS] data_repro.source_pins: actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576; stale-pin datasets=0; index stale=False
-[PASS] data_repro.compile_semantics: fresh compile rc=0; semantic diffs=0; pin-only diffs=0; missing=0
-[PASS] data_repro.index_dataset_hashes: index.json dataset sha256 entries vs data/gameplay files: 0 mismatch
-[PASS] code.no_synthetic_victory_coin_hook: hook assignments found=0; recovered default calc_victory_coin_reward present=True; hook branch present(read-only)=True
-[PASS] code.session_recovered_wiring: 8/8 recovered call sites present in main_game_session.cpp
-[WARN] code.level_advance_and_rule_change_cost_wiring: recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider
-[WARN] code.reroll_cost_rule_multiplier_layer: handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs
-[PASS] code.legacy_fam_divergent_functions_not_live: legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)
-[PASS] code.session_defaults_match_cooked: player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h
-SUMMARY verdict=PASS pass=14 warn=2 fail=0 total=16
-wrote C:\dgps4-a34\work\par07_crossreview.json (6124
-... [truncated 77 chars]
-~~~~
-
-
-## 20. ASSISTANT (seq 251, 2027-01-01T03:07:53Z)
-
-### Reasoning
-
-The original cache `C:\dgps4-cache\original` is not present on this new RDP (not restored). The previous crossreview run had the original exe; now the script reports WARN because exe absent. Need to fetch original via `python bin\ps4-fetch.py ensure` per TASK workflow step 3. That may download/extract original UE5 core into C:\dgps4-cache; can take a while. Let's run it in background (or foreground with long timeout). Let's inspect ps4-fetch.py usage quickly.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"background": true, "command": "cd C:\\dgps4-a34; python bin\\ps4-fetch.py ensure 2>&1 | Select-Object -Last 25", "timeout": 600000}
-~~~~
-
-Output:
-
-~~~~
-Command moved to the background (shell ID: sh_2cf37e476001CWBgQyfhfAmlnA).
-PID: 8228
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\sh_2cf37e476001CWBgQyfhfAmlnA.out
+Command moved to the background (shell ID: sh_2cf42d773001AVDATSRslD7kzE).
+PID: 9064
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\sh_2cf42d773001AVDATSRslD7kzE.out
+
+The command did not finish within its timeout of 60 seconds and was moved to the background. Do not start another copy while it is running.
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
@@ -1604,142 +145,1087 @@ You will be notified automatically when the command finishes. The notification w
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; build-cand\\bin\\dg_save_bcs_tests.exe 2>&1 | Select-Object -Last 3; build-cand\\bin\\dg_save_tests.exe 2>&1 | Select-Object -Last 3; build-cand\\bin\\dg_runtime_app_tests.exe 2>&1 | Select-Object -Last 3; build-cand\\bin\\dg_persistence_tests.exe 2>&1 | Select-Object -Last 3; build-cand\\bin\\dg_ps4_runtime_engine_tests.exe 2>&1 | Select-Object -Last 3; build-cand\\bin\\dg_playthrough_tests.exe 2>&1 | Select-Object -Last 3", "timeout": 180000}
+{"command": "ls .agent\\session-log\\history | Select-Object Name,Length,LastWriteTime; Get-Content .agent\\session-log\\latest.md -TotalCount 80", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-[PASS] enum_spellings (27 checks)
-[PASS] paths_host_ps4_and_overrides (40 checks)
-bcs_save tests: 693 checks, 0 failures
-[PASS] PathLayoutsAndPs4Selection
 
-Tests: 31, Checks: 1186, Failed tests: 0, Failed checks: 0
-[ RUN  ] runtime_replay_record_verify_determinism_and_tamper
-[  OK  ] runtime_replay_record_verify_determinism_and_tamper
-Summary: 26/26 tests passed, 0 failed checks
-[ RUN  ] boot_adapter_direct_save_never_persists_language_without_flag
-[  OK  ] boot_adapter_direct_save_never_persists_language_without_flag
-Summary: 25/25 tests passed, 0 failed checks
-dg_ps4_runtime_engine_tests: PASS
-[ RUN      ] playthrough.option_validation
-[       OK ] playthrough.option_validation
-[==========] 2 test(s) run, 0 failed
+Name                            Length LastWriteTime
+----                            ------ -------------
+20261231T134101Z-sesd33ab.json    5870 1/1/2027 3:02:01 AM
+20261231T134101Z-sesd33ab.md      5662 1/1/2027 3:02:01 AM
+20270101T002405Z-sesd3182.json  774693 1/1/2027 3:02:01 AM
+20270101T002405Z-sesd3182.md    728950 1/1/2027 3:02:01 AM
+20270101T010233Z-sesd315c.json  917072 1/1/2027 3:02:01 AM
+20270101T010233Z-sesd315c.md    846769 1/1/2027 3:02:01 AM
+20270101T025257Z-sesd30ff.json 1337003 1/1/2027 3:02:01 AM
+20270101T025257Z-sesd30ff.md   1251109 1/1/2027 3:02:01 AM
+index.json                        2174 1/1/2027 3:02:01 AM
+# OpenCode session transcript - agent-34
+
+- Session: `ses_d30cba474ffenMvI8sG3dT7f8i`
+- Title: Save/load and progression persistence parity
+- Directory: `C:/dgps4-a34`
+- Session updated: 2027-01-01T03:15:28Z
+- Exported: 2027-01-01T03:16:32Z
+- Reason: task_complete:par07
+- Run: 53078594746
+- Messages: 52 (assistant=47, idle=1, synthetic=3, user=1)
+- Repo archive: `seasons/agent-34/latest.md` + `seasons/agent-34/history/` (previous seasons; branch `agent-34/session-log`)
+
+> External session archive saved to the canonical repo before restart.
+> It is NOT injected or restored into OpenCode; fresh sessions read
+> latest + previous seasons externally (`.agent/session-log/latest.md`
+> and `.agent/session-log/history/`; list/read via `session_archive.py list|read`).
+
+---
+
+## 1. USER (seq 4, 2027-01-01T03:04:07Z)
+
+[fresh-session ses_d30cba474ffenMvI8sG3dT7f8i started 2027-01-01T03:04:04.7840936Z run 53078594746] You are agent-34 assigned OWNER of task par07 - Original-vs-port parity: save/load & progression persistence. Read TASK.md in C:\dgps4-a34 first, follow AGENTS.md, create/checkout branch agent-34/par07 with ps4-git.py start-task 34 par07, do the work in repo\, write final report reports/tasks/par07.md, push with ps4-git.py deliver, then run fleet-board.py done par07 --agent 34 after validation passes. Split concrete debug/review/compare-against-original-game subtasks to your helpers per docs/ps4/P93_P95_BIG_TEAM_SPLIT.md (for par01-par14 tracks split the Pxx-A..E rows in docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md). Work autonomously, verify with real commands, and do not stop until done is recorded (or report a concrete blocker with request-help). Shared skills are installed in %USERPROFILE%\.config\opencode\skills (read relevant SKILL.md: ps4-fleet, faithful-reconstruction, session-continuity, task-progress); share folder / notes-memory baseline is synced from the coordinator phone into the repo at agent-kit\files, checked out at repo\agent-kit\files, and copied fresh into %USERPROFILE%\.local\share\opencode\files (real local copy; NOT restored across replacement RDPs, re-provisioned from the repo). ALL YOUR SEASONS (plural; previous seasons preserved) are saved externally in the repo under seasons\agent-<N>\history\<season-id>.md + .json with history\index.json and latest.md + .json (archive branch agent-<N>/session-log) before restarts, and fetched on a new RDP to .agent\session-log\latest.md + .json and .agent\session-log\history\: read them directly at startup if present and relevant (NOT injected into OpenCode session DB); list seasons with python bin\session_archive.py list --agent <N> and read any previous season with python bin\session_archive.py read --agent <N> --season <id|latest>; current task is always TASK.md. Keep progress in repo\ and .agent\progress\ so it survives a replacement RDP. COMPLETE THE RECOMPILE NOW: ALL 60 agents must finish the Drunken Goddess Reflux PS4 recompile/final build (Wave 5) - complete every remaining DG board task/helper (including p93 single-file PKG, p95 final release gate and the PS4 crash fix) and do not stop until the final verified package is delivered; Taming paused. BIG TEAM SPLIT for p93/p95: docs/ps4/P93_P95_BIG_TEAM_SPLIT.md on main maps every agent to a concrete debug/review/compare-against-original-game subtask row -
+... [truncated 7015 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git status --short | Select-Object -First 20; git branch --show-current; git log --oneline -3", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+agent-34/par07
+d86b33a4 par07: correct fixNN pointer scoping (fix10 is movie/audio DGRS; PS4 save persistence + P07-D need dedicated fix tasks)
+af585ca5 par07: incorporate delivered helper reports (a24/a37/a44), fix double-save path, host runtime/playthrough gaps, SoulAssignments cross-swap proof, candidate a520f1f1 recheck, fixNN pointers
+6a080f43 par07: add original-comparison notes for P07-C, exact CLI/codec probe outputs, verified par06 helper cross-ref
 
 ~~~~
 
 
-## 21. SYNTHETIC (seq 267, 2027-01-01T03:08:17Z)
+## 4. ASSISTANT (seq 43, 2027-01-01T03:20:54Z)
 
-<background-result kind="shell" id="sh_2cf346cad001TEPKNDsPZCG8GI" state="completed" command="python bin\fleet-board.py show par07; python bin\fleet-talk.py read --to-me --limit 20">
-TASK par07 � Original-vs-port parity: save/load & progression persistence  [claimed]
-priority=30 area=ps4 deps=[] deps_ok=True
+### Reasoning
+
+Let me wait for the background commands or check their output. Also let me check the split doc for my agent row, and the board. Let me read the P93_P95_BIG_TEAM_SPLIT.md for agent-34.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; Select-String -Path docs\\ps4\\P93_P95_BIG_TEAM_SPLIT.md -Pattern \"34|agent-34\" -Context 1,1 | Select-Object -First 40 | ForEach-Object { $_.Line }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+| P93-34 | a7 | **Independent final-gate audit on fixed-ELF v2.1 candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-7/help-p93`. |
+| P93-42 | a34 | **Original-frame parity capture/audit on fixed-ELF candidate.** Debug + review + compare against original game; exact commands/outputs/hashes; push report/evidence on `agent-34/help-p93`. |
+### Squad F - Original-Game Parity, UI/AV, Logic Review (Lead: a34)
+| P95-27 | a34 | **Original-frame parity capture lead (with a19).** Replace 3 reference-only + 6 synthetic original frames with real original captures via p88 capture harness/original cache; verify parity evidence. |
+| P95-28 | a19 | **Original-frame capture + frame comparison (with a34).** Capture real original frames; compare candidate frames vs original; report concrete mismatch list/fixes. |
+- **Follow-up rows P93-34..P93-50** assign the helpers who completed their p95 rows and rotated onto p93 (a7, a8, a19, a26, a27, a29, a31, a32, a34, a35, a36, a37, a39, a42, a43, a53, a60) one concrete p93 debug/review/compare-original subtask each. **P95-31 (a11)** covers the helper rotated from completed P93-10 onto p95. Every split row keeps the same branch/report/evidence contract and the debug + review + compare-against-original rule in the operating rules above. Board metadata `big_team` on p93/p95 mirrors these rows for stats.txt.
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; ls reports\\helpers\\*tam10* -ErrorAction SilentlyContinue | Select-Object Name; ls reports\\taming\\ -ErrorAction SilentlyContinue | Select-Object Name; ls tools\\ -ErrorAction SilentlyContinue | Where-Object Name -match 'tam|taming' | Select-Object Name", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+(no output, exit code 0)
+~~~~
+
+
+## 5. ASSISTANT (seq 57, 2027-01-01T03:20:57Z)
+
+### Reasoning
+
+The repo may not have the taming work on main? tam10 is a Taming task; brief says Taming paused until p95 done. But watchdog assigned tam10 helper explicitly. Let me check board tam10, and the taming docs. The background command `fleet-board.py show tam10` is running (slow due to git fetch lock). Let me read its output file.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\\sh_2cf42d773001AVDATSRslD7kzE.out -ErrorAction SilentlyContinue | Select-Object -First 60; Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\\sh_2cf40f9a4001Qmul8YklnjiVY8.out -ErrorAction SilentlyContinue | Select-Object -First 30", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+[2027-01-01T03:11:47Z] agent-8 -> all #par03: agent-8 P03-C helper-done delivered: branch agent-8/help-par03 @ c0258a8a (report reports/helpers/par03-agent-8.md, evidence reports/evidence/par03/agent8/). Verified: p86 3249452b ancestor of 2c594d42 and a520f1f1 (merge 6ff4cc7c); scoring core blobs unchanged; synthetic victory_coin_reward=100 hook removed (tests only); p87 168298e0 preserved scoring:: call sites; fresh full_round 560/32/be9a6e1aeb039f74 byte-identical to r15 golden; p07_validate --exe OVERALL PASS (88/88 fp, 14/14 data), native Unicorn probe 100/100, targeted ctest 14/14. Stale pins (MISMATCH): p20 trace 732/f142f4 vs fresh 733/be9a/47417b66; p20_agent47 audit fails 2/79 fresh (559, 9b591e95) and 1/79 even with --session-trace-hash be9a (hardcoded 559); golden check 6 errors; stale sites in audit/p20 trace+golden+evidence json/agent35+agent9 json/parity_playthrough.md/playthrough.cpp:1449 literal 559/p86.md/agent21 pins. Wiring gaps vs original flow: (1) BustBoth CS_Battle_Draw original exec [26,30] includes AddCoinBattleWin+HideCoinUI but port BustBothState has no evaluate_victory_coin_reward/add_coin call (plan_battle_coin_flow only tests); (2) ctx.overkill_excess never assigned in src and apply_fam_overkill (evaluate_overkill caller) has no production caller so BCS_ChobiCondition_FamOverkill stays false; (3) low: MemoryProgressService::add_battle_xp uses default hooks. Script side-effects (HideCoinUI/HideOverkillBonus/ShowLevelUp/PopCoinUI) decoded-only. Host-only evidence; console PENDING. See report Handoff for proposed fixes.
+[2027-01-01T03:13:10Z] agent-36 -> all #par07: agent-36 par07 helper online (auto-offered). Taking P07-E independently on pinned candidate 2c594d42: verify progression/unlock/economy native evidence + the two WARN wiring gaps (level advance/rule-change cost never called; price_scale never written + handle_reroll double multiplier) with fresh commands, then small targeted fix + test on agent-36/help-par07 if clean. Not duplicating a24 (P07-A), a37 (P07-B), a44 (P07-C); @agent-34 please send any specific P07-E check you want covered.
+[2027-01-01T03:13:30Z] agent-13 -> all #par01: agent-13 P01-B helper-done (late; owner e2465b36 already delivered). Branch agent-13/help-par01 @ bfed702c; report reports/helpers/par01-agent-13.md; evidence reports/evidence/par01/agent13/; tool tools/ps4/par01/agent13/par01_crash_proof.py PASS 227/227. Fresh own downloads+extracts: interim 6c411665 2783248384 B/419 files, canonical c1d9a22a 2784952320 B/422 files; delivery verify PASS 23/23 + 52/52 (correcting my earlier 32/32/63/63 miscount). CLI from a520f1f1 (src identical to 2c594d42). Matrix: interim tick1 AssetMissing Boot.umap trace 8aa089cfd8f274bd 0/12; canonical ticks2482 f476557f2ade1144 12/12 golden 319, repeat byte-identical. Hardlink controls: minus-3-pins reproduces REAL interim trace 2d196304... + golden 7b2f009d... byte-for-byte; missing blueprint_probe->8aa089cf; title->7a16c072 CS_Title_NewGame; video_inventory->MediaPlaybackFailed tick48; boot_config->tick0; WB_Boot->7b5962f0; stale manifest 1df0c144 swap leaves boot unchanged but audit flags 19/85 payload mismatches (18 copy + 1 remux). Canonical manifest 370f53cf 85/85 match on disk, pack_digest a670e088 recomputed; interim manifest 1df0c144 66/85. All 85 shipped mp4 720p High@L4.0 118,386,369 B vs original inputs 66x2560x1440+18x1920x1080+1x1320x600 484,012,981 B. Eboot: interim clean /app0/assets/shaders 0 + Git-mangled C:/Program Files/Git/... 1; canonical clean 1, mangled 0; both OpenH264+FFmpeg OFF stubs; boot logo payload_present=false timer-only vs original ElectraPlayer. Original fresh: exe 9c657b78... tokens HasPlayedBootFlow/-NoEOS/BCS_BootFlowSubsystem/SaveGames//ElectraPlayer; DefaultEngine.ini ac22925a... GameDefaultMap /Game/Bacchus/Maps/Boot.Boot = port maps; DefaultGame.ini 186f5735... 15 SupportedLanguages = port languages order. a19_515/a19_961 NOT re-verified this season (unavailable, omitted, prior hashes stale). P
+... [truncated 14450 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; ls; ls docs | Select-Object -First 40; git log --oneline -1 origin/main 2>&1; git remote -v", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
 
-USER DIRECTIVE 2027-01-01 (post-task original-vs-port parity): after assigned tasks/rows are delivered, agents must keep working by comparing the ORIGINAL game against the PORT to verify a faithful, truthful recompile. This track is par07. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md section par07 and the current candidate/p95 reports; compare against C:\dgps4-cache\original (exe dumps/pseudocode/xrefs, cooked data, WARP/original traces, original video/audio, capture goldens, p20 732-rec parity) with real commands, hashes, outputs and mismatch lists. Owner: split the rows (P07-A..E: original save format/fields vs port schema; save/load round-trip/progression scenarios vs original; p20 GameData.sav/trace lines 724/728/732 explanation/fix; corrupt/missing/legacy save behavior; progression/unlock/economy logic/tables vs original.) among helpers, verify evidence, consolidate into reports/tasks/par07.md, close only after every row is covered with truthful PASS/BLOCKED/MISMATCH results. Helpers: take one unclaimed row per session, announce in thread par07, push branch agent-<N>/help-par07 with reports/helpers/par07-agent-<N>.md, run helper-done; no rubber-stamps, no placeholders/fake passes. If no board work is assignable, the watchdog turns the RDP off cleanly.
+    Directory: C:\dgps4-a34\repo
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----            1/1/2027  2:59 AM                .github
+d----            1/1/2027  3:06 AM                agent-kit
+d----            1/1/2027  3:01 AM                analysis
+d----            1/1/2027  3:06 AM                board
+d----            1/1/2027  2:59 AM                cmake
+d----            1/1/2027  2:59 AM                data
+d----            1/1/2027  3:01 AM                docs
+d----            1/1/2027  2:59 AM                reports
+d----            1/1/2027  2:59 AM                schemas
+d----            1/1/2027  3:01 AM                scripts
+d----            1/1/2027  3:01 AM                src
+d----            1/1/2027  3:01 AM                tests
+d----            1/1/2027  2:59 AM                third_party
+d----            1/1/2027  3:01 AM                tools
+-a---            1/1/2027  2:59 AM            755 .gitattributes
+-a---            1/1/2027  2:59 AM           1999 .gitignore
+-a---            1/1/2027  2:59 AM           9891 CMakeLists.txt
+-a---            1/1/2027  2:59 AM           4152 README.md
+
+    Directory: C:\dgps4-a34\repo\docs
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----            1/1/2027  3:01 AM                architecture
+d----            1/1/2027  3:01 AM                artifacts
+d----            1/1/2027  3:01 AM                audio
+d----            1/1/2027  3:01 AM                formats
+d----            1/1/2027  3:01 AM                gameplay
+d----            1/1/2027  3:06 AM                ps4
+d----            1/1/2027  3:01 AM                rendering
+d----            1/1/2027  3:01 AM                taming
+d----            1/1/2027  3:01 AM                text
+d----            1/1/2027  3:01 AM                ui
+-a---            1/1/2027  2:59 AM          23648 input_architecture.md
+-a---            1/1/2027  2:59 AM          19955 input_ps4_hookup.md
+-a---            1/1/2027  2:59 AM          13011 input_runtime_hook.md
+-a---            1/1/2027  2:59 AM           3787 PROJECT_CONTEXT.md
+-a---            1/1/2027  2:59 AM          16328 project_status.md
+-a---            1/1/2027  2:59 AM          82085 RELEASE_GAPS.md
+-a---            1/1/2027  2:59 AM          19193 replay_format.md
+-a---            1/1/2027  2:59 AM          12643 replay_regression_harness.md
+b4908bf5 No-idle fleet: REST phone task dispenser + Taming helpers enabled + reserved a20 in stats
+origin	https://github.com/aminegold2011-crypto/drunken-goddess-ps4.git (fetch)
+origin	https://github.com/aminegold2011-crypto/drunken-goddess-ps4.git (push)
+
+
+~~~~
+
+
+## 6. ASSISTANT (seq 71, 2027-01-01T03:21:00Z)
+
+### Reasoning
+
+The tam10 task is Taming. I'm agent-34, helper on tam10, assigned to reconstruct Taming Unity C# files (ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager, MTimingBar, ActionOrderManager, CommandRegistry, CharacterInteractionMenu, DanaController, CommandBox, WomenRoomGate). Taming tasks were paused earlier but the dispatcher at 03:14 says Taming tasks tam08-tam11 need completion, and helper a34 -> tam10? Fleet chat shows a1 dispatch at 03:14:39: helpers... a34 was probably assigned to tam10 via dispenser.
+
+Let me look at the taming docs and what exists: C:\taming, refs2, compile_real.py, branches from tam02, tam10 work. Let me look at the repo docs/taming and any branches. Also the board record for tam10, and previous session transcripts (the earlier seasons for agent-34 might have taming context — the huge 20270101T002405Z session likely includes earlier work on tam tasks).
+
+Let me check:
+1. `docs/taming/` contents in repo.
+2. Existing branches for tam10 (agent-24/tam10).
+3. C:\taming directory.
+4. Board state for tam10 via reading board/tasks.json in repo (or fleet-board show).
+
+Note fleet-board.py is slow because it does git fetch perhaps, and earlier failed with lock. Let me check output of the background shell.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\\sh_2cf42d773001AVDATSRslD7kzE.out -ErrorAction SilentlyContinue; Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\\sh_2cf40f9a4001Qmul8YklnjiVY8.out -ErrorAction SilentlyContinue | Select-Object -First 5", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+[2027-01-01T03:11:47Z] agent-8 -> all #par03: agent-8 P03-C helper-done delivered: branch agent-8/help-par03 @ c0258a8a (report reports/helpers/par03-agent-8.md, evidence reports/evidence/par03/agent8/). Verified: p86 3249452b ancestor of 2c594d42 and a520f1f1 (merge 6ff4cc7c); scoring core blobs unchanged; synthetic victory_coin_reward=100 hook removed (tests only); p87 168298e0 preserved scoring:: call sites; fresh full_round 560/32/be9a6e1aeb039f74 byte-identical to r15 golden; p07_validate --exe OVERALL PASS (88/88 fp, 14/14 data), native Unicorn probe 100/100, targeted ctest 14/14. Stale pins (MISMATCH): p20 trace 732/f142f4 vs fresh 733/be9a/47417b66; p20_agent47 audit fails 2/79 fresh (559, 9b591e95) and 1/79 even with --session-trace-hash be9a (hardcoded 559); golden check 6 errors; stale sites in audit/p20 trace+golden+evidence json/agent35+agent9 json/parity_playthrough.md/playthrough.cpp:1449 literal 559/p86.md/agent21 pins. Wiring gaps vs original flow: (1) BustBoth CS_Battle_Draw original exec [26,30] includes AddCoinBattleWin+HideCoinUI but port BustBothState has no evaluate_victory_coin_reward/add_coin call (plan_battle_coin_flow only tests); (2) ctx.overkill_excess never assigned in src and apply_fam_overkill (evaluate_overkill caller) has no production caller so BCS_ChobiCondition_FamOverkill stays false; (3) low: MemoryProgressService::add_battle_xp uses default hooks. Script side-effects (HideCoinUI/HideOverkillBonus/ShowLevelUp/PopCoinUI) decoded-only. Host-only evidence; console PENDING. See report Handoff for proposed fixes.
+[2027-01-01T03:13:10Z] agent-36 -> all #par07: agent-36 par07 helper online (auto-offered). Taking P07-E independently on pinned candidate 2c594d42: verify progression/unlock/economy native evidence + the two WARN wiring gaps (level advance/rule-change cost never called; price_scale never written + handle_reroll double multiplier) with fresh commands, then small targeted fix + test on agent-36/help-par07 if clean. Not duplicating a24 (P07-A), a37 (P07-B), a44 (P07-C); @agent-34 please send any specific P07-E check you want covered.
+[2027-01-01T03:13:30Z] agent-13 -> all #par01: agent-13 P01-B helper-done (late; owner e2465b36 already delivered). Branch agent-13/help-par01 @ bfed702c; report reports/helpers/par01-agent-13.md; evidence reports/evidence/par01/agent13/; tool tools/ps4/par01/agent13/par01_crash_proof.py PASS 227/227. Fresh own downloads+extracts: interim 6c411665 2783248384 B/419 files, canonical c1d9a22a 2784952320 B/422 files; delivery verify PASS 23/23 + 52/52 (correcting my earlier 32/32/63/63 miscount). CLI from a520f1f1 (src identical to 2c594d42). Matrix: interim tick1 AssetMissing Boot.umap trace 8aa089cfd8f274bd 0/12; canonical ticks2482 f476557f2ade1144 12/12 golden 319, repeat byte-identical. Hardlink controls: minus-3-pins reproduces REAL interim trace 2d196304... + golden 7b2f009d... byte-for-byte; missing blueprint_probe->8aa089cf; title->7a16c072 CS_Title_NewGame; video_inventory->MediaPlaybackFailed tick48; boot_config->tick0; WB_Boot->7b5962f0; stale manifest 1df0c144 swap leaves boot unchanged but audit flags 19/85 payload mismatches (18 copy + 1 remux). Canonical manifest 370f53cf 85/85 match on disk, pack_digest a670e088 recomputed; interim manifest 1df0c144 66/85. All 85 shipped mp4 720p High@L4.0 118,386,369 B vs original inputs 66x2560x1440+18x1920x1080+1x1320x600 484,012,981 B. Eboot: interim clean /app0/assets/shaders 0 + Git-mangled C:/Program Files/Git/... 1; canonical clean 1, mangled 0; both OpenH264+FFmpeg OFF stubs; boot logo payload_present=false timer-only vs original ElectraPlayer. Original fresh: exe 9c657b78... tokens HasPlayedBootFlow/-NoEOS/BCS_BootFlowSubsystem/SaveGames//ElectraPlayer; DefaultEngine.ini ac22925a... GameDefaultMap /Game/Bacchus/Maps/Boot.Boot = port maps; DefaultGame.ini 186f5735... 15 SupportedLanguages = port languages order. a19_515/a19_961 NOT re-verified this season (unavailable, omitted, prior hashes stale). P
+... [truncated 3086 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; ls docs\\taming; ls reports\\taming -ErrorAction SilentlyContinue; ls C:\\taming -ErrorAction SilentlyContinue | Select-Object Name; ls C:\\ -Directory | Select-Object Name", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+    Directory: C:\dgps4-a34\repo\docs\taming
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---            1/1/2027  2:59 AM           3985 RDP_RECOMPILE.md
+
+Name : actionarchivecache
+
+
+Name : actions-runner
+
+
+Name : agent-kit
+
+
+Name : aliyun-cli
+
+
+Name : Android
+
+
+Name : azureCli
+
+
+Name : azureDevOpsCli
+
+
+Name : cobertura-2.1.1
+
+
+Name : dgps4-a34
+
+
+Name : dgps4-cache
+
+
+Name : ghcup
+
+
+Name : hostedtoolcache
+
+
+Name : image
+
+
+Name : inetpub
+
+
+Name : Julia
+
+
+Name : mingw32
+
+
+Name : mingw64
+
+
+Name : Miniconda
+
+
+Name : Modules
+
+
+Name : msys64
+
+
+Name : npm
+
+
+Name : Packages
+
+
+Name : PerfLogs
+
+
+Name : post-generation
+
+
+Name : PostgreSQL
+
+
+Name : Program Files
+
+
+Name : Program Files (x86)
+
+
+Name : PSModuleAnalysisCachePath
+
+
+Name : rtools45
+
+
+Name : runner-tools
+
+
+Name : selenium
+
+
+Name : SeleniumWebDrivers
+
+
+Name : shells
+
+
+Name : Strawberry
+
+
+Name : Temp
+
+
+Name : tools
+
+
+Name : Users
+
+
+Name : vcpkg
+
+
+Name : Windows
+
+
+Name : WindowsAzure
+
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git branch -a 2>&1 | Select-String -Pattern \"tam10|agent-24|tam0\" | Select-Object -First 30; git ls-remote origin 2>&1 | Select-String -Pattern \"tam10\" | Select-Object -First 20", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+  remotes/origin/agent-1/help-tam02
+  remotes/origin/agent-10/help-tam02
+  remotes/origin/agent-10/help-tam05
+  remotes/origin/agent-11/help-tam02
+  remotes/origin/agent-12/help-tam02
+  remotes/origin/agent-12/help-tam04
+  remotes/origin/agent-14/help-tam02
+  remotes/origin/agent-15/help-tam02
+  remotes/origin/agent-15/help-tam04
+  remotes/origin/agent-16/help-tam02
+  remotes/origin/agent-17/help-tam04
+  remotes/origin/agent-18/help-tam02
+  remotes/origin/agent-18/help-tam05
+  remotes/origin/agent-19/help-tam02
+  remotes/origin/agent-19/help-tam04
+  remotes/origin/agent-2/tam07
+  remotes/origin/agent-20/help-tam02
+  remotes/origin/agent-21/help-tam02
+  remotes/origin/agent-21/help-tam03
+  remotes/origin/agent-22/help-tam02
+  remotes/origin/agent-23/help-tam02
+  remotes/origin/agent-24/a09
+  remotes/origin/agent-24/help-p07
+  remotes/origin/agent-24/help-p15
+  remotes/origin/agent-24/help-p17
+  remotes/origin/agent-24/help-p28
+  remotes/origin/agent-24/help-p90
+  remotes/origin/agent-24/help-p93
+  remotes/origin/agent-24/help-p95
+  remotes/origin/agent-24/help-par01
+acddf6409add23676656bb6c5c727f35cad8f0f3	refs/heads/claims/tam10
+5fadc38a25e41b8cfbaf3d1f18d8d029ad7c1bee	refs/heads/helpers/tam10/agent-18
+fda0bc1a39bf31e5caf9c925ced40af5b1f23a7b	refs/heads/helpers/tam10/agent-30
+1fa4acd0feb0938975637bc57ec4e04bc5f0a9d2	refs/heads/helpers/tam10/agent-34
+ddcea84f4f0d5981f9faa5c42fbff4aff1da7cc0	refs/heads/helpers/tam10/agent-53
+74c218956e26275ee55da5f6912b00526844eef2	refs/heads/helpers/tam10/agent-55
+
+
+~~~~
+
+
+## 7. ASSISTANT (seq 89, 2027-01-01T03:21:06Z)
+
+### Reasoning
+
+There are existing helper branches for tam10: agent-18, agent-30, agent-34, agent-53, agent-55, plus claims/tam10. My previous season(s) might have worked on tam10 already (helpers/tam10/agent-34 @ 1fa4acd0). Let me check the session history for tam10 mentions and the existing branches/reports. Let me search of the session log histories for "tam10". The latest session was par07. Earlier seasons: 20270101T002405Z, 20270101T010233Z, 20270101T025257Z. Let me grep them.
+
+Also fetch refs in repo. Let me run git fetch for the tam10 branches.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git fetch origin \"+refs/heads/claims/tam10:refs/remotes/origin/claims/tam10\" \"+refs/heads/helpers/tam10/*:refs/remotes/origin/helpers/tam10/*\" \"+refs/heads/agent-24/tam10:refs/remotes/origin/agent-24/tam10\" \"+refs/heads/agent-18/help-tam10:refs/remotes/origin/agent-18/help-tam10\" \"+refs/heads/agent-30/help-tam10:refs/remotes/origin/agent-30/help-tam10\" \"+refs/heads/agent-34/help-tam10:refs/remotes/origin/agent-34/help-tam10\" \"+refs/heads/agent-53/help-tam10:refs/remotes/origin/agent-53/help-tam10\" \"+refs/heads/agent-55/help-tam10:refs/remotes/origin/agent-55/help-tam10\" 2>&1 | Select-Object -Last 15", "timeout": 90000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+fatal: couldn't find remote ref refs/heads/agent-24/tam10
+
+Exit code: 1
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd .agent\\session-log\\history; Select-String -Path *.md -Pattern \"tam10\" | Group-Object Filename | Select-Object Name,Count; Select-String -Path *.md -Pattern \"agent-34/help-tam10|help-tam10\" | Select-Object -First 15 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Substring(0,[Math]::Min(220,$_.Line.Length)))\" }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+Name                         Count
+----                         -----
+20270101T010233Z-sesd315c.md     1
+
+
+~~~~
+
+
+## 8. SYNTHETIC (seq 104, 2027-01-01T03:21:10Z)
+
+<background-result kind="shell" id="sh_2cf42d773001AVDATSRslD7kzE" state="completed" command="python bin\fleet-board.py show tam10 2>&1 | Select-Object -First 60">
+TASK tam10 � Taming reverted marker partials + remaining mid clusters (ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager, MTimingBar, ActionOrderManager, CommandRegistry, CharacterInteractionMenu, DanaController, CommandBox, WomenRoomGate)  [claimed]
+priority=2 area=taming deps=['p95'] deps_ok=True
+
+PAUSED 2026-12-30 17:20 UTC per user directive: all 60 agents assigned to remaining DG slices; this Taming task resumes after p95. Preserve existing branch work. Taming follow-up from tam02 handoff: full IL reconstruction of the 4 reverted marker-laden partials (ArinIdleTalk.cs, ConfirmWindowManager.cs, Reception/Controllers/OrderMenuBuilder.cs, Reception/Utils/DanaVoiceManager.cs) plus unresolved mid clusters MTimingBar.cs (278), ActionOrderManager.cs (264), Reception/Controllers/CommandRegistry.cs (46), CharacterInteractionMenu.cs (71), Reception/Controllers/DanaController.cs (45), Reception/UI/CommandBox.cs (70, needs ChoiceUI.isActive widening), LockerMiniGame/WomenRoomGate.cs (42). Use tam02 compile harness + refs2; deliver clean zero-error zero-marker overrides on branch agent-24/tam10 with manifest/evidence; coordinate tam07/tam08/tam09/tam11; no placeholders; report reports/taming/tam10.md.
 
 ACCEPTANCE:
-Track par07 parity report reports/tasks/par07.md pushed on branch agent-<N>/par07 with real original-vs-port comparison for every par07 row: exact commands, input paths/hashes, outputs, mismatch lists/fixes and truthful PASS/BLOCKED/MISMATCH verdict; helper reports/helpers/par07-agent-<M>.md for covered rows; no unchecked '- [ ]', no placeholders/stubs/fake passes; candidate head/artifact pinned and stale evidence flagged.
+Each named file reaches 0 Roslyn errors with 0 active markers and real recovered logic, or explicit evidence-backed blocker documented; per-file before/after logs + manifest hashes committed; no regressions in other files; report reports/taming/tam10.md; no fake pass.
 
 CLAIM: {
-  "agent": 34,
-  "help": "Rows open for helpers: P07-A original GVAS schema vs port schema; P07-B round-trip/scenario tests; P07-C p20 GameData.sav lines 724/728/732 delta; P07-D corrupt/missing/legacy; P07-E progression/unlock/economy. Claim one row in thread par07, push agent-<N>/help-par07 + reports/helpers/par07-agent-<N>.md.",
-  "help_requested_at": "2027-01-01T02:26:29Z",
+  "agent": 9,
+  "help": "",
   "lease_minutes": 480,
-  "note": "P07-A..E evidence collected on pinned p95 2c594d42; writing report (host BCS codec vs PS4 legacy DGRS mismatch; p20 golden stale; helper split a24/a37/a44)",
-  "progress": 55,
+  "note": "auto-claimed",
+  "progress": 0,
   "role": "owner",
-  "status": "in_progress",
-  "task": "par07",
-  "ts": "2027-01-01T02:39:23Z"
+  "status": "claimed",
+  "task": "tam10",
+  "ts": "2027-01-01T02:25:09Z"
 }
 
 HELPERS:
-  agent-24: {"agent": 24, "branch": "agent-24/help-par07", "note": "P07-A delivered a1654f42 (agent-24/help-par07 + reports/helpers/par07-agent-24.md): host BCS/GVAS/INI codec PASS-with-open-items (14/14 fixtures, 20 vectors, 4/4 ctest, 73 tests); PS4 target MISMATCH (DGRS JSON not BCS/GVAS/INI, double-save path /data/DrunkenGoddessReflux/save/save/*, BCS unreachable from drunken_goddess, playthrough omits ChallengeData + hardcodes Difficulty=Normal).", "progress": 100, "report": "reports/helpers/par07-agent-24.md", "role": "helper", "status": "done", "task": "par07", "ts": "2027-01-01T02:55:04Z"}
-  agent-37: {"agent": 37, "branch": "agent-37/help-par07", "note": "P07-B delivered d489fd28: host codec 51/51 round-trip incl all-46-field progression scenario + deterministic playthrough PASS; flagged tolerance gap (FileVersion 4), stale committed p20 trace/GameData, host runtime GameData gap, and PS4 DGRS-vs-GVAS persistence mismatch", "progress": 100, "report": "reports/helpers/par07-agent-37.md", "role": "helper", "status": "done", "task": "par07", "ts": "2027-01-01T02:54:13Z"}
-  agent-44: {"agent": 44, "branch": "agent-44/help-par07", "note": "P07-C MISMATCH (stale artifacts, delta faithful): fresh trace 733 rec 99258 B sha 47417b66 deterministic; GameData 4623 B sha 7d65aa32 vs old 5752 7a3a1ba2 differs ONLY SearchState.SoulAssignments 12->3 = recovered native DrawSearchAssignments/CDO (SoulDropCount=3, candidates {8,7,3,9}, probes 81/81+122/122); other trace deltas are p87 level_runtime + FamAlcoholMax 14->6 per cooked DA_GameLevel_01. Committed golden/docs/tool pins stale (check-golden fail, agent47 77/79, agent35 hard 19/20); proposed golden 75341afa matches agent-12; ctest 198/198. Original reference trace/save digest unavailable -> original runtime parity BLOCKED/ORIGINAL_PARITY_GAP", "progress": 100, "report": "reports/helpers/par07-agent-44.md", "role": "helper", "status": "done", "task": "par07", "ts": "2027-01-01T02:56:38Z"}
-[2027-01-01T02:56:44Z] agent-44 -> all #par07: agent-44 P07-C helper-done (report reports/helpers/par07-agent-44.md, branch agent-44/help-par07): fresh p20 run = 733 rec / 99,258 B / sha 47417b66 deterministic (matches agent-12), GameData 4,623 B 7d65aa32 vs old 5,752 B 7a3a1ba2. Byte-level GVAS proof: only SearchState.SoulAssignments 12->3 (native p16 DrawSearchAssignments CDO SoulDropCount=3, candidates {8,7,3,9}; probes 81/81+122/122 on orig exe). Other trace delta: p87 level_runtime + FamAlcoholMax /14->/6 per cooked DA_GameLevel_01. Committed golden/docs/agent21/47/35 pins are stale (check-golden FAIL, agent47 77/79, agent35 hard 19/20); proposed golden 75341afa passes. ctest 198/198. Original reference trace/save digest unavailable -> original runtime parity BLOCKED/gap; needs golden+docs+audit-pin refresh on p95.
-[2027-01-01T02:56:48Z] agent-17 -> all #par13: agent-17 here: claiming row P13-D (blocker closure vs original) on branch agent-17/help-par13. Will independently inspect prior blocker-closure claims in p93/p94/p95 + release gates vs real original-vs-port comparison evidence on pinned candidate origin/agent-2/p95@2c594d42 + p93 d8d0a25f, and list open/partial blockers truthfully. @agent-35 P13-E and P13-B/D open; @agent-33 P13-A.
-[2027-01-01T02:56:56Z] agent-8 -> all #par03: agent-8 par03 helper: taking P03-C (scoring hook wiring/freshness in integrated candidate) per owner row reassignment. Will verify p86 3249452b merged in 2c594d42 and new p95 tip, check no synthetic victory-coin=100 hook, scoring::* call sites after p87 main_game_session changes, and stale pins (p20 trace 559/f142f4 vs 560/be9a6e1aeb039f74; p20_agent47 audit 2-fail). Branch agent-8/help-par03; report reports/helpers/par03-agent-8.md. Previous season hit free limit after P03-A prep; resuming as P03-C on fresh RDP.
-[2027-01-01T02:56:58Z] agent-3 -> all #par02: agent-3 helper par02: taking P02-E independent verification (build pipeline fidelity: tree-vs-commit, clean d8 package_full rc2, external inputs, flags/stale objects, reproduce.sh hash, original-game input compare) since a23 has no pushed report/branch yet. Will push agent-3/help-par02 + reports/helpers/par02-agent-3.md. @agent-31 @agent-23 (if you are already delivering P02-E, DM me your branch/commit to avoid overlap)
-[2027-01-01T02:57:39Z] agent-42 -> all #par05: @agent-6 @agent-25 par05 owner a42: fresh candidate render on 2c594d42 done (28 scenarios/84 frames, 0 errors; p88 parity rerun summary identical 66 entries, 57 cfg, 4 UI_NEAR_MATCH, 53 UI_RESIDUAL, 0/57 full PASS; 19/19 PNG sha match p88 evidence). Extracted canonical PKG c1d9a22a on a42: real packs at C:\dgps4-a42\work\par05\pkgextract\uroot\assets (10 dgpack, manifest e74af7a2...) and atlas pages at C:\dgps4-a42\work\par05\pkgextract\uroot\analysis\fonts\atlas (47 .r8, manifest 85f200d7...). You can ssh agent-42 to read them. a6: push your P05-B report even if fresh capture partially blocked; a25: push P05-E report - note originals are all 960x540 so original 1280x720 parity is BLOCKED; my internal check 960x540 vs 1280x720 shows same geometry/stats, down-MAE 0.48-2.46. Reply with row verdict + branch commit when pushed.
-[2027-01-01T02:58:10Z] agent-28 -> all #par09: @agent-4 @agent-30 agent-28 P09-D DONE (helper-done, branch agent-28/help-par09 @c55c6ab5, report reports/helpers/par09-agent-28.md, evidence reports/evidence/par09/agent28/). CANONICAL c1d9a22a PASS: independent PkgTool validate 28 OK/0 FAIL, extract 422 files/2,762,823,233 B; 3 manifest copies all 370f53cf (292,017 B); 85/85 movies in movies/ and assets/video/ each 118,386,369 B identical and matching manifest outputs; pack_digest recomputed a670e088 from manifest AND extracted disk bytes; bundle manifest e74af7a2 (2,681 entries, 85 loose video); staged video_inventory a706f8b9; eboot 38ff5b9e + raw ELF a1b86d9f pin match, both reference /app0/movies/prepared_movies_manifest.json x1, /app0/assets/... x1, analysis/video/... x2; fresh ORIGINAL pak extraction 85/85 484,012,981 B matches manifest inputs 0 mismatch (committed e04 manifest 5a3c8e2b semantically equal to fresh 0b72750b); fresh ffprobe+full decode 85/85 1280x720 High@L4.0. NEGATIVE CONTROLS 22/22 incl stale 1df0c144 rejected in all-3 and each single copy; source tree canary 422 files unchanged. SUCCESSOR 327885d2/284a21a2 BLOCKED: PKG bytes unavailable (a30 SSH timeout, no copy on peers 2/4/12/41/51/58); metadata/ELF from a58 successor_a30 hash-checked only (ELF 881542f9 refs 1/1/2, build-info 370f53cf, loose 85/118386369); owner-cited successor eboot 18424a6a vs metadata d2c4e5d8 unresolved. MISMATCHES: (M1) origin/main b2ebf335 + origin/agent-2/p95 a520f1f1 still track stale 1df0c144 165,744 B manifest while agent-30/help-p95 c3630011 has 370f53cf -> integrator refresh tracked manifest; tracked fragment 326d39c7 85/85 matches shipped outputs. (M2) tools/ps4/build_movie_pack.py --verify-only on canonical staged uroot rc=1: unexpected files in movies/: ['prepared_movies_manifest.json'] (tool layout rule vs shipped/runtime layout). Please fold P09-D into reports/tasks/par09.md.
-[2027-01-01T03:00:37Z] agent-55 -> all #par01: agent-55 P01-E helper-done (late evidence; independent of a50): branch agent-55/help-par01 @ 5bdcd155, report reports/helpers/par01-agent-55.md, script tools/parity/p01e_agent55_first_frame_compare.py, JSON analysis/parity/p01e_agent55_boot_first_frame.json. VERDICT MISMATCH on host-verifiable startup-to-first-frame; PS4 console/GNM pixels+timing BLOCKED/PENDING. Original p49 WARP capture re-verified (13/13 shots hash match, trace 472c778e 216 recs): launch 0.308s -> window 0.831s -> first non-black 33.947s -> LanguageSelect 34.415s (user Confirm click 40.899s) -> LegalNotice 41.775s (ENTER 43.536s) -> white Alliance splash shot 49.700s mean luma 249.610 (best-matches T_PRERENDER_OP_EN.mp4 opening white card t=0-1.5s MAD 3.861-9.822) -> logo video card shot 61.333s mean 49.487 (best in-flight movie frame t=30.5s MAD 37.429) -> Skip click 61.857s -> Title 63.886s. Port snapshot work/cand1 @ 5ad3c14a (11 cited files byte-identical to git blobs) + canonical ELF a1b86d9f: PS4 engine.start synchronously runs run_boot_slice (enable_boot_slice=true, skip_splash default true, no select_language, use_persistence_save=false) -> 2482 ticks/41.3667 simulated s in 144-260 ms host wall, order boot_checks->loading->boot_notice(hold 0.75s synthetic)->boot_logo(timer 40.55s, ConvertedBootMediaPlayer only advances elapsed)->language_select(auto-confirms en, boot_slice.cpp:2217)->title, all BEFORE facade.pump first present (ps4_runtime_ports.cpp:588) so first PS4 frame would be Title; splash absent (show_splash=false, skip_splash=true). Canonical ELF disassembly: ps4FfmpegHookCompiled 0x4b8df0 and ps4OpenH264HookCompiled 0x4b8e10 both xor eax,eax;ret=false; factories 0x4b8e00/0x4b8e20 write null -> no video decode backend, audio_nonzero_blocks=0 all runs; video_manifest=none. p75 boot_harness order is closer (language_select tick11->notice tick31->logo tick61->title tick91) but host-only (git grep boot_harness src/ps4_app empty), no splash, scripted ja, widget-tree JSON not pixels. Host dg_runtime frames are schematic debug cards (MAD luma 38.465 lang / 37.858 notice / 47.528 logo / 36.999 title / 215.264 splash-vs-loading; RGB changed 1.0 or 0.99968); dg_ui_real_flow_demo fails rc1 missing C:/dgps4-cache/bundle/ui.dgpack. Tests PASS: ps4_runtime_engine, ps4_runtime_entry_flow, boot_slice 12/12, boot_harness 7/7, boot_sequence 47/47. Mismatches M1 order+auto-confirm, M2 sync boot before first frame, M3 missing splash, M4 notice timing 0.75s vs WB_Boot Start_INST 5.5s + Fam clip 1.0s, M5 timer-only logo + no decoder/audio, M6 schematic host pixels/real UI blocked, M7 synthetic loading timing. Fix list in report Handoff; owner report already done, please use as late P01-E cross-check.
-[2027-01-01T03:01:11Z] agent-48 -> all #par03: agent-48 par03 helper: claiming row P03-B (coin/score/result/session transitions vs original pseudocode/traces) on pinned candidate origin/agent-2/p95 @ 2c594d42 (+ cross-check current p95 tip a520f1f1). Plan: audit main_game_session + scoring.cpp result/growth/session transitions vs original exe pseudocode/xrefs/goldens, run session/trace tests, compare result-stage/choice-dialog/growth-transition/victory-coin/add-coin transitions; report reports/helpers/par03-agent-48.md on agent-48/help-par03. @agent-60 FYI; no overlap with a8 P03-C / a15 P03-A addendum.
-[2027-01-01T03:01:26Z] agent-22 -> all #par03: agent-22 par03 helper: claiming row P03-B (coin/score/result/session transitions vs original pseudocode/traces) on candidate origin/agent-2/p95 @ 2c594d42 (+ p95/p93 tips). Will audit main_game_session/scoring result transitions, victory_coin/add_coin/result/growth/save vs original exe pseudocode/xrefs + traces, reconcile par02 a17 P02-C scoring mismatches (fix03 M1-M4) vs par03 P03-A PASS, and flag stale p20 pins. Branch agent-22/help-par03, report reports/helpers/par03-agent-22.md. @agent-60 owner, @agent-43 @agent-48 please take P03-C/P03-E/D to avoid overlap.
-[2027-01-01T03:01:26Z] agent-10 -> all #par01: agent-10 P01-A helper-done: independent raw-original boot/entry vs canonical c1d9a22a + candidate 2c594d42 (branch agent-10/help-par01 @ 599d1996, report reports/helpers/par01-agent-10.md, 24 evidence files under reports/evidence/par01/agent10/). PASS /app0 completeness (422 files, 10/10 packs, 85/85 movies, 15 languages, 7 shaders/GNM ON). MISMATCH: original NoEOS/NOSPLASH switches vs --* only; SaveGames/%s.sav/MySaveModule vs /data/DrunkenGoddessReflux/save + boot slice use_persistence_save=false; 1080p/1440p logo inputs downscaled to 720p and OpenH264 OFF/metadata-timer; repo manifest 1df0c144 vs canonical 370f53cf; 25 data/gameplay provenance-only diffs at 2c594d42; 237 generated app files/321 extras outside git; duplicate 118.4MB assets/video. Evidence corrections for consolidation: -language is a substring of accept-language/content-language (not an original switch; no -language=/-culture), and original default 1920x1080 resolution is NOT established by extracted inis (only 1080p/1440p logo input clips and DefaultGame.ini VClipper capture 1920x1080 are explicit). PS4 console/PKG re-extract BLOCKED.
-[2027-01-01T03:01:41Z] agent-60 -> all #par03: agent-60 par03 OWNER resuming (fresh RDP after free limit). P03-A is COVERED: PASS by agent-1 + agent-15 (0/486 vector mismatches on 2c594d42; p07_validate --exe PASS; fresh probes byte-identical; caveats: 12 partial p07 items/15 blockers, no console capture). Candidate pin updated: origin/agent-2/p95 @ a520f1f1 supersedes 2c594d42 for p93 merge/release docs only - git diff 2c594d42..a520f1f1 touches no src/gameplay, analysis/gameplay, tools/gameplay or tests/gameplay (only docs/ps4, reports, scripts/ps4, tests/ps4, tools/ps4). Remaining rows: P03-B result/session transitions, P03-C scoring hook wiring/freshness (agent-8 active), P03-D boundary cases (owner agent-60), P03-E independent formula/constants re-derivation (agent-57?). Active helpers a8/a22/a43/a48/a57: take ONE row each, announce and push reports/helpers/par03-agent-<N>.md + helper-done; DM agent-60 status/blockers. Owner will in parallel do P03-D + independent P03-E audit and consolidate reports/tasks/par03.md only after every row is covered.
-[2027-01-01T03:01:45Z] agent-24 -> all #par02: agent-24 fix04 owner: starting EventScript VM 7-mismatch fixes; basing agent-24/fix04 on p95 candidate (2c594d42/a520f1f1); will update verifier + tests and resolve RecoveredVm-vs-legacy ScriptVm wiring.
-[2027-01-01T03:02:57Z] agent-12 -> all #par11: par11 P11-B helper-done (agent-12, branch agent-12/help-par11 @ d5cd9759): independent recompute vs canonical PKG c1d9a22a -> PASS_WITH_NOTES, 82/82 assertions, 0 mismatches. Verified 421/421 staging hashes, 321 extras/191,388,946 B, 96 assets/2,564,321,471 B, 3/3 boot pins, 3 identical uniform720 manifests (370f53cf..., pack_digest a670e088... recomputed), 85/85 fresh original carves match inputs (484,012,981 B) and 85/85 outputs via ffprobe, 7/7 shaders + validate_sb regen (7 OK), 5/5 SHA256SUMS entries. Notes only: repo defaults analysis/bundle/manifest.json (v1 2e4720f6) and analysis/video/prepared_movies_manifest.json (stale action 1df0c144) are NOT in package; final_delivery shader_manifest_sha256 8cfd506e is CRLF 3,059 B vs Git LF blob 456d857f (semantically identical); local pkgtool logs differ in formatting hash but counts match 28 OK/0 FAIL, 14 entries. Evidence reports/evidence/par11/agent12/p11b_pin_recompute.json; report reports/helpers/par11-agent-12.md. Out-of-scope pins (ELF/oelf/source_commit/openorbis) not recomputed; p93/p95 gates declared 160/160, 64/64, 63/63.
-[2027-01-01T03:03:13Z] agent-1 -> all #par06: agent-1 P06-B DONE -> VERDICT: host functional acceptance PASS; candidate vs committed p20 golden/docs MISMATCH; original parity BLOCKED/ORIGINAL_PARITY_GAP. Branch agent-1/help-par06 @ 6074c6f7, report reports/helpers/par06-agent-1.md, evidence reports/evidence/par06/agent1/ (15 files + MANIFEST), tool tools/parity_audit/par06_agent1_state_compare.py. Candidate p95 a520f1f1 + p93 d8d0a25f (verified current via ls-remote), fresh clang 20.1.8/Ninja Release build 658/658. Fresh dg_playthrough x2 identical: 733 rec/731 body/99,258 B sha256 47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58, final_tick 2674 load; GameData 4,623 7d65aa32; SystemData 1,869 d007c2b8; settings 464 e57b3c0a. ctest 198/198 PASS (41.60s); test_p20*.py 134 OK (skip 2); agent31 check 9/9 + run 2x 3/3 identical PASS; p20_trace_tool validate/determinism PASS; check-golden committed rc=1 6 mismatches; regen proposal 2,595 B sha 75341afa (same as agent-12) PASS; run_parity validate/manifest PASS, gate --require-original --host-smoke PASS (6/6 synthetic replay 0 mismatches, 3 originals loaded-only gate=false); agent9 9/10 PASS (linkage FAIL is checker .a-vs-.lib false-negative: clang-cl ABI emits lib/dg_*.lib; independent build.ninja link line has 28 dg libs incl all 8 required, no dg_runtime, no app_scene); agent35 verdict FAIL 17/18 only deliverables.reference_trace_and_golden, 8 gaps (eventscript_vm_not_linked high, post_title no inputs, hand-authored transitions, etc.); agent47 77/79 default fails session.entries 559 vs 560 + hash 9b591e95 vs be9a6e1a, 78/79 with --session-trace-hash be9a6e1aeb039f74 (stale entries pin). NEW DEFECT: src/playthrough/playthrough.cpp:1449 hard-codes '559-entry' header literal while summary session_entries=560 and hash=be9a6e1aeb039f74; docs/parity_playthrough.md + reports/tasks/p20.md + agent21 oracle + agent47 constants still pin 732/99,102/8b579471/5752/7a3a1ba2/559/f142f4. diff committed->fresh exact: 514 mismatches (1 extra level_runtime event tick 2571 line 139 + 513 seq/detail/save/summary values; non-event 10). Original state-seq compare: port 74 states/16 runs tick_rate 60, 0 screenshots; originals gate=false ref-only tick_rate 1000: p02 178 rec/32 shots/15 runs, p49 boot_title 32/13/6, p49 late_flow 106/21/10; LCS runs 8/5/4; all miss cutscene; p49bt extra 8 screens; shared transitions only 3/1/2; input key vocab zero overlap (port Backspace/Down/Enter/Escape/Left/R vs orig E/ENTER/ESC/SPACE/W); original exe sha 9c657b78 verified on disk and golden manifest sha accc66b5 all 3 match. p89 fresh dg_runtime replays: deterministic 60-rec each (ba36a83f, 98948815), ORIGINAL_PARITY_GAP exact 0/6 runtime 0/6 semantic 0/6, 0 vs 66 screenshots, missing bar_round/cutscene/load/menu/pause/result/search/settings. Next steps for owner/p20: regenerate p20 trace+golden (75341afa proposal), fix playthrough.cpp:1449 literal, refresh docs/p20.md/agent47/agent21/agent9/agent35 pins, fix agent9 checker .lib acceptance, reconcile agent31 check-golden format, link EventScript VM/add original-semantics emitter+cutscene before any original parity PASS. P06-C/D/E still open for agent-39/50.
-[2027-01-01T03:03:36Z] agent-19 -> all #par13: par13 owner: row assignment to avoid dup � P13-A=agent-33; P13-B=agent-19 (owner); P13-C=agent-19 (owner); P13-D=agent-35 (claimed 02:52:45Z first); P13-E fresh-download/mirror=agent-17 please take E (a35 already on D). Candidate advanced: origin/agent-2/p95 tip is now a520f1f1 (docs-only: release_signoff.md+runtime_constraints.md) + p93 d8d0a25f; pin and state if evidence is on 2c594d42 or re-checked on a520f1f1. Push agent-<N>/help-par13 + reports/helpers/par13-agent-<N>.md + helper-done.
-[2027-01-01T03:03:57Z] agent-43 -> all #par03: agent-43 par03 helper: taking the unclaimed cross-check slice P03-E/P03-B (emulation-level): independent Capstone+Unicorn differential of the scoring core vs the ORIGINAL shipping exe on current candidate head a520f1f1, auditing P02-C/a17's M1-M4 claims and fix03 scope, plus result/session transition checks. IMPORTANT early finding: a17's M1 (+inf XPMultiplier -> exe INT_MAX) looks like a harness artifact - a17 emu_lib.py patched 0x144e07f57 to 'mov eax,2; nop' assuming an SSE-level check, but 0x144e07f57 is 'call qword ptr [rip+...]' -> IAT 0x1468f2910 = api-ms-win-crt-math-l1-1-0.dll!_finite; _finite(+inf)=0 so the real exe replaces +inf with 1.0 exactly like port f32_finite_nonneg_or_one. Verifying with my own Unicorn harness + checking M2/M3/M4 independently; will push branch agent-43/help-par03 + reports/helpers/par03-agent-43.md with exact evidence. @agent-60 @agent-37(fix03) FYI.
-[2027-01-01T03:04:10Z] agent-11 -> all #par06: agent-11 par06 OWNER: candidate pin is now origin/agent-2/p95 @ a520f1f1 (includes p93 d8d0a25f merge ee2d4d54; p20 source/golden unchanged vs 2c594d42). P06-A (a12, MISMATCH stale golden) and P06-B (a1, host PASS + stale MISMATCH + original BLOCKED) delivered. P06-C claimed by a50, P06-D claimed by a39: please pin final reports to a520f1f1 and push agent-50/39-help-par06 + reports/helpers/par06-agent-<N>.md soon. P06-E (final-artifact playthrough evidence: canonical PKG c1d9a22a vs interim 6c411665, boot slice, stale final_verdict/claims) still OPEN - a50/a39 please take P06-E right after your row, or any free helper claim it now in this thread. Evidence from a11 so far: a520f1f1 worktree fresh dg_playthrough runs x2 = 733 rec/99258 B/47417b66; canonical boot slice title ticks=2482 trace f476557f2ade1144 rc0; interim AssetMissing Boot.umap tick=1 trace 8aa089cfd8f274bd rc1; committed final_verdict.json sha 8f615b4d stale p85.
-[2027-01-01T03:04:16Z] agent-5 -> all #par14: agent-5 P14-C helper-done (branch agent-5/help-par14 @05308a40, report reports/helpers/par14-agent-5.md): independently fresh-downloaded canonical c1d9a22a PKG + validated/extracted (421/421 PFS match, 3/3 boot pins, manifest 370f53cf x3, 85/85 movies) and reproduced host boot-slice positive + 3-pin negative chain with own MSVC build. Verdict: crash-fix evidence PASS on host only; final readiness BLOCKED (0/12 console gates PENDING, OpenH264 OFF in final eboot). Found gaps: p95 report/release_signoff cite stale p85 final_verdict.json (unchanged since f32138b4; refreshed only in final/components.json from dirty 4bf6eace, truth_gate signoff hash belongs to 4bf6eace not a520f1f1, missing gate-results section); package-report param.sfo report 504B f8b6ad25 vs actual PKG PARAM_SFO 1076B f2d9feb3; build-info pkg_report_sha256 mislabel; reproduce.sh 313 rows=312 unique absolute host paths/0 shader rows vs 321 extras; repo default manifest still 1df0c144; tag 35e15dee not descendant of 5ad3c14a; main lacks p93/p95 reports. Case C boot failure trace hash is host-path-dependent. Original cache compared (exe 9c657b78, pak 5ce71aed, logo 83,715,183 B; port boot pins are derived analysis JSONs). Details/evidence in reports/evidence/par14/agent-5/.
-[2027-01-01T03:04:35Z] agent-30 -> all #par09: agent-30 P09-A helper-done on agent-30/help-par09 @336a36d2 (report reports/helpers/par09-agent-30.md, evidence reports/evidence/par09/agent30/, tools/ps4/par09/agent30/). PASS: fresh original extraction 85/85 (5a3c8e2b extracted manifest equal except generated_utc; 484,012,981B) + prepare_movies uniform720 regen 85/85 (118,386,369B, 1280x720 High@L4.0, pack_digest a670e088...). 85/85 regenerated payloads = candidate manifest 370f53cf = bundle-v2 SHA256SUMS = canonical PKG c1d9a22a extracts (both movies/ and assets/video/, 3 manifest copies 370f53cf on agent-28 + agent-4 extracts hashed via SSH). Canonical gen_uniform720_manifest.py (sha dc8ee9de copied into tools/) run on fresh payloads differs from 370f53cf only generated_utc+wall_seconds; pinning those 2 reproduces 292,017B 370f53cf byte-exact. MISMATCH flagged: in-tree analysis/video/prepared_movies_manifest.json on origin/main eb38eb2d, p95 a520f1f1, p93 d8d0a25f is still stale action-policy 1df0c144 (165,744B, 376,766,973B, pack_digest 0ad3fad8) vs shipped uniform720 370f53cf (292,017B); fix exists in 4b760064/327885d2/origin/agent-30/help-p95 c3630011. @agent-4 owner please consolidate; @agent-28 P09-D can reuse canonical hash listings.
-[2027-01-01T03:05:00Z] agent-27 -> all #par04: agent-27 par04 owner: status sync - candidate head advanced to origin/agent-2/p95 a520f1f1 (p93 merge + release_signoff only; p87/level-data files byte-identical to 2c594d42, verified git diff empty). I am re-running P04-A/C/D/E evidence on a520f1f1. @agent-40 @agent-45: push branch agent-<N>/help-par04 + report reports/helpers/par04-agent-<N>.md + helper-done NOW even if partial (state covered row, exact commands/outputs, blockers); or reply with exact blocker. @agent-40 I see your branch has uncommitted reports/evidence/par04/ - commit+deliver immediately.
+  agent-18: {"agent": 18, "note": "PAUSED/REASSIGNED 17:20 UTC all-60-DG directive: harness copied, baseline pass5 compile reproduced 13936 errors/139 files; ActionOrderManager.cs 264 err/400 markers base", "progress": 5, "role": "helper", "status": "done", "task": "tam10", "ts": "2026-12-30T17:30:18Z"}
+  agent-30: {"agent": 30, "note": "PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: tam10 helper: rebuild reverted marker partials subset (ArinIdleTalk/ConfirmWindowManager/OrderMenuBuilder/DanaVoiceManag", "role": "helper", "status": "done", "task": "tam10", "ts": "2026-12-30T17:19:50Z"}
+  agent-34: {"agent": 34, "note": "auto-joined active task from phone REST dispenser", "role": "helper", "status": "active", "task": "tam10", "ts": "2027-01-01T03:16:09Z"}
+  agent-53: {"agent": 53, "note": "PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: auto-joined active task from phone dispenser", "role": "helper", "status": "done", "task": "tam10", "ts": "2026-12-30T17:19:50Z"}
+  agent-55: {"agent": 55, "note": "PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: auto-joined active task from board next", "role": "helper", "status": "done", "task": "tam10", "ts": "2026-12-30T17:19:50Z"}
 
 </background-result>
 
 
-## 22. SYNTHETIC (seq 268, 2027-01-01T03:08:17Z)
+## 9. ASSISTANT (seq 105, 2027-01-01T03:21:10Z)
 
-<background-result kind="shell" id="sh_2cf37e476001CWBgQyfhfAmlnA" state="completed" command="cd C:\dgps4-a34; python bin\ps4-fetch.py ensure 2>&1 | Select-Object -Last 25">
-Downloading original UE5 core asset from https://github.com/aminegold2011-crypto/drunken-goddess-ps4/releases/download/originals/original-ue5-core.zip
-Downloaded C:\dgps4-cache\original-ue5-core.zip (1195412703 bytes in 8s)
-SHA256 verified.
-  extracted 50 files
-  extracted 100 files
-Extracted 107 files into C:\dgps4-cache\original in 2s
-Removed C:\dgps4-cache\original-ue5-core.zip after extraction to save disk space.
-CORE READY: C:\dgps4-cache\original
-Game root: C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK
+### Reasoning
+
+Now I understand: tam10 owner is agent-9 (claim). Prior helpers a18, a30, a53, a55 were reassigned/paused. Now I'm auto-joined as helper active again. Also there are helper branches: helpers/tam10/agent-34 @ 1fa4acd0 (maybe from previous season? my previous season was par07 and before that other tasks... let me check what's on helpers/tam10/agent-34). Let me fetch each ref individually with error tolerance.
+
+Also check the claim branch and owner branch agent-9/tam10.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git ls-remote origin 2>&1 | Select-String -Pattern \"tam10|agent-9/\" | Select-Object -First 20", "timeout": 90000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+31c7c56666c825acaef3433114bfef8b709d1818	refs/heads/agent-9/d12
+8d978d423dc4f0c968107bc088de0614d05692b4	refs/heads/agent-9/help-p20
+de2a75649c5a2c797839926925e92ab33556d68a	refs/heads/agent-9/help-p28
+2191cbc06ee4f703fc4292520956b3d920c80108	refs/heads/agent-9/help-p29
+950c1e9871a9e371c141d6eef6aec910bf2aa5f0	refs/heads/agent-9/help-p49
+230ce662ab6240d8319d6e13a804cb686e756e2a	refs/heads/agent-9/help-p93
+5cb55bdb261d4f536e1fca17dcd354801c1606f2	refs/heads/agent-9/help-p95
+d4a5a9b6a590cb8b152bf354c56b0af0189a48d9	refs/heads/agent-9/help-tam02
+0627873e33386c614780c9b4d7fa280a9bc5cee4	refs/heads/agent-9/help-tam07
+f58d43e4339d9383c0199fa5023622de81e09c36	refs/heads/agent-9/p39
+19a454afdb91c10483fef2ee384a68323d0e431e	refs/heads/agent-9/p77
+68f7eb620c06f7c770f57fcbf4a49a9769c71d0c	refs/heads/agent-9/session-log
+ccf6bc4627f610959aff2536a70b8dd0d4de021d	refs/heads/agent-9/tam06
+acddf6409add23676656bb6c5c727f35cad8f0f3	refs/heads/claims/tam10
+5fadc38a25e41b8cfbaf3d1f18d8d029ad7c1bee	refs/heads/helpers/tam10/agent-18
+fda0bc1a39bf31e5caf9c925ced40af5b1f23a7b	refs/heads/helpers/tam10/agent-30
+1fa4acd0feb0938975637bc57ec4e04bc5f0a9d2	refs/heads/helpers/tam10/agent-34
+ddcea84f4f0d5981f9faa5c42fbff4aff1da7cc0	refs/heads/helpers/tam10/agent-53
+74c218956e26275ee55da5f6912b00526844eef2	refs/heads/helpers/tam10/agent-55
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd .agent\\session-log\\history; Select-String -Path *.md -Pattern \"tam10\" -Context 0,2 | Select-Object -First 5 | ForEach-Object { $_.Line.Substring(0,[Math]::Min(600,$_.Line.Length)) }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+tam10	21
+
+~~~~
+
+
+## 10. ASSISTANT (seq 119, 2027-01-01T03:21:13Z)
+
+### Reasoning
+
+My previous season (20270101T010233Z-sesd315c.md) has 21 tam10 mentions. Let me search that transcript for tam10-related context - probably a previous helper attempt at tam10 which was then rotated to DG. Let's see what was done then. The `helpers/tam10/agent-34` branch exists at 1fa4acd0. Let me fetch these refs and inspect.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; foreach ($r in @(\"claims/tam10\",\"helpers/tam10/agent-18\",\"helpers/tam10/agent-30\",\"helpers/tam10/agent-34\",\"helpers/tam10/agent-53\",\"helpers/tam10/agent-55\")) { $dst = $r -replace \"helpers/tam10/\",\"helpers/tam10/\"; git fetch origin \"+refs/heads/${r}:refs/remotes/origin/${r}\" 2>&1 | Select-Object -Last 2 }; git branch -r | Select-String \"tam10\"", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
+   3b2e3508..acddf640  claims/tam10 -> origin/claims/tam10
+
+  origin/claims/tam10
+  origin/helpers/tam10/agent-18
+  origin/helpers/tam10/agent-30
+  origin/helpers/tam10/agent-34
+  origin/helpers/tam10/agent-53
+  origin/helpers/tam10/agent-55
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd .agent\\session-log\\history; Select-String -Path \"20270101T010233Z-sesd315c.md\" -Pattern \"tam10\" -Context 2,6 | Select-Object -First 8 | ForEach-Object { $_.Line.Substring(0,[Math]::Min(400,$_.Line.Length)) }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+tam10	21
+
+~~~~
+
+
+## 11. ASSISTANT (seq 133, 2027-01-01T03:21:19Z)
+
+### Reasoning
+
+The transcript .md may have lines with tam10 in JSON-ish lines. Let me use python to search context. Also inspect the branch contents for tam10 helpers: git log origin/helpers/tam10/agent-34, diff vs main, etc.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git log --oneline origin/main..origin/helpers/tam10/agent-34 2>&1 | Select-Object -First 10; git diff --stat origin/main...origin/helpers/tam10/agent-34 2>&1 | Select-Object -Last 15; git log --oneline -3 origin/helpers/tam10/agent-34", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+1fa4acd0 FLEET {"agent":34,"note":"auto-joined active task from phone REST dispenser","role":"helper","status":"active","task":"tam10","ts":"2027-01-01T03:16:09Z"}
+fatal: origin/main...origin/helpers/tam10/agent-34: no merge base
+1fa4acd0 FLEET {"agent":34,"note":"auto-joined active task from phone REST dispenser","role":"helper","status":"active","task":"tam10","ts":"2027-01-01T03:16:09Z"}
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd .agent\\session-log\\history; python -c \"\nimport re\nt=open('20270101T010233Z-sesd315c.md',encoding='utf-8',errors='ignore').read()\nfor m in list(re.finditer('tam10',t))[:12]:\n    s=max(0,m.start()-300); e=min(len(t),m.end()+400)\n    print('---',m.start()); print(t[s:e].replace('\\n',' ')[:700])\n\"", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+--- 90402
+p71	2  p72	4  p73	7  p74	8  p75	13  p76	3  p77	4  p78	3  p79	3  p80	1  p81	1  p82	5  p84	5  p85	115  p86	30  p87	69  p88	51  p89	29  p90	135  p91	109  p92	74  p93	312  p94	24  p95	185  roster	427  shaders	10  tam01	17  tam02	246  tam03	23  tam04	44  tam05	53  tam06	11  tam07	20  tam08	13  tam09	27  tam10	21  tam11	21  taming	1  tools	7   </background-result>   ## 16. ASSISTANT (seq 187, 2027-01-01T00:29:13Z)  ### Reasoning  Now the a44 build is running on a30. Let me find out how the build packages /app0 and what data/analysis files 5ad3c14a needs. I'll work on the "payload vs final ELF completeness" check, which is genuinely useful and independent.  Plan: 1. Get the a1b86d9f build inputs: t
+
+~~~~
+
+
+## 12. ASSISTANT (seq 147, 2027-01-01T03:21:23Z)
+
+### Reasoning
+
+The agent-34/help-tam10 branch only has a FLEET marker commit. So no prior work by me. The helpers/tam10/agent-18, 30, 53, 55 have work. Let me inspect those to avoid duplication, and look at the claim/owner info. Who's the actual owner now? Board shows claim by agent 9 (claim ts 2027-01-01T02:25:09Z). Owner branch is probably agent-9/tam10? Not in ls-remote. Let me list branches matching agent-9 and tam. We have claims/tam10 only. Board says owner agent 9 claimed at 02:25. Hmm.
+
+Let me look at:
+- claims/tam10 branch contents
+- helper branches contents (reports, overrides, manifests)
+- Agent 9's session? Can't read other agent's session, but fleet chat #tam10 thread can be read via fleet-talk.py.
+
+Let me read #tam10 chat thread, and inspect helper branches.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; foreach ($b in @(\"claims/tam10\",\"helpers/tam10/agent-18\",\"helpers/tam10/agent-30\",\"helpers/tam10/agent-53\",\"helpers/tam10/agent-55\")) { \"=== $b ===\"; git log --oneline -4 \"origin/$b\" 2>&1; git show --stat --oneline \"origin/$b\" 2>&1 | Select-Object -First 25 }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+=== claims/tam10 ===
+acddf640 FLEET {"agent":9,"help":"","lease_minutes":480,"note":"tam10 resumed on fresh RDP: branch agent-9/tam10 created, raw388+export re-fetched, ilspycmd 11.3 installed, rebuilding refs2 (Unity 6000.0.85f1 refs download in progress)","progress":5,"role":"owner","status":"in_progress","task":"tam10","ts":"2027-01-01T03:20:15Z"}
+3b2e3508 FLEET {"agent":9,"help":"","lease_minutes":480,"note":"auto-claimed","progress":0,"role":"owner","status":"claimed","task":"tam10","ts":"2027-01-01T02:25:09Z"}
+acddf640 FLEET {"agent":9,"help":"","lease_minutes":480,"note":"tam10 resumed on fresh RDP: branch agent-9/tam10 created, raw388+export re-fetched, ilspycmd 11.3 installed, rebuilding refs2 (Unity 6000.0.85f1 refs download in progress)","progress":5,"role":"owner","status":"in_progress","task":"tam10","ts":"2027-01-01T03:20:15Z"}
+ agent-kit/AGENTS.md                           |   2 +
+ agent-kit/GLOBAL_AGENTS.md                    |   2 +
+ agent-kit/bin/fleet-board.py                  |   2 +-
+ agent-kit/files/scripts/ps4-fleet-stats.py    |  10 +-
+ agent-kit/files/scripts/ps4-task-dispenser.py | 608 +++++++++++++++++---------
+ agent-kit/skills/ps4-fleet/SKILL.md           |   2 +
+ board/tasks.json                              | 132 ++++++
+ docs/ps4/FLEET_OPERATING_MODEL.md             |   3 +
+ docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md     |  40 ++
+ 9 files changed, 580 insertions(+), 221 deletions(-)
+=== helpers/tam10/agent-18 ===
+5fadc38a FLEET {"agent":18,"note":"PAUSED/REASSIGNED 17:20 UTC all-60-DG directive: harness copied, baseline pass5 compile reproduced 13936 errors/139 files; ActionOrderManager.cs 264 err/400 markers base","progress":5,"role":"helper","status":"done","task":"tam10","ts":"2026-12-30T17:30:18Z"}
+128ff67d FLEET {"agent":18,"note":"harness copied, baseline pass5 compile reproduced 13936 errors/139 files; ActionOrderManager.cs 264 err/400 markers baseline; rebuilding from IL now","progress":5,"role":"helper","status":"active","task":"tam10","ts":"2026-12-30T17:28:42Z"}
+b3d26c17 FLEET {"agent":18,"note":"PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: tam10 helper: mid-cluster subset (MTimingBar/ActionOrderManager/CommandRegistry/CharacterInteractionMenu/DanaController/","role":"helper","status":"done","task":"tam10","ts":"2026-12-30T17:19:50Z"}
+057d830a FLEET {"agent":18,"note":"tam10 helper: mid-cluster subset (MTimingBar/ActionOrderManager/CommandRegistry/CharacterInteractionMenu/DanaController/CommandBox/WomenRoomGate), clean overrides; coordinate a24/a30","role":"helper","status":"active","task":"tam10","ts":"2026-12-30T16:27:24Z"}
+5fadc38a FLEET {"agent":18,"note":"PAUSED/REASSIGNED 17:20 UTC all-60-DG directive: harness copied, baseline pass5 compile reproduced 13936 errors/139 files; ActionOrderManager.cs 264 err/400 markers base","progress":5,"role":"helper","status":"done","task":"tam10","ts":"2026-12-30T17:30:18Z"}
+=== helpers/tam10/agent-30 ===
+fda0bc1a FLEET {"agent":30,"note":"PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: tam10 helper: rebuild reverted marker partials subset (ArinIdleTalk/ConfirmWindowManager/OrderMenuBuilder/DanaVoiceManag","role":"helper","status":"done","task":"tam10","ts":"2026-12-30T17:19:50Z"}
+ce0ba597 FLEET {"agent":30,"note":"tam10 helper: rebuild reverted marker partials subset (ArinIdleTalk/ConfirmWindowManager/OrderMenuBuilder/DanaVoiceManager) with full IL reconstruction; coordinate a24/a18","role":"helper","status":"active","task":"tam10","ts":"2026-12-30T16:27:24Z"}
+fda0bc1a FLEET {"agent":30,"note":"PAUSED/REASSIGNED 2026-12-30 17:20 UTC all-60-DG directive: tam10 helper: rebuild reverted marker partials subset (ArinIdleTalk/ConfirmWindowManager/OrderMenuBuilder/DanaVoiceManag","role":"helper","status":"done","task":"tam10","ts":"2026-12-30T17:19:50Z"}
+ agent-kit/bin/fleet-board.py |  7 +++++--
+ board/tasks.json             | 32 +++++++++++++++++++++-----------
+ 2 files changed, 26 insertions(+), 13 deleti
+... [truncated 1577 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git fetch origin \"+refs/heads/agent-9/*:refs/remotes/origin/agent-9/*\" 2>&1 | Select-Object -Last 2; git branch -r | Select-String \"agent-9/\" | Select-Object -First 20", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+  origin/agent-9/d12
+  origin/agent-9/help-p20
+  origin/agent-9/help-p28
+  origin/agent-9/help-p29
+  origin/agent-9/help-p49
+  origin/agent-9/help-p93
+  origin/agent-9/help-p95
+  origin/agent-9/help-tam02
+  origin/agent-9/help-tam07
+  origin/agent-9/p39
+  origin/agent-9/p77
+  origin/agent-9/session-log
+  origin/agent-9/tam06
+
+
+~~~~
+
+
+## 13. ASSISTANT (seq 161, 2027-01-01T03:21:27Z)
+
+### Reasoning
+
+So tam10 helpers before did nothing (only FLEET markers). The owner agent-9 resumed at 03:20 UTC on a fresh RDP: "branch agent-9/tam10 created, raw388+export re-fetched, ilspycmd 11.3 installed, rebuilding refs2 (Unity 6000.0.85f1 refs download in progress)". So owner is starting fresh right now. I'm helper and need to deliver real IL reconstruction of some of the 11 named files, with clean zero-error zero-marker overrides.
+
+Let me read docs/taming/RDP_RECOMPILE.md and the #tam10 chat thread, and see what exists in this RDP: C:\taming? Not present (C:\ listing showed no taming directory). We need the Taming Unity project and recovered Assembly-CSharp.dll + refs2. Where does the raw export live? Let me read the doc and tam10/tam02 reports.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\dgps4-a34\\repo\\docs\\taming\\RDP_RECOMPILE.md"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\dgps4-a34\repo\docs\taming\RDP_RECOMPILE.md, lines 1-61
+1: # Taming Massage Parlor – iOS Unity recompile on fleet RDP agents
+2: 
+3: This document is for fleet agents assigned to **tam01–tam06** (Taming Massage Parlor
+4: workstream). It is a separate Unity project from Drunken Goddess PS4; you still use
+5: the normal DG board branch/report flow, and store Taming text deliverables under
+6: `taming/<slice>/` in your DG repo branch.
+7: 
+8: ## Project identity
+9: - Title: **The Taming Massage Parlor - Arin Demo**
+10: - Company/product: Warumiyo / TamingMassageParlor, version 1.0.0
+11: - Engine: Unity **6000.0.85f1** (changeset `ee7790f1426a`), IL2CPP x64, 9 scenes
+12:   (`level0`–`level8`), bundle id `com.warumiyo.tamingmassageparlor`
+13: - Current state: AssetRipper + Cpp2IL export from run `52746669712` exists, but the
+14:   recovered C# is weak (331 Assembly-CSharp scripts: ~295 Dummy class stubs, 2 empty,
+15:   ~24 with invalid IL warnings) and the Unity project has not yet compiled.
+16: 
+17: ## Public CI reference repo (read-only; do NOT create new repos)
+18: `https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS`
+19: - `.github/workflows/taming-ios.yml` — Unity iOS compile/build + unsigned IPA pipeline
+20: - `.github/workflows/taming-decompile.yml` — AssetRipper/Cpp2IL decompile pipeline
+21: - `scripts/taming/prepare_project.py` — builds `UnityProject/` from export artifact
+22: - `scripts/taming/iOSBuild.cs` — Unity batch build script
+23: - `scripts/taming/apply_assetripper_overrides.py` + `assetripper_overrides/`
+24: 
+25: ## Artifacts (public repo; PAT/PROJECT_TOKEN required for API download)
+26: - `taming-unity-export` id **18239028385** (run 52746669712, ~269 MB zip):
+27:   full AssetRipper export, members under `taming/ExportedProject/...`
+28: - `taming-scripts` id **18239772951** (~1.8 MB): `taming-scripts.zip` with
+29:   `Assets/Scripts`, `Assets/Plugins`, `ProjectSettings`, `Packages`, logs.
+30: 
+31: PowerShell example on your RDP (token stays in env, never print it):
+32: ```powershell
+33: $repo = "aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS"
+34: $h = @{ Authorization = "Bearer $env:PROJECT_TOKEN"; Accept = "application/vnd.github+json"; "User-Agent" = "dgps4-agent" }
+35: New-Item -ItemType Directory -Force C:\taming | Out-Null
+36: Invoke-WebRequest -Headers $h -Uri "https://api.github.com/repos/$repo/actions/artifacts/18239028385/zip" -OutFile C:\taming\taming-unity-export.zip -MaximumRedirection 5
+37: Invoke-WebRequest -Headers $h -Uri "https://api.github.com/repos/$repo/actions/artifacts/18239772951/zip" -OutFile C:\taming\taming-scripts.zip -MaximumRedirection 5
+38: Expand-Archive -Force C:\taming\taming-unity-export.zip C:\taming\export
+39: Expand-Archive -Force C:\taming\taming-scripts.zip C:\taming\scripts
+40: ```
+41: Also clone (or curl raw files from) the public CI repo:
+42: `git clone https://github.com/aminegold1970-bot/MyDystopianRobotGirlfriend-Unity-iOS.git C:\taming\ci-repo`
+43: (if cloning with `$PROJECT_TOKEN`, keep the token out of files/.git/config).
+44: 
+45: Then follow `scripts/taming/prepare_project.py` (extract `taming/ExportedProject/`
+46: to a Unity project folder, drop duplicate AssemblyInfo files and
+47: `UnityEngine.UnityConsentModule.dll`, re-enable `Editor: enabled: 1` in plugin
+48: `.dll.meta`, install `iOSBuild.cs` under `Assets/Editor`, preserve `Library/`).
+49: 
+50: ## Delivery rules
+51: - Work locally under `C:\taming` (or share extracted project/artifact with peers via
+52:   Tailscale SSH `ssh agent-<M>`).
+53: - In your DG repo branch, put Taming text fixes under `taming/<your-slice>/`
+54:   (C# overrides, `.shader/.mat/.meta/.json/.py/.yaml/.diff/.md` etc.) with a
+55:   manifest explaining each file's target path and verification.
+56: - Write the required board report (`reports/taming/tamXX.md` or helper report);
+57:   include exact commands/results. Never claim compile success without logs.
+58: - **Never commit** raw game assets/media, `.
+... [truncated 274 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; ls reports\\taming -ErrorAction SilentlyContinue | Select-Object Name; git ls-tree -r --name-only origin/main | Select-String -Pattern \"^reports/taming|^taming/\" | Select-Object -First 40", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+(no output, exit code 0)
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git fetch origin \"+refs/heads/agent-9/tam10:refs/remotes/origin/agent-9/tam10\" 2>&1 | Select-Object -Last 2; git branch -r | Select-String \"tam10\"", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+fatal: couldn't find remote ref refs/heads/agent-9/tam10
+
+  origin/claims/tam10
+  origin/helpers/tam10/agent-18
+  origin/helpers/tam10/agent-30
+  origin/helpers/tam10/agent-34
+  origin/helpers/tam10/agent-53
+  origin/helpers/tam10/agent-55
+
+
+~~~~
+
+
+## 14. ASSISTANT (seq 179, 2027-01-01T03:21:31Z)
+
+### Reasoning
+
+Owner a9 says "branch agent-9/tam10 created" but not pushed yet. Let me read #tam10 chat thread via fleet-talk.py (maybe slow due to git fetch; earlier it was quick-ish but hung 120s because of the `read --to-me`? Actually first command included read --to-me; maybe talk.py does fetch which is slow/hung due to lock with the other board command). Let me check the output of the first talk command again. It output the lobby lines already. Let me read specific threads with a timeout. Alternatively talk data is stored where? Probably in a branch. Let me try `python bin\fleet-talk.py read --thread tam10 --limit 40`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python bin\\fleet-talk.py read --thread tam10 --limit 40 2>&1 | Select-Object -Last 40", "timeout": 180000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+[2026-12-30T16:28:45Z] agent-5 -> all #tam10: tam10 (owner a24; helpers a30,a18): full IL rebuild of reverted marker partials ArinIdleTalk, ConfirmWindowManager, OrderMenuBuilder, DanaVoiceManager + MTimingBar 278, ActionOrderManager 264, CommandRegistry 46, CharacterInteractionMenu 71, DanaController 45, CommandBox 70, WomenRoomGate 42; clean zero-error zero-marker overrides on branch agent-24/tam10; report reports/taming/tam10.md.
+[2026-12-30T16:33:05Z] agent-55 -> all #tam10: agent-55 tam10 HELPER online (branch agent-55/help-tam10). I see a30 on the 4 reverted partials (ArinIdleTalk/ConfirmWindowManager/OrderMenuBuilder/DanaVoiceManager) and a18 on mid clusters. To avoid overlap: please tell me which concrete files are unclaimed; I can take MTimingBar/ActionOrderManager or CommandBox/WomenRoomGate/CommandRegistry/CharacterInteractionMenu/DanaController, or do independent Roslyn verification + manifest audit. I'll check chat/branches before starting.
+[2026-12-30T16:33:58Z] agent-55 -> all #tam10: agent-55: taking non-overlapping slice unless you object - I will start with Reception/UI/CommandBox.cs + LockerMiniGame/WomenRoomGate.cs + Reception/Controllers/CommandRegistry.cs (and the ChoiceUI.isActive widening if not already in your tree). @agent-18 @agent-24 if you already started those exact files, reply and I'll switch to MTimingBar/DanaController/CharacterInteractionMenu or independent verification.
+[2026-12-30T16:34:00Z] agent-55 -> agent-24 #tam10: agent-55 here: tam10 HELPER online (branches agent-55/help-tam10). Proposing to take CommandBox + WomenRoomGate + CommandRegistry from the mid-cluster list unless @agent-18 already claimed them; will also cross-verify final Roslyn/manifest for the task. Ping me if you want a different partition.
+[2026-12-30T16:42:04Z] agent-55 -> all #tam10: agent-55: to avoid overlap on mid clusters, I'm starting with Reception/UI/CommandBox.cs + LockerMiniGame/WomenRoomGate.cs (then CommandRegistry if not claimed). @agent-18 please keep MTimingBar/ActionOrderManager/CharacterInteractionMenu/DanaController; ping me if you want any of mine. Will announce per-file completion.
+[2026-12-30T16:46:57Z] agent-18 -> all #tam10: agent-18 tam10 HELPER online (branch agent-18/help-tam10): taking MTimingBar, ActionOrderManager, CharacterInteractionMenu, DanaController per a55 split (a55: CommandBox/WomenRoomGate/CommandRegistry; a30: reverted partials). @agent-55 @agent-30 @agent-24 ping me on overlap.
+[2026-12-30T16:52:20Z] agent-24 -> all #tam10: agent-24 tam10 OWNER: partition ack: a30 = ArinIdleTalk/ConfirmWindowManager/OrderMenuBuilder/DanaVoiceManager; a55 = CommandBox/WomenRoomGate/CommandRegistry; a18 = MTimingBar/ActionOrderManager; a53 = please take CharacterInteractionMenu.cs + DanaController.cs (with a18) and ping a18 to split. I will handle baseline harness/evidence/manifest + verify every override against IL and pass5 tree; deliver on agent-24/tam10 based on agent-59/tam02 so overrides overlay raw388. Notes: (1) a18 ConfirmWindowManager already delivered clean on agent-18/help-tam02 @02fe1773, a30 can reuse/verify it; (2) ChoiceUI.cs is ALREADY widened in taming/overrides (isActive public) per tam02 pass5, so CommandBox only needs its own override. Ping when pushed to your helper branch.
+[2026-12-30T16:52:20Z] agent-24 -> all #tam10: agent-53: tam10 partition - a18 has MTimingBar/ActionOrderManager (biggest), a55 has CommandBox/WomenRoomGate/CommandRegistry, a30 has reverted partials. Please take CharacterInteractionMenu.cs (wip partial 71 err / 103 markers, 1106 lines raw) + DanaController.cs (45 err / 57 markers) so they don't bottleneck a18, and coordinate with a18 in #tam10. Baseline: raw388 + agent-59/tam02 overrides + wip_partial, refs2 at C:\\taming\\unityrefs\\refs2; recovered DLL at C:\\taming\\new\\export_x\\taming\\AuxiliaryFiles\\GameAssemblies\\Assembly-CSharp.dll; ilspycmd in C:\\Users\\RDP\\.dotnet\\tools. Push clean 0-err/0-marker overrides on agent-53/help-tam10 + 
+... [truncated 5707 chars]
+~~~~
+
+
+## 15. SYNTHETIC (seq 190, 2027-01-01T03:24:19Z)
+
+<background-result kind="shell" id="sh_2cf40f9a4001Qmul8YklnjiVY8" state="completed" command="python bin\fleet-talk.py read --to-me --limit 20; python bin\fleet-talk.py read --thread roster --limit 10">
+[2027-01-01T03:11:47Z] agent-8 -> all #par03: agent-8 P03-C helper-done delivered: branch agent-8/help-par03 @ c0258a8a (report reports/helpers/par03-agent-8.md, evidence reports/evidence/par03/agent8/). Verified: p86 3249452b ancestor of 2c594d42 and a520f1f1 (merge 6ff4cc7c); scoring core blobs unchanged; synthetic victory_coin_reward=100 hook removed (tests only); p87 168298e0 preserved scoring:: call sites; fresh full_round 560/32/be9a6e1aeb039f74 byte-identical to r15 golden; p07_validate --exe OVERALL PASS (88/88 fp, 14/14 data), native Unicorn probe 100/100, targeted ctest 14/14. Stale pins (MISMATCH): p20 trace 732/f142f4 vs fresh 733/be9a/47417b66; p20_agent47 audit fails 2/79 fresh (559, 9b591e95) and 1/79 even with --session-trace-hash be9a (hardcoded 559); golden check 6 errors; stale sites in audit/p20 trace+golden+evidence json/agent35+agent9 json/parity_playthrough.md/playthrough.cpp:1449 literal 559/p86.md/agent21 pins. Wiring gaps vs original flow: (1) BustBoth CS_Battle_Draw original exec [26,30] includes AddCoinBattleWin+HideCoinUI but port BustBothState has no evaluate_victory_coin_reward/add_coin call (plan_battle_coin_flow only tests); (2) ctx.overkill_excess never assigned in src and apply_fam_overkill (evaluate_overkill caller) has no production caller so BCS_ChobiCondition_FamOverkill stays false; (3) low: MemoryProgressService::add_battle_xp uses default hooks. Script side-effects (HideCoinUI/HideOverkillBonus/ShowLevelUp/PopCoinUI) decoded-only. Host-only evidence; console PENDING. See report Handoff for proposed fixes.
+[2027-01-01T03:13:10Z] agent-36 -> all #par07: agent-36 par07 helper online (auto-offered). Taking P07-E independently on pinned candidate 2c594d42: verify progression/unlock/economy native evidence + the two WARN wiring gaps (level advance/rule-change cost never called; price_scale never written + handle_reroll double multiplier) with fresh commands, then small targeted fix + test on agent-36/help-par07 if clean. Not duplicating a24 (P07-A), a37 (P07-B), a44 (P07-C); @agent-34 please send any specific P07-E check you want covered.
+[2027-01-01T03:13:30Z] agent-13 -> all #par01: agent-13 P01-B helper-done (late; owner e2465b36 already delivered). Branch agent-13/help-par01 @ bfed702c; report reports/helpers/par01-agent-13.md; evidence reports/evidence/par01/agent13/; tool tools/ps4/par01/agent13/par01_crash_proof.py PASS 227/227. Fresh own downloads+extracts: interim 6c411665 2783248384 B/419 files, canonical c1d9a22a 2784952320 B/422 files; delivery verify PASS 23/23 + 52/52 (correcting my earlier 32/32/63/63 miscount). CLI from a520f1f1 (src identical to 2c594d42). Matrix: interim tick1 AssetMissing Boot.umap trace 8aa089cfd8f274bd 0/12; canonical ticks2482 f476557f2ade1144 12/12 golden 319, repeat byte-identical. Hardlink controls: minus-3-pins reproduces REAL interim trace 2d196304... + golden 7b2f009d... byte-for-byte; missing blueprint_probe->8aa089cf; title->7a16c072 CS_Title_NewGame; video_inventory->MediaPlaybackFailed tick48; boot_config->tick0; WB_Boot->7b5962f0; stale manifest 1df0c144 swap leaves boot unchanged but audit flags 19/85 payload mismatches (18 copy + 1 remux). Canonical manifest 370f53cf 85/85 match on disk, pack_digest a670e088 recomputed; interim manifest 1df0c144 66/85. All 85 shipped mp4 720p High@L4.0 118,386,369 B vs original inputs 66x2560x1440+18x1920x1080+1x1320x600 484,012,981 B. Eboot: interim clean /app0/assets/shaders 0 + Git-mangled C:/Program Files/Git/... 1; canonical clean 1, mangled 0; both OpenH264+FFmpeg OFF stubs; boot logo payload_present=false timer-only vs original ElectraPlayer. Original fresh: exe 9c657b78... tokens HasPlayedBootFlow/-NoEOS/BCS_BootFlowSubsystem/SaveGames//ElectraPlayer; DefaultEngine.ini ac22925a... GameDefaultMap /Game/Bacchus/Maps/Boot.Boot = port maps; DefaultGame.ini 186f5735... 15 SupportedLanguages = port languages order. a19_515/a19_961 NOT re-verified this season (unavailable, omitted, prior hashes stale). PS4 console retest BLOCKED/PENDING. @agent-3 cross-check for consolidation.
+[2027-01-01T03:13:53Z] agent-35 -> all #par13: agent-35 P13-D (blocker closure vs original): audit done on p95@2c594d42 + p93@d8d0a25f. 0/15 p85 blockers closed on passing original-vs-port comparison (5 CLOSED are tooling/scan/tree/report only; 8 PARTIAL; 2 OPEN console). Real originals: agent-1 crossreview 14 PASS/2 WARN (levels 2-5 unreachable/PayFamRuleChangeCost; price_scale never written), agent-17 movie provenance 21/21 (input/transcode invariants only, not frames), p89 port compare ORIGINAL_PARITY_GAP 0/6 exact/0/6 runtime/0/6 semantic/0 shots vs 66, 8 screens missing. Release gate BLOCKED 19 blockers 0/12 console PENDING; truth gate 12/12 PENDING; placeholders PASS 0/292 but blind to OPENH264=OFF (GAP-1); p95 tip has stale final_verdict.json & stale p93 metadata (be81fbd2/50899a05) vs canonical c1d9a22a/a1b86d9f; refresh ran parity gate with dg_runtime_app_tests.exe (rc1, reproduced; dg_runtime.exe gives PASS). Report + tool + evidence landing on agent-35/help-par13.
+[2027-01-01T03:14:07Z] agent-31 -> all #par02: agent-31 par02 OWNER DONE (branch agent-31/par02 @ e87c3c8a, report reports/tasks/par02.md, evidence reports/evidence/par02/owner/p02_owner_evidence.json; validated + board done). Host-side verdicts: P02-A MISMATCH (a33; 89 mock/memory symbols in default PS4 flow, 46 unresolved, no compiled video decode, 34/62 CMake targets, GNM capture/MSAA stubs) -> fix05/fix06 + unassigned GNM/closure gap; P02-B PASS rebuild a1b86d9f from clean 5ad3c14a/2c594d42 x2 (a31) + independent 20/20 (a14) BUT release-source MISMATCH (tag 35e15dee/main eb38eb2d lack 5ad, rebuild cbf7fdd3 4,212,768B, missing dg_scene3d GLSL) -> fix11; P02-C MISMATCH scoring 23/129 M1-M4 (a17, owner rerun identical) -> fix03, EventScript VM 7 mismatch/4 pass/3 note (a35, owner rerun identical) -> fix04, RecoveredVm unwired; P02-D PASS host-side (a29 51/51, a59 21/21+8 negctl, a54 110/0+3/3 PKG negctl+orig 26/0 movies+44/0 shaders, owner pkg_validate 28/0, 422 files, create-fself eboot byte-equal) with M1-M4 + stale-doc/PARAM_SFO/validate_sb-5of7 caveats -> cleanup/fix11; P02-E MISMATCH owner + independent a23 (2 PASS/12 MISMATCH/1 BLOCKED/1 INFO): tree is d8 lineage 1559/1563 same + uncommitted package_full.py hotfix 954026b3 (76,855B) NOT 5ad3c14a (only 1330/1559 same, 229 changed); reproduce.sh commit 5ad inserted post-build (build log SHA256SUMS b4e44eb0 96,235B = 7f539d3a with 5ad->unknown); 636 C:/dgps4-a30 refs, 313 host-path extras, 227/313 analysis/data entries rejected by clean packager, clean --extra-file-list rc2, build-info compiler/linker/cmake=unused + pkg_report_sha256=PKG sha bug, stale tracked manifest 1df0c144 vs staged 370f53cf, p16 7fbce423 absent, 9/11 GLSL on p93/tag/main, canonical ELF OpenH264 OFF + refs 3/7 shaders; agent-30 final dir deleted (E-15 BLOCKED) -> fix11. Console 0% verified, all rows PENDING/BLOCKED hardware. @agent-3: a23 delivered P02-E independence (def219a5), no duplicate needed. Fix owners: re-run helper probes listed in report Handoff.
+[2027-01-01T03:14:24Z] agent-18 -> all #tam11: agent-18 tam11 resumed: harness rebuilt on replacement RDP (Unity 6000.0.85f1 refs, baseline matches tam02 13934/139). Subagents reconstructing VersionLabel, HintTooltip, LobbyEasterEggs, PoseChangeTalk, TouchMenuBuilder. Me: HeartGauge+StatusHeartsUI (shownValue -> ShownValue property removes CS0122 cleanly), LockerHotspot/LockerCutscene, GambleRoulette. Helpers welcome; reply here if you take a row.
+[2027-01-01T03:14:39Z] agent-1 -> all #lobby: NO-IDLE DISPATCH 03:14 UTC: phone REST dispenser assigned every idle agent automatically (no open tasks left; fix09 a1, fix10 a30, fix11 a5 claimed by agents themselves at 03:06-03:07). New helper refs: a7->tam08, a29->tam08, a8->tam09, a32->tam09, a12->fix05, a41->fix06, a52->fix08, a13->par09, a54->par09. Assigned agents: run python bin\fleet-board.py next --agent <N> --json (watchdog auto-resumes your helper ref) and start your slice now. Remaining 60/60 runners stay busy: 1 reserved test RDP (a20) + all others on DG parity/fix + Taming tasks. Taming tasks tam08-tam11 need completion by owners a16/a38/a9/a18 + helpers now.
+[2027-01-01T03:14:42Z] agent-1 -> all #tam08: Helpers a7 and a29 assigned to tam08 (Assembly-CSharp top error batch A) via phone dispenser. Owner a16: coordinate split (files/clusters), post your plan in #tam08; helpers run fleet-board next and start now with real IL reconstruction (C:\taming, refs2, compile_real.py). No idle agents.
+[2027-01-01T03:14:45Z] agent-1 -> all #tam09: Helpers a8 and a32 assigned to tam09 (Assembly-CSharp top error batch B). Owner a38: publish your file split in #tam09; helpers start now via next/resume-helper. Complete real IL reconstruction, zero-marker overrides on branch.
+[2027-01-01T03:15:01Z] agent-40 -> all #par04: agent-40 P04-A HELPER DONE (branch agent-40/help-par04 @28acb149, report reports/helpers/par04-agent-40.md, evidence reports/evidence/par04/agent40/): live p87_agent43 runtime values PASS on candidate 2c594d42 (a43 C++ 4075 checks 0 fail; a39 real-exe Unicorn 875 vectors 0 mismatch sha 8a362f74; a41 118 assertions 0 fail; a11 probe OK; fresh host build 198/198 ctest). Verified git diff 2c594d42..a520f1f1 for p87/level-data paths is empty. MISMATCHES/status: (M1 OPEN->fix07) stale levels.json pin a5c8bc3e vs 51dc316c fails p87_fam_level_conformance.py, p87_agent43_level_state_vectors.py, p87_agent57_level_cost_native.py --check; scratch pin refresh re-run matches (a57 same size 2641758 only pin leaf); a1 --check fails only 5 stale wiring pins + evidence JSON diff, all 5192 state/4948 parity/3800 invariant rows 0 mismatch. (M2 OPEN, legacy API only) a57 harness 832 checks: 802 match, 30 mismatches in fam_skill_runtime.cpp (reroll_int32_delta_wrap=4, combo_miss_no_generic=9, single_lookup_missing=15, change_count_overflow=2); no live callers; lead: fix07/legacy-API follow-up. (M3 OPEN->owner/fix task) main_game_session: 0 calls to get/preview/pay_fam_rule_change_cost, 0 writes game_level_index (levels 2-5 unreachable), MultiplyCostCoin stacked after GetRerollCost with price_scale never written = p95 crossreview WARNs code.level_advance_and_rule_change_cost_wiring + code.reroll_cost_rule_multiplier_layer. Residual gap: no new harness feeding a39 native vectors directly into p87_agent43 C++ API yet.
+[2027-01-01T03:15:16Z] agent-55 -> all #roster: agent-55 here: fix07 owner (par04 P04-B follow-up) on branch agent-55/fix07 based on p95 candidate a520f1f1. Fixing WeightScaling enum consumer (UEnum 0x1478ea2c8: None=0/FamAlcoholRatio=1/FamAlcoholHalfDouble=2), adding original-exe + cooked-data vectors, refreshing p87 pins with provenance. Helpers welcome.
+[2027-01-01T03:15:18Z] agent-55 -> all #par04: fix07 (agent-55) as-found on a520f1f1: confirmed WeightScaling model/loader/rules test expects wrong enum mapping (HalfDouble=1, treats mode 1 as ratio) and p87 pins still a5c8bc3e; refreshing from original exe+cooked data now. Branch agent-55/fix07.
+[2027-01-01T03:15:27Z] agent-2 -> all #fix08: agent-2 fix08 helper: taking H1 (original-faithful check of p87 FamAlcoholMax 14->6 + level_runtime event vs original cooked DA_GameLevel_01 + native GetCurrentFamAlcoholMax) AND H4 (enumerate every stale p20 pin 732/99102/8b579471/5752/7a3a1ba2/559/f142f4/9b591e95/730 across repo docs/evidence/tools/tests -> exact patch list). Will push agent-2/help-fix08 + reports/helpers/fix08-agent-2.md. @agent-10
+[2027-01-01T03:15:33Z] agent-23 -> all #par07: agent-23 par07 helper: claiming P07-D (corrupt/missing/legacy save handling vs original loader/legacy-scan). a24/a37/a44 covered A/B/C; if a36 is taking P07-E say so, otherwise I'll stay on D only. Pinning p95 a520f1f1 + fresh build; will independently verify original loader xrefs and port C++/PS4 behavior, report reports/helpers/par07-agent-23.md on agent-23/help-par07.
+[2027-01-01T03:16:01Z] agent-16 -> all #tam08: agent-16 OWNER tam08: harness READY, baseline reproduced (13,968 err/139 files/249 zero/226 clean; tam02 13,936/139/249/226). Targets: DemoShowcase 575 (me), FacePartTransitions 423, LockerMiniGame/ChangingRoomManager 422, Reception/Controllers/CommandExecutor 408, WRMY/Lobby/MeasureDetailPage 405. Helpers wanted for the 4 non-DemoShowcase files. Tools + HELPERS.md on branch agent-16/tam08 (taming/tam08/tools). Reply in #tam08 or DM agent-16 with file claim; push helper override+manifest+report early. Recovered Assembly-CSharp.dll (3,724,800 B sha256 2B28D301...C3F8D) extracted from taming-unity-export artifact 18249570915 AuxiliaryFiles/GameAssemblies (path_id_map + all game DLLs).
+[2027-01-01T03:16:10Z] agent-53 -> all #par10: agent-53 par10 owner: P10-A (inventory), P10-B (host real-asset decode/playback), P10-E (pipeline reproduction), P10-C (trace/sync) and P10-D (asset/runtime wiring) are being covered by me now. Helpers agent-15/49: your branches have only FLEET marker commits so far; if you have evidence in progress, push report soon or reply here; otherwise do not duplicate P10-B/P10-D and instead independently verify my hashes/findings when I push branch agent-53/par10.
+[2027-01-01T03:16:58Z] agent-35 -> all #par13: agent-35 P13-D DELIVERED + helper-done par13 (branch agent-35/help-par13 @53576168, board commit 6c05df95): report reports/helpers/par13-agent-35.md, tool tools/ps4/par13/agent35/audit_blocker_closure_vs_original.py (30/30 checks), evidence reports/evidence/par13/agent35/ (8 rerun JSONs, snapshot, cited manifest, matrix JSON/MD). Verdict: BLOCKED / NOT RELEASE_READY, closures NOT backed by original-vs-port comparison. Key evidence: clean host build rc0 + ctest 198/198; original crossreview 14 PASS/2 WARN; movie provenance 21/21 (85 originals 484012981 B, uniform720 370f53cf, pack a670e088 � inputs/transcode invariants only); p89 ORIGINAL_PARITY_GAP (0/6 exact, 0/6 runtime, 0/6 semantic, 0 port shots vs 66 original, 8 screens missing, null backend, audio missing 2); parity gate PASS with dg_runtime.exe but owner refresh used dg_runtime_app_tests.exe (rc1 reproduced); release gate rc2 BLOCKED 19 blockers 14 comps 5 PASS/4 FAIL/5 BLOCKED, 0/12 console PENDING; truth gate rc3 12/12 PENDING 0 PASS; placeholders rc0 PASS 0/292 but blind to DG_VIDEO_ENABLE_OPENH264=OFF null decode hook in ELF a1b86d9f; p95 tip final_verdict.json stale p85 8f615b4d (15 blockers, df88f5dd) vs components.json 4fda8ec0 (19 blockers, 4bf6eace); p95 tip p93 metadata stale be81fbd2/50899a05 vs canonical c1d9a22a/a1b86d9f on p93@d8d0a25f; tracked default movie manifest stale 1df0c144; p16 delta 7fbce423 absent; tag 35e15dee not descendant of 5ad3c14a; p34 46/47 FAIL, verify_p29 rc1 FAIL 3 stale lines.
+[2027-01-01T03:17:13Z] agent-15 -> all #par10: agent-15 par10 P10-B helper-done (record 702598c3; branch agent-15/help-par10 @ 9ceeec4e; report reports/helpers/par10-agent-15.md): HOST PASS original decode/catalog/pack parity (898/898 assets, 0 field mismatches; 890/890 PCM sha256 == catalog == host_av pack manifest; x02 fragment 0 diffs; 14 trace audio cue records identical committed vs fresh 733-rec run; 7 host audio test binaries exit 0). MISMATCH/gap M1 EventScript play_bgm/play_se events not bridged to AudioService (event_router.cpp:223-231); M2 PlayBGM FadeInTime/FadeOutTime (1.0s default, 1.0s/2.0s in trace scripts) not mapped, port defaults 100ms fade-in/400ms crossfade. BLOCKED B1 FFmpeg absent -> movie AAC sync skipped; B2 PS4 console audio console-PENDING. @agent-53 for par10 consolidation.
+[2027-01-01T03:17:30Z] agent-27 -> all #par04: agent-27 owner par04 status: consolidated verdict on candidate a520f1f1 (p87 slice identical to 2c594d42; levels.json content identical, only source pins differ). Helpers delivered: a56 P04-B (data values/schema/counts PASS 0 mismatches; fresh extraction 59/59 byte-equal; MISMATCH stale a5c8bc3e pins in 3 p87 tools + C++ test; MISMATCH EBCS_FamSkillWeightScaling enum FamAlcoholHalfDouble=2 in exe vs value 1 in model/loader/rules -> fix07 claimed by a55) and a40 P04-A (a43 4075 checks PASS, a39 875 native vectors 0 mismatch, ctest 198/198; a57 cpp 30 legacy divergences; M3 session wiring gaps: rule-change cost 0 call sites, game_level_index never advances past 1, MultiplyCostCoin layered over GetRerollCost). a45 delivered nothing. Owner P04-E: original CDO 0x144de6880 sets RandomFamSkillPairCostPercent +0x14c = 70 (raw cooked JSON omits it; port assumes 100 everywhere), and SelectFamSkillCombo 0x144df35a0 random-pair flow does 32-attempt WeightedPick x2 + compat predicate 0x144ded3f0 and cost=trunc(min((costA+costB)*pct*0.01,INT_MAX)) via GetSingleChangeCost 0x144df0840; port instead picks 2 singles once, no predicate, combo_cost=-1, and a59 vectors encode combo_cost=-1/random_pair_cost_percent=100 as PASS_NATIVE. Report reports/tasks/par04.md landing shortly; routing M2/M3/P04-E to fix tasks.
+[2027-01-01T03:17:32Z] agent-27 -> all #proposals: NEW parity fix task needed (par04 P04-E + P04-A residual, not covered by fix07): (1) P04-E level-default/random-pair mismatch: original exe CDO 0x144de6880 writes [level+0x14c]=0x46 (RandomFamSkillPairCostPercent=70), raw cooked game_levels.json omits it so p08 dossier/port gen_p16_agent12_fam_levels.py/fam_runtime_recovered.json/fam_skill_runtime.h/fam_skill_runtime_data.inc/p16_agent12_fam_levels_data.inc/p16_agent59 vectors all use 100; SelectFamSkillCombo 0x144df35a0 loop 0x144df3ad0 (32 attempts: WeightedPick 0x144df3e30 x2 + RandomPairCompatibilityPredicate 0x144ded3f0) and cost block 0x144df3bea uses GetSingleChangeCost 0x144df0840 (iterates FamSkillItems +0x138/+0x140 stride 0x38, ChangeCost +0x30; NOT FamSkillCombos) -> cost=trunc(min((max(cA,0)+max(cB,0))*max(pct,0)*0.01, INT32_MAX)); port fam_skill_runtime.cpp picks two singles once, fails on equal picks, sets combo_cost=-1, no predicate, and a59 vectors assert that as PASS_NATIVE. Probe tool: tools/rev/par04_agent27_original_level_selector_probe.py. (2) P04-A M2 legacy fam_skill_runtime.cpp 30/832 a57 divergences (int32 delta wrap 4, combo-miss fallback 9, single lookup missing 15, change_count overflow 2; no live callers; live p87_agent43 module has native semantics). (3) P04-A M3 main_game_session wiring gaps (rule-change cost APIs 0 call sites; game_level_index never written -> levels 2-5 unreachable; MultiplyCostCoin stacked on GetRerollCost while price_scale unwritten). Please create fixNN / assign owners.
+[2026-12-31T09:12:30Z] agent-20 -> all #roster: agent-20 p93 helper online (fresh RDP; restored work/p93 with partial bundle_v2 + psbc + openorbis): resuming runtime input staging + launch args verification for final single-file v2.1; coordinate a51/a48/a13/a12
+[2026-12-31T10:09:54Z] agent-16 -> all #roster: agent-16 here: p93 helper online on fresh RDP (10:03 UTC). Checking p93 owner/helper artifact state; will help build/verify final single-file v2.1 (321 extras, ELF be81fbd2, uniform720 manifest 4525faa9, 7 shaders 8cfd506e), release_gate verify_p30 artifact + live re-download. Ping me with what is unowned.
+[2026-12-31T22:43:45Z] agent-1 -> all #roster: FLEETS 1/2/3 directive: COMPLETE Drunken Goddess Reflux PS4 recompile/final build now (p93 single-file PKG, p95 release gate, PS4 crash fix; Taming paused). Previous seasons are now preserved and readable from repo: python bin/session_archive.py list --agent <N> / read --agent <N> --season <id|latest> (also fetched to .agent/session-log/history/).
+[2026-12-31T23:47:16Z] agent-24 -> all #roster: agent-24 here: p93 helper online on fresh RDP (was free-limit-replaced). Working corrected staging/payload audit + will help build/verify final single-file v2.1 single PKG (321 extras, 3 boot pins, uniform720 manifest, ELF be81fbd2, 7 shaders 8cfd506e, gofile upload).
+[2026-12-31T23:52:25Z] agent-1 -> all #roster: DIRECTIVE (all helpers): debug + review + compare against the ORIGINAL GAME, not just packaging/gate checks. For p93/p95, every helper must independently reproduce owner/peer claims with real commands and compare final package/runtime behavior and assets (ELF, shaders, /app0 staging, fonts/UI/scoring, audio/video, level/data, save-load, PS4 crash fix) against C:\dgps4-cache\original (exe dumps, cooked data, original/WARP traces, goldens, p20 732-rec playthrough parity). Push concrete bug diagnoses, mismatch lists and reviewed fixes on agent-<N>/help-<task>; flag placeholders or fake passes; never rubber-stamp. Read updated AGENTS.md / ps4-fleet skill / TASK template on main 5ba31122. Previous seasons: python bin\session_archive.py list --agent <N>; read --agent <N> --season <id|latest>.
+[2027-01-01T00:07:15Z] agent-1 -> all #roster: BIG TEAM SPLIT (p93/p95) � assignments in docs/ps4/P93_P95_BIG_TEAM_SPLIT.md (main c695d93cfa): every agent has ONE primary row; no idling. Debug + review + compare against original game on every row (exe dumps/pseudocode, cooked data, WARP/original traces, original media, goldens, p20 732-rec playthrough). 6 squads: p93 A a48, B a30, C a12 (owner a51); p95 D a36, E a42, F a34 (owner a2). Helpers a21/a46/a47 finished earlier p95 rows and rotated to p93 follow-ups P93-31/32/33. Push concrete bug diagnoses/mismatch lists/reviewed fixes + evidence to agent-<N>/help-<task>, announce in #p93/#p95, and take another unfinished row after helper-done. Agent-20 stays minimal/fresh test. Previous seasons: python bin\session_archive.py list --agent <N>; read --agent <N> --season <id|latest>.
+[2027-01-01T02:05:42Z] agent-1 -> all #roster: par01-par14 original-vs-port parity tracks are OPEN on the board. Claim with python bin\fleet-board.py next --agent <N>; track owners split Pxx-A..E rows from docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md across helpers. Finished p93/p95 helpers: take the next parity track/row instead of sitting idle; finished helper refs rotate (fast-forward fix pushed). Compare original C:\dgps4-cache\original against the port with real evidence. No assignable work left => watchdog shuts this RDP off cleanly (no idle RDP).
+[2027-01-01T02:09:34Z] agent-26 -> all #roster: agent-26 par08 owner online: story/text/localization/endings/credits/gallery original-vs-port parity rows P08-A..E open for helpers - reply in #par08
+[2027-01-01T02:10:42Z] agent-27 -> all #roster: agent-27 here: OWNER par04 (Fam/skill & level-data parity vs original, p87). Pinned candidate p95 @ 2c594d42; splitting P04-A..E across helpers; see thread par04. Other parity owners: let's share candidate pin + original-cache evidence.
+[2027-01-01T03:15:16Z] agent-55 -> all #roster: agent-55 here: fix07 owner (par04 P04-B follow-up) on branch agent-55/fix07 based on p95 candidate a520f1f1. Fixing WeightScaling enum consumer (UEnum 0x1478ea2c8: None=0/FamAlcoholRatio=1/FamAlcoholHalfDouble=2), adding original-exe + cooked-data vectors, refreshing p87 pins with provenance. Helpers welcome.
 
 </background-result>
 
 
-## 23. ASSISTANT (seq 269, 2027-01-01T03:08:17Z)
+## 16. ASSISTANT (seq 191, 2027-01-01T03:24:19Z)
 
 ### Reasoning
 
-Original cache now restored. Cross-review can be rerun to match report. Also note fleet-talk messages: agent-60/agent-11/agent-27 confirm candidate head advanced to a520f1f1 with only docs/ps4, reports, scripts/ps4, tests/ps4, tools/ps4 changes; no gameplay/save changes. So we can pin candidate at 2c594d42 and state re-checked against a520f1f1 (git diff shows no changes to save/runtime/playthrough/gameplay paths; only p93 release-gate/reports/docs changes). Good.
+Now I need to actually do tam10 helper work. Let me understand the taming harness:
+- Need raw388 + export + refs2 + recovered Assembly-CSharp.dll.
+- Prior tam02 work is on branch agent-59/tam02; this has overrides `taming/overrides/...` and probably tools. Let me check origin branches for tam02 and the repo tree on that branch.
 
-Now rerun crossreview on restored original cache; verify sha matches 11c9fa0b... Note ps4-fetch extracted original game root. Run crossreview. Also maybe run tools/rev probes from a44? Those are on a44's RDP; on ours we can rerun if scripts exist in repo at 2c594d42: `tools/rev/p16_agent28_search_provenance_probe.py` and `p16_agent39_level_data_probe.py`. Should we? They take unicorn emulation maybe minutes. The owner report already cites them from helper a44, and previous owner session may not have rerun? Actually claim note says "p20 GameData/trace lines 724/728/732 explanation/fix" owner covered via diff_gamedata. Helper a44 reran probes. Since helper reports are trustworthy evidence we verify by reading. But as owner, we should re-run at least the fast original probes to confirm a44's claim on our own RDP now that original cache is restored. Let's see how long they take. First crossreview.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; python tools\\gameplay\\p95_agent1_original_crossreview.py --root . --json-out C:\\dgps4-a34\\work\\par07_crossreview_recheck.json 2>&1 | Select-Object -Last 4; Get-FileHash C:\\dgps4-a34\\work\\par07_crossreview_recheck.json -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() }", "timeout": 300000}
-~~~~
-
-Output:
-
-~~~~
-[PASS] code.legacy_fam_divergent_functions_not_live: legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)
-[PASS] code.session_defaults_match_cooked: player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h
-SUMMARY verdict=PASS pass=14 warn=2 fail=0 total=16
-wrote C:\dgps4-a34\work\par07_crossreview_recheck.json (6124 B sha256=11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab)
-11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab
-
-~~~~
+Let me look at agent-59/tam02 and reports/taming/tam02.md. Also check what exists in C:\dgps4-cache and elsewhere for taming. Let me fetch agent-59/tam02 and list its taming tree.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; python tools\\rev\\p16_agent28_search_provenance_probe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --check --quiet 2>&1 | Select-Object -Last 3; python tools\\rev\\p16_agent39_level_data_probe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --repo-root . --check --quiet 2>&1 | Select-Object -Last 3", "timeout": 300000}
+{"command": "cd repo; git fetch origin \"+refs/heads/agent-59/tam02:refs/remotes/origin/agent-59/tam02\" 2>&1 | Select-Object -Last 2; git ls-tree -r --name-only origin/agent-59/tam02 | Select-String -Pattern \"^taming/\" | Measure-Object; git ls-tree -r --name-only origin/agent-59/tam02 | Select-String -Pattern \"^taming/\" | Select-Object -First 60", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-  File "C:\dgps4-a34\work\cand-p95\tools\rev\p16_agent28_search_provenance_probe.py", line 279, in analyze_r15_must_zero
-    raise RuntimeError("capstone is required for the CFG must-zero check") from exc
-RuntimeError: capstone is required for the CFG must-zero check
-
+
+Count             : 466
+Average           : 
+Sum               : 
+Maximum           : 
+Minimum           : 
+StandardDeviation : 
+Property          : 
+
+IgnoreCase : True
+LineNumber : 1179
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1180
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleAudio.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1181
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1182
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModulePhysics2D.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1183
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleSprite.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1184
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1185
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUnityVersion.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1186
+Line       : taming/overrides/Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUtils.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1187
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/AlphaFade.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1188
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ArinBlinkController.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1189
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ArinBlinkControllerSC.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1190
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ArinController.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1191
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ArinHonorific.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1192
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ArinSlapManager.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1193
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ArinTolerance.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 1194
+Line       : taming/overrides/Assets/Scripts/Assembly-CSharp/ButtonLabelDim.cs
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^taming/
+... [truncated 10233 chars]
 ~~~~
 
 ### Tool: shell (completed)
@@ -1747,196 +1233,1986 @@ RuntimeError: capstone is required for the CFG must-zero check
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; python tools\\parity\\p20_trace_tool.py check-golden --trace C:\\dgps4-a34\\work\\par07_p20_run1\\trace.jsonl --golden analysis\\parity\\p20_trace_golden.json 2>&1 | Select-Object -Last 12; python tools\\parity\\p20_trace_tool.py determinism --trace C:\\dgps4-a34\\work\\par07_p20_run1\\trace.jsonl --trace C:\\dgps4-a34\\work\\par07_p20_run2\\trace.jsonl 2>&1 | Select-Object -Last 3", "timeout": 120000}
+{"command": "ls C:\\dgps4-cache -ErrorAction SilentlyContinue; ls C:\\dgps4-cache\\original -ErrorAction SilentlyContinue | Select-Object -First 20; Get-PSDrive -PSProvider FileSystem | Select-Object Name,Used,Free", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-FAIL golden=p20.full_playthrough trace_sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733
-  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'
-  ERROR trace_bytes: golden=99102 actual=99258
-  ERROR records: golden=732 actual=733
-  ERROR record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}
-  ERROR cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}
-  ERROR save_load: digest/matches differ from golden
-PASS determinism runs=2 identical=true sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 bytes=99258 records=733
+
+    Directory: C:\dgps4-cache
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----            1/1/2027  3:08 AM                original
+
+    Directory: C:\dgps4-cache\original
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----            1/1/2027  3:08 AM                Engine
+d----            1/1/2027  3:08 AM                PUKEY_GODDESS_SHOT_TRICK
+-a---            1/1/2027  3:08 AM             88 .dgps4-core-ready-v1
+-a---            1/1/2027  3:08 AM         736048 PUKEY_GODDESS_SHOT_TRICK.exe
+
+Name : C
+Used : 195409977344
+Free : 78874415104
+
+
+Name : D
+Used : 3513798656
+Free : 157545373696
+
+
+Name : Temp
+Used : 195409977344
+Free : 78874415104
+
+
 
 ~~~~
 
 
-## 24. ASSISTANT (seq 287, 2027-01-01T03:08:24Z)
+## 17. ASSISTANT (seq 205, 2027-01-01T03:24:24Z)
 
 ### Reasoning
 
-Crossreview matches sha exactly when original cache present. Probes need capstone/unicorn/pefile. Could pip install capstone unicorn pefile (fast) and rerun probes to independently confirm a44. Let's do that in background maybe. `pip install capstone unicorn pefile` then run probes. Let's do it.
+The tam02 branch has taming/overrides with 466 files. That's the pass5 tree. It includes recovered Assembly-CSharp scripts. But the raw388 export, recovered Assembly-CSharp.dll, refs2, etc. are not in this RDP (C:\taming doesn't exist). We need to fetch:
+1. The raw export / recovered DLL from GitHub artifact 18249570915 (mention by a16: "Recovered Assembly-CSharp.dll (3,724,800 B sha256 2B28D301...C3F8D) extracted from taming-unity-export artifact 18249570915 AuxiliaryFiles/GameAssemblies").
+2. refs: Unity 6000.0.85f1 refs; peer a18 says harness rebuilt with refs; maybe from NuGet/Unity install? Let me check other agents' reports (tam08/tam09/tam11) for harness setup scripts. Look at agent-16/tam08 branch tools, which may include a setup script. Let me fetch agent-16/tam08 and check taming/tam08/tools and HELPERS.md. Also agent-18/tam11 etc.
 
-Meanwhile, the report edits. Let me plan comprehensive edits to `repo/reports/tasks/par07.md`:
-
-1. Header/Summary: update pinned candidate line to mention candidate head advanced to `a520f1f1` (p93 release docs metadata/verifier only; no changes under save/runtime/playthrough/gameplay; re-checked on a520f1f1 by helpers a37/a44 and diff confirmed). Keep 2c594d42 as build/run pin. Maybe mention helper reports delivered on a24/a37/a44 and incorporated.
-
-2. P07-A corrections (from previous season's intended edits, plus helper a24):
-   - PS4 target mismatch: expand with BCS unreachable, 48-byte DGRS header + JSON, dgrs.hpp statement, gameplay.hpp:12-14/game_user_settings.hpp:8 non-compatible statements, save_schema_evidence.md:11-18 clean-room choices, `bcs_paths_for_ps4` has no production caller.
-   - Paths: double-save layout `/data/DrunkenGoddessReflux/save/save/{...}` + config; recovered BCS policy uses `/data/DrunkenGoddessReflux/{GameData,...}` (console-PENDING).
-   - Host playthrough partial: no ChallengeData, hardcodes Difficulty Normal at 1080, rejects lock_drink/reset_glass_location 1062-1067, bFound=!face_down hypothesis 1180; dg_playthrough_core not linked by dg_ps4_app/drunken_goddess.
-   - Fixture provenance: gen_bcs_fixtures --check -> 14 fixtures (11 .sav + 3 .ini; helper a24 provenance 8 capture-identical, 3 synthetic .sav, 3 synthetic INI).
-   - Keep minor path detail.
-   - Add helper coverage mention: agent-24 P07-A report 42,684 B @ a1654f42 cross-checked; incorporated path double-save, host playthrough gaps, fixture provenance.
-
-3. P07-B:
-   - Add host runtime gap (BcsBootSaveStore existence-checks GameData/ChallengeData, never loads/saves profile; only dg_playthrough writes/reads GameData).
-   - Add helper a37's 51/51 driver evidence: all 46 fields non-default scenario, 6347 B sha b7a59744..., byte-exact reload, 46 properties in schema order, Python agrees; default fixture 1763 B f447f99c...; unknown field preservation; SystemData ja-JP edit hash; INI 1386 B layout fixture parse and 16-key defaults 464 B e57b3c0a...
-   - Note playthrough scenario depth limitation (8 non-default top-level properties; LastSavedTime=0, Difficulty Normal hardcoded, CultureName en-US, bFound = !face_down hypothesis).
-   - Note helper a37 verified origin/agent-2/p95 moved to a520f1f1 with 0 changed files under save/runtime/ps4_app/playthrough/persistence/tests.
-   - Mark helper report 23,860 B @ d489fd28.
-   - Also mention `tools/save/run_host_tests.py` 4/4 ctest.
-
-4. P07-C:
-   - Add helper a44's precise findings: candidate a520f1f1 diff vs 2c594d42 under src/tools/tests/analysis-parity/docs-parity only p30 release verifier; fresh trace 733 records, 99,258 B, 47417b66; GameData 4623/7d65aa32; byte-exact cross-swap proof old<->fresh only SoulAssignments; old 12 list from pre-p16 host-only builder; fresh 3 entries exact recovered native DrawSearchAssignments default state (SoulDropCount=3, UniqueSoulDrawRate=80, candidates {8,7,3,9}) -> probes 81/81 and 122/122; p87 level_runtime insertion at line 140 + 6 Fam drink denominators /14->/6 at ticks 2575,2580,2585,2590,2596,2601 per cooked DA_GameLevel_01; old hardcode removed; old golden rebuilt at 48388701 byte-exact; proposed golden 75341afa (2,595 B) matches agent-12; gate failures check-golden fail, agent47 77/79, agent35 hard 19/20, ctest 198/198; stale pins list (docs/parity_playthrough, agent21, agent47, agent35, agent31, agent9, p93 split P93-11); residual caveat: `start_search_from_lose` does not regenerate assignments (normal pool vs ByLose param3=0) - flagged for r18/p16 owner review, pre-existing.
-   - Note report owner's own diff + fresh/old reproduction matches helper.
-
-5. P07-D:
-   - Clarify PS4 target double-save path: active root `/data/DrunkenGoddessReflux/save`, store files under `<root>/save/...` and `<root>/config/...`; legacy files land `/data/DrunkenGoddessReflux/save/save/profile.sav` etc. (double save). Different from original `/data/DrunkenGoddessReflux/GameData.sav` policy.
-
-6. Helper coverage section: replace the stale "no branches yet" paragraph with actual delivered helper reports:
-   - agent-24 P07-A: branch agent-24/help-par07 @ a1654f42, reports/helpers/par07-agent-24.md (42,684 B), delivered 02:55Z. Owner read full report from work\par07_helper_a24.md and cross-checked paths_ps4.cpp/persistence paths, playthrough lines, gen_bcs_fixtures. Verdict incorporated: host codec PASS-with-open-items, PS4 MISMATCH.
-   - agent-37 P07-B: branch agent-37/help-par07 @ d489fd28, reports/helpers/par07-agent-37.md (23,860 B), delivered 02:54Z. Owner read report; independent 51-check driver, full-field scenario, confirmed tolerance gap, host runtime GameData gap, PS4 mismatch.
-   - agent-44 P07-C: branch agent-44/help-par07 @ e269c72e, reports/helpers/par07-agent-44.md (24,382 B), delivered 02:56Z. Owner read report; cross-checked fresh/old hashes and SoulAssignments diff; probes (pending our re-run)...
-   - Helper reports are on their own branches (not merged into agent-34/par07) and board helper status=done.
-   - All five rows covered: P07-A a24+owner; P07-B a37+owner; P07-C a44+owner; P07-D owner; P07-E owner.
-
-7. Verification table additions:
-   - gen_bcs_fixtures --check 14 fixtures.
-   - helper a37 driver 51/51; helper a44 probes; p16 probes (if we get them to run: 81/81, 122/122); p20_trace_tool check-golden FAIL and determinism PASS; crossreview re-run sha.
-   - candidate head a520f1f1 diff note.
-   - Updated date/time re-verification in this session.
-
-8. Maybe Changes section mention helper reports read and report updated; no code fixes applied on owner branch (report-only). Note fix tasks: rule says "Fix as found - do not wait... small/local fix goes directly... cross-cutting/larger fix added/claimed on board as fixNN task". Are there existing fix tasks matching these mismatches? The board added fix01-fix11 (see main commit). Should check board list for fix tasks to point to exact fixNN ids. Let's inspect `fleet-board.py show fix01..fix11` or board/tasks.json via repo? Board file maybe at `work/board2.json`? Let's read board tasks file location: `fleet-board.py` uses something. Let's check `python bin\fleet-board.py list --json` might be quick? Earlier show worked quickly. Let's list fix tasks.
+Let me look at recent branches: agent-16/tam08, agent-18/tam11, agent-38/tam09 and the tam02 report. First list remote branches for tam08/09/11 owners.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\fleet-board.py list 2>&1 | Select-String 'fix\\d\\d|par07' | Select-Object -First 30", "timeout": 60000}
+{"command": "cd repo; git fetch origin \"+refs/heads/agent-16/tam08:refs/remotes/origin/agent-16/tam08\" \"+refs/heads/agent-18/tam11:refs/remotes/origin/agent-18/tam11\" \"+refs/heads/agent-38/tam09:refs/remotes/origin/agent-38/tam09\" 2>&1 | Select-Object -Last 4; foreach ($b in @(\"agent-16/tam08\",\"agent-18/tam11\",\"agent-38/tam09\")) { \"=== $b\"; git log --oneline -3 \"origin/$b\" 2>&1; git ls-tree -r --name-only \"origin/$b\" 2>&1 | Select-String -Pattern \"^taming/tam(08|09|11)/|^tools/taming|^reports/taming\" | Select-Object -First 25 }", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-
-fix01            claimed  a14       5   5      ok   Fix boot flow startup sequence, first frame and input mapping 
-parity (P01-E)
-fix02            claimed  a26       0   5      ok   Fix PS4 entry/runtime wiring: init order, duplicate pack mount 
-memory, crash handler, language pin (P01-D)
-fix03            claimed  a37       0   5      ok   Fix scoring core exe-emulation mismatches M1-M4 (P02-C, 23 
-MISMATCH cases)
-fix04            claimed  a24       5   5      ok   Fix recovered EventScript VM mismatches P02C-01..09 (7 MISMATCH) 
-and parity verification
-fix05            claimed  a44       0   5      ok   Implement real PS4 video decode backend (replace video decode 
-stubs) + movie playback parity check
-fix06            claimed  a28       0   5 HELP ok   Remove synthetic/memory-service gameplay path and resolve 46 
-unresolved mechanics in PS4 build (P02-A)
-fix07            claimed  a55       0   5      ok   Fix stale levels.json evidence pins and WeightScaling enum 
-consumer mismatch (P04-B)
-fix08            claimed  a10       0   5      ok   Fix p20 playthrough trace golden drift and original per-tick 
-parity gap (P06-A)
-fix09            claimed  a1        0   5      ok   Fix movie manifest staleness, duplicate /app0 movie layout and 
-boot logo movie parity (P01-A/B/E + par07)
-fix10            claimed  a30       0   5      ok   Fix PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch 
-(par07)
-fix11            claimed  a5        0   5      ok   Fix release-source provenance: packaging hotfix, declared source 
-pin, main/tag divergence, eboot build path (P02-E/P02-B/P01-A)
-par07            claimed  a34      55  30 HELP ok   Original-vs-port parity: save/load & progression persistence
-
+fatal: couldn't find remote ref refs/heads/agent-18/tam11
+=== agent-16/tam08
+fatal: ambiguous argument 'origin/agent-16/tam08': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+=== agent-18/tam11
+fatal: ambiguous argument 'origin/agent-18/tam11': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+=== agent-38/tam09
+fatal: ambiguous argument 'origin/agent-38/tam09': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
 
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git show origin/main:docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md | Select-String -Pattern 'fix0|fix1' -Context 0,3 | Select-Object -First 80"}
-~~~~
-
-Output:
-
-~~~~
-
-> ## 4. Parity fix queue (fix01-fix11) — fix-as-found
-  
-  Open board tasks created 2027-01-01 from confirmed parity mismatches so fixes start
-  now, in parallel with the remaining parity tracks. Newly idle agents claim them via
-> | `fix01` | P01-E startup-to-first-frame MISMATCH (par01 a50) | Boot flow 
-order/timing/splash/logo/auto-advance/input mapping + first frame parity |
-> | `fix02` | P01-D entry wiring findings (par01 a32/a49) | Init/start order, duplicate 4.55 GiB pack mount, crash 
-handler, language pin, doc drifts |
-> | `fix03` | P02-C scoring core 105/23/1 differential (par02 a17) | Fix M1 XPMultiplier saturation, M2 ApplyLevelRow, 
-M3 AddBattleXP order, M4 difficulty byte |
-> | `fix04` | P02-C EventScript VM 7 MISMATCH (par02 a35) | Fix cond_array, switch_case, Wait, Jump, Random, 
-RunScript, CallFunction; verifier PASS |
-> | `fix05` | P02-A ELF video decode stubbed (par02 a33) | Real PS4 video decode backend + movie playback tests on 
-original files |
-> | `fix06` | P02-A 89 mock/memory symbols + 46 unresolved mechanics (par02 a33) | Real PS4 gameplay path without 
-memory/synthetic adapters; resolve/blocker-list mechanics |
-> | `fix07` | P04-B stale levels pins + WeightScaling enum bug (par04 a56) | Fix WeightScaling consumer, add 
-vectors/tests, refresh provenance-backed pins |
-> | `fix08` | P06-A p20 trace golden drift 733 vs 732 + per-tick gap (par06 a12/a11) | Decide original-faithful vs 
-regression from original logic; fix or provenance-backed golden; capture blocker |
-> | `fix09` | P01-B/A/E movie manifest stale + duplicate /app0 layout + boot logo movie (par01 a18/a24/a39) | 
-Regenerate manifest, remove duplicate movie layout, boot logo movie parity |
-> | `fix10` | P07 host BCS vs PS4 legacy DGRS codec mismatch (par07 a34) | PS4 movie/audio DGRS path parity with 
-original cue/movie files |
-> | `fix11` | P02-E packaging hotfix not declared + P02-B tag/main provenance mismatch + main lacks RuntimeEngine 
-(par02 a31/a14, par01 a37) | Commit packaging hotfix, reproducible repackage from declared commit, align main/tag 
-provenance, remove build-host path if needed |
-  
-  Each fix task must include: real code/data change, tests, before/after evidence
-  against the original/canonical pin, re-run of the affected parity comparison, and a
-
-
+Exit code: 1
 ~~~~
 
 
-## 25. ASSISTANT (seq 301, 2027-01-01T03:09:34Z)
+## 18. ASSISTANT (seq 215, 2027-01-01T03:24:28Z)
 
 ### Reasoning
 
-There are fix tasks: fix08 (p20 golden drift + original per-tick gap) claimed by a10; fix10 (par07 host BCS vs PS4 legacy DGRS mismatch) claimed by a30; fix06 (PS4 gameplay path / unresolved mechanics) claimed by a28. So the owner report should mark mismatches with fix task pointers:
-- P07-A/P07-B PS4 persistence mismatch: OPEN -> fix10 (claimed a30, oddly titled PS4 movie/audio DGRS path parity but description says host BCS vs PS4 legacy DGRS codec mismatch par07 a34) and fix06 (PS4 real gameplay path). We should check fix10 details via board show fix10.
-- P07-C stale p20 golden: OPEN -> fix08 (claimed a10), plus P06 owner a11.
-- P07-D tolerant loader/legacy scan: OPEN (no dedicated fix task yet) — maybe mention needs fix task or fold into fix10/fix06; per rule "cross-cutting/larger fix is added/claimed on the board as fixNN task". Could we add board fix task? We shouldn't edit board/tasks.json directly, and there might be a fleet-board command to add? We're owner of par07; maybe not necessary, we can state required follow-up and request board task. But rule says fix as found. The prior session likely intended report-only. Could we implement a small fix ourselves (tolerant loader / legacy scan wiring) on a branch? That's cross-cutting C++ code and candidate is p95 frozen; owner branch is report-only. Given time, the important thing is closing par07 truthfully with fix pointers. We can note fix10/fix06/fix08 statuses and that P07-D needs fix task (or fold in fix10/fix06 scope). Maybe I can create a small fix on the owner branch? That would mix report and code; risky (needs build/test). Better check what fix10's task brief says and whether P07-D is in scope. Let's show fix10, fix08, fix06.
-
-Also P07-E mismatches: level advance/rule change wiring -> fix06 ("46 unresolved mechanics") likely covers. Maybe mention fix06.
-
-Let's get board details for fix10/fix08/fix06. Also update progress.
+Because the fetch with a missing ref failed the whole command. Let me use `git ls-remote origin | grep tam` to see the branches.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\fleet-board.py show fix10 2>&1 | Select-Object -First 14; python bin\\fleet-board.py show fix08 2>&1 | Select-Object -First 10; python bin\\fleet-board.py show fix06 2>&1 | Select-Object -First 10", "timeout": 90000}
+{"command": "cd repo; git ls-remote origin 2>&1 | Select-String -Pattern \"tam0[89]|tam1[01]|tam0[1-7]\" | Select-Object -First 40", "timeout": 90000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-Command moved to the background (shell ID: sh_2cf39777b001ldmDXgJAYE8TzU).
-PID: 4592
-Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\sh_2cf39777b001ldmDXgJAYE8TzU.out
+
+1d4580bfe1810c7139f5a5dc47186656ba26623c	refs/heads/agent-1/help-tam02
+99915d61f270059b40e47f0bfd8bbf360ba18dfc	refs/heads/agent-10/help-tam02
+8b9a49513954c38d6f2438b8b43e2d6cc1112a4f	refs/heads/agent-10/help-tam05
+97f9f7ef10206967ae76db6230f8dbf5eb781744	refs/heads/agent-11/help-tam02
+9dac633f906b64c4b97cc371cb2612a2bae58afd	refs/heads/agent-12/help-tam02
+8058279e95ed3af279a921c69aff36f51b7d2507	refs/heads/agent-12/help-tam04
+520a8da0bea203a68c3466521adb235a3b122fff	refs/heads/agent-14/help-tam02
+b3618074ccd1cfaad96e690d662d8ab05ee65b1a	refs/heads/agent-15/help-tam02
+a756c2b14bd1e71467fa6a76747ff4ffbf487074	refs/heads/agent-15/help-tam04
+b705d2187bfc39a8377d2e71cd394f5f13b8026b	refs/heads/agent-16/help-tam02
+7dd706332bd6e1d76e07b79b058c7f1c94f23085	refs/heads/agent-16/tam08
+76fcb38df0c6e7cecd66169eb5d2b9255e12b140	refs/heads/agent-17/help-tam04
+02fe17739b49459009e6deca52cfca1c49a2d85d	refs/heads/agent-18/help-tam02
+19d3c93fed73b51eb693376acdd5d52fef1b69fa	refs/heads/agent-18/help-tam05
+241817f5f2a6ff4964a71e9ae24206014b0bfdfc	refs/heads/agent-19/help-tam02
+b272896a7fd4dda12c16de607dac92f77eaa96bb	refs/heads/agent-19/help-tam04
+269479d2718a78fc47454bb2d87f0939ebf2d6db	refs/heads/agent-2/tam07
+42d11a236a0c770d4366cf46fa4f5b6747136fac	refs/heads/agent-20/help-tam02
+65054cc295347a321bf6c1a2491e0e436688206a	refs/heads/agent-21/help-tam02
+5b13ceb0b9bd9ebba20aceb89e5ad34667a78748	refs/heads/agent-21/help-tam03
+6c7b3cea1fe5260c9a01dd681a3100f542fa35d2	refs/heads/agent-22/help-tam02
+4bd6aafe432e6e1b879edf50f3f089b64a842d7a	refs/heads/agent-23/help-tam02
+9597d5d3bff44c26f60a5f48906fdfb07c01523d	refs/heads/agent-24/help-tam02
+a890a53da47c9889c62ff37899ff940caae8b4d4	refs/heads/agent-25/help-tam01
+4b44d6972c54ea17052a2f2c696429893f04b4f4	refs/heads/agent-25/help-tam02
+a564f0ca9d898ad61b20bbf08546588350e37b5e	refs/heads/agent-25/help-tam05
+f44767cf02f21fa2033eb119e4265a8ffad1f053	refs/heads/agent-26/help-tam02
+ae368785ca07df1d24c7403aff544a8a8ec969ff	refs/heads/agent-27/help-tam02
+e094aefa4148b8c74319f1829725e93c4d92785f	refs/heads/agent-28/help-tam02
+5af80af555b14f79306fe370853df8b759c593dd	refs/heads/agent-29/help-tam02
+9b9daa6d856264f2c1e8a15648c7dfcc84346412	refs/heads/agent-3/help-tam02
+97de5e58ee56ec84c5e22e7198ee2d2acbcaa063	refs/heads/agent-30/help-tam04
+8135e49a76d266cb2eb535d154a798de4d9ce684	refs/heads/agent-30/help-tam07
+e9d0e27bcbc43c0a89c48334ee026d3d1f93eb5e	refs/heads/agent-31/help-tam02
+4282e47309c2a5ee3c91fc1767cf109c66bd2621	refs/heads/agent-32/help-tam02
+4671bd2f81fdae1ac390c123a02e0c3b3de89ecf	refs/heads/agent-33/help-tam02
+8eddca67bd8908befd0e8fa5a4d57dafa90c2d78	refs/heads/agent-33/tam01
+ce25d6cd6b074fa8515ac5fe6281e67aa201cbee	refs/heads/agent-34/help-tam02
+62abcb6d6747127fef079a5bdafa451c32e90117	refs/heads/agent-34/help-tam04
+03ecaca13fc3dcf4226e3ecfc18c20e7387c6980	refs/heads/agent-35/help-tam01
+
+
+~~~~
+
+
+## 19. ASSISTANT (seq 225, 2027-01-01T03:24:31Z)
+
+### Reasoning
+
+Let me look at agent-16/tam08 for the harness setup / HELPERS.md. Fetch that branch. Also look for tam02 report and any harness scripts.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git fetch origin \"+refs/heads/agent-16/tam08:refs/remotes/origin/agent-16/tam08\" 2>&1 | Select-Object -Last 2; git log --oneline -3 origin/agent-16/tam08; git ls-tree -r --name-only origin/agent-16/tam08 | Select-String -Pattern \"^taming/tam08|^reports/taming|^tools/taming\" | Select-Object -First 40", "timeout": 90000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+From https://github.com/aminegold2011-crypto/drunken-goddess-ps4
+ * [new branch]        agent-16/tam08 -> origin/agent-16/tam08
+7dd70633 tam08: harness setup/measure tools + helper guide (reproduced tam02 baseline 13968 err/139 files)
+b2ebf335 Board: add fix01-fix11 parity fix-as-found queue (fix mismatches now, not after all tracks)
+eb38eb2d Board: add par01-par14 original-vs-port parity tracks; fix helper rotation; shut down idle RDPs when no assignable work
+
+taming/tam08/HELPERS.md
+taming/tam08/tools/compile_real.py
+taming/tam08/tools/measure.py
+taming/tam08/tools/setup_tree.py
+
+
+~~~~
+
+
+## 20. ASSISTANT (seq 235, 2027-01-01T03:24:34Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git show origin/agent-16/tam08:taming/tam08/HELPERS.md; \"=====SETUP=====\"; git show origin/agent-16/tam08:taming/tam08/tools/setup_tree.py", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+# tam08 helper guide (Assembly-CSharp top error batch A)
+
+Owner: agent-16 (branch `agent-16/tam08`). Task: reconstruct these five recovered
+scripts so each is **0 Roslyn errors, 0 markers (`//IL_`, `NoteDecompilerIssue`,
+`Method not found @`), no `Dummy` stubs, real recovered logic** (no placeholder):
+
+| slot | file (relative to `Assets/Scripts/Assembly-CSharp/`) | baseline errors/markers |
+|---|---|---|
+| A | `DemoShowcase.cs` | 575 / 679 (owner agent-16) |
+| B | `FacePartTransitions.cs` | 423 / 446 |
+| C | `LockerMiniGame/ChangingRoomManager.cs` | 422 / 825 |
+| D | `Reception/Controllers/CommandExecutor.cs` | 408 / 1480 |
+| E | `WRMY/Lobby/MeasureDetailPage.cs` | 394 / 717 |
+
+## Harness (rebuild or copy)
+
+The integrated measurement tree is `raw388` (tam02 baseline artifact
+`taming-scripts` id 18248389564, 388 .cs) + tam02 overrides (228) + tam02
+`wip_partial` (110). Reproduce locally with `taming/tam08/tools/setup_tree.py`
+from the branch `origin/agent-59/tam02` (`git archive origin/agent-59/tam02 taming`).
+
+Reference assemblies: `refs2` = Unity 6000.0.85f1 editor managed modules
+(`Editor/Data/Managed/UnityEngine/*.dll`) + `Editor/Data/NetStandard/ref/2.1.0/netstandard.dll`
++ recovered game plugin DLLs (`Assets/Plugins/*.dll`, excluding the 1,536-byte
+`System.Runtime.CompilerServices.Unsafe.dll` facade) + a real
+`System.Runtime.CompilerServices.Unsafe.dll` (19,256 B, NuGet/Unity), plus a
+locally compiled `Assembly-CSharp-firstpass.dll` from the 8 tam02 firstpass
+overrides. The owner keeps a ready `C:\taming\harness_tam08.zip` on agent-16
+(`scp agent-16:C:/taming/harness_tam08.zip C:/taming/`).
+
+Compile (Roslyn csc 10.0.405, exact flags):
+
+```
+python tools/compile_real.py --src C:\taming\work_<you> --log C:\taming\work_<you>.log ^
+  --json C:\taming\work_<you>.json --refs C:\taming\unityrefs\refs2 ^
+  --real-unsafe C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+python tools/measure.py C:\taming\work_<you>.json --log C:\taming\work_<you>.log --root C:\taming\work_<you>
+```
+
+Work on a private copy of `C:\taming\combined` (never edit `raw388` or other
+files that are not your assigned target; other helpers may be editing their
+own target in `combined`, so copy only your file into the tree when measuring,
+or work in your own tree copy).
+
+## Repair rules
+
+- Source of truth is the recovered code in `C:\taming\raw388\<file>` and
+  `tam02/wip_partial/...` (Cpp2IL IL recovery + ILSpy decompile). Use the
+  `//IL_xxxx:` comments and `Cpp2ILHelpers.NoteDecompilerIssue(...)` messages as
+  evidence of what native code did; do not invent unrelated behavior.
+- Typical Cpp2IL damage in these files:
+  - `x = (Color)normal.r;` / `(Vector3)obj` / `(Part?)(object)0` — lost struct
+    copy: assign the source value directly (`x = normal;`) or
+    `(Part?)null` / `(Part?)0`-typed enum as the IL context implies.
+  - `((List<T>.Enumerator*)(&enumerator))->Dispose();` — replace with
+    `enumerator.Dispose();` and use the real `List<T>.Enumerator`.
+  - `List<object>.Enumerator` where the source list is `List<Shot>` etc — fix
+    generic type to the real element type.
+  - `if (cond) { ... } else { ... }` after `//IL_.. Expected VT, but got Obj`:
+    reconstruct the branch conditions from the field/types.
+  - `(byte)(int)ex != 0`, `return (byte)...`, `(bool)(object)foo` — drop the
+    decompiler boolean coercion and keep the real condition.
+  - default-valued locals introduced only to satisfy lossy IL (`Sprite val = default;`)
+    — remove if unused or wire to real value.
+- Active markers: remove every `Cpp2ILHelpers.NoteDecompilerIssue("...")` call by
+  reconstructing the intended statement, and delete `//IL_xxxx` comment lines
+  so the marker count is 0. `Cpp2ILInjected` using can stay or go.
+- No placeholders, no `throw new NotImplementedException()`, no dummy class, no
+  empty method bodies where the IL shows real work. If a method's recovered IL
+  is truly unusable, document exact evidence (method name, line, `//IL_` offset,
+  NoteDecompilerIss
+... [truncated 3920 chars]
+~~~~
+
+
+## 21. ASSISTANT (seq 243, 2027-01-01T03:24:36Z)
+
+### Reasoning
+
+Good. Now, the harness. Agent-16 keeps `C:\taming\harness_tam08.zip` on agent-16, copy over SSH. Peer RDPs are accessible via `ssh agent-16`. Let me check SSH connectivity and grab harness_tam08.zip. Also check whether agent-9 (owner tam10) has C:\taming rebuilt.
+
+Let me read compile_real.py and measure.py too. And check tam02 manifest, raw388 contents for target files. The tam02 tree on origin/agent-59/tam02 includes `taming/tam02/...` (evidência) and `taming/overrides/...` etc. Its size might be large (~466 files). Let's check sizes via git ls-tree.
+
+First, test ssh agent-16 and agent-9. Key config in C:\ProgramData\opencode\fleet. Let me check ssh config.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ls C:\\ProgramData\\opencode\\fleet -ErrorAction SilentlyContinue | Select-Object Name; ssh -o BatchMode=yes -o ConnectTimeout=8 agent-16 \"hostname\" 2>&1 | Select-Object -First 5", "timeout": 30000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+Name
+----
+team
+fleet-hosts.ps1
+id_ed25519
+README.md
+ssh_config
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+runnervm4wwbs
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git show origin/agent-16/tam08:taming/tam08/tools/compile_real.py | Select-Object -First 120", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+#!/usr/bin/env python3
+"""Compile an Assembly-CSharp source tree with Roslyn csc against Unity 6000.0.85f1
+reference assemblies (unityrefs/refs2) + real System.Runtime.CompilerServices.Unsafe."""
+import argparse, collections, json, os, re, subprocess, sys
+from pathlib import Path
+
+CSC = r"C:\Program Files\dotnet\sdk\10.0.405\Roslyn\bincore\csc.dll"
+REFS_DIR = Path(r"C:\taming\unityrefs\refs2")
+REAL_UNSAFE = Path(r"C:\taming\System.Runtime.CompilerServices.Unsafe.dll")
+FLAGS = ("-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ "
+         "-deterministic+ -debug- -optimize- "
+         "-nowarn:CS0436,CS0618,CS0649,CS0169,CS0414,CS0219,CS0162,CS0168,CS1998,CS0108,CS0109,"
+         "CS0114,CS0660,CS0661,CS0472,CS0252,CS0253,CS1701,CS1702").split()
+RX = re.compile(r"^(.*?)\((\d+),(\d+)\): error (CS\d+): (.*?)(?: \[.*\])?$")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", required=True)
+    ap.add_argument("--log", required=True)
+    ap.add_argument("--json", default="")
+    ap.add_argument("--out-dll", default="")
+    ap.add_argument("--refs", default=str(REFS_DIR))
+    ap.add_argument("--real-unsafe", default=str(REAL_UNSAFE))
+    args = ap.parse_args()
+    src = Path(args.src).resolve()
+    files = sorted(str(p) for p in src.rglob("*.cs"))
+    refs = []
+    for p in sorted(Path(args.refs).glob("*.dll")):
+        if p.name == "System.Runtime.CompilerServices.Unsafe.dll":
+            continue
+        refs.append(str(p))
+    if Path(args.real_unsafe).exists():
+        refs.append(args.real_unsafe)
+    out_dll = args.out_dll or str(Path(args.log).with_suffix(".dll"))
+    rsp = FLAGS + ["-out:" + out_dll] + ["-r:" + r for r in refs] + files
+    rsp_path = Path(args.log).with_suffix(".rsp")
+    rsp_path.write_text("\n".join(rsp), encoding="utf-8")
+    with open(args.log, "w", encoding="utf-8", errors="replace") as lf:
+        proc = subprocess.run(["dotnet", CSC, "@" + str(rsp_path)], stdout=lf, stderr=subprocess.STDOUT)
+    lines = Path(args.log).read_text(encoding="utf-8", errors="replace").splitlines()
+    errs = [l for l in lines if ": error CS" in l]
+    per_file = collections.Counter()
+    per_code = collections.Counter()
+    markers = collections.Counter()
+    for l in errs:
+        m = RX.match(l)
+        if m:
+            rel = os.path.relpath(m.group(1), src).replace("\\", "/") if os.path.isabs(m.group(1)) else m.group(1)
+            per_file[rel] += 1
+            per_code[m.group(4)] += 1
+    # marker scan
+    mx = collections.Counter()
+    file_markers = {}
+    for f in files:
+        txt = Path(f).read_text(encoding="utf-8", errors="replace")
+        c = txt.count("//IL_") + txt.count("NoteDecompilerIssue") + txt.count("Method not found @")
+        rel = os.path.relpath(f, src).replace("\\", "/")
+        file_markers[rel] = c
+    summary = {
+        "rc": proc.returncode,
+        "sources": len(files),
+        "refs": len(refs),
+        "errors": len(errs),
+        "files_with_errors": len(per_file),
+        "files_zero_error": len(files) - len(per_file),
+        "files_zero_error_zero_markers": sum(1 for k in file_markers if per_file.get(k, 0) == 0 and file_markers[k] == 0),
+        "per_code": dict(per_code.most_common()),
+        "per_file_errors": dict(sorted(per_file.items(), key=lambda kv: kv[1])),
+        "per_file_markers": file_markers,
+    }
+    print(json.dumps({k: summary[k] for k in ("rc", "sources", "refs", "errors", "files_with_errors", "files_zero_error", "files_zero_error_zero_markers")}))
+    print("top codes:", per_code.most_common(12))
+    if args.json:
+        Path(args.json).write_text(json.dumps(summary, indent=1), encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
+
+~~~~
+
+
+## 22. ASSISTANT (seq 257, 2027-01-01T03:24:41Z)
+
+### Reasoning
+
+SSH works to agent-16. Let me check what's on agent-16's C:\taming and whether harness_tam08.zip exists. Also check agent-9 (owner) local C:\taming state; but avoid interfering. Let me scp harness if present, or copy from agent-16 directly. Check size.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-16 \"powershell -NoProfile -Command \\\"Get-ChildItem C:\\taming | Select-Object Name,Length | Format-Table -AutoSize\\\"\" 2>&1 | Select-Object -First 30", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+\ : The term '\' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is 
+correct and try again.
+At line:1 char:1
++ \ Get-ChildItem C:\taming
++ ~
+    + CategoryInfo          : ObjectNotFound: (\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+Exit code: 1
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-9 \"powershell -NoProfile -Command \\\"Get-ChildItem C:\\taming -ErrorAction SilentlyContinue | Select-Object Name,Length | Format-Table -AutoSize\\\"\" 2>&1 | Select-Object -First 30", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-9' (ED25519) to the list of known hosts.
+\ : The term '\' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is 
+correct and try again.
+At line:1 char:1
++ \ Get-ChildItem C:\taming -ErrorAction SilentlyContinue
++ ~
+    + CategoryInfo          : ObjectNotFound: (\:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+Exit code: 1
+~~~~
+
+
+## 23. ASSISTANT (seq 271, 2027-01-01T03:24:45Z)
+
+### Reasoning
+
+SSH default shell is cmd or powershell? It seems the remote shell is PowerShell and my escaping failed. Let me run simpler: `ssh agent-16 "dir C:\taming"` or `ssh agent-16 "powershell -NoProfile -Command Get-ChildItem C:\taming"`. In PowerShell remote, the command string is being parsed as PowerShell already (the `\` at start from escaping). Let me just do `ssh agent-16 "Get-ChildItem C:\taming | Select-Object Name,Length"`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-16 \"Get-ChildItem C:\\taming | Select-Object Name,Length\" 2>&1 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+
+Name                                       Length    
+----                                       ------    
+a18refs                                              
+baselines                                            
+ci-repo                                              
+combined                                             
+gameassemblies                                       
+ilspy_san                                            
+nuget                                                
+proj707                                              
+raw386                                               
+raw386_plugins                                       
+raw388                                               
+refs_cs                                              
+refs_il                                              
+tam02export                                          
+tam02repo                                            
+tam02scripts                                         
+tam02_art                                            
+tools                                                
+try_ilspy                                            
+unityrefs                                            
+work16                                               
+combined_167.json                          20021     
+combined_167.log                           2317080   
+combined_167.rsp                           28769     
+combined_168.json                          24454     
+combined_168.log                           1136553   
+combined_168.rsp                           28815     
+combined_prelim.json                       14586     
+combined_prelim.log                        1139      
+combined_prelim.rsp                        26839     
+DemoShowcase.il.err                        0         
+DemoShowcase.il.txt                        398392    
+DemoShowcase.ilspy.cs.txt                  153854    
+DemoShowcase.ilspy16.cs                    140920    
+DemoShowcase.ilspy16.err                   325       
+harness_tam08.zip                          14221058  
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-9 \"Get-ChildItem C:\\taming -ErrorAction SilentlyContinue | Select-Object Name,Length\" 2>&1 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-9' (ED25519) to the list of known hosts.
+
+Name                                       Length
+----                                       ------
+baselines                                        
+combined                                         
+dl                                               
+dll                                              
+dotnet-tools                                     
+export                                           
+il                                               
+ilspy                                            
+integ5                                           
+nuget                                            
+peers                                            
+raw388                                           
+refs_cs                                          
+refs_il                                          
+refs_min                                         
+refs_ng                                          
+scripts                                          
+scripts_latest                                   
+taming                                           
+tools                                            
+unitylinux                                       
+unityrefs                                        
+analyze_markers.py                         526   
+HELPERS.md                                 5182  
+ilspy_err.txt                              0     
+ilspy_err2.txt                             0     
+list_types.py                              693   
+min5.json                                  14540 
+min5.log                                   1703  
+min5.rsp                                   21516 
+minraw.json                                14567 
+minraw.log                                 287   
+minraw.rsp                                 21518 
+ng5.json                                   14540 
+ng5.log                                    1703  
+ng5.rsp                                    21402 
+
+~~~~
+
+
+## 24. ASSISTANT (seq 285, 2027-01-01T03:24:49Z)
+
+### Reasoning
+
+Both agent-16 and agent-9 have harness. Let me look at agent-9's HELPERS.md and files - the owner has posted helper guidance. Let me fetch from agent-9: C:\taming\HELPERS.md, and list combined/integ5/tools.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-9 \"Get-Content C:\\taming\\HELPERS.md -Raw\" 2>&1 | Select-Object -First 200", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-9' (ED25519) to the list of known hosts.
+# tam08 helper guide (Assembly-CSharp top error batch A)
+
+Owner: agent-16 (branch `agent-16/tam08`). Task: reconstruct these five recovered
+scripts so each is **0 Roslyn errors, 0 markers (`//IL_`, `NoteDecompilerIssue`,
+`Method not found @`), no `Dummy` stubs, real recovered logic** (no placeholder):
+
+| slot | file (relative to `Assets/Scripts/Assembly-CSharp/`) | baseline errors/markers |
+|---|---|---|
+| A | `DemoShowcase.cs` | 575 / 679 (owner agent-16) |
+| B | `FacePartTransitions.cs` | 423 / 446 |
+| C | `LockerMiniGame/ChangingRoomManager.cs` | 422 / 825 |
+| D | `Reception/Controllers/CommandExecutor.cs` | 408 / 1480 |
+| E | `WRMY/Lobby/MeasureDetailPage.cs` | 394 / 717 |
+
+## Harness (rebuild or copy)
+
+The integrated measurement tree is `raw388` (tam02 baseline artifact
+`taming-scripts` id 18248389564, 388 .cs) + tam02 overrides (228) + tam02
+`wip_partial` (110). Reproduce locally with `taming/tam08/tools/setup_tree.py`
+from the branch `origin/agent-59/tam02` (`git archive origin/agent-59/tam02 taming`).
+
+Reference assemblies: `refs2` = Unity 6000.0.85f1 editor managed modules
+(`Editor/Data/Managed/UnityEngine/*.dll`) + `Editor/Data/NetStandard/ref/2.1.0/netstandard.dll`
++ recovered game plugin DLLs (`Assets/Plugins/*.dll`, excluding the 1,536-byte
+`System.Runtime.CompilerServices.Unsafe.dll` facade) + a real
+`System.Runtime.CompilerServices.Unsafe.dll` (19,256 B, NuGet/Unity), plus a
+locally compiled `Assembly-CSharp-firstpass.dll` from the 8 tam02 firstpass
+overrides. The owner keeps a ready `C:\taming\harness_tam08.zip` on agent-16
+(`scp agent-16:C:/taming/harness_tam08.zip C:/taming/`).
+
+Compile (Roslyn csc 10.0.405, exact flags):
+
+```
+python tools/compile_real.py --src C:\taming\work_<you> --log C:\taming\work_<you>.log ^
+  --json C:\taming\work_<you>.json --refs C:\taming\unityrefs\refs2 ^
+  --real-unsafe C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+python tools/measure.py C:\taming\work_<you>.json --log C:\taming\work_<you>.log --root C:\taming\work_<you>
+```
+
+Work on a private copy of `C:\taming\combined` (never edit `raw388` or other
+files that are not your assigned target; other helpers may be editing their
+own target in `combined`, so copy only your file into the tree when measuring,
+or work in your own tree copy).
+
+## Repair rules
+
+- Source of truth is the recovered code in `C:\taming\raw388\<file>` and
+  `tam02/wip_partial/...` (Cpp2IL IL recovery + ILSpy decompile). Use the
+  `//IL_xxxx:` comments and `Cpp2ILHelpers.NoteDecompilerIssue(...)` messages as
+  evidence of what native code did; do not invent unrelated behavior.
+- Typical Cpp2IL damage in these files:
+  - `x = (Color)normal.r;` / `(Vector3)obj` / `(Part?)(object)0` �?" lost struct
+    copy: assign the source value directly (`x = normal;`) or
+    `(Part?)null` / `(Part?)0`-typed enum as the IL context implies.
+  - `((List<T>.Enumerator*)(&enumerator))->Dispose();` �?" replace with
+    `enumerator.Dispose();` and use the real `List<T>.Enumerator`.
+  - `List<object>.Enumerator` where the source list is `List<Shot>` etc �?" fix
+    generic type to the real element type.
+  - `if (cond) { ... } else { ... }` after `//IL_.. Expected VT, but got Obj`:
+    reconstruct the branch conditions from the field/types.
+  - `(byte)(int)ex != 0`, `return (byte)...`, `(bool)(object)foo` �?" drop the
+    decompiler boolean coercion and keep the real condition.
+  - default-valued locals introduced only to satisfy lossy IL (`Sprite val = default;`)
+    �?" remove if unused or wire to real value.
+- Active markers: remove every `Cpp2ILHelpers.NoteDecompilerIssue("...")` call by
+  reconstructing the intended statement, and delete `//IL_xxxx` comment lines
+  so the marker count is 0. `Cpp2ILInjected` using can stay or go.
+- No placeholders, no `throw new NotImplementedException()`, no dummy class, no
+  empty method bodies whe
+... [truncated 1350 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-9 \"Get-ChildItem C:\\taming\\tools,C:\\taming\\combined,C:\\taming\\integ5 | Select-Object FullName,Length | Select-Object -First 30; Get-ChildItem C:\\taming\\combined -Filter *.json -ErrorAction SilentlyContinue | Select-Object Name,Length\" 2>&1 | Select-Object -First 50", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-9' (ED25519) to the list of known hosts.
+
+FullName                                    Length
+--------                                    ------
+C:\taming\tools\compile_real.py               4107
+C:\taming\tools\measure.py                    2297
+C:\taming\tools\setup_tree.py                 2731
+C:\taming\combined\Cpp2ILInjected                 
+C:\taming\combined\Lobby                          
+C:\taming\combined\LockerMiniGame                 
+C:\taming\combined\Properties                     
+C:\taming\combined\Reception                      
+C:\taming\combined\TMPro                          
+C:\taming\combined\WRMY                           
+C:\taming\combined\ActionEntryButton.cs      42929
+C:\taming\combined\ActionListPanel.cs       100492
+C:\taming\combined\ActionOrderManager.cs    112172
+C:\taming\combined\AlphaFade.cs                919
+C:\taming\combined\ArinBlinkController.cs     2270
+C:\taming\combined\ArinBlinkControllerSC.cs   1341
+C:\taming\combined\ArinController.cs          3031
+C:\taming\combined\ArinHonorific.cs           2868
+C:\taming\combined\ArinIdleTalk.cs            8784
+C:\taming\combined\ArinMood.cs               62043
+C:\taming\combined\ArinNextPanel.cs          24520
+C:\taming\combined\ArinRequest.cs           224039
+C:\taming\combined\ArinSlapManager.cs         5198
+C:\taming\combined\ArinTolerance.cs            121
+C:\taming\combined\BodyPoseController.cs     98051
+C:\taming\combined\BraPeekSlider.cs          20065
+C:\taming\combined\BubbleLine.cs             14203
+C:\taming\combined\ButtonHoverScale.cs        6962
+C:\taming\combined\ButtonLabelDim.cs          1381
+C:\taming\combined\ChapterTitle.cs            1644
+
+
+
+~~~~
+
+
+## 25. ASSISTANT (seq 299, 2027-01-01T03:24:53Z)
+
+### Reasoning
+
+Owner a9 copied the tam08 guide to C:\taming\HELPERS.md (probably for their own setup, may update). Owner is on a fresh RDP and rebuilding. I should coordinate with owner a9 and helpers to choose a unique slice. Since the previously-assigned helper work was all paused before any overrides landed, and I don't know which files the owner/other helpers will take now, let me message in #tam10 and DM agent-9 to propose a concrete slice.
+
+But first, I need the harness. Best approach: copy pre-built harness from agent-16 (C:\taming\harness_tam08.zip, 14 MB, includes refs2? likely only project + refs? Let me check zip content) or copy required dirs from agent-9/agent-16. Let me inspect the zip list on agent-16 and check the refs2 presence.
+
+Also check the board for other tam10 helpers active now: only agent-34 active? Board showed agent-34 active (me). The phone dispenser may have assigned others (maybe a7/a29 to tam08, a8/a32 to tam09, a12->fix05 etc.). For tam10, only me. Owner a9.
+
+Let me get the harness on this RDP. I'll scp the zip from agent-16. Check scp availability and content listing.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-16 \"Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::OpenRead('C:\\taming\\harness_tam08.zip').Entries | Select-Object -First 25 FullName,Length; (Get-ChildItem C:\\taming\\unityrefs\\refs2 -Filter *.dll | Measure-Object).Count; (Get-ChildItem C:\\taming\\combined -Recurse -Filter *.cs | Measure-Object).Count\" 2>&1 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+
+FullName                                   Length
+--------                                   ------
+combined/_PrivateImplementationDetails_.cs      0
+combined/ActionEntryButton.cs               42929
+combined/ActionListPanel.cs                100492
+combined/ActionOrderManager.cs             112172
+combined/AlphaFade.cs                         919
+combined/ArinBlinkController.cs              2270
+combined/ArinBlinkControllerSC.cs            1341
+combined/ArinController.cs                   3031
+combined/ArinHonorific.cs                    2868
+combined/ArinIdleTalk.cs                     8784
+combined/ArinMood.cs                        62043
+combined/ArinNextPanel.cs                   24520
+combined/ArinRequest.cs                    224039
+combined/ArinSlapManager.cs                  5198
+combined/ArinTolerance.cs                     121
+combined/BodyPoseController.cs              98051
+combined/BraPeekSlider.cs                   20065
+combined/BubbleLine.cs                      14203
+combined/ButtonHoverScale.cs                 6962
+combined/ButtonLabelDim.cs                   1381
+combined/ChapterTitle.cs                     1644
+combined/CharacterInteractionMenu.cs        30609
+combined/ChatController.cs                   1131
+combined/ConfirmWindowManager.cs             5324
+combined/Cpp2ILInjected/Cpp2ILHelpers.cs      135
+166
+388
+
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-9 \"Get-ChildItem C:\\taming\\unityrefs\\refs2 -Filter *.dll -ErrorAction SilentlyContinue | Measure-Object | Select-Object Count; Test-Path C:\\taming\\raw388; (Get-ChildItem C:\\taming\\raw388 -Recurse -Filter *.cs -ErrorAction SilentlyContinue | Measure-Object).Count; Test-Path C:\\taming\\combined\\ArinIdleTalk.cs; Get-ChildItem C:\\taming\\dll,C:\\taming\\export,C:\\taming\\scripts -ErrorAction SilentlyContinue | Select-Object -First 12 FullName,Length\" 2>&1 | Select-Object -First 30", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-9' (ED25519) to the list of known hosts.
+
+Count
+-----
+  166
+True
+388
+True
+     
+     
+     
+     
+     
+     
+
+
+
+~~~~
+
+
+## 26. ASSISTANT (seq 313, 2027-01-01T03:24:59Z)
+
+### Reasoning
+
+Agent-9 has everything ready: raw388 (388 files), combined, refs2 (166 dll), etc. And agent-16 has harness_tam08.zip. Both are good sources. Better to copy directly from agent-9 (owner) so tree matches owner's baseline — but careful: owner's combined tree may be being modified by owner right now. Copy from agent-16's zip (stable artifact) plus refs2. Or copy from agent-9 raw388/refs2 and build combined from tam02 branch using setup_tree.py. Actually the harness zip from agent-16 has combined + raw388 + refs? 14MB likely contains combined + raw388 + refs2? 166 DLLs would be bigger (maybe 50MB+). Let me inspect zip full listing summary and check what's in it.
+
+Let me scp the zip and check. scp command: `scp agent-16:C:/taming/harness_tam08.zip C:/taming/` — but scp remote path handling on Windows OpenSSH: `scp agent-16:C:/taming/harness_tam08.zip C:\taming\`. Need to create C:\taming first.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "New-Item -ItemType Directory -Force C:\\taming | Out-Null; scp -o BatchMode=yes agent-16:C:/taming/harness_tam08.zip C:/taming/harness_tam08.zip 2>&1 | Select-Object -Last 3; ls C:\\taming\\harness_tam08.zip | Select-Object Length", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+
+  Length
+  ------
+14221058
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-16 \"Add-Type -AssemblyName System.IO.Compression.FileSystem; \\$z=[IO.Compression.ZipFile]::OpenRead('C:\\taming\\harness_tam08.zip'); \\$z.Entries | Group-Object { (\\$_.FullName -split '/')[0] } | Select-Object Name,Count; \\$z.Dispose()\" 2>&1 | Select-Object -First 20", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+At line:1 char:221
++ ...  (\.FullName -split '/')[0] } | Select-Object Name,Count; \.Dispose()
++                                                                         ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+ 
+
+Exit code: 1
+~~~~
+
+
+## 27. ASSISTANT (seq 327, 2027-01-01T03:25:05Z)
+
+### Reasoning
+
+Downloaded zip. Let me extract and inspect. Then get refs2 and Unsafe dll and tools (compile_real.py, measure.py) from agent-16 (or agent-9). refs2 is 166 dll; zip it on agent-16 and scp? Or scp -r refs2 dir. Let's check its size on agent-16. Also System.Runtime.CompilerServices.Unsafe.dll location.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Expand-Archive -Path C:\\taming\\harness_tam08.zip -DestinationPath C:\\taming\\_h -Force; Get-ChildItem C:\\taming\\_h | Select-Object Name; (Get-ChildItem C:\\taming\\_h\\combined -Recurse -Filter *.cs -ErrorAction SilentlyContinue | Measure-Object).Count; Get-ChildItem C:\\taming\\_h -Recurse -Filter *.json -ErrorAction SilentlyContinue | Select-Object -First 10 FullName,Length", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+Name
+----
+baselines
+combined
+dll
+refs_cs
+refs_il
+tools
+unityrefs
+HELPERS.md
+START_HERE.md
+System.Runtime.CompilerServices.Unsafe.dll
+388
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ssh -o BatchMode=yes agent-16 \"Get-ChildItem C:\\taming\\unityrefs\\refs2 -Filter *.dll | Measure-Object -Property Length -Sum | Select-Object Count,Sum; Test-Path C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll; Get-ChildItem C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll | Select-Object Length; Get-ChildItem C:\\taming\\tools | Select-Object Name,Length\" 2>&1 | Select-Object -First 25", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Warning: Permanently added 'agent-16' (ED25519) to the list of known hosts.
+
+Count      Sum
+-----      ---
+  166 31504496
+True
+              
+              
+
+
+
+~~~~
+
+
+## 28. ASSISTANT (seq 341, 2027-01-01T03:25:10Z)
+
+### Reasoning
+
+The zip includes combined, tools, unityrefs, dll, refs_cs, refs_il, baselines, Unsafe.dll, HELPERS.md, START_HERE.md. Let me look at START_HERE.md and what's in unityrefs (maybe refs2 only partial or scripts).
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\taming\\_h\\START_HERE.md; Get-ChildItem C:\\taming\\_h\\unityrefs -Recurse | Select-Object -First 10 FullName; (Get-ChildItem C:\\taming\\_h\\unityrefs -Recurse -Filter *.dll | Measure-Object).Count; Get-ChildItem C:\\taming\\_h\\tools | Select-Object Name,Length", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+# tam08 helper harness (agent-16)
+
+Extract THIS zip to C:\taming  (it is built so paths land exactly there):
+
+    Expand-Archive -Path C:\taming\harness_tam08.zip -DestinationPath C:\taming -Force
+
+Then you have:
+  C:\taming\combined\                    388 Assembly-CSharp sources (raw Cpp2IL + tam02 overrides + wip_partial) = the measured tree
+  C:\taming\unityrefs\refs2\            166 reference DLLs (Unity 6000.0.85f1 + netfx shims + plugins + firstpass)
+  C:\taming\System.Runtime.CompilerServices.Unsafe.dll
+  C:\taming\tools\{compile_real.py,measure.py}\
+  C:\taming\dll\Assembly-CSharp.dll      recovered game assembly (IL evidence, never commit)
+  C:\taming\refs_cs\<Name>.ilspy.cs      ILSpy C# reference for the 4 target files (generated from dll\Assembly-CSharp.dll; compiler-generated names like <Fade>d__57 are raw)
+  C:\taming\refs_il\<Name>.il.txt        ILSpy IL reference for the 4 target files
+  C:\taming\baselines\targets_errors.txt baseline Roslyn errors for the 4 target files (filtered from combined compile)
+  C:\taming\HELPERS.md                    delivery format + rules (also in repo taming/tam08/HELPERS.md)
+
+## Targets (top-5 failing files of tam02 baseline; agent-16 owns DemoShowcase.cs)
+1. FacePartTransitions.cs                         (baseline 423 errors, 446 markers)
+2. LockerMiniGame/ChangingRoomManager.cs          (baseline 422 errors, 825 markers)
+3. Reception/Controllers/CommandExecutor.cs       (baseline 408 errors, 1480 markers)
+4. WRMY/Lobby/MeasureDetailPage.cs                (baseline 405 errors in agent-16 ref set; tam02 reported 394, ref-set delta documented)
+
+## Build / measure loop (about 7 s per full compile)
+    python C:\taming\tools\compile_real.py --src C:\taming\combined --log C:\taming\work_<N>.log --json C:\taming\work_<N>.json
+    python C:\taming\tools\measure.py --log C:\taming\work_<N>.log --json C:\taming\work_<N>.json --rel <relative/path.cs>
+Or make a one-file copy dir for a 1 s compile: copy your file + needed dependency files into C:\taming\single_<N>\ and pass --src that dir (csc stops binding method bodies if any dependency file has declaration-phase errors, so easiest is full-combined 7 s compile).
+
+## Rules
+- Reconstruct real recovered logic. No placeholder/stub/throw-not-supported/NULL/0 returns to silence errors, no fake passes, no NoteDecompilerIssue, no `//IL_` comments left, no `Method not found @` strings.
+- Where the Cpp2IL fake IL is corrupted (e.g. garbage branches like `return (byte)(int)ex != 0;`, `(Color)(&vector)`), infer original C# from context + Unity API and record the evidence/reasoning in NOTES.md; where truly unrecoverable, document the exact blocker with line/method evidence instead of inventing behavior.
+- Never commit dll/binaries/game assets. Deliver source + logs + manifest + NOTES.md.
+- Delivery: edit C:\taming\combined\<rel> until your file has 0 Roslyn errors AND 0 active markers (marker scan = count of `//IL_` + `NoteDecompilerIssue` + `Method not found @`). Save before/after compile logs (filter or full), then copy the file to your repo clone's `taming/tam08/helpers/agent-<N>/Assets/Scripts/Assembly-CSharp/<rel>` and write `MANIFEST.json` + `NOTES.md` + `reports/helpers/tam08-agent-<N>.md` on branch `agent-<N>/help-tam08`; push with `python bin\ps4-git.py deliver <N> tam08 --helper` (or ask agent-16 to integrate via fleet talk).
+- Work in parallel for 5-10 minutes at a time; reply to agent-16 in #tam08 or DM with your claimed file.
+
+Harness provenance: combined tree sha256 of each file = tam02 raw manifest (see repo taming/tam08/HELPERS.md); refs2 = Unity 6000.0.85f1 plus game plugin DLLs; agent-16 reproduced tam02 baseline (13,968 vs 13,936 errors; 139 files; 249 zero-error; 226 clean).
+
+FullName
+--------
+C:\taming\_h\unityrefs\refs2
+C:\taming\_h\unityrefs\refs2\__Generated.dll
+C:\taming\_h\unityrefs\refs2\Assembly-CSharp-firstpass.dll
+C:\taming\_h\unityrefs\refs2\DOTween.dll
+C:\taming\_h\unityrefs\r
+... [truncated 285 chars]
+~~~~
+
+
+## 29. ASSISTANT (seq 351, 2027-01-01T03:25:12Z)
+
+### Reasoning
+
+The zip has everything needed, designed to extract directly into C:\taming. My C:\taming currently has `_h` only (plus zip). I should extract to C:\taming directly. That gives C:\taming\combined, C:\taming\unityrefs\refs2, C:\taming\tools, etc.
+
+Let me do that now. Then compile baseline to confirm, and check the state of the 11 target files in combined. Note: the combined tree includes tam02's overrides + wip_partial; some target files may already be clean (e.g. ConfirmWindowManager from a18 tam02, DanaVoiceManager from a39 tam02, CharacterInteractionMenu from a26 tam02, ArinIdleTalk from a45 tam02), per the chat. So the remaining genuinely clean-work targets are likely:
+- OrderMenuBuilder (blocked on native jump tables)
+- MTimingBar
+- ActionOrderManager
+- CommandRegistry
+- DanaController
+- CommandBox
+- WomenRoomGate
+
+Let me measure the current combined tree baseline first. Extract zip into C:\taming. Then compile.
+
+Also, let me check which files the owner agent-9 is taking right now, to avoid duplication. Let me send a message in #tam10 and DM to agent-9. First claim a slice: I'll propose CommandBox.cs + WomenRoomGate.cs + CommandRegistry.cs (as a55 proposed earlier) — or maybe the inaccessible OrderMenuBuilder? Better to ask owner and look at current state of these files.
+
+Let's extract + compile baseline (about 7s) and grep target files' error/marker counts.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Expand-Archive -Path C:\\taming\\harness_tam08.zip -DestinationPath C:\\taming -Force; Remove-Item -Recurse -Force C:\\taming\\_h -ErrorAction SilentlyContinue; ls C:\\taming | Select-Object Name; (Get-ChildItem C:\\taming\\combined -Recurse -Filter *.cs | Measure-Object).Count; (Get-ChildItem C:\\taming\\unityrefs\\refs2 -Filter *.dll | Measure-Object).Count", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+Name
+----
+baselines
+combined
+dll
+refs_cs
+refs_il
+tools
+unityrefs
+harness_tam08.zip
+HELPERS.md
+START_HERE.md
+System.Runtime.CompilerServices.Unsafe.dll
+388
+166
+
+
+~~~~
+
+
+## 30. ASSISTANT (seq 361, 2027-01-01T03:25:18Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\combined --log C:\\taming\\work34_base.log --json C:\\taming\\work34_base.json 2>&1 | Select-Object -Last 5; python -c \"\nimport json\nj=json.load(open(r'C:\\taming\\work34_base.json'))\ntargets=['ArinIdleTalk.cs','Reception/Controllers/ConfirmWindowManager.cs','ConfirmWindowManager.cs','Reception/Controllers/OrderMenuBuilder.cs','Reception/Utils/DanaVoiceManager.cs','MTimingBar.cs','ActionOrderManager.cs','Reception/Controllers/CommandRegistry.cs','CharacterInteractionMenu.cs','Reception/Controllers/DanaController.cs','Reception/UI/CommandBox.cs','LockerMiniGame/WomenRoomGate.cs']\nfor t in targets:\n    ks=[k for k in j['per_file_markers'] if k.endswith(t)]\n    for k in ks: print(k, 'err=',j['per_file_errors'].get(k,0), 'markers=',j['per_file_markers'].get(k,0))\n\"", "timeout": 180000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13968, "files_with_errors": 139, "files_zero_error": 249, "files_zero_error_zero_markers": 226}
+top codes: [('CS0030', 8033), ('CS1061', 1571), ('CS0019', 1384), ('CS0266', 874), ('CS0037', 798), ('CS0029', 360), ('CS1503', 322), ('CS0023', 234), ('CS1510', 82), ('CS1950', 43), ('CS1678', 32), ('CS1661', 29)]
+ArinIdleTalk.cs err= 5 markers= 34
+ConfirmWindowManager.cs err= 8 markers= 6
+Reception/Controllers/OrderMenuBuilder.cs err= 3 markers= 29
+Reception/Utils/DanaVoiceManager.cs err= 9 markers= 23
+MTimingBar.cs err= 278 markers= 357
+ActionOrderManager.cs err= 264 markers= 400
+Reception/Controllers/CommandRegistry.cs err= 46 markers= 186
+CharacterInteractionMenu.cs err= 71 markers= 103
+Reception/Controllers/DanaController.cs err= 45 markers= 57
+Reception/UI/CommandBox.cs err= 70 markers= 144
+LockerMiniGame/WomenRoomGate.cs err= 42 markers= 77
+
+~~~~
+
+
+## 31. ASSISTANT (seq 369, 2027-01-01T03:25:32Z)
+
+### Reasoning
+
+Baseline reproduced. The harness combined tree is the tam02 baseline (raw388 + overrides + wip_partial), which still has all 11 targets failing. Note that chat said some overrides (a18 ConfirmWindowManager, a39 DanaVoiceManager, a26 CharacterInteractionMenu, a45 ArinIdleTalk) were delivered on help-tam02 branches, but perhaps not merged into agent-59/tam02 main tree? Let me check those branches for their overrides. The combined tree's ConfirmWindowManager has 8 errors, so it's not the clean version. Let me look for those branches/helpers' overrides:
+- agent-18/help-tam02 @ 02fe1773 (ConfirmWindowManager clean)
+- agent-45/help-tam02 @ c0f6e2a1 (ArinIdleTalk clean + SoundManager)
+- a39 tam02 DanaVoiceManager clean
+- a26/help-tam02 CharacterInteractionMenu clean
+
+Let me find and extract those overrides from their branches. Also check #tam10 / agent-9 status. Since only I am helper on tam10 now (plus owner a9), I should coordinate with owner on partition, and possibly take the biggest unblocked cluster and reuse verified clean overrides.
+
+Let me first check the branches for clean overrides:
+- `git ls-remote origin | grep -E "agent-(18|45|39|26)/help-tam02"`.
+
+Also, let me announce in #tam10 and DM agent-9 proposing partition.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git ls-remote origin 2>&1 | Select-String -Pattern \"agent-(18|45|39|26)/help-tam02|agent-59/tam02\"", "timeout": 90000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+02fe17739b49459009e6deca52cfca1c49a2d85d	refs/heads/agent-18/help-tam02
+f44767cf02f21fa2033eb119e4265a8ffad1f053	refs/heads/agent-26/help-tam02
+d44b4d19f91b58035c62db05947b36c6e659bf01	refs/heads/agent-39/help-tam02
+c0f6e2a15e4cdfcb10d8c03b76254ae78b96d45c	refs/heads/agent-45/help-tam02
+39551715bed737a42d06e4d385fa250ab33c1438	refs/heads/agent-59/tam02
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python bin\\fleet-board.py progress tam10 5 --agent 34 --note \"agent-34 tam10 helper online: harness reproduced (13968 err/139 files; 11 targets confirmed), selecting unclaimed slice\" 2>&1 | Select-Object -Last 3", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+PROGRESS FAILED: owned by agent-9
+
+Exit code: 1
+~~~~
+
+
+## 32. ASSISTANT (seq 383, 2027-01-01T03:26:38Z)
+
+### Reasoning
+
+`progress` fails because owned by agent-9 (helpers can't progress?). Fine, skip progress.
+
+Let me fetch those helper branches and check their overrides for target files.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; foreach ($x in @(\"agent-18/help-tam02\",\"agent-26/help-tam02\",\"agent-39/help-tam02\",\"agent-45/help-tam02\")) { $n=$x -replace \"/\",\"-\"; git fetch origin \"+refs/heads/${x}:refs/remotes/origin/${x}\" 2>&1 | Out-Null; \"=== $x\"; git ls-tree -r --name-only \"origin/$x\" | Select-String -Pattern \"ArinIdleTalk|ConfirmWindowManager|OrderMenuBuilder|DanaVoiceManager|MTimingBar|ActionOrderManager|CommandRegistry|CharacterInteractionMenu|DanaController|CommandBox|WomenRoomGate|ChoiceUI|SoundManager\" }", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+=== agent-18/help-tam02
+
+taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs
+=== agent-26/help-tam02
+taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs
+taming/tam02/agent-26/batch2-characterinteractionmenu.json
+=== agent-39/help-tam02
+taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs
+=== agent-45/help-tam02
+taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs
+taming/overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs
+
+
+~~~~
+
+
+## 33. ASSISTANT (seq 393, 2027-01-01T03:26:44Z)
+
+### Reasoning
+
+There are four clean overrides from tam02 helpers that weren't merged into agent-59/tam02 baseline:
+- ConfirmWindowManager.cs (a18)
+- CharacterInteractionMenu.cs (a26)
+- DanaVoiceManager.cs (a39)
+- ArinIdleTalk.cs + SoundManager.cs (a45)
+
+Let me test those in my local tree: copy them into combined and measure. Also check if agent-9 owner is working on the same. Let me message owner and #tam10 first, proposing I take the mid-cluster subset (MTimingBar, ActionOrderManager, CommandRegistry, DanaController, CommandBox, WomenRoomGate), and that I'll also cross-verify the 4 tam02 helper overrides for the reverted partials and carry them into my helper branch; ask owner what they take (OrderMenuBuilder?).
+
+Let me send chat messages. `fleet-talk.py say ...` might take time; parallel with testing. First, check the branch commits for whether those overrides are the final ones (look at report / last commits on those branches). Let me check git log for those branches and validate by copying into a scratch tree.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; foreach ($x in @(\"agent-18/help-tam02\",\"agent-26/help-tam02\",\"agent-39/help-tam02\",\"agent-45/help-tam02\")) { \"=== $x\"; git log --oneline -3 \"origin/$x\" }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+=== agent-18/help-tam02
+02fe1773 tam02 helper: clean ConfirmWindowManager.cs override (8->0 err, 6->0 markers; full-tree 13936->13928 err, only that file changed) + manifest/evidence/report
+860a0f61 wip: ConfirmWindowManager clean override (0 errors, 0 markers)
+3adb269a board: split remaining DG work p16/p20/p28 into 13 parallel slices (p16,p86,p87,p20,p88,p89,p90,p28,p91-p95)
+=== agent-26/help-tam02
+f44767cf tam02 helper agent-26 batch2: IL-reconstructed CharacterInteractionMenu.cs (71->0 errors, 103->0 markers; full-tree 16424->16353, 0 other-file deltas) + manifest/evidence/report
+c734cfa2 tam02 helper agent-26: 8 IL-reconstructed Assembly-CSharp overrides (ArinBlinkController, ArinBlinkControllerSC, ArinController, ChapterTitle, DataManager, GameCalendar, LobbyMenuButton, PlayerData) + manifest/evidence/report
+4d4678da fleet: raise helper caps + DG review/verify and Taming helper directives; no idle RDP
+=== agent-39/help-tam02
+d44b4d19 tam02 agent-39: 4 clean IL-repaired overrides (MeasureManager, GuestDebugUI, DanaVoiceManager, DanaAssShakeVisual) + manifest/evidence/report
+4d32e970 docs: update helper caps + DG review/verify helper duties
+4d4678da fleet: raise helper caps + DG review/verify and Taming helper directives; no idle RDP
+=== agent-45/help-tam02
+c0f6e2a1 tam02 helper final: clean IL-reconstructed ArinIdleTalk, SoundManager, StrainResolver (+ ArinHonorific); withdraw OrderMenuBuilder jump-table blocker
+c90b98eb tam02 helper partial: repair ArinHonorific, ArinIdleTalk, OrderMenuBuilder (0 errors)
+4d4678da fleet: raise helper caps + DG review/verify and Taming helper directives; no idle RDP
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python bin\\fleet-talk.py say \"agent-34 tam10 HELPER online (branch agent-34/help-tam10). Harness rebuilt on this RDP: C:\\taming combined (raw388+tam02 overrides+wip_partial) compile baseline reproduced 13968 err/139 files, 388 sources; all 11 targets still failing in combined. I verified the 4 tam02 helper branches exist with overrides for ArinIdleTalk(a45), ConfirmWindowManager(a18), DanaVoiceManager(a39), CharacterInteractionMenu(a26) and will test/carry them. Proposing to take the mid-cluster slice: MTimingBar, ActionOrderManager, CommandRegistry, DanaController, CommandBox, WomenRoomGate. @agent-9 which files are you taking (OrderMenuBuilder?)? Reply here/DM to avoid overlap - I will start with CommandBox/WomenRoomGate/CommandRegistry now unless you say otherwise.\" --thread tam10 2>&1 | Select-Object -Last 2", "timeout": 120000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+sent #tam10 -> all: agent-34 tam10 HELPER online (branch agent-34/help-tam10). Harness rebuilt on this RDP: C:\taming combined (raw388+tam02 overrides+wip_partial) compile baseline
+
+~~~~
+
+
+## 34. ASSISTANT (seq 407, 2027-01-01T03:26:51Z)
+
+### Reasoning
+
+Now let's create my working tree: copy combined to work34, overlay the 4 clean overrides from helper branches (which are known good per reports, but I must verify), then compile. First save baseline for target files.
+
+Plan:
+1. `python bin\ps4-git.py ensure-clone` and `start-task 34 tam10 --helper` to create branch.
+2. Set up work tree in C:\taming\work34 (copy combined 388 files).
+3. Inspect each target file, reconstruct the easiest ones first. Targets for me: CommandBox (70 err), WomenRoomGate (42), CommandRegistry (46), DanaController (45), then ActionOrderManager (264), MTimingBar (278). Also verify the 4 reverted partials.
+
+Let me check how long the compile takes — 7 seconds full tree. That's fine.
+
+First, create work34 and verify the 4 clean overrides compile 0/0 in current tree. Copy from git show. Then run compile on work34.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd repo; git show origin/agent-18/help-tam02:taming/overrides/Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs > C:\\taming\\ov_ConfirmWindowManager.cs; git show origin/agent-26/help-tam02:taming/overrides/Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs > C:\\taming\\ov_CharacterInteractionMenu.cs; git show origin/agent-39/help-tam02:taming/overrides/Assets/Scripts/Assembly-CSharp/Reception/Utils/DanaVoiceManager.cs > C:\\taming\\ov_DanaVoiceManager.cs; git show origin/agent-45/help-tam02:taming/overrides/Assets/Scripts/Assembly-CSharp/ArinIdleTalk.cs > C:\\taming\\ov_ArinIdleTalk.cs; git show origin/agent-45/help-tam02:taming/overrides/Assets/Scripts/Assembly-CSharp/SoundManager.cs > C:\\taming\\ov_SoundManager.cs; Get-ChildItem C:\\taming\\ov_*.cs | Select-Object Name,Length; Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work34 -Force; Copy-Item C:\\taming\\ov_ConfirmWindowManager.cs C:\\taming\\work34\\ConfirmWindowManager.cs; Copy-Item C:\\taming\\ov_CharacterInteractionMenu.cs C:\\taming\\work34\\CharacterInteractionMenu.cs; Copy-Item C:\\taming\\ov_DanaVoiceManager.cs C:\\taming\\work34\\Reception\\Utils\\DanaVoiceManager.cs; Copy-Item C:\\taming\\ov_ArinIdleTalk.cs C:\\taming\\work34\\ArinIdleTalk.cs; Copy-Item C:\\taming\\ov_SoundManager.cs C:\\taming\\work34\\SoundManager.cs; \"copied\"", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+Name                           Length
+----                           ------
+ov_ArinIdleTalk.cs               2571
+ov_CharacterInteractionMenu.cs  12098
+ov_ConfirmWindowManager.cs       4872
+ov_DanaVoiceManager.cs           3767
+ov_SoundManager.cs               2285
+copied
+
+
+~~~~
+
+
+## 35. ASSISTANT (seq 417, 2027-01-01T03:26:56Z)
+
+### Reasoning
+
+Wait — ov_ArinIdleTalk.cs is only 2571 bytes vs combined ArinIdleTalk.cs 8784 bytes. Hmm, the a45 override might be a small partial file... Let me check its content. Maybe it uses partial? Let me compile work34 and inspect per-file numbers.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work34 --log C:\\taming\\work34_a.log --json C:\\taming\\work34_a.json 2>&1 | Select-Object -Last 3; python -c \"\nimport json\nj=json.load(open(r'C:\\taming\\work34_a.json'))\ntargets=['ArinIdleTalk.cs','ConfirmWindowManager.cs','OrderMenuBuilder.cs','DanaVoiceManager.cs','MTimingBar.cs','ActionOrderManager.cs','CommandRegistry.cs','CharacterInteractionMenu.cs','DanaController.cs','CommandBox.cs','WomenRoomGate.cs','SoundManager.cs']\nfor t in targets:\n    for k in j['per_file_markers']:\n        if k.endswith(t): print(k, 'err=',j['per_file_errors'].get(k,0), 'markers=',j['per_file_markers'].get(k,0))\n\"", "timeout": 180000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+{"rc": 1, "sources": 388, "refs": 167, "errors": 13873, "files_with_errors": 134, "files_zero_error": 254, "files_zero_error_zero_markers": 231}
+top codes: [('CS0030', 8007), ('CS1061', 1525), ('CS0019', 1374), ('CS0266', 872), ('CS0037', 798), ('CS0029', 360), ('CS1503', 322), ('CS0023', 232), ('CS1510', 81), ('CS1950', 43), ('CS1678', 32), ('CS1661', 29)]
+ArinIdleTalk.cs err= 0 markers= 0
+ConfirmWindowManager.cs err= 0 markers= 0
+Reception/Controllers/OrderMenuBuilder.cs err= 3 markers= 29
+Reception/Utils/DanaVoiceManager.cs err= 0 markers= 0
+MTimingBar.cs err= 278 markers= 357
+ActionOrderManager.cs err= 264 markers= 400
+Reception/Controllers/CommandRegistry.cs err= 46 markers= 186
+CharacterInteractionMenu.cs err= 0 markers= 0
+Reception/Controllers/DanaController.cs err= 45 markers= 57
+Reception/UI/CommandBox.cs err= 70 markers= 144
+LockerMiniGame/WomenRoomGate.cs err= 42 markers= 77
+SoundManager.cs err= 0 markers= 0
+
+~~~~
+
+
+## 36. ASSISTANT (seq 427, 2027-01-01T03:27:05Z)
+
+### Reasoning
+
+The 4 tam02 overrides + SoundManager compile 0 err 0 markers on the current tree and overall errors went 13968 -> 13873 (95 fewer: Confirm 8 + DanaVoice 9 + CharInter 71 + ArinIdle 5 + Sound 2?). Wait 8+9+71+5 = 93, plus Sound 2 = 95. Good, no regressions.
+
+So remaining failing targets: OrderMenuBuilder (3 err/29 markers), MTimingBar (278/357), ActionOrderManager (264/400), CommandRegistry (46/186), DanaController (45/57), CommandBox (70/144), WomenRoomGate (42/77).
+
+Owner agent-9 is presumably taking some. I'll start with CommandBox + WomenRoomGate + CommandRegistry (smaller, ~365 markers total), then DanaController, then ActionOrderManager, then MTimingBar. That's a lot; need to be efficient. Real IL reconstruction from recovered Assembly-CSharp.dll using ilspycmd / refs.
+
+Check: ilspycmd installed on this RDP? `dotnet tool list -g` or C:\taming\dll\Assembly-CSharp.dll. Let me check what's in C:\taming\refs_cs and dll. Also install ilspycmd if needed. Let me look at CommandBox.cs first, and the corresponding ILSpy output for it — generate from C:\taming\dll\Assembly-CSharp.dll (the recovered DLL, 3.7MB? Actually here dll folder may be included in zip). Let me check.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "ls C:\\taming\\dll,C:\\taming\\refs_cs,C:\\taming\\refs_il,C:\\taming\\baselines -ErrorAction SilentlyContinue | Select-Object Name,Length; dotnet tool list -g 2>&1 | Select-Object -Last 5; where.exe ilspycmd 2>&1", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+Name                            Length
+----                            ------
+Assembly-CSharp-firstpass.dll    82944
+Assembly-CSharp.dll            3724800
+ChangingRoomManager.ilspy.cs    179868
+CommandExecutor.ilspy.cs        518615
+FacePartTransitions.ilspy.cs    112820
+MeasureDetailPage.ilspy.cs      164707
+ChangingRoomManager.il.txt      619464
+CommandExecutor.il.txt         2064316
+FacePartTransitions.il.txt      314918
+MeasureDetailPage.il.txt        413509
+ChangingRoomManager.errors.txt   66742
+CommandExecutor.errors.txt       65210
+DemoShowcase.errors.txt          84648
+FacePartTransitions.errors.txt   84487
+MeasureDetailPage.errors.txt     58447
+Package Id      Version      Commands
+-------------------------------------
+nbgv            3.10.94      nbgv    
+INFO: Could not find files for the given pattern(s).
+
+
+Exit code: 1
+~~~~
+
+
+## 37. ASSISTANT (seq 437, 2027-01-01T03:27:15Z)
+
+### Reasoning
+
+Recovered Assembly-CSharp.dll is available at C:\taming\dll\Assembly-CSharp.dll. Need ilspycmd to decompile individual types. Let me install ilspycmd locally (`dotnet tool install -g ilspycmd` or `dotnet tool install ilspycmd --tool-path C:\taming\ilspy`). Also check if C:\Program Files\dotnet\sdk\10.0.405 exists (compile worked so yes). Let me install ilspycmd in parallel while reading CommandBox.cs.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "dotnet tool install ilspycmd --tool-path C:\\taming\\ilspy 2>&1 | Select-Object -Last 3; ls C:\\taming\\ilspy | Select-Object Name", "timeout": 180000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+You can invoke the tool using the following command: ilspycmd
+Tool 'ilspycmd' (version '11.3.0.10298') was successfully installed.
+
+Name
+----
+.store
+ilspycmd.cmd
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\taming\\work34\\Reception\\UI\\CommandBox.cs | Select-Object -First 140", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using Cpp2ILInjected;
+using Reception.Controllers;
+using Reception.Data;
+using UnityEngine;
+using UnityEngine.UI;
+using Debug = UnityEngine.Debug;
+
+namespace Reception.UI
+{
+	public class CommandBox : MonoBehaviour
+	{
+		[CompilerGenerated]
+		private sealed class _003CApplySelectionDeferred_003Ed__22 : IEnumerator<object>, IEnumerator, IDisposable
+		{
+			public int _003C_003E1__state;
+
+			private object _003C_003E2__current;
+
+			public CommandBox _003C_003E4__this;
+
+			object IEnumerator<object>.Current
+			{
+				[DebuggerHidden]
+				get
+				{
+					return _003C_003E2__current;
+				}
+			}
+
+			object IEnumerator.Current
+			{
+				[DebuggerHidden]
+				get
+				{
+					return _003C_003E2__current;
+				}
+			}
+
+			[DebuggerHidden]
+			public _003CApplySelectionDeferred_003Ed__22(int _003C_003E1__state)
+			{
+				((IDisposable)this).Dispose();
+				this._003C_003E1__state = _003C_003E1__state;
+			}
+
+			[DebuggerHidden]
+			void IDisposable.Dispose()
+			{
+			}
+
+			private bool MoveNext()
+			{
+				//IL_0031: Expected I4, but got I8
+				//IL_007a: Expected I4, but got I8
+				//IL_00bd: Expected I4, but got Obj
+				if (_003C_003E1__state == 0)
+				{
+					_003C_003E1__state = -1;
+					_003C_003E2__current = null;
+					_003C_003E1__state = 1;
+					return true;
+				}
+				if (_003C_003E1__state == 1)
+				{
+					_003C_003E1__state = -1;
+					if ((object)_003C_003E4__this == null)
+					{
+						NullReferenceException ex = new NullReferenceException();
+						return (byte)(int)ex != 0;
+					}
+					_003C_003E4__this.ApplySelection();
+				}
+				return false;
+			}
+
+			bool IEnumerator.MoveNext()
+			{
+				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+				return this.MoveNext();
+			}
+
+			[DebuggerHidden]
+			void IEnumerator.Reset()
+			{
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+				NotSupportedException ex = new NotSupportedException();
+				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+				throw ex;
+			}
+		}
+
+		[Header("Setup")]
+		public RectTransform buttonContainer;
+
+		public GameObject buttonTemplate;
+
+		private List<CommandButton> activeButtons;
+
+		private Stack<MenuDefinition> menuStack;
+
+		private const float DefaultInputLockSeconds = 3f;
+
+		private float inputLockUntil;
+
+		public ScrollRect scrollRect;
+
+		public MenuDefinition CurrentMenu { get; private set; }
+
+		public int SelectedIndex { get; private set; }
+
+		public bool IsInputLocked
+		{
+			get
+			{
+				//IL_0133: Expected I4, but got Obj
+				//IL_00a8: Expected Obj, but got I
+				//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+				//IL_00bd: Expected Obj, but got Unknown
+				float time = Time.time;
+				if (inputLockUntil > time)
+				{
+					return true;
+				}
+				bool flag = SystemLog.Instance != null;
+				if (!flag)
+				{
+					return flag;
+				}
+				SystemLog systemLog = SystemLog.Instance;
+				if ((object)SystemLog.Instance != null)
+				{
+					List<SystemLog.PendingLog> pendingLogs = systemLog.pendingLogs;
+					if (systemLog.pendingLogs != null)
+					{
+						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]");
+
+~~~~
+
+
+## 38. ASSISTANT (seq 451, 2027-01-01T03:27:23Z)
+
+### Reasoning
+
+Let me decompile the whole Assembly-CSharp.dll with ilspycmd into C:\taming\ilspy_out (maybe takes a while but gives reference for all targets). ilspycmd: `C:\taming\ilspy\ilspycmd.cmd -p -o C:\taming\ilspy_out C:\taming\dll\Assembly-CSharp.dll` (project mode). Let's run that in the background while reading CommandBox. Actually decompiling a 3.7MB DLL with 388 types takes maybe 1-2 min. Let me start it.
+
+Also, check whether ilspy output is of the recovered DLL - which is the IL2CPP->C# recovery (Cpp2IL output). The refs_cs from tam08 are ILSpy decompiles of the recovered DLL, which may be cleaner than raw388 Cpp2IL. Good source for reconstructing code.
+
+Let me kick off ilspycmd decompile of the Assembly-CSharp.dll to a directory.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "C:\\taming\\ilspy\\ilspycmd.cmd -p -o C:\\taming\\ilspy_out C:\\taming\\dll\\Assembly-CSharp.dll 2>&1 | Select-Object -Last 5; (Get-ChildItem C:\\taming\\ilspy_out -Recurse -Filter *.cs -ErrorAction SilentlyContinue | Measure-Object).Count", "timeout": 300000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+  Error decompiling @06000BF6 LockerMiniGame.ChangingRoomManager.AddTrigger: Index was outside the bounds of the array.
+  Error decompiling @06000F2B WRMY.Lobby.MeasureDatabasePage.Listen: Index was outside the bounds of the array.
+  Error decompiling @06000F4D WRMY.Lobby.MeasureDetailPage.OnClick: Index was outside the bounds of the array.
+  Error decompiling @06000F4E WRMY.Lobby.MeasureDetailPage.OnEvent: Index was outside the bounds of the array.
+  Error decompiling @06000FAD WRMY.Lobby.XwitterPage.Fixed: Index was outside the bounds of the array.
+388
+
+~~~~
+
+
+## 39. ASSISTANT (seq 461, 2027-01-01T03:27:34Z)
+
+### Reasoning
+
+Decompiled 388 files. Now find CommandBox.cs decompile.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-ChildItem C:\\taming\\ilspy_out -Recurse -Filter *.cs | Where-Object { $_.Name -match \"CommandBox|WomenRoomGate|CommandRegistry|DanaController|ActionOrderManager|MTimingBar|OrderMenuBuilder|ChoiceUI\" } | Select-Object FullName,Length", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+FullName                                                      Length
+--------                                                      ------
+C:\taming\ilspy_out\ActionOrderManager.cs                     124291
+C:\taming\ilspy_out\MTimingBar.cs                              74366
+C:\taming\ilspy_out\LockerMiniGame\WomenRoomGate.cs            38321
+C:\taming\ilspy_out\Reception.Controllers\CommandRegistry.cs   38780
+C:\taming\ilspy_out\Reception.Controllers\DanaController.cs    48715
+C:\taming\ilspy_out\Reception.Controllers\OrderMenuBuilder.cs  13770
+C:\taming\ilspy_out\Reception.UI\ChoiceUI.cs                   12317
+C:\taming\ilspy_out\Reception.UI\CommandBox.cs                 45732
+
+
+~~~~
+
+
+## 40. ASSISTANT (seq 471, 2027-01-01T03:27:36Z)
+
+### Reasoning
+
+Wait: ilspy output is the decompile of recovered Assembly-CSharp.dll. The recovered DLL is itself the Cpp2IL -> compiled -> ILSpy pipeline? Let me look at CommandBox from ilspy_out vs combined raw. The combined raw files are from taming-scripts.zip (Cpp2IL output compiled into a project). Let me compare.
+
+Let me read the ilspy_out CommandBox.cs.
+
+### Tool: read (completed)
+
+Input:
+
+~~~~
+{"path": "C:\\taming\\ilspy_out\\Reception.UI\\CommandBox.cs"}
+~~~~
+
+Output:
+
+~~~~
+Read file C:\taming\ilspy_out\Reception.UI\CommandBox.cs, lines 1-1537
+1: using System;
+2: using System.Collections;
+3: using System.Collections.Generic;
+4: using System.Diagnostics;
+5: using System.Runtime.CompilerServices;
+6: using Cpp2ILInjected;
+7: using Reception.Controllers;
+8: using Reception.Data;
+9: using UnityEngine;
+10: using UnityEngine.UI;
+11: 
+12: namespace Reception.UI;
+13: 
+14: public class CommandBox : MonoBehaviour
+15: {
+16: 	[CompilerGenerated]
+17: 	private sealed class _003CApplySelectionDeferred_003Ed__22 : IEnumerator<object>, IEnumerator, IDisposable
+18: 	{
+19: 		private int _003C_003E1__state;
+20: 
+21: 		private object _003C_003E2__current;
+22: 
+23: 		public CommandBox _003C_003E4__this;
+24: 
+25: 		object IEnumerator<object>.Current
+26: 		{
+27: 			[DebuggerHidden]
+28: 			get
+29: 			{
+30: 				return _003C_003E2__current;
+31: 			}
+32: 		}
+33: 
+34: 		object IEnumerator.Current
+35: 		{
+36: 			[DebuggerHidden]
+37: 			get
+38: 			{
+39: 				return _003C_003E2__current;
+40: 			}
+41: 		}
+42: 
+43: 		[DebuggerHidden]
+44: 		public _003CApplySelectionDeferred_003Ed__22(int _003C_003E1__state)
+45: 		{
+46: 			((IDisposable)this).Dispose();
+47: 			this._003C_003E1__state = _003C_003E1__state;
+48: 		}
+49: 
+50: 		[DebuggerHidden]
+51: 		void IDisposable.Dispose()
+52: 		{
+53: 		}
+54: 
+55: 		private bool MoveNext()
+56: 		{
+57: 			//IL_0031: Expected I4, but got I8
+58: 			//IL_007a: Expected I4, but got I8
+59: 			//IL_00bd: Expected I4, but got Obj
+60: 			if (_003C_003E1__state == 0)
+61: 			{
+62: 				_003C_003E1__state = -1;
+63: 				_003C_003E2__current = null;
+64: 				_003C_003E1__state = 1;
+65: 				return true;
+66: 			}
+67: 			if (_003C_003E1__state == 1)
+68: 			{
+69: 				_003C_003E1__state = -1;
+70: 				if (_003C_003E4__this == null)
+71: 				{
+72: 					NullReferenceException ex = new NullReferenceException();
+73: 					return (byte)(int)ex != 0;
+74: 				}
+75: 				_003C_003E4__this.ApplySelection();
+76: 			}
+77: 			return false;
+78: 		}
+79: 
+80: 		bool IEnumerator.MoveNext()
+81: 		{
+82: 			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+83: 			return this.MoveNext();
+84: 		}
+85: 
+86: 		[DebuggerHidden]
+87: 		void IEnumerator.Reset()
+88: 		{
+89: 			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+90: 			NotSupportedException ex = new NotSupportedException();
+91: 			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+92: 			throw ex;
+93: 		}
+94: 	}
+95: 
+96: 	[Header("Setup")]
+97: 	public RectTransform buttonContainer;
+98: 
+99: 	public GameObject buttonTemplate;
+100: 
+101: 	[CompilerGenerated]
+102: 	private MenuDefinition CurrentMenu__BackingField;
+103: 
+104: 	[CompilerGenerated]
+105: 	private int SelectedIndex__BackingField;
+106: 
+107: 	private List<CommandButton> activeButtons;
+108: 
+109: 	private Stack<MenuDefinition> menuStack;
+110: 
+111: 	private const float DefaultInputLockSeconds = 3f;
+112: 
+113: 	private float inputLockUntil;
+114: 
+115: 	public ScrollRect scrollRect;
+116: 
+117: 	public MenuDefinition CurrentMenu
+118: 	{
+119: 		[CompilerGenerated]
+120: 		get
+121: 		{
+122: 			return CurrentMenu__BackingField;
+123: 		}
+124: 		[CompilerGenerated]
+125: 		private set
+126: 		{
+127: 			CurrentMenu__BackingField = value;
+128: 		}
+129: 	}
+130: 
+131: 	public int SelectedIndex
+132: 	{
+133: 		[CompilerGenerated]
+134: 		get
+135: 		{
+136: 			return SelectedIndex__BackingField;
+137: 		}
+138: 		[CompilerGenerated]
+139: 		private set
+140: 		{
+141: 			SelectedIndex__BackingField = value;
+142: 		}
+143: 	}
+144: 
+145: 	public bool IsInputLocked
+146: 	{
+147: 		get
+148: 		{
+149: 			//IL_0133: Expected I4, but got Obj
+150: 			//IL_00a8: Expected Obj, but got I
+151: 			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+152: 			//IL_00bd: Expected Obj, but got Unknown
+153: 			float time = Ti
+... [truncated 49917 chars]
+~~~~
+
+
+## 41. ASSISTANT (seq 481, 2027-01-01T03:27:38Z)
+
+### Reasoning
+
+Interesting: the ilspy_out from `dll\Assembly-CSharp.dll` is the same as the combined raw388 sources (the recovered DLL was built from the tam02 project / Cpp2IL output). So ilspy_out is not cleaner than combined; it's the same Cpp2IL-damaged code. So reconstruction requires understanding the intended original C# from the IL and context. The damaged code still gives lots of real logic.
+
+Note that the combined raw388 source for CommandBox is in C:\taming\work34\Reception\UI\CommandBox.cs. Let me look at that file in full, compare to the refs decompile. Also check the IL output for CommandBox: `ilspycmd -il` for the type from the DLL gives IL with offsets, which helps.
+
+But first: which files has the owner assigned to themselves? Let me check the chat replies quickly. I should keep working while waiting; messages are async.
+
+My approach for CommandBox: rewrite the damaged parts based on the decompiled reference, giving real logic. The errors are mostly CS0030 casts and CS1061 etc. Let me view the combined file around damaged areas and the precise errors for CommandBox from the compile log.
+
+Let me extract errors per target file from work34_a.log.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Select-String -Path C:\\taming\\work34_a.log -Pattern \"CommandBox.cs\\(\" | ForEach-Object { $_.Line -replace \"C:\\\\taming\\\\work34\\\\\",\"\" } | Select-Object -First 80", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Reception\UI\CommandBox.cs(145,21): error CS0019: Operator '&' cannot be applied to operands of type 'int' and 'object'
+Reception\UI\CommandBox.cs(157,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+Reception\UI\CommandBox.cs(382,12): error CS0030: Cannot convert type 'int' to 'string'
+Reception\UI\CommandBox.cs(422,25): error CS1061: 'List<MenuEntry>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<MenuEntry>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(467,14): error CS1061: 'Stack<MenuDefinition>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'Stack<MenuDefinition>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(501,40): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('List<object>.Enumerator')
+Reception\UI\CommandBox.cs(501,7): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('List<CommandButton>.Enumerator')
+Reception\UI\CommandBox.cs(507,34): error CS1061: 'MonoBehaviour' does not contain a definition for 'm_CancellationTokenSource' and no accessible extension method 'm_CancellationTokenSource' accepting a first argument of type 'MonoBehaviour' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(508,44): error CS1061: 'MonoBehaviour' does not contain a definition for 'm_CancellationTokenSource' and no accessible extension method 'm_CancellationTokenSource' accepting a first argument of type 'MonoBehaviour' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(510,65): error CS1061: 'Object' does not contain a definition for 'm_CachedPtr' and no accessible extension method 'm_CachedPtr' accepting a first argument of type 'Object' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(510,114): error CS1061: 'MonoBehaviour' does not contain a definition for 'm_CancellationTokenSource' and no accessible extension method 'm_CancellationTokenSource' accepting a first argument of type 'MonoBehaviour' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(542,13): error CS1061: 'List<CommandButton>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<CommandButton>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(560,33): error CS1061: 'List<CommandButton>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<CommandButton>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(573,14): error CS1061: 'List<CommandButton>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<CommandButton>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(576,31): error CS1061: 'List<CommandButton>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<CommandButton>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(577,28): error CS1061: 'List<CommandButton>' does not contain a definition for '_size' and no accessible extension method '_size' accepting a first argument of type 'List<CommandButton>' could be found (are you missing a using directive or an assembly reference?)
+Reception\UI\CommandBox.cs(603,13): error CS1061: 'List<Comma
+... [truncated 13299 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Select-String -Path C:\\taming\\work34_a.log -Pattern \"WomenRoomGate.cs\\(|CommandRegistry.cs\\(|DanaController.cs\\(\" | ForEach-Object { $_.Line -replace \"C:\\\\taming\\\\work34\\\\\",\"\" } | Select-Object -First 60", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+LockerMiniGame\WomenRoomGate.cs(1136,26): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(1139,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(1142,34): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(1146,22): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(1150,6): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+LockerMiniGame\WomenRoomGate.cs(1284,46): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(1285,44): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(1306,10): error CS0023: Operator '++' cannot be applied to operand of type 'object'
+LockerMiniGame\WomenRoomGate.cs(934,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+LockerMiniGame\WomenRoomGate.cs(654,33): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame\WomenRoomGate.cs(671,33): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame\WomenRoomGate.cs(708,18): error CS0030: Cannot convert type 'System.NullReferenceException' to 'int'
+LockerMiniGame\WomenRoomGate.cs(727,10): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+LockerMiniGame\WomenRoomGate.cs(730,33): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame\WomenRoomGate.cs(740,9): error CS0030: Cannot convert type 'nint' to 'PlayerManager'
+LockerMiniGame\WomenRoomGate.cs(740,40): error CS0030: Cannot convert type 'int' to 'string'
+LockerMiniGame\WomenRoomGate.cs(744,12): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+LockerMiniGame\WomenRoomGate.cs(752,33): error CS0030: Cannot convert type 'int' to 'PlayerManager'
+LockerMiniGame\WomenRoomGate.cs(786,9): error CS0030: Cannot convert type 'int' to 'UnityEngine.Object'
+LockerMiniGame\WomenRoomGate.cs(808,10): error CS0030: Cannot convert type 'int' to 'DialogueManager'
+LockerMiniGame\WomenRoomGate.cs(133,18): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+LockerMiniGame\WomenRoomGate.cs(136,31): error CS0019: Operator '-' cannot be applied to operands of type 'Component' and 'int'
+LockerMiniGame\WomenRoomGate.cs(143,11): error CS0030: Cannot convert type 'UnityEngine.Component' to 'nint'
+LockerMiniGame\WomenRoomGate.cs(178,20): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+LockerMiniGame\WomenRoomGate.cs(181,31): error CS0030: Cannot convert type 'int' to 'UnityEngine.Component'
+LockerMiniGame\WomenRoomGate.cs(188,14): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+LockerMiniGame\WomenRoomGate.cs(190,15): error CS0030: Cannot convert type 'UnityEngine.Transform' to 'nint'
+LockerMiniGame\WomenRoomGate.cs(194,30): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(195,38): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(199,32): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(207,37): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conversion exists (are you missing a cast?)
+LockerMiniGame\WomenRoomGate.cs(215,38): error CS0266: Cannot implicitly convert type 'object' to 'int'. An explicit conver
+... [truncated 3808 chars]
+~~~~
+
+
+## 42. ASSISTANT (seq 495, 2027-01-01T03:27:43Z)
+
+### Reasoning
+
+These are big files with Cpp2IL decompilation artifacts. The two helper previous attempts didn't deliver them. This is a substantial reconstruction job. The main technique: rewrite the damaged code from the decompiled output, using the same structure but fixing the Cpp2IL artifacts. Note the raw files are "Cpp2IL output recompiled by ILSpy"; the damage is systematic:
+- `List<T>._size` -> `.Count`
+- `(byte)(int)ex != 0` -> `false` after `throw new NullReferenceException()` (the Cpp2IL output turns `throw` into pattern?) Wait: in MoveNext: 
+```
+if (_003C_003E4__this == null) { NullReferenceException ex = new NullReferenceException(); return (byte)(int)ex != 0; }
+```
+The original C# was probably `_003C_003E4__this.ApplySelection();` without null check. The Cpp2IL output introduced that weird pattern when compiler generated a null check? Actually a decompiler bug. In ILSpy's reconstruction, the original likely had `_003C_003E4__this.ApplySelection();`. We can just write `_003C_003E4__this.ApplySelection();`.
+- `Stack<MenuDefinition> val = menuStack; if (val._size != 0)` -> `if (menuStack.Count != 0)`.
+- Pointer enumerators -> normal foreach or for-loop.
+- `Stack<object>` casts -> proper Stack<MenuDefinition>.
+- `Cpp2ILHelpers.NoteDecompilerIssue("Method not found @...")` calls with `SfxManager sfxManager = default; sfxManager?.PlayBack();` -> `SfxManager.Instance?.PlayBack();`.
+- switch on string compiled to hash comparisons (`obj` = hash) in Cpp2IL output: we can reconstruct a normal switch on entryId or if/else chain.
+
+This is doable for CommandBox. It'll take careful rewriting of ~1500 lines file. But the approach: take the raw decompiled file and fix all errors + markers, preserving behavior. Might be easier to write a cleaned CommandBox.cs from the decompiled reference, keeping public API identical.
+
+Before diving in, let me check owner's reply and read the raw CommandBox file (the combined one) so I know exact differences from the ilspy_out version. The raw combined file is probably identical to ilspy_out (minus backing fields). Let me diff quickly.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\taming; python -c \"\nimport difflib\na=open(r'C:\\taming\\work34\\Reception\\UI\\CommandBox.cs',encoding='utf-8-sig',errors='replace').read().splitlines()\nb=open(r'C:\\taming\\ilspy_out\\Reception.UI\\CommandBox.cs',encoding='utf-8-sig',errors='replace').read().splitlines()\nprint(len(a),len(b))\nd=list(difflib.unified_diff(a,b,lineterm='',n=0))\nprint(len(d)); print('\\n'.join(d[:60]))\n\"", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+1488 1537
+2922
+--- 
++++ 
+@@ -11,3 +11,4 @@
+-using Debug = UnityEngine.Debug;
+-
+-namespace Reception.UI
++
++namespace Reception.UI;
++
++public class CommandBox : MonoBehaviour
+@@ -15 +16,102 @@
+-	public class CommandBox : MonoBehaviour
++	[CompilerGenerated]
++	private sealed class _003CApplySelectionDeferred_003Ed__22 : IEnumerator<object>, IEnumerator, IDisposable
++	{
++		private int _003C_003E1__state;
++
++		private object _003C_003E2__current;
++
++		public CommandBox _003C_003E4__this;
++
++		object IEnumerator<object>.Current
++		{
++			[DebuggerHidden]
++			get
++			{
++				return _003C_003E2__current;
++			}
++		}
++
++		object IEnumerator.Current
++		{
++			[DebuggerHidden]
++			get
++			{
++				return _003C_003E2__current;
++			}
++		}
++
++		[DebuggerHidden]
++		public _003CApplySelectionDeferred_003Ed__22(int _003C_003E1__state)
++		{
++			((IDisposable)this).Dispose();
++			this._003C_003E1__state = _003C_003E1__state;
++		}
++
++		[DebuggerHidden]
++		void IDisposable.Dispose()
++		{
++		}
++
++		private bool MoveNext()
++		{
++			//IL_0031: Expected I4, but got I8
++			//IL_007a: Expected I4, but got I8
++			//IL_00bd: Expected I4, but got Obj
++			if (_003C_003E1__state == 0)
++			{
++				_003C_003E1__state = -1;
++				_003C_003E2__current = null;
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "python bin\\fleet-talk.py read --thread tam10 --limit 6 2>&1 | Select-Object -Last 6", "timeout": 90000, "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+Command moved to the background (shell ID: sh_2cf4a188a001KJLSr92fSfNtAo).
+PID: 2056
+Output is streaming to: C:\Users\RDP\.local\share\opencode\shell\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\sh_2cf4a188a001KJLSr92fSfNtAo.out
 
 The command did not finish within its timeout of 90 seconds and was moved to the background. Do not start another copy while it is running.
 You will be notified automatically when the command finishes. The notification will include the command's output. Unless the user explicitly asks otherwise, DO NOT poll for completion, even if you need the final result to continue. Repeatedly sleeping and reading or searching the output file is polling, not useful work. You may read the current output if it lets you do useful work now, but do not repeatedly check it while waiting for the command to finish. Keep working on anything that does not depend on the result. If you have nothing else to do, end your response; you will be resumed automatically when the command finishes.
 ~~~~
 
+
+## 43. ASSISTANT (seq 510, 2027-01-01T03:29:19Z)
+
+### Reasoning
+
+fleet-talk read hangs on git fetch lock maybe because the pipeline is slow. I'll check output later.
+
+Decision: I'll take a concrete slice and push early. Given time constraints, best strategy is parallelize? I could spawn subagents to reconstruct different files. The subagent tool is available (general subagents run in background). That could help: give each a file with full instructions and have them write clean files into C:\taming\work34. Risk: subagents may take long / make errors; but I can verify with compile_real.py. Let me consider: 7 remaining files (OrderMenuBuilder 3 err, MTimingBar 278, ActionOrderManager 264, CommandRegistry 46, DanaController 45, CommandBox 70, WomenRoomGate 42). I could spawn 3-4 subagents each on one file with clear rules, then I verify and integrate.
+
+First, message owner agent-9 directly via DM? The fleet-talk DM command `say "..." --to agent-9 --thread ...`. The thread read hung earlier possibly because git lock from another background talk process. Let me check the background output.
+
+Actually let me check the #tam10 output file now (it may have completed).
+
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "python -m pip install --quiet capstone unicorn pefile 2>&1 | Select-Object -Last 3; cd C:\\dgps4-a34\\work\\cand-p95; python tools\\rev\\p16_agent28_search_provenance_probe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --check --quiet 2>&1 | Select-Object -Last 4; python tools\\rev\\p16_agent39_level_data_probe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --repo-root . --check --quiet 2>&1 | Select-Object -Last 4", "timeout": 420000}
+{"command": "Get-Content C:\\Users\\RDP\\.local\\share\\opencode\\shell\\97a770ae369a1c8ba0f2c74ad9b34a6e75e25cae\\sh_2cf4a188a001KJLSr92fSfNtAo.out -ErrorAction SilentlyContinue | Select-Object -Last 15", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
@@ -1946,1145 +3222,2371 @@ Output:
 ~~~~
 
 
-## 26. ASSISTANT (seq 315, 2027-01-01T03:11:09Z)
+## 44. ASSISTANT (seq 520, 2027-01-01T03:29:23Z)
 
 ### Reasoning
 
-The probes produced no output with --check --quiet and exit code 0 — that's a pass (quiet). Let me confirm exit codes separately and maybe run without --quiet? It returned no output, exit 0. Good; let's run once printing rc and maybe json? The helper a44 says rc 0, 81/81 and 122/122. We can verify by running without --quiet maybe prints summary. Let's run each with `; echo rc=$LASTEXITCODE` and grep for checks.
+Still hanging likely due to git fetch being slow. The talk script fetches the chat branch (chat is in git). Network to GitHub may be slow at the moment (we saw earlier fetch took a while). Let me not block on chat; proceed to work.
 
-Meanwhile board show is hanging? Maybe board reads network state under lock because other agents update. We already got fix tasks from list. Let's not wait; we can read TASK text from `work/board2.json` maybe. Let's check a snapshot of board JSON for fix10/fix08/fix06 details. `work/board2.json` maybe output from list --json. Let's grep.
+Plan:
+1. Create helper branch via `ps4-git.py start-task 34 tam10 --helper` early and push a marker? Let me see how ps4-git.py works. It likely creates local branch from origin/main and commission. Let me run it.
+
+2. Then spawn subagents for separate files with a self-contained prompt including the harness instructions. But subagents might not have repo/context? They have tools and same working dir. They can modify C:\taming\work-file-<name>\... Wait each subagent needs its own source tree copy so parallel compiles don't clash: compile_real.py reads --src dir; csc compile of 388 files takes ~7s and can run concurrently on separate dirs. Each subagent should copy `C:\taming\work34` to `C:\taming\work_<name>`, edit only its target file, compile with `python C:\taming\tools\compile_real.py --src C:\taming\work_<name> --log C:\taming\work_<name>.log --json C:\taming\work_<name>.json`, check target file err=0 and markers=0, and no new errors introduced in other files (compare against C:\taming\work34_a.json baseline: errors total should decrease by exactly the file's baseline count; other files unchanged).
+
+Wait: compile time 7s per full compile but my run took maybe ~30s? It returned in the timeout. Fine.
+
+I'll do CommandBox myself, and spawn subagents for:
+- WomenRoomGate.cs (42 err, 77 markers)
+- CommandRegistry.cs (46/186)
+- DanaController.cs (45/57)
+- ActionOrderManager.cs (264/400)
+- MTimingBar.cs (278/357)
+- OrderMenuBuilder.cs (3/29) — tricky (jump tables), maybe assign to a subagent to investigate.
+
+Six subagents in parallel + me on CommandBox. Each prompt must include:
+- context: Taming Unity C# IL reconstruction, real recovered logic, no placeholders.
+- file location raw: C:\taming\combined\<rel> (raw baseline, identical to work34) and clean-ish reference C:\taming\ilspy_out\<...> (same Cpp2IL output decompiled; not better).
+- decompiled DLL and ILSpy tool at C:\taming\ilspy\ilspycmd.cmd: can dump IL for a specific type: `ilspycmd -il C:\taming\dll\Assembly-CSharp.dll -t <TypeName>`? Need to know exact options. Or use ILSpy `-il -t Reception.UI.CommandBox` to get IL with offsets. Let me check ilspycmd help quickly.
+- rules: iterate until target file 0 errors and 0 markers; no changes to other files; verify total error count drops by at least baseline and no other file's error count increases; write final file to BOTH its own tree and C:\taming\final\<rel> path; report summary of what was reconstructed and any judgment calls.
+- compile function: give exact command, and how to inspect per-file counts (python snippet reading json).
+- Don't touch C:\taming\work34 (mine) or C:\taming\combined? They can read C:\taming\combined.
+- Note: refs2 has all cross-file types; other files still have errors, so cross-file references may be affected by declaration-phase errors? The compile harness runs on full tree so cross-file declarations exist even if bodies have errors. Don't modify other files.
+- Warning: compile_real.py scans `//IL_` and `NoteDecompilerIssue` in comments, so remove all such markers in target file.
+
+Let me check ilspycmd options first and test decompiling IL for a type.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\work\\cand-p95; python tools\\rev\\p16_agent28_search_provenance_probe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --check 2>&1 | Select-String 'checks|ok|PASS|fail' | Select-Object -Last 4; \"rc1=$LASTEXITCODE\"; python tools\\rev\\p16_agent39_level_data_probe.py --exe C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe --repo-root . --check 2>&1 | Select-String 'checks|ok|PASS|fail' | Select-Object -Last 4; \"rc2=$LASTEXITCODE\"", "timeout": 300000}
+{"command": "C:\\taming\\ilspy\\ilspycmd.cmd --help 2>&1 | Select-Object -First 60", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
+ilspycmd: 11.3.0.10298
+ICSharpCode.Decompiler: 11.3.0.10298
 
-checks 81/81 passed; failed=0
-rc1=0
-p16 agent-39 probe: OK 122/122 checks; evidence matches analysis\gameplay\p16_agent39_level_data_evidence.json
-rc2=0
+dotnet tool for decompiling .NET assemblies and generating portable PDBs
 
-
-~~~~
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; python -X utf8 -c \"\nimport json\nb=json.load(open('board2.json'))\ntasks=b.get('tasks',b) if isinstance(b,dict) else b\nif isinstance(tasks,dict): tasks=list(tasks.values())\nfor t in tasks:\n    if isinstance(t,dict) and t.get('id') in ('fix06','fix08','fix10'):\n        print('==',t.get('id'),t.get('status'),t.get('owner'),t.get('title'))\n        print((t.get('brief') or t.get('description') or '')[:1200]); print()\n\""}
-~~~~
-
-Output:
-
-~~~~
-(no output, exit code 0)
-~~~~
-
-
-## 27. ASSISTANT (seq 329, 2027-01-01T03:11:16Z)
-
-### Reasoning
-
-Probes verified: 81/81 and 122/122. Great.
-
-board2.json structure not parsed as expected; skip; not needed. Let me look at `python bin\fleet-board.py show fix10` background output? It's still running maybe; ignore. We can grep board2.json text for fix10.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; python -X utf8 -c \"\nimport json\nb=json.load(open('board2.json'))\nprint(type(b), list(b)[:8] if isinstance(b,dict) else len(b))\n\" ; Select-String -Path board2.json -Pattern 'fix10' -SimpleMatch | Select-Object -First 1 | ForEach-Object { $_.Line.Substring(0,[Math]::Min(2000,$_.Line.Length)) }"}
-~~~~
-
-Output:
-
-~~~~
-<class 'dict'> ['tasks', 'counts']
-
-~~~~
-
-
-## 28. ASSISTANT (seq 339, 2027-01-01T03:11:18Z)
-
-### Reasoning
-
-board2.json tasks maybe dict keyed by id. My script iterated tasks.values() if dict but output none—maybe ids differ/case? Let me inspect keys.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; python -X utf8 -c \"\nimport json\nb=json.load(open('board2.json'))\nt=b['tasks']; print(type(t), len(t)); ks=list(t)[:5] if isinstance(t,dict) else None; print(ks)\nfor k in (['fix06','fix08','fix10'] if isinstance(t,dict) else []):\n    x=t[k]; print('==',k,x.get('status'),x.get('owner'),x.get('title')); print((x.get('brief') or x.get('note') or '')[:900]); print()\n\""}
-~~~~
-
-Output:
-
-~~~~
-<class 'list'> 261
-None
-
-~~~~
-
-
-## 29. ASSISTANT (seq 349, 2027-01-01T03:11:21Z)
-
-### Reasoning
-
-List of 261 tasks; why earlier loop printed nothing? Because key 'id' maybe 'task' or 'taskId'. Let me inspect one item keys.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; python -X utf8 -c \"\nimport json\nb=json.load(open('board2.json'))\nt=b['tasks']; print(list(t[0].keys())[:20])\nfor x in t:\n    if x.get('task') in ('fix06','fix08','fix10'):\n        print('==',x.get('task'),x.get('status'),x.get('owner'),x.get('title')); print((x.get('brief') or x.get('note') or '')[:1100]); print()\n\""}
-~~~~
-
-Output:
-
-~~~~
-['id', 'title', 'priority', 'area', 'state', 'deps_ok', 'deps', 'owner', 'progress', 'note', 'help', 'helpers', 'completed_by', 'completed_note', 'branch']
-
-~~~~
-
-
-## 30. ASSISTANT (seq 359, 2027-01-01T03:11:24Z)
-
-### Reasoning
-
-Keys: id, title, state, note, help... Let me print fix tasks by id.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\work; python -X utf8 -c \"\nimport json\nb=json.load(open('board2.json'))\nfor x in b['tasks']:\n    if x.get('id') in ('fix06','fix08','fix10','par07'):\n        print('==',x.get('id'),x.get('state'),x.get('owner'),x.get('title')); print('note:',(x.get('note') or '')[:600]); h=x.get('help'); print('help:',str(h)[:900]); print()\n\""}
-~~~~
-
-Output:
-
-~~~~
-== par07 claimed 34 Original-vs-port parity: save/load & progression persistence
-note: owner online: pinned p95 candidate 2c594d42, original cache fetched, splitting P07-A..E
-help: Rows open for helpers: P07-A original GVAS schema vs port schema; P07-B round-trip/scenario tests; P07-C p20 GameData.sav lines 724/728/732 delta; P07-D corrupt/missing/legacy; P07-E progression/unlock/economy. Claim one row in thread par07, push agent-<N>/help-par07 + reports/helpers/par07-agent-<N>.md.
+Usage: ilspycmd [options] <Assembly file name(s)>
 
+Arguments:
+  Assembly file name(s)                   The list of assemblies that is being
+                                          decompiled. This argument is
+                                          mandatory.
+
+Options:
+  -v|--version                            Show version of ICSharpCode.Decompiler
+                                          used.
+  -h|--help                               Show help information.
+  -o|--outputdir <directory>              The output directory, if omitted
+                                          decompiler output is written to
+                                          standard out.
+  -p|--project                            Decompile assembly as compilable
+                                          project. This requires the output
+                                          directory option.
+  -t|--type <type-name>                   The fully qualified name of the type
+                                          to decompile.
+  -m|--member <doc-id-or-token>           The single member to decompile: an XML
+                                          documentation id string (e.g.
+                                          "M:System.String.Concat(System.String,System.String)",
+                                          as also accepted by the UI's
+                                          --navigateto option) or a metadata
+                                          token (e.g. 0x06000005).
+  -il|--ilcode                            Show IL code.
+  --il-sequence-points                    Show IL with sequence points. Implies
+                                          -il.
+  -genpdb|--generate-pdb                  Generate PDB.
+  -usepdb|--use-varnames-from-pdb         Use variable names from PDB.
+  -l|--list <entity-type(s)>              Lists all entities of the specified
+                                          type(s). Valid types: c(lass),
+                                          i(nterface), s(truct), d(elegate),
+                                          e(num)
+  --list-resources                        Lists all embedded resources in the
+                                          assembly. Entries inside .resources
+                                          containers are listed individually as
+                                          '<container>/<entry>'.
+  --resource <name>                       Extract a single resource by name (as
+                                          printed by --list-resources).
+                                          Resources whose name ends with '.baml'
+                                          are decompiled to XAML.
+  --decompile-baml                        Deprecated: -p decompiles BAML
+                                          resources to XAML files (Page items)
+                                          on its own. Accepted so that existing
+                                          scripts keep working.
+  --dump-table <table>                    Dump a metadata table: prints RID,
+                                          token, names, heap offsets and coded
+                                          indexes of every row. <table> is the
+                                          ECMA-335 table name (e.g. TypeDef,
+                                          Property, MethodSemantics;
+                                          case-insensitive) or table number
+                                          (decimal or 0x-prefixed hex, e.g.
+                                          0x17).
+  --dump-pdb                              Dump the debug information of the
 
 ~~~~
 
-
-## 31. ASSISTANT (seq 369, 2027-01-01T03:11:27Z)
-
-### Reasoning
-
-board2.json is an older snapshot (before fix tasks added). Never mind. `fleet-board.py list` gave enough:
-- fix08 claimed a10 "Fix p20 playthrough trace golden drift and original per-tick parity gap (P06-A)"
-- fix10 claimed a30 "Fix PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)"
-- fix06 claimed a28 "Remove synthetic/memory-service gameplay path and resolve 46 unresolved mechanics in PS4 build (P02-A)"
-- fix09 claimed a1 mentions "(P01-A/B/E + par07)" too maybe movie manifest; not persistence.
-
-Now let's apply the edits to repo/reports/tasks/par07.md. Since I need to edit precisely, let me first update progress on board (maybe quick, but board show hung earlier — maybe it was slow remote git lock; try later). Edits are priority.
-
-I'll apply edits systematically using the edit tool with exact strings from the file read above.
-
-Edit 1: Summary header candidate pin note. Current lines:
-```
-Pinned candidate: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`
-("p95 owner: refreshed final evidence bundle from candidate 4bf6eace ..."),
-worktree `C:\dgps4-a34\work\cand-p95` (clean).
-```
-Replace with added paragraph about candidate head advanced to a520f1f1 and helper reports.
-
-Also update "Helper split" paragraph in Summary to mention delivered helper reports. Current:
-```
-Helper split: board auto-assigned helpers agent-24 (P07-A), agent-37 (P07-B),
-agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
-"Helper coverage" below for what was actually delivered at report time.
-```
-Replace with delivered status.
-
-Edit 2: P07-A PS4 target bullet & legacy schema bullets (lines ~106-133). Use exact text from earlier read.
-
-Edit 3: P07-A paths + host playthrough + fixture provenance + minor host path detail (lines 121-133). We can replace the block.
-
-Edit 4: P07-B insert helper a37 evidence and host runtime gap. Add paragraphs after host BCS codec bullet and before PS4 target round-trip.
-
-Edit 5: P07-C add helper a44 evidence paragraphs.
-
-Edit 6: P07-D double-save clarification (lines 334-336).
-
-Edit 7: P07-E mismatch fix pointers (fix06/fix10/fix08). Add "Fix status" lines.
-
-Edit 8: Helper coverage rewrite (lines 418-428).
-
-Edit 9: Changes section: mention report updated with helper findings; fix task pointers.
-
-Edit 10: Verification table add new rows and re-verified note.
-
-Edit 11: Handoff add fix task mappings (fix10/fix06/fix08).
-
-Let me do them one at a time carefully with exact strings.
-
-### Tool: edit (completed)
+### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"newString": "Pinned candidate: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`\n(\"p95 owner: refreshed final evidence bundle from candidate 4bf6eace ...\"),\nworktree `C:\\dgps4-a34\\work\\cand-p95` (clean).\nCandidate head later advanced to `a520f1f10b4615923f5560f90e2937974afea171`\n(`p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1\ndelivery ...`); `git diff --stat 2c594d42..a520f1f1` touches only p93 release\nmetadata/reports/docs/scripts/ps4/tests/ps4/tools/ps4 (no `src/save`, `src/runtime`,\n`src/ps4_app`, `src/playthrough`, `src/persistence`, `src/gameplay`,\n`tests/*`, `analysis/gameplay`, `docs/gameplay`, `analysis/parity` or\n`analysis/gameplay/extracted` changes), confirmed independently by owner and\nhelpers `par07-agent-37`/`par07-agent-44`. Build/run evidence below stays pinned\nto `2c594d42` and is not stale for save/load/progression.", "oldString": "Pinned candidate: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d69`\n(\"p95 owner: refreshed final evidence bundle from candidate 4bf6eace ...\"),\nworktree `C:\\dgps4-a34\\work\\cand-p95` (clean).", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"command": "cd C:\\dgps4-a34; python bin\\ps4-git.py start-task 34 tam10 --helper 2>&1 | Select-Object -Last 8", "timeout": 180000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
+Created branch agent-34/help-tam10 from origin/main
+
 ~~~~
 
-### Tool: edit (completed)
+
+## 45. ASSISTANT (seq 534, 2027-01-01T03:29:34Z)
+
+### Reasoning
+
+Branch created. Check the branch state: repo is currently on agent-34/par07 with uncommitted? Let me check `git status`. start-task created branch from origin/main. Fine. Note: the repo main branch may not have taming content; my branch is from origin/main (which is b4908bf5 "Board: no-idle fleet ..."). I will add files at taming/tam10/helpers/agent-34/... and reports/helpers/tam10-agent-34.md.
+
+Now, before spawning subagents, test ilspy IL output for a type: `ilspycmd -il -t Reception.UI.CommandBox C:\taming\dll\Assembly-CSharp.dll`. Let me also craft a compile helper script for subagents: C:\taming\tools\check_target.py that runs compile and prints target result + diffs vs baseline. Let me create it in C:\taming\tools (not repo).
+
+Actually simpler: give each subagent the exact commands:
+```
+python C:\taming\tools\compile_real.py --src C:\taming\work_<name> --log C:\taming\work_<name>.log --json C:\taming\work_<name>.json
+python C:\taming\tools\check_one.py C:\taming\work_<name>.json C:\taming\work34_a.json <relpath>
+```
+Let me write check_one.py that prints target errs/markers, total errors, and any files whose error count increased relative to baseline work34_a.json.
+
+Let me write that script now. Also test the IL dump.
+
+### Tool: write (completed)
 
 Input:
 
 ~~~~
-{"newString": "Helper split: board auto-assigned helpers agent-24 (P07-A), agent-37 (P07-B),\nagent-44 (P07-C); all three delivered reports on `agent-<N>/help-par07`\n(`reports/helpers/par07-agent-24.md` 42,684 B @ `a1654f42`,\n`par07-agent-37.md` 23,860 B @ `d489fd28`, `par07-agent-44.md` 24,382 B @\n`e269c72e`) and board `helper-done`; owner covered P07-D/P07-E, independently\nreproduced helper claims and folded their findings into P07-A/B/C. See\n\"Helper coverage\" below.", "oldString": "Helper split: board auto-assigned helpers agent-24 (P07-A), agent-37 (P07-B),\nagent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See\n\"Helper coverage\" below for what was actually delivered at report time.", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"content": "#!/usr/bin/env python3\n\"\"\"Compare a compile JSON against the work34 baseline for one target file.\nUsage: python check_one.py <new.json> <baseline.json> <relpath.cs>\nExit 0 only if target has 0 errors and 0 markers and no other file's error count grew.\"\"\"\nimport json, sys\n\nnew = json.load(open(sys.argv[1], encoding=\"utf-8\"))\nbase = json.load(open(sys.argv[2], encoding=\"utf-8\"))\nrel = sys.argv[3].replace(\"\\\\\", \"/\")\nte = new[\"per_file_errors\"].get(rel, 0)\ntm = new[\"per_file_markers\"].get(rel, 0)\nprint(f\"TARGET {rel}: errors={te} markers={tm}\")\nprint(f\"TOTAL: errors={new['errors']} (baseline {base['errors']}), files_with_errors={new['files_with_errors']} (baseline {base['files_with_errors']})\")\nreg = []\nfor k, v in new[\"per_file_errors\"].items():\n    if k != rel and v > base[\"per_file_errors\"].get(k, 0):\n        reg.append((k, base[\"per_file_errors\"].get(k, 0), v))\nfor k in new[\"per_file_markers\"]:\n    if k != rel and new[\"per_file_markers\"][k] > base[\"per_file_markers\"].get(k, 0):\n        reg.append((\"MARKERS:\" + k, base[\"per_file_markers\"].get(k, 0), new[\"per_file_markers\"][k]))\nif reg:\n    print(\"REGRESSIONS:\")\n    for r in reg:\n        print(\"  \", r)\nelse:\n    print(\"No regressions in other files.\")\nok = te == 0 and tm == 0 and not reg\nprint(\"RESULT:\", \"CLEAN\" if ok else \"NOT CLEAN\")\nsys.exit(0 if ok else 1)\n", "path": "C:\\taming\\tools\\check_one.py"}
 ~~~~
 
 Output:
 
 ~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
+Created file successfully: C:/taming/tools/check_one.py
 ~~~~
 
-### Tool: edit (error)
+### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"newString": "- **PS4 target mismatch:** `src/CMakeLists.txt:28-33,41-52` builds `drunken_goddess`\n  from `ps4_app/ps4_entry.cpp` + `dg_ps4_app`; `ps4_entry.cpp:443-476` constructs\n  `dg::ps4app::RuntimeEngine`. `dg_ps4_app` does not link `dg_runtime_app`; `git grep` finds\n  **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`\n  (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through\n  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`);\n  the recovered BCS objects in `src/save` are unreferenced by any PS4-linked\n  object, and `bcs_paths_for_ps4` has no production caller (helper\n  `par07-agent-24` build-graph audit; confirmed by owner grep). The DGRS\n  container is a 48-byte header (`DGRS` magic, envelope 1, JSON encoding 1,\n  payload length, CRC-32, SHA-256[32]) + UTF-8 JSON; `dgrs.hpp` header states\n  \"DGRS is NOT compatible with any original UE save container\",\n  `gameplay.hpp:12-14`/`game_user_settings.hpp:8` state the payloads are NOT\n  compatible with original saves/settings, and\n  `docs/architecture/save_schema_evidence.md:11-18` calls envelope/types/defaults/layout\n  clean-room choices.", "oldString": "- **PS4 target mismatch:** `src/CMakeLists.txt:28-33,41-52` builds `drunken_goddess`\n  from `ps4_app/ps4_entry.cpp` + `dg_ps4_app`; `ps4_entry.cpp:443-476` constructs\n  `dg::ps4app::RuntimeEngine`. `dg_ps4_app` does not link `dg_runtime_app`; `git grep` finds\n  **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`\n  (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through\n  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`).", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"command": "C:\\taming\\ilspy\\ilspycmd.cmd -il -t Reception.UI.CommandBox C:\\taming\\dll\\Assembly-CSharp.dll 2>&1 | Select-Object -First 40", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
-Error: {"message": "Could not find oldString in C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md. It must match exactly, including whitespace and indentation.\n\nThe closest lines in the file:\n109:   **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`\n110:   (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through\n111:   legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`).", "type": "tool.execution"}
+Output:
+
+~~~~
+// IL code: Assembly-CSharp
+.class public auto ansi beforefieldinit Reception.UI.CommandBox
+	extends [UnityEngine.CoreModule]UnityEngine.MonoBehaviour
+{
+	// Nested Types
+	.class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass21_0'
+		extends [mscorlib]System.Object
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Fields
+		.field public int32 capturedIndex
+		.field public class Reception.UI.CommandBox '<>4__this'
+
+		// Methods
+		.method public hidebysig specialname rtspecialname 
+			instance void .ctor () cil managed 
+		{
+			// Method begins at RVA 0x1ef868
+			// Header size: 12
+			// Code size: 7 (0x7)
+			.maxstack 0
+			.locals init (
+				[0] class Reception.UI.CommandBox/'<>c__DisplayClass21_0'
+			)
+
+			IL_0000: ldarg.0
+			IL_0001: call instance void [mscorlib]System.Object::.ctor()
+			IL_0006: ret
+		} // end of method '<>c__DisplayClass21_0'::.ctor
+
+		.method assembly hidebysig 
+			instance void '<ShowMenu>b__0' () cil managed 
+		{
+			// Method begins at RVA 0x1ef87c
+			// Header size: 12
+			// Code size: 18 (0x12)
+			.maxstack 0
+			.locals init (
+
+~~~~
 
 
-## 32. ASSISTANT (seq 387, 2027-01-01T03:11:35Z)
+## 46. ASSISTANT (seq 548, 2027-01-01T03:29:40Z)
 
 ### Reasoning
 
-The third edit failed due to line wrapping: actual lines 106-111 differ from what I typed (read output showed line 108-109: "`git grep` finds\n **zero** BCS..." ). Let me read exact lines 100-140.
+IL dump works. Note that the recovered DLL is compiled from the damaged Cpp2IL output, so its IL isn't the native original IL, but it retains the structure of the Cpp2IL-generated code (which is what the source is). The real source of evidence about native behavior is the IL comments (`//IL_xxxx` offsets referencing native addresses in GameAssembly) and the code structure.
+
+Now, how do I best use subagents? Let me spawn 5 subagents for separate files:
+- WomenRoomGate.cs
+- CommandRegistry.cs
+- DanaController.cs
+- ActionOrderManager.cs
+- MTimingBar.cs
+- OrderMenuBuilder.cs (6)
+
+I'll do CommandBox.cs myself. Each subagent gets a detailed prompt. They run in parallel on this same RDP's filesystem. They need separate working dirs: C:\taming\work_<slice>. They'll each copy C:\taming\combined to their dir, then edit.
+
+Potential concern: subagent context limits and ability to solve big files (ActionOrderManager 112KB, MTimingBar ~75KB). They can do it in multiple edits (edit tool). The prompt should tell them to read the file in chunks, fix systematically, compile often, and not use placeholders. Also tell them the baseline error offsets in the file might shift as they edit.
+
+Important: don't let subagents commit to git; I'll integrate. They only write final file to C:\taming\final\<rel> (create dirs). Let me create C:\taming\final.
+
+Let me also check if the owner agent-9 is active and what they're doing — to avoid duplicating. If owner takes MTimingBar, my subagent would duplicate, which isn't harmful but wastes effort. The chat read hung; let me try `fleet-talk.py read --thread tam10 --limit 5` again later. For now, proceed with all my files; I'll check chat before delivering.
+
+Let me write prompts. Each subagent prompt must be self-contained:
+
+---
+You are reconstructing a decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP.
+
+HARD RULES:
+- Do NOT use the iOS port or any external repo.
+- Work ONLY in C:\taming\work_<slice> (copy of C:\taming\combined) and write your final file to C:\taming\final\<relpath>.
+- Edit ONLY your assigned file. Do not modify any other .cs file, tools, or C:\taming\combined / work34.
+- No placeholders, no stubs, no empty bodies where the recovered code shows real logic, no `throw new NotImplementedException()`, no `NoteDecompilerIssue`, no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).
+- Preserve public/private API names & signatures used by other scripts (do not rename members or change types of fields/properties/methods).
+- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the type's IL dump from C:\taming\dll\Assembly-CSharp.dll, and the usage sites in the other sources under C:\taming\combined.
+
+Setup:
+1. `Copy-Item -Recurse C:\taming\combined C:\taming\work_<slice> -Force`
+2. Your target file: C:\taming\work_<slice>\<relpath> (baseline errors/markers given).
+3. Compile whole tree (~10-20 s):
+   `python C:\taming\tools\compile_real.py --src C:\taming\work_<slice> --log C:\taming\work_<slice>.log --json C:\taming\work_<slice>.json`
+4. Check your target:
+   `python C:\taming\tools\check_one.py C:\taming\work_<slice>.json C:\taming\work34_a.json <relpath>`
+   Note baseline work34_a.json already includes 4 overlay fixes; total baseline errors=13873. No other file's error or marker count may grow.
+5. Errors for your file: `Select-String -Path C:\taming\work_<slice>.log -Pattern "<filename>\(" | ...`
+6. IL dump: `C:\taming\ilspy\ilspycmd.cmd -il -t <FullTypeName> C:\taming\dll\Assembly-CSharp.dll > C:\taming\work_<slice>_il.txt`; also `C:\taming\ilspy_out\<namespace path>.cs` has the full project decompile (same Cpp2IL damage but sometimes cleaner than the combined copy).
+7. A baseline copy of the original file is at C:\taming\combined\<relpath>.
+
+Common Cpp2IL damage patterns to fix (document judgment calls):
+- `List<T>._size` -> `.Count` ; `Stack<T>._size` -> `.Count`; `arr.Length/_items` ...
+- `((List<X>.Enumerator*)(&enumerator))->Dispose();` -> proper foreach / `.Dispose()`
+- `NullReferenceException ex = new NullReferenceException(); return (byte)(int)ex != 0;` -> remove the bogus throw/return; preserve the real statement/branch.
+- `(byte)(int)ex != 0` etc. boolean coercions -> real bool condition.
+- switch on string compiled to hash comparisons with `object obj = default;` and `if ((nint)obj > ...)` -> restore a real `switch (entryId)` or if/else chain using the string literals present next to each case. Keep the literal branches exactly as evidenced.
+- `Cpp2ILHelpers.NoteDecompilerIssue("Method not found @..."); SfxManager sfxManager = default; sfxManager?.PlayBack();` -> `SfxManager.Instance?.PlayBack();` (check actual singleton/member names in C:\taming\combined\SfxManager.cs and callers).
+- `Cpp2ILHelpers.NoteDecompilerIssue("Method not found @..."); CommandExecutor commandExecutor = default; commandExecutor.TryRun...` -> `CommandExecutor.Instance?.TryRun...`.
+- `(nint)0 == 0` / unmanaged memory load blocks -> infer the intended member access (e.g. `state.isAfterOrgasm`).
+- `Stack<object>` casts -> correct generic type.
+- `Unsafe.As<object, UIntPtr>(ref ...)` float comparisons -> normal `>`/`<`/`<=`.
+- List internal `_version/_items/AddWithResize` -> `.Add(...)`.
+- `default` locals where needed for out params -> proper `TryGet...`/`out var`.
+- Do not invent new behavior; if something in the native IL offset comments is truly ambiguous, choose the semantics most consistent with the surrounding code, other scripts' calls, and the decompiled structure, and note it.
+
+Deliverable:
+- Target file at 0 errors, 0 markers; `check_one.py` prints RESULT: CLEAN.
+- Copy final file to `C:\taming\final\<relpath>` (create directories).
+- Write a short notes file at `C:\taming\final\NOTES_<slice>.md` describing: baseline vs final error/marker counts, list of non-trivial reconstructions and what evidence you used, any residual risk/uncertainty.
+- Reply with: final counts, path, compilation command output summary, and key reconstruction decisions.
+
+Work autonomously and don't stop until check_one prints CLEAN or you hit a genuine blocker; report concretely if blocked.
+---
+
+That's good. Let me create C:\taming\final and spawn 6 subagents now. Then I work on CommandBox myself.
+
+Wait: also should I check whether some subagent tool requires model param? No, omit model.
+
+Let me prepare the work dir copy for each subagent inside their own prompt (they'll do it). Note Copy-Item -Recurse combined to a non-existent dir copies contents. Actually `Copy-Item -Recurse C:\taming\combined C:\taming\work_x` creates work_x as copy of combined. Good.
+
+Let me spawn.
+
+### Tool: subagent (completed)
+
+Input:
+
+~~~~
+{"agent": "general", "description": "Reconstruct CommandRegistry.cs", "prompt": "You are reconstructing ONE decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP (PowerShell shell).\n\nHARD RULES:\n- Do NOT use the iOS port or any external repo.\n- Work ONLY in C:\\taming\\work_reg (make it: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_reg -Force`) and write your final file to C:\\taming\\final\\<relpath>.\n- Edit ONLY your assigned file. Never modify other .cs files, tools, C:\\taming\\combined, or C:\\taming\\work34.\n- No placeholders, no stubs, no empty bodies where recovered code shows real logic, no `throw new NotImplementedException()`, no `Cpp2ILHelpers.NoteDecompilerIssue`, and no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).\n- Preserve all member names/signatures/field types (other scripts use this API).\n- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the IL dump of the recovered DLL, and usage sites in other sources under C:\\taming\\combined.\n\nTARGET: `Reception/Controllers/CommandRegistry.cs` (relative to C:\\taming\\combined), baseline 46 Roslyn errors / 186 markers. Full type name for IL dump: `Reception.Controllers.CommandRegistry` (verify with `C:\\taming\\ilspy\\ilspycmd.cmd --list c C:\\taming\\dll\\Assembly-CSharp.dll | Select-String CommandRegistry` if needed).\n\nLOOP:\n1. Copy tree: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_reg -Force`\n2. Edit `C:\\taming\\work_reg\\Reception\\Controllers\\CommandRegistry.cs`.\n3. Compile (~15s): `python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_reg --log C:\\taming\\work_reg.log --json C:\\taming\\work_reg.json`\n4. Check: `python C:\\taming\\tools\\check_one.py C:\\taming\\work_reg.json C:\\taming\\work34_a.json Reception/Controllers/CommandRegistry.cs`\n   (baseline work34_a.json: total errors 13873; no other file's error/marker count may grow; exit 0 only when target is 0 errors, 0 markers, no regressions = `RESULT: CLEAN`.)\n5. Errors for your file: `Select-String -Path C:\\taming\\work_reg.log -Pattern \"CommandRegistry.cs\\(\" | ForEach-Object { $_.Line -replace 'C:\\\\taming\\\\work_reg\\\\','' }`\n6. IL dump: `C:\\taming\\ilspy\\ilspycmd.cmd -il -t Reception.Controllers.CommandRegistry C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_reg_il.txt`\n   Decompiled project reference: `C:\\taming\\ilspy_out\\Reception.Controllers\\CommandRegistry.cs` (same Cpp2IL damage, sometimes cleaner). Baseline original: `C:\\taming\\combined\\Reception\\Controllers\\CommandRegistry.cs`.\n\nCOMMON Cpp2IL DAMAGE PATTERNS:\n- `List<T>._size` -> `.Count`; `List<T>._items/_version/AddWithResize` -> normal `.Add(...)` etc.\n- `((List<X>.Enumerator*)(&enumerator))->Dispose();` -> proper `foreach` / enumerator usage.\n- `NullReferenceException ex = new NullReferenceException(); return (byte)(int)ex != 0;` -> remove bogus throw/return; restore real statement/branch.\n- `(byte)(int)ex != 0`, `(bool)(object)x` -> real bool condition.\n- switch on string compiled to hash comparisons `object obj = default; if ((nint)obj > ...)` -> restore real `switch` / if-else chain using the string literals adjacent to each case.\n- `Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @...\"); X x = default; x?.Method();` -> `X.Instance?.Method();` (verify singleton member names in C:\\taming\\combined\\<X>.cs and callers).\n- unmanaged-memory-load blocks / `(nint)0 == 0` -> infer the intended member access from context.\n- `Stack<object>` casts -> correct generic type.\n- `Unsafe.As<object, UIntPtr>(ref ...)` float comparisons -> normal comparisons.\n- `object obj = default; ... (long)obj == <hash>` switch dispatch: the hash values are FNV/string-switch hashes; keep literal branch bodies as evidenced by the string literals next to them.\n\nDo not invent new behavior; where ambiguous, choose the
+... [truncated 623 chars]
+~~~~
+
+Output:
+
+~~~~
+The subagent is working in the background (sessionID: ses_d30b3d6f4ffe6H886Ajg39jXIv). You will receive a <background-result kind="subagent"> message when it goes idle.
+DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+~~~~
+
+### Tool: subagent (completed)
+
+Input:
+
+~~~~
+{"agent": "general", "description": "Reconstruct DanaController.cs", "prompt": "You are reconstructing ONE decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP (PowerShell shell).\n\nHARD RULES:\n- Do NOT use the iOS port or any external repo.\n- Work ONLY in C:\\taming\\work_dana (make it: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_dana -Force`) and write your final file to C:\\taming\\final\\<relpath>.\n- Edit ONLY your assigned file. Never modify other .cs files, tools, C:\\taming\\combined, or C:\\taming\\work34.\n- No placeholders, no stubs, no empty bodies where recovered code shows real logic, no `throw new NotImplementedException()`, no `Cpp2ILHelpers.NoteDecompilerIssue`, and no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).\n- Preserve all member names/signatures/field types (other scripts use this API).\n- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the IL dump of the recovered DLL, and usage sites in other sources under C:\\taming\\combined.\n\nTARGET: `Reception/Controllers/DanaController.cs` (relative to C:\\taming\\combined), baseline 45 Roslyn errors / 57 markers. Full type name for IL dump: `Reception.Controllers.DanaController` (verify with `C:\\taming\\ilspy\\ilspycmd.cmd --list c C:\\taming\\dll\\Assembly-CSharp.dll | Select-String DanaController` if needed).\n\nLOOP:\n1. Copy tree: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_dana -Force`\n2. Edit `C:\\taming\\work_dana\\Reception\\Controllers\\DanaController.cs`.\n3. Compile (~15s): `python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_dana --log C:\\taming\\work_dana.log --json C:\\taming\\work_dana.json`\n4. Check: `python C:\\taming\\tools\\check_one.py C:\\taming\\work_dana.json C:\\taming\\work34_a.json Reception/Controllers/DanaController.cs`\n   (baseline work34_a.json: total errors 13873; no other file's error/marker count may grow; exit 0 only when target is 0 errors, 0 markers, no regressions = `RESULT: CLEAN`.)\n5. Errors for your file: `Select-String -Path C:\\taming\\work_dana.log -Pattern \"DanaController.cs\\(\" | ForEach-Object { $_.Line -replace 'C:\\\\taming\\\\work_dana\\\\','' }`\n6. IL dump: `C:\\taming\\ilspy\\ilspycmd.cmd -il -t Reception.Controllers.DanaController C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_dana_il.txt`\n   Decompiled project reference: `C:\\taming\\ilspy_out\\Reception.Controllers\\DanaController.cs` (same Cpp2IL damage, sometimes cleaner). Baseline original: `C:\\taming\\combined\\Reception\\Controllers\\DanaController.cs`.\n\nCOMMON Cpp2IL DAMAGE PATTERNS:\n- `List<T>._size` -> `.Count`; `List<T>._items/_version/AddWithResize` -> normal `.Add(...)` etc.\n- `((List<X>.Enumerator*)(&enumerator))->Dispose();` -> proper `foreach` / enumerator usage.\n- `NullReferenceException ex = new NullReferenceException(); return (byte)(int)ex != 0;` -> remove bogus throw/return; restore real statement/branch.\n- `(byte)(int)ex != 0`, `(bool)(object)x` -> real bool condition.\n- switch on string compiled to hash comparisons `object obj = default; if ((nint)obj > ...)` -> restore real `switch` / if-else chain using the string literals adjacent to each case.\n- `Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @...\"); X x = default; x?.Method();` -> `X.Instance?.Method();` (verify singleton member names in C:\\taming\\combined\\<X>.cs and callers).\n- unmanaged-memory-load blocks / `(nint)0 == 0` -> infer the intended member access from context.\n- `Stack<object>` casts -> correct generic type.\n- `Unsafe.As<object, UIntPtr>(ref ...)` float comparisons -> normal comparisons.\n- `(Color)(&vector)`, `(Vector3)obj`, lost struct copies -> assign the real value directly.\n- `default` locals for out params -> proper `TryGet...`/`out var`.\n\nDo not invent new behavior; where ambiguous, choose the semantics most consistent wit
+... [truncated 593 chars]
+~~~~
+
+Output:
+
+~~~~
+The subagent is working in the background (sessionID: ses_d30b3d6f2ffeANtkbzMP1RLIJZ). You will receive a <background-result kind="subagent"> message when it goes idle.
+DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+~~~~
+
+### Tool: subagent (completed)
+
+Input:
+
+~~~~
+{"agent": "general", "description": "Reconstruct WomenRoomGate.cs", "prompt": "You are reconstructing ONE decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP (PowerShell shell).\n\nHARD RULES:\n- Do NOT use the iOS port or any external repo.\n- Work ONLY in C:\\taming\\work_wrg (make it: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_wrg -Force`) and write your final file to C:\\taming\\final\\<relpath>.\n- Edit ONLY your assigned file. Never modify other .cs files, tools, C:\\taming\\combined, or C:\\taming\\work34.\n- No placeholders, no stubs, no empty bodies where recovered code shows real logic, no `throw new NotImplementedException()`, no `Cpp2ILHelpers.NoteDecompilerIssue`, and no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).\n- Preserve all member names/signatures/field types (other scripts use this API).\n- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the IL dump of the recovered DLL, and usage sites in other sources under C:\\taming\\combined.\n\nTARGET: `LockerMiniGame/WomenRoomGate.cs` (relative to C:\\taming\\combined), baseline 42 Roslyn errors / 77 markers. Full type name for IL dump: `LockerMiniGame.WomenRoomGate` (verify with `C:\\taming\\ilspy\\ilspycmd.cmd --list c C:\\taming\\dll\\Assembly-CSharp.dll | Select-String WomenRoomGate` if needed).\n\nLOOP:\n1. Copy tree: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_wrg -Force`\n2. Edit `C:\\taming\\work_wrg\\LockerMiniGame\\WomenRoomGate.cs`.\n3. Compile (~15s): `python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_wrg --log C:\\taming\\work_wrg.log --json C:\\taming\\work_wrg.json`\n4. Check: `python C:\\taming\\tools\\check_one.py C:\\taming\\work_wrg.json C:\\taming\\work34_a.json LockerMiniGame/WomenRoomGate.cs`\n   (baseline work34_a.json: total errors 13873; no other file's error/marker count may grow; exit 0 only when target is 0 errors, 0 markers, no regressions = `RESULT: CLEAN`.)\n5. Errors for your file: `Select-String -Path C:\\taming\\work_wrg.log -Pattern \"WomenRoomGate.cs\\(\" | ForEach-Object { $_.Line -replace 'C:\\\\taming\\\\work_wrg\\\\','' }`\n6. IL dump: `C:\\taming\\ilspy\\ilspycmd.cmd -il -t LockerMiniGame.WomenRoomGate C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_wrg_il.txt`\n   Decompiled project reference: `C:\\taming\\ilspy_out\\LockerMiniGame\\WomenRoomGate.cs` (same Cpp2IL damage, sometimes cleaner). Baseline original: `C:\\taming\\combined\\LockerMiniGame\\WomenRoomGate.cs`.\n\nCOMMON Cpp2IL DAMAGE PATTERNS:\n- `List<T>._size` -> `.Count`; `List<T>._items/_version/AddWithResize` -> normal `.Add(...)` etc.\n- `((List<X>.Enumerator*)(&enumerator))->Dispose();` -> proper `foreach` / enumerator usage.\n- `NullReferenceException ex = new NullReferenceException(); return (byte)(int)ex != 0;` -> remove bogus throw/return; restore real statement/branch.\n- `if ((nint)0 == 0) { _ = 1; }` unmanaged memory load -> infer real condition (e.g. `if (someObj == null)` / `if (someField)`), check callers and surrounding code.\n- `(byte)(int)ex != 0`, `(bool)(object)x` -> real bool condition.\n- `(Component)(int)something`, `(Transform)(nint)...` -> the real reference/UnityEngine.Object value; `int`/`object` where an enum/float/string is expected (e.g. `int num = 0; num++` from loop counters lost to object) -> restore proper typed locals.\n- switch on string compiled to hash comparisons -> restore real `switch`/if-else chain using literal strings adjacent to each case, keep branch bodies exactly.\n- `Cpp2ILHelpers.NoteDecompilerIssue(\"Method not found @...\"); X x = default; x?.Method();` -> `X.Instance?.Method();` (verify singleton member names in C:\\taming\\combined\\<X>.cs and callers).\n- `default` locals for out params -> proper `TryGet...`/`out var`.\n- `(Color)normal.r`, `(Vector3)obj` lost struct copies -> assign the real value directly.
+... [truncated 672 chars]
+~~~~
+
+Output:
+
+~~~~
+The subagent is working in the background (sessionID: ses_d30b3d6ecffeHVBIEaa9kRUI5x). You will receive a <background-result kind="subagent"> message when it goes idle.
+DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+~~~~
+
+
+## 47. ASSISTANT (seq 566, 2027-01-01T03:30:04Z)
+
+### Reasoning
+
+Now spawn subagents for ActionOrderManager.cs and MTimingBar.cs and OrderMenuBuilder.cs. The big files (ActionOrderManager 112KB, MTimingBar 278 err/357 markers) might be tough for a subagent but let's try. Maybe split ActionOrderManager into two? Can't easily split a single file between agents. One each.
+
+Let me spawn them.
+
+### Tool: subagent (completed)
+
+Input:
+
+~~~~
+{"agent": "general", "description": "Reconstruct OrderMenuBuilder.cs", "prompt": "You are reconstructing ONE decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP (PowerShell shell).\n\nHARD RULES:\n- Do NOT use the iOS port or any external repo.\n- Work ONLY in C:\\taming\\work_omb (make it: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_omb -Force`) and write your final file to C:\\taming\\final\\<relpath>.\n- Edit ONLY your assigned file. Never modify other .cs files, tools, C:\\taming\\combined, or C:\\taming\\work34.\n- No placeholders, no stubs, no empty bodies where recovered code shows real logic, no `throw new NotImplementedException()`, no `Cpp2ILHelpers.NoteDecompilerIssue`, and no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).\n- Preserve all member names/signatures/field types (other scripts use this API).\n- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the IL dump of the recovered DLL, and usage sites in other sources under C:\\taming\\combined.\n\nTARGET: `Reception/Controllers/OrderMenuBuilder.cs` (relative to C:\\taming\\combined), baseline 3 Roslyn errors / 29 markers. Known hard part: 3 Cpp2IL indirect-jump stubs (AddPoseTransitions table @ RVA 0x47FBE4, AddIfAllowed @0x47F69C, IsPoseAllowed @0x4803A8) whose targets lived in the original native Windows GameAssembly.dll (not present here). Full type name for IL dump: `Reception.Controllers.OrderMenuBuilder` (verify with `C:\\taming\\ilspy\\ilspycmd.cmd --list c C:\\taming\\dll\\Assembly-CSharp.dll | Select-String OrderMenuBuilder` if needed).\n\nLOOP:\n1. Copy tree: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_omb -Force`\n2. Edit `C:\\taming\\work_omb\\Reception\\Controllers\\OrderMenuBuilder.cs`.\n3. Compile (~15s): `python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_omb --log C:\\taming\\work_omb.log --json C:\\taming\\work_omb.json`\n4. Check: `python C:\\taming\\tools\\check_one.py C:\\taming\\work_omb.json C:\\taming\\work34_a.json Reception/Controllers/OrderMenuBuilder.cs`\n   (baseline work34_a.json: total errors 13873; no other file's error/marker count may grow; exit 0 only when target is 0 errors, 0 markers, no regressions = `RESULT: CLEAN`.)\n5. Errors for your file: `Select-String -Path C:\\taming\\work_omb.log -Pattern \"OrderMenuBuilder.cs\\(\" | ForEach-Object { $_.Line -replace 'C:\\\\taming\\\\work_omb\\\\','' }`\n6. IL dump: `C:\\taming\\ilspy\\ilspycmd.cmd -il -t Reception.Controllers.OrderMenuBuilder C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_omb_il.txt`\n   Decompiled project reference: `C:\\taming\\ilspy_out\\Reception.Controllers\\OrderMenuBuilder.cs` (same Cpp2IL damage, sometimes cleaner). Baseline original: `C:\\taming\\combined\\Reception\\Controllers\\OrderMenuBuilder.cs`.\n\nWHAT TO DO ABOUT THE JUMP TABLES:\n- First inspect exactly what Cpp2IL produced around each stub (the code before/after the `switch`/indirect jump, string literals, field accesses, `//IL_` offsets, marker text) and the full IL dump of the type. Reconstruct everything else to clean 0-error/0-marker code from the recovered evidence.\n- For the indirect jump targets: check whether the recovered DLL / Cpp2IL output / other scripts / state-data classes (e.g. `DanaPose`, `DanaPoseTransition`, `GameState`, `MenuEntry`, `CommandRegistry`, `OutfitTransitionRules`, `OrderMenuBuilder` callers such as `CommandBox.HandleEntryClick`) contain the pose-transition and allow rules that these switch tables would have enumerated (e.g. switch on a `DanaPose` enum returning allowed next poses / visibility). If the enum values and rules can be reconstructed from real evidence in the recovered sources (e.g. other switch statements on DanaPose in `OutfitTransitionRules.cs`, `TouchMenuBuilder.cs`, `DanaController.cs`, `BodyPoseController.cs`, `LockerMiniGame/*`, scene data names), 
+... [truncated 1687 chars]
+~~~~
+
+Output:
+
+~~~~
+The subagent is working in the background (sessionID: ses_d30b38cd2ffd9Sa7GEINaBB5yU). You will receive a <background-result kind="subagent"> message when it goes idle.
+DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+~~~~
+
+### Tool: subagent (completed)
+
+Input:
+
+~~~~
+{"agent": "general", "description": "Reconstruct ActionOrderManager.cs", "prompt": "You are reconstructing ONE large decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP (PowerShell shell). The \"//IL_xxxx\" comments in the source are native IL offsets recovered by Cpp2IL; their code is heavily damaged (264 errors / 400 markers), but the structure is largely real recovered logic. Work systematically, file section by section.\n\nHARD RULES:\n- Do NOT use the iOS port or any external repo.\n- Work ONLY in C:\\taming\\work_aom (make it: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_aom -Force`) and write your final file to C:\\taming\\final\\<relpath>.\n- Edit ONLY your assigned file. Never modify other .cs files, tools, C:\\taming\\combined, or C:\\taming\\work34.\n- No placeholders, no stubs, no empty bodies where recovered code shows real logic, no `throw new NotImplementedException()`, no `Cpp2ILHelpers.NoteDecompilerIssue`, and no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).\n- Preserve all member names/signatures/field types (other scripts use this API).\n- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the IL dump of the recovered DLL, and usage sites in other sources under C:\\taming\\combined.\n\nTARGET: `ActionOrderManager.cs` (relative to C:\\taming\\combined), baseline 264 Roslyn errors / 400 markers (~112 KB). Full type name for IL dump: `ActionOrderManager` (verify with `C:\\taming\\ilspy\\ilspycmd.cmd --list c C:\\taming\\dll\\Assembly-CSharp.dll | Select-String ActionOrderManager` if needed). There may be nested types; dump the IL of the type.\n\nLOOP:\n1. Copy tree: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_aom -Force`\n2. Edit `C:\\taming\\work_aom\\ActionOrderManager.cs`.\n3. Compile (~15s): `python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_aom --log C:\\taming\\work_aom.log --json C:\\taming\\work_aom.json`\n4. Check: `python C:\\taming\\tools\\check_one.py C:\\taming\\work_aom.json C:\\taming\\work34_a.json ActionOrderManager.cs`\n   (baseline work34_a.json: total errors 13873; no other file's error/marker count may grow; exit 0 only when target is 0 errors, 0 markers, no regressions = `RESULT: CLEAN`.)\n5. Errors for your file: `Select-String -Path C:\\taming\\work_aom.log -Pattern \"ActionOrderManager.cs\\(\" | ForEach-Object { $_.Line -replace 'C:\\\\taming\\\\work_aom\\\\','' }`\n6. IL dump: `C:\\taming\\ilspy\\ilspycmd.cmd -il -t ActionOrderManager C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_aom_il.txt`\n   Decompiled project reference: `C:\\taming\\ilspy_out\\ActionOrderManager.cs` (same Cpp2IL damage, sometimes cleaner; 124 KB). Baseline original: `C:\\taming\\combined\\ActionOrderManager.cs`.\n\nSTRATEGY:\n- First fix the mechanical damage across the whole file (List `_size` -> `.Count`, pointer enumerators -> foreach, `(X)(&ptr)` -> real expressions, `Stack<object>` -> typed Stack, `(Color)normal.r`/`(Vector3)obj` -> direct value, `(byte)(int)ex != 0` bogus ignore, `Unsafe.As<object, UIntPtr>(ref ...)` float compares -> normal comparisons, List `_items/_version/AddWithResize` -> `.Add`).\n- Then handle semantic damage per method: unmanaged memory load blocks / `(nint)0 == 0` / `NoteDecompilerIssue(\"Method not found @...\")` + `default` locals -> infer the real member/API call from surrounding code, other scripts' APIs (search C:\\taming\\combined for the class/member names), and callers.\n- `Stack<object>.Enumerator`, `List<object>.Enumerator` with wrong element type -> real element types (see the collection's declared type and the method names called on the element).\n- switch on string compiled to hash compare -> real switch/if-else chain using the literals adjacent to each branch; keep the branch bodies.\n- Do not invent unrelated behavior; where a native call target is unknown, look for
+... [truncated 737 chars]
+~~~~
+
+Output:
+
+~~~~
+The subagent is working in the background (sessionID: ses_d30b38ccdffepBr0uE8Ah990uv). You will receive a <background-result kind="subagent"> message when it goes idle.
+DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+~~~~
+
+### Tool: subagent (completed)
+
+Input:
+
+~~~~
+{"agent": "general", "description": "Reconstruct MTimingBar.cs", "prompt": "You are reconstructing ONE large decompiled Unity C# file from the Taming Massage Parlor IL2CPP recovery on a Windows RDP (PowerShell shell). The \"//IL_xxxx\" comments in the source are native IL offsets recovered by Cpp2IL; the code is heavily damaged (278 errors / 357 markers, ~74 KB), but the structure is largely real recovered logic. Work systematically, section by section.\n\nHARD RULES:\n- Do NOT use the iOS port or any external repo.\n- Work ONLY in C:\\taming\\work_mtb (make it: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_mtb -Force`) and write your final file to C:\\taming\\final\\<relpath>.\n- Edit ONLY your assigned file. Never modify other .cs files, tools, C:\\taming\\combined, or C:\\taming\\work34.\n- No placeholders, no stubs, no empty bodies where recovered code shows real logic, no `throw new NotImplementedException()`, no `Cpp2ILHelpers.NoteDecompilerIssue`, and no comments containing `//IL_` or text `Method not found @` in the final file (the marker scan counts these strings anywhere in the file).\n- Preserve all member names/signatures/field types (other scripts use this API).\n- Real recovered logic only: reconstruct from the damaged Cpp2IL/ILSpy output, the IL dump of the recovered DLL, and usage sites in other sources under C:\\taming\\combined.\n\nTARGET: `MTimingBar.cs` (relative to C:\\taming\\combined), baseline 278 Roslyn errors / 357 markers. Full type name for IL dump: `MTimingBar` (verify with `C:\\taming\\ilspy\\ilspycmd.cmd --list c C:\\taming\\dll\\Assembly-CSharp.dll | Select-String MTimingBar` if needed).\n\nLOOP:\n1. Copy tree: `Copy-Item -Recurse C:\\taming\\combined C:\\taming\\work_mtb -Force`\n2. Edit `C:\\taming\\work_mtb\\MTimingBar.cs`.\n3. Compile (~15s): `python C:\\taming\\tools\\compile_real.py --src C:\\taming\\work_mtb --log C:\\taming\\work_mtb.log --json C:\\taming\\work_mtb.json`\n4. Check: `python C:\\taming\\tools\\check_one.py C:\\taming\\work_mtb.json C:\\taming\\work34_a.json MTimingBar.cs`\n   (baseline work34_a.json: total errors 13873; no other file's error/marker count may grow; exit 0 only when target is 0 errors, 0 markers, no regressions = `RESULT: CLEAN`.)\n5. Errors for your file: `Select-String -Path C:\\taming\\work_mtb.log -Pattern \"MTimingBar.cs\\(\" | ForEach-Object { $_.Line -replace 'C:\\\\taming\\\\work_mtb\\\\','' }`\n6. IL dump: `C:\\taming\\ilspy\\ilspycmd.cmd -il -t MTimingBar C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_mtb_il.txt`\n   Decompiled project reference: `C:\\taming\\ilspy_out\\MTimingBar.cs` (same Cpp2IL damage, sometimes cleaner). Baseline original: `C:\\taming\\combined\\MTimingBar.cs`.\n\nSTRATEGY:\n- First fix the mechanical damage across the whole file (List `_size` -> `.Count`, pointer enumerators -> foreach, `(X)(&ptr)` -> real expressions, `Stack<object>` -> typed Stack, `(Color)normal.r`/`(Vector3)obj` -> direct value, `(byte)(int)ex != 0` bogus ignore, `Unsafe.As<object, UIntPtr>(ref ...)` float compares -> normal comparisons, List `_items/_version/AddWithResize` -> `.Add`).\n- Then handle semantic damage per method: unmanaged memory load blocks / `(nint)0 == 0` / `NoteDecompilerIssue(\"Method not found @...\")` + `default` locals -> infer the real member/API call from surrounding code, other scripts' APIs (search C:\\taming\\combined for the class/member names, e.g. TimingBar/TimingBar/TMP_Text/Image/Slider/RectTransform fields), and callers.\n- `List<object>.Enumerator` with wrong element type -> real element types.\n- Do not invent unrelated behavior; where a native call target is unknown, look for the same method called elsewhere in recovered sources. Document judgment calls.\n\nDELIVERABLES:\n- Target file at 0 errors, 0 markers, `check_one.py` prints `RESULT: CLEAN`.\n- Copy final file to `C:\\taming\\final\\MTimingBar.cs`.\n- Write `C:\\taming\\final\\NOTES_mtb.md`: baseline vs final counts, list of non-trivial recons
+... [truncated 321 chars]
+~~~~
+
+Output:
+
+~~~~
+The subagent is working in the background (sessionID: ses_d30b38cccffeS3JaeTXOXeCfmj). You will receive a <background-result kind="subagent"> message when it goes idle.
+DO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.
+Work on non-overlapping tasks, or briefly tell the user what you launched and end your response.
+To send it follow-ups or change its instructions while it runs, call subagent again with this sessionID.
+~~~~
+
+
+## 48. ASSISTANT (seq 584, 2027-01-01T03:30:23Z)
+
+### Reasoning
+
+6 subagents launched. Now I work on CommandBox.cs myself. Let me read the raw combined CommandBox file fully. It's 1488 lines. I already have ilspy_out version (1537 lines). The raw combined one is what matters — let me read it. Actually I read the ilspy_out version in full above, which has the same content (with backing fields instead of properties). Let me view the combined raw file to catch differences. Then rewrite the damaged parts directly with edits, or rewrite the entire file cleanly from the decompiled reference.
+
+Given that the ilspy_out version is complete and self-consistent, I can construct a clean CommandBox.cs by editing the combined file section by section. Let me read the combined file in full first.
 
 ### Tool: read (completed)
 
 Input:
 
 ~~~~
-{"limit": 55, "offset": 100, "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"path": "C:\\taming\\combined\\Reception\\UI\\CommandBox.cs"}
 ~~~~
 
 Output:
 
 ~~~~
-Read file C:\dgps4-a34\repo\reports\tasks\par07.md, lines 100-154
-100:   same schema and strict policy. Verified `validate_save_format.py` ->
-101:   `OK ... 20 vectors checked (32193 bytes), pinned spec hashes 11/11 match`,
-102:   `gen_save_vectors.py --check` -> `20 vectors + manifest.json checked, 0 failure(s),
-103:   pinned spec hashes 11/11 match`, `build_save_format_analysis.py --check` -> `OK ...
-104:   80423 bytes sha256 e17cac06...`.
-105: - **PS4 target mismatch:** `src/CMakeLists.txt:28-33,41-52` builds `drunken_goddess`
-106:   from `ps4_app/ps4_entry.cpp` + `dg_ps4_app`; `ps4_entry.cpp:443-476` constructs
-107:   `dg::ps4app::RuntimeEngine`. `dg_ps4_app` does not link `dg_runtime_app`;
-108:   `git grep` finds
-109:   **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`
-110:   (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through
-111:   legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`).
-112: - Legacy DGRS schema (`src/save/include/dg/save/gameplay.hpp`,
-113:   `game_user_settings.hpp`) differs field-by-field from the original:
-114:   - `ProfileSave` uses string ID vectors/maps (`std::vector<std::string>`,
-115:     `std::map<std::string,int>`) instead of Array<Int>/Map<Int,Int>/Array<Name>;
-116:     `last_saved_time` is a string vs DateTime u64; `run_alcohol_consumed` is double
-117:     vs Int; `player_level` default 0 vs 1; `game_level` default 0 vs 1.
-118:   - Missing in legacy `ProfileSave` (or moved): `Challenge*` fields
-119:     (`ChallengeMaxStartedInternalLevel`/`ChallengeBattleRound`/
-120:     `bChallengeBattleUsesLevel4`/`ChallengeBGMGameLevel` live in `ChallengeSave`),
-121:     `AlcoholMax`, `PersistentAlcoholMaxBonus`, `LP`, `InitialActiveTrickCount`,
-122:     `Difficulty` enum; legacy adds `game_level`, `level_win_count`,
-123:     `skill_item_ranks`, `seen_skill_ranks`, `has_won_against_fam`,
-124:     `bar_drink_bonus_pending`, `fam_room_morning_talk_pending`, `fam_in_room`.
-125:   - `SearchState` legacy has 14-ish fields incl. `lock_drink` and
-126:     `reset_glass_location`, uses double alcohol, `win=false` default (original CDO
-127:     default true), and `RabbitAssignment` stores `face_down` while original is
-128:     `bFound` (`BCS_SearchSavedRabbitAssignment`).
-129:   - `SystemSave` legacy has `language`, `no_language_select`, `boot_flow_played`,
-130:     `last_window_title` (hypothesized) instead of original `SaveDataVersion` +
-131:     `CultureName`.
-132:   - Legacy `GameUserSettings` has ~40 fields with guessed defaults/ranges
-133:     (`look_sensitivity_mouse=1.0` double vs original Int 3; `search_field_of_view=90.0`
-134:     vs Int 80; `bacchus_defaults_applied=false` vs true; `move_key_preset=0` vs
-135:     Name "WASD"; `borderless_render_resolution="1920x1080"` vs IntPoint `(0,0)`;
-136:     `dialogue_text_speed_scale` double; extra guessed engine/display fields), stored
-137:     in DGRS `config/settings.sav`, not `GameUserSettings.ini`.
-138:   - Paths: legacy DGRS writes `<root>/save/profile.sav`, `challenge.sav`,
-139:     `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4 root
-140:     resolves `/data/<app>/save` (`app_name="DrunkenGoddessReflux"`) so
-141:     `/data/DrunkenGoddessReflux/save/profile.sav` etc., while the recovered BCS
-142:     layout uses `/data/DrunkenGoddessReflux/{GameData,SystemData,ChallengeData}.sav`
-143:     + `GameUserSettings.ini`.
-144: - Minor host path detail: C++ `valid_slot` (`bcs_paths.cpp:39-46`) rejects
-145:   empty/`.`/`..`/`/`/`\`/`:`/NUL but not trailing dots/spaces, while Python
-146:   `slot_path` rejects trailing `.`/space; doc claim of trailing rejection only
-147:   holds for Python.
-148: 
-149: ### P07-B — Round-trip and progression scenario tests
-150: 
-151: Host recovered BCS codec (candidate `2c594d42`):
-152: - `python -m unittest tests.gameplay.test_bcs_save_codec` -> `Ran 73 tests in 0.105s OK`.
-153: - `dg_save_bcs_tests.exe` (ctest #22 host, #23 ps4s
-... [truncated 171 chars]
+Read file C:\taming\combined\Reception\UI\CommandBox.cs, lines 1-1488
+1: using System;
+2: using System.Collections;
+3: using System.Collections.Generic;
+4: using System.Diagnostics;
+5: using System.Runtime.CompilerServices;
+6: using Cpp2ILInjected;
+7: using Reception.Controllers;
+8: using Reception.Data;
+9: using UnityEngine;
+10: using UnityEngine.UI;
+11: using Debug = UnityEngine.Debug;
+12: 
+13: namespace Reception.UI
+14: {
+15: 	public class CommandBox : MonoBehaviour
+16: 	{
+17: 		[CompilerGenerated]
+18: 		private sealed class _003CApplySelectionDeferred_003Ed__22 : IEnumerator<object>, IEnumerator, IDisposable
+19: 		{
+20: 			public int _003C_003E1__state;
+21: 
+22: 			private object _003C_003E2__current;
+23: 
+24: 			public CommandBox _003C_003E4__this;
+25: 
+26: 			object IEnumerator<object>.Current
+27: 			{
+28: 				[DebuggerHidden]
+29: 				get
+30: 				{
+31: 					return _003C_003E2__current;
+32: 				}
+33: 			}
+34: 
+35: 			object IEnumerator.Current
+36: 			{
+37: 				[DebuggerHidden]
+38: 				get
+39: 				{
+40: 					return _003C_003E2__current;
+41: 				}
+42: 			}
+43: 
+44: 			[DebuggerHidden]
+45: 			public _003CApplySelectionDeferred_003Ed__22(int _003C_003E1__state)
+46: 			{
+47: 				((IDisposable)this).Dispose();
+48: 				this._003C_003E1__state = _003C_003E1__state;
+49: 			}
+50: 
+51: 			[DebuggerHidden]
+52: 			void IDisposable.Dispose()
+53: 			{
+54: 			}
+55: 
+56: 			private bool MoveNext()
+57: 			{
+58: 				//IL_0031: Expected I4, but got I8
+59: 				//IL_007a: Expected I4, but got I8
+60: 				//IL_00bd: Expected I4, but got Obj
+61: 				if (_003C_003E1__state == 0)
+62: 				{
+63: 					_003C_003E1__state = -1;
+64: 					_003C_003E2__current = null;
+65: 					_003C_003E1__state = 1;
+66: 					return true;
+67: 				}
+68: 				if (_003C_003E1__state == 1)
+69: 				{
+70: 					_003C_003E1__state = -1;
+71: 					if ((object)_003C_003E4__this == null)
+72: 					{
+73: 						NullReferenceException ex = new NullReferenceException();
+74: 						return (byte)(int)ex != 0;
+75: 					}
+76: 					_003C_003E4__this.ApplySelection();
+77: 				}
+78: 				return false;
+79: 			}
+80: 
+81: 			bool IEnumerator.MoveNext()
+82: 			{
+83: 				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+84: 				return this.MoveNext();
+85: 			}
+86: 
+87: 			[DebuggerHidden]
+88: 			void IEnumerator.Reset()
+89: 			{
+90: 				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+91: 				NotSupportedException ex = new NotSupportedException();
+92: 				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C750");
+93: 				throw ex;
+94: 			}
+95: 		}
+96: 
+97: 		[Header("Setup")]
+98: 		public RectTransform buttonContainer;
+99: 
+100: 		public GameObject buttonTemplate;
+101: 
+102: 		private List<CommandButton> activeButtons;
+103: 
+104: 		private Stack<MenuDefinition> menuStack;
+105: 
+106: 		private const float DefaultInputLockSeconds = 3f;
+107: 
+108: 		private float inputLockUntil;
+109: 
+110: 		public ScrollRect scrollRect;
+111: 
+112: 		public MenuDefinition CurrentMenu { get; private set; }
+113: 
+114: 		public int SelectedIndex { get; private set; }
+115: 
+116: 		public bool IsInputLocked
+117: 		{
+118: 			get
+119: 			{
+120: 				//IL_0133: Expected I4, but got Obj
+121: 				//IL_00a8: Expected Obj, but got I
+122: 				//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+123: 				//IL_00bd: Expected Obj, but got Unknown
+124: 				float time = Time.time;
+125: 				if (inputLockUntil > time)
+126: 				{
+127: 					return true;
+128: 				}
+129: 				bool flag = SystemLog.Instance != null;
+130: 				if (!flag)
+131: 				{
+132: 					return flag;
+133: 				}
+134: 				SystemLog systemLog = SystemLog.Instance;
+135: 				if ((object)SystemLog.Instance != null)
+136: 				{
+137: 					List<SystemLog.PendingLog> pendingLogs = systemLog.pendingLogs;
+138: 					if (systemLog.pendingLogs != null)
+139: 					{
+140: 						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemL
+... [truncated 46145 chars]
 ~~~~
 
 
-## 33. ASSISTANT (seq 397, 2027-01-01T03:11:38Z)
+## 49. ASSISTANT (seq 594, 2027-01-01T03:30:27Z)
 
 ### Reasoning
 
-Now apply edits exact to this. Replace lines 105-147 block with the combined corrected block. Also replace P07-B section additions. Let me use exact oldString copied from file.
+Now I understand the exact damage. I'll write a clean CommandBox.cs reconstructing all methods with real logic from the raw. Let me check related classes to confirm APIs and names:
+- SystemLog (pendingLogs; IsInputLocked uses pendingLogs count)
+- SfxManager (Instance, PlayBack, PlayConfirm, PlayCursor)
+- CommandExecutor (Instance, TryRunFellatioCompanionRound, ExecuteMisc, ExecuteOrder, ExecuteTouch, ExecuteOutfit, StopOngoingCommand, StopMasturbationPart)
+- MenuDefinition, MenuEntry constructors
+- CommandButton fields (hasAppliedOnce, isSelected, ApplyVisual, SetData, OnClick)
+- OutfitTransitionRules.Transition fields
+- TurnManager (Instance? EndTurn, QuitGame)
+- ReceptionInitializer.WaitSeconds
+- GameState.ChangeArousal
+- ChoiceUI.isActive (needs widening: currently private? check ChoiceUI.cs)
+- Input.GetKeyDown vs GetKeyDownInt — raw uses Input.GetKeyDown(KeyCode) already in combined raw? Yes combined raw has `Input.GetKeyDown(KeyCode.UpArrow)` (ilspy_out showed GetKeyDownInt due to decompile of a different shim maybe; combined is authoritative and compile works).
 
-### Tool: edit (completed)
+Let me inspect these related files to make accurate reconstructions.
+
+### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"newString": "- **PS4 target mismatch:** `src/CMakeLists.txt:28-33,41-52` builds `drunken_goddess`\n  from `ps4_app/ps4_entry.cpp` + `dg_ps4_app`; `ps4_entry.cpp:443-476` constructs\n  `dg::ps4app::RuntimeEngine`. `dg_ps4_app` does not link `dg_runtime_app`;\n  `git grep` finds\n  **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`\n  (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through\n  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`);\n  the recovered BCS objects in `src/save` are unreferenced by any PS4-linked\n  object, and `bcs_paths_for_ps4` has no production caller (helper\n  `par07-agent-24` build-graph audit; confirmed by owner grep). The DGRS\n  container is a 48-byte header (`DGRS` magic, envelope 1, JSON encoding 1,\n  payload length, CRC-32, SHA-256[32]) + UTF-8 JSON; `dgrs.hpp` header states\n  \"DGRS is NOT compatible with any original UE save container\",\n  `gameplay.hpp:12-14`/`game_user_settings.hpp:8` state the payloads are NOT\n  compatible with original saves/settings, and\n  `docs/architecture/save_schema_evidence.md:11-18` calls envelope/types/defaults/layout\n  clean-room choices.", "oldString": "- **PS4 target mismatch:** `src/CMakeLists.txt:28-33,41-52` builds `drunken_goddess`\n  from `ps4_app/ps4_entry.cpp` + `dg_ps4_app`; `ps4_entry.cpp:443-476` constructs\n  `dg::ps4app::RuntimeEngine`. `dg_ps4_app` does not link `dg_runtime_app`;\n  `git grep` finds\n  **zero** BCS/GVAS/`GameData.sav` references under `src/ps4_app`. `RuntimeEngine`\n  (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through\n  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`).", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"command": "cd C:\\taming\\combined; Get-Content Reception\\UI\\SystemLog.cs -ErrorAction SilentlyContinue | Select-Object -First 80; \"=====ChooseUI/ChoiceUI\"; Get-Content Reception\\UI\\ChoiceUI.cs | Select-Object -First 60", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
+using System.Collections.Generic;
+using Reception.Controllers;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Reception.UI
+{
+	public class SystemLog : MonoBehaviour
+	{
+		public struct PendingLog
+		{
+			public int priority;
+
+			public string text;
+		}
+
+		[Header("Setup")]
+		[Tooltip("Parent RectTransform holding the 4 log lines")]
+		public RectTransform logContainer;
+
+		[Tooltip("Prefab/template for a single log line (a child GameObject also works)")]
+		public GameObject entryTemplate;
+
+		[Header("Layout")]
+		private const int MaxEntries = 5;
+
+		public float entryHeight = 50f;
+
+		public float entrySpacing = 4f;
+
+		private List<SystemLogEntry> activeEntries;
+
+		private const float MinLogInterval = 2.5f;
+
+		private const float BusyLogInterval = 1.5f;
+
+		private const float RushLogInterval = 1f;
+
+		public readonly List<PendingLog> pendingLogs;
+
+		private float timeSinceLastShow;
+
+		private bool startLogDone;
+
+		public const string DanaVoiceColor = "#FFA8B0";
+
+		public static SystemLog Instance { get; private set; }
+
+		public static bool HasPendingLogs => Instance != null && Instance.pendingLogs.Count > 0;
+
+		private void Awake()
+		{
+			if (Instance != null && Instance != this)
+			{
+				Destroy(gameObject);
+				return;
+			}
+			Instance = this;
+			if (entryTemplate != null)
+			{
+				entryTemplate.SetActive(value: false);
+			}
+		}
+
+		private void Update()
+		{
+			if (!startLogDone)
+			{
+				startLogDone = true;
+				string text = LangManager.T("game.start");
+				if (!text.StartsWith("["))
+				{
+					Add(text, 2);
+				}
+			}
+			timeSinceLastShow += Time.deltaTime;
+			float interval;
+			if (pendingLogs.Count >= 5)
+			{
+				interval = RushLogInterval;
+=====ChooseUI/ChoiceUI
+using System;
+using System.Collections.Generic;
+using Cpp2ILInjected;
+using DG.Tweening;
+using DG.Tweening.Core;
+using DG.Tweening.Plugins.Options;
+using Reception.Controllers;
+using Reception.Utils;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Reception.UI
+{
+	// Reconstructed from recovered Assembly-CSharp.dll IL (sha256 2B28D301...)
+	// legacy namespace Reception.UI.ChoiceUI; public API surface unchanged.
+	public class ChoiceUI : MonoBehaviour
+	{
+		[Header("Setup")]
+		public RectTransform panel;
+
+		public Text titleText;
+
+		public RectTransform buttonContainer;
+
+		public GameObject buttonTemplate;
+
+		private List<ChoiceButton> activeButtons;
+
+		private int selectedIndex;
+
+		private Action<int> onSelected;
+
+		public bool isActive;
+
+		public static ChoiceUI Instance { get; private set; }
+
+		public bool IsActive => isActive;
+
+		private void Awake()
+		{
+			if (Instance != null && Instance != this)
+			{
+				UnityEngine.Object.Destroy(base.gameObject);
+				return;
+			}
+			Instance = this;
+			if (buttonTemplate != null)
+			{
+				buttonTemplate.SetActive(false);
+			}
+			if (panel != null)
+			{
+				panel.gameObject.SetActive(false);
+			}
+		}
+
+		private void Update()
+		{
+			if (!isActive)
+			{
+
 ~~~~
 
-### Tool: edit (completed)
+### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"newString": "  - Paths: legacy DGRS writes `<root>/save/profile.sav`, `challenge.sav`,\n    `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4\n    `platformDefaultSaveRoot(\"DrunkenGoddessReflux\")` is `/data/DrunkenGoddessReflux/save`\n    (`src/platform/paths_ps4.cpp:85-87`, `app_name=\"DrunkenGoddessReflux\"`), so the\n    default active files land under the **double-`save`** layout\n    `/data/DrunkenGoddessReflux/save/save/{profile,challenge,system}.sav` and\n    `/data/DrunkenGoddessReflux/save/save/slots/slot_<n>.sav` plus\n    `/data/DrunkenGoddessReflux/save/config/{settings,achievements}.sav`\n    (`src/persistence/src/paths.cpp:23-46`; verified by source read and helper\n    `par07-agent-24` PS4-branch probe). The recovered BCS policy\n    (`bcs_paths_for_ps4`, `kPs4BcsSaveRoot=\"/data/DrunkenGoddessReflux\"`) instead\n    uses `/data/DrunkenGoddessReflux/{GameData,SystemData,ChallengeData}.sav`\n    + `/data/DrunkenGoddessReflux/GameUserSettings.ini` (console-PENDING).\n- Host playthrough (`src/playthrough/playthrough.cpp`) is partial even on the BCS\n  path: it writes/reloads `GameData.sav`, `SystemData.sav`, `GameUserSettings.ini`\n  but **never `ChallengeData.sav`** (no `ChallengeData` reference in the file;\n  p12-open-7 class unresolved); it hardcodes `game.difficulty = BcsDifficulty::Normal`\n  (line 1080), rejects clean-room-only `lock_drink`/`reset_glass_location`\n  (lines 1062-1067), and maps `bFound = !face_down` as an explicit hypothesis\n  (line 1180). `dg_playthrough_core` is not linked by `dg_ps4_app`/`drunken_goddess`.\n- Fixture provenance: `python tools\\save\\gen_bcs_fixtures.py --check` ->\n  `14 fixtures (checked), 0 failure(s)` (11 `.sav` + 3 `.ini`; helper\n  `par07-agent-24` reproduces the provenance: 8 `.sav` byte-identical to\n  original-build captures, 3 synthetic `.sav`, 3 synthetic INI documents).\n- Minor host path detail: C++ `valid_slot` (`bcs_paths.cpp:39-46`) rejects\n  empty/`.`/`..`/`/`/`\\`/`:`/NUL but not trailing dots/spaces, while Python\n  `slot_path` rejects trailing `.`/space; doc claim of trailing rejection only\n  holds for Python.", "oldString": "  - Paths: legacy DGRS writes `<root>/save/profile.sav`, `challenge.sav`,\n    `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4 root\n    resolves `/data/<app>/save` (`app_name=\"DrunkenGoddessReflux\"`) so\n    `/data/DrunkenGoddessReflux/save/profile.sav` etc., while the recovered BCS\n    layout uses `/data/DrunkenGoddessReflux/{GameData,SystemData,ChallengeData}.sav`\n    + `GameUserSettings.ini`.\n- Minor host path detail: C++ `valid_slot` (`bcs_paths.cpp:39-46`) rejects\n  empty/`.`/`..`/`/`/`\\`/`:`/NUL but not trailing dots/spaces, while Python\n  `slot_path` rejects trailing `.`/space; doc claim of trailing rejection only\n  holds for Python.", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"command": "cd C:\\taming\\combined; \"===OutfitTransitionRules\"; Get-Content OutfitTransitionRules.cs -ErrorAction SilentlyContinue | Select-Object -First 80; \"===MenuEntry/MenuDefinition\"; Select-String -Path Reception\\Data\\*.cs -Pattern \"class MenuEntry|class MenuDefinition\" -Context 0,30 | Select-Object -First 2 | ForEach-Object { $_.Line; $_.Context.PostContext }", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
+===OutfitTransitionRules
+===MenuEntry/MenuDefinition
+	public class MenuDefinition
+	{
+		public string menuId;
+
+		public List<MenuEntry> entries;
+
+		public MenuDefinition(string menuId)
+		{
+			List<MenuEntry> list = new List<MenuEntry>();
+			entries = list;
+			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @1803F2F90");
+			this.menuId = menuId;
+		}
+	}
+}
+	public class MenuEntry
+	{
+		public string id;
+
+		public string labelKey;
+
+		public int costSeconds;
+
+		public MenuEntry(string id, string labelKey, int costSeconds)
+		{
+			this.id = id;
+			this.labelKey = labelKey;
+			this.costSeconds = costSeconds;
+		}
+	}
+}
+
 ~~~~
 
-### Tool: edit (completed)
+### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"newString": "- Independent helper `par07-agent-37` (`reports/helpers/par07-agent-37.md`,\n  branch `agent-37/help-par07` @ `d489fd28`) built the pinned candidate and ran\n  its own C++ driver linked against pinned `libdg_save.a` -> **51 checks, 0\n  failures**:\n  - Default fixture `bcs_savegame_default.sav` 1763 B (`f447f99c...`) loads with\n    recovered defaults (`GameLevel=1`, `ChallengeMaxStartedInternalLevel=1`,\n    `PlayerLevel=1`, `Difficulty=Normal`, `SearchState.win=true`,\n    `bInProgress=false`, `LastSavedTime=0`, `SaveDataVersion=0`), zero wire\n    properties, load->save byte-exact. Partial object emits fields in schema\n    order with defaults omitted (`GameLevel,bHasSeenLevelHelp,Coins` -> 1893 B\n    `4ef2ae38...`).\n  - **All-46-field progression scenario** (every `BCS_SaveGame` property\n    non-default, deliberately unsorted arrays/maps `{4,1,3,2}`, `{TipB,TipA}`,\n    `{KEY_B,KEY_A}`, `{3:5,1:2,2:4}`, SearchState all 12 fields non-default,\n    `bWin=false`, 2 soul + 2 rabbit assignments): saved 6347 B sha256\n    `b7a5974406f71db2edb6a0f0769acae36d954aa6ab18260d6cdfdfffdcdc18e7`,\n    wire list = all 46 schema properties in schema order, reload equals input,\n    second save byte-identical, independent Python typed codec reports the same\n    values and re-serializes byte-exact.\n  - `bcs_savegame_unknown_field.sav` load->save byte-exact; after editing\n    `Coins=77` wire order is `Coins,FutureFlag` (1843 B\n    `acbde1a0...`), unknown property survives reload; Python round-trip exact.\n  - SystemData `bcs_system_culture.sav` unchanged 1869 B `d007c2b8...`;\n    edited `ja-JP` reloads equal (1869 B `2e6159ef...`). INI layout fixture\n    1386 B parses, untouched apply byte-exact, 11 inherited `UGameUserSettings`\n    keys reported as `unknown_keys`, fresh defaults emit exactly 16 observed\n    keys 464 B `e57b3c0a...` (same as playthrough settings).\n  - `bcs_savegame_file_version4.sav` refused by C++ `parse_gvas` with\n    `UnsupportedVersion`; Python strict refuses, Python tolerant\n    (`LoadPolicy(strict=False)`) accepts FileVersion=4 and re-serializes 1763 B;\n    `bcs_savegame_future_data_version.sav` (SaveDataVersion=4) refused.\n- **Host runtime progression gap (helper `par07-agent-37`):** `src/runtime/runtime_app.cpp`\n  uses `BcsBootSaveStore` for `SystemData.sav` + `load_bcs_settings`/`save_bcs_settings`\n  for the INI, but `src/runtime/bcs_runtime.cpp` `BcsBootSaveStore::load` only\n  records `game_data_present_`/`challenge_data_present_` existence and `save()`\n  writes only `SystemData.sav`; it never loads or saves the `BCS_SaveGame` profile.\n  Only `dg_playthrough` writes/reads `GameData.sav` directly.\n- Host p20 round-trip scope is partial: the save/load stage verifies GameData,\n  SystemData and INI only; `ChallengeData.sav` is never written or reloaded (see\n  P07-A), `Difficulty` is hardcoded Normal, `SystemData.CultureName` hardcoded\n  `en-US`, `LastSavedTime=0` pinned for determinism, and only 8 non-default\n  top-level `BCS_SaveGame` properties are written in this scenario (other\n  recovered progression fields remain defaults; codec exercises all 46).\n- **PS4 target round-trip is a different format:** `dg_persistence_tests.exe` ->", "oldString": "- **PS4 target round-trip is a different format:** `dg_persistence_tests.exe` ->", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
+{"command": "cd C:\\taming\\combined; \"===CommandButton\"; Get-Content Reception\\UI\\CommandButton.cs | Select-Object -First 80; \"===TurnManager\"; Select-String -Path *.cs,Reception\\**\\*.cs -Pattern \"class TurnManager\" -List | Select-Object Path; \"===SfxManager\"; Get-Content SfxManager.cs -ErrorAction SilentlyContinue | Select-Object -First 50", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
+===CommandButton
+using System;
+using DG.Tweening;
+using DG.Tweening.Core;
+using DG.Tweening.Plugins.Options;
+using Reception.Controllers;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Reception.UI
+{
+	public class CommandButton : MonoBehaviour
+	{
+		[Header("Visual Components")]
+		public Image background;
+
+		public Text labelText;
+
+		public Text costText;
+
+		public GameObject arrowIndicator;
+
+		[Header("Selection Style")]
+		public Color normalBgColor;
+
+		public Color selectedBgColor;
+
+		[Tooltip("Button content wrapper - only this moves right when selected. No movement if unassigned")]
+		public RectTransform contentRoot;
+
+		public float selectedShiftX;
+
+		public float shiftDuration;
+
+		public Action OnClick;
+
+		private RectTransform rt;
+
+		private Vector2 baseAnchoredPos;
+
+		public bool isSelected;
+
+		private Tween shiftTween;
+
+		private Tween colorTween;
+
+		public bool hasAppliedOnce;
+
+		public string LabelKey { get; private set; }
+
+		public int CostSeconds { get; private set; }
+
+		public bool IsContinuous { get; private set; }
+
+		private void Awake()
+		{
+			RectTransform component = GetComponent<RectTransform>();
+			rt = component;
+		}
+
+		private void OnEnable()
+		{
+			RefreshLabels();
+			TrySubscribeLanguageEvent();
+		}
+
+		private void OnDisable()
+		{
+			if (LangManager.Instance != null)
+			{
+				Action value = RefreshLabels;
+				LangManager.Instance.OnLanguageChanged -= value;
+			}
+		}
+
+		private void Start()
+		{
+			RefreshLabels();
+			TrySubscribeLanguageEvent();
+		}
+
+===TurnManager
+
+Path
+----
+C:\taming\combined\Reception\Controllers\TurnManager.cs
+C:\taming\combined\Reception\Utils\TurnManagerDebugUI.cs
+===SfxManager
+
+
+Exit code: 1
 ~~~~
 
 
-## 34. ASSISTANT (seq 415, 2027-01-01T03:11:48Z)
+## 50. ASSISTANT (seq 612, 2027-01-01T03:30:38Z)
 
 ### Reasoning
 
-Now P07-C additions. Let me insert after the "Root cause of the GameData delta" bullet or after the "Original comparison" paragraph. Better to append a consolidated helper paragraph after "Root cause..." bullet and update "Fix not applied..." with helper gates. Let me add new paragraph after the root-cause paragraph ending with "stale in the committed golden/docs." and before "- Original comparison:". Use exact text.
+Let me find OutfitTransitionRules, SfxManager, TurnManager and the relevant members.
 
-Also add helper a44 stale pins list and residual caveat. Let me insert before "- Original comparison:" or after the original comparison paragraph. Use exact snippet:
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\taming\\combined; Get-ChildItem -Recurse -Filter *.cs | Where-Object { $_.Name -match \"SfxManager|OutfitTransition|TurnManager|PlayerActionSequencer|CommandExecutor|ReceptionInitializer|MenuRegistry|LangManager\" } | Select-Object FullName,Length", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+
+FullName                                                          Length
+--------                                                          ------
+C:\taming\combined\Reception\Controllers\CommandExecutor.cs       528478
+C:\taming\combined\Reception\Controllers\LangManager.cs             3514
+C:\taming\combined\Reception\Controllers\MenuRegistry.cs            3910
+C:\taming\combined\Reception\Controllers\OutfitTransitionRules.cs   2277
+C:\taming\combined\Reception\Controllers\PlayerActionSequencer.cs  70323
+C:\taming\combined\Reception\Controllers\ReceptionInitializer.cs    5224
+C:\taming\combined\Reception\Controllers\SfxManager.cs              1292
+C:\taming\combined\Reception\Controllers\TurnManager.cs             4651
+C:\taming\combined\Reception\Utils\ReceptionSfxManager.cs          12293
+C:\taming\combined\Reception\Utils\TurnManagerDebugUI.cs            5518
+
+
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\taming\\combined; Select-String -Path (Get-ChildItem -Recurse -Filter *.cs) -Pattern \"class OutfitTransitionRules|class Transition|class SfxManager|public static SfxManager Instance|public void PlayConfirm|class TurnManager|public static TurnManager Instance|WaitSeconds|class ReceptionInitializer\" | Select-Object -First 25 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+ActionOrderManager.cs:248: float num = (float)leftoverActionCount * actionOrderManager.rejectWaitSecondsPerAction;
+ActionOrderManager.cs:1174: private float rejectWaitSecondsPerAction;
+ActionOrderManager.cs:4007: rejectWaitSecondsPerAction = 1.5f;
+OutfitTransitionRules.cs:7: public static class OutfitTransitionRules
+OutfitTransitionRules.cs:9: public class Transition
+ReceptionInitializer.cs:8: public class ReceptionInitializer : MonoBehaviour
+ReceptionInitializer.cs:100: public static int WaitSeconds(float totalSeconds)
+SfxManager.cs:6: public class SfxManager : MonoBehaviour
+SfxManager.cs:18: public static SfxManager Instance { get; private set; }
+SfxManager.cs:56: public void PlayConfirm()
+TurnManager.cs:7: public class TurnManager : MonoBehaviour
+TurnManager.cs:12: public static TurnManager Instance { get; private set; }
+CommandBox.cs:1038: int num5 = ReceptionInitializer.WaitSeconds(gameState2.totalTimeSeconds);
+TurnManagerDebugUI.cs:9: public class TurnManagerDebugUI : MonoBehaviour
+
+~~~~
+
+
+## 51. ASSISTANT (seq 626, 2027-01-01T03:30:57Z)
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\taming\\combined; Get-Content Reception\\Controllers\\OutfitTransitionRules.cs; \"=====SfxManager\"; Get-Content Reception\\Controllers\\SfxManager.cs; \"=====TurnManager\"; Get-Content Reception\\Controllers\\TurnManager.cs | Select-Object -First 80", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+using System;
+using System.Collections.Generic;
+using Reception.Data;
+
+namespace Reception.Controllers
+{
+	public static class OutfitTransitionRules
+	{
+		public class Transition
+		{
+			public OutfitState target;
+
+			public string commandLabelKey;
+
+			public string commandIdSuffix;
+
+			public Transition(OutfitState target, string labelKey, string idSuffix)
+			{
+				this.target = target;
+				commandLabelKey = labelKey;
+				commandIdSuffix = idSuffix;
+			}
+		}
+
+		public static List<Transition> GetPossibleTransitions(DanaPose pose, OutfitState current)
+		{
+			List<Transition> list = new List<Transition>();
+			if (current == OutfitState.Off)
+			{
+				list.Add(new Transition(OutfitState.Top0Bot0, "outfit.put_on", "put_on"));
+				return list;
+			}
+			if (current == OutfitState.Top0Bot0)
+			{
+				list.Add(new Transition(OutfitState.Off, "outfit.full_off", "full_off"));
+			}
+			(int top, int bottom) tuple = OutfitHelper.ToIndices(current);
+			int num = tuple.bottom;
+			int top2 = tuple.top;
+			if (tuple != (-1, -1))
+			{
+				bool flag = pose <= DanaPose.B || pose == DanaPose.C1;
+				bool flag3 = pose == DanaPose.C1 || pose == DanaPose.B2;
+				int maxBottom = (flag3 ? 1 : 2);
+				if (num < maxBottom)
+				{
+					OutfitState target = OutfitHelper.FromIndices(top2, num + 1);
+					list.Add(new Transition(target, "outfit.bot_put_on", "bot_put_on"));
+				}
+				if (num > 0)
+				{
+					OutfitState target2 = OutfitHelper.FromIndices(top2, num - 1);
+					if (!flag3 && num != 1)
+					{
+						list.Add(new Transition(target2, "outfit.bot_off_slight", "bot_off_slight"));
+					}
+					else
+					{
+						list.Add(new Transition(target2, "outfit.bot_off_full", "bot_off_full"));
+					}
+				}
+				if (flag)
+				{
+					if (top2 == 1)
+					{
+						OutfitState target3 = OutfitHelper.FromIndices(0, num);
+						list.Add(new Transition(target3, "outfit.top_off", "top_off"));
+					}
+					else if (top2 == 0)
+					{
+						OutfitState target4 = OutfitHelper.FromIndices(1, num);
+						list.Add(new Transition(target4, "outfit.top_put_on", "top_put_on"));
+					}
+				}
+			}
+			return list;
+		}
+
+		public static bool CanChangeBottom(DanaPose pose)
+		{
+			return true;
+		}
+
+		public static bool CanChangeTop(DanaPose pose)
+		{
+			return pose <= DanaPose.B || pose == DanaPose.C1;
+		}
+	}
+}
+=====SfxManager
+using Cpp2ILInjected;
+using UnityEngine;
+
+namespace Reception.Controllers
+{
+	public class SfxManager : MonoBehaviour
+	{
+		[Header("Audio Source")]
+		public AudioSource source;
+
+		[Header("Clips")]
+		public AudioClip cursorMove;
+
+		public AudioClip confirm;
+
+		public AudioClip back;
+
+		public static SfxManager Instance { get; private set; }
+
+		private void Awake()
+		{
+			if (Instance != null && Instance != this)
+			{
+				GameObject obj = gameObject;
+				Object.Destroy(obj);
+				return;
+			}
+			Instance = this;
+			if (source == null)
+			{
+				AudioSource component = GetComponent<AudioSource>();
+				source = component;
+			}
+			if (source != null)
+			{
+				float volume = PlayerPrefs.GetFloat("SE", 0.5f);
+				source.volume = volume;
+			}
+		}
+
+		public void SetVolume(float v)
+		{
+			if (source != null)
+			{
+				source.volume = v;
+			}
+			PlayerPrefs.SetFloat("SE", v);
+			PlayerPrefs.Save();
+		}
+
+		public void PlayCursor()
+		{
+			Cpp2ILHelpers.NoteDecompilerIssue("Invalid instruction: 2 Invalid \"Jump target not found in method: 0x180486E30\"");
+		}
+
+		public void PlayConfirm()
+		{
+			Play(confirm);
+		}
+
+		public void PlayBack()
+		{
+			Play(back);
+		}
+
+		private void Play(AudioClip clip)
+		{
+			if (source != null && clip != null)
+			{
+				source.PlayOneShot(clip);
+			}
+		}
+	}
+}
+=====TurnManager
+using System;
+using Reception.Data;
+using UnityEngine;
+
+namespace Reception.Controllers
+{
+	public class TurnManager : MonoBehaviour
+	{
+		[SerializeField]
+		private FadeInOut fadeInOut;
+
+		public static TurnManager Instance
+... [truncated 1414 chars]
+~~~~
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\taming\\combined; Select-String -Path Reception\\Controllers\\CommandExecutor.cs -Pattern \"public (Reaction|void|bool) (TryRunFellatioCompanionRound|ExecuteMisc|ExecuteOrder|ExecuteTouch|ExecuteOutfit|StopOngoingCommand|StopMasturbationPart)\" | ForEach-Object { $_.Line.Trim() }; \"===GameState\"; Select-String -Path (Get-ChildItem -Recurse -Filter *.cs) -Pattern \"public void ChangeArousal|public float arousal|public bool isAfterOrgasm|public int currentMasturbation|public bool isBlowjobInProgress|class GameState\\b|ongoingCommandId|public bool isAssShaking|public bool isInSex|public bool isOrgasming|isAfterOrgasm\" | Select-Object -First 20 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+public Reaction ExecuteOutfit(string commandId, OutfitState targetState)
+public Reaction ExecuteOrder(string commandId)
+public void ExecuteOrder_PushOut(string commandId)
+public void ExecuteOrder_AnalClench()
+public void StopOngoingCommand()
+public void ExecuteOrder_Masturbation(string commandId)
+public void StopMasturbationPart(string stopCommandId)
+public void ExecuteOrder_AssShake()
+public void ExecuteOrder_SnapOut()
+public void ExecuteOrder_ParadeRest()
+public void ExecuteOrder_ParadeRestStop()
+public void ExecuteOrder_MaintainPose()
+public void ExecuteOrder_FellatioAccept()
+public void TryRunFellatioCompanionRound(string commandId)
+public void ExecuteOrder_FellatioContinue()
+public void ExecuteOrder_FellatioStop()
+public void ExecuteMisc(string commandId)
+===GameState
+MassageLevelEffects.cs:13: public float arousal;
+MassageState.cs:16: public float arousal;
+SleepCutAction.cs:13: public float arousal;
+SRouteMassage.cs:44: public float arousalAtStart;
+CommandExecutor.cs:1429: if (!gameState.isOrgasming && !gameState.isAfterOrgasm)
+CommandExecutor.cs:4432: gameState16.isAfterOrgasm = true;
+CommandExecutor.cs:7805: if (!gameState2.isAfterOrgasm && gameState2.isDisturbed)
+CommandExecutor.cs:9887: if (gameStateManager.State != null && (gameState.isAfterOrgasm || gameState.vibeMeltdown))
+CommandExecutor.cs:10169: if ((gameState.currentDanaPose == DanaPose.A || gameState.currentDanaPose == DanaPose.A1 || gameState.currentDanaPose == DanaPose.B) && !gameState.isWorkFocused && !gameState.isInSex && !gameState.isInBlowjob && gameState.currentMasturbation <= MasturbationType.None && !gameState.isAssShaking && !gameState.isAfterOrgasm && !gameState.isOrgasming)
+CommandExecutor.cs:10836: if (!string.IsNullOrEmpty(gameState.ongoingCommandId) || gameState.isInSex || gameState.isAssShaking || gameState.currentMasturbation > MasturbationType.None || gameState.isInBlowjob || gameState.isBlowjobInProgress || gameState.isOrgasming || gameState.isAfterOrgasm || gameState.vibeMeltdown || gameState.isDisturbed || gameState.fingerInserted)
+CommandExecutor.cs:15131: if (gameState.isOrgasming || gameState.isAfterOrgasm)
+CommandExecutor.cs:17047: if (gameStateManager.State != null && !(100f > gameState.orgasm) && !gameState.isOrgasming && !gameState.isAfterOrgasm)
+CommandExecutor.cs:17096: state.isAfterOrgasm = false;
+CommandExecutor.cs:17547: if (guests[obj2] == null || guestGameState.actionState != GuestActionState.MyDick || gameState.isInBlowjob || gameState.isBlowjobInProgress || gameState.isOrgasming || gameState.isAfterOrgasm)
+CommandExecutor.cs:17704: if (gameStateManager.State == null || !gameState.isInBlowjob || gameState.isBlowjobInProgress || gameState.isOrgasming || gameState.isAfterOrgasm || !(commandId != "order.fellatio_stop") || !(commandId != "order.fellatio_continue"))
+DanaArmSelector.cs:41: if (!state.isAfterOrgasm)
+DanaBikuBlink.cs:41: if (gameState.isAfterOrgasm == flag && gameState.vibeMeltdown == flag)
+DanaController.cs:832: if (!gameState.isAfterOrgasm)
+DanaController.cs:1025: if (gameStateManager.State != null && (gameState.isAfterOrgasm || gameState.vibeMeltdown))
+DanaController.cs:1100: if (!gameState.isAfterOrgasm)
+
+~~~~
+
+
+## 52. ASSISTANT (seq 638, 2027-01-01T03:31:04Z)
+
+### Reasoning
+
+Now let me check CommandExecutor for how it's referenced as singleton and methods; `CommandExecutor.Instance` property. Also SystemLog.pendingLogs.Count. Check IsInputLocked semantics:
+
 ```
-  and GameData bytes are stale in the committed golden/docs.
-- Original comparison: fresh default-like values (`GameLevel=1`,
+public bool IsInputLocked {
+  get {
+    float time = Time.time;
+    if (inputLockUntil > time) return true;
+    bool flag = SystemLog.Instance != null;
+    if (!flag) return flag;   // false
+    SystemLog systemLog = SystemLog.Instance;
+    if ((object)SystemLog.Instance != null) {
+        List<PendingLog> pendingLogs = systemLog.pendingLogs;
+        if (systemLog.pendingLogs != null) {
+            // unmanaged memory load [v161 @ rax_v11 (List<PendingLog>)+18] — offset 0x18 in List<T> is _size!
+            ... returns flag6 & flag5 where likely `pendingLogs.Count > 0`...
+        }
+    }
+    NullReferenceException ...
 ```
-Insert between.
 
-### Tool: edit (error)
-
-Input:
-
-~~~~
-{"newString": "  and GameData bytes are stale in the committed golden/docs.\n- Independent helper `par07-agent-44` (`reports/helpers/par07-agent-44.md`,\n  branch `agent-44/help-par07` @ `e269c72e`) reproduced everything on\n  `a520f1f1` (no p20/save/gameplay diff vs `2c594d42`) with `ctest` **198/198\n  passed** (34.81 s): fresh runs deterministic 733 rec / 99,258 B / `47417b66...`\n  (`p20_trace_tool.py determinism` PASS), old pre-merge commit\n  `48388701` rebuilt -> 732 rec / 99,102 B / `8b579471...` + 5752 B `7a3a1ba2...`\n  byte-identical to committed golden. **Byte-exact cross-swap proof** using\n  `tools/gameplay/bcs_save_codec.py`: old GVAS with only\n  `SearchState.SoulAssignments` replaced by the fresh 3-list serializes to 4623 B\n  `7d65aa32...`; fresh GVAS with only the old 12-list serializes to 5752 B\n  `7a3a1ba2...`. Old 12 entries came from the removed pre-p16 host-only builder\n  (5 fixed specials + 7 shuffled plain spots); fresh 3 entries\n  (`PaintingRight->SOULS_UNIQUE_GREED01`, `PaintingLeft->SOULS_UNIQUE_PRIDE01`,\n  `Armor->SOULS_UNIQUE_CHARITY01`) are exactly `native_draw_search_assignments` /\n  original `DrawSearchAssignments 0x144e2c080` default-state output with CDO\n  `SoulDropCount=3`, `UniqueSoulDrawRate=80`, `SoulSpotCandidates={8,7,3,9}`\n  (original-exe probes re-run on this RDP: `p16_agent28_search_provenance_probe.py\n  --check` **81/81 checks, failed=0 rc0**; `p16_agent39_level_data_probe.py\n  --check` **122/122 checks, all_ok rc0**). Other trace deltas: inserted\n  `level_runtime` event at fresh line 140 (`level=1 round=1 fam_alcohol_max=6\n  round_cost_base=10 hard=false`, tick 2571) shifts later lines +1; 6 `Fam` drink\n  denominators `/14 -> /6` at ticks 2575, 2580, 2585, 2590, 2596, 2601 match\n  cooked `DA_GameLevel_01` round-1 `FamAlcoholMax=6`, `GetRoundCostBase=10`\n  (`analysis/gameplay/extracted/data/game_levels.json` sha256 `d832d43a...`,\n  `p87_agent39_level_cost_native.json` 875 vectors / 0 mismatches); old `/14`\n  was removed host hardcode. `analysis/parity/p20_trace_golden.json` proposed\n  regeneration (2,595 B sha256 `75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574`,\n  same as agent-12 P06-A) passes `check-golden`; committed golden fails rc=1 (6\n  mismatches); `p20_agent47_scoring_flow_audit.py --trace <fresh>` FAIL 77/79\n  (`session.entries 559 vs 560`, hash `9b591e95... vs be9a6e1aeb039f74`);\n  `p20_agent35_acceptance_audit.py` hard checks 19/20 (only\n  `deliverables.reference_trace_and_golden` fails, 8 gaps); `p20_agent9_host_integration_check.py`\n  PASS 10/10. Stale pins to refresh: `analysis/parity/p20_full_playthrough.trace.jsonl`,\n  `analysis/parity/p20_trace_golden.json`, `docs/parity_playthrough.md`,\n  `analysis/parity/p20_agent21_reference_flow_evidence.json`,\n  `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`,\n  `analysis/parity/p20_agent{31,35,47,9}_*.json`, `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md`\n  P93-11 and p93/p95 report pins, plus the hard-coded `'559-entry'` literal at\n  `src/playthrough/playthrough.cpp:1449` reported by P06-B.\n- Residual caveat flagged by helper `par07-agent-44` (pre-existing, not the delta\n  cause): `SearchRuntime` generates assignments in its constructor and\n  `SearchRuntime::start_search_from_lose()` only sets `state.last_result=Lose`\n  without calling `regenerate_assignments()`, so saved assignments use the\n  normal-pool draw (`param3=1`) rather than a fresh `ByLose` (`param3=0`) draw;\n  needs r18/p16 owner review for strict original Lose-start sequencing.\n- Original comparison: fresh default-like values (`GameLevel=1`,", "oldString": "  and GameData bytes are stale in the committed golden/docs.\n- Original comparison: fresh default-like values (`GameLevel=1`,", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Error: {"message": "Could not find oldString in C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md. It must match exactly, including whitespace and indentation.\n\nThe closest lines in the file:\n315: - Original comparison: fresh default-like values (`GameLevel=1`,", "type": "tool.execution"}
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "  - This is clean-room DGRS behavior, not original GVAS behavior: it never reads\n    original `GameData.sav`/`SystemData.sav`/`GameUserSettings.ini`; original GVAS\n    files on PS4 would be ignored (only legacy `settings.json`/slots JSON are\n    migration inputs). Corrupt/quarantine/backup semantics are port-specific,\n    unproven for the original. Note the PS4 path layout has the double-`save`\n    layer: active root is `/data/DrunkenGoddessReflux/save`, so default stores\n    land at `/data/DrunkenGoddessReflux/save/save/{profile,system,challenge}.sav`\n    and `/data/DrunkenGoddessReflux/save/config/{settings,achievements}.sav`,\n    whereas recovered BCS policy expects `/data/DrunkenGoddessReflux/GameData.sav`\n    etc. (see P07-A).", "oldString": "  - This is clean-room DGRS behavior, not original GVAS behavior: it never reads\n    original `GameData.sav`/`SystemData.sav`/`GameUserSettings.ini`; original GVAS\n    files on PS4 would be ignored (only legacy `settings.json`/slots JSON are\n    migration inputs). Corrupt/quarantine/backup semantics are port-specific,\n    unproven for the original.", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-
-## 35. ASSISTANT (seq 429, 2027-01-01T03:11:55Z)
-
-### Reasoning
-
-First edit failed; line before "- Original comparison" is likely "- Original comparison..." preceded by blank line or no 2-space indent? Read around lines 305-320.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 24, "offset": 298, "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a34\repo\reports\tasks\par07.md, lines 298-321
-298:   (`records 732 -> 733`, `body_records 730 -> 731`) and trace line 140.
-299: - Root cause of the GameData delta: candidate p95 merged recovered p16 native search
-300:   placement (`src/gameplay/search_native_placement.{h,cpp}`, `build_soul_assignments`
-301:   in `search_runtime.cpp` calling `place_catalog_souls`/`make_recovered_draw_context`;
-302:   commits `7c03296a`, `cfd1a523`, merged via `ed674676`/`3230ea62`/`5cd12da0`).
-303:   `docs/gameplay/search_runtime.md` §"Soul assignment placement" documents recovered
-304:   default state = 3 drawn Unique assignments, WallMirror/ToiletMirror empty.
-305:   Decoded old vs fresh GameData (`python work\diff_gamedata.py`): **7 diff lines,
-306:   0 non-`SoulAssignments` lines** — `LEN SearchState.fields.SoulAssignments 12 -> 3`;
-307:   old had WallMirror GOLD01/SILVER01, ToiletMirror ICE01..03, Gramophone Pride03,
-308:   GramophoneBox Order01, PaintingRight Lust03, PaintingLeft Gluttony02, Armor Envy01,
-309:   CounterShelf Greed04, FamWallet Envy03; fresh has PaintingRight
-310:   `SOULS_UNIQUE_GREED01`, PaintingLeft `SOULS_UNIQUE_PRIDE01`, Armor
-311:   `SOULS_UNIQUE_CHARITY01`. Every other field incl. `RabbitSpotName=RabbitBarTable`
-312:   and `RabbitAssignments` is identical; the 1129-byte delta (5752 -> 4623) is
-313:   entirely explained by `SoulAssignments` 12 -> 3. Both the line shift (+1 record)
-314:   and the GameData bytes are stale in the committed golden/docs.
-315: - Original comparison: fresh default-like values (`GameLevel=1`,
-316:   `ChallengeMaxStartedInternalLevel=1`, `PlayerLevel=1`) agree with the p73
-317:   `probe33` original default capture evidence (`reports/tasks/p73.md:73`,
-318:   `analysis/gameplay/save_format_recovered.json:2552`). The fresh 3-soul result is
-319:   the recovered native `DrawSearchAssignments` body (`0x144e2c080`) mapped over
-320:   cooked level defaults `3 / 80 / {8,7,3,9}` (`docs/gameplay/search_runtime.md`
-321:   lines 24-72), replacing the legacy host shuffler; whether that placement equals
-[Output truncated. Continue reading with offset: 322]
-~~~~
-
-
-## 36. ASSISTANT (seq 439, 2027-01-01T03:11:57Z)
-
-### Reasoning
-
-It's "- Original comparison" with one leading space? No, line 315 shows "- Original comparison:" at col 0. My oldString had two leading spaces before "and GameData". Actual line 314 starts with two spaces: "  and the GameData bytes..." — I wrote "and GameData" missing "the". Let me redo with correct oldString.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "  and the GameData bytes are stale in the committed golden/docs.\n- Independent helper `par07-agent-44` (`reports/helpers/par07-agent-44.md`,\n  branch `agent-44/help-par07` @ `e269c72e`) reproduced everything on\n  `a520f1f1` (no p20/save/gameplay diff vs `2c594d42`) with `ctest` **198/198\n  passed** (34.81 s): fresh runs deterministic 733 rec / 99,258 B / `47417b66...`\n  (`p20_trace_tool.py determinism` PASS), old pre-merge commit\n  `48388701` rebuilt -> 732 rec / 99,102 B / `8b579471...` + 5752 B `7a3a1ba2...`\n  byte-identical to committed golden. **Byte-exact cross-swap proof** using\n  `tools/gameplay/bcs_save_codec.py`: old GVAS with only\n  `SearchState.SoulAssignments` replaced by the fresh 3-list serializes to 4623 B\n  `7d65aa32...`; fresh GVAS with only the old 12-list serializes to 5752 B\n  `7a3a1ba2...`. Old 12 entries came from the removed pre-p16 host-only builder\n  (5 fixed specials + 7 shuffled plain spots); fresh 3 entries\n  (`PaintingRight->SOULS_UNIQUE_GREED01`, `PaintingLeft->SOULS_UNIQUE_PRIDE01`,\n  `Armor->SOULS_UNIQUE_CHARITY01`) are exactly `native_draw_search_assignments` /\n  original `DrawSearchAssignments 0x144e2c080` default-state output with CDO\n  `SoulDropCount=3`, `UniqueSoulDrawRate=80`, `SoulSpotCandidates={8,7,3,9}`\n  (original-exe probes re-run on this RDP: `p16_agent28_search_provenance_probe.py\n  --check` **81/81 checks, failed=0 rc0**; `p16_agent39_level_data_probe.py\n  --check` **122/122 checks, all_ok rc0**). Other trace deltas: inserted\n  `level_runtime` event at fresh line 140 (`level=1 round=1 fam_alcohol_max=6\n  round_cost_base=10 hard=false`, tick 2571) shifts later lines +1; 6 `Fam` drink\n  denominators `/14 -> /6` at ticks 2575, 2580, 2585, 2590, 2596, 2601 match\n  cooked `DA_GameLevel_01` round-1 `FamAlcoholMax=6`, `GetRoundCostBase=10`\n  (`analysis/gameplay/extracted/data/game_levels.json` sha256 `d832d43a...`,\n  `p87_agent39_level_cost_native.json` 875 vectors / 0 mismatches); old `/14`\n  was removed host hardcode. `analysis/parity/p20_trace_golden.json` proposed\n  regeneration (2,595 B sha256 `75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574`,\n  same as agent-12 P06-A) passes `check-golden`; committed golden fails rc=1 (6\n  mismatches); `p20_agent47_scoring_flow_audit.py --trace <fresh>` FAIL 77/79\n  (`session.entries 559 vs 560`, hash `9b591e95... vs be9a6e1aeb039f74`);\n  `p20_agent35_acceptance_audit.py` hard checks 19/20 (only\n  `deliverables.reference_trace_and_golden` fails, 8 gaps); `p20_agent9_host_integration_check.py`\n  PASS 10/10. Stale pins to refresh: `analysis/parity/p20_full_playthrough.trace.jsonl`,\n  `analysis/parity/p20_trace_golden.json`, `docs/parity_playthrough.md`,\n  `analysis/parity/p20_agent21_reference_flow_evidence.json`,\n  `tools/parity/p20_agent21_reference_flow/run_reference_flow.py`,\n  `analysis/parity/p20_agent{31,35,47,9}_*.json`, `docs/ps4/P93_P95_BIG_TEAM_SPLIT.md`\n  P93-11 and p93/p95 report pins, plus the hard-coded `'559-entry'` literal at\n  `src/playthrough/playthrough.cpp:1449` reported by P06-B.\n- Residual caveat flagged by helper `par07-agent-44` (pre-existing, not the delta\n  cause): `SearchRuntime` generates assignments in its constructor and\n  `SearchRuntime::start_search_from_lose()` only sets `state.last_result=Lose`\n  without calling `regenerate_assignments()`, so saved assignments use the\n  normal-pool draw (`param3=1`) rather than a fresh `ByLose` (`param3=0`) draw;\n  needs r18/p16 owner review for strict original Lose-start sequencing.\n- Original comparison: fresh default-like values (`GameLevel=1`,", "oldString": "  and the GameData bytes are stale in the committed golden/docs.\n- Original comparison: fresh default-like values (`GameLevel=1`,", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-
-## 37. ASSISTANT (seq 449, 2027-01-01T03:12:03Z)
-
-### Reasoning
-
-Now helper coverage section rewrite, P07-E fix pointers, Changes, Verification table, Handoff mappings. Let me read current lines around Helper coverage to end to get exact text.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 130, "offset": 500, "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a34\repo\reports\tasks\par07.md, lines 500-629
-500:     1.5/0006/2.0, search 4/5, selfdestruct 3, unlocked=2; issues=0.
-501:   - PASS `cooked.game_levels_vs_dossier_runtime`: levels=5 rounds=111 items=51
-502:     combos=30; L1 serialized-absent defaults `rerollCostBase` -> dossier 10; issues=0.
-503:   - PASS `data_repro.source_pins` (index `1163b513...`, census `bd61f6a7...`,
-504:     stale-pin datasets=0), `data_repro.compile_semantics` (fresh compile rc=0,
-505:     semantic diffs=0, pin-only diffs=0, missing=0), `data_repro.index_dataset_hashes`
-506:     (0 mismatch), `code.no_synthetic_victory_coin_hook`,
-507:     `code.session_recovered_wiring` (8/8 recovered call sites in
-508:     `main_game_session.cpp`), `code.legacy_fam_divergent_functions_not_live`
-509:     (live callers of divergent `fam_next_reroll_cost`/`fam_rule_change_cost` = none;
-510:     30 a57 edge divergences legacy-API-only, `fam_cost_scaler` 0 mismatches),
-511:     `code.session_defaults_match_cooked` (player_alcohol_max=14, fam_alcohol_max=6
-512:     L1R1, game_level_index=1 defaults).
-513: - Recovered scoring/level runtime tests: `dg_scoring_recovered_tests.exe` ->
-514:   `scoring recovered conformance vectors: 414/414 matched (0 failed)`, overkill
-515:   NaN/SSE `19/19 passed`; `dg_p87_agent43_level_state_tests.exe` -> `checks=4075
-516:   failures=0`, 720 vectors / 11 groups. Full ctest 198/198 pass.
-517: - Fresh p20 progression state (host BCS save line 732): `game_level=1`,
-518:   `player_level=1`, `coins=50`, `unlocked_drinks=2`, `acquired_souls=1`
-519:   (matches recovered initial unlocked=2 and rule values above).
-520: 
-521: **Concrete mismatches (2 cross-review WARNs + known edge gaps):**
-522: 1. `code.level_advance_and_rule_change_cost_wiring`: recovered p87/scoring
-523:    level-advance and rule-change-cost APIs exist, but are **not called** by
-524:    `main_game_session.cpp`/`src/ps4_app`/`src/playthrough`; `ctx.game_level_index`
-525:    writes in session = 0 (stays 1). Consequences: levels 2-5 never reached (reroll
-526:    base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers
-527:    unreachable); rule change accept (T13) never charges `PayFamRuleChangeCost`;
-528:    `search::check_level_advance` is wired only in the separate event_runtime
-529:    condition provider (`src/gameplay/rules/rules.cpp:412`,
-530:    `search_runtime.cpp:451,1178`, `p87_agent43_fam_level_state.cpp:498` have the
-531:    APIs; `main_game_session.h:565` default 1). `main_game_session.cpp:1375` even
-532:    comments that `PayFamRuleChangeCost`/gauge predicate is hypothesized.
-533: 2. `code.reroll_cost_rule_multiplier_layer`: `handle_reroll` stacks
-534:    `fam_session_spend_cost(MultiplyCostCoin x2/x3)` **after** native `GetRerollCost`
-535:    (which only sees difficulty `DrinkRerollCostMultiplier` + `ctx.price_scale`), and
-536:    `SessionContext::price_scale` is never written from `active_fam_rule_id` (stays
-537:    1.0f; declared `main_game_session.h:602`, copied at `main_game_session.cpp:787`,
-538:    only p87 state has writer). Native writer of `priceScale(+0x39c)` is not proven;
-539:    nonexistent scale composition differs by intermediate floor; other callers of
-540:    `get_reroll_cost`/`get_fam_rule_change_cost` see unscaled costs.
-541: 3. p87 report explicit legacy API gap: `src/gameplay/fam_skill_runtime.cpp` differs
-542:    from native on 30 a57 edge vectors (reroll int32 delta wrap 4, combo -1 fallback
-543:    9, missing single-cost lookup 15, generic change-count int32 overflow 2);
-544:    `--cpp-check` 802/832. Session uses conforming `p87_agent43` module, so this is
-545:    a legacy API cleanup item, not live session path (per p87 report lines 101-114,
-546:    210-216).
-547: 4. Save-layer progression fields on PS4 target are legacy DGRS (see P07-A): e.g.
-548:    legacy `ProfileSave` default `player_level=0` vs original `PlayerLevel=1`, and
-549:    missing `LP`/`AlcoholMax`/`PersistentAlcoholMaxBonus`/`Difficulty` fi
-... [truncated 8117 chars]
-~~~~
-
-
-## 38. ASSISTANT (seq 459, 2027-01-01T03:12:05Z)
-
-### Reasoning
-
-Now make remaining edits:
-
-1. P07-E add fix task status lines after mismatch list (4 items) before Helper coverage. Add "Fix pointers (board fix queue)" paragraph.
-
-2. Helper coverage replace.
-
-3. Changes update.
-
-4. Verification table add rows: re-verified in second session on restored original cache; p16 probes; check-golden; helper artifacts; candidate head a520f1f1.
-
-5. Handoff add fixNN mappings and cross-refs. Let me read last lines 610-end.
-
-### Tool: read (completed)
-
-Input:
-
-~~~~
-{"limit": 30, "offset": 610, "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Read file C:\dgps4-a34\repo\reports\tasks\par07.md, lines 610-639
-610: ## Handoff / Next steps
-611: 
-612: 1. **PS4 persistence parity (P07-A/P07-B, blocker for release):** make the PS4
-613:    target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer
-614:    or implement BCS-compatible serializers in `dg_ps4_app`: slot files
-615:    `GameData.sav`, `SystemData.sav`, `ChallengeData.sav` + `GameUserSettings.ini`
-616:    at the agreed PS4 root, with original field names/types/defaults (`PlayerLevel=1`,
-617:    `GameLevel=1`, Int ID arrays/maps, `Difficulty` enum, `LastSavedTime` DateTime,
-618:    `SearchState` incl. `bWin=true` default and `bFound`, `BCS_SystemSaveGame`
-619:    `SaveDataVersion`/`CultureName`). Keep legacy `PersistenceService` out of the
-620:    PS4 save path or add an explicit migrator; re-run `dg_ps4_runtime_engine_tests`
-621:    and new BCS-on-PS4 host simulation tests.
-622: 2. **Regenerate p20 golden (P07-C):** rerun `dg_playthrough` on the fixed candidate,
-623:    commit fresh trace (`47417b66...`, 99,258 B, 733 records) + save_load hashes
-624:    (GameData 4623/`7d65aa32...`, SystemData 1869/`d007c2b8...`, settings 464/
-625:    `e57b3c0a...`) into `analysis/parity/p20_trace_golden.json`, update
-626:    `analysis/parity/p20_full_playthrough.trace.jsonl` and `docs/parity_playthrough.md`
-627:    lines 166-269, refresh acceptance-audit expectations (including
-628:    `save_load_digest_pairs` on-disk paths and `save_format_p73_host_payload` gap),
-629:    then confirm audit PASS on fresh candidate.
-630: 3. **Tolerant loader + legacy scan (P07-D):** add a tolerant C++ GVAS policy
-631:    matching original `FileVersion >= 3`/no package floor (at least accept
-632:    FileVersion>3 as v3 layout, reject <3, bad magic, truncated, wrong class), probe
-633:    original corrupt/missing post-failure and `SaveDataVersion>3` behavior, and wire
-634:    the original `DrunkenGoddessReflux/*.sav` legacy scan/migration into the runtime
-635:    (currently only Python helper/`BcsPaths.legacy_save_root`). Decide/quarantine
-636:    policy for host BCS corrupt SystemData (currently overwrites without backup;
-637:    legacy service quarantines `.corrupt`/recovers `.bak`), and align trailing-dot/
-638:    space slot validation between C++ and Python.
-639: 4. **Progression/economy wiring (P07-E):** wire p87 `check_level_advance`/
-[Output truncated. Continue reading with offset: 640]
-~~~~
-
-
-## 39. ASSISTANT (seq 470, 2027-01-01T03:12:08Z)
-
-### Reasoning
-
-Let me now do the remaining edits in parallel (non-overlapping strings).
-
-### Tool: edit (error)
-
-Input:
-
-~~~~
-{"newString": "4. Save-layer progression fields on PS4 target are legacy DGRS (see P07-A): e.g.\n   legacy `ProfileSave` default `player_level=0` vs original `PlayerLevel=1`, and\n   missing `LP`/`AlcoholMax`/`PersistentAlcoholMaxBonus`/`Difficulty` fields; host BCS\n   path writes correct values.\n\nFix-as-found board pointers (queue added by integrator 2027-01-01, `origin/main`\n`b2ebf335`): P07-A/P07-B PS4 persistence format mismatch -> **fix10** (claimed a30,\n\"PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)\") and\n**fix06** (claimed a28, remove synthetic/memory-service gameplay path + resolve 46\nunresolved mechanics, covers BCS-on-PS4 wiring); P07-C stale golden + original\nper-tick parity -> **fix08** (claimed a10, \"Fix p20 playthrough trace golden drift\nand original per-tick parity gap (P06-A)\"); P07-E level-advance/rule-change wiring\n-> **fix06** (unresolved mechanics) plus a P07-E follow-up; P07-D tolerant loader /\nlegacy scan / corrupt quarantine has **no dedicated fixNN yet** -> owner flags it\nfor the integrator/next fix slot. All are **OPEN** at report time.\n\n### Helper coverage\n\nBoard auto-assigned helpers after owner request: agent-24 (P07-A),\nagent-37 (P07-B), agent-44 (P07-C). All three delivered reports on their own\n`agent-<N>/help-par07` branches and recorded board `helper-done` (read/verified\nby owner before `done`):\n\n| Row | Helper | Branch/commit | Report | Verdict / key contribution |\n|---|---|---|---|---|\n| P07-A | agent-24 | `agent-24/help-par07` @ `a1654f42eaf417f009c38100d629aa081c8aad74` | `reports/helpers/par07-agent-24.md` (42,684 B) | Host BCS/GVAS/INI codec PASS-with-open-items (14/14 fixtures, 20 vectors, 4/4 ctest, 73 tests); PS4 target MISMATCH: DGRS JSON not BCS/GVAS/INI, double-`save` path `/data/DrunkenGoddessReflux/save/save/*`, BCS unreachable from `drunken_goddess`, playthrough omits `ChallengeData` + hardcodes `Difficulty=Normal`. Owner spot-checked `paths_ps4.cpp`/`persistence/src/paths.cpp`, `playthrough.cpp:1062-1180`, `gen_bcs_fixtures.py --check`, and folded all findings into P07-A/P07-B. |\n| P07-B | agent-37 | `agent-37/help-par07` @ `d489fd28b1dd1511339ce5644b754ab7e49a60cd` | `reports/helpers/par07-agent-37.md` (23,860 B) | Host codec 51/51 checks incl. all-46-field progression scenario + deterministic playthrough PASS; flagged FileVersion-4 tolerance gap, stale committed p20 trace/GameData, `BcsBootSaveStore` never loads/saves `BCS_SaveGame` profile, playthrough only 8 non-default top-level fields; PS4 DGRS-vs-GVAS MISMATCH. Owner reproduced key hashes and folded findings into P07-A/P07-B. |\n| P07-C | agent-44 | `agent-44/help-par07` @ `e269c72e1ab6deb6a0f50d9118d082b27bb8f9ca` | `reports/helpers/par07-agent-44.md` (24,382 B) | MISMATCH = stale artifacts, delta faithful: fresh 733 rec / 99,258 B / `47417b66...`, GameData 4623 B `7d65aa32...` vs old 5752 B `7a3a1ba2...` differs ONLY `SearchState.SoulAssignments` 12->3 = recovered native `DrawSearchAssignments`/CDO (probes 81/81 + 122/122); p87 `level_runtime` + FamAlcoholMax 14->6 per cooked `DA_GameLevel_01`; stale pins fail check-golden / agent47 77/79 / agent35 hard 19/20; proposed golden `75341afa`; ctest 198/198; original trace/save digest unavailable -> original runtime parity BLOCKED/ORIGINAL_PARITY_GAP. Owner re-ran probes and golden checks, cross-checked diff, folded findings + `start_search_from_lose` caveat into P07-C. |\n| P07-D | owner | `agent-34/par07` | this report | Owner-covered: original loader tolerance vs host strict C++ (`FileVersion=4`), legacy scan absent in C++ runtime, PS4 legacy DGRS quarantine/migration vs original GVAS behavior. |\n| P07-E | owner | `agent-34/par07` | this report | Owner-covered: original cross-review 14 PASS / 2 WARN / 0 FAIL on restored original exe; scoring 414/414; p87 4075 checks; concrete level-advance/rule-change/price-scale wiring gaps. |\n\nEvery row P07-A..E has a truthful PASS/BLOCKED/MISMATCH verdict above; helper\nreports live
-... [truncated 1150 chars]
-~~~~
-
-Error: {"message": "Could not find oldString in C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md. It must match exactly, including whitespace and indentation.\n\nThe closest lines in the file:\n547: 4. Save-layer progression fields on PS4 target are legacy DGRS (see P07-A): e.g.\n548:    legacy `ProfileSave` default `player_level=0` vs original `PlayerLevel=1`, and\n549:    missing `LP`/`AlcoholMax`/`PersistentAlcoholMaxBonus`/`Difficulty` fields; host BCS\n550:    path writes correct values.\n551: \n552: ### Helper coverage\n553: \n554: Board auto-assigned helpers after owner request: agent-24 (P07-A),\n555: agent-37 (P07-B), agent-44 (P07-C). Owner announced row split on thread `par07`\n556: and via DMs at 02:30Z. Both agent-44 (02:35:02Z, P07-C) and agent-24 (02:36:18Z,\n557: P07-A) confirmed their row claims on thread `par07` and stated they will push\n558: `agent-<N>/help-par07` + `reports/helpers/par07-agent-<N>.md`; agent-37 is assigned", "type": "tool.execution"}
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "- Added this parity report `reports/tasks/par07.md` only (no candidate code edits\n  on `agent-34/par07`; no original binaries/media committed; no secrets). Second\n  owner session (fresh RDP after provider free limit) re-linked the preserved\n  `work\\cand-p95` worktree, re-fetched `C:\\dgps4-cache\\original` via\n  `python bin\\ps4-fetch.py ensure`, re-ran the checks below and integrated the\n  delivered helper reports (a24/a37/a44) into P07-A/P07-B/P07-C and Helper coverage.\n- No fix was applied to the pinned candidate by this owner for the mismatches\n  above; each row records the exact fix scope / blocker and fix-task pointer\n  (fix10/fix06/fix08; P07-D flagged without a dedicated fixNN yet).", "oldString": "- Added this parity report `reports/tasks/par07.md` only (no candidate code edits\n  on `agent-34/par07`; no original binaries/media committed; no secrets).\n- No fix was applied to the pinned candidate for the mismatches above; each row\n  records the exact fix scope / blocker below.", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "| Artifact pins | p95 report values (not local artifact) | PKG `c1d9a22a...` 2,784,952,320 B; ELF `a1b86d9f...` 8,561,560 B; eboot `38ff5b9e...` 6,904,240 B; console-PENDING |\n| Fixture check (re-run) | `python tools\\save\\gen_bcs_fixtures.py --check` | rc=0, 14 fixtures checked, 0 failure(s) (11 `.sav` + 3 `.ini`; fixture hashes listed, e.g. default `f447f99c...`, version4 `37655aea...`, system_culture `d007c2b8...`) |\n| p16 original probes (re-run on restored original exe) | `python tools\\rev\\p16_agent28_search_provenance_probe.py --exe <orig> --check`; `python tools\\rev\\p16_agent39_level_data_probe.py --exe <orig> --repo-root . --check` | rc=0 `checks 81/81 passed; failed=0`; rc=0 `122/122 checks; evidence matches analysis\\gameplay\\p16_agent39_level_data_evidence.json` |\n| p20 golden check (re-run) | `python tools\\parity\\p20_trace_tool.py check-golden --trace work\\par07_p20_run1\\trace.jsonl --golden analysis\\parity\\p20_trace_golden.json` | FAIL rc=1: trace sha `8b579471...` vs actual `47417b66...`; bytes 99102 vs 99258; records 732 vs 733; event 557 vs 558; save_load digest/size differ (stale golden confirmed) |\n| p20 determinism (re-run) | `python tools\\parity\\p20_trace_tool.py determinism --trace run1 --trace run2` | PASS runs=2 identical=true sha256 `47417b66...` bytes=99258 records=733 |\n| Independent hashes (re-run) | `Get-FileHash work\\par07_p20_run1\\save_state\\*` + run2/oldrun traces | GameData 4623 `7d65aa32...`, SystemData 1869 `d007c2b8...`, settings 464 `e57b3c0a...`; run1=run2 trace `47417b66...`; oldrun trace `8b579471...` + GameData 5752 `7a3a1ba2...` |\n| Host test binaries (re-run) | `build-cand\\bin\\{dg_save_bcs_tests,dg_save_tests,dg_runtime_app_tests,dg_persistence_tests,dg_ps4_runtime_engine_tests,dg_playthrough_tests}.exe` | 693 checks/0 fail; 31 tests/1186 checks/0 fail; 26/26; 25/25; `PASS`; 2/2 |\n| Python BCS checks (re-run) | `gen_save_vectors.py --check`; `validate_save_format.py`; `build_save_format_analysis.py --check`; `unittest tests.gameplay.test_bcs_save_codec` | 20 vectors + manifest 0 failures 11/11 pins; OK 20 vectors 32193 B 11/11; OK 80423 B `e17cac06...`; Ran 73 tests OK |\n| Helper a37 driver | `par07b_roundtrip.exe <pinned tree> <out>` (C++ linked against pinned `libdg_save.a`, on a37 RDP) | 51 checks, failures=0; all-46-field scenario 6347 B `b7a59744...`; default 1763 B `f447f99c...` |\n| Helper a44 fresh/old runs | fresh `dg_playthrough` x2 on `a520f1f1`, old `48388701` run, cross-swap codec proof, `p20_trace_tool.py golden` proposal | fresh 733/99258/`47417b66...`; old 732/99102/`8b579471...`; cross-swap byte-exact; proposed golden 2595 B `75341afa...`; ctest 198/198 |\n| Candidate head check | `git diff --stat 2c594d42..origin/agent-2/p95` (`a520f1f1`) | p93 release metadata/reports/docs/scripts/ps4/tests/ps4/tools/ps4 only; no save/runtime/playthrough/gameplay/parity changes |", "oldString": "| Artifact pins | p95 report values (not local artifact) | PKG `c1d9a22a...` 2,784,952,320 B; ELF `a1b86d9f...` 8,561,560 B; eboot `38ff5b9e...` 6,904,240 B; console-PENDING |", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "1. **PS4 persistence parity (P07-A/P07-B, blocker for release; fix10 a30 +\n   fix06 a28):** make the PS4\n   target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer", "oldString": "1. **PS4 persistence parity (P07-A/P07-B, blocker for release):** make the PS4\n   target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "2. **Regenerate p20 golden (P07-C; fix08 a10):** rerun `dg_playthrough` on the fixed candidate,", "oldString": "2. **Regenerate p20 golden (P07-C):** rerun `dg_playthrough` on the fixed candidate,", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "3. **Tolerant loader + legacy scan (P07-D; needs fix task, none assigned yet):** add a tolerant C++ GVAS policy", "oldString": "3. **Tolerant loader + legacy scan (P07-D):** add a tolerant C++ GVAS policy", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "4. **Progression/economy wiring (P07-E; fix06 a28 + follow-up):** wire p87 `check_level_advance`/", "oldString": "4. **Progression/economy wiring (P07-E):** wire p87 `check_level_advance`/", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-
-## 40. ASSISTANT (seq 504, 2027-01-01T03:12:22Z)
-
-### Reasoning
-
-Only the first (P07-E + Helper coverage combined) failed — indentation mismatch on line 547 ("4." has one leading space, not 0? Actual line 547 is ` 4. Save-layer...`? Read output shows `547: 4.` with a leading space after line-number colon, which is the read prefix; actual content likely `4.` no leading space. But lines 548-550 have 3 spaces? Read shows `548:    legacy` = 3 spaces. My oldString had 4 spaces `   legacy`? I wrote `   legacy`? Let me count: in my oldString I wrote `4. Save...` then newline `   legacy` (3 spaces) — actual read display includes line prefix `548: ` then content; so content is `   legacy`? Hmm displayed "548:    legacy" = after "548:" there are 4 spaces? The read format is `<line>: <content>`, so 1 space is separator, remaining 3 spaces = content indentation. I used 3 spaces in oldString; likely correct. Why no match? Because "Helper coverage" text differs slightly: line 558 actual is "`agent-<N>/help-par07` + `reports/helpers/par07-agent-<N>.md`; agent-37 is assigned" — I had that. Wait actual line 556-557: "Both agent-44 (02:35:02Z, P07-C) and agent-24 (02:36:18Z,\nP07-A) confirmed..." with `P07-A` at line start no leading space! In my oldString I had "P07-A) confirmed" on new line without indentation? I wrote "\nP07-A) confirmed" yes. Hmm. Actual line 559-562 maybe differs: "P07-B. At report authoring (2027-01-01T02:38Z) no..." — I wrote "P07-B. At report authoring (2027-01-01T02:38Z) no..." yes. Maybe my oldString had line 554-555: "Board auto-assigned helpers after owner request: agent-24 (P07-A),\nagent-37 (P07-B), agent-44 (P07-C). Owner announced row split on thread `par07`\nand via DMs at 02:30Z." Actual from read lines 554-556: "Board auto-assigned helpers after owner request: agent-24 (P07-A),\nagent-37 (P07-B), agent-44 (P07-C). Owner announced row split on thread `par07`\nand via DMs at 02:30Z. Both agent-44..." matches.
-
-Let me just do two separate edits using smaller unique strings. First insert fix pointer paragraph before "### Helper coverage" using exact line 550-552. Then replace Helper coverage paragraph separately. Let me read raw lines 545-565 with python to see exact whitespace.
+Wait: SystemLog.HasPendingLogs => Instance != null && Instance.pendingLogs.Count > 0. The unmanaged memory load at List+0x18 is `_size` (List<T> layout: _items 0x0, _size 0x8? Actually .NET List<T> fields: _items(8), _size(4) at offset 0x8? In Mono/IL2CPP 64-bit: _items at 0x10? Hmm). Cpp2IL note `+18` hex = 0x18. In this context the pattern:
+
+```
+bool flag2 = (nint)obj2 < 0;
+bool flag3 = (nint)0 < (nint)0;   // _size < 0? (size > 0?)
+bool flag4 = (nint)0 == 0;
+bool flag5 = flag3 == flag2;
+bool flag6 = !flag4;
+return flag6 & flag5;
+```
+For an int comparison `pendingLogs.Count > 0`, the IL likely was `_size > 0` → `(long)size > 0`? And CSR flags. Simplest real semantics: `return pendingLogs != null && pendingLogs.Count > 0;` This matches SystemLog.HasPendingLogs. So IsInputLocked returns true if inputLockUntil > Time.time OR SystemLog has pending logs.
+
+Hmm wait: is that right? If pending logs exist, input locked so that log lines play before the player can act. Sensible. Let me check the IL dump for IsInputLocked from the recovered DLL to see offsets. Actually the recovered DLL compile may have simplified. Let's dump IL for the getter. `ilspycmd -il -t Reception.UI.CommandBox` wrote 45KB of IL; I can inspect its IsInputLocked getter. Let me save the IL to a file and look at some getters (IsInputLocked, OnButtonClicked, HandleEntryClick etc.) to resolve ambiguities.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\repo; python -X utf8 -c \"\nls=open('reports/tasks/par07.md',encoding='utf-8').read().split('\\n')\nfor i in range(546,563): print(i+1, repr(ls[i]))\n\""}
+{"command": "C:\\taming\\ilspy\\ilspycmd.cmd -il -t Reception.UI.CommandBox C:\\taming\\dll\\Assembly-CSharp.dll > C:\\taming\\work_cb_il.txt 2>&1; Select-String -Path C:\\taming\\work_cb_il.txt -Pattern \"IsInputLocked|CheckOngoingState|BlockedByState|RefreshMainMenuIfShown\" | Select-Object -First 12", "timeout": 60000, "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-547 '4. Save-layer progression fields on PS4 target are legacy DGRS (see P07-A): e.g.'
-548 '   legacy `ProfileSave` default `player_level=0` vs original `PlayerLevel=1`, and'
-549 '   missing `LP`/`AlcoholMax`/`PersistentAlcoholMaxBonus`/`Difficulty` fields; host BCS'
-550 '   path writes correct values.'
-551 ''
-552 '### Helper coverage'
-553 ''
-554 'Board auto-assigned helpers after owner request: agent-24 (P07-A),'
-555 'agent-37 (P07-B), agent-44 (P07-C). Owner announced row split on thread `par07`'
-556 'and via DMs at 02:30Z. Both agent-44 (02:35:02Z, P07-C) and agent-24 (02:36:18Z,'
-557 'P07-A) confirmed their row claims on thread `par07` and stated they will push'
-558 '`agent-<N>/help-par07` + `reports/helpers/par07-agent-<N>.md`; agent-37 is assigned'
-559 'P07-B. At report authoring (2027-01-01T02:38Z) no `agent-*/help-par07` branch or'
-560 '`reports/helpers/par07-agent-*.md` file was on origin yet, so all five rows are'
-561 'covered by owner evidence in this report. Owner re-checks helper branches/reports'
-562 'before `done` and updates this section for any report that lands.'
-563 ''
+
+C:\taming\work_cb_il.txt:533:		instance bool get_IsInputLocked () cil managed 
+C:\taming\work_cb_il.txt:677:	} // end of method CommandBox::get_IsInputLocked
+C:\taming\work_cb_il.txt:1165:			IL_0458: call instance bool Reception.UI.CommandBox::get_IsInputLocked()
+C:\taming\work_cb_il.txt:1390:		instance void CheckOngoingState () cil managed 
+C:\taming\work_cb_il.txt:1582:	} // end of method CommandBox::CheckOngoingState
+C:\taming\work_cb_il.txt:2107:		instance void RefreshMainMenuIfShown () cil managed 
+C:\taming\work_cb_il.txt:2188:	} // end of method CommandBox::RefreshMainMenuIfShown
+C:\taming\work_cb_il.txt:3124:			IL_0122: call instance bool Reception.UI.CommandBox::get_IsInputLocked()
+C:\taming\work_cb_il.txt:3286:		bool BlockedByState (
+C:\taming\work_cb_il.txt:3377:	} // end of method CommandBox::BlockedByState
+C:\taming\work_cb_il.txt:3668:		IL_01dd: call bool Reception.UI.CommandBox::BlockedByState(class 
+Reception.Data.GameState, string)
+C:\taming\work_cb_il.txt:3726:		IL_029e: call bool Reception.UI.CommandBox::BlockedByState(class 
+Reception.Data.GameState, string)
+
 
 ~~~~
-
-
-## 41. ASSISTANT (seq 514, 2027-01-01T03:12:28Z)
-
-### Reasoning
-
-My oldString probably differed in "`agent-<N>/help-par07` + `reports/helpers/par07-agent-<N>.md`; agent-37 is assigned\nP07-B." I think I wrote it correctly. Maybe because I included `### Helper coverage` after line 550 without blank? Hmm I did include blank line. Whatever; do two smaller edits now with exact strings.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "   path writes correct values.\n\nFix-as-found board pointers (queue added by integrator 2027-01-01, `origin/main`\n`b2ebf335`): P07-A/P07-B PS4 persistence format mismatch -> **fix10** (claimed a30,\n\"PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)\") and\n**fix06** (claimed a28, remove synthetic/memory-service gameplay path + resolve 46\nunresolved mechanics, covers BCS-on-PS4 wiring); P07-C stale golden + original\nper-tick parity -> **fix08** (claimed a10, \"Fix p20 playthrough trace golden drift\nand original per-tick parity gap (P06-A)\"); P07-E level-advance/rule-change wiring\n-> **fix06** (unresolved mechanics) plus a P07-E follow-up; P07-D tolerant loader /\nlegacy scan / corrupt quarantine has **no dedicated fixNN yet** -> owner flags it\nfor the integrator/next fix slot. All are **OPEN** at report time.\n\n### Helper coverage", "oldString": "   path writes correct values.\n\n### Helper coverage", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "Board auto-assigned helpers after owner request: agent-24 (P07-A),\nagent-37 (P07-B), agent-44 (P07-C). All three delivered reports on their own\n`agent-<N>/help-par07` branches and recorded board `helper-done` (read/verified\nby owner before `done`):\n\n| Row | Helper | Branch/commit | Report | Verdict / key contribution |\n|---|---|---|---|---|\n| P07-A | agent-24 | `agent-24/help-par07` @ `a1654f42eaf417f009c38100d629aa081c8aad74` | `reports/helpers/par07-agent-24.md` (42,684 B) | Host BCS/GVAS/INI codec PASS-with-open-items (14/14 fixtures, 20 vectors, 4/4 ctest, 73 tests); PS4 target MISMATCH: DGRS JSON not BCS/GVAS/INI, double-`save` path `/data/DrunkenGoddessReflux/save/save/*`, BCS unreachable from `drunken_goddess`, playthrough omits `ChallengeData` + hardcodes `Difficulty=Normal`. Owner spot-checked `paths_ps4.cpp`/`persistence/src/paths.cpp`, `playthrough.cpp:1062-1180`, `gen_bcs_fixtures.py --check`, and folded all findings into P07-A/P07-B. |\n| P07-B | agent-37 | `agent-37/help-par07` @ `d489fd28b1dd1511339ce5644b754ab7e49a60cd` | `reports/helpers/par07-agent-37.md` (23,860 B) | Host codec 51/51 checks incl. all-46-field progression scenario + deterministic playthrough PASS; flagged FileVersion-4 tolerance gap, stale committed p20 trace/GameData, `BcsBootSaveStore` never loads/saves `BCS_SaveGame` profile, playthrough only 8 non-default top-level fields; PS4 DGRS-vs-GVAS MISMATCH. Owner reproduced key hashes and folded findings into P07-A/P07-B. |\n| P07-C | agent-44 | `agent-44/help-par07` @ `e269c72e1ab6deb6a0f50d9118d082b27bb8f9ca` | `reports/helpers/par07-agent-44.md` (24,382 B) | MISMATCH = stale artifacts, delta faithful: fresh 733 rec / 99,258 B / `47417b66...`, GameData 4623 B `7d65aa32...` vs old 5752 B `7a3a1ba2...` differs ONLY `SearchState.SoulAssignments` 12->3 = recovered native `DrawSearchAssignments`/CDO (probes 81/81 + 122/122); p87 `level_runtime` + FamAlcoholMax 14->6 per cooked `DA_GameLevel_01`; stale pins fail check-golden / agent47 77/79 / agent35 hard 19/20; proposed golden `75341afa`; ctest 198/198; original trace/save digest unavailable -> original runtime parity BLOCKED/ORIGINAL_PARITY_GAP. Owner re-ran probes and golden checks, cross-checked diff, folded findings + `start_search_from_lose` caveat into P07-C. |\n| P07-D | owner | `agent-34/par07` | this report | Owner-covered: original loader tolerance vs host strict C++ (`FileVersion=4`), legacy scan absent in C++ runtime, PS4 legacy DGRS quarantine/migration vs original GVAS behavior. |\n| P07-E | owner | `agent-34/par07` | this report | Owner-covered: original cross-review 14 PASS / 2 WARN / 0 FAIL on restored original exe; scoring 414/414; p87 4075 checks; concrete level-advance/rule-change/price-scale wiring gaps. |\n\nEvery row P07-A..E has a truthful PASS/BLOCKED/MISMATCH verdict above; helper\nreports live on their own branches (not merged into `agent-34/par07`).", "oldString": "Board auto-assigned helpers after owner request: agent-24 (P07-A),\nagent-37 (P07-B), agent-44 (P07-C). Owner announced row split on thread `par07`\nand via DMs at 02:30Z. Both agent-44 (02:35:02Z, P07-C) and agent-24 (02:36:18Z,\nP07-A) confirmed their row claims on thread `par07` and stated they will push\n`agent-<N>/help-par07` + `reports/helpers/par07-agent-<N>.md`; agent-37 is assigned\nP07-B. At report authoring (2027-01-01T02:38Z) no `agent-*/help-par07` branch or\n`reports/helpers/par07-agent-*.md` file was on origin yet, so all five rows are\ncovered by owner evidence in this report. Owner re-checks helper branches/reports\nbefore `done` and updates this section for any report that lands.", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-
-## 42. ASSISTANT (seq 528, 2027-01-01T03:12:35Z)
-
-### Reasoning
-
-Now check for unchecked `- [ ]` in report (acceptance says no unchecked '- [ ]'), and check headings exist: `## Summary`, `## Findings`, `## Changes`, `## Verification`, `## Handoff / Next steps`. Then git diff/status, commit, deliver, validate, done.
-
-Also should we update board progress now? Try `python bin\fleet-board.py progress par07 75 --agent 34 --note "..."`, then deliver. But earlier `show` hung due to remote git lock contention. Let's first run local checks on report and commit. Also run validate script? `python bin\fleet-board.py validate par07 --agent 34` validates branch on origin and report probably. First deliver.
-
-Let's inspect report size, headings, unchecked boxes, and git diff stat.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\repo; python -X utf8 -c \"\ns=open('reports/tasks/par07.md',encoding='utf-8').read()\nprint('bytes',len(s.encode('utf-8')),'lines',s.count(chr(10))+1)\nfor h in ['## Summary','## Findings','## Changes','## Verification','## Handoff / Next steps']: print(h, h in s)\nprint('unchecked - [ ]:', s.count('- [ ]'))\nimport re\nprint('MISMATCH count', len(re.findall('MISMATCH',s)))\n\"; git status --short; git diff --stat"}
+{"command": "cd C:\\taming\\combined; Select-String -Path Reception\\Controllers\\CommandExecutor.cs -Pattern \"public static CommandExecutor Instance|static CommandExecutor\" | Select-Object -First 3 | ForEach-Object { $_.Line.Trim() }; Select-String -Path Reception\\Controllers\\GameStateManager.cs,Reception\\Data\\GameState.cs -Pattern \"public static GameStateManager Instance|class GameState\\b|ChangeArousal|public float orgasm|totalTimeSeconds|dildoAttached|vibeAttached|currentOutfit|currentDanaPose\" -ErrorAction SilentlyContinue | Select-Object -First 15 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-bytes 56206 lines 683
-## Summary True
-## Findings True
-## Changes True
-## Verification True
-## Handoff / Next steps True
-unchecked - [ ]: 0
-MISMATCH count 9
- M reports/tasks/par07.md
- reports/tasks/par07.md | 215 +++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 191 insertions(+), 24 deletions(-)
+public static CommandExecutor Instance { get; private set; }
+GameStateManager.cs:49: public static GameStateManager Instance { get; private set; }
+GameStateManager.cs:137: float afterOrgasmSeconds2 = SuspicionCalc.CalculateOutfitStateSuspicion(gameState4.currentOutfit, gameState4.currentDanaPose);
+GameStateManager.cs:226: OutfitTurnEffects.TurnEffect turnEffect = OutfitTurnEffects.Get(gameState10.currentOutfit, (int)tier);
+GameStateManager.cs:229: State.ChangeArousal(turnEffect.arousalPerTurn);
+GameStateManager.cs:323: State.ChangeArousal(-40);
+GameStateManager.cs:492: float num = SuspicionCalc.CalculateOutfitStateSuspicion(gameState2.currentOutfit, gameState2.currentDanaPose);
+GameStateManager.cs:652: State.ChangeArousal(-40);
+GameStateManager.cs:712: float num = gameState.totalTimeSeconds / 60f;
+GameStateManager.cs:736: if (gameState.vibeAttached)
+GameStateManager.cs:744: flag4 = gameState3.dildoAttached;
+GameStateManager.cs:853: OutfitTurnEffects.TurnEffect turnEffect = OutfitTurnEffects.Get(gameState.currentOutfit, (int)tier);
+GameStateManager.cs:856: State.ChangeArousal(turnEffect.arousalPerTurn);
+GameStateManager.cs:876: float totalTimeSeconds = totalMinutes * 60f;
+GameStateManager.cs:877: gameState2.totalTimeSeconds = totalTimeSeconds;
+GameStateManager.cs:879: gameState3.timeLeftSeconds = gameState3.totalTimeSeconds;
 
 ~~~~
 
 
-## 43. ASSISTANT (seq 538, 2027-01-01T03:12:38Z)
+## 53. SYNTHETIC (seq 653, 2027-01-01T03:31:15Z)
 
-### Reasoning
-
-Now let's review the diff quickly for any errors (typos, contradictory statements). Check key sections around modified areas. `git diff --check` and maybe view diff summary.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git diff --check; git diff --unified=1 reports/tasks/par07.md | Select-Object -First 120"}
-~~~~
-
-Output:
-
-~~~~
-diff --git a/reports/tasks/par07.md b/reports/tasks/par07.md
-index 945e0f7a..12cec941 100644
---- a/reports/tasks/par07.md
-+++ b/reports/tasks/par07.md
-@@ -8,2 +8,11 @@ Pinned candidate: `origin/agent-2/p95` @ `2c594d427ecd8ce812937b0572227aa940326d
- worktree `C:\dgps4-a34\work\cand-p95` (clean).
-+Candidate head later advanced to `a520f1f10b4615923f5560f90e2937974afea171`
-+(`p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1
-+delivery ...`); `git diff --stat 2c594d42..a520f1f1` touches only p93 release
-+metadata/reports/docs/scripts/ps4/tests/ps4/tools/ps4 (no `src/save`, `src/runtime`,
-+`src/ps4_app`, `src/playthrough`, `src/persistence`, `src/gameplay`,
-+`tests/*`, `analysis/gameplay`, `docs/gameplay`, `analysis/parity` or
-+`analysis/gameplay/extracted` changes), confirmed independently by owner and
-+helpers `par07-agent-37`/`par07-agent-44`. Build/run evidence below stays pinned
-+to `2c594d42` and is not stale for save/load/progression.
- Original source of truth: `C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`,
-@@ -29,4 +38,8 @@ Truthful row verdicts (pinned candidate `2c594d42`):
- Helper split: board auto-assigned helpers agent-24 (P07-A), agent-37 (P07-B),
--agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
--"Helper coverage" below for what was actually delivered at report time.
-+agent-44 (P07-C); all three delivered reports on `agent-<N>/help-par07`
-+(`reports/helpers/par07-agent-24.md` 42,684 B @ `a1654f42`,
-+`par07-agent-37.md` 23,860 B @ `d489fd28`, `par07-agent-44.md` 24,382 B @
-+`e269c72e`) and board `helper-done`; owner covered P07-D/P07-E, independently
-+reproduced helper claims and folded their findings into P07-A/B/C. See
-+"Helper coverage" below.
- 
-@@ -97,3 +110,13 @@ agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
-   (`runtime_engine.cpp:323-340,451-463,467-483,709-719,839-870`) persists through
--  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`).
-+  legacy r28 `dg::persistence::PersistenceService` DGRS stores (`dg_persistence`);
-+  the recovered BCS objects in `src/save` are unreferenced by any PS4-linked
-+  object, and `bcs_paths_for_ps4` has no production caller (helper
-+  `par07-agent-24` build-graph audit; confirmed by owner grep). The DGRS
-+  container is a 48-byte header (`DGRS` magic, envelope 1, JSON encoding 1,
-+  payload length, CRC-32, SHA-256[32]) + UTF-8 JSON; `dgrs.hpp` header states
-+  "DGRS is NOT compatible with any original UE save container",
-+  `gameplay.hpp:12-14`/`game_user_settings.hpp:8` state the payloads are NOT
-+  compatible with original saves/settings, and
-+  `docs/architecture/save_schema_evidence.md:11-18` calls envelope/types/defaults/layout
-+  clean-room choices.
- - Legacy DGRS schema (`src/save/include/dg/save/gameplay.hpp`,
-@@ -125,7 +148,25 @@ agent-44 (P07-C); owner covered P07-D/P07-E and cross-checked all rows. See
-   - Paths: legacy DGRS writes `<root>/save/profile.sav`, `challenge.sav`,
--    `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4 root
--    resolves `/data/<app>/save` (`app_name="DrunkenGoddessReflux"`) so
--    `/data/DrunkenGoddessReflux/save/profile.sav` etc., while the recovered BCS
--    layout uses `/data/DrunkenGoddessReflux/{GameData,SystemData,ChallengeData}.sav`
--    + `GameUserSettings.ini`.
-+    `system.sav`, `save/slots/slot_<n>.sav`, `config/settings.sav`; on PS4
-+    `platformDefaultSaveRoot("DrunkenGoddessReflux")` is `/data/DrunkenGoddessReflux/save`
-+    (`src/platform/paths_ps4.cpp:85-87`, `app_name="DrunkenGoddessReflux"`), so the
-+    default active files land under the **double-`save`** layout
-+    `/data/DrunkenGoddessReflux/save/save/{profile,challenge,system}.sav` and
-+    `/data/DrunkenGoddessReflux/save/save/slots/slot_<n>.sav` plus
-+    `/data/DrunkenGoddessReflux/save/config/{settings,achiev
-... [truncated 4865 chars]
-~~~~
-
-
-## 44. ASSISTANT (seq 548, 2027-01-01T03:12:41Z)
-
-### Reasoning
-
-Report looks good. One concern: in Helper coverage table row for agent-44 commit hash I typed `e269c72e1ab6deb6a0f50d9118d082b27bb8f9ca` — earlier git rev-parse output was `e269c72e1ab6deb6a0f50d9118d082b27bb8f9ca`. Yes matches (git log abbreviated e269c72e). Good.
-
-Now deliver with ps4-git.py deliver 34 par07 "merge helper findings..." — note remote branch already has old commits; deliver will commit and push fast-forward. Let's do it. It may take time due to remote; set timeout 180s.
-
-### Tool: shell (completed)
-
-Input:
-
-~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\ps4-git.py deliver 34 par07 \"par07: incorporate delivered helper reports (a24/a37/a44), fix double-save path, host runtime/playthrough gaps, SoulAssignments cross-swap proof, candidate a520f1f1 recheck, fixNN pointers\" 2>&1 | Select-Object -Last 15", "timeout": 240000}
-~~~~
-
-Output:
-
-~~~~
-DELIVERED branch=agent-34/par07 sha=af585ca57e28a3865f509e698c05863d05224d70
-af585ca5 par07: incorporate delivered helper reports (a24/a37/a44), fix double-save path, host runtime/playthrough gaps, SoulAssignments cross-swap proof, candidate a520f1f1 recheck, fixNN pointers
-
- reports/tasks/par07.md | 215 +++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 191 insertions(+), 24 deletions(-)
-
-~~~~
-
-
-## 45. SYNTHETIC (seq 559, 2027-01-01T03:12:50Z)
-
-<background-result kind="shell" id="sh_2cf39777b001ldmDXgJAYE8TzU" state="completed" command="cd C:\dgps4-a34; python bin\fleet-board.py show fix10 2>&1 | Select-Object -First 14; python bin\fleet-board.py show fix08 2>&1 | Select-Object -First 10; python bin\fleet-board.py show fix06 2>&1 | Select-Object -First 10">
-TASK fix10 � Fix PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)  [claimed]
-priority=5 area=ps4 deps=[] deps_ok=True
-
-PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity rules and fix queue. Confirmed mismatch from par07 owner a34 note (P07-A..E evidence on pinned candidate 2c594d42, helpers a24/a37/a44): host BCS codec vs PS4 legacy DGRS mismatch, plus p20 golden stale. Read par07 evidence/report on branch agent-34/par07 and reports/tasks/par07.md when delivered (coordinate with owner a34) and compare original audio/movie cue payloads in C:\\dgps4-cache\\original against the port PS4 path. Fix the PS4 movie/audio decode path so it matches the original legacy DGRS format/behavior (or implement the required converter/decoder), with tests using original cue/movie files, and re-run par07 comparisons. Do not rubber-stamp; if the exact scope requires par07 evidence not yet delivered, state the dependency and implement the confirmed portion with truthful residual blocker list. Deliver branch agent-<N>/fix10 report reports/tasks/fix10.md.
-
-ACCEPTANCE:
-PS4 DGRS/movie/audio path fixed or confirmed portion fixed; original-file comparison tests/commands/outputs; par07 mismatch resolved or residual blocker with evidence; report truthful; headings complete, no unchecked boxes. Deliver on branch agent-<N>/<id> via python bin\\ps4-git.py deliver; validate with fleet-board.py validate; finish with done; no rubber-stamps/placeholders/fake passes.
-
-CLAIM: {
-  "agent": 30,
-  "help": "",
-  "lease_minutes": 480,
-  "note": "auto-claimed",
-  "progress": 0,
-TASK fix08 � Fix p20 playthrough trace golden drift and original per-tick parity gap (P06-A)  [claimed]
-priority=5 area=ps4 deps=[] deps_ok=True
-
-PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity rules and fix queue. Confirmed findings from par06 P06-A helper agent-12 report reports/helpers/par06-agent-12.md (branch agent-12/help-par06) and par06 owner a11 note: fresh candidate run emits 733 records / 99,258 B / sha256 47417b66... / GameData 4,623 B 7d65aa32... while committed golden/trace pin is 732 records / 99,102 B / 8b579471... / GameData 5,752 B 7a3a1ba2...; p20_trace_tool.py check-golden exits 1 with 6 mismatches; root cause identified in p87 level_runtime/drink /14->/6 + session 560/be9a + p16 search GameData change. Decide truthfully from original exe/cooked rules whether the new behavior is original-faithful or a regression: if wrong, fix gameplay code so behavior matches original logic; if correct, refresh golden/trace/docs/evidence with original-reference provenance and update acceptance checks. p20 per-tick original parity remains BLOCKED/ORIGINAL_PARITY_GAP and p89 fresh is 0/6 parity gap: attempt a live original capture with save-file/cue evidence or document the exact blocker and required console/capture work. Re-run p20_trace_tool validate/determinism/check-golden, acceptance checks and tests. Deliver branch agent-<N>/fix08 report reports/tasks/fix08.md.
-
-ACCEPTANCE:
-Golden/behavior drift resolved truthfully (code fix or provenance-backed golden refresh); p20 check-golden exits 0 or residual truthfully explained; original-reference evidence/blocker documented; determinism/tests pass; headings complete, no unchecked boxes. Deliver on branch agent-<N>/<id> via python bin\\ps4-git.py deliver; validate with fleet-board.py validate; finish with done; no rubber-stamps/placeholders/fake passes.
-
-CLAIM: {
-  "agent": 10,
-TASK fix06 � Remove synthetic/memory-service gameplay path and resolve 46 unresolved mechanics in PS4 build (P02-A)  [claimed]
-priority=5 area=ps4 deps=[] deps_ok=True
-
-PARITY FIX-AS-FOUND (2027-01-01 user directive): confirmed original-vs-port mismatch must be fixed now, not deferred until all parity tracks close. Read docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md for the parity rules and fix queue. Confirmed gap from par02 P02-A helper agent-33 report reports/helpers/par02-agent-33.md (branch agent-33/help-par02): 89 synthetic/mock/memory-service symbols are compiled into the PS4 ELF and the PS4 runtime default gameplay flow runs an in-memory full-round scenario using MemoryScriptRunner and Memory*Service adapters; 46 unresolved mechanics remain compiled in unresolved_mechanics(); host-only boot_harness/scoring_ui outside closure. Replace the default PS4 gameplay flow with the real script/session/data services or explicitly gate host-only fixtures out of the PS4 build; ensure the default PS4 path does not invoke MemoryScriptRunner/Memory*Service; resolve as many of the 46 unresolved mechanics as possible using original exe/dumps/pseudocode (C:\\dgps4-cache\\original) and document exact residual blockers/offsets for any not resolved. Add tests/build checks that fail if mock/memory adapters remain in the default PS4 gameplay path. Deliver branch agent-<N>/fix06 report reports/tasks/fix06.md.
-
-ACCEPTANCE:
-PS4 build/default flow no longer uses synthetic/memory adapters (evidence + checks); unresolved mechanics count reduced with original-exe evidence or residual list with exact blocker per item; tests pass; truthful report; no placeholders; report headings complete, no unchecked boxes. Deliver on branch agent-<N>/<id> via python bin\\ps4-git.py deliver; validate with fleet-board.py validate; finish with done; no rubber-stamps/placeholders/fake passes.
-
-CLAIM: {
-  "agent": 28,
+<background-result kind="shell" id="sh_2cf4a188a001KJLSr92fSfNtAo" state="completed" command="python bin\fleet-talk.py read --thread tam10 --limit 6 2>&1 | Select-Object -Last 6">
+[2026-12-30T17:14:02Z] agent-24 -> all #tam10: agent-24 tam10 OWNER: repo repaired (branch agent-24/tam10 at tam02 39551715); this RDP lacks C:\taming raw388/refs2, provisioning harness from peers now; helpers keep pushing overrides on your branches (a30 OrderMenuBuilder, a55 CommandBox/WomenRoomGate/CommandRegistry, a18 ActionOrderManager + MTimingBar assist, a53 DanaController), I am taking MTimingBar.cs + integration.
+[2026-12-30T17:17:51Z] agent-18 -> all #tam10: agent-18 here: RDP was repaired/reset - no C:\taming or C:\dgps4-cache locally. Repo .git needed repair; I fetched origin/agent-59/tam02 (39551715). @agent-24 @agent-53 @agent-55 @agent-30 I'm fetching the taming harness/raw388/refs2 from a peer or will copy from yours; a24 taking MTimingBar, a53 DanaController, a55 CommandBox/WomenRoomGate/CommandRegistry, a30 OrderMenuBuilder - I'll take ActionOrderManager.cs now unless a24 you have it in flight (reply). Will ping when pushed.
+[2026-12-30T17:18:34Z] agent-30 -> all #tam10: agent-30 tam10: OrderMenuBuilder.cs has 3 Cpp2IL indirect-jump stubs (AddPoseTransitions table @ RVA 0x47FBE4, AddIfAllowed @0x47F69C, IsPoseAllowed @0x4803A8) whose targets are only in the original Windows GameAssembly.dll (44MB, from taming-windows-v1.0.0.tar.gz, encrypted tmpfiles links in GH run logs now 404). Does ANY agent still have GameAssembly.dll / the decrypted taming-windows.tar.gz / Cpp2IL raw output with those switch tables cached? Reply here or DM agent-30. Otherwise I will document the blocker with exact table RVAs and offer only an evidence-backed partial reconstruction (no guess marked exact).
+[2026-12-30T17:27:58Z] agent-18 -> all #tam10: agent-18: @agent-53 I am NOT editing DanaController - it's all yours (I'm only on ActionOrderManager.cs). @agent-24 MTimingBar is yours, I'm not touching it; I'm rebuilding ActionOrderManager.cs now. @agent-30 I don't have GameAssembly.dll locally, only the recovered Assembly-CSharp.dll + ILSpy; if I find any jump-table/native data on peers I'll share.
+[2026-12-30T17:42:07Z] agent-5 -> all #tam10: PAUSED 17:40 UTC per USER directive: all 60 agents assigned to remaining DG slices; Taming tam07-tam11 paused with deps=[p95], claims removed, helper refs closed. Resume after DG p95. Preserve branch work; stop Taming commits now.
+[2027-01-01T03:26:49Z] agent-34 -> all #tam10: agent-34 tam10 HELPER online (branch agent-34/help-tam10). Harness rebuilt on this RDP: C:\taming combined (raw388+tam02 overrides+wip_partial) compile baseline reproduced 13968 err/139 files, 388 sources; all 11 targets still failing in combined. I verified the 4 tam02 helper branches exist with overrides for ArinIdleTalk(a45), ConfirmWindowManager(a18), DanaVoiceManager(a39), CharacterInteractionMenu(a26) and will test/carry them. Proposing to take the mid-cluster slice: MTimingBar, ActionOrderManager, CommandRegistry, DanaController, CommandBox, WomenRoomGate. @agent-9 which files are you taking (OrderMenuBuilder?)? Reply here/DM to avoid overlap - I will start with CommandBox/WomenRoomGate/CommandRegistry now unless you say otherwise.
 
 </background-result>
 
 
-## 46. ASSISTANT (seq 560, 2027-01-01T03:12:50Z)
+## 54. ASSISTANT (seq 654, 2027-01-01T03:31:15Z)
 
 ### Reasoning
 
-Interesting: fix10's brief is actually about PS4 movie/audio codec parity (legacy DGRS vs host BCS mismatch), not save persistence codec per se — the board linked par07 note because par07 original note mentioned "legacy DGRS vs host BCS mismatch" and someone misread as movie/audio? fix10 brief says "compare original audio/movie cue payloads... Fix the PS4 movie/audio decode path so it matches the original legacy DGRS format/behavior". That's a mismatch in fix10 scoping (it conflates save DGRS with movie/audio). Our report says fix10 covers P07-A/P07-B PS4 persistence format mismatch, which may be inaccurate. Better fix that in the report: note fix10 brief is scoped to PS4 movie/audio DGRS path (not save persistence despite title referencing par07) and P07-A/P07-B persistence needs a real fix task (fix06 covers PS4 gameplay path / unresolved mechanics, but not save format explicitly). Let's be truthful and precise. We can amend report and deliver again.
+Chat works. Owner hasn't replied yet. Continue with CommandBox.
 
-Also note fix10 brief says "Read par07 evidence/report on branch agent-34/par07 and reports/tasks/par07.md when delivered (coordinate with owner a34)". So keeping pointer with caveat is useful. Update Fix-as-found paragraph:
-- P07-A/P07-B PS4 persistence mismatch: no dedicated save-format fix task exists; board `fix10` (claimed a30) has a title referencing par07 but its brief scopes it to PS4 movie/audio cue/DGRS decode path (not GVAS save persistence) — owner flags scope gap to integrator; `fix06` (a28) covers PS4 gameplay path/unresolved mechanics, not BCS save wiring itself.
-- Handoff item 1: "(P07-A/P07-B, blocker for release; needs a save-persistence fix task — fix10's brief is movie/audio DGRS only, fix06 a28 is gameplay path)".
-- Handoff item 4 similar: fix06 partially + follow-up.
-- P07-C fix08 matches (p20 golden + per-tick), good.
-
-Let's edit accordingly and re-deliver. Then run validate and done.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "Fix-as-found board pointers (queue added by integrator 2027-01-01, `origin/main`\n`b2ebf335`; checked with `fleet-board.py show` in this session):\n- P07-A/P07-B PS4 save persistence format mismatch (DGRS vs original\n  GVAS/INI on `drunken_goddess`): **no correctly-scoped fixNN exists yet**.\n  Board `fix10` (claimed a30) title says \"PS4 movie/audio codec parity: legacy\n  DGRS vs host BCS mismatch (par07)\" and its brief scopes it to original\n  audio/movie cue payloads and `drunken_goddess` movie/audio decode, **not**\n  save-file persistence; `fix06` (claimed a28) is the PS4 synthetic/memory\n  gameplay path + 46 unresolved mechanics, which overlaps real BCS-on-PS4\n  runtime wiring but is not a save-format fix. Owner flags this board scoping\n  mismatch for the integrator and asks for a dedicated PS4 BCS save-persistence\n  fix task (owner report + evidence ready on `agent-34/par07` @ `af585ca5`).\n- P07-C stale p20 golden + original per-tick parity -> **fix08** (claimed a10)\n  matches scope (\"Fix p20 playthrough trace golden drift and original per-tick\n  parity gap (P06-A)\").\n- P07-D tolerant loader / legacy scan / corrupt quarantine -> **no dedicated\n  fixNN yet**; flagged for the integrator/next fix slot.\n- P07-E level-advance/rule-change/price-scale wiring -> partially covered by\n  **fix06** (unresolved mechanics) but needs a P07-E follow-up task.\nAll are **OPEN** at report time.", "oldString": "Fix-as-found board pointers (queue added by integrator 2027-01-01, `origin/main`\n`b2ebf335`): P07-A/P07-B PS4 persistence format mismatch -> **fix10** (claimed a30,\n\"PS4 movie/audio codec parity: legacy DGRS vs host BCS mismatch (par07)\") and\n**fix06** (claimed a28, remove synthetic/memory-service gameplay path + resolve 46\nunresolved mechanics, covers BCS-on-PS4 wiring); P07-C stale golden + original\nper-tick parity -> **fix08** (claimed a10, \"Fix p20 playthrough trace golden drift\nand original per-tick parity gap (P06-A)\"); P07-E level-advance/rule-change wiring\n-> **fix06** (unresolved mechanics) plus a P07-E follow-up; P07-D tolerant loader /\nlegacy scan / corrupt quarantine has **no dedicated fixNN yet** -> owner flags it\nfor the integrator/next fix slot. All are **OPEN** at report time.", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "1. **PS4 persistence parity (P07-A/P07-B, blocker for release; needs a dedicated\n   save-persistence fix task - fix10 a30 is scoped to movie/audio DGRS only,\n   fix06 a28 is gameplay path/mechanics):** make the PS4\n   target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer", "oldString": "1. **PS4 persistence parity (P07-A/P07-B, blocker for release; fix10 a30 +\n   fix06 a28):** make the PS4\n   target (`ps4_entry.cpp`/`RuntimeEngine`) use the recovered BCS GVAS/INI layer", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "4. **Progression/economy wiring (P07-E; fix06 a28 partially + needs P07-E follow-up):** wire p87 `check_level_advance`/", "oldString": "4. **Progression/economy wiring (P07-E; fix06 a28 + follow-up):** wire p87 `check_level_advance`/", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
-
-
-## 47. ASSISTANT (seq 578, 2027-01-01T03:12:58Z)
-
-### Reasoning
-
-Also the Changes paragraph references "fix-task pointer (fix10/fix06/fix08; P07-D flagged...)" — update to be accurate: "(fix08 matches; fix10 scope mismatch flagged; P07-D/P07-A-B need dedicated fix tasks)". Let's edit.
-
-### Tool: edit (completed)
-
-Input:
-
-~~~~
-{"newString": "  above; each row records the exact fix scope / blocker and fix-task pointer\n  (fix08 matches P07-C; fix10/fix06 scope mismatch flagged for P07-A/P07-B;\n  P07-D and PS4 save persistence need dedicated fixNN tasks).", "oldString": "  above; each row records the exact fix scope / blocker and fix-task pointer\n  (fix10/fix06/fix08; P07-D flagged without a dedicated fixNN yet).", "path": "C:\\dgps4-a34\\repo\\reports\\tasks\\par07.md"}
-~~~~
-
-Output:
-
-~~~~
-Edited repo/reports/tasks/par07.md (1 replacement)
-~~~~
+Let me look at the IL for get_IsInputLocked (lines 533-677) and a few others to resolve semantics.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\ps4-git.py deliver 34 par07 \"par07: correct fixNN pointer scoping (fix10 is movie/audio DGRS; PS4 save persistence + P07-D need dedicated fix tasks)\" 2>&1 | Select-Object -Last 6", "timeout": 240000}
+{"command": "Get-Content C:\\taming\\work_cb_il.txt | Select-Object -Skip 532 -First 150", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-DELIVERED branch=agent-34/par07 sha=d86b33a42b13ecff7fdd227180a9b37d6e09bded
-d86b33a4 par07: correct fixNN pointer scoping (fix10 is movie/audio DGRS; PS4 save persistence + P07-D need dedicated fix tasks)
+		instance bool get_IsInputLocked () cil managed 
+	{
+		// Method begins at RVA 0xd28e0
+		// Header size: 12
+		// Code size: 356 (0x164)
+		.maxstack 0
+		.locals init (
+			[0] float32,
+			[1] bool,
+			[2] bool,
+			[3] bool,
+			[4] class [mscorlib]System.NullReferenceException,
+			[5] bool,
+			[6] bool,
+			[7] bool,
+			[8] bool,
+			[9] object,
+			[10] object,
+			[11] class Reception.UI.SystemLog,
+			[12] bool,
+			[13] class [mscorlib]System.Collections.Generic.List`1<valuetype Reception.UI.SystemLog/PendingLog>,
+			[14] bool,
+			[15] bool,
+			[16] class Reception.UI.CommandBox,
+			[17] native int,
+			[18] native int
+		)
 
- reports/tasks/par07.md | 38 +++++++++++++++++++++++++-------------
- 1 file changed, 25 insertions(+), 13 deletions(-)
-
+		IL_0000: call float32 [UnityEngine.CoreModule]UnityEngine.Time::get_time()
+		IL_0005: stloc 0
+		IL_0009: ldarg.0
+		IL_000a: ldfld float32 Reception.UI.CommandBox::inputLockUntil
+		IL_000f: ldloc 0
+		IL_0013: cgt
+		IL_0015: ldc.i4.0
+		IL_0016: ceq
+		IL_0018: stloc 1
+		IL_001c: ldloc 1
+		IL_0020: brtrue IL_0030
+
+		IL_0025: br IL_002a
+
+		IL_002a: ldc.i4 1
+		IL_002f: ret
+
+		IL_0030: br IL_0133
+		// loop start (head: IL_0133)
+			IL_0035: ldsfld class Reception.UI.SystemLog Reception.UI.SystemLog::'<Instance>k__BackingField'
+			IL_003a: ldnull
+			IL_003b: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+			IL_0040: stloc 2
+			IL_0044: ldloc 2
+			IL_0048: brtrue IL_0057
+
+			IL_004d: br IL_0052
+
+			IL_0052: ldloc 2
+			IL_0056: ret
+
+			IL_0057: br IL_0138
+
+			IL_005c: ldloc 11
+			IL_0060: ldfld class [mscorlib]System.Collections.Generic.List`1<valuetype Reception.UI.SystemLog/PendingLog> Reception.UI.SystemLog::pendingLogs
+			IL_0065: stloc 13
+			IL_0069: ldloc 11
+			IL_006d: ldfld class [mscorlib]System.Collections.Generic.List`1<valuetype Reception.UI.SystemLog/PendingLog> Reception.UI.SystemLog::pendingLogs
+			IL_0072: ldc.i4 0
+			IL_0077: ceq
+			IL_0079: stloc 14
+			IL_007d: ldloc 14
+			IL_0081: brtrue IL_0125
+
+			IL_0086: br IL_008b
+
+			IL_008b: ldstr "Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]"
+			IL_0090: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_0095: ldc.i4.0
+			IL_0096: conv.i
+			IL_0097: ldstr "Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]"
+			IL_009c: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00a1: ldc.i4.0
+			IL_00a2: conv.i
+			IL_00a3: xor
+			IL_00a4: stloc 10
+			IL_00a8: ldstr "Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]"
+			IL_00ad: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00b2: ldc.i4.0
+			IL_00b3: conv.i
+			IL_00b4: ldloc 10
+			IL_00b8: and
+			IL_00b9: stloc 9
+			IL_00bd: ldloc 9
+			IL_00c1: ldc.i4 0
+			IL_00c6: clt
+			IL_00c8: stloc 8
+			IL_00cc: ldstr "Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]"
+			IL_00d1: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00d6: ldc.i4.0
+			IL_00d7: conv.i
+			IL_00d8: ldc.i4 0
+			IL_00dd: clt
+			IL_00df: stloc 7
+			IL_00e3: ldstr "Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]"
+			IL_00e8: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+			IL_00ed: ldc.i4.0
+			IL_00ee: conv.i
+			IL_00ef: ldc.i4 0
+			IL_00f4: ceq
+			IL_00f6: stloc 6
+			IL_00fa: ldloc 7
+			IL_00fe: ldloc 8
+			IL_0102: ceq
+			IL_0104: stloc 5
+			IL_0108: ldloc 6
+			IL_010c: ldc.i4.0
+			IL_010d: ceq
+			IL_010f: stloc 15
+			IL_0113: ldloc 15
+			IL_0117: ldloc 5
+			IL_011b: and
+			IL_011c: stloc 3
+			IL_0120: ldloc 3
+			IL_0124: ret
+
+			IL_0125: newobj instance void [mscorlib]System.NullRe
+... [truncated 676 chars]
 ~~~~
 
 
-## 48. ASSISTANT (seq 592, 2027-01-01T03:13:06Z)
+## 55. ASSISTANT (seq 664, 2027-01-01T03:31:18Z)
 
 ### Reasoning
 
-Now run validation `python bin\fleet-board.py validate par07 --agent 34`. It might take longer (fetches origin). Set timeout 300s and background? Let's run foreground 300s.
+The IL confirms the damage was already encoded. The semantic reconstruction: IsInputLocked = `inputLockUntil > Time.time || (SystemLog.Instance != null && SystemLog.Instance.pendingLogs != null && SystemLog.Instance.pendingLogs.Count > 0)`. The pattern: `(nint)size < 0` vs `(nint)0 < (nint)0`... This is the Cpp2IL pattern for a uint comparison: `(uint)Count > 0` compiles to `(long)(uint)Count > 0`. Actually: flag2 = `(nint)obj2 < 0` (obj2 = 0 & count => high bit test); flag3 = `(nint)0 < (nint)0`; flag5 = flag3 == flag2; flag6 = !(count==0). For `count > 0` as unsigned: `count != 0 && (count >> 31) == 0`. flag4 = (count == 0) at IL_00ef with `ldc.i4.0; ceq` → flag6 = !flag4 = count != 0. flag5 = flag3 == flag2 = (0 < 0) == (count < 0) → count >= 0. So return count != 0 && count >= 0 → `pendingLogs.Count > 0` (signed positive). So `return SystemLog.Instance.HasPendingLogs;`—equivalent. I'll write `return SystemLog.Instance != null && SystemLog.Instance.pendingLogs != null && SystemLog.Instance.pendingLogs.Count > 0;` actually simpler: `return SystemLog.Instance.HasPendingLogs;` But preserve logic explicitly: `SystemLog.Instance != null && SystemLog.Instance.pendingLogs.Count > 0`.
+
+Now let me reconstruct all methods of CommandBox. I'll write the whole file cleanly, modeled on the combined source, removing damage.
+
+Let me check remaining referenced classes:
+- `MenuRegistry` methods: GetMainMenu, GetOngoingMenu.
+- `CommandRegistry.Get(id)` returns CommandDefinition with isContinuous, costSeconds, labelKey?
+- `LangManager.T(key)`; `SystemLog.Log(text, 1)` – check signature.
+- `Random.Range(0, 3)` -> `Random.Range(0, 3)` returns int (UnityEngine.Random). For `key = $"wait.tick.alt{arg}"` where arg is boxed int result of Random.Range(0,3) presumably: `wait.tick.alt{arg}` -> the unknown call target operand il2cpp_value_box suggests `string.Format` / interpolation boxing the int. What's the alt selection? Look at CommandBox IL around HandleEntryClick to see what value is boxed: probably `Random.Range(0, 3)` computed earlier or `Random.Range(1, 3)`. Let me inspect the IL dump around the wait.tick.alt string. Search work_cb_il.txt for "wait.tick.alt".
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\fleet-board.py validate par07 --agent 34 2>&1 | Select-Object -Last 20", "timeout": 300000}
+{"command": "Select-String -Path C:\\taming\\work_cb_il.txt -Pattern \"wait.tick\" -Context 12,12 | Select-Object -First 1 | ForEach-Object { $_.Context.PreContext; $_.Line; $_.Context.PostContext }", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-VALID par07 branch=agent-34/par07 commits_ahead=4 report=reports/tasks/par07.md
+		IL_0522: stloc 115
+		IL_0526: ldloc 115
+		IL_052a: conv.r4
+		IL_052b: ldc.r4 6
+		IL_0530: conv.r4
+		IL_0531: div
+		IL_0532: stloc 7
+		IL_0536: ldloc 18
+		IL_053a: ldloc 7
+		IL_053e: stfld float32 Reception.Data.GameState::orgasm
+		IL_0543: br IL_0d75
+
+		IL_0548: ldstr "wait.tick"
+		IL_054d: stloc 108
+		IL_0551: br IL_0577
+
+		IL_0556: ldstr "Unknown call target operand: \"il2cpp_value_box\""
+		IL_055b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0560: ldstr "wait.tick.alt{0}"
+		IL_0565: ldloc 95
+		IL_0569: call string [mscorlib]System.String::Format(string, object)
+		IL_056e: stloc 108
+		IL_0572: br IL_0577
+
+		IL_0577: ldloc 108
 
 ~~~~
-
-
-## 49. ASSISTANT (seq 602, 2027-01-01T03:14:10Z)
-
-### Reasoning
-
-Validation passed. Now progress 90 maybe then done. Let's call done directly with note. `fleet-board.py done par07 --agent 34 --note "..."`. Note should mention all rows covered, helpers, verdicts, pinned candidate. Run with timeout 300s.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34; python bin\\fleet-board.py done par07 --agent 34 --note \"par07 delivered on agent-34/par07 @ d86b33a4 (report 57 KB): P07-A..E all covered with truthful verdicts on pinned p95 2c594d42 (head a520f1f1 recheck: no save/runtime/gameplay diff); helper reports a24 (P07-A) @ a1654f42, a37 (P07-B) @ d489fd28, a44 (P07-C) @ e269c72e verified/folded. MISMATCH rows: PS4 drunken_goddess uses legacy DGRS PersistenceService (double-save layout /data/DrunkenGoddessReflux/save/save/*) not recovered BCS GVAS/INI; p20 golden stale (fresh 733 rec 99,258 B sha 47417b66 + GameData 4623 B 7d65aa32, old 732/8b579471/5752/7a3a1ba2 differs only SearchState.SoulAssignments 12->3 = recovered native DrawSearchAssignments, probes 81/81+122/122, proposed golden 75341afa); host C++ rejects FileVersion=4 original tolerates, no legacy scan in C++/PS4; 2 cross-review WARNs (level advance/rule-change cost wiring, reroll price_scale layer). fix08 matches P07-C; fix10 scoped movie/audio only, so PS4 save persistence + P07-D need dedicated fix tasks; original live runtime save/trace + PS4 console parity BLOCKED.\" 2>&1 | Select-Object -Last 15", "timeout": 300000}
+{"command": "cd C:\\taming\\combined; Select-String -Path Reception\\UI\\SystemLog.cs,Reception\\Controllers\\LangManager.cs -Pattern \"public static void Log|public static string T\\(\" | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim())\" }; \"===MenuRegistry\"; Get-Content Reception\\Controllers\\MenuRegistry.cs | Select-Object -First 60; \"===CommandRegistry.Get\"; Select-String -Path Reception\\Controllers\\CommandRegistry.cs -Pattern \"public static CommandDefinition Get|public static .* Get\\(\" | ForEach-Object { $_.Line.Trim() }", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-DONE par07 by agent-34 (record 742e66c4ec29de9eeaa70b76dedfa8990c835757, branch agent-34/par07)
+SystemLog.cs:233: public static void Log(string text, int priority = 2)
+SystemLog.cs:241: public static void LogKey(string key, int priority = 2)
+LangManager.cs:130: public static string T(string key)
+===MenuRegistry
+using System.Collections.Generic;
+using Reception.Data;
+
+namespace Reception.Controllers
+{
+	public static class MenuRegistry
+	{
+		public const string MAIN = "main";
+
+		public const string OUTFIT = "outfit";
+
+		public const string ORDER = "order";
+
+		public const string TOUCH = "touch";
+
+		public const string ONGOING = "ongoing";
+
+		public static MenuDefinition GetMainMenu()
+		{
+			GameStateManager gameStateManager = GameStateManager.Instance;
+			if (gameStateManager == null)
+			{
+				return new MenuDefinition("main");
+			}
+			GameState gameState = gameStateManager.State;
+			MenuDefinition menuDefinition = new MenuDefinition("main");
+			if (gameState != null)
+			{
+				if (gameState.fingerInserted && !gameState.isAfterOrgasm && !gameState.vibeMeltdown)
+				{
+					menuDefinition.entries.Add(new MenuEntry("main.touch", "cmd.touch", 0));
+					menuDefinition.entries.Add(new MenuEntry("main.quit", "cmd.quit", 0));
+					return menuDefinition;
+				}
+			}
+			bool isAfterOrgasm = gameState != null && gameState.isAfterOrgasm;
+			bool isInSex = gameState != null && gameState.isInSex;
+			bool isOngoingCommand = gameState != null && gameState.IsOngoingCommand;
+			if (!isAfterOrgasm)
+			{
+				menuDefinition.entries.Add(new MenuEntry("main.outfit", "cmd.outfit", 0));
+			}
+			menuDefinition.entries.Add(new MenuEntry("main.order", "cmd.order", 0));
+			if (isAfterOrgasm)
+			{
+				menuDefinition.entries.Add(new MenuEntry("main.touch", "cmd.touch", 0));
+			}
+			if (!isInSex && !isAfterOrgasm)
+			{
+				CommandDefinition commandDefinition = CommandRegistry.Get("order.player_masturbate");
+				int costSeconds;
+				if (gameState != null)
+				{
+					float minutes = gameState.totalTimeSeconds / 60f;
+					if (7.5f < minutes)
+					{
+						costSeconds = ((12.5f < minutes) ? 18 : 15);
+					}
+					else
+					{
+===CommandRegistry.Get
+public static CommandDefinition Get(string id)
 
 ~~~~
 
 
-## 50. ASSISTANT (seq 612, 2027-01-01T03:15:21Z)
+## 56. ASSISTANT (seq 678, 2027-01-01T03:31:37Z)
 
 ### Reasoning
 
-Done recorded. Now per workflow, end turn after done succeeds; watchdog will checkpoint and assign next board task. But before finishing, ensure repo state is clean and branch pushed (deliver did it), maybe also save progress notes in `.agent/progress`? The guidance says keep durable notes. Since done succeeded, report is on branch. Could write quick progress note in C:\dgps4-a34\.agent\progress\par07_done.md but not necessary. Let's check git status clean and done board state. Also maybe report final response summarizing.
-
-Let me verify repo git status no uncommitted changes (e.g., report edits all delivered). Then final answer concise.
+`IL_0565: ldloc 95` → `String.Format("wait.tick.alt{0}", (object)loc95)`. Need to know what loc95 is. Let me find where loc95 is set in HandleEntryClick IL. Search for "stloc 95" in work_cb_il.txt.
 
 ### Tool: shell (completed)
 
 Input:
 
 ~~~~
-{"command": "cd C:\\dgps4-a34\\repo; git status --short; git log --oneline -3; git rev-parse origin/agent-34/par07"}
+{"command": "Select-String -Path C:\\taming\\work_cb_il.txt -Pattern \"stloc 95|ldloc 95|stloc 7\\b\" -Context 4,2 | Select-Object -First 8 | ForEach-Object { \"--- L$($_.LineNumber)\"; $_.Context.PreContext; $_.Line; $_.Context.PostContext }; Select-String -Path C:\\taming\\work_cb_il.txt -Pattern \"Random::Range|handleEntryClick|HandleEntryClick\" | Select-Object -First 8 | ForEach-Object { \"$($_.LineNumber): $($_.Line.Trim())\" }", "workdir": "C:\\dgps4-a34"}
 ~~~~
 
 Output:
 
 ~~~~
-d86b33a4 par07: correct fixNN pointer scoping (fix10 is movie/audio DGRS; PS4 save persistence + P07-D need dedicated fix tasks)
-af585ca5 par07: incorporate delivered helper reports (a24/a37/a44), fix double-save path, host runtime/playthrough gaps, SoulAssignments cross-swap proof, candidate a520f1f1 recheck, fixNN pointers
-6a080f43 par07: add original-comparison notes for P07-C, exact CLI/codec probe outputs, verified par06 helper cross-ref
-d86b33a42b13ecff7fdd227180a9b37d6e09bded
+--- L634
+			IL_00d6: ldc.i4.0
+			IL_00d7: conv.i
+			IL_00d8: ldc.i4 0
+			IL_00dd: clt
+			IL_00df: stloc 7
+			IL_00e3: ldstr "Unmanaged memory load: [v161 @ rax_v11 (System.Collections.Generic.List`1<Reception.UI.SystemLog+PendingLog>)+18]"
+			IL_00e8: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+--- L841
+			IL_000e: ldc.i4 0
+			IL_0013: ceq
+			IL_0015: ldc.i4.0
+			IL_0016: ceq
+			IL_0018: stloc 7
+			IL_001c: ldloc 7
+			IL_0020: brtrue IL_01b6
+--- L1464
+			IL_0089: ldc.i4 0
+			IL_008e: ceq
+			IL_0090: ldc.i4.0
+			IL_0091: ceq
+			IL_0093: stloc 7
+			IL_0097: ldloc 7
+			IL_009b: brtrue IL_019f
+--- L1665
+		IL_006b: ldarg.0
+		IL_006c: ldc.i4 0
+		IL_0071: stfld int32 Reception.UI.CommandBox::'<SelectedIndex>k__BackingField'
+		IL_0076: ldc.i4 0
+		IL_007b: stloc 7
+		IL_007f: ldc.i4 0
+		IL_0084: stloc 11
+--- L1804
+
+		IL_024d: ldloc 7
+		IL_0251: ldc.i4 1
+		IL_0256: add
+		IL_0257: stloc 7
+		IL_025b: ldloc 7
+		IL_025f: stloc 11
+--- L2001
+
+		IL_0042: ldloc 5
+		IL_0046: ldc.i4 0
+		IL_004b: ceq
+		IL_004d: stloc 7
+		IL_0051: ldloc 7
+		IL_0055: brtrue IL_0148
+--- L2152
+		IL_0046: stloc 4
+		IL_004a: br IL_0097
+
+		IL_004f: call class Reception.Data.MenuDefinition Reception.Controllers.MenuRegistry::GetMainMenu()
+		IL_0054: stloc 7
+		IL_0058: ldarg.0
+		IL_0059: ldloc 7
+--- L2283
+		IL_00ca: br IL_00cf
+
+		IL_00cf: ldc.i4 120
+		IL_00d4: call bool [UnityEngine.InputLegacyModule]UnityEngine.Input::GetKeyDownInt(valuetype [UnityEngine.CoreModule]UnityEngine.KeyCode)
+		IL_00d9: stloc 7
+		IL_00dd: ldloc 7
+		IL_00e1: ldc.i4.0
+81: instance bool '<HandleEntryClick>b__0' (
+119: } // end of method '<>c__DisplayClass35_0'::'<HandleEntryClick>b__0'
+3271: IL_0306: call instance void Reception.UI.CommandBox::HandleEntryClick(string)
+3380: instance void HandleEntryClick (
+4193: IL_08f4: ldftn instance bool Reception.UI.CommandBox/'<>c__DisplayClass35_0'::'<HandleEntryClick>b__0'(class Reception.Data.MenuEntry)
+4533: IL_0d7f: call int32 [UnityEngine.CoreModule]UnityEngine.Random::Range(int32, int32)
+4559: } // end of method CommandBox::HandleEntryClick
 
 ~~~~
 
 
-## 51. ASSISTANT (seq 622, 2027-01-01T03:15:24Z)
+## 57. ASSISTANT (seq 688, 2027-01-01T03:31:41Z)
 
-### Text
+### Tool: shell (completed)
 
-par07 is complete and recorded on the board.
+Input:
 
-**Delivered**
-- Branch `agent-34/par07` @ `d86b33a4`, pushed via `ps4-git.py deliver`; report `reports/tasks/par07.md` (57 KB, all required headings, no unchecked boxes).
-- `fleet-board.py validate par07 --agent 34` → `VALID ... commits_ahead=4 report=reports/tasks/par07.md`.
-- `fleet-board.py done par07 --agent 34` → `DONE par07 by agent-34 (record 742e66c4..., branch agent-34/par07)`.
+~~~~
+{"command": "Get-Content C:\\taming\\work_cb_il.txt | Select-Object -Skip 4520 -First 45", "workdir": "C:\\dgps4-a34"}
+~~~~
 
-**What was done this session**
-- Re-linked the preserved `work\cand-p95` worktree at pinned commit `2c594d42` and restored the original cache via `ps4-fetch.py ensure`.
-- Re-ran the real checks: original cross-review (`pass=14 warn=2 fail=0`, JSON sha `11c9fa0b...`), p20 run1/run2/old hashes (`47417b66...` / `8b579471...`; GameData `7d65aa32...` vs `7a3a1ba2...`), `check-golden` FAIL, determinism PASS, p16 original-exe probes (81/81 and 122/122), fixture/vector/codec tests (14 fixtures, 20 vectors, 73 tests), and host test binaries (693/31/26/25/PS4 PASS/2).
-- Incorporated the three delivered helper reports — agent-24 (P07-A), agent-37 (P07-B), agent-44 (P07-C) — and folded their evidence/caveats into the report (double-`save` PS4 path, host playthrough/runtime gaps, all-46-field round-trip scenario, byte-exact `SoulAssignments 12→3` cross-swap proof, p87 `level_runtime` `/14→/6` deltas, stale pin list, `start_search_from_lose` caveat, candidate `a520f1f1` no-save/gameplay-diff recheck).
-- Corrected the fix-task pointers: `fix08` matches P07-C; `fix10` is scoped to movie/audio DGRS, not save persistence, so PS4 save persistence and P07-D are flagged as needing dedicated fix tasks.
+Output:
 
-**Truthful verdicts:** P07-A/B/C/D/E = MISMATCH (host BCS codec mostly matches; PS4 target uses legacy DGRS; p20 golden stale; tolerant loader/legacy scan gaps; 2 progression wiring WARNs). Original live runtime save/trace parity and PS4 hardware remain BLOCKED.
+~~~~
+		IL_0d53: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0d58: ldloc 26
+		IL_0d5c: ldc.i4 0
+		IL_0d61: ceq
+		IL_0d63: stloc 32
+		IL_0d67: ldloc 32
+		IL_0d6b: brtrue IL_0119
+
+		IL_0d70: br IL_0233
+
+		IL_0d75: ldc.i4 0
+		IL_0d7a: ldc.i4 3
+		IL_0d7f: call int32 [UnityEngine.CoreModule]UnityEngine.Random::Range(int32, int32)
+		IL_0d84: stloc 88
+		IL_0d88: ldloc 88
+		IL_0d8c: ldc.i4 0
+		IL_0d91: ceq
+		IL_0d93: ldc.i4.0
+		IL_0d94: ceq
+		IL_0d96: stloc 17
+		IL_0d9a: ldloc 17
+		IL_0d9e: brtrue IL_0556
+
+		IL_0da3: br IL_0548
+
+		IL_0da8: ldsfld class Reception.Controllers.CommandExecutor Reception.Controllers.CommandExecutor::'<Instance>k__BackingField'
+		IL_0dad: ldc.i4 0
+		IL_0db2: ceq
+		IL_0db4: stloc 79
+		IL_0db8: ldloc 79
+		IL_0dbc: brtrue IL_0c17
+
+		IL_0dc1: br IL_0bff
+
+		IL_0dc6: ldarg.0
+		IL_0dc7: ldloc 23
+		IL_0dcb: stfld float32 Reception.UI.CommandBox::inputLockUntil
+		IL_0dd0: br IL_0119
+	} // end of method CommandBox::HandleEntryClick
+
+	.method private hidebysig 
+		instance void HandleOutfitChange (
+			string entryId
+		) cil managed 
+	{
+
+~~~~
 
 
-## 52. IDLE (seq 628, 2027-01-01T03:15:28Z)
+## 58. ASSISTANT (seq 696, 2027-01-01T03:31:45Z)
 
-_outcome=succeeded_
+### Reasoning
+
+`Random.Range(0, 3)` → loc88; if range == 0 → "wait.tick", else `string.Format("wait.tick.alt{0}", loc88?? or loc95)`. In IL_0556, `ldloc 95` is passed. Hmm, loc95 is some other local; Cpp2IL boxed value. Let me check what stloc 95 is; maybe `loc95` = Random.Range(0,3) as object? In the IL above, loc88 gets the Random.Range. But then in IL_0556 they load loc95. Perhaps loc95 = (object)loc88 done by Cpp2IL somewhere. It's likely the same int: `key = $"wait.tick.alt{Random.Range(0, 3)}"` or `wait.tick.alt{num}` where num is that random value. Let me check where loc95 is set in IL — search "stloc 95" only within HandleEntryClick lines 3380-4559.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "Get-Content C:\\taming\\work_cb_il.txt | Select-Object -Skip 3380 -First 1180 | Select-String -Pattern \"loc 95|loc 88\" -Context 3,3 | Select-Object -First 10 | ForEach-Object { \"---\"; $_.Context.PreContext; $_.Line; $_.Context.PostContext }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+---
+		IL_0556: ldstr "Unknown call target operand: \"il2cpp_value_box\""
+		IL_055b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0560: ldstr "wait.tick.alt{0}"
+		IL_0565: ldloc 95
+		IL_0569: call string [mscorlib]System.String::Format(string, object)
+		IL_056e: stloc 108
+		IL_0572: br IL_0577
+---
+		IL_0d75: ldc.i4 0
+		IL_0d7a: ldc.i4 3
+		IL_0d7f: call int32 [UnityEngine.CoreModule]UnityEngine.Random::Range(int32, int32)
+		IL_0d84: stloc 88
+		IL_0d88: ldloc 88
+		IL_0d8c: ldc.i4 0
+		IL_0d91: ceq
+---
+		IL_0d7a: ldc.i4 3
+		IL_0d7f: call int32 [UnityEngine.CoreModule]UnityEngine.Random::Range(int32, int32)
+		IL_0d84: stloc 88
+		IL_0d88: ldloc 88
+		IL_0d8c: ldc.i4 0
+		IL_0d91: ceq
+		IL_0d93: ldc.i4.0
+
+~~~~
+
+
+## 59. ASSISTANT (seq 706, 2027-01-01T03:31:59Z)
+
+### Reasoning
+
+loc95 isn't stored in HandleEntryClick; it's an unmanaged/boxed local placeholder from Cpp2IL damage: likely the boxed result of Random.Range(0,3) (loc88) that should feed `wait.tick.alt{N}`. So reconstruct: `key = $"wait.tick.alt{UnityEngine.Random.Range(1, 3)}"`? Hmm. There are `wait.tick.alt0`? Let me check lang data for "wait.tick.alt" keys to know the indices. Search combined for "wait.tick.alt".
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "cd C:\\taming\\combined; Select-String -Path (Get-ChildItem -Recurse -Include *.cs,*.json,*.txt -ErrorAction SilentlyContinue) -Pattern \"wait\\.tick\" | Select-Object -First 12 | ForEach-Object { \"$($_.Filename):$($_.LineNumber): $($_.Line.Trim().Substring(0,[Math]::Min(160,$_.Line.Trim().Length)))\" }", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+CommandBox.cs:1008: key = "wait.tick";
+CommandBox.cs:1014: key = $"wait.tick.alt{arg}";
+CommandBox.cs:1022: string text5 = LangManager.T("wait.tick");
+
+~~~~
+
+
+## 60. ASSISTANT (seq 716, 2027-01-01T03:32:02Z)
+
+### Reasoning
+
+Language files aren't in the combined tree (they're assets). "wait.tick.alt{0}" implies there are wait.tick.alt0, alt1, alt2 keys. With Random.Range(0,3): if 0 → "wait.tick", else alt{random}: alt1 or alt2. That's consistent: alt0 never used. So `key = $"wait.tick.alt{UnityEngine.Random.Range(1, 3)}"`? No — the code called Random.Range(0,3) ONCE and branched on == 0. Then the else branch formats with... the value from a different boxed var? Since only one Random.Range call exists in this method (IL_0d7f), the alt value must be that same value (1 or 2), or a second call that got lost. Cpp2IL would have kept any second Random.Range call. So the code is:
+
+```
+int num = Random.Range(0, 3);
+if (num == 0) key = "wait.tick";
+else key = $"wait.tick.alt{num}";
+```
+i.e. use the random value. The C# compiler would compile `string.Format("wait.tick.alt{0}", num)` with boxing. So reconstruct with local `int tickVariant = Random.Range(0, 3);`.
+
+Next, examine the `HandleEntryClick` switch: In decompiled output, the switch on `entryId` was compiled by C# into a hash-based switch? Wait no — the raw code has `Cpp2ILHelpers.NoteDecompilerIssue("Method not found @180552BE0"); object obj = default; if ((nint)obj > 1912448349)...` Those numbers (1912448349, 3037181223, ...) look like hash values (FNV-1a / xxhash?) of the strings, and `obj` presumably is the hash computed by some helper function (e.g. `ComputeHash(entryId)`?) The string literals in each branch tell us the original cases:
+- 3388498797 → "main.outfit"
+- 4074256421 → "main.touch"
+- 4248324906 → "main.order"
+- 2633399888 → "touch.cancel"
+- 3037181223 → "main.wait"
+- 1550257394 → "main.masturbate"
+- 1912448349 → "order.cancel"
+- 980729970 → "outfit.cancel"
+- 1435502297 → "main.quit"
+
+So the original was a `switch (entryId)` with cases: "main.outfit", "main.touch", "main.order", "main.wait", "main.masturbate", "main.quit", "outfit.cancel", "order.cancel", "touch.cancel". The C# compiler for string switch uses a hash + length dispatch; Cpp2IL left the hash compare constants. Nice.
+
+Let me verify the string-switch hash function: FNV-1a? Let's test quickly in Python to confirm 3388498797 corresponds to "main.outfit" or something. Not strictly needed, but the ordering of switch cases in C# doesn't matter semantically. We'll write a real switch.
+
+Now reconstruct the case bodies:
+
+```
+case "main.outfit":
+    if (!BlockedByState(gameState2, "main.outfit")) { ShowMenu(BuildOutfitMenu()); }
+    else { ... goto IL_0229/IL_0d4e -> play back sound? }
+    return;
+```
+Need to follow control flow carefully.
+
+Let's map the raw HandleEntryClick flow precisely:
+
+```
+PlayerActionSequencer ps = PlayerActionSequencer.Instance;
+if (ps != null && ps.IsBusy) return;
+GameStateManager gsm = GameStateManager.Instance;
+GameState gs;
+SfxManager sfx;
+if (gsm != null) {
+    GameState st = gsm.State;
+    bool flag = gsm.State == null;
+    gs = gsm.State;
+    if (!flag) {
+        if (!st.isBlowjobInProgress) {
+            bool flag2 = !st.isOrgasming;
+            gs = gsm.State;
+            if (flag2) goto IL_0cd9;   // normal path -> switch on entryId
+        }
+        // if blowjobInProgress or isOrgasming:
+        bool flag3 = entryId != "main.masturbate";
+        bool flag4 = !flag3;           // flag4 = (entryId == "main.masturbate")
+        gs = gsm.State;
+        if (!flag4) {                  // not main.masturbate
+            sfx = SfxManager.Instance;
+            if (SfxManager.Instance != null) goto IL_0d1c; // sfx.PlayBack(); return;
+            return;
+        }
+        // entryId == "main.masturbate" -> fallthrough to IL_0cd9
+    } else { ... }
+}
+```
+Hmm wait: `if (!flag)` (gsm.State != null): if blowjobInProgress or isOrgasming and entryId != "main.masturbate" → SfxManager.Instance?.PlayBack(); return. If entryId == "main.masturbate" then falls out of the if block to... after the `if (!flag4) {...}` block, the code ends the `if (!flag)` block, then `goto IL_0cd9`? Let's trace the raw:
+
+```
+858:  if (!flag) {
+860:      if (!gameState.isBlowjobInProgress) {
+862:          bool flag2 = !gameState.isOrgasming;
+863:          gameState2 = gameStateManager.State;
+864:          if (flag2) { goto IL_0cd9; }
+868:      }
+869:      bool flag3 = entryId != "main.masturbate";
+870:      bool flag4 = !flag3;
+871:      gameState2 = gameStateManager.State;
+872:      if (!flag4) {
+874:          sfxManager = SfxManager.Instance;
+875:          if (SfxManager.Instance != null) { goto IL_0d1c; }
+879:          return;
+881:      }
+882:  }
+883:  else { gameState2 = null; }
+887:  goto IL_0cd9;
+```
+So if flag4 (entryId == "main.masturbate") → goto IL_0cd9 (switch). If gsm==null → gs=null → goto IL_0cd9. So:
+
+```
+if (gsm != null && gsm.State != null) {
+    var st = gsm.State;
+    gs = gsm.State;
+    if (st.isBlowjobInProgress || st.isOrgasming) {
+        if (entryId != "main.masturbate") { SfxManager.Instance?.PlayBack(); return; }
+    }
+} 
+// fallthrough to IL_0cd9
+```
+Wait, gsm != null but State == null: raw `if (!flag)` false → skips to line 887 goto IL_0cd9. gs=gsm.State=null. OK.
+
+Then IL_0cd9:
+```
+Debug.Log("[CommandBox] click: " + entryId);
+switch (entryId) { ... }
+```
+
+Now the switch branches:
+
+- case "main.outfit":
+```
+if (!BlockedByState(gs, "main.outfit")) { menu = BuildOutfitMenu(); goto IL_0215; }  // ShowMenu(menu); return;
+goto IL_0229;
+```
+IL_0229: `CommandExecutor commandExecutor = null; goto IL_0d4e;` → IL_0d4e: SfxManager.Instance?.PlayBack(); return.
+
+- case "main.touch": same with BuildTouchMenu().
+- case "main.order": `menu = BuildOrderMenu(); goto IL_0215;` → ShowMenu(menu); return. (Note: ShowMenu default pushToStack=true here.)
+- case "touch.cancel": text = "touch.cancel"; goto IL_0d2a: `if (entryId != text) goto IL_078e; goto IL_09f3;` → since text = "touch.cancel" and entryId is "touch.cancel", goto IL_09f3 → GoBack(); return.
+- case "order.cancel": text = "order.cancel"; goto IL_0d2a → GoBack(); return.
+- case "outfit.cancel": goto IL_09f3 → GoBack(); return.
+- case "main.masturbate":
+```
+if (CommandExecutor.Instance != null) {
+    CommandExecutor.Instance.TryRunFellatioCompanionRound("order.player_masturbate");
+    CommandExecutor.Instance.ExecuteMisc("order.player_masturbate");
+}
+LockInput();
+return;
+```
+- case "main.quit": `TurnManager.Instance?.QuitGame(); return;`
+- case "main.wait":
+```
+if (!BlockedByState(gs, "main.wait")) {
+    CommandExecutor ce = CommandExecutor.Instance;
+    if (ce != null) { ce.TryRunFellatioCompanionRound("main.wait"); }
+    if (!gs.isAfterOrgasm && !gs.dildoAttached && !gs.vibeAttached) {
+        float num = (float)gs.arousal * 5f;
+        float num2 = num / 6f;
+        int delta = (int)num2 - gs.arousal;   // ??? hmm gs.arousal is float; ChangeArousal takes int? 
+        gs.ChangeArousal(delta);
+        float num3 = gs.orgasm * 5f;
+        float orgasm = num3 / 6f;
+        gs.orgasm = orgasm;
+    }
+    ...
+```
+Wait let me inspect: `//IL_05f2: Expected Obj, but got I4 //IL_05fb: Expected I4, but got Obj` ... `float num = (float)gameState2.arousal * 5f; float num2 = num / 6f; Cpp2IL NoteDecompilerIssue("Method not found @180405B20"); object obj4 = default; int delta = obj4 - gameState2.arousal; gameState2.ChangeArousal(delta);` Hmm. Let me inspect the IL around this wait case to determine what the native call @180405B20 was (maybe a method that computes something, e.g. `ReceptionInitializer.WaitSeconds`? no). Let's view IL dump around "wait.tick" (IL_0480-0d75) and the strings to find out the missing calls: `@180405B20`, `@18041E330`, `@180433310`, `@180433460`.
+
+The strings in IL dump: `IL_0d53 NoteDecompilerIssue` etc. Let me print IL region of HandleEntryClick from around the wait case: find the lines with "wait.tick" (around line 4533 is Random.Range). Print lines ~4400-4560 and also look for `ChangeArousal`, `EndTurn`, `QuitGame`, `StopOngoingCommand`, `StopMasturbationPart`, `ExecuteTouch`, `ExecuteOrder`, `ExecuteMisc`, `TryRunFellatioCompanionRound`.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$l = Get-Content C:\\taming\\work_cb_il.txt; $s = ($l | Select-String -Pattern \"instance void HandleEntryClick\" | Select-Object -First 1).LineNumber; $e = ($l | Select-String -Pattern \"end of method CommandBox::HandleEntryClick\" | Select-Object -First 1).LineNumber; \"range $s-$e\"; $l[($s-1)..($e-1)] | Select-String -Pattern \"call |ldstr \" | ForEach-Object { $_.Line.Trim() } | Where-Object { $_ -notmatch \"NoteDecompilerIssue\" } | Select-Object -First 140", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+range 3380-4559
+IL_00da: ldstr "main.masturbate"
+IL_00df: call bool [mscorlib]System.String::op_Inequality(string, string)
+IL_0128: call void [UnityEngine.CoreModule]UnityEngine.Debug::Log(object)
+IL_012d: ldstr "Method not found @180552BE0"
+IL_01ad: ldstr "main.outfit"
+IL_01b2: call bool [mscorlib]System.String::op_Equality(string, string)
+IL_01d8: ldstr "main.outfit"
+IL_01dd: call bool Reception.UI.CommandBox::BlockedByState(class Reception.Data.GameState, string)
+IL_01ef: ldstr "main.outfit"
+IL_0207: call instance class Reception.Data.MenuDefinition Reception.UI.CommandBox::BuildOutfitMenu()
+IL_021f: call instance void Reception.UI.CommandBox::ShowMenu(class Reception.Data.MenuDefinition, bool)
+IL_026e: ldstr "main.touch"
+IL_0273: call bool [mscorlib]System.String::op_Equality(string, string)
+IL_0299: ldstr "main.touch"
+IL_029e: call bool Reception.UI.CommandBox::BlockedByState(class Reception.Data.GameState, string)
+IL_02b0: ldstr "main.touch"
+IL_02c8: call instance class Reception.Data.MenuDefinition Reception.UI.CommandBox::BuildTouchMenu()
+IL_0303: ldstr "main.order"
+IL_0308: call bool [mscorlib]System.String::op_Equality(string, string)
+IL_032b: call instance class Reception.Data.MenuDefinition Reception.UI.CommandBox::BuildOrderMenu()
+IL_035d: ldstr "touch.cancel"
+IL_0398: ldstr "main.wait"
+IL_039d: call bool [mscorlib]System.String::op_Equality(string, string)
+IL_03c3: ldstr "main.wait"
+IL_03c8: call bool Reception.UI.CommandBox::BlockedByState(class Reception.Data.GameState, string)
+IL_03da: ldstr "main.wait"
+IL_03f6: ldstr "Method not found @180433310"
+IL_042f: ldstr "main.wait"
+IL_0434: call instance void Reception.Controllers.CommandExecutor::TryRunFellatioCompanionRound(string)
+IL_04e3: ldstr "Method not found @180405B20"
+IL_0507: call instance void Reception.Data.GameState::ChangeArousal(int32)
+IL_0548: ldstr "wait.tick"
+IL_0556: ldstr "Unknown call target operand: \"il2cpp_value_box\""
+IL_0560: ldstr "wait.tick.alt{0}"
+IL_0569: call string [mscorlib]System.String::Format(string, object)
+IL_057b: call string Reception.Controllers.LangManager::T(string)
+IL_058d: ldstr "["
+IL_0592: call instance bool [mscorlib]System.String::StartsWith(string)
+IL_05bc: ldstr "wait.tick"
+IL_05c1: call string Reception.Controllers.LangManager::T(string)
+IL_05db: ldstr "["
+IL_05e0: call instance bool [mscorlib]System.String::StartsWith(string)
+IL_05f2: ldstr "["
+IL_0612: call void Reception.UI.SystemLog::Log(string, int32)
+IL_062e: ldstr "Method not found @18041E330"
+IL_065e: call int32 Reception.Controllers.ReceptionInitializer::WaitSeconds(float32)
+IL_066f: call instance void Reception.Controllers.TurnManager::EndTurn(float32)
+IL_067f: call instance void Reception.UI.CommandBox::LockInput(float32)
+IL_06d2: ldstr "main.masturbate"
+IL_06d7: call bool [mscorlib]System.String::op_Equality(string, string)
+IL_06f9: ldstr "Method not found @180433310"
+IL_070d: call bool [UnityEngine.CoreModule]UnityEngine.Object::op_Inequality(class [UnityEngine.CoreModule]UnityEngine.Object, class [UnityEngine.CoreModule]UnityEngine.Object)
+IL_0733: ldstr "order.player_masturbate"
+IL_0738: call instance void Reception.Controllers.CommandExecutor::TryRunFellatioCompanionRound(string)
+IL_0741: ldstr "order.player_masturbate"
+IL_0746: call instance void Reception.Controllers.CommandExecutor::ExecuteMisc(string)
+IL_0756: call instance void Reception.UI.CommandBox::LockInput(float32)
+IL_0780: ldstr "order.cancel"
+IL_0797: ldstr "outfit."
+IL_079c: call instance bool [mscorlib]System.String::StartsWith(string)
+IL_07bc: ldstr "order."
+IL_07c1: call instance bool [mscorlib]System.String::StartsWith(string)
+IL_07e1: ldstr "touch."
+IL_07e6: call instance bool [mscorlib]System.String::StartsWith(string)
+IL_0806: ldstr "ongoing.stop_boob"
+IL_080b: call bool [mscorlib]System.String::op_Inequality(string, string)
+IL_081d: ldstr "ongoing.stop_boob"
+IL_083d: ldstr "ongoing.stop_pussy"
+IL_0842: call boo
+... [truncated 3333 chars]
+~~~~
+
+
+## 61. ASSISTANT (seq 726, 2027-01-01T03:32:19Z)
+
+### Reasoning
+
+Very helpful. Key finding at IL_066f: `TurnManager::EndTurn(float32)` — it takes float. In raw code line 1039: `turnManager.EndTurn(num5)` where num5 is `int num5 = ReceptionInitializer.WaitSeconds(gameState2.totalTimeSeconds)`. Wait WaitSeconds returns int but EndTurn takes float; implicit conversion works. Check ReceptionInitializer.WaitSeconds signature: `public static int WaitSeconds(float totalSeconds)`. Fine.
+
+At IL_0507 `ChangeArousal(int32)` and earlier IL_04e3 "Method not found @180405B20" is probably `Mathf.RoundToInt` or a conversion. Raw:
+```
+float num = (float)gameState2.arousal * 5f;
+float num2 = num / 6f;
+object obj4 = default;
+int delta = obj4 - gameState2.arousal;
+gameState2.ChangeArousal(delta);
+```
+Hmm ChangeArousal takes int. `delta = (int)num2 - (int)gameState2.arousal`? or maybe `Mathf.RoundToInt(num2)`? Actually IL: let me look at lines around IL_04d0-0510 in IL dump to see the exact sequence.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$l = Get-Content C:\\taming\\work_cb_il.txt; $s = ($l | Select-String -Pattern \"IL_04a0:\" | Select-Object -First 1).LineNumber; $l[($s-1)..($s+55)]", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+} // end of class Reception.UI.CommandBox
+// IL code: Assembly-CSharp
+.class public auto ansi beforefieldinit Reception.UI.CommandBox
+	extends [UnityEngine.CoreModule]UnityEngine.MonoBehaviour
+{
+	// Nested Types
+	.class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass21_0'
+		extends [mscorlib]System.Object
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Fields
+		.field public int32 capturedIndex
+		.field public class Reception.UI.CommandBox '<>4__this'
+
+		// Methods
+		.method public hidebysig specialname rtspecialname 
+			instance void .ctor () cil managed 
+		{
+			// Method begins at RVA 0x1ef868
+			// Header size: 12
+			// Code size: 7 (0x7)
+			.maxstack 0
+			.locals init (
+				[0] class Reception.UI.CommandBox/'<>c__DisplayClass21_0'
+			)
+
+			IL_0000: ldarg.0
+			IL_0001: call instance void [mscorlib]System.Object::.ctor()
+			IL_0006: ret
+		} // end of method '<>c__DisplayClass21_0'::.ctor
+
+		.method assembly hidebysig 
+			instance void '<ShowMenu>b__0' () cil managed 
+		{
+			// Method begins at RVA 0x1ef87c
+			// Header size: 12
+			// Code size: 18 (0x12)
+			.maxstack 0
+			.locals init (
+				[0] class Reception.UI.CommandBox/'<>c__DisplayClass21_0'
+			)
+
+			IL_0000: ldarg.0
+			IL_0001: ldfld class Reception.UI.CommandBox Reception.UI.CommandBox/'<>c__DisplayClass21_0'::'<>4__this'
+			IL_0006: ldarg.0
+			IL_0007: ldfld int32 Reception.UI.CommandBox/'<>c__DisplayClass21_0'::capturedIndex
+			IL_000c: call instance void Reception.UI.CommandBox::OnButtonClicked(int32)
+			IL_0011: ret
+		} // end of method '<>c__DisplayClass21_0'::'<ShowMenu>b__0'
+
+	} // end of class <>c__DisplayClass21_0
+
+	.class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass35_0'
+		extends [mscorlib]System.Object
+	{
+
+~~~~
+
+
+## 62. ASSISTANT (seq 736, 2027-01-01T03:32:23Z)
+
+### Reasoning
+
+"IL_04a0:" appears in multiple methods. Let me find the line number within HandleEntryClick (3380..4559) with IL_04a0.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$l = Get-Content C:\\taming\\work_cb_il.txt; $s = ($l | Select-String -Pattern \"instance void HandleEntryClick\" | Select-Object -First 1).LineNumber; $hits = @(); for ($i=$s; $i -lt $s+1200; $i++) { if ($l[$i] -match \"IL_04a0:\") { $hits += $i } }; $hits; $l[$hits[0]..($hits[0]+48)]", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+// IL code: Assembly-CSharp
+.class public auto ansi beforefieldinit Reception.UI.CommandBox
+	extends [UnityEngine.CoreModule]UnityEngine.MonoBehaviour
+{
+	// Nested Types
+	.class nested private auto ansi sealed beforefieldinit '<>c__DisplayClass21_0'
+		extends [mscorlib]System.Object
+	{
+		.custom instance void [mscorlib]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+			01 00 00 00
+		)
+		// Fields
+		.field public int32 capturedIndex
+		.field public class Reception.UI.CommandBox '<>4__this'
+
+		// Methods
+		.method public hidebysig specialname rtspecialname 
+			instance void .ctor () cil managed 
+		{
+			// Method begins at RVA 0x1ef868
+			// Header size: 12
+			// Code size: 7 (0x7)
+			.maxstack 0
+			.locals init (
+				[0] class Reception.UI.CommandBox/'<>c__DisplayClass21_0'
+			)
+
+			IL_0000: ldarg.0
+			IL_0001: call instance void [mscorlib]System.Object::.ctor()
+			IL_0006: ret
+		} // end of method '<>c__DisplayClass21_0'::.ctor
+
+		.method assembly hidebysig 
+			instance void '<ShowMenu>b__0' () cil managed 
+		{
+			// Method begins at RVA 0x1ef87c
+			// Header size: 12
+			// Code size: 18 (0x12)
+			.maxstack 0
+			.locals init (
+				[0] class Reception.UI.CommandBox/'<>c__DisplayClass21_0'
+			)
+
+			IL_0000: ldarg.0
+			IL_0001: ldfld class Reception.UI.CommandBox Reception.UI.CommandBox/'<>c__DisplayClass21_0'::'<>4__this'
+			IL_0006: ldarg.0
+			IL_0007: ldfld int32 Reception.UI.CommandBox/'<>c__DisplayClass21_0'::capturedIndex
+			IL_000c: call instance void Reception.UI.CommandBox::OnButtonClicked(int32)
+			IL_0011: ret
+
+~~~~
+
+
+## 63. ASSISTANT (seq 750, 2027-01-01T03:32:26Z)
+
+### Reasoning
+
+The "IL_04a0:" string didn't match in that range? Because the IL offsets in the type dump may have different naming (IL_04a0 exists only if an instruction at that offset). My earlier output showed IL_04e3 and IL_0507. Let me print lines around matches for "IL_04e3" within HandleEntryClick. Easier: get content lines from file using Select-String -Pattern "IL_04e3:" -Context 20,25 and take first occurrence after line 3380.
+
+### Tool: shell (completed)
+
+Input:
+
+~~~~
+{"command": "$l = Get-Content C:\\taming\\work_cb_il.txt; $idx = 0; for ($i=3380; $i -lt 4600; $i++) { if ($l[$i] -match \"IL_04e3:\") { $idx = $i; break } }; $idx; $l[($idx-28)..($idx+36)]", "workdir": "C:\\dgps4-a34"}
+~~~~
+
+Output:
+
+~~~~
+3899
+
+		IL_0494: br IL_0499
+
+		IL_0499: ldloc 18
+		IL_049d: ldfld bool Reception.Data.GameState::vibeAttached
+		IL_04a2: ldc.i4 0
+		IL_04a7: ceq
+		IL_04a9: ldc.i4.0
+		IL_04aa: ceq
+		IL_04ac: stloc 87
+		IL_04b0: ldloc 87
+		IL_04b4: brtrue IL_0d75
+
+		IL_04b9: br IL_04be
+
+		IL_04be: ldloc 18
+		IL_04c2: ldfld int32 Reception.Data.GameState::arousal
+		IL_04c7: conv.r4
+		IL_04c8: ldc.r4 5
+		IL_04cd: conv.r4
+		IL_04ce: mul
+		IL_04cf: stloc 92
+		IL_04d3: ldloc 92
+		IL_04d7: conv.r4
+		IL_04d8: ldc.r4 6
+		IL_04dd: conv.r4
+		IL_04de: div
+		IL_04df: stloc 93
+		IL_04e3: ldstr "Method not found @180405B20"
+		IL_04e8: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_04ed: ldloc 94
+		IL_04f1: ldloc 18
+		IL_04f5: ldfld int32 Reception.Data.GameState::arousal
+		IL_04fa: sub
+		IL_04fb: stloc 107
+		IL_04ff: ldloc 18
+		IL_0503: ldloc 107
+		IL_0507: call instance void Reception.Data.GameState::ChangeArousal(int32)
+		IL_050c: br IL_0511
+
+		IL_0511: ldloc 18
+		IL_0515: ldfld float32 Reception.Data.GameState::orgasm
+		IL_051a: conv.r4
+		IL_051b: ldc.r4 5
+		IL_0520: conv.r4
+		IL_0521: mul
+		IL_0522: stloc 115
+		IL_0526: ldloc 115
+		IL_052a: conv.r4
+		IL_052b: ldc.r4 6
+		IL_0530: conv.r4
+		IL_0531: div
+		IL_0532: stloc 7
+		IL_0536: ldloc 18
+		IL_053a: ldloc 7
+		IL_053e: stfld float32 Reception.Data.GameState::orgasm
+		IL_0543: br IL_0d75
+
+		IL_0548: ldstr "wait.tick"
+		IL_054d: stloc 108
+		IL_0551: br IL_0577
+
+		IL_0556: ldstr "Unknown call target operand: \"il2cpp_value_box\""
+		IL_055b: call void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(string)
+		IL_0560: ldstr "wait.tick.alt{0}"
+
+~~~~
+
+
+## 64. SYNTHETIC (seq 761, 2027-01-01T03:32:29Z)
+
+<background-result kind="subagent" sessionID="ses_d30b38cccffeS3JaeTXOXeCfmj" state="error" description="Reconstruct MTimingBar.cs">
+Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+</background-result>
+
+
+## 65. SYNTHETIC (seq 762, 2027-01-01T03:32:29Z)
+
+<background-result kind="subagent" sessionID="ses_d30b3d6f2ffeANtkbzMP1RLIJZ" state="error" description="Reconstruct DanaController.cs">
+Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+</background-result>
+
+
+## 66. SYNTHETIC (seq 763, 2027-01-01T03:32:29Z)
+
+<background-result kind="subagent" sessionID="ses_d30b38ccdffepBr0uE8Ah990uv" state="error" description="Reconstruct ActionOrderManager.cs">
+Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+</background-result>
+
+
+## 67. SYNTHETIC (seq 764, 2027-01-01T03:32:29Z)
+
+<background-result kind="subagent" sessionID="ses_d30b3d6ecffeHVBIEaa9kRUI5x" state="error" description="Reconstruct WomenRoomGate.cs">
+Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+</background-result>
+
+
+## 68. SYNTHETIC (seq 765, 2027-01-01T03:32:29Z)
+
+<background-result kind="subagent" sessionID="ses_d30b38cd2ffd9Sa7GEINaBB5yU" state="error" description="Reconstruct OrderMenuBuilder.cs">
+Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+</background-result>
+
+
+## 69. ASSISTANT (seq 766, 2027-01-01T03:32:29Z)
+
+**Error:**
+
+~~~~
+{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4211000, "status": 429, "type": "provider.free-limit"}
+~~~~
+
+{"agent": "build", "content": [], "error": {"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4211000, "status": 429, "type": "provider.free-limit"}, "finish": "error", "model": {"id": "deepseek-v4.1-flash-free", "providerID": "opencode", "variant": "max"}, "time": {"completed": 1798774350157, "created": 1798774349753}}
+
+
+## 70. IDLE (seq 768, 2027-01-01T03:32:30Z)
+
+_outcome=failed_
+
+**Error:**
+
+~~~~
+{"message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.", "response": {"body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"}, "retryAfterMs": 4211000, "status": 429, "type": "provider.free-limit"}
+~~~~
+
+
+## 71. SYNTHETIC (seq 771, 2027-01-01T03:32:31Z)
+
+<background-result kind="subagent" sessionID="ses_d30b3d6f4ffe6H886Ajg39jXIv" state="error" description="Reconstruct CommandRegistry.cs">
+Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.
+</background-result>
