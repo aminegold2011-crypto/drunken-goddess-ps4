@@ -1,0 +1,147 @@
+{
+  "schema": "fix12b.agent39.helper_verification.v1",
+  "task": "fix12b",
+  "helper": "agent-39",
+  "branch": "agent-39/help-fix12b",
+  "owner_head_verified": "40c8da8bf3f1548e02076b4cd139afc46f1b2d5f",
+  "owner_base": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+  "owner_a21_commit": "15b513af789656207bb36a14e2e4c8bb050a07ae",
+  "host": {
+    "os": "Windows RDP agent-39",
+    "compiler": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "cmake": "3.31.6",
+    "python": "3.12.10",
+    "dotnet": "11.0.101",
+    "original_cache": "C:\\dgps4-cache\\original",
+    "original_exe_path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "original_exe_size": 151393064,
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "defect_on_owner_head": {
+    "kind": "exact-head build failure (duplicate test registration)",
+    "file": "tests/gameplay/test_story_script_runner.cpp",
+    "test_name": "fix12_f5_gameover_missing_script_runs_on_failed_shared_completion",
+    "duplicate_lines_on_40c8da8b": [559, 604],
+    "introduced_by": "40c8da8bf3f1548e02076b4cd139afc46f1b2d5f (re-added the 45-line block already present from 15b513af)",
+    "compiler_diagnostic": "error: redefinition of 'dg::test::Registrar dg_test_registrar_fix12_f5_gameover_missing_script_runs_on_failed_shared_completion' (tests/test_harness.h:60); error: redefinition of 'void fix12_f5_gameover_missing_script_runs_on_failed_shared_completion()' (line 604 vs 559)",
+    "ninja_result": "FAILED: tests/gameplay/CMakeFiles/dg_gameplay_session_tests.dir/test_story_script_runner.cpp.obj; ninja: build stopped: subcommand failed"
+  },
+  "helper_fix": {
+    "file": "tests/gameplay/test_story_script_runner.cpp",
+    "change": "removed the second identical 45-line DG_TEST block (lines 604-648 of 40c8da8b); one copy remains at line 559 as in 15b513af",
+    "runtime_code_changed": false
+  },
+  "fresh_build_after_dedupe": {
+    "build_dir": "C:\\dgps4-a39\\work\\build_fix12b_a39",
+    "configure": "cmake -S repo -B work\\build_fix12b_a39 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/g++.exe -DDG_BUILD_TESTS=ON",
+    "result": "all 667 Ninja build edges succeeded, rc=0",
+    "ctest": "100% tests passed, 0 tests failed out of 201 (16.53 s)",
+    "dg_gameplay_session_tests": "Summary: 53/53 tests passed, 0 failed checks",
+    "dg_scoring_tests": "Summary: 18/18 tests passed, 0 failed checks"
+  },
+  "traces_and_p20": {
+    "r15_full_round": {
+      "entries": 597,
+      "ticks": 153,
+      "trace_hash": "d4693f732f73531a",
+      "bytes": 37533,
+      "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+      "committed_analysis_file_sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c"
+    },
+    "r15_seed12345": {
+      "trace_hash": "d0bde3b8aeb579cc",
+      "bytes": 37533,
+      "sha256": "31bed1b2a89c1ed233031a3157d4bb1f371b03e001bf6e4945a8f60d306b4bcf"
+    },
+    "p20_playthrough": {
+      "records": 769,
+      "body_records": 767,
+      "final_tick": 2795,
+      "bytes": 106311,
+      "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+      "trace_validate": "PASS",
+      "golden_check": "PASS",
+      "golden_sha256": "034fd86cfe0b787e9b0e70973603829a97e8aa2c48cdfe4fd4a8f688d5d41228",
+      "agent47_scoring_flow_audit": "checks passed: 79/79; RESULT: PASS"
+    },
+    "p20_python_tests": "Ran 150 tests, OK (skipped=1), DG_P20_21_BUILD_DIR=work\\build_fix12b_a39",
+    "agent21_reference_flow": {
+      "records": 817,
+      "bytes": 146282,
+      "trace_sha256": "6c3473508a39fdd9eaa91c5a23838f7bbf27089fee054db6d5c7307edb670125",
+      "runs": 2,
+      "deterministic": true,
+      "checks": "63/63 passed",
+      "evidence_content_equal_to_committed": true
+    },
+    "agent9_host_integration": "PASS checks=10 failed=[] skipped=[] gaps=[]",
+    "agent31_acceptance": "PASS (2 runs), identical trace a419bbc5..., 106311 bytes both runs"
+  },
+  "independent_audits_and_probes": {
+    "lifecycle_probe_v2": {
+      "checks": 61,
+      "passed": 61,
+      "failed": 0,
+      "json_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711",
+      "matches_committed_evidence": true
+    },
+    "f5_evidence_audit": {
+      "checks": 154,
+      "passed": 154,
+      "failed": 0,
+      "verdict": "PASS",
+      "json_sha256": "01952e64310bba52c24dc2cc78ad6bb2147bd2bba51951d5ffc2c874582f7537",
+      "json_byte_identical_to_committed": true,
+      "tool_sha256": "c4023415b5c66141f473f70c9edfe94bce4b0dc6067441524b547a0e6c7772c3"
+    },
+    "a54_bust_player_cfg": {
+      "witnesses": "27/27",
+      "invariants": "20/20",
+      "dead_statements": [851, 862, 3661, 3672],
+      "digest": "791a876ce1183e4f190ce40712861956fcc84664bf997e77518295e96ca8117c",
+      "tool_sha256": "f8e9329468a4f538507653081e276cf7bef532dadda66b1f8c0aee56b03e424d",
+      "unit_tests": "Ran 9 tests, OK"
+    },
+    "lifecycle_probe_source_sha256": "b9b4326edeb38d2e014e35e434bbd6a36c681f871e288f3e5ebec25472766d75"
+  },
+  "original_kismet_fresh_from_cache": {
+    "state_probe": "tools/gameplay/state_probe built from work\\fix12b_a39\\state_probe_src with dotnet 11.0.101 (CUE4Parse 1.2.2.202612)",
+    "fresh_state_probe_assets": 9,
+    "fresh_state_probe_loaded": 9,
+    "fresh_state_probe_failed": 0,
+    "fresh_state_probe_raw_sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+    "fresh_state_probe_raw_matches_committed_a21_a23_sha256": true,
+    "fresh_gauge_probe_sha256": "d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550",
+    "f5_builder_regen": {
+      "checks": "67/67 passed, 0 failed",
+      "f3_f4_builder_regen": "41/41 passed, 0 failed",
+      "f3_f4_regen_equals_committed_after_lf_normalization": true,
+      "f5_regen_check_values_equal_to_committed": true,
+      "f5_compact_evidence_sha256_recorded_by_a21": "d9a1151981725f5197cda3d3aedb7393ea752540bf42e96a447b994fcca1ca78",
+      "a23_committed_compact_evidence_sha256": "b6fbd56c3db9b3a9004ad55144d5b852f48427fb52652720d73775e2b282fdae",
+      "note": "The 67 F5 and 41 F3/F4 checks are byte-identical; only the F5 JSON field a23_compact_evidence_reproduction.compact_evidence_sha256 (d9a11519..., a21 transient fresh_compact_evidence.json) differs from the committed a23 compact evidence file (b6fbd56c...)."
+    }
+  },
+  "owner_report_claims_checked": {
+    "ctest_201_of_201": "reproduced only after removing the duplicate DG_TEST block",
+    "session_53_of_53": "reproduced only after removing the duplicate DG_TEST block",
+    "scoring_18_of_18": "reproduced",
+    "probe_v2_61_of_61_sha_69ce2103": "reproduced",
+    "f5_audit_154_of_154": "reproduced byte-identical JSON 01952e64...",
+    "a54_cfg_27_27_20_20": "reproduced",
+    "p20_audit_79_of_79": "reproduced",
+    "r15_597_153_d4693f732f73531a": "reproduced",
+    "p20_769_106311_a419bbc5": "reproduced",
+    "reference_flow_63_63_817_6c347350": "reproduced",
+    "owner_note_no_original_cache_on_rdp": "stale/incorrect for agent-39 (cache present and freshly probed)"
+  },
+  "residuals_still_blocked": [
+    "PS4 console / live original runtime capture (no console on agent-39)",
+    "a54 D1 RandomBool bit-equivalence with UE stream",
+    "a54 D2 trace-only Shuffle/Restart",
+    "a54 D3 external Start CoinFlip@3275 trigger",
+    "a54 D4/D5 invalid-handle/cast guards",
+    "a54 D6 input after K2_EndAbility@368",
+    "growth_is_level_up_only production writer and challenge_choice_only wiring (a45 exe evidence says fresh widget uses CDO default false; do not leak ShowLevelUp into GameOver state)"
+  ]
+}
