@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-28",
   "branch": "agent-28/session-log",
-  "latest": "20270101T042417Z-sesd30a9",
-  "updated_at": "2027-01-01T04:24:18Z",
+  "latest": "20270101T050201Z-sesd3078",
+  "updated_at": "2027-01-01T05:02:02Z",
   "seasons": [
     {
       "id": "20261231T134116Z-sesd33aa",
@@ -116,6 +116,20 @@
       "json": "history/20270101T042417Z-sesd30a9.json",
       "md_bytes": 1912135,
       "json_bytes": 2020949
+    },
+    {
+      "id": "20270101T050201Z-sesd3078",
+      "archived_at": "2027-01-01T05:02:01Z",
+      "session_id": "ses_d30783866ffe7uXsytW7VIecXk",
+      "title": "fix06 PS4 crash and memory-service removal",
+      "reason": "task_complete:fix06",
+      "run_id": "53088121298",
+      "session_updated": "2027-01-01T05:01:17Z",
+      "message_count": 167,
+      "md": "history/20270101T050201Z-sesd3078.md",
+      "json": "history/20270101T050201Z-sesd3078.json",
+      "md_bytes": 644037,
+      "json_bytes": 696969
     }
   ]
 }
