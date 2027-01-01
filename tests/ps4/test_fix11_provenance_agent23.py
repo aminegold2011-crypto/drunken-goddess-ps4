@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""fix11 helper tests (agent-23): portable provenance + host-path-free eboot.
+
+Covers the three release-provenance fixes on the p95/c3630011 lineage:
+* ``scripts/ps4/ci/write_reproduce.py`` no longer emits build-host paths as
+  executable defaults (external inputs become required env / lock inputs;
+  in-checkout inputs resolve via ``$REPO_ROOT``);
+* ``scripts/ps4/ci/build-ps4-full-package.sh`` runs ``create-fself`` from the
+  ELF directory with a bare relative ``-in=drunken_goddess.elf`` so the fSELF
+  metadata never embeds a build-host path;
+* ``build-info.txt`` emits ``pkg_report_sha256`` as the SHA-256 of
+  ``package-report.json`` instead of duplicating the PKG SHA-256.
+
+Run: python -m unittest tests.ps4.test_fix11_provenance_agent23 -v
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_PS4_CI = REPO_ROOT / "scripts" / "ps4" / "ci"
+if str(SCRIPTS_PS4_CI) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_PS4_CI))
+
+import write_reproduce as wr  # noqa: E402
+
+BASH = shutil.which("bash")
+BUILD_SCRIPT = REPO_ROOT / "scripts" / "ps4" / "ci" / "build-ps4-full-package.sh"
+
+STUB_BUILD_SCRIPT = """#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p "$PS4_OUT_DIR"
+if [[ -z "${PS4_EXTRA_FILES+x}" ]]; then
+    printf '%s' '<unset>' > "$PS4_OUT_DIR/stub-extra-files.txt"
+else
+    printf '%s' "$PS4_EXTRA_FILES" > "$PS4_OUT_DIR/stub-extra-files.txt"
+fi
+{
+    echo "THE_REPO_ROOT=${DG_REPO_ROOT:-}"
+    echo "PS4_EXTRA_FILE_LIST=${PS4_EXTRA_FILE_LIST-<unset>}"
+    echo "PS4_SHADER_DIR=${PS4_SHADER_DIR-<unset>}"
+    echo "PS4_PREPARED_MOVIES_MANIFEST=${PS4_PREPARED_MOVIES_MANIFEST-<unset>}"
+    echo "PS4_REFERENCE_DIR=${PS4_REFERENCE_DIR-<unset>}"
+    echo "OO_PS4_TOOLCHAIN=${OO_PS4_TOOLCHAIN-<unset>}"
+    echo "PYTHON=${PYTHON-<unset>}"
+} > "$PS4_OUT_DIR/stub-env.txt"
+"""
+
+
+def _write_report(path: Path) -> None:
+    path.write_text(
+        '{"schema":"dg.ps4-package-report/1","status":"ok","dry_run":false,'
+        '"bundle":{"manifest":{"build_id":"fixture","sha256":"' + "a" * 64 + '"},'
+        '"counts":{"packs":1,"entries":2,"loose_entries":0},'
+        '"totals":{"total_bytes":10},"reference":{"reference_verified":true,'
+        '"reference_kind":"versioned-reference-json","reference_label":"x"}},'
+        '"app":{"fself":"created-from-elf","eboot":{"sha256":"' + "b" * 64 + '"}},'
+        '"package":{"name":"x.pkg","bytes":1,"sha256":"' + "c" * 64 + '"},'
+        '"staging":{"extra_asset_file_count":0,"extra_asset_total_bytes":0}}\n',
+        encoding="utf-8",
+    )
+
+
+class WriteReproducePortabilityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory(prefix="dg-fix11-a23-")
+        self.tmp = Path(self._tmp.name)
+        self.repo = self.tmp / "repo"
+        self.repo.mkdir()
+        build = self.repo / "scripts" / "ps4" / "ci" / "build-ps4-full-package.sh"
+        build.parent.mkdir(parents=True, exist_ok=True)
+        build.write_text(STUB_BUILD_SCRIPT, encoding="utf-8", newline="\n")
+        build.chmod(build.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        self.report = self.tmp / "package-report.json"
+        _write_report(self.report)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _args(self, out: Path, *extra: str):
+        return wr.build_parser().parse_args(
+            [
+                "--out",
+                str(out),
+                "--repo-root",
+                str(self.repo),
+                "--repo-commit",
+                "abc123",
+                "--mode",
+                "full",
+                "--dry-run",
+                "0",
+                "--content-id",
+                "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+                "--title-id",
+                "DGOD00001",
+                "--title",
+                "Drunken Goddess Reflux",
+                "--version",
+                "1.00",
+                "--toolchain",
+                "/opt/author-host/openorbis",
+                "--toolchain-version",
+                "v0.5.4",
+                "--toolchain-sha256",
+                "3c7cd5bb",
+                "--python",
+                "/opt/author-host/python3",
+                "--bundle-dir",
+                "/data/author-host/bundle_v2",
+                "--reference-dir",
+                str(self.repo / "analysis" / "bundle_v2"),
+                "--build-report",
+                str(self.report),
+                "--generated-utc",
+                "2027-01-01T00:00:00Z",
+                *extra,
+            ]
+        )
+
+    def _executed_lines(self, text: str) -> str:
+        return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+
+    def _run_script(self, script: Path, extra_env: dict[str, str] | None = None):
+        env = {
+            k: v
+            for k, v in os.environ.items()
+            if k
+            not in (
+                "PS4_EXTRA_FILES",
+                "PS4_EXTRA_FILE_LIST",
+                "PS4_SHADER_DIR",
+                "PS4_PREPARED_MOVIES_MANIFEST",
+                "PS4_REFERENCE_DIR",
+                "PS4_BUNDLE_DIR",
+                "DG_REPO_ROOT",
+                "OO_PS4_TOOLCHAIN",
+                "OPENORBIS_ROOT",
+                "PYTHON",
+            )
+        }
+        env["DG_REPO_ROOT"] = str(self.repo)
+        env["PYTHON"] = sys.executable
+        env["PS4_BUNDLE_DIR"] = "/replay/bundle"
+        if extra_env:
+            env.update(extra_env)
+        return subprocess.run(
+            [BASH, str(script)],
+            cwd=str(self.tmp),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+
+    def _read_env(self) -> dict[str, str]:
+        dump = self.tmp / "artifacts-reproduce" / "stub-env.txt"
+        self.assertTrue(dump.is_file(), "generated reproduce.sh did not invoke the build script")
+        out = {}
+        for line in dump.read_text(encoding="utf-8").splitlines():
+            key, _, value = line.partition("=")
+            out[key] = value
+        return out
+
+    def _read_extra_files(self) -> str:
+        path = self.tmp / "artifacts-reproduce" / "stub-extra-files.txt"
+        self.assertTrue(path.is_file(), "generated reproduce.sh did not invoke the build script")
+        return path.read_text(encoding="utf-8")
+
+    def test_in_checkout_inputs_are_repo_relative_and_extras_expand(self) -> None:
+        out = self.tmp / "reproduce.sh"
+        args = self._args(
+            out,
+            "--reference-dir",
+            str(self.repo / "analysis" / "bundle_v2"),
+            "--shader-dir",
+            str(self.repo / "build" / "shaders"),
+            "--prepared-movies-manifest",
+            str(self.repo / "analysis" / "video" / "prepared_movies_manifest.json"),
+            "--extra-file",
+            str(self.repo / "data" / "a.bin"),
+            "analysis/a.bin",
+            "--extra-file",
+            str(self.repo / "analysis" / "b.txt"),
+            "analysis/b.txt",
+        )
+        wr.write_reproduce(args)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn('REPO_ROOT="${DG_REPO_ROOT:-$PWD}"', text)
+        self.assertIn(
+            'export PS4_REFERENCE_DIR="${PS4_REFERENCE_DIR:-$REPO_ROOT/analysis/bundle_v2}"', text
+        )
+        self.assertIn('export PS4_SHADER_DIR="${PS4_SHADER_DIR:-$REPO_ROOT/build/shaders}"', text)
+        self.assertIn(
+            'export PS4_PREPARED_MOVIES_MANIFEST="${PS4_PREPARED_MOVIES_MANIFEST:-$REPO_ROOT/analysis/video/prepared_movies_manifest.json}"',
+            text,
+        )
+        executed = self._executed_lines(text)
+        for host_token in (
+            str(self.repo),
+            "/opt/author-host",
+            "/data/author-host",
+        ):
+            self.assertNotIn(host_token, executed)
+        # Build-host locations remain visible only as provenance comments.
+        self.assertIn("# toolchain_at_build='/opt/author-host/openorbis'", text)
+        self.assertIn("# python_at_build='/opt/author-host/python3'", text)
+        self.assertIn("# bundle_dir_at_build='/data/author-host/bundle_v2'", text)
+        if not BASH:
+            self.skipTest("bash not available")
+        proc = self._run_script(out)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        env = self._read_env()
+        self.assertEqual(env["PS4_SHADER_DIR"], f"{self.repo}/build/shaders")
+        self.assertEqual(
+            env["PS4_PREPARED_MOVIES_MANIFEST"],
+            f"{self.repo}/analysis/video/prepared_movies_manifest.json",
+        )
+        self.assertEqual(env["PS4_REFERENCE_DIR"], f"{self.repo}/analysis/bundle_v2")
+        self.assertEqual(env["OO_PS4_TOOLCHAIN"], "/opt/pacbrew/ps4/openorbis")
+        self.assertEqual(env["PYTHON"], sys.executable)
+        self.assertEqual(
+            self._read_extra_files(),
+            f"{self.repo}/data/a.bin\tanalysis/a.bin\n"
+            f"{self.repo}/analysis/b.txt\tanalysis/b.txt\n",
+        )
+
+    def test_external_extras_require_mapping_and_never_embed_author_paths(self) -> None:
+        out = self.tmp / "reproduce-ext.sh"
+        args = self._args(
+            out,
+            "--shader-dir",
+            "/data/author-host/shaders",
+            "--prepared-movies-manifest",
+            "/data/author-host/manifest.json",
+            "--extra-file",
+            "/data/author-host/runtime_inputs/movie_00.mp4",
+            "movies/movie_00.mp4",
+            "--extra-file",
+            "/data/author-host/runtime_inputs/font_00.r8",
+            "analysis/fonts/atlas/font_atlas_000.r8",
+        )
+        wr.write_reproduce(args)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn(
+            ': "${PS4_SHADER_DIR:?Set PS4_SHADER_DIR to the compiled GNM *.sb shader directory for replay}"',
+            text,
+        )
+        self.assertIn(
+            ': "${PS4_PREPARED_MOVIES_MANIFEST:?Set PS4_PREPARED_MOVIES_MANIFEST to prepared_movies_manifest.json for replay}"',
+            text,
+        )
+        self.assertIn("# extra_file_at_build='/data/author-host/runtime_inputs/movie_00.mp4' -> 'movies/movie_00.mp4'", text)
+        executed = self._executed_lines(text)
+        self.assertNotIn("/data/author-host", executed)
+        self.assertNotIn("PS4_EXTRA_FILES+=", executed)
+        if not BASH:
+            self.skipTest("bash not available")
+        refused = self._run_script(
+            out,
+            {
+                "PS4_SHADER_DIR": "/replay/shaders",
+                "PS4_PREPARED_MOVIES_MANIFEST": "/replay/manifest.json",
+            },
+        )
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("came from outside the repo at build time", refused.stderr)
+        self.assertFalse((self.tmp / "artifacts-reproduce" / "stub-env.txt").exists())
+        ok = self._run_script(
+            out,
+            {
+                "PS4_SHADER_DIR": "/replay/shaders",
+                "PS4_PREPARED_MOVIES_MANIFEST": "/replay/manifest.json",
+                "PS4_EXTRA_FILE_LIST": "/replay/extra.tsv",
+            },
+        )
+        self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
+        env = self._read_env()
+        self.assertEqual(env["PS4_EXTRA_FILE_LIST"], "/replay/extra.tsv")
+        self.assertEqual(self._read_extra_files(), "<unset>")
+        self.assertEqual(env["PS4_SHADER_DIR"], "/replay/shaders")
+
+    def test_mixed_extras_require_complete_mapping_no_silent_drop(self) -> None:
+        out = self.tmp / "reproduce-mixed.sh"
+        args = self._args(
+            out,
+            "--bundle-dir",
+            str(self.repo / "bundle"),
+            "--extra-file",
+            str(self.repo / "analysis" / "a.txt"),
+            "analysis/a.txt",
+            "--extra-file",
+            "/data/author-host/movie_00.mp4",
+            "movies/movie_00.mp4",
+        )
+        wr.write_reproduce(args)
+        text = out.read_text(encoding="utf-8")
+        executed = self._executed_lines(text)
+        self.assertNotIn("PS4_EXTRA_FILES+=", executed)
+        if not BASH:
+            self.skipTest("bash not available")
+        refused = self._run_script(out)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("1 of 2 extra file(s)", text)
+        ok = self._run_script(out, {"PS4_EXTRA_FILE_LIST": "/replay/all.tsv"})
+        self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
+        env = self._read_env()
+        self.assertEqual(env["PS4_EXTRA_FILE_LIST"], "/replay/all.tsv")
+
+    def test_repo_relative_only_extras_need_no_env(self) -> None:
+        out = self.tmp / "reproduce-repoext.sh"
+        args = self._args(
+            out,
+            "--bundle-dir",
+            str(self.repo / "bundle"),
+            "--extra-file",
+            str(self.repo / "data" / "a.bin"),
+            "data/a.bin",
+        )
+        wr.write_reproduce(args)
+        if not BASH:
+            self.skipTest("bash not available")
+        proc = self._run_script(out)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        self._read_env()
+        self.assertEqual(self._read_extra_files(), f"{self.repo}/data/a.bin\tdata/a.bin\n")
+
+
+class BuildScriptFix11Tests(unittest.TestCase):
+    def test_static_create_fself_relative_in_and_report_hash(self) -> None:
+        text = BUILD_SCRIPT.read_text(encoding="utf-8")
+        # create-fself must receive a bare relative -in argument from the ELF dir.
+        self.assertIn('"-in=$APP_ELF_NAME"', text)
+        self.assertNotIn('"-in=$(native "$APP_ELF")"', text)
+        self.assertIn('"$(cd "$(dirname "$APP_ELF")" && pwd)"', text)
+        self.assertIn('"-out=drunken_goddess.oelf"', text)
+        # pkg_report_sha256 = sha256(package-report.json), not package.sha256.
+        self.assertIn('emit("pkg_report_sha256", hashlib.sha256(report_raw).hexdigest())', text)
+        self.assertNotIn('emit("pkg_report_sha256", package.get("sha256"))', text)
+        self.assertIn("import hashlib", text)
+
+    def test_build_script_bash_syntax(self) -> None:
+        if not BASH:
+            self.skipTest("bash not available")
+        proc = subprocess.run(
+            [BASH, "-n", str(BUILD_SCRIPT)], capture_output=True, text=True, encoding="utf-8"
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

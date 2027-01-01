@@ -1,0 +1,133 @@
+{
+  "schema": "dg.fix11.provenance-verification/1",
+  "agent": "agent-23",
+  "generated_utc": "2027-01-01T04:27:13Z",
+  "repo": "C:\\dgps4-a23\\repo",
+  "declared_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "refs": [],
+  "build_out": {
+    "dir": "C:\\dgps4-a23\\work\\fix11_a23\\fixture_out",
+    "build_info": {
+      "pkg_report_sha256": "6ecf60830269f4ebd28cd8e2ba0568b2539e89837364d77cb2c7515e214dd9a1",
+      "pkg_sha256": "eae6720a8e2820a0f993b117dd64ef7d2ebd7a87e547a36e1a3885424602ad7e",
+      "pkg_bytes": "9830400",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "eboot_sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+      "oelf_sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+      "extra_file_count": "0",
+      "packaging": "ok"
+    },
+    "report": {
+      "sha256": "6ecf60830269f4ebd28cd8e2ba0568b2539e89837364d77cb2c7515e214dd9a1",
+      "status": "ok",
+      "package": "eae6720a8e2820a0f993b117dd64ef7d2ebd7a87e547a36e1a3885424602ad7e",
+      "extra_asset_file_count": 0
+    },
+    "elf": {
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "host_hit_total": 0
+    },
+    "eboot": {
+      "bytes": 6904208,
+      "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+      "host_hit_total": 0
+    },
+    "oelf": {
+      "bytes": 8797288,
+      "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+      "host_hit_total": 0
+    },
+    "pkg": {
+      "bytes": 9830400,
+      "sha256": "eae6720a8e2820a0f993b117dd64ef7d2ebd7a87e547a36e1a3885424602ad7e"
+    },
+    "reproduce": {
+      "executed_host_leaks": 0,
+      "portable_repo_root_default": true
+    }
+  },
+  "checks": [
+    {
+      "id": "build_out:pkg_report_sha256",
+      "status": "PASS",
+      "detail": "build-info pkg_report_sha256=6ecf60830269 vs sha256(package-report.json)=6ecf60830269 (pkg_sha256=eae6720a8e28)"
+    },
+    {
+      "id": "build_out:report_status",
+      "status": "PASS",
+      "detail": "package-report status=ok"
+    },
+    {
+      "id": "build_out:extra_count_consistent",
+      "status": "PASS",
+      "detail": "report extra_asset_file_count=0 build-info extra_file_count=0"
+    },
+    {
+      "id": "build_out:elf_sha_matches_build_info",
+      "status": "PASS",
+      "detail": "drunken_goddess.elf sha256=a1b86d9f9535428e (8561560 B) build-info elf_sha256=a1b86d9f9535428e"
+    },
+    {
+      "id": "build_out:eboot_sha_matches_build_info",
+      "status": "PASS",
+      "detail": "drunken_goddess.eboot.bin sha256=438d8177371f31b2 (6904208 B) build-info eboot_sha256=438d8177371f31b2"
+    },
+    {
+      "id": "build_out:eboot_path_free",
+      "status": "PASS",
+      "detail": "drunken_goddess.eboot.bin host-path tokens=0 (none)"
+    },
+    {
+      "id": "build_out:oelf_sha_matches_build_info",
+      "status": "PASS",
+      "detail": "drunken_goddess.oelf sha256=a4e1caf39470541f (8797288 B) build-info oelf_sha256=a4e1caf39470541f"
+    },
+    {
+      "id": "build_out:oelf_path_free",
+      "status": "PASS",
+      "detail": "drunken_goddess.oelf host-path tokens=0 (none)"
+    },
+    {
+      "id": "build_out:pkg_sha",
+      "status": "PASS",
+      "detail": "PKG sha256=eae6720a8e2820a0 (9830400 B) matches report+build-info"
+    },
+    {
+      "id": "build_out:reproduce_no_executed_host_paths",
+      "status": "PASS",
+      "detail": "executed host-path tokens=0",
+      "data": []
+    },
+    {
+      "id": "build_out:reproduce_portable_repo_root",
+      "status": "PASS",
+      "detail": "executed REPO_ROOT default is ${DG_REPO_ROOT:-$PWD}"
+    },
+    {
+      "id": "artifact:eboot:host_path_scan",
+      "status": "SKIP",
+      "detail": "no --eboot provided"
+    },
+    {
+      "id": "artifact:oelf:host_path_scan",
+      "status": "SKIP",
+      "detail": "no --oelf provided"
+    },
+    {
+      "id": "artifact:elf:host_path_scan",
+      "status": "SKIP",
+      "detail": "no --elf provided"
+    },
+    {
+      "id": "create_fself:path_free_outputs",
+      "status": "SKIP",
+      "detail": "no --create-fself provided"
+    }
+  ],
+  "counts": {
+    "PASS": 11,
+    "SKIP": 4
+  },
+  "overall": "PASS"
+}

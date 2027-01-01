@@ -15,13 +15,18 @@ It records:
   build_id/manifest sha256, counts/totals, PKG bytes/sha256).
 
 Fixture replay is directly runnable; full replay requires the caller to point
-``PS4_BUNDLE_DIR`` at the validated bundle-v2 payload directory and
-``PS4_REFERENCE_DIR`` at the committed reference metadata (e.g.
-``analysis/bundle_v2``).  ``create-gp4``/PkgTool embed timestamps
-(``volume_ts``, ``PUBTOOLINFO c_date``), so reruns do NOT produce a
-byte-identical PKG; the deterministic expectations are the report/bundle
-metadata hashes, counts/totals, pkg_validate 28/28 checks and extract
-verification (all checked by the wrapper itself).
+``PS4_BUNDLE_DIR`` at the validated bundle-v2 payload directory.  Build-host
+paths are recorded only in ``# *_at_build=`` provenance comments: executable
+defaults are portable (``$PWD``/``$REPO_ROOT``-relative for inputs inside the
+checkout, pinned toolchain version/SHA-256, standard OpenOrbis default), and
+inputs that lived outside the checkout at build time (compiled GNM shader dir,
+generated manifests, materialized extra-file payloads) must be supplied via
+their environment variables or resolved by the committed packaging-input
+lock/materializer.  ``create-gp4``/PkgTool embed timestamps (``volume_ts``,
+``PUBTOOLINFO c_date``), so reruns do NOT produce a byte-identical PKG; the
+deterministic expectations are the report/bundle metadata hashes,
+counts/totals, pkg_validate 28/28 checks and extract verification (all checked
+by the wrapper itself).
 """
 
 from __future__ import annotations
@@ -77,6 +82,38 @@ def ansi_c_quote(text: str) -> str:
     return "$'" + escaped + "'"
 
 
+def _norm_posix(path: str) -> str:
+    return str(path).replace("\\", "/").rstrip("/")
+
+
+def repo_relative(path: str | None, repo_root: str | None) -> str | None:
+    """Return ``path`` relative to ``repo_root`` when it lies inside the checkout.
+
+    Returns ``None`` for build-host paths outside the repository (those must not
+    become executable defaults in reproduce.sh).  Windows drive-letter paths are
+    compared case-insensitively; POSIX paths stay case-sensitive.
+    """
+    if not path or not repo_root:
+        return None
+    p = _norm_posix(path)
+    root = _norm_posix(repo_root)
+    if not p or not root:
+        return None
+    is_win = len(p) >= 2 and p[1] == ":" and len(root) >= 2 and root[1] == ":"
+    p_cmp = p.casefold() if is_win else p
+    root_cmp = root.casefold() if is_win else root
+    if p_cmp == root_cmp:
+        return "."
+    if p_cmp.startswith(root_cmp + "/"):
+        return p[len(root) + 1 :]
+    return None
+
+
+def repo_default(var: str, rel: str) -> str:
+    """Emit ``export VAR="${VAR:-$REPO_ROOT/<rel>}"`` for an in-checkout input."""
+    return f'export {var}="${{{var}:-$REPO_ROOT/{dq_inner(rel)}}}"'
+
+
 def load_observed(report_path: Path | None) -> dict:
     observed: dict = {}
     if report_path is None or not report_path.is_file():
@@ -130,6 +167,14 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
             if len(parts) != 2 or not parts[0] or not parts[1]:
                 raise SystemExit(f"--extra-file-list bad line: {raw!r}")
             extra_files.append((parts[0], parts[1]))
+    repo_extra_files: list[tuple[str, str]] = []
+    external_extras = 0
+    for host, stage in extra_files:
+        rel = repo_relative(host, args.repo_root)
+        if rel is not None and rel != ".":
+            repo_extra_files.append((rel, stage))
+        else:
+            external_extras += 1
     lines: list[str] = []
     add = lines.append
 
@@ -145,6 +190,8 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
     add(f"# generated_utc={generated_utc}")
     add(f"# repo_root_at_build={sh(args.repo_root)}")
     add(f"# repo_commit_at_build={sh(args.repo_commit)}")
+    add(f"# toolchain_at_build={sh(args.toolchain)}")
+    add(f"# python_at_build={sh(args.python)}")
     add(f"# mode={mode} dry_run={1 if dry_run else 0}")
     add(f"# split_release={1 if args.split_release else 0} split_chunk_bytes={args.split_chunk_bytes}")
     if args.bundle_dir:
@@ -190,12 +237,18 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         "and (when enabled) release_split.py verify OK."
     )
     add("")
-    add('REPO_ROOT="${DG_REPO_ROOT:-' + dq_inner(args.repo_root) + '}"')
+    add("# Executable defaults below are portable (no build-host paths); build-host")
+    add("# locations are kept only in the # *_at_build provenance comments above.")
+    add('REPO_ROOT="${DG_REPO_ROOT:-$PWD}"')
+    add("# Set DG_REPO_ROOT to the checkout root when running this script from elsewhere.")
     add('if [[ ! -f "$REPO_ROOT/scripts/ps4/ci/build-ps4-full-package.sh" ]]; then')
     add('    echo "reproduce.sh: build script not found under DG_REPO_ROOT=$REPO_ROOT" >&2')
     add("    exit 1")
     add("fi")
-    add('PYTHON_BIN="${PYTHON:-' + dq_inner(args.python) + '}"')
+    add('if [[ -z "${PYTHON:-}" ]]; then')
+    add("    if command -v python3 >/dev/null 2>&1; then PYTHON=python3; else PYTHON=python; fi")
+    add("fi")
+    add('PYTHON_BIN="$PYTHON"')
     add("")
     add(f"export PS4_PACKAGE_MODE={sh(mode)}")
     add(f"export PS4_PACKAGE_DRY_RUN={sh('1' if dry_run else '0')}")
@@ -205,13 +258,11 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
     add(f"export PS4_VERSION={sh(args.version)}")
     add(f"export PS4_SPLIT_RELEASE={sh('1' if args.split_release else '0')}")
     add(f"export PS4_SPLIT_CHUNK_BYTES={sh(args.split_chunk_bytes)}")
-    add(sh_default("OO_PS4_TOOLCHAIN", args.toolchain))
+    add('export OO_PS4_TOOLCHAIN="${OO_PS4_TOOLCHAIN:-${OPENORBIS_ROOT:-/opt/pacbrew/ps4/openorbis}}"')
     add(sh_default("OPENORBIS_VERSION", args.toolchain_version))
     add(sh_default("OPENORBIS_SHA256", args.toolchain_sha256))
     add(sh_bash_dynamic("PS4_OUT_DIR", "$PWD/artifacts-reproduce"))
     add(sh_bash_dynamic("PS4_BUILD_ROOT", "${TMPDIR:-/tmp}/dgps4-ps4-full-package-reproduce"))
-    add(sh_default("PYTHON", args.python))
-    add('PYTHON_BIN="${PYTHON}"')
 
     if mode == "fixture":
         add("# Fixture mode is directly runnable: synthetic bundle from committed fixtures.")
@@ -219,19 +270,52 @@ def render_script(args: argparse.Namespace, observed: dict, generated_utc: str) 
         add("# Full mode requires the validated real bundle payloads and reference metadata:")
         add(': "${PS4_BUNDLE_DIR:?Set PS4_BUNDLE_DIR to the validated bundle-v2 payload directory}"')
         if args.reference_dir:
-            add(sh_default("PS4_REFERENCE_DIR", args.reference_dir))
-            add("# (override PS4_REFERENCE_DIR to use another checkout of the reference metadata)")
+            ref_rel = repo_relative(args.reference_dir, args.repo_root)
+            if ref_rel is not None:
+                add(repo_default("PS4_REFERENCE_DIR", ref_rel))
+                add("# (override PS4_REFERENCE_DIR to use another checkout of the reference metadata)")
+            else:
+                add(': "${PS4_REFERENCE_DIR:?Set PS4_REFERENCE_DIR to the bundle-v2 reference metadata dir}"')
+                add("# (the build-host reference dir is recorded above as reference_dir_at_build)")
         else:
             add(': "${PS4_REFERENCE_DIR:?Set PS4_REFERENCE_DIR to the bundle-v2 reference metadata dir}"')
     if args.shader_dir:
-        add(sh_default("PS4_SHADER_DIR", args.shader_dir))
+        shader_rel = repo_relative(args.shader_dir, args.repo_root)
+        if shader_rel is not None:
+            add(repo_default("PS4_SHADER_DIR", shader_rel))
+        else:
+            add(': "${PS4_SHADER_DIR:?Set PS4_SHADER_DIR to the compiled GNM *.sb shader directory for replay}"')
+            add("# (the build-host shader dir is recorded above as shader_dir_at_build)")
     if args.prepared_movies_manifest:
-        add(sh_default("PS4_PREPARED_MOVIES_MANIFEST", args.prepared_movies_manifest))
-    if extra_files:
-        mapping = "".join(f"{host}\t{stage}\n" for host, stage in extra_files)
-        add('if [[ -z "${PS4_EXTRA_FILES+x}" ]]; then')
-        add(f"    export PS4_EXTRA_FILES={ansi_c_quote(mapping)}")
+        manifest_rel = repo_relative(args.prepared_movies_manifest, args.repo_root)
+        if manifest_rel is not None:
+            add(repo_default("PS4_PREPARED_MOVIES_MANIFEST", manifest_rel))
+        else:
+            add(
+                ': "${PS4_PREPARED_MOVIES_MANIFEST:?Set PS4_PREPARED_MOVIES_MANIFEST to prepared_movies_manifest.json for replay}"'
+            )
+            add("# (the build-host manifest is recorded above as prepared_movies_manifest_at_build)")
+    if external_extras:
+        add(f"# {external_extras} of {len(extra_files)} extra file(s) were staged from paths outside the")
+        add("# checkout at build time (see # extra_file_at_build comments). A replay needs the")
+        add("# complete mapping via the committed packaging-input lock/materializer or an")
+        add("# explicit PS4_EXTRA_FILES (HOST<TAB>STAGE lines) / PS4_EXTRA_FILE_LIST (TSV).")
+        add('if [[ -z "${PS4_EXTRA_FILES+x}" && -z "${PS4_EXTRA_FILE_LIST:-}" ]]; then')
+        add(
+            f'    echo "reproduce.sh: {external_extras} staged extra input(s) came from outside the repo at build time;" >&2'
+        )
+        add('    echo "  set PS4_EXTRA_FILES or PS4_EXTRA_FILE_LIST (see # extra_file_at_build above)." >&2')
+        add("    exit 1")
         add("fi")
+    if repo_extra_files and not external_extras:
+        add('if [[ -z "${PS4_EXTRA_FILES+x}" && -z "${PS4_EXTRA_FILE_LIST:-}" ]]; then')
+        add('    PS4_EXTRA_FILES=""')
+        for rel, stage in repo_extra_files:
+            add('    PS4_EXTRA_FILES+="$REPO_ROOT/"' + sh(rel) + "$'\\t'" + sh(stage) + "$'\\n'")
+        add("    export PS4_EXTRA_FILES")
+        add("fi")
+        add(f"# {len(repo_extra_files)} extra file(s) are checkout-relative and resolved from $REPO_ROOT.")
+    add("# pkg_report_sha256 is emitted by build-ps4-full-package.sh from package-report.json.")
     add("")
     add('"$REPO_ROOT/scripts/ps4/ci/build-ps4-full-package.sh"')
     add("")

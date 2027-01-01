@@ -675,15 +675,30 @@ class WriteReproduceTests(unittest.TestCase):
         self.assertIn("export PS4_CONTENT_ID='IV0000-DGOD00001_00-DRUNKENGODDESS00'", text)
         self.assertIn("export PS4_SPLIT_RELEASE='1'", text)
         self.assertIn("export PS4_SPLIT_CHUNK_BYTES='1992294400'", text)
-        self.assertIn("export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-cache/openorbis}\"", text)
-        self.assertIn("export OPENORBIS_VERSION=\"${OPENORBIS_VERSION:-v0.5.4}\"", text)
-        self.assertIn("export OPENORBIS_SHA256=\"${OPENORBIS_SHA256:-3c7cd5bb}\"", text)
-        self.assertIn("export PS4_SHADER_DIR=\"${PS4_SHADER_DIR:-C:/shaders dir/with space}\"", text)
+        # fix11: executable defaults are portable; build-host paths are comments only.
         self.assertIn(
-            "export PS4_PREPARED_MOVIES_MANIFEST=\"${PS4_PREPARED_MOVIES_MANIFEST:-C:/prepared/manifest.json}\"",
+            "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-${OPENORBIS_ROOT:-/opt/pacbrew/ps4/openorbis}}\"",
             text,
         )
-        self.assertIn("PS4_EXTRA_FILES=$'C:/extra/file.bin\\tmovies/file.bin\\n'", text)
+        self.assertIn("export OPENORBIS_VERSION=\"${OPENORBIS_VERSION:-v0.5.4}\"", text)
+        self.assertIn("export OPENORBIS_SHA256=\"${OPENORBIS_SHA256:-3c7cd5bb}\"", text)
+        self.assertIn('# toolchain_at_build=\'C:/dgps4-cache/openorbis\'', text)
+        self.assertIn('# python_at_build=\'python3\'', text)
+        self.assertIn(
+            ': "${PS4_SHADER_DIR:?Set PS4_SHADER_DIR to the compiled GNM *.sb shader directory for replay}"',
+            text,
+        )
+        self.assertIn(
+            ': "${PS4_PREPARED_MOVIES_MANIFEST:?Set PS4_PREPARED_MOVIES_MANIFEST to prepared_movies_manifest.json for replay}"',
+            text,
+        )
+        # External extras are not embedded as executable author-host defaults.
+        self.assertIn("# extra_file_at_build='C:/extra/file.bin' -> 'movies/file.bin'", text)
+        self.assertNotIn("PS4_EXTRA_FILES=$'C:/extra/file.bin", text)
+        self.assertIn("set PS4_EXTRA_FILES or PS4_EXTRA_FILE_LIST", text)
+        executed = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+        for host_token in ("C:/extra/", "C:/shaders", "C:/prepared", "/repo/root", "C:/dgps4-cache"):
+            self.assertNotIn(host_token, executed)
         self.assertIn("# observed.bundle_manifest_sha256=" + "a" * 64, text)
         self.assertIn("# observed.pkg_bytes=1234", text)
         self.assertIn("# observed.bundle_reference_kind=versioned-reference-json", text)
@@ -735,9 +750,13 @@ class WriteReproduceTests(unittest.TestCase):
         self.assertIn("export PS4_PACKAGE_MODE='full'", text)
         self.assertIn(': "${PS4_BUNDLE_DIR:?', text)
         self.assertIn("# bundle_dir_at_build='/data/bundle_v2'", text)
+        self.assertIn("# toolchain_at_build='/opt/openorbis'", text)
         self.assertIn(
-            "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-/repo/root/analysis/bundle_v2}\"", text
+            "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-$REPO_ROOT/analysis/bundle_v2}\"", text
         )
+        executed = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+        for host_token in ("/data/bundle_v2", "/opt/openorbis", "/repo/root"):
+            self.assertNotIn(host_token, executed)
         self.assertIn("Set PS4_BUNDLE_DIR", text)
         self.assertNotIn("PS4_OUT_DIR='", text)  # dynamic PWD default, not a frozen path
         bash = shutil.which("bash")

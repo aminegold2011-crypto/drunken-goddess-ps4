@@ -1,0 +1,1025 @@
+{
+  "schema": "dg.fix11.provenance-verification/1",
+  "agent": "agent-23",
+  "generated_utc": "2027-01-01T04:26:45Z",
+  "repo": "C:\\dgps4-a23\\repo",
+  "declared_source": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+  "refs": [
+    {
+      "ref": "origin/main",
+      "commit": "46cf8cffe04dbccd5544a96d176d4814a83b0082",
+      "subject": "Give agent-20 normal board work: remove agent-20 minimal/simple workflow special case (user directive 2027-01-01)",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": false,
+      "runtime_engine": {
+        "paths": [],
+        "reference_files": [],
+        "src_ps4_app_files": 6
+      },
+      "package_full": {
+        "blob": "8cceb0a5bb14aa140f5b14c9323ade310e45a091",
+        "bytes": 59951,
+        "sha256": "db35049deb756f7a23a2bc135e415b1a06051826c2d88f2e6010137007806e49",
+        "has_extra_file_list": false,
+        "has_analysis_data_prefixes": false
+      },
+      "prepared_movies_manifest": {
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "build_script": {
+        "bytes": 23007,
+        "sha256": "28a2c494c909d7a2797e22d744c0fe3496a867be8a7ba6bdf9272f62cf75543b",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": null
+    },
+    {
+      "ref": "refs/tags/ps4-fake-pkg-v2.1",
+      "commit": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+      "subject": "p93 final v2.1 single-file artifact: c1d9a22a, ELF a1b86d9f, 321 extras, uniform720, p30 single-file PASS 160/160, live 64/64, final evidence/report",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": false,
+      "runtime_engine": {
+        "paths": [],
+        "reference_files": [],
+        "src_ps4_app_files": 6
+      },
+      "package_full": {
+        "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+        "bytes": 75874,
+        "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "has_analysis_data_prefixes": false
+      },
+      "prepared_movies_manifest": {
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "build_script": {
+        "bytes": 31408,
+        "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": {
+        "bytes": 14454,
+        "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+        "portable_defaults": false
+      }
+    },
+    {
+      "ref": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "commit": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "subject": "p95 helper: merge p87 slice into candidate a900566a; 198/198 ctest; final gate BLOCKED",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": true,
+      "runtime_engine": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ],
+        "src_ps4_app_files": 16
+      },
+      "package_full": {
+        "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+        "bytes": 75874,
+        "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "has_analysis_data_prefixes": false
+      },
+      "prepared_movies_manifest": {
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "build_script": {
+        "bytes": 30208,
+        "sha256": "9c3ac2e83720eb74a6fb6a7520b65632c1813d9160c11d0c9327d7e56de0c30c",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": {
+        "bytes": 13930,
+        "sha256": "cf54e1c9d045c74534db50e6abf879e5bd74a103a1f22bac2881556751cc8001",
+        "portable_defaults": false
+      }
+    },
+    {
+      "ref": "2c594d42",
+      "commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+      "subject": "p95 owner: refreshed final evidence bundle from candidate 4bf6eace (host 198/198, strict placeholder 0, 13 components/19 blockers, BLOCKED) + canonical PKG c1d9a22a crash-fix/boot-slice evidence",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": true,
+      "runtime_engine": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ],
+        "src_ps4_app_files": 16
+      },
+      "package_full": {
+        "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+        "bytes": 75874,
+        "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "has_analysis_data_prefixes": false
+      },
+      "prepared_movies_manifest": {
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "build_script": {
+        "bytes": 30208,
+        "sha256": "9c3ac2e83720eb74a6fb6a7520b65632c1813d9160c11d0c9327d7e56de0c30c",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": {
+        "bytes": 13930,
+        "sha256": "cf54e1c9d045c74534db50e6abf879e5bd74a103a1f22bac2881556751cc8001",
+        "portable_defaults": false
+      }
+    },
+    {
+      "ref": "origin/agent-51/p93",
+      "commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+      "subject": "p93 report: document stale repo default manifest gap, successor candidates, rebuild provenance",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": false,
+      "runtime_engine": {
+        "paths": [],
+        "reference_files": [],
+        "src_ps4_app_files": 6
+      },
+      "package_full": {
+        "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+        "bytes": 75874,
+        "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "has_analysis_data_prefixes": false
+      },
+      "prepared_movies_manifest": {
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "build_script": {
+        "bytes": 31408,
+        "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": {
+        "bytes": 14454,
+        "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+        "portable_defaults": false
+      }
+    },
+    {
+      "ref": "origin/agent-2/p95",
+      "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+      "subject": "p95 owner: reconcile release_signoff prerequisites/status to p93 final v2.1 delivery and clear p29 stale doc anchors (verify_p29 PASS_WITH_PENDING)",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": true,
+      "runtime_engine": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ],
+        "src_ps4_app_files": 16
+      },
+      "package_full": {
+        "blob": "fb33f1ba826254fd0409f1415faffddf1af26d3e",
+        "bytes": 75874,
+        "sha256": "e2059985c8c48bd79f34b24cc67948a193693a2d2790ec6685c06595dfec07de",
+        "has_extra_file_list": false,
+        "has_analysis_data_prefixes": false
+      },
+      "prepared_movies_manifest": {
+        "bytes": 165744,
+        "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab"
+      },
+      "build_script": {
+        "bytes": 31408,
+        "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": {
+        "bytes": 14454,
+        "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+        "portable_defaults": false
+      }
+    },
+    {
+      "ref": "c3630011",
+      "commit": "c36300114485cf1ad792fda2ec7eca527e2cc92a",
+      "subject": "p95 helper a30: clean-worktree successor v2.1 rebuild evidence (PKG 284a21a2 2,785,411,072 B, p30 160/160 PASS, audit 20/20 PASS, boot-slice title vs interim crash differential, original citations) + report",
+      "declared": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "declared_is_ancestor": true,
+      "runtime_engine": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ],
+        "src_ps4_app_files": 16
+      },
+      "package_full": {
+        "blob": "ecc0ec54d468e9efb32a1283e812dc52c1cfc011",
+        "bytes": 76868,
+        "sha256": "ad441057537d769d00744ed4ca051eced790c95796eec3eda8b2f90f4a8cafc9",
+        "has_extra_file_list": true,
+        "has_analysis_data_prefixes": true
+      },
+      "prepared_movies_manifest": {
+        "bytes": 292017,
+        "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+      },
+      "build_script": {
+        "bytes": 31408,
+        "sha256": "c70393b4dfab276b25049eda5cbb73dd898dda7bcd17e49f0b26433b0445c3a7",
+        "create_fself_relative_in": false,
+        "create_fself_host_in": true,
+        "pkg_report_sha256_fixed": false
+      },
+      "write_reproduce": {
+        "bytes": 14454,
+        "sha256": "62223929a6416dac8a5c4b04b735bdfc09d638eaf9db5ec15aeb50261e216a51",
+        "portable_defaults": false
+      }
+    }
+  ],
+  "metadata": {
+    "dir": "C:\\dgps4-a23\\repo\\reports\\evidence\\p93\\release_metadata",
+    "build_info_keys": 69,
+    "build_info": {
+      "pkg_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "pkg_bytes": "2784952320",
+      "pkg_report_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "eboot_bytes": "6904240",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "oelf_sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "extra_file_count": "321",
+      "extra_asset_file_count": "321",
+      "packaging": "ok",
+      "toolchain_root": "/c/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain",
+      "python": "Python 3.12.10"
+    },
+    "report_sha256": "acecfb6f088d771f5ef8d450c4e1787115f9dc003564967214cf70bce8cf8d51",
+    "report": {
+      "status": "ok",
+      "package": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "package_bytes": 2784952320,
+      "app_eboot": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "app_elf": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "extra_asset_file_count": 321
+    },
+    "reproduce": {
+      "lines": 409,
+      "executed_lines": 44,
+      "executed_host_leaks": 638,
+      "executed_host_leak_lines": [
+        355,
+        360,
+        370,
+        375,
+        379,
+        381,
+        382,
+        384
+      ],
+      "executed_host_leak_sample": [
+        {
+          "line": 355,
+          "token": "C:/",
+          "excerpt": "REPO_ROOT=\"${DG_REPO_ROOT:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree}\""
+        },
+        {
+          "line": 355,
+          "token": "dgps4-a30",
+          "excerpt": "REPO_ROOT=\"${DG_REPO_ROOT:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree}\""
+        },
+        {
+          "line": 360,
+          "token": "C:/",
+          "excerpt": "PYTHON_BIN=\"${PYTHON:-C:/hostedtoolcache/windows/Python/3.12.10/x64/python}\""
+        },
+        {
+          "line": 370,
+          "token": "C:/",
+          "excerpt": "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain}\""
+        },
+        {
+          "line": 370,
+          "token": "dgps4-a30",
+          "excerpt": "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain}\""
+        }
+      ],
+      "comment_host_lines": 318,
+      "extra_file_at_build_comments": 313,
+      "repo_commit_at_build": "5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "repo_commit_matches_declared": true,
+      "portable_repo_root_default": false,
+      "has_legacy_literal_extra_files": true
+    }
+  },
+  "artifacts": {
+    "eboot": {
+      "label": "eboot",
+      "path": "C:\\dgps4-a23\\work\\fix11_a23\\fself_canon\\drunken_goddess.eboot.bin",
+      "bytes": 6904240,
+      "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "magic": "4f153d1d",
+      "host_hits": [
+        {
+          "pattern": "drive_C_slash",
+          "count": 1,
+          "offsets": [
+            6668713
+          ]
+        },
+        {
+          "pattern": "dgps4_host",
+          "count": 1,
+          "offsets": [
+            6668716
+          ]
+        }
+      ],
+      "host_hit_total": 2,
+      "upstream_llvm_paths": [
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp",
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+      ],
+      "upstream_llvm_count": 4,
+      "context_sample": ".libSceGnmDriver.libSceVideoOut.drunken_goddess.C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf.mkawd0NA9ts#B#B.aPcyptbOiZs#B#B.mqQMh1zPPT8#B#B.D",
+      "matches_canonical": "eboot_host_path"
+    },
+    "oelf": {
+      "label": "oelf",
+      "path": "C:\\dgps4-a23\\work\\fix11_a23\\fself_canon\\drunken_goddess.oelf",
+      "bytes": 8797320,
+      "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+      "magic": "7f454c46",
+      "host_hits": [
+        {
+          "pattern": "drive_C_slash",
+          "count": 1,
+          "offsets": [
+            8561793
+          ]
+        },
+        {
+          "pattern": "dgps4_host",
+          "count": 1,
+          "offsets": [
+            8561796
+          ]
+        }
+      ],
+      "host_hit_total": 2,
+      "upstream_llvm_paths": [
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp",
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+      ],
+      "upstream_llvm_count": 4,
+      "context_sample": ".libSceGnmDriver.libSceVideoOut.drunken_goddess.C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf.mkawd0NA9ts#B#B.aPcyptbOiZs#B#B.mqQMh1zPPT8#B#B.D",
+      "matches_canonical": "oelf_host_path"
+    },
+    "elf": {
+      "label": "elf",
+      "path": "C:\\dgps4-a23\\work\\elfs\\fixed_a1b86d9f.elf",
+      "bytes": 8561560,
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "magic": "7f454c46",
+      "host_hits": [],
+      "host_hit_total": 0,
+      "upstream_llvm_paths": [
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/cxa_demangle.cpp",
+        "/home/runner/work/llvm-project/llvm-project/libcxxabi/src/demangle/ItaniumDemangle.h",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfInstructions.hpp",
+        "/home/runner/work/llvm-project/llvm-project/libunwind/src/DwarfParser.hpp"
+      ],
+      "upstream_llvm_count": 4,
+      "context_sample": "",
+      "matches_canonical": "elf"
+    }
+  },
+  "create_fself": {
+    "tool": "work\\openorbis\\OpenOrbis\\PS4Toolchain\\bin\\windows\\create-fself.exe",
+    "elf": "C:\\dgps4-a23\\work\\elfs\\fixed_a1b86d9f.elf",
+    "toolchain_root": "C:\\dgps4-a23\\work\\openorbis\\OpenOrbis\\PS4Toolchain",
+    "returncode": 0,
+    "eboot": {
+      "bytes": 6904208,
+      "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b",
+      "host_hit_total": 0
+    },
+    "oelf": {
+      "bytes": 8797288,
+      "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6",
+      "host_hit_total": 0
+    },
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "expected": {
+      "eboot": {
+        "bytes": 6904208,
+        "sha256": "438d8177371f31b20999a993441f80e4d8367d48a06a05ad7ca3b5f91a5c508b"
+      },
+      "oelf": {
+        "bytes": 8797288,
+        "sha256": "a4e1caf39470541f4ad2afd1c8fc53fd78064fff7f26b0a27ed0d9890de69ad6"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "ref:origin/main:declared_ancestor",
+      "status": "MISMATCH",
+      "detail": "declared 5ad3c14af199 ancestor of origin/main (46cf8cffe04d): NO"
+    },
+    {
+      "id": "ref:origin/main:runtime_engine_present",
+      "status": "MISMATCH",
+      "detail": "0 runtime_engine file(s), 0 src file(s) referencing RuntimeEngine, 6 src/ps4_app file(s) on origin/main",
+      "data": {
+        "paths": [],
+        "reference_files": []
+      }
+    },
+    {
+      "id": "ref:origin/main:package_full_extra_file_list",
+      "status": "MISMATCH",
+      "detail": "blob 8cceb0a5bb 59951B sha256=db35049deb75 --extra-file-list=False analysis/data prefixes=False"
+    },
+    {
+      "id": "ref:origin/main:uniform720_manifest",
+      "status": "MISMATCH",
+      "detail": "prepared_movies_manifest sha256=1df0c1441440 bytes=165744 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:origin/main:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:origin/main:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:declared_ancestor",
+      "status": "MISMATCH",
+      "detail": "declared 5ad3c14af199 ancestor of refs/tags/ps4-fake-pkg-v2.1 (35e15deebadc): NO"
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:runtime_engine_present",
+      "status": "MISMATCH",
+      "detail": "0 runtime_engine file(s), 0 src file(s) referencing RuntimeEngine, 6 src/ps4_app file(s) on refs/tags/ps4-fake-pkg-v2.1",
+      "data": {
+        "paths": [],
+        "reference_files": []
+      }
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:package_full_extra_file_list",
+      "status": "MISMATCH",
+      "detail": "blob fb33f1ba82 75874B sha256=e2059985c8c4 --extra-file-list=False analysis/data prefixes=False"
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:uniform720_manifest",
+      "status": "MISMATCH",
+      "detail": "prepared_movies_manifest sha256=1df0c1441440 bytes=165744 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:refs/tags/ps4-fake-pkg-v2.1:write_reproduce_portable",
+      "status": "MISMATCH",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): False"
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:declared_ancestor",
+      "status": "PASS",
+      "detail": "declared 5ad3c14af199 ancestor of 5ad3c14af19980e608cbaf7f840f82773c52d967 (5ad3c14af199): yes"
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:runtime_engine_present",
+      "status": "PASS",
+      "detail": "2 runtime_engine file(s), 7 src file(s) referencing RuntimeEngine, 16 src/ps4_app file(s) on 5ad3c14af19980e608cbaf7f840f82773c52d967",
+      "data": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ]
+      }
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:package_full_extra_file_list",
+      "status": "MISMATCH",
+      "detail": "blob fb33f1ba82 75874B sha256=e2059985c8c4 --extra-file-list=False analysis/data prefixes=False"
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:uniform720_manifest",
+      "status": "MISMATCH",
+      "detail": "prepared_movies_manifest sha256=1df0c1441440 bytes=165744 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:5ad3c14af19980e608cbaf7f840f82773c52d967:write_reproduce_portable",
+      "status": "MISMATCH",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): False"
+    },
+    {
+      "id": "ref:2c594d42:declared_ancestor",
+      "status": "PASS",
+      "detail": "declared 5ad3c14af199 ancestor of 2c594d42 (2c594d427ecd): yes"
+    },
+    {
+      "id": "ref:2c594d42:runtime_engine_present",
+      "status": "PASS",
+      "detail": "2 runtime_engine file(s), 7 src file(s) referencing RuntimeEngine, 16 src/ps4_app file(s) on 2c594d42",
+      "data": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ]
+      }
+    },
+    {
+      "id": "ref:2c594d42:package_full_extra_file_list",
+      "status": "MISMATCH",
+      "detail": "blob fb33f1ba82 75874B sha256=e2059985c8c4 --extra-file-list=False analysis/data prefixes=False"
+    },
+    {
+      "id": "ref:2c594d42:uniform720_manifest",
+      "status": "MISMATCH",
+      "detail": "prepared_movies_manifest sha256=1df0c1441440 bytes=165744 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:2c594d42:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:2c594d42:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:2c594d42:write_reproduce_portable",
+      "status": "MISMATCH",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): False"
+    },
+    {
+      "id": "ref:origin/agent-51/p93:declared_ancestor",
+      "status": "MISMATCH",
+      "detail": "declared 5ad3c14af199 ancestor of origin/agent-51/p93 (d8d0a25f634d): NO"
+    },
+    {
+      "id": "ref:origin/agent-51/p93:runtime_engine_present",
+      "status": "MISMATCH",
+      "detail": "0 runtime_engine file(s), 0 src file(s) referencing RuntimeEngine, 6 src/ps4_app file(s) on origin/agent-51/p93",
+      "data": {
+        "paths": [],
+        "reference_files": []
+      }
+    },
+    {
+      "id": "ref:origin/agent-51/p93:package_full_extra_file_list",
+      "status": "MISMATCH",
+      "detail": "blob fb33f1ba82 75874B sha256=e2059985c8c4 --extra-file-list=False analysis/data prefixes=False"
+    },
+    {
+      "id": "ref:origin/agent-51/p93:uniform720_manifest",
+      "status": "MISMATCH",
+      "detail": "prepared_movies_manifest sha256=1df0c1441440 bytes=165744 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:origin/agent-51/p93:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:origin/agent-51/p93:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:origin/agent-51/p93:write_reproduce_portable",
+      "status": "MISMATCH",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): False"
+    },
+    {
+      "id": "ref:origin/agent-2/p95:declared_ancestor",
+      "status": "PASS",
+      "detail": "declared 5ad3c14af199 ancestor of origin/agent-2/p95 (a520f1f10b46): yes"
+    },
+    {
+      "id": "ref:origin/agent-2/p95:runtime_engine_present",
+      "status": "PASS",
+      "detail": "2 runtime_engine file(s), 7 src file(s) referencing RuntimeEngine, 16 src/ps4_app file(s) on origin/agent-2/p95",
+      "data": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ]
+      }
+    },
+    {
+      "id": "ref:origin/agent-2/p95:package_full_extra_file_list",
+      "status": "MISMATCH",
+      "detail": "blob fb33f1ba82 75874B sha256=e2059985c8c4 --extra-file-list=False analysis/data prefixes=False"
+    },
+    {
+      "id": "ref:origin/agent-2/p95:uniform720_manifest",
+      "status": "MISMATCH",
+      "detail": "prepared_movies_manifest sha256=1df0c1441440 bytes=165744 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:origin/agent-2/p95:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:origin/agent-2/p95:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:origin/agent-2/p95:write_reproduce_portable",
+      "status": "MISMATCH",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): False"
+    },
+    {
+      "id": "ref:c3630011:declared_ancestor",
+      "status": "PASS",
+      "detail": "declared 5ad3c14af199 ancestor of c3630011 (c36300114485): yes"
+    },
+    {
+      "id": "ref:c3630011:runtime_engine_present",
+      "status": "PASS",
+      "detail": "2 runtime_engine file(s), 7 src file(s) referencing RuntimeEngine, 16 src/ps4_app file(s) on c3630011",
+      "data": {
+        "paths": [
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h"
+        ],
+        "reference_files": [
+          "src/ps4_app/CMakeLists.txt",
+          "src/ps4_app/ps4_entry.cpp",
+          "src/ps4_app/ps4_runtime_ports.h",
+          "src/ps4_app/runtime_engine.cpp",
+          "src/ps4_app/runtime_engine.h",
+          "src/ps4_app/runtime_entry_flow.cpp",
+          "src/ps4_app/runtime_entry_flow.h"
+        ]
+      }
+    },
+    {
+      "id": "ref:c3630011:package_full_extra_file_list",
+      "status": "PASS",
+      "detail": "blob ecc0ec54d4 76868B sha256=ad441057537d --extra-file-list=True analysis/data prefixes=True"
+    },
+    {
+      "id": "ref:c3630011:uniform720_manifest",
+      "status": "PASS",
+      "detail": "prepared_movies_manifest sha256=370f53cf05af bytes=292017 (expected uniform720 370f53cf, 292017 B)"
+    },
+    {
+      "id": "ref:c3630011:create_fself_path_free",
+      "status": "MISMATCH",
+      "detail": "path-free relative -in fix: False, legacy host -in present: True"
+    },
+    {
+      "id": "ref:c3630011:pkg_report_sha256_fixed",
+      "status": "MISMATCH",
+      "detail": "pkg_report_sha256 hashes package-report.json: False"
+    },
+    {
+      "id": "ref:c3630011:write_reproduce_portable",
+      "status": "MISMATCH",
+      "detail": "write_reproduce.py portable defaults (no author-host defaults): False"
+    },
+    {
+      "id": "metadata:pkg_report_sha256",
+      "status": "MISMATCH",
+      "detail": "build-info pkg_report_sha256=c1d9a22a29b8 duplicates pkg_sha256 (PKG digest); actual package-report.json sha256=acecfb6f088d"
+    },
+    {
+      "id": "metadata:package_sha_consistent",
+      "status": "PASS",
+      "detail": "build-info pkg_sha256=c1d9a22a29b8 report=c1d9a22a29b8 canonical=c1d9a22a29b8"
+    },
+    {
+      "id": "metadata:eboot_sha_consistent",
+      "status": "PASS",
+      "detail": "build-info eboot=38ff5b9ef735 matches report + canonical 38ff5b9e"
+    },
+    {
+      "id": "metadata:elf_sha_consistent",
+      "status": "PASS",
+      "detail": "build-info elf=a1b86d9f9535 matches report + canonical a1b86d9f"
+    },
+    {
+      "id": "metadata:extra_count_321",
+      "status": "PASS",
+      "detail": "extras=321 staging.extra_asset_file_count=321 build-info.extra_file_count=321"
+    },
+    {
+      "id": "metadata:extra_bytes",
+      "status": "PASS",
+      "detail": "extra_asset_total_bytes=191388946 expected 191388946"
+    },
+    {
+      "id": "metadata:staging_counts",
+      "status": "PASS",
+      "detail": "files=423 (423) assets=96 asset_bytes=2564321471"
+    },
+    {
+      "id": "metadata:boot_pins_3",
+      "status": "PASS",
+      "detail": "boot pins: blueprint_probe.json=f65d1295, title.json=f393fbe3, video_inventory.json=a706f8b9"
+    },
+    {
+      "id": "metadata:shaders_7",
+      "status": "PASS",
+      "detail": "shader extras=7 kinds=['shader']",
+      "data": {
+        "assets/shaders/clear.frag.sb": "be391a2b3606",
+        "assets/shaders/dg_2d.frag.sb": "411de9fafa40",
+        "assets/shaders/dg_2d.vert.sb": "7a93aa8f0213",
+        "assets/shaders/dg_scene3d.frag.sb": "3bde95459652",
+        "assets/shaders/dg_scene3d.vert.sb": "7842340086b0",
+        "assets/shaders/tri_static.frag.sb": "a85b5ac8f4fd",
+        "assets/shaders/tri_static.vert.sb": "dbc2c7f4d19c"
+      }
+    },
+    {
+      "id": "metadata:uniform720_manifest",
+      "status": "PASS",
+      "detail": "3 prepared_movies_manifest extra copies: assets/prepared_movies_manifest.json=370f53cf, analysis/video/prepared_movies_manifest.json=370f53cf, movies/prepared_movies_manifest.json=370f53cf"
+    },
+    {
+      "id": "metadata:bundle_manifest",
+      "status": "PASS",
+      "detail": "bundle.manifest.sha256=e74af7a2dbd5 expected e74af7a2"
+    },
+    {
+      "id": "reproduce:no_executed_host_paths",
+      "status": "MISMATCH",
+      "detail": "executed lines with host-path tokens: 638 (lines [355, 360, 370, 375, 379, 381, 382, 384]), comment host lines=318",
+      "data": [
+        {
+          "line": 355,
+          "token": "C:/",
+          "excerpt": "REPO_ROOT=\"${DG_REPO_ROOT:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree}\""
+        },
+        {
+          "line": 355,
+          "token": "dgps4-a30",
+          "excerpt": "REPO_ROOT=\"${DG_REPO_ROOT:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree}\""
+        },
+        {
+          "line": 360,
+          "token": "C:/",
+          "excerpt": "PYTHON_BIN=\"${PYTHON:-C:/hostedtoolcache/windows/Python/3.12.10/x64/python}\""
+        },
+        {
+          "line": 370,
+          "token": "C:/",
+          "excerpt": "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain}\""
+        },
+        {
+          "line": 370,
+          "token": "dgps4-a30",
+          "excerpt": "export OO_PS4_TOOLCHAIN=\"${OO_PS4_TOOLCHAIN:-C:/dgps4-a30/work/p93/openorbis/OpenOrbis/PS4Toolchain}\""
+        },
+        {
+          "line": 375,
+          "token": "C:/",
+          "excerpt": "export PYTHON=\"${PYTHON:-C:/hostedtoolcache/windows/Python/3.12.10/x64/python}\""
+        },
+        {
+          "line": 379,
+          "token": "C:/",
+          "excerpt": "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree/analysis/bundle_v2}\""
+        },
+        {
+          "line": 379,
+          "token": "dgps4-a30",
+          "excerpt": "export PS4_REFERENCE_DIR=\"${PS4_REFERENCE_DIR:-C:/dgps4-a30/work/p93_a44_final_p95p87/tree/analysis/bundle_v2}\""
+        }
+      ]
+    },
+    {
+      "id": "reproduce:repo_commit_pin",
+      "status": "PASS",
+      "detail": "reproduce.sh repo_commit_at_build=5ad3c14af19980e608cbaf7f840f82773c52d967 vs declared 5ad3c14af199"
+    },
+    {
+      "id": "reproduce:portable_repo_root_default",
+      "status": "MISMATCH",
+      "detail": "executed REPO_ROOT default is ${DG_REPO_ROOT:-$PWD}: False"
+    },
+    {
+      "id": "reproduce:provenance_comments",
+      "status": "INFO",
+      "detail": "313 # extra_file_at_build comments, 318 comment lines with host paths"
+    },
+    {
+      "id": "artifact:eboot:magic_size_sha",
+      "status": "PASS",
+      "detail": "drunken_goddess.eboot.bin: 6904240 B magic=4f153d1d sha256=38ff5b9ef7352b13",
+      "data": {
+        "bytes": 6904240,
+        "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+        "magic": "4f153d1d"
+      }
+    },
+    {
+      "id": "artifact:eboot:host_path_scan",
+      "status": "MISMATCH",
+      "detail": "host-path tokens=2 (drive_C_slashx1, dgps4_hostx1); upstream LLVM paths=4",
+      "data": {
+        "host_hits": [
+          {
+            "pattern": "drive_C_slash",
+            "count": 1,
+            "offsets": [
+              6668713
+            ]
+          },
+          {
+            "pattern": "dgps4_host",
+            "count": 1,
+            "offsets": [
+              6668716
+            ]
+          }
+        ],
+        "context_sample": ".libSceGnmDriver.libSceVideoOut.drunken_goddess.C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf.mkawd0NA9ts#B#B.aPcyptbOiZs#B#B.mqQMh1zPPT8#B#B.D"
+      }
+    },
+    {
+      "id": "artifact:oelf:magic_size_sha",
+      "status": "PASS",
+      "detail": "drunken_goddess.oelf: 8797320 B magic=7f454c46 sha256=8314eaeba6144850",
+      "data": {
+        "bytes": 8797320,
+        "sha256": "8314eaeba6144850505aae63d02a4accfa29255fc767f51527ca830ab3013ae3",
+        "magic": "7f454c46"
+      }
+    },
+    {
+      "id": "artifact:oelf:host_path_scan",
+      "status": "MISMATCH",
+      "detail": "host-path tokens=2 (drive_C_slashx1, dgps4_hostx1); upstream LLVM paths=4",
+      "data": {
+        "host_hits": [
+          {
+            "pattern": "drive_C_slash",
+            "count": 1,
+            "offsets": [
+              8561793
+            ]
+          },
+          {
+            "pattern": "dgps4_host",
+            "count": 1,
+            "offsets": [
+              8561796
+            ]
+          }
+        ],
+        "context_sample": ".libSceGnmDriver.libSceVideoOut.drunken_goddess.C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf.mkawd0NA9ts#B#B.aPcyptbOiZs#B#B.mqQMh1zPPT8#B#B.D"
+      }
+    },
+    {
+      "id": "artifact:elf:magic_size_sha",
+      "status": "PASS",
+      "detail": "fixed_a1b86d9f.elf: 8561560 B magic=7f454c46 sha256=a1b86d9f9535428e",
+      "data": {
+        "bytes": 8561560,
+        "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+        "magic": "7f454c46"
+      }
+    },
+    {
+      "id": "artifact:elf:host_path_scan",
+      "status": "PASS",
+      "detail": "host-path tokens=0 (none); upstream LLVM paths=4",
+      "data": {
+        "host_hits": [],
+        "context_sample": ""
+      }
+    },
+    {
+      "id": "create_fself:path_free_outputs",
+      "status": "PASS",
+      "detail": "relative -in=drunken_goddess.elf -> eboot 438d8177371f31b2 (6904208 B), oelf a4e1caf39470541f (8797288 B); host tokens=0/0"
+    },
+    {
+      "id": "create_fself:deterministic_pin",
+      "status": "PASS",
+      "detail": "relative wrap of canonical ELF reproduces path-free pins eboot=438d8177 (6,904,208 B) oelf=a4e1caf3 (8,797,288 B): True"
+    }
+  ],
+  "counts": {
+    "MISMATCH": 43,
+    "PASS": 27,
+    "INFO": 1
+  },
+  "overall": "MISMATCH"
+}

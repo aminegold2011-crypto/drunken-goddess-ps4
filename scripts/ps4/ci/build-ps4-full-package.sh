@@ -375,12 +375,29 @@ CREATE_FSELF="$TOOLCHAIN/bin/$CDIR/create-fself$EXE"
 if [[ "$DRY_RUN" == 0 && "$HAVE_EBOOT" == 0 ]]; then
     [[ "$HAVE_ELF" == 1 ]] || die "no ELF available to create eboot.bin"
     log "running create-fself -> oelf + eboot.bin"
+    # create-fself embeds the literal -in argument string in the fSELF/oelf
+    # metadata.  Invoke it from the ELF directory with a bare relative -in=
+    # name so no build-host path can leak into eboot.bin or drunken_goddess.oelf
+    # (fix11: canonical 38ff5b9e embeds C:/dgps4-a30/.../drunken_goddess.elf;
+    # the same ELF wrapped as -in=drunken_goddess.elf is deterministic and
+    # path-free: eboot 438d8177..., oelf a4e1caf3...).
+    CREATE_FSELF_ABS="$CREATE_FSELF"
+    case "$CREATE_FSELF_ABS" in
+        /* | [A-Za-z]:*) ;;
+        *) CREATE_FSELF_ABS="$PWD/$CREATE_FSELF_ABS" ;;
+    esac
+    APP_ELF_DIR="$(cd "$(dirname "$APP_ELF")" && pwd)"
+    APP_ELF_NAME="$(basename "$APP_ELF")"
+    APP_EBOOT_NAME="$(basename "$APP_EBOOT")"
     set +e
-    "$CREATE_FSELF" \
-        "-in=$(native "$APP_ELF")" \
-        "-out=$(native "$OUT_DIR/drunken_goddess.oelf")" \
-        "-eboot=$(native "$APP_EBOOT")" \
-        --paid 0x3800000000000011 > "$OUT_DIR/create-fself.log" 2>&1
+    (
+        cd "$APP_ELF_DIR" || exit 1
+        "$CREATE_FSELF_ABS" \
+            "-in=$APP_ELF_NAME" \
+            "-out=drunken_goddess.oelf" \
+            "-eboot=$APP_EBOOT_NAME" \
+            --paid 0x3800000000000011 > create-fself.log 2>&1
+    )
     fself_rc=$?
     set -e
     if [[ "$fself_rc" -ne 0 ]]; then
@@ -657,10 +674,14 @@ PY
     fi
     if [[ -f "$OUT_DIR/package-report.json" ]]; then
         "$PYTHON_BIN" - "$(native "$OUT_DIR/package-report.json")" <<'PY'
+import hashlib
 import json
 import sys
+from pathlib import Path
 
-report = json.load(open(sys.argv[1], encoding="utf-8"))
+report_path = Path(sys.argv[1])
+report_raw = report_path.read_bytes()
+report = json.loads(report_raw.decode("utf-8"))
 bundle = report["bundle"]
 counts = bundle["counts"]
 totals = bundle["totals"]
@@ -701,7 +722,9 @@ emit("extra_asset_file_count", staging.get("extra_asset_file_count"))
 emit("extra_asset_total_bytes", staging.get("extra_asset_total_bytes"))
 emit("app_fself", app.get("fself"))
 emit("app_eboot_sha256", (app.get("eboot") or {}).get("sha256"))
-emit("pkg_report_sha256", package.get("sha256"))
+# pkg_report_sha256 is the digest of package-report.json itself (not the PKG
+# sha256, which is already emitted above as pkg_sha256).
+emit("pkg_report_sha256", hashlib.sha256(report_raw).hexdigest())
 emit("pkg_magic", package.get("magic"))
 emit("pkg_validate_ok_checks", pv.get("ok_checks"))
 emit("pkg_validate_fail_checks", pv.get("fail_checks"))
