@@ -1,0 +1,52 @@
+==== ResolveRetryButtonText
+0x144e65ec0: 48895c2408           mov qword ptr [rsp + 8], rbx
+0x144e65ec5: 4889742410           mov qword ptr [rsp + 0x10], rsi
+0x144e65eca: 57                   push rdi
+0x144e65ecb: 4883ec20             sub rsp, 0x20
+0x144e65ecf: 80b94003000000       cmp byte ptr [rcx + 0x340], 0
+0x144e65ed6: 498bf0               mov rsi, r8
+0x144e65ed9: 488bda               mov rbx, rdx
+0x144e65edc: 7422                 je 0x144e65f00
+0x144e65ede: e89d9f39fc           call 0x1411ffe80
+0x144e65ee3: 48c70300000000       mov qword ptr [rbx], 0
+0x144e65eea: 488bf8               mov rdi, rax
+0x144e65eed: 488b08               mov rcx, qword ptr [rax]
+0x144e65ef0: 48890b               mov qword ptr [rbx], rcx
+0x144e65ef3: 4885c9               test rcx, rcx
+0x144e65ef6: 7435                 je 0x144e65f2d
+0x144e65ef8: 488b11               mov rdx, qword ptr [rcx]
+0x144e65efb: ff5208               call qword ptr [rdx + 8]
+0x144e65efe: eb2d                 jmp 0x144e65f2d
+0x144e65f00: 488db930030000       lea rdi, [rcx + 0x330]
+0x144e65f07: 488bcf               mov rcx, rdi
+0x144e65f0a: e821fe39fc           call 0x141205d30
+0x144e65f0f: 84c0                 test al, al
+0x144e65f11: 48c70300000000       mov qword ptr [rbx], 0
+0x144e65f18: 480f45fe             cmovne rdi, rsi
+0x144e65f1c: 488b0f               mov rcx, qword ptr [rdi]
+0x144e65f1f: 48890b               mov qword ptr [rbx], rcx
+0x144e65f22: 4885c9               test rcx, rcx
+0x144e65f25: 7406                 je 0x144e65f2d
+0x144e65f27: 488b01               mov rax, qword ptr [rcx]
+0x144e65f2a: ff5008               call qword ptr [rax + 8]
+0x144e65f2d: 8b4708               mov eax, dword ptr [rdi + 8]
+0x144e65f30: 488b742438           mov rsi, qword ptr [rsp + 0x38]
+0x144e65f35: 894308               mov dword ptr [rbx + 8], eax
+0x144e65f38: 488bc3               mov rax, rbx
+0x144e65f3b: 488b5c2430           mov rbx, qword ptr [rsp + 0x30]
+0x144e65f40: 4883c420             add rsp, 0x20
+0x144e65f44: 5f                   pop rdi
+0x144e65f45: c3                   ret 
+0x144e65f46: cc                   int3 
+0x144e65f47: cc                   int3 
+0x144e65f48: cc                   int3 
+0x144e65f49: cc                   int3 
+==== SetLevelUpOnly?
+0x144e65f50: 889128030000         mov byte ptr [rcx + 0x328], dl
+0x144e65f56: c3                   ret 
+0x144e65f57: cc                   int3 
+0x144e65f58: cc                   int3 
+0x144e65f59: cc                   int3 
+0x144e65f5a: cc                   int3 
+0x144e65f5b: cc                   int3 
+0x144e65f5c: cc                   int3 

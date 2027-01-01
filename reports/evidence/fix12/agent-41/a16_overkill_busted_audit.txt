@@ -1,0 +1,41 @@
+PASS exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (expected 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082)
+PASS image base 0x140000000 (expected 0x140000000)
+PASS IsFamOverkill 0x144df26b0 prologue @ 0x144df26b0: matched
+PASS IsFamOverkill margin rule+0xec clamp max(int,1) @ 0x144df270d: matched
+PASS IsFamOverkill default margin 10 @ 0x144df271f: matched
+PASS IsFamOverkill playerStatus+0x120 busted byte check @ 0x144df273c: matched
+PASS IsFamOverkill overflow>=margin then !busted -> mov al,1 @ 0x144df275f: matched
+PASS CalcVictoryCoinReward IsFamOverkill test/skip branch @ 0x144ded355: matched
+PASS CalcVictoryCoinReward Rule.OverkillCoinPerAlcohol rule+0xf0 clamp @ 0x144ded378: matched
+PASS CalcVictoryCoinReward overkill add rcx,rbp @ 0x144ded397: matched
+PASS CalcVictoryCoinReward no-overkill base path at 0x144ded3a1 @ 0x144ded3a1: matched
+PASS Drink apply current>=max guard before setting busted byte @ 0x144daa389: matched
+PASS Drink apply busted flag mov byte ptr [rsi+0x120],1 @ 0x144daa39b: matched
+PASS IsFamOverkill calls GetExcessAlcohol 0x144daa4d0 @ 0x144df26f5: e8 d6 7d fb ff -> target 0x144daa4d0
+PASS CalcVictoryCoinReward calls IsFamOverkill 0x144df26b0 @ 0x144ded350: e8 5b 53 00 00 -> target 0x144df26b0
+PASS CalcVictoryCoinReward overkill path calls GetExcessAlcohol @ 0x144ded367: e8 64 d1 fb ff -> target 0x144daa4d0
+PASS IsFamOverkill overflow<margin jumps to false 0x144df2779 @ 0x144df2761: 7c 16 -> target 0x144df2779
+PASS IsFamOverkill busted flag jumps to false 0x144df2779 @ 0x144df2765: 75 12 -> target 0x144df2779
+PASS CalcVictoryCoinReward IsFamOverkill false skips overkill term @ 0x144ded357: 74 48 -> target 0x144ded3a1
+PASS Drink apply safe path jumps past busted flag write @ 0x144daa395: 0f 8c cf 00 00 00 -> target 0x144daa46a
+PASS is_fam_overkill vectors count 11 (expected 11)
+PASS vector V125 present
+PASS vector V128 present
+PASS V125 non-busted overflow 10 >= 10 -> true: args=[10, True, True, True, False, False, 0] expect=True
+PASS V128 busted player overflow 10 >= 10 -> false: args=[10, True, True, True, True, False, 0] expect=False
+PASS all is_fam_overkill vectors match reference
+PASS VictoryCoinInput player_busted field: 'bool player_busted = false;' in src/gameplay/scoring.h
+PASS evaluate_overkill player_busted parameter: 'bool player_busted = false);' in src/gameplay/scoring.h
+PASS evaluate_victory_coin_reward feeds player_busted into byte_0x120: 'status_obj["byte_0x120"] =\n        JsonValue::make_number(input.player_busted ? 1.0 : 0.0);' in src/gameplay/scoring.cpp
+PASS evaluate_overkill feeds player_busted into byte_0x120: 'JsonValue::make_number(player_busted ? 1.0 : 0.0)' in src/gameplay/scoring.cpp
+PASS apply_fam_overkill forwards player_busted: 'hooks, player_busted);' in src/event_runtime/src/condition_providers.cpp
+PASS apply_fam_overkill declaration: 'bool player_busted = false);' in src/event_runtime/include/dg/event_runtime/condition_providers.hpp
+PASS RuntimeEngine forwards ctx.last_player_busted to apply_battle_overkill: 'ctx.fam_alcohol_max, ctx.scoring_hooks,\n                ctx.last_player_busted);' in src/ps4_app/runtime_engine.cpp
+PASS bind_overkill honours player_busted: 'predicate.player_status_byte_0x120 = player_busted ? 1 : 0;' in src/scoring_ui/scoring_ui.cpp
+PASS scoring regression test: 'fix12a_agent16_is_fam_overkill_excludes_busted_player' in tests/gameplay/test_scoring.cpp
+PASS BustBoth Draw coin regression test: 'fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player' in tests/gameplay/test_main_game_session_results.cpp
+PASS event-router busted-player test: 'apply_battle_overkill(60, 50, {}, true)' in tests/event_runtime/test_event_router.cpp
+PASS CheerState resolves player_busted before evaluate_overkill/overkill_excess
+PASS evaluate_session_victory_coin forwards ctx.last_player_busted
+PASS full-round StoryScriptRunner apply_fam_overkill receives ctx.last_player_busted
+Summary: 40/40 checks passed, 0 failed

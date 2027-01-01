@@ -1,0 +1,322 @@
+{
+ "schema": "fix12-agent53-f2-markfamwon-polarity-audit-v1",
+ "audit_version": "fix12-agent53-f2-markfamwon-polarity-v1",
+ "original_exe": {
+  "checked": true,
+  "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "bytes": 151393064,
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "pe_image_base": "0x140000000",
+  "table": {
+   "file_offset_base": "0x7918510",
+   "entry_index": 101,
+   "entry_file_offset": "0x7918b60",
+   "name": "MarkFamWon",
+   "neighbors": {
+    "100": "MarkFamRuleSuggestSeen",
+    "102": "MarkRabbitMemoAcquired"
+   }
+  },
+  "impl": {
+   "va": "0x144e0d530",
+   "returns_true_iff_newly_set_0x1b8": true,
+   "branch": {
+    "je_not_set_to_set_path": "0x144e0d5e8",
+    "jne_return_true": "0x144e0d615"
+   }
+  },
+  "thunk": {
+   "va": "0x144d248f0",
+   "calls_impl": "0x144e0d530",
+   "stores_al_to_return_ptr": true
+  },
+  "reset": {
+   "fn_va": "0x144e106f0",
+   "clear_0x1b8_va": "0x144e1075a"
+  }
+ },
+ "original_kismet": {
+  "excerpt": "reports/evidence/fix12/agent-53/bustbartender_markfamwon_kismet_excerpt.json",
+  "source_blob_sha256": "6b35090c188cdc9fd710a17f5c18d64da2eddaa8b84c303f75cf03074de32334",
+  "mapping": {
+   "mark_fam_won_true": "CS_EVENT_010_00",
+   "mark_fam_won_false": "CS_Battle_Win"
+  }
+ },
+ "port": {
+  "source": "src/gameplay/main_game_session.cpp",
+  "tests": "tests/gameplay/test_main_game_session_results.cpp",
+  "mapping": {
+   "mark_fam_won_true": "CS_EVENT_010_00",
+   "mark_fam_won_false": "CS_Battle_Win"
+  },
+  "regression_assertions": {
+   "first_win_selects_event010": true,
+   "repeat_win_selects_battlewin": true,
+   "r15_cheer_first_win_event010": true
+  }
+ },
+ "expected_mapping": {
+  "first_win_fam_won_false_before_call": "CS_EVENT_010_00",
+  "repeat_win_fam_won_true_before_call": "CS_Battle_Win"
+ },
+ "checks": [
+  {
+   "id": "exe.sha256",
+   "pass": true,
+   "detail": "original shipping exe sha256",
+   "expected": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "actual": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  {
+   "id": "exe.pe_image_base",
+   "pass": true,
+   "detail": "PE32+ optional header ImageBase",
+   "expected": "0x140000000",
+   "actual": "0x140000000"
+  },
+  {
+   "id": "exe.table.entry_101",
+   "pass": true,
+   "detail": "BCS_PlayerProgressSubsystem table entry #101 = (MarkFamWon, exec thunk)",
+   "expected": [
+    "0x1478e2c00",
+    "0x144d248f0"
+   ],
+   "actual": [
+    "0x1478e2c00",
+    "0x144d248f0"
+   ]
+  },
+  {
+   "id": "exe.table.entry_101_name",
+   "pass": true,
+   "detail": "entry #101 name C-string at 0x1478e2c00",
+   "expected": "MarkFamWon",
+   "actual": "MarkFamWon"
+  },
+  {
+   "id": "exe.table.neighbors",
+   "pass": true,
+   "detail": "neighbor table entries #100/#102 confirm table layout",
+   "expected": {
+    "100": "MarkFamRuleSuggestSeen",
+    "102": "MarkRabbitMemoAcquired"
+   },
+   "actual": {
+    "100": "MarkFamRuleSuggestSeen",
+    "102": "MarkRabbitMemoAcquired"
+   }
+  },
+  {
+   "id": "exe.thunk.call_impl",
+   "pass": true,
+   "detail": "exec thunk 0x144d248f0 callq rel32 target",
+   "expected": "0x144e0d530",
+   "actual": "0x144e0d530"
+  },
+  {
+   "id": "exe.thunk.store_al_return",
+   "pass": true,
+   "detail": "movb %al,(%rbx) stores the MarkFamWon bool return value",
+   "expected": "8803",
+   "actual": "8803"
+  },
+  {
+   "id": "exe.impl.load_save_ptr",
+   "pass": true,
+   "detail": "movq 0x3d8(%rcx),%rbx (load save data pointer) @ 0x144e0d53a",
+   "expected": "488b99d8030000",
+   "actual": "488b99d8030000"
+  },
+  {
+   "id": "exe.impl.cmp_bfamwon",
+   "pass": true,
+   "detail": "cmpb $0x0,0x1b8(%rbx) (test bFamWon) @ 0x144e0d5d2",
+   "expected": "80bbb801000000",
+   "actual": "80bbb801000000"
+  },
+  {
+   "id": "exe.impl.je_set_path",
+   "pass": true,
+   "detail": "je 0x144e0d5e8 (flag not set -> set path) @ 0x144e0d5d9",
+   "expected": "740d",
+   "actual": "740d"
+  },
+  {
+   "id": "exe.impl.already_set_returns_false",
+   "pass": true,
+   "detail": "xor al,al (already set -> return false) @ 0x144e0d5db",
+   "expected": "32c0",
+   "actual": "32c0"
+  },
+  {
+   "id": "exe.impl.already_set_ret",
+   "pass": true,
+   "detail": "retq after xor al,al @ 0x144e0d5e7",
+   "expected": "c3",
+   "actual": "c3"
+  },
+  {
+   "id": "exe.impl.newly_sets_bfamwon",
+   "pass": true,
+   "detail": "movb $0x1,0x1b8(%rbx) (set bFamWon) @ 0x144e0d5e8",
+   "expected": "c683b801000001",
+   "actual": "c683b801000001"
+  },
+  {
+   "id": "exe.impl.jne_return_true",
+   "pass": true,
+   "detail": "jne 0x144e0d615 (return true after set/broadcast) @ 0x144e0d5f6",
+   "expected": "751d",
+   "actual": "751d"
+  },
+  {
+   "id": "exe.impl.newly_returns_true",
+   "pass": true,
+   "detail": "movb $0x1,%al (newly set -> return true) @ 0x144e0d61a",
+   "expected": "b001",
+   "actual": "b001"
+  },
+  {
+   "id": "exe.impl.ret_true",
+   "pass": true,
+   "detail": "retq after mov al,1 @ 0x144e0d621",
+   "expected": "c3",
+   "actual": "c3"
+  },
+  {
+   "id": "exe.reset.xor_esi",
+   "pass": true,
+   "detail": "xorl %esi,%esi (reset zero value, 33 /r encoding) @ 0x144e10700",
+   "expected": "33f6",
+   "actual": "33f6"
+  },
+  {
+   "id": "exe.reset.clears_bfamwon",
+   "pass": true,
+   "detail": "movb %sil,0x1b8(%rdi) (bFamWon = 0) @ 0x144e1075a",
+   "expected": "4088b7b8010000",
+   "actual": "4088b7b8010000"
+  },
+  {
+   "id": "exe.impl.branch_targets",
+   "pass": true,
+   "detail": "je/jne branch targets in MarkFamWon impl",
+   "expected": [
+    "0x144e0d5e8",
+    "0x144e0d615"
+   ],
+   "actual": [
+    "0x144e0d5e8",
+    "0x144e0d615"
+   ]
+  },
+  {
+   "id": "kismet.provenance",
+   "pass": true,
+   "detail": "Kismet excerpt provenance (BustBartender ubergraph, a46 state_probe)",
+   "expected": "ExecuteUbergraph_GA_MainGameState_BustBartender",
+   "actual": "ExecuteUbergraph_GA_MainGameState_BustBartender"
+  },
+  {
+   "id": "kismet.4349_calls_markfamwon",
+   "pass": true,
+   "detail": "@4349 calls MarkFamWon into CallFunc_MarkFamWon_ReturnValue"
+  },
+  {
+   "id": "kismet.4391_return_to_temp_bool",
+   "pass": true,
+   "detail": "@4391 Temp_bool_Variable = CallFunc_MarkFamWon_ReturnValue"
+  },
+  {
+   "id": "kismet.4410_var1_cs_event_010_00",
+   "pass": true,
+   "detail": "@4410 Temp_object_Variable_1 = CS_EVENT_010_00"
+  },
+  {
+   "id": "kismet.4429_var2_cs_battle_win",
+   "pass": true,
+   "detail": "@4429 Temp_object_Variable_2 = CS_Battle_Win"
+  },
+  {
+   "id": "kismet.4546_switch_true_event010_false_battlewin",
+   "pass": true,
+   "detail": "@4546 SwitchValue(Temp_bool_Variable): true->Temp_object_Variable_1 (CS_EVENT_010_00), false->Temp_object_Variable_2 (CS_Battle_Win), empty CBS_ScriptArgs, RunScriptAsync"
+  },
+  {
+   "id": "port.bustbartender_block_found",
+   "pass": true,
+   "detail": "BustBartenderState::on_enter block located in main_game_session.cpp"
+  },
+  {
+   "id": "port.newly_won_sampled_before_mark",
+   "pass": true,
+   "detail": "single mark_fam_won() call whose bool return (newly won 0->1) is used",
+   "expected": "one call to ctx.progress->mark_fam_won()",
+   "actual": "mark=5115 calls=1"
+  },
+  {
+   "id": "port.selector_newly_won_true_cs_event_010_00",
+   "pass": true,
+   "detail": "script_id = mark_fam_won_result ? \"CS_EVENT_010_00\" : \"CS_Battle_Win\""
+  },
+  {
+   "id": "port.no_inverted_was_fam_won_selector",
+   "pass": true,
+   "detail": "no already-won (was_fam_won) selector remains",
+   "expected": false,
+   "actual": false
+  },
+  {
+   "id": "port.trace_uses_markfamwon_return",
+   "pass": true,
+   "detail": "mark_fam_won / script_select traces record MarkFamWon=<newly won> -> <script>"
+  },
+  {
+   "id": "port.mapping_matches_original_kismet",
+   "pass": true,
+   "detail": "port selector mapping equals original Kismet SwitchValue mapping",
+   "expected": {
+    "mark_fam_won_true": "CS_EVENT_010_00",
+    "mark_fam_won_false": "CS_Battle_Win"
+   },
+   "actual": {
+    "mark_fam_won_true": "CS_EVENT_010_00",
+    "mark_fam_won_false": "CS_Battle_Win"
+   }
+  },
+  {
+   "id": "port.test_file_present",
+   "pass": true,
+   "detail": "tests/gameplay/test_main_game_session_results.cpp readable"
+  },
+  {
+   "id": "port.regression.first_win_selects_event010",
+   "pass": true,
+   "detail": "regression assertion present"
+  },
+  {
+   "id": "port.regression.repeat_win_selects_battlewin",
+   "pass": true,
+   "detail": "regression assertion present"
+  },
+  {
+   "id": "port.regression.r15_cheer_first_win_event010",
+   "pass": true,
+   "detail": "regression assertion present"
+  },
+  {
+   "id": "cross.exe_impl_returns_true_iff_newly_won_matches_kismet_true_branch",
+   "pass": true,
+   "detail": "MarkFamWon()==true <=> bFamWon 0->1 => SwitchValue true => CS_EVENT_010_00; false => CS_Battle_Win"
+  }
+ ],
+ "summary": {
+  "checked": 36,
+  "passed": 36,
+  "failed": 0,
+  "skipped": 0,
+  "result": "PASS"
+ }
+}

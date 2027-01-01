@@ -1,0 +1,26 @@
+fix12 helper agent-41: fresh verification environment (2027-01-01)
+
+Owner final tree source commit: 168120a5f6b9ec46497091e4d248b481722fbfdc
+Owner branch tip verified:        origin/agent-20/fix12 = e4803e4d575538a8bf11ecc4c0193ae2850bd9c5
+Helper branch base:               agent-41/help-fix12 @ e4803e4d (no source/test/tool edits by a41)
+Clean detached worktree:          C:\dgps4-a41\work\wt_a41_fix12 @ 168120a5
+Fresh build dir:                  C:\dgps4-a41\work\build_a41_fix12
+Build log:                        C:\dgps4-a41\work\build_a41_fix12\build.log (97,565 B)
+
+Toolchain:
+  g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0
+  cmake version 3.31.6
+  ninja 1.13.2
+  Python 3.12.10
+  capstone 5.0.7, pefile (pip, for independent original-exe disassembly)
+
+Fresh Release configure+build (-DDG_BUILD_TESTS=ON): exit 0, 675 targets, second invocation "ninja: no work to do".
+Fresh ctest --test-dir build_a41_fix12 -j 8: 206/206 passed (25.19 s).
+dg_gameplay_session_tests.exe: 71/71 tests passed, 0 failed checks.
+dg_ps4_runtime_engine_tests.exe: PASS (second launch gameplay_endings_recorded=0, third=0).
+
+Original shipping exe identity:
+  C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+  size 151,393,064 B
+  sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  image base 0x140000000
