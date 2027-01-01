@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-21",
   "branch": "agent-21/session-log",
-  "latest": "20270101T024513Z-sesd30ff",
-  "updated_at": "2027-01-01T02:45:14Z",
+  "latest": "20270101T033657Z-sesd30d6",
+  "updated_at": "2027-01-01T03:36:58Z",
   "seasons": [
     {
       "id": "20261231T134320Z-sesd33a8",
@@ -60,6 +60,20 @@
       "json": "history/20270101T024513Z-sesd30ff.json",
       "md_bytes": 676961,
       "json_bytes": 738289
+    },
+    {
+      "id": "20270101T033657Z-sesd30d6",
+      "archived_at": "2027-01-01T03:36:57Z",
+      "session_id": "ses_d30d62c7cffeGVpwVsMz13Z0bB",
+      "title": "Par14 original-vs-port parity sweep",
+      "reason": "task_complete:par14",
+      "run_id": "53077879485",
+      "session_updated": "2027-01-01T03:35:45Z",
+      "message_count": 201,
+      "md": "history/20270101T033657Z-sesd30d6.md",
+      "json": "history/20270101T033657Z-sesd30d6.json",
+      "md_bytes": 1048364,
+      "json_bytes": 1126930
     }
   ]
 }
