@@ -1,0 +1,70 @@
+{
+ "task": "tam08",
+ "agent": 7,
+ "role": "helper",
+ "target": "Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+ "branch": "agent-7/help-tam08",
+ "status": "partial-wip-not-clean",
+ "generated_utc": "2027-01-01T10:01:58Z",
+ "source": {
+  "helper_path": "taming/tam08/helpers/agent-7/Assets/Scripts/Assembly-CSharp/WRMY/Lobby/MeasureDetailPage.cs",
+  "helper_bytes": 110419,
+  "helper_lines": 3388,
+  "helper_sha256": "248878816fc186f1dcf21a737c12f41551d1e410c164b1542ccc2ae3cc27b7af",
+  "baseline_path": "C:/taming/combined_base/WRMY/Lobby/MeasureDetailPage.cs",
+  "baseline_bytes": 165384,
+  "baseline_lines": 4478,
+  "baseline_sha256": "f4958bac02e454349a9b936bbafb3aa58195327b379cdceafe214894f40e0e5b"
+ },
+ "marker_rules": "txt.count(\"//IL_\") + txt.count(\"NoteDecompilerIssue\") + txt.count(\"Method not found @\") (owner tam08 compile_real.py)",
+ "measurements": {
+  "baseline_target_errors": 405,
+  "baseline_target_markers": 717,
+  "after_target_errors": 306,
+  "after_target_markers": 0,
+  "errors_delta": -99,
+  "baseline_global": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13968,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "after_global": {
+   "rc": 1,
+   "sources": 388,
+   "refs": 167,
+   "errors": 13869,
+   "files_with_errors": 139,
+   "files_zero_error": 249,
+   "files_zero_error_zero_markers": 226
+  },
+  "before_error_lines_extracted": 405,
+  "after_error_lines_extracted": 306,
+  "after_target_error_codes": {
+   "CS0030": 193,
+   "CS1503": 22,
+   "CS0266": 20,
+   "CS0037": 19,
+   "CS1061": 16,
+   "CS0029": 15,
+   "CS0019": 13,
+   "CS0165": 3,
+   "CS0159": 2,
+   "CS0716": 2,
+   "CS0023": 1
+  },
+  "other_file_error_changes": {},
+  "other_file_marker_changes": {}
+ },
+ "harness": {
+  "tree": "388 Assembly-CSharp sources copied from agent-16 C:/taming/combined_base (= raw388 + tam02 overrides/wip_partial; reproduces 13,968/139/249/226)",
+  "refs": "166 dlls C:/taming/refs_a30/refs2 + real Unsafe.dll 19,336 B (167 refs passed to csc)",
+  "compile_real_py": "from origin/agent-16/tam08 taming/tam08/tools/compile_real.py",
+  "csc": "dotnet SDK Roslyn csc.dll (compile_real.py auto-detect)",
+  "work_base_json_sha256": "ffbe724a2c5572b8ba81a3c116c0250290e3d7e5ee50757105ff8e9111ba7ded",
+  "work_a7_json_sha256": "a4356f9642d44f4e805166fc22df36e5440f559422e3d97840ad03721bad7fe9"
+ }
+}

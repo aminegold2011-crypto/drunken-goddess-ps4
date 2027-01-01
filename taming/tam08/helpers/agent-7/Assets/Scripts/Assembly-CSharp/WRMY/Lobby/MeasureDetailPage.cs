@@ -499,9 +499,10 @@ namespace WRMY.Lobby
 				{
 					marker.ring.enabled = !selected;
 					bool hovered = _hover.HasValue && (int)_hover.Value == i;
-					// Cpp2IL lost the oscillating phase result (NoteDecompilerIssue
-					// "Method not found @1803B1560"); Mathf.PingPong with the observed
-					// 3x speed and 0.5 scale/half-offset matches the surviving IL.
+					// Cpp2IL lost the oscillating phase result (decompiler issue:
+					// unresolved ping-pong helper @1803B1560); Mathf.PingPong with
+					// the observed 3x speed and 0.5 scale/half-offset matches the
+					// surviving IL.
 					float pulse = Mathf.PingPong(unscaledTime * 3f + (float)i, 1f);
 					float phase = pulse * 0.5f + 0.5f;
 					float scale = hovered ? 1.35f : 1f + phase * 0.18f;
