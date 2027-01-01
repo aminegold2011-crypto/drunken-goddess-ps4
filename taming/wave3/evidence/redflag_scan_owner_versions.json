@@ -1,0 +1,2303 @@
+[
+ {
+  "task": "tam15",
+  "rel": "DemoShowcase.cs",
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "raw": {
+   "bytes": 138228,
+   "lines": 4452,
+   "method_count": 56,
+   "hypothesis_lines": 0,
+   "active_markers": 679
+  },
+  "override": {
+   "bytes": 54429,
+   "lines": 1923,
+   "method_count": 56,
+   "hypothesis_lines": 17,
+   "active_markers": 0,
+   "not_impl": 7,
+   "empty_bodies": 6,
+   "default_returns": 43,
+   "suspicious": {
+    "NotSupportedException": 7,
+    "stub": 4
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.39
+ },
+ {
+  "task": "tam15",
+  "rel": "FacePartTransitions.cs",
+  "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+  "raw": {
+   "bytes": 109458,
+   "lines": 3458,
+   "method_count": 35,
+   "hypothesis_lines": 0,
+   "active_markers": 446
+  },
+  "override": {
+   "bytes": 28396,
+   "lines": 1051,
+   "method_count": 35,
+   "hypothesis_lines": 15,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 1,
+   "default_returns": 18,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "_003CIsCut_003Eb__0"
+  ],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.26
+ },
+ {
+  "task": "tam15",
+  "rel": "LockerMiniGame/ChangingRoomManager.cs",
+  "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+  "raw": {
+   "bytes": 183816,
+   "lines": 6486,
+   "method_count": 96,
+   "hypothesis_lines": 0,
+   "active_markers": 825
+  },
+  "override": {
+   "bytes": 45617,
+   "lines": 1884,
+   "method_count": 63,
+   "hypothesis_lines": 10,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 17,
+   "suspicious": {
+    "stub": 4
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CClosedTurn_003Ed__143",
+   "_003CEndGame_003Ed__172",
+   "_003CExtraNakedAction_003Ed__150",
+   "_003CFadeInText_003Ed__190",
+   "_003CFadeTo_003Ed__196",
+   "_003CFirstTurn_003Ed__133",
+   "_003CHoldPeek_003Ed__155",
+   "_003CNormalPeek_003Ed__145",
+   "_003COpenTurn_003Ed__144",
+   "_003CPeekLogs_003Ed__148",
+   "_003CPeekRoutine_003Ed__137",
+   "_003CPunch_003Ed__198",
+   "_003CRestInTurn_003Ed__142",
+   "_003CSitHintLog_003Ed__154",
+   "_003CSitOnChair_003Ed__153",
+   "_003CWarningRoutine_003Ed__141"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.25
+ },
+ {
+  "task": "tam16",
+  "rel": "WRMY/Lobby/MeasureDetailPage.cs",
+  "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+  "raw": {
+   "bytes": 165655,
+   "lines": 4481,
+   "method_count": 39,
+   "hypothesis_lines": 0,
+   "active_markers": 717
+  },
+  "override": {
+   "bytes": 45738,
+   "lines": 1455,
+   "method_count": 47,
+   "hypothesis_lines": 33,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {
+    "fake": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "Vector2",
+   "if"
+  ],
+  "size_ratio": 0.28
+ },
+ {
+  "task": "tam17",
+  "rel": "WRMY/Lobby/OpeningStageScript.cs",
+  "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+  "raw": {
+   "bytes": 173458,
+   "lines": 5606,
+   "method_count": 77,
+   "hypothesis_lines": 0,
+   "active_markers": 627
+  },
+  "override": {
+   "bytes": 76762,
+   "lines": 3096,
+   "method_count": 76,
+   "hypothesis_lines": 35,
+   "active_markers": 0,
+   "not_impl": 22,
+   "empty_bodies": 12,
+   "default_returns": 39,
+   "suspicious": {
+    "NotSupportedException": 22
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.44
+ },
+ {
+  "task": "tam17",
+  "rel": "WRMY/Opening/PlayerNameEntry.cs",
+  "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+  "raw": {
+   "bytes": 115894,
+   "lines": 2383,
+   "method_count": 23,
+   "hypothesis_lines": 0,
+   "active_markers": 393
+  },
+  "override": {
+   "bytes": 21112,
+   "lines": 524,
+   "method_count": 18,
+   "hypothesis_lines": 15,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 10,
+   "suspicious": {
+    "placeholder": 8,
+    "Placeholder": 4
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "PlayerNameEntry",
+   "_003CRun_003Eb__2",
+   "_003CRun_003Eb__3",
+   "_003CRun_003Eb__4",
+   "_003CRun_003Ed__13",
+   "if"
+  ],
+  "methods_added_vs_baseline": [
+   "OnEndEdit",
+   "OnNo",
+   "OnYes"
+  ],
+  "size_ratio": 0.18
+ },
+ {
+  "task": "tam20",
+  "rel": "DialogueManager.cs",
+  "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+  "raw": {
+   "bytes": 56866,
+   "lines": 1825,
+   "method_count": 22,
+   "hypothesis_lines": 0,
+   "active_markers": 247
+  },
+  "override": {
+   "bytes": 14259,
+   "lines": 543,
+   "method_count": 19,
+   "hypothesis_lines": 12,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {
+    "placeholder": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "DialogueManager",
+   "MoveNext",
+   "_003CAutoNextAfterSkip_003Ed__47",
+   "_003CTypeDialogue_003Ed__46",
+   "_003C_003Em__Finally1"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.25
+ },
+ {
+  "task": "tam20",
+  "rel": "PlaybackSpeedButton.cs",
+  "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+  "raw": {
+   "bytes": 41494,
+   "lines": 1233,
+   "method_count": 16,
+   "hypothesis_lines": 0,
+   "active_markers": 241
+  },
+  "override": {
+   "bytes": 14364,
+   "lines": 424,
+   "method_count": 16,
+   "hypothesis_lines": 15,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {
+    "placeholder": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.35
+ },
+ {
+  "task": "tam20",
+  "rel": "RageReaction.cs",
+  "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+  "raw": {
+   "bytes": 84254,
+   "lines": 3183,
+   "method_count": 62,
+   "hypothesis_lines": 0,
+   "active_markers": 278
+  },
+  "override": {
+   "bytes": 26195,
+   "lines": 1045,
+   "method_count": 43,
+   "hypothesis_lines": 14,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 6,
+   "suspicious": {
+    "stub": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CAskChoiceText_003Ed__64",
+   "_003CAskChoicesText_003Eb__0",
+   "_003CAskChoicesText_003Ed__72",
+   "_003CFadeOutLine_003Ed__115",
+   "_003CPlayAngryText_003Ed__50",
+   "_003CPlay_003Ed__43",
+   "_003CShake_003Ed__94",
+   "_003CTypeLine_003Ed__112",
+   "_003CWaitLine_003Ed__76",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.31
+ },
+ {
+  "task": "tam20",
+  "rel": "WRMY/Legal/CreditsMenu.cs",
+  "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+  "raw": {
+   "bytes": 66154,
+   "lines": 2239,
+   "method_count": 27,
+   "hypothesis_lines": 0,
+   "active_markers": 270
+  },
+  "override": {
+   "bytes": 21898,
+   "lines": 790,
+   "method_count": 23,
+   "hypothesis_lines": 18,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {
+    "placeholder": 5
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CParseCsv_003Ed__43"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.33
+ },
+ {
+  "task": "tam20",
+  "rel": "WRMY/Lobby/ChoiceOverlay.cs",
+  "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+  "raw": {
+   "bytes": 54217,
+   "lines": 1529,
+   "method_count": 9,
+   "hypothesis_lines": 0,
+   "active_markers": 345
+  },
+  "override": {
+   "bytes": 10972,
+   "lines": 311,
+   "method_count": 4,
+   "hypothesis_lines": 14,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {
+    "placeholder": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "ChoiceOverlay",
+   "MoveNext",
+   "_003CFade_003Ed__14",
+   "_003CShow_003Eb__0",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.2
+ },
+ {
+  "task": "tam20",
+  "rel": "WRMY/Lobby/SecretCodeWindow.cs",
+  "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+  "raw": {
+   "bytes": 56410,
+   "lines": 1705,
+   "method_count": 25,
+   "hypothesis_lines": 0,
+   "active_markers": 220
+  },
+  "override": {
+   "bytes": 13175,
+   "lines": 387,
+   "method_count": 16,
+   "hypothesis_lines": 11,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {
+    "placeholder": 1
+   },
+   "unsafe_blocks": 1
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "SecretCodeWindow",
+   "_003CFade_003Ed__34",
+   "_003CShakeThenClose_003Ed__32",
+   "_003CShowMessageThenClose_003Ed__31",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.23
+ },
+ {
+  "task": "tam20",
+  "rel": "WRMY/Opening/OpeningCuts.cs",
+  "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+  "raw": {
+   "bytes": 91228,
+   "lines": 2766,
+   "method_count": 49,
+   "hypothesis_lines": 0,
+   "active_markers": 379
+  },
+  "override": {
+   "bytes": 19507,
+   "lines": 767,
+   "method_count": 25,
+   "hypothesis_lines": 10,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 15,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "OpeningCuts",
+   "_003CArinIn_003Ed__42",
+   "_003CCanHit_003Ed__39",
+   "_003CFadeBgm_003Ed__50",
+   "_003CFadeGroup_003Ed__48",
+   "_003CFadeImage_003Ed__49",
+   "_003COffInOrder_003Ed__41",
+   "_003CPopIn_003Ed__47",
+   "_003CShake_003Ed__40",
+   "_003C_003Em__Finally1",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.21
+ },
+ {
+  "task": "tam21",
+  "rel": "WRMY/Lobby/MeasureDatabasePage.cs",
+  "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+  "raw": {
+   "bytes": 52740,
+   "lines": 1783,
+   "method_count": 26,
+   "hypothesis_lines": 0,
+   "active_markers": 243
+  },
+  "override": {
+   "bytes": 25015,
+   "lines": 759,
+   "method_count": 26,
+   "hypothesis_lines": 20,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 1,
+   "default_returns": 6,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.47
+ },
+ {
+  "task": "tam21",
+  "rel": "WRMY/Lobby/SensitivityPage.cs",
+  "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+  "raw": {
+   "bytes": 43292,
+   "lines": 1487,
+   "method_count": 18,
+   "hypothesis_lines": 0,
+   "active_markers": 250
+  },
+  "override": {
+   "bytes": 18730,
+   "lines": 574,
+   "method_count": 23,
+   "hypothesis_lines": 10,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {
+    "placeholder": 1,
+    "dummy": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.43
+ },
+ {
+  "task": "tam22",
+  "rel": "ArinNextPanel.cs",
+  "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+  "raw": {
+   "bytes": 23957,
+   "lines": 791,
+   "method_count": 12,
+   "hypothesis_lines": 0,
+   "active_markers": 121
+  },
+  "override": {
+   "bytes": 16007,
+   "lines": 355,
+   "method_count": 11,
+   "hypothesis_lines": 35,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {
+    "placeholder": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "ArinNextPanel"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.67
+ },
+ {
+  "task": "tam22",
+  "rel": "LanguageManager.cs",
+  "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+  "raw": {
+   "bytes": 16859,
+   "lines": 674,
+   "method_count": 11,
+   "hypothesis_lines": 0,
+   "active_markers": 54
+  },
+  "override": {
+   "bytes": 8197,
+   "lines": 334,
+   "method_count": 14,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 9,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.49
+ },
+ {
+  "task": "tam22",
+  "rel": "Lobby/DateSkip/DateSkipController.cs",
+  "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+  "raw": {
+   "bytes": 47837,
+   "lines": 1575,
+   "method_count": 21,
+   "hypothesis_lines": 0,
+   "active_markers": 195
+  },
+  "override": {
+   "bytes": 27528,
+   "lines": 888,
+   "method_count": 26,
+   "hypothesis_lines": 8,
+   "active_markers": 0,
+   "not_impl": 2,
+   "empty_bodies": 1,
+   "default_returns": 7,
+   "suspicious": {
+    "NotSupportedException": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "Vector2Int"
+  ],
+  "size_ratio": 0.58
+ },
+ {
+  "task": "tam22",
+  "rel": "Lobby/DateSkip/DateSkipSidePanel.cs",
+  "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+  "raw": {
+   "bytes": 51129,
+   "lines": 1563,
+   "method_count": 41,
+   "hypothesis_lines": 0,
+   "active_markers": 174
+  },
+  "override": {
+   "bytes": 19707,
+   "lines": 521,
+   "method_count": 27,
+   "hypothesis_lines": 38,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "DateSkipSidePanel",
+   "MoveNext",
+   "_003CAddStatusRow_003Eb__0",
+   "_003CBuildMemo_003Eb__25_0",
+   "_003CCreatePrimaryButton_003Eb__0",
+   "_003CLossPopRoutine_003Ed__35",
+   "_003CSavedRoutine_003Ed__39",
+   "_003CThoughtRoutine_003Ed__37",
+   "_003C_003Ec",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.39
+ },
+ {
+  "task": "tam22",
+  "rel": "LockerMiniGame/TimerGauge.cs",
+  "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+  "raw": {
+   "bytes": 18196,
+   "lines": 648,
+   "method_count": 3,
+   "hypothesis_lines": 0,
+   "active_markers": 108
+  },
+  "override": {
+   "bytes": 5849,
+   "lines": 189,
+   "method_count": 4,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.32
+ },
+ {
+  "task": "tam22",
+  "rel": "M1Massage.cs",
+  "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "raw": {
+   "bytes": 55790,
+   "lines": 1954,
+   "method_count": 36,
+   "hypothesis_lines": 0,
+   "active_markers": 241
+  },
+  "override": {
+   "bytes": 17396,
+   "lines": 643,
+   "method_count": 24,
+   "hypothesis_lines": 9,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {
+    "placeholder": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "M1Massage",
+   "MoveNext",
+   "_003CClimaxRoutine_003Eb__43_0",
+   "_003CClimaxRoutine_003Ed__43",
+   "_003CEnd_003Ed__44",
+   "_003CFindTolerance_003Eb__0",
+   "_003CLimitRoutine_003Ed__42",
+   "_003CPlayRoutine_003Ed__40",
+   "_003CRefresh_003Eb__0",
+   "_003CUndress_003Ed__45",
+   "_003C_003Ec"
+  ],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.31
+ },
+ {
+  "task": "tam22",
+  "rel": "MRouteMassage.cs",
+  "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+  "raw": {
+   "bytes": 43547,
+   "lines": 1406,
+   "method_count": 16,
+   "hypothesis_lines": 0,
+   "active_markers": 195
+  },
+  "override": {
+   "bytes": 18128,
+   "lines": 466,
+   "method_count": 10,
+   "hypothesis_lines": 6,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MRouteMassage",
+   "MoveNext",
+   "_003CPlaySequence_003Eb__0",
+   "_003CPlaySequence_003Eb__1",
+   "_003CPlaySequence_003Ed__47",
+   "_003CRebelRoutine_003Ed__51"
+  ],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.42
+ },
+ {
+  "task": "tam22",
+  "rel": "MapManager.cs",
+  "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+  "raw": {
+   "bytes": 38848,
+   "lines": 1422,
+   "method_count": 19,
+   "hypothesis_lines": 0,
+   "active_markers": 147
+  },
+  "override": {
+   "bytes": 23393,
+   "lines": 821,
+   "method_count": 23,
+   "hypothesis_lines": 22,
+   "active_markers": 0,
+   "not_impl": 2,
+   "empty_bodies": 1,
+   "default_returns": 6,
+   "suspicious": {
+    "NotSupportedException": 2,
+    "placeholder": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.6
+ },
+ {
+  "task": "tam22",
+  "rel": "MassageModeUI.cs",
+  "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+  "raw": {
+   "bytes": 16534,
+   "lines": 584,
+   "method_count": 11,
+   "hypothesis_lines": 0,
+   "active_markers": 73
+  },
+  "override": {
+   "bytes": 8349,
+   "lines": 321,
+   "method_count": 11,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MassageModeUI",
+   "_003CFind_003Eb__0"
+  ],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.5
+ },
+ {
+  "task": "tam22",
+  "rel": "ModeRuleHint.cs",
+  "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+  "raw": {
+   "bytes": 35935,
+   "lines": 1089,
+   "method_count": 11,
+   "hypothesis_lines": 0,
+   "active_markers": 180
+  },
+  "override": {
+   "bytes": 10306,
+   "lines": 314,
+   "method_count": 10,
+   "hypothesis_lines": 10,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "ModeRuleHint"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.29
+ },
+ {
+  "task": "tam22",
+  "rel": "OrderSlotDrag.cs",
+  "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+  "raw": {
+   "bytes": 22804,
+   "lines": 677,
+   "method_count": 7,
+   "hypothesis_lines": 0,
+   "active_markers": 125
+  },
+  "override": {
+   "bytes": 5730,
+   "lines": 165,
+   "method_count": 6,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "OrderSlotDrag"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.25
+ },
+ {
+  "task": "tam22",
+  "rel": "Reception/Controllers/PlayerController.cs",
+  "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+  "raw": {
+   "bytes": 37437,
+   "lines": 1207,
+   "method_count": 20,
+   "hypothesis_lines": 0,
+   "active_markers": 135
+  },
+  "override": {
+   "bytes": 13654,
+   "lines": 505,
+   "method_count": 19,
+   "hypothesis_lines": 2,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 10,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.36
+ },
+ {
+  "task": "tam22",
+  "rel": "Reception/UI/ObedienceLevelHint.cs",
+  "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+  "raw": {
+   "bytes": 35221,
+   "lines": 1160,
+   "method_count": 12,
+   "hypothesis_lines": 0,
+   "active_markers": 200
+  },
+  "override": {
+   "bytes": 9197,
+   "lines": 346,
+   "method_count": 13,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "SnapTier"
+  ],
+  "size_ratio": 0.26
+ },
+ {
+  "task": "tam22",
+  "rel": "StatusPageBuilder.cs",
+  "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+  "raw": {
+   "bytes": 40743,
+   "lines": 1102,
+   "method_count": 8,
+   "hypothesis_lines": 0,
+   "active_markers": 168
+  },
+  "override": {
+   "bytes": 21278,
+   "lines": 613,
+   "method_count": 7,
+   "hypothesis_lines": 11,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 40,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "StatusPageBuilder"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.52
+ },
+ {
+  "task": "tam22",
+  "rel": "SubPoseTogglePill.cs",
+  "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+  "raw": {
+   "bytes": 30671,
+   "lines": 912,
+   "method_count": 11,
+   "hypothesis_lines": 0,
+   "active_markers": 112
+  },
+  "override": {
+   "bytes": 14410,
+   "lines": 396,
+   "method_count": 12,
+   "hypothesis_lines": 18,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.47
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/AnalPulse.cs",
+  "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+  "raw": {
+   "bytes": 19328,
+   "lines": 664,
+   "method_count": 10,
+   "hypothesis_lines": 0,
+   "active_markers": 126
+  },
+  "override": {
+   "bytes": 9245,
+   "lines": 347,
+   "method_count": 10,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "AnalPulse"
+  ],
+  "methods_added_vs_baseline": [
+   "BilinearVector2"
+  ],
+  "size_ratio": 0.48
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/ChatTable.cs",
+  "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+  "raw": {
+   "bytes": 22756,
+   "lines": 760,
+   "method_count": 8,
+   "hypothesis_lines": 0,
+   "active_markers": 95
+  },
+  "override": {
+   "bytes": 6266,
+   "lines": 276,
+   "method_count": 9,
+   "hypothesis_lines": 2,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "_003CNext_003Eb__0",
+   "_003C_002Ecctor_003Eb__9_0",
+   "_003C_002Ecctor_003Eb__9_1",
+   "_003C_003Ec"
+  ],
+  "methods_added_vs_baseline": [
+   "ChatEntry",
+   "if"
+  ],
+  "size_ratio": 0.28
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/DanaLaundryDay.cs",
+  "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+  "raw": {
+   "bytes": 19618,
+   "lines": 771,
+   "method_count": 23,
+   "hypothesis_lines": 0,
+   "active_markers": 71
+  },
+  "override": {
+   "bytes": 12208,
+   "lines": 485,
+   "method_count": 22,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 12,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CTalkRoutine_003Ed__39"
+  ],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.62
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/EroUnlocks.cs",
+  "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+  "raw": {
+   "bytes": 17499,
+   "lines": 678,
+   "method_count": 18,
+   "hypothesis_lines": 0,
+   "active_markers": 62
+  },
+  "override": {
+   "bytes": 10720,
+   "lines": 437,
+   "method_count": 16,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 5,
+   "suspicious": {
+    "placeholder": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CLobbyArrived_003Ed__34"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.61
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/FertilityIcon.cs",
+  "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+  "raw": {
+   "bytes": 20574,
+   "lines": 765,
+   "method_count": 13,
+   "hypothesis_lines": 0,
+   "active_markers": 105
+  },
+  "override": {
+   "bytes": 6094,
+   "lines": 227,
+   "method_count": 8,
+   "hypothesis_lines": 7,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {
+    "placeholder": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "FertilityIcon",
+   "MoveNext",
+   "_003CShake_003Ed__21",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.3
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/HStatus.cs",
+  "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+  "raw": {
+   "bytes": 52550,
+   "lines": 1826,
+   "method_count": 26,
+   "hypothesis_lines": 0,
+   "active_markers": 196
+  },
+  "override": {
+   "bytes": 17213,
+   "lines": 620,
+   "method_count": 15,
+   "hypothesis_lines": 5,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {
+    "placeholder": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CReadCsv_003Ed__38",
+   "_003CSplitList_003Ed__39"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.33
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/SpeakerFocus.cs",
+  "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+  "raw": {
+   "bytes": 32960,
+   "lines": 1030,
+   "method_count": 18,
+   "hypothesis_lines": 0,
+   "active_markers": 221
+  },
+  "override": {
+   "bytes": 12506,
+   "lines": 425,
+   "method_count": 18,
+   "hypothesis_lines": 2,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {
+    "placeholder": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "SpeakerFocus"
+  ],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.38
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/StandingFace.cs",
+  "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+  "raw": {
+   "bytes": 35103,
+   "lines": 1183,
+   "method_count": 14,
+   "hypothesis_lines": 0,
+   "active_markers": 163
+  },
+  "override": {
+   "bytes": 9012,
+   "lines": 309,
+   "method_count": 9,
+   "hypothesis_lines": 2,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 6,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CBlinkLoop_003Ed__14",
+   "_003CPop_003Ed__25",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.26
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Lobby/StartButtonGlow.cs",
+  "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+  "raw": {
+   "bytes": 24611,
+   "lines": 813,
+   "method_count": 8,
+   "hypothesis_lines": 0,
+   "active_markers": 145
+  },
+  "override": {
+   "bytes": 8964,
+   "lines": 271,
+   "method_count": 8,
+   "hypothesis_lines": 11,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.36
+ },
+ {
+  "task": "tam22",
+  "rel": "WRMY/Opening/OpeningIntro.cs",
+  "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+  "raw": {
+   "bytes": 77724,
+   "lines": 2879,
+   "method_count": 54,
+   "hypothesis_lines": 0,
+   "active_markers": 237
+  },
+  "override": {
+   "bytes": 31863,
+   "lines": 1197,
+   "method_count": 33,
+   "hypothesis_lines": 23,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 13,
+   "suspicious": {
+    "placeholder": 3,
+    "stub": 1,
+    "fake": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CClearScreen_003Ed__79",
+   "_003CFade_003Ed__97",
+   "_003CPlayLogo_003Ed__80",
+   "_003CPlayVoiceLine_003Ed__81",
+   "_003CRevealScreen_003Ed__77",
+   "_003CRun_003Ed__76",
+   "_003CWaitForAdvance_003Ed__78",
+   "_003CWait_003Ed__96"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.41
+ },
+ {
+  "task": "tam23",
+  "rel": "ActionOrderManager.cs",
+  "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+  "raw": {
+   "bytes": 53313,
+   "lines": 2078,
+   "method_count": 61,
+   "hypothesis_lines": 14,
+   "active_markers": 0
+  },
+  "override": {
+   "bytes": 52651,
+   "lines": 2058,
+   "method_count": 61,
+   "hypothesis_lines": 14,
+   "active_markers": 0,
+   "not_impl": 6,
+   "empty_bodies": 6,
+   "default_returns": 54,
+   "suspicious": {
+    "NotSupportedException": 6,
+    "stub": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.99
+ },
+ {
+  "task": "tam23",
+  "rel": "BraPeekSlider.cs",
+  "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+  "raw": {
+   "bytes": 20086,
+   "lines": 861,
+   "method_count": 15,
+   "hypothesis_lines": 0,
+   "active_markers": 57
+  },
+  "override": {
+   "bytes": 14569,
+   "lines": 556,
+   "method_count": 14,
+   "hypothesis_lines": 10,
+   "active_markers": 0,
+   "not_impl": 1,
+   "empty_bodies": 1,
+   "default_returns": 8,
+   "suspicious": {
+    "NotSupportedException": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.73
+ },
+ {
+  "task": "tam23",
+  "rel": "BubbleLine.cs",
+  "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+  "raw": {
+   "bytes": 14227,
+   "lines": 633,
+   "method_count": 6,
+   "hypothesis_lines": 0,
+   "active_markers": 49
+  },
+  "override": {
+   "bytes": 5310,
+   "lines": 247,
+   "method_count": 6,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.37
+ },
+ {
+  "task": "tam23",
+  "rel": "ButtonHoverScale.cs",
+  "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+  "raw": {
+   "bytes": 6965,
+   "lines": 288,
+   "method_count": 12,
+   "hypothesis_lines": 0,
+   "active_markers": 23
+  },
+  "override": {
+   "bytes": 3656,
+   "lines": 123,
+   "method_count": 9,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {
+    "stub": 1,
+    "fake": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CScaleTo_003Ed__14",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.52
+ },
+ {
+  "task": "tam23",
+  "rel": "CharacterInteractionMenu.cs",
+  "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+  "raw": {
+   "bytes": 12098,
+   "lines": 511,
+   "method_count": 24,
+   "hypothesis_lines": 0,
+   "active_markers": 0
+  },
+  "override": {
+   "bytes": 13511,
+   "lines": 503,
+   "method_count": 24,
+   "hypothesis_lines": 10,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 1.12
+ },
+ {
+  "task": "tam23",
+  "rel": "CustomerManager.cs",
+  "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+  "raw": {
+   "bytes": 14010,
+   "lines": 410,
+   "method_count": 7,
+   "hypothesis_lines": 0,
+   "active_markers": 69
+  },
+  "override": {
+   "bytes": 5694,
+   "lines": 199,
+   "method_count": 7,
+   "hypothesis_lines": 5,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.41
+ },
+ {
+  "task": "tam23",
+  "rel": "FaceZoom.cs",
+  "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+  "raw": {
+   "bytes": 11491,
+   "lines": 472,
+   "method_count": 11,
+   "hypothesis_lines": 0,
+   "active_markers": 46
+  },
+  "override": {
+   "bytes": 7513,
+   "lines": 305,
+   "method_count": 11,
+   "hypothesis_lines": 6,
+   "active_markers": 0,
+   "not_impl": 2,
+   "empty_bodies": 2,
+   "default_returns": 7,
+   "suspicious": {
+    "NotSupportedException": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.65
+ },
+ {
+  "task": "tam23",
+  "rel": "FadeInOut.cs",
+  "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+  "raw": {
+   "bytes": 23564,
+   "lines": 946,
+   "method_count": 22,
+   "hypothesis_lines": 0,
+   "active_markers": 82
+  },
+  "override": {
+   "bytes": 6949,
+   "lines": 237,
+   "method_count": 10,
+   "hypothesis_lines": 7,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 4,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "FadeInOut",
+   "MoveNext",
+   "_003CFadeInAndOut_003Ed__14",
+   "_003CFadeIn_003Ed__15",
+   "_003CFadeOutAndLoad_003Ed__26",
+   "_003CFadeOut_003Ed__16",
+   "_003CFadeThroughRoutine_003Ed__25",
+   "if"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.29
+ },
+ {
+  "task": "tam23",
+  "rel": "Hstatus1Manager.cs",
+  "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+  "raw": {
+   "bytes": 11939,
+   "lines": 431,
+   "method_count": 5,
+   "hypothesis_lines": 0,
+   "active_markers": 29
+  },
+  "override": {
+   "bytes": 12377,
+   "lines": 388,
+   "method_count": 11,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "Add",
+   "Count"
+  ],
+  "size_ratio": 1.04
+ },
+ {
+  "task": "tam23",
+  "rel": "LockerMiniGame/ArinFaceScript.cs",
+  "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+  "raw": {
+   "bytes": 9744,
+   "lines": 414,
+   "method_count": 6,
+   "hypothesis_lines": 0,
+   "active_markers": 30
+  },
+  "override": {
+   "bytes": 7150,
+   "lines": 285,
+   "method_count": 9,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 8,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "Child",
+   "Show",
+   "if"
+  ],
+  "size_ratio": 0.73
+ },
+ {
+  "task": "tam23",
+  "rel": "LockerMiniGame/ArinStandingLook.cs",
+  "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+  "raw": {
+   "bytes": 11301,
+   "lines": 436,
+   "method_count": 12,
+   "hypothesis_lines": 0,
+   "active_markers": 32
+  },
+  "override": {
+   "bytes": 6398,
+   "lines": 243,
+   "method_count": 12,
+   "hypothesis_lines": 6,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.57
+ },
+ {
+  "task": "tam23",
+  "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+  "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+  "raw": {
+   "bytes": 17034,
+   "lines": 658,
+   "method_count": 16,
+   "hypothesis_lines": 0,
+   "active_markers": 49
+  },
+  "override": {
+   "bytes": 8455,
+   "lines": 324,
+   "method_count": 13,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 8,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CClickRoutine_003Ed__24",
+   "_003CIsInUse_003Eb__0"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.5
+ },
+ {
+  "task": "tam23",
+  "rel": "LockerMiniGame/LockerEntryDoor.cs",
+  "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+  "raw": {
+   "bytes": 10673,
+   "lines": 360,
+   "method_count": 8,
+   "hypothesis_lines": 0,
+   "active_markers": 32
+  },
+  "override": {
+   "bytes": 5573,
+   "lines": 247,
+   "method_count": 15,
+   "hypothesis_lines": 0,
+   "active_markers": 0,
+   "not_impl": 1,
+   "empty_bodies": 1,
+   "default_returns": 4,
+   "suspicious": {
+    "NotSupportedException": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.52
+ },
+ {
+  "task": "tam23",
+  "rel": "LockerMiniGame/LockerLobbyReturn.cs",
+  "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+  "raw": {
+   "bytes": 17336,
+   "lines": 637,
+   "method_count": 19,
+   "hypothesis_lines": 0,
+   "active_markers": 37
+  },
+  "override": {
+   "bytes": 16020,
+   "lines": 586,
+   "method_count": 19,
+   "hypothesis_lines": 3,
+   "active_markers": 0,
+   "not_impl": 6,
+   "empty_bodies": 3,
+   "default_returns": 6,
+   "suspicious": {
+    "NotSupportedException": 6
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.92
+ },
+ {
+  "task": "tam23",
+  "rel": "MassageGaugeUI.cs",
+  "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+  "raw": {
+   "bytes": 39064,
+   "lines": 1662,
+   "method_count": 36,
+   "hypothesis_lines": 0,
+   "active_markers": 102
+  },
+  "override": {
+   "bytes": 19726,
+   "lines": 691,
+   "method_count": 30,
+   "hypothesis_lines": 14,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 5,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CAnimateSleepFill_003Ed__59",
+   "_003CFadeText_003Ed__58",
+   "_003CLevelGaugeRoutine_003Ed__52",
+   "_003CRelaxationCrossRoutine_003Ed__47",
+   "_003CSwapRelaxationLabel_003Ed__56"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.5
+ },
+ {
+  "task": "tam23",
+  "rel": "MassageRejection.cs",
+  "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+  "raw": {
+   "bytes": 13959,
+   "lines": 562,
+   "method_count": 10,
+   "hypothesis_lines": 0,
+   "active_markers": 85
+  },
+  "override": {
+   "bytes": 5793,
+   "lines": 208,
+   "method_count": 10,
+   "hypothesis_lines": 8,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.42
+ },
+ {
+  "task": "tam23",
+  "rel": "PainFlash.cs",
+  "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+  "raw": {
+   "bytes": 17140,
+   "lines": 613,
+   "method_count": 11,
+   "hypothesis_lines": 0,
+   "active_markers": 48
+  },
+  "override": {
+   "bytes": 11410,
+   "lines": 346,
+   "method_count": 14,
+   "hypothesis_lines": 9,
+   "active_markers": 0,
+   "not_impl": 1,
+   "empty_bodies": 1,
+   "default_returns": 6,
+   "suspicious": {
+    "NotSupportedException": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.67
+ },
+ {
+  "task": "tam23",
+  "rel": "PoseChangeTalk.cs",
+  "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+  "raw": {
+   "bytes": 10680,
+   "lines": 330,
+   "method_count": 14,
+   "hypothesis_lines": 5,
+   "active_markers": 0
+  },
+  "override": {
+   "bytes": 10474,
+   "lines": 327,
+   "method_count": 14,
+   "hypothesis_lines": 5,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 7,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.98
+ },
+ {
+  "task": "tam23",
+  "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+  "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+  "raw": {
+   "bytes": 12821,
+   "lines": 479,
+   "method_count": 9,
+   "hypothesis_lines": 0,
+   "active_markers": 25
+  },
+  "override": {
+   "bytes": 5174,
+   "lines": 184,
+   "method_count": 7,
+   "hypothesis_lines": 5,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CAlternateLoop_003Ed__9"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.4
+ },
+ {
+  "task": "tam23",
+  "rel": "Reception/Controllers/DanaExpressionRotator.cs",
+  "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+  "raw": {
+   "bytes": 9607,
+   "lines": 265,
+   "method_count": 2,
+   "hypothesis_lines": 0,
+   "active_markers": 55
+  },
+  "override": {
+   "bytes": 4885,
+   "lines": 127,
+   "method_count": 2,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.51
+ },
+ {
+  "task": "tam23",
+  "rel": "Reception/Controllers/GameStateManager.cs",
+  "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+  "raw": {
+   "bytes": 28977,
+   "lines": 1001,
+   "method_count": 20,
+   "hypothesis_lines": 0,
+   "active_markers": 56
+  },
+  "override": {
+   "bytes": 21239,
+   "lines": 634,
+   "method_count": 22,
+   "hypothesis_lines": 14,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 3,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.73
+ },
+ {
+  "task": "tam23",
+  "rel": "Reception/Controllers/GuestRoutineController.cs",
+  "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+  "raw": {
+   "bytes": 39437,
+   "lines": 1485,
+   "method_count": 39,
+   "hypothesis_lines": 0,
+   "active_markers": 87
+  },
+  "override": {
+   "bytes": 25092,
+   "lines": 866,
+   "method_count": 33,
+   "hypothesis_lines": 27,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 29,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CDanaResponseSequenceCoroutine_003Ed__25",
+   "_003CShowMyDickChoiceDelayedCoroutine_003Eb__0",
+   "_003CShowMyDickChoiceDelayedCoroutine_003Ed__20"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.64
+ },
+ {
+  "task": "tam23",
+  "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+  "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+  "raw": {
+   "bytes": 11304,
+   "lines": 418,
+   "method_count": 7,
+   "hypothesis_lines": 0,
+   "active_markers": 48
+  },
+  "override": {
+   "bytes": 5566,
+   "lines": 194,
+   "method_count": 7,
+   "hypothesis_lines": 7,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 13,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "BoobPlayCover",
+   "MankoPlayCover"
+  ],
+  "size_ratio": 0.49
+ },
+ {
+  "task": "tam23",
+  "rel": "Reception/Data/GameState.cs",
+  "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+  "raw": {
+   "bytes": 15316,
+   "lines": 765,
+   "method_count": 18,
+   "hypothesis_lines": 0,
+   "active_markers": 55
+  },
+  "override": {
+   "bytes": 11917,
+   "lines": 615,
+   "method_count": 19,
+   "hypothesis_lines": 4,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 8,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.78
+ },
+ {
+  "task": "tam23",
+  "rel": "SaveLoadPanel.cs",
+  "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+  "raw": {
+   "bytes": 14106,
+   "lines": 575,
+   "method_count": 13,
+   "hypothesis_lines": 0,
+   "active_markers": 36
+  },
+  "override": {
+   "bytes": 5011,
+   "lines": 258,
+   "method_count": 12,
+   "hypothesis_lines": 0,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 1,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "SaveLoadPanel"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.36
+ },
+ {
+  "task": "tam23",
+  "rel": "SaveSlot.cs",
+  "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+  "raw": {
+   "bytes": 14490,
+   "lines": 601,
+   "method_count": 15,
+   "hypothesis_lines": 0,
+   "active_markers": 47
+  },
+  "override": {
+   "bytes": 14682,
+   "lines": 428,
+   "method_count": 19,
+   "hypothesis_lines": 18,
+   "active_markers": 0,
+   "not_impl": 2,
+   "empty_bodies": 1,
+   "default_returns": 3,
+   "suspicious": {
+    "NotSupportedException": 2
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 1.01
+ },
+ {
+  "task": "tam23",
+  "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+  "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+  "raw": {
+   "bytes": 12480,
+   "lines": 355,
+   "method_count": 3,
+   "hypothesis_lines": 0,
+   "active_markers": 79
+  },
+  "override": {
+   "bytes": 4440,
+   "lines": 169,
+   "method_count": 5,
+   "hypothesis_lines": 2,
+   "active_markers": 0,
+   "not_impl": 1,
+   "empty_bodies": 1,
+   "default_returns": 3,
+   "suspicious": {
+    "NotSupportedException": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.36
+ },
+ {
+  "task": "tam23",
+  "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+  "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+  "raw": {
+   "bytes": 13553,
+   "lines": 295,
+   "method_count": 5,
+   "hypothesis_lines": 0,
+   "active_markers": 84
+  },
+  "override": {
+   "bytes": 4067,
+   "lines": 113,
+   "method_count": 6,
+   "hypothesis_lines": 1,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 3,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [
+   "if"
+  ],
+  "size_ratio": 0.3
+ },
+ {
+  "task": "tam23",
+  "rel": "TipToast.cs",
+  "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+  "raw": {
+   "bytes": 13024,
+   "lines": 509,
+   "method_count": 9,
+   "hypothesis_lines": 0,
+   "active_markers": 57
+  },
+  "override": {
+   "bytes": 3588,
+   "lines": 155,
+   "method_count": 5,
+   "hypothesis_lines": 3,
+   "active_markers": 0,
+   "not_impl": 1,
+   "empty_bodies": 0,
+   "default_returns": 5,
+   "suspicious": {
+    "NotSupportedException": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "MoveNext",
+   "_003CShowRoutine_003Ed__15",
+   "_003CWaitThenShow_003Ed__14"
+  ],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.28
+ },
+ {
+  "task": "tam23",
+  "rel": "WRMY/Legal/LicenseMenu.cs",
+  "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+  "raw": {
+   "bytes": 11996,
+   "lines": 521,
+   "method_count": 9,
+   "hypothesis_lines": 0,
+   "active_markers": 33
+  },
+  "override": {
+   "bytes": 7077,
+   "lines": 302,
+   "method_count": 9,
+   "hypothesis_lines": 5,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.59
+ },
+ {
+  "task": "tam23",
+  "rel": "WRMY/Lobby/FertilityPulse.cs",
+  "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+  "raw": {
+   "bytes": 18246,
+   "lines": 604,
+   "method_count": 7,
+   "hypothesis_lines": 0,
+   "active_markers": 128
+  },
+  "override": {
+   "bytes": 6549,
+   "lines": 219,
+   "method_count": 9,
+   "hypothesis_lines": 5,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 0,
+   "suspicious": {},
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [
+   "FertilityPulse"
+  ],
+  "methods_added_vs_baseline": [
+   "BilinearVector2",
+   "if"
+  ],
+  "size_ratio": 0.36
+ },
+ {
+  "task": "tam23",
+  "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+  "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+  "raw": {
+   "bytes": 17892,
+   "lines": 640,
+   "method_count": 21,
+   "hypothesis_lines": 2,
+   "active_markers": 0
+  },
+  "override": {
+   "bytes": 17888,
+   "lines": 640,
+   "method_count": 21,
+   "hypothesis_lines": 2,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 11,
+   "suspicious": {
+    "stub": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 1.0
+ },
+ {
+  "task": "tam23",
+  "rel": "WRMY/Lobby/MapClickGuard.cs",
+  "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+  "raw": {
+   "bytes": 7588,
+   "lines": 237,
+   "method_count": 4,
+   "hypothesis_lines": 0,
+   "active_markers": 35
+  },
+  "override": {
+   "bytes": 4093,
+   "lines": 123,
+   "method_count": 4,
+   "hypothesis_lines": 7,
+   "active_markers": 0,
+   "not_impl": 0,
+   "empty_bodies": 0,
+   "default_returns": 2,
+   "suspicious": {
+    "placeholder": 1
+   },
+   "unsafe_blocks": 0
+  },
+  "methods_missing_vs_baseline": [],
+  "methods_added_vs_baseline": [],
+  "size_ratio": 0.54
+ }
+]

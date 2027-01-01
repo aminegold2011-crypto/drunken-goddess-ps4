@@ -1,0 +1,3070 @@
+{
+ "LockerMiniGame/ChangingRoomManager.cs": {
+  "rel": "LockerMiniGame/ChangingRoomManager.cs",
+  "key": "tam15/LockerMiniGame/ChangingRoomManager.cs",
+  "task": "tam15",
+  "branch": "origin/agent-49/tam15",
+  "commit": "c296697752fa0c44b533b5dbe23e62fa177b8a58",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "979d49aca5b7b1b38d68336a644103e6a28fc854b468e2b7542a59b7507b14ae",
+  "bytes": 45617,
+  "compile_before": {
+   "errors": 456,
+   "markers": 825,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -456,
+   "markers": -825,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12393,
+   "files_with_errors": 110,
+   "markers_total": 22671,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Opening/PlayerNameEntry.cs": {
+  "rel": "WRMY/Opening/PlayerNameEntry.cs",
+  "key": "tam17/WRMY/Opening/PlayerNameEntry.cs",
+  "task": "tam17",
+  "branch": "origin/agent-58/tam17",
+  "commit": "34908707c27f8bb94677ac30c1942169d8bb3240",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "b500a63d523765ec8c4690736d1ea90dc24afe437ce1ffcf6329da73c2c01a50",
+  "bytes": 21112,
+  "compile_before": {
+   "errors": 272,
+   "markers": 393,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -272,
+   "markers": -393,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12577,
+   "files_with_errors": 110,
+   "markers_total": 23103,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "RageReaction.cs": {
+  "rel": "RageReaction.cs",
+  "key": "tam20/RageReaction.cs",
+  "task": "tam20",
+  "branch": "origin/agent-42/help-tam20",
+  "commit": "825f78e816b6ddc35297165620869c25fe9d342b",
+  "source": "helper",
+  "kind": "helper",
+  "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+  "bytes": 26195,
+  "compile_before": {
+   "errors": 159,
+   "markers": 278,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -159,
+   "markers": -278,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12689,
+   "files_with_errors": 110,
+   "markers_total": 23218,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "PartCondition.cs",
+    "kind": "errors",
+    "before": 118,
+    "after": 117
+   }
+  ],
+  "clean_single": true,
+  "seconds": 10.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/SecretCodeWindow.cs": {
+  "rel": "WRMY/Lobby/SecretCodeWindow.cs",
+  "key": "tam20/WRMY/Lobby/SecretCodeWindow.cs",
+  "task": "tam20",
+  "branch": "origin/agent-59/tam20",
+  "commit": "24e86cee23a16540ce8208a9640dacefc0a21f6c",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "e6a49de0066414dd760ee5e227ce75214757365b2787b13b71debcb169361c6b",
+  "bytes": 13175,
+  "compile_before": {
+   "errors": 152,
+   "markers": 220,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -152,
+   "markers": -220,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12697,
+   "files_with_errors": 110,
+   "markers_total": 23276,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/SensitivityPage.cs": {
+  "rel": "WRMY/Lobby/SensitivityPage.cs",
+  "key": "tam21/WRMY/Lobby/SensitivityPage.cs",
+  "task": "tam21",
+  "branch": "origin/agent-60/tam21",
+  "commit": "dd894f7bac6948c246bce8cbfb92497aa45971b1",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "54dc97292c7ee8e22af1b421263554848507df0b38532f35309c47f2bf3265fd",
+  "bytes": 18730,
+  "compile_before": {
+   "errors": 134,
+   "markers": 250,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -134,
+   "markers": -250,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12715,
+   "files_with_errors": 110,
+   "markers_total": 23246,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 16.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Lobby/DateSkip/DateSkipController.cs": {
+  "rel": "Lobby/DateSkip/DateSkipController.cs",
+  "key": "tam22/Lobby/DateSkip/DateSkipController.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "92080a76fac16e888023e82186485125ba2b97e34601a2e6d7f9ea952a3ba609",
+  "bytes": 27528,
+  "compile_before": {
+   "errors": 105,
+   "markers": 195,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 9,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -96,
+   "markers": -195,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12753,
+   "files_with_errors": 111,
+   "markers_total": 23301,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": false,
+  "seconds": 15.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "M1Massage.cs": {
+  "rel": "M1Massage.cs",
+  "key": "tam22/M1Massage.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "31a0a17393f4d6e44976c11e69ee43ca3b931692d2f3eee8939d0b3922694fa4",
+  "bytes": 17396,
+  "compile_before": {
+   "errors": 101,
+   "markers": 241,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -101,
+   "markers": -241,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12748,
+   "files_with_errors": 110,
+   "markers_total": 23255,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.2,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "MassageModeUI.cs": {
+  "rel": "MassageModeUI.cs",
+  "key": "tam22/MassageModeUI.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "fbead81a7a5c3b8c3de98de8cc960923303bdc105b58b1f895c08bc00476c50e",
+  "bytes": 8349,
+  "compile_before": {
+   "errors": 55,
+   "markers": 73,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -55,
+   "markers": -73,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12794,
+   "files_with_errors": 110,
+   "markers_total": 23423,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 16.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Controllers/PlayerController.cs": {
+  "rel": "Reception/Controllers/PlayerController.cs",
+  "key": "tam22/Reception/Controllers/PlayerController.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+  "bytes": 13654,
+  "compile_before": {
+   "errors": 84,
+   "markers": 135,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -84,
+   "markers": -135,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12765,
+   "files_with_errors": 110,
+   "markers_total": 23361,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "SubPoseTogglePill.cs": {
+  "rel": "SubPoseTogglePill.cs",
+  "key": "tam22/SubPoseTogglePill.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "c3952e729e56385d29d6b274c9cac80b18821d053fdd6eac6b2e4c1d3bf1726d",
+  "bytes": 14410,
+  "compile_before": {
+   "errors": 105,
+   "markers": 112,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -105,
+   "markers": -112,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12744,
+   "files_with_errors": 110,
+   "markers_total": 23384,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 20.1,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/DanaLaundryDay.cs": {
+  "rel": "WRMY/Lobby/DanaLaundryDay.cs",
+  "key": "tam22/WRMY/Lobby/DanaLaundryDay.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "b97234f102ab6b898952abd5d7cb4b63b5b0019841ba64cef03a1eb07db5a0bb",
+  "bytes": 12208,
+  "compile_before": {
+   "errors": 38,
+   "markers": 71,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -38,
+   "markers": -71,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12811,
+   "files_with_errors": 110,
+   "markers_total": 23425,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/HStatus.cs": {
+  "rel": "WRMY/Lobby/HStatus.cs",
+  "key": "tam22/WRMY/Lobby/HStatus.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "355808a899bd78ba5194e42b9e6a7029e7f01b84d24981e7e2a4b5dedb22b384",
+  "bytes": 17213,
+  "compile_before": {
+   "errors": 67,
+   "markers": 196,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -67,
+   "markers": -196,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12782,
+   "files_with_errors": 110,
+   "markers_total": 23300,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/StartButtonGlow.cs": {
+  "rel": "WRMY/Lobby/StartButtonGlow.cs",
+  "key": "tam22/WRMY/Lobby/StartButtonGlow.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "00125d7ed783070f02c9e53bebf7bda15bbf600cd842e828561a84c7c886b6b9",
+  "bytes": 8964,
+  "compile_before": {
+   "errors": 65,
+   "markers": 145,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -65,
+   "markers": -145,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12784,
+   "files_with_errors": 110,
+   "markers_total": 23351,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "BraPeekSlider.cs": {
+  "rel": "BraPeekSlider.cs",
+  "key": "tam23/BraPeekSlider.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "e0817644ecf76b62ae5dbe21560a217fb23159df9167fcfb553e509bfe342a41",
+  "bytes": 14569,
+  "compile_before": {
+   "errors": 16,
+   "markers": 57,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -16,
+   "markers": -57,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12833,
+   "files_with_errors": 110,
+   "markers_total": 23439,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 9.5,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "CharacterInteractionMenu.cs": {
+  "rel": "CharacterInteractionMenu.cs",
+  "key": "tam23/CharacterInteractionMenu.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "7dc56cf989f80eb6d837ddb5661ca47c40ab6f5dd84b009d5c9bf8806ce5a48c",
+  "bytes": 13511,
+  "compile_before": {
+   "errors": 11,
+   "markers": 0,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -11,
+   "markers": 0,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12838,
+   "files_with_errors": 110,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "FadeInOut.cs": {
+  "rel": "FadeInOut.cs",
+  "key": "tam23/FadeInOut.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "ea6d087da79fa5f145086ae248b461e3ef4e0cd3a4d0bb2fdee4dac9086ab222",
+  "bytes": 6949,
+  "compile_before": {
+   "errors": 29,
+   "markers": 82,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -29,
+   "markers": -82,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12820,
+   "files_with_errors": 110,
+   "markers_total": 23414,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 12.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LockerMiniGame/ArinStandingLook.cs": {
+  "rel": "LockerMiniGame/ArinStandingLook.cs",
+  "key": "tam23/LockerMiniGame/ArinStandingLook.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "24ce689ddfad866da3a5a2ef273c9187a5284f1e9654ef14606d4abb79fceb80",
+  "bytes": 6398,
+  "compile_before": {
+   "errors": 12,
+   "markers": 32,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -12,
+   "markers": -32,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12837,
+   "files_with_errors": 110,
+   "markers_total": 23464,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LockerMiniGame/LockerLobbyReturn.cs": {
+  "rel": "LockerMiniGame/LockerLobbyReturn.cs",
+  "key": "tam23/LockerMiniGame/LockerLobbyReturn.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "e4cdf3ea5a329525e2189f82305bfbf250a59ea515d822e0f8a889b57bd5b712",
+  "bytes": 16020,
+  "compile_before": {
+   "errors": 10,
+   "markers": 37,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -10,
+   "markers": -37,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12839,
+   "files_with_errors": 110,
+   "markers_total": 23459,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 18.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "PainFlash.cs": {
+  "rel": "PainFlash.cs",
+  "key": "tam23/PainFlash.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "4e0b79899cb0ec3cb07e2593ec20d654d6113d3fd87834edc6a77c0456208d61",
+  "bytes": 11410,
+  "compile_before": {
+   "errors": 37,
+   "markers": 48,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -37,
+   "markers": -48,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12800,
+   "files_with_errors": 110,
+   "markers_total": 23448,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "PartCondition.cs",
+    "kind": "errors",
+    "before": 118,
+    "after": 106
+   }
+  ],
+  "clean_single": true,
+  "seconds": 10.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Controllers/DanaExpressionRotator.cs": {
+  "rel": "Reception/Controllers/DanaExpressionRotator.cs",
+  "key": "tam23/Reception/Controllers/DanaExpressionRotator.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "e02075d19392161f514d830224da030fe70136f60a4ae2196ade355ebbf64941",
+  "bytes": 4885,
+  "compile_before": {
+   "errors": 28,
+   "markers": 55,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -28,
+   "markers": -55,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12821,
+   "files_with_errors": 110,
+   "markers_total": 23441,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Controllers/TouchRefuseCoverRules.cs": {
+  "rel": "Reception/Controllers/TouchRefuseCoverRules.cs",
+  "key": "tam23/Reception/Controllers/TouchRefuseCoverRules.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "2b532d1d5d3c54bef1fc14007b19fd5d03b0654232d00a6cd7f802e8f0d55d8e",
+  "bytes": 5566,
+  "compile_before": {
+   "errors": 2,
+   "markers": 48,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -2,
+   "markers": -48,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12847,
+   "files_with_errors": 110,
+   "markers_total": 23448,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 11.1,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "SaveSlot.cs": {
+  "rel": "SaveSlot.cs",
+  "key": "tam23/SaveSlot.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "55d033bf5bc40304c526406c9bb7ad075e1e5ec9228161d2218fc7a3f957909f",
+  "bytes": 14682,
+  "compile_before": {
+   "errors": 24,
+   "markers": 47,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -24,
+   "markers": -47,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12823,
+   "files_with_errors": 110,
+   "markers_total": 23449,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "SaveLoadPanel.cs",
+    "kind": "errors",
+    "before": 30,
+    "after": 28
+   }
+  ],
+  "clean_single": true,
+  "seconds": 14.9,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "TipToast.cs": {
+  "rel": "TipToast.cs",
+  "key": "tam23/TipToast.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "18fed37e3e857d2755dc6e5ff7a859bf2167834ec55baa3f6c7e9777265e7848",
+  "bytes": 3588,
+  "compile_before": {
+   "errors": 19,
+   "markers": 57,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -19,
+   "markers": -57,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12830,
+   "files_with_errors": 110,
+   "markers_total": 23439,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.2,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/LobbyEasterEggs.cs": {
+  "rel": "WRMY/Lobby/LobbyEasterEggs.cs",
+  "key": "tam23/WRMY/Lobby/LobbyEasterEggs.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "d29cf0a0d6d9292707ed1e37588deeb08219dd5d68daa92442515c2a4ec207a7",
+  "bytes": 17888,
+  "compile_before": {
+   "errors": 1,
+   "markers": 0,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -1,
+   "markers": 0,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12848,
+   "files_with_errors": 110,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 16.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "FacePartTransitions.cs": {
+  "rel": "FacePartTransitions.cs",
+  "key": "tam15/FacePartTransitions.cs",
+  "task": "tam15",
+  "branch": "origin/agent-49/tam15",
+  "commit": "c296697752fa0c44b533b5dbe23e62fa177b8a58",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "24050e04f5e875a18c0b74347dab07f2ebd9519e77afa5b8262b66666cb26dee",
+  "bytes": 28396,
+  "compile_before": {
+   "errors": 423,
+   "markers": 446,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -423,
+   "markers": -446,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12426,
+   "files_with_errors": 110,
+   "markers_total": 23050,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.6,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/OpeningStageScript.cs": {
+  "rel": "WRMY/Lobby/OpeningStageScript.cs",
+  "key": "tam17/WRMY/Lobby/OpeningStageScript.cs",
+  "task": "tam17",
+  "branch": "origin/agent-58/tam17",
+  "commit": "34908707c27f8bb94677ac30c1942169d8bb3240",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "930a4bfdf4ed777a7736439b921b94cad9c525aee98aa498e68d3d3a6be74a71",
+  "bytes": 76762,
+  "compile_before": {
+   "errors": 302,
+   "markers": 627,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -302,
+   "markers": -627,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12547,
+   "files_with_errors": 110,
+   "markers_total": 22869,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.1,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "PlaybackSpeedButton.cs": {
+  "rel": "PlaybackSpeedButton.cs",
+  "key": "tam20/PlaybackSpeedButton.cs",
+  "task": "tam20",
+  "branch": "origin/agent-59/tam20",
+  "commit": "24e86cee23a16540ce8208a9640dacefc0a21f6c",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "64fd31201c8a0b504c3edaeccf5a082ee6d65569edf94752c668fb7f35af2e8b",
+  "bytes": 14364,
+  "compile_before": {
+   "errors": 154,
+   "markers": 241,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -154,
+   "markers": -241,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12695,
+   "files_with_errors": 110,
+   "markers_total": 23255,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.2,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/ChoiceOverlay.cs": {
+  "rel": "WRMY/Lobby/ChoiceOverlay.cs",
+  "key": "tam20/WRMY/Lobby/ChoiceOverlay.cs",
+  "task": "tam20",
+  "branch": "origin/agent-59/tam20",
+  "commit": "24e86cee23a16540ce8208a9640dacefc0a21f6c",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "721ab7d9f0b3e978bcbb96f11daa0ba24fee37e1f7b255c1b2c334c4030db8e0",
+  "bytes": 10972,
+  "compile_before": {
+   "errors": 178,
+   "markers": 345,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -178,
+   "markers": -345,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12671,
+   "files_with_errors": 110,
+   "markers_total": 23151,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/MeasureDatabasePage.cs": {
+  "rel": "WRMY/Lobby/MeasureDatabasePage.cs",
+  "key": "tam21/WRMY/Lobby/MeasureDatabasePage.cs",
+  "task": "tam21",
+  "branch": "origin/agent-60/tam21",
+  "commit": "dd894f7bac6948c246bce8cbfb92497aa45971b1",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "c9e845c728ce80937b17cad9d305795b6b4dbd73bbecf60bc95c914831297e5e",
+  "bytes": 25015,
+  "compile_before": {
+   "errors": 131,
+   "markers": 243,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -131,
+   "markers": -243,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12718,
+   "files_with_errors": 110,
+   "markers_total": 23253,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LanguageManager.cs": {
+  "rel": "LanguageManager.cs",
+  "key": "tam22/LanguageManager.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "630307be58ec8a7abf22e644f9c8ac4d76b0f92c6e4ea988e6dc6bf6ae7f2160",
+  "bytes": 8197,
+  "compile_before": {
+   "errors": 42,
+   "markers": 54,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -42,
+   "markers": -54,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12807,
+   "files_with_errors": 110,
+   "markers_total": 23442,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.1,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LockerMiniGame/TimerGauge.cs": {
+  "rel": "LockerMiniGame/TimerGauge.cs",
+  "key": "tam22/LockerMiniGame/TimerGauge.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "ee068cf7b68374ef3f0d665ba038aeacc111fa9e10b70bd2e45781058cf78e18",
+  "bytes": 5849,
+  "compile_before": {
+   "errors": 53,
+   "markers": 108,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -53,
+   "markers": -108,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12796,
+   "files_with_errors": 110,
+   "markers_total": 23388,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.6,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "MapManager.cs": {
+  "rel": "MapManager.cs",
+  "key": "tam22/MapManager.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "b4e03c6c05bfd713c61b180c382ff03f3727795fbcb04bad60a5b85f17602fae",
+  "bytes": 23393,
+  "compile_before": {
+   "errors": 92,
+   "markers": 147,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -92,
+   "markers": -147,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12757,
+   "files_with_errors": 110,
+   "markers_total": 23349,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.9,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "OrderSlotDrag.cs": {
+  "rel": "OrderSlotDrag.cs",
+  "key": "tam22/OrderSlotDrag.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "4cf079435e4185b08c7624e45aad9f95ac348a272213ab34caaa76ed542e269a",
+  "bytes": 5730,
+  "compile_before": {
+   "errors": 60,
+   "markers": 125,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -60,
+   "markers": -125,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12789,
+   "files_with_errors": 110,
+   "markers_total": 23371,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.6,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "StatusPageBuilder.cs": {
+  "rel": "StatusPageBuilder.cs",
+  "key": "tam22/StatusPageBuilder.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "9b5ecd90692171c54d41a8f5a8e0b097c479b8c06216254e9002a9a44b398483",
+  "bytes": 21278,
+  "compile_before": {
+   "errors": 89,
+   "markers": 168,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -89,
+   "markers": -168,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12760,
+   "files_with_errors": 110,
+   "markers_total": 23328,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.6,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/ChatTable.cs": {
+  "rel": "WRMY/Lobby/ChatTable.cs",
+  "key": "tam22/WRMY/Lobby/ChatTable.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "5f8a129bd56093fb1e2c91e8f0d24a8097a1abbcab76518f993bb5173153aac5",
+  "bytes": 6266,
+  "compile_before": {
+   "errors": 76,
+   "markers": 95,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -76,
+   "markers": -95,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12773,
+   "files_with_errors": 110,
+   "markers_total": 23401,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/FertilityIcon.cs": {
+  "rel": "WRMY/Lobby/FertilityIcon.cs",
+  "key": "tam22/WRMY/Lobby/FertilityIcon.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "6004321c6f441844fa2b1e91563e5cb77b086580548b78ccc527f887c2ebe479",
+  "bytes": 6094,
+  "compile_before": {
+   "errors": 48,
+   "markers": 105,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -48,
+   "markers": -105,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12801,
+   "files_with_errors": 110,
+   "markers_total": 23391,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.6,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/StandingFace.cs": {
+  "rel": "WRMY/Lobby/StandingFace.cs",
+  "key": "tam22/WRMY/Lobby/StandingFace.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "1101bdfe8d2bfd6d8f8a55a9d4a499140d0e0e8fb6599e5f08c57223716bfe9a",
+  "bytes": 9012,
+  "compile_before": {
+   "errors": 100,
+   "markers": 163,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -100,
+   "markers": -163,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12749,
+   "files_with_errors": 110,
+   "markers_total": 23333,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "ActionOrderManager.cs": {
+  "rel": "ActionOrderManager.cs",
+  "key": "tam23/ActionOrderManager.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "559a9e2f94abef6faf4221b6ccd957a00075e51f5486e072639a1446c426375c",
+  "bytes": 52651,
+  "compile_before": {
+   "errors": 15,
+   "markers": 0,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -15,
+   "markers": 0,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12834,
+   "files_with_errors": 110,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.2,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "ButtonHoverScale.cs": {
+  "rel": "ButtonHoverScale.cs",
+  "key": "tam23/ButtonHoverScale.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+  "bytes": 3656,
+  "compile_before": {
+   "errors": 18,
+   "markers": 23,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -18,
+   "markers": -23,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12825,
+   "files_with_errors": 110,
+   "markers_total": 23473,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "ArinRequest.cs",
+    "kind": "errors",
+    "before": 387,
+    "after": 385
+   },
+   {
+    "path": "FaceController.cs",
+    "kind": "errors",
+    "before": 147,
+    "after": 145
+   },
+   {
+    "path": "SleepCutController.cs",
+    "kind": "errors",
+    "before": 248,
+    "after": 246
+   }
+  ],
+  "clean_single": true,
+  "seconds": 12.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "FaceZoom.cs": {
+  "rel": "FaceZoom.cs",
+  "key": "tam23/FaceZoom.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "ff51d7ca0d85884f03d56fb173ab82f8ca55a9b1d6644b0cf417c8d2fa905ade",
+  "bytes": 7513,
+  "compile_before": {
+   "errors": 22,
+   "markers": 46,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -22,
+   "markers": -46,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12827,
+   "files_with_errors": 110,
+   "markers_total": 23450,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 12.9,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LockerMiniGame/ArinFaceScript.cs": {
+  "rel": "LockerMiniGame/ArinFaceScript.cs",
+  "key": "tam23/LockerMiniGame/ArinFaceScript.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "cdc61f23a6a751f20f6846db005c4961bab1435a703ce288a5e12f737517bbff",
+  "bytes": 7150,
+  "compile_before": {
+   "errors": 33,
+   "markers": 30,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -33,
+   "markers": -30,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12806,
+   "files_with_errors": 110,
+   "markers_total": 23466,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "LockerMiniGame/ArinLobbyFlow.cs",
+    "kind": "errors",
+    "before": 84,
+    "after": 74
+   }
+  ],
+  "clean_single": true,
+  "seconds": 12.6,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LockerMiniGame/LockerEntryDoor.cs": {
+  "rel": "LockerMiniGame/LockerEntryDoor.cs",
+  "key": "tam23/LockerMiniGame/LockerEntryDoor.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "63541369465dc224033a2023bca190e4f9ea8b00d305770f162bf829caa5aa33",
+  "bytes": 5573,
+  "compile_before": {
+   "errors": 11,
+   "markers": 32,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -11,
+   "markers": -32,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12838,
+   "files_with_errors": 110,
+   "markers_total": 23464,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 18.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "MassageRejection.cs": {
+  "rel": "MassageRejection.cs",
+  "key": "tam23/MassageRejection.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "50f71458a898e56a385f976f6ccf84c0939ec27ff6b094432fb954cdad791b07",
+  "bytes": 5793,
+  "compile_before": {
+   "errors": 22,
+   "markers": 85,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -22,
+   "markers": -85,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12827,
+   "files_with_errors": 110,
+   "markers_total": 23411,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 11.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Controllers/DanaAssShakeVisual.cs": {
+  "rel": "Reception/Controllers/DanaAssShakeVisual.cs",
+  "key": "tam23/Reception/Controllers/DanaAssShakeVisual.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "d268c282c4d5c5c8f2c961e81e9d006c2916b7ceb9114c9eece1c9d830717e1e",
+  "bytes": 5174,
+  "compile_before": {
+   "errors": 12,
+   "markers": 25,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -12,
+   "markers": -25,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12837,
+   "files_with_errors": 110,
+   "markers_total": 23471,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.9,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Controllers/GuestRoutineController.cs": {
+  "rel": "Reception/Controllers/GuestRoutineController.cs",
+  "key": "tam23/Reception/Controllers/GuestRoutineController.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "779de78739d0b42ea43090a87120154f16cbc72e9a3eb2ae5570bf1ab88dcbca",
+  "bytes": 25092,
+  "compile_before": {
+   "errors": 19,
+   "markers": 87,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -19,
+   "markers": -87,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12830,
+   "files_with_errors": 110,
+   "markers_total": 23409,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "SaveLoadPanel.cs": {
+  "rel": "SaveLoadPanel.cs",
+  "key": "tam23/SaveLoadPanel.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "b35cfa89cf2eca3dd709dc70beb30897c13c67850adb607bc5174b8107d2ddb2",
+  "bytes": 5011,
+  "compile_before": {
+   "errors": 30,
+   "markers": 36,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 2,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -28,
+   "markers": -36,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12818,
+   "files_with_errors": 111,
+   "markers_total": 23460,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "SaveSlot.cs",
+    "kind": "errors",
+    "before": 24,
+    "after": 21
+   }
+  ],
+  "clean_single": false,
+  "seconds": 16.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "TMPro/Examples/TMP_TextSelector_A.cs": {
+  "rel": "TMPro/Examples/TMP_TextSelector_A.cs",
+  "key": "tam23/TMPro/Examples/TMP_TextSelector_A.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "99ae949798d95f827a9ca33b3eeed774cfb2f2203599ddab8245065a61114cb1",
+  "bytes": 4067,
+  "compile_before": {
+   "errors": 25,
+   "markers": 84,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -25,
+   "markers": -84,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12824,
+   "files_with_errors": 110,
+   "markers_total": 23412,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 22.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/FertilityPulse.cs": {
+  "rel": "WRMY/Lobby/FertilityPulse.cs",
+  "key": "tam23/WRMY/Lobby/FertilityPulse.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "ccd96f215fee4488265ce9d2aa15f4b006ddea99a5a5de48395fe457a73f6f78",
+  "bytes": 6549,
+  "compile_before": {
+   "errors": 31,
+   "markers": 128,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -31,
+   "markers": -128,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12818,
+   "files_with_errors": 110,
+   "markers_total": 23368,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "DemoShowcase.cs": {
+  "rel": "DemoShowcase.cs",
+  "key": "tam15/DemoShowcase.cs",
+  "task": "tam15",
+  "branch": "origin/agent-49/tam15",
+  "commit": "c296697752fa0c44b533b5dbe23e62fa177b8a58",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "1d3ea3e89f9ab2776530c18eb0b94c014cddded1755e25e5fdd35ee9ae1069b1",
+  "bytes": 54429,
+  "compile_before": {
+   "errors": 593,
+   "markers": 679,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -593,
+   "markers": -679,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12256,
+   "files_with_errors": 110,
+   "markers_total": 22817,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.5,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/MeasureDetailPage.cs": {
+  "rel": "WRMY/Lobby/MeasureDetailPage.cs",
+  "key": "tam16/WRMY/Lobby/MeasureDetailPage.cs",
+  "task": "tam16",
+  "branch": "origin/agent-52/tam16",
+  "commit": "c70f7b998ae2b858ad5861954dd2585d19db74ad",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "6b6a0518808f3a98634edc4cfba897e189a7426f2a753088d7c05d7c420ac3c6",
+  "bytes": 45738,
+  "compile_before": {
+   "errors": 403,
+   "markers": 717,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -403,
+   "markers": -717,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12446,
+   "files_with_errors": 110,
+   "markers_total": 22779,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "DialogueManager.cs": {
+  "rel": "DialogueManager.cs",
+  "key": "tam20/DialogueManager.cs",
+  "task": "tam20",
+  "branch": "origin/agent-59/tam20",
+  "commit": "24e86cee23a16540ce8208a9640dacefc0a21f6c",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "46d63b6a1f9e6ef534c2b4d056f0acf4dce35d8143fdf0926251b320716a0f0c",
+  "bytes": 14259,
+  "compile_before": {
+   "errors": 165,
+   "markers": 247,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -165,
+   "markers": -247,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12684,
+   "files_with_errors": 110,
+   "markers_total": 23249,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Legal/CreditsMenu.cs": {
+  "rel": "WRMY/Legal/CreditsMenu.cs",
+  "key": "tam20/WRMY/Legal/CreditsMenu.cs",
+  "task": "tam20",
+  "branch": "origin/agent-59/tam20",
+  "commit": "24e86cee23a16540ce8208a9640dacefc0a21f6c",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "aa9e7c4ba11325b011e00b5dc36224b2d175a52cffcde52aaa982fc23ce3ea9c",
+  "bytes": 21898,
+  "compile_before": {
+   "errors": 160,
+   "markers": 270,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -160,
+   "markers": -270,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12689,
+   "files_with_errors": 110,
+   "markers_total": 23226,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 16.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Opening/OpeningCuts.cs": {
+  "rel": "WRMY/Opening/OpeningCuts.cs",
+  "key": "tam20/WRMY/Opening/OpeningCuts.cs",
+  "task": "tam20",
+  "branch": "origin/agent-59/tam20",
+  "commit": "24e86cee23a16540ce8208a9640dacefc0a21f6c",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "b8d381ac3bb5e7209875945d189a80c1ac56538e981896fef5a9ddefd60d97c6",
+  "bytes": 19507,
+  "compile_before": {
+   "errors": 164,
+   "markers": 379,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -164,
+   "markers": -379,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12685,
+   "files_with_errors": 110,
+   "markers_total": 23117,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.1,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "ArinNextPanel.cs": {
+  "rel": "ArinNextPanel.cs",
+  "key": "tam22/ArinNextPanel.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+  "bytes": 16007,
+  "compile_before": {
+   "errors": 89,
+   "markers": 121,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -89,
+   "markers": -121,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12760,
+   "files_with_errors": 110,
+   "markers_total": 23375,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Lobby/DateSkip/DateSkipSidePanel.cs": {
+  "rel": "Lobby/DateSkip/DateSkipSidePanel.cs",
+  "key": "tam22/Lobby/DateSkip/DateSkipSidePanel.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161",
+  "bytes": 19707,
+  "compile_before": {
+   "errors": 102,
+   "markers": 174,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -102,
+   "markers": -174,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12738,
+   "files_with_errors": 110,
+   "markers_total": 23322,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "Lobby/DateSkip/DateSkipController.cs",
+    "kind": "errors",
+    "before": 105,
+    "after": 96
+   }
+  ],
+  "clean_single": true,
+  "seconds": 14.2,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "MRouteMassage.cs": {
+  "rel": "MRouteMassage.cs",
+  "key": "tam22/MRouteMassage.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+  "bytes": 18128,
+  "compile_before": {
+   "errors": 84,
+   "markers": 195,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -84,
+   "markers": -195,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12765,
+   "files_with_errors": 110,
+   "markers_total": 23301,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "ModeRuleHint.cs": {
+  "rel": "ModeRuleHint.cs",
+  "key": "tam22/ModeRuleHint.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "ba0719c5f717e870846aa6c63ffdc13efb2614058b5c0ec6e0d5ca74c6d30a5c",
+  "bytes": 10306,
+  "compile_before": {
+   "errors": 105,
+   "markers": 180,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -105,
+   "markers": -180,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12744,
+   "files_with_errors": 110,
+   "markers_total": 23316,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 16.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/UI/ObedienceLevelHint.cs": {
+  "rel": "Reception/UI/ObedienceLevelHint.cs",
+  "key": "tam22/Reception/UI/ObedienceLevelHint.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "0bdaaa2ae2cae6e9c030db55956985bf5c082f30ba676e739095eb9994cab177",
+  "bytes": 9197,
+  "compile_before": {
+   "errors": 83,
+   "markers": 200,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -83,
+   "markers": -200,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12766,
+   "files_with_errors": 110,
+   "markers_total": 23296,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.5,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/AnalPulse.cs": {
+  "rel": "WRMY/Lobby/AnalPulse.cs",
+  "key": "tam22/WRMY/Lobby/AnalPulse.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "9c6f5d4039c975193ede8f9e0d251b49158f7c4e6535c4da16d9f80322adb74f",
+  "bytes": 9245,
+  "compile_before": {
+   "errors": 45,
+   "markers": 126,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -45,
+   "markers": -126,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12804,
+   "files_with_errors": 110,
+   "markers_total": 23370,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 16.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/EroUnlocks.cs": {
+  "rel": "WRMY/Lobby/EroUnlocks.cs",
+  "key": "tam22/WRMY/Lobby/EroUnlocks.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "7f84b030994a16e46cc4e3265bcf14418bcf0b0140ac7d8cbbfc9ae98b0614f2",
+  "bytes": 10720,
+  "compile_before": {
+   "errors": 44,
+   "markers": 62,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -44,
+   "markers": -62,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12805,
+   "files_with_errors": 110,
+   "markers_total": 23434,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.7,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/SpeakerFocus.cs": {
+  "rel": "WRMY/Lobby/SpeakerFocus.cs",
+  "key": "tam22/WRMY/Lobby/SpeakerFocus.cs",
+  "task": "tam22",
+  "branch": "origin/agent-57/tam22",
+  "commit": "f2b6914208c381eebcae4059816f64ef065d1cd6",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "f7cd10fec169b74f524f874b6a9323888c7be3a0800af8bd84c6bf27a59df3d0",
+  "bytes": 12506,
+  "compile_before": {
+   "errors": 107,
+   "markers": 221,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -107,
+   "markers": -221,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12742,
+   "files_with_errors": 110,
+   "markers_total": 23275,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Opening/OpeningIntro.cs": {
+  "rel": "WRMY/Opening/OpeningIntro.cs",
+  "key": "tam22/WRMY/Opening/OpeningIntro.cs",
+  "task": "tam22",
+  "branch": "origin/agent-55/help-tam22",
+  "commit": "acbc15d7aaa97ea1cc6b711770f7854a9d70d85c",
+  "source": "helper",
+  "kind": "helper",
+  "sha256": "a20e28e4fb06e4dcfa365ccc3487f3ca8288226d11057be7fd2ddc7409ef91cb",
+  "bytes": 31863,
+  "compile_before": {
+   "errors": 112,
+   "markers": 237,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -112,
+   "markers": -237,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12737,
+   "files_with_errors": 110,
+   "markers_total": 23259,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "BubbleLine.cs": {
+  "rel": "BubbleLine.cs",
+  "key": "tam23/BubbleLine.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "95d6b52adabc8bc8a795826dfd53085a3302dfca7095f549953a307a1005c800",
+  "bytes": 5310,
+  "compile_before": {
+   "errors": 20,
+   "markers": 49,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -20,
+   "markers": -49,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12820,
+   "files_with_errors": 110,
+   "markers_total": 23447,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "RageReaction.cs",
+    "kind": "errors",
+    "before": 159,
+    "after": 150
+   }
+  ],
+  "clean_single": true,
+  "seconds": 14.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "CustomerManager.cs": {
+  "rel": "CustomerManager.cs",
+  "key": "tam23/CustomerManager.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "0fed63a66b28c00fac036be695c0ded02a53db60ffccadbd44b13d865e3d2397",
+  "bytes": 5694,
+  "compile_before": {
+   "errors": 29,
+   "markers": 69,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -29,
+   "markers": -69,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12820,
+   "files_with_errors": 110,
+   "markers_total": 23427,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 13.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Hstatus1Manager.cs": {
+  "rel": "Hstatus1Manager.cs",
+  "key": "tam23/Hstatus1Manager.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "8ccfbad09a4c3821d5704b1db6d8e983d2b8787dbf5da825c69ae6a79d055bb6",
+  "bytes": 12377,
+  "compile_before": {
+   "errors": 4,
+   "markers": 29,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -4,
+   "markers": -29,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12845,
+   "files_with_errors": 110,
+   "markers_total": 23467,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.9,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "LockerMiniGame/LobbyLockerDoors.cs": {
+  "rel": "LockerMiniGame/LobbyLockerDoors.cs",
+  "key": "tam23/LockerMiniGame/LobbyLockerDoors.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "7ff76e2f28f8d553420ab794f66b73dfcb4430064741063865dde1a962661941",
+  "bytes": 8455,
+  "compile_before": {
+   "errors": 35,
+   "markers": 49,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -35,
+   "markers": -49,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12814,
+   "files_with_errors": 110,
+   "markers_total": 23447,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 14.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "MassageGaugeUI.cs": {
+  "rel": "MassageGaugeUI.cs",
+  "key": "tam23/MassageGaugeUI.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "c2ce8e853a910ead933e3cae7a2e43f8b9b63a4a4f9373cd20e0edb8f2cc36fb",
+  "bytes": 19726,
+  "compile_before": {
+   "errors": 34,
+   "markers": 102,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -34,
+   "markers": -102,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12797,
+   "files_with_errors": 110,
+   "markers_total": 23394,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [
+   {
+    "path": "MassageTutorial.cs",
+    "kind": "errors",
+    "before": 420,
+    "after": 402
+   }
+  ],
+  "clean_single": true,
+  "seconds": 14.1,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "PoseChangeTalk.cs": {
+  "rel": "PoseChangeTalk.cs",
+  "key": "tam23/PoseChangeTalk.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "ccba074c2ebf25e05c9d9e7ec7a3bad13faa9fdb9365d959a1cdd17d9392329a",
+  "bytes": 10474,
+  "compile_before": {
+   "errors": 15,
+   "markers": 0,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -15,
+   "markers": 0,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12834,
+   "files_with_errors": 110,
+   "markers_total": 23496,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.0,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Controllers/GameStateManager.cs": {
+  "rel": "Reception/Controllers/GameStateManager.cs",
+  "key": "tam23/Reception/Controllers/GameStateManager.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "aae370b1c7f9bdf8a4a2420d13f39313c3c2df0f1112d4d8f01c90d977328d8c",
+  "bytes": 21239,
+  "compile_before": {
+   "errors": 24,
+   "markers": 56,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -24,
+   "markers": -56,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12825,
+   "files_with_errors": 110,
+   "markers_total": 23440,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 18.4,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "Reception/Data/GameState.cs": {
+  "rel": "Reception/Data/GameState.cs",
+  "key": "tam23/Reception/Data/GameState.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "2174041ef4e98208621e8f0d3d09ef29c3959b142cd695aad28d952ea7440021",
+  "bytes": 11917,
+  "compile_before": {
+   "errors": 17,
+   "markers": 55,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -17,
+   "markers": -55,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12832,
+   "files_with_errors": 110,
+   "markers_total": 23441,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 17.5,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "TMPro/Examples/Benchmark01_UGUI.cs": {
+  "rel": "TMPro/Examples/Benchmark01_UGUI.cs",
+  "key": "tam23/TMPro/Examples/Benchmark01_UGUI.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "0fbf51c0622d447621277f92e525b5b19becf2c5578e5f0c798384a21ff04be5",
+  "bytes": 4440,
+  "compile_before": {
+   "errors": 19,
+   "markers": 79,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -19,
+   "markers": -79,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12830,
+   "files_with_errors": 110,
+   "markers_total": 23417,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 15.3,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Legal/LicenseMenu.cs": {
+  "rel": "WRMY/Legal/LicenseMenu.cs",
+  "key": "tam23/WRMY/Legal/LicenseMenu.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "f3282c3e6846a50ac103ea8aae501127dbd5a15777cb1e871ca16701928e8bd9",
+  "bytes": 7077,
+  "compile_before": {
+   "errors": 19,
+   "markers": 33,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -19,
+   "markers": -33,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12830,
+   "files_with_errors": 110,
+   "markers_total": 23463,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 12.5,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ },
+ "WRMY/Lobby/MapClickGuard.cs": {
+  "rel": "WRMY/Lobby/MapClickGuard.cs",
+  "key": "tam23/WRMY/Lobby/MapClickGuard.cs",
+  "task": "tam23",
+  "branch": "origin/agent-56/tam23",
+  "commit": "6e3d23c65d1869bf5ccc1403ac9dbb2caadb572b",
+  "source": "owner",
+  "kind": "owner",
+  "sha256": "445e28d3e3c4db2f8f66ad7431285fb364e33df0b0388ff3aef8e7e6b46ef2fc",
+  "bytes": 4093,
+  "compile_before": {
+   "errors": 13,
+   "markers": 35,
+   "hard": 0
+  },
+  "compile_after": {
+   "errors": 0,
+   "markers": 0,
+   "hard": 0
+  },
+  "delta": {
+   "errors": -13,
+   "markers": -35,
+   "hard": 0
+  },
+  "tree_after": {
+   "errors": 12836,
+   "files_with_errors": 110,
+   "markers_total": 23461,
+   "hard_markers_total": 0
+  },
+  "non_target_error_regressions": [],
+  "non_target_marker_regressions": [],
+  "non_target_hard_regressions": [],
+  "non_target_improvements": [],
+  "clean_single": true,
+  "seconds": 5.8,
+  "rc": 1,
+  "sources": 388,
+  "refs": 271
+ }
+}
