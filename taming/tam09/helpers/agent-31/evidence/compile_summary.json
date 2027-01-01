@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 13678,
+    "files_with_errors": 138,
+    "files_zero_error": 250,
+    "files_zero_error_zero_markers": 227
+  },
+  "target_before": {
+    "errors": 290,
+    "markers": 476
+  },
+  "target_after": {
+    "errors": 0,
+    "markers": 0
+  },
+  "total_markers_before": 27540,
+  "total_markers_after": 27064,
+  "changed_error_files": [
+    "Lobby/DateSkip/CalendarGridUI.cs"
+  ],
+  "changed_marker_files": [
+    "Lobby/DateSkip/CalendarGridUI.cs"
+  ],
+  "before_target_error_lines": 290,
+  "after_target_log_lines": 0
+}
