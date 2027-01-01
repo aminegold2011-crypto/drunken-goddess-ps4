@@ -109,6 +109,11 @@ struct RuntimeEngineStatus {
   int gameplay_script_executions = 0;
   long long gameplay_script_commands = 0;
   int gameplay_script_faults = 0;
+  // fix12 W1 (agent-57): decoded BCS_ChobiCommand_ShowOverkillBonus commands
+  // executed while the round ran. Non-zero proves the session StoryScriptRunner
+  // read the live RuntimeState.battle.fam_overkill written by the P03-C
+  // on_overkill_evaluated handler (CS_EVENT_010_00 If_1 / CS_Battle_Win If_9).
+  int gameplay_script_show_overkill_bonus_commands = 0;
   // fix12 R2-3: decoded OutputEvents emitted by those StoryScriptRunner
   // executions and replayed through the EventRouter into the bound services
   // (RuntimeAudio/Presentation/Gameplay/SaveService) over RuntimeState.
@@ -128,6 +133,25 @@ struct RuntimeEngineStatus {
   std::uint64_t gameplay_overkill_evaluations = 0;
   std::uint64_t gameplay_overkill_true_count = 0;
   bool gameplay_fam_overkill = false;
+  // fix12 helper agent-12: decoded result-script bar-board state applied from
+  // routed tilt_board / remove_all_glasses events (RuntimeState.board).
+  // TiltBoard Reset=false saves the baseline once then tilts (0x144e428b0);
+  // Reset=true restores/clears only when a baseline is saved (0x144e42f40).
+  int gameplay_board_tilt_commands = 0;
+  int gameplay_board_tilt_baseline_saves = 0;
+  int gameplay_board_tilt_reset_commands = 0;
+  int gameplay_board_tilt_resets_applied = 0;
+  int gameplay_board_tilt_reset_noops = 0;
+  bool gameplay_board_baseline_saved = false;
+  bool gameplay_board_tilted = false;
+  int gameplay_remove_all_glasses_commands = 0;
+  // ShowBoard 0x144d74790 / HideBoard 0x144d72f90 (ctors default Speed 1.0f).
+  int gameplay_board_show_commands = 0;
+  int gameplay_board_hide_commands = 0;
+  bool gameplay_board_visibility_known = false;
+  bool gameplay_board_visible = false;
+  double gameplay_board_last_show_speed = 0.0;
+  double gameplay_board_last_hide_speed = 0.0;
   bool search_started = false;
   bool search_active = false;
   std::uint64_t search_events = 0;

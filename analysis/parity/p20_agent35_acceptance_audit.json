@@ -26,12 +26,12 @@
   },
   "candidate": {
     "binary": {
-      "bytes": 6616434,
+      "bytes": 6665281,
       "path": "dg_playthrough.exe",
-      "sha256": "ded475a791e37192929cdaeb5299d29a59d6f971a35feb65963888e644fecc30"
+      "sha256": "36200e3f5e231deefb71c90d5cb128f672ee52e745ca15682abc2d6e696f1503"
     },
     "docs_keywords": {
-      "docs_bytes": 24944,
+      "docs_bytes": 25626,
       "keywords": {
         "audio_cues": {
           "found": [
@@ -124,31 +124,30 @@
       }
     },
     "git": {
-      "branch": "agent-2/help-fix12",
-      "head": "b608987fad6768a5325c7a324034114c7fb3fddd",
+      "branch": "agent-22/fix12c",
+      "head": "522ffa4918f0028902af8d2697e45ef2c3e83862",
       "status_porcelain": [
         "M analysis/gameplay/r15_full_round_trace.txt",
-        " M analysis/parity/p20_agent31_full_run_acceptance.json",
-        " M analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
-        " M analysis/parity/p20_agent9_host_integration.json",
+        " M analysis/parity/p20_agent21_reference_flow_evidence.json",
         " M analysis/parity/p20_full_playthrough.trace.jsonl",
         " M analysis/parity/p20_trace_golden.json",
-        " M src/gameplay/main_game_session.cpp",
-        " M src/gameplay/main_game_session.h",
-        " M src/gameplay/scoring.cpp",
-        " M src/gameplay/scoring.h",
-        " M src/ps4_app/runtime_engine.cpp",
-        " M tests/gameplay/test_main_game_session_results.cpp",
+        " M docs/gameplay/session_controller.md",
+        " M docs/parity_playthrough.md",
+        " M tests/gameplay/CMakeLists.txt",
+        " M tests/gameplay/test_main_game_session_evidence.cpp",
         " M tests/gameplay/test_main_game_session_scenario.cpp",
-        " M tests/gameplay/test_scoring.cpp",
         " M tests/gameplay/test_story_script_runner.cpp",
+        " M tests/parity/test_p20_agent21_reference_flow.py",
         " M tests/parity/test_p20_agent47_scoring_flow_audit.py",
         " M tests/playthrough/CMakeLists.txt",
         " M tests/playthrough/test_playthrough.cpp",
         " M tests/ps4_app/test_fix12_agent51_overkill_bridge.cpp",
         " M tests/ps4_app/test_runtime_engine.cpp",
         " M tests/ps4_app/test_runtime_real_flow.cpp",
-        " M tools/parity/p20_agent47_scoring_flow_audit.py"
+        " M tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+        " M tools/parity/p20_agent47_scoring_flow_audit.py",
+        "?? reports/evidence/fix12/agent22c/",
+        "?? tools/parity/fix12_agent22c_retry_witness_ledger.py"
       ]
     },
     "golden_manifest": {
@@ -199,9 +198,9 @@
         "sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052"
       },
       "docs": {
-        "bytes": 24944,
+        "bytes": 25626,
         "path": "docs/parity_playthrough.md",
-        "sha256": "08ff9b46f5f1104cb5f2628e0d822ec151883d6d3ada209c2533997f6326fc74"
+        "sha256": "d1f71f7eab0d072117cf01b55cc33729978ee1706c2d56bede91c20066989121"
       },
       "golden_manifest": {
         "bytes": 10278,
@@ -224,19 +223,19 @@
         "sha256": "334d21d11f4f5a59a5a421447560f117a35d3927ea173ffe53ac6f71c80cc55f"
       },
       "playthrough_source": {
-        "bytes": 72812,
+        "bytes": 73809,
         "path": "src/playthrough/playthrough.cpp",
-        "sha256": "423e44aaf26d4f9a212b4e283f514cd2057d519f6adef349222e99492c881960"
+        "sha256": "586f84a4ecf78f57e7963ed0c70bef1efadc6b719a4e9726ef59a44cc04828bf"
       },
       "playthrough_tests": {
-        "bytes": 10521,
+        "bytes": 10766,
         "path": "tests/playthrough/test_playthrough.cpp",
-        "sha256": "fd09e4bac09ae43a6890bc7f7651093fb51013f39baa4675b79606a75f7e07b9"
+        "sha256": "57d412c0f5a012dfd1ec48411ea888d288ea90679bccb2f8edc28fcec082a59d"
       },
       "reference_trace": {
-        "bytes": 102206,
+        "bytes": 106311,
         "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
-        "sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef"
+        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
       },
       "task_report": {
         "bytes": 13663,
@@ -244,9 +243,9 @@
         "sha256": "e2007c5e3cc69a9cbf56f256a1c9d960299dde3845273b2b62160143e0a15187"
       },
       "trace_golden": {
-        "bytes": 2596,
+        "bytes": 2624,
         "path": "analysis/parity/p20_trace_golden.json",
-        "sha256": "403500687b7232641317115c89278e83c0c1bfb9c4041edfcc0ba230e539224d"
+        "sha256": "734a32b10917646555c58264f38dff470428b826bfcc93d9fa1b2fc94f206437"
       },
       "video_inventory": {
         "bytes": 491557,
@@ -261,7 +260,7 @@
       "ok": true
     },
     "docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=24944 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25626 (min 900)",
       "ok": true
     },
     "runner_source": {
@@ -305,25 +304,25 @@
           "from": "bar_round",
           "raw": "search_mode",
           "screen": "search",
-          "tick": 2610
+          "tick": 2731
         },
         {
           "from": "search",
           "raw": "game_over",
           "screen": "result",
-          "tick": 2630
+          "tick": 2751
         },
         {
           "from": "result",
           "raw": "save_profile",
           "screen": "save",
-          "tick": 2650
+          "tick": 2771
         },
         {
           "from": "save",
           "raw": "load_profile",
           "screen": "load",
-          "tick": 2670
+          "tick": 2791
         }
       ]
     },
@@ -331,11 +330,11 @@
       "all_growth_events": [
         {
           "data": {
-            "seq": 567,
+            "seq": 583,
             "state": "GameOver"
           },
           "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
-          "tick": 2601
+          "tick": 2722
         },
         {
           "data": {
@@ -350,10 +349,10 @@
             "xp_granted": 0
           },
           "detail": "g02 simulate_growth_transition bound onto WB_GameOver and WB_Choise",
-          "tick": 2630
+          "tick": 2751
         }
       ],
-      "detail": "result growth_transition bind event tick=2630 uses total_xp_before=0 xp_granted=0 level=1->1 status_rows=4 bound=37 (scenario inputs mirroring the r15 GameOver trace, where the loss round granted 0 xp; session xp/level events in trace=2).",
+      "detail": "result growth_transition bind event tick=2751 uses total_xp_before=0 xp_granted=0 level=1->1 status_rows=4 bound=37 (scenario inputs mirroring the r15 GameOver trace, where the loss round granted 0 xp; session xp/level events in trace=2).",
       "id": "growth_transition_inputs",
       "severity": "low"
     },
@@ -477,11 +476,11 @@
       "ok": true
     },
     "deliverables.docs_parity_playthrough": {
-      "detail": "docs/parity_playthrough.md bytes=24944 (min 900)",
+      "detail": "docs/parity_playthrough.md bytes=25626 (min 900)",
       "ok": true
     },
     "deliverables.reference_trace_and_golden": {
-      "detail": "reference_trace_sha=81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef trace_sha=81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef golden_sha=81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef golden_error=None",
+      "detail": "reference_trace_sha=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace_sha=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 golden_sha=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 golden_error=None",
       "ok": true
     },
     "deliverables.runner_source": {
@@ -509,7 +508,7 @@
       "ok": true
     },
     "run.deterministic": {
-      "detail": "rc1=0 rc2=0 bytes1=102206 bytes2=102206 sha1=81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef same=True",
+      "detail": "rc1=0 rc2=0 bytes1=106311 bytes2=106311 sha1=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 same=True",
       "ok": true
     },
     "trace.audio_cues_resolve": {
@@ -529,7 +528,7 @@
       "ok": true
     },
     "trace.cue_types": {
-      "detail": "counts={'input': 39, 'event': 574, 'audio': 13, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
+      "detail": "counts={'input': 39, 'event': 595, 'audio': 13, 'video': 2, 'ui': 32, 'save': 8} missing=[]",
       "ok": true
     },
     "trace.header_and_summary": {
@@ -541,7 +540,7 @@
       "ok": true
     },
     "trace.save_load_digest_pairs": {
-      "detail": "pairs=[{'slot': 'GameData', 'saves': [{'tick': 2651, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623, 'on_disk': True, 'disk_rel': 'save_state/GameData.sav'}], 'loads': [{'tick': 2671, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623}], 'matched': True}, {'slot': 'SystemData', 'saves': [{'tick': 2652, 'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869, 'on_disk': True, 'disk_rel': 'save_state/SystemData.sav'}], 'loads': [{'tick': 2672, 'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869}], 'matched': True}, {'slot': 'settings', 'saves': [{'tick': 2653, 'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464, 'on_disk': True, 'disk_rel': 'save_state/GameUserSettings.ini'}], 'loads': [{'tick': 2673, 'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464}], 'matched': True}]",
+      "detail": "pairs=[{'slot': 'GameData', 'saves': [{'tick': 2772, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623, 'on_disk': True, 'disk_rel': 'save_state/GameData.sav'}], 'loads': [{'tick': 2792, 'sha256': '7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851', 'size': 4623}], 'matched': True}, {'slot': 'SystemData', 'saves': [{'tick': 2773, 'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869, 'on_disk': True, 'disk_rel': 'save_state/SystemData.sav'}], 'loads': [{'tick': 2793, 'sha256': 'd007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071', 'size': 1869}], 'matched': True}, {'slot': 'settings', 'saves': [{'tick': 2774, 'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464, 'on_disk': True, 'disk_rel': 'save_state/GameUserSettings.ini'}], 'loads': [{'tick': 2794, 'sha256': 'e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83', 'size': 464}], 'matched': True}]",
       "ok": true
     },
     "trace.screen_coverage": {
@@ -591,20 +590,20 @@
         "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
       },
       "summary.json": {
-        "bytes": 2714,
-        "sha256": "8fdd93f9064fcf4aebd2e1d3da8abdc3e772cfad91710dc6c1050641f996a4bf"
+        "bytes": 2716,
+        "sha256": "c800fbc9e039bb9e0dd3e726d95c6ee24d55c6fb5ed65b10936ef90e1300ac8a"
       },
       "trace.jsonl": {
-        "bytes": 102206,
-        "sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef"
+        "bytes": 106311,
+        "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
       }
     },
-    "run1_stdout": "ok=1 records=748 body_records=746 final_tick=2674 final_screen=load sha256=81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef trace=run1\\trace.jsonl",
-    "run1_trace_bytes": 102206,
-    "run1_trace_sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef",
-    "run2_stdout": "ok=1 records=748 body_records=746 final_tick=2674 final_screen=load sha256=81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef trace=run2\\trace.jsonl",
-    "run2_trace_bytes": 102206,
-    "run2_trace_sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef",
+    "run1_stdout": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace=run1\\trace.jsonl",
+    "run1_trace_bytes": 106311,
+    "run1_trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
+    "run2_stdout": "ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12 trace=run2\\trace.jsonl",
+    "run2_trace_bytes": 106311,
+    "run2_trace_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
     "trace_paths": [
       "run1/trace.jsonl",
       "run2/trace.jsonl"
@@ -821,7 +820,7 @@
           "in_manifest_assets": true,
           "in_manifest_cues": false,
           "loop": false,
-          "tick": 2601
+          "tick": 2722
         },
         {
           "action": "one_shot",
@@ -831,7 +830,7 @@
           "in_manifest_assets": true,
           "in_manifest_cues": false,
           "loop": false,
-          "tick": 2601
+          "tick": 2722
         },
         {
           "action": "play",
@@ -841,17 +840,17 @@
           "in_manifest_assets": true,
           "in_manifest_cues": false,
           "loop": true,
-          "tick": 2601
+          "tick": 2722
         }
       ],
       "unresolved_in_av_cue_table": [],
       "unresolved_in_manifest": []
     },
-    "bytes": 102206,
+    "bytes": 106311,
     "canonical_errors": [],
     "cues": {
       "audio": 13,
-      "event": 574,
+      "event": 595,
       "input": 39,
       "save": 8,
       "ui": 32,
@@ -861,12 +860,12 @@
     "growth_events": [
       {
         "data": {
-          "seq": 567,
+          "seq": 583,
           "state": "GameOver"
         },
         "detail": "xp_granted=0 total_xp=0->0 level=1->1 ticks=1 finished=true",
         "name": "growth_transition",
-        "tick": 2601,
+        "tick": 2722,
         "type": "event"
       },
       {
@@ -883,7 +882,7 @@
         },
         "detail": "g02 simulate_growth_transition bound onto WB_GameOver and WB_Choise",
         "name": "growth_transition",
-        "tick": 2630,
+        "tick": 2751,
         "type": "event"
       }
     ],
@@ -920,14 +919,14 @@
       "prefix_before_menu": 39,
       "total": 39
     },
-    "last_tick": 2674,
+    "last_tick": 2795,
     "monotonic_ticks": true,
     "p14_schema_errors": [],
     "p14_schema_ok": true,
-    "records": 748,
+    "records": 769,
     "records_by_type": {
       "audio": 13,
-      "event": 574,
+      "event": 595,
       "header": 1,
       "input": 39,
       "save": 8,
@@ -944,7 +943,7 @@
             {
               "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
               "size": 4623,
-              "tick": 2671
+              "tick": 2792
             }
           ],
           "matched": true,
@@ -954,7 +953,7 @@
               "on_disk": true,
               "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
               "size": 4623,
-              "tick": 2651
+              "tick": 2772
             }
           ],
           "slot": "GameData"
@@ -964,7 +963,7 @@
             {
               "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
               "size": 1869,
-              "tick": 2672
+              "tick": 2793
             }
           ],
           "matched": true,
@@ -974,7 +973,7 @@
               "on_disk": true,
               "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
               "size": 1869,
-              "tick": 2652
+              "tick": 2773
             }
           ],
           "slot": "SystemData"
@@ -984,7 +983,7 @@
             {
               "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
               "size": 464,
-              "tick": 2673
+              "tick": 2794
             }
           ],
           "matched": true,
@@ -994,7 +993,7 @@
               "on_disk": true,
               "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
               "size": 464,
-              "tick": 2653
+              "tick": 2774
             }
           ],
           "slot": "settings"
@@ -1021,7 +1020,7 @@
           "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
           "size": 4623,
           "slot": "GameData",
-          "tick": 2651,
+          "tick": 2772,
           "type": "save"
         },
         {
@@ -1030,7 +1029,7 @@
           "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
           "size": 1869,
           "slot": "SystemData",
-          "tick": 2652,
+          "tick": 2773,
           "type": "save"
         },
         {
@@ -1039,7 +1038,7 @@
           "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
           "size": 464,
           "slot": "settings",
-          "tick": 2653,
+          "tick": 2774,
           "type": "save"
         },
         {
@@ -1048,7 +1047,7 @@
           "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
           "size": 4623,
           "slot": "GameData",
-          "tick": 2671,
+          "tick": 2792,
           "type": "save"
         },
         {
@@ -1057,7 +1056,7 @@
           "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
           "size": 1869,
           "slot": "SystemData",
-          "tick": 2672,
+          "tick": 2793,
           "type": "save"
         },
         {
@@ -1066,12 +1065,12 @@
           "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
           "size": 464,
           "slot": "settings",
-          "tick": 2673,
+          "tick": 2794,
           "type": "save"
         }
       ]
     },
-    "schema_sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef",
+    "schema_sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
     "score_records": [
       {
         "delta": 1600,
@@ -1085,7 +1084,7 @@
         "delta": 50,
         "reason": "rabbit_reward",
         "target": "coins",
-        "tick": 2611,
+        "tick": 2732,
         "type": "score",
         "value": 50
       },
@@ -1093,7 +1092,7 @@
         "delta": 0,
         "reason": "growth_transition",
         "target": "xp.total",
-        "tick": 2631,
+        "tick": 2752,
         "type": "score",
         "value": 0
       },
@@ -1101,7 +1100,7 @@
         "delta": 0,
         "reason": "growth_transition",
         "target": "player.level",
-        "tick": 2631,
+        "tick": 2752,
         "type": "score",
         "value": 1
       }
@@ -1149,7 +1148,7 @@
       }
     },
     "session_xp_events": 2,
-    "sha256": "81f186e94311d2e294ab24e136912476dc3d318634d2a577497bcb8689c94cef",
+    "sha256": "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
     "stage_replace_states": [
       {
         "from": "title",
@@ -1167,25 +1166,25 @@
         "from": "bar_round",
         "raw": "search_mode",
         "screen": "search",
-        "tick": 2610
+        "tick": 2731
       },
       {
         "from": "search",
         "raw": "game_over",
         "screen": "result",
-        "tick": 2630
+        "tick": 2751
       },
       {
         "from": "result",
         "raw": "save_profile",
         "screen": "save",
-        "tick": 2650
+        "tick": 2771
       },
       {
         "from": "save",
         "raw": "load_profile",
         "screen": "load",
-        "tick": 2670
+        "tick": 2791
       }
     ],
     "state_screens": [
@@ -1209,12 +1208,12 @@
         "audio_cue_records": 13,
         "audio_cue_scripts": 4,
         "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
-        "body_records": 746,
+        "body_records": 767,
         "boot_harness_records": 108,
         "boot_harness_ticks": 2550,
-        "final_tick": 2674,
+        "final_tick": 2795,
         "menu_bound": 27,
-        "records": 748,
+        "records": 769,
         "result_bound": 37,
         "result_status_rows": 4,
         "save_profile_bytes": 4623,
@@ -1245,15 +1244,15 @@
         "search_log_hash": "6851bd110e522968",
         "search_log_hash_low32": 240265576,
         "search_rabbit_coin": 50,
-        "session_entries": 576,
+        "session_entries": 597,
         "session_score_records": 1,
         "session_states": 15,
-        "session_ticks": 32,
-        "session_trace_hash": "4f1f61627e6647aa"
+        "session_ticks": 153,
+        "session_trace_hash": "a6ce4727d645f155"
       },
       "final_screen": "load",
       "result": "ok",
-      "tick": 2674
+      "tick": 2795
     },
     "top_event_names": [
       [

@@ -47,6 +47,7 @@
 #include "core/event.h"
 #include "core/state_machine.h"
 #include "gameplay/bar_rules.h"
+#include "gameplay/retry_save_state.h"
 #include "gameplay/scoring.h"
 
 namespace dg::gameplay::session {
@@ -86,6 +87,18 @@ inline constexpr dg::core::EventType kGameOverTitle = 1020;
 
 // Bottle reroll action (PlayDrinkToBoard RerollCost=10; CustomDeck RerollCost=10).
 inline constexpr dg::core::EventType kReroll = 1021;
+
+// BustPlayer WB_CoinFlip OnPressed (GA_MainGameState_BustPlayer OnPressed_Event
+// @2078 -> Result @3628). The Kismet asset has no local caller of Start
+// CoinFlip (@3275), so the host delivers the widget press as an explicit
+// session event; the 2.0 s WaitDelay is driven by StateMachine ticks/elapsed.
+// 1023 (not 1022): F5's kGameOverSkipGrowth (GameOver.SkipGrowth, a18
+// 8898db4e) allocates 1022; keep session event ids unique across branches so
+// a merged tree cannot alias a coin-flip press with SkipGrowth.
+inline constexpr dg::core::EventType kCoinFlipPressed = 1023;
+// F5: WB_GameOver SkipButton OnSkipRequested @4460 -> SkipGrowth()
+// (WB_GameOver_Gauge.SkipToEnd() + SkipButton.SetSkipAvailable(false)).
+inline constexpr dg::core::EventType kGameOverSkipGrowth = 1022;
 
 // Core menu events reused so d07/r01 keep one mapping (d08 event.h).
 inline constexpr dg::core::EventType kConfirm = dg::core::event_type::kMenuConfirm;
@@ -276,6 +289,16 @@ public:
         (void)on_aborted;
         run_script(request.script_id, request.async, std::move(done));
     }
+    // Full invocation with a distinct OnFailed continuation. Blueprint
+    // RunScriptAsync exposes OnCompleted / OnAborted / OnFailed separately
+    // (e.g. BustPlayer 8DE OnFailed@41 is a no-op while 6F6C OnFailed@349 ->
+    // K2_EndAbility@368). Runners that cannot separate failure from abort
+    // forward to the 3-callback entry (on_failed falls back to on_aborted).
+    virtual void run_script(const ScriptRequest& request, ScriptDone done,
+                            ScriptDone on_aborted, ScriptDone on_failed) {
+        (void)on_failed;
+        run_script(request, std::move(done), std::move(on_aborted));
+    }
     // Completes deferred async scripts, if any (host loop calls via MainGameSession::pump).
     virtual void pump() {}
     // True when a deferred async script is still pending (used by callers that
@@ -297,6 +320,9 @@ public:
     void run_script(std::string_view script_id, bool async, ScriptDone done) override;
     void run_script(const ScriptRequest& request, ScriptDone done,
                     ScriptDone on_aborted) override;
+    // The memory double never reports a script failure; on_failed is unused.
+    void run_script(const ScriptRequest& request, ScriptDone done,
+                    ScriptDone on_aborted, ScriptDone on_failed) override;
     void pump() override;
     bool has_pending() const override { return !pending_.empty(); }
 
@@ -357,13 +383,19 @@ public:
 
 struct ProgressSnapshot {
     int coin = 0;
-    int lp = 3;
-    int initial_lp = 3;
-    // BCS_PlayerProgressSubsystem MaxLP (+0x248).  The host mirror default
-    // follows the legacy lp=initial_lp=3 default; AddBattleXP applies the
-    // recovered DT_PlayerLevelStatus LP column as the new MaxLP on level-up
-    // (docs/gameplay/scoring_recovered.md H3/H5).
-    int max_lp = 3;
+    // Recovered BCS_PlayerProgressSubsystem ctor 0x144d11460 @0x144d11683:
+    //   mov qword ptr [rbx+0x244], rdi  => LP (+0x244) = MaxLP (+0x248) = 0
+    //   mov qword ptr [rbx+0x24c], 1    => level (+0x24c) = 1, XP (+0x250) = 0
+    // ApplyLevelRow 0x144e05e50 copies DT_PlayerLevelStatus row.LP raw into
+    // +0x248 (MaxLP) and +0x244 (LP): row 1 LP=0 (bands 1-2:0, 3-5:1, 6-9:2,
+    // 10-20:3).  The earlier host lp=initial_lp=max_lp=3 default was a
+    // clean-room placeholder (par03 residual).  AddBattleXP applies the row LP
+    // on level-up (docs/gameplay/scoring_recovered.md H3/H5); reset/new-game
+    // recompute the level from XP and apply the row LP via ApplyLevelRow.
+    // Evidence: analysis/gameplay/p16_agent10_lp_start_evidence.json
+    // (B_LP_START resolved statically; live capture B_RUNTIME_CAPTURE pending).
+    int lp = 0;
+    int max_lp = 0;
     int total_xp = 0;
     int player_level = 1;
     // BCS_PlayerProgressSubsystem current game level (1-based, DT_GameLevel
@@ -442,6 +474,8 @@ public:
     int continue_count() const { return continue_count_; }
 
 private:
+    void reset_recovered_progress_baseline();
+
     ProgressSnapshot snapshot_;
     scoring::recovered::BattleXpResult last_battle_xp_;
     int save_count_ = 0;
@@ -456,16 +490,22 @@ public:
     virtual ~PresentationService() = default;
     virtual void show_widget(std::string_view widget) = 0;
     virtual void hide_widget(std::string_view widget) = 0;
-    // fix12 agent-4: decoded BP_ChobiCommand_HideCoinUI_C enumerates
-    // WB_MainGame_C, guards Array_IsNotEmpty and calls the widget's local
-    // virtual Out Coin UI(), not a generic widget hide. Keep it a distinct
-    // sink call so the host implements WB_MainGame_C::Out Coin UI() exactly.
+    // Decoded HideCoinUI sink: BP_ChobiCommand_HideCoinUI_C enumerates
+    // WB_MainGame_C actors and calls the WB_MainGame "Out Coin UI" function
+    // (ubergraph pc15 -> WB_Coin.End()). Unlike hide_widget("WB_MainGame")
+    // this ends the coin widget only, not the whole main HUD.
     virtual void out_coin_ui(std::string_view widget) = 0;
     virtual void set_text(std::string_view target, std::string_view value) = 0;
     virtual void play_audio(std::string_view cue) = 0;
     virtual void play_sequence(std::string_view sequence) = 0;
     virtual void set_camera_mode(std::string_view mode) = 0;
     virtual void start_camera_fade(double seconds) = 0;
+    // Decoded BCS_ChobiCommand_SetBGMVolume Volume value (story_bundle.json
+    // cs_battle_gameover export 3: 0.3, Duration 0.3). Optional adapter hook:
+    // the event router's RuntimeAudioService already carries the same state on
+    // the playthrough path; the default keeps third-party PresentationService
+    // wrappers source-compatible.
+    virtual void set_bgm_volume(double volume) { (void)volume; }
     virtual void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) = 0;
     virtual void update_coin_display(int old_coin, int new_coin) = 0;
     virtual void set_draw_cards(int count) = 0;
@@ -486,6 +526,7 @@ public:
     void play_sequence(std::string_view sequence) override;
     void set_camera_mode(std::string_view mode) override;
     void start_camera_fade(double seconds) override;
+    void set_bgm_volume(double volume) override;
     void show_choice_dialog(const scoring::ChoiceDialogModel& dialog) override;
     void update_coin_display(int old_coin, int new_coin) override;
     void set_draw_cards(int count) override;
@@ -625,6 +666,24 @@ struct SessionTraceEntry {
     std::string detail;
 };
 
+// One decoded ending-command effect replayed against the session services.
+// Events that follow a decoded wait (CBS_Command_Wait / WaitScriptTime /
+// WaitMovieTime or a WaitNext/WaitConfirm/... UI barrier) are queued with a
+// due time on the state-machine clock instead of firing in the same call
+// (fix12 F7 cross-review: CS_Battle_GameOver ShowEnding -> FadeIn(0.5) ->
+// SetBGMVolume(0.3) -> Wait(2.0) -> WaitNext -> HideEnding(0.3)).
+struct PendingScriptEffect {
+    double due_seconds = 0.0;
+    std::string kind;
+    int ending_id = 0;
+    std::string heading_key;
+    std::string name_key;
+    std::string voice_key;
+    double duration = 0.0;
+    bool has_volume = false;
+    double volume = 0.0;
+};
+
 struct SessionContext {
     // Services.
     std::shared_ptr<ScriptRunner> scripts;
@@ -663,6 +722,11 @@ struct SessionContext {
     // false -> Bust @6168 -> @6909 MarkFamWon() @4349 -> RunScriptAsync @4546
     // -> PopExecutionFlow @4962 (no WB_CoinFlip on the Bust path).
     bool b_is_recover_coin_flip = false;
+    // F2 recover-CoinFlip path (b_is_recover_coin_flip == true):
+    // WB_CoinFlipResult IsFront = RandomBool() @6919 drawn from ctx.rng unless
+    // a host test fixes the outcome here.
+    bool recover_coin_flip_result = false;
+    bool recover_coin_flip_fix_result = false;
     bool b_is_event_scene = false;
     int fam_rule_gauge = 0;
     int fam_rule_gauge_max = 3; // reference threshold used by bar::advance_fam_rule_gauge
@@ -748,7 +812,31 @@ struct SessionContext {
     std::string last_bust_outcome = "None";
     std::string last_bust_transition;
     int last_ending_id = kNoEndingId;
+    // fix12 F7 (agent-60): GA_MainGameState_Ending_01 sets WB_Ending_Kari
+    // Message from localized text key D7C4F3C04187C6B2839848BE2A35306E
+    // (p15_agent34_ending_closure.json message_source_string); Ending_02 is a
+    // CDO-only package (Q2) and keeps the formatted ID fallback.
     std::string ending_message;
+    std::string ending_message_key;
+    // WB_Ending_Kari Construct formats 'Ending ID {ID}' (key
+    // A277EB524F4944BE08AEC28EB59328A1) into TextBlock_EndingID after running
+    // CS_Battle_GameOver.
+    std::string ending_id_text;
+    // Decoded StoryScriptRunner execution replay cursor: every recorded
+    // execution is applied once to the session services (fix12 F7 ending
+    // command effects). Non-decoded ScriptRunner doubles are a no-op.
+    const ScriptRunner* applied_script_runner = nullptr;
+    std::size_t applied_script_executions = 0;
+    bool applying_script_effects = false;
+    // State-machine clock (seconds) at the latest state/event/update point;
+    // decoded wait effects are scheduled against this timeline.
+    double current_seconds = 0.0;
+    // Ending_02 is a CDO-only package (2 exports, no functions, Q2): its
+    // inherited family hypothesis still records the sync CS_Battle_GameOver
+    // call, but Ending_01's decoded ending effects (AchieveEnding(1),
+    // WB_Ending END_HEADING_BAD, HideEnding) must not be applied to id 2.
+    bool suppress_decoded_ending_script_effects = false;
+    std::vector<PendingScriptEffect> pending_script_effects;
     int last_coin_delta = 0;
     int last_xp_granted = 0;
     bool challenge_choice_only = false;
@@ -764,6 +852,26 @@ struct SessionContext {
     bool retry_continue_flag_1b7 = false;  // byte [+0x1b7] -> "From=Continue?"
     bool retry_block_flag_1d4 = false;     // byte [+0x1d4] -> ""
     bool retry_block_flag_1b5 = false;     // byte [+0x1b5] -> ""
+    // fix12 agent-6: recovered retry-save state machine shared with
+    // StoryScriptRunner (retry_save_state.h). RetryFrom*OnRetry commands set
+    // the subsystem bytes while `engaged` is true; the default policy and the
+    // GameOver Retry handler then read/update this state and project +0x1b7/
+    // +0x1d4/+0x1b5 into the mirrors above. While not engaged the mirrors
+    // remain the direct host policy inputs (existing tests/adapters).
+    std::shared_ptr<RetrySaveState> retry_state;
+    // F5: WB_GameOver IsLevelUpOnly flag (native byte +0x328 low byte, p07 U16
+    // 0x144e65e60; ShowGrowthScreen clears it, ShowLevelUp sets it). On
+    // Finish Update entry 4367 -> Delay(0.2) @4400 -> entry 1650: true ->
+    // NotifyGrowthFinished @1684 with NO WB_Choise/choice UI; false ->
+    // ShowChoiseUI @1695.
+    bool growth_is_level_up_only = false;
+    // F5 host seam: the port's growth simulation is synchronous, so the
+    // original SkipButton-available window (ResetSkip @1082/SetSkipAvailable
+    // (true) @1114 -> OnFinishUpdate @4367) would have zero length. When
+    // true, GameOverState pauses after start-update/bind/AsyncSaveData/skip
+    // enable and completes OnFinishUpdate on the next state update tick or
+    // immediately via session_events::kGameOverSkipGrowth (SkipToEnd).
+    bool growth_pause_after_start = false;
     bool has_miser_soul = false;
     int overkill_excess = 0;
     int battle_alcohol_score = 0;
@@ -780,18 +888,15 @@ struct SessionContext {
     // T18/T19: CoinFlip RandResult 1..6; FixResult.Front forces 6.
     int coin_flip_rand_result = 6;
     bool coin_flip_fix_result_front = false;
-    // F2 recover-CoinFlip path (b_is_recover_coin_flip == true):
-    // WB_CoinFlipResult IsFront = RandomBool() @6919 drawn from ctx.rng unless
-    // a host test fixes the outcome here.
-    bool recover_coin_flip_result = false;
-    bool recover_coin_flip_fix_result = false;
-    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> WB_CoinFlip Result
-    // (OnFinish_37D1): RandomBool() -> CoinFlipResult; true -> T25
-    // Turn.End/ChoiseSkillItem, false -> T24
-    // SearchModeSubsystem::Start(false,false). By default the host draws from
-    // ctx.rng (deterministic SplitMix64) and stores the outcome here; set
-    // bust_coin_flip_fix_result=true with bust_coin_flip_result=<value> to
-    // inject a recovered/deterministic input (host tests).
+    // T23/T24/T25: BustPlayer LP!=0 -> CS_Battle_Lose -> Start CoinFlip
+    // (WB_CoinFlip) -> kCoinFlipPressed -> Result (RandomBool + WaitDelay
+    // 2.0 s) -> OnFinish_37D1. By default the host draws from ctx.rng
+    // (deterministic SplitMix64) at Result time and stores the outcome here;
+    // set bust_coin_flip_fix_result=true with bust_coin_flip_result=<value>
+    // to inject a recovered/deterministic input (host tests). OnFinish true
+    // -> Shuffle(false)/glass Restart/Turn.End/ChoiseSkillItem (T25); false
+    // -> Bust() re-reads GetLP: 0 -> GameOver (T23, DoOnce), else
+    // SearchModeSubsystem::Start(false,false) (T24).
     bool bust_coin_flip_result = false;
     bool bust_coin_flip_fix_result = false;
     // G09: Level=Conv_BoolToInt(FinishedOpening) on the Start grant.
@@ -805,11 +910,31 @@ struct SessionContext {
     void record(std::string_view action, std::string_view state, std::uint64_t tick,
                 std::string detail = {});
     void record_active(std::string_view action, std::uint64_t tick, std::string detail = {});
-    // on_complete = OnCompleted continuation; on_aborted = OnAborted /
-    // OnFailed continuation (empty => same as on_complete). args carries the
-    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()).
+    // on_complete = OnCompleted continuation; on_aborted = OnAborted
+    // continuation; on_failed = OnFailed continuation. args carries the
+    // decoded CBS_ScriptArgs (e.g. RemainLife=GetLP()). When on_failed is
+    // empty a runner-reported failure falls back to on_aborted (legacy
+    // 2-callback behaviour); when both are empty the runner calls on_complete.
     void run_script(std::string_view script_id, bool async, ScriptDone on_complete = {},
-                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {});
+                    const ScriptRunArgs& args = {}, ScriptDone on_aborted = {},
+                    ScriptDone on_failed = {});
+    // Consumes decoded StoryScriptRunner executions not yet applied (one pass
+    // per ScriptExecution) and routes the recovered ending commands to the
+    // session services (evidence: story_bundle.json CS_Battle_GameOver):
+    //   achieve_ending -> progress->achieve_ending(ending_id)
+    //   show_ending    -> show_widget WB_Ending + Heading/Name text keys +
+    //                     Voice audio cue (name-convention hypothesis)
+    //   hide_ending    -> hide_widget WB_Ending
+    //   fade_in/out    -> presentation->start_camera_fade(duration)
+    //   set_bgm_volume -> presentation->set_bgm_volume(volume)
+    // Only applies to StoryScriptRunner (MemoryScriptRunner/RecordingRunner
+    // stand-ins emit no decoded events); consumed-index tracking makes it
+    // idempotent across synchronous callbacks, pump() and nested run_script.
+    // Events after a decoded wait are queued on the state-machine clock
+    // (current_seconds) and flushed by apply_script_effects_due() from
+    // state updates, events and MainGameSession::pump().
+    void apply_script_execution_effects();
+    void apply_script_effects_due();
 
     const bar::RulesCatalog& rules_catalog() const;
     const scoring::ScoringCatalog& scoring_catalog() const;

@@ -763,12 +763,14 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
     if (story_library) {
       std::shared_ptr<const dg::story::ScriptLibrary> library(
           story_library.get(), [](const dg::story::ScriptLibrary*) {});
-      // P03-C wiring: the runner must evaluate decoded BCS_ChobiCondition_*
-      // predicates over the same RuntimeState the on_overkill_evaluated
-      // handler updates (runtime_gameplay->apply_battle_overkill writes
-      // battle.fam_overkill into story_state). Without this option the runner
-      // allocates a private default state and CS_Battle_Win If@25 /
-      // CS_EVENT_010_00 If@7 always see FamOverkill=false.
+      // P03-C / W1 wiring (agent-51, cross-reviewed by agent-57): the runner
+      // must evaluate decoded BCS_ChobiCondition_* predicates over the same
+      // RuntimeState the on_overkill_evaluated handler updates
+      // (runtime_gameplay->apply_battle_overkill writes battle.fam_overkill
+      // into story_state). Without this option the runner allocates a private
+      // default state and the BCS_ChobiCondition_FamOverkill Then branches
+      // (CS_Battle_Win If_0 export 235 / If_9 export 237, CS_EVENT_010_00 If_1
+      // export 55) always see FamOverkill=false on launch_gameplay.
       dg::gameplay::session::StoryScriptRunner::Options runner_options;
       runner_options.condition_state = story_state;
       auto script_runner =
@@ -780,15 +782,26 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
           static_cast<int>(script_runner->executions().size());
       int faults = 0;
       long long commands = 0;
+      int show_overkill_commands = 0;
       for (const dg::gameplay::session::ScriptExecution& execution :
            script_runner->executions()) {
         commands += static_cast<long long>(execution.executed_commands);
         if (!execution.found || !execution.finished || execution.faulted) {
           ++faults;
         }
+        for (const dg::story::OutputEvent& event : execution.events) {
+          // Mapped handlers emit their own kind (show_overkill_bonus), so
+          // match the decoded class like ScriptExecution::class_count does.
+          if (event.export_index >= 0 &&
+              event.command_class == "BCS_ChobiCommand_ShowOverkillBonus") {
+            ++show_overkill_commands;
+          }
+        }
       }
       status.gameplay_script_commands = commands;
       status.gameplay_script_faults = faults;
+      status.gameplay_script_show_overkill_bonus_commands =
+          show_overkill_commands;
       // fix12 R2-3: route the decoded OutputEvents recorded by every
       // execution through the EventRouter so the bound RuntimeDialogue/
       // Audio/Presentation/Gameplay/SaveService apply them over RuntimeState
@@ -800,7 +813,16 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_script_events = routed.events_dispatched;
         status.gameplay_script_events_routed = routed.routed_events;
         status.gameplay_script_events_unrouted = routed.unrouted_events;
-        status.gameplay_endings_recorded = routed.count_kind("achieve_ending");
+        // Record deduplicated newly achieved endings from RuntimeSaveService
+        // (repeated achieve_ending ids / ids already in the loaded save are
+        // not counted again; routed.count_kind("achieve_ending") is the raw
+        // dispatched event count).
+        const dg::event_runtime::RuntimeSaveService* runtime_save =
+            event_router->runtime_save();
+        status.gameplay_endings_recorded =
+            runtime_save != nullptr
+                ? runtime_save->new_endings_recorded()
+                : routed.count_kind("achieve_ending");
         status.gameplay_ending_shows = routed.count_kind("show_ending");
         status.gameplay_ending_hides = routed.count_kind("hide_ending");
         status.gameplay_bgm_plays = routed.count_kind("play_bgm");
@@ -808,6 +830,25 @@ bool RuntimeEngine::Impl::launch_gameplay(std::string* error) {
         status.gameplay_se_plays = routed.count_kind("play_se");
         status.gameplay_dialogue_events = routed.count_category("dialogue");
         status.gameplay_wait_events = routed.count_category("wait");
+        // fix12 helper agent-12: expose the routed decoded result-command
+        // bar-board state (TiltBoard 0x144d74c60/0x144e428b0/0x144e42f40,
+        // RemoveAllGlasses 0x144d6d3d0) applied over RuntimeState.board.
+        const dg::event_runtime::RuntimeBoardState& board = story_state->board;
+        status.gameplay_board_tilt_commands = board.tilt_commands;
+        status.gameplay_board_tilt_baseline_saves = board.baseline_saves;
+        status.gameplay_board_tilt_reset_commands = board.reset_commands;
+        status.gameplay_board_tilt_resets_applied = board.resets_applied;
+        status.gameplay_board_tilt_reset_noops = board.reset_noops;
+        status.gameplay_board_baseline_saved = board.baseline_saved;
+        status.gameplay_board_tilted = board.tilted;
+        status.gameplay_remove_all_glasses_commands =
+            board.remove_all_glasses_commands;
+        status.gameplay_board_show_commands = board.show_board_commands;
+        status.gameplay_board_hide_commands = board.hide_board_commands;
+        status.gameplay_board_visibility_known = board.visibility_known;
+        status.gameplay_board_visible = board.visible;
+        status.gameplay_board_last_show_speed = board.last_show_board_speed;
+        status.gameplay_board_last_hide_speed = board.last_hide_board_speed;
       }
     } else {
       round = dg::gameplay::session::run_full_round_scenario(

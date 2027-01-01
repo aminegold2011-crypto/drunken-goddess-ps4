@@ -107,8 +107,8 @@ def make_valid_trace():
     summary = {
         "type": "summary", "result": "ok", "tick": 2673, "final_screen": "load",
         "counters": {
-            "session_entries": 576, "session_ticks": 32,
-            "session_trace_hash": "4f1f61627e6647aa",
+            "session_entries": 597, "session_ticks": 153,
+            "session_trace_hash": "a6ce4727d645f155",
             "result_status_rows": 4, "result_bound": 41,
         },
     }

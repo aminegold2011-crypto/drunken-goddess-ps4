@@ -1,0 +1,81 @@
+{
+  "a24_unified_commit": "d228ccf6",
+  "base_round1_commit": "25eabc44",
+  "branch": "agent-36/help-fix12",
+  "files_sha256": {
+    "tests/parity/test_fix12_agent36_p16_corpus_anchors.py": {
+      "bytes": 5094,
+      "sha256": "7b5ef577a32c3b0fe4d80ab123dcc9aaf8983de917e26195477501b4757e74a4"
+    },
+    "tests/parity/test_p16_agent38_gates.py": {
+      "bytes": 13697,
+      "sha256": "555dfda19c22815948d9ad5312418d50467ef3db726276d52b4392d215c41bc3"
+    },
+    "tests/parity/test_p16_agent38_host.py": {
+      "bytes": 19208,
+      "sha256": "c610b31b510d7160e988eb758b76c7819b7e0fc792e4d6e0d5558979590de743"
+    },
+    "tests/parity/test_p16_agent38_parity.py": {
+      "bytes": 29154,
+      "sha256": "87dfc9a2a5edb9b24a697f89c025ec62beca554bcb86795d80c1da2b841a6750"
+    },
+    "tools/parity/fix12_agent36_p16_corpus_anchors.py": {
+      "bytes": 16462,
+      "sha256": "02022228369c11418023ccdf676bf5730d96b2c114c02b15523b41d1eab7c499"
+    },
+    "tools/parity/p16_agent38_emit.py": {
+      "bytes": 72297,
+      "sha256": "d27041a22589efb8b22f2e550dd5a9aeeafd85c8e0d9becbfb603d1181bb86bd"
+    },
+    "tools/parity/p16_agent38_goldens/p16_agent38_fam_flow.jsonl": {
+      "bytes": 11299,
+      "sha256": "159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d"
+    },
+    "tools/parity/p16_agent38_goldens/p16_agent38_scoring_flow.jsonl": {
+      "bytes": 19664,
+      "sha256": "2db2e45eeb224c1a56d0d40fcacfb6cd28d0d735d8ed1e1eec2df98d337c1652"
+    },
+    "tools/parity/p16_agent38_goldens/p16_agent38_search_flow.jsonl": {
+      "bytes": 10755,
+      "sha256": "71312167b44dfd45a33416897b4fa473622d4196afb14cae76272be414a8f892"
+    },
+    "tools/parity/p16_agent38_host.cpp": {
+      "bytes": 89224,
+      "sha256": "98a09af40a4cd7238dd4faf1751554c2e9002f5b140e2cbe3a8d2833da20b599"
+    },
+    "tools/parity/p16_agent38_manifest.json": {
+      "bytes": 3200,
+      "sha256": "15fc96119375f5d5e25481e8096702153a78d0ed97e0d711e4fe9e5ca2810d5d"
+    }
+  },
+  "owner_early_head_checked": "c73d1677",
+  "schema": "fix12-agent36-p16-r2/v1",
+  "unified_slice": {
+    "corpus_source": "agent-36/a29 port: required_wins=10, failure-path exercise (75 search records)",
+    "host_fidelity_fixes_from_a24": [
+      "has_skip_options distinguishes absent skip_options key (p06 default) from present-but-empty map (native GetSkipCost 0x144e0a690 returns -1)",
+      "advance_challenge_rounds(const ChallengeData*) nullptr maps to no_data gate first",
+      "cost gate uses raw compare lookup != cost_arg; negative cost rejected later as negative_cost (0x144e13637)"
+    ],
+    "new_tests_from_a24": "tests/parity/test_p16_agent38_gates.py (26-case gate table against p06 oracle + original-exe addresses)"
+  },
+  "verification": {
+    "a24_d228ccf6_independent": {
+      "anchor_tool_on_a24_tree": "a36_anchors_on_a24_d228ccf6.json present (status pass)",
+      "gate": "PARITY GATE PASS manifest sha256 15fc9611... entries 3/3",
+      "tests": "29 tests OK (parity+gates+anchors+host, 54.301s; anchors tool copied read-only into worktree)"
+    },
+    "a36_branch_after_unification": {
+      "anchor_tool": "status pass, 7/7 original-exe anchors, model_checks pass, corpus_checks pass",
+      "full_parity_suite": "340 tests OK (skipped=4) (100.649s)",
+      "host_tests": "7 tests OK (45.589s)",
+      "p16_core_tests": "22 tests OK (parity 11 + gates 5 + anchors 6)"
+    },
+    "blocked": "synthetic corpus is not an original runtime capture; PS4 console execution not run; live-original capture BLOCKED",
+    "owner_c73d1677_early_head": {
+      "conclusion": "owner early head does not yet include the p16 Agent-38 corpus/host fix; integrate p16 slice from agent-36 (this branch) or agent-24 d228ccf6",
+      "p16_parity": "11 tests, 3 failures (KeyError: 'coins' in build_search_flow; old manifest pins 0a69921f.../4e11974a...)",
+      "test_p16_agent52_generated_data_literals": "20 tests OK (7 .inc files present)"
+    }
+  }
+}

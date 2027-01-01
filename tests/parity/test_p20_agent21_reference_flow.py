@@ -237,13 +237,13 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
         self.assertEqual(
             metrics["bar_round"],
             {
-                "entries": 576,
-                "ticks": 32,
+                "entries": 597,
+                "ticks": 153,
                 "visited_states": 15,
-                "trace_hash": "4f1f61627e6647aa",
+                "trace_hash": "a6ce4727d645f155",
             },
         )
-        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 576)
+        self.assertEqual(metrics["driver_stage_events"]["bar_round_steps"], 597)
         self.assertEqual(
             metrics["search"],
             {
@@ -318,12 +318,12 @@ class ReferenceFlowIntegrationTests(unittest.TestCase):
             self.assertEqual(record["result"], "ok")
             self.assertEqual(record["sha256"], sha)
             self.assertEqual(record["size"], size)
-        # Local ticks change with the bar_round step stream: 576 session rows
-        # on the fix12 F1/F2 union (a50 polarity + a30 bIsRecoverCoinFlip
-        # default-path gate + a4 out_coin_ui sink, vs 568 on e2019bb3+a22 and
-        # 577 on a50 alone), so save/load are +8 ticks vs the 597/599 pin.
-        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 605)
-        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 607)
+        # Local ticks +8 vs the previous 618/620 pins: the fix12 F1/F2 union
+        # adds 8 bar_round step rows over the a57+a13+a60+a18 tree (589 -> 597
+        # entries, 153 ticks; fix12c LP residual keeps the same row count and
+        # refreshes the trace hash to a6ce4727d645f155).
+        self.assertEqual(saves[0]["tick"], metrics["tick_offset"] + 626)
+        self.assertEqual(loads[0]["tick"], metrics["tick_offset"] + 628)
         self.one_event("save.slot_created", slot=2, coins=550, owned_key_items="KEY_SILVER")
         self.one_event("load.slot_verified", slot=2, usable=1, equal=1, coins=550)
         self.one_event("save.slot_created", slot=2, play_time_seconds=1234)

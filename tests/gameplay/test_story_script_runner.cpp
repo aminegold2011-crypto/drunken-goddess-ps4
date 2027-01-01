@@ -5,6 +5,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "dg/story/script.hpp"
@@ -99,7 +100,12 @@ struct SessionRig {
     }
 
     SessionContext& ctx() { return *session.context(); }
-    void step() { machine.step(1.0 / 60.0); }
+    void step(int count = 1) {
+        for (int i = 0; i < count; ++i) {
+            machine.step(1.0 / 60.0);
+        }
+    }
+    void push(dg::core::EventType type) { (void)machine.events().push(type); }
 };
 
 }  // namespace
@@ -341,6 +347,16 @@ DG_TEST(fix12_bust_player_story_runner_args_and_t25) {
     rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
     rig.step();
 
+    // Start CoinFlip shows WB_CoinFlip and waits for OnPressed (the asset has
+    // no local caller of Start CoinFlip @3275).
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+    DG_CHECK(trace_has(rig.ctx(), "coin_flip_start", "BustPlayer", "StartCoinFlip@3275"));
+    DG_CHECK(trace_has(rig.ctx(), "end_ability", "BustPlayer", "K2_EndAbility@368"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
+    rig.machine.events().push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed_Event -> Result (RandomBool -> IsFront + WaitDelay 2.0)
+    rig.step(120); // WaitDelay(2.0) @3466 -> OnFinish_37D1 -> T25
+
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("ChoiseSkillItem"));
     DG_CHECK_EQ(ctx.last_bust_transition, std::string("T25"));
@@ -350,9 +366,13 @@ DG_TEST(fix12_bust_player_story_runner_args_and_t25) {
     DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer",
                        "WB_CoinFlip -> OnPressed_Event -> WB_CoinFlipResult IsFront=true source=fixed"));
     DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000 IsFront=true"));
+    DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer",
+                       "OnFinish_37D1@4114 RemoveFromParent(WB_CoinFlipResult)"));
+    DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@3260"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
 
     DG_CHECK(runner->has_call("CS_Battle_Lose"));
     DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
@@ -444,6 +464,98 @@ DG_TEST(fix12_bust_player_t23_waits_for_on_completed_and_on_aborted) {
     }
 }
 
+DG_TEST(fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed) {
+    // a54 callback table for GA_MainGameState_BustPlayer:
+    //   8DE (LP==0, CS_EVENT_020_00): OnCompleted@305 / OnAborted@61 ->
+    //       GameOver@100 + K2_EndAbility@290; OnFailed@41 is a NO-OP.
+    //   6F6C (LP!=0, CS_Battle_Lose): OnCompleted@403 / OnFailed@349 ->
+    //       K2_EndAbility@368; OnAborted@383 is a NO-OP.
+    // A runner-reported failure (missing, faulted or unfinished script) must
+    // reach OnFailed only, never OnCompleted or OnAborted.
+    auto empty_library = std::make_shared<const story::ScriptLibrary>();
+    {
+        // 8DE OnFailed_8DE @41 no-op: a failed CS_EVENT_020_00 must NOT
+        // transition to GameOver (T23) or emit K2_EndAbility@290.
+        auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(0);
+        rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer", "CS_EVENT_020_00 async"));
+        DG_CHECK(trace_has(ctx, "script_failed", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!trace_has(ctx, "script_completed", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "BustPlayer", "CS_EVENT_020_00"));
+        DG_CHECK(!has_transition(ctx, "T23"));
+        DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@290"));
+        DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+        DG_CHECK(ctx.active_state == StateIndex::BustPlayer);
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+        DG_CHECK(runner->has_call("CS_EVENT_020_00"));
+    }
+    {
+        // 6F6C OnFailed_6F6C @349 -> K2_EndAbility @368: a failed
+        // CS_Battle_Lose must still emit the end-ability row that the old
+        // on_aborted=no-op routing silently dropped.
+        auto runner = std::make_shared<StoryScriptRunner>(empty_library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(2);
+        rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+        rig.step();
+        const SessionContext& ctx = rig.ctx();
+        DG_CHECK(trace_has(ctx, "script", "BustPlayer",
+                           "CS_Battle_Lose async RemainLife=2"));
+        DG_CHECK(trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+        DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+        DG_CHECK(!trace_has(ctx, "script_aborted", "BustPlayer", "CS_Battle_Lose"));
+        DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@290"));
+        DG_CHECK_EQ(ctx.running_scripts, 0);
+        DG_CHECK_EQ(runner->aborted().size(), static_cast<std::size_t>(1));
+    }
+    {
+        // 6F6C OnAborted_6F6C @383 is a no-op: aborting a pending
+        // CS_Battle_Lose must not emit K2_EndAbility@368 / script_failed,
+        // while OnCompleted (pump) does emit it.
+        const auto library = bundle_library();
+        DG_CHECK(library != nullptr);
+        if (library == nullptr) {
+            return;
+        }
+        StoryScriptRunner::Options options;
+        options.defer_async_callbacks = true;
+        {
+            auto runner = std::make_shared<StoryScriptRunner>(library, options);
+            SessionRig rig(runner);
+            rig.progress->set_lp(2);
+            rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK_EQ(runner->pending_count(), static_cast<std::size_t>(1));
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            runner->abort_pending();
+            DG_CHECK(trace_has(ctx, "script_aborted", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(!trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            DG_CHECK_EQ(ctx.running_scripts, 0);
+        }
+        {
+            auto runner = std::make_shared<StoryScriptRunner>(library, options);
+            SessionRig rig(runner);
+            rig.progress->set_lp(2);
+            rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
+            rig.step();
+            const SessionContext& ctx = rig.ctx();
+            DG_CHECK(!trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            rig.session.pump(rig.machine);
+            DG_CHECK(trace_has(ctx, "script_completed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK(trace_has(ctx, "end_ability", "BustPlayer", "K2_EndAbility@368"));
+            DG_CHECK(!trace_has(ctx, "script_failed", "BustPlayer", "CS_Battle_Lose"));
+            DG_CHECK_EQ(ctx.running_scripts, 0);
+        }
+    }
+}
+
 DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     const auto library = bundle_library();
     DG_CHECK(library != nullptr);
@@ -464,12 +576,18 @@ DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
         MainGameSession session(std::move(deps));
         session.enter_state(machine, StateIndex::BustPlayer);
         machine.step(1.0 / 60.0);
+        machine.events().push(session_events::kCoinFlipPressed);
+        machine.step(1.0 / 60.0); // OnPressed -> Result draws RandomBool @3285
+        for (int i = 0; i < 120; ++i) {
+            machine.step(1.0 / 60.0); // WaitDelay(2.0) -> OnFinish_37D1
+        }
         const SessionContext& ctx = *session.context();
         t24 = has_transition(ctx, "T24");
         t25 = has_transition(ctx, "T25");
         DG_CHECK(!ctx.bust_coin_flip_fix_result);
         DG_CHECK(ctx.bust_coin_flip_result == t25);
         DG_CHECK(trace_has(ctx, "wait_delay", "BustPlayer", "WaitDelay=2.000000"));
+        DG_CHECK(trace_has(ctx, "coin_flip_finish", "BustPlayer", "OnFinish_37D1@4114"));
     };
     bool t24a = false, t25a = false, t24b = false, t25b = false;
     run_once(7, t24a, t25a);
@@ -490,15 +608,22 @@ DG_TEST(fix12_bust_player_rng_coin_flip_deterministic_and_overridable) {
     rig.step();
     rig.session.enter_state(rig.machine, StateIndex::BustPlayer);
     rig.step();
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("BustPlayer"));
+    rig.machine.events().push(session_events::kCoinFlipPressed);
+    rig.step(); // OnPressed -> Result IsFront=false
+    rig.step(120); // WaitDelay(2.0) -> OnFinish -> Bust @3906 -> T24
     const SessionContext& ctx = rig.ctx();
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("PlayDrinkToBoard"));
     DG_CHECK(has_transition(ctx, "T24"));
     DG_CHECK(trace_has(ctx, "bust_coin_flip_result", "BustPlayer",
                        "CoinFlipResult=false"));
     DG_CHECK(trace_has(ctx, "coin_flip_ui", "BustPlayer", "source=fixed"));
+    DG_CHECK(trace_has(ctx, "lp_check", "BustPlayer",
+                       "Bust@3734 GetLP=2 EqualEqual_IntInt(0)=false"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlip"));
     DG_CHECK(rig.presentation->has("show_widget", "WB_CoinFlipResult"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_CoinFlipResult"));
 }
 
 DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
@@ -510,9 +635,11 @@ DG_TEST(fix12_full_round_scenario_executes_decoded_scripts_via_story_runner) {
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult with_runner = run_full_round_scenario(20261229, runner);
     const ScenarioResult memory_runner = run_full_round_scenario(20261229);
-    DG_CHECK_EQ(with_runner.ticks, 32ULL);
-    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(576));
-    DG_CHECK_EQ(with_runner.trace_hash, std::string("4f1f61627e6647aa"));
+    DG_CHECK_EQ(with_runner.ticks, 153ULL);
+    DG_CHECK_EQ(with_runner.trace.size(), static_cast<std::size_t>(597));
+    // 597 entries after the a57/a60/a18 union + fix12c LP residual
+    // (fresh-subsystem GameOver reset row lp=0; ctor 0x144d11460 LP=MaxLP=0).
+    DG_CHECK_EQ(with_runner.trace_hash, std::string("a6ce4727d645f155"));
     DG_CHECK(with_runner.trace_text == memory_runner.trace_text);
     // The decoded runner does not alter the observed session trace, while the
     // 56 dispatched session scripts really execute through ScriptVm. fix12 F2
@@ -915,4 +1042,356 @@ DG_TEST(fix12_story_runner_unfinished_script_aborts_t23) {
     }
     DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("GameOver"));
     DG_CHECK_EQ(transition_count(rig.ctx(), "T23"), 1);
+}
+
+DG_TEST(fix12_f7_ending_flow_decoded_script_effects_applied_once) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_ending(rig.machine, 1);
+    rig.step();
+    const SessionContext& ctx = rig.ctx();
+
+    // Ending_01 stays the active state; CS_Battle_GameOver runs sync once.
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_01"));
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
+    if (!runner->calls().empty()) {
+        DG_CHECK_EQ(runner->calls().back().script, std::string("CS_Battle_GameOver"));
+        DG_CHECK(!runner->calls().back().async);
+    }
+    const ScriptExecution* execution = runner->last_execution("CS_Battle_GameOver");
+    DG_CHECK(execution != nullptr);
+    if (execution != nullptr) {
+        DG_CHECK(execution->finished);
+        DG_CHECK(!execution->faulted);
+        DG_CHECK_EQ(execution->event_count("achieve_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("show_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("hide_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("fade_in"), 1);
+    }
+
+    // Decoded execution effects reached the session services end-to-end:
+    // AchieveEnding(1) (deduped with the explicit WB_Ending_Kari call),
+    // ShowEnding (WB_Ending + Heading/Name text keys + Voice key audio),
+    // FadeIn(0.5), SetBGMVolume(0.3), then after Wait(2.0) + WaitNext
+    // HideEnding (WB_Ending) on the state-machine clock, plus the direct
+    // WB_GameOver widget.
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
+    }
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    auto presentation_index = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) -> int {
+        const auto& events = service.events();
+        for (std::size_t i = 0; i < events.size(); ++i) {
+            if (events[i].kind == kind && events[i].detail == detail) {
+                return static_cast<int>(i);
+            }
+        }
+        return -1;
+    };
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    DG_CHECK(rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(rig.presentation->has("bgm_volume", "0.30"));
+    DG_CHECK(rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    // HideEnding is behind Wait(2.0) + WaitNext: not fired on the entry tick.
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+    const int show_ending_index =
+        presentation_index(*rig.presentation, "show_widget", "WB_Ending");
+    const int fade_index =
+        presentation_index(*rig.presentation, "camera_fade", "0.50");
+    const int bgm_index =
+        presentation_index(*rig.presentation, "bgm_volume", "0.30");
+    DG_CHECK(show_ending_index >= 0);
+    DG_CHECK(show_ending_index < fade_index);
+    DG_CHECK(fade_index < bgm_index);
+
+    // No GameOver state transition / second execution on later ticks or pump:
+    // the execution replay cursor must not re-apply immediate effects.
+    DG_CHECK(!has_transition(ctx, "T28"));
+    DG_CHECK(!trace_has(ctx, "transition", "Ending_01", "to=GameOver"));
+    rig.step(119); // 120 ticks total = 2.00 s: Wait(2.0) done, WaitNext pending.
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
+    rig.step(7); // 127 ticks total = 2.1167 s: Wait(2.0) + WaitNext step 0.1 s.
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    const int hide_ending_index =
+        presentation_index(*rig.presentation, "hide_widget", "WB_Ending");
+    DG_CHECK(show_ending_index < hide_ending_index);
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_01"));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    rig.session.pump(rig.machine);
+    rig.step(5);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_GameOver"), 1);
+}
+
+DG_TEST(fix12_f7_ending_02_story_runner_matches_memory_runner) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_ending(rig.machine, 2);
+    rig.step();
+    const SessionContext& ctx = rig.ctx();
+
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_02"));
+    DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+    // The inherited-family sync CS_Battle_GameOver call is recorded once...
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
+    if (!runner->calls().empty()) {
+        DG_CHECK_EQ(runner->calls().back().script, std::string("CS_Battle_GameOver"));
+        DG_CHECK(!runner->calls().back().async);
+    }
+    const ScriptExecution* execution = runner->last_execution("CS_Battle_GameOver");
+    DG_CHECK(execution != nullptr);
+    if (execution != nullptr) {
+        DG_CHECK(execution->finished);
+        DG_CHECK(!execution->faulted);
+        DG_CHECK_EQ(execution->event_count("achieve_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("show_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("hide_ending"), 1);
+        DG_CHECK_EQ(execution->event_count("set_bgm_volume"), 1);
+    }
+
+    // ... but its decoded Ending_01 effects (achieve_ending(1), END_HEADING_BAD
+    // WB_Ending overlay/voice, FadeIn(0.5), SetBGMVolume(0.3), HideEnding) are
+    // not applied to Ending_02 (CDO-only, Q2). StoryScriptRunner matches
+    // MemoryScriptRunner: achieved=[2], no defeat-ending overlay/voice.
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 2);
+    }
+    DG_CHECK(trace_has(ctx, "achieve_ending", "Ending_02", "ending_id=2"));
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending_Kari"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending_Kari.EndingID=2"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending_Kari.Message=Ending ID 2"));
+    DG_CHECK(rig.presentation->has("set_text",
+                                   "WB_Ending_Kari.TextBlock_EndingID=Ending ID 2"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK(rig.presentation->has("hide_widget", "WB_Ending_Kari"));
+    // Exact matches: has() is substring-based and "WB_Ending" also matches
+    // "WB_Ending_Kari", so count the full detail strings instead.
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    DG_CHECK(!rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
+    DG_CHECK(!rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    DG_CHECK(!rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(!rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(!rig.presentation->has("bgm_volume", "0.30"));
+
+    // No deferred Ending_01 effect leaks in on later ticks or pump.
+    rig.step(130);
+    rig.session.pump(rig.machine);
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("Ending_02"));
+    DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 2);
+    }
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    DG_CHECK(!rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(!rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(!rig.presentation->has("bgm_volume", "0.30"));
+}
+
+DG_TEST(fix12_f7_gameover_state_decoded_ending_effects_use_clock) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    SessionRig rig(runner);
+    rig.session.enter_state(rig.machine, StateIndex::GameOver);
+    rig.step();
+
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("GameOver"));
+    DG_CHECK_EQ(runner->calls().size(), static_cast<std::size_t>(1));
+    if (!runner->calls().empty()) {
+        DG_CHECK_EQ(runner->calls().back().script, std::string("CS_Battle_GameOver"));
+        DG_CHECK(runner->calls().back().async);
+    }
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+    if (!rig.progress->achieved_endings().empty()) {
+        DG_CHECK_EQ(rig.progress->achieved_endings()[0], 1);
+    }
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    // Immediate decoded effects at GameOver entry: ShowEnding + FadeIn(0.5) +
+    // SetBGMVolume(0.3) + WB_GameOver completion block. HideEnding is behind
+    // Wait(2.0) + WaitNext and must not fire on the same tick.
+    DG_CHECK(rig.presentation->has("show_widget", "WB_Ending"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Heading=END_HEADING_BAD"));
+    DG_CHECK(rig.presentation->has("set_text", "WB_Ending.Name=END_000"));
+    DG_CHECK(rig.presentation->has("audio", "END_000_VOICE"));
+    DG_CHECK(rig.presentation->has("camera_fade", "0.50"));
+    DG_CHECK(rig.presentation->has("bgm_volume", "0.30"));
+    DG_CHECK(rig.presentation->has("show_widget", "WB_GameOver"));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+
+    rig.step(119); // 120 ticks total = 2.0 s: Wait(2.0) done, WaitNext pending.
+    DG_CHECK_EQ(std::string(rig.machine.top_name()), std::string("GameOver"));
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+    rig.step(7); // 127 ticks total = 2.1167 s.
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "audio", "END_000_VOICE"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "camera_fade", "0.50"), 1);
+    DG_CHECK_EQ(presentation_count(*rig.presentation, "bgm_volume", "0.30"), 1);
+    DG_CHECK_EQ(runner->executions().size(), static_cast<std::size_t>(1));
+    DG_CHECK_EQ(rig.progress->achieved_endings().size(), static_cast<std::size_t>(1));
+}
+
+// fix12d helper agent-50: WB_GameOver On Retry/On Title navigation unloads the
+// ending level (OpenLevelBySoftObjectPtr LV_Sandbox_MainGame / Boot) and
+// destroys WB_Ending/WB_GameOver. The decoded CS_Battle_GameOver HideEnding is
+// queued behind Wait(2.0)+WaitNext (~2.1167 s on the state-machine clock); it
+// must be dropped by the navigation instead of firing later in the next run
+// that reuses the same MainGameSession/SessionContext.
+DG_TEST(fix12d_f7_retry_title_clears_pending_ending_effects) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto presentation_count = [](const MemoryPresentationService& service,
+                                 std::string_view kind,
+                                 std::string_view detail) {
+        int count = 0;
+        for (const MemoryPresentationService::Event& event : service.events()) {
+            if (event.kind == kind && event.detail == detail) {
+                ++count;
+            }
+        }
+        return count;
+    };
+    struct Case {
+        const char* name;
+        int ending_id;
+        dg::core::EventType nav;
+        bool retry;
+    };
+    const Case cases[] = {
+        {"Ending_01 Retry", 1, session_events::kGameOverRetry, true},
+        {"Ending_01 Title", 1, session_events::kGameOverTitle, false},
+        {"Ending_02 Retry", 2, session_events::kGameOverRetry, true},
+        {"GameOver Retry", -1, session_events::kGameOverRetry, true},
+        {"GameOver Title", -1, session_events::kGameOverTitle, false},
+    };
+    for (const Case& c : cases) {
+        auto runner = std::make_shared<StoryScriptRunner>(library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(1);
+        if (c.ending_id >= 0) {
+            rig.session.enter_ending(rig.machine, c.ending_id);
+        } else {
+            rig.session.enter_state(rig.machine, StateIndex::GameOver);
+        }
+        rig.step();
+        // Showing WB_Ending + the pending decoded HideEnding exist only for
+        // Ending_01 and GameOverState (Ending_02 suppresses Ending_01's
+        // decoded commands; see fix12_f7_ending_02_story_runner_matches_memory_runner).
+        const int shown_ending =
+            presentation_count(*rig.presentation, "show_widget", "WB_Ending");
+        DG_CHECK_EQ(shown_ending, c.ending_id == 2 ? 0 : 1);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        rig.push(c.nav);
+        rig.step();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        DG_CHECK(rig.ctx().level_exited);
+        DG_CHECK_EQ(rig.progress->reset_count(), c.retry ? 1 : 0);
+        // fix12d preview on fix12 head >=522ffa49 (a48 LP residual): reset
+        // recomputes LP from saved XP/level (XP 0 -> level 1 -> row LP=0)
+        // instead of restoring the old initial_lp=3; Title leaves LP as set.
+        DG_CHECK_EQ(rig.progress->get_lp(), c.retry ? 0 : 1);
+        // Next run reuses the same MainGameSession/SessionContext after the
+        // navigation request; no stale HideEnding may fire in the new run.
+        rig.session.enter_state(rig.machine, StateIndex::Start);
+        rig.step(140);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"),
+                    shown_ending);
+        DG_CHECK(rig.machine.depth() >= static_cast<std::size_t>(1));
+    }
+    {
+        // After Retry clears the old timeline, a later ending still schedules
+        // and executes its own HideEnding on the state-machine clock.
+        auto runner = std::make_shared<StoryScriptRunner>(library);
+        SessionRig rig(runner);
+        rig.progress->set_lp(1);
+        rig.session.enter_ending(rig.machine, 1);
+        rig.step();
+        rig.push(session_events::kGameOverRetry);
+        rig.step();
+        DG_CHECK_EQ(rig.machine.depth(), static_cast<std::size_t>(0));
+        rig.session.enter_state(rig.machine, StateIndex::Start);
+        rig.step(140);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        rig.session.enter_ending(rig.machine, 1);
+        rig.step();
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "show_widget", "WB_Ending"), 2);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 0);
+        rig.step(130);
+        DG_CHECK_EQ(presentation_count(*rig.presentation, "hide_widget", "WB_Ending"), 1);
+    }
 }

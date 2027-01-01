@@ -122,7 +122,11 @@ DG_TEST(fix12_bridge_routes_gameover_ending_events_to_runtime_state) {
     DG_CHECK_EQ(state.presentation.ending_image_path,
                 std::string("/Game/Bacchus/Art/UI/Ending/Thumbnail/"
                             "T_ENDING_000.T_ENDING_000"));
+    // fix12 helper agent-49 round 4: ShowEnding FadeSeconds (0.3) stays in
+    // ending_fade_seconds; HideEnding's decoded FadeSeconds (0.3) is stored
+    // separately in ending_hide_fade_seconds and never overwrites the show fade.
     DG_CHECK_NEAR(state.presentation.ending_fade_seconds, 0.3, 1e-6);
+    DG_CHECK_NEAR(state.presentation.ending_hide_fade_seconds, 0.3, 1e-6);
     DG_CHECK_NEAR(state.presentation.ending_keep_back_seconds, 0.2, 1e-6);
     DG_CHECK_EQ(state.presentation.fade_ins, 1);
     DG_CHECK(!state.presentation.faded_out);
@@ -234,7 +238,9 @@ DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
-    DG_CHECK(round.ticks == 32ULL);
+    // a13 fix12 BustPlayer F3/F4: the recovered Start CoinFlip -> OnPressed ->
+    // WaitDelay(2.0) chain advances the deterministic round from 32 to 153.
+    DG_CHECK(round.ticks == 153ULL);
     DG_CHECK(!runner->executions().empty());
 
     int execution_events = 0;
@@ -296,6 +302,54 @@ DG_TEST(fix12_bridge_routes_full_round_scenario_events) {
     DG_CHECK_EQ(state.dialogue.dialogue_lines,
                 summary.count_kind("dialogue"));
     DG_CHECK_EQ(state.dialogue.wait_events, summary.count_category("wait"));
+}
+
+// fix12 helper agent-49 (R2-3 residual from agent-20 review): the full-round
+// decoded script flow achieves ending 1 exactly once (CS_Battle_GameOver), so
+// the deduplicated RuntimeSaveService record counter equals 1. A repeated
+// achieve_ending(1) event is still dispatched and counted as a raw event but
+// adds no new save entry and does not increment new_endings_recorded().
+DG_TEST(fix12_bridge_full_round_endings_recorded_is_deduplicated) {
+    const auto library = bundle_library();
+    DG_CHECK(library != nullptr);
+    if (library == nullptr) {
+        return;
+    }
+    auto runner = std::make_shared<StoryScriptRunner>(library);
+    const ScenarioResult round = run_full_round_scenario(20261229, runner);
+    // Tick-count / trace-hash pins belong to the full-round session tests; on
+    // the fix12d base the recovered F3/F4 BustPlayer coin-flip chain makes the
+    // scenario 153 ticks (was 32 on the earlier bf31797d base where r4 was
+    // written). Keep this dedup test tick-agnostic.
+    DG_CHECK(round.ticks > 0ULL);
+    const gsearch::Catalog& catalog = gsearch::default_catalog();
+    er::RuntimeState state = er::make_runtime_state(&catalog);
+    er::EventRouter router;
+    router.bind_runtime_services(state, &catalog);
+    const StoryEventRouteSummary summary =
+        route_script_events(runner->executions(), router);
+    const er::RuntimeSaveService* save = router.runtime_save();
+    DG_CHECK(save != nullptr);
+    if (save == nullptr) {
+        return;
+    }
+    DG_CHECK(summary.count_kind("achieve_ending") >= 1);
+    DG_CHECK_EQ(save->count_kind("achieve_ending"),
+                summary.count_kind("achieve_ending"));
+    DG_CHECK_EQ(save->new_endings_recorded(), 1);
+    DG_CHECK(contains(state.profile.achieved_ending_ids, "1"));
+    const std::size_t achieved_before = state.profile.achieved_ending_ids.size();
+    const std::size_t search_before = state.search.endings_achieved.size();
+
+    story::OutputEvent duplicate;
+    duplicate.kind = "achieve_ending";
+    duplicate.payload.set("ending_id", 1);
+    DG_CHECK(router.dispatch(duplicate) == er::RouteCategory::Save);
+    DG_CHECK_EQ(save->count_kind("achieve_ending"),
+                summary.count_kind("achieve_ending") + 1);
+    DG_CHECK_EQ(save->new_endings_recorded(), 1);
+    DG_CHECK_EQ(state.profile.achieved_ending_ids.size(), achieved_before);
+    DG_CHECK_EQ(state.search.endings_achieved.size(), search_before);
 }
 
 // Decoded BCS_ChobiCommand_Dialogue payload carrying a string-table key and
