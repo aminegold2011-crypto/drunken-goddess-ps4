@@ -332,6 +332,27 @@ def main():
     for ts, prog, tid, agent, hp in newest_helper.values():
         helpers_by_task.setdefault(tid, set()).add(agent)
 
+    # Latest helper ref per (agent, task), including done rows, for split-row status.
+    latest_helper_for_task = {}
+    for name, ts, hp in helper_items:
+        if "/agent-" not in name:
+            continue
+        tid, agent_s = name.rsplit("/agent-", 1)
+        tid = tid.strip("/")
+        try:
+            agent = int(agent_s)
+        except ValueError:
+            continue
+        key = (agent, tid)
+        prev = latest_helper_for_task.get(key)
+        if prev is None or ts >= prev[0]:
+            latest_helper_for_task[key] = (ts, hp or {})
+
+    # Big-team split metadata lives on the parent board task (p93/p95).
+    big_team_tasks = [
+        t for t in tasks if isinstance(t.get("big_team"), dict)
+    ]
+
     # Assign agents to their current role.
     agent_task = {}
     for tid, p in owners.items():
@@ -341,6 +362,7 @@ def main():
         for a in agents:
             if a not in agent_task:
                 agent_task[a] = (tid, {"agent": a, "progress": 0}, "helper")
+    idle = sorted(a for a in active_nums if a not in agent_task)
 
     remaining = [t for t in tasks if t["id"] not in done_ids]
     dg_tasks = sorted(
@@ -373,13 +395,22 @@ def main():
         f"Progress: {len(done_ids)}/{len(tasks)} done · "
         f"Wave 5 {w5_done}/{w5_total} · Taming {tam_done}/{tam_total}"
     )
-    lines.append(
-        f"Active: {len(owners)} tasks ("
-        f"{sum(1 for t in dg_tasks if t['id'] in owners)} DG, "
-        f"{sum(1 for t in tam_tasks if t['id'] in owners)} Taming)"
-        f" · {helper_total} helpers"
-        f" · {len(unclaimed)} unclaimed"
-    )
+    if big_team_tasks:
+        big_rows = sum(len(t.get("big_team", {}).get("subtasks", [])) for t in big_team_tasks)
+        big_squads = sum(len(t.get("big_team", {}).get("squads", [])) for t in big_team_tasks)
+        lines.append(
+            f"Big team: {len(big_team_tasks)} parent DG tasks split into {big_rows} subtask rows across {big_squads} squads"
+            f" · {helper_total} active subtask agents + {len(owners)} owners"
+            f" · {len(idle)} idle runners · {len(unclaimed)} unclaimed board tasks"
+        )
+    else:
+        lines.append(
+            f"Active: {len(owners)} tasks ("
+            f"{sum(1 for t in dg_tasks if t['id'] in owners)} DG, "
+            f"{sum(1 for t in tam_tasks if t['id'] in owners)} Taming)"
+            f" · {helper_total} helpers"
+            f" · {len(unclaimed)} unclaimed"
+        )
     lines.append(
         f"Runners: {total_runners}/{total_agents} active — "
         + " · ".join(
@@ -412,8 +443,8 @@ def main():
             prog = short_progress(p.get("progress", 0))
             h = sorted(helpers_by_task.get(tid, set()))
             helper_s = (
-                f" +{len(h)} helper" if len(h) == 1
-                else f" +{len(h)} helpers" if h else ""
+                f" +{len(h)} subtask agent" if len(h) == 1
+                else f" +{len(h)} subtask agents" if h else ""
             )
             runner_warn = ""
             if isinstance(owner, int) and owner not in active_nums:
@@ -422,7 +453,72 @@ def main():
             suffix = f" — {note}" if note else ""
             lines.append(f"  {tid:<5} {prog:>3}%  agent-{owner}{helper_s}{runner_warn}{suffix}")
 
-    render_tasks("DG active", dg_tasks)
+    def subtask_status(tid, sub):
+        agent = sub.get("agent")
+        if sub.get("reserved"):
+            return "reserved test RDP"
+        if sub.get("superseded_by"):
+            return f"rotated→{sub['superseded_by']}"
+        if not isinstance(agent, int):
+            return "unassigned"
+        rec = latest_helper_for_task.get((agent, tid))
+        if rec is None:
+            return "no ref"
+        hp = rec[1] or {}
+        if hp.get("status") == "done":
+            return "done"
+        prog = short_progress(hp.get("progress", 0))
+        if hp.get("progress") is not None:
+            return f"{prog}%" if agent in active_nums else f"{prog}% runner-off"
+        return "active" if agent in active_nums else "runner-off"
+
+    def wrap_entries(prefix, entries, width=150):
+        out = []
+        cur = prefix
+        for entry in entries:
+            piece = entry if cur == prefix else " · " + entry
+            if cur != prefix and len(cur) + len(piece) > width:
+                out.append(cur)
+                cur = prefix + entry
+            else:
+                cur += piece
+        if cur.strip():
+            out.append(cur)
+        return out
+
+    def render_big_team():
+        if not big_team_tasks:
+            return
+        lines.append("")
+        lines.append("DG big team (split subtask rows):")
+        for t in sorted(big_team_tasks, key=lambda x: str(x["id"])):
+            tid = t["id"]
+            bt = t.get("big_team", {})
+            p = owners.get(tid, {})
+            owner = p.get("agent", bt.get("owner", "?"))
+            prog = short_progress(p.get("progress", 0))
+            subs = bt.get("subtasks", [])
+            sqs = bt.get("squads", [])
+            squad_txt = ", ".join(f"{sq['id']} {sq['name']} (lead a{sq['lead']})" for sq in sqs)
+            lines.append(
+                f"  {tid} {prog:>3}%  owner agent-{owner} · {len(subs)} subtask rows · {squad_txt}"
+            )
+            for sq in sqs:
+                entries = []
+                for sub in subs:
+                    if sub.get("squad") != sq.get("id"):
+                        continue
+                    entries.append(f"a{sub.get('agent')} {sub.get('row')} {subtask_status(tid, sub)}")
+                if entries:
+                    lines.append(f"    Squad {sq['id']} (lead a{sq['lead']}) {sq['name']}:")
+                    lines.extend(wrap_entries("      ", entries))
+            extra_subs = [sub for sub in subs if sub.get("squad") not in {sq.get("id") for sq in sqs}]
+            if extra_subs:
+                entries = [f"a{sub.get('agent')} {sub.get('row')} {subtask_status(tid, sub)}" for sub in extra_subs]
+                lines.extend(wrap_entries(f"    Unassigned squad rows: ", entries))
+
+    render_tasks("DG parent tasks", dg_tasks)
+    render_big_team()
     if tam_tasks:
         lines.append("")
         render_tasks("Taming active", tam_tasks)
@@ -438,9 +534,8 @@ def main():
             n = len(helpers_by_task[tid])
             parts.append(f"{tid} {n}")
         lines.append("")
-        lines.append(f"Helpers: {' · '.join(parts)} ({helper_total} total)")
+        lines.append(f"Subtask agents by parent: {' · '.join(parts)} ({helper_total} total)")
 
-    idle = sorted(a for a in active_nums if a not in agent_task)
     offline = sorted(
         a for rng in AGENT_RANGES.values() for a in rng if a not in active_nums
     )
@@ -455,7 +550,7 @@ def main():
     if unclaimed:
         attention.append("Unclaimed: " + ", ".join(sorted(unclaimed)))
     if stale_helper_refs:
-        attention.append(f"Stale helper refs (runner off): {stale_helper_refs}")
+        attention.append(f"Stale subtask refs (runner off): {stale_helper_refs}")
     if idle:
         groups = []
         for name in ("fleet1", "fleet2", "canonical"):
