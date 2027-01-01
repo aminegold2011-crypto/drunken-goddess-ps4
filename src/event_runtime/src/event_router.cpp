@@ -349,6 +349,36 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
+  } else if (event.kind == "tilt_board") {
+    // BCS_ChobiCommand_TiltBoard Execute 0x144d74c60: cmd byte +0x98 (Reset)
+    // chooses actor effect 0x144e42f40 (Reset=true) or 0x144e428b0
+    // (Reset=false). The VM only serializes the payload key when the decoded
+    // export carries the property (TiltBoard_0 has no Reset property and uses
+    // the ctor default 0), so an absent key is Reset=false.
+    RuntimeBoardState& board = state_.board;
+    const bool reset = payload_bool(payload, "reset", false);
+    if (reset) {
+      board.reset_commands += 1;
+      if (board.baseline_saved) {
+        // 0x144e42f40: restore the saved transform and clear the word at
+        // actor+0x6ac (+0x6ac saved flag and +0x6ad tilted flag).
+        board.baseline_saved = false;
+        board.tilted = false;
+        board.resets_applied += 1;
+      } else {
+        // 0x144e42f40 returns immediately when actor+0x6ac == 0.
+        board.reset_noops += 1;
+      }
+    } else {
+      board.tilt_commands += 1;
+      if (!board.baseline_saved) {
+        // 0x144e428b0 saves the baseline transform only once per tilt
+        // lifecycle (+0x6ac 0 -> 1); repeated tilts keep the first baseline.
+        board.baseline_saved = true;
+        board.baseline_saves += 1;
+      }
+      board.tilted = true;  // +0x6ad = 1
+    }
   }
 }
 
@@ -454,6 +484,12 @@ void RuntimeGameplayService::on_gameplay_event(
     state_.battle.after_retry = false;
     state_.battle.fam_overkill = false;
     state_.battle.fam_retreat_on_win = false;
+  } else if (event.kind == "remove_all_glasses") {
+    // BCS_ChobiCommand_RemoveAllGlasses Execute 0x144d6d3d0 resolves the
+    // board glass container ([ctx+0x1e8]+0x310/+0x318) and destroys every
+    // valid entry through 0x144dc6a40, emptying the live array. RuntimeState
+    // has no glass list; record the executed clear command.
+    state_.board.remove_all_glasses_commands += 1;
   }
   // Remaining typed gameplay/level/glass/flow events are presentation,
   // location, camera/board preview or sub-level requests without a persistent

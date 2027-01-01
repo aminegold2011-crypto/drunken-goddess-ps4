@@ -232,6 +232,37 @@ int main() {
   CHECK_EQ(status.gameplay_overkill_evaluations, std::uint64_t(6));
   CHECK_EQ(status.gameplay_overkill_true_count, std::uint64_t(1));
   CHECK(!status.gameplay_fam_overkill);
+  // fix12 helper agent-12: decoded result-script bar-board state applied from
+  // routed tilt_board (TiltBoard 0x144d74c60 -> 0x144e428b0/0x144e42f40) and
+  // remove_all_glasses (0x144d6d3d0) events. Full-round invariants of the
+  // original state machine: Reset=true with no saved baseline is a no-op,
+  // Reset=false saves the baseline once then tilts, Reset=true restores and
+  // clears both flags, so baseline_saved == tilted and each saved baseline is
+  // either still active or restored by a Reset=true.
+  CHECK(status.gameplay_board_tilt_reset_commands >= 1);
+  CHECK_EQ(status.gameplay_board_tilt_resets_applied +
+               status.gameplay_board_tilt_reset_noops,
+           status.gameplay_board_tilt_reset_commands);
+  CHECK_EQ(status.gameplay_board_baseline_saved,
+           status.gameplay_board_tilted);
+  CHECK_EQ(status.gameplay_board_tilt_baseline_saves,
+           status.gameplay_board_tilt_resets_applied +
+               (status.gameplay_board_baseline_saved ? 1 : 0));
+  CHECK(status.gameplay_board_tilt_baseline_saves <=
+        status.gameplay_board_tilt_commands);
+  CHECK(status.gameplay_remove_all_glasses_commands >= 1);
+  std::printf(
+      "runtime engine board state: tilt_cmds=%d baseline_saves=%d "
+      "reset_cmds=%d restored=%d noops=%d baseline_saved=%d tilted=%d "
+      "remove_all_glasses=%d\n",
+      status.gameplay_board_tilt_commands,
+      status.gameplay_board_tilt_baseline_saves,
+      status.gameplay_board_tilt_reset_commands,
+      status.gameplay_board_tilt_resets_applied,
+      status.gameplay_board_tilt_reset_noops,
+      status.gameplay_board_baseline_saved ? 1 : 0,
+      status.gameplay_board_tilted ? 1 : 0,
+      status.gameplay_remove_all_glasses_commands);
   CHECK(status.search_started);
   CHECK_STR(status.search_last_result, std::string("win"));
   CHECK(status.search_events > 0);
