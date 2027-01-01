@@ -1,0 +1,60 @@
+{
+ "name": "pc_subpose_owner",
+ "targets": [
+  {
+   "path": "Reception/Controllers/PlayerController.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\PlayerController.cs",
+   "override_sha256": "0b91ce4635cb16c5f6e285e3baf61911c7b25225643aebec9f5972e657253696",
+   "baseline_file_sha256": "2823198a18d72e184a36033bbeffd9f9aeda9993e086b52f9b43e0d3a0b16afe",
+   "baseline_file_markers": 135,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 13654,
+   "before_errors": 84,
+   "after_errors": 0,
+   "before_markers": 135,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -84,
+   "markers_delta": -135
+  },
+  {
+   "path": "SubPoseTogglePill.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\SubPoseTogglePill_a44.cs",
+   "override_sha256": "4e263814c45f6180f5c2f88cb95c82721454e42286ba6c3c57aebddae813a92f",
+   "baseline_file_sha256": "fb719415404d009279d8cc7e5d80e803673bb7c584113d1ec5319fe4a6aa58f0",
+   "baseline_file_markers": 112,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 13320,
+   "before_errors": 105,
+   "after_errors": 0,
+   "before_markers": 112,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -105,
+   "markers_delta": -112
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12660,
+   "files_with_errors": 109,
+   "files_zero_error": 279,
+   "files_zero_error_zero_markers": 277
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23249,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
