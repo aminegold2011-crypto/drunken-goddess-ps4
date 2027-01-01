@@ -1,0 +1,428 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Common/WB_Common_SkipButton",
+  "file": "Bacchus/Art/UI/Common/WB_Common_SkipButton.uasset",
+  "asset_name": "WB_Common_SkipButton",
+  "counts": {
+    "exports": 8,
+    "widgets": 3,
+    "widgets_reachable": 3,
+    "slot_exports": 2,
+    "widget_slots": 2,
+    "texts": 1,
+    "animations": 0,
+    "asset_refs": 3,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Common_SkipButton_C",
+    "BCS_SkipButton",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Common_SkipButton_C",
+    "class_export_index": 6,
+    "parent_class": "BCS_SkipButton",
+    "class_hierarchy": [
+      "WB_Common_SkipButton_C",
+      "BCS_SkipButton",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 7,
+    "root_widget_export": "RootSize",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_Common_SkipButton_C",
+    "default_class_object_export_index": 5,
+    "defaults": {
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "RootSize",
+  "widgets": [
+    {
+      "path": "RootSize",
+      "name": "RootSize",
+      "export_index": 2,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 220.0,
+        "HeightOverride": 60.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "RootSize/SkipButton"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootSize/SkipButton",
+      "name": "SkipButton",
+      "export_index": 0,
+      "class": "Button",
+      "class_hierarchy": [
+        "Button",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootSize",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 3,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidgetStyle": {
+          "Normal": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.85,
+                "hex": "D9000000"
+              }
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "bUseBrushTransparency": false
+            }
+          },
+          "Hovered": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.8,
+                "g": 0.05,
+                "b": 0.3,
+                "a": 0.9,
+                "hex": "E6E83F95"
+              }
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "bUseBrushTransparency": false
+            }
+          },
+          "Pressed": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.4,
+                "g": 0.02,
+                "b": 0.15,
+                "a": 0.95,
+                "hex": "F3AA266C"
+              }
+            },
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "bUseBrushTransparency": false
+            }
+          },
+          "Disabled": {
+            "TintColor": {
+              "SpecifiedColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.4,
+                "hex": "66000000"
+              }
+            },
+            "DrawAs": "ESlateBrushDrawType::RoundedBox",
+            "OutlineSettings": {
+              "CornerRadii": {
+                "x": 6.0,
+                "y": 6.0,
+                "z": 6.0,
+                "w": 6.0
+              },
+              "Color": {
+                "SpecifiedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 0.6,
+                  "hex": "99FFFFFF"
+                }
+              },
+              "Width": 2.0,
+              "RoundingType": "ESlateBrushRoundingType::FixedRadius"
+            }
+          },
+          "NormalForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "HoveredForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "PressedForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "DisabledForeground": {
+            "SpecifiedColor": {
+              "r": 1.0,
+              "g": 0.0,
+              "b": 1.0,
+              "a": 1.0,
+              "hex": "FF00FF"
+            },
+            "ColorUseRule": "ESlateColorStylingMode::UseColor_Foreground"
+          },
+          "ClickedSlateSound": {
+            "ResourceObject": {
+              "name": "ClickButton",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+              "kind": "import"
+            }
+          },
+          "HoveredSlateSound": {
+            "ResourceObject": {
+              "name": "FocusButton",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+              "kind": "import"
+            }
+          }
+        },
+        "ClickMethod": "EButtonClickMethod::MouseDown",
+        "IsFocusable": false
+      },
+      "children": [
+        "RootSize/SkipButton/LabelText"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "RootSize/SkipButton/LabelText",
+      "name": "LabelText",
+      "export_index": 4,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "RootSize/SkipButton",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "ButtonSlot_0",
+        "export_index": 1,
+        "class": "ButtonSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "0",
+        "text": "スキップ",
+        "key": "D651668342C85F92565DEB8F88AE0DA8",
+        "namespace": "",
+        "source_string": "スキップ",
+        "localized_string": "スキップ"
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default",
+        "Size": 22.0,
+        "LetterSpacing": 100
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.85,
+            "g": 0.85,
+            "b": 0.85,
+            "a": 1.0,
+            "hex": "EEEEEE"
+          }
+        },
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:RootSize/SkipButton/LabelText.Text",
+      "history_type": "Base",
+      "flags": "0",
+      "text": "スキップ",
+      "key": "D651668342C85F92565DEB8F88AE0DA8",
+      "namespace": "",
+      "source_string": "スキップ",
+      "localized_string": "スキップ"
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "ClickButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/ClickButton.ClickButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/SkipButton.WidgetStyle.ClickedSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "FocusButton",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/FocusButton.FocusButton",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/SkipButton.WidgetStyle.HoveredSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:RootSize/SkipButton/LabelText.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "common_ui",
+    "groups": [
+      "common_ui"
+    ]
+  }
+}
