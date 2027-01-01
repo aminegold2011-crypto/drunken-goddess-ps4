@@ -1,0 +1,16 @@
+0x144e0c370: 4053                     push rbx
+0x144e0c372: 4883ec20                 sub rsp, 0x20
+0x144e0c376: 488bd9                   mov rbx, rcx
+0x144e0c379: e8024367ff               call 0x144480680
+0x144e0c37e: 84c0                     test al, al
+0x144e0c380: 7511                     jne 0x144e0c393
+0x144e0c382: 80bbf003000001           cmp byte ptr [rbx + 0x3f0], 1
+0x144e0c389: 7508                     jne 0x144e0c393
+0x144e0c38b: b001                     mov al, 1
+0x144e0c38d: 4883c420                 add rsp, 0x20
+0x144e0c391: 5b                       pop rbx
+0x144e0c392: c3                       ret 
+0x144e0c393: 32c0                     xor al, al
+0x144e0c395: 4883c420                 add rsp, 0x20
+0x144e0c399: 5b                       pop rbx
+0x144e0c39a: c3                       ret 

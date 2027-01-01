@@ -487,103 +487,110 @@
 {"data":{"seq":357,"state":"BustBartender"},"detail":"FAM_WIN","name":"achievement_stat","tick":2590,"type":"event"}
 {"data":{"seq":358,"state":"BustBartender"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2590,"type":"event"}
 {"data":{"seq":359,"state":"BustBartender"},"detail":"Near","name":"camera_mode","tick":2590,"type":"event"}
-{"data":{"seq":360,"state":"BustBartender"},"detail":"CS_EVENT_010_00 async","name":"script","tick":2590,"type":"event"}
+{"data":{"seq":360,"state":"BustBartender"},"detail":"MarkFamWon=true fam_won=true (bHasWonAgainstFam @0x1b8)","name":"mark_fam_won","tick":2590,"type":"event"}
+{"data":{"seq":361,"state":"BustBartender"},"detail":"MarkFamWon=true -> CS_EVENT_010_00 (SwitchValue @4546)","name":"script_select","tick":2590,"type":"event"}
+{"data":{"seq":362,"state":"BustBartender"},"detail":"CS_EVENT_010_00 async","name":"script","tick":2590,"type":"event"}
 {"action":"one_shot","channel":"me","cue":"me/me002","loop":false,"tick":2590,"type":"audio","volume":1}
 {"action":"play","channel":"bgm","cue":"bgm/bgm130","loop":true,"tick":2590,"type":"audio"}
-{"data":{"seq":361,"state":"BustBartender"},"detail":"CS_EVENT_010_00","name":"script_completed","tick":2590,"type":"event"}
-{"data":{"seq":362,"state":"BustBartender"},"detail":"CS_Battle_Win sync","name":"script","tick":2590,"type":"event"}
-{"action":"play","channel":"bgm","cue":"bgm/bgm130","loop":true,"tick":2590,"type":"audio"}
-{"data":{"seq":363,"state":"BustBartender"},"detail":"CS_Battle_Win","name":"script_completed","tick":2590,"type":"event"}
-{"data":{"seq":364,"state":"BustBartender"},"detail":"base=800 coins=1600 resolved=true unresolved=","name":"victory_coin","tick":2590,"type":"event"}
-{"data":{"seq":365,"state":"BustBartender"},"detail":"amount=1600 coin=0->1600","name":"add_coin","tick":2590,"type":"event"}
+{"data":{"seq":363,"state":"BustBartender"},"detail":"CS_EVENT_010_00","name":"script_completed","tick":2590,"type":"event"}
+{"data":{"seq":364,"state":"BustBartender"},"detail":"ShowOverkillBonus","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":365,"state":"BustBartender"},"detail":"AddCoinBattleWin PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":366,"state":"BustBartender"},"detail":"base=800 coins=1600 resolved=true unresolved=","name":"victory_coin","tick":2590,"type":"event"}
+{"data":{"seq":367,"state":"BustBartender"},"detail":"amount=1600 coin=0->1600","name":"add_coin","tick":2590,"type":"event"}
 {"delta":1600,"reason":"bust_bartender_victory_coin","target":"coins","tick":2590,"type":"score","value":1600}
-{"data":{"seq":366,"state":"BustBartender"},"detail":"fam_won=true","name":"mark_fam_won","tick":2590,"type":"event"}
-{"data":{"seq":367,"state":"BustBartender"},"detail":"Turn.End","name":"send_event","tick":2590,"type":"event"}
-{"data":{"seq":368,"state":"BustBartender"},"detail":"to=ChoiseSkillItem T26","name":"transition","tick":2590,"type":"event"}
+{"data":{"seq":368,"state":"BustBartender"},"detail":"HideCoinUI","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":369,"state":"BustBartender"},"detail":"HideOverkillBonus","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":370,"state":"BustBartender"},"detail":"ShowLevelUp","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":371,"state":"BustBartender"},"detail":"StartSearchMode win=true","name":"script_command","tick":2590,"type":"event"}
+{"data":{"seq":372,"state":"BustBartender"},"detail":"SearchModeService::start(true, false) <- CS_EVENT_010_00 StartSearchMode","name":"search_mode_start","tick":2590,"type":"event"}
+{"data":{"seq":373,"state":"BustBartender"},"detail":"Delay=3.000000 SkipOffset=1367","name":"wait_delay","tick":2590,"type":"event"}
+{"data":{"seq":374,"state":"BustBartender"},"detail":"WB_MainGame Out Coin UI -> OnPressedAccept","name":"coin_ui","tick":2590,"type":"event"}
+{"data":{"seq":375,"state":"BustBartender"},"detail":"Turn.End","name":"send_event","tick":2590,"type":"event"}
+{"data":{"seq":376,"state":"BustBartender"},"detail":"to=ChoiseSkillItem T26 after CS_EVENT_010_00 completion (MarkFamWon @4349 -> RunScriptAsync @4546; port result continuation)","name":"transition","tick":2590,"type":"event"}
 {"phase":"enter","raw":"ChoiseSkillItem","screen":"bar_round","tick":2590,"type":"state"}
-{"data":{"seq":370,"state":"ChoiseSkillItem"},"detail":"SelectSkillCard","name":"setup_skill_item_options","tick":2590,"type":"event"}
-{"data":{"seq":371,"state":"ChoiseSkillItem"},"detail":"TotalTP==0 -> SetTotalTP=1 Start","name":"start_select_skill_item","tick":2590,"type":"event"}
-{"data":{"seq":372,"state":"ChoiseSkillItem"},"detail":"SkillItem.Hovered|SkillItem.Selected","name":"wait","tick":2590,"type":"event"}
-{"data":{"seq":373,"state":"ChoiseSkillItem"},"detail":"skill=1","name":"hover_skill_item","tick":2591,"type":"event"}
-{"data":{"seq":374,"state":"ChoiseSkillItem"},"detail":"skill=1","name":"select_skill_item","tick":2592,"type":"event"}
-{"data":{"seq":375,"state":"ChoiseSkillItem"},"detail":"skill=1 ActiveSkills=true","name":"activate_skill","tick":2592,"type":"event"}
-{"data":{"seq":376,"state":"ChoiseSkillItem"},"detail":"to=SuggestChangeRules T14 K[124] loop_exit","name":"transition","tick":2592,"type":"event"}
+{"data":{"seq":378,"state":"ChoiseSkillItem"},"detail":"SelectSkillCard","name":"setup_skill_item_options","tick":2590,"type":"event"}
+{"data":{"seq":379,"state":"ChoiseSkillItem"},"detail":"TotalTP==0 -> SetTotalTP=1 Start","name":"start_select_skill_item","tick":2590,"type":"event"}
+{"data":{"seq":380,"state":"ChoiseSkillItem"},"detail":"SkillItem.Hovered|SkillItem.Selected","name":"wait","tick":2590,"type":"event"}
+{"data":{"seq":381,"state":"ChoiseSkillItem"},"detail":"skill=1","name":"hover_skill_item","tick":2591,"type":"event"}
+{"data":{"seq":382,"state":"ChoiseSkillItem"},"detail":"skill=1","name":"select_skill_item","tick":2592,"type":"event"}
+{"data":{"seq":383,"state":"ChoiseSkillItem"},"detail":"skill=1 ActiveSkills=true","name":"activate_skill","tick":2592,"type":"event"}
+{"data":{"seq":384,"state":"ChoiseSkillItem"},"detail":"to=SuggestChangeRules T14 K[124] loop_exit","name":"transition","tick":2592,"type":"event"}
 {"phase":"enter","raw":"SuggestChangeRules","screen":"bar_round","tick":2592,"type":"state"}
-{"data":{"seq":378,"state":"SuggestChangeRules"},"detail":"Bacchus.MainGame.State.SuggestChangeRules","name":"tag","tick":2592,"type":"event"}
-{"data":{"seq":379,"state":"SuggestChangeRules"},"detail":"K[9] @234 fast_path","name":"reset_fam_rule_gauge","tick":2592,"type":"event"}
-{"data":{"seq":380,"state":"SuggestChangeRules"},"detail":"to=PlayDrinkToBoard T12","name":"transition","tick":2592,"type":"event"}
+{"data":{"seq":386,"state":"SuggestChangeRules"},"detail":"Bacchus.MainGame.State.SuggestChangeRules","name":"tag","tick":2592,"type":"event"}
+{"data":{"seq":387,"state":"SuggestChangeRules"},"detail":"K[9] @234 fast_path","name":"reset_fam_rule_gauge","tick":2592,"type":"event"}
+{"data":{"seq":388,"state":"SuggestChangeRules"},"detail":"to=PlayDrinkToBoard T12","name":"transition","tick":2592,"type":"event"}
 {"phase":"enter","raw":"PlayDrinkToBoard","screen":"bar_round","tick":2592,"type":"state"}
-{"data":{"seq":382,"state":"PlayDrinkToBoard"},"detail":"Bacchus.MainGame.State.PlayDrinkToBoard","name":"tag","tick":2592,"type":"event"}
-{"data":{"seq":383,"state":"PlayDrinkToBoard"},"detail":"RerollCost=10","name":"variable","tick":2592,"type":"event"}
-{"data":{"seq":384,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Wait_Select sync","name":"script","tick":2592,"type":"event"}
-{"data":{"seq":385,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Wait_Select","name":"script_completed","tick":2592,"type":"event"}
-{"data":{"seq":386,"state":"PlayDrinkToBoard"},"detail":"bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll","name":"wait","tick":2592,"type":"event"}
-{"data":{"seq":387,"state":"PlayDrinkToBoard"},"detail":"Accept","name":"action","tick":2593,"type":"event"}
-{"data":{"seq":388,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Confirm sync","name":"script","tick":2593,"type":"event"}
-{"data":{"seq":389,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Confirm","name":"script_completed","tick":2593,"type":"event"}
-{"data":{"seq":390,"state":"PlayDrinkToBoard"},"detail":"to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true","name":"transition","tick":2593,"type":"event"}
+{"data":{"seq":390,"state":"PlayDrinkToBoard"},"detail":"Bacchus.MainGame.State.PlayDrinkToBoard","name":"tag","tick":2592,"type":"event"}
+{"data":{"seq":391,"state":"PlayDrinkToBoard"},"detail":"RerollCost=10","name":"variable","tick":2592,"type":"event"}
+{"data":{"seq":392,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Wait_Select sync","name":"script","tick":2592,"type":"event"}
+{"data":{"seq":393,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Wait_Select","name":"script_completed","tick":2592,"type":"event"}
+{"data":{"seq":394,"state":"PlayDrinkToBoard"},"detail":"bottle_select Accept=Menu.Confirm Cancel=Menu.Cancel Reroll=Reroll","name":"wait","tick":2592,"type":"event"}
+{"data":{"seq":395,"state":"PlayDrinkToBoard"},"detail":"Accept","name":"action","tick":2593,"type":"event"}
+{"data":{"seq":396,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Confirm sync","name":"script","tick":2593,"type":"event"}
+{"data":{"seq":397,"state":"PlayDrinkToBoard"},"detail":"CS_Battle_Bottle_Confirm","name":"script_completed","tick":2593,"type":"event"}
+{"data":{"seq":398,"state":"PlayDrinkToBoard"},"detail":"to=ShuffleDrinksOnBoard T02 bIsFinished1stCheer=true","name":"transition","tick":2593,"type":"event"}
 {"phase":"enter","raw":"ShuffleDrinksOnBoard","screen":"bar_round","tick":2593,"type":"state"}
-{"data":{"seq":392,"state":"ShuffleDrinksOnBoard"},"detail":"Shuffle.Start","name":"send_event","tick":2593,"type":"event"}
-{"data":{"seq":393,"state":"ShuffleDrinksOnBoard"},"detail":"ok=true pattern=1 glasses=3","name":"setup_drink_deck","tick":2593,"type":"event"}
-{"data":{"seq":394,"state":"ShuffleDrinksOnBoard"},"detail":"Shuffle.End","name":"send_event","tick":2593,"type":"event"}
-{"data":{"seq":395,"state":"ShuffleDrinksOnBoard"},"detail":"LS_GlassShuffle","name":"sequence","tick":2593,"type":"event"}
-{"data":{"seq":396,"state":"ShuffleDrinksOnBoard"},"detail":"GA_MainGameState_SelectTrickCard_C","name":"activate_on_director","tick":2593,"type":"event"}
-{"data":{"seq":397,"state":"ShuffleDrinksOnBoard"},"detail":"to=SelectTrickCard T03","name":"transition","tick":2593,"type":"event"}
+{"data":{"seq":400,"state":"ShuffleDrinksOnBoard"},"detail":"Shuffle.Start","name":"send_event","tick":2593,"type":"event"}
+{"data":{"seq":401,"state":"ShuffleDrinksOnBoard"},"detail":"ok=true pattern=1 glasses=3","name":"setup_drink_deck","tick":2593,"type":"event"}
+{"data":{"seq":402,"state":"ShuffleDrinksOnBoard"},"detail":"Shuffle.End","name":"send_event","tick":2593,"type":"event"}
+{"data":{"seq":403,"state":"ShuffleDrinksOnBoard"},"detail":"LS_GlassShuffle","name":"sequence","tick":2593,"type":"event"}
+{"data":{"seq":404,"state":"ShuffleDrinksOnBoard"},"detail":"GA_MainGameState_SelectTrickCard_C","name":"activate_on_director","tick":2593,"type":"event"}
+{"data":{"seq":405,"state":"ShuffleDrinksOnBoard"},"detail":"to=SelectTrickCard T03","name":"transition","tick":2593,"type":"event"}
 {"phase":"enter","raw":"SelectTrickCard","screen":"bar_round","tick":2593,"type":"state"}
-{"data":{"seq":399,"state":"SelectTrickCard"},"detail":"Bacchus.MainGame.State.SelectTrickCard","name":"tag","tick":2593,"type":"event"}
-{"data":{"seq":400,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Wait_Select sync","name":"script","tick":2593,"type":"event"}
-{"data":{"seq":401,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Wait_Select","name":"script_completed","tick":2593,"type":"event"}
-{"data":{"seq":402,"state":"SelectTrickCard"},"detail":"trick_card_select SkillItem.Selected|Menu.Confirm","name":"wait","tick":2593,"type":"event"}
-{"data":{"seq":403,"state":"SelectTrickCard"},"detail":"skill=1","name":"select_trick_card","tick":2594,"type":"event"}
-{"data":{"seq":404,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Select_End sync","name":"script","tick":2594,"type":"event"}
-{"data":{"seq":405,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Select_End","name":"script_completed","tick":2594,"type":"event"}
-{"data":{"seq":406,"state":"SelectTrickCard"},"detail":"Skill.Movie.End","name":"send_event","tick":2594,"type":"event"}
-{"data":{"seq":407,"state":"SelectTrickCard"},"detail":"to=SelectGlassPlayer T04","name":"transition","tick":2594,"type":"event"}
+{"data":{"seq":407,"state":"SelectTrickCard"},"detail":"Bacchus.MainGame.State.SelectTrickCard","name":"tag","tick":2593,"type":"event"}
+{"data":{"seq":408,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Wait_Select sync","name":"script","tick":2593,"type":"event"}
+{"data":{"seq":409,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Wait_Select","name":"script_completed","tick":2593,"type":"event"}
+{"data":{"seq":410,"state":"SelectTrickCard"},"detail":"trick_card_select SkillItem.Selected|Menu.Confirm","name":"wait","tick":2593,"type":"event"}
+{"data":{"seq":411,"state":"SelectTrickCard"},"detail":"skill=1","name":"select_trick_card","tick":2594,"type":"event"}
+{"data":{"seq":412,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Select_End sync","name":"script","tick":2594,"type":"event"}
+{"data":{"seq":413,"state":"SelectTrickCard"},"detail":"CS_Battle_Trick_Select_End","name":"script_completed","tick":2594,"type":"event"}
+{"data":{"seq":414,"state":"SelectTrickCard"},"detail":"Skill.Movie.End","name":"send_event","tick":2594,"type":"event"}
+{"data":{"seq":415,"state":"SelectTrickCard"},"detail":"to=SelectGlassPlayer T04","name":"transition","tick":2594,"type":"event"}
 {"phase":"enter","raw":"SelectGlassPlayer","screen":"bar_round","tick":2594,"type":"state"}
-{"data":{"seq":409,"state":"SelectGlassPlayer"},"detail":"Bacchus.MainGame.State.PlayerSelectGlass","name":"tag","tick":2594,"type":"event"}
-{"data":{"seq":410,"state":"SelectGlassPlayer"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2594,"type":"event"}
-{"data":{"seq":411,"state":"SelectGlassPlayer"},"detail":"Near","name":"camera_mode","tick":2594,"type":"event"}
-{"data":{"seq":412,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Wait_Select sync","name":"script","tick":2594,"type":"event"}
-{"data":{"seq":413,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Wait_Select","name":"script_completed","tick":2594,"type":"event"}
-{"data":{"seq":414,"state":"SelectGlassPlayer"},"detail":"GA_Fam_WaitPlayerAction","name":"activate_ability","tick":2594,"type":"event"}
-{"data":{"seq":415,"state":"SelectGlassPlayer"},"detail":"Glass.Selected","name":"wait","tick":2594,"type":"event"}
-{"data":{"seq":416,"state":"SelectGlassPlayer"},"detail":"slot=0 drink=40","name":"glass_selected","tick":2595,"type":"event"}
-{"data":{"seq":417,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Selected sync","name":"script","tick":2595,"type":"event"}
-{"data":{"seq":418,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Selected","name":"script_completed","tick":2595,"type":"event"}
-{"data":{"seq":419,"state":"SelectGlassPlayer"},"detail":"Glass.Selected slot=0 drink=40","name":"send_event","tick":2595,"type":"event"}
-{"data":{"seq":420,"state":"SelectGlassPlayer"},"detail":"HasGameplayTag(Twice.Player)@1753=false Skip.Player=false","name":"tag_check","tick":2595,"type":"event"}
-{"data":{"seq":421,"state":"SelectGlassPlayer"},"detail":"to=SelectGlassBartender T05","name":"transition","tick":2595,"type":"event"}
+{"data":{"seq":417,"state":"SelectGlassPlayer"},"detail":"Bacchus.MainGame.State.PlayerSelectGlass","name":"tag","tick":2594,"type":"event"}
+{"data":{"seq":418,"state":"SelectGlassPlayer"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2594,"type":"event"}
+{"data":{"seq":419,"state":"SelectGlassPlayer"},"detail":"Near","name":"camera_mode","tick":2594,"type":"event"}
+{"data":{"seq":420,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Wait_Select sync","name":"script","tick":2594,"type":"event"}
+{"data":{"seq":421,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Wait_Select","name":"script_completed","tick":2594,"type":"event"}
+{"data":{"seq":422,"state":"SelectGlassPlayer"},"detail":"GA_Fam_WaitPlayerAction","name":"activate_ability","tick":2594,"type":"event"}
+{"data":{"seq":423,"state":"SelectGlassPlayer"},"detail":"Glass.Selected","name":"wait","tick":2594,"type":"event"}
+{"data":{"seq":424,"state":"SelectGlassPlayer"},"detail":"slot=0 drink=40","name":"glass_selected","tick":2595,"type":"event"}
+{"data":{"seq":425,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Selected sync","name":"script","tick":2595,"type":"event"}
+{"data":{"seq":426,"state":"SelectGlassPlayer"},"detail":"CS_Battle_Glass_Selected","name":"script_completed","tick":2595,"type":"event"}
+{"data":{"seq":427,"state":"SelectGlassPlayer"},"detail":"Glass.Selected slot=0 drink=40","name":"send_event","tick":2595,"type":"event"}
+{"data":{"seq":428,"state":"SelectGlassPlayer"},"detail":"HasGameplayTag(Twice.Player)@1753=false Skip.Player=false","name":"tag_check","tick":2595,"type":"event"}
+{"data":{"seq":429,"state":"SelectGlassPlayer"},"detail":"to=SelectGlassBartender T05","name":"transition","tick":2595,"type":"event"}
 {"phase":"enter","raw":"SelectGlassBartender","screen":"bar_round","tick":2595,"type":"state"}
-{"data":{"seq":423,"state":"SelectGlassBartender"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2595,"type":"event"}
-{"data":{"seq":424,"state":"SelectGlassBartender"},"detail":"Near","name":"camera_mode","tick":2595,"type":"event"}
-{"data":{"seq":425,"state":"SelectGlassBartender"},"detail":"GA_Fam_SelectGlass","name":"activate_ability","tick":2595,"type":"event"}
-{"data":{"seq":426,"state":"SelectGlassBartender"},"detail":"Glass.Selected.Fam","name":"wait","tick":2595,"type":"event"}
-{"data":{"seq":427,"state":"SelectGlassBartender"},"detail":"slot=1 drink=10","name":"glass_selected_fam","tick":2596,"type":"event"}
-{"data":{"seq":428,"state":"SelectGlassBartender"},"detail":"Glass.Selected.Fam slot=1 drink=10","name":"send_event","tick":2596,"type":"event"}
-{"data":{"seq":429,"state":"SelectGlassBartender"},"detail":"Skip.Player@1975=false IsSelectedByPlayerAndBartender=true","name":"tag_check","tick":2596,"type":"event"}
-{"data":{"seq":430,"state":"SelectGlassBartender"},"detail":"to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true","name":"transition","tick":2596,"type":"event"}
+{"data":{"seq":431,"state":"SelectGlassBartender"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2595,"type":"event"}
+{"data":{"seq":432,"state":"SelectGlassBartender"},"detail":"Near","name":"camera_mode","tick":2595,"type":"event"}
+{"data":{"seq":433,"state":"SelectGlassBartender"},"detail":"GA_Fam_SelectGlass","name":"activate_ability","tick":2595,"type":"event"}
+{"data":{"seq":434,"state":"SelectGlassBartender"},"detail":"Glass.Selected.Fam","name":"wait","tick":2595,"type":"event"}
+{"data":{"seq":435,"state":"SelectGlassBartender"},"detail":"slot=1 drink=10","name":"glass_selected_fam","tick":2596,"type":"event"}
+{"data":{"seq":436,"state":"SelectGlassBartender"},"detail":"Glass.Selected.Fam slot=1 drink=10","name":"send_event","tick":2596,"type":"event"}
+{"data":{"seq":437,"state":"SelectGlassBartender"},"detail":"Skip.Player@1975=false IsSelectedByPlayerAndBartender=true","name":"tag_check","tick":2596,"type":"event"}
+{"data":{"seq":438,"state":"SelectGlassBartender"},"detail":"to=SelectedGlassBoth T07 IsSelectedByPlayerAndBartender=true","name":"transition","tick":2596,"type":"event"}
 {"phase":"enter","raw":"SelectedGlassBoth","screen":"bar_round","tick":2596,"type":"state"}
-{"data":{"seq":432,"state":"SelectedGlassBoth"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2596,"type":"event"}
-{"data":{"seq":433,"state":"SelectedGlassBoth"},"detail":"Near","name":"camera_mode","tick":2596,"type":"event"}
-{"data":{"seq":434,"state":"SelectedGlassBoth"},"detail":"glass_to_center_timeline","name":"choreography","tick":2596,"type":"event"}
-{"data":{"seq":435,"state":"SelectedGlassBoth"},"detail":"0.2 -> OnFinish_1A2F@3213","name":"wait_delay","tick":2596,"type":"event"}
-{"data":{"seq":436,"state":"SelectedGlassBoth"},"detail":"to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)","name":"transition","tick":2596,"type":"event"}
-{"data":{"seq":437,"state":"SelectedGlassBoth"},"detail":"Turn.End (K[12] @219; source unresolved Q3)","name":"wait","tick":2596,"type":"event"}
-{"data":{"seq":438,"state":"SelectedGlassBoth"},"detail":"cheer_launched=true","name":"pause","tick":2596,"type":"event"}
+{"data":{"seq":440,"state":"SelectedGlassBoth"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2596,"type":"event"}
+{"data":{"seq":441,"state":"SelectedGlassBoth"},"detail":"Near","name":"camera_mode","tick":2596,"type":"event"}
+{"data":{"seq":442,"state":"SelectedGlassBoth"},"detail":"glass_to_center_timeline","name":"choreography","tick":2596,"type":"event"}
+{"data":{"seq":443,"state":"SelectedGlassBoth"},"detail":"0.2 -> OnFinish_1A2F@3213","name":"wait_delay","tick":2596,"type":"event"}
+{"data":{"seq":444,"state":"SelectedGlassBoth"},"detail":"to=Cheer T10 (GiveAbilityAndActivateOnceWithEventData)","name":"transition","tick":2596,"type":"event"}
+{"data":{"seq":445,"state":"SelectedGlassBoth"},"detail":"Turn.End (K[12] @219; source unresolved Q3)","name":"wait","tick":2596,"type":"event"}
+{"data":{"seq":446,"state":"SelectedGlassBoth"},"detail":"cheer_launched=true","name":"pause","tick":2596,"type":"event"}
 {"phase":"enter","raw":"Cheer","screen":"bar_round","tick":2596,"type":"state"}
-{"data":{"seq":440,"state":"Cheer"},"detail":"bBlocksGameMenu=true","name":"menu_block","tick":2596,"type":"event"}
-{"data":{"seq":441,"state":"Cheer"},"detail":"CS_Battle_Cheers sync","name":"script","tick":2596,"type":"event"}
-{"data":{"seq":442,"state":"Cheer"},"detail":"CS_Battle_Cheers","name":"script_completed","tick":2596,"type":"event"}
-{"data":{"seq":443,"state":"Cheer"},"detail":"CS_Battle_Judge_Start sync","name":"script","tick":2596,"type":"event"}
-{"data":{"seq":444,"state":"Cheer"},"detail":"CS_Battle_Judge_Start","name":"script_completed","tick":2596,"type":"event"}
-{"data":{"seq":445,"state":"Cheer"},"detail":"actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14","name":"drink","tick":2596,"type":"event"}
-{"data":{"seq":446,"state":"Cheer"},"detail":"actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6","name":"drink","tick":2596,"type":"event"}
-{"data":{"seq":447,"state":"Cheer"},"detail":"player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120","name":"overkill","tick":2596,"type":"event"}
-{"data":{"seq":448,"state":"Cheer"},"detail":"progress=2 trigger_due=false forced_next_turn=false","name":"fam_rule_gauge","tick":2596,"type":"event"}
-{"data":{"seq":449,"state":"Cheer"},"detail":"Glass.ReturnToDeck","name":"send_event","tick":2596,"type":"event"}
-{"data":{"seq":450,"state":"Cheer"},"detail":"Drank","name":"send_event","tick":2596,"type":"event"}
-{"data":{"seq":451,"state":"Cheer"},"detail":"isBustedPlayer=true isBustedBartender=false","name":"busted_select","tick":2596,"type":"event"}
-{"data":{"seq":452,"state":"Cheer"},"detail":"to=BustPlayer T20 (K2Node_Select Busted)","name":"transition","tick":2596,"type":"event"}
+{"data":{"seq":448,"state":"Cheer"},"detail":"bBlocksGameMenu=true","name":"menu_block","tick":2596,"type":"event"}
+{"data":{"seq":449,"state":"Cheer"},"detail":"CS_Battle_Cheers sync","name":"script","tick":2596,"type":"event"}
+{"data":{"seq":450,"state":"Cheer"},"detail":"CS_Battle_Cheers","name":"script_completed","tick":2596,"type":"event"}
+{"data":{"seq":451,"state":"Cheer"},"detail":"CS_Battle_Judge_Start sync","name":"script","tick":2596,"type":"event"}
+{"data":{"seq":452,"state":"Cheer"},"detail":"CS_Battle_Judge_Start","name":"script_completed","tick":2596,"type":"event"}
+{"data":{"seq":453,"state":"Cheer"},"detail":"actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14","name":"drink","tick":2596,"type":"event"}
+{"data":{"seq":454,"state":"Cheer"},"detail":"actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6","name":"drink","tick":2596,"type":"event"}
+{"data":{"seq":455,"state":"Cheer"},"detail":"player=118/14 fam=2/6 excess=0 margin=10 overkill=false alcohol_score=120","name":"overkill","tick":2596,"type":"event"}
+{"data":{"seq":456,"state":"Cheer"},"detail":"progress=2 trigger_due=false forced_next_turn=false","name":"fam_rule_gauge","tick":2596,"type":"event"}
+{"data":{"seq":457,"state":"Cheer"},"detail":"Glass.ReturnToDeck","name":"send_event","tick":2596,"type":"event"}
+{"data":{"seq":458,"state":"Cheer"},"detail":"Drank","name":"send_event","tick":2596,"type":"event"}
+{"data":{"seq":459,"state":"Cheer"},"detail":"isBustedPlayer=true isBustedBartender=false","name":"busted_select","tick":2596,"type":"event"}
+{"data":{"seq":460,"state":"Cheer"},"detail":"to=BustPlayer T20 (K2Node_Select Busted)","name":"transition","tick":2596,"type":"event"}
 {"phase":"enter","raw":"BustPlayer","screen":"bar_round","tick":2596,"type":"state"}
 {"data":{"seq":454,"state":"BustPlayer"},"detail":"FAM_LOSE","name":"achievement_stat","tick":2596,"type":"event"}
 {"data":{"seq":455,"state":"BustPlayer"},"detail":"Bacchus.MainGame.Camera.Mode.Near","name":"tag","tick":2596,"type":"event"}

@@ -216,7 +216,7 @@ int main() {
   CHECK_EQ(status.gameplay_script_commands, 1096LL);
   CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 2);
   CHECK_EQ(status.gameplay_script_faults, 0);
-  // fix12 R2-3: every decoded OutputEvent recorded by the 57 StoryScriptRunner
+  // fix12 R2-3: every decoded OutputEvent recorded by the 56 StoryScriptRunner
   // executions is dispatched through the EventRouter into the bound runtime
   // services. Lifecycle/control-flow events are dispatched but not counted as
   // routed, and no typed event is left unrouted because the dialogue/wait,

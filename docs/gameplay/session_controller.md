@@ -231,7 +231,7 @@ parity.
 | 14 | `CoinFlip` | `main_game_turn` | Tag `.State.CoinFlip`; presentation `WB_CoinFlip`/`WB_CoinFlipResult`/`Start CoinFlip`, broadcasts `CoinFlip.Finish`; `rand = fix_result_front ? 6 : coin_flip_rand_result`; `rand < 4` -> T19 `SelectGlassBartender`, else T18 `SelectGlassPlayer`. |
 | 15 | `Cheer` | `main_game_turn` | `bBlocksGameMenu=true`; `CS_Battle_Cheers`, `CS_Battle_Judge_Start`; resolves both drinks via p04 bar rules (`resolve_glass_intoxication`, `evaluate_femme_blessing`, `apply_intoxication_delta`, `advance_fam_rule_gauge` scaling the gauge step by the active rule's recovered MultiplyGlassAlcohol magnitude: 0001 x2, 0002 x3); broadcasts `Glass.ReturnToDeck`/`Drank`, sets `b_is_finished_1st_cheer=true`; Busted selector T20/T21/T22; if safe records `cheer_safe` and pops to caller. |
 | 16 | `BustPlayer` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_LOSE`; `GetLP == 0` -> T23 `CS_EVENT_020_00` async, waits OnCompleted/OnAborted then `GameOver`; `LP != 0` -> `CS_Battle_Lose` async with `RemainLife=GetLP()`, `WB_CoinFlip -> WB_CoinFlipResult IsFront=RandomBool()` + `WaitDelay(2.0)`, `bust_coin_flip_result`: false -> T24 record SearchMode transition, `SearchModeService::start(false, false)@3867`, `end_ability`, pop; true -> T25 `Shuffle(false)`, restart glasses, broadcast `Turn.End`, replace `ChoiseSkillItem`. |
-| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; `CS_EVENT_010_00` async, `CS_Battle_Win` sync, victory coin via scoring (`evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`), `add_coin`, coin display + `CurveFloat_WinItemDrop`, `mark_fam_won`, sends `Turn.End`; T26 replace `ChoiseSkillItem`. |
+| 17 | `BustBartender` | `main_game_result` | Tag `.Camera.Mode.Near`, achievement `FAM_WIN`; default `bIsRecoverCoinFlip=false` takes Bust @6168: `mark_fam_won` returns true on the fresh save (original exe 0x144e0d530) and SwitchValue @4546 selects the single async `CS_EVENT_010_00` (@4410; repeat win false -> `CS_Battle_Win` @4429); WB_CoinFlip_C @4963 is only on the `bIsRecoverCoinFlip=true` recover path; decoded result commands run `ShowOverkillBonus`/`AddCoinBattleWin` (victory coin via scoring `evaluate_victory_coin_reward`, `ScoringHooks::victory_coin_reward`, `add_coin`, coin display, no `CurveFloat_WinItemDrop`)/`HideCoinUI` (calls `WB_MainGame.OutCoinUI`, not hiding the widget)/`HideOverkillBonus`/`ShowLevelUp`/`StartSearchMode`, then `Delay(3.0)`/Out Coin UI/`Turn.End`; T26 replace `ChoiseSkillItem`. |
 | 18 | `BustBoth` | `main_game_result` | Tag `.Camera.Mode.Near`; `CS_Battle_Draw` async (`K[4]`), records recovered restart chain, clears board glasses/slots, sets `start_game_phase_finished_opening=true`, records `StartGamePhase 0x144df8240 -> GA_MainGameState_Start`, T27 replace `Start` (recovered `RestartMainGame` resume; no longer terminal). Legacy `terminal` spec flag remains in b05 parity JSON. |
 | 19 | `GameOver` | `game_over` | `CS_Battle_GameOver` async, `WB_GameOver`; growth via scoring `simulate_growth_transition` (`GetRunAlcoholConsumed` -> `AddBattleXP`), `AsyncSaveData`; retry label via `retry_text_override_key` (default empty -> scoring reference key), `WB_Choise` left `SYS_05BTN_END_000`, right `ResolveRetryButtonText(SYS_05BTN_TTL_000)`. Retry event -> fade 0.6, `reset_progress_for_new_game`, `AsyncSaveData`, `bStartNewGame = !challenge_choice_only`, `retry_open_level_options` (default F6 recovered precedence via `SessionContext::retry_*`: no GI/subsystem -> `From=NewGame?`, challenge (`challenge_choice_only` or `+0x3f0 == 1`) -> `""`, continue `+0x1b7` -> `From=Continue?`, block `+0x1d4`/`+0x1b5` -> `""`, else `From=NewGame?`), `OpenLevel LV_Sandbox_MainGame` (G10), clear. Title event -> fade 0.6, `OpenLevel Boot From=Menu?` (G11), clear. |
 | 20 | `Ending` | `ending` | Template host seam (`Ending ID=-1`): `ending_template`, no successor; entered for unknown ids via `enter_ending`. Event-script endings are Q8 `AchieveEnding`/`ShowEnding`/`HideEnding` IDs 1..11; Blueprint Ending assets have zero external refs and T29 inbound trigger stays blocked. |
@@ -407,16 +407,15 @@ same run executes the 57 dispatched session scripts through `StoryScriptRunner`
 over the decoded bundle: `script_executions=57`, `script_commands_executed=1096`,
 `script_faults=0` (reported by `dg_playthrough` and asserted by
 `tests/gameplay/test_story_script_runner.cpp` and
-`tests/ps4_app/test_runtime_engine.cpp`), while stdout remains byte-identical to
-the committed golden. `StoryScriptRunner` evaluates every decoded
+`tests/ps4_app/test_runtime_engine.cpp`; T26's single async CS_EVENT_010_00 runs
+59 decoded commands including the W1 FamOverkill If_1 Then branch from
+agent-51), while stdout remains byte-identical to the committed golden. `StoryScriptRunner` evaluates every decoded
 `BCS_ChobiCondition_*` predicate over a `dg::event_runtime::RuntimeState`
 snapshot (all 38 providers; explicit `set_host_evaluator` overrides and
 `ScriptRunArgs.Ints` overlay the matching fields) and uses `Value=1` when an
 export omits `Value` (original ctors `0x144d92740`/`0x144d91930`/`0x144d90a20`/
 `0x144d90c90`/`0x144d916e0` write `Op=0`, `Value=1`), so `CS_Battle_Win`
-`Switch_0` takes `CurrentPhase==0` (case export 130) in the default scenario:
-1089 commands instead of the previous 1012 recorded when every non-RemainLife
-condition fell through to false. A script that is missing from the bundle,
+`Switch_0` takes `CurrentPhase==0` (case export 130) in the default scenario. A script that is missing from the bundle,
 faults, or stops before `VmStatus::Finished` is never reported as completed:
 `StoryScriptRunner::run_script` records it in `aborted()`, fires the
 `on_aborted` callback (falling back to `done` only when no abort handler was

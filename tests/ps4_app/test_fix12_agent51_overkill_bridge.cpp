@@ -255,37 +255,34 @@ int main() {
       commands += executedCommands(execution);
     }
     CHECK_EQ(faults, 0);
-    CHECK_EQ(commands, 1096LL);
-    const ScriptExecution* win = runner->last_execution("CS_Battle_Win");
-    const ScriptExecution* event = runner->last_execution("CS_EVENT_010_00");
-    CHECK(win != nullptr && win->found && win->finished && !win->faulted);
-    CHECK(event != nullptr && event->found && event->finished &&
-          !event->faulted);
-    if (win != nullptr) {
-      CHECK_EQ(executedCommands(*win), 122LL);
-      CHECK(hasExport(*win, 78));
-      CHECK(hasExport(*win, 66));
-      CHECK(hasExport(*win, 13));
-      CHECK(hasExport(*win, 49));
-      CHECK(!hasExport(*win, 14));
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(win->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
-    }
-    if (event != nullptr) {
-      CHECK_EQ(executedCommands(*event), 59LL);
-      CHECK(hasExport(*event, 32));
-      CHECK(hasExport(*event, 27));
-      CHECK_EQ(event->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"), 1);
-      CHECK_EQ(event->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
+    CHECK_EQ(commands, 974LL);
+    const ScriptExecution* event_010 =
+        runner->last_execution("CS_EVENT_010_00");
+    // F2: the fresh save has bFamWon=0, MarkFamWon returns TRUE, so
+    // CS_EVENT_010_00 is the only T26 result script selected; CS_Battle_Win
+    // is covered standalone in section A above.
+    CHECK(runner->last_execution("CS_Battle_Win") == nullptr);
+    CHECK(event_010 != nullptr && event_010->found && event_010->finished &&
+          !event_010->faulted);
+    if (event_010 != nullptr) {
+      CHECK_EQ(executedCommands(*event_010), 59LL);
+      CHECK(hasExport(*event_010, 55));
+      CHECK(hasExport(*event_010, 32));
+      CHECK(hasExport(*event_010, 27));
+      CHECK_EQ(event_010->command_count("BCS_ChobiCommand_ShowOverkillBonus_0"),
+               1);
+      CHECK_EQ(event_010->command_count("BCS_ChobiCommand_TiltBoard_0"), 1);
     }
   }
 
   // -----------------------------------------------------------------------
-  // C. Production RuntimeEngine::launch_gameplay path (W1): the runner shares
-  //    StoryState with runtime_gameplay/story_state, so the a25
+  // C. Production RuntimeEngine::launch_gameplay path (W1 + F2): the runner
+  //    shares StoryState with runtime_gameplay/story_state, so the a25
   //    on_overkill_evaluated -> apply_battle_overkill update is visible to
-  //    the decoded scripts. Before the fix this reported 1089 commands (Else
-  //    branch, FamOverkill always false); with the fix 1096.
+  //    the decoded scripts. With corrected F2 only CS_EVENT_010_00 runs at
+  //    T26 (56 scripts); the W1 FamOverkill If_1 adds +2 commands over the
+  //    972 baseline of the other scripts (-> 974), and the F1/F2 trace is
+  //    576 entries / 3a80607ffc002bcb.
   // -----------------------------------------------------------------------
   {
     const std::filesystem::path repo_root = DG_FIX12_AGENT51_REPO_ROOT;
