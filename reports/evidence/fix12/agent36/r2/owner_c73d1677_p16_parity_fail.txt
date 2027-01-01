@@ -1,0 +1,49 @@
+.....FFF...
+======================================================================
+FAIL: test_replays_execute_byte_identically_to_goldens (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_replays_execute_byte_identically_to_goldens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RDP\AppData\Local\Temp\opencode\wt_a36_verify_c73d\tests\parity\test_p16_agent38_parity.py", line 215, in test_replays_execute_byte_identically_to_goldens
+    self.assertEqual(parity_schema.trace_sha256(records), entry["sha256"])
+AssertionError: '159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d' != '0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96'
+- 159be26820b3d3301327a5126c8cf5b13d9a56ec5c477739441714407986318d
++ 0a69921fcd303de60f8296402e74e4c8173ea66846a2435e8f3d3e5fb7b00c96
+
+
+======================================================================
+FAIL: test_separate_manifest_gate_passes_with_documented_coverage_gaps (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_separate_manifest_gate_passes_with_documented_coverage_gaps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RDP\AppData\Local\Temp\opencode\wt_a36_verify_c73d\tests\parity\test_p16_agent38_parity.py", line 243, in test_separate_manifest_gate_passes_with_documented_coverage_gaps
+    self.assertEqual(rc, 0, err)
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_write_corpus_regenerates_committed_files_byte_for_byte (tests.parity.test_p16_agent38_parity.ManifestAndCorpusTests.test_write_corpus_regenerates_committed_files_byte_for_byte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RDP\AppData\Local\Temp\opencode\wt_a36_verify_c73d\tests\parity\test_p16_agent38_parity.py", line 280, in test_write_corpus_regenerates_committed_files_byte_for_byte
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-r0b02x3w\tools\parity\p16_agent38_emit.py", line 2202, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-r0b02x3w\tools\parity\p16_agent38_emit.py", line 2167, in main
+    result = write_corpus(repo_root)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-r0b02x3w\tools\parity\p16_agent38_emit.py", line 2053, in write_corpus
+    records = build_trace(provisional, repo_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-r0b02x3w\tools\parity\p16_agent38_emit.py", line 1939, in build_trace
+    counters = meta["builder"](builder, model)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RDP\AppData\Local\Temp\p16-a38-regen-r0b02x3w\tools\parity\p16_agent38_emit.py", line 812, in build_search_flow
+    "coins": advanced_ch["coins"],
+             ~~~~~~~~~~~^^^^^^^^^
+KeyError: 'coins'
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.510s
+
+FAILED (failures=3)

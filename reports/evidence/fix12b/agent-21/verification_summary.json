@@ -1,0 +1,126 @@
+{
+  "lifecycle_probe_v2": {
+    "tool": "agent-23 tools/gameplay/fix12_lifecycle_probe (v2), run via work/fix12b/probe_tool/run_probe.ps1 against work/fix12b/build",
+    "summary": {
+      "checks": 61,
+      "passed": 61,
+      "failed": 0
+    },
+    "scenarios": {
+      "f5_gameover": {
+        "passed": 8,
+        "total": 8
+      },
+      "f7_ending_01": {
+        "passed": 6,
+        "total": 6
+      },
+      "f1_f7_bustboth_t27": {
+        "passed": 11,
+        "total": 11
+      },
+      "f2_bustbartender_t26": {
+        "passed": 18,
+        "total": 18
+      },
+      "f2_bustbartender_t26_fam_already_won": {
+        "passed": 18,
+        "total": 18
+      }
+    },
+    "evidence_file_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711"
+  },
+  "original_kismet_fresh_probe": {
+    "raw_state_probe_sha256": "c264f49a15ead9d09f1f466b89c5d71ae4a90159835b866fbcaf7bfed6c5c2ed",
+    "state_probe_assets": 9,
+    "loaded": 9,
+    "failed": 0,
+    "a23_compact_extract": "142 pinned statements + 23 function entries verified, 0 failed",
+    "agent21_raw_offset_checks": {
+      "total": 67,
+      "passed": 67,
+      "failed": 0
+    },
+    "gauge_probe_raw_sha256": "d696a9418054827ff7844ea1a79e3f49df556eaca726d8600661dcc5bb719550",
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "evidence_file": "reports/evidence/fix12b/agent-21/original_f5_kismet_evidence.json",
+    "evidence_file_sha256": "ec88cc4bfd269b898bac430cf60f037c789bed45f12c254827039a7dc11e4014"
+  },
+  "original_f3_f4_fresh_probe": {
+    "asset": "Bacchus/Gameplay/MainGame/State/GA_MainGameState_BustPlayer.uasset",
+    "exports": 19,
+    "ubergraph_statements": 162,
+    "agent21_offset_checks": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "function_entries": {
+      "K2_ActivateAbility": 863,
+      "Bust": 3704,
+      "OnStarted_8DE": 329,
+      "OnCompleted_8DE": 305,
+      "OnAborted_8DE": 61,
+      "OnFailed_8DE": 41,
+      "OnStarted_6F6C": 427,
+      "OnCompleted_6F6C": 403,
+      "OnAborted_6F6C": 383,
+      "OnFailed_6F6C": 349,
+      "Start_CoinFlip": 3275,
+      "OnFinish_37D1": 4114,
+      "OnPressed_Event": 2078,
+      "Result": 3628
+    },
+    "evidence_file": "reports/evidence/fix12b/agent-21/original_f3_f4_bustplayer_kismet_evidence.json",
+    "evidence_file_sha256": "f54e103bbccf7fa72affb4be9f1c7f5c8e52e04aed3afafa46712c4e1a35c58c"
+  },
+  "session_tests": {
+    "binary": "work/fix12b/build/bin/dg_gameplay_session_tests.exe",
+    "summary_line": "Summary: 51/53 tests passed, 12 failed checks",
+    "fix12_f5_tests_run": 9,
+    "fix12_f5_tests_ok": 9,
+    "fix12_bust_player_tests_run": 4,
+    "fix12_bust_player_tests_ok": 4,
+    "failing_tests": [
+      "fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (3 stale-pin checks)",
+      "r15_full_round_scenario_golden (9 stale-pin checks)"
+    ],
+    "stale_pins_expected": "576 / 32 ticks / 3a80607ffc002bcb (seed12345 4e4b5d9d06901372)",
+    "stale_pins_actual": "597 / 153 ticks / d4693f732f73531a (seed12345 d0bde3b8aeb579cc)"
+  },
+  "ctest": {
+    "command": "ctest --test-dir work/fix12b/build --output-on-failure -j 4",
+    "summary_line": "97% tests passed, 6 tests failed out of 201 (195/201 passed)",
+    "failed_targets": [
+      "gameplay.session_controller",
+      "dg_ps4_runtime_engine_tests",
+      "dg_ps4_runtime_real_flow_tests",
+      "dg_fix12_agent51_overkill_bridge_tests",
+      "dg_playthrough_tests",
+      "dg_playthrough_cli"
+    ],
+    "note": "All 6 failures are pre-existing stale pins on base c73d1677 (576/32/3a80607ffc002bcb and records=748); identical 6-target set reproduced in agent-18/ab44/agent-6 reports. No F5 test fails.",
+    "passed": 195,
+    "total": 201,
+    "failed": 6
+  },
+  "full_round_trace": {
+    "command": "work/fix12b/build/bin/dg_gameplay_session_trace.exe full_round --story-bundle repo/analysis/gameplay/story_bundle.json",
+    "entries": 597,
+    "ticks": 153,
+    "hash": "d4693f732f73531a",
+    "note": "Unchanged from base c73d1677; seam anchor and explicit OnFailed routing are non-trace-changing for the synchronous full_round."
+  },
+  "seam_negative_control": {
+    "what": "Reverted only the 5-line started_tick anchor in GameOverState::run_completion, rebuilt dg_gameplay_session_tests, reran session tests.",
+    "result": "51/53 tests, 12 failed checks under BOTH builds; fix12_f5_gameover_deferred_completion_pause_window passes without the anchor too.",
+    "interpretation": "Under StateMachine step-then-pump host ordering a deferred pump at tick 3 runs update at tick 4 either way, so the anchor is defensive hardening for a mid-tick completion before the same tick update (as a21 round-1 report stated), not a trace-changing bug fix."
+  },
+  "base_compare": {
+    "base": "c73d1677 (origin/agent-20/fix12)",
+    "branch_merge_commit": "918b62ef",
+    "branch_tree_delta_vs_base_src_tests": "src/gameplay/main_game_session.cpp +12/-1; tests/gameplay/test_main_game_session_results.cpp +161; tests/gameplay/test_story_script_runner.cpp +45 (3 files, +218/-1)",
+    "owner_branch_agent_13_fix12b_on_origin_at_verification": false,
+    "note": "origin/agent-13/fix12b absent when verified (latest agent-13 refs: help-fix12 79316381 and older task branches); verification is on c73d1677 + helper branch agent-21/help-fix12b."
+  }
+}

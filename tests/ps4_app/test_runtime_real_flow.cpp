@@ -373,13 +373,15 @@ int main() {
   CHECK(round.ticks == 153);
   // p95 merged golden + fix12 (p20 recovered bar rules/state machine + p86
   // scoring + p87 level runtime + fix12 P03-C overkill wiring + F1/F2 result
-  // flow + par03 LP residual reset row lp=0): 597 trace entries, 153 ticks,
-  // hash a6ce4727d645f155. fix12 F1/F2 (agent-25) rebuilds T26/T27 from the
-  // original Kismet and decoded scripts: single async CS_EVENT_010_00 at T26
-  // (newly-won MarkFamWon true; CS_Battle_Win only on repeat win), decoded
-  // result commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw
-  // completion drives AddCoinBattleWin/HideCoinUI/RestartMainGame at T27.
-  CHECK(round.trace.size() == 597);
+  // flow with corrected MarkFamWon polarity and default bIsRecoverCoinFlip
+  // gate): 597 trace entries, 153 ticks, hash a6ce4727d645f155 (a57/a60/a18
+  // union + fix12c LP residual reset row lp=0). fix12 F1/F2
+  // rebuilds T26/T27 from the original
+  // Kismet and decoded scripts (+9 rows vs the 568-entry pre-F1/F2 trace:
+  // single async CS_EVENT_010_00 on the fresh first win at T26, decoded result
+  // commands, Delay(3.0)/Out Coin UI/Turn.End; CS_Battle_Draw completion drives
+  // AddCoinBattleWin/HideCoinUI/RestartMainGame at T27).
+  CHECK(round.trace.size() == 598);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));

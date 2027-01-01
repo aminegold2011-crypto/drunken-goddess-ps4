@@ -1,0 +1,24 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144d72f60 <.text+0x4d71f60>:
+   144d72f60:	40 53                	rex push %rbx
+   144d72f62:	48 83 ec 20          	sub    $0x20,%rsp
+   144d72f66:	48 8b d9             	mov    %rcx,%rbx
+   144d72f69:	e8 c2 33 fe ff       	call   0x144d56330
+   144d72f6e:	48 8d 05 d3 26 af 02 	lea    0x2af26d3(%rip),%rax        # 0x147865648
+   144d72f75:	c7 83 98 00 00 00 00 	movl   $0x3f800000,0x98(%rbx)
+   144d72f7c:	00 80 3f 
+   144d72f7f:	48 89 03             	mov    %rax,(%rbx)
+   144d72f82:	48 8b c3             	mov    %rbx,%rax
+   144d72f85:	48 83 c4 20          	add    $0x20,%rsp
+   144d72f89:	5b                   	pop    %rbx
+   144d72f8a:	c3                   	ret
+   144d72f8b:	cc                   	int3
+   144d72f8c:	cc                   	int3
+   144d72f8d:	cc                   	int3
+   144d72f8e:	cc                   	int3
+   144d72f8f:	cc                   	int3

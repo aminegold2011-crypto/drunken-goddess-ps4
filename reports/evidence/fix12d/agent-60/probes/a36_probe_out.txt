@@ -1,0 +1,68 @@
+=== ending_01_story_clock ===
+  tick=1 show_widget | WB_Ending_Kari
+  tick=1 set_text | WB_Ending_Kari.EndingID=1
+  tick=1 set_text | WB_Ending_Kari.Message=πéóπâÅπâÅπâÅπâÅ∩╝üπÇÇµ¡╗πü»µòæπüä∩╝üπÇÇµ¡╗πü»µòæπüä∩╝ü
+
+πü╛πüúπüƒπüÅπééπüúπüªπÇüµ¡╗πü»µòæπüäπüáπü¡πüê∩╝ü
+  tick=1 show_widget | WB_Ending
+  tick=1 set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 set_text | WB_Ending.Name=END_000
+  tick=1 audio | END_000_VOICE
+  tick=1 camera_fade | 0.50
+  tick=1 bgm_volume | 0.30
+  tick=1 set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 1
+  tick=1 show_widget | WB_GameOver
+  tick=1 hide_widget | WB_Ending_Kari
+  tick=127 hide_widget | WB_Ending
+PASS ending_01_event_timeline | events=13 expected=13 hide_WB_Ending_tick=127
+PASS ending_01_top_unchanged | top=Ending_01 depth=1
+PASS ending_01_single_sync_script | calls=1 async=0
+PASS ending_01_single_execution | executions=1
+PASS ending_01_achieved_id1 | achieved=1
+PASS ending_01_trace_script_sync_once | count=1
+PASS ending_01_no_duplicate_async | async_rows=0
+PASS ending_01_no_t28_gameover_transition | to_GameOver=0 enter_GameOver=0 T28=0
+PASS ending_01_no_gameover_lifecycle | saves=0 resets=0
+PASS ending_01_decoded_script_events | finished=1 achieve=1 show=1 hide=1 bgm=1 waits=2
+=== ending_01_retry_title ===
+PASS ending_01_retry_clears_level | depth=0 level_exited=1
+PASS ending_01_retry_trace | rows=1
+PASS ending_01_retry_lifecycle_rows | reset=1 save=1 start_new=1
+PASS ending_01_retry_progress_effects | resets=1 saves=1 lp=3 fam_won=0
+PASS ending_01_retry_clears_pending | pending=0
+PASS ending_01_retry_navigation | requests=1 path=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame options=From=NewGame?
+PASS ending_01_retry_both_fades | fade_0.60=1 decoded_fade_0.50=1
+PASS ending_01_retry_no_post_exit_effects | hide_before=0 hide_after=0 stale_pending=0 calls=1
+PASS ending_01_title | rows=1 depth=0 nav=1
+PASS ending_01_title_no_reset_save | resets=0 saves=0 fam_won=1 pending=0
+=== ending_02_story_clock ===
+  tick=1 show_widget | WB_Ending_Kari
+  tick=1 set_text | WB_Ending_Kari.EndingID=2
+  tick=1 set_text | WB_Ending_Kari.Message=Ending ID 2
+  tick=1 set_text | WB_Ending_Kari.TextBlock_EndingID=Ending ID 2
+  tick=1 show_widget | WB_GameOver
+  tick=1 hide_widget | WB_Ending_Kari
+PASS ending_02_event_timeline | events=6 expected=6
+PASS ending_02_achieved_id2_only | achieved_count=1
+PASS ending_02_no_decoded_ending_01_effects | WB_Ending_show=0 WB_Ending_hide=0 fade=0 bgm=0
+PASS ending_02_family_call_suppressed | calls=1 executions=1 top=Ending_02
+PASS ending_02_retry | rows=1 nav=1
+PASS ending_02_title | rows=1 nav=1
+=== gameover_state_story ===
+  tick=1 show_widget | WB_Ending
+  tick=1 set_text | WB_Ending.Heading=END_HEADING_BAD
+  tick=1 set_text | WB_Ending.Name=END_000
+  tick=1 audio | END_000_VOICE
+  tick=1 camera_fade | 0.50
+  tick=1 bgm_volume | 0.30
+  tick=1 show_widget | WB_GameOver
+  tick=1 choice_dialog | left=SYS_05BTN_END_000 right=SYS_05BTN_TTL_000 use_money=false retry_text_resolved=true
+  tick=127 hide_widget | WB_Ending
+PASS gameover_story_clock_timing | show_WB_Ending=1 hide_count=1 hide_tick=127
+PASS gameover_async_script | calls=1
+PASS gameover_achieves_id1 | achieved=1
+PASS gameover_retry_immediate_story | retry_rows=1 depth=0 nav=1 pending=0
+PASS gameover_retry_no_stale_hide_after_exit | hide_before=0 hide_after=0
+PASS gameover_title_immediate_story | title_rows=1 depth=0 nav=1 pending=0
+PASS gameover_title_no_stale_hide_after_exit | hide_before=0 hide_after=0
+SUMMARY checks=33 passed=33 failed=0

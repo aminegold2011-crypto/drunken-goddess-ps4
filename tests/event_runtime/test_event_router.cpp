@@ -585,6 +585,7 @@ TEST_CASE("event_router.runtime_presentation_audio_dialogue_state") {
   CHECK(!state.presentation.ending_visible);
   CHECK_EQ(state.presentation.ending_hides, 1);
   CHECK(std::abs(state.presentation.ending_fade_seconds - 0.3) < 1e-6);
+  CHECK(std::abs(state.presentation.ending_hide_fade_seconds - 0.3) < 1e-6);
   CHECK(std::abs(state.presentation.ending_keep_back_seconds - 0.2) < 1e-6);
 
   // Audio: SetBGMVolume with explicit Volume (CS_Battle_GameOver 0.3), then
@@ -727,4 +728,394 @@ TEST_CASE("event_router.rebind_runtime_services_tracks_new_state") {
   CHECK_EQ(dialogue.events.size(), std::size_t(1));
   CHECK_EQ(state_one.dialogue.wait_events, 0);
   CHECK_EQ(state_two.dialogue.wait_events, 0);
+}
+
+// fix12 P03-C (agent-5 B_BP_BYTECODE): RuntimePresentationService wiring for
+// the 4 decoded BP_ChobiCommand_*_C classes. Payload keys mirror
+// ScriptVm::emit_bp_event (src/story/src/vm.cpp): the synchronous
+// AddCoinBattleWin event carries latent_delay_scheduled=true / Delay(0.5)
+// and the latent resume event carries latent_resume_ran=true plus the
+// CalcVictoryCoinReward reward and AddCoin invocation result. The resume
+// event re-serializes the full BpExecutionResult (including
+// widget_action_invoked), so Pop Coin UI must only be applied once.
+TEST_CASE("event_router.runtime_presentation_bp_commands") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  const int search_coins_before = state.search.coins;
+  const int profile_coins_before = state.profile.coins;
+  er::EventRouter router;
+  router.bind_runtime_services(state, &catalog);
+  auto send = [&](const char* kind, Json payload) {
+    return router.dispatch(make_event(kind, "", std::move(payload)));
+  };
+
+  // --- AddCoinBattleWin with a host WB_MainGame_C widget and reward 200. ---
+  // Sync event: Pop Coin UI invoked, Delay(0.5) scheduled, no reward yet.
+  CHECK(send("bp_addcoinbattlewin",
+             props({{"program_package",
+                     Json("BP_ChobiCommand_AddCoinBattleWin")},
+                    {"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("Pop Coin UI")},
+                    {"widget_action_id", Json(1)},
+                    {"array_get_out_of_bounds", Json(false)},
+                    {"latent_delay_scheduled", Json(true)},
+                    {"delay_seconds", Json(0.5)},
+                    {"latent_resume_pending", Json(true)},
+                    {"latent_resume_ran", Json(false)},
+                    {"reward_computed", Json(false)},
+                    {"reward", Json(0)},
+                    {"add_coin_invoked", Json(false)},
+                    {"coin_balance_delta", Json(0)},
+                    {"host_context",
+                     props({{"main_game_widget_count", Json(1)},
+                            {"select_glass_guide_valid", Json(true)},
+                            {"victory_coin_reward", Json(200)}})}})) ==
+        er::RouteCategory::Ui);
+  CHECK(state.presentation.coin_ui_visible);
+  CHECK_EQ(state.presentation.coin_ui_pops, 1);
+  CHECK_EQ(state.presentation.coin_ui_pop_skips, 0);
+  CHECK(state.presentation.victory_coin_pending);
+  CHECK(std::abs(state.presentation.victory_coin_delay_seconds - 0.5) < 1e-9);
+  CHECK_EQ(state.presentation.victory_coin_resumes, 0);
+  CHECK_EQ(state.presentation.victory_coin_reward_computes, 0);
+  CHECK_EQ(state.presentation.victory_coin_add_invocations, 0);
+  CHECK_EQ(state.presentation.victory_coin_reward_total, std::int64_t(0));
+  CHECK_EQ(state.search.coins, search_coins_before);
+  CHECK_EQ(state.profile.coins, profile_coins_before);
+
+  // Latent resume: Delay resolved, CalcVictoryCoinReward=200, AddCoin(200)
+  // invoked. Pop Coin UI is NOT re-applied by the resume event, and the
+  // presentation service records the reward without mutating the persistent
+  // coin balances (RuntimeGameplayService add_coin / MainGameSession
+  // award_victory_coin own actual awards).
+  CHECK(send("bp_addcoinbattlewin",
+             props({{"program_package",
+                     Json("BP_ChobiCommand_AddCoinBattleWin")},
+                    {"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("Pop Coin UI")},
+                    {"widget_action_id", Json(1)},
+                    {"latent_delay_scheduled", Json(true)},
+                    {"delay_seconds", Json(0.5)},
+                    {"latent_resume_pending", Json(false)},
+                    {"latent_resume_ran", Json(true)},
+                    {"world_subsystem_resolved", Json(true)},
+                    {"game_instance_subsystem_resolved", Json(true)},
+                    {"reward_computed", Json(true)},
+                    {"reward", Json(200)},
+                    {"add_coin_invoked", Json(true)},
+                    {"coin_balance_delta", Json(200)}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.victory_coin_pending);
+  CHECK_EQ(state.presentation.coin_ui_pops, 1);
+  CHECK_EQ(state.presentation.coin_ui_pop_skips, 0);
+  CHECK(state.presentation.coin_ui_visible);
+  CHECK_EQ(state.presentation.victory_coin_resumes, 1);
+  CHECK_EQ(state.presentation.victory_coin_reward_computes, 1);
+  CHECK_EQ(state.presentation.victory_coin_add_invocations, 1);
+  CHECK_EQ(state.presentation.last_victory_coin_reward, std::int64_t(200));
+  CHECK_EQ(state.presentation.victory_coin_reward_total, std::int64_t(200));
+  CHECK_EQ(state.search.coins, search_coins_before);
+  CHECK_EQ(state.profile.coins, profile_coins_before);
+
+  // --- VM default context (main_game_widget_count=0, reward 0): the
+  // unguarded Array_Get(FoundWidgets, 0) is out of bounds, Pop Coin UI is
+  // skipped, but the Delay/resume still run and AddCoin(0) is invoked. ---
+  CHECK(send("bp_addcoinbattlewin",
+             props({{"program_package",
+                     Json("BP_ChobiCommand_AddCoinBattleWin")},
+                    {"widget_action_invoked", Json(false)},
+                    {"widget_action", Json("Pop Coin UI")},
+                    {"array_get_unguarded", Json(true)},
+                    {"array_get_out_of_bounds", Json(true)},
+                    {"latent_delay_scheduled", Json(true)},
+                    {"delay_seconds", Json(0.5)},
+                    {"latent_resume_pending", Json(true)},
+                    {"latent_resume_ran", Json(false)},
+                    {"reward_computed", Json(false)},
+                    {"reward", Json(0)},
+                    {"add_coin_invoked", Json(false)},
+                    {"coin_balance_delta", Json(0)},
+                    {"host_context",
+                     props({{"main_game_widget_count", Json(0)},
+                            {"select_glass_guide_valid", Json(true)},
+                            {"victory_coin_reward", Json(0)}})}})) ==
+        er::RouteCategory::Ui);
+  CHECK_EQ(state.presentation.coin_ui_pops, 1);
+  CHECK_EQ(state.presentation.coin_ui_pop_skips, 1);
+  CHECK(state.presentation.coin_ui_visible);
+  CHECK(state.presentation.victory_coin_pending);
+  CHECK(std::abs(state.presentation.victory_coin_delay_seconds - 0.5) < 1e-9);
+  CHECK(send("bp_addcoinbattlewin",
+             props({{"program_package",
+                     Json("BP_ChobiCommand_AddCoinBattleWin")},
+                    {"widget_action_invoked", Json(false)},
+                    {"widget_action", Json("Pop Coin UI")},
+                    {"array_get_out_of_bounds", Json(true)},
+                    {"latent_resume_pending", Json(false)},
+                    {"latent_resume_ran", Json(true)},
+                    {"world_subsystem_resolved", Json(true)},
+                    {"game_instance_subsystem_resolved", Json(true)},
+                    {"reward_computed", Json(true)},
+                    {"reward", Json(0)},
+                    {"add_coin_invoked", Json(true)},
+                    {"coin_balance_delta", Json(0)}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.victory_coin_pending);
+  CHECK_EQ(state.presentation.coin_ui_pops, 1);
+  CHECK_EQ(state.presentation.coin_ui_pop_skips, 1);
+  CHECK_EQ(state.presentation.victory_coin_resumes, 2);
+  CHECK_EQ(state.presentation.victory_coin_reward_computes, 2);
+  CHECK_EQ(state.presentation.victory_coin_add_invocations, 2);
+  CHECK_EQ(state.presentation.last_victory_coin_reward, std::int64_t(0));
+  CHECK_EQ(state.presentation.victory_coin_reward_total, std::int64_t(200));
+  CHECK_EQ(state.search.coins, search_coins_before);
+  CHECK_EQ(state.profile.coins, profile_coins_before);
+
+  // Latent resume with unavailable subsystems: clears pending, counts the
+  // resume, but neither computes a reward nor invokes AddCoin.
+  CHECK(send("bp_addcoinbattlewin",
+             props({{"latent_resume_ran", Json(true)},
+                    {"world_subsystem_resolved", Json(false)},
+                    {"game_instance_subsystem_resolved", Json(false)},
+                    {"reward_computed", Json(false)},
+                    {"reward", Json(0)},
+                    {"add_coin_invoked", Json(false)},
+                    {"coin_balance_delta", Json(0)}})) ==
+        er::RouteCategory::Ui);
+  CHECK_EQ(state.presentation.victory_coin_resumes, 3);
+  CHECK_EQ(state.presentation.victory_coin_reward_computes, 2);
+  CHECK_EQ(state.presentation.victory_coin_add_invocations, 2);
+  CHECK_EQ(state.presentation.last_victory_coin_reward, std::int64_t(0));
+
+  // --- HideCoinUI: Out Coin UI invoked only when the Array_IsNotEmpty guard
+  // takes the true branch (widget_action_invoked=true, action "Out Coin
+  // UI"); the empty path and a mismatched action are counted as skips. ---
+  CHECK(send("bp_hidecoinui",
+             props({{"program_package", Json("BP_ChobiCommand_HideCoinUI")},
+                    {"array_is_not_empty_guarded", Json(true)},
+                    {"array_is_not_empty", Json(true)},
+                    {"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("Out Coin UI")},
+                    {"widget_action_id", Json(2)},
+                    {"latent_resume_ran", Json(false)}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.coin_ui_visible);
+  CHECK_EQ(state.presentation.coin_ui_outs, 1);
+  CHECK_EQ(state.presentation.coin_ui_out_skips, 0);
+  CHECK(send("bp_hidecoinui",
+             props({{"array_is_not_empty_guarded", Json(true)},
+                    {"array_is_not_empty", Json(false)},
+                    {"widget_action_invoked", Json(false)},
+                    {"widget_action", Json("Out Coin UI")}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.coin_ui_visible);
+  CHECK_EQ(state.presentation.coin_ui_outs, 1);
+  CHECK_EQ(state.presentation.coin_ui_out_skips, 1);
+  CHECK(send("bp_hidecoinui",
+             props({{"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("StartIn")}})) ==
+        er::RouteCategory::Ui);
+  CHECK_EQ(state.presentation.coin_ui_outs, 1);
+  CHECK_EQ(state.presentation.coin_ui_out_skips, 2);
+
+  // --- Show/HideSelectGlassGuide: StartIn/StartOut invoked only when the
+  // array guard passes and SelectGlassGuide is valid. ---
+  CHECK(send("bp_showselectglassguide",
+             props({{"program_package",
+                     Json("BP_ChobiCommand_ShowSelectGlassGuide")},
+                    {"widget_class", Json("WB_MainGame_C")},
+                    {"select_glass_property", Json("SelectGlassGuide")},
+                    {"array_is_not_empty_guarded", Json(true)},
+                    {"array_is_not_empty", Json(true)},
+                    {"select_glass_property_read", Json(true)},
+                    {"select_glass_property_valid", Json(true)},
+                    {"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("StartIn")},
+                    {"widget_action_id", Json(3)},
+                    {"latent_resume_ran", Json(false)}})) ==
+        er::RouteCategory::Ui);
+  CHECK(state.presentation.select_glass_guide_visible);
+  CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
+  CHECK_EQ(state.presentation.select_glass_guide_hides, 0);
+  CHECK_EQ(state.presentation.select_glass_guide_skips, 0);
+  CHECK(send("bp_hideselectglassguide",
+             props({{"array_is_not_empty", Json(true)},
+                    {"select_glass_property_read", Json(true)},
+                    {"select_glass_property_valid", Json(true)},
+                    {"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("StartOut")},
+                    {"widget_action_id", Json(4)}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.select_glass_guide_visible);
+  CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
+  CHECK_EQ(state.presentation.select_glass_guide_hides, 1);
+  CHECK_EQ(state.presentation.select_glass_guide_skips, 0);
+
+  // VM default context: no WB_MainGame_C widgets -> Array_IsNotEmpty false,
+  // both commands skip (visibility untouched).
+  CHECK(send("bp_showselectglassguide",
+             props({{"array_is_not_empty_guarded", Json(true)},
+                    {"array_is_not_empty", Json(false)},
+                    {"select_glass_property_read", Json(false)},
+                    {"select_glass_property_valid", Json(false)},
+                    {"widget_action_invoked", Json(false)},
+                    {"widget_action", Json("StartIn")}})) ==
+        er::RouteCategory::Ui);
+  CHECK(send("bp_hideselectglassguide",
+             props({{"array_is_not_empty_guarded", Json(true)},
+                    {"array_is_not_empty", Json(false)},
+                    {"select_glass_property_valid", Json(false)},
+                    {"widget_action_invoked", Json(false)},
+                    {"widget_action", Json("StartOut")}})) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.select_glass_guide_visible);
+  CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
+  CHECK_EQ(state.presentation.select_glass_guide_hides, 1);
+  CHECK_EQ(state.presentation.select_glass_guide_skips, 2);
+
+  // Host context with a widget but null SelectGlassGuide property: property
+  // read, invalid -> skipped. A mismatched invoked action is also skipped.
+  CHECK(send("bp_showselectglassguide",
+             props({{"array_is_not_empty", Json(true)},
+                    {"select_glass_property_read", Json(true)},
+                    {"select_glass_property_valid", Json(false)},
+                    {"widget_action_invoked", Json(false)},
+                    {"widget_action", Json("StartIn")}})) ==
+        er::RouteCategory::Ui);
+  CHECK(send("bp_hideselectglassguide",
+             props({{"array_is_not_empty", Json(true)},
+                    {"select_glass_property_valid", Json(true)},
+                    {"widget_action_invoked", Json(true)},
+                    {"widget_action", Json("StartIn")}})) ==
+        er::RouteCategory::Ui);
+  CHECK_EQ(state.presentation.select_glass_guide_skips, 4);
+  CHECK_EQ(state.presentation.select_glass_guide_shows, 1);
+  CHECK_EQ(state.presentation.select_glass_guide_hides, 1);
+
+  // All bp_* events are typed Ui events: routed, recorded by the presentation
+  // service, never counted as generic/unrouted, and never mutate coins.
+  const er::RouterStats& stats = router.stats();
+  CHECK_EQ(stats.total_events, 14);
+  CHECK_EQ(stats.typed_command_events, 14);
+  CHECK_EQ(stats.routed_events, 14);
+  CHECK_EQ(stats.unrouted_events, 0);
+  CHECK_EQ(stats.by_category.at("ui"), 14);
+  CHECK_EQ(stats.unhandled_kinds.size(), std::size_t(0));
+  CHECK_EQ(router.runtime_presentation()->events().size(), std::size_t(14));
+  CHECK_EQ(router.runtime_presentation()->count_category(er::RouteCategory::Ui),
+           14);
+  CHECK_EQ(router.runtime_presentation()->count_kind("bp_addcoinbattlewin"), 5);
+  CHECK_EQ(router.runtime_presentation()->count_kind("bp_hidecoinui"), 3);
+  CHECK_EQ(router.runtime_presentation()->count_kind("bp_showselectglassguide"),
+           3);
+  CHECK_EQ(router.runtime_presentation()->count_kind("bp_hideselectglassguide"),
+           3);
+  CHECK_EQ(state.search.coins, search_coins_before);
+  CHECK_EQ(state.profile.coins, profile_coins_before);
+}
+
+// fix12 helper agent-49 (R2-3 residual flagged by agent-20): ShowEnding and
+// HideEnding carry independent FadeSeconds properties (BCS_ChobiCommand_
+// ShowEnding / HideEnding). HideEnding must not overwrite the ShowEnding fade.
+TEST_CASE("event_router.ending_show_and_hide_fades_are_separate") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  er::EventRouter router;
+  router.bind_runtime_services(state, &catalog);
+
+  CHECK(router.dispatch(make_event(
+            "show_ending",
+            "",
+            props({{"fade_seconds", Json(0.8)},
+                   {"heading_key", Json("END_HEADING_BAD")},
+                   {"name_key", Json("END_000")}}))) ==
+        er::RouteCategory::Ui);
+  CHECK(state.presentation.ending_visible);
+  CHECK(std::abs(state.presentation.ending_fade_seconds - 0.8) < 1e-9);
+  CHECK(std::abs(state.presentation.ending_hide_fade_seconds) < 1e-9);
+
+  CHECK(router.dispatch(make_event(
+            "hide_ending",
+            "",
+            props({{"fade_seconds", Json(0.2)},
+                   {"keep_back_seconds", Json(0.4)}}))) ==
+        er::RouteCategory::Ui);
+  CHECK(!state.presentation.ending_visible);
+  // The show fade is preserved; the hide fade is reported separately.
+  CHECK(std::abs(state.presentation.ending_fade_seconds - 0.8) < 1e-9);
+  CHECK(std::abs(state.presentation.ending_hide_fade_seconds - 0.2) < 1e-9);
+  CHECK(std::abs(state.presentation.ending_keep_back_seconds - 0.4) < 1e-9);
+  CHECK_EQ(state.presentation.ending_shows, 1);
+  CHECK_EQ(state.presentation.ending_hides, 1);
+}
+
+// fix12 helper agent-49 (R2-3 residual flagged by agent-20):
+// RuntimeSaveService::new_endings_recorded() counts only deduplicated newly
+// recorded ending ids; repeated achieve_ending events and ids already in the
+// loaded profile are dispatched (count_kind) but do not increment the save
+// record counter.
+TEST_CASE("event_router.endings_recorded_counts_deduplicated_new_entries") {
+  const gsearch::Catalog& catalog = gsearch::default_catalog();
+  er::RuntimeState state = er::make_runtime_state(&catalog);
+  // Loaded save already contains ending 2.
+  state.profile.achieved_ending_ids = {"2"};
+  er::EventRouter router;
+  router.bind_runtime_services(state, &catalog);
+  CHECK(router.runtime_save() != nullptr);
+  if (router.runtime_save() == nullptr) {
+    return;
+  }
+  auto send_ending = [&](int ending_id) {
+    CHECK(router.dispatch(make_event(
+              "achieve_ending", "",
+              props({{"ending_id", Json(ending_id)}}))) ==
+          er::RouteCategory::Save);
+  };
+
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 0);
+  send_ending(1);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 1);
+  CHECK(std::find(state.profile.achieved_ending_ids.begin(),
+                  state.profile.achieved_ending_ids.end(),
+                  std::string("1")) != state.profile.achieved_ending_ids.end());
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(1));
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 1);
+
+  // Duplicate id: event still dispatched/recorded in the event list, but not
+  // a new save entry and not double counted in the state vectors.
+  send_ending(1);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 1);
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 2);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(2));
+  CHECK_EQ(state.profile.ending_ids_reached_this_run.size(), std::size_t(1));
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(1));
+
+  // Id already present in the loaded save is not newly recorded.
+  send_ending(2);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 1);
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 3);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(2));
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(2));
+
+  // New id 3 increments the deduplicated record counter.
+  send_ending(3);
+  CHECK_EQ(router.runtime_save()->new_endings_recorded(), 2);
+  CHECK_EQ(router.runtime_save()->count_kind("achieve_ending"), 4);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(3));
+  CHECK_EQ(state.search.endings_achieved.size(), std::size_t(3));
+
+  // Non-positive ids are not valid endings and are ignored.
+  send_ending(0);
+  CHECK_EQ(state.profile.achieved_ending_ids.size(), std::size_t(3));
+
+  // Replacing the bound save service clears the runtime_save() accessor and
+  // rebinding recreates a router-owned RuntimeSaveService over the state.
+  er::RecordingSaveService recording;
+  router.set_save_service(&recording);
+  CHECK(router.runtime_save() == nullptr);
+  router.bind_runtime_services(state, &catalog);
+  CHECK(router.runtime_save() != nullptr);
+  if (router.runtime_save() != nullptr) {
+    CHECK_EQ(router.runtime_save()->new_endings_recorded(), 0);
+  }
 }

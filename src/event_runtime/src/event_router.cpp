@@ -331,7 +331,9 @@ void RuntimePresentationService::on_presentation_event(
     state_.presentation.ending_hides += 1;
     double fade_seconds = 0.0;
     if (payload_number(payload, "fade_seconds", &fade_seconds)) {
-      state_.presentation.ending_fade_seconds = fade_seconds;
+      // HideEnding FadeSeconds is a distinct decoded property; do not
+      // overwrite the ShowEnding fade held in ending_fade_seconds.
+      state_.presentation.ending_hide_fade_seconds = fade_seconds;
     }
     double keep_back_seconds = 0.0;
     if (payload_number(payload, "keep_back_seconds", &keep_back_seconds)) {
@@ -349,66 +351,129 @@ void RuntimePresentationService::on_presentation_event(
     if (payload_number(payload, "duration", &duration)) {
       state_.presentation.last_fade_seconds = duration;
     }
-  } else if (event.kind == "show_overkill_bonus") {
-    state_.presentation.overkill_bonus_visible = true;
-    state_.presentation.overkill_bonus_shows += 1;
-    state_.presentation.overkill_bonus_text_key =
-        payload_string(payload, "text_key");
-  } else if (event.kind == "hide_overkill_bonus") {
-    state_.presentation.overkill_bonus_visible = false;
-    state_.presentation.overkill_bonus_hides += 1;
-  } else if (event.kind == "show_level_up") {
-    state_.presentation.level_up_visible = true;
-    state_.presentation.level_up_shows += 1;
-    double fade_seconds = 0.0;
-    if (payload_number(payload, "fade_seconds", &fade_seconds)) {
-      state_.presentation.level_up_fade_seconds = fade_seconds;
-    }
-    double max_wait_seconds = 0.0;
-    if (payload_number(payload, "max_wait_seconds", &max_wait_seconds)) {
-      state_.presentation.level_up_max_wait_seconds = max_wait_seconds;
-    }
-  } else if (event.kind == "bp_addcoinbattlewin") {
-    // Recovered BP_ChobiCommand_AddCoinBattleWin_C (recovered_core_handlers.cpp):
-    // first event = Execute stage (GetAllWidgetsOfClass(WB_MainGame_C) ->
-    // unguarded Array_Get -> Pop Coin UI -> Delay(0.5)); latent_resume_ran
-    // event = Delay continuation (CalcVictoryCoinReward -> AddCoin(reward)).
-    const bool latent_resume =
-        payload_bool(payload, "latent_resume_ran", false);
-    if (!latent_resume) {
-      state_.presentation.add_coin_battle_win_commands += 1;
-      double delay_seconds = 0.0;
-      if (payload_number(payload, "delay_seconds", &delay_seconds)) {
-        state_.presentation.coin_ui_delay_seconds = delay_seconds;
+  } else if (event.kind == "tilt_board") {
+    // BCS_ChobiCommand_TiltBoard Execute 0x144d74c60: cmd byte +0x98 (Reset)
+    // chooses actor effect 0x144e42f40 (Reset=true) or 0x144e428b0
+    // (Reset=false). The VM only serializes the payload key when the decoded
+    // export carries the property (TiltBoard_0 has no Reset property and uses
+    // the ctor default 0), so an absent key is Reset=false.
+    RuntimeBoardState& board = state_.board;
+    const bool reset = payload_bool(payload, "reset", false);
+    if (reset) {
+      board.reset_commands += 1;
+      if (board.baseline_saved) {
+        // 0x144e42f40: restore the saved transform and clear the word at
+        // actor+0x6ac (+0x6ac saved flag and +0x6ad tilted flag).
+        board.baseline_saved = false;
+        board.tilted = false;
+        board.resets_applied += 1;
+      } else {
+        // 0x144e42f40 returns immediately when actor+0x6ac == 0.
+        board.reset_noops += 1;
       }
-      if (payload_bool(payload, "widget_action_invoked", false)) {
+    } else {
+      board.tilt_commands += 1;
+      if (!board.baseline_saved) {
+        // 0x144e428b0 saves the baseline transform only once per tilt
+        // lifecycle (+0x6ac 0 -> 1); repeated tilts keep the first baseline.
+        board.baseline_saved = true;
+        board.baseline_saves += 1;
+      }
+      board.tilted = true;  // +0x6ad = 1
+    }
+  } else if (event.kind == "show_board" || event.kind == "hide_board") {
+    // BCS_ChobiCommand_ShowBoard Execute 0x144d74790 / HideBoard Execute
+    // 0x144d72f90: ctors 0x144d74760 / 0x144d72f60 set float Speed (+0x98)
+    // to 1.0f; Execute resolves the board actor [ctx+0x2a8] and calls its
+    // ChobiShowBoard / ChobiHideBoard function (0x144ccbfe0 / 0x144ccbfa0)
+    // with that float. The VM serializes "speed" only when the decoded
+    // export carries the Speed property (e.g. CS_EVENT_END08 uses 10.0), so
+    // an absent key uses the ctor default 1.0f.
+    RuntimeBoardState& board = state_.board;
+    double speed = 1.0;
+    if (!payload_number(payload, "speed", &speed)) {
+      speed = 1.0;
+    }
+    if (event.kind == "show_board") {
+      board.show_board_commands += 1;
+      board.last_show_board_speed = speed;
+      board.visible = true;
+    } else {
+      board.hide_board_commands += 1;
+      board.last_hide_board_speed = speed;
+      board.visible = false;
+    }
+    board.visibility_known = true;
+  } else if (event.kind == "bp_addcoinbattlewin") {
+    // Decoded BP_ChobiCommand_AddCoinBattleWin_C ubergraph: the synchronous
+    // Execute path pops the coin UI when a WB_MainGame_C widget exists
+    // (pc 310) and schedules KismetSystemLibrary:Delay(0.5) at pc 346; the
+    // latent resume (latent_resume_ran=true, pc 26..136) resolves the world
+    // and game-instance subsystems, runs CalcVictoryCoinReward and invokes
+    // PlayerProgress::AddCoin(reward). The resume event re-serializes the
+    // whole result (including widget_action_invoked), so the Pop action is
+    // only applied on the synchronous event; the resume event only resolves
+    // the pending delay and records the reward/add-coin call.
+    if (payload_bool(payload, "latent_resume_ran", false)) {
+      state_.presentation.victory_coin_pending = false;
+      state_.presentation.victory_coin_resumes += 1;
+      if (payload_bool(payload, "reward_computed", false)) {
+        state_.presentation.victory_coin_reward_computes += 1;
+        state_.presentation.last_victory_coin_reward =
+            payload_int(payload, "reward", 0);
+      }
+      if (payload_bool(payload, "add_coin_invoked", false)) {
+        const int64_t delta =
+            payload_int(payload, "coin_balance_delta",
+                        payload_int(payload, "reward", 0));
+        state_.presentation.victory_coin_add_invocations += 1;
+        state_.presentation.victory_coin_reward_total += delta;
+        state_.presentation.last_victory_coin_reward =
+            payload_int(payload, "reward", delta);
+      }
+    } else {
+      const bool pop_invoked =
+          payload_bool(payload, "widget_action_invoked", false) &&
+          payload_string(payload, "widget_action") == "Pop Coin UI";
+      if (pop_invoked) {
         state_.presentation.coin_ui_visible = true;
         state_.presentation.coin_ui_pops += 1;
       } else {
-        state_.presentation.widget_actions_skipped += 1;
+        state_.presentation.coin_ui_pop_skips += 1;
       }
-    } else {
-      state_.presentation.add_coin_battle_win_latent_resumes += 1;
-      if (payload_bool(payload, "reward_computed", false)) {
-        state_.presentation.coin_reward_last =
-            static_cast<int>(payload_int(payload, "reward", 0));
-      }
-      if (payload_bool(payload, "add_coin_invoked", false)) {
-        state_.presentation.coin_reward_total +=
-            static_cast<int>(payload_int(payload, "coin_balance_delta", 0));
+      if (payload_bool(payload, "latent_delay_scheduled", false)) {
+        state_.presentation.victory_coin_pending = true;
+        double delay_seconds = 0.0;
+        if (payload_number(payload, "delay_seconds", &delay_seconds)) {
+          state_.presentation.victory_coin_delay_seconds = delay_seconds;
+        }
       }
     }
   } else if (event.kind == "bp_hidecoinui") {
-    if (payload_bool(payload, "widget_action_invoked", false)) {
+    // Decoded BP_ChobiCommand_HideCoinUI_C: Array_IsNotEmpty(FoundWidgets)
+    // guard (pc 88/139) then Item.Out Coin UI() at pc 208; the empty path
+    // skips the widget call and only calls FinishExecute.
+    const bool out_invoked =
+        payload_bool(payload, "widget_action_invoked", false) &&
+        payload_string(payload, "widget_action") == "Out Coin UI";
+    if (out_invoked) {
       state_.presentation.coin_ui_visible = false;
-      state_.presentation.coin_ui_hides += 1;
+      state_.presentation.coin_ui_outs += 1;
     } else {
-      state_.presentation.widget_actions_skipped += 1;
+      state_.presentation.coin_ui_out_skips += 1;
     }
   } else if (event.kind == "bp_showselectglassguide" ||
              event.kind == "bp_hideselectglassguide") {
-    if (payload_bool(payload, "widget_action_invoked", false)) {
-      const bool show = event.kind == "bp_showselectglassguide";
+    // Decoded BP_ChobiCommand_Show/HideSelectGlassGuide_C: same
+    // Array_IsNotEmpty guard then SelectGlassGuide.StartIn()/StartOut() at
+    // pc 208 when the SelectGlassGuide property is valid; a null property or
+    // missing WB_MainGame_C widget skips the call.
+    const bool show = event.kind == "bp_showselectglassguide";
+    const std::string expected_action = show ? "StartIn" : "StartOut";
+    const bool invoked =
+        payload_bool(payload, "widget_action_invoked", false) &&
+        payload_string(payload, "widget_action") == expected_action;
+    if (invoked) {
       state_.presentation.select_glass_guide_visible = show;
       if (show) {
         state_.presentation.select_glass_guide_shows += 1;
@@ -416,7 +481,7 @@ void RuntimePresentationService::on_presentation_event(
         state_.presentation.select_glass_guide_hides += 1;
       }
     } else {
-      state_.presentation.widget_actions_skipped += 1;
+      state_.presentation.select_glass_guide_skips += 1;
     }
   }
 }
@@ -523,6 +588,12 @@ void RuntimeGameplayService::on_gameplay_event(
     state_.battle.after_retry = false;
     state_.battle.fam_overkill = false;
     state_.battle.fam_retreat_on_win = false;
+  } else if (event.kind == "remove_all_glasses") {
+    // BCS_ChobiCommand_RemoveAllGlasses Execute 0x144d6d3d0 resolves the
+    // board glass container ([ctx+0x1e8]+0x310/+0x318) and destroys every
+    // valid entry through 0x144dc6a40, emptying the live array. RuntimeState
+    // has no glass list; record the executed clear command.
+    state_.board.remove_all_glasses_commands += 1;
   }
   // Remaining typed gameplay/level/glass/flow events are presentation,
   // location, camera/board preview or sub-level requests without a persistent
@@ -547,6 +618,11 @@ void RuntimeSaveService::on_save_event(const story::OutputEvent& event) {
     const int ending_id =
         static_cast<int>(payload_int(payload, "ending_id", 0));
     if (ending_id > 0) {
+      // Record whether this id is genuinely new before mutating the save
+      // state so new_endings_recorded() reflects deduplicated new entries
+      // (including ids already present in a loaded profile).
+      const bool already_recorded =
+          ending_list_contains(state_.profile.achieved_ending_ids, ending_id);
       const std::string token = std::to_string(ending_id);
       add_unique(state_.profile.achieved_ending_ids, token);
       add_unique(state_.profile.ending_ids_reached_this_run, token);
@@ -554,6 +630,9 @@ void RuntimeSaveService::on_save_event(const story::OutputEvent& event) {
                     state_.search.endings_achieved.end(),
                     ending_id) == state_.search.endings_achieved.end()) {
         state_.search.endings_achieved.push_back(ending_id);
+      }
+      if (!already_recorded) {
+        ++new_endings_recorded_;
       }
     }
   } else if (event.kind == "mark_tip_acquired") {
@@ -617,6 +696,7 @@ void EventRouter::adopt_gameplay_service(
 
 void EventRouter::adopt_save_service(std::unique_ptr<SaveService> service) {
   save_ = service.get();
+  runtime_save_ = nullptr;
   owned_save_.push_back(std::move(service));
 }
 
@@ -652,7 +732,10 @@ RuntimeGameplayService& EventRouter::bind_runtime_services(
       std::make_unique<RuntimeGameplayService>(state, catalog);
   RuntimeGameplayService& reference = *gameplay_service;
   adopt_gameplay_service(std::move(gameplay_service));
-  adopt_save_service(std::make_unique<RuntimeSaveService>(state));
+  auto save_service = std::make_unique<RuntimeSaveService>(state);
+  RuntimeSaveService* save_reference = save_service.get();
+  adopt_save_service(std::move(save_service));
+  runtime_save_ = save_reference;
   return reference;
 }
 

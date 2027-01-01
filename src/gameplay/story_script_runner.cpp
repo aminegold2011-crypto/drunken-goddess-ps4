@@ -181,11 +181,46 @@ StoryScriptRunner::StoryScriptRunner(
 
 StoryScriptRunner::StoryScriptRunner(
     std::shared_ptr<const dg::story::ScriptLibrary> library, Options options)
-    : library_(std::move(library)), options_(options) {
+    : library_(std::move(library)),
+      options_(options),
+      retry_state_(options_.retry_state) {
     condition_state_ = options_.condition_state
                            ? options_.condition_state
                            : std::make_shared<dg::event_runtime::RuntimeState>(
                                  dg::event_runtime::make_runtime_state());
+}
+
+void StoryScriptRunner::apply_retry_command_events(
+    const std::vector<dg::story::OutputEvent>& events) const {
+    const bool mirror_conditions = options_.apply_retry_events_to_conditions;
+    for (const dg::story::OutputEvent& event : events) {
+        if (event.kind == "retry_from_last_battle_on_retry") {
+            if (retry_state_) {
+                retry_state_->retry_from_last_battle_on_retry();
+            }
+            if (mirror_conditions) {
+                condition_state_->battle.after_retry = true;
+            }
+        } else if (event.kind == "retry_from_previous_search_on_retry") {
+            if (retry_state_) {
+                retry_state_->retry_from_previous_search_on_retry();
+            }
+            if (mirror_conditions) {
+                condition_state_->battle.after_retry = true;
+            }
+        } else if (event.kind == "retry_from_search_on_retry") {
+            if (retry_state_) {
+                retry_state_->retry_from_search_on_retry(
+                    options_.retry_search_snapshot_flag_280);
+            }
+            if (mirror_conditions) {
+                condition_state_->battle.after_retry = true;
+            }
+        } else if (event.kind == "apply_battle_start_bonus" &&
+                   mirror_conditions) {
+            condition_state_->battle.after_retry = false;
+        }
+    }
 }
 
 void StoryScriptRunner::run_script(std::string_view script_id, bool async,
@@ -308,13 +343,6 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     dg::story::VmConfig config;
     config.random_seed = options_.random_seed;
     config.strict_unknown_commands = options_.strict_unknown_commands;
-    config.bp_main_game_widget_count = options_.bp_main_game_widget_count;
-    config.bp_select_glass_guide_valid = options_.bp_select_glass_guide_valid;
-    config.bp_world_subsystem_available =
-        options_.bp_world_subsystem_available;
-    config.bp_game_instance_subsystem_available =
-        options_.bp_game_instance_subsystem_available;
-    config.bp_victory_coin_reward = options_.bp_victory_coin_reward;
     dg::story::ScriptVm vm(*library_, config);
 
     // CBS_ScriptArgs.Ints are the values read by CBS_Condition_ArgInt (Key)
@@ -367,6 +395,7 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
         execution.events = vm.events();
         execution.diagnostics = vm.diagnostics();
         execution.last_error = vm.last_error();
+        apply_retry_command_events(execution.events);
         return execution;
     }
 
@@ -407,6 +436,7 @@ ScriptExecution StoryScriptRunner::execute(const ScriptRequest& request) const {
     execution.executed_commands = vm.executed_command_count();
     execution.unknown_commands = vm.unknown_command_count();
     execution.events = vm.events();
+    apply_retry_command_events(execution.events);
     execution.diagnostics = vm.diagnostics();
     if (execution.last_error.empty()) {
         execution.last_error = vm.last_error();

@@ -1,0 +1,62 @@
+
+C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000000144e428b0 <.text+0x4e418b0>:
+   144e428b0:	40 53                	rex push %rbx
+   144e428b2:	48 83 ec 60          	sub    $0x60,%rsp
+   144e428b6:	80 b9 ac 06 00 00 00 	cmpb   $0x0,0x6ac(%rcx)
+   144e428bd:	48 8b d9             	mov    %rcx,%rbx
+   144e428c0:	48 8b d1             	mov    %rcx,%rdx
+   144e428c3:	75 2c                	jne    0x144e428f1
+   144e428c5:	48 8b 81 b0 03 00 00 	mov    0x3b0(%rcx),%rax
+   144e428cc:	0f 10 80 60 01 00 00 	movups 0x160(%rax),%xmm0
+   144e428d3:	0f 11 81 90 06 00 00 	movups %xmm0,0x690(%rcx)
+   144e428da:	f2 0f 10 88 70 01 00 	movsd  0x170(%rax),%xmm1
+   144e428e1:	00 
+   144e428e2:	f2 0f 11 89 a0 06 00 	movsd  %xmm1,0x6a0(%rcx)
+   144e428e9:	00 
+   144e428ea:	c6 81 ac 06 00 00 01 	movb   $0x1,0x6ac(%rcx)
+   144e428f1:	b8 90 06 00 00       	mov    $0x690,%eax
+   144e428f6:	c7 81 a8 06 00 00 00 	movl   $0x0,0x6a8(%rcx)
+   144e428fd:	00 00 00 
+   144e42900:	c6 81 ad 06 00 00 01 	movb   $0x1,0x6ad(%rcx)
+   144e42907:	45 33 c9             	xor    %r9d,%r9d
+   144e4290a:	48 8b 89 b0 03 00 00 	mov    0x3b0(%rcx),%rcx
+   144e42911:	45 33 c0             	xor    %r8d,%r8d
+   144e42914:	c6 44 24 20 00       	movb   $0x0,0x20(%rsp)
+   144e42919:	0f 10 04 10          	movups (%rax,%rdx,1),%xmm0
+   144e4291d:	f2 0f 10 4c 10 10    	movsd  0x10(%rax,%rdx,1),%xmm1
+   144e42923:	48 8d 54 24 40       	lea    0x40(%rsp),%rdx
+   144e42928:	0f 29 44 24 40       	movaps %xmm0,0x40(%rsp)
+   144e4292d:	f2 0f 11 4c 24 50    	movsd  %xmm1,0x50(%rsp)
+   144e42933:	e8 88 7b 8c fd       	call   0x14270a4c0
+   144e42938:	48 8b 03             	mov    (%rbx),%rax
+   144e4293b:	b2 01                	mov    $0x1,%dl
+   144e4293d:	48 8b cb             	mov    %rbx,%rcx
+   144e42940:	ff 90 88 04 00 00    	call   *0x488(%rax)
+   144e42946:	48 8b 93 30 03 00 00 	mov    0x330(%rbx),%rdx
+   144e4294d:	48 85 d2             	test   %rdx,%rdx
+   144e42950:	74 33                	je     0x144e42985
+   144e42952:	f3 0f 10 15 de 39 ae 	movss  0x1ae39de(%rip),%xmm2        # 0x146926338
+   144e42959:	01 
+   144e4295a:	0f 57 c0             	xorps  %xmm0,%xmm0
+   144e4295d:	c6 44 24 38 01       	movb   $0x1,0x38(%rsp)
+   144e42962:	0f 28 da             	movaps %xmm2,%xmm3
+   144e42965:	48 c7 44 24 30 00 00 	movq   $0x0,0x30(%rsp)
+   144e4296c:	00 00 
+   144e4296e:	48 8b cb             	mov    %rbx,%rcx
+   144e42971:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+   144e42978:	00 00 
+   144e4297a:	f3 0f 11 44 24 20    	movss  %xmm0,0x20(%rsp)
+   144e42980:	e8 cb 09 a5 fd       	call   0x142893350
+   144e42985:	48 83 c4 60          	add    $0x60,%rsp
+   144e42989:	5b                   	pop    %rbx
+   144e4298a:	c3                   	ret
+   144e4298b:	cc                   	int3
+   144e4298c:	cc                   	int3
+   144e4298d:	cc                   	int3
+   144e4298e:	cc                   	int3
+   144e4298f:	cc                   	int3

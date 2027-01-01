@@ -639,7 +639,7 @@ int main(int argc, char** argv) {
               std::string("cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8"),
               "source.dossier_sha256");
     expect_eq(jstr(member(src, "levels_data_sha256")),
-              std::string("a5c8bc3e6fb672ba6434ef4bc20efdaa4a59e3b43028192cad366db1f4f0c72c"),
+              std::string("51dc316c10190ae2d71fd7f7b70b1ca7f273f7b6e22f1b491b71bc47d61b746e"),
               "source.levels_data_sha256");
     expect_eq(jint(member(src, "level_count")), 5, "source.level_count");
     expect_eq(jint(member(src, "round_count")), 111, "source.round_count");

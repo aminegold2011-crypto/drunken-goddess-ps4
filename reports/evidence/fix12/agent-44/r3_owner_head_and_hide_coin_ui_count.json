@@ -1,0 +1,122 @@
+{
+  "agent": 44,
+  "task": "fix12",
+  "round": 3,
+  "branch": "agent-44/help-fix12",
+  "base_owner_head": {
+    "ref": "origin/agent-20/fix12",
+    "commit": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+    "subject": "owner a20: integrate base a57 R3 F3/F4 F5 F7 + F1/F2 union (a50/a30 polarity+gates, out_coin_ui sink); build OK"
+  },
+  "independent_verification_of_c73d1677": {
+    "toolchain": "MSVC 19.44.35230.0, CMake 3.31.6, Ninja, Release x64",
+    "build": "cmake --build C:/dgps4-a44/work/a44_r2_build -j 8 -> EXIT=0 (667 targets)",
+    "ctest": {
+      "summary": "97% tests passed, 6 tests failed out of 201 (33.85 s)",
+      "failed_tests": [
+        "137 gameplay.session_controller",
+        "185 dg_ps4_runtime_real_flow_tests",
+        "186 dg_ps4_runtime_engine_tests",
+        "190 dg_fix12_agent51_overkill_bridge_tests",
+        "199 dg_playthrough_tests",
+        "200 dg_playthrough_cli"
+      ],
+      "all_six_are_stale_pins": true,
+      "actual_values_on_c73d1677": {
+        "session_tests": "48/50 passed, 12 failed checks",
+        "ticks": 153,
+        "trace_entries": 597,
+        "trace_hash": "d4693f732f73531a",
+        "playthrough_records": 769,
+        "playthrough_body_records": 767,
+        "playthrough_sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"
+      },
+      "committed_stale_expectations": {
+        "ticks": 32,
+        "trace_entries": 576,
+        "trace_hash": "3a80607ffc002bcb",
+        "playthrough_records": 748,
+        "playthrough_body_records": 746
+      },
+      "non_stale_failures": 0
+    }
+  },
+  "decoded_hide_coin_ui_occurrences": {
+    "source": "analysis/gameplay/event_scripts_decoded.json",
+    "CS_EVENT_010_00": [
+      {"exec_order_index": 20, "export_index": 35, "name": "BP_ChobiCommand_HideCoinUI_C_2"},
+      {"exec_order_index": 41, "export_index": 36, "name": "BP_ChobiCommand_HideCoinUI_C_3"}
+    ],
+    "CS_Battle_Win": [
+      {"exec_order_index": 53, "export_index": 126, "name": "BP_ChobiCommand_HideCoinUI_C_1"}
+    ],
+    "CS_Battle_Draw": [
+      {"exec_order_index": 30, "export_index": 27, "name": "BP_ChobiCommand_HideCoinUI_C_1"}
+    ],
+    "existing_decoded_runner_assertion": "tests/gameplay/test_story_script_runner.cpp:745 asserts last_execution(CS_EVENT_010_00)->class_count(BP_ChobiCommand_HideCoinUI_C) == 2",
+    "pre_fix_session_trace": "full_round on c73d1677 emitted script_command|BustBartender|HideCoinUI once (seq 368)"
+  },
+  "round3_changes": {
+    "merge": "merge commit ce7c3d92 merged origin/agent-20/fix12 c73d1677 into agent-44/help-fix12 (base d16e93e4); 11 pin/doc/tool conflicts resolved to owner c73d1677 versions; non-conflicting a15/fix03 scoring-recovered + par03 audit content and a44 scoring initial-row fix retained",
+    "hide_coin_ui_count": {
+      "src/gameplay/scoring.h": "BattleCoinFlowPlan::hide_coin_ui_count (decoded occurrence count; runs_hide_coin_ui bool kept for compatibility)",
+      "src/gameplay/scoring.cpp": "plan_battle_coin_flow sets hide_coin_ui_count=2 for CS_EVENT_010_00, 1 for CS_Battle_Win/CS_Battle_Draw/CS_Search_GetKey_Gold/CS_Search_GetKey_Silver",
+      "src/gameplay/main_game_session.cpp": "apply_battle_result_script_commands runs HideCoinUI plan.hide_coin_ui_count times (records script_command HideCoinUI + presentation out_coin_ui(WB_MainGame) per occurrence)",
+      "tests/gameplay/test_scoring.cpp": "asserts hide_coin_ui_count 2 for CS_EVENT_010_00, 1 for Win/Draw/Gold/Silver, 0 for CS_Battle_Lose",
+      "tests/gameplay/test_main_game_session_results.cpp": "asserts HideCoinUI trace count 2 on fresh-win CS_EVENT_010_00 (BustBartender), 1 on CS_Battle_Win repeat win, 1 on CS_Battle_Draw (BustBoth)"
+    },
+    "a44_scoring_initial_rows_fix_retained": "src/gameplay/scoring.cpp simulate_growth_transition initial GetLevelParams rows use add_or_update(category, row.value, row.value) (MakeLevelParamsFromRow 0x144e03bd0 old==new); test_scoring growth_transition_initial_level_params_old_equals_new passes",
+    "a15_fix03_scoring_semantics_retained": "scoring_recovered.cpp calc_cached_alcohol/apply_level_row + p07 vectors/par03 audit tools present via merge of d16e93e4 ancestry"
+  },
+  "merged_branch_verification": {
+    "head_before_commit_of_branch_edits": "ce7c3d92 + working-tree HideCoinUI fix",
+    "build": "cmake --build C:/dgps4-a44/work/a44_r2_build -j 8 -> EXIT=0 (80 incremental targets)",
+    "dg_scoring_tests": "Summary: 18/18 tests passed, 0 failed checks",
+    "dg_gameplay_session_tests": "Summary: 48/50 tests passed, 12 failed checks (same 2 stale-golden tests / 12 checks as c73d1677; all HideCoinUI count assertions pass)",
+    "ctest": {
+      "summary": "97% tests passed, 6 tests failed out of 201 (33.85 s)",
+      "failed_tests": [
+        "137 gameplay.session_controller",
+        "185 dg_ps4_runtime_real_flow_tests",
+        "186 dg_ps4_runtime_engine_tests",
+        "190 dg_fix12_agent51_overkill_bridge_tests",
+        "199 dg_playthrough_tests",
+        "200 dg_playthrough_cli"
+      ],
+      "reason": "all 6 failures are the inherited stale pins from c73d1677 (expect 576 entries / 32 ticks / 3a80607ffc002bcb / playthrough 748,746); actual merged values below"
+    },
+    "full_round_trace": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "7c7c78abd8ec289b",
+      "bytes": 38182,
+      "sha256": "17eba93a24b92fd2d80bd95791f0239cc415f356069b0408009ae8130af2d80b",
+      "hide_coin_ui_rows": ["368|20|script_command|BustBartender|HideCoinUI", "369|20|script_command|BustBartender|HideCoinUI"],
+      "delta_vs_c73d1677": "+1 entry (597->598), +1 script_command HideCoinUI row; ticks unchanged 153; hash d4693f732f73531a -> 7c7c78abd8ec289b"
+    },
+    "full_round_trace_seed_12345": {
+      "entries": 598,
+      "ticks": 153,
+      "hash": "fc9b0360af53d849",
+      "bytes": 38182,
+      "sha256": "5fc6640174022f64fb05ed8117acefb614ff5738f2d75f51186c4a9d30af51ec"
+    },
+    "playthrough": {
+      "seed": 20261229,
+      "result": "ok=1 records=770 body_records=768 final_tick=2795 final_screen=load",
+      "sha256": "508f220fd2228b8bbdb0fc2674b0d9271e46d669c5f079b953dd00ef2eaf4a7d",
+      "delta_vs_c73d1677": "+1 record/+1 body record (769/767 -> 770/768); sha a419bbc5... -> 508f220f..."
+    }
+  },
+  "owner_merge_notes": {
+    "do_not_take_pins_from_this_branch": true,
+    "pins_left_at_c73d1677_values": true,
+    "reason": "owner a20 regenerates pins/goldens once on the final tree; merge this branch before that regeneration so actual values 598/153/7c7c78abd8ec289b, seed12345 598/fc9b0360af53d849 and playthrough 770/768/508f220f... are captured",
+    "expected_tree_delta_vs_c73d1677": "a15 fix03/par03 scoring semantics (scoring_recovered*, p07 tools/vectors, par03 audit tools, evidence/reports) + a44 scoring initial-row fix + HideCoinUI occurrence-count fix + tests/report/evidence; 11 conflicted pin/doc/tool files kept at c73d1677"
+  },
+  "blockers_unchanged": [
+    "PS4 console/hardware verification BLOCKED",
+    "live-original runtime capture BLOCKED (F2 double-award multiplicity B_RUNTIME_CAPTURE)",
+    "original exe C:/dgps4-cache/original absent on this RDP; no fresh exe-dependent run in round 3 (a18/a32/a43 cover exe audits)"
+  ]
+}

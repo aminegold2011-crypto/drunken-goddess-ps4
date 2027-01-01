@@ -103,8 +103,24 @@ struct RuntimeAudioState {
 // Transient presentation snapshot updated by RuntimePresentationService from
 // the decoded ShowEnding/HideEnding commands (BCS_ChobiCommand_ShowEnding
 // 0x144d86610 / HideEnding 0x144d7f010; EndingPresentation and HideEndingSpec
-// in gameplay/native_script_effects.h) and FadeIn/FadeOut events. Not part of
-// the r28 save schema.
+// in gameplay/native_script_effects.h), FadeIn/FadeOut events, and the four
+// decoded BP_ChobiCommand_*_C command classes (fix12 P03-C B_BP_BYTECODE).
+// Not part of the r28 save schema.
+//
+// BP command wiring: the typed bp_addcoinbattlewin / bp_hidecoinui /
+// bp_showselectglassguide / bp_hideselectglassguide events emitted by
+// ScriptVm::emit_bp_event carry the recovered Kismet execution result for the
+// BpExecutionContext (src/story/src/recovered_core_handlers.cpp). Widget
+// visibility changes only when widget_action_invoked is true and the action
+// name matches the decoded ubergraph call:
+//   * AddCoinBattleWin: sync path calls WB_MainGame_C[0].Pop Coin UI
+//     (pc 310) then schedules Delay(0.5) at pc 346 and suspends; the latent
+//     resume (pc 26..136) calls CalcVictoryCoinReward then AddCoin(reward).
+//     The resume event carries latent_resume_ran=true and the reward fields.
+//   * HideCoinUI: Array_IsNotEmpty guard (pc 88/139) then Out Coin UI
+//     (pc 208); empty path skips the call.
+//   * Show/HideSelectGlassGuide: same guard then SelectGlassGuide.StartIn()
+//     / StartOut() (pc 208); no widgets or null SelectGlassGuide skips it.
 struct RuntimePresentationState {
   bool ending_visible = false;
   int ending_shows = 0;
@@ -113,47 +129,42 @@ struct RuntimePresentationState {
   std::string ending_name_key;
   std::string ending_voice_key;
   std::string ending_image_path;
-  double ending_fade_seconds = 0.0;
+  // ShowEnding FadeSeconds and HideEnding FadeSeconds are separate decoded
+  // properties (BCS_ChobiCommand_ShowEnding 0x144d86610 /
+  // BCS_ChobiCommand_HideEnding 0x144d7f010). Keeping them in distinct fields
+  // prevents HideEnding from overwriting the show fade when a script uses
+  // different values (fix12 helper agent-49, from agent-20 R2-3 review).
+  double ending_fade_seconds = 0.0;       // ShowEnding FadeSeconds
+  double ending_hide_fade_seconds = 0.0;  // HideEnding FadeSeconds
   double ending_keep_back_seconds = 0.0;
   bool faded_out = false;
   int fade_ins = 0;
   int fade_outs = 0;
   double last_fade_seconds = 0.0;
 
-  // fix12 helper agent-55: decoded main-game result-command UI state applied
-  // from the routed UI events of CS_Battle_Win / CS_Battle_Draw /
-  // CS_EVENT_010_00 (no longer record-only):
-  //   * BCS_ChobiCommand_ShowOverkillBonus / HideOverkillBonus -> WB_OverkillBonus
-  //   * BCS_ChobiCommand_ShowLevelUp -> WB_LevelUpOk result dialog
-  //   * BP_ChobiCommand_AddCoinBattleWin_C -> PopCoinUI (non-latent stage) and
-  //     CalcVictoryCoinReward -> AddCoin (latent_resume_ran stage)
-  //   * BP_ChobiCommand_HideCoinUI_C -> OutCoinUI (WB_MainGame_C)
-  //   * BP_ChobiCommand_Show/HideSelectGlassGuide_C -> SelectGlassGuide
-  //     StartIn/StartOut
-  // The widget actions only fire when the VM's recovered Blueprint host
-  // context reports a WB_MainGame_C widget (widget_action_invoked), matching
-  // recovered_core_handlers.cpp; widget_actions_skipped counts the isolated
-  // no-widget path.
-  bool overkill_bonus_visible = false;
-  int overkill_bonus_shows = 0;
-  int overkill_bonus_hides = 0;
-  std::string overkill_bonus_text_key;  // ShowOverkillBonus Text
-  bool level_up_visible = false;
-  int level_up_shows = 0;
-  double level_up_fade_seconds = 0.0;     // ShowLevelUp FadeSeconds
-  double level_up_max_wait_seconds = 0.0; // ShowLevelUp MaxWaitSeconds
+  // BP_ChobiCommand_*_C widget command state (transient).
   bool coin_ui_visible = false;
-  int coin_ui_pops = 0;   // AddCoinBattleWin PopCoinUI
-  int coin_ui_hides = 0;  // HideCoinUI OutCoinUI
-  double coin_ui_delay_seconds = 0.0;  // AddCoinBattleWin Delay(0.5)
-  int add_coin_battle_win_commands = 0;         // non-latent stages
-  int add_coin_battle_win_latent_resumes = 0;   // Delay continuation stages
-  int coin_reward_last = 0;   // last CalcVictoryCoinReward reward value
-  int coin_reward_total = 0;  // summed AddCoin(reward) deltas from BP events
+  int coin_ui_pops = 0;       // Pop Coin UI invoked (pc 310)
+  int coin_ui_pop_skips = 0;  // no WB_MainGame_C widget / OOB Array_Get
+  int coin_ui_outs = 0;       // Out Coin UI invoked (pc 208)
+  int coin_ui_out_skips = 0;  // Array_IsNotEmpty false / empty path
   bool select_glass_guide_visible = false;
-  int select_glass_guide_shows = 0;
-  int select_glass_guide_hides = 0;
-  int widget_actions_skipped = 0;  // no WB_MainGame_C widget in host context
+  int select_glass_guide_shows = 0;  // SelectGlassGuide.StartIn invoked
+  int select_glass_guide_hides = 0;  // SelectGlassGuide.StartOut invoked
+  int select_glass_guide_skips = 0;  // no widget or null SelectGlassGuide
+
+  // AddCoinBattleWin latent lifecycle: Delay(0.5) suspension is pending
+  // until the latent_resume_ran event runs CalcVictoryCoinReward / AddCoin.
+  // Rewards are recorded here only; search/profile coin balances are owned
+  // by RuntimeGameplayService (typed add_coin) and MainGameSession
+  // (award_victory_coin), so applying them again here would double-award.
+  bool victory_coin_pending = false;
+  double victory_coin_delay_seconds = 0.0;
+  int victory_coin_resumes = 0;
+  int victory_coin_reward_computes = 0;
+  int victory_coin_add_invocations = 0;
+  int64_t last_victory_coin_reward = 0;
+  int64_t victory_coin_reward_total = 0;
 };
 
 // Transient snapshot of decoded BCS_ChobiCommand_StartSearchMode routing.
@@ -177,6 +188,49 @@ struct RuntimeSearchCommandState {
                                   // rejected_event_scene
 };
 
+// Transient bar-board snapshot updated by the bound runtime services from the
+// decoded result-script board/glass commands. Not part of the r28 save schema.
+//
+// BCS_ChobiCommand_TiltBoard Execute 0x144d74c60 reads cmd byte +0x98 (Reset,
+// ctor 0x144d74c30 default 0; schema BoolProperty @0x98 in
+// analysis/gameplay/p17_agent36_bcs_state_handlers.json) and calls the board
+// actor effect 0x144e42f40 when Reset != 0, else 0x144e428b0:
+//   * 0x144e428b0 (Reset=false): when byte [actor+0x6ac] == 0, copies the
+//     baseline transform (24 bytes from [[actor+0x3b0]+0x160..0x178], the
+//     transform at actor+0x690..0x6a8) and sets [actor+0x6ac] = 1; then
+//     zeroes dword [actor+0x6a8], sets [actor+0x6ad] = 1 and applies the
+//     saved transform (call 0x14270a4c0 + virtual slot +0x488(1)). A repeated
+//     Reset=false while [actor+0x6ac] != 0 does NOT overwrite the baseline.
+//   * 0x144e42f40 (Reset=true): only when [actor+0x6ac] != 0 restores the
+//     saved transform, clears the word at [actor+0x6ac] (+0x6ac and +0x6ad)
+//     and calls virtual slot +0x488(0x144e440d0(actor)); when +0x6ac == 0 the
+//     command is a no-op.
+// RemoveAllGlasses Execute 0x144d6d3d0 resolves the board object through
+// ctx+0x1e8, snapshots the glass TArray at +0x310/+0x318 and destroys every
+// valid entry through 0x144dc6a40 (the live array is emptied).
+struct RuntimeBoardState {
+  bool baseline_saved = false;  // board actor +0x6ac (baseline kept)
+  bool tilted = false;          // board actor +0x6ad (tilt applied)
+  int tilt_commands = 0;        // Reset=false commands applied
+  int baseline_saves = 0;       // tilts that saved the baseline (+0x6ac 0->1)
+  int reset_commands = 0;       // Reset=true commands received
+  int resets_applied = 0;       // Reset=true with +0x6ac != 0 (restored)
+  int reset_noops = 0;          // Reset=true with +0x6ac == 0 (no-op)
+  int remove_all_glasses_commands = 0;  // 0x144d6d3d0 executions
+  // ShowBoard Execute 0x144d74790 / HideBoard Execute 0x144d72f90: ctors
+  // 0x144d74760 / 0x144d72f60 store float Speed (+0x98) = 1.0f
+  // (0x3f800000); Execute resolves the board actor [ctx+0x2a8] and invokes
+  // its ChobiShowBoard / ChobiHideBoard function (0x144ccbfe0 /
+  // 0x144ccbfa0) with that float. An export without an explicit Speed
+  // property keeps the ctor 1.0f default.
+  int show_board_commands = 0;           // 0x144d74790 executions
+  int hide_board_commands = 0;           // 0x144d72f90 executions
+  bool visibility_known = false;         // show/hide seen at least once
+  bool visible = false;                  // last requested board visibility
+  double last_show_board_speed = 0.0;    // effective float passed to ChobiShowBoard
+  double last_hide_board_speed = 0.0;    // effective float passed to ChobiHideBoard
+};
+
 // Transient dialogue/wait snapshot updated by RuntimeDialogueService from the
 // decoded Dialogue (text_key/auto) and Wait-category (wait_next,
 // wait_script_time, ...; timed wait_* payloads expose seconds/duration)
@@ -197,7 +251,7 @@ struct RuntimeDialogueState {
 // challenge mirrors the r28 challenge save; battle carries the transient
 // battle-round snapshot; dialogue/audio/presentation carry transient
 // dialogue/wait, playback and ending/fade state applied from decoded script
-// events.
+// events; board carries the transient bar-board tilt/glass command state.
 struct RuntimeState {
   gameplay::search::SearchState search;
   save::ProfileSave profile = save::default_profile_save();
@@ -207,6 +261,7 @@ struct RuntimeState {
   RuntimeAudioState audio;
   RuntimePresentationState presentation;
   RuntimeSearchCommandState search_command;
+  RuntimeBoardState board;
   // [inferred] MainGameRule.OneNightEndingCount was not present in the
   // extracted data (analysis/gameplay/scoring.json lists it as unresolved);
   // the runtime treats profile.one_night_count >= threshold as OneNightEnding.

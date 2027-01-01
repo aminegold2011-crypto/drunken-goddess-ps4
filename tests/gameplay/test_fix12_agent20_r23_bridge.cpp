@@ -120,6 +120,8 @@ DG_TEST(agent20_start_search_mode_events_match_native_model) {
     }
     auto runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult round = run_full_round_scenario(20261229, runner);
+    // a13 fix12 BustPlayer F3/F4 async coin flip: 32 -> 153 ticks (WaitDelay
+    // 2.0 s = 120 ticks at 60 Hz after the coin press).
     DG_CHECK_EQ(round.ticks, static_cast<std::uint64_t>(153));
     const std::vector<StartSearchEvent> events =
         collect_start_search_events(*runner);
@@ -312,13 +314,20 @@ DG_TEST(agent20_resume_search_mode_is_not_a_start_request) {
 // command / event totals do not need to edit this review test; the exact
 // merged-tree snapshot at agent-20 delivery (pre-F2) was: trace 568 entries
 // aa251774ca587d40, 57 executions, 1096 commands, 721 events / 369 routed /
+// merged-tree snapshot observed at delivery was: trace 568 entries
+// aa251774ca587d40 (a13 fix12 BustPlayer F3/F4 async coin flip moves this to
+// 576 entries / 153 ticks / 59cf0e5d7ee1cf6e; a18 F5 GameOver moves it to
+// 589 entries / 153 ticks / 571eb369dfbe3c52, script totals unchanged),
+// 57 executions, 1096 commands, 721 events / 369 routed /
 // 0 unrouted (W1 adds 2 ShowOverkillBonus + 4 TiltBoard over base a49's
 // 715/364), 4 StartSearchMode -> 1 started (CS_EVENT_010_00), 1 EventScene
 // rejection (CS_EVENT_000_00), 2 already-active rejections (CS_Battle_Win,
 // CS_Battle_Lose).
 // On the fix12 F1/F2 tree with corrected MarkFamWon polarity: BustBartender
 // runs only CS_EVENT_010_00 (56 executions, 974 commands, trace 576 /
-// a6ce4727d645f155), whose W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
+// 3a80607ffc002bcb; on the merged fix12c F1/F2 + LP-residual tree the same
+// counts hold with trace 597 entries / 153 ticks / a6ce4727d645f155), whose
+// W1 If_1 adds ShowOverkillBonus (1) + TiltBoard (1);
 // the full round has 3 StartSearchMode requests (CS_EVENT_000_00 rejected
 // EventScene, CS_EVENT_010_00 accepted start, CS_Battle_Lose already-active
 // rejection). The F2-aware assertions below pin those lower bounds.
