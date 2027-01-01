@@ -157,7 +157,8 @@ if(TARGET dg_gameplay_session)
     test_main_game_session_flow.cpp
     test_main_game_session_results.cpp
     test_main_game_session_scenario.cpp
-    test_story_script_runner.cpp)
+    test_story_script_runner.cpp
+    test_retry_save_state.cpp)
   target_include_directories(dg_gameplay_session_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
   target_compile_definitions(dg_gameplay_session_tests PRIVATE
     "DG_R15_STATE_MACHINE_JSON=\"${CMAKE_CURRENT_SOURCE_DIR}/../../analysis/gameplay/state_machine.json\""
@@ -165,6 +166,7 @@ if(TARGET dg_gameplay_session)
   target_link_libraries(dg_gameplay_session_tests PRIVATE
     dg_gameplay_session
     dg_gameplay_data
+    dg_scoring_ui
     dg_warnings)
 
   # fix12 R2-3: decoded EventScript event bridge over StoryScriptRunner ->

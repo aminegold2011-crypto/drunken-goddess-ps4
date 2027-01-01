@@ -47,6 +47,7 @@
 #include "core/event.h"
 #include "core/state_machine.h"
 #include "gameplay/bar_rules.h"
+#include "gameplay/retry_save_state.h"
 #include "gameplay/scoring.h"
 
 namespace dg::gameplay::session {
@@ -382,13 +383,19 @@ public:
 
 struct ProgressSnapshot {
     int coin = 0;
-    int lp = 3;
-    int initial_lp = 3;
-    // BCS_PlayerProgressSubsystem MaxLP (+0x248).  The host mirror default
-    // follows the legacy lp=initial_lp=3 default; AddBattleXP applies the
-    // recovered DT_PlayerLevelStatus LP column as the new MaxLP on level-up
-    // (docs/gameplay/scoring_recovered.md H3/H5).
-    int max_lp = 3;
+    // Recovered BCS_PlayerProgressSubsystem ctor 0x144d11460 @0x144d11683:
+    //   mov qword ptr [rbx+0x244], rdi  => LP (+0x244) = MaxLP (+0x248) = 0
+    //   mov qword ptr [rbx+0x24c], 1    => level (+0x24c) = 1, XP (+0x250) = 0
+    // ApplyLevelRow 0x144e05e50 copies DT_PlayerLevelStatus row.LP raw into
+    // +0x248 (MaxLP) and +0x244 (LP): row 1 LP=0 (bands 1-2:0, 3-5:1, 6-9:2,
+    // 10-20:3).  The earlier host lp=initial_lp=max_lp=3 default was a
+    // clean-room placeholder (par03 residual).  AddBattleXP applies the row LP
+    // on level-up (docs/gameplay/scoring_recovered.md H3/H5); reset/new-game
+    // recompute the level from XP and apply the row LP via ApplyLevelRow.
+    // Evidence: analysis/gameplay/p16_agent10_lp_start_evidence.json
+    // (B_LP_START resolved statically; live capture B_RUNTIME_CAPTURE pending).
+    int lp = 0;
+    int max_lp = 0;
     int total_xp = 0;
     int player_level = 1;
     // BCS_PlayerProgressSubsystem current game level (1-based, DT_GameLevel
@@ -467,6 +474,8 @@ public:
     int continue_count() const { return continue_count_; }
 
 private:
+    void reset_recovered_progress_baseline();
+
     ProgressSnapshot snapshot_;
     scoring::recovered::BattleXpResult last_battle_xp_;
     int save_count_ = 0;
@@ -809,6 +818,13 @@ struct SessionContext {
     bool retry_continue_flag_1b7 = false;  // byte [+0x1b7] -> "From=Continue?"
     bool retry_block_flag_1d4 = false;     // byte [+0x1d4] -> ""
     bool retry_block_flag_1b5 = false;     // byte [+0x1b5] -> ""
+    // fix12 agent-6: recovered retry-save state machine shared with
+    // StoryScriptRunner (retry_save_state.h). RetryFrom*OnRetry commands set
+    // the subsystem bytes while `engaged` is true; the default policy and the
+    // GameOver Retry handler then read/update this state and project +0x1b7/
+    // +0x1d4/+0x1b5 into the mirrors above. While not engaged the mirrors
+    // remain the direct host policy inputs (existing tests/adapters).
+    std::shared_ptr<RetrySaveState> retry_state;
     // F5: WB_GameOver IsLevelUpOnly flag (native byte +0x328 low byte, p07 U16
     // 0x144e65e60; ShowGrowthScreen clears it, ShowLevelUp sets it). On
     // Finish Update entry 4367 -> Delay(0.2) @4400 -> entry 1650: true ->

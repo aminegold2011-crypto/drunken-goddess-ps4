@@ -58,11 +58,12 @@ original game files are committed.
 | `tests/gameplay/test_main_game_session_evidence.cpp` | JSON cross-check of states/transitions, names/enums/factories, parser, services, policies, title helpers, trace hash |
 | `tests/gameplay/test_main_game_session_flow.cpp` | Map entry, install, PlayDrinkToBoard, Shuffle/Trick/Glass, Bartender branches, SelectedGlassBoth/Cheer, SuggestChangeRules, DrawCard/ChoiseSkillItem |
 | `tests/gameplay/test_main_game_session_results.cpp` | ReduceAlcohol, CustomDeck/1stCheers, CoinFlip T18/T19, Cheer bust routing, BustPlayer T23/T24/T25, BustBoth T27, GameOver G10/G11, Ending family, pause/menu blocking |
-| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`576` trace entries, `32` ticks, hash `3a80607ffc002bcb`, other seed `4e4b5d9d06901372`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win) |
+| `tests/gameplay/test_main_game_session_scenario.cpp` | Deterministic full-round golden (`597` trace entries, `153` ticks, hash `a6ce4727d645f155`, other seed `581e1b878bc2cfbb`; p87 adds the `level_runtime` line and recovered L1R1 FamAlcoholMax=6 denominators; fix12 adds the BustPlayer CS_Battle_Lose `RemainLife=1` argument and WB_CoinFlip/WB_CoinFlipResult/WaitDelay(2.0) lines plus the corrected F1/F2 T26/T27 result flow: default `bIsRecoverCoinFlip=false` takes Bust @6168 without WB_CoinFlip_C @4963, `MarkFamWon` polarity from original exe 0x144e0d530 selects the single async `CS_EVENT_010_00` on the fresh first win; fix12c par03 LP residual models ctor `0x144d11460` LP=MaxLP=0 and the fresh-subsystem reset row `lp=0` from DT row 1) |
 | `tests/gameplay/test_story_script_runner.cpp` | fix12 F8 decoded-script runner tests: CS_Battle_Lose RemainLife 1/2/3 switch selection + StartSearchMode(Win=false), CS_EVENT_020_00 nested RunScript timers, CS_Battle_GameOver ending commands, BustPlayer T23 pump/abort gating and RNG/fixed coin flip |
 | `tests/gameplay/test_story_event_bridge.cpp` | fix12 R2-3 bridge tests: CS_Battle_GameOver / CS_Battle_Lose / CS_Battle_Glass_Wait_Select decoded event streams routed into RuntimeState ending, fade, audio, dialogue, search and save state; full-round 57-execution bridge summary (`unrouted_events == 0`) |
 | `tests/gameplay/test_game_menu_flow.cpp` / `test_native_script_effects.cpp` | Q6 12/12 and Q8 17/17 helper tests |
-| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (576 entries, hash `3a80607ffc002bcb`, 34,823 bytes LF, SHA-256 `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e`) |
+| `analysis/gameplay/r15_full_round_trace.txt` | Committed current merged reference trace (597 entries, 153 ticks, hash `a6ce4727d645f155`, normalized LF file 37,533 bytes, SHA-256 `c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606`; raw Windows CLI stdout redirect is CRLF 38,134 bytes, SHA-256 `bc828fb2121874f03cec3ebdba5a91af22ed528fcca4c88b6c26df6260f14c51`) |
+| `tools/parity/fix12_agent22c_retry_witness_ledger.py` | fix12c F6 witness ledger + evidence cross-check (PASS): 64 base rows / 210 raw-byte rows model, `tests/gameplay/test_main_game_session_evidence.cpp` output line, a22 reader probe and a40 writer probe cross-check, evidence/blocker ledger; artifacts under `reports/evidence/fix12/agent22c/` |
 
 Root `CMakeLists.txt` keeps `dg_gameplay_session`/`dg_gameplay_session_tests`
 in `_dg_required_targets`; `tests/gameplay/CMakeLists.txt` registers the
@@ -273,7 +274,7 @@ gate; the fifth is an observer.
 | --- | --- | --- | --- |
 | `suggest_rules_fast_path(const SessionContext&)` | T12 vs T13 branch | `false` (T13 host path) | **Advisory seam.** Kismet predicate `BooleanOR(IsFamRuleGaugeFull(), ForceSuggest)` decoded (agent-36); native helper bodies / `ForceSuggest` writer and exact host branch mapping remain open. |
 | `accept_fam_rule_suggestion(const SessionContext&, int rule_id)` | T13 accept/reject | `rule_id > 0` | **Advisory seam.** `PayFamRuleChangeCost` / coin/cost predicate unresolved beyond recovered Kismet call sites. |
-| `retry_open_level_options(const SessionContext&)` | G10 options | F6 recovered precedence (`rec_scoring::get_retry_open_level_options` over `SessionContext::retry_*`) | **Recovered default** (still overridable). `GetRetryOpenLevelOptions` `0x144e65a70` + thunk `0x144d208e0` byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`: no GI/subsystem -> `From=NewGame?`; challenge (`challenge_choice_only` or subsystem `+0x3f0 == 1`) -> `""`; `+0x1b7` -> `From=Continue?`; `+0x1d4`/`+0x1b5` -> `""`; else `From=NewGame?`. Live writer timing remains `B_RETRY_OPTION_BYTES`. |
+| `retry_open_level_options(const SessionContext&)` | G10 options | F6 recovered precedence (`rec_scoring::get_retry_open_level_options` over `SessionContext::retry_*`) | **Recovered default** (still overridable). `GetRetryOpenLevelOptions` `0x144e65a70` + thunk `0x144d208e0` byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`: no GI/subsystem -> `From=NewGame?`; challenge (`challenge_choice_only` or subsystem `+0x3f0 == 1`) -> `""`; `+0x1b7` -> `From=Continue?`; `+0x1d4`/`+0x1b5` -> `""`; else `From=NewGame?`. Writers statically pinned by `tools/parity/fix12_agent40_retry_writers_probe.py` (`+0x3f0` only writer `0x144e134b7`; reset/prepare/delete writers + 16-case post-reset outcome table); live writer timing remains `B_RETRY_OPTION_BYTES`. |
 | `retry_text_override_key(const SessionContext&)` | WB_GameOver retry label (Q6/U16) | `""` -> scoring reference key | **Advisory seam.** `ResolveRetryButtonText` override key U16 unresolved; `SYS_05BTN_END_000` is GameOver left/title text (`WB_GameOver K[97]`); `WB_GameMenu` confirms use `SYS_05BTN_MNU_040/041` and TitleButton `SYS_05BTN_MNU_012`. |
 | `on_state_entered(SessionContext&, StateIndex)` | observer for UI/r14 | none | Host observer seam (not a blocker). |
 
@@ -295,7 +296,7 @@ members in `bar_rules.h`, 6 removed), `scoring_hooks.victory_coin_reward`,
 | Interface | Methods | Memory adapter |
 | --- | --- | --- |
 | `ScriptRunner` | `run_script(id, async, done)`, `run_script(ScriptRequest{script_id, async, args}, done, on_aborted)`, `pump()`, `has_pending()` | `MemoryScriptRunner(complete_immediately=true)` records `Call{script, async, args}`, can defer async completion; `StoryScriptRunner` runs the decoded EventScript through `dg::story::ScriptVm` with `CBS_ScriptArgs` and exposes executed command events. Its default host evaluator reads the 38 `BCS_ChobiCondition_*` providers over `condition_state()` (`dg::event_runtime::RuntimeState`, seeded per call by matching `ScriptRunArgs.Ints` keys); `options.evaluate_runtime_conditions=false` restores the always-false fallback. `run_full_round_scenario(seed, runner)`, `dg_playthrough`, `RuntimeEngine::launch_gameplay` and `dg_gameplay_session_trace` wire `StoryScriptRunner` over `analysis/gameplay/story_bundle.json`; the record-only memory runner remains only the unit-test/default fallback |
-| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=3 host default, level=1, `current_game_level=1`, difficulty Normal; `add_battle_xp` forwards `current_game_level` so game level 5 forces Hard XP thresholds) |
+| `ProgressService` | LP, coin, fam_won, run alcohol, XP/level, endings, reset, save, start-new-game flag, difficulty, level-advance flag | `MemoryProgressService` (`ProgressSnapshot`: LP=0, max_lp=0, level=1, experience=0, `current_game_level=1`, difficulty Normal; the ctor mirrors `0x144d11460` @`0x144d11683` LP=MaxLP=0 and the removed `initial_lp` member; reset/new-game recomputes effective difficulty/XP/level from `DT_PlayerLevelStatus` and copies the row LP via `ApplyLevelRow` `0x144e05e50`; `add_battle_xp` forwards `current_game_level` so game level 5 forces Hard XP thresholds) |
 | `PresentationService` | widget show/hide, text, audio, sequence, camera mode/fade, choice dialog, coin display, draw cards | `MemoryPresentationService` records `Event{kind, detail}` |
 | `SearchModeService` | `start(arg_a, arg_b)` | `MemorySearchModeService` records calls |
 | `MapNavigationService` | `open_level_by_soft_object_ptr(map, absolute, options)` | `MemoryMapNavigationService` records G10/G11 requests |
@@ -344,23 +345,23 @@ Reference command from repo root (build dir `C:\dgps4-a20\build-p15`):
 ..\build-p15\bin\dg_gameplay_session_trace.exe full_round > $env:TEMP\p15_trace.txt
 ```
 
-Observed merged p87+p95+fix12 output (LF bytes, header `scenario=full_round` + 576 entries +
-trailers):
+Observed merged p87+p95+fix12+fix12c output (LF bytes, header `scenario=full_round` + 597 entries +
+trailers `ticks=153`, `states=...`, `hash=...`):
 
 | Metric | Value |
 | --- | --- |
-| Trace entries | 576 (`format_trace` lines) |
-| Ticks | 32 |
-| Trace hash (FNV-1a 64) | `3a80607ffc002bcb` |
-| CLI file size / SHA-256 | 34,823 bytes / `081074fbe5c543b3be4dd3cd0e8341715676f68e8a5cd002140c4deebffeab7e` |
-| Seed 12345 hash | `4e4b5d9d06901372` (same 576 entries/32 ticks, different text/hash) |
+| Trace entries | 597 (`format_trace` lines) |
+| Ticks | 153 |
+| Trace hash (FNV-1a 64) | `a6ce4727d645f155` |
+| CLI file size / SHA-256 (committed LF) | 37,533 bytes / `c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606` (raw Windows stdout CRLF 38,134 bytes / `bc828fb2121874f03cec3ebdba5a91af22ed528fcca4c88b6c26df6260f14c51`) |
+| Seed 12345 hash | `581e1b878bc2cfbb` (same 597 entries/153 ticks; normalized LF file 37,533 bytes / `befad2421247dd0b355a3fcfed26dca86a03928780b3efcf2cf937c2e21bc9d2`; raw CRLF 38,134 bytes / `d7b06596f087874f2b4d67f8c8451286d8cd3800be0d260a97d84691fb6beee7`) |
 | Visited states (first visit) | `MapEntry, Start, PlayDrinkToBoard, ShuffleDrinksOnBoard, SelectTrickCard, SelectGlassPlayer, SelectGlassBartender, SelectedGlassBoth, Cheer, DrawCard, SuggestChangeRules, BustBartender, ChoiseSkillItem, BustPlayer, GameOver` |
 | Transition entries | 57 total: T01=1, T02=6, T03=6, T04=6, T05=6, T07=6, T09=3, T10=6, T11=3, T12=4, T13=1, T14=2, T20=2, T21=1, T23=1, T25=1, T26=1, G10=1 |
 | Map-entry marker (first lines) | `from_option ... From=NewGame branch=NewGame`, `script CS_EVENT_000_00 async`, `clear_start_new_game ... bStartNewGame=false`, `start_game_phase ... StartGamePhase 0x144dd6b90 -> OnStartGamePhase(+0x38) -> GA_MainGameState_Start Level=0` |
 
 `analysis/gameplay/r15_full_round_trace.txt` is refreshed from the merged
-p87+p95+fix12 CLI (`dg_gameplay_session_trace full_round`) to the 576-entry golden
-above. This tree combines agent-50's corrected F2 MarkFamWon polarity (fresh
+p87+p95+fix12+fix12c CLI (`dg_gameplay_session_trace full_round`) to the
+597-entry golden above. This tree combines agent-50's corrected F2 MarkFamWon polarity (fresh
 save returns TRUE -> CS_EVENT_010_00 @4410), agent-30's F2 gate/cross-review
 (default `bIsRecoverCoinFlip=false` takes @6168 Bust -> MarkFamWon @4349 ->
 RunScriptAsync @4546 and never creates `WB_CoinFlip_C` @4963; HideOverkillBonus
@@ -390,11 +391,19 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
 
 ## 10. Tests and verification
 
-- `ctest --test-dir work\build-fix12-a20 -j 8`: **201/201 passed** (full host
-  suite on the merged fix12 F1/F2 tree).
-- Session target `dg_gameplay_session_tests`: **40/40** tests; evidence,
-  flow, results, decoded-script runner (fix12 F8), and scenario golden with
-  576 entries/32 ticks/hash `3a80607ffc002bcb`, seed sensitivity, all 57
+- `ctest --test-dir work\build_fix12c --output-on-failure -j 8`: **201/201
+  passed** (full host suite on the merged fix12 F1/F2 + fix12c LP residual
+  tree; output saved in `reports/evidence/fix12/agent22c/ctest_full_fix12c.txt`).
+- fix12c F6 witness ledger: `python tools\parity\fix12_agent22c_retry_witness_ledger.py`
+  -> `verdict: PASS`, base rows 64 (new=49, continue=4, empty=11), raw-byte
+  rows 210, a22 reader probe ok, a40 writer probe outcome rows 16 (empty=8,
+  new=6, continue=2), C++ witness line observed; evidence
+  `reports/evidence/fix12/agent22c/f6_witness_ledger.{json,txt}`.
+- Session target `dg_gameplay_session_tests`: **51/51** tests; evidence,
+  flow, results, decoded-script runner (fix12 F8), the fix12c F6 witness
+  table (64 base rows + 210 raw-byte rows across `rec_scoring`, the
+  `scoring_ui` duplicate and the `SessionContext` policy) and scenario golden
+  with 597 entries/153 ticks/hash `a6ce4727d645f155`, seed sensitivity, all 57
   transition counts. `dg_scoring_tests` **17/17** tests (overkill
   Show/Hide flag checks).
 - Helper targets: `dg_game_menu_flow_tests` **12/12**,
@@ -443,8 +452,20 @@ original `OnAborted_8DE` path from `OnCompleted_8DE`.
    are byte-pinned by `tools/parity/fix12_agent22_retry_open_level_options.py`
    (evidence `reports/evidence/fix12/agent22/retry_open_level_options_probe.json`
    + disasm); default policy delegates to `rec_scoring::get_retry_open_level_options`.
-   Remaining live check: subsystem `+0x1b7/+0x1d4/+0x1b5` writer timing
-   (`B_RETRY_OPTION_BYTES`).
+   Producer writers are statically pinned by
+   `tools/parity/fix12_agent40_retry_writers_probe.py` (evidence
+   `reports/evidence/fix12/agent-40/retry_writers_probe.json` + disasm):
+   only `+0x3f0` writer `0x144e134b7` (callers `0x144e0dfe8`/`0x144e0e049`
+   `dl=1`, `0x144e0e3c5` tail-jmp `dl=0`), `ResetProgressForNewGame`
+   `0x144e106f0` never writes `+0x3f0`, and the 16-case post-reset outcome
+   table (`""` 8, `From=NewGame?` 6, `From=Continue?` 2). The fix12c witness
+   ledger (`tools/parity/fix12_agent22c_retry_witness_ledger.py`) cross-checks
+   the 64-row truth table, 210 raw-byte edge rows, `rec_scoring` == `scoring_ui`
+   duplicate == `SessionContext` policy, and both probes. Remaining live
+   check: writer hit timing at each result (`B_RETRY_OPTION_BYTES` /
+   `B_RUNTIME_CAPTURE`), plus `B_SHOW_GROWTH_LEFT` (RoundEndScreen/
+   ShowGrowthScreenLeftOnly body) and PS4 console parity. No fake pass is
+   claimed for these blocked items.
 4. `retry_text_override_key` / U16: resolve `ResolveRetryButtonText` override
    behavior (p04 U16 blocker) plus CS_Menu_Exit direct trigger (Q6 residual).
 

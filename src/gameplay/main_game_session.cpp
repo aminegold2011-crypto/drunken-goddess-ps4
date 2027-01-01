@@ -451,19 +451,68 @@ void MemoryProgressService::achieve_ending(int ending_id) {
     }
 }
 
+void MemoryProgressService::reset_recovered_progress_baseline() {
+    // Recovered BCS_PlayerProgressSubsystem::ResetOrTransitionCore 0x144e106f0
+    // reset path (@0x144e10cb7..0x144e111ff, p16_agent10_lp_start_evidence.json;
+    // re-verified disassembly in reports/evidence/fix12/agent48/):
+    //   saved = {level +0x24c, xp +0x250, diff +0x254}; DeleteOldSave 0x144e11540;
+    //   diff = saved.diff; xp = max(0, saved.xp);
+    //   threshold = GetEffectiveTotalXP(xp, effective difficulty) 0x144e0ad70;
+    //   candidate = CalcLevelForXP(threshold, effective difficulty) 0x144e07fb0
+    //               (row XPToThisLevelHard if Hard else XPToThisLevel);
+    //   level = clamp(candidate, 1, GetMaxPlayerLevel 0x144e0b670);
+    //   row = GetLevelRow(level); ApplyLevelRow 0x144e05e50 ->
+    //   MaxLP (+0x248) = LP (+0x244) = row.LP raw (row 1 = 0; bands
+    //   1-2:0, 3-5:1, 6-9:2, 10-20:3 from DT_PlayerLevelStatus).
+    // The host's old initial_lp=3 restore did not model this recompute.
+    const rec_scoring::Rule rule;
+    const std::vector<rec_scoring::PlayerLevelRow>& rows =
+        rec_scoring::default_level_rows();
+    rec_scoring::PlayerState probe;
+    probe.difficulty =
+        snapshot_.difficulty == scoring::Difficulty::Hard ? 1LL : 0LL;
+    probe.current_game_level = snapshot_.current_game_level;
+    // GetDifficulty (scoring_recovered::get_difficulty): demo flag false in
+    // Shipping; final game level hard override when rule GameLevelCount (>1)
+    // matches; else the difficulty byte.
+    const long long difficulty =
+        rec_scoring::get_difficulty(probe, &rule, false);
+    const long long xp =
+        static_cast<long long>(std::max(0, snapshot_.total_xp));
+    const long long threshold =
+        rec_scoring::effective_total_xp(xp, difficulty, &rule);
+    const long long candidate =
+        rec_scoring::calc_level_for_xp(threshold, difficulty, &rows, &rule);
+    const long long max_level = rec_scoring::max_player_level(&rows, &rule);
+    const long long level = std::max(1LL, std::min(max_level, candidate));
+    snapshot_.total_xp = static_cast<int>(xp);
+    snapshot_.player_level = static_cast<int>(level);
+    if (const rec_scoring::PlayerLevelRow* row =
+            rec_scoring::get_level_row(&rows, level)) {
+        snapshot_.max_lp = static_cast<int>(row->lp);
+        snapshot_.lp = static_cast<int>(row->lp);
+    }
+}
+
 void MemoryProgressService::reset_progress_for_new_game() {
-    snapshot_.lp = snapshot_.initial_lp;
-    snapshot_.max_lp = snapshot_.initial_lp;
+    // Recovered ResetProgressForNewGame 0x144d273e0 -> ResetOrTransitionCore
+    // 0x144e106f0 reset path.  LP/MaxLP come from the level row recomputed
+    // from saved XP/difficulty, not from a host initial_lp constant.
+    reset_recovered_progress_baseline();
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++reset_count_;
 }
 
 void MemoryProgressService::start_new_game_with_difficulty(scoring::Difficulty difficulty) {
+    // Recovered StartNewGameWithDifficulty impl 0x144e13350: guard bytes
+    // +0x418/+0x419, optional Precheck only when +0x3f0==1, clear +0x1b0/
+    // +0x1d4, write difficulty byte +0x254 (Shipping demo flag 0x144480680 is
+    // false, so the argument is kept), then ResetOrTransitionCore 0x144e106f0.
+    // On success only NotifyHelper 0x144e124c0 runs - no extra LP write.
     snapshot_.difficulty = difficulty;
     snapshot_.start_new_game = true;
-    snapshot_.lp = snapshot_.initial_lp;
-    snapshot_.max_lp = snapshot_.initial_lp;
+    reset_recovered_progress_baseline();
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++new_game_count_;
@@ -590,6 +639,18 @@ SessionPolicies default_session_policies() {
     policies.retry_open_level_options = [](const SessionContext& ctx) {
         const long long challenge_flag =
             ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+        if (ctx.retry_state && ctx.retry_state->engaged) {
+            // fix12 agent-6: a RetryFrom*OnRetry command drove the recovered
+            // state machine; GetRetryOpenLevelOptions 0x144e65a70 reads the
+            // subsystem bytes +0x1b7/+0x1d4/+0x1b5 (+0x3f0) live.
+            const RetrySaveState& rs = *ctx.retry_state;
+            const long long state_challenge =
+                ctx.challenge_choice_only ? 1 : (rs.challenge_flag_3f0 & 0xFF);
+            return rec_scoring::get_retry_open_level_options(
+                ctx.retry_has_game_instance, ctx.retry_subsystem_present,
+                state_challenge, rs.byte_1b7 ? 1 : 0, rs.byte_1d4 ? 1 : 0,
+                rs.byte_1b5 ? 1 : 0, ctx.retry_demo_build);
+        }
         return rec_scoring::get_retry_open_level_options(
             ctx.retry_has_game_instance, ctx.retry_subsystem_present,
             challenge_flag, ctx.retry_continue_flag_1b7 ? 1 : 0,
@@ -620,7 +681,9 @@ std::string_view active_trace_name(const SessionContext& ctx) {
 
 } // namespace
 
-SessionContext::SessionContext() : rng(rng_seed) {}
+SessionContext::SessionContext() : rng(rng_seed) {
+    retry_state = std::make_shared<RetrySaveState>();
+}
 
 const bar::RulesCatalog& SessionContext::rules_catalog() const {
     return bar_catalog_override != nullptr ? *bar_catalog_override : bar::default_catalog();
@@ -2714,6 +2777,28 @@ protected:
             ctx.progress->reset_progress_for_new_game();
             ctx.record("reset_progress_for_new_game", name(), sm.tick_index(),
                        "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+            if (ctx.retry_state && ctx.retry_state->engaged) {
+                // fix12 agent-6: recovered ResetProgressForNewGame 0x144e106f0
+                // retry transition (+1b0/+1b4/+1b6/+1c8 -> +1b5/+1b7/+1d4),
+                // then project the subsystem bytes read by
+                // GetRetryOpenLevelOptions into the SessionContext mirrors.
+                RetrySaveState& rs = *ctx.retry_state;
+                rs.challenge_flag_3f0 =
+                    ctx.challenge_choice_only ? 1 : ctx.retry_challenge_flag_3f0;
+                rs.demo_build = ctx.retry_demo_build;
+                const RetryResetResult retry_reset =
+                    rs.reset_progress_for_new_game();
+                ctx.retry_continue_flag_1b7 = rs.byte_1b7;
+                ctx.retry_block_flag_1d4 = rs.byte_1d4;
+                ctx.retry_block_flag_1b5 = rs.byte_1b5;
+                ctx.record("retry_reset_state", name(), sm.tick_index(),
+                           std::string("ResetProgressForNewGame 0x144e106f0 branch=") +
+                               retry_reset_branch_name(retry_reset.branch) +
+                               " returned=" + bool_text(retry_reset.returned_true) +
+                               " continue_1b7=" + bool_text(rs.byte_1b7) +
+                               " block_1d4=" + bool_text(rs.byte_1d4) +
+                               " block_1b5=" + bool_text(rs.byte_1b5));
+            }
             ctx.progress->async_save_data();
             ctx.record("async_save_data", name(), sm.tick_index(), "K[42] @1324 AsyncSaveData");
             // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
@@ -3460,6 +3545,8 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     auto progress = std::make_shared<MemoryProgressService>();
     progress->set_lp(1); // LP remains for the first player bust; set to 0 before the final one.
     deps.progress = progress;
+    std::shared_ptr<StoryScriptRunner> story_retry_runner =
+        std::dynamic_pointer_cast<StoryScriptRunner>(script_runner);
     if (script_runner) {
         deps.scripts = std::move(script_runner);
     } else {
@@ -3510,6 +3597,12 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
     ScenarioDriver driver(rng_seed, std::move(deps));
     MainGameSession& session = driver.session();
     SessionContext& ctx = driver.ctx();
+    if (story_retry_runner) {
+        // fix12 agent-6: RetryFrom*OnRetry commands executed by the script
+        // runner update the same recovered retry-save state the session's
+        // GameOver Retry handler consumes.
+        story_retry_runner->set_retry_state(ctx.retry_state);
+    }
     auto accept_bottles = [&]() {
         driver.push(kConfirm); // PlayDrinkToBoard Accept -> Shuffle -> SelectTrickCard
         driver.step();
