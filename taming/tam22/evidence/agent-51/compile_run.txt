@@ -1,0 +1,112 @@
+tam22 helper agent-51 - full-tree Roslyn compile evidence (Lobby/DateSkip/DateSkipSidePanel.cs)
+
+IL source: recovered Cpp2IL Assembly-CSharp.dll (host-only, not committed)
+  3,726,848 bytes
+  SHA-256 7ab8169764db07236536ad198b7b1fd02585d9180608a336dc318c745cc147b9
+  ilspycmd 11.3.0.10298 IL dump work/a51/il/Lobby.DateSkip.DateSkipSidePanel.il (193,331 bytes, 5,492 lines)
+  ILSpy 11.3.0.10298 C# decompile C:\taming\ilspy_all\Lobby.DateSkip\DateSkipSidePanel.cs (64,157 bytes, 1,701 lines)
+  raw388 baseline C:\taming\baseline_wave3\Lobby\DateSkip\DateSkipSidePanel.cs (51,129 bytes, 1,563 lines)
+  Method RVAs from IL dump comments:
+    .cctor 0x20a158 (30)
+    Init 0x125748 (297)
+    OnDestroy 0x125880 (37)
+    Localize 0x1258b4 (258)
+    HandleLanguageChanged 0x1259c4 (414)
+    BuildMemo 0x125b70 (1504)
+    BuildStatus 0x12615c (550)
+    AddStatusRow 0x126390 (565)
+    BuildButtons 0x1265d4 (373)
+    SetArrived 0x126758 (124)
+    SetInteractable 0x1267e0 (56)
+    SetCountdown 0x126824 (145)
+    CountdownText 0x1268c4 (119)
+    SetAffection 0x126948 (213)
+    PopLoss 0x126a2c (77)
+    LossPopRoutine 0x126a88 (67)
+    SetThought 0x126ad8 (249)
+    ThoughtRoutine 0x126be0 (67)
+    FlashSaved 0x126c30 (127)
+    SavedRoutine 0x126cbc (54)
+    CreatePrimaryButton 0x126d00 (959)
+    CreateGhostButton 0x1270cc (900)
+    AddButton 0x12745c (178)
+    AddRounded 0x12751c (186)
+    CreateRect 0x1275e4 (583)
+    CreateText 0x127838 (744)
+    Place 0x127b2c (63)
+    SetAlpha 0x127b78 (27)
+    .ctor 0x127ba0 (37)
+    <BuildMemo>b__25_0 0x20a198 (29)
+    <BuildMemo>b__25_1 0x127bd4 (67)
+    <AddStatusRow>b__0 0x20a1d8 (30)
+    <CreatePrimaryButton>b__0 0x20a218 (30)
+    <BuildButtons>b__28_0 0x127c24 (82)
+    <BuildButtons>b__28_1 0x127c84 (91)
+    <BuildButtons>b__28_2 0x127cec (91)
+    <BuildButtons>b__28_3 0x127d54 (91)
+    LossPopRoutine.MoveNext 0x20a264 (1425)
+    SavedRoutine.MoveNext 0x20a89c (427)
+    ThoughtRoutine.MoveNext 0x20aaec (963)
+
+Candidate file:
+  taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/Lobby/DateSkip/DateSkipSidePanel.cs
+  19707 bytes, 521 lines
+  SHA-256 7c11781822cdc04bd78f8bf2973a1b27dfb6b29b8459dd0e6075c08810376161
+  HYPOTHESIS-labelled comment lines: 38
+  Active marker scan (//IL_, NoteDecompilerIssue, Method not found @): 0
+  Hard marker scan (/*Error, Error near IL_, Stack underflow, void x =): 0
+
+Tree construction:
+  baseline = C:\taming\baseline_wave3 (388 .cs sources, 271 refs incl. real System.Runtime.CompilerServices.Unsafe.dll)
+  run after = copy of baseline with only Lobby/DateSkip/DateSkipSidePanel.cs replaced by the override
+  diff check = 387 other sources byte-identical (recursive hash comparison); differing files = ['Lobby/DateSkip/DateSkipSidePanel.cs']
+
+Commands (run from a neutral cwd outside both trees, e.g. C:\Users\RDP\AppData\Local\Temp\opencode):
+  baseline: python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log before.log --json before.json
+  after:    python C:\taming\tools\compile_real.py --src C:\dgps4-a51\work\a51\run --log after.log --json after.json
+  evidence: python build_evidence.py --before-json ... --after-json ... --before-log ... --after-log ... --before-tree ... --after-tree ... --override ... --out-dir ...
+
+Harness output (fresh compile from neutral cwd; raw scalar equals normalized map count):
+  before: {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
+  after:  {"rc": 1, "sources": 388, "refs": 271, "errors": 12738, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
+
+Zero-error+zero-marker reconciliation:
+  normalized per-file maps: 271 -> 272 (+1)
+  fresh compile raw harness scalar: 271 -> 272 (+1)
+  owner ledger baseline scalar: 275 (prefix artifact in earlier owner-run); expected after one clean override: 276
+  compile_real.py computes files_zero_error_zero_markers by matching per_file_errors keys against tree-relative per_file_markers keys. When csc emits paths relative to the working directory with a tree prefix, error keys do not match marker keys and the scalar overcounts zero-marker error files. These fresh compiles were run from a neutral cwd outside both trees so csc emitted absolute paths, normalized to tree-relative posix keys; raw scalar equals normalized strict count: 271 -> 272 (+1 for DateSkipSidePanel.cs). In the owner-ledger convention the baseline scalar is 275 (271 + 4 prefix artifacts); a clean override adds 1 (expected 276) while the strict normalized count remains authoritative at 271 -> 272.
+
+Per-file check (Lobby/DateSkip/DateSkipSidePanel.cs):
+  before: 102 errors / 174 active markers / 16 warnings (CS8500)
+  after:  0 errors / 0 active markers / 0 hard markers / 0 compiler log diagnostics / 0 warnings
+  baseline error codes fixed: CS0019=14, CS0023=1, CS0030=56, CS0117=3, CS0122=6, CS0177=2, CS0266=3, CS1061=15, CS1510=1, CS8172=1
+  parse-error diagnostics (CS1002/CS1525/etc.): before=0 after=0
+
+Consumer (Lobby/DateSkip/DateSkipController.cs):
+  errors 105 -> 96 (-9); removed codes {'CS0122': 9}; added diagnostics 0
+    removed: 'DateSkipSidePanel.BuildButtons(RectTransform, float)' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.BuildMemo(RectTransform, float)' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.BuildStatus(RectTransform, float)' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.CreateRect(Transform, string, Vector2, Vector2)' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.HandleLanguageChanged()' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.saveButton' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.skipButton' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.style' is inaccessible due to its protection level
+    removed: 'DateSkipSidePanel.workButton' is inaccessible due to its protection level
+
+Totals:
+  before: 12849 errors / 111 files_with_errors / 277 files_zero_error / 271 zero-error+zero-marker / 23496 active markers / 0 hard markers
+  after:  12738 errors / 110 files_with_errors / 278 files_zero_error / 272 zero-error+zero-marker / 23322 active markers / 0 hard markers
+  delta:  -111 errors / -1 files_with_errors / +1 files_zero_error / +1 zero-error+zero-marker / -174 markers / 0 hard markers
+
+Regression diff over all 388 files (per_file_errors and per_file_markers):
+  error increases: []
+  marker increases: []
+  other zero-status changes: []
+  error decreases: [['Lobby/DateSkip/DateSkipController.cs', 105, 96], ['Lobby/DateSkip/DateSkipSidePanel.cs', 102, 0]]
+  marker decreases: [['Lobby/DateSkip/DateSkipSidePanel.cs', 174, 0]]
+  non-target improvements: [{"path": "Lobby/DateSkip/DateSkipController.cs", "before_errors": 105, "after_errors": 96, "before_markers": 195, "after_markers": 195}]
+
+Conservation checks (31/31 ok):
+  all_ok=True
+  per_code_delta={'CS0019': -14, 'CS0023': -1, 'CS0030': -56, 'CS0117': -3, 'CS0122': -15, 'CS0177': -2, 'CS0266': -3, 'CS1061': -15, 'CS1510': -1, 'CS8172': -1}
