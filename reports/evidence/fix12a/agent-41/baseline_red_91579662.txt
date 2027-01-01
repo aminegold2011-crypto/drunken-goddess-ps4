@@ -1,0 +1,13 @@
+# Baseline owner head 91579662 (pre-fix) dg_gameplay_session_tests with only the new regression test from agent-16
+# (test_main_game_session_results.cpp hunk from 1a51af47 applied to 91579662; bin built from 91579662, work\build_a41_fix12a)
+# Command: work\build_a41_fix12a\bin\dg_gameplay_session_tests.exe (raw log work\a41_baseline_red_test.log)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3188: ctx.overkill_excess == 0 (got 10 vs 0)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3190: trace_has(ctx, "overkill", "Cheer", "player=15/14 fam=16/6 excess=10 margin=10 overkill=false " "alcohol_score=31")
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3203: trace_has(done, "victory_coin", "BustBoth", "base=62 coins=62 resolved=true unresolved=")
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3205: !trace_has(done, "victory_coin", "BustBoth", "base=112")
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3206: trace_has(done, "add_coin", "BustBoth", "amount=62 coin=0->62")
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3208: rig.progress->coin() == 62 (got 112 vs 62)
+    FAIL C:/dgps4-a41/repo/tests/gameplay/test_main_game_session_results.cpp:3209: done.last_coin_delta == 62 (got 112 vs 62)
+[ RUN  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+[ FAIL ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player (7 failed checks)
+Summary: 62/63 tests passed, 7 failed checks

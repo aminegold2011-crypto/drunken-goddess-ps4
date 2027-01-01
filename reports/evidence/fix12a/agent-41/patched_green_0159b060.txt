@@ -1,0 +1,50 @@
+# Patched branch agent-41/help-fix12a @ 0159b060 (cherry-pick of agent-16 1a51af47 on owner 91579662)
+# Fresh host build + full ctest + targeted tests + owner audits (original exe available)
+
+## Build (work/build_a41_fix12a, Release Ninja, cmake --build -j 12)
+[72/76] Linking CXX executable bin\dg_playthrough_tests.exe
+[73/76] Linking CXX executable bin\dg_runtime_app_tests.exe
+[75/76] Linking CXX executable bin\dg_fix12_agent9_saved_progress_bridge_tests.exe
+BUILD_EXIT=0
+
+## ctest --test-dir work/build_a41_fix12a --output-on-failure -j 6
+100% tests passed, 0 tests failed out of 205
+Total Test time (real) =  21.24 sec
+
+## Targeted tests
+### dg_gameplay_session_tests.exe
+[ RUN  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+[  OK  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+Summary: 63/63 tests passed, 0 failed checks
+### dg_scoring_tests.exe
+[ RUN  ] fix12a_agent16_is_fam_overkill_excludes_busted_player
+[  OK  ] fix12a_agent16_is_fam_overkill_excludes_busted_player
+Summary: 18/18 tests passed, 0 failed checks
+### dg_event_runtime_tests.exe
+[==========] 96 test(s) run, 0 failed
+### dg_scoring_ui_tests.exe
+[ RUN  ] overkill_is_data_only_because_widget_tree_is_empty
+[  OK  ] overkill_is_data_only_because_widget_tree_is_empty
+Summary: 11/11 tests passed, 0 failed checks
+
+## Agent-41 independent verifier (tools/gameplay/fix12a_agent41_overkill_busted_verify.py)
+checks=41 passed=41 failed=0 verdict=PASS
+
+## Owner audits re-run on patched tree
+fix12_pin_consistency_audit.py: verdict=PASS p20_deterministic=True
+fix12a_agent19_result_command_audit.py: passed=True checks=7/7
+fix12a_agent28_abort_callback_audit.py: passed=45/45
+fix12_agent9_save_load_f2_f7_audit.py: pass=True checks=26/26 errors=0
+p20_agent47_scoring_flow_audit.py: ok=True checks=79/79 trace_sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+
+## Trace pins (unchanged by the fix)
+dg_playthrough.exe --repo-root repo --out work/pt_a41_patched_0159b060: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77
+dg_gameplay_session_trace.exe full_round --seed 20261229 --story-bundle repo/analysis/gameplay/event_scripts_decoded.json: 598 entries ticks=153 hash=84d8b725fc947348
+dg_gameplay_session_trace.exe full_round --seed 12345 --story-bundle repo/analysis/gameplay/event_scripts_decoded.json: 598 entries ticks=153 hash=e8295db5d337a882
+
+## Cross-check: agent-16 audit tool from cherry-picked commit
+fix12a_agent16_overkill_busted_audit.py: Summary: 40/40 checks passed, 0 failed
+
+## Full parity suite (python -X utf8 -m unittest discover -s tests/parity -p "test_*.py", capstone 5.0.7 installed)
+Ran 407 tests in 165.729s
+OK (skipped=4)

@@ -1,0 +1,214 @@
+{
+  "schema": "fix12a-agent41-overkill-busted-verify-v1",
+  "exe": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "checks": [
+    {
+      "name": "exe_sha256",
+      "ok": true,
+      "detail": "sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    {
+      "name": "exe_image_base",
+      "ok": true,
+      "detail": "image_base=0x140000000 size_of_image=0x93de000"
+    },
+    {
+      "name": "isfamoverkill_fam_from_subsys_b8",
+      "ok": true,
+      "detail": "va=0x144df26bf got=488b99b8000000 want=488b99b8000000"
+    },
+    {
+      "name": "isfamoverkill_player_from_subsys_b0",
+      "ok": true,
+      "detail": "va=0x144df2724 got=488b8fb0000000 want=488b8fb0000000"
+    },
+    {
+      "name": "isfamoverkill_cmp_player_status_0x120",
+      "ok": true,
+      "detail": "va=0x144df273c got=80ba2001000000 want=80ba2001000000"
+    },
+    {
+      "name": "isfamoverkill_je_status_zero",
+      "ok": true,
+      "detail": "va=0x144df2743 got=7404 want=7404"
+    },
+    {
+      "name": "isfamoverkill_set_busted_flag",
+      "ok": true,
+      "detail": "va=0x144df2745 got=b201 want=b201"
+    },
+    {
+      "name": "isfamoverkill_clear_busted_flag",
+      "ok": true,
+      "detail": "va=0x144df2749 got=32d2 want=32d2"
+    },
+    {
+      "name": "isfamoverkill_test_busted_flag",
+      "ok": true,
+      "detail": "va=0x144df2763 got=84d2 want=84d2"
+    },
+    {
+      "name": "isfamoverkill_jne_reject",
+      "ok": true,
+      "detail": "va=0x144df2765 got=7512 want=7512"
+    },
+    {
+      "name": "isfamoverkill_return_true",
+      "ok": true,
+      "detail": "va=0x144df2767 got=b001 want=b001"
+    },
+    {
+      "name": "isfamoverkill_return_false",
+      "ok": true,
+      "detail": "va=0x144df277e got=32c0 want=32c0"
+    },
+    {
+      "name": "calcreward_call_isfamoverkill",
+      "ok": true,
+      "detail": "va=0x144ded350 got=e85b530000 want=e85b530000"
+    },
+    {
+      "name": "calcreward_test_al",
+      "ok": true,
+      "detail": "va=0x144ded355 got=84c0 want=84c0"
+    },
+    {
+      "name": "calcreward_je_skip_overkill",
+      "ok": true,
+      "detail": "va=0x144ded357 got=7448 want=7448"
+    },
+    {
+      "name": "drink_apply_bust_sets_player_0x120",
+      "ok": true,
+      "detail": "va=0x144daa3a2 got=c6862001000001 want=c6862001000001"
+    },
+    {
+      "name": "rel_calcreward_call_isfamoverkill",
+      "ok": true,
+      "detail": "va=0x144ded350 bytes=e85b530000 computed_target=0x144df26b0 want=0x144df26b0"
+    },
+    {
+      "name": "rel_calcreward_je_skip",
+      "ok": true,
+      "detail": "va=0x144ded357 bytes=7448 computed_target=0x144ded3a1 want=0x144ded3a1"
+    },
+    {
+      "name": "rel_isfamoverkill_jne_reject",
+      "ok": true,
+      "detail": "va=0x144df2765 bytes=7512 computed_target=0x144df2779 want=0x144df2779"
+    },
+    {
+      "name": "capstone_version",
+      "ok": true,
+      "detail": "5.0.7"
+    },
+    {
+      "name": "dis_isfamoverkill_cmp_0x120",
+      "ok": true,
+      "detail": "0x144df273c: cmp byte ptr [rdx + 0x120], 0"
+    },
+    {
+      "name": "dis_isfamoverkill_mov_dl1",
+      "ok": true,
+      "detail": "0x144df2745: mov dl, 1"
+    },
+    {
+      "name": "dis_isfamoverkill_xor_dl",
+      "ok": true,
+      "detail": "0x144df2749: xor dl, dl"
+    },
+    {
+      "name": "dis_isfamoverkill_test_dl",
+      "ok": true,
+      "detail": "0x144df2763: test dl, dl"
+    },
+    {
+      "name": "dis_isfamoverkill_jne",
+      "ok": true,
+      "detail": "0x144df2765: jne 0x144df2779"
+    },
+    {
+      "name": "dis_isfamoverkill_return_false",
+      "ok": true,
+      "detail": "0x144df277e: xor al, al"
+    },
+    {
+      "name": "dis_calcreward_call",
+      "ok": true,
+      "detail": "0x144ded350: call 0x144df26b0"
+    },
+    {
+      "name": "dis_calcreward_test_al",
+      "ok": true,
+      "detail": "0x144ded355: test al, al"
+    },
+    {
+      "name": "dis_calcreward_je",
+      "ok": true,
+      "detail": "0x144ded357: je 0x144ded3a1"
+    },
+    {
+      "name": "dis_drinkapply_mov_0x120",
+      "ok": true,
+      "detail": "0x144daa3a2: mov byte ptr [rsi + 0x120], 1"
+    },
+    {
+      "name": "model_is_fam_overkill_vectors",
+      "ok": true,
+      "detail": "11/11 match; failures=[]"
+    },
+    {
+      "name": "model_matches_disassembled_formula_grid",
+      "ok": true,
+      "detail": "276/276 grid points match"
+    },
+    {
+      "name": "scoring_status_byte_uses_player_busted",
+      "ok": true,
+      "detail": "status_obj sites at lines [1890, 2157]"
+    },
+    {
+      "name": "scoring_header_player_busted",
+      "ok": true,
+      "detail": "VictoryCoinInput::player_busted and evaluate_overkill(player_busted) present"
+    },
+    {
+      "name": "session_bust_flag_ordered_before_overkill",
+      "ok": true,
+      "detail": "CheerState line=1974 player_busted=2035 publish=2037 evaluate_overkill=2058"
+    },
+    {
+      "name": "session_victory_coin_input_gets_player_busted",
+      "ok": true,
+      "detail": "evaluate_session_victory_coin sets input.player_busted"
+    },
+    {
+      "name": "session_story_bridge_passes_player_busted",
+      "ok": true,
+      "detail": "run_full_round_scenario apply_fam_overkill(..., ctx.last_player_busted)"
+    },
+    {
+      "name": "event_runtime_apply_fam_overkill_signature",
+      "ok": true,
+      "detail": "condition_providers forwards player_busted"
+    },
+    {
+      "name": "event_runtime_apply_battle_overkill_signature",
+      "ok": true,
+      "detail": "RuntimeGameplayService::apply_battle_overkill forwards player_busted"
+    },
+    {
+      "name": "runtime_engine_overkill_observer_passes_flag",
+      "ok": true,
+      "detail": "RuntimeEngine on_overkill_evaluated forwards ctx.last_player_busted"
+    },
+    {
+      "name": "scoring_ui_bind_overkill_uses_flag",
+      "ok": true,
+      "detail": "bind_overkill maps player_busted to byte 0x120"
+    }
+  ],
+  "passed": 41,
+  "failed": 0,
+  "verdict": "PASS"
+}

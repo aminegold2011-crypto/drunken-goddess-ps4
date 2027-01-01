@@ -1,0 +1,44 @@
+exe=C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe
+checks=41 passed=41 failed=0
+  [PASS] exe_sha256: sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+  [PASS] exe_image_base: image_base=0x140000000 size_of_image=0x93de000
+  [PASS] isfamoverkill_fam_from_subsys_b8: va=0x144df26bf got=488b99b8000000 want=488b99b8000000
+  [PASS] isfamoverkill_player_from_subsys_b0: va=0x144df2724 got=488b8fb0000000 want=488b8fb0000000
+  [PASS] isfamoverkill_cmp_player_status_0x120: va=0x144df273c got=80ba2001000000 want=80ba2001000000
+  [PASS] isfamoverkill_je_status_zero: va=0x144df2743 got=7404 want=7404
+  [PASS] isfamoverkill_set_busted_flag: va=0x144df2745 got=b201 want=b201
+  [PASS] isfamoverkill_clear_busted_flag: va=0x144df2749 got=32d2 want=32d2
+  [PASS] isfamoverkill_test_busted_flag: va=0x144df2763 got=84d2 want=84d2
+  [PASS] isfamoverkill_jne_reject: va=0x144df2765 got=7512 want=7512
+  [PASS] isfamoverkill_return_true: va=0x144df2767 got=b001 want=b001
+  [PASS] isfamoverkill_return_false: va=0x144df277e got=32c0 want=32c0
+  [PASS] calcreward_call_isfamoverkill: va=0x144ded350 got=e85b530000 want=e85b530000
+  [PASS] calcreward_test_al: va=0x144ded355 got=84c0 want=84c0
+  [PASS] calcreward_je_skip_overkill: va=0x144ded357 got=7448 want=7448
+  [PASS] drink_apply_bust_sets_player_0x120: va=0x144daa3a2 got=c6862001000001 want=c6862001000001
+  [PASS] rel_calcreward_call_isfamoverkill: va=0x144ded350 bytes=e85b530000 computed_target=0x144df26b0 want=0x144df26b0
+  [PASS] rel_calcreward_je_skip: va=0x144ded357 bytes=7448 computed_target=0x144ded3a1 want=0x144ded3a1
+  [PASS] rel_isfamoverkill_jne_reject: va=0x144df2765 bytes=7512 computed_target=0x144df2779 want=0x144df2779
+  [PASS] capstone_version: 5.0.7
+  [PASS] dis_isfamoverkill_cmp_0x120: 0x144df273c: cmp byte ptr [rdx + 0x120], 0
+  [PASS] dis_isfamoverkill_mov_dl1: 0x144df2745: mov dl, 1
+  [PASS] dis_isfamoverkill_xor_dl: 0x144df2749: xor dl, dl
+  [PASS] dis_isfamoverkill_test_dl: 0x144df2763: test dl, dl
+  [PASS] dis_isfamoverkill_jne: 0x144df2765: jne 0x144df2779
+  [PASS] dis_isfamoverkill_return_false: 0x144df277e: xor al, al
+  [PASS] dis_calcreward_call: 0x144ded350: call 0x144df26b0
+  [PASS] dis_calcreward_test_al: 0x144ded355: test al, al
+  [PASS] dis_calcreward_je: 0x144ded357: je 0x144ded3a1
+  [PASS] dis_drinkapply_mov_0x120: 0x144daa3a2: mov byte ptr [rsi + 0x120], 1
+  [PASS] model_is_fam_overkill_vectors: 11/11 match; failures=[]
+  [PASS] model_matches_disassembled_formula_grid: 276/276 grid points match
+  [PASS] scoring_status_byte_uses_player_busted: status_obj sites at lines [1890, 2157]
+  [PASS] scoring_header_player_busted: VictoryCoinInput::player_busted and evaluate_overkill(player_busted) present
+  [PASS] session_bust_flag_ordered_before_overkill: CheerState line=1974 player_busted=2035 publish=2037 evaluate_overkill=2058
+  [PASS] session_victory_coin_input_gets_player_busted: evaluate_session_victory_coin sets input.player_busted
+  [PASS] session_story_bridge_passes_player_busted: run_full_round_scenario apply_fam_overkill(..., ctx.last_player_busted)
+  [PASS] event_runtime_apply_fam_overkill_signature: condition_providers forwards player_busted
+  [PASS] event_runtime_apply_battle_overkill_signature: RuntimeGameplayService::apply_battle_overkill forwards player_busted
+  [PASS] runtime_engine_overkill_observer_passes_flag: RuntimeEngine on_overkill_evaluated forwards ctx.last_player_busted
+  [PASS] scoring_ui_bind_overkill_uses_flag: bind_overkill maps player_busted to byte 0x120
+VERDICT: PASS
