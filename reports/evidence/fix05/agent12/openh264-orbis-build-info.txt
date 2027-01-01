@@ -1,0 +1,20 @@
+OpenH264 decoder subset static library build (orbis)
+generator: scripts/ps4/ci/build_openh264.py
+upstream: https://github.com/cisco/openh264
+pinned_commit: 652bdb7719f30b52b08e506645a7322ff1b2cc6f
+upstream_version: 2.6.0
+license: BSD-2-Clause (see upstream LICENSE in the OpenH264 checkout)
+source_count: 37
+source_sha256: 36696aee48f1e702a834bcf3ec9c2ecb4ed956f3ff5c31eb6eba614bc9afcda7
+variant: orbis
+compiler: C:\Program Files\LLVM\bin\clang++.exe (clang version 20.1.8)
+archiver: C:\Program Files\LLVM\bin\llvm-ar.EXE (LLVM (http://llvm.org/):)
+library: libdg_openh264.a
+library_size: 680894
+library_sha256: b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6
+include_dir: C:\dgps4-a12\work\fix05_agent12\openh264-652bdb7719f30b52b08e506645a7322ff1b2cc6f\codec\api\wels
+library_path: C:\dgps4-a12\work\fix05_agent12\orbis\libdg_openh264.a
+target: x86_64-pc-freebsd12-elf
+sysroot: C:\dgps4-a12\work\openorbis\OpenOrbis\PS4Toolchain
+compat_sys_sysctl: generated compat/sys/sysctl.h (sysctlbyname returns -1)
+flags: -std=gnu++17 -O2 -DNDEBUG -fPIC -fno-exceptions -fno-rtti -fno-strict-aliasing -nostdinc++ -isysroot <toolchain>

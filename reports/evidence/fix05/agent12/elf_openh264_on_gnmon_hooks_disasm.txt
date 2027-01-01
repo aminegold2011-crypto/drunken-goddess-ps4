@@ -1,0 +1,76 @@
+
+C:\dgps4-a12\work\fix05_agent12\ps4_build_gnmon\bin\drunken_goddess:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000004b8d60 <_ZN2dg5video27Ps4VideoBackendAvailabilityD2Ev>:
+  4b8de0: 5c                           	popq	%rsp
+  4b8de1: ae                           	scasb	%es:(%rdi), %al
+  4b8de2: b8 ff cc cc cc               	movl	$0xccccccff, %eax       # imm = 0xCCCCCCFF
+  4b8de7: cc                           	int3
+  4b8de8: cc                           	int3
+  4b8de9: cc                           	int3
+  4b8dea: cc                           	int3
+  4b8deb: cc                           	int3
+  4b8dec: cc                           	int3
+  4b8ded: cc                           	int3
+  4b8dee: cc                           	int3
+  4b8def: cc                           	int3
+
+00000000004b8df0 <_ZN2dg5video21ps4FfmpegHookCompiledEv>:
+  4b8df0: 55                           	pushq	%rbp
+  4b8df1: 48 89 e5                     	movq	%rsp, %rbp
+  4b8df4: 31 c0                        	xorl	%eax, %eax
+  4b8df6: 5d                           	popq	%rbp
+  4b8df7: c3                           	retq
+  4b8df8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+00000000004b8e00 <_ZN2dg5video25createPs4FfmpegDecodeHookEv>:
+  4b8e00: 55                           	pushq	%rbp
+  4b8e01: 48 89 e5                     	movq	%rsp, %rbp
+  4b8e04: 48 89 f8                     	movq	%rdi, %rax
+  4b8e07: 48 c7 07 00 00 00 00         	movq	$0x0, (%rdi)
+  4b8e0e: 5d                           	popq	%rbp
+  4b8e0f: c3                           	retq
+
+00000000004b8e10 <_ZN2dg5video23ps4OpenH264HookCompiledEv>:
+  4b8e10: 55                           	pushq	%rbp
+  4b8e11: 48 89 e5                     	movq	%rsp, %rbp
+  4b8e14: b0 01                        	movb	$0x1, %al
+  4b8e16: 5d                           	popq	%rbp
+  4b8e17: c3                           	retq
+  4b8e18: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+00000000004b8e20 <_ZN2dg5video27createPs4OpenH264DecodeHookEv>:
+  4b8e20: 55                           	pushq	%rbp
+  4b8e21: 48 89 e5                     	movq	%rsp, %rbp
+  4b8e24: 41 56                        	pushq	%r14
+  4b8e26: 53                           	pushq	%rbx
+  4b8e27: 48 89 fb                     	movq	%rdi, %rbx
+  4b8e2a: bf 00 02 00 00               	movl	$0x200, %edi            # imm = 0x200
+  4b8e2f: e8 0c ac b8 ff               	callq	0x43a40 <_Znwm>
+  4b8e34: 49 89 c6                     	movq	%rax, %r14
+  4b8e37: 48 8d 78 20                  	leaq	0x20(%rax), %rdi
+  4b8e3b: ba b0 01 00 00               	movl	$0x1b0, %edx            # imm = 0x1B0
+  4b8e40: 31 f6                        	xorl	%esi, %esi
+  4b8e42: e8 a9 1f b5 ff               	callq	0xadf0 <memset>
+  4b8e47: 48 8d 05 f2 6f 20 00         	leaq	0x206ff2(%rip), %rax    # 0x6bfe40 <_ZTVN2dg5video12_GLOBAL__N_118OpenH264DecodeHookE+0x10>
+  4b8e4e: 49 89 06                     	movq	%rax, (%r14)
+  4b8e51: 0f 57 c0                     	xorps	%xmm0, %xmm0
+  4b8e54: 41 0f 11 46 48               	movups	%xmm0, 0x48(%r14)
+  4b8e59: 41 0f 11 46 58               	movups	%xmm0, 0x58(%r14)
+  4b8e5e: 41 0f 11 46 68               	movups	%xmm0, 0x68(%r14)
+  4b8e63: 41 0f 11 46 78               	movups	%xmm0, 0x78(%r14)
+  4b8e68: 41 0f 11 86 88 00 00 00      	movups	%xmm0, 0x88(%r14)
+  4b8e70: 41 0f 11 86 98 00 00 00      	movups	%xmm0, 0x98(%r14)
+  4b8e78: 41 0f 11 46 08               	movups	%xmm0, 0x8(%r14)
+  4b8e7d: 41 0f 11 46 11               	movups	%xmm0, 0x11(%r14)
+  4b8e82: 41 0f 11 46 28               	movups	%xmm0, 0x28(%r14)
+  4b8e87: 41 0f 11 46 31               	movups	%xmm0, 0x31(%r14)
+  4b8e8c: 41 c6 86 a8 00 00 00 04      	movb	$0x4, 0xa8(%r14)
+  4b8e94: 41 0f 11 86 f0 00 00 00      	movups	%xmm0, 0xf0(%r14)
+  4b8e9c: 41 0f 11 86 00 01 00 00      	movups	%xmm0, 0x100(%r14)
+  4b8ea4: 41 0f 11 86 10 01 00 00      	movups	%xmm0, 0x110(%r14)
+  4b8eac: 41 0f 11 86 20 01 00 00      	movups	%xmm0, 0x120(%r14)
+  4b8eb4: 41 0f 11 86 29 01 00 00      	movups	%xmm0, 0x129(%r14)
+  4b8ebc: 41 0f 11 86 b0 00 00 00      	movups	%xmm0, 0xb0(%r14)

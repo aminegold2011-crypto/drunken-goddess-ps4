@@ -1,0 +1,115 @@
+{
+ "schema": "dgps4.fix05.agent12.evidence-provenance/2",
+ "note": "Evidence produced by agent-12 on the fix05 helper task and copied into the repo for review; raw media/binaries are NOT committed. Hashes are of the committed LF-normalized files (.gitattributes * text=auto eol=lf).",
+ "source_work_dir": "C:\\dgps4-a12\\work\\fix05_agent12",
+ "files": {
+  "audio_clock_aac_gap.md": {
+   "bytes": 15533,
+   "sha256": "dee9fc7473581d76f0f8cbce64b17ee31ee3775a3125167e86d5180740e8a120"
+  },
+  "build_gnm_on_elf.sh": {
+   "bytes": 1629,
+   "sha256": "b0ca13d6b0711c1aeecff48abf970ec11c43fb7b47e8e53352861569b6d02a22"
+  },
+  "canonical_a1b86d9f_disasm_hooks.txt": {
+   "bytes": 1619,
+   "sha256": "d28f94843b2fd745c644965ca63683865e79b19b544788557c466e3af5b13371"
+  },
+  "canonical_a1b86d9f_needed.txt": {
+   "bytes": 456,
+   "sha256": "109d13ff92f6a196419e5f88f08839b47818eb6eef4fb2e58dc799c3dc0b934d"
+  },
+  "ci_closure_and_archive_notes.md": {
+   "bytes": 13286,
+   "sha256": "d551c247ac8ced5b6065ecbe0e34b4feac8dcba9f138c851601215a27ed5381c"
+  },
+  "elf_closure_check.json": {
+   "bytes": 11237,
+   "sha256": "870f2605ff52af23eda03985b38bc9b4730357e86a084584cdf9e9ffe9dd4502"
+  },
+  "elf_closure_summary.json": {
+   "bytes": 4685,
+   "sha256": "63bc7e767de17b49d62a06d52bef16dcb330eb8c587ae665cd9f2b3120b237cd"
+  },
+  "elf_openh264_on_gnmoff_disasm_hooks.txt": {
+   "bytes": 2498,
+   "sha256": "bd1660193f2aad6cd17e66f519cc4358a889047a6f973a5bf36e5029e5882416"
+  },
+  "elf_openh264_on_gnmon_disasm_hooks.txt": {
+   "bytes": 2821,
+   "sha256": "48b0bc5ef6d10c0b115ffa629fb39dfe0ed147355ef088f190399ff35f7cb80f"
+  },
+  "elf_openh264_on_gnmon_hooks_disasm.txt": {
+   "bytes": 4079,
+   "sha256": "bf35b0662db43d2afcc15f9e46adcedb7f78ed26026640325d5de865ab39d96e"
+  },
+  "elf_openh264_on_gnmon_needed.txt": {
+   "bytes": 456,
+   "sha256": "109d13ff92f6a196419e5f88f08839b47818eb6eef4fb2e58dc799c3dc0b934d"
+  },
+  "elf_openh264_on_gnmon_open_disasm.txt": {
+   "bytes": 8183,
+   "sha256": "36c398397ea8843e0cfb75d5a56d212a6058c41e6435d9370c83d3a7f3abd497"
+  },
+  "elf_openh264_on_gnmon_readelf_header.txt": {
+   "bytes": 983,
+   "sha256": "8150f98bcd3d43b894b23e3e263e2a7e15bd3118734818802109448130da10e7"
+  },
+  "elf_openh264_on_gnmon_symbols.txt": {
+   "bytes": 2260,
+   "sha256": "855fe94d90f8de36fc362666aa929626e1cafc900d8845ff76b8ec58e48bbe64"
+  },
+  "host_test_real_movies_bundle_v2.log": {
+   "bytes": 8347,
+   "sha256": "dfcbd0328fb041d38c406f2d5bc942a9770dfcbaee2371b276baa069c159383d"
+  },
+  "openh264-orbis-build-info.txt": {
+   "bytes": 1143,
+   "sha256": "1fd33115a4022f386c26205027c9eef1fc2dbb2aebb4de21cc3d3fccc2b4cb60"
+  },
+  "original_movies_framehashes.json": {
+   "bytes": 370861,
+   "sha256": "ecb514d3bc06430a2e6ab43bba30e4fb62e374b6d37354e4e4cc1958bd67037f"
+  },
+  "original_movies_probe.json": {
+   "bytes": 1016277,
+   "sha256": "f0d018b30a922d81296a7018e3433d30b41d0c2fac0ffe92b1771509906852e3"
+  },
+  "p01d_single_service_wiring.md": {
+   "bytes": 13627,
+   "sha256": "b838dea8061a40140b41fab2e9fd1129b50fdafb4c6276ad21851ef5bb2c39de"
+  },
+  "prepare_gnm.sh": {
+   "bytes": 1475,
+   "sha256": "e7e670227105a1e14a6de129689badaa0387e42b6e9add0a7b9f1ea626ec9f1f"
+  },
+  "prepared_pack_probe.json": {
+   "bytes": 1028923,
+   "sha256": "59fa0e6492db5ac881f1949865d55447703260b76121632f7c77438e174a8d9d"
+  },
+  "probe_summary.md": {
+   "bytes": 6584,
+   "sha256": "40a7fc8fd8150d6cbb029e17e71d3ae033255c9916f821160ef774c424036861"
+  },
+  "ps4_build_gnmoff.log": {
+   "bytes": 23298,
+   "sha256": "9fa07e4f6fb666b4f9d0725760fcaff37fcd3883a7b9d9e3280a47b110a72c98"
+  },
+  "ps4_build_gnmon.log": {
+   "bytes": 30288,
+   "sha256": "ac41096a50c57ad4bebd9ca435dc2b0f101b59219ef4561d910082be9e709424"
+  }
+ },
+ "tools": {
+  "probe_video_media.py": {
+   "bytes": 82218,
+   "sha256": "77e6a98e8102af4f80de51bdfb6d524e1ea85a932fdfc85d26f979c5b4824f04"
+  },
+  "check_elf_decode_closure.py": {
+   "bytes": 15943,
+   "sha256": "17bbd947fb45163dd309afd38e3a0f4f960864b48f3ee482575fb22179af3a5d"
+  }
+ },
+ "tool_revision_note": "probe_video_media.py: originals run recorded tool_sha256 dac2fcc4f8cd5dd6533acf7461ac29f879ba89070c1e844890ea838fe9e9f7a6; after a sort-key-only summary aggregator fix the prepared run used the committed tool_sha256 77e6a98e8102af4f80de51bdfb6d524e1ea85a932fdfc85d26f979c5b4824f04. check_elf_decode_closure.py: an earlier revision (eb8bd097...) produced the first closure JSON; the committed final revision (17bbd947..., stricter require_openh264_ok hook-string gate) was re-run on the same three ELFs and its output is the committed elf_closure_check.json (all verdicts identical).",
+ "recheck_note": "Re-run on 2027-01-01 in the replacement season: check_elf_decode_closure.py (17bbd947...) on the three pinned ELFs gave openh264_ok=False/gnm_ok=True (canonical a1b86d9f, --require-openh264 exit 1), openh264_ok=True/gnm_ok=False (c3ca4990, --require-gnm exit 1), openh264_ok=True/gnm_ok=True (8a3b199b, --require-openh264 --require-gnm exit 0). dg_video_ps4_tests.exe with DG_VIDEO_MOVIE_DIR=bundle_v2/video re-ran PASS 20945 checks, movies=85 failed=0 frames=8811 hash64=0x68fbee0717048681, identical to host_test_real_movies_bundle_v2.log except elapsed_ms (77786 vs 58935)."
+}

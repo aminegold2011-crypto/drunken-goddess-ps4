@@ -1,0 +1,21 @@
+00000000004d3ac0 T WelsCreateDecoder
+00000000004d3b00 T WelsDestroyDecoder
+00000000004bb7e0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::resetDecoder(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000004bba50 t dg::video::(anonymous namespace)::OpenH264DecodeHook::convertOutput(unsigned char**, TagBufferInfo const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000004b9170 t dg::video::(anonymous namespace)::OpenH264DecodeHook::open(dg::video::Ps4DecoderConfig const&, dg::video::VideoInfo*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000004bb6c0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::close()
+00000000004ba0e0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::readFrame(unsigned int, std::__1::vector<unsigned char, std::__1::allocator<unsigned char>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)
+00000000004b90d0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::~OpenH264DecodeHook()
+00000000004b8f70 t dg::video::(anonymous namespace)::OpenH264DecodeHook::~OpenH264DecodeHook()
+00000000004b8df0 T dg::video::ps4FfmpegHookCompiled()
+00000000004b8e10 T dg::video::ps4OpenH264HookCompiled()
+00000000004b8e00 T dg::video::createPs4FfmpegDecodeHook()
+00000000004b8e20 T dg::video::createPs4OpenH264DecodeHook()
+00000000004bb7d0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::backendName() const
+00000000004b9100 t dg::video::(anonymous namespace)::OpenH264DecodeHook::queryCapabilities() const
+00000000004bb7c0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::info() const
+00000000004bb7b0 t dg::video::(anonymous namespace)::OpenH264DecodeHook::isOpen() const
+00000000006bfe88 d typeinfo for dg::video::(anonymous namespace)::OpenH264DecodeHook
+00000000005daa1b r typeinfo name for dg::video::(anonymous namespace)::OpenH264DecodeHook
+00000000006bfe30 d vtable for dg::video::(anonymous namespace)::OpenH264DecodeHook
+00000000005daa49 r dg::video::(anonymous namespace)::OpenH264DecodeHook::buildAnnexB(unsigned int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>*)::kStartCode

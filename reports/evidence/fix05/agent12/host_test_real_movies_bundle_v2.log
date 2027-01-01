@@ -1,0 +1,110 @@
+[ OK ] ps4_timing
+[ OK ] ps4_frame_pacer_30fps
+[ OK ] ps4_frame_pacer_24fps_cadence
+[ OK ] ps4_frame_pacer_drops_and_late
+[ OK ] ps4_frame_pacer_seek_pause_config
+[ OK ] ps4_audio_clock_config_basics
+[ OK ] ps4_audio_clock_underrun_repayment
+[ OK ] ps4_videoout_layout_packing
+[ OK ] ps4_videoout_basic_and_hold
+[ OK ] ps4_videoout_validation
+[ OK ] ps4_videoout_open_validation_cleanup
+[ OK ] ps4_videoout_fail_closed
+[ OK ] ps4_videoout_queue_bound_polling
+[ OK ] ps4_decoder_selection_policy
+[ OK ] ps4_decode_hook_selection_fallback
+[ OK ] ps4_ffmpeg_hook_config_contract
+real-movie: movie_00.mp4 frames=26 fps=24 bytes=35942400 hash64=0x3f479a7050fdd11a OK
+real-movie: movie_01.mp4 frames=56 fps=24 bytes=77414400 hash64=0x710daa9b1cb790ab OK
+real-movie: movie_02.mp4 frames=119 fps=30 bytes=164505600 hash64=0x446bc6419968ba3b OK
+real-movie: movie_03.mp4 frames=90 fps=30 bytes=124416000 hash64=0x682931f26fe53f8c OK
+real-movie: movie_04.mp4 frames=301 fps=30 bytes=416102400 hash64=0x8cd9d418a6705040 OK
+real-movie: movie_05.mp4 frames=70 fps=30 bytes=96768000 hash64=0x5630ebb44ae3ff69 OK
+real-movie: movie_06.mp4 frames=70 fps=30 bytes=96768000 hash64=0x2e3c8e62bb5a50eb OK
+real-movie: movie_07.mp4 frames=113 fps=30 bytes=156211200 hash64=0x2ad7078ecb263565 OK
+real-movie: movie_08.mp4 frames=139 fps=30 bytes=192153600 hash64=0x4c644e1142033f02 OK
+real-movie: movie_09.mp4 frames=270 fps=30 bytes=373248000 hash64=0x1ddd9c8d4d1cebe4 OK
+real-movie: movie_10.mp4 frames=144 fps=24 bytes=199065600 hash64=0x519dba3f2b83ebc9 OK
+real-movie: movie_11.mp4 frames=241 fps=24 bytes=333158400 hash64=0xa804e86032616c4d OK
+real-movie: movie_12.mp4 frames=241 fps=24 bytes=333158400 hash64=0x7f8bf48177b4fb3a OK
+real-movie: movie_13.mp4 frames=144 fps=24 bytes=199065600 hash64=0x2a8b8667330db10f OK
+real-movie: movie_14.mp4 frames=48 fps=24 bytes=66355200 hash64=0xc5c5aff58c12a81a OK
+real-movie: movie_15.mp4 frames=48 fps=24 bytes=66355200 hash64=0xf36890bb2149e7f4 OK
+real-movie: movie_16.mp4 frames=48 fps=24 bytes=66355200 hash64=0xa85936114505a9f7 OK
+real-movie: movie_17.mp4 frames=48 fps=24 bytes=66355200 hash64=0x2f9b1a01186f8ec3 OK
+real-movie: movie_18.mp4 frames=48 fps=24 bytes=66355200 hash64=0x4dbf67316bbf5a9c OK
+real-movie: movie_19.mp4 frames=48 fps=24 bytes=66355200 hash64=0x424becbc194afc1a OK
+real-movie: movie_20.mp4 frames=48 fps=24 bytes=66355200 hash64=0xc9e2f97e575fd8d9 OK
+real-movie: movie_21.mp4 frames=48 fps=24 bytes=66355200 hash64=0xb5b8d784f369956f OK
+real-movie: movie_22.mp4 frames=48 fps=24 bytes=66355200 hash64=0xb42485fdcd0b9058 OK
+real-movie: movie_23.mp4 frames=48 fps=24 bytes=66355200 hash64=0x897cdbb13b1221d7 OK
+real-movie: movie_24.mp4 frames=48 fps=24 bytes=66355200 hash64=0x16afb14a13b61ab8 OK
+real-movie: movie_25.mp4 frames=48 fps=24 bytes=66355200 hash64=0x1026a22423e46614 OK
+real-movie: movie_26.mp4 frames=48 fps=24 bytes=66355200 hash64=0x209b59cd1a3f9e73 OK
+real-movie: movie_27.mp4 frames=48 fps=24 bytes=66355200 hash64=0x79951961f6a6ffdd OK
+real-movie: movie_28.mp4 frames=48 fps=24 bytes=66355200 hash64=0x9cd81f436fa3489c OK
+real-movie: movie_29.mp4 frames=2 fps=24 bytes=2764800 hash64=0x0532d97daa1c20c6 OK
+real-movie: movie_30.mp4 frames=48 fps=24 bytes=66355200 hash64=0x4df69ffd61bb79f0 OK
+real-movie: movie_31.mp4 frames=34 fps=24 bytes=47001600 hash64=0x20d613cf98097838 OK
+real-movie: movie_32.mp4 frames=24 fps=24 bytes=33177600 hash64=0xce366ed6927d124e OK
+real-movie: movie_33.mp4 frames=6 fps=24 bytes=8294400 hash64=0xda1750682335dfe0 OK
+real-movie: movie_34.mp4 frames=31 fps=24 bytes=42854400 hash64=0x4ca026a2d9723901 OK
+real-movie: movie_35.mp4 frames=31 fps=24 bytes=42854400 hash64=0xc73b8ad432889dd2 OK
+real-movie: movie_36.mp4 frames=82 fps=24 bytes=113356800 hash64=0x02eec937cd8b6098 OK
+real-movie: movie_37.mp4 frames=69 fps=24 bytes=95385600 hash64=0x8828740f0c22dd2d OK
+real-movie: movie_38.mp4 frames=79 fps=24 bytes=109209600 hash64=0xfe303048d910d8c8 OK
+real-movie: movie_39.mp4 frames=86 fps=24 bytes=118886400 hash64=0xc171a541fd2d47b1 OK
+real-movie: movie_40.mp4 frames=84 fps=24 bytes=116121600 hash64=0x11615efb95aaf03e OK
+real-movie: movie_41.mp4 frames=104 fps=24 bytes=143769600 hash64=0xbccdac269325d06b OK
+real-movie: movie_42.mp4 frames=63 fps=24 bytes=87091200 hash64=0x1db71ba88ba1052e OK
+real-movie: movie_43.mp4 frames=70 fps=24 bytes=96768000 hash64=0xc32c98a50bdeee37 OK
+real-movie: movie_44.mp4 frames=24 fps=24 bytes=33177600 hash64=0x65f592b39a9493b0 OK
+real-movie: movie_45.mp4 frames=119 fps=24 bytes=164505600 hash64=0x8819259cf3dacb17 OK
+real-movie: movie_46.mp4 frames=24 fps=24 bytes=33177600 hash64=0x6d99d76c90fd4c86 OK
+real-movie: movie_47.mp4 frames=132 fps=24 bytes=182476800 hash64=0x53fe84b948239c9a OK
+real-movie: movie_48.mp4 frames=13 fps=24 bytes=17971200 hash64=0x5e19c8ff786e117b OK
+real-movie: movie_49.mp4 frames=13 fps=24 bytes=17971200 hash64=0xcdb137bb3ea8ed06 OK
+real-movie: movie_50.mp4 frames=23 fps=24 bytes=31795200 hash64=0x9e9ecae84e69168e OK
+real-movie: movie_51.mp4 frames=42 fps=24 bytes=58060800 hash64=0x625153e90aab41af OK
+real-movie: movie_52.mp4 frames=23 fps=24 bytes=31795200 hash64=0xee69ba580b241e26 OK
+real-movie: movie_53.mp4 frames=24 fps=24 bytes=33177600 hash64=0x4b8e80b533fe674b OK
+real-movie: movie_54.mp4 frames=12 fps=24 bytes=16588800 hash64=0x9ca6d9d32df914b7 OK
+real-movie: movie_55.mp4 frames=6 fps=24 bytes=8294400 hash64=0x3cdfe30c5b6c4c29 OK
+real-movie: movie_56.mp4 frames=6 fps=24 bytes=8294400 hash64=0xdbd2770178172b17 OK
+real-movie: movie_57.mp4 frames=47 fps=24 bytes=64972800 hash64=0xf991e94fba46eaf9 OK
+real-movie: movie_58.mp4 frames=24 fps=24 bytes=33177600 hash64=0xfc3c4cea9b346198 OK
+real-movie: movie_59.mp4 frames=19 fps=24 bytes=26265600 hash64=0x7d650982847668c4 OK
+real-movie: movie_60.mp4 frames=24 fps=24 bytes=33177600 hash64=0x28c7e08a0370eb9b OK
+real-movie: movie_61.mp4 frames=14 fps=24 bytes=19353600 hash64=0xd0ad6e6028b6ea47 OK
+real-movie: movie_62.mp4 frames=14 fps=24 bytes=19353600 hash64=0xc62d3a0e2889559f OK
+real-movie: movie_63.mp4 frames=14 fps=24 bytes=19353600 hash64=0x81cd4ed97aeb7b5f OK
+real-movie: movie_64.mp4 frames=12 fps=24 bytes=16588800 hash64=0x2b48bfc8f2721826 OK
+real-movie: movie_65.mp4 frames=8 fps=24 bytes=11059200 hash64=0x6ed4dbb422665b92 OK
+real-movie: movie_66.mp4 frames=8 fps=24 bytes=11059200 hash64=0x9b4bbd4e7ac65a88 OK
+real-movie: movie_67.mp4 frames=8 fps=24 bytes=11059200 hash64=0xf53688c58635aa27 OK
+real-movie: movie_68.mp4 frames=973 fps=24 bytes=1345075200 hash64=0x081ff2dac0049633 OK
+real-movie: movie_69.mp4 frames=973 fps=24 bytes=1345075200 hash64=0x2fdaee1ecdea7933 OK
+real-movie: movie_70.mp4 frames=973 fps=24 bytes=1345075200 hash64=0x1fd326b008b13334 OK
+real-movie: movie_71.mp4 frames=81 fps=24 bytes=111974400 hash64=0xbdfadc3d067c207d OK
+real-movie: movie_72.mp4 frames=69 fps=24 bytes=95385600 hash64=0xc18c6f9a5e5f650d OK
+real-movie: movie_73.mp4 frames=30 fps=24 bytes=41472000 hash64=0x74be7c6245002777 OK
+real-movie: movie_74.mp4 frames=100 fps=24 bytes=138240000 hash64=0x03ff446303ea6b57 OK
+real-movie: movie_75.mp4 frames=81 fps=24 bytes=111974400 hash64=0xb8cfbd911987da0f OK
+real-movie: movie_76.mp4 frames=81 fps=24 bytes=111974400 hash64=0xa1727b0971960417 OK
+real-movie: movie_77.mp4 frames=81 fps=24 bytes=111974400 hash64=0xeac221d572e0aaa7 OK
+real-movie: movie_78.mp4 frames=99 fps=24 bytes=136857600 hash64=0xecf45db18266d34c OK
+real-movie: movie_79.mp4 frames=99 fps=24 bytes=136857600 hash64=0xb3b604c7902a214c OK
+real-movie: movie_80.mp4 frames=294 fps=24 bytes=406425600 hash64=0xa47b277c802eeeb3 OK
+real-movie: movie_81.mp4 frames=143 fps=24 bytes=197683200 hash64=0xcae0238b33444b75 OK
+real-movie: movie_82.mp4 frames=143 fps=24 bytes=197683200 hash64=0x94daad7593145551 OK
+real-movie: movie_83.mp4 frames=187 fps=30 bytes=258508800 hash64=0x0e1e9ab22c6f6268 OK
+real-movie: movie_84.mp4 frames=194 fps=30 bytes=268185600 hash64=0xd20d2fc287309b1d OK
+real-movies: movies=85 failed_movies=0 fps24=75 fps30=10 frames=8811 bytes=12180326400 hash64=0x68fbee0717048681 elapsed_ms=58935
+[ OK ] ps4_openh264_real_movies
+[ OK ] ps4_heap_allocator
+[ OK ] ps4_videoout_openorbis_abi_mirror
+[ OK ] ps4_videoout_uploader_lifecycle
+[ OK ] ps4_videoout_uploader_fail_closed_options
+[ OK ] ps4_video_convert_layout_validation
+[ OK ] ps4_video_convert_color_stride
+PASS 20945 checks

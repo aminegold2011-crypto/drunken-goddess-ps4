@@ -1,0 +1,48 @@
+
+C:\dgps4-a12\work\fix05_agent12\ps4_build_gnmoff\bin\drunken_goddess:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+000000000048b2f0 <_ZN2dg5video21ps4FfmpegHookCompiledEv>:
+  48b2f0: 55                           	pushq	%rbp
+  48b2f1: 48 89 e5                     	movq	%rsp, %rbp
+  48b2f4: 31 c0                        	xorl	%eax, %eax
+  48b2f6: 5d                           	popq	%rbp
+  48b2f7: c3                           	retq
+  48b2f8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+000000000048b300 <_ZN2dg5video25createPs4FfmpegDecodeHookEv>:
+  48b300: 55                           	pushq	%rbp
+  48b301: 48 89 e5                     	movq	%rsp, %rbp
+  48b304: 48 89 f8                     	movq	%rdi, %rax
+  48b307: 48 c7 07 00 00 00 00         	movq	$0x0, (%rdi)
+  48b30e: 5d                           	popq	%rbp
+  48b30f: c3                           	retq
+
+000000000048b310 <_ZN2dg5video23ps4OpenH264HookCompiledEv>:
+  48b310: 55                           	pushq	%rbp
+  48b311: 48 89 e5                     	movq	%rsp, %rbp
+  48b314: b0 01                        	movb	$0x1, %al
+  48b316: 5d                           	popq	%rbp
+  48b317: c3                           	retq
+  48b318: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+000000000048b320 <_ZN2dg5video27createPs4OpenH264DecodeHookEv>:
+  48b320: 55                           	pushq	%rbp
+  48b321: 48 89 e5                     	movq	%rsp, %rbp
+  48b324: 41 56                        	pushq	%r14
+  48b326: 53                           	pushq	%rbx
+  48b327: 48 89 fb                     	movq	%rdi, %rbx
+  48b32a: bf 00 02 00 00               	movl	$0x200, %edi            # imm = 0x200
+  48b32f: e8 0c 87 bb ff               	callq	0x43a40 <_Znwm>
+  48b334: 49 89 c6                     	movq	%rax, %r14
+  48b337: 48 8d 78 20                  	leaq	0x20(%rax), %rdi
+  48b33b: ba b0 01 00 00               	movl	$0x1b0, %edx            # imm = 0x1B0
+  48b340: 31 f6                        	xorl	%esi, %esi
+  48b342: e8 a9 fa b7 ff               	callq	0xadf0 <memset>
+  48b347: 48 8d 05 22 46 1f 00         	leaq	0x1f4622(%rip), %rax    # 0x67f970 <_ZTVN2dg5video12_GLOBAL__N_118OpenH264DecodeHookE+0x10>
+  48b34e: 49 89 06                     	movq	%rax, (%r14)
+  48b351: 0f 57 c0                     	xorps	%xmm0, %xmm0
+  48b354: 41 0f 11 46 48               	movups	%xmm0, 0x48(%r14)
+  48b359: 41 0f 11 46 58               	movups	%xmm0, 0x58(%r14)
+  48b35e: 41 0f 11 46 68               	movups	%xmm0, 0x68(%r14)

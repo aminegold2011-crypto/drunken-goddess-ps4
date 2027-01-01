@@ -1,0 +1,98 @@
+
+C:\dgps4-a12\work\fix05_agent12\ps4_build_gnmon\bin\drunken_goddess:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000004ba0e0 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE>:
+  4bb5e0: a3 00 00 00 e9 cb 00 00 00   	movabsl	%eax, 0xcbe9000000
+  4bb5e9: 48 8b b5 c0 fe ff ff         	movq	-0x140(%rbp), %rsi
+  4bb5f0: 48 8b bd d0 fe ff ff         	movq	-0x130(%rbp), %rdi
+  4bb5f7: 48 83 e6 fe                  	andq	$-0x2, %rsi
+  4bb5fb: e8 40 86 b8 ff               	callq	0x43c40 <_ZdlPvm>
+  4bb600: f6 45 80 01                  	testb	$0x1, -0x80(%rbp)
+  4bb604: 74 c5                        	je	0x4bb5cb <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x14eb>
+  4bb606: eb 09                        	jmp	0x4bb611 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x1531>
+  4bb608: 48 89 c3                     	movq	%rax, %rbx
+  4bb60b: f6 45 80 01                  	testb	$0x1, -0x80(%rbp)
+  4bb60f: 74 ba                        	je	0x4bb5cb <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x14eb>
+  4bb611: 48 8b 75 80                  	movq	-0x80(%rbp), %rsi
+  4bb615: 48 8b 7d 90                  	movq	-0x70(%rbp), %rdi
+  4bb619: 48 83 e6 fe                  	andq	$-0x2, %rsi
+  4bb61d: e8 1e 86 b8 ff               	callq	0x43c40 <_ZdlPvm>
+  4bb622: f6 85 60 ff ff ff 01         	testb	$0x1, -0xa0(%rbp)
+  4bb629: 74 a9                        	je	0x4bb5d4 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x14f4>
+  4bb62b: eb 0c                        	jmp	0x4bb639 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x1559>
+  4bb62d: 48 89 c3                     	movq	%rax, %rbx
+  4bb630: f6 85 60 ff ff ff 01         	testb	$0x1, -0xa0(%rbp)
+  4bb637: 74 9b                        	je	0x4bb5d4 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x14f4>
+  4bb639: 48 8b b5 60 ff ff ff         	movq	-0xa0(%rbp), %rsi
+  4bb640: 48 8b bd 70 ff ff ff         	movq	-0x90(%rbp), %rdi
+  4bb647: 48 83 e6 fe                  	andq	$-0x2, %rsi
+  4bb64b: e8 f0 85 b8 ff               	callq	0x43c40 <_ZdlPvm>
+  4bb650: f6 45 c0 01                  	testb	$0x1, -0x40(%rbp)
+  4bb654: 74 84                        	je	0x4bb5da <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x14fa>
+  4bb656: 48 8b 75 c0                  	movq	-0x40(%rbp), %rsi
+  4bb65a: 48 8b 7d d0                  	movq	-0x30(%rbp), %rdi
+  4bb65e: 48 83 e6 fe                  	andq	$-0x2, %rsi
+  4bb662: e8 d9 85 b8 ff               	callq	0x43c40 <_ZdlPvm>
+  4bb667: f6 45 a0 01                  	testb	$0x1, -0x60(%rbp)
+  4bb66b: 75 1a                        	jne	0x4bb687 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x15a7>
+  4bb66d: eb 45                        	jmp	0x4bb6b4 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x15d4>
+  4bb66f: 48 89 c3                     	movq	%rax, %rbx
+  4bb672: f6 45 c0 01                  	testb	$0x1, -0x40(%rbp)
+  4bb676: 0f 84 5e ff ff ff            	je	0x4bb5da <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x14fa>
+  4bb67c: eb d8                        	jmp	0x4bb656 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x1576>
+  4bb67e: 48 89 c3                     	movq	%rax, %rbx
+  4bb681: f6 45 a0 01                  	testb	$0x1, -0x60(%rbp)
+  4bb685: 74 2d                        	je	0x4bb6b4 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x15d4>
+  4bb687: 48 8b 75 a0                  	movq	-0x60(%rbp), %rsi
+  4bb68b: 48 8b 7d b0                  	movq	-0x50(%rbp), %rdi
+  4bb68f: eb 1a                        	jmp	0x4bb6ab <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x15cb>
+  4bb691: 48 89 c3                     	movq	%rax, %rbx
+  4bb694: f6 85 c0 fe ff ff 01         	testb	$0x1, -0x140(%rbp)
+  4bb69b: 74 17                        	je	0x4bb6b4 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE+0x15d4>
+  4bb69d: 48 8b b5 c0 fe ff ff         	movq	-0x140(%rbp), %rsi
+  4bb6a4: 48 8b bd d0 fe ff ff         	movq	-0x130(%rbp), %rdi
+  4bb6ab: 48 83 e6 fe                  	andq	$-0x2, %rsi
+  4bb6af: e8 8c 85 b8 ff               	callq	0x43c40 <_ZdlPvm>
+  4bb6b4: 48 89 df                     	movq	%rbx, %rdi
+  4bb6b7: e8 24 05 b5 ff               	callq	0xbbe0 <_Unwind_Resume>
+  4bb6bc: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000004bb6c0 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook5closeEv>:
+  4bb6c0: 55                           	pushq	%rbp
+  4bb6c1: 48 89 e5                     	movq	%rsp, %rbp
+  4bb6c4: 41 56                        	pushq	%r14
+  4bb6c6: 53                           	pushq	%rbx
+  4bb6c7: 48 89 fb                     	movq	%rdi, %rbx
+  4bb6ca: 48 8b bf a8 01 00 00         	movq	0x1a8(%rdi), %rdi
+  4bb6d1: 48 85 ff                     	testq	%rdi, %rdi
+  4bb6d4: 74 1d                        	je	0x4bb6f3 <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook5closeEv+0x33>
+  4bb6d6: 48 8b 07                     	movq	(%rdi), %rax
+  4bb6d9: ff 50 08                     	callq	*0x8(%rax)
+  4bb6dc: 48 8b bb a8 01 00 00         	movq	0x1a8(%rbx), %rdi
+  4bb6e3: e8 18 84 01 00               	callq	0x4d3b00 <WelsDestroyDecoder>
+  4bb6e8: 48 c7 83 a8 01 00 00 00 00 00 00     	movq	$0x0, 0x1a8(%rbx)
+  4bb6f3: 48 8d 7b 08                  	leaq	0x8(%rbx), %rdi
+  4bb6f7: e8 b4 13 00 00               	callq	0x4bcab0 <_ZN2dg5video10Mp4Demuxer5closeEv>
+  4bb6fc: 4c 8d b3 60 01 00 00         	leaq	0x160(%rbx), %r14
+  4bb703: 0f 57 c0                     	xorps	%xmm0, %xmm0
+  4bb706: 0f 11 83 90 01 00 00         	movups	%xmm0, 0x190(%rbx)
+  4bb70d: 48 c7 83 a0 01 00 00 00 00 00 00     	movq	$0x0, 0x1a0(%rbx)
+  4bb718: f6 83 60 01 00 00 01         	testb	$0x1, 0x160(%rbx)
+  4bb71f: 74 1a                        	je	0x4bb73b <_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook5closeEv+0x7b>
+  4bb721: 48 8b b3 60 01 00 00         	movq	0x160(%rbx), %rsi
+  4bb728: 48 8b bb 70 01 00 00         	movq	0x170(%rbx), %rdi
+  4bb72f: 48 83 e6 fe                  	andq	$-0x2, %rsi
+  4bb733: e8 08 85 b8 ff               	callq	0x43c40 <_ZdlPvm>
+  4bb738: 0f 57 c0                     	xorps	%xmm0, %xmm0
+  4bb73b: 41 0f 11 06                  	movups	%xmm0, (%r14)
+  4bb73f: 49 c7 46 10 00 00 00 00      	movq	$0x0, 0x10(%r14)
+  4bb747: 66 c7 83 78 01 00 00 01 01   	movw	$0x101, 0x178(%rbx)     # imm = 0x101
+  4bb750: 0f 28 05 09 63 0a 00         	movaps	0xa6309(%rip), %xmm0    # 0x561a60 <write+0x561a60>
+  4bb757: 0f 11 83 7c 01 00 00         	movups	%xmm0, 0x17c(%rbx)
+  4bb75e: 48 8b 83 d0 01 00 00         	movq	0x1d0(%rbx), %rax
+  4bb765: 48 8b 8b e8 01 00 00         	movq	0x1e8(%rbx), %rcx
+  4bb76c: 48 89 83 d8 01 00 00         	movq	%rax, 0x1d8(%rbx)
+  4bb773: 48 89 8b f0 01 00 00         	movq	%rcx, 0x1f0(%rbx)
+  4bb77a: 48 c7 83 b8 01 00 00 ff ff ff ff     	movq	$-0x1, 0x1b8(%rbx)

@@ -1,0 +1,36 @@
+
+C:\dgps4-a12\work\cand_a44\out\drunken_goddess.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000004b8df0 <_ZN2dg5video21ps4FfmpegHookCompiledEv>:
+  4b8df0: 55                           	pushq	%rbp
+  4b8df1: 48 89 e5                     	movq	%rsp, %rbp
+  4b8df4: 31 c0                        	xorl	%eax, %eax
+  4b8df6: 5d                           	popq	%rbp
+  4b8df7: c3                           	retq
+  4b8df8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+00000000004b8e00 <_ZN2dg5video25createPs4FfmpegDecodeHookEv>:
+  4b8e00: 55                           	pushq	%rbp
+  4b8e01: 48 89 e5                     	movq	%rsp, %rbp
+  4b8e04: 48 89 f8                     	movq	%rdi, %rax
+  4b8e07: 48 c7 07 00 00 00 00         	movq	$0x0, (%rdi)
+  4b8e0e: 5d                           	popq	%rbp
+  4b8e0f: c3                           	retq
+
+00000000004b8e10 <_ZN2dg5video23ps4OpenH264HookCompiledEv>:
+  4b8e10: 55                           	pushq	%rbp
+  4b8e11: 48 89 e5                     	movq	%rsp, %rbp
+  4b8e14: 31 c0                        	xorl	%eax, %eax
+  4b8e16: 5d                           	popq	%rbp
+  4b8e17: c3                           	retq
+  4b8e18: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+00000000004b8e20 <_ZN2dg5video27createPs4OpenH264DecodeHookEv>:
+  4b8e20: 55                           	pushq	%rbp
+  4b8e21: 48 89 e5                     	movq	%rsp, %rbp
+  4b8e24: 48 89 f8                     	movq	%rdi, %rax
+  4b8e27: 48 c7 07 00 00 00 00         	movq	$0x0, (%rdi)
+  4b8e2e: 5d                           	popq	%rbp
+  4b8e2f: c3                           	retq

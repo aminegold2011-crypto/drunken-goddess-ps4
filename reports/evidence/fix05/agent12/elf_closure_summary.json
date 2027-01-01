@@ -1,0 +1,157 @@
+{
+ "schema": "dgps4.fix05.agent12.elf-closure/1",
+ "generated_by": "agent-12 (helper fix05)",
+ "canonical_p95_elf": {
+  "name": "drunken_goddess.elf (canonical p95 candidate, built from commit 5ad3c14a with render_ps4_gnm=ON, no OpenH264 args)",
+  "bytes": 8561560,
+  "sha256": "A1B86D9F9535428E85A8EB0A7FD7A9049558E1F8F3EE342B67A33D3BABF549B7",
+  "ps4FfmpegHookCompiled": {
+   "addr": "0x4b8df0",
+   "bytes_hex": "554889e531c05dc30f1f840000000000"
+  },
+  "createPs4FfmpegDecodeHook": {
+   "addr": "0x4b8e00",
+   "bytes_hex": "554889e54889f848c707000000005dc3"
+  },
+  "ps4OpenH264HookCompiled": {
+   "addr": "0x4b8e10",
+   "bytes_hex": "554889e531c05dc3",
+   "returns": false
+  },
+  "createPs4OpenH264DecodeHook": {
+   "addr": "0x4b8e20",
+   "bytes_hex": "554889e54889f848c707000000005dc3",
+   "returns": null
+  },
+  "WelsCreateDecoder_symbol": false,
+  "strings": {
+   "ps4-openh264-software-decode": 0,
+   "OpenH264 decode hook": 0,
+   "WelsCreateDecoder": 0
+  },
+  "needed": [
+   "libkernel.so",
+   "libScePad.so",
+   "libSceAudioOut.so",
+   "libSceUserService.so",
+   "libSceGnmDriver.so",
+   "libSceVideoOut.so"
+  ]
+ },
+ "ps4_gnmoff_openh264_on_elf": {
+  "name": "drunken_goddess (cross-built from p95 tree a520f1f1, DG_RENDER_PS4_GNM=OFF, DG_VIDEO_ENABLE_OPENH264=ON)",
+  "bytes": 8765912,
+  "sha256": "C3CA4990CAF3507BEED7BDC3C07450618D7DE8DB9B3B6F503C2C35182756EDE3",
+  "ps4OpenH264HookCompiled": {
+   "addr": "0x48b310",
+   "bytes_hex": "554889e5b0015dc3",
+   "returns": true
+  },
+  "createPs4OpenH264DecodeHook": {
+   "addr": "0x48b320",
+   "prefix_hex": "554889e54156534889fbbf00020000e80c87bbff4989c6488d7820bab001000031f6e8a9fab7ff48",
+   "alloc_bytes": "0x200",
+   "vtable": "OpenH264DecodeHook+0x10"
+  },
+  "ps4FfmpegHookCompiled": {
+   "addr": "0x48b2f0",
+   "bytes_hex": "554889e531c05dc3",
+   "returns": false
+  },
+  "createPs4FfmpegDecodeHook": {
+   "addr": "0x48b300",
+   "bytes_hex": "554889e54889f848c707000000005dc3"
+  },
+  "WelsCreateDecoder_symbol": true,
+  "WelsDestroyDecoder_symbol": true,
+  "strings": {
+   "ps4-openh264-software-decode": 1,
+   "OpenH264 decode hook": 26,
+   "DG_VIDEO_ENABLE_OPENH264=ON": 1,
+   "OpenH264 decode hook: video track has zero size": 1
+  }
+ },
+ "ps4_gnmon_openh264_on_elf": {
+  "name": "drunken_goddess (cross-built from p95 tree a520f1f1, DG_RENDER_PS4_GNM=ON, DG_VIDEO_ENABLE_OPENH264=ON, DG_OPENGNM_LIBRARY=libopengnm.a, DG_PS4_SHADER_DIR=/app0/assets/shaders)",
+  "bytes": 9092056,
+  "sha256": "8A3B199B44D062AD45C901A848828D5CAA5D237DF615EEAB492F4C823650F7D4",
+  "ps4OpenH264HookCompiled": {
+   "addr": "0x4b8e10",
+   "bytes_hex": "554889e5b0015dc3",
+   "returns": true
+  },
+  "createPs4OpenH264DecodeHook": {
+   "addr": "0x4b8e20",
+   "prefix_hex": "554889e54156534889fbbf00020000e80cacb8ff4989c6488d7820bab001000031f6e8a91fb5ff48",
+   "alloc_bytes": "0x200",
+   "vtable": "OpenH264DecodeHook+0x10"
+  },
+  "ps4FfmpegHookCompiled": {
+   "addr": "0x4b8df0",
+   "bytes_hex": "554889e531c05dc3",
+   "returns": false
+  },
+  "createPs4FfmpegDecodeHook": {
+   "addr": "0x4b8e00",
+   "bytes_hex": "554889e54889f848c707000000005dc3"
+  },
+  "WelsCreateDecoder_addr": "0x4d3ac0",
+  "WelsDestroyDecoder_addr": "0x4d3b00",
+  "WelsCreateDecoder_symbol": true,
+  "WelsDestroyDecoder_symbol": true,
+  "strings": {
+   "ps4-openh264-software-decode": 1,
+   "OpenH264 decode hook": 26,
+   "DG_VIDEO_ENABLE_OPENH264=ON": 1,
+   "OpenH264 decode hook: video track has zero size": 1,
+   "/app0/assets/shaders": 1,
+   "ps4 gnm device": 44
+  },
+  "needed": [
+   "libkernel.so",
+   "libScePad.so",
+   "libSceAudioOut.so",
+   "libSceUserService.so",
+   "libSceGnmDriver.so",
+   "libSceVideoOut.so"
+  ]
+ },
+ "openh264": {
+  "version": "v2.6.0",
+  "commit": "652bdb7719f30b52b08e506645a7322ff1b2cc6f",
+  "tarball_sha256": "7a060916a9fcb63ba51d83a4f2388660c0b58797be547c4fa5c52e8d65660a85",
+  "orbis_lib": {
+   "file": "libdg_openh264.a",
+   "bytes": 680894,
+   "sha256": "b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6",
+   "variant": "orbis"
+  },
+  "host_lib": {
+   "file": "libdg_openh264.a",
+   "bytes": 624284,
+   "sha256": "00fd18593a951dd62ed62005c4ed98f235ce972c6cbd62f8693ebed46f015a44",
+   "variant": "host"
+  }
+ },
+ "gnm_prereqs": {
+  "psbc_exe": {
+   "file": "opengnm-psbc.exe",
+   "bytes": 91376757,
+   "sha256": "36ae56c72d78b44b3007a9cbad76ea16ad075428a1b1b113e7e975db45b275c0"
+  },
+  "libopengnm_a": {
+   "file": "libopengnm.a",
+   "bytes": 440932,
+   "sha256": "fd82adff011490d6e279b05736dfbb92153c6a0fec82696b27ff31716f5f749f"
+  },
+  "shaders": [
+   "clear.frag.sb",
+   "dg_2d.frag.sb",
+   "dg_2d.vert.sb",
+   "dg_scene3d.frag.sb",
+   "dg_scene3d.vert.sb",
+   "tri_static.frag.sb",
+   "tri_static.vert.sb"
+  ]
+ }
+}
