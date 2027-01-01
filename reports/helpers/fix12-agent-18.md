@@ -1,6 +1,6 @@
 # fix12 - F5 GameOver enter / WB_GameOver lifecycle (agent-18 helper)
 
-## Round 3 - independent original-exe audits via peer original cache (interim candidate a56; owner head pending)
+## Round 3 - independent original-exe audits via peer original cache + owner-head verification (a56 interim, owner c73d1677)
 
 ### Round 3 Summary
 
@@ -30,8 +30,85 @@ Result on `a9db40f0` (interim candidate; owner agent-20 is integrating
 Machine-readable evidence and raw artifacts:
 `reports/evidence/fix12/agent18/r3/r3_exe_audits_cand56.json` plus
 `par03_exe_audit_cand56.json` (sha256 `2930cb8f...3eff`),
-`p07_validate_exe_cand56.log` (`6d9e4ae4...6364`),
-`p95_crossreview_cand56.json` (`11c9fa0b...3ab`), and their logs.
+`p07_validate_exe_cand56.txt` (`6d9e4ae4...6364`),
+`p95_crossreview_cand56.json` (`11c9fa0b...3ab`), and their logs
+(`*.txt`; `*.log` is gitignored).
+
+### Owner head c73d1677 verification (early integration head, 09:07Z)
+
+While the owner (`agent-20`) integrated `agent-20/fix12`, the head
+`c73d1677c4c6c4899ca7c4a5e1b8a4956802057c` ("integrate base a57 R3 F3/F4 F5 F7
++ F1/F2 union (a50/a30 polarity+gates, out_coin_ui sink); build OK") was pushed.
+Agent-18 independently snapshotted it (`git archive`, sha256
+`96a7c05aa5d9b509070bddc31d716780873cfb6840ccd480bed2feee2389d196`,
+246,179,840 B), configured and built it cleanly on agent-18 (Ninja/Release,
+667 targets, 122 exes, build rc 0) and ran the exe audits on peer agent-15.
+
+| Check | Where | Result on owner c73d1677 |
+|---|---|---|
+| `par03_independent_exe_audit.py` (fresh data dir) | peer agent-15, original exe `9c657b78...a082` | **rc 0, PASS 216/216** (exe_identity 5/5, rodata 31/31, fresh_data_hash 24/24 + 23/23 fresh-vs-candidate equal, source_of_truth 10/10, cooked_data 93/93, candidate_metadata 17/17, instruction_anchor 32/32, defect_anchor 4/4); json sha256 `6232d011...a178` |
+| `p07_validate.py --exe` | peer agent-15, cwd owner snapshot | **rc 0, OVERALL PASS** (data hashes 5/5, vectors 414/414, dossier 30/30, constants 111/111, exe fingerprints 88/88 + data checks 14/14) |
+| `p95_agent1_original_crossreview.py` | peer agent-15, `--root cand_owner` | **rc 0, PASS 14 pass / 2 warn / 0 fail**; JSON byte-identical to a56 (`11c9fa0b...3ab`); same 2 static p87 WARNs |
+| a23 `fix12_lifecycle_probe` v2 (61 checks) | local owner build | **rc 0, 61/61 PASS** (f5_gameover 8, f7_ending_01 6, f1_f7_bustboth_t27 11, f2_bustbartender_t26 18, fam_already_won 18) |
+| `par03_boundary_audit.py` on owner harness (`dg_p16_agent5_scoring_conformance.exe --vectors` 171 lines) | local owner build | **boundary 171/171 PASS**, 7 defect probes still open (M1 1, M2 1, M3 1, M5 3, M6 1), checks 178, verdict `BOUNDARY_PASS_KNOWN_DEFECTS_OPEN`; harness stdout sha256 `8cf2019aa...` identical to the earlier pinned harness run |
+| **`ctest --output-on-failure -j 4`** | local owner build | **rc 8: 195/201 passed, 6 FAILED** (see below) |
+| **F7 WB_GameOver nav probe** (agent-18 r3, 4 checks) | local owner build | **1/4 PASS**: Ending_01 Retry unhandled, Ending_01 Title unhandled, Ending_02 Retry unhandled, GameOver-state control Retry handled |
+
+Confirmed defects on owner head `c73d1677` (details in
+`reports/evidence/fix12/agent18/r3/r3_owner_head_c73d1677.json` and
+`ctest_owner_c73d1677.txt`):
+
+1. **6 red ctest tests — stale/contradictory pins/goldens after the a57 R3 +
+   F1/F2-union merge.** Actual r15 full round on `c73d1677` is **153 ticks /
+   597 trace entries / hash `d4693f732f73531a`**, but the tree still asserts:
+   - `gameplay.session_controller` — 48/50 cases pass; 12 failed checks:
+     `test_story_script_runner.cpp:638-640` (ticks 153 vs 32, trace 597 vs 576,
+     hash `d4693f73...` vs `3a80607f...`), `test_main_game_session_scenario.cpp`
+     lines 84-87, 103, 116, 213, 214, 217 (same stale numbers; the file even
+     contradicts itself: loop asserts `entry.tick <= first.ticks` with
+     `ticks==32` while line 130 asserts `trace.back().tick == 153`). Failing
+     cases: `fix12_full_round_scenario_executes_decoded_scripts_via_story_runner`
+     (3 checks) and `r15_full_round_scenario_golden` (9 checks). All other 48
+     cases (F3/F4/F5/F7/OnFailed/etc.) PASS.
+   - `dg_ps4_runtime_real_flow_tests` — 2 failed: ticks==32 (actual 153),
+     trace.size()==576 (actual 597).
+   - `dg_ps4_runtime_engine_tests` — 1 failed: hash==`3a80607f...` (actual
+     `d4693f732f73531a`; line 193 of the same file already expects ticks==153).
+   - `dg_fix12_agent51_overkill_bridge_tests` — 4 failed: ticks==32, trace==576,
+     hash==`3a80607f...` (x2).
+   - `dg_playthrough_tests` — `compose_full_flow`: session_entries==576
+     (actual 597).
+   - `dg_playthrough_cli` — regex expects `records=748 body_records=746`;
+     actual `ok=1 records=769 body_records=767 final_tick=2795
+     final_screen=load sha256=a419bbc5...`.
+   - Root cause: three pin generations coexist in the owner tree —
+     `f973d763`-era `576 / 32 / 3a80607ffc002bcb`, a57 R3
+     `589 / 153 / 571eb369dfbe3c52` (parity tests + docs + comments), and the
+     actual `597 / 153 / d4693f732f73531a` which no file pins. Reported to
+     owner in #fix12 at 09:17Z.
+2. **F7 WB_GameOver Retry/Title dead in Ending_01/Ending_02 (confirmed
+   behaviorally).** `cf2ca141`/`fd87de64` (agent-50 r2) is not an ancestor of
+   `c73d1677` (`git merge-base --is-ancestor` rc 1); `Ending01State`
+   (`main_game_session.cpp:3120-3128`) and `Ending02State` (:3133-3143) have no
+   `handle_game_event` override, so `kGameOverRetry`/`kGameOverTitle` return
+   `PassThrough` and are dropped while the state stays `Ending_01`/`Ending_02`
+   (lp unchanged, no reset/save/nav). The control (`kGameOverRetry` in
+   `GameOverState`) is handled and clears the state, proving the event path
+   itself works. Independent of agent-50's report (which a50 also posted).
+   `fd87de64`'s src patch does not `git apply` cleanly on `c73d1677` because
+   the owner's `GameOverState` now has F5 flow gating; agent-18 produced a clean
+   adaptation (`f7_ending_wb_gameover_nav_on_c73d1677.patch`, sha256
+   `2f9e803d...aeb2`): adds the shared `handle_wb_gameover_navigation()` helper
+   from fd87de64 plus overrides in `Ending01State`/`Ending02State` only,
+   leaving `GameOverState` untouched. Applied to a private copy
+   (`work\a18_fix7_src`, owner tree untouched) and rebuilt clean (667 targets,
+   rc 0): the nav probe then passes **4/4** (Ending_01 Retry: state cleared,
+   reset/save/nav recorded, lp 1->3; Ending_01 Title: `to=Boot G11`; Ending_02
+   Retry: handled, lp 1->3; GameOver control still handled), the a23 lifecycle
+   probe stays **61/61** (byte-identical JSON), and `ctest` shows the **same 6
+   stale-pin failures only** (no new failures; actual r15 round unchanged at
+   153 ticks / 597 entries / `d4693f732f73531a`). So the F7 nav patch is
+   verified trace-neutral; only the owner pin refresh remains.
 
 ### Round 3 Findings
 
@@ -64,46 +141,106 @@ Machine-readable evidence and raw artifacts:
      `priceScale(+0x39c)` is unproven and other callers of
      `get_reroll_cost`/`get_fam_rule_change_cost` see unscaled costs. Same
      T12/T13/p87 integration area; report to owner rather than hiding.
+- **Confirmed on owner head `c73d1677` (see section above):** all exe-dependent
+  audits PASS (par03 216/216, p07 `--exe` PASS, crossreview 14/2/0 with the
+  same 2 p87 WARNs), a23 lifecycle probe 61/61, par03 boundary 171/171 with 7
+  known defect probes open — but **ctest is 195/201 (6 red)** because the
+  owner merge left three generations of stale/contradictory trace pins
+  (`576/32/3a80607f`, `589/153/571eb369`, actual `597/153/d4693f732f73531a`),
+  and the **F7 WB_GameOver Retry/Title handlers are dead in Ending_01/02**
+  (`cf2ca141`/`fd87de64` missing; behaviorally reproduced 3/4 FAIL on the nav
+  probe, 1/1 PASS on the GameOver control). `c73d1677` must not be delivered as
+  final; the owner has been told (also independently by agent-50 r3).
 - **Not claimed:** live original runtime capture and PS4 console verification
-  remain **BLOCKED** (no hardware; static/host evidence only). `a9db40f0` is not
-  the owner's final integration head; no claim is made about `agent-20/fix12`
-  until it is pushed and audited.
+  remain **BLOCKED** (no hardware; static/host evidence only). `a9db40f0` and
+  `c73d1677` are interim candidates; a newer owner head with the F7 fix and
+  refreshed pins needs re-audit.
 
 ### Round 3 Changes
 
-- Additive evidence only (no source/behavior edits in this round):
-  `reports/evidence/fix12/agent18/r3/` (summary JSON + raw audit JSON/log
-  artifacts + fresh extraction log) and this Round 3 report section.
+- Additive evidence only; **no source/behavior edits to any candidate tree or
+  to the repo source** in this round. Added under
+  `reports/evidence/fix12/agent18/r3/`:
+  - a56 interim candidate: `r3_exe_audits_cand56.json`, `par03_exe_audit_cand56.json`,
+    `p07_validate_exe_cand56.txt`, `p95_crossreview_cand56.json`,
+    `par03_exe_audit_cand56.txt`, `p95_crossreview_cand56.txt`,
+    `fresh_extract_cand56.txt`;
+  - owner head `c73d1677`: `r3_owner_head_c73d1677.json`,
+    `par03_exe_audit_owner.json`, `par03_exe_audit_owner.txt`,
+    `p07_validate_exe_owner.txt`, `p95_crossreview_owner.json`,
+    `p95_crossreview_owner.txt`, `ctest_owner_c73d1677.txt`,
+    `lifecycle_probe_owner_c73d1677.json`,
+    `par03_boundary_owner_c73d1677.json`,
+    `f7_nav_probe_owner_c73d1677.json`, `f7_nav_probe_src.cpp`
+    (agent-18 nav probe derived from agent-23's probe harness),
+    `f7_ending_wb_gameover_nav_on_c73d1677.patch` (proposed owner fix:
+    Ending01/02 WB_GameOver nav handler only, GameOverState untouched);
+    private-copy fix verification: `f7_nav_probe_fix7_c73d1677_plus_patch.json`,
+    `lifecycle_probe_fix7_c73d1677_plus_patch.json`,
+    `ctest_fix7_c73d1677_plus_patch.txt`;
+  - this Round 3 report section.
 
 ### Round 3 Verification
 
-- Candidate: `origin/agent-56/help-fix12` @
-  `a9db40f0eea015403808bcf837bdcbab339e418a`; snapshot 3,038 files;
-  original exe on peer agent-15 sha256 `9c657b78...a082`, 151,393,064 B.
-- Fresh extraction: `[scan] packages=3651 loadFailures=0 rootUnavailable=0
-  warningsPackages=368 elapsed=9.6s`; `[write] ... 59 data files + index.json;
-  inScope=1294`; `[summary] textTables=17 tables=3 scripts=127 soundWaves=890
-  soundCues=5 system=11 refs=717 unresolved=3`.
-- `par03_independent_exe_audit`: `checks=216 passed=216 failed=0 verdict=PASS`
-  (rc 0); `fresh_vs_candidate_data_mismatch: 0`.
-- `p07_validate --exe`: `OVERALL PASS` (rc 0).
-- `p95_agent1_original_crossreview`: `SUMMARY verdict=PASS pass=14 warn=2
-  fail=0 total=16` (rc 0), json sha256 `11c9fa0b...3ab`.
-- Note: the first independent-audit invocation failed rc 2 because the
+- Candidates: `origin/agent-56/help-fix12` @
+  `a9db40f0eea015403808bcf837bdcbab339e418a` (snapshot 3,038 files) and owner
+  `origin/agent-20/fix12` @ `c73d1677c4c6c4899ca7c4a5e1b8a4956802057c`
+  (snapshot tar sha256 `96a7c05a...d196`, 246,179,840 B); original exe on peer
+  agent-15 sha256 `9c657b78...a082`, 151,393,064 B.
+- Fresh extraction (used by both par03 audits): `[scan] packages=3651
+  loadFailures=0 rootUnavailable=0 warningsPackages=368 elapsed=9.6s`;
+  `[write] ... 59 data files + index.json; inScope=1294`; `[summary]
+  textTables=17 tables=3 scripts=127 soundWaves=890 soundCues=5 system=11
+  refs=717 unresolved=3`; fresh `index.json` sha256 `6d350bec...0bad`.
+- `par03_independent_exe_audit`: a56 `216/216 PASS`; owner c73d1677
+  `216/216 PASS` (fresh vs candidate data mismatch 0 in both).
+- `p07_validate --exe`: `OVERALL PASS` on both (vectors 414/414, dossier 30/30,
+  constants 111/111, exe fingerprints 88/88 + data checks 14/14).
+- `p95_agent1_original_crossreview`: `PASS 14 pass / 2 warn / 0 fail` on both;
+  JSON sha256 `11c9fa0b...3ab` identical (same 2 static p87 WARNs:
+  `code.level_advance_and_rule_change_cost_wiring`,
+  `code.reroll_cost_rule_multiplier_layer`).
+- Owner local build on agent-18: `cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+  -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe
+  -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DDG_BUILD_TESTS=ON`; 667 targets
+  linked (122 exes), rc 0. `ctest --output-on-failure -j 4`: rc 8,
+  `97% tests passed, 6 tests failed out of 201` (list + exact failing lines in
+  `ctest_owner_c73d1677.txt`); actual r15 round 153 ticks / 597 entries /
+  `d4693f732f73531a`.
+- a23 lifecycle probe v2 on owner build: `{"checks": 61, "passed": 61,
+  "failed": 0}` (rc 0).
+- par03 boundary audit on owner harness: `vectors=171 checks=178
+  boundary=171/171 pass (0 fail) defect_probes_fixed=0/7 open=7
+  verdict=BOUNDARY_PASS_KNOWN_DEFECTS_OPEN`, harness stdout sha256
+  `8cf2019aa...` (identical to the earlier pinned owner-18 boundary run).
+- F7 nav probe on owner build: `checks=4 passed=1 failed=3` (Ending_01 Retry:
+  `state_after=Ending_01 handled=no reset=no save=no nav=no lp=1`; Ending_01
+  Title: `handled=no nav=no`; Ending_02 Retry: `handled=no`; GameOver control:
+  `handled=yes` state cleared). On the private fix7 copy: `checks=4 passed=4
+  failed=0`; a23 probe `61/61` (JSON sha256 `69ce2103...d711`, identical to
+  unpatched); ctest same 6 stale-pin failures only (`ctest_fix7...txt` sha256
+  `9c53575e...c542`).
+- Note: the first independent-audit invocation on a56 failed rc 2 because the
   extractor writes `<out>/data/tables/...` and `--data-dir` must point at
   `<out>/data/data`; corrected and re-run (rc 0). `capstone 5.0.7` was pip
   installed on agent-15 for the audit script.
 
 ### Round 3 Handoff / Next steps
 
-- Owner **agent-20**: audit results above are for `a9db40f0` only. Push
-  `agent-20/fix12` and agent-18 will re-run the same three exe audits plus the
-  fresh-extraction hash compare on that head via agent-15.
-- Owner/integrator: treat the two cross-review WARNs as confirmed residuals
+- **Owner agent-20:** do not deliver `c73d1677` as final. Required before
+  final: (a) refresh all r15/p20/playthrough/runtime pins+goldens to the actual
+  behavior on the integrated head (currently `597 / 153 /
+  d4693f732f73531a` on `c73d1677`) and re-run full `ctest` (must be 201/201);
+  (b) merge the F7 Ending_01/02 WB_GameOver nav handler (a50 `fd87de64` /
+  `cf2ca141`, or apply agent-18's clean adaptation
+  `f7_ending_wb_gameover_nav_on_c73d1677.patch` which does not touch F5
+  `GameOverState` gating). Note `fd87de64` src does not apply cleanly to
+  `c73d1677` directly. Agent-18 will re-run the three exe audits + fresh
+  extraction compare + ctest/nav probe on the next owner head.
+- **Owner/integrator:** treat the two cross-review WARNs as confirmed residuals
   (do not claim p87 level progression/T13 cost wiring complete). `agent-27`
-  covers T13 pay; assign/merge main-game `game_level_index` advance wiring
-  separately (needs `TryAdvanceGameLevelOnRoundStart`/`SetCurrentGameLevel`
-  semantics into `main_game_session` + refreshed r15/p20 pins).
+  covers T13 pay; `agent-46`/`agent-48` announced the main-game
+  `game_level_index` advance wiring slice (levels 2-5 currently unreachable).
 - Console/live-original capture: **BLOCKED** (unchanged).
 
 ## Round 2 - verified merge of a13 r2 (F3/F4 + OnFailed + event-id fix) with F5

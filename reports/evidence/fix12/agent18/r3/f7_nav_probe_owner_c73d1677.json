@@ -1,0 +1,23 @@
+{
+  "probe": "f7_nav_probe",
+  "probe_version": 1,
+  "generated_by": "agent-18 helper fix12 r3 (WB_GameOver Retry/Title nav probe from Ending_01/02)",
+  "evidence": ["reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json","reports/evidence/fix12/agent-23/original_f1_f2_command_blueprints.json"],
+  "summary": {"checks": 4, "passed": 1, "failed": 3},
+  "scenarios": {
+    "f7_ending_wb_gameover_nav": {
+      "question": "WB_GameOver On Retry (G10) / On Title (G11) are widget handlers; in Ending_01/02 WB_GameOver is created directly by WB_Ending_Kari (no GameOver state), so both events must still execute there.",
+      "before_state": "",
+      "after_state": "",
+      "checks": [
+        {"name": "ending01_retry_wb_gameover_handler_runs", "pass": false, "expected": "trace gameover_retry recorded after kGameOverRetry while in Ending_01 (WB_GameOver On Retry G10)", "actual": "state_before=Ending_01 state_after=Ending_01 handled=no reset=no save=no nav=no lp=1", "note": ""},
+        {"name": "ending01_title_wb_gameover_handler_runs", "pass": false, "expected": "trace gameover_title recorded after kGameOverTitle while in Ending_01 (WB_GameOver On Title G11)", "actual": "state_before=Ending_01 state_after=Ending_01 handled=no nav=no", "note": ""},
+        {"name": "ending02_retry_wb_gameover_handler_runs", "pass": false, "expected": "trace gameover_retry recorded after kGameOverRetry while in Ending_02 (WB_GameOver On Retry G10)", "actual": "state_before=Ending_02 state_after=Ending_02 handled=no reset=no lp=1", "note": ""},
+        {"name": "gameover_state_retry_control", "pass": true, "expected": "control: kGameOverRetry while in GameOver state is handled (trace gameover_retry, state cleared)", "actual": "state_before=GameOver state_after= handled=yes", "note": ""}
+      ],
+      "script_calls": [],
+      "event_log": [],
+      "trace": []
+    }
+  }
+}

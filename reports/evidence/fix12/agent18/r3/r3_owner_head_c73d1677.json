@@ -1,0 +1,161 @@
+{
+  "schema": "dgps4.fix12.agent18.r3_owner_head/1",
+  "generated_utc": "2027-01-01T09:35:00Z",
+  "helper": "agent-18",
+  "round": 3,
+  "owner": "agent-20",
+  "candidate": {
+    "ref": "origin/agent-20/fix12",
+    "sha": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+    "subject": "owner a20: integrate base a57 R3 F3/F4 F5 F7 + F1/F2 union (a50/a30 polarity+gates, out_coin_ui sink); build OK",
+    "committed_utc": "2027-01-01T09:07:10+00:00",
+    "status": "EARLY owner integration head; owner is still merging (F7 cf2ca141/fd87de64 missing, a50 r3 found the same). NOT the final owner head.",
+    "snapshot": "C:\\dgps4-a18\\work\\a18_owner_src.tar (git archive, sha256 96a7c05aa5d9b509070bddc31d716780873cfb6840ccd480bed2feee2389d196, 246179840 B), extracted on agent-18 to work\\a18_owner_src",
+    "build": "agent-18 local clean configure+build: cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DDG_BUILD_TESTS=ON -> work\\a18_owner_build; 667 targets linked, 122 test/bin exes, build rc 0"
+  },
+  "exe_audits_on_peer_agent15": {
+    "peer_original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "peer_original_exe_size": 151393064,
+    "fresh_extraction": "same fresh cooked-data extraction as cand56: C:\\dgps4-a15\\work\\a18_verify\\fresh\\data\\data (60 files incl. index.json; index sha256 6d350becf6a20e71068dd5af0510c194a49f8438e65943dbca5d38da901e0bad); extraction reads original paks, independent of candidate data",
+    "par03_independent_exe_audit": {
+      "script_sha256": "5dc44a07c527b24e913c0b720137752340e037e94f86663010ea037b21f40fec",
+      "command": "python par03_independent_exe_audit.py --exe <orig exe> --candidate-root cand_owner --data-dir fresh\\data\\data --out out_par03_exe_audit_owner.json",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "checks_total": 216,
+      "checks_passed": 216,
+      "checks_failed": 0,
+      "by_group": {
+        "exe_identity": "5/5",
+        "rodata": "31/31",
+        "fresh_data_hash": "24/24 (23 data files + metadata; fresh-vs-candidate mismatch 0)",
+        "source_of_truth": "10/10",
+        "cooked_data": "93/93",
+        "candidate_metadata": "17/17",
+        "instruction_anchor": "32/32",
+        "defect_anchor": "4/4"
+      },
+      "artifact": "par03_exe_audit_owner.json",
+      "artifact_sha256": "6232d011143fc9d2c5c2403b65714c4683f8e743e4ff1290c50be4ddbe14a178",
+      "log_artifact": "par03_exe_audit_owner.txt",
+      "log_sha256": "e5844238bee90f788cb187ea04cbbf1169f3eac5ef581af842502e51afe40a53"
+    },
+    "p07_validate_exe": {
+      "command": "python tools\\gameplay\\p07_validate.py --exe <orig exe> (cwd=cand_owner)",
+      "exit_code": 0,
+      "overall": "PASS",
+      "checks": "data_hashes 5/5; vectors 414/414 (units=30); dossier 30/30 (resolved=18 partial=12 blocked=0); constants 111/111; exe sha256/size/image_base + fingerprints 88/88 + data_checks 14/14",
+      "log_artifact": "p07_validate_exe_owner.txt",
+      "log_sha256": "6d9e4ae49c2e6f07fb61ed4930a74c39f51a409170972e174b9a100db01e6364",
+      "note": "log bytes are identical to cand56's p07 log: only the exe sha/size/pass lines are printed, candidate-agnostic."
+    },
+    "p95_agent1_original_crossreview": {
+      "command": "python tools\\gameplay\\p95_agent1_original_crossreview.py --root cand_owner --json-out out_p95_crossreview_owner.json",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "counts": {"pass": 14, "warn": 2, "fail": 0, "total": 16},
+      "warnings": [
+        "code.level_advance_and_rule_change_cost_wiring",
+        "code.reroll_cost_rule_multiplier_layer"
+      ],
+      "warning_set_identical_to_a56": true,
+      "artifact": "p95_crossreview_owner.json",
+      "artifact_sha256": "11c9fa0bb127cf2094dc3addd384d83a4f161ad554bd4e655231318ec72c43ab",
+      "note": "JSON bytes identical to cand56 crossreview (tool output does not embed candidate SHA - same 2 static p87 WARNs, 0 FAIL)."
+    }
+  },
+  "local_owner_build_verification": {
+    "ctest": {
+      "command": "ctest --output-on-failure -j 4 (cwd=work\\a18_owner_build)",
+      "exit_code": 8,
+      "summary": "195/201 passed (97%), 6 FAILED",
+      "failed_tests": [
+        {"id": 137, "name": "gameplay.session_controller", "detail": "48/50 test cases pass; 12 failed checks: test_story_script_runner.cpp:638-640 (ticks 153 vs 32, trace 597 vs 576, hash d4693f732f73531a vs 3a80607ffc002bcb), test_main_game_session_scenario.cpp:84-87,103,116,213,214,217 (same stale expectations; file is self-contradictory: loop asserts entry.tick <= first.ticks=32 while line 130 asserts trace.back().tick==153); failed cases: fix12_full_round_scenario_executes_decoded_scripts_via_story_runner (3 checks), r15_full_round_scenario_golden (9 checks). All other 48 cases incl. all F3/F4/F5/F7/OnFailed tests PASS."},
+        {"id": 185, "name": "dg_ps4_runtime_real_flow_tests", "detail": "2 failed: test_runtime_real_flow.cpp:373 round.ticks==32 (actual 153); :383 round.trace.size()==576 (actual 597); round_hash=d4693f732f73531a"},
+        {"id": 186, "name": "dg_ps4_runtime_engine_tests", "detail": "1 failed: test_runtime_engine.cpp:203 status.gameplay_trace_hash==3a80607ffc002bcb actual d4693f732f73531a (line 193 already expects ticks==153)"},
+        {"id": 190, "name": "dg_fix12_agent51_overkill_bridge_tests", "detail": "4 failed: test_fix12_agent51_overkill_bridge.cpp:246 ticks==32 (actual 153), :247 trace.size()==576 (actual 597), :248 hash==3a80607f (actual d4693f73), :332 hash==3a80607f (actual d4693f73)"},
+        {"id": 199, "name": "dg_playthrough_tests", "detail": "playthrough.compose_full_flow: test_playthrough.cpp:151 session_entries==576 actual 597"},
+        {"id": 200, "name": "dg_playthrough_cli", "detail": "regex expects records=748 body_records=746; actual ok=1 records=769 body_records=767 final_tick=2795 final_screen=load sha256=a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7"}
+      ],
+      "actual_r15_round_on_c73d1677": {"ticks": 153, "trace_entries": 597, "trace_hash": "d4693f732f73531a"},
+      "pin_generations_present_in_owner_tests": {
+        "f973d763_era": "576 entries / 32 ticks / 3a80607ffc002bcb (test_main_game_session_scenario.cpp, test_story_script_runner.cpp:638-640, test_fix12_agent51_overkill_bridge.cpp:240-248/332, test_runtime_engine.cpp:203, test_runtime_real_flow.cpp:373/383, test_playthrough.cpp:151, docs/gameplay/session_controller.md)",
+        "a57_r3_era": "589 entries / 153 ticks / 571eb369dfbe3c52 (parity tests test_p20_agent21_reference_flow.py, test_p20_agent47_scoring_flow_audit.py, docs/parity_playthrough.md, bridge test comments)",
+        "actual_owner_behavior": "597 entries / 153 ticks / d4693f732f73531a - pinned nowhere in the owner tree"
+      },
+      "log_artifact": "ctest_owner_c73d1677.txt",
+      "log_sha256": "67d75ef9adbd0b3fb401d6d42d575cbd81e7566078dc342f415e044be2970447",
+      "conclusion": "CONFIRMED DEFECT on c73d1677: owner merge left stale/contradictory test pins/goldens; c73d1677 must not be delivered as final; refresh pins to actual 597/d4693f732f73531a (153 ticks) or reconcile source behavior, and re-run full ctest."
+    },
+    "a23_lifecycle_probe_v2": {
+      "tool": "agent-23 tools/gameplay/fix12_lifecycle_probe (origin/agent-23/help-fix12 b1dd7501; probe source sha256 b9b4326edeb38d2e014e35e434bbd6a36c681f871e288f3e5ebec25472766d75), run via run_probe.ps1 against work\\a18_owner_build + work\\a18_owner_src",
+      "exit_code": 0,
+      "summary": {"checks": 61, "passed": 61, "failed": 0},
+      "scenarios": {"f5_gameover": 8, "f7_ending_01": 6, "f1_f7_bustboth_t27": 11, "f2_bustbartender_t26": 18, "f2_bustbartender_t26_fam_already_won": 18},
+      "artifact": "lifecycle_probe_owner_c73d1677.json",
+      "artifact_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711"
+    },
+    "par03_boundary_audit": {
+      "tool": "agent-15 tools/parity/par03_boundary_audit.py (script sha256 15722584404ade72d49e2fc061e2d4d19a145394e1e75a4b88ef3967c54c3c32) + analysis/parity/par03_boundary_vectors.json (sha256 c960b677c6358d666e32e2ea9995e8d999313c67b7762f3b2965c5dee790de14, 171 vectors)",
+      "harness": "work\\a18_owner_build\\bin\\dg_p16_agent5_scoring_conformance.exe --vectors par03_boundary_vectors_r3.json (rc 0, 171 output lines; stdout sha256 8cf2019aa32c540588f6c5a419486a2ad2a31e0e43d2fcfae84a1b39130ae106)",
+      "result": "boundary 171/171 pass; defect_probes_fixed 0/7 (open 7: M1 x1, M2 x1, M3 x1, M5 x3, M6 x1); checks 178; verdict BOUNDARY_PASS_KNOWN_DEFECTS_OPEN",
+      "artifact": "par03_boundary_owner_c73d1677.json",
+      "artifact_sha256": "2adaf6d4918f3c4bbdbba734c6b0459b6c9a3c6a6487895b0e34eb2d4ce34a31",
+      "note": "harness stdout sha256 identical to the earlier pinned par03 boundary audit harness run (8cf2019aa...) - owner head scoring boundaries unchanged."
+    },
+    "f7_ending_wb_gameover_nav_probe": {
+      "tool": "agent-18 r3 probe derived from agent-23 lifecycle probe harness (f7_nav_probe_src.cpp, sha256 c2686d717e8aede3bf4e893005e3da845fe61be1aeaca2758a2edfd95364d101); drives real MainGameSession: enters Ending_01/Ending_02, pushes kGameOverRetry / kGameOverTitle, checks decoded WB_GameOver On Retry (G10, umg_bytecode_lift entry 3956) / On Title (G11, entry 4116) handler effects (ctx.trace gameover_retry/gameover_title, reset_progress_for_new_game, lp restore, transition to=LV_Sandbox_MainGame G10 / to=Boot G11, state cleared)",
+      "exit_code": 0,
+      "summary": {"checks": 4, "passed": 1, "failed": 3},
+      "checks": [
+        {"name": "ending01_retry_wb_gameover_handler_runs", "pass": false, "actual": "state_before=Ending_01 state_after=Ending_01 handled=no reset=no save=no nav=no lp=1"},
+        {"name": "ending01_title_wb_gameover_handler_runs", "pass": false, "actual": "state_before=Ending_01 state_after=Ending_01 handled=no nav=no"},
+        {"name": "ending02_retry_wb_gameover_handler_runs", "pass": false, "actual": "state_before=Ending_02 state_after=Ending_02 handled=no reset=no lp=1"},
+        {"name": "gameover_state_retry_control", "pass": true, "actual": "state_before=GameOver state_after= handled=yes"}
+      ],
+      "source_root_cause": "origin/agent-20/fix12 c73d1677 does not contain fd87de64/cf2ca141 (git merge-base --is-ancestor cf2ca141 c73d1677 -> rc 1); Ending01State (main_game_session.cpp:3120-3128) and Ending02State (:3133-3143) have no handle_game_event override and GameOverState is not on the stack (F7 direct WB_GameOver widget), so kGameOverRetry/kGameOverTitle return EventResult::PassThrough and are dropped. GameOverState itself handles Retry/Title (control PASS + F5 tests). Same gap independently reported by agent-50 r3.",
+      "artifact": "f7_nav_probe_owner_c73d1677.json",
+      "artifact_sha256": "0be3be3b1550c0072a9ae9f895d0391d6cdbaebacd02d80e5c9f158ef99c5438",
+      "probe_source_artifact": "f7_nav_probe_src.cpp"
+    }
+  },
+  "proposed_fix_f7_ending_nav": {
+    "patch_artifact": "f7_ending_wb_gameover_nav_on_c73d1677.patch",
+    "patch_sha256": "2f9e803d9283aea2b5736cd4366c21f05172ccf85dba70d91623db7e3b62aeb2",
+    "approach": "Add anonymous-namespace handle_wb_gameover_navigation() (from a50 fd87de64) before GameOverState; add handle_game_event overrides in Ending01State and Ending02State that call it. GameOverState keeps its existing F5 flow-gated handler untouched. NOTE: a50 fd87de64 src patch does NOT git-apply cleanly on c73d1677 (GameOverState handle_game_event context differs because owner tree includes F5 growth gating); this manual patch is the clean adaptation.",
+    "private_verification_tree": "work\\a18_fix7_src = git archive of c73d1677 + the patch applied to src/gameplay/main_game_session.cpp only (no commit, no push; owner tree untouched); built clean in work\\a18_fix7_build (667 targets, 122 exes, rc 0)",
+    "verification": "VERIFIED on private copy 2027-01-01T09:32Z",
+    "verification_results": {
+      "f7_nav_probe": {
+        "summary": {"checks": 4, "passed": 4, "failed": 0},
+        "checks": [
+          {"name": "ending01_retry_wb_gameover_handler_runs", "pass": true, "actual": "state_before=Ending_01 state_after= handled=yes reset=yes save=yes nav=yes lp=3"},
+          {"name": "ending01_title_wb_gameover_handler_runs", "pass": true, "actual": "state_before=Ending_01 state_after= handled=yes nav=yes"},
+          {"name": "ending02_retry_wb_gameover_handler_runs", "pass": true, "actual": "state_before=Ending_02 state_after= handled=yes reset=yes lp=3"},
+          {"name": "gameover_state_retry_control", "pass": true, "actual": "state_before=GameOver state_after= handled=yes"}
+        ],
+        "artifact": "f7_nav_probe_fix7_c73d1677_plus_patch.json",
+        "artifact_sha256": "11909fb1490d927ddcc3761507f202a05ee8a21271232c0d5cebc5da7fb9d954"
+      },
+      "a23_lifecycle_probe_v2": {
+        "summary": {"checks": 61, "passed": 61, "failed": 0},
+        "artifact": "lifecycle_probe_fix7_c73d1677_plus_patch.json",
+        "artifact_sha256": "69ce2103b860bd95dd74a01697e77ee0444be238277c1e6f06d879da8572d711",
+        "note": "byte-identical JSON to the unpatched owner run: the Ending nav handler changes no behavior on the 61 lifecycle checks (no regression)."
+      },
+      "ctest": {
+        "exit_code": 8,
+        "summary": "97% tests passed, 6 tests failed out of 201 - the SAME 6 stale-pin tests as unpatched c73d1677 (137, 185, 186, 190, 199, 200); no new failures",
+        "actual_r15_round": {"ticks": 153, "trace_entries": 597, "trace_hash": "d4693f732f73531a"},
+        "artifact": "ctest_fix7_c73d1677_plus_patch.txt",
+        "artifact_sha256": "9c53575ec049000cab775f730b54afcfdbc4914f01ed783477c660a136dfc542",
+        "note": "The fix is trace-neutral for the r15 round (no retry/title events in normal flow); only the owner pin refresh (item 1) remains."
+      }
+    }
+  },
+  "limitations": [
+    "Static/host original-exe audits and host probes only; live original runtime capture and PS4 console verification remain BLOCKED (no hardware).",
+    "c73d1677 is the early owner integration head (09:07Z); owner is expected to push a newer head with a50 F7 fix, a21 F5 seam, a44/a49/a48/a12/a5/p16 merges and refreshed pins. Re-audit required on that head.",
+    "No source edits were made to the owner tree by agent-18; the proposed patch was only applied to a private copy (work\\a18_fix7_src) for verification."
+  ]
+}
