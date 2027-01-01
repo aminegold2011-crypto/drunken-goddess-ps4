@@ -13,6 +13,7 @@
 #include "gameplay/p16_agent12_fam_session.h"
 #include "gameplay/p16_agent37_fam_session.h"
 #include "gameplay/p87_agent43_fam_level_state.h"
+#include "gameplay/story_script_runner.h"
 
 #include <algorithm>
 #include <iomanip>
@@ -2587,6 +2588,29 @@ ScenarioResult run_full_round_scenario(std::uint64_t rng_seed,
         deps.scripts = std::move(script_runner);
     } else {
         deps.scripts = std::make_shared<MemoryScriptRunner>(true);
+    }
+    // P03-C: the decoded EventScript runner evaluates BCS_ChobiCondition_*
+    // predicates (for example BCS_ChobiCondition_FamOverkill in CS_Battle_Win
+    // If@25 and CS_EVENT_010_00 If@7) over its RuntimeState snapshot. In the
+    // original game those conditions read the live subsystem, so push each
+    // Cheer's recovered overkill evaluation into the StoryScriptRunner state
+    // before the victory/win scripts run (the MemoryScriptRunner has no
+    // decoded predicates and is left untouched). Existing caller observers
+    // (RuntimeEngine::launch_gameplay -> apply_battle_overkill/status) still
+    // run afterwards and remain idempotent.
+    if (auto story_runner =
+            std::dynamic_pointer_cast<StoryScriptRunner>(deps.scripts)) {
+        auto previous = deps.policies.on_overkill_evaluated;
+        deps.policies.on_overkill_evaluated =
+            [story_runner, previous = std::move(previous)](
+                const SessionContext& ctx) {
+                dg::event_runtime::apply_fam_overkill(
+                    story_runner->condition_state(), ctx.fam_intoxication,
+                    ctx.fam_alcohol_max, ctx.scoring_hooks);
+                if (previous) {
+                    previous(ctx);
+                }
+            };
     }
     deps.presentation = std::make_shared<MemoryPresentationService>();
     deps.search_mode = std::make_shared<MemorySearchModeService>();
