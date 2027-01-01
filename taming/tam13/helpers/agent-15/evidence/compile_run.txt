@@ -1,0 +1,51 @@
+tam13 helper agent-15 - full-tree compile evidence
+
+IL source: C:\taming\il\Assembly-CSharp.dll (recovered Cpp2IL-lifted assembly)
+IL SHA-256: 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+IL size: 3,726,848 bytes
+
+Tree: C:\taming\combined_final (388 .cs sources, raw Cpp2IL-lifted output)
+Trial tree: C:\taming\trial_a15 (copy of combined_final with the 3 overrides swapped in;
+ButtonHoverScale.cs, MassageModeUI.cs, PainFlash.cs at the tree root)
+
+Commands:
+python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\combined_final --log C:\taming\logs\a15_base.log --json C:\taming\logs\a15_base.json
+python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\trial_a15 --log C:\taming\logs\trial_a15.log --json C:\taming\logs\trial_a15.json
+
+Baseline harness output (a15_base JSON, refs 271):
+{"rc": 1, "sources": 388, "refs": 271, "errors": 12214, "files_with_errors": 118, "files_zero_error": 270, "files_zero_error_zero_markers": 249}
+
+After harness output (trial_a15 JSON, refs 271):
+{"rc": 1, "sources": 388, "refs": 271, "errors": 12113, "files_with_errors": 115, "files_zero_error": 273, "files_zero_error_zero_markers": 252}
+top codes: [('CS0030', 7072), ('CS1061', 1300), ('CS0019', 1280), ('CS0266', 785), ('CS0037', 715), ('CS0029', 318), ('CS0023', 212), ('CS1503', 77), ('CS1510', 72), ('CS1950', 43), ('CS1678', 27), ('CS0234', 26)]
+
+Per-file check (baseline err/mk -> after err/mk, sha256):
+ButtonHoverScale.cs   16 / 23 -> 0 / 0   4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1  (3656 B)
+MassageModeUI.cs      53 / 73 -> 0 / 0   c86c5b530eccd964d2e54ded0f53a930287e57e120026655928492fc54e8860b  (7706 B)
+PainFlash.cs          32 / 48 -> 0 / 0   8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4  (9873 B)
+
+Independent marker scan of the 3 files copied into this helper directory
+(pattern: //IL_, NoteDecompilerIssue, "Method not found @"):
+0 matching files / 0 matching lines.
+
+Regression diff vs C:\taming\logs\a15_base.json (per_file_errors with combined_final\
+prefix normalized to '/' and per_file_markers as-is):
+regressions_errors  [] 0
+regressions_markers [] 0
+Unchanged cross-file check: PartCondition.cs 94 -> 94 errors (it references
+PainFlash.<Run>d__12 directly, so the nested state-machine class was preserved).
+
+Totals:
+baseline: 12214 errors / 118 files_with_errors / 270 files_zero_error / 249 files_zero_error_zero_markers
+after:    12113 errors / 115 files_with_errors / 273 files_zero_error / 252 files_zero_error_zero_markers
+delta:    -101 errors / -3 files_with_errors / +3 files_zero_error / +3 files_zero_error_zero_markers
+
+Intermediate failure observed during PainFlash reconstruction:
+- First PainFlash draft converted Run() to a C# yield iterator and dropped the
+  compiler-generated nested class <Run>d__12. Full-tree compile gave errors 12115
+  (instead of 12113) and files_zero_error_zero_markers stayed 251 because
+  PartCondition.cs went 94 -> 96 errors (it still contains raw Cpp2IL references to
+  PainFlash.<Run>d__12). Restored the nested _003CRun_003Ed__12 class with clean IL
+  semantics -> errors 12113 and PartCondition.cs 94 -> 94.
+- A header comment had quoted the literal "Method not found @" string and counted as
+  a marker; reworded so the marker scan is 0.

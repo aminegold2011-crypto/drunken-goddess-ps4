@@ -1,0 +1,57 @@
+{
+  "task": "tam13",
+  "helper": "agent-15",
+  "il_dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_a15 --log C:\\taming\\logs\\trial_a15.log --json C:\\taming\\logs\\trial_a15.json",
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12214,
+    "files_with_errors": 118,
+    "files_zero_error": 270,
+    "files_zero_error_zero_markers": 249
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 271,
+    "errors": 12113,
+    "files_with_errors": 115,
+    "files_zero_error": 273,
+    "files_zero_error_zero_markers": 252
+  },
+  "files": [
+    {
+      "file": "ButtonHoverScale.cs",
+      "baseline_errors": 16,
+      "baseline_markers": 23,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "4fdf375417219ceb65686efef683adea56192cb6c42e6fa50f0c6be4865020b1",
+      "bytes": 3656
+    },
+    {
+      "file": "MassageModeUI.cs",
+      "baseline_errors": 53,
+      "baseline_markers": 73,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "c86c5b530eccd964d2e54ded0f53a930287e57e120026655928492fc54e8860b",
+      "bytes": 7706
+    },
+    {
+      "file": "PainFlash.cs",
+      "baseline_errors": 32,
+      "baseline_markers": 48,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "8859f9d0a807497e6f47b7f68634e58037bf568c992182b544a0d8cc6b4ed7d4",
+      "bytes": 9873
+    }
+  ],
+  "regressions": {
+    "errors": [],
+    "markers": []
+  }
+}
