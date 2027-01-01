@@ -95,11 +95,15 @@ DG_TEST(r15_full_round_scenario_golden) {
     // HideOverkillBonus / ShowLevelUp / StartSearchMode) and only then records
     // Delay(3.0) / Out Coin UI / Turn.End / T26; the pre-F1/F2 T26 block had
     // 10 rows (both scripts, mark_fam_won after coin), the recovered block has
-    // 19 rows (+9 = 577 entries, hash 9f4a407c8322093e). The T26 reward now
+    // 19 rows (+9 = 577 entries; hash after F1/F2 was 9f4a407c8322093e). The
+    // par03 LP residual (agent-48) makes the fresh-subsystem GameOver reset row
+    // record lp=0 (ctor 0x144d11460 LP=MaxLP=0; ResetOrTransitionCore
+    // 0x144e106f0 -> CalcLevelForXP(0)=1 -> ApplyLevelRow 0x144e05e50 row 1
+    // LP=0), refreshing the 577-entry hash to 5b6a5a16e2842be3. The T26 reward now
     // comes from the decoded AddCoinBattleWin command: turn-4 Fam 118/6,
     // excess 112, alcohol score 120, rule 1 x2 => base=800 coins=1600
     // (coin 0->1600), matching the recovered p07/p86 model.
-    DG_CHECK_EQ(first.trace_hash, std::string("9f4a407c8322093e"));
+    DG_CHECK_EQ(first.trace_hash, std::string("5b6a5a16e2842be3"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -186,7 +190,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(scenario_has(first, "gameover_retry", "GameOver",
                           "fade_out_delay=0.600000"));
     DG_CHECK(scenario_has(first, "reset_progress_for_new_game", "GameOver",
-                          "K[40] @1252 lp=3"));
+                          "K[40] @1252 lp=0"));
     DG_CHECK(scenario_has(first, "async_save_data", "GameOver",
                           "K[42] @1324 AsyncSaveData"));
     DG_CHECK(scenario_has(first, "set_b_start_new_game", "GameOver",
@@ -199,8 +203,9 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
     DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(577));
     // Seed 12345 golden refreshed for the fix12 F1/F2 result flow (+9 rows,
-    // 577 entries, hash c8e8f9c22cebcee7).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("c8e8f9c22cebcee7"));
+    // 577 entries, was c8e8f9c22cebcee7) + par03 LP residual reset lp=0
+    // (hash be341f8a870b9932).
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("be341f8a870b9932"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

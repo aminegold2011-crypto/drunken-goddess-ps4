@@ -194,9 +194,10 @@ int main() {
   // session scripts through StoryScriptRunner over the loaded decoded story
   // bundle (126 scripts). T26 now runs a single async CS_Battle_Win
   // (fam_won=false) instead of the old CS_EVENT_010_00 + CS_Battle_Win pair
-  // (57 -> 56), and the F1/F2 result flow produces the 577-entry trace
-  // 9f4a407c8322093e.
-  CHECK_STR(status.gameplay_trace_hash, std::string("9f4a407c8322093e"));
+  // (57 -> 56), the F1/F2 result flow produces the 577-entry trace
+  // 9f4a407c8322093e, and the par03 LP residual (agent-48) reset row lp=0
+  // refreshes it to 5b6a5a16e2842be3.
+  CHECK_STR(status.gameplay_trace_hash, std::string("5b6a5a16e2842be3"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,

@@ -233,7 +233,8 @@ int main() {
   //    bridge mirrors the original live-subsystem condition read, so turn 4
   //    (the single overkill Cheer) drives the Then branches. Session trace is
   //    refreshed by fix12 F2 (agent-25): 577 entries / 9f4a407c8322093e, 56
-  //    scripts. F2 turns T26 into a single async script selected by the
+  //    scripts; par03 LP residual (agent-48) reset row lp=0 -> 5b6a5a16e2842be3.
+  //    F2 turns T26 into a single async script selected by the
   //    pre-existing fam_won flag: this scenario (fam_won=false) dispatches
   //    CS_Battle_Win only, so CS_EVENT_010_00 is no longer part of it (its
   //    overkill Then branch is still asserted in section A and in the
@@ -246,7 +247,7 @@ int main() {
         dg::gameplay::session::run_full_round_scenario(20261229, runner);
     CHECK_EQ(round.ticks, std::uint64_t(32));
     CHECK_EQ(round.trace.size(), std::size_t(577));
-    CHECK_STR(round.trace_hash, std::string("9f4a407c8322093e"));
+    CHECK_STR(round.trace_hash, std::string("5b6a5a16e2842be3"));
     CHECK_EQ(runner->executions().size(), std::size_t(56));
     CHECK_EQ(runner->completed().size(), std::size_t(56));
     CHECK_EQ(runner->aborted().size(), std::size_t(0));
@@ -326,7 +327,7 @@ int main() {
       }
       const RuntimeEngineStatus& status = engine.status();
       CHECK(status.gameplay_round_ran);
-      CHECK_STR(status.gameplay_trace_hash, std::string("9f4a407c8322093e"));
+      CHECK_STR(status.gameplay_trace_hash, std::string("5b6a5a16e2842be3"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 1037LL);
       CHECK_EQ(status.gameplay_script_show_overkill_bonus_commands, 1);

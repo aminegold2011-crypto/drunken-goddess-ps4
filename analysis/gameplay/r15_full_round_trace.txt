@@ -572,10 +572,10 @@ scenario=full_round
 571|31|growth_layout|GameOver|retry_map=/Game/Bacchus/Maps/Sandbox/MainGame/LV_Sandbox_MainGame title_map=/Game/Bacchus/Maps/Boot.Boot title_option=From=Menu? fade_out_delay=0.600000
 572|31|async_save_data|GameOver|K[32] AsyncSaveData
 573|32|gameover_retry|GameOver|On Retry WB_Choise right button fade_out_delay=0.600000
-574|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=3
+574|32|reset_progress_for_new_game|GameOver|K[40] @1252 lp=0
 575|32|async_save_data|GameOver|K[42] @1324 AsyncSaveData
 576|32|set_b_start_new_game|GameOver|value=true K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)
 577|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?
 ticks=32
 states=MapEntry,Start,PlayDrinkToBoard,ShuffleDrinksOnBoard,SelectTrickCard,SelectGlassPlayer,SelectGlassBartender,SelectedGlassBoth,Cheer,DrawCard,SuggestChangeRules,BustBartender,ChoiseSkillItem,BustPlayer,GameOver
-hash=9f4a407c8322093e
+hash=5b6a5a16e2842be3
