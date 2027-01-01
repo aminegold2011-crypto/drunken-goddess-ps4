@@ -4,9 +4,11 @@
   "role": "helper",
   "slice": "playthrough edge flows + regression verification vs p20 acceptance",
   "owner_branch": "agent-44/p20",
-  "owner_sha_observed": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
-  "full_runner_available": false,
-  "blocker": "origin/agent-44/p20 @486a7c4 has no src/playthrough/** or docs/parity_playthrough.md; full-playthrough acceptance run waits on owner push",
+  "owner_sha_observed": "4838870172f38f0925c02722a5799bccef1c88cc",
+  "previous_owner_sha_observed": "486a7c44314e754d20c3406ea93e0ad42ccf90a0",
+  "full_runner_available": true,
+  "blocker": null,
+  "previous_blocker": "origin/agent-44/p20 @486a7c4 had no src/playthrough/** or docs/parity_playthrough.md; full-playthrough acceptance run waits on owner push (resolved by owner head 48388701; p20 board status done)",
   "edge_flow_tests": {
     "target": "dg_p20_edge_flows_tests",
     "source": "tests/p20_edge_flows/test_p20_edge_flows.cpp",
@@ -27,7 +29,14 @@
     "cases_failed": 0,
     "compiler_warnings": 0,
     "standalone_build": "pass",
-    "cmake_imported_target_wrapper_build": "pass"
+    "cmake_imported_target_wrapper_build": "pass",
+    "rerun_on_owner_head_48388701": {
+      "build": "cmake --build b-owner --target dg_p20_edge_flows_tests (wired in owner root CMakeLists.txt under DG_BUILD_TESTS=ON)",
+      "gotcha_msys": "required C:\\mingw64\\bin on PATH so libstdc++-6.dll / libgcc_s_seh-1.dll resolve",
+      "cases_run": 5,
+      "cases_passed": 5,
+      "cases_failed": 0
+    }
   },
   "acceptance_tool": {
     "path": "tools/parity/p20_agent31_acceptance.py",
@@ -37,8 +46,24 @@
       "path": "tests/parity/test_p20_agent31_acceptance.py",
       "sha256": "996622329c23d1c61260ba68f24761d672e403631e870062da529a10561b9dcc",
       "without_live_env": {"ran": 40, "ok": true, "skipped": 1},
-      "with_live_env": {"env": "DG_P20_RUN_ACCEPTANCE_LIVE=1", "ran": 40, "ok": true},
-      "full_parity_discovery": {"command": "python -m unittest discover -s tests/parity -p test_*.py", "ran": 203, "ok": true, "skipped": 3}
+      "with_live_env": {
+        "env": "DG_P20_RUN_ACCEPTANCE_LIVE=1 DG_BOOT_HARNESS_CLI=C:\\dgps4-a31\\work\\b-owner\\bin\\dg_boot_harness_cli.exe",
+        "ran": 40,
+        "ok": true,
+        "skipped": 0,
+        "rerun_on_owner_head_48388701": true
+      },
+      "full_parity_discovery": {
+        "command": "python -m unittest discover -s tests/parity -p test_*.py",
+        "prior_season_2026_12_30": {"ran": 203, "ok": true, "skipped": 3},
+        "rerun_on_owner_head_48388701": {
+          "non_original_capture_modules": {"ran": 297, "ok": true, "skipped": 4, "seconds": 157.422},
+          "test_import_original_capture": {"ran": 11, "ok": true, "seconds": 3.274},
+          "total_ran": 308,
+          "failed": 0,
+          "skipped": 4
+        }
+      }
     }
   },
   "live_boot_harness_probe": {
@@ -60,5 +85,138 @@
       "missing cue type: audio",
       "no load matching an earlier save on slot+sha256+size"
     ]
+  },
+  "followup_owner_full_run_48388701": {
+    "owner_sha": "4838870172f38f0925c02722a5799bccef1c88cc",
+    "runner": "work/b-owner/bin/dg_playthrough.exe --repo-root {repo} --out {out} --trace {out}/trace.jsonl --summary {out}/summary.json",
+    "runner_argv_json": "[\"C:/dgps4-a31/work/b-owner/bin/dg_playthrough.exe\",\"--repo-root\",\"{repo}\",\"--out\",\"{out}\",\"--trace\",\"{out}/trace.jsonl\",\"--summary\",\"{out}/summary.json\"]",
+    "tool": "tools/parity/p20_agent31_acceptance.py run --runs 3",
+    "runs": 3,
+    "pass": true,
+    "checks": [
+      {"id": "runs_completed", "ok": true},
+      {"id": "determinism", "ok": true},
+      {"id": "acceptance_all_runs", "ok": true}
+    ],
+    "identical": true,
+    "trace": {
+      "bytes": 99102,
+      "records": 732,
+      "body_records": 730,
+      "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+      "final_tick": 2674,
+      "final_screen": "load",
+      "screens_entered": ["boot", "title", "pause", "settings", "menu", "bar_round", "search", "result", "save", "load"],
+      "record_counts": {
+        "audio": 14,
+        "event": 557,
+        "header": 1,
+        "input": 39,
+        "save": 8,
+        "score": 4,
+        "state": 74,
+        "summary": 1,
+        "ui": 32,
+        "video": 2
+      },
+      "cues_present": {"audio": 14, "event": 557, "input": 39, "save": 8, "ui": 32, "video": 2},
+      "save_load_pairs": [
+        {"slot": "GameData", "size": 5752, "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"},
+        {"slot": "SystemData", "size": 1869, "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"},
+        {"slot": "settings", "size": 464, "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"}
+      ],
+      "unmatched_loads": 1
+    },
+    "golden": {
+      "path": "analysis/parity/p20_agent31_full_run_golden.json",
+      "bytes": 1576,
+      "sha256": "96bc7fbb2cb57b6b82c917fc06e821c5ea855711039f99438c71f9c40c100c3a",
+      "check_golden_pass": true
+    },
+    "dg_playthrough_tests": {"ran": 2, "passed": 2, "failed": 0},
+    "dg_p20_edge_flows_tests": {"ran": 5, "passed": 5, "failed": 0},
+    "acceptance_unit_tests_live": {"ran": 40, "ok": true, "skipped": 0},
+    "compiler": "g++ (MinGW-w64) 14.2.0",
+    "cmake": "3.31.6",
+    "generator": "Ninja 1.13.2",
+    "build_type": "Release"
+  },
+  "p95_candidate_trace_drift": {
+    "candidate_branch": "agent-2/p95",
+    "candidate_sha": "a900566a502579624460917ada274978ec62195b",
+    "runner": "work/b-p95/bin/dg_playthrough.exe --repo-root {repo} --out {out} --trace {out}/trace.jsonl --summary {out}/summary.json",
+    "runs": 3,
+    "acceptance_profile_pass": true,
+    "identical": true,
+    "trace": {
+      "bytes": 99102,
+      "records": 732,
+      "sha256": "3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708"
+    },
+    "check_golden_against_owner_recorded_golden": {
+      "pass": false,
+      "failed_checks": ["trace_sha256", "save_load_pairs"],
+      "passed_checks": 7
+    },
+    "dg_playthrough_tests": {"ran": 2, "passed": 2, "failed": 0},
+    "trace_diff": {
+      "evidence": "analysis/parity/p20_agent31_p95_trace_diff.json",
+      "sha256": "fbc5908b8d1f876dc2c80685507bfbe1a066d5039369c10f66c6703b515a925a",
+      "bytes": 7673,
+      "identical": false,
+      "records_equal": 729,
+      "differing_records": 3,
+      "differing_indices_0_based": [723, 727, 731],
+      "diff_by_type": {"save": 2, "summary": 1},
+      "diff_by_tick": {"2651": 1, "2671": 1, "2674": 1}
+    },
+    "gamedata_sav": {
+      "owner": {"bytes": 5752, "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"},
+      "p95": {"bytes": 4623, "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"}
+    },
+    "systemdata_and_settings_sav": {
+      "SystemData": {"bytes": 1869, "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"},
+      "settings": {"bytes": 464, "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"}
+    },
+    "gvas_diff": {
+      "decoder": "tools/gameplay/bcs_save_codec.py (load_typed/typed_to_dict)",
+      "only_differing_field": "values.SearchState.fields.SoulAssignments",
+      "owner_entries": 12,
+      "p95_entries": 3,
+      "owner_soul_ids": [
+        "SOULS_SPECIAL_GOLD01", "SOULS_SPECIAL_SILVER01",
+        "SOULS_UNIQUE_ICE01", "SOULS_UNIQUE_ICE02", "SOULS_UNIQUE_ICE03",
+        "SOULS_UNIQUE_PRIDE03", "SOULS_UNIQUE_ORDER01", "SOULS_UNIQUE_LUST03",
+        "SOULS_UNIQUE_GLUTTONY02", "SOULS_UNIQUE_ENVY01", "SOULS_UNIQUE_GREED04",
+        "SOULS_UNIQUE_ENVY03"
+      ],
+      "p95_soul_ids": ["SOULS_UNIQUE_GREED01", "SOULS_UNIQUE_PRIDE01", "SOULS_UNIQUE_CHARITY01"],
+      "other_gamedata_fields_equal": true,
+      "rabbit_assignments_equal": true
+    },
+    "root_cause": "p95 commit ed674676 (parent 6d4211a677f80b335d576c0be6a12a5e36df1bd3, 'p95: assemble merged candidate (... p16 search ...)') rewired src/gameplay/search_runtime.cpp (+216 changed lines) and search_collection.{cpp,h}: SearchRuntime::regenerate_assignments/import_profile now call build_soul_assignments(catalog, state, policy) which runs the recovered native placement pipeline search_placement::place_catalog_souls -> native_draw_search_assignments (search_native_placement.{h,cpp} already present in owner, unchanged) with recovered cooked level draw defaults reported as 3 / 80 / {8,7,3,9}. Owner 48388701 used the documented host-policy builder (5 fixed-spot souls + 7 weighted plain-spot souls = 12 entries). The rest of src/playthrough, src/save, src/scoring is unchanged between 48388701 and a900566a, so the search-stage events and every non-save record in the trace are identical; only the serialized SearchState.SoulAssignments list changes. p95's committed p20 trace/golden/docs/report pins were not refreshed for this change.",
+    "stale_artifacts_on_p95": [
+      "analysis/parity/p20_full_playthrough.trace.jsonl",
+      "analysis/parity/p20_trace_golden.json",
+      "analysis/parity/p20_agent31_full_run_acceptance.json",
+      "analysis/parity/p20_agent35_acceptance_audit.json",
+      "analysis/parity/p20_agent9_host_integration.json",
+      "docs/parity_playthrough.md",
+      "reports/tasks/p20.md"
+    ],
+    "recommended_action": "Refresh p95's committed trace/golden/docs/report pins to 3dc12fa8... / 4,623 B 7d65aa32... (or after further merges regenerate and rerun check-golden + trace_diff), then keep the release gate honest about the new native placement behavior."
+  },
+  "trace_diff_tool": {
+    "path": "tools/parity/p20_agent31_trace_diff.py",
+    "bytes": 11603,
+    "sha256": "e9fafb502fd5ac14499681b6674ce301cd86e8907681219100b142a5f5befae7",
+    "tests": {
+      "path": "tests/parity/test_p20_agent31_trace_diff.py",
+      "bytes": 7955,
+      "sha256": "f2c6baede74b9b575b8d0ae60997cf1ab976eaec98fc29f6cb9d7ef7b282f05",
+      "ran": 6,
+      "ok": true
+    },
+    "subcommands": ["diff (flags --a/--b/--out/--json/--max-diffs; exit 0 identical, 1 different, 2 usage/IO/parse)"]
   }
 }

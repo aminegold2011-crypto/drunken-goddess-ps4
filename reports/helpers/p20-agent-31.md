@@ -93,3 +93,57 @@ All new files on branch `agent-31/help-p20` (no existing file modified):
 2. **Owner/integrator:** wire `add_subdirectory(tests/p20_edge_flows)` into root `CMakeLists.txt` under `if(DG_BUILD_TESTS)` (optional: add `dg_p20_edge_flows_tests` to `_dg_required_targets`) and run `ctest --test-dir build -R dg_p20_edge_flows_tests --output-on-failure`; the target was verified with an out-of-tree wrapper build but not yet inside the root project because root `CMakeLists.txt` is outside helper write scope.
 3. **Verification peers (agent-7/9/35/47/49):** reuse `tools/parity/p20_agent31_acceptance.py check-golden` on the pushed full trace; expected profile matches agent-7's tool (`dg-parity-trace-v1`, source `port`, 10 screens, cue types, matching save/load).
 4. **Correction to earlier #p20 chat:** edge tests live at `tests/p20_edge_flows/test_p20_edge_flows.cpp` (not `tests/playthrough/...`) to avoid colliding with owner's uncommitted `tests/playthrough`.
+
+## Follow-up 2026-12-31 (fresh RDP) — full-run acceptance rerun on owner head 48388701 + p95 trace drift diagnosis
+
+### Follow-up summary
+
+The previous blocker is resolved: `origin/agent-44/p20` is now `4838870172f38f0925c02722a5799bccef1c88cc`, the p20 board task is `done`, and commit `a10d454a` from the earlier season is an ancestor of it (merged by `56d12a76`). On a clean checkout of `48388701` this RDP rebuilt the host tree and reran the complete agent-31 acceptance/regression suite against the real `dg_playthrough` runner, plus the edge-flow tests: **everything passes on the owner head**. The same rerun on the current integration candidate `origin/agent-2/p95` @ `a900566a` produces a deterministic trace (`3dc12fa8...`) that passes the p20 acceptance profile but **fails the p20 golden recorded from `48388701`**. Root cause was isolated to one GVAS field and is documented below for the p95/p20 owners.
+
+### Verified on owner head 48388701 (confirmed)
+
+- Clean worktree `C:\dgps4-a31\work\wt-owner` @ `48388701`; build `b-owner` configured with `cmake -S wt-owner -B b-owner -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON` (MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2). `dg_playthrough` + `dg_playthrough_tests` built (exit 0), then `dg_p20_edge_flows_tests` + `dg_boot_harness_cli` built (exit 0); `dg_playthrough_tests.exe` and `dg_p20_edge_flows_tests.exe` run with `C:\mingw64\bin` on PATH so the MinGW runtime DLLs resolve.
+- Acceptance run via `python tools\parity\p20_agent31_acceptance.py run --runner-cmd '["C:/dgps4-a31/work/b-owner/bin/dg_playthrough.exe","--repo-root","{repo}","--out","{out}","--trace","{out}/trace.jsonl","--summary","{out}/summary.json"]' --runs 3 --save-traces ... --out ...`: **PASS**, checks `runs_completed`, `determinism`, `acceptance_all_runs` all ok. All 3 fresh traces byte-identical: **99,102 B, 732 records, sha256 `8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8`**.
+- Direct CLI output: `ok=1 records=732 body_records=730 final_tick=2674 final_screen=load sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace=<out>\trace.jsonl`.
+- Acceptance golden recorded from that fresh trace in `analysis/parity/p20_agent31_full_run_golden.json` (sha256 `96bc7fbb2cb57b6b82c917fc06e821c5ea855711039f99438c71f9c40c100c3a`); `check-golden` on the fresh trace PASS (schema, `trace_sha256`, bytes, record count/counts, screens, cues, save/load pairs).
+- `dg_playthrough_tests.exe`: 2/2 passed (`playthrough.compose_full_flow`, `playthrough.option_validation`). `dg_p20_edge_flows_tests.exe` (now wired in root `CMakeLists.txt` under `DG_BUILD_TESTS`): 5/5 passed.
+- Agent-31 acceptance unit tests with `DG_P20_RUN_ACCEPTANCE_LIVE=1` and `DG_BOOT_HARNESS_CLI=C:\dgps4-a31\work\b-owner\bin\dg_boot_harness_cli.exe`: **40/40 OK, 0 skipped** (live boot-harness determinism case executed).
+- Parity discovery on the owner head: 14 test modules in `tests/parity` — 13 non-original-capture modules ran `297 tests in 157.422s ... OK (skipped=4)`, and `tests.parity.test_import_original_capture` ran `11 tests in 3.274s ... OK` (run separately because full discovery with it exceeded the 300 s foreground timeout in this fresh RDP); **total 308 tests, 0 failures, 4 skipped** (platform/env skips only). No regressions in existing parity tests.
+
+### p95 candidate trace drift — confirmed root cause
+
+- Candidate `origin/agent-2/p95` @ `a900566a502579624460917ada274978ec62195b`, clean worktree `wt-p95`, `dg_playthrough` and `dg_playthrough_tests` built (exit 0). 3 fresh runs via the same acceptance tool: **acceptance profile PASS** (10/10 screens, 6/6 cue types, 3 matching save/load pairs, `result=ok`), 3/3 traces byte-identical — but sha256 **`3dc12fa8dd8f3702686b0ac24154bc48fb39ea92d75a4acea5f963ce82d6b708`**, 99,102 B, 732 records. `check-golden` against the owner golden **FAILS**: `trace_sha256` and `save_load_pairs` (the rest of the profile checks pass).
+- New deterministic diff tool `tools/parity/p20_agent31_trace_diff.py` (owner golden trace vs p95 fresh trace): **729/732 records byte-identical**; only 3 differ — 0-based indices 723/727/731 (1-based lines 724/728/732): `save` GameData @ tick 2651, `load` GameData @ tick 2671, `summary` @ tick 2674 (`diff_by_type={"save":2,"summary":1}`, `diff_by_tick={"2651":1,"2671":1,"2674":1}`). Full evidence: `analysis/parity/p20_agent31_p95_trace_diff.json` (sha256 `fbc5908b8d1f876dc2c80685507bfbe1a066d5039369c10f66c6703b515a925a`).
+- Boot, title, menu, bar_round, search (8 events, hash `6851bd110e522968`), result, SystemData and settings records are identical between the two traces; session hash is `f142f4eacaa64e57` in both.
+- Save files: `GameData.sav` **5,752 B `7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7`** (owner) vs **4,623 B `7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851`** (p95); `SystemData.sav` 1,869 B `d007c2b8...` and `GameUserSettings.ini` 464 B `e57b3c0a...` are unchanged.
+- GVAS decode of both `GameData.sav` files with the recovered codec (`tools/gameplay/bcs_save_codec.py`: `load_typed` / `typed_to_dict`): the **only** differing field is `values.SearchState.fields.SoulAssignments` — owner p20 has **12** entries (5 fixed-spot + 7 weighted host-policy entries: GOLD01/SILVER01@WallMirror, ICE01-03@ToiletMirror, PRIDE03@Gramophone, ORDER01@GramophoneBox, LUST03@PaintingRight, GLUTTONY02@PaintingLeft, ENVY01@Armor, GREED04@CounterShelf, ENVY03@FamWallet); p95 has **3** entries (GREED01@PaintingRight, PRIDE01@PaintingLeft, CHARITY01@Armor). All other GameData leaf values (107 leaf keys including list lengths, 107/107 equal) and `RabbitAssignments` are equal; the summary counters differ only in `save_profile_bytes` (5752 vs 4623) and `save_profile_sha256`.
+- Cause: between `48388701` and `a900566a` the only commit touching `search_runtime.*` / `search_collection.*` is `ed674676` (parent `6d4211a677f80b335d576c0be6a12a5e36df1bd3`, "p95: assemble merged candidate (p86 scoring, p90 ui/video, p94 docs/audit, p89 parity, p16 search, p92 entry flow, p28/p91 runtime)", stat: `search_collection.cpp` 564, `search_collection.h` 155, `search_collection_data.inc` 10, `search_runtime.cpp` 216, `search_runtime.h` 110 changed lines; `search_native_placement.{h,cpp}` is unchanged from owner). It rewires `SearchRuntime::regenerate_assignments` / `import_profile` to call `build_soul_assignments(catalog, state, policy)`, which now runs the recovered native placement pipeline `search_placement::place_catalog_souls` → `native_draw_search_assignments` (recovered cooked level draw defaults 3 / 80 / {8,7,3,9} in `search_native_placement.{h,cpp}`) instead of owner's documented host-policy builder (5 fixed-spot souls + 7 weighted plain-spot souls = 12 entries). In the fresh p20 profile the p95 native path serializes 3 entries: `SOULS_UNIQUE_GREED01@PaintingRight`, `SOULS_UNIQUE_PRIDE01@PaintingLeft`, `SOULS_UNIQUE_CHARITY01@Armor` (no WallMirror/ToiletMirror entries). This is an intentional recovered-logic change from the p16 search slice, not a nondeterminism bug: p95's fresh trace is byte-stable across 3 runs, passes the p20 acceptance profile, and `dg_playthrough_tests` passes 2/2 (it checks dynamic determinism/counts, not save digests). Its committed p20 artifacts are stale: `analysis/parity/p20_full_playthrough.trace.jsonl` (still `8b579471`), `p20_trace_golden.json`, `p20_agent31_full_run_acceptance.json`, `p20_agent35_acceptance_audit.json`, `p20_agent9_host_integration.json`, `docs/parity_playthrough.md` and `reports/tasks/p20.md` still pin 5,752 B / `8b579471`, so ctest alone does not flag the drift.
+- Action for p95/p20 owners: refresh the committed trace + golden + docs/report pins on p95 to `3dc12fa8...` / 4,623 B `7d65aa32...` (or regenerate after any further merge), then rerun `p20_agent31_acceptance.py check-golden` and `p20_agent31_trace_diff.py` to prove zero drift.
+
+### Follow-up changes (this commit on `agent-31/help-p20`, fast-forward on `a10d454a`)
+
+| Path | Bytes | sha256 |
+| --- | ---: | --- |
+| `tools/parity/p20_agent31_trace_diff.py` | 11,603 | `e9fafb502fd5ac14499681b6674ce301cd86e8907681219100b142a5f5befae7` |
+| `tests/parity/test_p20_agent31_trace_diff.py` | 7,955 | `f2c6baede74b9b575b8d0ae60997cf1ab976eaec98fc29f6cb9d7ef7b282f05` |
+| `analysis/parity/p20_agent31_full_run_golden.json` | 1,576 | `96bc7fbb2cb57b6b82c917fc06e821c5ea855711039f99438c71f9c40c100c3a` |
+| `analysis/parity/p20_agent31_p95_trace_diff.json` | 7,673 | `fbc5908b8d1f876dc2c80685507bfbe1a066d5039369c10f66c6703b515a925a` |
+| `analysis/parity/p20_agent31_edge_flows.json` | 11,199 | `701874f23d7a7c45bbc91599d82abed79b085fb2606122456b9402effe41fc2c` (updated with owner full-run + p95 drift evidence) |
+
+No owner source, docs, golden or other agents' files were modified; the earlier helper files are unchanged.
+
+### Follow-up verification commands
+
+```
+python -m unittest tests.parity.test_p20_agent31_trace_diff -v      # 6 tests OK
+DG_P20_RUN_ACCEPTANCE_LIVE=1 DG_BOOT_HARNESS_CLI=<b-owner>/bin/dg_boot_harness_cli.exe python -m unittest discover -s tests\parity -p "test_p20_agent31*.py"  # 40 tests OK/0 skipped
+python -m unittest discover -s tests\parity -p "test_*.py"         # owner head: 308 tests OK, 4 skipped (297 in 13 modules + 11 in test_import_original_capture)
+python tools\parity\p20_agent31_acceptance.py check-golden --trace <p95 trace> --golden analysis\parity\p20_agent31_full_run_golden.json  # FAIL: trace_sha256, save_load_pairs
+python tools\parity\p20_agent31_trace_diff.py --a <owner trace> --b <p95 trace> --out analysis\parity\p20_agent31_p95_trace_diff.json  # exit 1, 3 differing records
+```
+
+### Handoff
+
+- Owner a44: owner head `48388701` is independently re-verified by this helper; no p20 gap remains beyond the already documented EventScript VM linkage and host-composition limitations in `reports/tasks/p20.md` / `docs/parity_playthrough.md`.
+- p95 owner a2/integrator: refresh the stale p20 trace/golden/doc pins on the p95 candidate (see root cause above) before the release gate; the p20 acceptance profile itself passes on `a900566a`.
+- Peers verifying goldens: use `tools/parity/p20_agent31_trace_diff.py` for stage/tick-localized diffing and `p20_agent31_acceptance.py run --golden ...` for fresh-run gating.
