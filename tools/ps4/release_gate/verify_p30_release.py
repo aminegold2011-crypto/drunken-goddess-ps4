@@ -4,16 +4,22 @@
 This tool does not build anything. It independently audits the artifacts that
 p30 (and its p66/p84 prerequisites) must deliver:
 
-* split release directory: ``release-manifest.json``
-  (``dg.ps4-release-split/1``), parts strictly below 2 GiB with contiguous
-  names/sizes/hashes, concatenated PKG SHA-256/size/magic, shipped metadata
-  file hashes, exact directory contents, ``SHA256SUMS.txt`` coverage;
+* release directory, auto-detected from ``release-manifest.json``:
+  - split release (``dg.ps4-release-split/1``): parts strictly below 2 GiB
+    with contiguous names/sizes/hashes, concatenated PKG SHA-256/size/magic;
+  - single-file release (``dg.ps4-release-single/1``): ONE full ``.pkg`` in
+    the release directory (no split parts), verified by streaming SHA-256,
+    byte size and PKG magic;
+  shipped metadata file hashes, exact directory contents, ``SHA256SUMS.txt``
+  coverage;
 * ``package-report.json`` (``dg.ps4-package-report/1``): full mode, not a
   dry-run, status=ok, real ELF/fSELF app inputs, budget-compliant bundle,
   versioned ``dg.ps4-bundle-reference/1`` reference, ``pkg_validate`` with
   zero failures and at least 28 OK checks, 100% ``pkg_extract`` parity;
 * ``build-info.txt`` consistency with the manifest/report/package;
-* ``reproduce.sh`` provenance (full mode, split enabled, matching chunk size);
+* ``reproduce.sh`` provenance (full mode; split enabled + matching chunk size
+  for split releases, ``PS4_SPLIT_RELEASE=0`` + recorded 40-hex repo commit
+  for single-file releases);
 * optionally a committed ``analysis/bundle_v2`` reference metadata directory:
   reference.json plus copied manifest/lock/index/SHA256SUMS self-consistency,
   expected wave-5 anchors, and cross-check against the package report.
@@ -35,6 +41,7 @@ from pathlib import Path
 from typing import Any
 
 RELEASE_SCHEMA = "dg.ps4-release-split/1"
+SINGLE_RELEASE_SCHEMA = "dg.ps4-release-single/1"
 REPORT_SCHEMA = "dg.ps4-package-report/1"
 REFERENCE_SCHEMA = "dg.ps4-bundle-reference/1"
 MANIFEST_SCHEMA = "dg.asset-manifest/1"
@@ -579,6 +586,7 @@ def _validate_build_info(
     manifest: dict[str, Any],
     report_summary: dict[str, Any],
     expected_label: str,
+    single_file: bool = False,
 ) -> dict[str, str]:
     values = _parse_kv(text)
     pkg_name = package.get("name")
@@ -595,7 +603,7 @@ def _validate_build_info(
         "bundle_reference_kind": "versioned-reference-json",
         "bundle_reference_label": expected_label,
         "pkg_magic": PKG_MAGIC_HEX,
-        "split_release": "1",
+        "split_release": "0" if single_file else "1",
     }
     for key, want in expected.items():
         v.check(f"build_info.{key}", values.get(key) == want,
@@ -625,9 +633,10 @@ def _validate_build_info(
         ("pkg_validate_fail_checks", report_pv.get("fail_checks")),
         ("pkg_extract_checked_files", report_extract.get("checked_files")),
         ("pkg_extract_matched_files", report_extract.get("matched_files")),
-        ("split_chunk_bytes", split.get("chunk_bytes")),
         ("app_eboot_sha256", report_app.get("eboot_sha256")),
     ]
+    if not single_file:
+        checks.append(("split_chunk_bytes", split.get("chunk_bytes")))
     for key, report_value in checks:
         want = None if report_value is None else str(report_value)
         v.check(f"build_info.{key}.match", values.get(key) == want,
@@ -655,7 +664,8 @@ def _validate_reproduce(
     v: Verifier,
     text: str,
     *,
-    chunk_bytes: int,
+    chunk_bytes: int | None,
+    single_file: bool = False,
 ) -> dict[str, Any]:
     v.check("reproduce.shebang", text.startswith("#!"), "missing shell shebang")
     v.check("reproduce.nonempty", len(text.encode("utf-8", errors="replace")) >= 64,
@@ -669,6 +679,25 @@ def _validate_reproduce(
     v.check("reproduce.not_dry_run",
             not bool(re.search(r"export\s+PS4_PACKAGE_DRY_RUN=['\"]?1['\"]?", text)),
             "script sets PS4_PACKAGE_DRY_RUN=1")
+    if single_file:
+        v.check("reproduce.split_disabled",
+                bool(re.search(r"export\s+PS4_SPLIT_RELEASE=['\"]?0['\"]?", text))
+                and not bool(re.search(r"export\s+PS4_SPLIT_RELEASE=['\"]?1['\"]?", text)),
+                "single-file reproduce.sh must pin PS4_SPLIT_RELEASE=0 (not 1)")
+        repo_commit = re.search(r"^#\s*repo_commit_at_build='([0-9a-f]{40})'$", text, re.M)
+        v.check("reproduce.repo_commit_recorded", bool(repo_commit),
+                "single-file reproduce.sh must record 40-hex repo_commit_at_build")
+        match = re.search(r"export\s+PS4_SPLIT_CHUNK_BYTES=['\"]?(\d+)['\"]?", text)
+        if chunk_bytes is not None:
+            v.check("reproduce.chunk_matches_manifest",
+                    bool(match) and int(match.group(1)) == chunk_bytes,
+                    f"script chunk={match.group(1) if match else None!r}, manifest chunk={chunk_bytes}")
+        return {
+            "bytes": len(text.encode("utf-8", errors="replace")),
+            "chunk": int(match.group(1)) if match else None,
+            "repo_commit": repo_commit.group(1) if repo_commit else None,
+            "single_file": True,
+        }
     v.check("reproduce.split_enabled",
             bool(re.search(r"export\s+PS4_SPLIT_RELEASE=['\"]?1['\"]?", text)),
             "missing PS4_SPLIT_RELEASE=1")
@@ -991,6 +1020,352 @@ def verify_reference_dir(
     return out
 
 
+def verify_release_single(
+    release_dir: Path,
+    *,
+    expected_sha256: str | None = None,
+    expected_bytes: int | None = None,
+    expected_label: str = DEFAULT_LABEL,
+    expected_bundle_packs: int | None = None,
+    expected_bundle_entries: int | None = None,
+    expected_bundle_loose: int | None = None,
+    expected_bundle_pack_bytes: int | None = None,
+    expected_bundle_loose_bytes: int | None = None,
+    expected_bundle_total_bytes: int | None = None,
+    expected_pkg_validate_ok_min: int = MIN_PKG_VALIDATE_OK,
+    full_pkg: Path | None = None,
+    reference_dir: Path | None = None,
+    require_reproduce: bool = True,
+) -> dict[str, Any]:
+    """Verify a single-file release directory (ONE full .pkg, no split parts)."""
+    v = Verifier()
+    result: dict[str, Any] = {
+        "schema": RESULT_SCHEMA,
+        "generated_utc": utc_now(),
+        "mode": "release",
+        "tool": "tools/ps4/release_gate/verify_p30_release.py",
+        "release_layout": "single-file",
+        "release_dir": str(release_dir),
+        "reference_dir": str(reference_dir) if reference_dir else None,
+        "full_pkg": str(full_pkg) if full_pkg else None,
+        "expected": {
+            "sha256": expected_sha256,
+            "bytes": expected_bytes,
+            "reference_label": expected_label,
+            "bundle_packs": expected_bundle_packs,
+            "bundle_entries": expected_bundle_entries,
+            "bundle_loose_entries": expected_bundle_loose,
+            "bundle_pack_bytes": expected_bundle_pack_bytes,
+            "bundle_loose_bytes": expected_bundle_loose_bytes,
+            "bundle_total_bytes": expected_bundle_total_bytes,
+            "pkg_validate_ok_min": expected_pkg_validate_ok_min,
+        },
+    }
+
+    if not release_dir.is_dir():
+        v.check("release.dir.exists", False, f"not a directory: {release_dir}")
+        return _finish(result, v)
+
+    manifest_path = release_dir / MANIFEST_NAME
+    manifest = _load_json(v, manifest_path, "manifest")
+    if manifest is None:
+        return _finish(result, v)
+    v.check("manifest.schema", manifest.get("schema") == SINGLE_RELEASE_SCHEMA,
+            f"got {manifest.get('schema')!r}, expected {SINGLE_RELEASE_SCHEMA!r}")
+    split_meta = manifest.get("split") if isinstance(manifest.get("split"), dict) else {}
+    parts_meta = manifest.get("parts")
+    v.check("manifest.single.no_split_parts",
+            parts_meta in (None, [])
+            and not split_meta.get("part_count")
+            and not split_meta.get("parts_detail"),
+            f"parts={parts_meta!r} split={split_meta!r} (single-file manifest must not describe split parts)")
+
+    package = manifest.get("package") if isinstance(manifest.get("package"), dict) else {}
+    pkg_name = package.get("name")
+    pkg_bytes = package.get("bytes")
+    pkg_sha = package.get("sha256")
+    pkg_magic = package.get("magic")
+    name_ok = _is_safe_name(pkg_name) and isinstance(pkg_name, str) and pkg_name.endswith(".pkg")
+    v.check("manifest.package.name", name_ok, f"got {pkg_name!r}")
+    v.check("manifest.package.bytes", _is_int(pkg_bytes) and pkg_bytes > 0, f"got {pkg_bytes!r}")
+    v.check("manifest.package.sha256", _is_hash(pkg_sha), f"got {pkg_sha!r}")
+    v.check("manifest.package.magic", pkg_magic == PKG_MAGIC_HEX,
+            f"got {pkg_magic!r}, expected {PKG_MAGIC_HEX!r}")
+    if expected_sha256 is not None:
+        v.check("manifest.expected.sha256", pkg_sha == expected_sha256,
+                f"got {pkg_sha!r}, expected {expected_sha256!r}")
+    if expected_bytes is not None:
+        v.check("manifest.expected.bytes", pkg_bytes == expected_bytes,
+                f"got {pkg_bytes!r}, expected {expected_bytes!r}")
+
+    # Shipped metadata files.
+    files = manifest.get("files") if isinstance(manifest.get("files"), list) else []
+    file_records: list[dict[str, Any]] = []
+    seen_files: set[str] = set()
+    files_valid = True
+    for idx, rec in enumerate(files):
+        if not isinstance(rec, dict):
+            v.check(f"manifest.file-{idx}", False, f"not an object: {rec!r}")
+            files_valid = False
+            continue
+        fname = rec.get("name")
+        fbytes = rec.get("bytes")
+        fsha = rec.get("sha256")
+        valid = (
+            _is_safe_name(fname)
+            and fname not in seen_files
+            and fname not in (MANIFEST_NAME, SUMS_NAME)
+            and not fname.endswith(".pkg")
+            and ".part-" not in fname
+            and _is_int(fbytes) and fbytes >= 0
+            and _is_hash(fsha)
+        )
+        v.check(f"manifest.file-{idx}", valid,
+                f"name={fname!r} bytes={fbytes!r} sha256={fsha!r}")
+        if isinstance(fname, str):
+            seen_files.add(fname)
+        if valid:
+            file_records.append({"name": fname, "bytes": fbytes, "sha256": fsha})
+        else:
+            files_valid = False
+    required_files = list(REQUIRED_REPORT_FILES) + ([REPRODUCE_NAME] if require_reproduce else [])
+    for req in required_files:
+        v.check(f"manifest.required_file.{req}", req in seen_files,
+                f"required shipped file missing from manifest.files: {req}")
+    v.check("manifest.files.valid", files_valid, f"valid={len(file_records)} listed={len(files)}")
+
+    # Exact directory contents: one .pkg + metadata + sums + manifest, nothing else.
+    expected_names = {MANIFEST_NAME, SUMS_NAME}
+    if name_ok:
+        expected_names.add(pkg_name)
+    expected_names.update(rec["name"] for rec in file_records)
+    actual_entries = list(release_dir.iterdir())
+    subdirs = sorted(entry.name for entry in actual_entries if entry.is_dir())
+    actual_files = {entry.name for entry in actual_entries if entry.is_file()}
+    extras = sorted(actual_files - expected_names)
+    missing = sorted(expected_names - actual_files)
+    other = sorted(entry.name for entry in actual_entries if not entry.is_file() and not entry.is_dir())
+    v.check("release.dir.contents", not extras and not missing and not subdirs and not other,
+            f"extras={extras} missing={missing} subdirs={subdirs} other={other}")
+
+    # Stream-hash the single full PKG.
+    pkg_path = release_dir / pkg_name if name_ok else None
+    actual_total = 0
+    actual_hash: str | None = None
+    magic_ok = False
+    if pkg_path is not None and pkg_path.is_file():
+        digest = hashlib.sha256()
+        actual_total = pkg_path.stat().st_size
+        with pkg_path.open("rb") as handle:
+            first = handle.read(4)
+            digest.update(first)
+            magic_ok = first == PKG_MAGIC_BYTES
+            while True:
+                block = handle.read(READ_BLOCK)
+                if not block:
+                    break
+                digest.update(block)
+        actual_hash = digest.hexdigest()
+        v.check("package.exists", True, str(pkg_path))
+    else:
+        v.check("package.exists", False, f"missing single package file: {pkg_path}")
+    v.check("package.bytes", actual_total == pkg_bytes,
+            f"actual={actual_total}, manifest={pkg_bytes!r}")
+    v.check("package.sha256", actual_hash == pkg_sha,
+            f"actual={actual_hash!r}, manifest={pkg_sha!r}")
+    v.check("package.magic", magic_ok,
+            f"got={'7f434e54' if magic_ok else 'other'}, expected {PKG_MAGIC_HEX}")
+    joined_sha = actual_hash
+    if expected_sha256 is not None:
+        v.check("package.expected.sha256", actual_hash == expected_sha256,
+                f"actual={actual_hash!r}, expected={expected_sha256!r}")
+    if expected_bytes is not None:
+        v.check("package.expected.bytes", actual_total == expected_bytes,
+                f"actual={actual_total}, expected={expected_bytes}")
+
+    # Shipped metadata file hashes.
+    file_actual: dict[str, dict[str, Any]] = {}
+    for rec in file_records:
+        path = release_dir / rec["name"]
+        if not path.is_file():
+            v.check(f"file.{rec['name']}.exists", False, f"missing file: {path}")
+            continue
+        actual_size = path.stat().st_size
+        actual_file_hash = sha256_file(path)
+        file_actual[rec["name"]] = {"bytes": actual_size, "sha256": actual_file_hash}
+        v.check(f"file.{rec['name']}.size", actual_size == rec["bytes"],
+                f"actual={actual_size}, manifest={rec['bytes']}")
+        v.check(f"file.{rec['name']}.sha256", actual_file_hash == rec["sha256"],
+                f"actual={actual_file_hash}, manifest={rec['sha256']}")
+
+    # SHA256SUMS.txt coverage + hashes.
+    sums_entries, full_pkg_comment = _parse_release_sums(v, release_dir / SUMS_NAME, "sums")
+    manifest_actual_sha = sha256_file(manifest_path) if manifest_path.is_file() else None
+    if sums_entries is not None:
+        expected_sums: dict[str, str] = {}
+        if name_ok and _is_hash(pkg_sha):
+            expected_sums[pkg_name] = pkg_sha
+        for rec in file_records:
+            expected_sums[rec["name"]] = rec["sha256"]
+        if manifest_actual_sha is not None:
+            expected_sums[MANIFEST_NAME] = manifest_actual_sha
+        v.check("sums.coverage", set(sums_entries) == set(expected_sums),
+                f"extra={sorted(set(sums_entries) - set(expected_sums))} "
+                f"missing={sorted(set(expected_sums) - set(sums_entries))}")
+        actual_hashes: dict[str, str] = {}
+        if name_ok and actual_hash is not None:
+            actual_hashes[pkg_name] = actual_hash
+        for rec in file_records:
+            if rec["name"] in file_actual:
+                actual_hashes[rec["name"]] = file_actual[rec["name"]]["sha256"]
+        if manifest_actual_sha is not None:
+            actual_hashes[MANIFEST_NAME] = manifest_actual_sha
+        wrong = {
+            name: {"sums": digest, "actual": actual_hashes.get(name)}
+            for name, digest in sums_entries.items()
+            if name in expected_sums and digest != actual_hashes.get(name)
+        }
+        v.check("sums.hashes", not wrong, f"mismatches={wrong}")
+        v.check("sums.comment.full_package_present", full_pkg_comment is not None,
+                "single-file SHA256SUMS.txt must record the full_package comment")
+        if full_pkg_comment is not None:
+            match = FULL_PACKAGE_COMMENT_RE.search(full_pkg_comment)
+            if match:
+                v.check("sums.comment.full_package",
+                        match.group("name") == pkg_name
+                        and _is_int(pkg_bytes) and int(match.group("bytes")) == pkg_bytes
+                        and match.group("sha").lower() == pkg_sha,
+                        f"comment={full_pkg_comment!r}, manifest package={pkg_name} {pkg_bytes} {pkg_sha}")
+            else:
+                v.check("sums.comment.full_package", False,
+                        f"malformed full_package comment: {full_pkg_comment!r}")
+
+    # Required metadata parsing and validation.
+    report_summary: dict[str, Any] = {}
+    report_path = release_dir / "package-report.json"
+    report = _load_json(v, report_path, "report") if report_path.is_file() else None
+    if isinstance(report, dict):
+        report_summary = _validate_package_report(
+            v,
+            report,
+            package,
+            expected_label=expected_label,
+            expected_bundle_packs=expected_bundle_packs,
+            expected_bundle_entries=expected_bundle_entries,
+            expected_bundle_loose=expected_bundle_loose,
+            expected_bundle_pack_bytes=expected_bundle_pack_bytes,
+            expected_bundle_loose_bytes=expected_bundle_loose_bytes,
+            expected_bundle_total_bytes=expected_bundle_total_bytes,
+            expected_pkg_validate_ok_min=expected_pkg_validate_ok_min,
+        )
+    else:
+        v.check("report.present", False, f"package-report.json missing or invalid: {report_path}")
+
+    build_info_text = ""
+    build_info_path = release_dir / "build-info.txt"
+    if build_info_path.is_file():
+        try:
+            build_info_text = build_info_path.read_text(encoding="utf-8", errors="replace")
+            v.check("build_info.nonempty", bool(build_info_text.strip()), str(build_info_path))
+        except OSError as exc:
+            v.check("build_info.read", False, str(exc))
+    else:
+        v.check("build_info.exists", False, f"missing file: {build_info_path}")
+    build_info_values: dict[str, str] = {}
+    if build_info_text and report_summary:
+        build_info_values = _validate_build_info(
+            v,
+            build_info_text,
+            package=package,
+            manifest=manifest,
+            report_summary=report_summary,
+            expected_label=expected_label,
+            single_file=True,
+        )
+
+    reproduce_summary: dict[str, Any] = {}
+    reproduce_path = release_dir / REPRODUCE_NAME
+    if require_reproduce:
+        if reproduce_path.is_file():
+            try:
+                reproduce_text = reproduce_path.read_text(encoding="utf-8", errors="replace")
+                reproduce_summary = _validate_reproduce(
+                    v, reproduce_text, chunk_bytes=None, single_file=True)
+            except OSError as exc:
+                v.check("reproduce.read", False, str(exc))
+        else:
+            v.check("reproduce.exists", False, f"missing file: {reproduce_path}")
+
+    # Full PKG path: the single package itself unless caller points elsewhere.
+    full_pkg_effective = full_pkg if full_pkg is not None else pkg_path
+    if full_pkg_effective is not None:
+        result["full_pkg"] = str(full_pkg_effective)
+        if not full_pkg_effective.is_file():
+            v.check("full_pkg.exists", False, f"missing file: {full_pkg_effective}")
+        else:
+            fp_size = full_pkg_effective.stat().st_size
+            fp_hash = sha256_file(full_pkg_effective)
+            with full_pkg_effective.open("rb") as handle:
+                fp_magic = handle.read(4)
+            v.check("full_pkg.bytes", fp_size == pkg_bytes,
+                    f"actual={fp_size}, manifest={pkg_bytes!r}")
+            v.check("full_pkg.sha256", fp_hash == pkg_sha,
+                    f"actual={fp_hash}, manifest={pkg_sha!r}")
+            v.check("full_pkg.magic", fp_magic == PKG_MAGIC_BYTES,
+                    f"got {fp_magic.hex()!r}, expected {PKG_MAGIC_HEX!r}")
+
+    # Optional reference metadata verification/cross-check.
+    reference_summary: dict[str, Any] = {}
+    if reference_dir is not None:
+        reference_summary = verify_reference_dir(
+            v,
+            reference_dir,
+            expected_label=expected_label,
+            expected_bundle_packs=expected_bundle_packs,
+            expected_bundle_entries=expected_bundle_entries,
+            expected_bundle_loose=expected_bundle_loose,
+            expected_bundle_pack_bytes=expected_bundle_pack_bytes,
+            expected_bundle_loose_bytes=expected_bundle_loose_bytes,
+            expected_bundle_total_bytes=expected_bundle_total_bytes,
+            report_summary=report_summary,
+        )
+
+    result["summary"] = {
+        "package": {
+            "name": pkg_name,
+            "bytes": pkg_bytes,
+            "sha256": pkg_sha,
+            "magic": pkg_magic,
+        },
+        "single_file": True,
+        "split": {
+            "mode": "single",
+            "parts": 0,
+            "part_count": 0,
+            "chunk_bytes": None,
+            "joined_bytes": actual_total,
+            "joined_sha256": joined_sha,
+            "parts_detail": [],
+            "files": {
+                rec["name"]: {
+                    "manifest_bytes": rec["bytes"],
+                    "actual_bytes": file_actual.get(rec["name"], {}).get("bytes"),
+                    "manifest_sha256": rec["sha256"],
+                    "actual_sha256": file_actual.get(rec["name"], {}).get("sha256"),
+                }
+                for rec in file_records
+            },
+            "manifest_sha256": manifest_actual_sha,
+            "sums_entries": len(sums_entries) if sums_entries is not None else None,
+        },
+        "report": report_summary,
+        "build_info": build_info_values,
+        "reproduce": reproduce_summary,
+        "reference": reference_summary,
+    }
+    return _finish(result, v)
+
+
 def verify_release(
     release_dir: Path,
     *,
@@ -1008,6 +1383,29 @@ def verify_release(
     reference_dir: Path | None = None,
     require_reproduce: bool = True,
 ) -> dict[str, Any]:
+    manifest_probe = release_dir / MANIFEST_NAME
+    if manifest_probe.is_file():
+        try:
+            peek = json.loads(manifest_probe.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            peek = None
+        if isinstance(peek, dict) and peek.get("schema") == SINGLE_RELEASE_SCHEMA:
+            return verify_release_single(
+                release_dir,
+                expected_sha256=expected_sha256,
+                expected_bytes=expected_bytes,
+                expected_label=expected_label,
+                expected_bundle_packs=expected_bundle_packs,
+                expected_bundle_entries=expected_bundle_entries,
+                expected_bundle_loose=expected_bundle_loose,
+                expected_bundle_pack_bytes=expected_bundle_pack_bytes,
+                expected_bundle_loose_bytes=expected_bundle_loose_bytes,
+                expected_bundle_total_bytes=expected_bundle_total_bytes,
+                expected_pkg_validate_ok_min=expected_pkg_validate_ok_min,
+                full_pkg=full_pkg,
+                reference_dir=reference_dir,
+                require_reproduce=require_reproduce,
+            )
     v = Verifier()
     result: dict[str, Any] = {
         "schema": RESULT_SCHEMA,
