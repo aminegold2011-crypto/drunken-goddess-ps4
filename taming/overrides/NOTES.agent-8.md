@@ -1,7 +1,6 @@
 # tam09 WIP — ArinRequest.cs (agent-8)
 
-Work-in-progress override, being reconstructed from recovered IL (Assembly-CSharp.dll + ArinRequest.il.txt).
-Baseline tam02-integrated file: 374 Roslyn errors / 873 markers.
-Current WIP: see agent-8 reports/helpers/tam09-agent-8.md (will be finalized on completion).
-
-Files in this push are incomplete and must NOT be merged as final.
+Work-in-progress override (round 2), reconstructed from recovered IL.
+Baseline raw388: 374 errors / 873 markers. Prior WIP @4b858324: 334 errors / 309 markers.
+Current WIP: 310 errors / 290 markers (CreateText, ClearEntries, BuildEntries reconstructed clean; see reports/helpers/tam09-agent-8.md when final).
+Incomplete — must NOT be merged as final.

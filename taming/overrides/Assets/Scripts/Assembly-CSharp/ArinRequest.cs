@@ -6954,201 +6954,48 @@ public class ArinRequest : MonoBehaviour
 		throw new NullReferenceException();
 	}
 
-	private unsafe Text CreateText(Transform parent, string name, int size, Color color)
+	private Text CreateText(Transform parent, string name, int size, Color color)
 	{
-		Type[] array = new Type[2];
-		Type typeFromHandle = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(RectTransform));
-		bool flag = array == null;
-		string text = name;
-		int num = size;
-		string text2 = null;
-		RuntimeTypeHandle runtimeTypeHandle = (RuntimeTypeHandle)typeof(RectTransform);
-		if (!flag)
+		GameObject gameObject = new GameObject(name, typeof(RectTransform), typeof(Text));
+		gameObject.transform.SetParent(parent, false);
+		Text component = gameObject.GetComponent<Text>();
+		Font font = LanguageManager.GetCurrentFont();
+		if (font == null)
 		{
-			if ((object)typeFromHandle != null)
-			{
-				nint num2 = (nint)array;
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v159 @ rdx_v29 (Il2CppClass<System.Type[]>)+40]");
-				text2 = (string)0;
-				Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-				object obj = default;
-				bool flag2 = obj == null;
-				text = name;
-				num = size;
-				runtimeTypeHandle = (RuntimeTypeHandle)typeFromHandle;
-				if (flag2)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-					Type type = default;
-					throw type;
-				}
-			}
-			if (array.Length > 0)
-			{
-				array[0] = typeFromHandle;
-				Type typeFromHandle2 = Type.GetTypeFromHandle((RuntimeTypeHandle)typeof(Text));
-				if ((object)typeFromHandle2 != null)
-				{
-					nint num3 = (nint)array;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v326 @ rdx_v27 (Il2CppClass<System.Type[]>)+40]");
-					object obj2 = 0;
-					Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032B9C0");
-					object obj3 = default;
-					bool flag3 = obj3 == null;
-					text = name;
-					num = size;
-					Type type2 = typeFromHandle2;
-					if (flag3)
-					{
-						Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18032C370");
-						object obj4 = default;
-						throw obj4;
-					}
-				}
-				if (array.Length > 1)
-				{
-					array[1] = typeFromHandle2;
-					GameObject gameObject = new GameObject(name, array);
-					bool flag4 = (object)gameObject == null;
-					text = (string)(object)array;
-					num = 0;
-					text2 = name;
-					runtimeTypeHandle = (RuntimeTypeHandle)gameObject;
-					if (!flag4)
-					{
-						Transform transform = gameObject.transform;
-						bool flag5 = (object)transform == null;
-						text = (string)(object)array;
-						num = 0;
-						text2 = null;
-						runtimeTypeHandle = (RuntimeTypeHandle)gameObject;
-						if (!flag5)
-						{
-							transform.SetParent(parent, worldPositionStays: false);
-							Text component = gameObject.GetComponent<Text>();
-							Font currentFont = LanguageManager.GetCurrentFont();
-							Font font;
-							if (currentFont != null)
-							{
-								font = LanguageManager.GetCurrentFont();
-								text2 = null;
-								runtimeTypeHandle = (RuntimeTypeHandle)0;
-							}
-							else
-							{
-								font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-								text2 = (string)0;
-								runtimeTypeHandle = (RuntimeTypeHandle)"LegacyRuntime.ttf";
-							}
-							bool flag6 = (object)component == null;
-							text = null;
-							num = 0;
-							if (!flag6)
-							{
-								component.font = font;
-								component.fontSize = size;
-								object obj5 = default;
-								component.color = (Color)(&obj5);
-								component.alignment = TextAnchor.MiddleCenter;
-								component.horizontalOverflow = HorizontalWrapMode.Overflow;
-								component.raycastTarget = false;
-								return component;
-							}
-						}
-					}
-					goto IL_0389;
-				}
-			}
-			return (Text)(object)new IndexOutOfRangeException();
+			font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 		}
-		goto IL_0389;
-		IL_0389:
-		throw new NullReferenceException();
+		component.font = font;
+		component.fontSize = size;
+		component.color = color;
+		component.alignment = TextAnchor.MiddleCenter;
+		component.horizontalOverflow = HorizontalWrapMode.Overflow;
+		component.raycastTarget = false;
+		return component;
 	}
 
-	private unsafe void ClearEntries()
+	private void ClearEntries()
 	{
-		bool flag = entries == null;
-		ArinRequest arinRequest = this;
-		if (!flag)
+		foreach (Entry entry in entries)
 		{
-			Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-			List<object>.Enumerator enumerator = default;
-			object obj = default;
-			while (enumerator.MoveNext())
+			if (entry.text != null)
 			{
-				bool flag2 = obj == null;
-				UnityEngine.Object obj2 = (UnityEngine.Object)(&enumerator);
-				if (!flag2)
-				{
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v108 @ stack_-30+28]");
-					if ((UnityEngine.Object)0 != null)
-					{
-						if (obj == null)
-						{
-							throw new NullReferenceException();
-						}
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v108 @ stack_-30+28]");
-						if ((nint)0 == 0)
-						{
-							throw new NullReferenceException();
-						}
-						Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v108 @ stack_-30+28]");
-						GameObject obj3 = ((Component)0).gameObject;
-						UnityEngine.Object.Destroy(obj3);
-					}
-					continue;
-				}
-				throw new NullReferenceException();
-			}
-			((List<Entry>.Enumerator*)(&enumerator))->Dispose();
-			arinRequest = (ArinRequest)(object)entries;
-			if (entries != null)
-			{
-				Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v81 @ rcx_v5 (ArinRequest)+1C]");
-				_ = (nint)0 + (nint)1;
-				((MonoBehaviour)arinRequest).m_CancellationTokenSource = null;
-				if ((nint)((MonoBehaviour)arinRequest).m_CancellationTokenSource > 0)
-				{
-					Array.Clear((Array)(nint)((UnityEngine.Object)arinRequest).m_CachedPtr, 0, (int)((MonoBehaviour)arinRequest).m_CancellationTokenSource);
-				}
-				return;
+				UnityEngine.Object.Destroy(entry.text.gameObject);
 			}
 		}
-		throw new NullReferenceException();
+		entries.Clear();
 	}
 
-	private unsafe void BuildEntries()
+	private void BuildEntries()
 	{
-		if (!(memo != null))
+		if (memo == null)
 		{
 			return;
 		}
-		Cpp2ILHelpers.NoteDecompilerIssue("Method not found @18101C140");
-		List<object>.Enumerator enumerator = default;
-		object obj = default;
-		Color color = default;
-		do
+		foreach (Entry entry in entries)
 		{
-			if (enumerator.MoveNext())
-			{
-				bool flag = obj == null;
-				List<object>.Enumerator enumerator2 = (List<object>.Enumerator)(&enumerator);
-				if (!flag)
-				{
-					RectTransform parent = memo;
-					Cpp2ILHelpers.NoteDecompilerIssue("Unmanaged memory load: [v216 @ stack_-38+10]");
-					Text text = CreateText(parent, (string)0, memoFontSize, color);
-					continue;
-				}
-				throw new NullReferenceException();
-			}
-			((List<Entry>.Enumerator*)(&enumerator))->Dispose();
-			RefreshMemo();
-			return;
+			entry.text = CreateText(memo, entry.part, memoFontSize, entryColor);
 		}
-		while (obj != null);
-		throw new NullReferenceException();
+		RefreshMemo();
 	}
 
 	private unsafe void RefreshMemo()
