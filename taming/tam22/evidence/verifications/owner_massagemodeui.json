@@ -1,0 +1,43 @@
+{
+ "name": "owner_massagemodeui",
+ "targets": [
+  {
+   "path": "MassageModeUI.cs",
+   "override_file": "C:\\dgps4-a57\\work\\tam22\\candidates\\MassageModeUI.cs",
+   "override_sha256": "538c8a70bbc04328f458aa78fe35b1e37e1ce819b5ad177c1d921d736c55236e",
+   "baseline_file_sha256": "8f6c13e1835d9172cd5bf73e75effbd39bcac914c321e511cb1443bdcd935bbb",
+   "baseline_file_markers": 73,
+   "override_file_markers": 0,
+   "override_hard_markers": 0,
+   "bytes": 8349,
+   "before_errors": 55,
+   "after_errors": 0,
+   "before_markers": 73,
+   "after_markers": 0,
+   "clean": true,
+   "errors_delta": -55,
+   "markers_delta": -73
+  }
+ ],
+ "totals": {
+  "baseline": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 275
+  },
+  "after": {
+   "errors": 12794,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 276
+  },
+  "baseline_markers_total": 23496,
+  "after_markers_total": 23423,
+  "hard_markers_total_after": 0,
+  "regressions": [],
+  "non_target_improvements": [],
+  "all_targets_clean": true
+ },
+ "hard_markers_by_file_count": 0
+}
