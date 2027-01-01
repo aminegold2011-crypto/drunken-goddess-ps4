@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-58",
   "branch": "agent-58/session-log",
-  "latest": "20270101T035246Z-sesd30cf",
-  "updated_at": "2027-01-01T03:52:47Z",
+  "latest": "20270101T041832Z-sesd309d",
+  "updated_at": "2027-01-01T04:18:33Z",
   "seasons": [
     {
       "id": "20261231T134245Z-sesd33a9",
@@ -116,6 +116,20 @@
       "json": "history/20270101T035246Z-sesd30cf.json",
       "md_bytes": 1253163,
       "json_bytes": 1323502
+    },
+    {
+      "id": "20270101T041832Z-sesd309d",
+      "archived_at": "2027-01-01T04:18:32Z",
+      "session_id": "ses_d309da80cffeKBXnSBZ5gDhQ4B",
+      "title": "Debugging fix08 p20 parity drift",
+      "reason": "task_complete:fix08",
+      "run_id": "53078340216",
+      "session_updated": "2027-01-01T04:17:30Z",
+      "message_count": 121,
+      "md": "history/20270101T041832Z-sesd309d.md",
+      "json": "history/20270101T041832Z-sesd309d.json",
+      "md_bytes": 808901,
+      "json_bytes": 867007
     }
   ]
 }
