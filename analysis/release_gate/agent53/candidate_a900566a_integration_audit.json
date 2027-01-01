@@ -1,0 +1,458 @@
+{
+  "schema": "dgps4.p95.p90-p94-integration-audit.v1",
+  "tool": "tools/ps4/release_gate/audit_p90_p94_integration_agent53.py",
+  "generated_utc": "2027-01-01T00:03:37Z",
+  "root": "C:\\dgps4-a53\\work\\wt_p95_a900566a",
+  "candidate": {
+    "head": "a900566a502579624460917ada274978ec62195b",
+    "branch": "HEAD",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "signoff": {
+    "exists": true,
+    "gates_pass": 0,
+    "gates_pending": 12,
+    "gates_fail": 0,
+    "record_complete": false,
+    "errors": [],
+    "rows": [
+      {
+        "number": 1,
+        "key": "boot",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 2,
+        "key": "gnm_firstlight",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 3,
+        "key": "ui_2d",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 4,
+        "key": "audio",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 5,
+        "key": "video",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 6,
+        "key": "pad",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 7,
+        "key": "saves",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 8,
+        "key": "telemetry_fatal",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 9,
+        "key": "console_commands",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 10,
+        "key": "cleanup",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 11,
+        "key": "evidence_manifest",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      },
+      {
+        "number": 12,
+        "key": "workflow_evaluation",
+        "status": "PENDING",
+        "verified_ref": "-",
+        "verified_ref_placeholder": true
+      }
+    ]
+  },
+  "claims": {
+    "docs_scanned": [
+      "README.md",
+      "docs/project_status.md",
+      "docs/RELEASE_NOTES.md",
+      "docs/RELEASE_GAPS.md",
+      "docs/PROJECT_CONTEXT.md",
+      "docs/ps4/release_signoff.md",
+      "docs/ps4/real_port_plan.md",
+      "docs/ps4/packaging.md",
+      "docs/ps4/release_gaps_wave5_reconciliation.md"
+    ],
+    "release_claims": [],
+    "gate_pass_claims": [],
+    "stale_citations": [
+      {
+        "doc": "docs/project_status.md",
+        "line": 449,
+        "text": "evidence (`analysis/release_gate/final/host_build_tests.json`). Standalone",
+        "file": "host_build_tests.json"
+      },
+      {
+        "doc": "docs/RELEASE_NOTES.md",
+        "line": 311,
+        "text": "CMake 3.31.6, Ninja 1.13.2); see `host_build_tests.json` / `host_ctest_final.txt`.",
+        "file": "host_build_tests.json"
+      }
+    ],
+    "host_build_tests_exists": false
+  },
+  "p90": {
+    "verdict": "P90_PARTIAL",
+    "artifacts": {
+      "src/video/mp4_demuxer.h": true,
+      "src/video/mp4_demuxer.cpp": true,
+      "src/video/ps4_openh264_hook.h": true,
+      "src/video/ps4_openh264_hook.cpp": true,
+      "docs/ps4/video_backend_v2.md": true,
+      "build_openh264_script": true
+    },
+    "missing": [],
+    "report": {
+      "path": "reports/tasks/p90.md",
+      "exists": true,
+      "bytes": 19473
+    },
+    "bitmap_fallback_present": false,
+    "substance": {
+      "mp4_demuxer": {
+        "bytes": 39575,
+        "box_tokens": [
+          "ftyp",
+          "moov",
+          "stts",
+          "stss",
+          "avc1",
+          "avcC"
+        ],
+        "ok": true
+      },
+      "openh264_hook": {
+        "bytes": 19654,
+        "signatures": [
+          "codec_api.h",
+          "WelsCreateDecoder",
+          "WelsDestroyDecoder",
+          "DecodeFrameNoDelay"
+        ],
+        "ok": true
+      }
+    },
+    "markers": {
+      "video_result_pass": true,
+      "legacy_video_smoke_emit": false,
+      "ui2d_result_pass": true,
+      "legacy_ui2d_emit": false
+    },
+    "strict_scan": {
+      "ran": false
+    },
+    "p90_scope_rules_clean": null,
+    "issues": [],
+    "notes": [
+      "live strict scan not requested (--live off)"
+    ]
+  },
+  "p94": {
+    "verdict": "P94_PARTIAL",
+    "artifacts": {
+      "reports/tasks/p94.md": true,
+      "analysis/release_gate/p94_p85_blocker_audit.json": true,
+      "analysis/release_gate/p94_doc_audit_agent8.json": true
+    },
+    "missing": [],
+    "report": {
+      "path": "reports/tasks/p94.md",
+      "exists": true,
+      "bytes": 24193,
+      "sections": [
+        "Summary",
+        "Findings",
+        "Changes",
+        "Verification",
+        "Handoff"
+      ],
+      "unchecked_boxes": 0
+    },
+    "docs_present": {
+      "README.md": true,
+      "docs/project_status.md": true,
+      "docs/RELEASE_NOTES.md": true,
+      "docs/RELEASE_GAPS.md": true,
+      "docs/ps4/release_signoff.md": true
+    },
+    "audit_json": {
+      "p94_p85_blocker_audit.json": {
+        "keys": [
+          "anchors",
+          "blockers",
+          "checks",
+          "components",
+          "evidence_manifest",
+          "evidence_recency",
+          "helper",
+          "schema",
+          "slice",
+          "snapshot",
+          "summary",
+          "task",
+          "tree_context"
+        ],
+        "verdict": {
+          "result": "PASS_15_OF_15_OPEN_BLOCKED_AT_P85",
+          "blockers_total": 15,
+          "blockers_open_blocked": 15,
+          "blockers_closed": 0,
+          "blockers_by_component": {
+            "release_artifacts": 2,
+            "parity_original": 2,
+            "no_placeholder": 1,
+            "p28_runtime": 4,
+            "p30_release": 2,
+            "docs_claims": 4
+          },
+          "blocking_components": [
+            "docs_claims",
+            "no_placeholder",
+            "p28_runtime",
+            "p30_release",
+            "parity_original",
+            "release_artifacts"
+          ],
+          "evidence_files_verified": 36,
+          "evidence_files_expected": 36,
+          "evidence_bytes_verified": 1080011,
+          "anchors_ok": 4,
+          "anchors_total": 4,
+          "checks_total": 44,
+          "checks_required": 44,
+          "checks_required_passed": 44,
+          "checks_required_failed": 0,
+          "failed_check_ids": [],
+          "exit_code": 0
+        },
+        "open_blockers": null
+      },
+      "p94_doc_audit_agent8.json": {
+        "keys": [
+          "artifact_hash_verification",
+          "audited_docs",
+          "audited_tree",
+          "device_testing_table",
+          "hash_audit",
+          "hash_occurrences",
+          "helper",
+          "link_audit",
+          "register_consistency",
+          "repo_index",
+          "schema",
+          "signoff_table",
+          "slice",
+          "stale_claims"
+        ],
+        "verdict": {
+          "blockers": [
+            "WAVE5_NOT_ON_TREE: no p*.md wave-5 reports, docs/ps4/runtime_entry_v2.md, RELEASE_NOTES.md or wave-5 release-gate evidence are present on the audited tree (2c97990); wave-5 work lives on unmerged task branches. Final release signoff cannot be substantiated from main until the wave-5 integration merge lands.",
+            "OPEN_GAPS_ON_MAIN: analysis/release_gaps.json registers 66 placeholder/unknown items and 11 partial subsystems on the audited tree; wave-5 requires 0 open placeholders for ported paths or hardware-PENDING-only remainder.",
+            "HARDWARE_PENDING: all 12 release_signoff.md gates are PENDING; no console evidence exists (expected: never PASS without real on-device evidence)."
+          ],
+          "checks": {
+            "all_audited_docs_present": true,
+            "all_markdown_links_resolve": true,
+            "device_testing_on_console_all_pending": true,
+            "gap_register_internally_consistent": true,
+            "no_unresolved_64hex_hashes": true,
+            "register_artifacts_all_match": true,
+            "signoff_12_gates_all_pending_consistent": true,
+            "wave5_deliverables_merged_on_tree": false
+          },
+          "device_testing_non_pending_rows": 0,
+          "device_testing_rows": 10,
+          "doc_64hex_external_or_drift_note": 48,
+          "doc_64hex_historical_archive": 0,
+          "doc_64hex_historical_artifact": 1,
+          "doc_64hex_matched_repo": 18,
+          "doc_64hex_occurrences": 67,
+          "doc_64hex_unresolved": 0,
+          "gap_register_all_checks_pass": true,
+          "gap_register_base_commit_distance": 20,
+          "markdown_links_checked": 405,
+          "markdown_links_missing": 0,
+          "p_task_reports_on_tree": 1,
+          "register_artifacts_ok": "15/15",
+          "release_gaps_historical_archive_detected": true,
+          "release_gaps_historical_archive_range": [
+            3,
+            797
+          ],
+          "release_gaps_md_table_matches": "15/15",
+          "release_ready": false,
+          "signoff_by_status": {
+            "PENDING": 12
+          },
+          "signoff_table_rows": 12,
+          "stale_claim_archived_hits_ignored": 2,
+          "stale_claim_hits": 0,
+          "stale_claim_hits_by_severity": {
+            "high": 0,
+            "low": 0,
+            "medium": 0
+          },
+          "verdict": "BLOCKED_NOT_RELEASE_READY"
+        },
+        "open_blockers": null
+      }
+    },
+    "snapshot_present": true,
+    "issues": [
+      "2 stale doc citation(s) remain"
+    ],
+    "notes": []
+  },
+  "evidence_bundle_state": {
+    "components.json": {
+      "sha256": "274edaa3a974108b4792cd674be97f60e43a30e5d452bde04a0be6e1f831f937",
+      "matches_p85_pinned": true
+    },
+    "evidence_manifest.json": {
+      "sha256": "e50cc314f8ab7fc77c87b93b3ae5e8d9602b52469dd997871edddbfaa9784fb2",
+      "matches_p85_pinned": true
+    },
+    "host_build_ctest.json": {
+      "sha256": "ad582f0d80141d7cae96bcc3f81490652cb6bbfeea2c9e84cf7df5cfc8b27e44",
+      "matches_p85_pinned": true
+    }
+  },
+  "stale_p85_evidence_files": [
+    "components.json",
+    "evidence_manifest.json",
+    "host_build_ctest.json"
+  ],
+  "merge_sim": {
+    "p90": {
+      "ref": "origin/agent-12/p90",
+      "checked": true,
+      "ref_exists": true,
+      "integrated": true,
+      "merge_base": "ca30da087e361b2885922a10c123b893b5d30627",
+      "would_conflict": false,
+      "conflicts": [],
+      "incoming_changed_paths": 0,
+      "incoming_evidence_paths": [],
+      "error": null,
+      "slice_head": "ca30da087e361b2885922a10c123b893b5d30627"
+    },
+    "p94": {
+      "ref": "origin/agent-35/p94",
+      "checked": true,
+      "ref_exists": true,
+      "integrated": false,
+      "merge_base": "1297c60f10b3fec65565cb0f0a762b38254ef6d9",
+      "would_conflict": true,
+      "conflicts": [
+        "docs/ps4/device_testing.md"
+      ],
+      "incoming_changed_paths": 78,
+      "incoming_evidence_paths": [
+        "analysis/release_gate/final/branch_heads.json",
+        "analysis/release_gate/final/bundle_release_verification_agent56.json",
+        "analysis/release_gate/final/components.json",
+        "analysis/release_gate/final/device_evaluator_evidence.json",
+        "analysis/release_gate/final/device_evaluator_evidence_agent58.json",
+        "analysis/release_gate/final/device_evaluator_gate_final.json",
+        "analysis/release_gate/final/device_evaluator_negatives_agent16.json",
+        "analysis/release_gate/final/device_evaluator_negatives_agent16.txt",
+        "analysis/release_gate/final/device_selftest.txt",
+        "analysis/release_gate/final/doc_audit_agent8.json",
+        "analysis/release_gate/final/doc_audit_agent8.txt",
+        "analysis/release_gate/final/docs_claims_agent11.json",
+        "analysis/release_gate/final/evidence_manifest.json",
+        "analysis/release_gate/final/host_build_ctest.json",
+        "analysis/release_gate/final/host_build_p85.txt",
+        "analysis/release_gate/final/host_ctest_final.txt",
+        "analysis/release_gate/final/live_release_verification_agent51.json",
+        "analysis/release_gate/final/p28_runtime_audit.json",
+        "analysis/release_gate/final/p29_verify.json",
+        "analysis/release_gate/final/p29_verify.txt",
+        "analysis/release_gate/final/p30_reference_verify.json",
+        "analysis/release_gate/final/p31_verify.json",
+        "analysis/release_gate/final/p31_verify.txt",
+        "analysis/release_gate/final/p34_opt_recheck.json",
+        "analysis/release_gate/final/p36_hardening_evidence.json",
+        "analysis/release_gate/final/parity_placeholder_evidence.json",
+        "analysis/release_gate/final/release_gaps_wave5_agent11.json",
+        "analysis/release_gate/final/release_gaps_wave5_evidence_agent11.json",
+        "analysis/release_gate/final/release_gate_audit_agent41.json",
+        "analysis/release_gate/final/release_gate_selftest_agent35.json",
+        "analysis/release_gate/final/release_pipeline_preflight.json",
+        "analysis/release_gate/final/signoff_12gate_truth_agent58.json",
+        "analysis/release_gate/final/truth_gate.json",
+        "analysis/release_gate/final/truth_gate.txt",
+        "analysis/release_gate/final/validate_repo_quick.json",
+        "analysis/release_gate/final/wave5_no_placeholders.json",
+        "analysis/release_gate/final/wave5_no_placeholders.txt",
+        "analysis/release_gate/final_verdict.json"
+      ],
+      "error": null,
+      "slice_head": "b4b9ec5624387b9de6a8acc46826305d808022c2",
+      "merged_tree": "98c35a917648cfc9798c99a4a2a189b2fad60abf"
+    }
+  },
+  "integration_hazards": [
+    "p94 slice ref carries 38 incoming path(s) under the final evidence bundle; merging it after a refresh can reintroduce stale p85 bundle/verdict bytes",
+    "candidate final evidence still byte-identical to pinned p85 files: components.json, evidence_manifest.json, host_build_ctest.json",
+    "p94 slice ref merge conflicts: docs/ps4/device_testing.md"
+  ],
+  "truth_errors": [
+    "2 stale citation(s) of nonexistent host_build_tests.json"
+  ],
+  "verdict": {
+    "status": "FALSE_CLAIMS",
+    "exit_code": 1,
+    "p90": "P90_PARTIAL",
+    "p94": "P94_PARTIAL",
+    "p90_ref_integrated": true,
+    "p94_ref_integrated": false,
+    "p90_merge_conflicts": [],
+    "p94_merge_conflicts": [
+      "docs/ps4/device_testing.md"
+    ],
+    "summary": "p90=P90_PARTIAL (ref integrated=True), p94=P94_PARTIAL (ref integrated=False), truth_errors=1, status=FALSE_CLAIMS"
+  }
+}
