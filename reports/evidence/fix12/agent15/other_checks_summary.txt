@@ -1,0 +1,5 @@
+p20 parity python: Ran 150 tests ... OK (skipped=1) [rc=0]
+tests/gameplay python: Ran 543 tests ... OK (skipped=2) [rc=0]
+tests.gameplay.test_p16_agent52_generated_data_literals: Ran 20 tests ... OK [rc=0]
+fresh extraction (GameplayExtractor): dotnet build rc=0; extract rc=0; 59 data files + index.json; packages=3651 loadFailures=0; textTables=17 tables=3 scripts=127 soundWaves=890 soundCues=5 system=11 refs=717 unresolved=3
+fresh extracted data vs repo analysis/gameplay/extracted/data: 23/23 json files byte-identical sha256 (diff=0 missing=0)
