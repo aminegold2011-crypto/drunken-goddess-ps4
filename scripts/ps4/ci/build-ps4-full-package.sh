@@ -60,6 +60,10 @@
 #                                      entries staged via --extra-file (assets/ or movies/)
 #   PS4_COMPAT_LIBDIR                  optional libssl.so.1.1/libcrypto.so.1.1 dir
 #                                      for PkgTool.Core (Linux CI default below)
+#   PS4_ALLOW_INCOMPLETE_PAYLOAD      1 = skip the full-mode fail-closed release
+#                                      payload-shape guard (default 0: require
+#                                      3 boot pins + 370f53cf manifest x3 +
+#                                      7 shaders + >= 321 extras)
 set -euo pipefail
 
 log() { printf '[ps4-full-package] %s\n' "$*"; }
@@ -489,6 +493,25 @@ else
     pkg_magic="$(magic_of "$OUT_DIR/$PKG_NAME")"
     if [[ "$pkg_magic" != "7f434e54" ]]; then
         packaging_status="failed(bad-pkg-magic=$pkg_magic)"
+    fi
+fi
+
+# Fail closed on the crash-class payload shape: pkg_validate green alone does
+# not prove the release boot pins/manifest/shaders/extras were staged.
+if [[ "$packaging_status" == "ok" && "$MODE" == "full" && "$DRY_RUN" == 0 ]]; then
+    if [[ "${PS4_ALLOW_INCOMPLETE_PAYLOAD:-0}" == 1 ]]; then
+        log "WARNING: release payload-shape guard skipped (PS4_ALLOW_INCOMPLETE_PAYLOAD=1)"
+    else
+        log "release payload-shape guard: scripts/ps4/ci/verify_release_payload.py"
+        set +e
+        "$PYTHON_BIN" "$(native "$REPO_ROOT/scripts/ps4/ci/verify_release_payload.py")" \
+            --report "$(native "$OUT_DIR/package-report.json")" \
+            2>&1 | tee "$OUT_DIR/release-payload-guard.log"
+        guard_rc=${PIPESTATUS[0]}
+        set -e
+        if [[ "$guard_rc" -ne 0 ]]; then
+            packaging_status="failed(release-payload-shape)"
+        fi
     fi
 fi
 
