@@ -1,0 +1,22 @@
+{
+  "schema": "dgps4.p95.release-artifacts-status-refresh.v1",
+  "generated_utc": "2027-01-01T01:54:41Z",
+  "scope": "host-local p30 reference verification + branch head snapshot; published release assets were NOT re-downloaded by this refresh",
+  "tree_head": "32c859307e01aa3fa059b20d18bb33a2e1507e58",
+  "branch": "HEAD",
+  "tree_dirty_at_start": false,
+  "p30_reference_verify": {
+    "rc": 0,
+    "ok": true,
+    "mode": "reference",
+    "checks_passed": 37,
+    "checks_total": 37,
+    "verdict": "PASS",
+    "duration_s": 0.094
+  },
+  "status": "BLOCKED",
+  "blockers": [
+    "0/12 console hardware sign-off gates PASS (all PENDING; no PS4 console run)",
+    "no published v2.1 PKG/bundle with final candidate runtime was independently re-verified in this refresh (live GitHub asset re-download not performed; release_artifacts cannot PASS without verified final-runtime artifact evidence)"
+  ]
+}

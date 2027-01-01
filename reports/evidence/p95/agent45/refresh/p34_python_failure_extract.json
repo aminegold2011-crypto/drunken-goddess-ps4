@@ -1,0 +1,11 @@
+{
+ "schema": "dgps4.p95.agent45.p34-python-failure-extract/1",
+ "ran": 47,
+ "passed": 46,
+ "failures": 1,
+ "rc": 1,
+ "failing_test": "tests.ps4.test_p34_ps4_build_evidence.P34PS4CommittedEvidenceTests.test_source_hash_matches_current_source",
+ "assertion": "current source hash 80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc != committed p34 evidence 7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8",
+ "reproduced_command": "python -m unittest tests.ps4.test_p34_compare tests.ps4.test_p34_ps4_build_evidence tests.ps4.test_p34_resolution_budget",
+ "reproduced_result": "Ran 47 tests ... FAILED (failures=1)"
+}

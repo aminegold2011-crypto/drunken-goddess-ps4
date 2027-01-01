@@ -1,0 +1,133 @@
+{
+  "boot_pins": {
+    "analysis/gameplay/blueprint_probe.json": {
+      "bytes": 119926,
+      "present": true,
+      "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+    },
+    "analysis/gameplay/extracted/event_scripts/title.json": {
+      "bytes": 8457,
+      "present": true,
+      "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+    },
+    "analysis/video/video_inventory.json": {
+      "bytes": 491557,
+      "present": true,
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    }
+  },
+  "checks": [
+    {
+      "detail": "C:\\dgps4-a45\\work\\p93_agent45\\official_dl\\extract\\uroot",
+      "id": "uroot_exists",
+      "ok": true
+    },
+    {
+      "detail": "sha256=f65d1295f70028d7 expected_prefix=f65d1295",
+      "id": "boot_pin:analysis/gameplay/blueprint_probe.json",
+      "ok": true
+    },
+    {
+      "detail": "sha256=f393fbe3eca5bf17 expected_prefix=f393fbe3",
+      "id": "boot_pin:analysis/gameplay/extracted/event_scripts/title.json",
+      "ok": true
+    },
+    {
+      "detail": "sha256=a706f8b9012a70c7 expected_prefix=a706f8b9",
+      "id": "boot_pin:analysis/video/video_inventory.json",
+      "ok": true
+    },
+    {
+      "detail": "sha256=370f53cf05afeefb expected_prefix=370f53cf",
+      "id": "manifest_sha256",
+      "ok": true
+    },
+    {
+      "detail": "bytes=292017 expected=292017",
+      "id": "manifest_bytes",
+      "ok": true
+    },
+    {
+      "detail": "policy=uniform720",
+      "id": "manifest_policy",
+      "ok": true
+    },
+    {
+      "detail": "videos=85",
+      "id": "manifest_video_count",
+      "ok": true
+    },
+    {
+      "detail": "sha256=38ff5b9ef7352b13 expected_prefix=38ff5b9e",
+      "id": "eboot_sha256",
+      "ok": true
+    },
+    {
+      "detail": "count=0",
+      "id": "eboot_no_host_mangled_shader_path",
+      "ok": true
+    },
+    {
+      "detail": "count=1",
+      "id": "eboot_clean_shader_token_present",
+      "ok": true
+    },
+    {
+      "detail": "json_files_scanned=176 stale_refs=0",
+      "id": "no_stale_manifest_digest_refs",
+      "ok": true
+    },
+    {
+      "detail": "sha256=c1d9a22a29b881b2 expected_prefix=c1d9a22a",
+      "id": "pkg_sha256",
+      "ok": true
+    },
+    {
+      "detail": "bytes=2784952320 expected=2784952320",
+      "id": "pkg_bytes",
+      "ok": true
+    }
+  ],
+  "eboot": {
+    "bytes": 6904240,
+    "clean_shader_token_count": 1,
+    "host_mangled_token_count": 0,
+    "present": true,
+    "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "expect": {
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": "f65d1295",
+      "analysis/gameplay/extracted/event_scripts/title.json": "f393fbe3",
+      "analysis/video/video_inventory.json": "a706f8b9"
+    },
+    "clean_shader_token": "/app0/assets/shaders",
+    "eboot": "38ff5b9e",
+    "host_mangled_token": "C:/Program Files/Git/app0/assets/shaders",
+    "manifest": "370f53cf",
+    "manifest_bytes": 292017,
+    "pkg": "c1d9a22a",
+    "pkg_bytes": 2784952320,
+    "stale_manifest_prefix": "1df0c144"
+  },
+  "manifest": {
+    "bytes": 292017,
+    "policy": "uniform720",
+    "present": true,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "videos": 85
+  },
+  "pkg": {
+    "bytes": 2784952320,
+    "present": true,
+    "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755"
+  },
+  "schema": "dgps4.p95.agent45.crash-closure-verify/1",
+  "summary": {
+    "checks_failed": 0,
+    "checks_passed": 14,
+    "checks_total": 14,
+    "failed": [],
+    "verdict": "PASS"
+  }
+}

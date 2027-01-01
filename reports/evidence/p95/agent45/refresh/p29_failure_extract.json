@@ -1,0 +1,87 @@
+{
+ "schema": "dgps4.p95.agent45.p29-failure-extract/1",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "summary": {
+  "PASS": 5,
+  "FAIL": 1,
+  "PENDING": 0,
+  "SKIP": 0,
+  "BLOCKED": 0
+ },
+ "failed_checks": [
+  {
+   "id": "docs_stale_contract",
+   "title": "Stale wave 1-4 docs/runbook anchors reconciled (p82 stale_wave1_4)",
+   "summary": {
+    "PASS": 5,
+    "FAIL": 1,
+    "PENDING": 0,
+    "SKIP": 0,
+    "BLOCKED": 0
+   },
+   "overall": "FAIL",
+   "exit_code": 1,
+   "items": [
+    {
+     "id": "STALE-10",
+     "file": "docs/ps4/release_signoff.md",
+     "owners": [
+      "p29"
+     ],
+     "expected": "reference src/ps4_app/ps4_entry.cpp and --full-startup",
+     "status": "FAIL",
+     "detail": "stale text still present at docs/ps4/release_signoff.md:78 (owners p29)",
+     "hit": {
+      "line": 78,
+      "text": "`startup_complete` (what the current runtime skeleton in `src/main.cpp` emits). The"
+     }
+    },
+    {
+     "id": "STALE-11",
+     "file": "docs/ps4/release_signoff.md",
+     "owners": [
+      "p29"
+     ],
+     "expected": "--full-startup is required for release sign-off; skeleton is bring-up only",
+     "status": "FAIL",
+     "detail": "stale text still present at docs/ps4/release_signoff.md:57 (owners p29)",
+     "hit": {
+      "line": 57,
+      "text": "| 1 | Boot / startup milestones (`boot`) | PENDING | `logs/telemetry.log` (or Klog fallback) passes `telemetry_check.py`; skeleton or full-startup profile as planned | - |"
+     }
+    },
+    {
+     "id": "STALE-13",
+     "file": "docs/ps4/runtime_constraints.md",
+     "owners": [
+      "p29"
+     ],
+     "expected": "original UE 5.8 shipping build, faithful reconstruction",
+     "status": "FAIL",
+     "detail": "stale text still present at docs/ps4/runtime_constraints.md:10 (owners p29)",
+     "hit": {
+      "line": 10,
+      "text": "Target: Clean-room PS4 port baseline for **Drunken Goddess Reflux** (original Windows"
+     }
+    },
+    {
+     "id": "STALE-16",
+     "file": "scripts/ps4/device/device_run.py",
+     "owners": [
+      "p29",
+      "p30",
+      "p31"
+     ],
+     "expected": "confirm title/content IDs and staging with p30 artifacts",
+     "status": "PENDING",
+     "detail": "stale text still present at scripts/ps4/device/device_run.py:58 (owners p29,p30,p31)",
+     "hit": {
+      "line": 58,
+      "text": "DEFAULT_TITLE_ID = \"DGOD00001\""
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+p95 rerun: gate rc=2 status=BLOCKED blockers=15
+overall=INCONSISTENT release_ready=False truthfulness_errors=4 advisories=1
+closure: closed=0 remaining=15 unverified=0 verdict=PRIOR_BLOCKERS_REMAIN
+summary: C:\dgps4-a45\work\p95_a45\rerun_merged\p95_rerun_summary.json
+TRUTH_ERROR: STALE host_build_tests evidence: components.json claims ctest_total=144 but live ctest on candidate ran 198 test(s) (regenerate analysis/release_gate/final evidence for this candidate)
+TRUTH_ERROR: STALE host_build_tests evidence: components.json claims ctest_passed=144 but live ctest passed 198/198
+TRUTH_ERROR: STALE evidence file host_build_ctest.json: tests_total=144 != live ctest total=198 on candidate tree
+TRUTH_ERROR: STALE evidence file host_build_ctest.json: tests_passed=144 != live ctest passed=198
+RERUN_RC=1
