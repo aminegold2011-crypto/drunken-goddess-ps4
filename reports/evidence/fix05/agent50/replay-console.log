@@ -1,0 +1,444 @@
+[ps4-full-package] host: MINGW64_NT-10.0-26100 3.6.12-d25c02bd.x86_64 x86_64 (+windows, tools bin/windows)
+[ps4-full-package] OpenOrbis: C:/dgps4-a50/work/fix05-a50/openorbis
+[ps4-full-package] mode: fixture dry_run=0
+[ps4-full-package] output: /c/dgps4-a50/work/fix05-a50/replay-out
+[ps4-full-package] scratch: /c/dgps4-a50/work/fix05-a50/replay-build
+[ps4-full-package] building OpenH264 v2.6.0 Orbis subset libdg_openh264.a (scripts/ps4/ci/build_openh264.py)
+[build_openh264] variant=orbis compiler=C:/Program Files/LLVM/bin\clang++.exe archiver=C:/Program Files/LLVM/bin\llvm-ar.exe sources=37
+[build_openh264] built C:\dgps4-a50\work\fix05-a50\replay-build\openh264-orbis\libdg_openh264.a (680894 bytes, sha256=b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6)
+[ps4-full-package] OpenH264 Orbis archive ready: /c/dgps4-a50/work/fix05-a50/replay-out/libdg_openh264_orbis.a (b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6)
+[ps4-full-package] building FDK-AAC v2.0.3 Orbis subset libdg_aac.a (scripts/ps4/ci/build_aac.py)
+[build_aac] variant=orbis compiler=C:/Program Files/LLVM/bin/clang++.exe archiver=C:/Program Files/LLVM/bin/llvm-ar.exe sources=100
+[build_aac] built C:\dgps4-a50\work\fix05-a50\replay-build\aac-orbis\libdg_aac.a (1384316 bytes, sha256=20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1)
+[ps4-full-package] FDK-AAC Orbis archive ready: /c/dgps4-a50/work/fix05-a50/replay-out/libdg_aac_orbis.a (20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1)
+[ps4-full-package] compiler: /c/Program Files/LLVM/bin/clang++ (clang version 20.1.8)
+[ps4-full-package] linker:   /c/Program Files/LLVM/bin/ld.lld (LLD 20.1.8 (compatible with GNU linkers))
+[ps4-full-package] CMake:    cmake version 4.5.0 [generator: Ninja]
+[ps4-full-package] configuring PS4 app target 'drunken_goddess' (DG_RENDER_PS4_GNM=OFF)
+-- PS4 toolchain root: C:/dgps4-a50/work/fix05-a50/openorbis
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- PS4 toolchain root: C:/dgps4-a50/work/fix05-a50/openorbis
+-- PS4 tools: clang=C:/Program Files/LLVM/bin/clang.exe clang++=C:/Program Files/LLVM/bin/clang++.exe ld=C:/Program Files/LLVM/bin/ld.lld.exe ar=C:/Program Files/LLVM/bin/llvm-ar.exe
+-- The CXX compiler identification is Clang 20.1.8
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/LLVM/bin/clang++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- dg::platform: PS4 backend using OpenOrbis headers from C:/dgps4-a50/work/fix05-a50/openorbis/include
+-- dg_video: OpenOrbis VideoOut backend enabled (C:/dgps4-a50/work/fix05-a50/openorbis)
+-- dg_video: FFmpeg development files not found (missing: libavcodec/avcodec.h;avformat;avcodec;swscale;avutil); the FFmpeg software decode hook is not compiled. Install FFmpeg development files or pass -DDG_FFMPEG_INCLUDE_DIR=... and -DDG_FFMPEG_LIBRARY_DIR=... to enable it, or pass -DDG_VIDEO_ENABLE_OPENH264=ON for the in-tree OpenH264 hook.
+-- dg_video: OpenH264 software decode hook enabled (C:/dgps4-a50/work/fix05-a50/prefix/openh264-2.6.0/codec/api/wels)
+-- dg_video: FDK-AAC software audio decoder enabled (C:/dgps4-a50/work/fix05-a50/prefix/fdk-aac-2.0.3/libAACdec/include;C:/dgps4-a50/work/fix05-a50/prefix/fdk-aac-2.0.3/libSYS/include)
+-- dg_ui: d04 renderer adapter enabled (C:/dgps4-a50/repo/src/ui/../render)
+-- dg_ui: wave-5 real-asset renderer enabled (dgpack + font atlas)
+-- dg_runtime_app: skipped (host app shell requires the full root module set)
+-- dg_host_av: skipped on PS4 target (host FFmpeg CLI path)
+-- drunken_goddess 0.1.0: cxx_std=20 target_ps4=ON tests=OFF
+-- Configuring done (0.5s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/dgps4-a50/work/fix05-a50/replay-build/cmake-build
+[ps4-full-package] building target drunken_goddess (4 jobs)
+[1/247] Building CXX object src/video/CMakeFiles/dg_video.dir/audio_clock.cpp.obj
+[2/247] Building CXX object src/video/CMakeFiles/dg_video.dir/movie_audio_output.cpp.obj
+[3/247] Building CXX object src/video/CMakeFiles/dg_video.dir/aac_decoder.cpp.obj
+[4/247] Building CXX object src/video/CMakeFiles/dg_video.dir/mp4_movie_audio_source.cpp.obj
+[5/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_audio_clock.cpp.obj
+[6/247] Building CXX object src/video/CMakeFiles/dg_video.dir/host_sources.cpp.obj
+[7/247] Building CXX object src/video/CMakeFiles/dg_video.dir/mp4_demuxer.cpp.obj
+[8/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_frame_pacer.cpp.obj
+[9/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_ffmpeg_hook.cpp.obj
+[10/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_timing.cpp.obj
+[11/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_decode_hook.cpp.obj
+[12/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_video_decoder_selection.cpp.obj
+[13/247] Building CXX object src/video/CMakeFiles/dg_video.dir/video_convert.cpp.obj
+[14/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_openh264_hook.cpp.obj
+[15/247] Building CXX object src/video/CMakeFiles/dg_video.dir/video_types.cpp.obj
+[16/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout.cpp.obj
+[17/247] Building CXX object src/video/CMakeFiles/dg_video.dir/video_uploader.cpp.obj
+[18/247] Building CXX object src/video/CMakeFiles/dg_video.dir/video_player.cpp.obj
+[19/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/crc32.cpp.obj
+[20/247] Building CXX object src/video/CMakeFiles/dg_video.dir/ps4_videoout_orbis.cpp.obj
+[21/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/sha256.cpp.obj
+[22/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/inflate.cpp.obj
+[23/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/manifest_json.cpp.obj
+[24/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/dgpack.cpp.obj
+[25/247] Linking CXX static library lib\libdg_video.a
+[26/247] Building CXX object src/render/CMakeFiles/dg_render.dir/renderer.cpp.obj
+[27/247] Building CXX object src/render/CMakeFiles/dg_render.dir/image_io.cpp.obj
+[28/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_manifest.cpp.obj
+[29/247] Building CXX object src/render/CMakeFiles/dg_render.dir/texture_decode.cpp.obj
+[30/247] Building CXX object src/assets/CMakeFiles/dgpack.dir/asset_registry.cpp.obj
+[31/247] Building CXX object src/render/CMakeFiles/dg_render.dir/null_backend.cpp.obj
+[32/247] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_device_ps4.cpp.obj
+[33/247] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_vulkan_hooks.cpp.obj
+[34/247] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gnm_backend.cpp.obj
+[35/247] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_video_presenter.cpp.obj
+[36/247] Building CXX object src/render/CMakeFiles/dg_render.dir/software_backend.cpp.obj
+[37/247] Building CXX object src/render/CMakeFiles/dg_render.dir/ps4/ps4_gcm_hooks.cpp.obj
+[38/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform.cpp.obj
+[39/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer.cpp.obj
+[40/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file.cpp.obj
+[41/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal.cpp.obj
+[42/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library.cpp.obj
+[43/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths.cpp.obj
+[44/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/timer_ps4.cpp.obj
+[45/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/platform_ps4.cpp.obj
+[46/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window.cpp.obj
+[47/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/file_ps4.cpp.obj
+[48/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/fatal_ps4.cpp.obj
+[49/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/paths_ps4.cpp.obj
+[50/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/library_ps4.cpp.obj
+[51/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/thread_ps4.cpp.obj
+[52/247] Linking CXX static library lib\libdgpack.a
+[53/247] Building CXX object src/platform/CMakeFiles/dg_platform.dir/window_ps4.cpp.obj
+[54/247] Building CXX object src/text/CMakeFiles/dg_text.dir/unicode.cpp.obj
+[55/247] Building CXX object src/text/CMakeFiles/dg_text.dir/utf8.cpp.obj
+[56/247] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_error.cpp.obj
+[57/247] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_language.cpp.obj
+[58/247] Building CXX object src/text/CMakeFiles/dg_text.dir/json_lite.cpp.obj
+[59/247] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_formatter.cpp.obj
+[60/247] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_validation.cpp.obj
+[61/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_types.cpp.obj
+[62/247] Building CXX object src/text/CMakeFiles/dg_text.dir/line_wrap.cpp.obj
+[63/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_clip.cpp.obj
+[64/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/audio_stream.cpp.obj
+[65/247] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_runtime.cpp.obj
+[66/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/mixer.cpp.obj
+[67/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_io.cpp.obj
+[68/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/wav_backend.cpp.obj
+[69/247] Building CXX object src/text/CMakeFiles/dg_text.dir/loc_table.cpp.obj
+[70/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_out.cpp.obj
+[71/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/ps4_audio_out_backend/ps4_audio_runtime.cpp.obj
+[72/247] Building CXX object src/CMakeFiles/dg_core_state.dir/core/event_queue.cpp.obj
+[73/247] Building CXX object src/CMakeFiles/dg_core_state.dir/core/state_machine.cpp.obj
+[74/247] Building CXX object src/CMakeFiles/dg_core_state.dir/core/game_loop.cpp.obj
+[75/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_controller.cpp.obj
+[76/247] Building CXX object src/CMakeFiles/dg_core_state.dir/core/placeholder_states.cpp.obj
+[77/247] Building CXX object src/audio/CMakeFiles/dg_audio.dir/src/cue_manifest.cpp.obj
+[78/247] Building CXX object src/CMakeFiles/dg_core_state.dir/core/headless_host.cpp.obj
+[79/247] Linking CXX static library lib\libdg_render.a
+[80/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/utf8.cpp.obj
+[81/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_stack.cpp.obj
+[82/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/glyph_atlas.cpp.obj
+[83/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/text_renderer.cpp.obj
+[84/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/software_quad_sink.cpp.obj
+[85/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/font_face.cpp.obj
+[86/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_json.cpp.obj
+[87/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_parse.cpp.obj
+[88/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_model.cpp.obj
+[89/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_native_overkill_bonus.cpp.obj
+[90/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_catalog.cpp.obj
+[91/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_extracted.cpp.obj
+[92/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_layout_engine.cpp.obj
+C:/dgps4-a50/repo/src/ui/runtime/ui_layout_engine.cpp:668:31: warning: private field 'opacity_' is not used [-Wunused-private-field]
+  668 |     const std::vector<float>& opacity_;
+      |                               ^
+1 warning generated.
+[93/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_renderer.cpp.obj
+[94/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_navigation.cpp.obj
+[95/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_animation.cpp.obj
+[96/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/runtime/ui_screen_runtime.cpp.obj
+[97/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_title_state_agent12.cpp.obj
+[98/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_runtime_content.cpp.obj
+[99/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/x07_bundle.cpp.obj
+[100/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/flow/ui_flow_runtime.cpp.obj
+[101/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/d04_render_sink.cpp.obj
+[102/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/ui2d_scene.cpp.obj
+[103/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/ui_bindings.cpp.obj
+[104/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/dg_texture_library.cpp.obj
+[105/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/ui_texture_index.cpp.obj
+[106/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/screens/screen_manager.cpp.obj
+[107/247] Linking CXX static library lib\libdg_platform.a
+[108/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_manifest.cpp.obj
+[109/247] Linking CXX static library lib\libdg_text.a
+[110/247] Linking CXX static library lib\libdg_audio.a
+[111/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/real_screen_renderer.cpp.obj
+[112/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/save_io.cpp.obj
+[113/247] Building CXX object src/ui/CMakeFiles/dg_ui.dir/real/font_atlas_runtime.cpp.obj
+[114/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/json.cpp.obj
+[115/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/codec.cpp.obj
+[116/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/dgrs.cpp.obj
+[117/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings.cpp.obj
+[118/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/settings_store.cpp.obj
+[119/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/game_user_settings.cpp.obj
+[120/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/store.cpp.obj
+[121/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/paths.cpp.obj
+[122/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gameplay.cpp.obj
+[123/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/gvas.cpp.obj
+[124/247] Linking CXX static library lib\libdg_core_state.a
+[125/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_settings_ini.cpp.obj
+[126/247] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/platform_timer.cpp.obj
+[127/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_paths.cpp.obj
+[128/247] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/video_clock_bridge.cpp.obj
+[129/247] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/audio_master_clock.cpp.obj
+[130/247] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/renderer_video_uploader.cpp.obj
+[131/247] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/presentation_scheduler.cpp.obj
+[132/247] Building CXX object src/CMakeFiles/dg_boot_sequence.dir/gameplay/boot_sequence.cpp.obj
+[133/247] Building CXX object src/avsync/CMakeFiles/dg_avsync.dir/runtime_integration.cpp.obj
+[134/247] Building CXX object src/save/CMakeFiles/dg_save.dir/src/bcs_save.cpp.obj
+[135/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/json.cpp.obj
+[136/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/model.cpp.obj
+[137/247] Linking CXX static library lib\libdg_ui.a
+[138/247] Building CXX object src/gameplay/CMakeFiles/dg_search_p16_agent39.dir/p16_agent39_level_data.cpp.obj
+[139/247] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_atlas_reader.cpp.obj
+[140/247] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/font_catalog.cpp.obj
+[141/247] Building CXX object src/input/CMakeFiles/dg_input.dir/actions.cpp.obj
+[142/247] Building CXX object src/input/CMakeFiles/dg_input.dir/deadzone.cpp.obj
+[143/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_data.dir/data/loader.cpp.obj
+[144/247] Building CXX object src/input/CMakeFiles/dg_input.dir/input_manager.cpp.obj
+[145/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_core.cpp.obj
+[146/247] Building CXX object src/input/CMakeFiles/dg_input.dir/mappings.cpp.obj
+[147/247] Building CXX object src/gameplay/CMakeFiles/dg_search_collection.dir/search_collection.cpp.obj
+[148/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service.cpp.obj
+[149/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_pad_hook.cpp.obj
+[150/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input_integration.cpp.obj
+[151/247] Building CXX object src/input/CMakeFiles/dg_input.dir/raw_input.cpp.obj
+[152/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_user_service_sce.cpp.obj
+[153/247] Building CXX object src/input/CMakeFiles/dg_input.dir/scripted_backend.cpp.obj
+[154/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_input.cpp.obj
+[155/247] Linking CXX static library lib\libdg_save.a
+[156/247] Linking CXX static library lib\libdg_boot_sequence.a
+[157/247] Building CXX object src/input/CMakeFiles/dg_input.dir/ps4_runtime_input_sce.cpp.obj
+[158/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/command_table.cpp.obj
+[159/247] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui.dir/loc_ui_runtime.cpp.obj
+[160/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/script.cpp.obj
+[161/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/vm.cpp.obj
+[162/247] Building CXX object src/CMakeFiles/dg_bar_rules.dir/gameplay/bar_rules.cpp.obj
+[163/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_core_handlers.cpp.obj
+[164/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_condition_classes.cpp.obj
+[165/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_handlers.cpp.obj
+[166/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_bcs_state_handlers.cpp.obj
+[167/247] Linking CXX static library lib\libdg_avsync.a
+[168/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_cbs_control.cpp.obj
+[169/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/recovered_vm.cpp.obj
+[170/247] Linking CXX static library lib\libdg_gameplay_data.a
+[171/247] Linking CXX static library lib\libdg_search_collection.a
+[172/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_rules.dir/rules/rules.cpp.obj
+[173/247] Building CXX object src/gameplay/CMakeFiles/dg_search_native_placement.dir/search_native_placement.cpp.obj
+[174/247] Linking CXX static library lib\libdg_search_p16_agent39.a
+[175/247] Building CXX object src/story/CMakeFiles/dg_story.dir/src/bundle.cpp.obj
+[176/247] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_recovered.cpp.obj
+[177/247] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring.cpp.obj
+[178/247] Building CXX object src/gameplay/CMakeFiles/dg_scoring.dir/scoring_vector_runner.cpp.obj
+C:/dgps4-a50/repo/src/gameplay/scoring_vector_runner.cpp:26:15: warning: unused variable 'kIntMax' [-Wunused-const-variable]
+   26 | constexpr int kIntMax = 2147483647;
+      |               ^~~~~~~
+C:/dgps4-a50/repo/src/gameplay/scoring_vector_runner.cpp:27:15: warning: unused variable 'kIntMin' [-Wunused-const-variable]
+   27 | constexpr int kIntMin = -2147483648;
+      |               ^~~~~~~
+2 warnings generated.
+[179/247] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_manifest.cpp.obj
+[180/247] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/p87_agent43_fam_level_state.cpp.obj
+[181/247] Linking CXX static library lib\libdg_loc_ui.a
+[182/247] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_skill_runtime.cpp.obj
+[183/247] Building CXX object src/gameplay/CMakeFiles/dg_fam_runtime.dir/fam_runtime.cpp.obj
+[184/247] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/paths.cpp.obj
+[185/247] Building CXX object src/loc_ui/CMakeFiles/dg_loc_ui_boot.dir/loc_ui_boot.cpp.obj
+[186/247] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/language.cpp.obj
+[187/247] Linking CXX static library lib\libdg_input.a
+[188/247] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/boot_adapter.cpp.obj
+[189/247] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/slot.cpp.obj
+[190/247] Building CXX object src/CMakeFiles/dg_core.dir/core/version.cpp.obj
+[191/247] Building CXX object src/CMakeFiles/dg_core.dir/core/cli.cpp.obj
+[192/247] Building CXX object src/CMakeFiles/dg_core.dir/core/log.cpp.obj
+[193/247] Building CXX object src/CMakeFiles/dg_core.dir/core/selftest.cpp.obj
+[194/247] Building CXX object src/CMakeFiles/dg_core.dir/core/app_telemetry.cpp.obj
+[195/247] Linking CXX static library lib\libdg_bar_rules.a
+[196/247] Building CXX object src/persistence/CMakeFiles/dg_persistence.dir/src/service.cpp.obj
+[197/247] Building CXX object src/CMakeFiles/dg_core.dir/core/telemetry.cpp.obj
+[198/247] Linking CXX static library lib\libdg_story.a
+[199/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/player.cpp.obj
+[200/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/harness.cpp.obj
+[201/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/recorder.cpp.obj
+[202/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_types.cpp.obj
+[203/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/sha256.cpp.obj
+[204/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/shell_adapter.cpp.obj
+[205/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/trace.cpp.obj
+[206/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/regression.cpp.obj
+[207/247] Linking CXX static library lib\libdg_gameplay_rules.a
+[208/247] Linking CXX static library lib\libdg_search_native_placement.a
+[209/247] Linking CXX static library lib\libdg_scoring.a
+[210/247] Linking CXX static library lib\libdg_fam_runtime.a
+[211/247] Building CXX object src/replay/CMakeFiles/dg_replay.dir/src/replay_codec.cpp.obj
+[212/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent37_fam_session.cpp.obj
+[213/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/p16_agent12_fam_session.cpp.obj
+[214/247] Building CXX object src/gameplay/CMakeFiles/dg_search_runtime.dir/search_runtime.cpp.obj
+[215/247] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/event_router.cpp.obj
+[216/247] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/condition_providers.cpp.obj
+[217/247] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/runtime_adapter.cpp.obj
+[218/247] Linking CXX static library lib\libdg_loc_ui_boot.a
+[219/247] Linking CXX static library lib\libdg_persistence.a
+[220/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/sha256.cpp.obj
+[221/247] Building CXX object src/gameplay/CMakeFiles/dg_gameplay_session.dir/main_game_session.cpp.obj
+[222/247] Building CXX object src/event_runtime/CMakeFiles/dg_event_runtime.dir/src/trace_harness.cpp.obj
+[223/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_catalog.cpp.obj
+[224/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/ps4_video_presentation.cpp.obj
+[225/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_service.cpp.obj
+[226/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/video_manifest.cpp.obj
+[227/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_runtime.cpp.obj
+[228/247] Linking CXX static library lib\libdg_core.a
+[229/247] Linking CXX static library lib\libdg_replay.a
+[230/247] Linking CXX static library lib\libdg_search_runtime.a
+[231/247] Building CXX object src/runtime/CMakeFiles/dg_video_runtime.dir/av_loop_adapter.cpp.obj
+[232/247] Linking CXX static library lib\libdg_gameplay_session.a
+[233/247] Linking CXX static library lib\libdg_event_runtime.a
+[234/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_facade.cpp.obj
+[235/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/boot_logo_video_backend.cpp.obj
+[236/247] Building CXX object src/bootslice/CMakeFiles/dg_boot_slice.dir/boot_slice.cpp.obj
+[237/247] Linking CXX static library lib\libdg_boot_slice.a
+[238/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_entry_flow.cpp.obj
+[239/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/replay_runtime_input.cpp.obj
+[240/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_state_telemetry.cpp.obj
+[241/247] Linking CXX static library lib\libdg_video_runtime.a
+[242/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/device_markers.cpp.obj
+[243/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/ps4_runtime_ports.cpp.obj
+[244/247] Building CXX object src/ps4_app/CMakeFiles/dg_ps4_app.dir/runtime_engine.cpp.obj
+[245/247] Linking CXX static library lib\libdg_ps4_app.a
+[246/247] Building CXX object src/CMakeFiles/drunken_goddess.dir/ps4_app/ps4_entry.cpp.obj
+[247/247] Linking CXX executable bin\drunken_goddess
+[ps4-full-package] running create-fself -> oelf + eboot.bin
+[ps4-full-package] script: scripts/ps4/package_full.py
++ C:\hostedtoolcache\windows\Python\3.12.10\x64\python3.exe C:\dgps4-a50\repo\scripts\ps4\build_pkg.py package --staging C:\dgps4-a50\work\fix05-a50\replay-build\package-work\stage --out C:\dgps4-a50\work\fix05-a50\replay-build\package-work\pkg-out --toolchain C:\dgps4-a50\work\fix05-a50\openorbis --title-id DGOD00001 --content-id IV0000-DGOD00001_00-DRUNKENGODDESS00 --title "Drunken Goddess Reflux" --version 1.00 --category gd --app-type 1 --attribute 0 --system-ver 0 --download-data-size 0
+sce_sys/param.sfo missing; generating it
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_new sce_sys/param.sfo
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo APP_TYPE --type Integer --maxsize 4 --value 1
+APP_TYPE : Integer(4/4) = 0x00000001
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo APP_VER --type Utf8 --maxsize 8 --value 1.00
+APP_VER : Utf8(5/8) = 1.00
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo ATTRIBUTE --type Integer --maxsize 4 --value 0
+ATTRIBUTE : Integer(4/4) = 0x00000000
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo CATEGORY --type Utf8 --maxsize 4 --value gd
+CATEGORY : Utf8(3/4) = gd
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo CONTENT_ID --type Utf8 --maxsize 48 --value IV0000-DGOD00001_00-DRUNKENGODDESS00
+CONTENT_ID : Utf8(37/48) = IV0000-DGOD00001_00-DRUNKENGODDESS00
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
+DOWNLOAD_DATA_SIZE : Integer(4/4) = 0x00000000
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo SYSTEM_VER --type Integer --maxsize 4 --value 0
+SYSTEM_VER : Integer(4/4) = 0x00000000
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo TITLE --type Utf8 --maxsize 128 --value "Drunken Goddess Reflux"
+TITLE : Utf8(23/128) = Drunken Goddess Reflux
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo TITLE_ID --type Utf8 --maxsize 12 --value DGOD00001
+TITLE_ID : Utf8(10/12) = DGOD00001
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe sfo_setentry sce_sys/param.sfo VERSION --type Utf8 --maxsize 8 --value 1.00
+VERSION : Utf8(5/8) = 1.00
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\create-gp4.exe -out C:\dgps4-a50\work\fix05-a50\replay-build\package-work\stage\pkg.gp4 --content-id=IV0000-DGOD00001_00-DRUNKENGODDESS00 --files "assets/manifest.json assets/packs/audio_bgm.dgpack assets/packs/audio_se.dgpack assets/packs/audio_voice.dgpack assets/packs/core.dgpack assets/packs/data.dgpack assets/packs/fonts.dgpack assets/packs/misc.dgpack assets/packs/textures.dgpack assets/packs/ui.dgpack assets/video/intro.mp4 eboot.bin sce_module/libSceFios2.prx sce_module/libc.prx sce_sys/about/right.sprx sce_sys/icon0.png sce_sys/param.sfo"
+Patched C:\dgps4-a50\work\fix05-a50\replay-build\package-work\stage\pkg.gp4 <rootdir> with missing directory entries: assets/packs, assets/video
+Wrote C:\dgps4-a50\work\fix05-a50\replay-build\package-work\stage\pkg.gp4 (17 files)
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe pkg_build C:\dgps4-a50\work\fix05-a50\replay-build\package-work\stage\pkg.gp4 C:\dgps4-a50\work\fix05-a50\replay-build\package-work\pkg-out
+Preparing inner PFS...
+ [innerpfs] Setting up filesystem structure...
+ [innerpfs] Creating inodes (6 dirs and 16 files)...
+ [innerpfs] Calculating data block layout...
+Preparing outer PFS...
+ [outerpfs] Setting up filesystem structure...
+ [outerpfs] Creating inodes (0 dirs and 1 files)...
+ [outerpfs] Calculating data block layout...
+Preparing PKG header and body...
+ [outerpfs] Writing data...
+ [innerpfs] Writing data...
+ [outerpfs] Signing in parallel...
+ [outerpfs] Encrypting in parallel...
+Calculating PlayGo digests in parallel...
+Calculating SHA256 of finished outer PFS...
+Built C:\dgps4-a50\work\fix05-a50\replay-build\package-work\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg (10944512 bytes)
++ C:\dgps4-a50\work\fix05-a50\openorbis\bin\windows\PkgTool.Core.exe pkg_validate C:\dgps4-a50\work\fix05-a50\replay-build\package-work\pkg-out\IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+[OK]    (Limit) PKG Size @ 0x418
+[OK]    (Hash) Content Digest @ 0x2920
+[OK]    (Hash) Game Digest @ 0x2940
+[OK]    (Hash) Header Digest @ 0x2960
+[OK]    (Hash) Major Param Digest @ 0x29A0
+[OK]    (Hash) Param Digest @ 0x29C0
+[OK]    (Hash) ENTRY_KEYS digest @ 0x2C60
+[OK]    (Hash) IMAGE_KEY digest @ 0x2C80
+[OK]    (Hash) GENERAL_DIGESTS digest @ 0x2CA0
+[OK]    (Hash) METAS digest @ 0x2CC0
+[OK]    (Hash) ENTRY_NAMES digest @ 0x2CE0
+[OK]    (Hash) LICENSE_DAT digest @ 0x2D00
+[OK]    (Hash) LICENSE_INFO digest @ 0x2D20
+[OK]    (Hash) PSRESERVED_DAT digest @ 0x2D40
+[OK]    (Hash) PARAM_SFO digest @ 0x2D60
+[OK]    (Hash) PLAYGO_CHUNK_DAT digest @ 0x2D80
+[OK]    (Hash) PLAYGO_CHUNK_SHA digest @ 0x2DA0
+[OK]    (Hash) PLAYGO_MANIFEST_XML digest @ 0x2DC0
+[OK]    (Hash) ICON0_PNG digest @ 0x2DE0
+[OK]    (Hash) PFS Signed Digest @ 0x460
+[OK]    (Hash) PFS Image Digest @ 0x440
+[OK]    (Hash) Body Digest @ 0x160
+[OK]    (Hash) Digest Table Hash @ 0x140
+[OK]    (Hash) SC Entries Hash 1 @ 0x100
+[OK]    (Hash) SC Entries Hash 2 @ 0x120
+[OK]    (Hash) PKG Header Digest @ 0xFE0
+[OK]    (Signature) PKG Header Signature @ 0x1000
+[OK]    (Signature) Debug RIF Signature @ 0x3700
+[package-full] mode=fixture dry_run=false status=ok
+[package-full] bundle: packs=9 entries=18 loose=1 total_bytes=17997 budget_compliant=True reference_verified=False
+[package-full] app: elf=sha256:dc597d9af896fca9 eboot=sha256:2fd47e90642bc985 fself=created-from-elf
+[package-full] pkg: IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg bytes=10944512 sha256=80226c3b7c1a8f5be88675cbc28c3d5c1b523651885b5ec51fa5433b6ed5c912 magic=7f434e54
+[package-full] pkg_validate: 28 [OK] ({'Limit': 1, 'Hash': 25, 'Signature': 2}), 0 [FAIL]
+[package-full] pkg_extract: verified 15/15 staged inner-PFS files under uroot/
+[package-full] report: C:\dgps4-a50\work\fix05-a50\replay-out\package-report.json
+[ps4-full-package] writing reproduce.sh
+[write-reproduce] wrote C:\dgps4-a50\work\fix05-a50\replay-out\reproduce.sh
+[ps4-full-package] artifacts in /c/dgps4-a50/work/fix05-a50/replay-out:
+total 40082
+-rw-r--r-- 1 RDP 197121 10944512 Jan  1 06:24 IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+-rw-r--r-- 1 RDP 197121     2438 Jan  1 06:24 SHA256SUMS.txt
+-rw-r--r-- 1 RDP 197121      450 Jan  1 06:24 aac-closure.txt
+-rw-r--r-- 1 RDP 197121      945 Jan  1 06:22 aac-orbis-build-info.txt
+-rw-r--r-- 1 RDP 197121      304 Jan  1 06:22 aac-orbis-build.log
+-rw-r--r-- 1 RDP 197121     2954 Jan  1 06:24 build-info.txt
+-rw-r--r-- 1 RDP 197121    21879 Jan  1 06:24 cmake-build.log
+-rw-r--r-- 1 RDP 197121     2100 Jan  1 06:22 cmake-configure.log
+-rw-r--r-- 1 RDP 197121        0 Jan  1 06:24 create-fself.log
+-rw-r--r-- 1 RDP 197121  8044528 Jan  1 06:24 drunken_goddess.eboot.bin
+-rw-r--r-- 1 RDP 197121  9806760 Jan  1 06:24 drunken_goddess.elf
+-rw-r--r-- 1 RDP 197121 10049592 Jan  1 06:24 drunken_goddess.oelf
+-rw-r--r-- 1 RDP 197121      949 Jan  1 06:24 drunken_goddess.oelf-header.txt
+-rw-r--r-- 1 RDP 197121     1003 Jan  1 06:24 drunken_goddess.readelf-header.txt
+-rw-r--r-- 1 RDP 197121     3527 Jan  1 06:24 fixture-bundle.log
+-rw-r--r-- 1 RDP 197121     5167 Jan  1 06:24 full-package.pkg-build.txt
+-rw-r--r-- 1 RDP 197121      184 Jan  1 06:24 icon.log
+-rw-r--r-- 1 RDP 197121  1384316 Jan  1 06:22 libdg_aac_orbis.a
+-rw-r--r-- 1 RDP 197121   680894 Jan  1 06:22 libdg_openh264_orbis.a
+-rw-r--r-- 1 RDP 197121      273 Jan  1 06:24 manifest-validator.log
+-rw-r--r-- 1 RDP 197121     1116 Jan  1 06:22 openh264-orbis-build-info.txt
+-rw-r--r-- 1 RDP 197121      322 Jan  1 06:22 openh264-orbis-build.log
+-rw-r--r-- 1 RDP 197121     6425 Jan  1 06:24 package-full.log
+-rw-r--r-- 1 RDP 197121    21364 Jan  1 06:24 package-report.json
+-rw-r--r-- 1 RDP 197121     2048 Jan  1 06:24 pkg-extract.log
+-rw-r--r-- 1 RDP 197121      842 Jan  1 06:24 pkg-listentries.txt
+-rw-r--r-- 1 RDP 197121     2392 Jan  1 06:24 pkg.gp4
+-rwxr-xr-x 1 RDP 197121     4434 Jan  1 06:24 reproduce.sh
+-rw-r--r-- 1 RDP 197121      409 Jan  1 06:24 video-closure.txt
+[ps4-full-package] SHA256SUMS:
+80226c3b7c1a8f5be88675cbc28c3d5c1b523651885b5ec51fa5433b6ed5c912 *IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg
+a8bf2675c8d2d0ec7ee1e63a42a5386c49627a6c64431a831a843e4fd39d5e57 *aac-closure.txt
+28545f71fe7c590eb6fed834bfe7e3d288528e66c3c505fc1d20cb03deceb4ca *aac-orbis-build-info.txt
+292c6babcfd7c65d67f36985f98fefe92bfae46be144f47fe776ac8b7e5d0862 *aac-orbis-build.log
+1360c856b34ce1cf867a1144ce63157b138120c0f1a26594ba314a1c88eaebbf *build-info.txt
+d28c297055c92f38c2621d36932eab6a60d4850517995073a99e8bfa3c4f8383 *cmake-build.log
+8adc610a2e01cdf51b3ef13f0b370065171b7eb524f007997506fc6525dbb7de *cmake-configure.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *create-fself.log
+2fd47e90642bc985bc140114782b64e5c0fae2875b79169a6edbdbabbd1fb9c6 *drunken_goddess.eboot.bin
+dc597d9af896fca994f9db0a07ea49272666903e183a71a416a09fd0f5b290fd *drunken_goddess.elf
+e14f7e9c73f6d9b6e760b201bcedfaab6a7024a73f4f4cb04cb14d580956eff3 *drunken_goddess.oelf
+ec79bb60f2b51ebd0b97f5e0f9bb6fe9adb3c53b3c62db4d3f173d8aa17caf62 *drunken_goddess.oelf-header.txt
+475b24c38f1529bafe42ea776429669510978de54e80e2e8c387f516efe0acf6 *drunken_goddess.readelf-header.txt
+ceda86e77682b68a1e7727ce38ff48e575640ed35f93e6da5a987434317176a0 *fixture-bundle.log
+2757fa7c690a4fd9c989c98c5f8de10436b232050a2ea87c96962e32e067c697 *full-package.pkg-build.txt
+d5802aaaed97ff137e9a0caea2cfa5b524d2cde32fa57fdce8fb22d3fde65641 *icon.log
+20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1 *libdg_aac_orbis.a
+b6b52ad12010a8a990d556f65f7deb0d43bc0079bab174b837043ed80328aba6 *libdg_openh264_orbis.a
+c36c63172f82c4bf316b5bb456d0e2aa14f6aea9e0234318dea07ed633bbb876 *manifest-validator.log
+5f3ca27b91679044bf8e30c021484466b8cb99f74da4025611ae95a61ab79ebf *openh264-orbis-build-info.txt
+eb17630f1ffab31f812ade4849bf0283ae2b4d1f82f83b8c3ffa939299475ae8 *openh264-orbis-build.log
+540758d55520be491b0e247550ecda8c410f11e2cd1778a77d77816869602d21 *package-full.log
+5f6d5d162a410ea2c08a825b13236b79371ddbaa67410cfa2cb51d59879b93e7 *package-report.json
+cbcf507f18d1ec30900d2fde346d2a642cc3ce555ae4bf0f7dd404456aba219a *pkg-extract.log
+2fe43e4f784ae6c74ced4f899812abeee47ec79ed4f97ab4563ecdffb722d597 *pkg-listentries.txt
+4a4bb3687862e6810b3f9dbbf25b5e2ccaffd229e1d24f6876b3a3f4a1468482 *pkg.gp4
+22402447437fea84e449ad08f1235307612d5340f74c7b01a92c9bcdeb43d6fb *reproduce.sh
+cfb254dee0e9e03c9a9cec7d751be6af10ff52ace7f3337cd4376007260f2cce *video-closure.txt
+[ps4-full-package] full package complete (mode=fixture, 28 pkg_validate checks OK, extract hashes verified, checksums written)
+[reproduce] done: artifacts in /c/dgps4-a50/work/fix05-a50/replay-out

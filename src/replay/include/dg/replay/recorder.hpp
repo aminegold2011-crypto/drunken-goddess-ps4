@@ -27,7 +27,7 @@ core::LoopConfig loop_config_from_header(const ReplayHeader& header);
 
 // Input bridge: translates d07 logical frame state into d08 core events.
 // Default bridges Confirm/Cancel/Menu just_pressed edges to
-// kMenuConfirm/kMenuCancel/kMenuPause (placeholder menu contract).
+// kMenuConfirm/kMenuCancel/kMenuPause (menu contract).
 using InputBridge = std::function<void(const input::FrameState&, core::StateMachine&)>;
 void default_menu_bridge(const input::FrameState& state, core::StateMachine& machine);
 

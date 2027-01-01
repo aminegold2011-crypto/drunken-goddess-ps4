@@ -1,0 +1,87 @@
+{
+  "schema": "dgps4.no-placeholder-audit/1",
+  "tool": "check_wave5_no_placeholders.py",
+  "summary": {
+    "strict": true,
+    "status": "PASS",
+    "rules": 10,
+    "rules_triggered": 0,
+    "blockers": 0,
+    "warnings": 0,
+    "findings": 0,
+    "files_scanned": 273
+  },
+  "rules": [
+    {
+      "id": "W5-UI-PLACEHOLDER-BLOCKS",
+      "title": "hashed placeholder UI brush blocks in ship UI renderer",
+      "severity": "blocker",
+      "remediation": "p18/p22: render decoded UI layouts/textures/atlases through the real asset/GNM path instead of placeholder blocks",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-UI-5X7-FALLBACK",
+      "title": "embedded 5x7 bitmap fallback glyphs in ship UI paths",
+      "severity": "blocker",
+      "remediation": "p18/p22/p35: use the real x13 glyph atlas / font stack on device; remove the embedded 5x7 fallback from ship UI rendering",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-VIDEO-FFMPEG-DEFAULT-OFF",
+      "title": "DG_VIDEO_ENABLE_FFMPEG defaults to OFF",
+      "severity": "blocker",
+      "remediation": "p25/p28: build the real PS4 decode path with DG_VIDEO_ENABLE_FFMPEG enabled by default for PS4 release builds",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-PS4-BLACKFRAME-SHELL",
+      "title": "black-frame service shell on the PS4/host entry path",
+      "severity": "blocker",
+      "remediation": "p28: replace the service shell with the real boot/title/game-loop runtime (no black-frame step, no skeleton-only main)",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-PS4-GNM-WIRED",
+      "title": "PS4 runtime entry selects the real GNM backend",
+      "severity": "blocker",
+      "remediation": "p21/p28: select BackendKind::Ps4Gcm (OpenGNM) in the PS4 runtime ports instead of Software/Null",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-VIDEO-DECODE-STUB-FALLBACK",
+      "title": "PS4 decode hook stub/unavailable backend classes remain",
+      "severity": "warning",
+      "remediation": "p25/p28: confirm the PS4 release build resolves the real FFmpeg/VideoOut decode path and keep stubs only for host unit tests",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-RENDER-STUB-PROTOTYPES",
+      "title": "host stub renderer prototypes remain under src/render/ps4",
+      "severity": "warning",
+      "remediation": "p21: confirm the PS4 build links the real GNM device backend and stub prototypes are not selected on device",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-PLATFORM-WINDOW-STUB",
+      "title": "window_ps4.cpp boundary stub and TODO markers remain",
+      "severity": "warning",
+      "remediation": "p27/p28: confirm video pacing and quit/pad events are wired through the real VideoOut/input path or document the accepted boundary",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-REPLAY-PLACEHOLDER-DEMO",
+      "title": "placeholder_demo replay scenario still in replay module/goldens",
+      "severity": "warning",
+      "remediation": "p20/p14: add real golden input traces for boot/bar/search/result/save and retire placeholder-only parity evidence",
+      "finding_count": 0
+    },
+    {
+      "id": "W5-GAMEPLAY-UNRESOLVED-HOOKS",
+      "title": "unresolved gameplay mechanics still assigned at runtime",
+      "severity": "warning",
+      "remediation": "p04/p05/p07/p16: replace unresolved rule hooks with recovered original-exe logic or record an explicit documented blocker",
+      "finding_count": 0
+    }
+  ],
+  "findings": []
+}

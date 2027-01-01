@@ -1,0 +1,18 @@
+FDK-AAC decoder subset static library build (orbis)
+generator: scripts/ps4/ci/build_aac.py
+upstream: https://github.com/mstorsjo/fdk-aac
+upstream_tag: v2.0.3
+upstream_version: 2.0.3
+license: see upstream COPYING (FDK-AAC License / Apache-2.0 compatible)
+source_count: 100
+source_sha256: 20cc8083aebeb496a9e073ff658f9bde643757417ed77ccf2ae8464da75c9ae2
+variant: orbis
+compiler: C:/Program Files/LLVM/bin/clang++.exe (clang version 20.1.8)
+archiver: C:/Program Files/LLVM/bin/llvm-ar.exe (LLVM (http://llvm.org/):)
+library: libdg_aac.a
+library_size: 1384316
+library_sha256: 20f965bc21d2f112f14832082a7f7b5316c133f6466d516460688bc393a712e1
+public_api: aacDecoder_Open/aacDecoder_ConfigRaw/aacDecoder_Fill/aacDecoder_DecodeFrame/aacDecoder_Close/aacDecoder_GetStreamInfo
+target: x86_64-pc-freebsd12-elf
+sysroot: C:\dgps4-a2\work\fix05_agent2\openorbis
+flags: -std=gnu++11 -O2 -DNDEBUG -fPIC -fno-exceptions -fno-rtti -nostdinc++ -isysroot <toolchain>

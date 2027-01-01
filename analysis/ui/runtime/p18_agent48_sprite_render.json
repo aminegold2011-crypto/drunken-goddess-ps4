@@ -1,0 +1,687 @@
+{
+  "schema": "dgps4.p18_agent48_sprite_render/1",
+  "generator": "tools/ui/p18_agent48_sprite_render.py",
+  "renderer": "src/ui/real/real_screen_renderer.cpp",
+  "sprite_link": {
+    "resource_name": "T_GLASS_A_TYPEA_LOOP_0001_Sprite",
+    "resource_path": "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite",
+    "resource_class": "PaperSprite",
+    "rule": "strip trailing _sprite (case-insensitive) -> texture asset key",
+    "stripped_key": "t_glass_a_typea_loop_0001",
+    "index_file": "analysis/ui/runtime/ui_texture_index.json",
+    "index_sha256": "4da351c239d851a8e5c0b574eda3d0730b66601150a1477c3f67760a4d674694",
+    "index_entry_key": "t_glass_a_typea_loop_0001",
+    "linked_texture_name": "T_GLASS_A_TYPEA_LOOP_0001",
+    "linked_runtime_path": "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+    "linked_pack": "textures",
+    "linked_pack_path": "textures/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+    "linked_format": "bc3",
+    "linked_width": 1200,
+    "linked_height": 1200,
+    "linked_stored_size": 1440000,
+    "linked_sha256": "e0ec35ca55f8206d18b752cc25807a4cedc4f76bae513933f18912602c004f8a",
+    "resolved_by": "ui_art_to_art",
+    "asset_map_file": "analysis/ui/widget_assets_map.json",
+    "asset_map_sha256": "d0b11c2dcbc0d80ba806dc42497c4e0788941398add32701143ae5b4674a155c",
+    "asset_map_package_sha256": "b8591983d99e85787b6d144e69e0f96bca9014569ff147bbf23706894b2bda19",
+    "asset_map_package_size": 1136,
+    "artifact_kind": "paper_sprite",
+    "artifact_note": "PaperSprite package payload (sprite geometry/flipbook) is not decoded here; the linked texture T_GLASS_A_TYPEA_LOOP_0001 is recovered as a paper_sprite_texture in the UI bundle.",
+    "layout_sites": [
+      "widget:Overlay_3/Overlay_Icon/Icon.Brush.ResourceObject",
+      "widget:Overlay_3/Overlay_Icon/Icon_Outline.Brush.ResourceObject",
+      "widget:Root/PanelOverlay/Content/GlassIcon.Brush.ResourceObject"
+    ],
+    "layout_ref_packages": [
+      "/Game/Bacchus/Art/UI/GameMenu/WB_GameMenu",
+      "/Game/Bacchus/Art/UI/GameOver/WB_GameOver_Gauge"
+    ]
+  },
+  "invariants": {
+    "all_frame_checks_pass": true,
+    "frames_total": 7,
+    "frames_with_sprites": 3,
+    "sprite_quads_total": 5,
+    "link_rule_resolves": true,
+    "linked_texture_is_glass": true,
+    "linked_texture_is_bc3_1200": true,
+    "resource_is_paper_sprite": true,
+    "artifact_kind_paper_sprite": true,
+    "layout_sites_match": true
+  },
+  "frames": [
+    {
+      "key": "game_menu",
+      "args": [
+        "--screen",
+        "game_menu"
+      ],
+      "screen": "game_menu",
+      "asset": "WB_GameMenu",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 112,
+      "drawn": 104,
+      "fnv1a64": "0x22E2400989336CE0",
+      "png_sha256": "714e4e8167169e1c5b78e737c97d34e84ef3a865a1e7543c94d60d41c04f9e03",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 104,
+        "texture_quads": 19,
+        "solid_quads": 3,
+        "glyph_quads": 241,
+        "text_blocks": 28,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 1,
+        "sprite_quads": 1,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 2,
+        "transformed_quads": 4,
+        "texture_paths": 14
+      },
+      "texture_paths": [
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/daialogue/bacchus_gui_08_money_psd/bacchus_gui_08_money_money_obi",
+        "textures/ui/daialogue/dialoguebox_obi_white",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/gameover/line_0316",
+        "textures/ui/gameover/obi_0316",
+        "textures/ui/maingame/beforestart/daialgue_0316",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub"
+      ],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "glass_texture_used": true,
+      "library": {
+        "index_entries": 91,
+        "lookups": 19,
+        "lookup_misses": 0,
+        "uploads": 14,
+        "uploaded_bytes": 8350464,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 6,
+        "pages_loaded": 6,
+        "page_failures": 0,
+        "page_bytes": 6291456
+      },
+      "sprite_quads_expected": 1,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    },
+    {
+      "key": "game_over",
+      "args": [
+        "--screen",
+        "game_over"
+      ],
+      "screen": "game_over",
+      "asset": "WB_GameOver",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 29,
+      "drawn": 29,
+      "fnv1a64": "0xB5087CD0DCF0DE16",
+      "png_sha256": "a4f15a2803e5577da631d481b323ffb420c2008dc34db5eee3e6e735fffeda6e",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 29,
+        "texture_quads": 6,
+        "solid_quads": 2,
+        "glyph_quads": 20,
+        "text_blocks": 8,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 2,
+        "sprite_quads": 2,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 2,
+        "transformed_quads": 2,
+        "texture_paths": 5
+      },
+      "texture_paths": [
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "glass_texture_used": true,
+      "library": {
+        "index_entries": 91,
+        "lookups": 4,
+        "lookup_misses": 0,
+        "uploads": 5,
+        "uploaded_bytes": 3917200,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 5,
+        "pages_loaded": 5,
+        "page_failures": 0,
+        "page_bytes": 5242880
+      },
+      "sprite_quads_expected": 2,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    },
+    {
+      "key": "game_over_gauge",
+      "args": [
+        "--screen",
+        "WB_GameOver_Gauge"
+      ],
+      "screen": "WB_GameOver_Gauge",
+      "asset": "WB_GameOver_Gauge",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 21,
+      "drawn": 21,
+      "fnv1a64": "0xF9F13B764A97FFA0",
+      "png_sha256": "011b5afdffab57aa2b247e537128fe6eaafa8652f38aa6d99f1e96216c2b24f4",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 21,
+        "texture_quads": 5,
+        "solid_quads": 0,
+        "glyph_quads": 16,
+        "text_blocks": 7,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 2,
+        "sprite_quads": 2,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 2,
+        "transformed_quads": 2,
+        "texture_paths": 4
+      },
+      "texture_paths": [
+        "textures/ui/art/prop/glass/texture/t_glass_a_typea_loop/t_glass_a_typea_loop_0001",
+        "textures/ui/common/texture/help_icon",
+        "textures/ui/gameover/expbar_negative",
+        "textures/ui/gameover/expbar_positive"
+      ],
+      "sprite_brush_resources": [
+        "/Game/Bacchus/Art/Prop/Glass/Texture/T_GLASS_A_TYPEA_LOOP/T_GLASS_A_TYPEA_LOOP_0001_Sprite.T_GLASS_A_TYPEA_LOOP_0001_Sprite"
+      ],
+      "glass_texture_used": true,
+      "library": {
+        "index_entries": 91,
+        "lookups": 3,
+        "lookup_misses": 0,
+        "uploads": 4,
+        "uploaded_bytes": 1843600,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "sprite_quads_expected": 2,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    },
+    {
+      "key": "boot",
+      "args": [
+        "--screen",
+        "boot"
+      ],
+      "screen": "boot",
+      "asset": "WB_Boot",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 12,
+      "drawn": 11,
+      "fnv1a64": "0x070013A00B8B5937",
+      "png_sha256": "b7935059427a64736b87476984284b001ed927b1f26190e85b6188b08616f99f",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 11,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 4,
+        "text_blocks": 1,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "texture_paths": 0
+      },
+      "texture_paths": [],
+      "sprite_brush_resources": [],
+      "glass_texture_used": false,
+      "library": {
+        "index_entries": 91,
+        "lookups": 0,
+        "lookup_misses": 0,
+        "uploads": 0,
+        "uploaded_bytes": 0,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 2,
+        "pages_loaded": 2,
+        "page_failures": 0,
+        "page_bytes": 2097152
+      },
+      "sprite_quads_expected": 0,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    },
+    {
+      "key": "title",
+      "args": [
+        "--screen",
+        "title"
+      ],
+      "screen": "title",
+      "asset": "WB_Title",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 73,
+      "drawn": 54,
+      "fnv1a64": "0x7F734CF4077266D5",
+      "png_sha256": "817e6978773c023065c74dbb6000b8656c651968d22ebc0bf61e69b6bde08536",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 54,
+        "texture_quads": 12,
+        "solid_quads": 0,
+        "glyph_quads": 119,
+        "text_blocks": 12,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 1,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 5,
+        "transformed_quads": 94,
+        "texture_paths": 6
+      },
+      "texture_paths": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/logo/bacchus_logo_mihon_en",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe"
+      ],
+      "sprite_brush_resources": [],
+      "glass_texture_used": false,
+      "library": {
+        "index_entries": 91,
+        "lookups": 13,
+        "lookup_misses": 0,
+        "uploads": 6,
+        "uploaded_bytes": 4425296,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "sprite_quads_expected": 0,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    },
+    {
+      "key": "settings",
+      "args": [
+        "--screen",
+        "settings"
+      ],
+      "screen": "settings",
+      "asset": "WB_Setting",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 191,
+      "drawn": 130,
+      "fnv1a64": "0x28C644AB426122E3",
+      "png_sha256": "5b24dde4233d364704e47633e8a4865b8c0b33bde58f8e8a78f4228578cc0a01",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 130,
+        "texture_quads": 20,
+        "solid_quads": 8,
+        "glyph_quads": 280,
+        "text_blocks": 44,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 2,
+        "transformed_quads": 0,
+        "texture_paths": 8
+      },
+      "texture_paths": [
+        "textures/ui/common/texture/base_button_hovered",
+        "textures/ui/common/texture/base_button_normal",
+        "textures/ui/common/texture/fam_serif_wait_icon",
+        "textures/ui/common/texture/frame_heading_normal",
+        "textures/ui/common/texture/title03_button_normal",
+        "textures/ui/maingame/runskill/t_maingame_runskillframe",
+        "textures/ui/setting/texture/dialoguebox_sub",
+        "textures/ui/setting/texture/zabuton_normal"
+      ],
+      "sprite_brush_resources": [],
+      "glass_texture_used": false,
+      "library": {
+        "index_entries": 91,
+        "lookups": 21,
+        "lookup_misses": 0,
+        "uploads": 8,
+        "uploaded_bytes": 5745072,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 3,
+        "pages_loaded": 3,
+        "page_failures": 0,
+        "page_bytes": 3145728
+      },
+      "sprite_quads_expected": 0,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    },
+    {
+      "key": "language_select",
+      "args": [
+        "--screen",
+        "WB_LanguageSelect"
+      ],
+      "screen": "WB_LanguageSelect",
+      "asset": "WB_LanguageSelect",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "nodes": 9,
+      "drawn": 9,
+      "fnv1a64": "0xE1F5A13E2474C399",
+      "png_sha256": "4db21ab17fb3fbe6e792c8511317fdaeb353edb995ea6ad5d86bb46cb3201556",
+      "png_bytes": 8296178,
+      "stats": {
+        "visited": 9,
+        "texture_quads": 1,
+        "solid_quads": 1,
+        "glyph_quads": 7,
+        "text_blocks": 1,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": 0,
+        "unresolved_sprite_brushes": 0,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "texture_paths": 1
+      },
+      "texture_paths": [
+        "textures/ui/common/texture/base_button_hovered"
+      ],
+      "sprite_brush_resources": [],
+      "glass_texture_used": false,
+      "library": {
+        "index_entries": 91,
+        "lookups": 1,
+        "lookup_misses": 0,
+        "uploads": 1,
+        "uploaded_bytes": 154160,
+        "read_failures": 0,
+        "decode_failures": 0,
+        "upload_failures": 0
+      },
+      "fonts": {
+        "pages_requested": 1,
+        "pages_loaded": 1,
+        "page_failures": 0,
+        "page_bytes": 1048576
+      },
+      "sprite_quads_expected": 0,
+      "checks": {
+        "sprite_quads_match": true,
+        "sprite_brushes_match": true,
+        "unresolved_sprite_brushes_zero": true,
+        "unresolved_texture_brushes_zero": true,
+        "placeholders_zero": true,
+        "glass_texture_used_iff_sprites": true
+      }
+    }
+  ],
+  "before_after": [
+    {
+      "key": "game_menu",
+      "before_png": "game_menu.png",
+      "after_png": "game_menu.png",
+      "after_fnv1a64": "0x22E2400989336CE0",
+      "before_fnv1a64": "0x4573EC3C5D6158B9",
+      "before_stats": {
+        "visited": 104,
+        "texture_quads": 18,
+        "solid_quads": 3,
+        "glyph_quads": 241,
+        "text_blocks": 28,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 1,
+        "sprite_quads": null,
+        "unresolved_sprite_brushes": null,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 2,
+        "transformed_quads": 4,
+        "texture_paths": 13
+      },
+      "width": 1920,
+      "height": 1080,
+      "changed_pixels": 5935,
+      "changed_bbox": [
+        264,
+        357,
+        335,
+        458
+      ],
+      "changed_y_ranges": [
+        [
+          357,
+          458
+        ]
+      ],
+      "changed_rows": 102
+    },
+    {
+      "key": "game_over",
+      "before_png": "game_over.png",
+      "after_png": "game_over.png",
+      "after_fnv1a64": "0xB5087CD0DCF0DE16",
+      "before_fnv1a64": "0x042751822D44E5AC",
+      "before_stats": {
+        "visited": 29,
+        "texture_quads": 4,
+        "solid_quads": 2,
+        "glyph_quads": 20,
+        "text_blocks": 8,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 0,
+        "sprite_brushes": 2,
+        "sprite_quads": null,
+        "unresolved_sprite_brushes": null,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 2,
+        "transformed_quads": 1,
+        "texture_paths": 4
+      },
+      "width": 1920,
+      "height": 1080,
+      "changed_pixels": 4797,
+      "changed_bbox": [
+        929,
+        320,
+        990,
+        417
+      ],
+      "changed_y_ranges": [
+        [
+          320,
+          417
+        ]
+      ],
+      "changed_rows": 98
+    },
+    {
+      "key": "boot",
+      "before_png": "boot.png",
+      "after_png": "boot.png",
+      "after_fnv1a64": "0x070013A00B8B5937",
+      "before_fnv1a64": "0x070013A00B8B5937",
+      "before_stats": {
+        "visited": 11,
+        "texture_quads": 0,
+        "solid_quads": 2,
+        "glyph_quads": 4,
+        "text_blocks": 1,
+        "placeholders": 0,
+        "unresolved": 0,
+        "video_brushes": 0,
+        "material_brushes": 1,
+        "sprite_brushes": 0,
+        "sprite_quads": null,
+        "unresolved_sprite_brushes": null,
+        "upload_failures": 0,
+        "glyph_page_failures": 0,
+        "text_missing_glyphs": 0,
+        "transformed_nodes": 0,
+        "transformed_quads": 0,
+        "texture_paths": 0
+      },
+      "width": 1920,
+      "height": 1080,
+      "changed_pixels": 0,
+      "changed_bbox": null,
+      "changed_y_ranges": [],
+      "changed_rows": 0
+    }
+  ]
+}

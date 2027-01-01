@@ -4,7 +4,6 @@
 #include <cmath>
 #include <vector>
 
-#include "ui/bitmap_fallback_font.h"
 #include "ui/utf8.h"
 
 namespace dg::ui {
@@ -144,9 +143,6 @@ std::vector<Cluster> build_clusters(const FontStack& stack, GlyphAtlas& atlas,
         if (atom.slot.missing) {
             ++metrics.missing_glyph_count;
         }
-        if (atom.slot.via_bitmap && !atom.is_space) {
-            ++metrics.bitmap_fallback_count;
-        }
         if (atom.slot.overflow) {
             ++metrics.overflow_count;
         }
@@ -227,7 +223,9 @@ LayoutResult build_layout(GlyphAtlas& atlas, const FontStack& stack,
     const float pixel_size = GlyphAtlas::size_from_q4(size_q4);
     const FontMetrics fm = stack.primary_metrics(pixel_size);
     const float line_scale = (style.line_height_scale > 0.0f) ? style.line_height_scale : 1.0f;
-    const float line_height = std::max(1.0f, fm.line_height * line_scale);
+    // No primary face (empty stack): all metrics stay zero and no quads are
+    // emitted. Real faces always report positive line_height.
+    const float line_height = stack.empty() ? 0.0f : std::max(1.0f, fm.line_height * line_scale);
     metrics.line_height = line_height;
     metrics.ascent = fm.ascent;
     metrics.descent = fm.descent;

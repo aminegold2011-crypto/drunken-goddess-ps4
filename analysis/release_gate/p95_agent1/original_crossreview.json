@@ -1,0 +1,151 @@
+{
+ "checks": [
+  {
+   "detail": "size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+   "id": "exe.identity",
+   "status": "PASS"
+  },
+  {
+   "detail": "8/8 real-body sha256 pins match",
+   "id": "exe.real_body_pins",
+   "mismatches": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "5/5 entry16 pins match (CalcVictoryCoinReward/AddCoin path)",
+   "id": "exe.function_entry_bytes",
+   "mismatches": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "VA 0x144de68a8 bytes=c743500a000000 expected=c743500a000000 (mov dword [rbx+0x50],0xa)",
+   "id": "exe.cdo_default_reroll_base",
+   "status": "PASS"
+  },
+  {
+   "detail": "19 cooked assets, 19 dossier entries, 0 issues; rule1/2 multipliers={1: {'gauge_multiplier': 2, 'coin_multiplier': 2, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 2.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 2.0)]}, 2: {'gauge_multiplier': 3, 'coin_multiplier': 3, 'effects': [('BCS_FamSkillAbility_MultiplyGlassAlcohol', 3.0), ('BCS_FamSkillAbility_MultiplyCostCoin', 3.0)]}}",
+   "id": "cooked.fam_skills_vs_dossier",
+   "issues": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "InitialAlcoholMax=14, hard=1.5/0006/2.0, search=4/5, selfdestruct=3, unlocked=2; issues=0",
+   "id": "cooked.main_game_rule_vs_dossier_runtime",
+   "issues": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "levels=5 rounds=111 items=51 combos=30; L1 serialized-absent defaults={'levelIndex': None, 'rerollCostBase': None, 'dossier_reroll_cost_base': 10}; issues=0",
+   "id": "cooked.game_levels_vs_dossier_runtime",
+   "issues": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "actual extracted index=1163b513fc5ee9901db173a59938da6a33a3c2e1502f40f88be867ab3e2e7f56 census=bd61f6a789985ae394990d8a5df366b3668939fcfeb94dc9786d1b0e55690576; stale-pin datasets=0; index stale=False",
+   "id": "data_repro.source_pins",
+   "stale_datasets": [],
+   "stale_values": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "fresh compile rc=0; semantic diffs=0; pin-only diffs=0; missing=0",
+   "id": "data_repro.compile_semantics",
+   "missing": [],
+   "semantic_diffs": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "index.json dataset sha256 entries vs data/gameplay files: 0 mismatch",
+   "id": "data_repro.index_dataset_hashes",
+   "mismatches": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "hook assignments found=0; recovered default calc_victory_coin_reward present=True; hook branch present(read-only)=True",
+   "id": "code.no_synthetic_victory_coin_hook",
+   "matches": [],
+   "status": "PASS"
+  },
+  {
+   "detail": "8/8 recovered call sites present in main_game_session.cpp",
+   "id": "code.session_recovered_wiring",
+   "status": "PASS"
+  },
+  {
+   "counts": {
+    "apply_level_start_key_items": 0,
+    "check_level_advance": 0,
+    "ctx_game_level_index_reads_in_session": 4,
+    "ctx_game_level_index_writes_in_session": 0,
+    "evaluate_advance_condition": 0,
+    "get_fam_rule_change_cost": 0,
+    "pay_fam_rule_change_cost": 0,
+    "preview_rule_change_cost": 0
+   },
+   "detail": "recovered p87/scoring level-advance and rule-change-cost APIs exist but are not called by main_game_session.cpp/src/ps4_app/src/playthrough; ctx.game_level_index writes in session=0 (stays 1, so levels 2-5: reroll base 20-50, Fam skill tables, Fam alcohol max 36-78, level-5 hard modifiers are never reached); rule change accept (T13) never charges PayFamRuleChangeCost; search::check_level_advance is only wired in the separate event_runtime condition provider",
+   "id": "code.level_advance_and_rule_change_cost_wiring",
+   "status": "WARN"
+  },
+  {
+   "detail": "handle_reroll stacks fam_session_spend_cost(MultiplyCostCoin x2/x3) after native GetRerollCost (which only sees difficulty DrinkRerollCostMultiplier + ctx.price_scale, and SessionContext::price_scale is never written from active_fam_rule_id, stays 1.0f). Localized original text SYS_01RUL_01_01/02_01 says 'Coins earned and spent are doubled/tripled', so x2/x3 on reroll spend is text-supported and numerically equal while DrinkRerollCostMultiplier=1.0, but the native writer of priceScale(+0x39c) is not proven, nonexistent scale composition differs by intermediate floor, and other callers of get_reroll_cost/get_fam_rule_change_cost see unscaled costs",
+   "id": "code.reroll_cost_rule_multiplier_layer",
+   "status": "WARN"
+  },
+  {
+   "detail": "legacy fam:: calls in p16 adapters=['FamRuleGauge', 'FamSelectorCombo', 'FamSelectorItem', 'FamSelectorParams', 'FamSelectorResult', 'FamUnlockedDrink', 'RecoveredDrink', 'RecoveredFamSkillEffect', 'RecoveredFamSkillItem', 'RecoveredMainGameRule', 'fam_cost_scaler', 'find_recovered_drink', 'find_recovered_fam_skill_item', 'kFamRuleGaugeDefaultMax', 'recovered_game_levels', 'recovered_main_game_rule', 'select_fam_skill']; live callers of divergent fam_next_reroll_cost/fam_rule_change_cost=none (30 a57 edge divergences remain legacy-API-only; fam_cost_scaler has 0 mismatches)",
+   "id": "code.legacy_fam_divergent_functions_not_live",
+   "live_bad": {},
+   "status": "PASS"
+  },
+  {
+   "detail": "player_alcohol_max=14 (InitialAlcoholMax), fam_alcohol_max=6 (L1R1), game_level_index=1 defaults in main_game_session.h",
+   "id": "code.session_defaults_match_cooked",
+   "status": "PASS"
+  }
+ ],
+ "counts": {
+  "fail": 0,
+  "pass": 14,
+  "total": 16,
+  "warn": 2
+ },
+ "facts": {
+  "fam": {
+   "dossier_sha256": "cd39ced13bc5c26ed248797dcca064a42fcd7532c30b2a8f3abff810648f34e8",
+   "inc_pin_ok": true,
+   "rule_magnitudes": {
+    "1": {
+     "coin_multiplier": 2,
+     "effects": [
+      [
+       "BCS_FamSkillAbility_MultiplyGlassAlcohol",
+       2.0
+      ],
+      [
+       "BCS_FamSkillAbility_MultiplyCostCoin",
+       2.0
+      ]
+     ],
+     "gauge_multiplier": 2
+    },
+    "2": {
+     "coin_multiplier": 3,
+     "effects": [
+      [
+       "BCS_FamSkillAbility_MultiplyGlassAlcohol",
+       3.0
+      ],
+      [
+       "BCS_FamSkillAbility_MultiplyCostCoin",
+       3.0
+      ]
+     ],
+     "gauge_multiplier": 3
+    }
+   }
+  }
+ },
+ "schema": "dgps4.p95.agent1_original_crossreview/1",
+ "tool": "tools/gameplay/p95_agent1_original_crossreview.py",
+ "verdict": "PASS"
+}

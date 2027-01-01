@@ -1,0 +1,5617 @@
+{
+  "schema": "dgps4.ui_runtime_content/1",
+  "generator": "tools/ui/p18_agent8_content_extract.py",
+  "summary": {
+    "setting_items": 16,
+    "settings_rows": 15,
+    "option_rows": 8,
+    "volume_rows": 7,
+    "tabs": 3,
+    "supported_languages": 15,
+    "used_set_keys": 38,
+    "used_lng_keys": 15,
+    "WB_Setting_own_widgets": 44,
+    "WB_Setting_expanded_nodes": 191,
+    "WB_LanguageSelect_own_widgets": 7,
+    "WB_LanguageSelect_expanded_nodes": 9,
+    "choice_button_nodes": 5,
+    "settings_after_append_nodes": 266,
+    "language_select_after_append_nodes": 84,
+    "checks_total": 446,
+    "checks_failed": 0
+  },
+  "inputs": [
+    {
+      "path": "analysis/gameplay/save_schema.json",
+      "bytes": 322113,
+      "sha256": "c1290a611e45746d7d7ff282b86a97dff98400066a211b3bec1f9cc81579cbf7"
+    },
+    {
+      "path": "analysis/ui/inputs/p44/ui_functions.json",
+      "bytes": 1383668,
+      "sha256": "f061c404a26ab496e26808536adf2a9347fe70eaefba4e8fb62194d4db53c1d5"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json",
+      "bytes": 12439,
+      "sha256": "e29e34ec6ef72df41fed38954a5a9610e290931731f2da71e6e5229768b1a406"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_Frame.json",
+      "bytes": 28572,
+      "sha256": "71638e70978a6c709c04d763c7fdefae6016d5b5652eb295f765afd46b0c96c4"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.json",
+      "bytes": 51640,
+      "sha256": "ef95ff62d602cfdc1422d359ef0a91533ff6ba2a481982a02426522c69651adc"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+      "bytes": 81331,
+      "sha256": "569cd6d9cd49346cf3e6c2caa0bf6bfd9572c537f240f37dbf393b4d13f17b7b"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.json",
+      "bytes": 22089,
+      "sha256": "7fb07d8bdecbdd108ad0aec4548a2f0eed88c98ae64d8b8f31b4c9acd95f5d8b"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json",
+      "bytes": 24213,
+      "sha256": "a601039e3efde4a056597e2e2c2d8b5a1fd7cd362e49de569bd56974cd860cdc"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json",
+      "bytes": 14906,
+      "sha256": "4a14deead981f60e37c61d71e358100eafbe28a2c26f59f7a77b2b723527eb0e"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json",
+      "bytes": 33581,
+      "sha256": "e8793d79848b87f2bc9bf6b53285293e5f15e30dd92c2d5c6f51f178f808c94e"
+    },
+    {
+      "path": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json",
+      "bytes": 23415,
+      "sha256": "6630df702de7c0ec46da20d277355874ea57c3422a25900480d0464e32997606"
+    },
+    {
+      "path": "analysis/ui/recovered_ui_flow.json",
+      "bytes": 1039056,
+      "sha256": "ad9441479075dc23849226b34ac0243b330202e4ef3e2f700c16e2178e094e5b"
+    },
+    {
+      "path": "analysis/ui/runtime/ui_layouts_bundle.json",
+      "bytes": 3329236,
+      "sha256": "8b4fbe7166f4af1d19d0bb972434decd900ebac0e60d33c4d125eaa958e5bf0f"
+    },
+    {
+      "path": "data/localization/localization.json",
+      "bytes": 1489004,
+      "sha256": "ce6fbc26cec84b8ef32354f1510d23ee1ea0721ac9ffd322e95cd1050abfd854"
+    }
+  ],
+  "layouts": {
+    "WB_Setting": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting.json",
+      "class": "WB_Setting_C",
+      "own_widgets": 44,
+      "expanded_nodes": 191,
+      "texts": 27,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 94,
+        "widgets": 44,
+        "widgets_reachable": 44,
+        "slot_exports": 43,
+        "widget_slots": 43,
+        "texts": 27,
+        "animations": 0,
+        "asset_refs": 10,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "Root",
+      "embedded_instances": [
+        {
+          "widget_path": "Root/PanelOverlay/Content/WB_MainGame_DialogueText",
+          "class": "WB_MainGame_DialogueText_C",
+          "layout_asset": "WB_MainGame_DialogueText",
+          "added_nodes": 14
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic",
+          "class": "WB_Setting_TabButton_C",
+          "layout_asset": "WB_Setting_TabButton",
+          "added_nodes": 4
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound",
+          "class": "WB_Setting_TabButton_C",
+          "layout_asset": "WB_Setting_TabButton",
+          "added_nodes": 4
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage",
+          "class": "WB_Setting_TabButton_C",
+          "layout_asset": "WB_Setting_TabButton",
+          "added_nodes": 4
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton",
+          "class": "WB_UINavButton_Text_C",
+          "layout_asset": "WB_UINavButton_Text",
+          "added_nodes": 2
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout",
+          "class": "WB_Setting_OptionRow_C",
+          "layout_asset": "WB_Setting_OptionRow",
+          "added_nodes": 5
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice",
+          "class": "WB_Setting_VolumeRow_C",
+          "layout_asset": "WB_Setting_VolumeRow",
+          "added_nodes": 10
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/FooterOverlay/DecideButton",
+          "class": "WB_UINavButton_Text_C",
+          "layout_asset": "WB_UINavButton_Text",
+          "added_nodes": 2
+        },
+        {
+          "widget_path": "Root/PanelOverlay/Content/FooterOverlay/BackButton",
+          "class": "WB_UINavButton_Text_C",
+          "layout_asset": "WB_UINavButton_Text",
+          "added_nodes": 2
+        },
+        {
+          "widget_path": "Root/PanelOverlay/WB_Common_Frame",
+          "class": "WB_Common_Frame_C",
+          "layout_asset": "WB_Common_Frame",
+          "added_nodes": 5
+        }
+      ]
+    },
+    "WB_LanguageSelect": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Boot/WB_LanguageSelect.json",
+      "class": "WB_LanguageSelect_C",
+      "own_widgets": 7,
+      "expanded_nodes": 9,
+      "texts": 1,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 16,
+        "widgets": 7,
+        "widgets_reachable": 7,
+        "slot_exports": 6,
+        "widget_slots": 6,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 4,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "Root",
+      "embedded_instances": [
+        {
+          "widget_path": "Root/Content/DecideButton",
+          "class": "WB_UINavButton_Text_C",
+          "layout_asset": "WB_UINavButton_Text",
+          "added_nodes": 2
+        }
+      ]
+    },
+    "WB_Setting_ChoiceButtonLang": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.json",
+      "class": "WB_Setting_ChoiceButtonLang_C",
+      "own_widgets": 5,
+      "expanded_nodes": 5,
+      "texts": 1,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 12,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 1,
+        "animations": 0,
+        "asset_refs": 7,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "SizeBox_Root"
+    },
+    "WB_Setting_TabButton": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_TabButton.json",
+      "class": "WB_Setting_TabButton_C",
+      "own_widgets": 5,
+      "expanded_nodes": 5,
+      "texts": 2,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 14,
+        "widgets": 5,
+        "widgets_reachable": 5,
+        "slot_exports": 4,
+        "widget_slots": 4,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 6,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "SizeBox_Root"
+    },
+    "WB_Setting_OptionRow": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_OptionRow.json",
+      "class": "WB_Setting_OptionRow_C",
+      "own_widgets": 6,
+      "expanded_nodes": 6,
+      "texts": 3,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 14,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 3,
+        "animations": 0,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "SizeBox_Root"
+    },
+    "WB_Setting_VolumeRow": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Setting/WB_Setting_VolumeRow.json",
+      "class": "WB_Setting_VolumeRow_C",
+      "own_widgets": 11,
+      "expanded_nodes": 11,
+      "texts": 4,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 26,
+        "widgets": 11,
+        "widgets_reachable": 11,
+        "slot_exports": 10,
+        "widget_slots": 10,
+        "texts": 4,
+        "animations": 0,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "SizeBox_Root"
+    },
+    "WB_UINavButton_Text": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/UINav/WB_UINavButton_Text.json",
+      "class": "WB_UINavButton_Text_C",
+      "own_widgets": 3,
+      "expanded_nodes": 3,
+      "texts": 2,
+      "animations": 0,
+      "reported_counts": {
+        "exports": 11,
+        "widgets": 3,
+        "widgets_reachable": 3,
+        "slot_exports": 2,
+        "widget_slots": 2,
+        "texts": 2,
+        "animations": 0,
+        "asset_refs": 9,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "SizeBox_0"
+    },
+    "WB_Common_Frame": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/Common/WB_Common_Frame.json",
+      "class": "WB_Common_Frame_C",
+      "own_widgets": 6,
+      "expanded_nodes": 6,
+      "texts": 0,
+      "animations": 2,
+      "reported_counts": {
+        "exports": 42,
+        "widgets": 6,
+        "widgets_reachable": 6,
+        "slot_exports": 5,
+        "widget_slots": 5,
+        "texts": 0,
+        "animations": 2,
+        "asset_refs": 5,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "Overlay_0"
+    },
+    "WB_MainGame_DialogueText": {
+      "layout_file": "analysis/ui/layouts/widgets/Bacchus/Art/UI/MainGame/WB_MainGame_DialogueText.json",
+      "class": "WB_MainGame_DialogueText_C",
+      "own_widgets": 15,
+      "expanded_nodes": 15,
+      "texts": 3,
+      "animations": 3,
+      "reported_counts": {
+        "exports": 70,
+        "widgets": 15,
+        "widgets_reachable": 15,
+        "slot_exports": 14,
+        "widget_slots": 14,
+        "texts": 3,
+        "animations": 3,
+        "asset_refs": 3,
+        "unresolved_refs": 0,
+        "issues": 0
+      },
+      "root_widget": "Overlay_0"
+    }
+  },
+  "tabs": [
+    {
+      "index": 0,
+      "name": "TabBasic",
+      "page": "PageBasic",
+      "page_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic",
+      "tab_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic",
+      "label_key": "SYS_05BTN_SET_010",
+      "label_en": "General Settings",
+      "description_key": "SYS_05BTN_SET_020",
+      "description_en": "Change general settings.",
+      "label_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/Label",
+      "selected_image_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SelectedImage",
+      "description_path": "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText"
+    },
+    {
+      "index": 1,
+      "name": "TabSound",
+      "page": "PageSound",
+      "page_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound",
+      "tab_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound",
+      "label_key": "SYS_05BTN_SET_011",
+      "label_en": "Sound Settings",
+      "description_key": "SYS_05BTN_SET_021",
+      "description_en": "Change sound settings.",
+      "label_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/Label",
+      "selected_image_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/SelectedImage",
+      "description_path": "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText"
+    },
+    {
+      "index": 2,
+      "name": "TabLanguage",
+      "page": "PageLanguage",
+      "page_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage",
+      "tab_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage",
+      "label_key": "SYS_05BTN_SET_012",
+      "label_en": "Language Settings",
+      "description_key": "SYS_05BTN_SET_022",
+      "description_en": "Change language settings.",
+      "label_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/Label",
+      "selected_image_path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/SelectedImage",
+      "description_path": "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText"
+    }
+  ],
+  "setting_items": [
+    {
+      "index": 0,
+      "name": "Quality",
+      "enum_name": "Quality",
+      "row_kind": "option",
+      "value_mode": "option_texts",
+      "tab": 0,
+      "row_name": "Row_Quality",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicLeft",
+      "item_property": null,
+      "item_inference": "enum_default_zero",
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_030",
+      "label_en": "Graphics Quality",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "quality",
+        "count_source": "runtime source_object+0x40; state.quality_level_count default 3",
+        "three_keys": [
+          {
+            "key": "SYS_05BTN_SET_075",
+            "en": "LOW"
+          },
+          {
+            "key": "SYS_05BTN_SET_076",
+            "en": "MEDIUM"
+          },
+          {
+            "key": "SYS_05BTN_SET_077",
+            "en": "HIGH"
+          }
+        ],
+        "fallback_format": "LEVEL %d",
+        "fallback_values": "1..count when count != 3 and count > 0"
+      }
+    },
+    {
+      "index": 1,
+      "name": "WindowMode",
+      "enum_name": "WindowMode",
+      "row_kind": "option",
+      "value_mode": "option_texts",
+      "tab": 0,
+      "row_name": "Row_WindowMode",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicLeft",
+      "item_property": "EBCS_SettingItem::WindowMode",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_031",
+      "label_en": "Display Settings",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "static_keys",
+        "entries": [
+          {
+            "key": "SYS_05BTN_SET_078",
+            "en": "WINDOWED"
+          },
+          {
+            "key": "SYS_05BTN_SET_079",
+            "en": "FULLSCREEN"
+          },
+          {
+            "key": "SYS_05BTN_SET_080",
+            "en": "BORDERLESS"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "name": "Resolution",
+      "enum_name": "Resolution",
+      "row_kind": "option",
+      "value_mode": "resolution_texts",
+      "tab": 0,
+      "row_name": "Row_Resolution",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicLeft",
+      "item_property": "EBCS_SettingItem::Resolution",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_032",
+      "label_en": "Resolution",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "runtime_resolution_pairs",
+        "format": "%d×%d",
+        "multiplication_sign_codepoint": "U+00D7",
+        "pair_arrays": [
+          "this+0x110",
+          "this+0x120"
+        ],
+        "selector": "this+0xd0 == 2 selects this+0x120, else this+0x110",
+        "elements": "int32 width/height pairs supplied by the caller"
+      }
+    },
+    {
+      "index": 3,
+      "name": "FrameRate",
+      "enum_name": "FrameRate",
+      "row_kind": "option",
+      "value_mode": "option_texts",
+      "tab": 0,
+      "row_name": "Row_FrameRate",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicLeft",
+      "item_property": "EBCS_SettingItem::FrameRate",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_033",
+      "label_en": "Frame Rate",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "static_keys",
+        "entries": [
+          {
+            "key": "SYS_05BTN_SET_081",
+            "en": "30FPS"
+          },
+          {
+            "key": "SYS_05BTN_SET_082",
+            "en": "60FPS"
+          },
+          {
+            "key": "SYS_05BTN_SET_083",
+            "en": "V-Sync"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "name": "TextSpeed",
+      "enum_name": "TextSpeed",
+      "row_kind": "option",
+      "value_mode": "option_texts",
+      "tab": 0,
+      "row_name": "Row_TextSpeed",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicLeft",
+      "item_property": "EBCS_SettingItem::TextSpeed",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_034",
+      "label_en": "Text Speed",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "static_keys",
+        "entries": [
+          {
+            "key": "SYS_05BTN_SET_084",
+            "en": "Slow"
+          },
+          {
+            "key": "SYS_05BTN_SET_085",
+            "en": "Normal"
+          },
+          {
+            "key": "SYS_05BTN_SET_086",
+            "en": "Fast"
+          },
+          {
+            "key": "SYS_05BTN_SET_087",
+            "en": "MAX"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "name": "VolumeMaster",
+      "enum_name": "VolumeMaster",
+      "row_kind": "volume",
+      "value_mode": "numeric_plain",
+      "tab": 1,
+      "row_name": "Row_VolumeMaster",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageSound",
+      "row_column": "ColSoundLeft",
+      "item_property": null,
+      "item_inference": "volume_row_default",
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_040",
+      "label_en": "Master Volume",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/Slider",
+      "extracted_row_range": null,
+      "range": {
+        "source": "native_constant",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    },
+    {
+      "index": 6,
+      "name": "VolumeBGM",
+      "enum_name": "VolumeBGM",
+      "row_kind": "volume",
+      "value_mode": "numeric_plain",
+      "tab": 1,
+      "row_name": "Row_VolumeBGM",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageSound",
+      "row_column": "ColSoundLeft",
+      "item_property": "EBCS_SettingItem::VolumeBGM",
+      "item_inference": null,
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_041",
+      "label_en": "Music",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/Slider",
+      "extracted_row_range": null,
+      "range": {
+        "source": "native_constant",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    },
+    {
+      "index": 7,
+      "name": "VolumeSE",
+      "enum_name": "VolumeSE",
+      "row_kind": "volume",
+      "value_mode": "numeric_plain",
+      "tab": 1,
+      "row_name": "Row_VolumeSE",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageSound",
+      "row_column": "ColSoundRight",
+      "item_property": "EBCS_SettingItem::VolumeSE",
+      "item_inference": null,
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_042",
+      "label_en": "Sound Effects",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/Slider",
+      "extracted_row_range": null,
+      "range": {
+        "source": "native_constant",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    },
+    {
+      "index": 8,
+      "name": "VolumeVoice",
+      "enum_name": "VolumeVoice",
+      "row_kind": "volume",
+      "value_mode": "numeric_plain",
+      "tab": 1,
+      "row_name": "Row_VolumeVoice",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageSound",
+      "row_column": "ColSoundRight",
+      "item_property": "EBCS_SettingItem::VolumeVoice",
+      "item_inference": null,
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_043",
+      "label_en": "Voice",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/Slider",
+      "extracted_row_range": null,
+      "range": {
+        "source": "native_constant",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    },
+    {
+      "index": 9,
+      "name": "Language",
+      "enum_name": "Language",
+      "row_kind": "none",
+      "value_mode": "language_texts",
+      "tab": 2
+    },
+    {
+      "index": 10,
+      "name": "LookSensitivity",
+      "enum_name": "LookSensitivity",
+      "row_kind": "volume",
+      "value_mode": "numeric_plain",
+      "tab": 0,
+      "row_name": "Row_LookSensitivity",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicRight",
+      "item_property": "EBCS_SettingItem::LookSensitivity",
+      "item_inference": null,
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_035",
+      "label_en": "Camera Sensitivity",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/Slider",
+      "extracted_row_range": {
+        "MinValue": 10.0,
+        "MaxValue": null,
+        "Interval": 10.0
+      },
+      "range": {
+        "source": "native_constant",
+        "min": 10,
+        "max": 100,
+        "step": 10
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    },
+    {
+      "index": 11,
+      "name": "LookInvert",
+      "enum_name": "LookInvert",
+      "row_kind": "option",
+      "value_mode": "option_texts",
+      "tab": 0,
+      "row_name": "Row_LookInvert",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicRight",
+      "item_property": "EBCS_SettingItem::LookInvert",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_036",
+      "label_en": "Invert Camera",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "static_keys",
+        "entries": [
+          {
+            "key": "SYS_05BTN_SET_038",
+            "en": "Off"
+          },
+          {
+            "key": "SYS_05BTN_SET_037",
+            "en": "On"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "name": "KeyboardLayout",
+      "enum_name": "KeyboardLayout",
+      "row_kind": "option",
+      "value_mode": "keyboard_layouts",
+      "tab": 0,
+      "row_name": "Row_KeyboardLayout",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicRight",
+      "item_property": "EBCS_SettingItem::KeyboardLayout",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_070",
+      "label_en": "Keyboard",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "keyboard_layouts",
+        "enum_order": [
+          "QWERTY",
+          "COLEMAK",
+          "DVORAK",
+          "ZQSD",
+          "AZERTY"
+        ],
+        "runtime_source": "source_object+0x128 (0x58-byte entries)",
+        "fallback_entries": [
+          {
+            "key": "SYS_05BTN_SET_071",
+            "en": "QWERTY",
+            "literal": null
+          },
+          {
+            "key": "SYS_05BTN_SET_072",
+            "en": "COLEMAK",
+            "literal": null
+          },
+          {
+            "key": "SYS_05BTN_SET_073",
+            "en": "DVORAK",
+            "literal": null
+          },
+          {
+            "key": null,
+            "literal": "ZQSD"
+          },
+          {
+            "key": "SYS_05BTN_SET_074",
+            "en": "AZERTY",
+            "literal": null
+          }
+        ],
+        "fallback_note": "ZQSD has no distinct localization key; the fallback uses the literal ZQSD between DVORAK (073) and AZERTY (074)."
+      }
+    },
+    {
+      "index": 13,
+      "name": "SpecialScreenEffect",
+      "enum_name": "SpecialScreenEffect",
+      "row_kind": "option",
+      "value_mode": "option_texts",
+      "tab": 0,
+      "row_name": "Row_SpecialScreenEffect",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect",
+      "row_class": "WB_Setting_OptionRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicLeft",
+      "item_property": "EBCS_SettingItem::SpecialScreenEffect",
+      "item_inference": null,
+      "label_property": "ComponentText",
+      "label_key": "SYS_05BTN_SET_ADD_000",
+      "label_en": "Special Effects",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect/NavButton/HBox/NavText",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect/NavButton/HBox/ValueText",
+      "slider_path": null,
+      "extracted_row_range": null,
+      "options": {
+        "kind": "static_keys",
+        "entries": [
+          {
+            "key": "SYS_05BTN_SET_038",
+            "en": "Off"
+          },
+          {
+            "key": "SYS_05BTN_SET_037",
+            "en": "On"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "name": "SearchFieldOfView",
+      "enum_name": "SearchFieldOfView",
+      "row_kind": "volume",
+      "value_mode": "numeric_plain",
+      "tab": 0,
+      "row_name": "Row_SearchFieldOfView",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicRight",
+      "item_property": "EBCS_SettingItem::SearchFieldOfView",
+      "item_inference": null,
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_ADD_010",
+      "label_en": "Exploration FOV",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/Slider",
+      "extracted_row_range": {
+        "MinValue": 70.0,
+        "MaxValue": 110.0,
+        "Interval": null
+      },
+      "range": {
+        "source": "extracted_row_default",
+        "min": 70,
+        "max": 110,
+        "step": null
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    },
+    {
+      "index": 15,
+      "name": "SearchMoveSpeed",
+      "enum_name": "SearchMoveSpeed",
+      "row_kind": "volume",
+      "value_mode": "numeric_percent",
+      "tab": 0,
+      "row_name": "Row_SearchMoveSpeed",
+      "row_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed",
+      "row_class": "WB_Setting_VolumeRow_C",
+      "row_page": "PageBasic",
+      "row_column": "ColBasicRight",
+      "item_property": "EBCS_SettingItem::SearchMoveSpeed",
+      "item_inference": null,
+      "label_property": "LabelText",
+      "label_key": "SYS_05BTN_SET_ADD_020",
+      "label_en": "Movement Speed",
+      "label_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/Label",
+      "value_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/NavText",
+      "slider_path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/Slider",
+      "extracted_row_range": {
+        "MinValue": 50.0,
+        "MaxValue": 130.0,
+        "Interval": 10.0
+      },
+      "range": {
+        "source": "extracted_row_default",
+        "min": 50,
+        "max": 130,
+        "step": 10
+      },
+      "options": {
+        "kind": "none",
+        "note": "GetOptionTexts returns empty; numeric value text"
+      }
+    }
+  ],
+  "settings_global_keys": {
+    "heading_key": "SYS_05BTN_SET_000",
+    "decide_key": "SYS_05BTN_SET_051",
+    "back_key": "SYS_05BTN_SET_052",
+    "default_button_key": "SYS_05BTN_SET_050"
+  },
+  "setting_default_texts": {
+    "description_default_key": "SYS_05BTN_SET_020"
+  },
+  "languages": [
+    {
+      "index": 0,
+      "culture_name": "en",
+      "localization_code": "en",
+      "steam_language": "english",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_000",
+      "display_name": "English",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 533,
+      "child_name": "Lang_000",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_000",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_000"
+    },
+    {
+      "index": 1,
+      "culture_name": "ja",
+      "localization_code": "ja",
+      "steam_language": "japanese",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_010",
+      "display_name": "日本語",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 534,
+      "child_name": "Lang_010",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_010",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_010"
+    },
+    {
+      "index": 2,
+      "culture_name": "zh-Hans",
+      "localization_code": "zh-hans",
+      "steam_language": "schinese",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_020",
+      "display_name": "简体中文",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 535,
+      "child_name": "Lang_020",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_020",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_020"
+    },
+    {
+      "index": 3,
+      "culture_name": "zh-Hant",
+      "localization_code": "zh-hant",
+      "steam_language": "tchinese",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_030",
+      "display_name": "繁體中文",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 536,
+      "child_name": "Lang_030",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_030",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_030"
+    },
+    {
+      "index": 4,
+      "culture_name": "ko",
+      "localization_code": "ko",
+      "steam_language": "koreana",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_040",
+      "display_name": "한국어",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 537,
+      "child_name": "Lang_040",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_040",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_040"
+    },
+    {
+      "index": 5,
+      "culture_name": "ru",
+      "localization_code": "ru",
+      "steam_language": "russian",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_050",
+      "display_name": "Русский",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 538,
+      "child_name": "Lang_050",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_050",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_050"
+    },
+    {
+      "index": 6,
+      "culture_name": "fr",
+      "localization_code": "fr",
+      "steam_language": "french",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_060",
+      "display_name": "Français",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 539,
+      "child_name": "Lang_060",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_060",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_060"
+    },
+    {
+      "index": 7,
+      "culture_name": "de",
+      "localization_code": "de",
+      "steam_language": "german",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_070",
+      "display_name": "Deutsch",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 540,
+      "child_name": "Lang_070",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_070",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_070"
+    },
+    {
+      "index": 8,
+      "culture_name": "es-ES",
+      "localization_code": "es",
+      "steam_language": "spanish",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_080",
+      "display_name": "Español (España)",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 541,
+      "child_name": "Lang_080",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_080",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_080"
+    },
+    {
+      "index": 9,
+      "culture_name": "es-419",
+      "localization_code": "es-419",
+      "steam_language": "latam",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_090",
+      "display_name": "Español (Latinoamérica)",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 542,
+      "child_name": "Lang_090",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_090",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_090"
+    },
+    {
+      "index": 10,
+      "culture_name": "it",
+      "localization_code": "it",
+      "steam_language": "italian",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_100",
+      "display_name": "Italiano",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 543,
+      "child_name": "Lang_100",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_100",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_100"
+    },
+    {
+      "index": 11,
+      "culture_name": "pt-BR",
+      "localization_code": "pt-br",
+      "steam_language": "brazilian,portuguese",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_110",
+      "display_name": "Português (Brasil)",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 544,
+      "child_name": "Lang_110",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_110",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_110"
+    },
+    {
+      "index": 12,
+      "culture_name": "pl",
+      "localization_code": "pl",
+      "steam_language": "polish",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_120",
+      "display_name": "Polski",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 545,
+      "child_name": "Lang_120",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_120",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_120"
+    },
+    {
+      "index": 13,
+      "culture_name": "tr",
+      "localization_code": "tr",
+      "steam_language": "turkish",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_130",
+      "display_name": "Türkçe",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 546,
+      "child_name": "Lang_130",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_130",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_130"
+    },
+    {
+      "index": 14,
+      "culture_name": "th",
+      "localization_code": "th",
+      "steam_language": "thai",
+      "display_table": "DA_LocalizeTextData_UI",
+      "display_key": "SYS_05BTN_LNG_140",
+      "display_name": "ไทย",
+      "display_name_same_in_all_15_locales": true,
+      "config_line": 547,
+      "child_name": "Lang_140",
+      "settings_button_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel/Lang_140",
+      "language_select_button_path": "Root/Content/LanguageSizeBox/LanguageButtonBox/Lang_140"
+    }
+  ],
+  "layout_targets": [
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher",
+      "role": "switcher",
+      "expected_class": "WidgetSwitcher",
+      "actual_class": "WidgetSwitcher",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText",
+      "role": "description",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/WB_Common_Frame/HeadingRoot/HeadingTextBlock",
+      "role": "heading",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/FooterOverlay/DecideButton/NavButton/NavText",
+      "role": "decide_text",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/FooterOverlay/BackButton/NavButton/NavText",
+      "role": "back_text",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel",
+      "role": "language_panel",
+      "expected_class": "UniformGridPanel",
+      "actual_class": "UniformGridPanel",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic",
+      "role": "tab.TabBasic.root",
+      "expected_class": "WB_Setting_TabButton_C",
+      "actual_class": "WB_Setting_TabButton_C",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/Label",
+      "role": "tab.TabBasic.label",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SelectedImage",
+      "role": "tab.TabBasic.selected_image",
+      "expected_class": "Image",
+      "actual_class": "Image",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SectionButton",
+      "role": "tab.TabBasic.section_button",
+      "expected_class": "Button",
+      "actual_class": "Button",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic",
+      "role": "page.PageBasic",
+      "expected_class": null,
+      "actual_class": "HorizontalBox",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound",
+      "role": "tab.TabSound.root",
+      "expected_class": "WB_Setting_TabButton_C",
+      "actual_class": "WB_Setting_TabButton_C",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/Label",
+      "role": "tab.TabSound.label",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/SelectedImage",
+      "role": "tab.TabSound.selected_image",
+      "expected_class": "Image",
+      "actual_class": "Image",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/SectionButton",
+      "role": "tab.TabSound.section_button",
+      "expected_class": "Button",
+      "actual_class": "Button",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound",
+      "role": "page.PageSound",
+      "expected_class": null,
+      "actual_class": "HorizontalBox",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage",
+      "role": "tab.TabLanguage.root",
+      "expected_class": "WB_Setting_TabButton_C",
+      "actual_class": "WB_Setting_TabButton_C",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/Label",
+      "role": "tab.TabLanguage.label",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/SelectedImage",
+      "role": "tab.TabLanguage.selected_image",
+      "expected_class": "Image",
+      "actual_class": "Image",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/SectionButton",
+      "role": "tab.TabLanguage.section_button",
+      "expected_class": "Button",
+      "actual_class": "Button",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage",
+      "role": "page.PageLanguage",
+      "expected_class": null,
+      "actual_class": "Overlay",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality/NavButton/HBox/NavText",
+      "role": "row.Row_Quality.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality/NavButton/HBox/ValueText",
+      "role": "row.Row_Quality.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode/NavButton/HBox/NavText",
+      "role": "row.Row_WindowMode.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode/NavButton/HBox/ValueText",
+      "role": "row.Row_WindowMode.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution/NavButton/HBox/NavText",
+      "role": "row.Row_Resolution.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution/NavButton/HBox/ValueText",
+      "role": "row.Row_Resolution.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate/NavButton/HBox/NavText",
+      "role": "row.Row_FrameRate.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate/NavButton/HBox/ValueText",
+      "role": "row.Row_FrameRate.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed/NavButton/HBox/NavText",
+      "role": "row.Row_TextSpeed.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed/NavButton/HBox/ValueText",
+      "role": "row.Row_TextSpeed.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/Label",
+      "role": "row.Row_VolumeMaster.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/NavText",
+      "role": "row.Row_VolumeMaster.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/Slider",
+      "role": "row.Row_VolumeMaster.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/Label",
+      "role": "row.Row_VolumeBGM.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/NavText",
+      "role": "row.Row_VolumeBGM.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/Slider",
+      "role": "row.Row_VolumeBGM.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/Label",
+      "role": "row.Row_VolumeSE.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/NavText",
+      "role": "row.Row_VolumeSE.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/Slider",
+      "role": "row.Row_VolumeSE.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/Label",
+      "role": "row.Row_VolumeVoice.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/NavText",
+      "role": "row.Row_VolumeVoice.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/Slider",
+      "role": "row.Row_VolumeVoice.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/Label",
+      "role": "row.Row_LookSensitivity.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/NavText",
+      "role": "row.Row_LookSensitivity.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/Slider",
+      "role": "row.Row_LookSensitivity.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert/NavButton/HBox/NavText",
+      "role": "row.Row_LookInvert.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert/NavButton/HBox/ValueText",
+      "role": "row.Row_LookInvert.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout/NavButton/HBox/NavText",
+      "role": "row.Row_KeyboardLayout.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout/NavButton/HBox/ValueText",
+      "role": "row.Row_KeyboardLayout.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect/NavButton/HBox/NavText",
+      "role": "row.Row_SpecialScreenEffect.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect/NavButton/HBox/ValueText",
+      "role": "row.Row_SpecialScreenEffect.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/Label",
+      "role": "row.Row_SearchFieldOfView.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/NavText",
+      "role": "row.Row_SearchFieldOfView.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/Slider",
+      "role": "row.Row_SearchFieldOfView.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/Label",
+      "role": "row.Row_SearchMoveSpeed.label",
+      "expected_class": "BCS_FitTextBlock",
+      "actual_class": "BCS_FitTextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/NavText",
+      "role": "row.Row_SearchMoveSpeed.value",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting",
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/Slider",
+      "role": "row.Row_SearchMoveSpeed.slider",
+      "expected_class": "Slider",
+      "actual_class": "Slider",
+      "found": true
+    },
+    {
+      "scope": "WB_LanguageSelect",
+      "path": "Root/Content/LanguageSizeBox/LanguageButtonBox",
+      "role": "language_button_box",
+      "expected_class": "UniformGridPanel",
+      "actual_class": "UniformGridPanel",
+      "found": true
+    },
+    {
+      "scope": "WB_LanguageSelect",
+      "path": "Root/Content/DecideButton/NavButton/NavText",
+      "role": "decide_text",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting_ChoiceButtonLang",
+      "path": "SizeBox_Root/Overlay_Root/SelectedImage",
+      "role": "relative.selected_image",
+      "expected_class": "Image",
+      "actual_class": "Image",
+      "found": true
+    },
+    {
+      "scope": "WB_Setting_ChoiceButtonLang",
+      "path": "SizeBox_Root/Overlay_Root/NavButton/NavText",
+      "role": "relative.nav_text",
+      "expected_class": "TextBlock",
+      "actual_class": "TextBlock",
+      "found": true
+    }
+  ],
+  "layout_geometry": {
+    "WB_Setting.LanguageButtonPanel": {
+      "panel_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel",
+      "panel_class": "UniformGridPanel",
+      "parent_path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0",
+      "parent_size_override": {
+        "width": 1500.0,
+        "height": 350.0
+      },
+      "slot_padding": {
+        "Left": 10.0,
+        "Top": 10.0,
+        "Right": 10.0,
+        "Bottom": 10.0
+      },
+      "layout_child_count": 0,
+      "appended_button_count": 15,
+      "grid_columns": 4,
+      "grid_rows": 4,
+      "row_occupancy": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "cell_formula": "cell_w = panel_w / 4, cell_h = panel_h / 4",
+      "button_rect_formula": "x = panel.x + (i % 4) * cell_w + 10, y = panel.y + (i / 4) * cell_h + 10, w = cell_w - 20, h = cell_h - 20 (verified by test_ui_runtime_content.cpp)"
+    },
+    "WB_LanguageSelect.LanguageButtonBox": {
+      "panel_path": "Root/Content/LanguageSizeBox/LanguageButtonBox",
+      "panel_class": "UniformGridPanel",
+      "parent_path": "Root/Content/LanguageSizeBox",
+      "parent_size_override": {
+        "width": 1500.0,
+        "height": 350.0
+      },
+      "slot_padding": {
+        "Left": 10.0,
+        "Top": 10.0,
+        "Right": 10.0,
+        "Bottom": 10.0
+      },
+      "layout_child_count": 0,
+      "appended_button_count": 15,
+      "grid_columns": 4,
+      "grid_rows": 4,
+      "row_occupancy": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "cell_formula": "cell_w = panel_w / 4, cell_h = panel_h / 4",
+      "button_rect_formula": "x = panel.x + (i % 4) * cell_w + 10, y = panel.y + (i / 4) * cell_h + 10, w = cell_w - 20, h = cell_h - 20 (verified by test_ui_runtime_content.cpp)"
+    },
+    "WB_Setting.ChoiceButtonLang": {
+      "root": "SizeBox_Root",
+      "root_width_override": 300.0,
+      "root_height_override": 56.0,
+      "root_min_desired_width": 300.0,
+      "selected_image_default_visibility": "ESlateVisibility::Collapsed",
+      "selected_image_brush_texture": "Base_Button_Hovered_",
+      "relative_nav_text_path": "Overlay_Root/NavButton/NavText",
+      "relative_selected_image_path": "Overlay_Root/SelectedImage",
+      "appended_named_child_prefix": "Lang_"
+    },
+    "WB_Setting.ContentSlotPadding": {
+      "left": 130.0,
+      "top": 150.0,
+      "right": 130.0,
+      "bottom": 150.0
+    }
+  },
+  "localization_coverage": {
+    "supported_locales": 15,
+    "used_set_keys": 38,
+    "used_lng_keys": 15,
+    "used_set_keys_direct_in_all_15_locales": 38,
+    "used_set_keys_with_locale_fallback": [],
+    "used_lng_keys_direct_in_all_15_locales": 15,
+    "used_lng_keys_with_locale_fallback": []
+  },
+  "native_functions": {
+    "source": "analysis/ui/inputs/p44/ui_functions.json",
+    "classes": {
+      "BCS_ViewModel_Setting": [
+        {
+          "name": "BeginEdit",
+          "analyzed_va": "0x144e951e0",
+          "analyzed_size": 356,
+          "curated_disassembly": false,
+          "instruction_count": 74,
+          "direct_call_targets": [
+            "0x144dbdc30",
+            "0x14141a2a0",
+            "0x141502df0",
+            "0x141505fd0",
+            "0x144e95350",
+            "0x144e97810",
+            "0x142302eb0"
+          ],
+          "named_calls": [
+            "BCS_GameUserSettings::GetBacchusUserSettings"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x80",
+            "+0x78",
+            "+0x28",
+            "+0x88",
+            "+0x10",
+            "+0x98",
+            "+0x20",
+            "+0xa8",
+            "+0x30",
+            "+0xb8",
+            "+0x40",
+            "+0xc8",
+            "+0xcc",
+            "+0xdc",
+            "+0xec",
+            "+0xfc"
+          ]
+        },
+        {
+          "name": "Commit",
+          "analyzed_va": "0x144e95880",
+          "analyzed_size": 7,
+          "curated_disassembly": true,
+          "instruction_count": 2,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": []
+        },
+        {
+          "name": "Discard",
+          "analyzed_va": "0x144e95d20",
+          "analyzed_size": 185,
+          "curated_disassembly": true,
+          "instruction_count": 38,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x142302eb0"
+          ],
+          "named_calls": [
+            "BCS_UserSettingsSubsystem::ApplySoundVolumes"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x80",
+            "+0xbc",
+            "+0xc8",
+            "+0x28",
+            "+0x88",
+            "+0x98",
+            "+0xcc",
+            "+0xa8",
+            "+0xdc",
+            "+0xb8",
+            "+0xec",
+            "+0xfc",
+            "+0x10c",
+            "+0x38",
+            "+0x68"
+          ]
+        },
+        {
+          "name": "GetCurrentFramerate",
+          "analyzed_va": "0x144e95eb0",
+          "analyzed_size": 101,
+          "curated_disassembly": false,
+          "instruction_count": 26,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x142883420",
+            "0x14115ec10"
+          ],
+          "named_calls": [],
+          "strings": [
+            "30FPS",
+            "60FPS",
+            "UNKNOWN"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78"
+          ]
+        },
+        {
+          "name": "GetCurrentScreenResolution",
+          "analyzed_va": "0x144e95f20",
+          "analyzed_size": 118,
+          "curated_disassembly": false,
+          "instruction_count": 32,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x142884f00",
+            "0x1411756b0",
+            "0x14115ec10"
+          ],
+          "named_calls": [],
+          "strings": [
+            "%dx%d",
+            "UNKNOWN"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78"
+          ]
+        },
+        {
+          "name": "GetCurrentTextSpeed",
+          "analyzed_va": "0x144e95fa0",
+          "analyzed_size": 243,
+          "curated_disassembly": false,
+          "instruction_count": 69,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x14115ec10",
+            "0x1428838a0"
+          ],
+          "named_calls": [],
+          "strings": [
+            "Fast",
+            "Normal",
+            "Slow",
+            "UNKNOWN",
+            "WINDOWED",
+            "BORDERLESS",
+            "FULLSCREEN"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78",
+            "+0x1c0"
+          ]
+        },
+        {
+          "name": "GetCurrentWindowMode",
+          "analyzed_va": "0x144e96020",
+          "analyzed_size": 115,
+          "curated_disassembly": false,
+          "instruction_count": 33,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x1428838a0",
+            "0x14115ec10"
+          ],
+          "named_calls": [],
+          "strings": [
+            "WINDOWED",
+            "BORDERLESS",
+            "FULLSCREEN",
+            "UNKNOWN"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78"
+          ]
+        },
+        {
+          "name": "GetFramerateOptions",
+          "analyzed_va": "0x144e960a0",
+          "analyzed_size": 161,
+          "curated_disassembly": false,
+          "instruction_count": 36,
+          "direct_call_targets": [
+            "0x14115ec10",
+            "0x14115d520",
+            "0x1411595b0",
+            "0x1411c4430"
+          ],
+          "named_calls": [],
+          "strings": [
+            "30FPS",
+            "60FPS"
+          ],
+          "immediate_stores": [
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 2
+            }
+          ],
+          "field_offsets": [
+            "+0xc",
+            "+0x8"
+          ]
+        },
+        {
+          "name": "GetOptionTexts",
+          "analyzed_va": "0x144e96200",
+          "analyzed_size": 1696,
+          "curated_disassembly": false,
+          "instruction_count": 405,
+          "direct_call_targets": [
+            "0x144db6930",
+            "0x1411e6ca0",
+            "0x141304720",
+            "0x1411fdff0",
+            "0x1411756b0",
+            "0x1411ef780",
+            "0x14113f360",
+            "0x1411e58c0",
+            "0x1411c4430",
+            "0x1411dc6b0",
+            "0x14115d520",
+            "0x1417f95a0"
+          ],
+          "named_calls": [],
+          "strings": [
+            "DA_LocalizeTextData_UI",
+            "LEVEL %d",
+            "SYS_05BTN_SET_078",
+            "SYS_05BTN_SET_079",
+            "SYS_05BTN_SET_080",
+            "%d├ù%d",
+            "SYS_05BTN_SET_081",
+            "SYS_05BTN_SET_082",
+            "SYS_05BTN_SET_083",
+            "SYS_05BTN_SET_084",
+            "SYS_05BTN_SET_085",
+            "SYS_05BTN_SET_086",
+            "SYS_05BTN_SET_087",
+            "SYS_05BTN_SET_038",
+            "SYS_05BTN_SET_037"
+          ],
+          "immediate_stores": [
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 3
+            },
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 4
+            },
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 2
+            }
+          ],
+          "field_offsets": [
+            "+0xc",
+            "+0x8",
+            "+0x18",
+            "+0x40",
+            "+0x1",
+            "+0x10",
+            "+0xd0",
+            "+0x4",
+            "+0x208",
+            "+0x210"
+          ]
+        },
+        {
+          "name": "GetScreenResolutionOptions",
+          "analyzed_va": "0x144e96a70",
+          "analyzed_size": 379,
+          "curated_disassembly": false,
+          "instruction_count": 77,
+          "direct_call_targets": [
+            "0x14115ec10",
+            "0x14115d520",
+            "0x1411595b0",
+            "0x1411c4430",
+            "0x1467ca450"
+          ],
+          "named_calls": [],
+          "strings": [
+            "854x480",
+            "1024x576",
+            "1280x720",
+            "1600x900",
+            "1920x1080",
+            "2560x1440",
+            "3840x2160"
+          ],
+          "immediate_stores": [
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 7
+            }
+          ],
+          "field_offsets": [
+            "+0xc",
+            "+0x8"
+          ]
+        },
+        {
+          "name": "GetSelectedIndex",
+          "analyzed_va": "0x144e96bf0",
+          "analyzed_size": 172,
+          "curated_disassembly": false,
+          "instruction_count": 48,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0xcc",
+            "+0xd0",
+            "+0xd8",
+            "+0xd4",
+            "+0xdc",
+            "+0xe0",
+            "+0xe4",
+            "+0xe8",
+            "+0xec",
+            "+0xf0",
+            "+0xf4",
+            "+0xf8",
+            "+0xfc",
+            "+0x100",
+            "+0x104",
+            "+0x108"
+          ]
+        },
+        {
+          "name": "GetTextSpeedOptions",
+          "analyzed_va": "0x144e96e20",
+          "analyzed_size": 265,
+          "curated_disassembly": false,
+          "instruction_count": 56,
+          "direct_call_targets": [
+            "0x14115ec10",
+            "0x14115d520",
+            "0x1411595b0",
+            "0x1411c4430",
+            "0x1467ca450"
+          ],
+          "named_calls": [],
+          "strings": [
+            "Slow",
+            "Normal",
+            "Fast"
+          ],
+          "immediate_stores": [
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 4
+            }
+          ],
+          "field_offsets": [
+            "+0xc",
+            "+0x8"
+          ]
+        },
+        {
+          "name": "GetValueText",
+          "analyzed_va": "0x144e96f30",
+          "analyzed_size": 426,
+          "curated_disassembly": false,
+          "instruction_count": 112,
+          "direct_call_targets": [
+            "0x144e96ce0",
+            "0x1411756b0",
+            "0x1411ef780",
+            "0x1411e58c0",
+            "0x1411f1e40",
+            "0x141151540",
+            "0x1411ffe80",
+            "0x1411dc6b0",
+            "0x1411c4430"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::GetSelectedIndex",
+            "BCS_ViewModel_Setting::GetOptionTexts"
+          ],
+          "strings": [
+            "%d%%"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x8",
+            "+0x10",
+            "+0x18",
+            "+0x20"
+          ]
+        },
+        {
+          "name": "GetWindowModeOptions",
+          "analyzed_va": "0x144e970e0",
+          "analyzed_size": 227,
+          "curated_disassembly": false,
+          "instruction_count": 49,
+          "direct_call_targets": [
+            "0x14115ec10",
+            "0x14115d520",
+            "0x1411595b0",
+            "0x1411c4430",
+            "0x1467ca450"
+          ],
+          "named_calls": [],
+          "strings": [
+            "WINDOWED",
+            "BORDERLESS",
+            "FULLSCREEN"
+          ],
+          "immediate_stores": [
+            {
+              "offset": "+0x8",
+              "size": 4,
+              "value": 3
+            }
+          ],
+          "field_offsets": [
+            "+0xc",
+            "+0x8"
+          ]
+        },
+        {
+          "name": "HasPendingChanges",
+          "analyzed_va": "0x144e971d0",
+          "analyzed_size": 276,
+          "curated_disassembly": false,
+          "instruction_count": 55,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x88",
+            "+0xcc",
+            "+0x8c",
+            "+0xd0",
+            "+0x90",
+            "+0xd4",
+            "+0x94",
+            "+0xd8",
+            "+0x98",
+            "+0xdc",
+            "+0x9c",
+            "+0xe0",
+            "+0xa0",
+            "+0xe4",
+            "+0xa4",
+            "+0xe8"
+          ]
+        },
+        {
+          "name": "Initialize",
+          "analyzed_va": "0x144e972f0",
+          "analyzed_size": 168,
+          "curated_disassembly": true,
+          "instruction_count": 38,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x28",
+            "+0x38"
+          ]
+        },
+        {
+          "name": "IsItemEnabled",
+          "analyzed_va": "0x144d35960",
+          "analyzed_size": 138,
+          "curated_disassembly": false,
+          "instruction_count": 36,
+          "direct_call_targets": [
+            "0x141430fa0",
+            "0x1414d5550",
+            "0x1414d5580",
+            "0x140ead210"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x20",
+            "+0x18",
+            "+0x88"
+          ]
+        },
+        {
+          "name": "OnApplySettings",
+          "analyzed_va": "0x144e973a0",
+          "analyzed_size": 59,
+          "curated_disassembly": true,
+          "instruction_count": 19,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78",
+            "+0x2a0"
+          ]
+        },
+        {
+          "name": "OnChangedFramerate",
+          "analyzed_va": "0x144e973e0",
+          "analyzed_size": 340,
+          "curated_disassembly": false,
+          "instruction_count": 89,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x1411a8eb0",
+            "0x14115ec10",
+            "0x14117b520",
+            "0x1411c4430",
+            "0x14289bd50"
+          ],
+          "named_calls": [
+            "BCS_GameUserSettings::SetFrameRateIndex"
+          ],
+          "strings": [
+            "30FPS"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78",
+            "+0x8"
+          ]
+        },
+        {
+          "name": "OnChangedScreenResolution",
+          "analyzed_va": "0x144e97440",
+          "analyzed_size": 244,
+          "curated_disassembly": false,
+          "instruction_count": 61,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x14115ec10",
+            "0x14117b520",
+            "0x1411c4430",
+            "0x141504aa0",
+            "0x14289bd50"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78"
+          ]
+        },
+        {
+          "name": "OnChangedTextSpeed",
+          "analyzed_va": "0x144e97540",
+          "analyzed_size": 175,
+          "curated_disassembly": false,
+          "instruction_count": 50,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x1411a8eb0",
+            "0x141504aa0"
+          ],
+          "named_calls": [],
+          "strings": [
+            "Slow",
+            "Normal",
+            "Fast"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78",
+            "+0x8",
+            "+0x1c0"
+          ]
+        },
+        {
+          "name": "OnChangedWindowMode",
+          "analyzed_va": "0x144e975f0",
+          "analyzed_size": 539,
+          "curated_disassembly": false,
+          "instruction_count": 131,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x1411a8eb0",
+            "0x14289b550",
+            "0x1414f8910",
+            "0x1430490d0",
+            "0x14141a2a0",
+            "0x141502df0",
+            "0x144d43090"
+          ],
+          "named_calls": [
+            "BCS_GameUserSettings::__Register"
+          ],
+          "strings": [
+            "WINDOWED",
+            "BORDERLESS"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x78",
+            "+0x8",
+            "+0x10",
+            "+0x30",
+            "+0x38",
+            "+0x1a8",
+            "+0x28"
+          ]
+        },
+        {
+          "name": "OnUserSettingsChanged",
+          "analyzed_va": "0x144479830",
+          "analyzed_size": 3,
+          "curated_disassembly": false,
+          "instruction_count": 1,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": []
+        },
+        {
+          "name": "ResetTabToDefaults",
+          "analyzed_va": "0x144e97a60",
+          "analyzed_size": 865,
+          "curated_disassembly": true,
+          "instruction_count": 220,
+          "direct_call_targets": [
+            "0x144cec630",
+            "0x1413ee610",
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x144db3c30",
+            "0x1411c4430",
+            "0x144e95de0",
+            "0x144db80c0",
+            "0x144db3ce0",
+            "0x144db3da0",
+            "0x142302eb0"
+          ],
+          "named_calls": [
+            "BCS_UserSettingsSubsystem::GetDefaultCulture",
+            "BCS_UserSettingsSubsystem::ApplySoundVolumes"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x118",
+            "+0x80",
+            "+0xe4",
+            "+0x138",
+            "+0x100",
+            "+0x104",
+            "+0x108",
+            "+0x10c",
+            "+0x40",
+            "+0x48",
+            "+0xcc",
+            "+0xb8",
+            "+0xd0",
+            "+0x110",
+            "+0xb0",
+            "+0x4"
+          ]
+        },
+        {
+          "name": "SetSelectedIndex",
+          "analyzed_va": "0x144e97dd0",
+          "analyzed_size": 807,
+          "curated_disassembly": true,
+          "instruction_count": 229,
+          "direct_call_targets": [
+            "0x144e96160",
+            "0x144e96ce0",
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x142302eb0"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::GetSelectedIndex",
+            "BCS_UserSettingsSubsystem::ApplySoundVolumes",
+            "BCS_ViewModel_Setting::SetSelectedIndex"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0xcc",
+            "+0xd0",
+            "+0xd8",
+            "+0xd4",
+            "+0xdc",
+            "+0xe0",
+            "+0xe4",
+            "+0xe8",
+            "+0xec",
+            "+0xf0",
+            "+0xf4",
+            "+0xf8",
+            "+0xfc",
+            "+0x10c",
+            "+0x108",
+            "+0x104"
+          ]
+        },
+        {
+          "name": "StepSelectedIndex",
+          "analyzed_va": "0x144e98050",
+          "analyzed_size": 167,
+          "curated_disassembly": true,
+          "instruction_count": 55,
+          "direct_call_targets": [
+            "0x144e96160",
+            "0x144e96ce0"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::GetSelectedIndex",
+            "BCS_ViewModel_Setting::SetSelectedIndex"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": []
+        }
+      ],
+      "BCS_SettingVolumeRow": [
+        {
+          "name": "HandleLeftArrowClicked",
+          "analyzed_va": "0x144e7bbf0",
+          "analyzed_size": 10,
+          "curated_disassembly": true,
+          "instruction_count": 2,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x508"
+          ]
+        },
+        {
+          "name": "HandleRightArrowClicked",
+          "analyzed_va": "0x144e7bc00",
+          "analyzed_size": 10,
+          "curated_disassembly": true,
+          "instruction_count": 2,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x510"
+          ]
+        },
+        {
+          "name": "HandleValueChanged",
+          "analyzed_va": "0x144e7bcb0",
+          "analyzed_size": 241,
+          "curated_disassembly": true,
+          "instruction_count": 52,
+          "direct_call_targets": [
+            "0x141505fd0",
+            "0x141504aa0",
+            "0x144d4dc20",
+            "0x141304720",
+            "0x144d4e820"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::SetSelectedIndex"
+          ],
+          "strings": [
+            "SettingVolumeChanged"
+          ],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x9e8",
+            "+0x9e0",
+            "+0x5d8",
+            "+0x948",
+            "+0x940",
+            "+0x900",
+            "+0x9a0",
+            "+0x9a8"
+          ]
+        }
+      ],
+      "BCS_SettingMenuWidget": [
+        {
+          "name": "Decide",
+          "analyzed_va": "0x144e77a60",
+          "analyzed_size": 17,
+          "curated_disassembly": true,
+          "instruction_count": 4,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x5d8"
+          ]
+        },
+        {
+          "name": "GetCurrentTab",
+          "analyzed_va": "0x144e77cb0",
+          "analyzed_size": 56,
+          "curated_disassembly": true,
+          "instruction_count": 19,
+          "direct_call_targets": [
+            "0x143dcc020"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x430"
+          ]
+        },
+        {
+          "name": "GetSettingViewModel",
+          "analyzed_va": "0x144d20e61",
+          "analyzed_size": 290,
+          "curated_disassembly": true,
+          "instruction_count": 77,
+          "direct_call_targets": [
+            "0x144dcec00",
+            "0x1411e8530",
+            "0x1411c4430",
+            "0x144cf4ca0",
+            "0x1411400d0",
+            "0x141151160",
+            "0x1467ca450"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x20",
+            "+0x10",
+            "+0x38"
+          ]
+        },
+        {
+          "name": "HandleKeyboardInputTypeChanged",
+          "analyzed_va": "0x144e78570",
+          "analyzed_size": 178,
+          "curated_disassembly": false,
+          "instruction_count": 44,
+          "direct_call_targets": [
+            "0x144e7c640",
+            "0x143dcb820"
+          ],
+          "named_calls": [
+            "BCS_SettingMenuWidget::HandleTabClicked"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x618",
+            "+0x620",
+            "+0x9e9",
+            "+0x2c0"
+          ]
+        },
+        {
+          "name": "HandlePendingChanged",
+          "analyzed_va": "0x144e78650",
+          "analyzed_size": 235,
+          "curated_disassembly": true,
+          "instruction_count": 62,
+          "direct_call_targets": [
+            "0x144e7c4e0",
+            "0x144e7c5a0"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::GetSelectedIndex",
+            "BCS_SettingChoiceButton::SetChoiceSelected"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x608",
+            "+0x610",
+            "+0x900"
+          ]
+        },
+        {
+          "name": "HandleTabClicked",
+          "analyzed_va": "0x144e78750",
+          "analyzed_size": 148,
+          "curated_disassembly": true,
+          "instruction_count": 35,
+          "direct_call_targets": [
+            "0x144e7aa30"
+          ],
+          "named_calls": [
+            "UINavComponent::SwitchButtonStyle",
+            "UINavComponent::SwitchTextColorToNavigated",
+            "UINavBlueprintFunctionLibrary::GetUINavSettings"
+          ],
+          "strings": [],
+          "immediate_stores": [
+            {
+              "offset": "+0x651",
+              "size": 1,
+              "value": 0
+            },
+            {
+              "offset": "+0x658",
+              "size": 4,
+              "value": 4294967295
+            },
+            {
+              "offset": "+0x654",
+              "size": 1,
+              "value": 0
+            },
+            {
+              "offset": "+0x32a",
+              "size": 1,
+              "value": 1
+            }
+          ],
+          "field_offsets": [
+            "+0x651",
+            "+0x358",
+            "+0x658",
+            "+0x654",
+            "+0x418",
+            "+0x378",
+            "+0x4c",
+            "+0x32a"
+          ]
+        },
+        {
+          "name": "OpenControllerConfig",
+          "analyzed_va": "0x144e7a2c0",
+          "analyzed_size": 171,
+          "curated_disassembly": true,
+          "instruction_count": 53,
+          "direct_call_targets": [
+            "0x144480680",
+            "0x143d87310",
+            "0x144c65bf0",
+            "0x14141a2a0",
+            "0x142f072e0",
+            "0x144c6dca0"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x30",
+            "+0x38",
+            "+0x100"
+          ]
+        },
+        {
+          "name": "RequestClose",
+          "analyzed_va": "0x144e7ac70",
+          "analyzed_size": 604,
+          "curated_disassembly": true,
+          "instruction_count": 136,
+          "direct_call_targets": [
+            "0x14141a2a0",
+            "0x141502df0",
+            "0x144e7af30",
+            "0x144e778e0",
+            "0x144d93580",
+            "0x1425796e0",
+            "0x143dc77f0",
+            "0x144d92ca0",
+            "0x144e77850",
+            "0x1467ca450"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::HasPendingChanges",
+            "BCS_SettingConfirmDialog::__Register",
+            "UINavWidget::GoToBuiltWidget"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x650",
+            "+0x10",
+            "+0x18",
+            "+0x418",
+            "+0x638",
+            "+0x5d8",
+            "+0x5d0",
+            "+0x2c8",
+            "+0x30",
+            "+0x38",
+            "+0x560"
+          ]
+        },
+        {
+          "name": "ResetCurrentTabToDefaults",
+          "analyzed_va": "0x144e7aed0",
+          "analyzed_size": 91,
+          "curated_disassembly": true,
+          "instruction_count": 26,
+          "direct_call_targets": [
+            "0x143dcc020"
+          ],
+          "named_calls": [
+            "BCS_ViewModel_Setting::ResetTabToDefaults"
+          ],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x5d8",
+            "+0x430"
+          ]
+        }
+      ],
+      "BCS_SettingChoiceButton": [
+        {
+          "name": "IsChoiceSelected",
+          "analyzed_va": "0x144df2680",
+          "analyzed_size": 33,
+          "curated_disassembly": false,
+          "instruction_count": 10,
+          "direct_call_targets": [
+            "0x144de2f10"
+          ],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x199"
+          ]
+        },
+        {
+          "name": "SetChoiceSelected",
+          "analyzed_va": "0x144e7c8f0",
+          "analyzed_size": 69,
+          "curated_disassembly": false,
+          "instruction_count": 19,
+          "direct_call_targets": [],
+          "named_calls": [],
+          "strings": [],
+          "immediate_stores": [],
+          "field_offsets": [
+            "+0x910",
+            "+0x908",
+            "+0x2b0"
+          ]
+        }
+      ]
+    },
+    "range_helper": {
+      "va": "0x144e96ce0",
+      "in_p44_function_table": false,
+      "callers": [
+        "GetValueText",
+        "SetSelectedIndex",
+        "StepSelectedIndex"
+      ],
+      "probe_outputs": {
+        "items_5_to_8": {
+          "returns": true,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        "item_10": {
+          "returns": true,
+          "min": 10,
+          "max": 100,
+          "step": 10
+        },
+        "item_14": {
+          "returns": true,
+          "source": "source_object+0x100 (min), +0x104 (max), +0x108 (step)",
+          "formula": "step=max(1,step); max=min+max(1,(max-min)/step)*step"
+        },
+        "item_15": {
+          "returns": true,
+          "source": "source_object+0x114 (min), +0x118 (max), +0x11c (step)",
+          "formula": "step=max(1,step); max=min+max(1,(max-min)/step)*step"
+        },
+        "other_items": {
+          "returns": false
+        }
+      }
+    },
+    "option_count_helper": {
+      "va": "0x144e96160",
+      "in_p44_function_table": false,
+      "callers": [
+        "StepSelectedIndex",
+        "SetSelectedIndex"
+      ],
+      "note": "Address falls between GetFramerateOptions (0x144e960a0, 161 B) and GetOptionTexts (0x144e96200); inferred option-count accessor used by the cyclic/range clamp paths of StepSelectedIndex/SetSelectedIndex."
+    },
+    "recovered_ui_flow_setting_viewmodel": {
+      "apply_flow": "BCS_SettingMenuWidget::Decide 0x144d1d860 -> impl 0x144e77a60: loads [rcx+0x5d8] viewmodel and tail-jumps to BCS_ViewModel_Setting::Commit 0x144e95880. Confirm handler 0x144e78080: [rcx+0x5d8] -> Commit if dl!=0 else Discard 0x144e95d20, then sets [rbx+0x650]=1 and dispatches delegate. Discard 0x144e95d20 (185 B) calls ApplySoundVolumes; Commit 0x144e95880 (7 B) tail-jumps to OnApplySettings/apply path.",
+      "framerate_options": [
+        "30FPS",
+        "60FPS"
+      ],
+      "option_text_jump_table": "BCS_ViewModel_Setting::GetOptionTexts 0x144e96200 (1696 B) switches on EBCS_SettingItem r8b 0..13 via jump table",
+      "request_close": "BCS_SettingMenuWidget::RequestClose 0x144e7ac70 (604 B, 136 insns) checks pending changes and invokes confirm dialog path",
+      "screen_resolutions": [
+        "854x480",
+        "1280x720",
+        "1600x900",
+        "1920x1080",
+        "2560x1440",
+        "3200x1800",
+        "3840x2160"
+      ],
+      "tabs": "BCS_SettingMenuWidget::GetCurrentTab 0x144e77cb0 clamps selector index to 0..2; HandleTabClicked 0x144e78750; ResetCurrentTabToDefaults 0x144e7aed0",
+      "text_speed_options": [
+        "Slow",
+        "Normal",
+        "Fast"
+      ],
+      "value_text": "BCS_ViewModel_Setting::GetValueText 0x144e96f30: item==15 (EBCS_SettingItem::Volume?) formats \"%d%%\"; other items call GetSelectedIndex/option text helper",
+      "window_mode_options": [
+        "WINDOWED",
+        "BORDERLESS",
+        "FULLSCREEN"
+      ]
+    }
+  },
+  "native_exe_probe": {
+    "recorded_by": "agent-8",
+    "provenance": "Read-only PE slice of the original shipping exe from agent-32's C:/dgps4-cache/original cache, linear-disassembled with C:/mingw64/bin/objdump.exe -D -b binary -m i386:x86-64 --adjust-vma=0x144e951e0; string literals decoded as UTF-16LE. This block is recorded evidence and is not re-derived from repo artifacts.",
+    "binary": {
+      "relative_cache_path": "PUKEY_GODDESS_SHOT_TRICK/Binaries/Win64/PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "size_bytes": 151393064,
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "image_base": "0x140000000"
+    },
+    "slice": {
+      "va": "0x144e951e0",
+      "size": "0x3040",
+      "functions_disassembled": [
+        "0x144e951e0..0x144e96a70 (BCS_ViewModel_Setting methods)",
+        "0x144e96ce0..0x144e96e20 (range helper)",
+        "0x144e96f30..0x144e970e0 (GetValueText)",
+        "0x144e96a70..0x144e96bf0 (GetScreenResolutionOptions)",
+        "0x144e960a0..0x144e96141 (GetFramerateOptions)",
+        "0x144e96e20..0x144e96f29 (GetTextSpeedOptions)",
+        "0x144e970e0..0x144e971c3 (GetWindowModeOptions)"
+      ],
+      "literal_slices": [
+        "0x147940860+0x100 (window mode, resolution, framerate, %d×%d literals)",
+        "0x146f11ef8+0x30 (FULLSCREEN)",
+        "0x147159dd8+0x30 (Slow)",
+        "0x146927410+0x30 (Normal)",
+        "0x1469266c8+0x30 (Fast)",
+        "0x1469a7960+0x30 (MAX)"
+      ]
+    },
+    "GetOptionTexts": {
+      "va": "0x144e96200",
+      "disassembled_range": [
+        "0x144e96200",
+        "0x144e96a70"
+      ],
+      "next_function_va": "0x144e96a70",
+      "jump_table_va": "0x144e96a38",
+      "jump_table_entries": 14,
+      "p44_analyzed_size": 1696,
+      "p44_analyzed_size_note": "p44 records analyzed_size 1696 (0x6a0); the probe observed branch code and the 14-entry relative jump table through 0x144e96a68, with the next function starting at 0x144e96a70.",
+      "jump_targets": {
+        "0": "0x144e9626e",
+        "1": "0x144e96384",
+        "2": "0x144e96470",
+        "3": "0x144e96524",
+        "4": "0x144e96610",
+        "5": "0x144e96a01",
+        "6": "0x144e96a01",
+        "7": "0x144e96a01",
+        "8": "0x144e96a01",
+        "9": "0x144e9677f",
+        "10": "0x144e96a01",
+        "11": "0x144e967f7",
+        "12": "0x144e968da",
+        "13": "0x144e967f7"
+      },
+      "items_above_13": "cmp $0xd,%r8b; ja -> return empty array at 0x144e96a19",
+      "literals": {
+        "0x14793cb30": "DA_LocalizeTextData_UI",
+        "0x147940958": "%d×%d",
+        "0x147940968": "SYS_05BTN_SET_075",
+        "0x147940990": "SYS_05BTN_SET_076",
+        "0x1479409b8": "SYS_05BTN_SET_077",
+        "0x1479409e0": "LEVEL %d",
+        "0x1479409f8": "SYS_05BTN_SET_078",
+        "0x147940a20": "SYS_05BTN_SET_079",
+        "0x147940a48": "SYS_05BTN_SET_080",
+        "0x147940a70": "SYS_05BTN_SET_081",
+        "0x147940a98": "SYS_05BTN_SET_082",
+        "0x147940ac0": "SYS_05BTN_SET_083",
+        "0x147940ae8": "SYS_05BTN_SET_084",
+        "0x147940b10": "SYS_05BTN_SET_085",
+        "0x147940b38": "SYS_05BTN_SET_086",
+        "0x147940b60": "SYS_05BTN_SET_087",
+        "0x147940b88": "SYS_05BTN_SET_038",
+        "0x147940bb0": "SYS_05BTN_SET_037"
+      },
+      "quality_key_table_0x14874f7a0": [
+        {
+          "key": "SYS_05BTN_SET_075",
+          "string_va": "0x147940968"
+        },
+        {
+          "key": "SYS_05BTN_SET_076",
+          "string_va": "0x147940990"
+        },
+        {
+          "key": "SYS_05BTN_SET_077",
+          "string_va": "0x1479409b8"
+        }
+      ],
+      "item_branches": {
+        "0": {
+          "kind": "quality",
+          "count_field": "source_object+0x40 (source_object from 0x144db6930)",
+          "count_le_zero": "empty array",
+          "count_eq_3": "key table 0x14874f7a0 -> 075, 076, 077",
+          "otherwise": "format literal 'LEVEL %d' with 1..count"
+        },
+        "1": {
+          "kind": "keys",
+          "keys": [
+            "SYS_05BTN_SET_078",
+            "SYS_05BTN_SET_079",
+            "SYS_05BTN_SET_080"
+          ]
+        },
+        "2": {
+          "kind": "runtime_resolution_pairs",
+          "format": "%d×%d (U+00D7)",
+          "array_bases": [
+            "this+0x110",
+            "this+0x120"
+          ],
+          "selector": "this+0xd0 == 2 selects this+0x120, else this+0x110",
+          "element": "8-byte pair of int32 (width, height) formatted as width×height"
+        },
+        "3": {
+          "kind": "keys",
+          "keys": [
+            "SYS_05BTN_SET_081",
+            "SYS_05BTN_SET_082",
+            "SYS_05BTN_SET_083"
+          ]
+        },
+        "4": {
+          "kind": "keys",
+          "keys": [
+            "SYS_05BTN_SET_084",
+            "SYS_05BTN_SET_085",
+            "SYS_05BTN_SET_086",
+            "SYS_05BTN_SET_087"
+          ]
+        },
+        "5": {
+          "kind": "default_empty"
+        },
+        "6": {
+          "kind": "default_empty"
+        },
+        "7": {
+          "kind": "default_empty"
+        },
+        "8": {
+          "kind": "default_empty"
+        },
+        "9": {
+          "kind": "runtime_language_list",
+          "source": "source_object+0x208 pointer, +0x210 count, 0x30-byte entries"
+        },
+        "10": {
+          "kind": "default_empty"
+        },
+        "11": {
+          "kind": "keys",
+          "keys": [
+            "SYS_05BTN_SET_038",
+            "SYS_05BTN_SET_037"
+          ]
+        },
+        "12": {
+          "kind": "runtime_keyboard_layout_list",
+          "source": "source_object+0x128 pointer, +0x130 count, 0x58-byte entries",
+          "entry_rule": "entry+0x20 > 1 -> localize key via DA_LocalizeTextData_UI, else raw text"
+        },
+        "13": {
+          "kind": "keys",
+          "keys": [
+            "SYS_05BTN_SET_038",
+            "SYS_05BTN_SET_037"
+          ]
+        }
+      }
+    },
+    "range_helper_0x144e96ce0": {
+      "va": "0x144e96ce0",
+      "end_va": "0x144e96e20",
+      "signature_observed": "item in cl, out_min in rdx, out_max in r8, out_step in r9, returns bool in al",
+      "callers_in_p44": [
+        "BCS_ViewModel_Setting::GetValueText (0x144e96f30)",
+        "BCS_ViewModel_Setting::SetSelectedIndex (0x144e97dd0)",
+        "BCS_ViewModel_Setting::StepSelectedIndex (0x144e98050)"
+      ],
+      "outputs": {
+        "items_5_to_8": {
+          "returns": true,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        "item_10": {
+          "returns": true,
+          "min": 10,
+          "max": 100,
+          "step": 10
+        },
+        "item_14": {
+          "returns": true,
+          "source": "source_object+0x100 (min), +0x104 (max), +0x108 (step)",
+          "formula": "step=max(1,step); max=min+max(1,(max-min)/step)*step"
+        },
+        "item_15": {
+          "returns": true,
+          "source": "source_object+0x114 (min), +0x118 (max), +0x11c (step)",
+          "formula": "step=max(1,step); max=min+max(1,(max-min)/step)*step"
+        },
+        "other_items": {
+          "returns": false
+        }
+      }
+    },
+    "GetValueText": {
+      "va": "0x144e96f30",
+      "end_va": "0x144e970e0",
+      "signature_observed": "rcx=this, rdx=out FString*, r8b=item index",
+      "format_literals": {
+        "0x14793f808": "%d%%"
+      },
+      "numeric_branch": {
+        "item_15": "formats literal '%d%%' with GetSelectedIndex(15)",
+        "other_numeric_items_5_8_10_14": "calls 0x1411f1e40 with the selected integer and a zeroed context then copies the resulting FString; helper role is not symbol-resolved (decimal number text, assumed FText::AsNumber-like)"
+      },
+      "discrete_branch": "GetOptionTexts(item) then GetSelectedIndex(item); copies options[index] when in [0,Num), otherwise calls 0x1411ffe80 (empty text)"
+    },
+    "option_list_functions": {
+      "note": "Each Get*Options method builds a local TArray<FString> from a fixed number of UTF-16LE string literals and copies it into the return value. The counts below are the array-length immediates in the probe disassembly; literal addresses and decoded text (UTF-16LE) come from small PE slices of the same exe.",
+      "GetWindowModeOptions": {
+        "va": "0x144e970e0",
+        "size": 227,
+        "count": 3,
+        "entries": [
+          {
+            "va": "0x147940868",
+            "text": "WINDOWED"
+          },
+          {
+            "va": "0x147940880",
+            "text": "BORDERLESS"
+          },
+          {
+            "va": "0x146f11ef8",
+            "text": "FULLSCREEN"
+          }
+        ]
+      },
+      "GetScreenResolutionOptions": {
+        "va": "0x144e96a70",
+        "size": 379,
+        "count": 7,
+        "entries": [
+          {
+            "va": "0x147940898",
+            "text": "854x480"
+          },
+          {
+            "va": "0x1479408a8",
+            "text": "1024x576"
+          },
+          {
+            "va": "0x1479408c0",
+            "text": "1280x720"
+          },
+          {
+            "va": "0x1479408d8",
+            "text": "1600x900"
+          },
+          {
+            "va": "0x1479408f0",
+            "text": "1920x1080"
+          },
+          {
+            "va": "0x147940908",
+            "text": "2560x1440"
+          },
+          {
+            "va": "0x147940920",
+            "text": "3840x2160"
+          }
+        ]
+      },
+      "GetFramerateOptions": {
+        "va": "0x144e960a0",
+        "size": 161,
+        "count": 2,
+        "entries": [
+          {
+            "va": "0x147940938",
+            "text": "30FPS"
+          },
+          {
+            "va": "0x147940948",
+            "text": "60FPS"
+          }
+        ]
+      },
+      "GetTextSpeedOptions": {
+        "va": "0x144e96e20",
+        "size": 265,
+        "count": 4,
+        "entries": [
+          {
+            "va": "0x147159dd8",
+            "text": "Slow"
+          },
+          {
+            "va": "0x146927410",
+            "text": "Normal"
+          },
+          {
+            "va": "0x1469266c8",
+            "text": "Fast"
+          },
+          {
+            "va": "0x1469a7960",
+            "text": "MAX"
+          }
+        ]
+      },
+      "GetCurrentScreenResolution": {
+        "va": "0x144e95f20",
+        "size": 118,
+        "p44_strings": [
+          "%dx%d",
+          "UNKNOWN"
+        ],
+        "note": "GetCurrentScreenResolution formats with lowercase ASCII x; GetOptionTexts(2) formats with U+00D7 (0x147940958)."
+      }
+    }
+  },
+  "conflicts_and_unresolved": [
+    {
+      "id": "window_mode_order_conflict",
+      "status": "conflict_documented",
+      "detail": "GetOptionTexts(1) (UI-facing, 0x144e96200) loads SYS_05BTN_SET_078, 079, 080 = WINDOWED, FULLSCREEN, BORDERLESS (verified by exe probe), while GetWindowModeOptions (0x144e970e0) literal order is WINDOWED, BORDERLESS, FULLSCREEN. ui_runtime_content follows GetOptionTexts for the OptionRow value text and keeps selected index 2 = BORDERLESS. The resolution pair selector at this+0xd0 == 2 is mapped to the same selected WindowMode index; +0xd0 identity is inferred from GetSelectedIndex field offsets."
+    },
+    {
+      "id": "row_volume_master_item_omitted",
+      "status": "inferred_high_confidence",
+      "detail": "Row_VolumeMaster in WB_Setting.json has no Item property; it is a WB_Setting_VolumeRow_C row with LabelText SYS_05BTN_SET_040 (Master Volume). ui_runtime_content treats it as EBCS_SettingItem::VolumeMaster (5). The serialized layout does not carry the default explicitly."
+    },
+    {
+      "id": "row_quality_item_omitted",
+      "status": "inferred",
+      "detail": "Row_Quality has no Item property; treated as EBCS_SettingItem::Quality (0), the first enum member, matching the Quality count branch in GetOptionTexts(0)."
+    },
+    {
+      "id": "quality_level_count_runtime",
+      "status": "runtime_dependent",
+      "detail": "GetOptionTexts(0) reads the level count from source_object+0x40. SettingsContentState defaults quality_level_count to 3, matching the only quality localization keys (075/076/077 LOW/MEDIUM/HIGH); other positive counts format LEVEL 1..N and <=0 yields no options."
+    },
+    {
+      "id": "resolution_pair_lists_runtime",
+      "status": "runtime_dependent",
+      "detail": "GetOptionTexts(2) formats %d×%d pairs from runtime arrays at this+0x110 / this+0x120; pairs are caller-supplied in SettingsContentState. The separate GetScreenResolutionOptions (0x144e96a70, 379 bytes) builds a 7-entry literal list with ASCII x: 854x480, 1024x576, 1280x720, 1600x900, 1920x1080, 2560x1440, 3840x2160 (literals 0x147940898..0x147940920, confirmed by probe). GetCurrentScreenResolution (0x144e95f20) uses ASCII '%dx%d' too, whereas the GetOptionTexts(2) format literal 0x147940958 is U+00D7 multiplication sign. analysis/ui/recovered_ui_flow.json lists 3200x1800 instead of 1024x576; p44 strings and the probe agree on 1024x576."
+    },
+    {
+      "id": "keyboard_layout_list_runtime",
+      "status": "partially_verified",
+      "detail": "GetOptionTexts(12) reads a 0x58-byte-entry list from source_object+0x128. The layout enum order QWERTY, COLEMAK, DVORAK, ZQSD, AZERTY and keys 071..074 are confirmed in save_schema; ZQSD has no distinct localization key, so the fallback uses the literal ZQSD at index 3 and key 074 (AZERTY) at index 4. Callers can override keyboard_layout_options at runtime."
+    },
+    {
+      "id": "search_fov_step_runtime",
+      "status": "runtime_dependent",
+      "detail": "Row_SearchFieldOfView has MinValue 70 and MaxValue 110 but no Interval property. The native range helper reads min/max/step from source_object+0x100/+0x104/+0x108; ui_runtime_content carries a caller default step of 1 (not extracted from the game). Row_SearchMoveSpeed carries MinValue 50, MaxValue 130, Interval 10 (helper reads +0x114/+0x118/+0x11c)."
+    },
+    {
+      "id": "numeric_text_helper_role",
+      "status": "unresolved_symbol",
+      "detail": "For numeric items other than 15 GetValueText calls helper 0x1411f1e40 with the selected integer (likely localized number formatting). The module renders invariant decimal digits; all supported ranges (0..130) and the 15 supported locales use ASCII decimal digits."
+    },
+    {
+      "id": "language_list_runtime",
+      "status": "verified_inventory_runtime_order",
+      "detail": "GetOptionTexts(9) builds option texts from source_object+0x208 (0x30-byte entries). ui_runtime_content uses the 15 DefaultGame.ini supported_languages order paired with SYS_05BTN_LNG_000..140; each LNG value is identical across all 15 localization locales."
+    },
+    {
+      "id": "text_speed_option_count",
+      "status": "confirmed_consistent",
+      "detail": "GetOptionTexts(4) exposes 4 keys (084 Slow, 085 Normal, 086 Fast, 087 MAX), matching EBCS_TextSpeedType Slow/Normal/Fast/Maximum. Direct disassembly of GetTextSpeedOptions (0x144e96e20, 265 bytes) shows it builds a 4-entry array (length immediate 4) with literals Slow (0x147159dd8), Normal (0x146927410), Fast (0x1469266c8), MAX (0x1469a7960). p44's auto summary strings listed only 3 entries and recovered_ui_flow lists only 3; the probe corrects both."
+    },
+    {
+      "id": "frame_rate_option_count",
+      "status": "conflict_documented",
+      "detail": "GetOptionTexts(3) exposes 3 keys (081 30FPS, 082 60FPS, 083 V-Sync), while GetFramerateOptions (0x144e960a0, 161 bytes) builds a 2-entry array (length immediate 2) with literals 30FPS (0x147940938) and 60FPS (0x147940948), confirmed by probe; p44 strings agree with the 2-entry list. ui_runtime_content follows GetOptionTexts for the value row."
+    }
+  ],
+  "checks": [
+    {
+      "name": "localization.default_language_is_en",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "name": "localization.has_15_languages",
+      "ok": true,
+      "detail": "de,en,es,es-419,fr,it,ja,ko,pl,pt-BR,ru,th,tr,zh-Hans,zh-Hant"
+    },
+    {
+      "name": "layout.WB_Setting.own_widgets",
+      "ok": true,
+      "detail": "44 vs 44"
+    },
+    {
+      "name": "layout.WB_Setting.expanded_nodes",
+      "ok": true,
+      "detail": "191 vs 191"
+    },
+    {
+      "name": "layout.WB_Setting.texts",
+      "ok": true,
+      "detail": "27 vs 27"
+    },
+    {
+      "name": "layout.WB_Setting.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_Setting.counts_widgets",
+      "ok": true,
+      "detail": "44 vs 44"
+    },
+    {
+      "name": "layout.WB_Setting.counts_exports",
+      "ok": true,
+      "detail": "94 vs 94"
+    },
+    {
+      "name": "layout.WB_LanguageSelect.own_widgets",
+      "ok": true,
+      "detail": "7 vs 7"
+    },
+    {
+      "name": "layout.WB_LanguageSelect.expanded_nodes",
+      "ok": true,
+      "detail": "9 vs 9"
+    },
+    {
+      "name": "layout.WB_LanguageSelect.texts",
+      "ok": true,
+      "detail": "1 vs 1"
+    },
+    {
+      "name": "layout.WB_LanguageSelect.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_LanguageSelect.counts_widgets",
+      "ok": true,
+      "detail": "7 vs 7"
+    },
+    {
+      "name": "layout.WB_LanguageSelect.counts_exports",
+      "ok": true,
+      "detail": "16 vs 16"
+    },
+    {
+      "name": "layout.WB_Setting_ChoiceButtonLang.own_widgets",
+      "ok": true,
+      "detail": "5 vs 5"
+    },
+    {
+      "name": "layout.WB_Setting_ChoiceButtonLang.expanded_nodes",
+      "ok": true,
+      "detail": "5 vs 5"
+    },
+    {
+      "name": "layout.WB_Setting_ChoiceButtonLang.texts",
+      "ok": true,
+      "detail": "1 vs 1"
+    },
+    {
+      "name": "layout.WB_Setting_ChoiceButtonLang.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_Setting_ChoiceButtonLang.counts_widgets",
+      "ok": true,
+      "detail": "5 vs 5"
+    },
+    {
+      "name": "layout.WB_Setting_ChoiceButtonLang.counts_exports",
+      "ok": true,
+      "detail": "12 vs 12"
+    },
+    {
+      "name": "layout.WB_Setting_TabButton.own_widgets",
+      "ok": true,
+      "detail": "5 vs 5"
+    },
+    {
+      "name": "layout.WB_Setting_TabButton.expanded_nodes",
+      "ok": true,
+      "detail": "5 vs 5"
+    },
+    {
+      "name": "layout.WB_Setting_TabButton.texts",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "layout.WB_Setting_TabButton.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_Setting_TabButton.counts_widgets",
+      "ok": true,
+      "detail": "5 vs 5"
+    },
+    {
+      "name": "layout.WB_Setting_TabButton.counts_exports",
+      "ok": true,
+      "detail": "14 vs 14"
+    },
+    {
+      "name": "layout.WB_Setting_OptionRow.own_widgets",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "layout.WB_Setting_OptionRow.expanded_nodes",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "layout.WB_Setting_OptionRow.texts",
+      "ok": true,
+      "detail": "3 vs 3"
+    },
+    {
+      "name": "layout.WB_Setting_OptionRow.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_Setting_OptionRow.counts_widgets",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "layout.WB_Setting_OptionRow.counts_exports",
+      "ok": true,
+      "detail": "14 vs 14"
+    },
+    {
+      "name": "layout.WB_Setting_VolumeRow.own_widgets",
+      "ok": true,
+      "detail": "11 vs 11"
+    },
+    {
+      "name": "layout.WB_Setting_VolumeRow.expanded_nodes",
+      "ok": true,
+      "detail": "11 vs 11"
+    },
+    {
+      "name": "layout.WB_Setting_VolumeRow.texts",
+      "ok": true,
+      "detail": "4 vs 4"
+    },
+    {
+      "name": "layout.WB_Setting_VolumeRow.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_Setting_VolumeRow.counts_widgets",
+      "ok": true,
+      "detail": "11 vs 11"
+    },
+    {
+      "name": "layout.WB_Setting_VolumeRow.counts_exports",
+      "ok": true,
+      "detail": "26 vs 26"
+    },
+    {
+      "name": "layout.WB_UINavButton_Text.own_widgets",
+      "ok": true,
+      "detail": "3 vs 3"
+    },
+    {
+      "name": "layout.WB_UINavButton_Text.expanded_nodes",
+      "ok": true,
+      "detail": "3 vs 3"
+    },
+    {
+      "name": "layout.WB_UINavButton_Text.texts",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "layout.WB_UINavButton_Text.animations",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_UINavButton_Text.counts_widgets",
+      "ok": true,
+      "detail": "3 vs 3"
+    },
+    {
+      "name": "layout.WB_UINavButton_Text.counts_exports",
+      "ok": true,
+      "detail": "11 vs 11"
+    },
+    {
+      "name": "layout.WB_Common_Frame.own_widgets",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "layout.WB_Common_Frame.expanded_nodes",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "layout.WB_Common_Frame.texts",
+      "ok": true,
+      "detail": "0 vs 0"
+    },
+    {
+      "name": "layout.WB_Common_Frame.animations",
+      "ok": true,
+      "detail": "2 vs 2"
+    },
+    {
+      "name": "layout.WB_Common_Frame.counts_widgets",
+      "ok": true,
+      "detail": "6 vs 6"
+    },
+    {
+      "name": "layout.WB_Common_Frame.counts_exports",
+      "ok": true,
+      "detail": "42 vs 42"
+    },
+    {
+      "name": "layout.WB_MainGame_DialogueText.own_widgets",
+      "ok": true,
+      "detail": "15 vs 15"
+    },
+    {
+      "name": "layout.WB_MainGame_DialogueText.expanded_nodes",
+      "ok": true,
+      "detail": "15 vs 15"
+    },
+    {
+      "name": "layout.WB_MainGame_DialogueText.texts",
+      "ok": true,
+      "detail": "3 vs 3"
+    },
+    {
+      "name": "layout.WB_MainGame_DialogueText.animations",
+      "ok": true,
+      "detail": "3 vs 3"
+    },
+    {
+      "name": "layout.WB_MainGame_DialogueText.counts_widgets",
+      "ok": true,
+      "detail": "15 vs 15"
+    },
+    {
+      "name": "layout.WB_MainGame_DialogueText.counts_exports",
+      "ok": true,
+      "detail": "70 vs 70"
+    },
+    {
+      "name": "layout.WB_Setting.embedded_added_nodes",
+      "ok": true,
+      "detail": "44 + 147 = 191"
+    },
+    {
+      "name": "target.WB_Setting.switcher",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher: actual='WidgetSwitcher' expected='WidgetSwitcher'"
+    },
+    {
+      "name": "target.WB_Setting.description",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.heading",
+      "ok": true,
+      "detail": "Root/PanelOverlay/WB_Common_Frame/HeadingRoot/HeadingTextBlock: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.decide_text",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/FooterOverlay/DecideButton/NavButton/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.back_text",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/FooterOverlay/BackButton/NavButton/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.language_panel",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel: actual='UniformGridPanel' expected='UniformGridPanel'"
+    },
+    {
+      "name": "tabs.description_count",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "tabs.section_panel_class",
+      "ok": true,
+      "detail": "HorizontalBox"
+    },
+    {
+      "name": "tabs.TabBasic.widget_class",
+      "ok": true,
+      "detail": "WB_Setting_TabButton_C"
+    },
+    {
+      "name": "tabs.TabBasic.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_010 vs SYS_05BTN_SET_010"
+    },
+    {
+      "name": "tabs.TabBasic.description_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_020 vs SYS_05BTN_SET_020"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabBasic.root",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic: actual='WB_Setting_TabButton_C' expected='WB_Setting_TabButton_C'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabBasic.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/Label: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabBasic.selected_image",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SelectedImage: actual='Image' expected='Image'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabBasic.section_button",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic/Overlay_Root/SectionButton: actual='Button' expected='Button'"
+    },
+    {
+      "name": "target.WB_Setting.page.PageBasic",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic: actual='HorizontalBox' expected=None"
+    },
+    {
+      "name": "tabs.TabBasic.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_010 -> General Settings"
+    },
+    {
+      "name": "tabs.TabBasic.description_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_020 -> Change general settings."
+    },
+    {
+      "name": "tabs.TabSound.widget_class",
+      "ok": true,
+      "detail": "WB_Setting_TabButton_C"
+    },
+    {
+      "name": "tabs.TabSound.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_011 vs SYS_05BTN_SET_011"
+    },
+    {
+      "name": "tabs.TabSound.description_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_021 vs SYS_05BTN_SET_021"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabSound.root",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound: actual='WB_Setting_TabButton_C' expected='WB_Setting_TabButton_C'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabSound.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/Label: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabSound.selected_image",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/SelectedImage: actual='Image' expected='Image'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabSound.section_button",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound/Overlay_Root/SectionButton: actual='Button' expected='Button'"
+    },
+    {
+      "name": "target.WB_Setting.page.PageSound",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound: actual='HorizontalBox' expected=None"
+    },
+    {
+      "name": "tabs.TabSound.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_011 -> Sound Settings"
+    },
+    {
+      "name": "tabs.TabSound.description_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_021 -> Change sound settings."
+    },
+    {
+      "name": "tabs.TabLanguage.widget_class",
+      "ok": true,
+      "detail": "WB_Setting_TabButton_C"
+    },
+    {
+      "name": "tabs.TabLanguage.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_012 vs SYS_05BTN_SET_012"
+    },
+    {
+      "name": "tabs.TabLanguage.description_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_022 vs SYS_05BTN_SET_022"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabLanguage.root",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage: actual='WB_Setting_TabButton_C' expected='WB_Setting_TabButton_C'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabLanguage.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/Label: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabLanguage.selected_image",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/SelectedImage: actual='Image' expected='Image'"
+    },
+    {
+      "name": "target.WB_Setting.tab.TabLanguage.section_button",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage/Overlay_Root/SectionButton: actual='Button' expected='Button'"
+    },
+    {
+      "name": "target.WB_Setting.page.PageLanguage",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage: actual='Overlay' expected=None"
+    },
+    {
+      "name": "tabs.TabLanguage.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_012 -> Language Settings"
+    },
+    {
+      "name": "tabs.TabLanguage.description_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_022 -> Change language settings."
+    },
+    {
+      "name": "switcher.has_three_pages",
+      "ok": true,
+      "detail": "['Root/PanelOverlay/Content/UINavSwitcher/PageBasic', 'Root/PanelOverlay/Content/UINavSwitcher/PageSound', 'Root/PanelOverlay/Content/UINavSwitcher/PageLanguage']"
+    },
+    {
+      "name": "switcher.page_order",
+      "ok": true,
+      "detail": "['Root/PanelOverlay/Content/UINavSwitcher/PageBasic', 'Root/PanelOverlay/Content/UINavSwitcher/PageSound', 'Root/PanelOverlay/Content/UINavSwitcher/PageLanguage']"
+    },
+    {
+      "name": "rows.count_15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "rows.option_rows_8",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "rows.volume_rows_7",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "enum.setting_item_count_16",
+      "ok": true,
+      "detail": "Quality,WindowMode,Resolution,FrameRate,TextSpeed,VolumeMaster,VolumeBGM,VolumeSE,VolumeVoice,Language,LookSensitivity,LookInvert,KeyboardLayout,SpecialScreenEffect,SearchFieldOfView,SearchMoveSpeed"
+    },
+    {
+      "name": "enum.setting_item_order",
+      "ok": true,
+      "detail": "Quality,WindowMode,Resolution,FrameRate,TextSpeed,VolumeMaster,VolumeBGM,VolumeSE,VolumeVoice,Language,LookSensitivity,LookInvert,KeyboardLayout,SpecialScreenEffect,SearchFieldOfView,SearchMoveSpeed"
+    },
+    {
+      "name": "item.0.row_exists",
+      "ok": true,
+      "detail": "Row_Quality"
+    },
+    {
+      "name": "item.0.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality"
+    },
+    {
+      "name": "item.0.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.0.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.0.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_030 vs SYS_05BTN_SET_030"
+    },
+    {
+      "name": "item.0.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_030 -> 'Graphics Quality' vs 'Graphics Quality'"
+    },
+    {
+      "name": "item.0.item_property_omitted",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_Quality.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_Quality.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.0.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.1.row_exists",
+      "ok": true,
+      "detail": "Row_WindowMode"
+    },
+    {
+      "name": "item.1.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode"
+    },
+    {
+      "name": "item.1.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.1.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.1.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_031 vs SYS_05BTN_SET_031"
+    },
+    {
+      "name": "item.1.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_031 -> 'Display Settings' vs 'Display Settings'"
+    },
+    {
+      "name": "item.1.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::WindowMode vs EBCS_SettingItem::WindowMode"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_WindowMode.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_WindowMode.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.1.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.2.row_exists",
+      "ok": true,
+      "detail": "Row_Resolution"
+    },
+    {
+      "name": "item.2.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution"
+    },
+    {
+      "name": "item.2.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.2.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.2.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_032 vs SYS_05BTN_SET_032"
+    },
+    {
+      "name": "item.2.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_032 -> 'Resolution' vs 'Resolution'"
+    },
+    {
+      "name": "item.2.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::Resolution vs EBCS_SettingItem::Resolution"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_Resolution.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_Resolution.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.2.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.3.row_exists",
+      "ok": true,
+      "detail": "Row_FrameRate"
+    },
+    {
+      "name": "item.3.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate"
+    },
+    {
+      "name": "item.3.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.3.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.3.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_033 vs SYS_05BTN_SET_033"
+    },
+    {
+      "name": "item.3.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_033 -> 'Frame Rate' vs 'Frame Rate'"
+    },
+    {
+      "name": "item.3.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::FrameRate vs EBCS_SettingItem::FrameRate"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_FrameRate.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_FrameRate.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.3.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.4.row_exists",
+      "ok": true,
+      "detail": "Row_TextSpeed"
+    },
+    {
+      "name": "item.4.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed"
+    },
+    {
+      "name": "item.4.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.4.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.4.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_034 vs SYS_05BTN_SET_034"
+    },
+    {
+      "name": "item.4.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_034 -> 'Text Speed' vs 'Text Speed'"
+    },
+    {
+      "name": "item.4.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::TextSpeed vs EBCS_SettingItem::TextSpeed"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_TextSpeed.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_TextSpeed.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.4.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.5.row_exists",
+      "ok": true,
+      "detail": "Row_VolumeMaster"
+    },
+    {
+      "name": "item.5.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster vs Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster"
+    },
+    {
+      "name": "item.5.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.5.row_page",
+      "ok": true,
+      "detail": "PageSound vs PageSound"
+    },
+    {
+      "name": "item.5.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_040 vs SYS_05BTN_SET_040"
+    },
+    {
+      "name": "item.5.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_040 -> 'Master Volume' vs 'Master Volume'"
+    },
+    {
+      "name": "item.5.item_property_omitted",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeMaster.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeMaster.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeMaster.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.6.row_exists",
+      "ok": true,
+      "detail": "Row_VolumeBGM"
+    },
+    {
+      "name": "item.6.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM vs Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM"
+    },
+    {
+      "name": "item.6.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.6.row_page",
+      "ok": true,
+      "detail": "PageSound vs PageSound"
+    },
+    {
+      "name": "item.6.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_041 vs SYS_05BTN_SET_041"
+    },
+    {
+      "name": "item.6.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_041 -> 'Music' vs 'Music'"
+    },
+    {
+      "name": "item.6.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::VolumeBGM vs EBCS_SettingItem::VolumeBGM"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeBGM.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeBGM.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeBGM.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.7.row_exists",
+      "ok": true,
+      "detail": "Row_VolumeSE"
+    },
+    {
+      "name": "item.7.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE vs Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE"
+    },
+    {
+      "name": "item.7.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.7.row_page",
+      "ok": true,
+      "detail": "PageSound vs PageSound"
+    },
+    {
+      "name": "item.7.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_042 vs SYS_05BTN_SET_042"
+    },
+    {
+      "name": "item.7.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_042 -> 'Sound Effects' vs 'Sound Effects'"
+    },
+    {
+      "name": "item.7.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::VolumeSE vs EBCS_SettingItem::VolumeSE"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeSE.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeSE.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeSE.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.8.row_exists",
+      "ok": true,
+      "detail": "Row_VolumeVoice"
+    },
+    {
+      "name": "item.8.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice vs Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice"
+    },
+    {
+      "name": "item.8.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.8.row_page",
+      "ok": true,
+      "detail": "PageSound vs PageSound"
+    },
+    {
+      "name": "item.8.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_043 vs SYS_05BTN_SET_043"
+    },
+    {
+      "name": "item.8.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_043 -> 'Voice' vs 'Voice'"
+    },
+    {
+      "name": "item.8.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::VolumeVoice vs EBCS_SettingItem::VolumeVoice"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeVoice.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeVoice.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_VolumeVoice.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.9.no_row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.10.row_exists",
+      "ok": true,
+      "detail": "Row_LookSensitivity"
+    },
+    {
+      "name": "item.10.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity"
+    },
+    {
+      "name": "item.10.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.10.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.10.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_035 vs SYS_05BTN_SET_035"
+    },
+    {
+      "name": "item.10.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_035 -> 'Camera Sensitivity' vs 'Camera Sensitivity'"
+    },
+    {
+      "name": "item.10.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::LookSensitivity vs EBCS_SettingItem::LookSensitivity"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_LookSensitivity.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_LookSensitivity.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_LookSensitivity.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.10.extracted_range",
+      "ok": true,
+      "detail": "{'MinValue': 10.0, 'MaxValue': None, 'Interval': 10.0} vs {'MinValue': 10, 'MaxValue': None, 'Interval': 10}"
+    },
+    {
+      "name": "item.11.row_exists",
+      "ok": true,
+      "detail": "Row_LookInvert"
+    },
+    {
+      "name": "item.11.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert"
+    },
+    {
+      "name": "item.11.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.11.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.11.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_036 vs SYS_05BTN_SET_036"
+    },
+    {
+      "name": "item.11.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_036 -> 'Invert Camera' vs 'Invert Camera'"
+    },
+    {
+      "name": "item.11.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::LookInvert vs EBCS_SettingItem::LookInvert"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_LookInvert.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_LookInvert.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.11.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.12.row_exists",
+      "ok": true,
+      "detail": "Row_KeyboardLayout"
+    },
+    {
+      "name": "item.12.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout"
+    },
+    {
+      "name": "item.12.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.12.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.12.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_070 vs SYS_05BTN_SET_070"
+    },
+    {
+      "name": "item.12.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_070 -> 'Keyboard' vs 'Keyboard'"
+    },
+    {
+      "name": "item.12.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::KeyboardLayout vs EBCS_SettingItem::KeyboardLayout"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_KeyboardLayout.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_KeyboardLayout.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.12.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.13.row_exists",
+      "ok": true,
+      "detail": "Row_SpecialScreenEffect"
+    },
+    {
+      "name": "item.13.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect"
+    },
+    {
+      "name": "item.13.row_class",
+      "ok": true,
+      "detail": "WB_Setting_OptionRow_C vs WB_Setting_OptionRow_C"
+    },
+    {
+      "name": "item.13.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.13.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_ADD_000 vs SYS_05BTN_SET_ADD_000"
+    },
+    {
+      "name": "item.13.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_ADD_000 -> 'Special Effects' vs 'Special Effects'"
+    },
+    {
+      "name": "item.13.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::SpecialScreenEffect vs EBCS_SettingItem::SpecialScreenEffect"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SpecialScreenEffect.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect/NavButton/HBox/NavText: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SpecialScreenEffect.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect/NavButton/HBox/ValueText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "item.13.optionrow_child_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item.14.row_exists",
+      "ok": true,
+      "detail": "Row_SearchFieldOfView"
+    },
+    {
+      "name": "item.14.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView"
+    },
+    {
+      "name": "item.14.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.14.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.14.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_ADD_010 vs SYS_05BTN_SET_ADD_010"
+    },
+    {
+      "name": "item.14.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_ADD_010 -> 'Exploration FOV' vs 'Exploration FOV'"
+    },
+    {
+      "name": "item.14.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::SearchFieldOfView vs EBCS_SettingItem::SearchFieldOfView"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SearchFieldOfView.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SearchFieldOfView.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SearchFieldOfView.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.14.extracted_range",
+      "ok": true,
+      "detail": "{'MinValue': 70.0, 'MaxValue': 110.0, 'Interval': None} vs {'MinValue': 70, 'MaxValue': 110, 'Interval': None}"
+    },
+    {
+      "name": "item.15.row_exists",
+      "ok": true,
+      "detail": "Row_SearchMoveSpeed"
+    },
+    {
+      "name": "item.15.row_path",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed vs Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed"
+    },
+    {
+      "name": "item.15.row_class",
+      "ok": true,
+      "detail": "WB_Setting_VolumeRow_C vs WB_Setting_VolumeRow_C"
+    },
+    {
+      "name": "item.15.row_page",
+      "ok": true,
+      "detail": "PageBasic vs PageBasic"
+    },
+    {
+      "name": "item.15.label_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_ADD_020 vs SYS_05BTN_SET_ADD_020"
+    },
+    {
+      "name": "item.15.label_en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_ADD_020 -> 'Movement Speed' vs 'Movement Speed'"
+    },
+    {
+      "name": "item.15.item_property",
+      "ok": true,
+      "detail": "EBCS_SettingItem::SearchMoveSpeed vs EBCS_SettingItem::SearchMoveSpeed"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SearchMoveSpeed.label",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/Label: actual='BCS_FitTextBlock' expected='BCS_FitTextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SearchMoveSpeed.value",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "target.WB_Setting.row.Row_SearchMoveSpeed.slider",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed/Overlay_Root/HBox/Slider: actual='Slider' expected='Slider'"
+    },
+    {
+      "name": "item.15.extracted_range",
+      "ok": true,
+      "detail": "{'MinValue': 50.0, 'MaxValue': 130.0, 'Interval': 10.0} vs {'MinValue': 50, 'MaxValue': 130, 'Interval': 10}"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_075",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_075"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_075",
+      "ok": true,
+      "detail": "'LOW' vs 'LOW'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_076",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_076"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_076",
+      "ok": true,
+      "detail": "'MEDIUM' vs 'MEDIUM'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_077",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_077"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_077",
+      "ok": true,
+      "detail": "'HIGH' vs 'HIGH'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_078",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_078"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_078",
+      "ok": true,
+      "detail": "'WINDOWED' vs 'WINDOWED'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_079",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_079"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_079",
+      "ok": true,
+      "detail": "'FULLSCREEN' vs 'FULLSCREEN'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_080",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_080"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_080",
+      "ok": true,
+      "detail": "'BORDERLESS' vs 'BORDERLESS'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_081",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_081"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_081",
+      "ok": true,
+      "detail": "'30FPS' vs '30FPS'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_082",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_082"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_082",
+      "ok": true,
+      "detail": "'60FPS' vs '60FPS'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_083",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_083"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_083",
+      "ok": true,
+      "detail": "'V-Sync' vs 'V-Sync'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_084",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_084"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_084",
+      "ok": true,
+      "detail": "'Slow' vs 'Slow'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_085",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_085"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_085",
+      "ok": true,
+      "detail": "'Normal' vs 'Normal'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_086",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_086"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_086",
+      "ok": true,
+      "detail": "'Fast' vs 'Fast'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_087",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_087"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_087",
+      "ok": true,
+      "detail": "'MAX' vs 'MAX'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_038",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_038"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_038",
+      "ok": true,
+      "detail": "'Off' vs 'Off'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_037",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_037"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_037",
+      "ok": true,
+      "detail": "'On' vs 'On'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_071",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_071"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_071",
+      "ok": true,
+      "detail": "'QWERTY' vs 'QWERTY'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_072",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_072"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_072",
+      "ok": true,
+      "detail": "'COLEMAK' vs 'COLEMAK'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_073",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_073"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_073",
+      "ok": true,
+      "detail": "'DVORAK' vs 'DVORAK'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_074",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_074"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_074",
+      "ok": true,
+      "detail": "'AZERTY' vs 'AZERTY'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_038",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_038"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_038",
+      "ok": true,
+      "detail": "'Off' vs 'Off'"
+    },
+    {
+      "name": "localization.set_key.SYS_05BTN_SET_037",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_037"
+    },
+    {
+      "name": "localization.set_en.SYS_05BTN_SET_037",
+      "ok": true,
+      "detail": "'On' vs 'On'"
+    },
+    {
+      "name": "keyboard_layouts.present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard_layouts.enum_order",
+      "ok": true,
+      "detail": "['QWERTY', 'COLEMAK', 'DVORAK', 'ZQSD', 'AZERTY'] vs ['QWERTY', 'COLEMAK', 'DVORAK', 'ZQSD', 'AZERTY']"
+    },
+    {
+      "name": "languages.supported_count_15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "languages.0.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_000"
+    },
+    {
+      "name": "languages.0.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_000"
+    },
+    {
+      "name": "languages.0.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.0.normalized_locale_present",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "name": "languages.1.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_010"
+    },
+    {
+      "name": "languages.1.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_010"
+    },
+    {
+      "name": "languages.1.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.1.normalized_locale_present",
+      "ok": true,
+      "detail": "ja"
+    },
+    {
+      "name": "languages.2.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_020"
+    },
+    {
+      "name": "languages.2.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_020"
+    },
+    {
+      "name": "languages.2.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.2.normalized_locale_present",
+      "ok": true,
+      "detail": "zh-hans"
+    },
+    {
+      "name": "languages.3.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_030"
+    },
+    {
+      "name": "languages.3.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_030"
+    },
+    {
+      "name": "languages.3.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.3.normalized_locale_present",
+      "ok": true,
+      "detail": "zh-hant"
+    },
+    {
+      "name": "languages.4.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_040"
+    },
+    {
+      "name": "languages.4.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_040"
+    },
+    {
+      "name": "languages.4.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.4.normalized_locale_present",
+      "ok": true,
+      "detail": "ko"
+    },
+    {
+      "name": "languages.5.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_050"
+    },
+    {
+      "name": "languages.5.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_050"
+    },
+    {
+      "name": "languages.5.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.5.normalized_locale_present",
+      "ok": true,
+      "detail": "ru"
+    },
+    {
+      "name": "languages.6.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_060"
+    },
+    {
+      "name": "languages.6.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_060"
+    },
+    {
+      "name": "languages.6.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.6.normalized_locale_present",
+      "ok": true,
+      "detail": "fr"
+    },
+    {
+      "name": "languages.7.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_070"
+    },
+    {
+      "name": "languages.7.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_070"
+    },
+    {
+      "name": "languages.7.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.7.normalized_locale_present",
+      "ok": true,
+      "detail": "de"
+    },
+    {
+      "name": "languages.8.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_080"
+    },
+    {
+      "name": "languages.8.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_080"
+    },
+    {
+      "name": "languages.8.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.8.normalized_locale_present",
+      "ok": true,
+      "detail": "es"
+    },
+    {
+      "name": "languages.9.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_090"
+    },
+    {
+      "name": "languages.9.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_090"
+    },
+    {
+      "name": "languages.9.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.9.normalized_locale_present",
+      "ok": true,
+      "detail": "es-419"
+    },
+    {
+      "name": "languages.10.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_100"
+    },
+    {
+      "name": "languages.10.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_100"
+    },
+    {
+      "name": "languages.10.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.10.normalized_locale_present",
+      "ok": true,
+      "detail": "it"
+    },
+    {
+      "name": "languages.11.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_110"
+    },
+    {
+      "name": "languages.11.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_110"
+    },
+    {
+      "name": "languages.11.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.11.normalized_locale_present",
+      "ok": true,
+      "detail": "pt-br"
+    },
+    {
+      "name": "languages.12.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_120"
+    },
+    {
+      "name": "languages.12.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_120"
+    },
+    {
+      "name": "languages.12.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.12.normalized_locale_present",
+      "ok": true,
+      "detail": "pl"
+    },
+    {
+      "name": "languages.13.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_130"
+    },
+    {
+      "name": "languages.13.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_130"
+    },
+    {
+      "name": "languages.13.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.13.normalized_locale_present",
+      "ok": true,
+      "detail": "tr"
+    },
+    {
+      "name": "languages.14.display_key",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_140"
+    },
+    {
+      "name": "languages.14.entry",
+      "ok": true,
+      "detail": "SYS_05BTN_LNG_140"
+    },
+    {
+      "name": "languages.14.all_locales_identical",
+      "ok": true,
+      "detail": "15 locales, 1 distinct"
+    },
+    {
+      "name": "languages.14.normalized_locale_present",
+      "ok": true,
+      "detail": "th"
+    },
+    {
+      "name": "languages.count_15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "defaults.language_button_class",
+      "ok": true,
+      "detail": "{'name': 'WB_Setting_ChoiceButtonLang_C', 'class': 'WidgetBlueprintGeneratedClass', 'path': '/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C', 'kind': 'import'}"
+    },
+    {
+      "name": "defaults.option_list_class",
+      "ok": true,
+      "detail": "{'name': 'WB_Setting_OptionList_C', 'class': 'WidgetBlueprintGeneratedClass', 'path': '/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionList.WB_Setting_OptionList_C', 'kind': 'import'}"
+    },
+    {
+      "name": "defaults.confirm_dialog_class",
+      "ok": true,
+      "detail": "{'name': 'WB_Setting_Confirm_C', 'class': 'WidgetBlueprintGeneratedClass', 'path': '/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm.WB_Setting_Confirm_C', 'kind': 'import'}"
+    },
+    {
+      "name": "defaults.language_select_button_class",
+      "ok": true,
+      "detail": "{'name': 'WB_Setting_ChoiceButtonLang_C', 'class': 'WidgetBlueprintGeneratedClass', 'path': '/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C', 'kind': 'import'}"
+    },
+    {
+      "name": "target.WB_LanguageSelect.language_button_box",
+      "ok": true,
+      "detail": "Root/Content/LanguageSizeBox/LanguageButtonBox: actual='UniformGridPanel' expected='UniformGridPanel'"
+    },
+    {
+      "name": "target.WB_LanguageSelect.decide_text",
+      "ok": true,
+      "detail": "Root/Content/DecideButton/NavButton/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "language_select.decide_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_051"
+    },
+    {
+      "name": "language_select.decide_en",
+      "ok": true,
+      "detail": "Confirm"
+    },
+    {
+      "name": "choice_button.root",
+      "ok": true,
+      "detail": "SizeBox_Root SizeBox"
+    },
+    {
+      "name": "choice_button.root.WidthOverride",
+      "ok": true,
+      "detail": "300.0 vs 300.0"
+    },
+    {
+      "name": "choice_button.root.HeightOverride",
+      "ok": true,
+      "detail": "56.0 vs 56.0"
+    },
+    {
+      "name": "choice_button.root.MinDesiredWidth",
+      "ok": true,
+      "detail": "300.0 vs 300.0"
+    },
+    {
+      "name": "choice_button.root.bOverride_HeightOverride",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "choice_button.root.bOverride_MinDesiredWidth",
+      "ok": true,
+      "detail": "True vs True"
+    },
+    {
+      "name": "choice_button.selected_image_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "choice_button.selected_image_collapsed",
+      "ok": true,
+      "detail": "ESlateVisibility::Collapsed"
+    },
+    {
+      "name": "choice_button.selected_image_brush",
+      "ok": true,
+      "detail": "Base_Button_Hovered_"
+    },
+    {
+      "name": "target.WB_Setting_ChoiceButtonLang.relative.selected_image",
+      "ok": true,
+      "detail": "SizeBox_Root/Overlay_Root/SelectedImage: actual='Image' expected='Image'"
+    },
+    {
+      "name": "target.WB_Setting_ChoiceButtonLang.relative.nav_text",
+      "ok": true,
+      "detail": "SizeBox_Root/Overlay_Root/NavButton/NavText: actual='TextBlock' expected='TextBlock'"
+    },
+    {
+      "name": "choice_button.added_nodes_per_button",
+      "ok": true,
+      "detail": "5 nodes per appended button"
+    },
+    {
+      "name": "expected_node_count.settings",
+      "ok": true,
+      "detail": "191 + 15*5"
+    },
+    {
+      "name": "expected_node_count.language_select",
+      "ok": true,
+      "detail": "9 + 15*5"
+    },
+    {
+      "name": "grid.WB_Setting.panel_widget",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel"
+    },
+    {
+      "name": "grid.WB_Setting.slot_padding_10",
+      "ok": true,
+      "detail": "{\"Left\": 10.0, \"Top\": 10.0, \"Right\": 10.0, \"Bottom\": 10.0}"
+    },
+    {
+      "name": "grid.WB_Setting.parent_sizebox",
+      "ok": true,
+      "detail": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0"
+    },
+    {
+      "name": "grid.WB_Setting.parent_width_1500",
+      "ok": true,
+      "detail": "1500.0"
+    },
+    {
+      "name": "grid.WB_Setting.parent_height_350",
+      "ok": true,
+      "detail": "350.0"
+    },
+    {
+      "name": "grid.WB_Setting.layout_children_empty",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "grid.WB_LanguageSelect.panel_widget",
+      "ok": true,
+      "detail": "Root/Content/LanguageSizeBox/LanguageButtonBox"
+    },
+    {
+      "name": "grid.WB_LanguageSelect.slot_padding_10",
+      "ok": true,
+      "detail": "{\"Left\": 10.0, \"Top\": 10.0, \"Right\": 10.0, \"Bottom\": 10.0}"
+    },
+    {
+      "name": "grid.WB_LanguageSelect.parent_sizebox",
+      "ok": true,
+      "detail": "Root/Content/LanguageSizeBox"
+    },
+    {
+      "name": "grid.WB_LanguageSelect.parent_width_1500",
+      "ok": true,
+      "detail": "1500.0"
+    },
+    {
+      "name": "grid.WB_LanguageSelect.parent_height_350",
+      "ok": true,
+      "detail": "350.0"
+    },
+    {
+      "name": "grid.WB_LanguageSelect.layout_children_empty",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "settings_global.heading_key.en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_000 -> 'SETTINGS'"
+    },
+    {
+      "name": "settings_global.decide_key.en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_051 -> 'Confirm'"
+    },
+    {
+      "name": "settings_global.back_key.en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_052 -> 'Back'"
+    },
+    {
+      "name": "settings_global.default_button_key.en",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_050 -> 'Default'"
+    },
+    {
+      "name": "settings_global.heading_widget_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_000"
+    },
+    {
+      "name": "settings_global.decide_widget_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_051"
+    },
+    {
+      "name": "settings_global.back_widget_key",
+      "ok": true,
+      "detail": "SYS_05BTN_SET_052"
+    },
+    {
+      "name": "localization.set_entry_count_47",
+      "ok": true,
+      "detail": "47"
+    },
+    {
+      "name": "localization.lng_entry_count_15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "localization.every_used_set_key_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.de.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.en.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.es.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.es-419.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.fr.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.it.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.ja.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.ko.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.pl.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.pt-br.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.ru.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.th.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.tr.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.zh-hans.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.locale.zh-hant.all_keys_resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.all_used_set_keys_direct_in_all_locales",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.all_used_lng_keys_direct_in_all_locales",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "localization.expected_en_strings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.viewmodel_setting_26_functions",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "name": "p44.GetOptionTexts_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.GetValueText_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.GetValueText_calls_helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.SetSelectedIndex_calls_helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.StepSelectedIndex_calls_helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.GetOptionTexts_quality_keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.GetOptionTexts_resolution_format",
+      "ok": true,
+      "detail": "p44 strings encode U+00D7 as '├ù' (CP437 artifact): ['%d├ù%d']"
+    },
+    {
+      "name": "p44.GetValueText_percent_format",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "p44.GetScreenResolutionOptions_7_entries",
+      "ok": true,
+      "detail": "['854x480', '1024x576', '1280x720', '1600x900', '1920x1080', '2560x1440', '3840x2160']"
+    },
+    {
+      "name": "p44.GetWindowModeOptions_order",
+      "ok": true,
+      "detail": "['WINDOWED', 'BORDERLESS', 'FULLSCREEN']"
+    },
+    {
+      "name": "p44.GetFramerateOptions_order",
+      "ok": true,
+      "detail": "['30FPS', '60FPS']"
+    },
+    {
+      "name": "p44.StepSelectedIndex_calls_option_count_helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recovered_flow.screen_resolutions_7",
+      "ok": true,
+      "detail": "['854x480', '1280x720', '1600x900', '1920x1080', '2560x1440', '3200x1800', '3840x2160']"
+    },
+    {
+      "name": "recovered_flow.window_mode_conflict",
+      "ok": true,
+      "detail": "['WINDOWED', 'BORDERLESS', 'FULLSCREEN']"
+    },
+    {
+      "name": "exe_probe.GetWindowModeOptions.count_and_entries",
+      "ok": true,
+      "detail": "count=3 entries=['WINDOWED', 'BORDERLESS', 'FULLSCREEN']"
+    },
+    {
+      "name": "exe_probe.GetScreenResolutionOptions.count_and_entries",
+      "ok": true,
+      "detail": "count=7 entries=['854x480', '1024x576', '1280x720', '1600x900', '1920x1080', '2560x1440', '3840x2160']"
+    },
+    {
+      "name": "exe_probe.GetFramerateOptions.count_and_entries",
+      "ok": true,
+      "detail": "count=2 entries=['30FPS', '60FPS']"
+    },
+    {
+      "name": "exe_probe.GetTextSpeedOptions.count_and_entries",
+      "ok": true,
+      "detail": "count=4 entries=['Slow', 'Normal', 'Fast', 'MAX']"
+    },
+    {
+      "name": "exe_probe.GetCurrentScreenResolution_ascii_x",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recovered_flow.resolution_summary_conflicts_with_p44",
+      "ok": true,
+      "detail": "['854x480', '1280x720', '1600x900', '1920x1080', '2560x1440', '3200x1800', '3840x2160']"
+    },
+    {
+      "name": "recovered_flow.text_speed_summary_incomplete",
+      "ok": true,
+      "detail": "['Slow', 'Normal', 'Fast']"
+    }
+  ]
+}

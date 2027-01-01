@@ -1,0 +1,293 @@
+{
+  "schema": "fix05.agent13.evidence.v1",
+  "task": "fix05",
+  "helper": "agent-13",
+  "generated_utc": "2027-01-01T04:47:22Z",
+  "base": {
+    "branch": "origin/agent-2/p95",
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+    "note": "All code edits are based on the p95 candidate base a520f1f1 directed by the fix05 owner (agent-44)."
+  },
+  "candidate": {
+    "branch": "agent-13/help-fix05",
+    "code_commit": "d4df72751df5932f57f26c934749afef3af5abb8"
+  },
+  "changes": [
+    {
+      "path": "src/bootslice/boot_slice.cpp",
+      "added_lines": 40,
+      "deleted_lines": 4,
+      "bytes": 103856,
+      "sha256": "0c0f5c4840bebdff63115fe18a1a0266b2f3786e6f5cb476d35e645191481453"
+    },
+    {
+      "path": "src/bootslice/boot_slice.h",
+      "added_lines": 34,
+      "deleted_lines": 4,
+      "bytes": 13885,
+      "sha256": "4750d22db6de842a84648d0ae3f8ca0023dfe687f9e14c1bb8cd5505fd51db0c"
+    },
+    {
+      "path": "src/ps4_app/CMakeLists.txt",
+      "added_lines": 1,
+      "deleted_lines": 0,
+      "bytes": 2285,
+      "sha256": "ebc488e95ac6c4efb3d540ccd040e239f88744c42b64c7b0b3eafc93b9f3e9cd"
+    },
+    {
+      "path": "src/ps4_app/boot_logo_video_backend.cpp",
+      "added_lines": 135,
+      "deleted_lines": 0,
+      "bytes": 4822,
+      "sha256": "630712c96de8547c8333e35f15ae11f2922b1ae3e6d462c0daf135f92f55b14c"
+    },
+    {
+      "path": "src/ps4_app/boot_logo_video_backend.h",
+      "added_lines": 57,
+      "deleted_lines": 0,
+      "bytes": 2171,
+      "sha256": "0c99a0da4430995b0d6104e7fbb74a436416c937d2cf116b10e31e2d780cea94"
+    },
+    {
+      "path": "src/ps4_app/ps4_entry.cpp",
+      "added_lines": 12,
+      "deleted_lines": 0,
+      "bytes": 22126,
+      "sha256": "cd2c8c4d26b9ba7179b8a8e117beb1eeba2236e4282d5a29124accc856ad8e4b"
+    },
+    {
+      "path": "src/ps4_app/ps4_runtime_ports.cpp",
+      "added_lines": 61,
+      "deleted_lines": 1,
+      "bytes": 35111,
+      "sha256": "45dd216820e66b5de93f76fe7e61130c89ad7561bb750f874deb3a5b7dd2b631"
+    },
+    {
+      "path": "src/ps4_app/ps4_runtime_ports.h",
+      "added_lines": 28,
+      "deleted_lines": 0,
+      "bytes": 9502,
+      "sha256": "370bd00c033593426ce308209890063b67e001b40d224f2950f87a9affa2d5d4"
+    },
+    {
+      "path": "src/ps4_app/runtime_engine.cpp",
+      "added_lines": 58,
+      "deleted_lines": 19,
+      "bytes": 39869,
+      "sha256": "35c65185a44b73e5d13db43af2da3ed8f0020389328e0bee21f390e411d4252a"
+    },
+    {
+      "path": "src/ps4_app/runtime_engine.h",
+      "added_lines": 19,
+      "deleted_lines": 0,
+      "bytes": 11335,
+      "sha256": "5c0125c081dab3f6ff192e178092098efc3f80465512c9d70383c08c4eaf2e3b"
+    },
+    {
+      "path": "src/runtime/video_service.cpp",
+      "added_lines": 2,
+      "deleted_lines": 0,
+      "bytes": 36161,
+      "sha256": "b00d156a3ede22feeeab566b07abf5c0425e1f594a45a11219e151e0d3f65fe2"
+    },
+    {
+      "path": "src/runtime/video_service.h",
+      "added_lines": 7,
+      "deleted_lines": 0,
+      "bytes": 26968,
+      "sha256": "90b94274c7b94ffe31b77514ca4161c0a7971c5b63685ae0db4189063c9bbbbe"
+    },
+    {
+      "path": "tests/ps4_app/CMakeLists.txt",
+      "added_lines": 27,
+      "deleted_lines": 0,
+      "bytes": 8777,
+      "sha256": "7a67f8c9743154cea24eb1d33c2e26afd2d75bbf61dd99c112b45ffb92899c85"
+    },
+    {
+      "path": "tests/ps4_app/test_boot_logo_video.cpp",
+      "added_lines": 755,
+      "deleted_lines": 0,
+      "bytes": 28552,
+      "sha256": "9835843be564d821945babbaa9ecde11583fbd0190befe914aaa19f5a52ae55b"
+    }
+  ],
+  "build": {
+    "host_toolchain": "MinGW g++ 14.2.0, CMake 3.31.6, Ninja 1.13.2",
+    "configure_command": "cmake -S p95 -B build -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Release -DDG_BUILD_TESTS=ON -DDG_VIDEO_ENABLE_OPENH264=ON -DDG_OPENH264_INCLUDE_DIR=C:/dgps4-a13/work/fix05_a13/openh264/openh264-2.6.0/codec/api/wels -DDG_OPENH264_LIBRARY=C:/dgps4-a13/work/fix05_a13/openh264_host/libdg_openh264.a",
+    "cache_flags": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "DG_BUILD_TESTS": "ON",
+      "DG_OPENH264_INCLUDE_DIR": "C:/dgps4-a13/work/fix05_a13/openh264/openh264-2.6.0/codec/api/wels",
+      "DG_OPENH264_LIBRARY": "C:/dgps4-a13/work/fix05_a13/openh264_host/libdg_openh264.a",
+      "DG_VIDEO_ENABLE_FFMPEG": "ON",
+      "DG_VIDEO_ENABLE_OPENH264": "ON"
+    },
+    "openh264_host_lib": {
+      "path": "C:/dgps4-a13/work/fix05_a13/openh264_host/libdg_openh264.a",
+      "sha256": "a3fe5980000321662d3c3baabe3454ca992315cf4fad069473d7c31115fa0c73"
+    },
+    "prepared_manifest": {
+      "path": "analysis/video/prepared_movies_manifest.json",
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "movies": 85
+    }
+  },
+  "tests": [
+    {
+      "name": "dg_ps4_boot_logo_video_tests",
+      "description": "fake-hook unit/wiring tests + real original boot logo OpenH264 decode via RuntimeEngine",
+      "command": "build\\bin\\dg_ps4_boot_logo_video_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 52.45,
+      "summary": "dg_ps4_boot_logo_video_tests: PASS checks=168",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_boot_logo_video_tests.log",
+      "log_sha256": "2ab979f5cfa426b3af2a06c41f9a25c399e6430aa50464dd955ed36b203d4a42"
+    },
+    {
+      "name": "dg_ps4_runtime_engine_tests",
+      "description": "RuntimeEngine host test (p28)",
+      "command": "build\\bin\\dg_ps4_runtime_engine_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.8,
+      "summary": "dg_ps4_runtime_engine_tests: PASS",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_runtime_engine_tests.log",
+      "log_sha256": "bdecb78483e7493a0073f51f34b3a1f81c02f4a358a55efcf04377a8599893de"
+    },
+    {
+      "name": "dg_ps4_app_tests",
+      "description": "RuntimeFacade app test",
+      "command": "build\\bin\\dg_ps4_app_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.01,
+      "summary": "dg_ps4_app_tests: all checks passed",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_app_tests.log",
+      "log_sha256": "488fa5d03c0740f419fa08c355fc36ddccf5f4b748ee3db24255bf204ebb47e3"
+    },
+    {
+      "name": "dg_runtime_tests",
+      "description": "r21/r25 VideoService/AV runtime tests",
+      "command": "build\\bin\\dg_runtime_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.31,
+      "summary": "ALL TESTS PASSED",
+      "log": "reports/evidence/fix05/agent13/logs/dg_runtime_tests.log",
+      "log_sha256": "62ec7b5c19329c7cef8d31d8c9d2c6449e80737d114f953f6d6d487c6d578fd1"
+    },
+    {
+      "name": "dg_ps4_video_presentation_tests",
+      "description": "Ps4VideoPresentation tests",
+      "command": "build\\bin\\dg_ps4_video_presentation_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03,
+      "summary": "[PASS] dg_ps4_video_presentation_tests",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_video_presentation_tests.log",
+      "log_sha256": "fc2ea12114db4e212c32d99605e127c267514102979fc898d44d68c6de40a9a6"
+    },
+    {
+      "name": "dg_boot_slice_tests",
+      "description": "boot slice tests (ConvertedBootMediaPlayer/run_boot_slice)",
+      "command": "build\\bin\\dg_boot_slice_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 5.48,
+      "summary": "[==========] 12 test(s) run, 0 failed",
+      "log": "reports/evidence/fix05/agent13/logs/dg_boot_slice_tests.log",
+      "log_sha256": "622876815306e420fcca9ee42caf80bb26cd3323bc3c753b99220f0cc49db0aa"
+    },
+    {
+      "name": "dg_ps4_runtime_real_flow_tests",
+      "description": "real host runtime flow with telemetry",
+      "command": "build\\bin\\dg_ps4_runtime_real_flow_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.87,
+      "summary": "dg_ps4_runtime_real_flow_tests: all checks passed",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_runtime_real_flow_tests.log",
+      "log_sha256": "08f42fe24795e063ea78551a4ef0221e4f2392f86c0463c70846a0f68fd61438"
+    },
+    {
+      "name": "dg_ps4_entry_real_flow_tests",
+      "description": "p91 entry real flow",
+      "command": "build\\bin\\dg_ps4_entry_real_flow_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.58,
+      "summary": "dg_ps4_entry_real_flow_tests: PASS log=C:/Users/RDP/AppData/Local/Temp/dg_p91_entry_flow_3493533634400/entry_telemetry.log",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_entry_real_flow_tests.log",
+      "log_sha256": "328b2f86c1d124e64222869c8fbbab1b0b25dbfd49c5cd05fa2f80b5feec7f47"
+    },
+    {
+      "name": "dg_ps4_runtime_entry_flow_tests",
+      "description": "p92 runtime entry flow",
+      "command": "build\\bin\\dg_ps4_runtime_entry_flow_tests.exe",
+      "exit_code": 0,
+      "elapsed_seconds": 0.56,
+      "summary": "dg_ps4_runtime_entry_flow_tests: PASS (telemetry log: C:\\Users\\RDP\\AppData\\Local\\Temp\\dg_p92_entry_flow_telemetry.log)",
+      "log": "reports/evidence/fix05/agent13/logs/dg_ps4_runtime_entry_flow_tests.log",
+      "log_sha256": "fe9115efc0e7e49e3c54440e0edef9a21641d444550764af3d263f9dff98b8d5"
+    }
+  ],
+  "real_logo_decode": {
+    "test": "dg_ps4_boot_logo_video_tests (test_real_original_logo_decode)",
+    "original_media": {
+      "path": "C:\\dgps4-cache\\analysis\\video\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+      "bytes": 83715183,
+      "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "note": "Original media is never committed; the test copies it into a temp app0/movies/movie_68.mp4 and removes it."
+    },
+    "backend": "ps4-openh264-software-decode",
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "frameCount": 973,
+      "durationSeconds": 40.541667
+    },
+    "manifest_videos_checked": 85,
+    "preload_calls": 1,
+    "play_calls": 1,
+    "frames_presented": 973,
+    "uploads": 973,
+    "upload_failures": 0,
+    "ends": 1,
+    "final_frame_index": 972,
+    "frame0_rgba_sha256": "32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df",
+    "frame0_rgba_sha256_matches_agent8": true,
+    "agent8_reference": "origin/agent-8/help-fix05:reports/evidence/fix05/agent8/host_decode_evidence.json extra_decode_checks.rgba8_logo_en_frame0.hook_sha256 = 32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df",
+    "last_rgba_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+    "boot_ticks": 2482,
+    "elapsed_ms": 50722,
+    "service_state_after_boot": "Idle",
+    "shared_service_updates_after_post_boot_engine_tick": 0,
+    "note": "RGBA8 bytes differ from FFmpeg's RGBA conversion (BT.709 limited YUV->RGBA policy); agent-8 measured the same hook RGBA8 hash for frame 0 and byte-identical YUV420p planes to FFmpeg."
+  },
+  "p01d_single_service_wiring": {
+    "entry": "src/ps4_app/ps4_entry.cpp sets engine.config().shared_video_service = ports.videoService() and shared_video_preload = ports.preloadMovie after facade.start(ports) and before engine.initialize()/start().",
+    "runtime_engine": "RuntimeEngineConfig::shared_video_service (non-owning pointer) + RuntimeEngineConfig::shared_video_preload; RuntimeEngine::Impl keeps owned_video_service (only when no shared service injected) and video_service raw pointer; only owned_video_service is ticked in FrameStepper::tick(); teardown clears video_service then owned_video_service; videoService() accessor returns the active service.",
+    "boot_logo": "run_boot_to_title injects VideoServiceBootLogoBackend when shared_video_service != nullptr && enable_video && shared_video_service->hasCatalog(); ConvertedBootMediaPlayer delegates play/update/stop to it, so the localized boot logo is decoded/uploaded/ended via the shared service instead of only timing inventory metadata.",
+    "ports_api": [
+      "videoService()",
+      "preloadMovie(key,error)",
+      "playMovie(key,error)",
+      "playBootLogo(variant,error)",
+      "stopMovie()",
+      "moviePlaying()"
+    ],
+    "ports_preload": "preloadMovie uses Ps4VideoPresentation::preload when the presenter is active (configures presenter dimensions) else VideoService::preload; stepFrame video marker falls back to VideoService::lastMovie() after a completed movie so it reports real catalog dimensions/frame counts.",
+    "agent12_proposal_difference": "Agent-12's P01-D proposal suggested setExternalVideoService()/external_video_service naming; implemented equivalent semantics with RuntimeEngineConfig::shared_video_service + videoService() accessor so the config is plain data and the engine never owns the shared instance.",
+    "runtime_engine_test_evidence": "dg_ps4_boot_logo_video_tests covers config-before-construction, post-construction ps4_entry wiring order, no double ticking, teardown, and no-catalog timer fallback."
+  },
+  "ps4_only_files_not_host_compiled": [
+    "src/ps4_app/ps4_entry.cpp (compiled only when DG_TARGET_PS4; #error on host)",
+    "src/ps4_app/ps4_runtime_ports.cpp (body inside #if defined(DG_TARGET_PS4) && DG_TARGET_PS4)",
+    "src/ps4_app/ps4_runtime_ports.h (declarations only; forward-declares dg::runtime::VideoService)"
+  ],
+  "ps4_only_compile_status": "Reviewed by inspection against VideoService/Ps4VideoPresentation headers; the host Ninja build does not compile these files. A real PS4 (Orbis) build/typecheck is required in the PS4 production build pipeline (agent-53 / p95 owner).",
+  "console_pending": [
+    "PS4 hardware execution of the shared-service boot logo path (ps4_runtime_ports/ps4_entry/presenter uploader + real OpenH264 build) is console-PENDING; only host RuntimeEngine/VideoService tests ran here.",
+    "On PS4 the service uses AudioSyncMode::Ps4AudioOutClock. During the synchronous boot slice audio grains may not advance the clock yet; VideoPlayer's audioStallTimeoutSeconds (default 0.5s) falls back to its wall clock so the logo still completes, but audio-synced boot playback and submitGrain/clock wiring (agent-10 slice) are console-PENDING.",
+    "GNM renderer texture creation/update from the boot-slice upload path must be confirmed on console hardware."
+  ],
+  "notes": [
+    "Log sha256 values are computed over the committed LF-normalized blobs (git normalized CRLF on add).",
+    "Code commit d4df7275 contains only source/test changes on p95 base a520f1f1; report/evidence/logs are in the follow-up commits on agent-13/help-fix05."
+  ]
+}

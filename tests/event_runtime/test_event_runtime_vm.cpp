@@ -218,6 +218,7 @@ TEST_CASE("event_vm.real_library_condition_coverage") {
   int chobi_false = 0;
   int core_true = 0;
   int core_false = 0;
+  int demo_build_exports = 0;
   for (const story::Script& script : library.scripts()) {
     for (const story::Export& export_value : script.exports) {
       const std::string& class_name = export_value.class_name;
@@ -236,6 +237,14 @@ TEST_CASE("event_vm.real_library_condition_coverage") {
       }
       CHECK(error.empty());
       ++evaluated;
+      if (class_name == "BCS_ChobiCondition_DemoBuild") {
+        ++demo_build_exports;
+        // Native 0x144d80f80 is a 6-byte jump to the always-false leaf
+        // 0x144480680; the cond_wrap 0x144486ff0 XOR of bNegate at cond+0x28
+        // is still applied on top of that raw false, but the host state
+        // evaluator is never consulted.
+        CHECK_EQ(result, story::property_bool(export_value, "bNegate", false));
+      }
       if (is_chobi) {
         if (result) {
           ++chobi_true;
@@ -254,19 +263,28 @@ TEST_CASE("event_vm.real_library_condition_coverage") {
   CHECK_EQ(evaluated, 367);
   CHECK_EQ(chobi_true + chobi_false, 237);
   CHECK_EQ(core_true + core_false, 130);
-  CHECK_EQ(evaluator.stats().handled, 237);
+  CHECK_EQ(demo_build_exports, 13);
+  // ConditionEvaluator stats count only the BCS_ChobiCondition_* queries that
+  // ScriptVm delegates to host state; DemoBuild (13 exports) is natively false.
+  const int delegated_chobi = 237 - demo_build_exports;
+  CHECK_EQ(evaluator.stats().handled, delegated_chobi);
   CHECK_EQ(evaluator.stats().unhandled, 0);
-  CHECK_EQ(evaluator.stats().handled_by_class.size(), std::size_t(38));
+  CHECK_EQ(evaluator.stats().handled_by_class.size(), std::size_t(37));
   int handled_sum = 0;
   for (const auto& entry : evaluator.stats().handled_by_class) {
+    CHECK(entry.first != "BCS_ChobiCondition_DemoBuild");
     CHECK(er::runtime_condition_classes().end() !=
           std::find(er::runtime_condition_classes().begin(),
                     er::runtime_condition_classes().end(), entry.first));
     CHECK(entry.second > 0);
     handled_sum += entry.second;
   }
-  CHECK_EQ(handled_sum, 237);
+  CHECK_EQ(handled_sum, delegated_chobi);
   for (const std::string& class_name : er::runtime_condition_classes()) {
+    if (class_name == "BCS_ChobiCondition_DemoBuild") {
+      CHECK(evaluator.stats().handled_by_class.count(class_name) == 0);
+      continue;
+    }
     CHECK(evaluator.stats().handled_by_class.count(class_name) == 1);
   }
   std::cout << "[ r14-conditions ] exports=" << total_exports
@@ -290,11 +308,11 @@ TEST_CASE("event_vm.real_library_full_run") {
   CHECK_EQ(smoke.scripts, std::size_t(126));
   CHECK_EQ(smoke.finished, 126);
   CHECK_EQ(smoke.faulted, 0);
-  CHECK_EQ(smoke.events, std::size_t(3182));
-  CHECK_EQ(smoke.commands, std::size_t(4699));
-  CHECK_EQ(smoke.diagnostics, std::size_t(324));
+  CHECK_EQ(smoke.events, std::size_t(3200));
+  CHECK_EQ(smoke.commands, std::size_t(4784));
+  CHECK_EQ(smoke.diagnostics, std::size_t(30));
   CHECK_EQ(story::trace_hash_hex(smoke.trace_hash),
-           std::string("cce9095e6e99c230"));
+           std::string("deec35e17870388f"));
 
   const FullRunResult run = run_full_library(library, false);
   const er::RouterStats& stats = run.stats;
@@ -321,19 +339,13 @@ TEST_CASE("event_vm.real_library_full_run") {
   CHECK_EQ(stats.routed_events + stats.unrouted_events + stats.lifecycle_events +
                stats.control_events,
            stats.total_events);
-  CHECK_EQ(stats.unrouted_by_category.size(), std::size_t(1));
-  CHECK_EQ(stats.unrouted_by_category.at("unknown"), stats.generic_command_events);
-  CHECK(stats.generic_command_events > 0);
-  CHECK(stats.generic_classes.size() >= 1 && stats.generic_classes.size() <= 4);
-  int generic_class_sum = 0;
-  for (const auto& entry : stats.generic_classes) {
-    CHECK(entry.first.rfind("BP_ChobiCommand_", 0) == 0 ||
-          entry.first.rfind("CBS_", 0) == 0 ||
-          entry.first.rfind("BCS_", 0) == 0);
-    CHECK(entry.second > 0);
-    generic_class_sum += entry.second;
-  }
-  CHECK_EQ(generic_class_sum, stats.generic_command_events);
+  // The 4 former generic BP command classes are recovered p09 Blueprint
+  // handlers that emit typed bp_* events, so there are no generic/unrouted
+  // commands left in the decoded library.
+  CHECK(stats.unrouted_by_category.empty());
+  CHECK_EQ(stats.generic_command_events, 0);
+  CHECK(stats.generic_classes.empty());
+  CHECK_EQ(stats.unrouted_events, 0);
 
   // Per-category by_kind totals equal total events.
   int by_kind_total = 0;

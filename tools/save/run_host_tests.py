@@ -3,9 +3,12 @@
 
 Deterministic cross-platform runner:
   1. Configures src/save with CMake into build/save-host (Ninja if available,
-     otherwise CMake's default generator) and builds dg_save + dg_save_tests.
-  2. Runs ctest --output-on-failure and, when the test binary path is known,
-     runs it directly so the per-test [PASS] lines and totals are shown.
+     otherwise CMake's default generator) and builds dg_save plus the four
+     test binaries (dg_save_tests, dg_save_tests_ps4sim, dg_save_bcs_tests,
+     dg_save_bcs_tests_ps4sim).
+  2. Runs ctest --output-on-failure and, when the test binary paths are known,
+     runs each test binary directly so the per-test [PASS] lines and totals
+     are shown for both the host and PS4-simulation builds.
 
 Usage:
   python tools/save/run_host_tests.py [--build-dir DIR] [--clean]
@@ -97,17 +100,36 @@ def main() -> int:
     if rc != 0:
         return rc
 
-    exe_name = "dg_save_tests.exe" if os.name == "nt" else "dg_save_tests"
-    candidates = [
-        build_dir / exe_name,
-        build_dir / args.config / exe_name,
-        build_dir / "bin" / exe_name,
+    suffix = ".exe" if os.name == "nt" else ""
+    test_targets = [
+        "dg_save_tests",
+        "dg_save_tests_ps4sim",
+        "dg_save_bcs_tests",
+        "dg_save_bcs_tests_ps4sim",
     ]
-    test_exe = next((p for p in candidates if p.is_file()), None)
-    if test_exe is None:
-        print("error: built test executable not found", file=sys.stderr)
+    missing = []
+    for target in test_targets:
+        exe_name = target + suffix
+        candidates = [
+            build_dir / exe_name,
+            build_dir / args.config / exe_name,
+            build_dir / "bin" / exe_name,
+        ]
+        test_exe = next((p for p in candidates if p.is_file()), None)
+        if test_exe is None:
+            missing.append(target)
+            continue
+        print(f"===== {target} =====")
+        rc = run([str(test_exe)])
+        if rc != 0:
+            return rc
+    if missing:
+        print(
+            "error: built test executable(s) not found: " + ", ".join(missing),
+            file=sys.stderr,
+        )
         return 2
-    return run([str(test_exe)])
+    return 0
 
 
 if __name__ == "__main__":

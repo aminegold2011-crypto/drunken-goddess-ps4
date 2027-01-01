@@ -1,0 +1,1613 @@
+{
+ "blocker_catalog": {
+  "B_AUDIO_ORDER": {
+   "next_probe": "Instrument PlayManagedSE / StopManagedSEOfOwner with timestamps on a live win with and without skip; compare observed order with bytecode.",
+   "title": "WB_GameOver_Gauge audio ordering at gauge finish/skip is bytecode-only"
+  },
+  "B_BOARD_DURATION": {
+   "next_probe": "Find the getter for AlcoholUpdateEffectDuration, dump its CDO FloatInterval and breakpoint WB_MainGame_Board_Score's CountUpPlayRate assignment.",
+   "title": "AlcoholUpdateEffectDuration FloatInterval is un-serialized and its getter is not mapped"
+  },
+  "B_BP_BYTECODE": {
+   "next_probe": "Cross-check the decoded K2 bytecode against agent-4's independent extraction when origin/agent-4/help-p07 is pushed.",
+   "title": "Result-screen blueprint bytecode (BP_ChobiCommand_AddCoinBattleWin_C etc.) relies on peer evidence"
+  },
+  "B_BUST_BRANCH": {
+   "next_probe": "Decode BustPlayer @3285..@3921 bytecode and correlate each RandomBool outcome with the executed command list (Win/Draw/Lose).",
+   "title": "GA_MainGameState_BustPlayer RandomBool branches not fully traced"
+  },
+  "B_COIN_END_SEMANTIC": {
+   "next_probe": "Trigger a coin change in a live run and record WB_Coin visibility/animation over the PingPong 2.0 End sequence; confirm final visibility matches bCoinShown branch.",
+   "title": "WB_Coin End animation replays In (PingPong, 2x) instead of Out; visual intent unverified live"
+  },
+  "B_DIFFICULTY_FINAL_LEVEL": {
+   "next_probe": "On a live save at GameLevel 5 with Easy/Normal selected, breakpoint GetDifficulty 0x144e0aad0 and confirm return 1 + XPMultiplier applied.",
+   "title": "GetDifficulty forces Hard on the final GameLevel only verified statically"
+  },
+  "B_DIFFICULTY_SAVE": {
+   "next_probe": "Decompile the BCS_PlayerProgressSubsystem save/load writer (WriteToSaveData/ReadFromSaveData) and diff a live save before/after switching Normal->Hard; confirm the Difficulty property name/offset and round-trip value.",
+   "title": "BCS_SaveGame.Difficulty serialization/writer not located in the scoring functions"
+  },
+  "B_LEVEL_MULT_RUNTIME": {
+   "next_probe": "Breakpoint 0x144ded330 on a live battle win and log eax (should be 2 for each level 1..5).",
+   "title": "VictoryCoinMultiplier (+0x54) CDO=2 is static/reflection-confirmed; no shipped level overrides it"
+  },
+  "B_OVERKILL_RUNTIME": {
+   "next_probe": "Breakpoint Overkill_ShowStart 0x144e762c0 during CS_EVENT_110_00 and capture the rendered band + Tick timeline on a live overkill win.",
+   "title": "WB_OverkillBonus runtime visibility/animation not captured live (static core resolved)"
+  },
+  "B_RANK_HELPER": {
+   "next_probe": "Set a read watchpoint on SoulSubsystem+0x2bc in a live session (rank check) and log the writer + value; confirm whether any shipped path ever sets it non-zero.",
+   "title": "RankAdjustmentHelper returns soul[+0x2bc]; semantic writer of that field is unresolved"
+  },
+  "B_RANK_PERCENT_BRANCH": {
+   "next_probe": "Load a synthetic skill data asset with empty RankRequiredAlcohol and percent=1 and compare a live GetEffectiveTrickRank against the synthetic vectors here.",
+   "title": "BuildRankThresholds count==0 percentage branch is never exercised by shipped assets"
+  },
+  "B_RETRY_OPTION_BYTES": {
+   "next_probe": "Xref writes to subsystem+0x1b7/+0x1d4/+0x1b5 and log their values at each result screen.",
+   "title": "GetRetryOpenLevelOptions controlling subsystem bytes +0x1b7/+0x1d4/+0x1b5 semantics unresolved"
+  },
+  "B_RULE_UNSERIALIZED": {
+   "next_probe": "Dump the live DA_MainGameRule CDO via UE reflection or debugger to confirm which constructor defaults survive the shipped data asset.",
+   "title": "30 BCS_MainGameRuleDataAsset properties and 7 BCS_DifficultyModifiers fields have no serialized values"
+  },
+  "B_RUNTIME_CAPTURE": {
+   "next_probe": "Integrate agent-24's live capture when pushed: read Coins/TotalXP/PlayerLevel/LP/Difficulty/RunAlcoholConsumed from the autosave before/after a round and compare with p07 vectors.",
+   "title": "No live before/after save + result screen capture in this owner deliverable"
+  },
+  "B_SHOW_GROWTH_LEFT": {
+   "next_probe": "Resolve the command class via its slot-84 exec thunk (p06 command table) and decompile the exec body; compare with ShowGrowthScreen 0x144d86f30 (sets +0x328=0).",
+   "title": "ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded"
+  }
+ },
+ "global_blockers": [
+  "B_AUDIO_ORDER",
+  "B_BOARD_DURATION",
+  "B_BP_BYTECODE",
+  "B_BUST_BRANCH",
+  "B_COIN_END_SEMANTIC",
+  "B_DIFFICULTY_FINAL_LEVEL",
+  "B_DIFFICULTY_SAVE",
+  "B_LEVEL_MULT_RUNTIME",
+  "B_OVERKILL_RUNTIME",
+  "B_RANK_HELPER",
+  "B_RANK_PERCENT_BRANCH",
+  "B_RETRY_OPTION_BYTES",
+  "B_RULE_UNSERIALIZED",
+  "B_RUNTIME_CAPTURE",
+  "B_SHOW_GROWTH_LEFT"
+ ],
+ "helper_evidence": {
+  "agent-14": {
+   "branch": "origin/agent-14/help-p07",
+   "commit": "6944687",
+   "report": "reports/helpers/p07-agent-14.md",
+   "summary": "188 exe checks, 15 data checks, 283 vectors; default difficulty modifiers, victory coin reward/multipliers, rank functions, 18 skill assets, 5 game levels."
+  },
+  "agent-36": {
+   "branch": "origin/agent-36/help-p07",
+   "commit": "f05b704",
+   "report": "reports/helpers/p07-agent-36.md",
+   "summary": "AdvanceCondition/TryAdvance/SetCurrentGameLevel/challenge skip/key item chains; 35 rules, 15 vectors/124 checks."
+  },
+  "agent-45": {
+   "branch": "agent-45/help-p16",
+   "report": "reports/helpers/p16-agent-45.md",
+   "summary": "Resolved B_SIGNED_ASNUMBER: traced MakeSignedNumberText -> FText::AsNumber -> default culture formatter -> NumberBuilder chain; Unicorn real-body emulation + static probe show UseGrouping=1, comma group separator, size-3 grouping for |N|>=1000. Updated p07 model/validator/C++ runtime/oracle/vectors (414) and dossier."
+  },
+  "agent-47": {
+   "branch": "agent-47/help-p16",
+   "report": "reports/helpers/p16-agent-47.md",
+   "summary": "Fixed p07 LP descriptor fallback VA 0x14793cae0->0x14793caf0 and Overkill_Tick native SSE/double/NaN order in p07 model + C++ runtime; added 6 H9 edge vectors (408->414); verified with new exe probe, agent-4 oracle and agent-5 conformance."
+  },
+  "agent-56": {
+   "branch": "origin/agent-56/help-p07",
+   "commit": "306dd40",
+   "report": "reports/helpers/p07-agent-56.md",
+   "summary": "Level param descriptor table, MakeSignedNumberText, retry/growth helpers, Overkill widget ctor/OnPaint/Tick; 62 model tests, 41 anchors, 24 literals, 11 patterns, 26 repo checks."
+  },
+  "pending_helpers": {
+   "agent-24": "live runtime capture (represented by B_RUNTIME_CAPTURE)",
+   "agent-27": "U13 PlayRate / ShowGrowthScreenLeftOnly / U20 audio (B_BOARD_DURATION, B_SHOW_GROWTH_LEFT, B_AUDIO_ORDER)",
+   "agent-4": "result-screen composition/BP bytecode (B_BP_BYTECODE, B_BUST_BRANCH)",
+   "agent-46": "U12 WB_Coin + independent vectors (B_COIN_END_SEMANTIC)",
+   "agent-7": "progression lifecycle/save difficulty/LP base/initial coins (B_DIFFICULTY_SAVE, B_LP_START)"
+  }
+ },
+ "items": {
+  "H1": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "GetCumulativeXPTable 0x144e0a7b0",
+    "ShippingDemoFlag 0x144480680",
+    "DT_PlayerLevelStatus.json (20 rows; XPToThisLevel / XPToThisLevelHard)",
+    "analysis/gameplay/scoring_vectors.json H1/U01"
+   ],
+   "functions": [
+    "get_cumulative_xp_table",
+    "max_player_level",
+    "load_level_rows"
+   ],
+   "helper_refs": [],
+   "id": "H1",
+   "native_functions": {},
+   "recovered": "GetCumulativeXPTable 0x144e0a7b0 emits a prefix-sum array for rows 1..GetMaxPlayerLevel(): out[0]=0 and out[i]=out[i-1]+row_i.XP (or XPToThisLevelHard when Hard and that column >= 0; ShippingDemoFlag 0x144480680 forces Normal). Output index k is total XP required to reach level k+1. Real 20-row DT_PlayerLevelStatus: Normal=[0,30,63,100,141,186,236,290,349,413,482,557,637,723,815,913,1018,1129,1247,1372]; Hard=[0,33,71,115,165,222,286,357,436,523,619,724,838,962,1096,1241,1397,1564,1743,1934]. MaxPlayerLevelOverride (rule+0x180 > 0) truncates the row count; out-of-range difficulty enum falls back to Normal.",
+   "status": "resolved",
+   "title": "Cumulative XP table construction (GetCumulativeXPTable)",
+   "vectors": [
+    "H1_U01_001_cumulative_normal_real",
+    "H1_U01_002_cumulative_hard_real",
+    "H1_U01_003_cumulative_invalid_enum",
+    "H1_U01_004_cumulative_override_5",
+    "H1_U01_005_cumulative_override_above_count",
+    "H1_U01_006_cumulative_override_zero_ignored",
+    "H1_U01_007_cumulative_rows_null",
+    "H1_U01_008_cumulative_synthetic_hard_negative_fallback"
+   ]
+  },
+  "H10": {
+   "blockers": [
+    "B_BP_BYTECODE",
+    "B_BUST_BRANCH",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "AddCoin 0x144d1b310",
+    "SetCoin 0x144d28010",
+    "AddCoinHelper 0x144e12820",
+    "event_scripts CS_Battle_Win/Draw/Lose (decoded exec orders)",
+    "WB_Coin bytecode",
+    "analysis/gameplay/scoring_vectors.json H10/U14"
+   ],
+   "functions": [
+    "add_coin",
+    "set_coin",
+    "calc_victory_coin_reward",
+    "wb_coin_step",
+    "wb_coin_tick"
+   ],
+   "helper_refs": [
+    "agent-14",
+    "agent-4(active)"
+   ],
+   "id": "H10",
+   "native_functions": {},
+   "recovered": "AddCoin thunk 0x144d1b310 -> wrapper 0x144e12810 -> AddCoinHelper 0x144e12820: sum64 = signext(coin+delta), clamped to int32 [INT_MIN,INT_MAX] then helper clamps to [0, rule+0xe4 MaxCoins or INT_MAX]; if new==old no-op; else stores +0x238, broadcasts +0x40{old,new}, old>0&&new==0 emits FName COIN_ZERO (0x14793cbd8), gain broadcast && new>old emits COIN_EARNED (0x14793cbf0) with delta, one-shot +0x41a/+0xb0 broadcast once. SetCoin thunk 0x144d28010 calls the same helper with r8b=1 and the raw value as edx. Result scripts: CS_Battle_Win exec [26,53,54,60] = AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp; CS_Battle_Draw exec [26,30] = AddCoinBattleWin, HideCoinUI then battle restarts; CS_Battle_Lose has no decoded result commands. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward) -> FinishExecute. WB_Coin: Step=max(1,(abs(Goal-Current)+24)/25), tick clamps Goal into [Current-Step,Current+Step], 0.02s timer, End anim (0,1,1) PingPong 2.0, Gain/Lose SE and label Format('+{value}'). Remainder: BustPlayer RandomBool branches and full K2 command graph not independently cross-checked.",
+   "status": "partial",
+   "title": "Lose/draw coin handling and result-screen coin flow",
+   "vectors": [
+    "H10_U14_001_add_coin_gain",
+    "H10_U14_002_add_coin_clamp_cap_999",
+    "H10_U14_003_add_coin_clamp_zero",
+    "H10_U14_004_add_coin_zero_event",
+    "H10_U14_005_add_coin_noop_equal",
+    "H10_U14_006_add_coin_gain_no_broadcast",
+    "H10_U14_007_add_coin_negative_state_to_zero_event",
+    "H10_U14_008_add_coin_int32_overflow_clamp",
+    "H10_U14_009_add_coin_int32_underflow_clamp",
+    "H10_U14_010_set_coin_lower",
+    "H10_U14_011_set_coin_negative_clamp0_event",
+    "H10_U14_012_set_coin_cap_999",
+    "H10_U14_013_set_coin_equal_noop",
+    "H10_U14_014_coin_flow_win_and_draw_commands"
+   ]
+  },
+  "H2": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "GetMaxPlayerLevel 0x144e0b670",
+    "GetLevelRow 0x144e0b130",
+    "CalcLevelForXP 0x144e07fb0",
+    "DT_PlayerLevelStatus.json rows 1-20",
+    "analysis/gameplay/scoring_vectors.json H2/U02"
+   ],
+   "functions": [
+    "max_player_level",
+    "get_level_row",
+    "calc_level_for_xp",
+    "load_level_rows"
+   ],
+   "helper_refs": [],
+   "id": "H2",
+   "native_functions": {},
+   "recovered": "Levels are 1-based. GetMaxPlayerLevel 0x144e0b670 = min(row count, rule+0x180 override) when override>0, else row count; null table falls back to 20. GetLevelRow 0x144e0b130 returns row for 1..row count, else null. CalcLevelForXP 0x144e07fb0 sums the per-row XP column directly (not the cumulative table) for rows 1..max_level and returns max(1, i-1) at the first row i where xp < running_sum; if xp clears every row it returns max_level; missing DataTable returns 1; invalid difficulty enum falls back Normal. Boundary checks: Normal xp 0/29->1, 30/62->2, 63->3, 100->4; Hard 32->1, 33->2, 70->2, 71->3.",
+   "status": "resolved",
+   "title": "Player level indexing and maximum (GetMaxPlayerLevel / CalcLevelForXP)",
+   "vectors": [
+    "H2_U02_001_max_level_real",
+    "H2_U02_002_max_level_override_5",
+    "H2_U02_003_max_level_override_99_capped",
+    "H2_U02_004_max_level_override_neg_ignored",
+    "H2_U02_005_max_level_rows_null",
+    "H2_U02_006_max_level_rule_null",
+    "H2_U02_007_max_level_synthetic_3",
+    "H4_U02_008_get_level_row_1",
+    "H4_U02_009_get_level_row_20",
+    "H4_U02_010_get_level_row_0_out_of_range",
+    "H4_U02_011_get_level_row_21_out_of_range",
+    "H4_U02_012_get_level_row_rows_null",
+    "H2_U02_013_calc_level_xp0_normal",
+    "H2_U02_014_calc_level_xp29_normal",
+    "H2_U02_015_calc_level_xp30_normal",
+    "H2_U02_016_calc_level_xp62_normal",
+    "H2_U02_017_calc_level_xp63_normal",
+    "H2_U02_018_calc_level_xp100_normal",
+    "H2_U02_019_calc_level_xp_huge_cap20",
+    "H2_U02_020_calc_level_xp32_hard",
+    "H2_U02_021_calc_level_xp33_hard",
+    "H2_U02_022_calc_level_xp70_hard",
+    "H2_U02_023_calc_level_xp71_hard",
+    "H2_U02_024_calc_level_invalid_enum_normal",
+    "H2_U02_025_calc_level_rows_null",
+    "H2_U02_026_calc_level_synthetic_override"
+   ]
+  },
+  "H3": {
+   "blockers": [
+    "B_DIFFICULTY_FINAL_LEVEL",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "high",
+   "evidence": [
+    "GetEffectiveTotalXP 0x144e0ad70 / impl 0x144e07f00",
+    "AddBattleXP 0x144e05570",
+    "GetDefaultDifficultyModifiers 0x144de61c0 (rodata 0x14874f600: 3 empty TArrays + 7 x 1.0f)",
+    "MainGameRule ctor 0x144de7ff0 CDO defaults",
+    "analysis/gameplay/scoring_vectors.json H3/U03"
+   ],
+   "functions": [
+    "effective_total_xp",
+    "add_battle_xp",
+    "apply_level_row",
+    "get_difficulty",
+    "calc_level_for_xp"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "H3",
+   "native_functions": {},
+   "recovered": "GetEffectiveTotalXP (thunk 0x144e0ad70 -> impl 0x144e07f00): Normal returns max(0,total_xp); Hard reads HardModifiers.XPMultiplier at rule+0x84, falls back to 1.0f when non-finite/negative, computes floor(max(0,total_xp)*mult) clamped to INT_MAX; ShippingDemoFlag forces Normal. Shipped HardModifiers omits XPMultiplier so CDO default 1.0f (GetDefaultDifficultyModifiers 0x144de61c0 returns 7 float fields = 1.0) applies. AddBattleXP 0x144e05570 first reads+zeros RunAlcoholConsumed (+0x258), clamps negative amount to 0; if amount<=0 or DataTable(+0x2d8)==null returns empty param list (one-shot +0x41a/+0xb0 broadcast only if saved run-alcohol !=0 and flag was 0). Otherwise total_xp = min(INT_MAX, total_xp+amount) (low 32-bit add, no lower clamp, so negative results persist), eff=GetEffectiveTotalXP, diff=GetDifficulty 0x144e0aad0 (internal; call-site difficulty argument ignored), new_level=CalcLevelForXP(eff,diff). On level-up: stores level, ApplyLevelRow(new row), LP = max(0, min(new_max_lp, old_lp + max(0, new_max_lp-old_max_lp))) with +0xc0 event if changed, MakeLevelUpParamDiff(old,new) only if old row exists, +0x148 level event; finally one-shot +0xb0 once. AddBattleXP returns total_xp/effective_xp/level/level_up_params (Status Up Param).",
+   "status": "resolved",
+   "title": "Run XP source and AddBattleXP (GetEffectiveTotalXP / AddBattleXP)",
+   "vectors": [
+    "H3_U03_001_effective_xp_normal",
+    "H3_U03_002_effective_xp_hard_shipped_mult_1",
+    "H3_U03_003_effective_xp_hard_mult_1_5_floor",
+    "H3_U03_004_effective_xp_hard_mult_1_5_exact",
+    "H3_U03_005_effective_xp_hard_mult_bad_negative",
+    "H3_U03_006_effective_xp_negative_total_clamped0",
+    "H3_U03_007_effective_xp_saturate_intmax",
+    "H3_U03_008_effective_xp_hard_rule_null",
+    "H3_U03_009_add_xp_early_out_zero_consumes_run",
+    "H3_U03_010_add_xp_early_out_zero_broadcasts_flag",
+    "H3_U03_011_add_xp_negative_amount_clamped0",
+    "H3_U03_012_add_xp_rows_null_early_out",
+    "H3_U03_013_add_xp_29_no_levelup",
+    "H3_U03_014_add_xp_30_level2",
+    "H3_U03_015_add_xp_63_level3_lp_diff",
+    "H3_U03_016_add_xp_100_level4_jump_diff",
+    "H3_U03_017_add_xp_state_level_already_high_no_levelup",
+    "H3_U03_018_add_xp_hard_difficulty_real",
+    "H3_U03_019_add_xp_hard_custom_mult_1_5",
+    "H3_U03_020_add_xp_final_level_forces_hard",
+    "H3_U03_021_add_xp_synthetic_lp_carry_level2",
+    "H3_U03_022_add_xp_synthetic_lp_carry_jump_level3",
+    "H3_U03_023_add_xp_synthetic_clamps_alcohol_trick",
+    "H3_U03_024_add_xp_intmax_cap",
+    "H3_U03_025_add_xp_negative_total_stays_negative",
+    "H3_U03_026_add_xp_one_shot_flag_already_set",
+    "H3_U03_027_add_xp_difficulty_arg_ignored",
+    "H3_U03_028_add_xp_synthetic_hard_custom"
+   ]
+  },
+  "H4": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "MakeLevelParamsFromRow 0x144e03bd0",
+    "MakeLevelUpParamDiff 0x144e03bf0 / raw 0x144e03c10",
+    "GetLevelParams 0x144e0b060",
+    "GetLevelUpParamDiff 0x144e0b1c0",
+    "GetDifficultyPreview 0x144e0abb0",
+    "descriptor table 0x14793c9e0",
+    "analysis/gameplay/scoring_vectors.json H4/U04"
+   ],
+   "functions": [
+    "make_level_params_from_row",
+    "make_level_up_param_diff",
+    "get_level_row",
+    "get_difficulty_preview"
+   ],
+   "helper_refs": [
+    "agent-56"
+   ],
+   "id": "H4",
+   "native_functions": {},
+   "recovered": "MakeLevelParamsFromRow 0x144e03bd0 (flag=0, all 4 descriptors, old==new) and MakeLevelUpParamDiff 0x144e03bf0 -> raw builder 0x144e03c10 (flag=1, only descriptors whose old != new) iterate the 4-entry descriptor table at 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax row+0x10/key SYS_05BTN_MNU_020, LP row+0x1c/key SYS_05BTN_MNU_021, TrickCount row+0x14/key SYS_05BTN_MNU_022, HandLimit row+0x18/key SYS_05BTN_MNU_023. Element fields: ParameterName +0x00 (JP fallback), DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. SoulCapacity/SoulVariety/XP are NOT emitted. GetLevelParams 0x144e0b060 and GetLevelUpParamDiff 0x144e0b1c0 wrap the builders; GetDifficultyPreview 0x144e0abb0 emits 12 int32: level, max_level, effective_xp, coin, clamped AlcoholMax, raw LP, raw TrickCount (unclamped, observed 9 in synthetic vector), max(0,HandLimit), then 4 clamped bonuses = preview[4..7] - level-1 row values. Descriptor table qword @0x14793ca28 (entry 4 fallback) = 0x14793caf0 (JP fallback \u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09); 0x14793cae0 is the interior of HandLimit key SYS_05BTN_MNU_023 (\"U_023\"), not a fallback pointer.",
+   "status": "resolved",
+   "title": "GetLevelParams / GetLevelUpParamDiff descriptor semantics",
+   "vectors": [
+    "H4_U04_001_level_params_row1",
+    "H4_U04_002_level_params_row6",
+    "H4_U04_003_level_diff_1_to_3",
+    "H4_U04_004_level_diff_1_to_6",
+    "H4_U04_005_level_diff_1_to_2_no_diff",
+    "H4_U04_006_level_diff_conditional_rows",
+    "H4_U04_007_descriptor_table_and_canonical_params"
+   ]
+  },
+  "H5": {
+   "blockers": [
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "ApplyLevelRow 0x144e05e50",
+    "AddBattleXP 0x144e05570 LP-carry sequence",
+    "DT_PlayerLevelStatus.json LP column",
+    "analysis/gameplay/scoring_vectors.json H5/U05",
+    "p16_agent10_lp_start_evidence.json",
+    "StartNewGameWithDifficulty 0x144d2a650/0x144e13350",
+    "ResetOrTransitionCore 0x144e106f0",
+    "PlayerProgressSubsystem ctor 0x144d11460"
+   ],
+   "functions": [
+    "apply_level_row",
+    "add_battle_xp",
+    "load_level_rows"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "H5",
+   "native_functions": {},
+   "recovered": "ApplyLevelRow 0x144e05e50 copies row.LP raw to MaxLP(+0x248) and LP(+0x244); startup path StartNewGameWithDifficulty 0x144d2a650 -> 0x144e13350 -> reset core 0x144e106f0: fresh ctor (0x144d11460) level=1, XP=0, LP=MaxLP=0, difficulty=0, pending flag +0x1b4=0, mode +0x3f0=0; reset sets XP=max(0,0)=0, CalcLevelForXP 0x144e07fb0(threshold 0, difficulty)=1 (Normal and Hard), level=1, ApplyLevelRow row 1 => LP=MaxLP=0. DataTable-null fallback: old level=1, no ApplyLevelRow, LP=MaxLP=0. No additive base LP in this path. Static only; live capture pending.",
+   "status": "resolved",
+   "title": "LP column interpretation and level-up carry",
+   "vectors": [
+    "H5_U05_001_apply_row1_lp0",
+    "H5_U05_002_apply_row3_lp1",
+    "H5_U05_003_apply_row6_lp2_trick1",
+    "H5_U05_004_apply_synthetic_caps",
+    "H5_U05_005_apply_synthetic_alcohol_unchanged"
+   ]
+  },
+  "H6": {
+   "blockers": [
+    "B_DIFFICULTY_FINAL_LEVEL",
+    "B_DIFFICULTY_SAVE",
+    "B_RULE_UNSERIALIZED"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "GetDifficulty 0x144e0aad0",
+    "GetDefaultDifficultyModifiers 0x144de61c0",
+    "GetDifficultyPreview 0x144e0abb0",
+    "main_game_rule.json HardModifiers",
+    "analysis/gameplay/scoring_vectors.json H6/U06/U07"
+   ],
+   "functions": [
+    "get_difficulty",
+    "get_difficulty_preview",
+    "effective_total_xp",
+    "load_rule_asset"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "H6",
+   "native_functions": {},
+   "recovered": "GetDifficulty 0x144e0aad0: if ShippingDemoFlag (0x144480680, shipped 0) return Normal(0); if rule != null and int32[rule+0x120] > 1 and state.current_game_level(+0x19c) == rule+0x120 then return Hard(1) (final level forced Hard); else return byte[state+0x254] persisted difficulty selection. Shipped serialized HardModifiers: FamAlcoholMaxMultiplier=1.5, FamSkillsIgnoringFamAlcoholCondition=['0006'], FamSkillComboWeightMultipliers [{0006:2.0}]; the 7 scalar DifficultyModifiers fields are un-serialized and default to 1.0f in the CDO block (GetDefaultDifficultyModifiers 0x144de61c0 -> 0x14874f600). GetDifficultyPreview 0x144e0abb0 fully decoded (see H4). Full scope of every modifier (drink special rate, reroll cost, Fam rule cost, trick coin cost, soul cost, XP multiplier, FamSkillWeight) is constrained only by declared CDO defaults; live CDO dump pending.",
+   "status": "partial",
+   "title": "Difficulty effect scope and GetDifficulty/GetDifficultyPreview",
+   "vectors": [
+    "H6_U06_001_preview_start_real",
+    "H6_U06_002_preview_xp100_level4",
+    "H6_U06_003_preview_hard_xp33_level2",
+    "H6_U06_004_preview_hard_xp32_level1",
+    "H6_U06_005_preview_hard_custom_mult",
+    "H6_U06_006_preview_invalid_enum",
+    "H6_U06_007_preview_override_max_level",
+    "H6_U06_008_preview_rows_null",
+    "H6_U06_009_preview_synthetic_caps",
+    "H6_U06_010_preview_coin_field_negative",
+    "H6_U07_001_rule_and_modifier_defaults",
+    "H6_U07_002_rule_asset_serialized_fields",
+    "H6_U07_003_data_audit_all_sources"
+   ]
+  },
+  "H7": {
+   "blockers": [
+    "B_LEVEL_MULT_RUNTIME",
+    "B_OVERKILL_RUNTIME",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "high",
+   "evidence": [
+    "CalcVictoryCoinReward 0x144ded2b0",
+    "ApplyCoinGainedMultiplier 0x144deb5f0",
+    "level asset +0x54 (GameLevelDataAsset.VictoryCoinMultiplier, CDO 2 at 0x144ded330)",
+    "IsFamOverkill 0x144df26b0",
+    "GetExcessAlcohol 0x144daa4d0",
+    "analysis/gameplay/scoring_vectors.json H7/U08"
+   ],
+   "functions": [
+    "calc_victory_coin_reward",
+    "apply_coin_gained_multiplier",
+    "is_fam_overkill",
+    "get_excess_alcohol"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "H7",
+   "native_functions": {},
+   "recovered": "CalcVictoryCoinReward 0x144ded2b0: level multiplier from GameLevelDataAsset IntProperty +0x54 (VictoryCoinMultiplier); when absent/None fallback 2 (CDO value 2 read at 0x144ded330; all 5 shipped levels omit it); negative multiplier clamps to 0. alc_sum = s32(fam_alcohol(+0x124) + player_alcohol(+0x124)); base = int64(mult) * int64(alc_sum). If IsFamOverkill(fam, playerStatus, rule) true, add excess * max(0, rule+0xf0 OverkillCoinPerAlcohol or 5). Then floor double(base) and clamp to inline int32 [0, INT_MAX], followed by ApplyCoinGainedMultiplier 0x144deb5f0 with this+0x398 and this+0x3a0 (both float32; non-finite or negative -> 1.0f): reward<=0 returns unchanged; else z = (double(reward)*double(a))*double(b), floor(z), min(2147483647.0), max(0.0), cvttsd2si. CoinGainedMultiplier producers (Fam rule/Miser soul) are external to the calc function.",
+   "status": "resolved",
+   "title": "Victory/Battle coin reward formula",
+   "vectors": [
+    "H7_U08_001_victory_reward_default_mult",
+    "H7_U08_002_victory_reward_level_mult_3",
+    "H7_U08_003_victory_reward_level_mult_zero",
+    "H7_U08_004_victory_reward_negative_mult_clamped0",
+    "H7_U08_005_victory_reward_overkill",
+    "H7_U08_006_victory_reward_overkill_blocked_by_status",
+    "H7_U08_007_victory_reward_overkill_negative_per_clamped0",
+    "H7_U08_008_victory_reward_no_components",
+    "H7_U08_009_victory_reward_multipliers_1_5_2",
+    "H7_U08_010_victory_reward_multipliers_floor",
+    "H7_U08_011_victory_reward_multiplier_negative_fallback",
+    "H7_U08_012_victory_reward_multiplier_zero",
+    "H7_U08_013_apply_multiplier_floor_60_1_1_1_1",
+    "H7_U08_014_apply_multiplier_floor_61_1_5_1_5",
+    "H7_U08_015_apply_multiplier_reward_zero",
+    "H7_U08_016_apply_multiplier_reward_negative_unchanged",
+    "H7_U08_017_apply_multiplier_negative_fallback",
+    "H7_U08_018_apply_multiplier_nan_fallback",
+    "H7_U08_019_apply_multiplier_inf_fallback",
+    "H7_U08_020_apply_multiplier_saturate",
+    "H7_U08_021_apply_multiplier_float32_product_order"
+   ]
+  },
+  "H8": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "CalcDrinkDeckBonus 0x144decde0",
+    "WB_MainGame_DrinkDeckBonus (23 widgets; SYS_05BTN_ING_010..013; CDO +28)",
+    "analysis/gameplay/scoring_vectors.json H8/U09"
+   ],
+   "functions": [
+    "calc_drink_deck_bonus",
+    "make_signed_number_text"
+   ],
+   "helper_refs": [
+    "agent-14",
+    "agent-56"
+   ],
+   "id": "H8",
+   "native_functions": {},
+   "recovered": "CalcDrinkDeckBonus 0x144decde0 iterates played drink components (+0x4c alcohol int32, +0x48 isSpecial byte !=0): sum=sum(alcohol), special=count(isSpecial), same=max multiplicity of an alcohol value. base = sum + 5*special; same==2 -> trunc_to_i32(double(base)*1.5); same==3 -> int32(base*2); else base. bonus=max(0, base2); if bonus>0 apply floor(bonus * f32(a) * f32(b)) clamped [0, INT_MAX] with each multiplier float32 finite/>=0 else 1.0f. WB_MainGame_DrinkDeckBonus displays Base=OutSumAlcohol, House Special=OutSpecialDrinkCount*5, Type Bonus x1.5/x2 for counts 2/3, and its CoinBonus CDO placeholder '+28' is overwritten by MakeSignedNumberText(OutBonusResult); challenge bonus SE plays only when OutSameAlcoholCount==3, open panel SE always.",
+   "status": "resolved",
+   "title": "DrinkDeckBonus formula (+28 placeholder resolution)",
+   "vectors": [
+    "H8_U09_001_deck_empty",
+    "H8_U09_002_deck_single_plain",
+    "H8_U09_003_deck_single_special",
+    "H8_U09_004_deck_pair_1_5x",
+    "H8_U09_005_deck_triple_2x",
+    "H8_U09_006_deck_quad_no_multiplier",
+    "H8_U09_007_deck_pair_mixed_trunc",
+    "H8_U09_008_deck_pair_special_both",
+    "H8_U09_009_deck_specials_and_pairs",
+    "H8_U09_010_deck_negative_base_zero",
+    "H8_U09_011_deck_multipliers_1_5_2",
+    "H8_U09_012_deck_multiplier_negative_fallback",
+    "H8_U09_013_deck_ignores_none_component",
+    "U18_010_deck_bonus_widget_strings"
+   ]
+  },
+  "H9": {
+   "blockers": [
+    "B_OVERKILL_RUNTIME"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "IsFamOverkill 0x144df26b0",
+    "GetExcessAlcohol 0x144daa4d0",
+    "BCS_OverkillBonusWidget ctor 0x144d0f480",
+    "Overkill_OnPaint 0x144e75a80",
+    "Overkill_Tick 0x144e76130",
+    "Overkill_ShowStart 0x144e762c0",
+    "Overkill_Hide 0x144e76320",
+    "Overkill_SetText 0x144e76380",
+    "ShowOverkillBonus 0x144d8a290",
+    "HideOverkillBonus 0x144d8a200",
+    "analysis/gameplay/scoring_vectors.json H9/U10"
+   ],
+   "functions": [
+    "is_fam_overkill",
+    "get_excess_alcohol",
+    "plan_show_overkill_bonus"
+   ],
+   "helper_refs": [
+    "agent-56"
+   ],
+   "id": "H9",
+   "native_functions": {},
+   "recovered": "GetExcessAlcohol 0x144daa4d0 = max(0, fam.alcohol(+0x124) - fam.alcohol_max(+0x12c)). IsFamOverkill 0x144df26b0 requires fam component present AND player status component present AND excess >= margin AND player_status.byte_0x120 == 0; margin = rule ? max(1, int32[rule+0xec] OverkillAlcoholMargin) : 10. Thus strictness is >= (not >) and default margin 10. BCS_OverkillBonusWidget ctor 0x144d0f480 defaults: SlideInDuration(+0x470)=0.15, SlideInOffsetX(+0x474)=-120.0, FadeOutDuration(+0x478)=0.2, BandPosition(+0x450)=[24,200], BandSize(+0x460)=[300,40], BonusText +0x480; CDO serialized BandPosition=[36,290], BandSize=[430,34], Font_Heading 20, key SYS_05BTN_ING_070. Native OnPaint 0x144e75a80 builds 4 children (OverkillRoot/OverkillBand/OverkillBackground/OverkillText; tree empty by design). ShowStart 0x144e762c0/Hide 0x144e76320/SetText 0x144e76380/Tick 0x144e76130 state machine decoded (slide 0.15s then fade 0.2s; hide priority; zero-duration immediate). Tick 0x144e76130 exact SSE order: prologue calls helper 0x143dd2680 (early-returns when byte[this+0x2e0]==0); slide byte +0x4a0 has priority over fade byte +0x4a1. Slide: addss elapsed; comiss duration,0 + jbe -> alpha=1.0 (duration<=0 or NaN), else divss/minss(1.0)/maxss(0.0) (SSE MINSS/MAXSS return the second operand on NaN/unordered, so NaN dt/elapsed clamps to 1.0); opacity=alpha; x=f32(offset - f32(offset*alpha)) via mulss/subss; y=0; alpha>=1.0 clears slide byte only. Fade: addss elapsed; divss elapsed/fadeDuration; minss(1.0); maxss(0.0) with NO duration<=0 guard (NaN/0 -> alpha=1.0); opacity=f32(saved_opacity - f32(saved_opacity*alpha)) via mulss/subss; translation is double precision cvtps2pd/cvtss2sd/subsd/mulsd/addsd: x=((double)offset - saved_x)*double(alpha)+saved_x, y=saved_y - saved_y*double(alpha); alpha>=1.0 clears fade byte and tail-jumps remove (vtable+0x2c0). Hide 0x144e76320 comiss 0.0,fadeDuration; jb keeps fade state for NaN fade duration; SetText 0x144e76380 is void and updates BonusText only when pointer +0x480 is non-null. Show/Hide wrappers 0x144d8a290/0x144d8a200.",
+   "status": "partial",
+   "title": "Overkill predicate and WB_OverkillBonus widget",
+   "vectors": [
+    "H9_U10_001_excess_alcohol_positive",
+    "H9_U10_002_excess_alcohol_equal_zero",
+    "H9_U10_003_excess_alcohol_under_zero",
+    "H9_U10_004_excess_alcohol_null",
+    "H9_U10_005_overkill_below_margin",
+    "H9_U10_006_overkill_equal_margin",
+    "H9_U10_007_overkill_status_byte_nonzero",
+    "H9_U10_008_overkill_fam_null",
+    "H9_U10_009_overkill_status_null",
+    "H9_U10_010_overkill_margin_zero_effective_one",
+    "H9_U10_011_overkill_negative_margin_effective_one",
+    "H9_U10_012_overkill_custom_margin_20",
+    "H9_U10_101_overkill_show_tick_complete",
+    "H9_U10_102_overkill_show_tick_overshoot_clamped",
+    "H9_U10_103_overkill_show_hide_fade_mid",
+    "H9_U10_104_overkill_show_hide_fade_complete",
+    "H9_U10_105_overkill_hide_during_slide_priority",
+    "H9_U10_106_overkill_show_restarts_fade",
+    "H9_U10_107_overkill_zero_durations_immediate",
+    "H9_U10_108_overkill_hide_before_show_zero_fade",
+    "H9_U10_109_overkill_set_text_without_widget_text",
+    "H9_U10_110_overkill_set_text_with_widget_text",
+    "H9_U10_111_overkill_plan_absent",
+    "H9_U10_112_overkill_plan_fading",
+    "H9_U10_113_overkill_plan_idle",
+    "H9_U10_114_overkill_defaults_and_widget_layout",
+    "H9_U10_115_overkill_negative_dt_clamps_alpha",
+    "H9_U10_116_overkill_nan_fade_duration_clamps_complete",
+    "H9_U10_117_overkill_nan_slide_duration_immediate",
+    "H9_U10_118_overkill_non_dyadic_slide_x_sse",
+    "H9_U10_119_overkill_non_dyadic_fade_double_x_zero",
+    "H9_U10_120_overkill_non_dyadic_fade_double_x_slide"
+   ]
+  },
+  "U01": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "GetCumulativeXPTable 0x144e0a7b0",
+    "DT_PlayerLevelStatus.json",
+    "analysis/gameplay/scoring_vectors.json H1/U01"
+   ],
+   "functions": [
+    "get_cumulative_xp_table",
+    "max_player_level"
+   ],
+   "helper_refs": [],
+   "id": "U01",
+   "native_functions": {},
+   "recovered": "Same evidence as H1: GetCumulativeXPTable 0x144e0a7b0 prefix-sums per-row XP into 20 int32 values (Normal uses XPToThisLevel; Hard uses XPToThisLevelHard when >=0; ShippingDemoFlag forces Normal; MaxPlayerLevelOverride truncates; missing rows stop the loop).",
+   "status": "resolved",
+   "title": "GetCumulativeXPTable arithmetic",
+   "vectors": [
+    "H1_U01_001_cumulative_normal_real",
+    "H1_U01_002_cumulative_hard_real",
+    "H1_U01_003_cumulative_invalid_enum",
+    "H1_U01_004_cumulative_override_5",
+    "H1_U01_005_cumulative_override_above_count",
+    "H1_U01_006_cumulative_override_zero_ignored",
+    "H1_U01_007_cumulative_rows_null",
+    "H1_U01_008_cumulative_synthetic_hard_negative_fallback"
+   ]
+  },
+  "U02": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "GetMaxPlayerLevel 0x144e0b670",
+    "GetLevelRow 0x144e0b130",
+    "CalcLevelForXP 0x144e07fb0",
+    "analysis/gameplay/scoring_vectors.json H2/U02"
+   ],
+   "functions": [
+    "max_player_level",
+    "get_level_row",
+    "calc_level_for_xp"
+   ],
+   "helper_refs": [],
+   "id": "U02",
+   "native_functions": {},
+   "recovered": "GetMaxPlayerLevel 0x144e0b670 = effective max level (row count, capped by rule+0x180 when >0; null table -> 20); GetLevelRow 0x144e0b130 uses 1-based indexing; CalcLevelForXP 0x144e07fb0 uses direct per-row cumulative sums and returns max(1, i-1); real table 1..20, Normal/Hard boundaries verified by vectors.",
+   "status": "resolved",
+   "title": "1-based level indexing and GetMaxPlayerLevel override",
+   "vectors": [
+    "H2_U02_001_max_level_real",
+    "H2_U02_002_max_level_override_5",
+    "H2_U02_003_max_level_override_99_capped",
+    "H2_U02_004_max_level_override_neg_ignored",
+    "H2_U02_005_max_level_rows_null",
+    "H2_U02_006_max_level_rule_null",
+    "H2_U02_007_max_level_synthetic_3",
+    "H4_U02_008_get_level_row_1",
+    "H4_U02_009_get_level_row_20",
+    "H4_U02_010_get_level_row_0_out_of_range",
+    "H4_U02_011_get_level_row_21_out_of_range",
+    "H4_U02_012_get_level_row_rows_null",
+    "H2_U02_013_calc_level_xp0_normal",
+    "H2_U02_014_calc_level_xp29_normal",
+    "H2_U02_015_calc_level_xp30_normal",
+    "H2_U02_016_calc_level_xp62_normal",
+    "H2_U02_017_calc_level_xp63_normal",
+    "H2_U02_018_calc_level_xp100_normal",
+    "H2_U02_019_calc_level_xp_huge_cap20",
+    "H2_U02_020_calc_level_xp32_hard",
+    "H2_U02_021_calc_level_xp33_hard",
+    "H2_U02_022_calc_level_xp70_hard",
+    "H2_U02_023_calc_level_xp71_hard",
+    "H2_U02_024_calc_level_invalid_enum_normal",
+    "H2_U02_025_calc_level_rows_null",
+    "H2_U02_026_calc_level_synthetic_override"
+   ]
+  },
+  "U03": {
+   "blockers": [
+    "B_DIFFICULTY_FINAL_LEVEL",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "high",
+   "evidence": [
+    "AddBattleXP 0x144e05570",
+    "GetEffectiveTotalXP 0x144e07f00",
+    "GetDefaultDifficultyModifiers 0x144de61c0",
+    "analysis/gameplay/scoring_vectors.json H3/U03"
+   ],
+   "functions": [
+    "effective_total_xp",
+    "add_battle_xp",
+    "apply_level_row",
+    "calc_level_for_xp"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U03",
+   "native_functions": {},
+   "recovered": "AddBattleXP 0x144e05570 recovered in full (run-alcohol consume/zero, amount clamp, total_xp int32 add capped at INT_MAX, GetEffectiveTotalXP, CalcLevelForXP with internal GetDifficulty, ApplyLevelRow, LP carry formula, param diff, events). Hard XPMultiplier comes from rule+0x84 (HardModifiers.XPMultiplier); shipped asset omits it and CDO default block is 1.0f, so shipped Hard grants the same XP as Normal until a custom multiplier is set.",
+   "status": "resolved",
+   "title": "AddBattleXP result and Hard XPMultiplier",
+   "vectors": [
+    "H3_U03_001_effective_xp_normal",
+    "H3_U03_002_effective_xp_hard_shipped_mult_1",
+    "H3_U03_003_effective_xp_hard_mult_1_5_floor",
+    "H3_U03_004_effective_xp_hard_mult_1_5_exact",
+    "H3_U03_005_effective_xp_hard_mult_bad_negative",
+    "H3_U03_006_effective_xp_negative_total_clamped0",
+    "H3_U03_007_effective_xp_saturate_intmax",
+    "H3_U03_008_effective_xp_hard_rule_null",
+    "H3_U03_009_add_xp_early_out_zero_consumes_run",
+    "H3_U03_010_add_xp_early_out_zero_broadcasts_flag",
+    "H3_U03_011_add_xp_negative_amount_clamped0",
+    "H3_U03_012_add_xp_rows_null_early_out",
+    "H3_U03_013_add_xp_29_no_levelup",
+    "H3_U03_014_add_xp_30_level2",
+    "H3_U03_015_add_xp_63_level3_lp_diff",
+    "H3_U03_016_add_xp_100_level4_jump_diff",
+    "H3_U03_017_add_xp_state_level_already_high_no_levelup",
+    "H3_U03_018_add_xp_hard_difficulty_real",
+    "H3_U03_019_add_xp_hard_custom_mult_1_5",
+    "H3_U03_020_add_xp_final_level_forces_hard",
+    "H3_U03_021_add_xp_synthetic_lp_carry_level2",
+    "H3_U03_022_add_xp_synthetic_lp_carry_jump_level3",
+    "H3_U03_023_add_xp_synthetic_clamps_alcohol_trick",
+    "H3_U03_024_add_xp_intmax_cap",
+    "H3_U03_025_add_xp_negative_total_stays_negative",
+    "H3_U03_026_add_xp_one_shot_flag_already_set",
+    "H3_U03_027_add_xp_difficulty_arg_ignored",
+    "H3_U03_028_add_xp_synthetic_hard_custom"
+   ]
+  },
+  "U04": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "descriptor table 0x14793c9e0",
+    "MakeLevelParamsFromRow 0x144e03bd0",
+    "MakeLevelUpParamDiff 0x144e03bf0",
+    "GetDifficultyPreview 0x144e0abb0",
+    "analysis/gameplay/scoring_vectors.json H4/U04"
+   ],
+   "functions": [
+    "make_level_params_from_row",
+    "make_level_up_param_diff",
+    "get_difficulty_preview"
+   ],
+   "helper_refs": [
+    "agent-56"
+   ],
+   "id": "U04",
+   "native_functions": {},
+   "recovered": "Descriptor table 0x14793c9e0 (4 records x 0x18 bytes = 0x60: fallback TCHAR* +0x00, key TCHAR* +0x08, row offset uint32 +0x10, pad +0x14): AlcoholMax (+0x10, key SYS_05BTN_MNU_020), TrickCount (+0x14, key SYS_05BTN_MNU_022), HandLimit (+0x18, key SYS_05BTN_MNU_023), LP (+0x1c, key SYS_05BTN_MNU_021). Element layout: ParameterName +0x00, DisplayName +0x10 (localized key, JP fallback), OldValue +0x20, NewValue +0x24. No XP/SoulCapacity/SoulVariety entries. MakeLevelParamsFromRow emits all 4 with old==new; MakeLevelUpParamDiff emits only changed values; GetDifficultyPreview returns 12 int32 including raw TrickCount. LP fallback pointer raw qword @0x14793ca28 = 0x14793caf0 (\"\u6b8b\u6a5f\uff08\u30ed\u30a6\u30bd\u30af\u306e\u6570\uff09\"); 0x14793cae0 is not a pointer target (it decodes to \"U_023\", interior of key SYS_05BTN_MNU_023).",
+   "status": "resolved",
+   "title": "GetLevelParams / GetLevelUpParamDiff row + display key contents",
+   "vectors": [
+    "H4_U04_001_level_params_row1",
+    "H4_U04_002_level_params_row6",
+    "H4_U04_003_level_diff_1_to_3",
+    "H4_U04_004_level_diff_1_to_6",
+    "H4_U04_005_level_diff_1_to_2_no_diff",
+    "H4_U04_006_level_diff_conditional_rows",
+    "H4_U04_007_descriptor_table_and_canonical_params",
+    "H6_U07_003_data_audit_all_sources"
+   ]
+  },
+  "U05": {
+   "blockers": [
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "medium",
+   "evidence": [
+    "ApplyLevelRow 0x144e05e50",
+    "DT_PlayerLevelStatus.json LP column",
+    "analysis/gameplay/scoring_vectors.json H5/U05"
+   ],
+   "functions": [
+    "apply_level_row",
+    "add_battle_xp"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U05",
+   "native_functions": {},
+   "recovered": "LP column is the raw life capacity: ApplyLevelRow writes row.LP into both MaxLP and current LP; fresh new game level 1 => LP=MaxLP=0 (agent-10 decompile); rows 1-2=0, 3-5=1, 6-9=2, 10-20=3.",
+   "status": "resolved",
+   "title": "LP column interpretation (0/1/2/3 vs base lives delta)",
+   "vectors": [
+    "H5_U05_001_apply_row1_lp0",
+    "H5_U05_002_apply_row3_lp1",
+    "H5_U05_003_apply_row6_lp2_trick1",
+    "H5_U05_004_apply_synthetic_caps",
+    "H5_U05_005_apply_synthetic_alcohol_unchanged"
+   ]
+  },
+  "U06": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "GetDifficultyPreview 0x144e0abb0",
+    "CalcLevelForXP 0x144e07fb0",
+    "analysis/gameplay/scoring_vectors.json H6/U06"
+   ],
+   "functions": [
+    "get_difficulty_preview",
+    "calc_level_for_xp",
+    "effective_total_xp"
+   ],
+   "helper_refs": [],
+   "id": "U06",
+   "native_functions": {},
+   "recovered": "GetDifficultyPreview 0x144e0abb0 returns 12 ints: [level=clamp(CalcLevelForXP(eff) or state.level,1,max_level), max_level, effective_xp, coin, max(0,min(rule+0xf8 or INT_MAX,row.AlcoholMax)), raw row.LP, raw row.TrickCount (unclamped), max(0,row.HandLimit), 4x max(0, preview[4..7]-level1 row values)]. Invalid difficulty enum falls back to Normal in CalcLevelForXP/GetEffectiveTotalXP.",
+   "status": "resolved",
+   "title": "Difficulty preview arithmetic and invalid raw enum",
+   "vectors": [
+    "H6_U06_001_preview_start_real",
+    "H6_U06_002_preview_xp100_level4",
+    "H6_U06_003_preview_hard_xp33_level2",
+    "H6_U06_004_preview_hard_xp32_level1",
+    "H6_U06_005_preview_hard_custom_mult",
+    "H6_U06_006_preview_invalid_enum",
+    "H6_U06_007_preview_override_max_level",
+    "H6_U06_008_preview_rows_null",
+    "H6_U06_009_preview_synthetic_caps",
+    "H6_U06_010_preview_coin_field_negative",
+    "U06_U17_001_difficulty_normal_level1",
+    "U06_U17_002_difficulty_hard_level1",
+    "U06_U17_003_difficulty_final_level_forces_hard",
+    "U06_U17_004_difficulty_level4_not_forced",
+    "U06_U17_005_difficulty_demo_forces_normal",
+    "U06_U17_006_difficulty_rule_null_reads_state",
+    "U06_U17_007_difficulty_rule_count1_no_force",
+    "U06_U17_008_difficulty_rule_count3_current3_force"
+   ]
+  },
+  "U07": {
+   "blockers": [
+    "B_RULE_UNSERIALIZED"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "GetDefaultDifficultyModifiers 0x144de61c0",
+    "rodata block 0x14874f600",
+    "MainGameRule ctor 0x144de7ff0",
+    "main_game_rule.json HardModifiers",
+    "analysis/gameplay/scoring_vectors.json H6/U07"
+   ],
+   "functions": [
+    "effective_total_xp",
+    "load_rule_asset"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U07",
+   "native_functions": {},
+   "recovered": "GetDefaultDifficultyModifiers 0x144de61c0 returns/copies the rodata block at 0x14874f600: 3 empty TArrays (FamSkillsIgnoringFamAlcoholCondition, FamSkillComboWeightMultipliers, plus one more) and 7 float fields all 1.0f (includes XPMultiplier at +0x44). MainGameRule ctor 0x144de7ff0 installs the same CDO defaults. Shipped main_game_rule.json serializes only FamAlcoholMaxMultiplier=1.5, FamSkillsIgnoringFamAlcoholCondition=['0006'] and FamSkillComboWeightMultipliers=[{id 0006: 2.0}]; live DA CDO dump is the remaining confirmation.",
+   "status": "resolved",
+   "title": "Seven un-serialized HardModifiers CDO defaults",
+   "vectors": [
+    "H6_U07_001_rule_and_modifier_defaults",
+    "H6_U07_002_rule_asset_serialized_fields"
+   ]
+  },
+  "U08": {
+   "blockers": [
+    "B_LEVEL_MULT_RUNTIME",
+    "B_OVERKILL_RUNTIME",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "high",
+   "evidence": [
+    "CalcVictoryCoinReward 0x144ded2b0",
+    "ApplyCoinGainedMultiplier 0x144deb5f0",
+    "VictoryCoinMultiplier getter read 0x144ded330",
+    "analysis/gameplay/scoring_vectors.json H7/U08"
+   ],
+   "functions": [
+    "calc_victory_coin_reward",
+    "apply_coin_gained_multiplier",
+    "is_fam_overkill"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U08",
+   "native_functions": {},
+   "recovered": "Full formula recovered (same as H7): mult from GameLevelDataAsset +0x54 (VictoryCoinMultiplier; CDO 2, all 5 shipped levels omit -> fallback 2; negative->0), base=int64(mult)*(fam_alcohol+player_alcohol), overkill adds excess*max(0,OverkillCoinPerAlcohol or 5), floor/clamp int32, then ApplyCoinGainedMultiplier 0x144deb5f0 using float32 fields +0x398/+0x3a0 (non-finite/negative->1.0; product computed in double order (reward*a)*b; floor; cap INT_MAX). CalcVictoryCoinReward 0x144ded2b0; ApplyCoinGainedMultiplier 0x144deb5f0.",
+   "status": "resolved",
+   "title": "CalcVictoryCoinReward, AddCoin multipliers, per-level VictoryCoinMultiplier",
+   "vectors": [
+    "H7_U08_001_victory_reward_default_mult",
+    "H7_U08_002_victory_reward_level_mult_3",
+    "H7_U08_003_victory_reward_level_mult_zero",
+    "H7_U08_004_victory_reward_negative_mult_clamped0",
+    "H7_U08_005_victory_reward_overkill",
+    "H7_U08_006_victory_reward_overkill_blocked_by_status",
+    "H7_U08_007_victory_reward_overkill_negative_per_clamped0",
+    "H7_U08_008_victory_reward_no_components",
+    "H7_U08_009_victory_reward_multipliers_1_5_2",
+    "H7_U08_010_victory_reward_multipliers_floor",
+    "H7_U08_011_victory_reward_multiplier_negative_fallback",
+    "H7_U08_012_victory_reward_multiplier_zero",
+    "H7_U08_013_apply_multiplier_floor_60_1_1_1_1",
+    "H7_U08_014_apply_multiplier_floor_61_1_5_1_5",
+    "H7_U08_015_apply_multiplier_reward_zero",
+    "H7_U08_016_apply_multiplier_reward_negative_unchanged",
+    "H7_U08_017_apply_multiplier_negative_fallback",
+    "H7_U08_018_apply_multiplier_nan_fallback",
+    "H7_U08_019_apply_multiplier_inf_fallback",
+    "H7_U08_020_apply_multiplier_saturate",
+    "H7_U08_021_apply_multiplier_float32_product_order"
+   ]
+  },
+  "U09": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "CalcDrinkDeckBonus 0x144decde0",
+    "WB_MainGame_DrinkDeckBonus",
+    "analysis/gameplay/scoring_vectors.json H8/U09"
+   ],
+   "functions": [
+    "calc_drink_deck_bonus"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U09",
+   "native_functions": {},
+   "recovered": "CalcDrinkDeckBonus 0x144decde0: base=sum(alcohol)+5*count(isSpecial); max multiplicity 2 -> trunc(base*1.5), 3 -> base*2, else base; max(0,base) then float32 multiplier pair (finite/non-negative else 1.0) floor + clamp [0,INT_MAX]. Verified cases: two 3s -> 9; three 3s -> 18; two 3s+1 -> 10; 5 special+5+9 special -> 43; both special 3s -> 24. Display strings from WB_MainGame_DrinkDeckBonus with CoinBonus CDO '+28' overwritten by MakeSignedNumberText.",
+   "status": "resolved",
+   "title": "CalcDrinkDeckBonus OutBonusResult",
+   "vectors": [
+    "H8_U09_001_deck_empty",
+    "H8_U09_002_deck_single_plain",
+    "H8_U09_003_deck_single_special",
+    "H8_U09_004_deck_pair_1_5x",
+    "H8_U09_005_deck_triple_2x",
+    "H8_U09_006_deck_quad_no_multiplier",
+    "H8_U09_007_deck_pair_mixed_trunc",
+    "H8_U09_008_deck_pair_special_both",
+    "H8_U09_009_deck_specials_and_pairs",
+    "H8_U09_010_deck_negative_base_zero",
+    "H8_U09_011_deck_multipliers_1_5_2",
+    "H8_U09_012_deck_multiplier_negative_fallback",
+    "H8_U09_013_deck_ignores_none_component"
+   ]
+  },
+  "U10": {
+   "blockers": [
+    "B_OVERKILL_RUNTIME"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "IsFamOverkill 0x144df26b0",
+    "BCS_OverkillBonusWidget ctor 0x144d0f480",
+    "Overkill_OnPaint 0x144e75a80",
+    "Overkill_Tick 0x144e76130",
+    "ShowOverkillBonus 0x144d8a290",
+    "analysis/gameplay/scoring_vectors.json H9/U10"
+   ],
+   "functions": [
+    "is_fam_overkill",
+    "get_excess_alcohol",
+    "plan_show_overkill_bonus"
+   ],
+   "helper_refs": [
+    "agent-56"
+   ],
+   "id": "U10",
+   "native_functions": {},
+   "recovered": "IsFamOverkill 0x144df26b0 is true when fam + playerStatus components exist, excess=max(0,alcohol-max) >= max(1,rule+0xec or 10), and playerStatus.byte_0x120==0. Widget ctor defaults/OnPaint children/ShowStart/Hide/SetText/Tick state machine decoded. ShowStart 0x144e762c0/Hide 0x144e76320: hide sets state_word=0x100 priority; Hide comiss 0.0,fadeDuration; jb keeps fade state for NaN duration, ordered fade<=0 clears fade byte and removes. Tick 0x144e76130 exact SSE order: helper 0x143dd2680 prologue; slide byte +0x4a0 before fade byte +0x4a1; slide addss elapsed then comiss dur,0/jbe alpha=1 (dur<=0 or NaN), else divss/minss(1.0)/maxss(0.0) (NaN yields second operand -> 1.0), opacity=alpha, x=f32(offset-f32(offset*alpha)), y=0, alpha>=1 clears slide byte only; fade addss elapsed then divss/minss(1.0)/maxss(0.0) with no duration guard, opacity=f32(saved-f32(saved*alpha)), translation in double cvtps2pd/cvtss2sd/subsd/mulsd/addsd x=((double)offset-saved_x)*double(alpha)+saved_x, y=saved_y-saved_y*double(alpha), alpha>=1 clears fade byte and tail-jumps remove (vtable+0x2c0). SetText 0x144e76380 is void and updates BonusText only when +0x480 is non-null. Planned show/hide when widget exists and not fading. Live runtime visibility/timeline on a true overkill win has not been captured.",
+   "status": "partial",
+   "title": "Overkill predicate strictness and WB_OverkillBonus runtime/text",
+   "vectors": [
+    "H9_U10_001_excess_alcohol_positive",
+    "H9_U10_002_excess_alcohol_equal_zero",
+    "H9_U10_003_excess_alcohol_under_zero",
+    "H9_U10_004_excess_alcohol_null",
+    "H9_U10_005_overkill_below_margin",
+    "H9_U10_006_overkill_equal_margin",
+    "H9_U10_007_overkill_status_byte_nonzero",
+    "H9_U10_008_overkill_fam_null",
+    "H9_U10_009_overkill_status_null",
+    "H9_U10_010_overkill_margin_zero_effective_one",
+    "H9_U10_011_overkill_negative_margin_effective_one",
+    "H9_U10_012_overkill_custom_margin_20",
+    "H9_U10_101_overkill_show_tick_complete",
+    "H9_U10_102_overkill_show_tick_overshoot_clamped",
+    "H9_U10_103_overkill_show_hide_fade_mid",
+    "H9_U10_104_overkill_show_hide_fade_complete",
+    "H9_U10_105_overkill_hide_during_slide_priority",
+    "H9_U10_106_overkill_show_restarts_fade",
+    "H9_U10_107_overkill_zero_durations_immediate",
+    "H9_U10_108_overkill_hide_before_show_zero_fade",
+    "H9_U10_109_overkill_set_text_without_widget_text",
+    "H9_U10_110_overkill_set_text_with_widget_text",
+    "H9_U10_111_overkill_plan_absent",
+    "H9_U10_112_overkill_plan_fading",
+    "H9_U10_113_overkill_plan_idle",
+    "H9_U10_114_overkill_defaults_and_widget_layout",
+    "H9_U10_115_overkill_negative_dt_clamps_alpha",
+    "H9_U10_116_overkill_nan_fade_duration_clamps_complete",
+    "H9_U10_117_overkill_nan_slide_duration_immediate",
+    "H9_U10_118_overkill_non_dyadic_slide_x_sse",
+    "H9_U10_119_overkill_non_dyadic_fade_double_x_zero",
+    "H9_U10_120_overkill_non_dyadic_fade_double_x_slide"
+   ]
+  },
+  "U11": {
+   "blockers": [
+    "B_RULE_UNSERIALIZED"
+   ],
+   "confidence": "medium",
+   "evidence": [
+    "MainGameRule ctor 0x144de7ff0",
+    "main_game_rule.json",
+    "GetDefaultDifficultyModifiers 0x144de61c0",
+    "analysis/gameplay/scoring_vectors.json H6/U07"
+   ],
+   "functions": [
+    "load_rule_asset",
+    "get_difficulty_preview",
+    "add_coin"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U11",
+   "native_functions": {},
+   "recovered": "MainGameRule ctor 0x144de7ff0/CDO defaults recovered for core scoring fields: InitialCoins(+0xe0)=300, MaxCoins(+0xe4)=999, OverkillAlcoholMargin(+0xec)=10, OverkillCoinPerAlcohol(+0xf0)=5, InitialAlcoholMax(+0xf4)=14 (also serialized as 14), MaxAlcoholMax(+0xf8)=99, GameLevelDatas(+0x120).count=5, MaxPlayerLevelOverride(+0x180)=0, HardModifiers.XPMultiplier(+0x84)=1.0. The shipped main_game_rule.json serializes only InitialAlcoholMax=14, HardModifiers (3 arrays/scalars) and 5 GameLevelDatas refs; 30 declared properties remain un-serialized (e.g. AlcoholUpdateEffectDuration, InitialCoins, MaxCoins) and rely on CDO defaults until a live DA dump confirms them.",
+   "status": "partial",
+   "title": "30 un-serialized DA_MainGameRule properties and per-level fields",
+   "vectors": [
+    "H6_U07_001_rule_and_modifier_defaults",
+    "H6_U07_002_rule_asset_serialized_fields",
+    "H6_U07_003_data_audit_all_sources"
+   ]
+  },
+  "U12": {
+   "blockers": [
+    "B_COIN_END_SEMANTIC"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "WB_Coin bytecode (step/tick/end)",
+    "analysis/gameplay/scoring_vectors.json U12"
+   ],
+   "functions": [
+    "wb_coin_step",
+    "wb_coin_tick"
+   ],
+   "helper_refs": [
+    "agent-56"
+   ],
+   "id": "U12",
+   "native_functions": {},
+   "recovered": "WB_Coin On Update Coin Step=max(1,(abs(Goal-Current)+24)/25) integer division; Tick @2448 clamps Goal into [Current-Step,Current+Step] and stores clamped value to Current (verified trace 10->60 step 2: 12,14,...,36,37,...,60), timer 0.02s, IsLose = Current>Goal, gain label Format('+{value}'), SE GainCoins/LoseCoins. End animation is (0,1,1) PingPong 2.0 (In replayed, Out_INST unused) - static bytecode recovered but the visual end state intent is unverified live.",
+   "status": "partial",
+   "title": "WB_Coin clamp bytecode order and End PingPong 2x intent",
+   "vectors": [
+    "U12_001_wb_coin_step_same",
+    "U12_002_wb_coin_step_diff1",
+    "U12_003_wb_coin_step_diff25",
+    "U12_004_wb_coin_step_diff26",
+    "U12_005_wb_coin_step_diff50",
+    "U12_006_wb_coin_step_diff51",
+    "U12_007_wb_coin_tick_up_10_to_60",
+    "U12_008_wb_coin_tick_down_60_to_10",
+    "U12_009_wb_coin_tick_small_gain",
+    "U12_010_wb_coin_bytecode_and_end_semantics"
+   ]
+  },
+  "U13": {
+   "blockers": [
+    "B_BOARD_DURATION"
+   ],
+   "confidence": "medium",
+   "evidence": [
+    "RESULT_FLOW.widgets.WB_MainGame_Board_Score (count_up_play_rate)",
+    "analysis/gameplay/scoring_vectors.json U13"
+   ],
+   "functions": [
+    "result_flow_snapshot"
+   ],
+   "helper_refs": [
+    "agent-27(active)"
+   ],
+   "id": "U13",
+   "native_functions": {},
+   "recovered": "WB_MainGame_Board_Score sets CountUpPlayRate = CountUpLength * EndTime / Duration with fallback 1.0 when Duration is not positive; Duration comes from the un-serialized AlcoholUpdateEffectDuration FloatInterval whose getter/CDO value has not been mapped (blocked).",
+   "status": "partial",
+   "title": "Board CountUpPlayRate algebra and AlcoholUpdateEffectDuration",
+   "vectors": [
+    "U13_001_board_play_rate_metadata"
+   ]
+  },
+  "U14": {
+   "blockers": [
+    "B_BP_BYTECODE",
+    "B_BUST_BRANCH",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "AddCoin 0x144d1b310",
+    "SetCoin 0x144d28010",
+    "AddCoinHelper 0x144e12820",
+    "event_scripts CS_Battle_Win/Draw/Lose",
+    "WB_Coin",
+    "analysis/gameplay/scoring_vectors.json H10/U14"
+   ],
+   "functions": [
+    "add_coin",
+    "set_coin",
+    "result_flow_snapshot"
+   ],
+   "helper_refs": [
+    "agent-14",
+    "agent-4(active)"
+   ],
+   "id": "U14",
+   "native_functions": {},
+   "recovered": "AddCoin/SetCoin shared helper semantics recovered in full (int32 clamp then [0, MaxCoins] cap, +0x40 change event, COIN_ZERO when old>0&&new==0, COIN_EARNED when gain broadcast and new>old, one-shot +0x41a flag; no-op if equal). Event script command orders: CS_Battle_Win [AddCoinBattleWin, HideCoinUI, HideOverkillBonus, ShowLevelUp]; CS_Battle_Draw [AddCoinBattleWin, HideCoinUI] then restart; CS_Battle_Lose none. AddCoinBattleWin_C bytecode: PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward -> AddCoin(reward). BustPlayer RandomBool branches and independent K2 bytecode cross-check remain open.",
+   "status": "partial",
+   "title": "AddCoinBattleWin_C / HideCoinUI_C graphs and draw/lose coin consequences",
+   "vectors": [
+    "H10_U14_001_add_coin_gain",
+    "H10_U14_002_add_coin_clamp_cap_999",
+    "H10_U14_003_add_coin_clamp_zero",
+    "H10_U14_004_add_coin_zero_event",
+    "H10_U14_005_add_coin_noop_equal",
+    "H10_U14_006_add_coin_gain_no_broadcast",
+    "H10_U14_007_add_coin_negative_state_to_zero_event",
+    "H10_U14_008_add_coin_int32_overflow_clamp",
+    "H10_U14_009_add_coin_int32_underflow_clamp",
+    "H10_U14_010_set_coin_lower",
+    "H10_U14_011_set_coin_negative_clamp0_event",
+    "H10_U14_012_set_coin_cap_999",
+    "H10_U14_013_set_coin_equal_noop",
+    "H10_U14_014_coin_flow_win_and_draw_commands"
+   ]
+  },
+  "U15": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "EvaluateAdvanceCondition 0x144e2e820",
+    "TryAdvanceGameLevelOnRoundStart 0x144e35b20",
+    "SetCurrentGameLevel 0x144e12940",
+    "ReturnKeyItemOnCurrentWin 0x144e35a30",
+    "ChallengeSkipLookup 0x144e0a690",
+    "CanAdvanceChallengeRounds 0x144e08170",
+    "TryAdvanceChallengeRounds 0x144e13590",
+    "GetRoundData 0x144de6b00",
+    "Chobi condition 0x144d91970 jump table 0x14448d300",
+    "data: 5 game levels (L1..L5; L5 99 rounds, 258 alcohol last round), key_items.json",
+    "analysis/gameplay/scoring_vectors.json U15 (109 vectors)"
+   ],
+   "functions": [
+    "evaluate_advance_condition",
+    "is_final_level_cleared",
+    "set_current_game_level",
+    "try_advance_game_level_on_round_start",
+    "remove_key_item",
+    "get_returnable_key_items_on_current_win",
+    "grant_key_item",
+    "return_key_item_on_current_win",
+    "advance_cleared_round_index",
+    "reset_cleared_round_index",
+    "get_round_data",
+    "get_fam_table_game_level",
+    "get_upcoming_fam_table_game_level",
+    "get_challenge_bgm_game_level",
+    "chobi_game_level_condition",
+    "approve_level_advance",
+    "challenge_skip_lookup",
+    "can_advance_challenge_rounds",
+    "try_advance_challenge_rounds",
+    "advance_challenge_rounds"
+   ],
+   "helper_refs": [
+    "agent-36"
+   ],
+   "id": "U15",
+   "native_functions": {},
+   "recovered": "EvaluateAdvanceCondition 0x144e2e820: requires bEnabled, scriptApproval when bRequireScriptApproval, winCount + (clearedRoundIndex < roundIndex ? 1 : 0) + extraWins >= RequiredLevelWinCount, and all RequiredKeyItems owned. Real levels L1 needs KEY_SILVER win0; L2 KEY_GOLD; L3 approval + KEY_GODDESS_FRAGMENT + 3 wins; L4 3 wins; L5 99 wins (99 rounds). TryAdvanceGameLevelOnRoundStart 0x144e35b20: skips when disabled_auto_advance, on success increments level via SetCurrentGameLevel 0x144e12940 (clamps to [1,max]), removes next level's key_items_lost_on_level_start from inventory (L3 start loses KEY_SILVER/KEY_GOLD). Key-item return on win (ReturnKeyItemOnCurrentWin 0x144e35a30) queues pending return and calls GrantKeyItem; GrantKeyItem refuses on final level of a multi-level run yet return still returns 1 (pending quirk vector). Chobi condition 0x144d91970 op dispatcher (ops 0..5 = eq/ne/lt/le/gt/ge; others false). Challenge rounds: ChallengeSkipLookup 0x144e0a690 binary-searches ChallengeSkipOptions; CanAdvanceChallengeRounds 0x144e08170 requires non-client, final level, RequiredLevelWinCount>0, winCount+required<=Required, resource>=cost; TryAdvanceChallengeRounds 0x144e13590 rechecks and deducts; AdvanceChallengeRounds command (default count 5) updates round index; real L5 has no ChallengeSkipOptions so all challenge-skip attempts return false. GetRoundData 0x144de6b00 clamps 1-based idx to [1,rounds]; GameLevel GetFamTable/Upcoming/BGM queries honor pending win overrides; AdvanceClearedRoundIndex 0x144e05c10 / ResetClearedRoundIndex 0x144e0fe80 / ApproveLevelAdvance 0x144e29b80 decoded.",
+   "status": "resolved",
+   "title": "Level index inference, AdvanceCondition and challenge skip semantics",
+   "vectors": [
+    "H6_U07_003_data_audit_all_sources",
+    "U15_001_eval_L1_no_key",
+    "U15_002_eval_L1_with_silver",
+    "U15_003_eval_L2_with_gold",
+    "U15_004_eval_L2_no_gold",
+    "U15_005_eval_L3_no_approval_no_key",
+    "U15_006_eval_L3_approval_no_key",
+    "U15_007_eval_L3_key_no_approval",
+    "U15_008_eval_L3_approval_key_win0",
+    "U15_009_eval_L4_win2",
+    "U15_010_eval_L4_win3",
+    "U15_011_eval_L4_win2_extra1",
+    "U15_012_eval_L5_win98",
+    "U15_013_eval_L5_win99",
+    "U15_014_eval_L5_win98_extra1",
+    "U15_015_eval_disabled",
+    "U15_016_eval_required_keys_missing_one",
+    "U15_017_eval_required_keys_both",
+    "U15_018_eval_required_keys_win_short",
+    "U15_019_eval_required_keys_extra_win",
+    "U15_020_is_final_cleared_L4",
+    "U15_021_is_final_cleared_L5_98",
+    "U15_022_is_final_cleared_L5_99",
+    "U15_023_set_level_1_to_3",
+    "U15_024_set_level_same_noop",
+    "U15_025_set_level_clamp_low",
+    "U15_026_set_level_clamp_high",
+    "U15_027_set_level_synthetic_2_clamp",
+    "U15_028_try_advance_L1_silver",
+    "U15_029_try_advance_L1_no_silver",
+    "U15_030_try_advance_disabled_guard",
+    "U15_031_try_advance_L2_gold_to_L3_lost_keys",
+    "U15_032_try_advance_L5_no_beyond",
+    "U15_033_try_advance_synthetic_lost_keys",
+    "U15_034_remove_key_item_all_occurrences",
+    "U15_035_remove_key_item_absent",
+    "U15_036_returnable_L3_win3",
+    "U15_037_returnable_L3_win2_cleared_lt_round",
+    "U15_038_returnable_L3_win3_cleared_lt_round",
+    "U15_039_returnable_L5_real_win1",
+    "U15_040_grant_key_L3_silver",
+    "U15_041_grant_key_L5_final_blocked",
+    "U15_042_grant_key_unknown",
+    "U15_043_grant_key_duplicate_ever",
+    "U15_044_return_key_L3_silver_grant_and_pending",
+    "U15_045_return_key_L3_already_owned",
+    "U15_046_return_key_L3_unknown_pending_only",
+    "U15_047_return_key_L3_not_returnable",
+    "U15_048_return_key_empty",
+    "U15_049_return_key_L5_final_grant_blocked_pending_quirk",
+    "U15_050_advance_cleared_round_increments",
+    "U15_051_advance_cleared_round_existing_win_map",
+    "U15_052_advance_cleared_round_not_less_only_clear_pending",
+    "U15_053_reset_cleared_round",
+    "U15_054_round_data_L1_idx1",
+    "U15_055_round_data_L1_idx99_clamps3",
+    "U15_056_round_data_L1_idx0_clamps1",
+    "U15_057_round_data_L5_idx9",
+    "U15_058_round_data_L5_idx99_last",
+    "U15_059_round_data_L5_idx999_clamps99",
+    "U15_060_round_data_default_empty",
+    "U15_061_fam_queries_nonfinal",
+    "U15_062_fam_queries_L5_win0",
+    "U15_063_fam_queries_L5_win8_internal2",
+    "U15_064_fam_queries_L5_pending_override",
+    "U15_065_fam_queries_L5_pending_no_flag",
+    "U15_066_fam_queries_L5_pending_skip_upcoming",
+    "U15_067_fam_queries_L5_upcoming_hint_suppresses",
+    "U15_068_fam_queries_L5_bgm5",
+    "U15_069_fam_queries_L5_bgm9_out_of_range",
+    "U15_070_chobi_op0_eq_true",
+    "U15_071_chobi_op0_eq_false",
+    "U15_072_chobi_op1_ne_true",
+    "U15_073_chobi_op1_ne_false",
+    "U15_074_chobi_op2_lt_true",
+    "U15_075_chobi_op2_lt_false",
+    "U15_076_chobi_op3_le_true_equal",
+    "U15_077_chobi_op3_le_false",
+    "U15_078_chobi_op4_gt_true",
+    "U15_079_chobi_op4_gt_false_equal",
+    "U15_080_chobi_op5_ge_true_equal",
+    "U15_081_chobi_op5_ge_false",
+    "U15_082_chobi_op7_invalid_false",
+    "U15_083_chobi_op_neg1_invalid_false",
+    "U15_084_approve_level_advance",
+    "U15_085_challenge_skip_lookup_real_L5",
+    "U15_086_challenge_skip_lookup_fixture_5",
+    "U15_087_challenge_skip_lookup_fixture_10",
+    "U15_088_challenge_skip_lookup_fixture_miss",
+    "U15_089_can_advance_challenge_success",
+    "U15_090_can_advance_challenge_client_false",
+    "U15_091_can_advance_challenge_nonfinal_false",
+    "U15_092_can_advance_challenge_resource_short",
+    "U15_093_can_advance_challenge_win_count_exceeds",
+    "U15_094_can_advance_challenge_n10_exceeds",
+    "U15_095_can_advance_challenge_required_zero_false",
+    "U15_096_can_advance_challenge_disabled_false",
+    "U15_097_can_advance_challenge_n0_false",
+    "U15_098_can_advance_challenge_win_negative_false",
+    "U15_099_try_advance_challenge_success",
+    "U15_100_try_advance_challenge_cost_mismatch",
+    "U15_101_try_advance_challenge_client_false",
+    "U15_102_try_advance_challenge_resource_short",
+    "U15_103_try_advance_challenge_win_exceeds",
+    "U15_104_advance_challenge_default_5",
+    "U15_105_advance_challenge_lookup_miss_count7",
+    "U15_106_advance_challenge_real_L5_no_options",
+    "U15_107_advance_challenge_zero_cost_updates",
+    "U15_108_result_flow_event_scripts_and_levels"
+   ]
+  },
+  "U16": {
+   "blockers": [
+    "B_RETRY_OPTION_BYTES",
+    "B_SHOW_GROWTH_LEFT"
+   ],
+   "confidence": "high",
+   "evidence": [
+    "ResolveRetryButtonText 0x144e65ec0",
+    "IsLevelUpOnly 0x144d23aa0",
+    "SetLevelUpOnly 0x144e65f50",
+    "ShowGrowthScreen 0x144d86f30",
+    "ShowLevelUp 0x144d890b0",
+    "GetRetryOpenLevelOptions 0x144e65a70",
+    "ChallengeCheck 0x144e0c370",
+    "SetupChallengeGameOver 0x144e65fd0",
+    "NotifyGrowthFinished 0x144e65e80",
+    "ApplyGameOverGrowth 0x144e05ce0",
+    "analysis/gameplay/scoring_vectors.json U16"
+   ],
+   "functions": [
+    "resolve_retry_button_text",
+    "is_level_up_only",
+    "set_level_up_only",
+    "challenge_check",
+    "get_retry_open_level_options",
+    "setup_challenge_game_over",
+    "notify_growth_finished",
+    "apply_game_over_growth"
+   ],
+   "helper_refs": [
+    "agent-56",
+    "agent-27(active)",
+    "agent-4(active)"
+   ],
+   "id": "U16",
+   "native_functions": {},
+   "recovered": "ResolveRetryButtonText 0x144e65ec0: if hide byte (+0x340)!=0 -> empty; else if override FText (+0x330) non-empty -> override; else default FText arg. IsLevelUpOnly 0x144d23aa0 tests low byte of +0x328 only; SetLevelUpOnly 0x144e65f50 (setter 0x144e65f60) preserves upper bytes, writes byte +0x328 and stores RetryText at +0x330. ShowGrowthScreen 0x144d86f30 sets IsLevelUpOnly=0; ShowLevelUp 0x144d890b0 sets =1. GetRetryOpenLevelOptions 0x144e65a70: no GI/subsystem -> 'From=NewGame?'; ChallengeCheck (subsystem byte +0x3f0 !=0 && !demo, 0x144e0c370) -> ''; byte +0x1b7 -> 'From=Continue?'; byte +0x1d4 or +0x1b5 -> ''; else 'From=NewGame?'. SetupChallengeGameOver 0x144e65fd0; NotifyGrowthFinished 0x144e65e80 guards +0x390, clears delegate +0x350, invokes dynamic entries +0x380/+0x388 then clears; ApplyGameOverGrowth 0x144e05ce0 copies/resets 0x100 bytes, sets +0x41c=1 and returns status +0x2c=0x80, +0x30=-1. ShowGrowthScreenLeftOnly command (exec 74/105) body not decoded and controlling bytes +0x1b7/+0x1d4/+0x1b5 writers unresolved.",
+   "status": "partial",
+   "title": "ResolveRetryButtonText and IsLevelUpOnly native logic",
+   "vectors": [
+    "U16_001_retry_text_hide_true",
+    "U16_002_retry_text_override",
+    "U16_003_retry_text_empty_override",
+    "U16_004_retry_text_null_override",
+    "U16_005_retry_text_default_empty",
+    "U16_006_level_up_only_flag_false",
+    "U16_007_level_up_only_flag_true",
+    "U16_008_level_up_only_high_byte_ignored",
+    "U16_009_level_up_only_low_byte_set",
+    "U16_010_set_level_up_only_true",
+    "U16_011_set_level_up_only_false_preserves_high",
+    "U16_012_set_level_up_only_true_preserves_high",
+    "U16_013_challenge_check_true",
+    "U16_014_challenge_check_zero",
+    "U16_015_challenge_check_two",
+    "U16_016_challenge_check_demo",
+    "U16_017_challenge_check_no_subsystem",
+    "U16_018_retry_options_default",
+    "U16_019_retry_options_no_gi",
+    "U16_020_retry_options_no_subsystem",
+    "U16_021_retry_options_challenge",
+    "U16_022_retry_options_challenge_beats_continue",
+    "U16_023_retry_options_demo_challenge_ignored",
+    "U16_024_retry_options_continue",
+    "U16_025_retry_options_continue_beats_1d4",
+    "U16_026_retry_options_1d4",
+    "U16_027_retry_options_1b5",
+    "U16_028_setup_challenge_gameover_no_gi",
+    "U16_029_setup_challenge_gameover_not_challenge",
+    "U16_030_setup_challenge_gameover_challenge_post_false",
+    "U16_031_setup_challenge_gameover_challenge_post_true",
+    "U16_032_setup_challenge_gameover_demo",
+    "U16_033_notify_growth_first",
+    "U16_034_notify_growth_already",
+    "U16_035_growth_copy_all",
+    "U16_036_growth_reset_widget",
+    "U16_037_growth_no_widget",
+    "U16_038_growth_empty_conds",
+    "U16_039_result_flow_native_strings"
+   ]
+  },
+  "U17": {
+   "blockers": [
+    "B_DIFFICULTY_FINAL_LEVEL",
+    "B_DIFFICULTY_SAVE"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "GetDifficulty 0x144e0aad0",
+    "ShippingDemoFlag 0x144480680",
+    "analysis/gameplay/scoring_vectors.json U06/U17"
+   ],
+   "functions": [
+    "get_difficulty"
+   ],
+   "helper_refs": [
+    "agent-14",
+    "agent-7(active)"
+   ],
+   "id": "U17",
+   "native_functions": {},
+   "recovered": "GetDifficulty 0x144e0aad0 reads state byte +0x254; forces Hard(1) when rule GameLevelDatas count +0x120 > 1 and state.current_game_level +0x19c equals that count (final level); ShippingDemoFlag 0x144480680 (0 shipped) forces Normal. Save writer/reader for the persisted difficulty byte and its save-game property name are not located in the scoring functions; live confirmation of forced-Hard on level 5 is pending.",
+   "status": "partial",
+   "title": "Save Difficulty field schema and final-level forced Hard",
+   "vectors": [
+    "U06_U17_001_difficulty_normal_level1",
+    "U06_U17_002_difficulty_hard_level1",
+    "U06_U17_003_difficulty_final_level_forces_hard",
+    "U06_U17_004_difficulty_level4_not_forced",
+    "U06_U17_005_difficulty_demo_forces_normal",
+    "U06_U17_006_difficulty_rule_null_reads_state",
+    "U06_U17_007_difficulty_rule_count1_no_force",
+    "U06_U17_008_difficulty_rule_count3_current3_force"
+   ]
+  },
+  "U18": {
+   "blockers": [],
+   "confidence": "high",
+   "evidence": [
+    "MakeSignedNumberText 0x144e57270",
+    "format string 0x147120488",
+    "FText::AsNumber 0x1411f23c0 (r8d=0 Options=nullptr, empty TargetCulture)",
+    "FNumberFormattingOptions::Default 0x1411e52f0 (UseGrouping=1, MinIntegralDigits=1, MaxIntegralDigits=324, MaxFractionalDigits=3)",
+    "NumberFormatterCtor 0x1411b7960 (embedded options at +0x8c)",
+    "CultureFormatterInit 0x1411c10f0 (fallback group separator ',' 0x2c at 0x1411c14ad; primary/secondary group 3)",
+    "NumberFormatter 0x1411cc9f0 -> NumberBuilder 0x1411ccb50 (inserts group separator every 3 digits for |N|>=1000)",
+    "WB_MainGame_DrinkDeckBonus CDO '+28'",
+    "analysis/gameplay/scoring_vectors.json U18",
+    "tools/rev/p16_agent45_signed_number_exe_probe.py (static + Unicorn real-body emulation)",
+    "analysis/gameplay/p16_agent45_signed_number_probe.json"
+   ],
+   "functions": [
+    "make_signed_number_text"
+   ],
+   "helper_refs": [
+    "agent-56",
+    "agent-45"
+   ],
+   "id": "U18",
+   "native_functions": {},
+   "recovered": "MakeSignedNumberText 0x144e57270 builds FText::Format with format string '{0}{1}{2}' at 0x147120488 (18 bytes UTF-16 + NUL): arg0 sign '+' (0x1471204a8) when value>=0 else '-' (0x1471204b0); arg1 prefix ' ' (0x1471204b8) when leadingSpace else empty; arg2 = FText::AsNumber(abs(int32(value))). Register order at 0x144e572da..0x144e57330 is r8=sign, r9=prefix, stack=digits. FText::AsNumber 0x1411f23c0 is called with Options=nullptr (r8d=0 at 0x144e572ae) and empty TargetCulture; it copies the default FNumberFormattingOptions from the culture formatter +0x8c (FNumberFormattingOptions::Default 0x1411e52f0: UseGrouping=1, MinIntegralDigits=1, MaxIntegralDigits=324, MaxFractionalDigits=3; formatter ctor 0x1411b7960). Under the default en/invariant culture formatter init 0x1411c10f0, the group separator falls back to ',' (0x2c at 0x1411c14ad) and primary/secondary group sizes are 3 (0x1411c1554/0x1411c1571); NumberFormatter 0x1411cc9f0 forwards UseGrouping to NumberBuilder 0x1411ccb50, which inserts ',' every 3 digits for |N|>=1000. Verified by Unicorn emulation of the real options/formatter/builder bodies and deterministic vectors (+28, + 28, -28, - 28, +0, +1,234 from 1234, -1,234 from -1234, -2,147,483,648 from -2147483648, + 2,147,483,647 from + 2147483647). Evidence tool: tools/rev/p16_agent45_signed_number_exe_probe.py. WB_MainGame_DrinkDeckBonus coin label CDO '+28' is overwritten by this function.",
+   "status": "resolved",
+   "title": "MakeSignedNumberText and zero/negative coin labels",
+   "vectors": [
+    "U18_001_signed_zero",
+    "U18_002_signed_zero_space",
+    "U18_003_signed_28",
+    "U18_004_signed_28_space",
+    "U18_005_signed_neg28",
+    "U18_006_signed_neg28_space",
+    "U18_007_signed_1234",
+    "U18_008_signed_intmin",
+    "U18_009_signed_intmax_space",
+    "U18_010_deck_bonus_widget_strings"
+   ]
+  },
+  "U19": {
+   "blockers": [
+    "B_RANK_HELPER",
+    "B_RANK_PERCENT_BRANCH"
+   ],
+   "confidence": "medium-high",
+   "evidence": [
+    "BuildRankThresholds 0x144dcfc10",
+    "GetEffectiveTrickRank 0x144dce5f0",
+    "RankAdjustmentHelper 0x144dce9d0",
+    "GetEffectiveTrickRequiredAlcohol 0x144dce860",
+    "RankAlcoholFromThreshold 0x144df1890",
+    "IsPctOrOffsetMode 0x144dd0190",
+    "IsFamSkillItemAsset 0x144dce5b0",
+    "skill_items.json (18 assets: 10 real tricks + IDs 101-104/201-204)",
+    "analysis/gameplay/scoring_vectors.json U19 (70 vectors)"
+   ],
+   "functions": [
+    "build_rank_thresholds",
+    "is_pct_or_offset_mode",
+    "rank_req_value",
+    "rank_adjustment_helper",
+    "get_effective_trick_rank",
+    "get_effective_trick_required_alcohol",
+    "get_skill_rank_from_map",
+    "get_skill_rank_by_asset",
+    "rank_up_skill",
+    "reset_skill_rank",
+    "set_skill_rank"
+   ],
+   "helper_refs": [
+    "agent-14"
+   ],
+   "id": "U19",
+   "native_functions": {},
+   "recovered": "BuildRankThresholds 0x144dcfc10(item,maxAlcohol): count=len(RankRequiredAlcohol +0x98). count>0: first 4 fixed values, cumulative max, last value repeated if fewer than 4. count==0: non-percent mode -> [RequiredAlcohol(+0x84)]*4 (no clamp; negative allowed); percent mode with maxAlcohol<=0 -> [0,0,0,0]; else f32(max*0.02f)*base passed through -(cvtss2si(-0.5f - X)>>1) (constants -0.5f 0x146926430 and 0.02f 0x146a81350) broadcast 4x. Real item1 thresholds [1,13,25,37], item9 offset mode [-4,-3,-2,-1]+maxAlcohol -> [16,17,18,19] at max 20. Rank required-alcohol formula rank_req_value: f32(thr*2*scale), x=f32(-0.5f-prod), cvtss2si round-nearest-even, req=base-(raw>>1), then if adj!=0 req=max(0,req+adj) (adj==0 leaves negative unclamped). GetEffectiveTrickRank 0x144dce5f0 returns stored rank for missing this/item/owner/main/player, returns stored unclamped for Fam skills; clamps stored to [0,3], compares currentAlcohol(+0x124) against scaled thresholds (main+0x47c scale, main+0x488 signBase; status max alcohol +0x12c) and returns highest rank 1..3 whose required alcohol <= currentAlcohol, adjusted by RankAdjustmentHelper 0x144dce9d0 (returns soul[+0x2bc] unchanged). GetEffectiveTrickRequiredAlcohol 0x144dce860 uses live max alcohol only when main+player+status resolve; else builds thresholds with max 0 and scale 1.0/base 0 if main missing. IsPctOrOffsetMode 0x144dd0190: count==0 ? byte+0x88 : byte+0xa0==1. Skill rank ops GetSkillRankFromMap 0x144e0b7f0/GetSkillRankByAsset 0x144e0b860/RankUpSkill 0x144e0e920/ResetSkillRank 0x144e11620/SetSkillRank 0x144e12b50 recovered. RankAdjustmentHelper's soul+0x2bc writer is unidentified, and percentage-threshold branch is unexercised by shipped assets.",
+   "status": "partial",
+   "title": "Trick rank threshold evaluation and active-rank selection",
+   "vectors": [
+    "U19_001_threshold_item1_real",
+    "U19_002_threshold_item9_offset_real",
+    "U19_003_threshold_item9_offset_max0",
+    "U19_004_threshold_item1_negative_max_no_effect_fixed",
+    "U19_005_threshold_empty_nonpercent_negative_base",
+    "U19_006_threshold_empty_percent_base5_max20",
+    "U19_007_threshold_empty_percent_base10_max10",
+    "U19_008_threshold_empty_percent_base7_max15",
+    "U19_009_threshold_empty_percent_max0",
+    "U19_010_threshold_single_fixed",
+    "U19_011_threshold_two_fixed_repeat_last",
+    "U19_012_threshold_nonmonotonic_cummax",
+    "U19_013_threshold_five_values_first4",
+    "U19_014_threshold_offset_cummax",
+    "U19_015_is_pct_or_offset_item1",
+    "U19_016_is_pct_or_offset_item9",
+    "U19_017_is_pct_or_offset_empty_nonpercent",
+    "U19_018_is_pct_or_offset_empty_percent",
+    "U19_019_rank_req_scale1_thr13",
+    "U19_020_rank_req_scale1_thr1",
+    "U19_021_rank_req_scale0_5_thr13",
+    "U19_022_rank_req_scale2_thr10",
+    "U19_023_rank_req_scale2_thr1",
+    "U19_024_rank_req_negative_base_unclamped",
+    "U19_025_rank_req_negative_threshold",
+    "U19_026_rank_req_adj_clamps_zero",
+    "U19_027_rank_req_adj_adds",
+    "U19_028_rank_req_scale0_25_thr3",
+    "U19_029_rank_adjust_all_gates_true",
+    "U19_030_rank_adjust_soul_zero",
+    "U19_031_rank_adjust_this_missing",
+    "U19_032_rank_adjust_item_missing",
+    "U19_033_rank_adjust_pct_or_offset_mode",
+    "U19_034_rank_adjust_fam_skill",
+    "U19_035_rank_adjust_owner_missing",
+    "U19_036_rank_adjust_owner228_missing",
+    "U19_037_rank_adjust_soul_missing",
+    "U19_038_effective_rank_null",
+    "U19_039_effective_rank_this_null",
+    "U19_040_effective_rank_stored0",
+    "U19_041_effective_rank_fam_skill_passthrough",
+    "U19_042_effective_rank_no_owner_returns_stored",
+    "U19_043_effective_rank_no_main_returns_stored",
+    "U19_044_effective_rank_no_player_returns_stored",
+    "U19_045_effective_rank_item1_current12",
+    "U19_046_effective_rank_item1_current13",
+    "U19_047_effective_rank_item1_current24",
+    "U19_048_effective_rank_item1_current25",
+    "U19_049_effective_rank_item1_current36",
+    "U19_050_effective_rank_item1_current37",
+    "U19_051_effective_rank_stored1_current12",
+    "U19_052_effective_rank_stored1_current13",
+    "U19_053_effective_rank_item9_offset20_current17",
+    "U19_054_effective_rank_item9_offset20_current18",
+    "U19_055_effective_rank_item9_offset0_current17",
+    "U19_056_effective_rank_scale0_5_item1_current6",
+    "U19_057_effective_rank_scale0_5_item1_current7",
+    "U19_058_effective_rank_sign_base_5_current17",
+    "U19_059_effective_rank_sign_base_5_current18",
+    "U19_060_effective_rank_adj_from_soul",
+    "U19_061_effective_rank_adj_soul_missing_no_adj",
+    "U19_062_effective_rank_stored_over3_clamped",
+    "U19_063_effective_rank_stored_negative_zero",
+    "U19_064_required_alcohol_null",
+    "U19_065_required_alcohol_item1_rank3_live",
+    "U19_066_required_alcohol_item1_rank0_no_main",
+    "U19_067_required_alcohol_item1_main_only_scale2",
+    "U19_068_required_alcohol_item9_live_rank2",
+    "U19_069_required_alcohol_adj_soul",
+    "U19_070_skill_rank_ops_sequence"
+   ]
+  },
+  "U20": {
+   "blockers": [
+    "B_AUDIO_ORDER",
+    "B_RUNTIME_CAPTURE"
+   ],
+   "confidence": "medium",
+   "evidence": [
+    "WB_GameOver_Gauge bytecode @378/@968/@1044/@1523/@1608/@1714/@3478",
+    "analysis/gameplay/scoring_vectors.json U20"
+   ],
+   "functions": [
+    "result_flow_snapshot"
+   ],
+   "helper_refs": [
+    "agent-27(active)"
+   ],
+   "id": "U20",
+   "native_functions": {},
+   "recovered": "WB_GameOver_Gauge bytecode order recovered: ExpGauge_Loop SE @378 start; at finish stop managed SE @968, ExpGauge_Stop @1044, level-up animation @1523, LevelUp SE @1608, LevelCountUp SE @1714; skip path @3478 triggers LevelCountUp then LevelUp. Delegate OnFinishUpdate/OnLevelUp and LevelUp_INST animation recovered from assets. Actual runtime ordering (and any engine audio virtualization/overlap) is bytecode-only until instrumented live.",
+   "status": "partial",
+   "title": "Runtime audio ordering on gauge finish/skip",
+   "vectors": [
+    "U20_001_gauge_audio_order"
+   ]
+  }
+ },
+ "methodology": "Owner reverse-engineered the UE 5.8 shipping exe with capstone/Ghidra 12.2 plus independent helper probes (agent-14, agent-36, agent-47, agent-56, agent-45) and cooked data diffs. Every formula is encoded in tools/gameplay/p07_scoring_model.py (pure stdlib reference model), exercised by 414 deterministic vectors in analysis/gameplay/scoring_vectors.json, and revalidated by tools/gameplay/p07_validate.py (data SHA-256, vector recomputation, independent constants, dossier coverage, optional PE byte/fingerprint checks). Runtime/console confirmation items are listed as explicit blockers with next probes.",
+ "schema": "dgps4.p07.scoring-recovered.v1",
+ "source_of_truth": {
+  "cooked_data": "analysis/gameplay/extracted/data (extracted from original C:\\dgps4-cache\\original)",
+  "data_sources_sha256": {
+   "analysis/gameplay/extracted/data/game_levels.json": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+   "analysis/gameplay/extracted/data/key_items.json": "21b4458288c3a0c121668b9f67ad187f0d654e011d92ae7d6fba69e8d8cbc39e",
+   "analysis/gameplay/extracted/data/main_game_rule.json": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7",
+   "analysis/gameplay/extracted/data/skill_items.json": "c5107e1aa0ab4209206c42e9517da2bd078b87597988dbb89df54f6c33e1f215",
+   "analysis/gameplay/extracted/data/tables/DT_PlayerLevelStatus.json": "f8f6cfe566181998aec867b567b68f6215801937254f43831a9ef7ce2b0a2ccf"
+  },
+  "exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "exe_size_bytes": 151393064,
+  "image_base": "0x140000000"
+ },
+ "summary": {
+  "blocked": 0,
+  "blockers": 15,
+  "items": 30,
+  "partial": 12,
+  "resolved": 18,
+  "vectors": 414,
+  "vectors_referenced": 414
+ },
+ "task": "p07",
+ "title": "Scoring, difficulty, rank and result-screen logic recovered from the original shipping exe",
+ "validation": {
+  "doc": "docs/gameplay/scoring_recovered.md",
+  "model": "tools/gameplay/p07_scoring_model.py",
+  "validator": "tools/gameplay/p07_validate.py",
+  "vectors_file": "analysis/gameplay/scoring_vectors.json"
+ }
+}

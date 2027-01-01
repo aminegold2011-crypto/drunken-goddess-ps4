@@ -28,8 +28,15 @@ public:
                                    const uint8_t* alpha) override;
     void update_alpha_texture(TextureId id, uint32_t width, uint32_t height,
                               const uint8_t* alpha) override;
+    TextureId create_rgba_texture(uint32_t width, uint32_t height,
+                                  const uint8_t* rgba) override;
+    TextureId create_texture(uint32_t width, uint32_t height, TexturePixelFormat format,
+                             const uint8_t* pixels, std::size_t size) override;
+    void update_rgba_texture(TextureId id, uint32_t width, uint32_t height,
+                             const uint8_t* rgba) override;
     void destroy_texture(TextureId id) override;
     void draw_textured_quad(const TextQuad& quad) override;
+    void draw_textured_quad_corners(const TexturedQuadCorners& quad) override;
 
     const std::vector<uint8_t>& pixels() const { return pixels_; }  // RGBA8
     uint64_t draw_calls() const { return draw_calls_; }
@@ -44,11 +51,17 @@ private:
     struct Texture {
         uint32_t width = 0;
         uint32_t height = 0;
-        std::vector<uint8_t> alpha;
+        bool rgba = false;  // false: coverage (alpha8, white RGB), true: RGBA8
+        std::vector<uint8_t> alpha;  // coverage bytes for alpha textures
+        std::vector<uint8_t> pixels;  // RGBA8 straight-alpha texels
         bool alive = false;
     };
 
     void blend_pixel(uint32_t px, uint32_t py, uint32_t rgb, uint8_t alpha);
+    void blend_rgba_pixel(uint32_t px, uint32_t py, uint8_t r, uint8_t g, uint8_t b,
+                          uint8_t a);
+    void draw_rgba_quad(const Texture& tex, const TextQuad& quad);
+    void draw_affine_quad(const Texture& tex, const TexturedQuadCorners& quad);
 
     uint32_t width_ = 0;
     uint32_t height_ = 0;

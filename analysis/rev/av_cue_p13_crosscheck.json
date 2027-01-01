@@ -1,0 +1,1552 @@
+{
+  "asset_ref_set_comparison": {
+    "intersection": 754,
+    "own_by_kind": {
+      "asset_other": 1,
+      "audio_sound_cue": 2,
+      "audio_wave": 724,
+      "event_script": 1,
+      "video_movie": 20,
+      "voice_effect_preset_candidates": 1,
+      "voice_key_candidate": 6
+    },
+    "own_only": [
+      {
+        "kind": "voice_key_candidate",
+        "logical_path": "/Game/Bacchus/Audio/Voice/EVE_END03_020"
+      }
+    ],
+    "own_unique_refs": 755,
+    "p13_only": [
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_000"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_001"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_010"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_011"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_020"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_021"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_030"
+      },
+      {
+        "kind": "audio_wave",
+        "logical_path": "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_031"
+      }
+    ],
+    "p13_scoped_by_kind": {
+      "asset_other": 1,
+      "audio_sound_cue": 2,
+      "audio_wave": 732,
+      "event_script": 1,
+      "video_movie": 20,
+      "voice_effect_preset_candidates": 1,
+      "voice_key_candidate": 5
+    },
+    "p13_scoped_unique_refs": 762,
+    "resolved_hash_mismatches": []
+  },
+  "command_counts": {
+    "AcceptDialogue": {
+      "match": true,
+      "own": 3,
+      "p13": 3
+    },
+    "ChoiceDialogue": {
+      "match": true,
+      "own": 1,
+      "p13": 1
+    },
+    "ClearVoiceEffect": {
+      "match": true,
+      "own": 4,
+      "p13": 4
+    },
+    "Dialogue": {
+      "match": true,
+      "own": 978,
+      "p13": 978
+    },
+    "DialogueNoVoice": {
+      "match": true,
+      "own": 42,
+      "p13": 42
+    },
+    "HideFullscreenMovie": {
+      "match": true,
+      "own": 3,
+      "p13": 3
+    },
+    "PauseMovie": {
+      "match": true,
+      "own": 1,
+      "p13": 1
+    },
+    "PlayBGM": {
+      "match": true,
+      "own": 38,
+      "p13": 38
+    },
+    "PlayFullscreenMovie": {
+      "match": true,
+      "own": 9,
+      "p13": 9
+    },
+    "PlayMovie": {
+      "match": true,
+      "own": 13,
+      "p13": 13
+    },
+    "PlaySE": {
+      "match": true,
+      "own": 116,
+      "p13": 116
+    },
+    "PlaySequence": {
+      "match": true,
+      "own": 1,
+      "p13": 1
+    },
+    "PlaySkillMovie": {
+      "match": true,
+      "own": 2,
+      "p13": 2
+    },
+    "PreloadMovie": {
+      "match": true,
+      "own": 2,
+      "p13": 2
+    },
+    "SetBGMVolume": {
+      "match": true,
+      "own": 59,
+      "p13": 59
+    },
+    "SetChallengeBGMLevel": {
+      "match": true,
+      "own": 5,
+      "p13": 5
+    },
+    "SetVoiceEffect": {
+      "match": true,
+      "own": 4,
+      "p13": 4
+    },
+    "StopBGM": {
+      "match": true,
+      "own": 24,
+      "p13": 24
+    },
+    "StopMovie": {
+      "match": true,
+      "own": 1,
+      "p13": 1
+    },
+    "StopSE": {
+      "match": true,
+      "own": 4,
+      "p13": 4
+    },
+    "VoiceSyncDialogue": {
+      "match": true,
+      "own": 12,
+      "p13": 12
+    },
+    "WaitFullscreenMovie": {
+      "match": true,
+      "own": 4,
+      "p13": 4
+    },
+    "WaitMovieTime": {
+      "match": true,
+      "own": 2,
+      "p13": 2
+    }
+  },
+  "default_deltas": {
+    "AcceptDialogue": {
+      "fields": {
+        "Style": {
+          "own": "EBCS_DialogueStyle::Default",
+          "p13": "<missing>"
+        }
+      },
+      "note": "p13 omits Style='EBCS_DialogueStyle::Default' for AcceptDialogue; own defaults include it (ctor writes byte +0xa8=0; enum name from class metadata/observed properties)."
+    },
+    "ChoiceDialogue": {
+      "fields": {
+        "Style": {
+          "own": "EBCS_DialogueStyle::Default",
+          "p13": "<missing>"
+        }
+      },
+      "note": "p13 omits Style='EBCS_DialogueStyle::Default' for ChoiceDialogue; own defaults include it (ctor writes byte +0xa8=0; enum name from class metadata/observed properties)."
+    },
+    "DialogueNoVoice": {
+      "fields": {
+        "Voice": {
+          "own": null,
+          "p13": "<missing>"
+        }
+      },
+      "note": "p13 omits the null default for Voice on DialogueNoVoice; the field is still present-but-suppressed in own semantics (Voice None + defaulted)."
+    }
+  },
+  "differences_to_carry_into_dossier": [
+    "VoiceSyncDialogue: own emits no voice refs (exe-confirmed +0xc0 gate); p13 emits 12 resolved auto-voice refs.",
+    "Dialogue EVE_END03_020: own emits 1 unresolved auto-voice candidate; p13 emitted no voice ref and omits the key from voice_links.missing_keys.",
+    "Defaults: p13 omits Style on AcceptDialogue/ChoiceDialogue and Voice on DialogueNoVoice; own includes exact ctor defaults.",
+    "Float representation: own stores exact float32-widened values (0.30000001192092896, 1.899999976158142); p13 stores rounded 0.3/1.9.",
+    "p47 scope excludes 454 p13 events from other commands (416 fam, 30 visual, 8 audio-kind embedded SE; ShowEnding additionally carries a voice channel on 11 visual events)."
+  ],
+  "effective_property_deltas": {
+    "defaulted_property_set": [
+      {
+        "command": "AcceptDialogue",
+        "event_count": 3,
+        "own_only_defaulted": [
+          "Style"
+        ],
+        "p13_only_defaulted": []
+      },
+      {
+        "command": "ChoiceDialogue",
+        "event_count": 1,
+        "own_only_defaulted": [
+          "Style"
+        ],
+        "p13_only_defaulted": []
+      },
+      {
+        "command": "DialogueNoVoice",
+        "event_count": 42,
+        "own_only_defaulted": [
+          "Voice"
+        ],
+        "p13_only_defaulted": []
+      }
+    ],
+    "float32_rounding": [
+      {
+        "classification": "float32_exact_vs_rounded_decimal; own value is the exact IEEE-754 float32 widened to Python float, p13 stores the rounded decimal (0.3 / 1.9)",
+        "command": "SetBGMVolume",
+        "event_count": 25,
+        "example": {
+          "example_node": "cs_battle_draw#19",
+          "own": 0.30000001192092896,
+          "p13": 0.3
+        },
+        "property": "Duration"
+      },
+      {
+        "classification": "float32_exact_vs_rounded_decimal; own value is the exact IEEE-754 float32 widened to Python float, p13 stores the rounded decimal (0.3 / 1.9)",
+        "command": "SetBGMVolume",
+        "event_count": 12,
+        "example": {
+          "example_node": "cs_battle_gameover#3",
+          "own": 0.30000001192092896,
+          "p13": 0.3
+        },
+        "property": "Volume"
+      },
+      {
+        "classification": "float32_exact_vs_rounded_decimal; own value is the exact IEEE-754 float32 widened to Python float, p13 stores the rounded decimal (0.3 / 1.9)",
+        "command": "StopSE",
+        "event_count": 3,
+        "example": {
+          "example_node": "cs_event_200_00#36",
+          "own": 0.30000001192092896,
+          "p13": 0.3
+        },
+        "property": "FadeOutTime"
+      },
+      {
+        "classification": "float32_exact_vs_rounded_decimal; own value is the exact IEEE-754 float32 widened to Python float, p13 stores the rounded decimal (0.3 / 1.9)",
+        "command": "WaitMovieTime",
+        "event_count": 2,
+        "example": {
+          "example_node": "cs_event_end03_00#34",
+          "own": 1.899999976158142,
+          "p13": 1.9
+        },
+        "property": "Seconds"
+      }
+    ],
+    "presence": [
+      {
+        "command": "AcceptDialogue",
+        "event_count": 3,
+        "kind": "missing_in_p13",
+        "property": "Style"
+      },
+      {
+        "command": "ChoiceDialogue",
+        "event_count": 1,
+        "kind": "missing_in_p13",
+        "property": "Style"
+      },
+      {
+        "command": "DialogueNoVoice",
+        "event_count": 42,
+        "kind": "missing_in_p13",
+        "property": "Voice"
+      }
+    ],
+    "semantic": {
+      "count": 0,
+      "examples": []
+    }
+  },
+  "event_asset_ref_deltas": [
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 79,
+      "node_id": "cs_battle_win#79",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_010",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Battle/CS_Battle_Win",
+      "script_basename": "CS_Battle_Win",
+      "script_id": "cs_battle_win",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_WIN_PHASE010_010",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 80,
+      "node_id": "cs_battle_win#80",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_030",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Battle/CS_Battle_Win",
+      "script_basename": "CS_Battle_Win",
+      "script_id": "cs_battle_win",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_WIN_PHASE010_030",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 24,
+      "node_id": "cs_event_110_00#24",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_010",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Event/EVENT_110/CS_EVENT_110_00",
+      "script_basename": "CS_EVENT_110_00",
+      "script_id": "cs_event_110_00",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_WIN_PHASE010_010",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 25,
+      "node_id": "cs_event_110_00#25",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_030",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Event/EVENT_110/CS_EVENT_110_00",
+      "script_basename": "CS_EVENT_110_00",
+      "script_id": "cs_event_110_00",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_WIN_PHASE010_030",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_omits_dialogue_auto_voice_candidate",
+      "command": "Dialogue",
+      "export_index": 8,
+      "node_id": "cs_event_end03_00#8",
+      "own_refs": [
+        [
+          "Voice",
+          "audio_wave",
+          "/Game/Bacchus/Audio/SE/TextType_SOUL",
+          "resolved"
+        ],
+        [
+          "voice_auto_text_key",
+          "voice_key_candidate",
+          "/Game/Bacchus/Audio/Voice/EVE_END03_020",
+          "unresolved"
+        ]
+      ],
+      "p13_refs": [
+        [
+          "Voice",
+          "audio_wave",
+          "/Game/Bacchus/Audio/SE/TextType_SOUL",
+          "resolved"
+        ]
+      ],
+      "reason": "Dialogue event has a Text key with no /Game/Bacchus/Audio/Voice asset; own emits the unresolved candidate (name-convention), p13 emitted no voice ref for this event.",
+      "relative_path": "Event/EVENT_END03/CS_EVENT_END03_00",
+      "script_basename": "CS_EVENT_END03_00",
+      "script_id": "cs_event_end03_00"
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 10,
+      "node_id": "cs_trick_pukeykiss#10",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_001",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_001",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 11,
+      "node_id": "cs_trick_pukeykiss#11",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_010",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_010",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 12,
+      "node_id": "cs_trick_pukeykiss#12",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_011",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_011",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 13,
+      "node_id": "cs_trick_pukeykiss#13",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_020",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_020",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 14,
+      "node_id": "cs_trick_pukeykiss#14",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_021",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_021",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 15,
+      "node_id": "cs_trick_pukeykiss#15",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_030",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_030",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 16,
+      "node_id": "cs_trick_pukeykiss#16",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_031",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_031",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    },
+    {
+      "classification": "p13_auto_voice_ref_over_attribution",
+      "command": "VoiceSyncDialogue",
+      "export_index": 9,
+      "node_id": "cs_trick_pukeykiss#9",
+      "own_refs": [],
+      "p13_refs": [
+        [
+          "voice_auto_text_key",
+          "audio_wave",
+          "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_000",
+          "resolved"
+        ]
+      ],
+      "reason": "VoiceSyncDialogue inherits DialogueNoVoice +0xc0=1; the voice branch in dialogue_exec 0x144d7c790 is skipped, so the event has no voice playback ref. p13 emitted a resolved auto text-key voice.",
+      "relative_path": "Trick/CS_Trick_PukeyKiss",
+      "script_basename": "CS_Trick_PukeyKiss",
+      "script_id": "cs_trick_pukeykiss",
+      "text": {
+        "history_type": "StringTableEntry",
+        "key": "BATTLE_TRICK_PUKEYKISS_000",
+        "table_id": "DA_LocalizeTextData_Battle"
+      }
+    }
+  ],
+  "generated_by": "tools/rev/crosscheck_p13.py",
+  "keys": {
+    "intersection_count": 1328,
+    "intersection_hash": "0515db62c619bd1c8380d8be6a8ef95b14a5639b3f7c7e7785cd0977a67ff2cf",
+    "own_only": [],
+    "p13_only_in_scope": []
+  },
+  "p13_audio_like_out_of_scope_events": [
+    {
+      "action": "countup",
+      "asset_refs": [
+        {
+          "asset_name": "SC_MainGame_Board_Count_Up",
+          "category": "se",
+          "kind": "audio_sound_cue",
+          "logical_path": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+          "member_sha256s": [
+            "0dcaa0acea168495224c97ac22fd9d28d9370d135b2d1e906c9dfa4a5f376684",
+            "9deb0ca71b65f829758de59f1f991de6a64d3478917d8963b2fb3677a1034ff4",
+            "8741d179415d24e5286f47f5f4d66c06a88c049bb17bb8582917bdb403c48384",
+            "431fb3984e7951e9cc6ef83f4552d0feef448985b4d1467f85ddf45718c66795",
+            "689c6bfb2346e66ca5afde0e7f5ffa304ffb59d62c3ce2fdcf440fccfc77aca6",
+            "777f1249f75cc775f903169cb72f1d09c2c26cd54d7a58c170176548b43a000b",
+            "87842c28b68e875609e7435997062a0a7c719de06bda5a62ab033dcf7e7d52f8",
+            "eaab483dec45cd8cef4945fd55973b66fd9eeb190e1ca584d99f3a84d2cb65e6",
+            "e10df9e19262c47d797593c253c77b051cd09dd52628db08c1c251b086b422c5"
+          ],
+          "role": "StepSound",
+          "sha256": null,
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "CountUpFamAlcoholMax",
+      "effective_properties": {
+        "Duration": 1.0,
+        "MaxStepSounds": 9,
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+        "WaitForFade": true
+      },
+      "export_index": 0,
+      "node_id": "cs_event_040_01#0",
+      "observed_properties": {
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up"
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_040/CS_EVENT_040_01",
+      "script_basename": "CS_EVENT_040_01",
+      "script_id": "cs_event_040_01"
+    },
+    {
+      "action": "countup",
+      "asset_refs": [
+        {
+          "asset_name": "SC_MainGame_Board_Count_Up",
+          "category": "se",
+          "kind": "audio_sound_cue",
+          "logical_path": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+          "member_sha256s": [
+            "0dcaa0acea168495224c97ac22fd9d28d9370d135b2d1e906c9dfa4a5f376684",
+            "9deb0ca71b65f829758de59f1f991de6a64d3478917d8963b2fb3677a1034ff4",
+            "8741d179415d24e5286f47f5f4d66c06a88c049bb17bb8582917bdb403c48384",
+            "431fb3984e7951e9cc6ef83f4552d0feef448985b4d1467f85ddf45718c66795",
+            "689c6bfb2346e66ca5afde0e7f5ffa304ffb59d62c3ce2fdcf440fccfc77aca6",
+            "777f1249f75cc775f903169cb72f1d09c2c26cd54d7a58c170176548b43a000b",
+            "87842c28b68e875609e7435997062a0a7c719de06bda5a62ab033dcf7e7d52f8",
+            "eaab483dec45cd8cef4945fd55973b66fd9eeb190e1ca584d99f3a84d2cb65e6",
+            "e10df9e19262c47d797593c253c77b051cd09dd52628db08c1c251b086b422c5"
+          ],
+          "role": "StepSound",
+          "sha256": null,
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "CountUpFamAlcoholMax",
+      "effective_properties": {
+        "Duration": 1.0,
+        "MaxStepSounds": 9,
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+        "WaitForFade": true
+      },
+      "export_index": 0,
+      "node_id": "cs_event_070_01#0",
+      "observed_properties": {
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up"
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_070/CS_EVENT_070_01",
+      "script_basename": "CS_EVENT_070_01",
+      "script_id": "cs_event_070_01"
+    },
+    {
+      "action": "pick_key_items",
+      "asset_refs": [
+        {
+          "asset_name": "PutGlass",
+          "category": "se",
+          "kind": "audio_wave",
+          "logical_path": "/Game/Bacchus/Audio/SE/PutGlass",
+          "member_sha256s": null,
+          "role": "DropSE",
+          "sha256": "9b0fc09bbc7c1853a0645757aefe613175dce84cf877ac11f2925c1fae8d5dd9",
+          "status": "resolved"
+        },
+        {
+          "asset_name": "RewardKey",
+          "category": "se",
+          "kind": "audio_wave",
+          "logical_path": "/Game/Bacchus/Audio/SE/RewardKey",
+          "member_sha256s": null,
+          "role": "PickSE",
+          "sha256": "01b95239e9f51dbd0afd0b6f58b59aba9064a03f969795d8f1c8517632b71188",
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "WaitPickKeyItems",
+      "effective_properties": {
+        "AppearInterval": 0.0,
+        "AppearOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -8.0
+        },
+        "AppearStartScale": 1.0,
+        "AppearStyle": "EBCS_ChobiKeyAppearStyle::Drop",
+        "AppearTime": 1.1,
+        "DropHeight": 120.0,
+        "DropHoldTime": 0.0,
+        "DropSE": "/Game/Bacchus/Audio/SE/PutGlass",
+        "DropStretch": {
+          "x": 1.0,
+          "y": 0.88,
+          "z": 1.04
+        },
+        "DropTime": 0.5,
+        "HoverScale": 1.15,
+        "Items": [
+          {
+            "KeyItemID": "KEY_GOLD",
+            "Location": {
+              "x": -80.023003,
+              "y": -155.0,
+              "z": 151.621002
+            },
+            "Name": "EVE110_KeyGold",
+            "Rotation": {
+              "pitch": 0.0,
+              "roll": 0.0,
+              "yaw": 90.0
+            },
+            "Scale": 0.7
+          },
+          {
+            "KeyItemID": "KEY_SILVER",
+            "Location": {
+              "x": -96.682999,
+              "y": -128.591003,
+              "z": 137.214005
+            },
+            "Name": "EVE110_KeySilver",
+            "Rotation": {
+              "pitch": 0.0,
+              "roll": 0.0,
+              "yaw": 90.0
+            },
+            "Scale": 0.7
+          }
+        ],
+        "LandSquash": {
+          "x": 1.0,
+          "y": 1.08,
+          "z": 0.95
+        },
+        "LandSquashTime": 0.083333,
+        "MoveTime": 0.35,
+        "PickSE": "/Game/Bacchus/Audio/SE/RewardKey",
+        "ShowInfo": true
+      },
+      "export_index": 26,
+      "node_id": "cs_event_110_00#26",
+      "observed_properties": {
+        "AppearInterval": 0.0,
+        "AppearStyle": "EBCS_ChobiKeyAppearStyle::Drop",
+        "DropHeight": 120.0,
+        "DropHoldTime": 0.0,
+        "DropSE": "/Game/Bacchus/Audio/SE/PutGlass",
+        "DropTime": 0.5,
+        "Items": [
+          {
+            "KeyItemID": "KEY_GOLD",
+            "Location": {
+              "x": -80.023003,
+              "y": -155.0,
+              "z": 151.621002
+            },
+            "Name": "EVE110_KeyGold",
+            "Rotation": {
+              "pitch": 0.0,
+              "roll": 0.0,
+              "yaw": 90.0
+            },
+            "Scale": 0.7
+          },
+          {
+            "KeyItemID": "KEY_SILVER",
+            "Location": {
+              "x": -96.682999,
+              "y": -128.591003,
+              "z": 137.214005
+            },
+            "Name": "EVE110_KeySilver",
+            "Rotation": {
+              "pitch": 0.0,
+              "roll": 0.0,
+              "yaw": 90.0
+            },
+            "Scale": 0.7
+          }
+        ],
+        "PickSE": "/Game/Bacchus/Audio/SE/RewardKey"
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_110/CS_EVENT_110_00",
+      "script_basename": "CS_EVENT_110_00",
+      "script_id": "cs_event_110_00"
+    },
+    {
+      "action": "countup",
+      "asset_refs": [
+        {
+          "asset_name": "SC_MainGame_Board_Count_Up",
+          "category": "se",
+          "kind": "audio_sound_cue",
+          "logical_path": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+          "member_sha256s": [
+            "0dcaa0acea168495224c97ac22fd9d28d9370d135b2d1e906c9dfa4a5f376684",
+            "9deb0ca71b65f829758de59f1f991de6a64d3478917d8963b2fb3677a1034ff4",
+            "8741d179415d24e5286f47f5f4d66c06a88c049bb17bb8582917bdb403c48384",
+            "431fb3984e7951e9cc6ef83f4552d0feef448985b4d1467f85ddf45718c66795",
+            "689c6bfb2346e66ca5afde0e7f5ffa304ffb59d62c3ce2fdcf440fccfc77aca6",
+            "777f1249f75cc775f903169cb72f1d09c2c26cd54d7a58c170176548b43a000b",
+            "87842c28b68e875609e7435997062a0a7c719de06bda5a62ab033dcf7e7d52f8",
+            "eaab483dec45cd8cef4945fd55973b66fd9eeb190e1ca584d99f3a84d2cb65e6",
+            "e10df9e19262c47d797593c253c77b051cd09dd52628db08c1c251b086b422c5"
+          ],
+          "role": "StepSound",
+          "sha256": null,
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "CountUpFamAlcoholMax",
+      "effective_properties": {
+        "Duration": 1.0,
+        "MaxStepSounds": 9,
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+        "WaitForFade": true
+      },
+      "export_index": 0,
+      "node_id": "cs_event_220_01#0",
+      "observed_properties": {
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up"
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_220/CS_EVENT_220_01",
+      "script_basename": "CS_EVENT_220_01",
+      "script_id": "cs_event_220_01"
+    },
+    {
+      "action": "show_call",
+      "asset_refs": [
+        {
+          "asset_name": "Blackout",
+          "category": "se",
+          "kind": "audio_wave",
+          "logical_path": "/Game/Bacchus/Audio/SE/Blackout",
+          "member_sha256s": null,
+          "role": "Sound",
+          "sha256": "48b9a7f1c7042699190a9e0f75acb7383e4206c5e0127a68390660ed4af74357",
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "ShowDeathCall",
+      "effective_properties": {
+        "Background": true,
+        "Band": false,
+        "BandColor": "0xd9280404",
+        "BandHeight": 18.0,
+        "Color": "0xffff0000",
+        "FadeSeconds": 2.5,
+        "Font": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading",
+        "LetterSpacing": 150.0,
+        "Scale": 1.1,
+        "ScaleSeconds": 6.0,
+        "Size": 7.0,
+        "Sound": "/Game/Bacchus/Audio/SE/Blackout",
+        "Text": {
+          "history_type": "StringTableEntry",
+          "key": "END_040",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        "Typeface": "",
+        "Volume": 1.0,
+        "Wait": true
+      },
+      "export_index": 14,
+      "node_id": "cs_event_end05_00#14",
+      "observed_properties": {
+        "Band": false,
+        "Font": "/Game/Bacchus/Gameplay/Font/Composite/Font_Heading",
+        "Sound": "/Game/Bacchus/Audio/SE/Blackout",
+        "Text": {
+          "history_type": "StringTableEntry",
+          "key": "END_040",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        }
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_END05/CS_EVENT_END05_00",
+      "script_basename": "CS_EVENT_END05_00",
+      "script_id": "cs_event_end05_00"
+    },
+    {
+      "action": "preview_countup",
+      "asset_refs": [
+        {
+          "asset_name": "SC_MainGame_Board_Count_Up",
+          "category": "se",
+          "kind": "audio_sound_cue",
+          "logical_path": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up",
+          "member_sha256s": [
+            "0dcaa0acea168495224c97ac22fd9d28d9370d135b2d1e906c9dfa4a5f376684",
+            "9deb0ca71b65f829758de59f1f991de6a64d3478917d8963b2fb3677a1034ff4",
+            "8741d179415d24e5286f47f5f4d66c06a88c049bb17bb8582917bdb403c48384",
+            "431fb3984e7951e9cc6ef83f4552d0feef448985b4d1467f85ddf45718c66795",
+            "689c6bfb2346e66ca5afde0e7f5ffa304ffb59d62c3ce2fdcf440fccfc77aca6",
+            "777f1249f75cc775f903169cb72f1d09c2c26cd54d7a58c170176548b43a000b",
+            "87842c28b68e875609e7435997062a0a7c719de06bda5a62ab033dcf7e7d52f8",
+            "eaab483dec45cd8cef4945fd55973b66fd9eeb190e1ca584d99f3a84d2cb65e6",
+            "e10df9e19262c47d797593c253c77b051cd09dd52628db08c1c251b086b422c5"
+          ],
+          "role": "StepSound",
+          "sha256": null,
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "ShowBoardPlayerAlcoholMaxPreview",
+      "effective_properties": {
+        "Duration": 1.0,
+        "MaxStepSounds": 9,
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up"
+      },
+      "export_index": 40,
+      "node_id": "cs_event_end08_00#40",
+      "observed_properties": {
+        "StepSound": "/Game/Bacchus/Audio/SE/SoundCue/SC_MainGame_Board_Count_Up"
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_END08/CS_EVENT_END08_00",
+      "script_basename": "CS_EVENT_END08_00",
+      "script_id": "cs_event_end08_00"
+    },
+    {
+      "action": "vanish",
+      "asset_refs": [
+        {
+          "asset_name": "SelectGlass",
+          "category": "se",
+          "kind": "audio_wave",
+          "logical_path": "/Game/Bacchus/Audio/SE/SelectGlass",
+          "member_sha256s": null,
+          "role": "SE",
+          "sha256": "934387e32b90ab9701f61e36ffb8b807ca98c2ce6d7af978a9890f16c10e0091",
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "VanishActor",
+      "effective_properties": {
+        "DestroyAtEnd": true,
+        "FadeParameter": "",
+        "FrameLifts": [],
+        "FrameRate": 24.0,
+        "FrameScales": [],
+        "LiftUnit": 30.0,
+        "Name": "GoddessFragment",
+        "SE": "/Game/Bacchus/Audio/SE/SelectGlass",
+        "Wait": true
+      },
+      "export_index": 12,
+      "node_id": "cs_event_goddessfragment_00#12",
+      "observed_properties": {
+        "Name": "GoddessFragment",
+        "SE": "/Game/Bacchus/Audio/SE/SelectGlass"
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+      "script_basename": "CS_EVENT_GoddessFragment_00",
+      "script_id": "cs_event_goddessfragment_00"
+    },
+    {
+      "action": "pick_key_items",
+      "asset_refs": [
+        {
+          "asset_name": "PutGlass",
+          "category": "se",
+          "kind": "audio_wave",
+          "logical_path": "/Game/Bacchus/Audio/SE/PutGlass",
+          "member_sha256s": null,
+          "role": "DropSE",
+          "sha256": "9b0fc09bbc7c1853a0645757aefe613175dce84cf877ac11f2925c1fae8d5dd9",
+          "status": "resolved"
+        },
+        {
+          "asset_name": "RewardKey",
+          "category": "se",
+          "kind": "audio_wave",
+          "logical_path": "/Game/Bacchus/Audio/SE/RewardKey",
+          "member_sha256s": null,
+          "role": "PickSE",
+          "sha256": "01b95239e9f51dbd0afd0b6f58b59aba9064a03f969795d8f1c8517632b71188",
+          "status": "resolved"
+        }
+      ],
+      "av_kind": "audio",
+      "channels": [
+        "se"
+      ],
+      "command": "WaitPickKeyItems",
+      "effective_properties": {
+        "AppearInterval": 0.0,
+        "AppearOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -8.0
+        },
+        "AppearStartScale": 1.0,
+        "AppearStyle": "EBCS_ChobiKeyAppearStyle::Drop",
+        "AppearTime": 1.1,
+        "DropHeight": 120.0,
+        "DropHoldTime": 0.0,
+        "DropSE": "/Game/Bacchus/Audio/SE/PutGlass",
+        "DropStretch": {
+          "x": 1.0,
+          "y": 0.88,
+          "z": 1.04
+        },
+        "DropTime": 0.5,
+        "HoverScale": 1.15,
+        "Items": [
+          {
+            "KeyItemID": "KEY_GODDESS_FRAGMENT",
+            "Location": {
+              "x": 4.0,
+              "y": -168.0,
+              "z": 120.699997
+            },
+            "Name": "GoddessFragment",
+            "Rotation": {
+              "pitch": 0.0,
+              "roll": 0.0,
+              "yaw": 90.0
+            },
+            "Scale": 1.0
+          }
+        ],
+        "LandSquash": {
+          "x": 1.0,
+          "y": 1.08,
+          "z": 0.95
+        },
+        "LandSquashTime": 0.083333,
+        "MoveTime": 0.0,
+        "PickSE": "/Game/Bacchus/Audio/SE/RewardKey",
+        "ShowInfo": false
+      },
+      "export_index": 13,
+      "node_id": "cs_event_goddessfragment_00#13",
+      "observed_properties": {
+        "AppearInterval": 0.0,
+        "AppearStyle": "EBCS_ChobiKeyAppearStyle::Drop",
+        "DropHeight": 120.0,
+        "DropHoldTime": 0.0,
+        "DropSE": "/Game/Bacchus/Audio/SE/PutGlass",
+        "DropTime": 0.5,
+        "Items": [
+          {
+            "KeyItemID": "KEY_GODDESS_FRAGMENT",
+            "Location": {
+              "x": 4.0,
+              "y": -168.0,
+              "z": 120.699997
+            },
+            "Name": "GoddessFragment",
+            "Rotation": {
+              "pitch": 0.0,
+              "roll": 0.0,
+              "yaw": 90.0
+            },
+            "Scale": 1.0
+          }
+        ],
+        "MoveTime": 0.0,
+        "PickSE": "/Game/Bacchus/Audio/SE/RewardKey",
+        "ShowInfo": false
+      },
+      "owner_note": "Embedded SE property on a gameplay/UI command outside p47's 23-command scope; p13 owns this event.",
+      "relative_path": "Event/EVENT_GoddessFragment/CS_EVENT_GoddessFragment_00",
+      "script_basename": "CS_EVENT_GoddessFragment_00",
+      "script_id": "cs_event_goddessfragment_00"
+    }
+  ],
+  "p13_known_semantic_blockers": [
+    "Auto voice resolution from StringTableEntry texts to /Game/Bacchus/Audio/Voice/<key> is a name-convention hypothesis: 658/663 distinct text keys across 6 text tables match exactly (877/882 Dialogue/DialogueNoVoice/VoiceSyncDialogue auto-voice refs plus 11/11 ShowEnding text-key voice refs matched), the exe contains no /Game/Bacchus/Audio/Voice literal, and the automatic key->Voice lookup inside Dialogue/ShowEnding was not proven instruction-by-instruction. The 5 unmatched keys (EVE_090_035, EVE_220_000_00, EVE_220_000_01, EVE_220_000_02, EVE_END02_045) are listed in voice_links.missing_keys.",
+    "Fam GameplayTag -> concrete DA_FamAnim_* selection is context dependent: scripts serialize only the tag; the runtime chooser (CT_MovieSource_Fam_V3 roots/subtables keyed by DrinkerStatus/PlayerState/alcohol/level columns, fallback DA_FamAnim_Idle_A_00) selects the asset. Candidate assets with hashes are listed in assets.fam_tags and non_script_cue_sources.fam_chooser_tables.",
+    "SoundCue with SoundNodeSwitch selects a member wave at runtime: SC_MainGame_Board_Count_Up selects Baccuhs_NumberUp_1..9 and SC_MainGame_Board_Count_Down selects Baccuhs_NumberDown_1..9 by switch param Index, and SC_MainGame_Serach_FootStep selects Footstep_{Bar,Toilet}_{L,R} by switch param IsRightType; scripts serialize only the SoundCue asset. All 9+9+4 member waves are resolved with PCM hashes in assets.audio_sound_cues.",
+    "PlaySequence LS_PukePlayer (/Game/Bacchus/Art/LevelSequence/LS_PukePlayer) is listed only in data_assets.directory_index_sorted_paths; no package hash, tracks, camera cuts or audio bindings are present in committed manifests.",
+    "PlayStaffRoll Data assets (DA_StaffRoll, DA_StaffRoll_END020, DA_StaffRoll_Ending) are BCS_StaffRollDataAsset with style/text config only; no Sound/Audio/Music/Voice properties exist, so any staff-roll music must be issued by surrounding EventScript PlayBGM/PlaySE commands.",
+    "Dialogue Execute 0x144d7c790 / continuations 0x144d7cc0e,0x144d7d002: explicit Voice InstancedStruct path, delegate names, skip/abort/timer rules confirmed; exact text-reveal timing and auto-voice text lookup path are only partially decoded.",
+    "PlayFullscreenFlipbook Loop/Opacity/FadeIn/FadeOut/Height are widget presentation controls (not asset selection); nominal Loop=false default is overridden to true in its single use. The flipbook manifest loop flag is the asset default, not the command override.",
+    "StaffRoll/Ending/DeathCall UI textures (T_ENDING_* thumbnails, fonts) are outside the AV media manifests; ShowEnding Image logical paths are preserved in observed_properties but are not audio/video media cues.",
+    "Partially decoded Execute control flow (confidence=confirmed_exe_ctor_defaults: ctor defaults, property offsets, vtable slot +0x2a0 and handler entry confirmed from exe; full widget/timing control flow not traced): AcceptDialogue, ChoiceDialogue, CountUpFamAlcoholMax, Dialogue, DialogueNoVoice, PlayFamAnimKeepCamera, PlayFamAnimNoVoice, PlayFamTrickCutIn, PlayFullscreenFlipbook, PlayStaffRoll, PreloadFamAnim, PreloadFamTrickCutIn, ShowBoardPlayerAlcoholMaxPreview, ShowComicFlipbook, ShowDeathCall, ShowEnding, VanishActor, VoiceSyncDialogue, WaitPickKeyItems."
+  ],
+  "p13_partial_or_ctor_only_handlers_in_scope": [
+    "AcceptDialogue",
+    "ChoiceDialogue",
+    "Dialogue",
+    "DialogueNoVoice",
+    "VoiceSyncDialogue"
+  ],
+  "peer_input": {
+    "bytes": 6852781,
+    "committed": false,
+    "file": "p13_av_cues_recovered.json",
+    "note": "Compact crosscheck is committed as analysis/rev/av_cue_p13_crosscheck.json; the full peer JSON is not copied into this repo.",
+    "sha256": "25f47d646129ac437d171a33358c6ec7e9cf89024f5481737607dd5f15f73b73"
+  },
+  "peer_metadata": {
+    "asset_tables": {
+      "audio_sound_cues": 5,
+      "audio_waves": 769,
+      "data_assets": 15,
+      "event_scripts": 6,
+      "fam_animations": 69,
+      "fam_tags": 16,
+      "flipbooks": 94,
+      "movies": 20,
+      "other_assets": 1,
+      "voice_effect_profiles": 1,
+      "voice_key_candidates": 5
+    },
+    "generator": "tools/gameplay/recover_av_cues.py",
+    "generator_version": "1.2.0",
+    "out_of_scope_cue_events": 454,
+    "schema": "dgps4.av-cues-recovered/1",
+    "scoped_cue_events": 1328,
+    "source_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "source_exe_size_bytes": 151393064,
+    "task": "p13",
+    "total_cue_events": 1782
+  },
+  "peer_task": "p13",
+  "schema": "dgps4.av-cue-p13-crosscheck/1",
+  "scope": {
+    "audio_commands": [
+      "PlayBGM",
+      "PlaySE",
+      "StopBGM",
+      "StopSE",
+      "SetBGMVolume",
+      "SetChallengeBGMLevel",
+      "SetVoiceEffect",
+      "ClearVoiceEffect"
+    ],
+    "commands": [
+      "PlayBGM",
+      "PlaySE",
+      "StopBGM",
+      "StopSE",
+      "SetBGMVolume",
+      "SetChallengeBGMLevel",
+      "SetVoiceEffect",
+      "ClearVoiceEffect",
+      "PlayMovie",
+      "PlayFullscreenMovie",
+      "PlaySkillMovie",
+      "PreloadMovie",
+      "PauseMovie",
+      "StopMovie",
+      "HideFullscreenMovie",
+      "WaitFullscreenMovie",
+      "WaitMovieTime",
+      "PlaySequence",
+      "Dialogue",
+      "DialogueNoVoice",
+      "VoiceSyncDialogue",
+      "AcceptDialogue",
+      "ChoiceDialogue"
+    ],
+    "dialogue_commands": [
+      "Dialogue",
+      "DialogueNoVoice",
+      "VoiceSyncDialogue",
+      "AcceptDialogue",
+      "ChoiceDialogue"
+    ],
+    "key": "node_id = <script_id>#<export_index>",
+    "video_commands": [
+      "PlayMovie",
+      "PlayFullscreenMovie",
+      "PlaySkillMovie",
+      "PreloadMovie",
+      "PauseMovie",
+      "StopMovie",
+      "HideFullscreenMovie",
+      "WaitFullscreenMovie",
+      "WaitMovieTime",
+      "PlaySequence"
+    ]
+  },
+  "summary": {
+    "all_23_command_counts_match": true,
+    "default_delta_commands": [
+      "AcceptDialogue",
+      "ChoiceDialogue",
+      "DialogueNoVoice"
+    ],
+    "effective_property_float_rounding_deltas": 42,
+    "effective_property_presence_deltas": 3,
+    "effective_property_semantic_deltas": 0,
+    "event_asset_ref_differences": 13,
+    "event_asset_ref_differences_by_command": {
+      "Dialogue": 1,
+      "VoiceSyncDialogue": 12
+    },
+    "intersection": 1328,
+    "own_asset_refs_total": 1062,
+    "own_cue_events": 1328,
+    "own_distinct_node_ids": 1328,
+    "own_only": 0,
+    "own_ref_status_counts": {
+      "candidates": 4,
+      "path_only_unresolved_hash": 1,
+      "resolved": 1051,
+      "unresolved": 6
+    },
+    "p13_only_in_scope": 0,
+    "p13_out_of_scope_audio_kind_events": 8,
+    "p13_out_of_scope_by_av_kind": {
+      "audio": 8,
+      "fam": 416,
+      "visual": 30
+    },
+    "p13_out_of_scope_by_command": {
+      "CountUpFamAlcoholMax": 3,
+      "HideDeathCall": 1,
+      "HideEnding": 11,
+      "PlayFamAnim": 95,
+      "PlayFamAnimKeepCamera": 2,
+      "PlayFamAnimNoVoice": 6,
+      "PlayFamTrickCutIn": 1,
+      "PlayFullscreenFlipbook": 1,
+      "PlaySearchFamAnim": 309,
+      "PlayStaffRoll": 2,
+      "PreloadFamAnim": 2,
+      "PreloadFamTrickCutIn": 1,
+      "ShowBoardPlayerAlcoholMaxPreview": 1,
+      "ShowComicFlipbook": 3,
+      "ShowDeathCall": 1,
+      "ShowEnding": 11,
+      "StopFullscreenFlipbook": 1,
+      "VanishActor": 1,
+      "WaitPickKeyItems": 2
+    },
+    "p13_out_of_scope_cue_events": 454,
+    "p13_out_of_scope_visual_voice_channel_events": 11,
+    "p13_partial_handlers_in_p47_scope": [
+      "AcceptDialogue",
+      "ChoiceDialogue",
+      "Dialogue",
+      "DialogueNoVoice",
+      "VoiceSyncDialogue"
+    ],
+    "p13_scoped_asset_refs_total": 1073,
+    "p13_scoped_cue_events": 1328,
+    "p13_scoped_ref_status_counts": {
+      "candidates": 4,
+      "path_only_unresolved_hash": 1,
+      "resolved": 1063,
+      "unresolved": 5
+    },
+    "p13_total_cue_events": 1782,
+    "shared_ref_occurrences_compared": 1061,
+    "shared_resolved_ref_hash_mismatches": 0,
+    "shared_resolved_refs_hash_checked": 1051,
+    "voice_links_own_keys": 684,
+    "voice_links_p13_keys": 663,
+    "voice_sync_voice_ref_delta": 12
+  },
+  "task": "p47",
+  "voice_links_delta": {
+    "explanation": "p13's voice_links table is a filtered subset (663 keys): it covers Dialogue and other commands' text keys but omits most DialogueNoVoice keys (26 PAST_* + 5 Event keys) and omits the Dialogue Event key EVE_END03_020 (which p13's own event list also contains but its voice_links missed). p13 adds 11 DA_LocalizeTextData_EndingCall keys from ShowEnding/ShowDeathCall, which are outside p47's 23-command scope. Own voice_links is comprehensive for all p47 dialogue text keys (684 keys), marks non-Dialogue commands as auto_voice_playback_active=false, and shows the full 10-key missing-voice list.",
+    "key_set_comparison": {
+      "intersection": 652,
+      "matched_intersection": 647,
+      "matched_mismatches": [],
+      "own_keys": 684,
+      "own_only": 32,
+      "own_only_by_table": {
+        "DA_LocalizeTextData_Event": 6,
+        "DA_LocalizeTextData_Past": 26
+      },
+      "own_only_matched": 27,
+      "own_only_missing_keys": [
+        {
+          "key": "EVE_END03_020",
+          "table_id": "DA_LocalizeTextData_Event"
+        },
+        {
+          "key": "EVE_END10_001",
+          "table_id": "DA_LocalizeTextData_Event"
+        },
+        {
+          "key": "EVE_END10_002",
+          "table_id": "DA_LocalizeTextData_Event"
+        },
+        {
+          "key": "EVE_END10_003",
+          "table_id": "DA_LocalizeTextData_Event"
+        },
+        {
+          "key": "EVE_END10_004",
+          "table_id": "DA_LocalizeTextData_Event"
+        }
+      ],
+      "p13_keys": 663,
+      "p13_only": 11,
+      "p13_only_by_table": {
+        "DA_LocalizeTextData_EndingCall": 11
+      },
+      "p13_only_keys": [
+        {
+          "key": "END_000_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_010_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_020_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_030_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_040_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_050_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_060_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_070_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_080_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_090_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        },
+        {
+          "key": "END_100_VOICE",
+          "p13_status": "resolved",
+          "table_id": "DA_LocalizeTextData_EndingCall"
+        }
+      ],
+      "p13_only_matched": 11
+    },
+    "own_summary": {
+      "active_dialogue_distinct_keys": 643,
+      "active_dialogue_matched_keys": 637,
+      "active_dialogue_resolved_event_refs": 865,
+      "distinct_tables": 6,
+      "distinct_text_keys": 684,
+      "explicit_voice_distinct_assets": 1,
+      "explicit_voice_occurrences": 5,
+      "matched_text_keys": 674,
+      "matched_with_pcm_sha256": 674,
+      "missing_text_keys": 10,
+      "suppressed_command_keys": 41
+    },
+    "p13_summary": {
+      "confidence": "hypothesis_name_convention",
+      "distinct_tables": 6,
+      "distinct_text_keys": 663,
+      "exe_lookup_proven": false,
+      "explicit_voice_distinct_assets": 1,
+      "explicit_voice_occurrences": 5,
+      "matched_text_keys": 658,
+      "matched_with_pcm_sha256": 658,
+      "missing_text_keys": 5,
+      "note": "Text StringTableEntry keys match /Game/Bacchus/Audio/Voice/<key> exactly for the matched keys; the automatic key->Voice lookup inside Dialogue/ShowEnding handlers is not yet proven at the instruction level, so these links are labelled name-convention hypotheses. Explicit Voice InstancedStruct properties are confirmed script data."
+    }
+  },
+  "voice_sync_gating_correction": {
+    "affected_event_node_ids": [
+      "cs_battle_win#79",
+      "cs_battle_win#80",
+      "cs_event_110_00#24",
+      "cs_event_110_00#25",
+      "cs_trick_pukeykiss#10",
+      "cs_trick_pukeykiss#11",
+      "cs_trick_pukeykiss#12",
+      "cs_trick_pukeykiss#13",
+      "cs_trick_pukeykiss#14",
+      "cs_trick_pukeykiss#15",
+      "cs_trick_pukeykiss#16",
+      "cs_trick_pukeykiss#9"
+    ],
+    "delta_count": 12,
+    "evidence": {
+      "addresses": {
+        "DialogueNoVoice_ctor": "0x144d7e720",
+        "Dialogue_ctor": "0x144d7bee0",
+        "VoiceSyncDialogue_ctor": "0x144d8c660",
+        "VoiceSyncDialogue_vtable": "0x147891320",
+        "dialogue_exec": "0x144d7c790",
+        "ui_voice_sync_call_a": "0x144de2ce0",
+        "ui_voice_sync_call_b": "0x144de29b0"
+      },
+      "command": "VoiceSyncDialogue",
+      "exe_facts": [
+        "DialogueNoVoice ctor 0x144d7e720 calls Dialogue ctor 0x144d7bee0 and stores byte +0xc0 = 1 (voice playback suppressed).",
+        "VoiceSyncDialogue ctor 0x144d8c660 calls DialogueNoVoice ctor 0x144d7e720 and additionally stores byte +0xc1 = 1 (voice-sync UI flag).",
+        "dialogue_exec 0x144d7c790 gates the entire Voice branch on *(byte *)(param_1 + 0x18) == 0 (object offset 0xc0; 0x18 is the dialogue object pointer's +0x18 byte); +0xc0=1 skips voice start.",
+        "dialogue_exec copies +0xc1 into the UI parameter structure passed to 0x144de2ce0 / 0x144de29b0; that is the voice-sync request, not an automatic audio asset play."
+      ],
+      "own_channel_policy": [
+        "text"
+      ],
+      "own_verification": {
+        "checks": [
+          "constructors: VoiceSyncDialogue ctor stored +0xc0/+0xc1 bytes and call to DialogueNoVoice ctor",
+          "executor_calls: VoiceSyncDialogue executes 0x144d7c790"
+        ],
+        "file": "analysis/rev/av_cue_exe_verification.json"
+      },
+      "peer_channel_policy": [
+        "voice",
+        "text"
+      ],
+      "recommended_peer_action": "Change VoiceSyncDialogue channels to ['text'], suppress automatic voice refs for its 12 events, and keep confirming that +0xc1 is a UI voice-sync flag separately from asset playback.",
+      "summary": "VoiceSyncDialogue inherits DialogueNoVoice (+0xc0=1) and sets the additional UI voice-sync byte +0xc1=1. dialogue_exec only enters the voice-playback branch when *(byte *)(param_1 + 0x18) == 0, i.e. +0xc0 == 0. VoiceSyncDialogue therefore never starts automatic or explicit Voice playback; p13's 12 auto-voice refs for this class are over-attributed. +0xc1 is passed to the UI subsystem as a voice-sync parameter."
+    },
+    "p13_lookup_voice_paths": [
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_000",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_001",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_010",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_011",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_020",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_021",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_030",
+      "/Game/Bacchus/Audio/Voice/BATTLE_TRICK_PUKEYKISS_031",
+      "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_010",
+      "/Game/Bacchus/Audio/Voice/BATTLE_WIN_PHASE010_030"
+    ]
+  }
+}

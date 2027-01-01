@@ -1,0 +1,68 @@
+# runtime ELF: out-runtime/drunken_goddess.elf (sha256 dc597d9af896fca994f9db0a07ea49272666903e183a71a416a09fd0f5b290fd, 9806760 bytes)
+aacDecoder_Open                            defined=1 undefined=0
+aacDecoder_ConfigRaw                       defined=1 undefined=0
+aacDecoder_Fill                            defined=1 undefined=0
+aacDecoder_DecodeFrame                     defined=1 undefined=0
+aacDecoder_Close                           defined=1 undefined=0
+aacDecoder_SetParam                        defined=1 undefined=0
+aacDecoder_GetStreamInfo                   defined=1 undefined=0
+_ZN2dg5video10AacDecoderC1Ev               defined=1 undefined=0
+_ZN2dg5video10AacDecoderC2Ev               defined=1 undefined=0
+_ZN2dg5video10AacDecoderD1Ev               defined=1 undefined=0
+_ZN2dg5video10AacDecoderD2Ev               defined=1 undefined=0
+WelsCreateDecoder                          defined=1 undefined=0
+createPs4OpenH264DecodeHook                defined=0 undefined=0
+aacEncOpen                                 defined=0 undefined=0
+--- strings ---
+string[AAC: decoder is not compiled in this build] count=0
+string[ps4-openh264-software-decode] count=1
+string[OpenH264 WelsCreateDecoder failed rc=] count=1
+
+# mangled hook/wels symbols and DT_NEEDED
+--- hook/wels symbols (substring) ---
+FUNC GLOBAL 1 _ZN2dg5video27createPs4OpenH264DecodeHookEv
+FUNC GLOBAL 1 WelsDestroyDecoder
+FUNC GLOBAL 1 WelsCreateDecoder
+--- undefined hook/wels/aac ---
+--- dynamic NEEDED ---
+ 0x0000000000000001 (NEEDED)             Shared library: [libkernel.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libScePad.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceAudioOut.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceUserService.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceVideoOut.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceGnmDriver.so]
+
+# all readelf symbols mentioning aacDecoder (defined/undefined)
+FUNC GLOBAL 1 _Z18aacDecoder_drcInitP8CDrcInfo
+FUNC GLOBAL 1 _Z19aacDecoder_drcApplyP8CDrcInfoPvP22CAacDecoderChannelInfoP15CDrcChannelDataPiiii
+FUNC GLOBAL 1 _Z19aacDecoder_drcResetP8CDrcInfo
+FUNC GLOBAL 1 _Z20aacDecoder_drcEpilogP8CDrcInfoP13FDK_BITSTREAMPP28CAacDecoderStaticChannelInfohPhi
+FUNC GLOBAL 1 _Z20aacDecoder_drcPrologP8CDrcInfoP13FDK_BITSTREAMPP28CAacDecoderStaticChannelInfohPhi
+FUNC GLOBAL 1 _Z21aacDecoder_drcDisableP8CDrcInfo
+FUNC GLOBAL 1 _Z21aacDecoder_drcGetInfoP8CDrcInfoPaS1_
+FUNC GLOBAL 1 _Z22aacDecoder_drcSetParamP8CDrcInfo16AACDEC_DRC_PARAMi
+FUNC GLOBAL 1 _Z25aacDecoder_drcMarkPayloadP8CDrcInfoP13FDK_BITSTREAM23AACDEC_DRC_PAYLOAD_TYPE
+FUNC GLOBAL 1 _Z29aacDecoder_drcInitChannelDataP15CDrcChannelData
+FUNC LOCAL 1 _ZL22aacDecoder_SbrCallbackPvP13FDK_BITSTREAMiii17AUDIO_OBJECT_TYPE14MP4_ELEMENT_IDihhhPhi
+FUNC LOCAL 1 _ZL22aacDecoder_SscCallbackPvP13FDK_BITSTREAM17AUDIO_OBJECT_TYPEiiiiiihPh
+FUNC LOCAL 1 _ZL25aacDecoder_ConfigCallbackPvPK21CSAudioSpecificConfighPh
+FUNC LOCAL 1 _ZL25aacDecoder_UniDrcCallbackPvP13FDK_BITSTREAMiiii17AUDIO_OBJECT_TYPE
+FUNC LOCAL 1 _ZL26aacDecoder_FreeMemCallbackPvPK21CSAudioSpecificConfig
+FUNC LOCAL 1 _ZL27aacDecoder_drcExtractAndMapP8CDrcInfoP13FDK_BITSTREAMPP28CAacDecoderStaticChannelInfohPhi
+FUNC LOCAL 1 _ZL28aacDecoder_setMetadataExpiryP20AAC_DECODER_INSTANCEi
+FUNC LOCAL 1 _ZL31aacDecoder_drcParameterHandlingP8CDrcInfoiaa
+FUNC LOCAL 1 _ZL32aacDecoder_CtrlCFGChangeCallbackPvPK14CCtrlCFGChange
+FUNC LOCAL 1 _ZL33aacDecoder_ParseExplicitMpsAndSbrP20AAC_DECODER_INSTANCEP13FDK_BITSTREAM14MP4_ELEMENT_IDiiPKi
+FUNC GLOBAL 1 aacDecoder_AncDataGet
+FUNC GLOBAL 1 aacDecoder_AncDataInit
+FUNC GLOBAL 1 aacDecoder_Close
+FUNC GLOBAL 1 aacDecoder_ConfigRaw
+FUNC GLOBAL 1 aacDecoder_DecodeFrame
+FUNC GLOBAL 1 aacDecoder_Fill
+FUNC GLOBAL 1 aacDecoder_GetFreeBytes
+FUNC GLOBAL 1 aacDecoder_GetLibInfo
+FUNC GLOBAL 1 aacDecoder_GetStreamInfo
+FUNC GLOBAL 1 aacDecoder_Open
+FUNC GLOBAL 1 aacDecoder_RawISOBMFFData
+FUNC GLOBAL 1 aacDecoder_SetParam
+undefined aacDecoder_* count: 0

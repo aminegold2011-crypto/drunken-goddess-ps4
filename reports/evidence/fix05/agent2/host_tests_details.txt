@@ -1,0 +1,69 @@
+===== dg_video_tests (dg_video_tests.log) =====
+PASS: 1117 checks
+
+===== dg_movie_audio_tests (dg_movie_audio_tests.log) =====
+[real] logo_en.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+[real] logo_jp.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+[real] logo_sc.s16le frames=1946000 grains=7602 hw=1946112 media_s=40.544000 sha256=4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc
+[real] movie0.s16le frames=52000 grains=204 hw=52224 media_s=1.088000 sha256=6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c
+[trim] logo_en trimmed 1024 -> frames=1944976 sha256=c180e6ef7065b548bfa4c08c23067e952cf7ff0dd414089b01ea540c3304e6d7
+PASS 2755 checks, 0 failures
+
+===== dg_movie_audio_source_tests (dg_movie_audio_source_tests.log) =====
+mp4_movie_audio_source_contract: OK
+[ OK ] mp4_movie_audio_source_contract
+mp4_movie_audio_source_originals: movies=85 withAudio=84 withoutAudio=1 logos=3 totalFrames=16916800 totalAUs=16642 tailZeroFrames=0 seekComparisons=333 elapsed=2.62533s logoPcmSha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+[ OK ] mp4_movie_audio_source_originals
+mp4_movie_audio_source_prepared: files=85 checked=84 seekComparisons=336
+[ OK ] mp4_movie_audio_source_prepared
+checks=72804 failures=0
+
+===== dg_movie_audio_runtime_tests (dg_movie_audio_runtime_tests.log) =====
+runtime pipeline: blocks=7602 frames=1946112 pcm_frames=1946000 clock_s=40.544000 telemetry.callbacks=7607 pcm_mismatches=0
+PASS 35 checks, 0 failures
+
+===== dg_movie_audio_playback_tests (dg_movie_audio_playback_tests.log) =====
+playback_prepared: movie_00.mp4 frames=52000 pad=224 fnv=65f1b509c0659983 tailZeroFrames=800
+playback_prepared: movie_01.mp4 frames=112000 pad=128 fnv=a2d00c698de50b83 tailZeroFrames=384
+playback_prepared: movie_68.mp4 frames=1946000 pad=112 fnv=b0ce52ee0aa98ed8 tailZeroFrames=400
+playback_originals: logo frames=1946000 grains=7602 sha256=ca3949c3314757d852d583cf57f9c8bd7276e61bba0c37920c0420dfcc2b7ecc
+checks=9780 failures=0
+
+===== dg_runtime_tests (dg_runtime_tests.log) =====
+failures=0
+foundation_failures=0
+lifecycle_failures=0
+fade_loop_error_failures=0
+renderer_failures=0
+audio_failures=0
+av_runtime_failures=0
+prepared_manifest_sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab
+pack_digest=0ad3fad8a731d331870ed1767a65951b3fc2c88a9c6440ac1854c9df4f1b918d
+ALL TESTS PASSED
+
+===== dg_ps4_video_presentation_tests (dg_ps4_video_presentation_tests.log) =====
+Summary: 683 checks, 0 failures
+[PASS] dg_ps4_video_presentation_tests
+
+===== dg_ps4_boot_logo_video_tests (dg_ps4_boot_logo_video_tests.log) =====
+real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 presented=973 uploads=973 ends=1 elapsed_ms=38432 frame0_rgba_sha256=32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df last_rgba_sha256=d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99
+dg_ps4_boot_logo_video_tests: PASS checks=168
+
+===== dg_ps4_boot_logo_present_tests (dg_ps4_boot_logo_present_tests.log) =====
+real-logo: backend=ps4-openh264-software-decode video=1920x1080 fps=24 frames=973 duration=40.5417 boot_ticks=2482 uploads=962 presents=2433 movie_draws=2433 movie_skips=0 texture_creates=1 texture_updates=961 texture_destroys=1 closed=1 presentation_ticks=2433 presented_ticks=2433 service_frames=962 service_dropped=11 service_last_frame=972 wall_updates=2402 audio_updates=31 fallback_updates=0 ends=1 elapsed_ms=83131
+real-logo: mid_frame=480 mid_media_time=20 mid_nonblack_pixels=2304/2304
+real-logo: final_nonblack_pixels=0/2304
+dg_ps4_boot_logo_present_tests: PASS checks=126
+
+===== dg_video_ps4_tests (dg_video_ps4_tests.log) =====
+[ OK ] ps4_videoout_fail_closed
+ps4_aac_edge_contracts: info=48000/2 frameSize=1024 delay=1024 invalid-asc='AAC: aacDecoder_ConfigRaw failed: AAC_DEC_UNKNOWN'
+ps4_aac_edge_contracts: D3 small-buffer reject keeps AU 5 bit-exact
+ps4_aac_edge_contracts: D2 2-way/3-way split AUs recovered bit-exactly (AU5/6/7)
+[ OK ] ps4_aac_edge_contracts
+aac-original-movies: movies=85 with_audio=84 without_audio=1 non_lc=0 failed=0 access_units=16642 pcm_frames=16916800 hash64=57d6d32059f9047e elapsed_ms=1408
+real-movies: movies=85 failed_movies=0 fps24=75 fps30=10 frames=8811 bytes=12180326400 hash64=0x68fbee0717048681 elapsed_ms=68012
+original-movies: movies=85 failed_movies=0 bframe_movies=1 frames_decoded=1665 elapsed_ms=63054
+[ OK ] ps4_videoout_uploader_fail_closed_options
+PASS 24002 checks
+
