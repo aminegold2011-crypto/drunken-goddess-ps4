@@ -134,7 +134,7 @@ All statuses are **OPEN** — no fixes were attempted in this P05-B slice. Evide
   - `README.md` — material index, candidate pin, reproduction commands.
   - `fresh_capture_manifest.json` (sha256 `d2820b4c7c6e3c051e4477387ff7ef5762a9292bc0d6cdaa4ac8cc4f6c78868f`).
   - `port_frames_manifest.json` (`a039a0bb091a22a1585e30739443aa1e484d79c6416a3493da1a3187339ecd52`).
-  - `fresh_ref_compare.json` (`8114f86f446fd9fa1654d48cc55873f06a11cb03373aa5ddc4c9be76d0a1fdaf`), `fresh_ref_compare.log`, `fresh_ref_compare.py`.
+  - `fresh_ref_compare.json` (`8114f86f446fd9fa1654d48cc55873f06a11cb03373aa5ddc4c9be76d0a1fdaf`), `fresh_ref_compare.py` (`4c08d14797b4e79152aefaf31afc9f46bfd6e0cfcdee273ec26e471b8f044539`). The run log `C:\dgps4-a6\work\par05\fresh_ref_compare.log` (4,595 B, sha256 `c63f214b253564c525e12b821477c7911efb3315dfee3528bd518457a1d7285b`) stays out of git because `.gitignore:179` ignores `*.log`.
   - `pair_summary.json` (`151c8b14cb930741ef47bac821b09cfa3dde029371c26fcde0d7f22115a6c464`), `sidecar_summary.json` (`24e09de2d1804f53d42d519928b48159a7fe2ee702d0341edea3c299e1077683`).
   - `visual_checks.json` (`59aeff6ecf2c19062dc6e9365a3dca5de7167b9178ca87eae8119402dca22d08`), `visual_checks.py` (`5cc53c40a12bb68277540562bc4e0930bc23d89b36ba0bb4e7ad2163790a78d2`).
 - **No changes** to `src/`, `tools/`, `analysis/`, `tests/`, `docs/`, board files, or other agents' reports. No fixes were applied for M01-M10; all are OPEN in this P05-B observation slice.

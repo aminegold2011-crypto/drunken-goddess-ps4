@@ -15,7 +15,6 @@ exist on that candidate pin/worktree, not on `origin/main @ b2ebf335`.
 | `fresh_capture_manifest.json` | 4290 | `d2820b4c7c6e3c051e4477387ff7ef5762a9292bc0d6cdaa4ac8cc4f6c78868f` | 13 fresh original shots: exe/sha, args, timestamps, PNG sha256/size, trace sha256. |
 | `port_frames_manifest.json` | 8160 | `a039a0bb091a22a1585e30739443aa1e484d79c6416a3493da1a3187339ecd52` | Clean candidate demo sha256, UI-tree blob check, 28-scenario render report, frame/sidecar counts and FNV-1a 64 hashes. |
 | `fresh_ref_compare.json` | 69885 | `8114f86f446fd9fa1654d48cc55873f06a11cb03373aa5ddc4c9be76d0a1fdaf` | Raw output of `fresh_ref_compare.py`: 13 fresh-vs-committed entries plus 11 fresh-original-vs-port comparisons. |
-| `fresh_ref_compare.log` | 4595 | `c63f214b253564c525e12b821477c7911efb3315dfee3528bd518457a1d7285b` | Log of the deterministic comparison run. |
 | `fresh_ref_compare.py` | 8217 | `4c08d14797b4e79152aefaf31afc9f46bfd6e0cfcdee273ec26e471b8f044539` | Comparison driver (reuses `tools/ui/p88_parity.py` three-clear matte, UI verdict, and `imgdiff`). |
 | `pair_summary.json` | 42583 | `151c8b14cb930741ef47bac821b09cfa3dde029371c26fcde0d7f22115a6c464` | Compact per-pair UI/full-frame metrics, committed-reference comparison, and 13 fresh-vs-committed deltas. |
 | `sidecar_summary.json` | 41983 | `24e09de2d1804f53d42d519928b48159a7fe2ee702d0341edea3c299e1077683` | Per-scenario/per-screen sidecar counters (28 scenarios): quads, errors, missing/replacement glyphs, unresolved counts, FNV. |
@@ -28,6 +27,7 @@ Key out-of-repo work paths (this RDP only):
 - clean port frames: `C:\dgps4-a6\work\par05\port_frames_clean\` (84 PNG + 28 sidecar JSON; 112/112 files SHA-256-identical to `port_frames\`)
 - clean build: `C:\dgps4-a6\work\par05\build\bin\dg_ui_real_flow_demo.exe` (1,859,550 B, sha256 `46956e4b913d63a746c5b5a7ecad87e3b08cc5e1b5f04260a94c092a83edc7b0`)
 - crops used for visual checks: `C:\dgps4-a6\work\par05\crops\`
+- comparison log: `C:\dgps4-a6\work\par05\fresh_ref_compare.log` (4,595 B, sha256 `c63f214b253564c525e12b821477c7911efb3315dfee3528bd518457a1d7285b`; kept out of git because `.gitignore:179` ignores `*.log`)
 
 `fresh_ref_compare.py` uses `C:\dgps4-a6\work\par05\port_frames` as its frame
 directory; `port_frames_clean` was re-rendered from the clean build and verified
