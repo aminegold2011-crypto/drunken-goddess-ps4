@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-3",
   "branch": "agent-3/session-log",
-  "latest": "20270101T024915Z-sesd30f1",
-  "updated_at": "2027-01-01T02:49:16Z",
+  "latest": "20270101T032227Z-sesd30d7",
+  "updated_at": "2027-01-01T03:22:29Z",
   "seasons": [
     {
       "id": "20261231T134306Z-sesd33a9",
@@ -102,6 +102,20 @@
       "json": "history/20270101T024915Z-sesd30f1.json",
       "md_bytes": 640059,
       "json_bytes": 686487
+    },
+    {
+      "id": "20270101T032227Z-sesd30d7",
+      "archived_at": "2027-01-01T03:22:27Z",
+      "session_id": "ses_d30d7067fffeBaQnFxUENm5yHu",
+      "title": "par02 helper recompile parity audit",
+      "reason": "task_complete:par02",
+      "run_id": "53074262347",
+      "session_updated": "2027-01-01T03:21:27Z",
+      "message_count": 134,
+      "md": "history/20270101T032227Z-sesd30d7.md",
+      "json": "history/20270101T032227Z-sesd30d7.json",
+      "md_bytes": 1039918,
+      "json_bytes": 1105933
     }
   ]
 }
