@@ -4,15 +4,18 @@
 // PersistenceService boot seam (save/system.sav + config/settings.sav).
 //
 // Recovered facts used here (docs/gameplay/save_format_host.md):
-//   * BCS_SystemSaveGame only has SaveDataVersion (Int, default 0, current 3)
-//     and CultureName (Str, default ""). Unknown/forward properties are
-//     preserved verbatim across load -> save.
+//   * BCS_SystemSaveGame only has SaveDataVersion (Int, default 0; the live
+//     original writer emits 1) and CultureName (Str, default ""). Unknown
+//     properties, the GVAS header and SaveDataVersion (any int32 >= 0, no
+//     upper bound) are preserved verbatim across load -> save.
 //   * Slots live as raw GVAS files directly under the save root
 //     (<save_root>/SystemData.sav etc.); Settings live in
 //     <config>/GameUserSettings.ini under
 //     [/Script/Bacchus.BCS_GameUserSettings].
-//   * SaveDataVersion > 3 is unsupported: the host refuses to load and must
-//     not overwrite the newer file.
+//   * Fresh saves write SaveDataVersion=1 (live original writer value); only
+//     an unrecognised GVAS envelope (FileVersion < 3 or a foreign
+//     CustomVersionFormat) sets refuse_overwrite_newer(), and save() then
+//     refuses to overwrite that file.
 //
 // Host policy mapping onto g06 BootSystemData (documented, because the
 // recovered BCS_SystemSaveGame carries no boot-flow/language-selected flags):

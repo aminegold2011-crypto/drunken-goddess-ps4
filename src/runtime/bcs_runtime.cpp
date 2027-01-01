@@ -163,10 +163,12 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
   if (!parsed.ok()) {
     const ds::Error& error = parsed.error();
     if (error.code == ds::ErrorCode::UnsupportedVersion) {
-      // BootFlow has no "newer version" status: Corrupt makes it recover with
-      // clean defaults while save() refuses to overwrite the newer file.
+      // BootFlow has no "unsupported envelope" status: Corrupt makes it
+      // recover with clean defaults while save() refuses to overwrite the
+      // unrecognised file (for example a pre-v3 GVAS header or a different
+      // CustomVersionFormat that the shipping original never writes).
       out.status = boot::BootSaveStatus::Corrupt;
-      out.error = "unsupported newer BCS_SystemSaveGame: " + result_error_detail(error);
+      out.error = "unsupported BCS_SystemSaveGame header: " + result_error_detail(error);
       refuse_overwrite_newer_ = true;
     } else {
       out.status = boot::BootSaveStatus::Corrupt;
@@ -178,18 +180,12 @@ boot::BootSaveLoadResult BcsBootSaveStore::load() {
     return out;
   }
 
+  // No SaveDataVersion upper bound: the shipping original has no comparison
+  // against the property (writer literal 0x1478e1480 has zero .text xrefs) and
+  // emits 1 for SystemData / 19 for GameData, so every int32 >= 0 (negative is
+  // rejected by the codec as ValidationFailed) loads and is preserved on save.
+  // GvasParseOptions tolerant loads also absorb a newer GVAS FileVersion >= 3.
   ds::BcsSystemSaveFile& file = parsed.value();
-  if (file.data.save_data_version > ds::kCurrentBcsSaveDataVersion) {
-    out.status = boot::BootSaveStatus::Corrupt;
-    out.error = "unsupported newer BCS_SystemSaveGame SaveDataVersion " +
-                std::to_string(file.data.save_data_version) + " (host supports up to " +
-                std::to_string(ds::kCurrentBcsSaveDataVersion) + ")";
-    refuse_overwrite_newer_ = true;
-    out.data = base_data();
-    last_load_error_ = out.error;
-    last_load_ = out;
-    return out;
-  }
 
   loaded_file_ = file;
   has_loaded_file_ = true;
@@ -213,15 +209,19 @@ bool BcsBootSaveStore::save(const boot::BootSystemData& data, std::string* error
     return false;
   };
   if (refuse_overwrite_newer_) {
-    return fail("refusing to overwrite newer SystemData.sav (SaveDataVersion > " +
-                std::to_string(ds::kCurrentBcsSaveDataVersion) + ")");
+    return fail("refusing to overwrite SystemData.sav with an unsupported GVAS header");
   }
 
   ds::BcsSystemSaveFile file;
   if (has_loaded_file_) {
-    file = loaded_file_;  // preserves header + unknown properties verbatim
+    // Preserve the loaded header, SaveDataVersion and unknown properties
+    // verbatim (live original v1 stays v1, v7 stays v7, byte-exact re-save).
+    file = loaded_file_;
+  } else {
+    // Fresh save uses the live original writer value: BCS_SystemSaveGame
+    // SaveDataVersion=1 (literal 1 written at 0x144dbf86a).
+    file.data.save_data_version = ds::kFreshBcsSystemSaveDataVersion;
   }
-  file.data.save_data_version = ds::kCurrentBcsSaveDataVersion;
   file.data.culture_name =
       data.has_saved_language ? data.language_code : std::string();
 

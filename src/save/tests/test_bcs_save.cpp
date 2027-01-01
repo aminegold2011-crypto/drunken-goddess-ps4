@@ -942,16 +942,61 @@ TEST_CASE(version_and_envelope_refusals) {
     Fixture fv4 = read_fixture("bcs_savegame_file_version4.sav");
     CHECK(fv4.ok);
     if (!def.ok || !future.ok || !fv4.ok) return;
+    GvasParseOptions tolerant_options;
+    tolerant_options.tolerant_version = true;
 
+    // fix10 original-exe policy: SaveDataVersion has no upper bound (the
+    // writer literal 0x1478e1480 has zero .text xrefs; the live writer emits
+    // 19 for GameData and 1 for SystemData). The default typed/file loaders
+    // accept any >= 0 and preserve the stored value on re-save.
     {
         Result<BcsSaveGame> r = load_bcs_savegame(future.bytes);
-        CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        CHECK(r.ok());
+        if (r.ok()) CHECK_EQ(r.value().save_data_version, 4);
         Result<GvasDocument> generic = parse_gvas(future.bytes);
         CHECK(generic.ok());
+        Result<BcsSaveGameFile> file = load_bcs_savegame_file(future.bytes);
+        CHECK(file.ok());
+        if (file.ok()) {
+            Result<std::string> out = save_bcs_savegame_file(file.value());
+            CHECK(out.ok());
+            if (out.ok()) CHECK(out.value() == future.bytes);
+        }
+        Result<BcsSaveGame> tolerant = load_bcs_savegame_tolerant(future.bytes);
+        CHECK(tolerant.ok());
+        if (tolerant.ok()) CHECK_EQ(tolerant.value().save_data_version, 4);
     }
+    // Original GVAS loader 0x142890130 accepts FileVersion >= 3 with the v3
+    // layout and no package-version floor; the strict parse_gvas(bytes)
+    // overload keeps the host policy (FileVersion == 3).
     {
+        Result<GvasDocument> strict = parse_gvas(fv4.bytes);
+        CHECK(!strict.ok());
+        if (!strict.ok()) CHECK_EQ(strict.error().code, ErrorCode::UnsupportedVersion);
+        Result<GvasDocument> tolerant = parse_gvas(fv4.bytes, tolerant_options);
+        CHECK(tolerant.ok());
+        if (tolerant.ok()) CHECK_EQ(tolerant.value().header.file_version, 4);
         Result<BcsSaveGame> r = load_bcs_savegame(fv4.bytes);
+        CHECK(r.ok());
+        Result<BcsSaveGameFile> file = load_bcs_savegame_file(fv4.bytes);
+        CHECK(file.ok());
+        if (file.ok()) {
+            Result<std::string> out = save_bcs_savegame_file(file.value());
+            CHECK(out.ok());
+            if (out.ok()) CHECK(out.value() == fv4.bytes);
+        }
+    }
+    // FileVersion < 3 (pre-v3 legacy layout) is refused on both policies.
+    {
+        std::string fv2 = def.bytes;
+        fv2[4] = 2;
+        Result<GvasDocument> strict = parse_gvas(fv2);
+        CHECK(!strict.ok());
+        if (!strict.ok()) CHECK_EQ(strict.error().code, ErrorCode::UnsupportedVersion);
+        Result<GvasDocument> tolerant = parse_gvas(fv2, tolerant_options);
+        CHECK(!tolerant.ok());
+        if (!tolerant.ok()) CHECK_EQ(tolerant.error().code, ErrorCode::UnsupportedVersion);
+        Result<BcsSaveGame> r = load_bcs_savegame(fv2);
         CHECK(!r.ok());
         if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
     }
@@ -959,8 +1004,15 @@ TEST_CASE(version_and_envelope_refusals) {
         BcsSaveGame g;
         g.save_data_version = 4;
         Result<std::string> r = save_bcs_savegame(g);
-        CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        CHECK(r.ok());
+        if (r.ok()) {
+            Result<BcsSaveGame> back = load_bcs_savegame(r.value());
+            CHECK(back.ok());
+            if (back.ok()) CHECK_EQ(back.value().save_data_version, 4);
+        }
+        g.save_data_version = 19;
+        r = save_bcs_savegame(g);
+        CHECK(r.ok());
         g.save_data_version = -1;
         r = save_bcs_savegame(g);
         CHECK(!r.ok());
@@ -974,8 +1026,19 @@ TEST_CASE(version_and_envelope_refusals) {
         BcsSystemSaveGame sys;
         sys.save_data_version = 4;
         Result<std::string> out = save_bcs_system_savegame(sys);
+        CHECK(out.ok());
+        if (out.ok()) {
+            Result<BcsSystemSaveGame> back = load_bcs_system_savegame(out.value());
+            CHECK(back.ok());
+            if (back.ok()) CHECK_EQ(back.value().save_data_version, 4);
+        }
+        sys.save_data_version = 19;
+        out = save_bcs_system_savegame(sys);
+        CHECK(out.ok());
+        sys.save_data_version = -1;
+        out = save_bcs_system_savegame(sys);
         CHECK(!out.ok());
-        if (!out.ok()) CHECK_EQ(out.error().code, ErrorCode::UnsupportedVersion);
+        if (!out.ok()) CHECK_EQ(out.error().code, ErrorCode::ValidationFailed);
     }
     {
         std::string bad_magic = def.bytes;
@@ -994,6 +1057,11 @@ TEST_CASE(version_and_envelope_refusals) {
         Result<GvasDocument> r = parse_gvas(cvf2);
         CHECK(!r.ok());
         if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        Result<GvasDocument> tolerant_cvf = parse_gvas(cvf2, tolerant_options);
+        CHECK(!tolerant_cvf.ok());
+        if (!tolerant_cvf.ok()) {
+            CHECK_EQ(tolerant_cvf.error().code, ErrorCode::UnsupportedVersion);
+        }
 
         std::string huge_count = def.bytes;
         huge_count[0x34] = static_cast<char>(0xff);
@@ -1010,6 +1078,11 @@ TEST_CASE(version_and_envelope_refusals) {
         r = parse_gvas(ue4_old);
         CHECK(!r.ok());
         if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        // The tolerant/original policy has no package-version floor.
+        Result<GvasDocument> tolerant_low = parse_gvas(ue4_old, tolerant_options);
+        CHECK(tolerant_low.ok());
+        Result<BcsSaveGame> low_typed = load_bcs_savegame(ue4_old);
+        CHECK(low_typed.ok());
     }
     {
         const size_t n = def.bytes.size();
@@ -1036,10 +1109,11 @@ TEST_CASE(version_and_envelope_refusals) {
         if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::ParseError);
     }
     {
-        // File version 4 also rejects typed load of a system file.
+        // A FileVersion 4 BCS_SaveGame passes the tolerant container parse and
+        // is then refused by the system loader's class check (KindMismatch).
         Result<BcsSystemSaveFile> r = load_bcs_system_save_file(fv4.bytes);
         CHECK(!r.ok());
-        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::UnsupportedVersion);
+        if (!r.ok()) CHECK_EQ(r.error().code, ErrorCode::KindMismatch);
     }
 }
 
