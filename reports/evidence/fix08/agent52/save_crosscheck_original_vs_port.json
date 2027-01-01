@@ -1,0 +1,330 @@
+{
+  "assessment": {
+    "blocking_diffs": [
+      "original live GameData SaveDataVersion=19 with 6 properties vs port SaveDataVersion=3 with 46 typed values",
+      "port codec/C++ loader rejects original v19 GameData: UnsupportedVersion (19 > 3)",
+      "original SystemData v1 CultureName='en' 1,866 B sha 7f28e230... vs port v3 'en-US' 1,869 B sha d007c2b8... (equals committed fixture)",
+      "original GameUserSettings.ini 2,232 B CRLF differs from port 464 B settings; BCS BorderlessRenderResolution (960,720) vs (0,0)",
+      "live original capture contains no SearchState property (never entered search), so the 3 placement tuples are rule-consistent but not observed in a live original save"
+    ],
+    "byte_level_save_parity": "BLOCKED",
+    "confirmed_by_live_original": [
+      "GVAS class /Script/Bacchus.BCS_SaveGame and engine 5.8.4 CL 58902052 header match port serializer",
+      "UnlockedDrinkIDs [10,20] present in both original live new-game save and port run",
+      "Original GameData is deterministic apart from the LastSavedTime FDateTime 5-byte timestamp; port sets LastSavedTime=0 (fixed deterministic run)",
+      "Port GameData is deterministic across fresh runs (byte-identical run1/run2)"
+    ],
+    "placement_rule_faithful": true,
+    "summary": "The 3-entry SoulAssignments array matches the recovered original rule (SoulDropCount default 3, candidate spots PaintingRight/PaintingLeft/Armor in the CDO default candidate set); exact tuple parity and byte-level save parity cannot be confirmed from the live original save evidence because the original capture (v19, 6 serialized properties, 2,190 B) never reaches search mode and its schema is rejected by the port codec (supported version 3, 46 values, 3 SoulAssignments + 8 RabbitAssignments)."
+  },
+  "loader_compatibility_from_agent39": {
+    "cpp_probe": {
+      "live_original_GameData_run1": "FAIL code=UnsupportedVersion msg=BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3 (rc=1)",
+      "live_original_GameData_run2": "FAIL code=UnsupportedVersion msg=BCS_SaveGame.SaveDataVersion 19 is newer than supported version 3 (rc=1)",
+      "live_original_SystemData": "OK version=1 culture=en unknown_fields=0 (rc=0)",
+      "port_p20_GameData": "OK version=3 coins=50 alcohol_max=0 unlocked=2 seen_skill=0 last_saved_time=0 unknown_fields=0 (rc=0)",
+      "port_p20_SystemData": "OK version=3 culture=en-US unknown_fields=0 (rc=0)",
+      "probe": "work/par06d_a39\\probe_save_load.cpp linked against build_fresh\\lib\\libdg_save.a (g++ 14.2.0 -std=c++17 -O2)"
+    },
+    "port_codec_constant": "src/save/include/dg/save/bcs_save.hpp: kCurrentBcsSaveDataVersion = 3 (newer versions refused)",
+    "python_codec_live_GameData": {
+      "error": "UNSUPPORTED_VERSION: BCS_SaveGame.SaveDataVersion 19 is newer than supported 3",
+      "generic_roundtrip_rc": 0,
+      "rc": 1
+    },
+    "python_codec_live_SystemData": {
+      "rc": 0,
+      "roundtrip_rc": 0,
+      "values": {
+        "CultureName": "en",
+        "SaveDataVersion": 1
+      }
+    },
+    "repo_fixtures": {
+      "bcs_savegame_default.sav": {
+        "bytes": 1763,
+        "equals_live_original_GameData": false,
+        "equals_port_p20_GameData": false,
+        "note": "Header-only GVAS (class default, zero serialized properties), 1,763 B; it is not a live new-game capture and is not byte-identical to either the live original GameData (2,190 B) or the port p20 GameData (4,623 B).",
+        "serialized_property_count": 0,
+        "sha256": "f447f99c8a5871bb38bd039d4cbe1739dd5390f5cfc137536fefaa62086a5fb2"
+      },
+      "bcs_system_culture.sav": {
+        "bytes": 1869,
+        "decoded": {
+          "CultureName": "en-US",
+          "SaveDataVersion": 3
+        },
+        "equals_live_original_SystemData": false,
+        "equals_port_p20_SystemData": true,
+        "note": "Port p20 SystemData.sav is byte-identical to this committed fixture (v3, en-US); the live original writes a different 1,866-byte file (v1, en) with sha256 7f28e230...",
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      }
+    }
+  },
+  "original_live_evidence": {
+    "GameData": {
+      "bytes_run1": 2190,
+      "bytes_run2": 2190,
+      "decoded": {
+        "AlcoholMax": 15,
+        "Coins": 100,
+        "LastSavedTime": "2027-01-01 03:17:34.664000 UTC",
+        "SaveDataVersion": 19,
+        "SeenSkillRanks": {
+          "entries": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "removed": 0
+        },
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ]
+      },
+      "determinism": "LastSavedTime FDateTime ticks (real save timestamp): run1 0x08df67b5c7acec80 (2027-01-01 03:17:34.664 UTC), run2 0x08df67b0...; all other header/property bytes identical. GameData.sav is therefore deterministic apart from the save timestamp.",
+      "diff_offsets_between_runs": [
+        2169,
+        2170,
+        2171,
+        2172,
+        2173
+      ],
+      "has_SearchState_property": false,
+      "header": {
+        "class_name": "/Script/Bacchus.BCS_SaveGame",
+        "custom_version_count": 83,
+        "custom_version_format": 3,
+        "engine": "5.8.4 CL 58902052",
+        "engine_branch": "++UE5+Release-5.8",
+        "file_version": 3,
+        "magic": "GVAS",
+        "ue4_version": 522,
+        "ue5_version": 1018
+      },
+      "property_names": [
+        "SaveDataVersion",
+        "UnlockedDrinkIDs",
+        "SeenSkillRanks",
+        "AlcoholMax",
+        "Coins",
+        "LastSavedTime"
+      ],
+      "sha256_run1": "29699fef643e2bcf208cce72b8d7ef33be44cd0794bc84f4a38ba176d4d6dd72",
+      "sha256_run2": "67899788d0fa0522a5b0053e4583b7398bcded1f010cc6a507cba56694d9f80a"
+    },
+    "GameUserSettings_ini": {
+      "bcs_default_diffs": {
+        "BorderlessRenderResolution": {
+          "original": "(X=960,Y=720)",
+          "port": "(X=0,Y=0)"
+        }
+      },
+      "captures": {
+        "original_boot1_first_launch": {
+          "bytes": 2232,
+          "crlf": true,
+          "lines": 81
+        },
+        "original_boot2_after_lang_select": {
+          "bytes": 2232,
+          "crlf": true,
+          "lines": 81
+        },
+        "original_boot3_after_new_game_flow": {
+          "bytes": 2231,
+          "crlf": true,
+          "lines": 81
+        },
+        "port_p20": {
+          "bytes": 464,
+          "crlf": true,
+          "lines": 17
+        }
+      }
+    },
+    "SystemData": {
+      "all_three_writes_byte_identical": true,
+      "bytes": 1866,
+      "decoded": {
+        "CultureName": "en",
+        "SaveDataVersion": 1
+      },
+      "sha256": "7f28e2308ec9b68e2b4735bce0e1529629639698708b70d2e517e0a81c67bcb0"
+    },
+    "capture": "unmodified shipping exe under WARP, boot/title/continue capture (run1/run2); stopped at early game before search mode",
+    "exe": {
+      "bytes": 151393064,
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "schema": "par06-agent39.original-live-captures/1",
+    "source": "origin/agent-39/help-par06 @ 2d905c59 : reports/evidence/par06/agent39/original_live_save_evidence.json"
+  },
+  "port_fresh_run1_run2": {
+    "GameData": {
+      "bytes": 4623,
+      "class_name": "/Script/Bacchus.BCS_SaveGame",
+      "header": {
+        "custom_version_count": 83,
+        "engine_branch": "++UE5+Release-5.8",
+        "engine_changelist": 58902052,
+        "engine_major": 5,
+        "engine_minor": 8,
+        "engine_patch": 4,
+        "file_version": 3,
+        "ue4_version": 522,
+        "ue5_version": 1018
+      },
+      "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "unknown_fields": [],
+      "value_count": 46,
+      "values": {
+        "AcquiredSoulCounts": {
+          "SOULS_SPECIAL_SILVER01": 1
+        },
+        "AlcoholMax": 0,
+        "Coins": 50,
+        "GameLevel": 1,
+        "LastSavedTime": 0,
+        "OwnedKeyItemIDs": [
+          "KEY_SILVER"
+        ],
+        "PlayerLevel": 1,
+        "SaveDataVersion": 3,
+        "SearchState": {
+          "FamAlcohol": 0,
+          "MaxSearchCount": 4,
+          "PlayerAlcohol": 0,
+          "RabbitAssignments": [
+            {
+              "fields": {
+                "MemoID": "Memo100",
+                "SpotName": "RabbitBarTable",
+                "bFound": true
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo040",
+                "SpotName": "RabbitBox",
+                "bFound": false
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo060",
+                "SpotName": "RabbitFamRoomSide",
+                "bFound": false
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo120",
+                "SpotName": "RabbitUnderFamTable",
+                "bFound": false
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo050",
+                "SpotName": "RabbitTreasureBox",
+                "bFound": false
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo000",
+                "SpotName": "RabbitToilet",
+                "bFound": false
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo030",
+                "SpotName": "RabbitFamRoomChair",
+                "bFound": false
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "MemoID": "Memo020",
+                "SpotName": "RabbitArmorStool",
+                "bFound": false
+              },
+              "unknown": []
+            }
+          ],
+          "RabbitSpotName": "RabbitBarTable",
+          "RemainingSearchCount": 3,
+          "SoulAssignments": [
+            {
+              "fields": {
+                "SoulID": "SOULS_UNIQUE_GREED01",
+                "SpotName": "PaintingRight"
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "SoulID": "SOULS_UNIQUE_PRIDE01",
+                "SpotName": "PaintingLeft"
+              },
+              "unknown": []
+            },
+            {
+              "fields": {
+                "SoulID": "SOULS_UNIQUE_CHARITY01",
+                "SpotName": "Armor"
+              },
+              "unknown": []
+            }
+          ],
+          "bBarDrinkUsed": false,
+          "bFamRoomDocumentsRead": false,
+          "bInProgress": true,
+          "bRabbitFound": true,
+          "bWin": false
+        },
+        "UnlockedDrinkIDs": [
+          10,
+          20
+        ]
+      }
+    },
+    "SystemData": {
+      "bytes": 1869,
+      "class_name": "/Script/Bacchus.BCS_SystemSaveGame",
+      "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "unknown_fields": [],
+      "values": {
+        "CultureName": "en-US",
+        "SaveDataVersion": 3
+      }
+    },
+    "settings": {
+      "bytes": 464,
+      "equals_committed_fixture": null,
+      "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+    }
+  },
+  "schema": "fix08-agent52-save-crosscheck/1"
+}

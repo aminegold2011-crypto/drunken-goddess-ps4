@@ -1,0 +1,407 @@
+{
+  "exe": {
+    "basename": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "image_base": "0x140000000",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "size": 151393064
+  },
+  "game_levels_json": {
+    "DA_GameLevel_01_Rounds": [
+      {
+        "FamAlcoholMax": 6,
+        "FamTableLevel": 0,
+        "InternalLevel": 0,
+        "RerollCostBaseOverride": 0
+      },
+      {
+        "FamAlcoholMax": 12,
+        "FamTableLevel": 0,
+        "InternalLevel": 0,
+        "RerollCostBaseOverride": 0
+      },
+      {
+        "FamAlcoholMax": 18,
+        "FamTableLevel": 0,
+        "InternalLevel": 0,
+        "RerollCostBaseOverride": 0
+      }
+    ],
+    "asset_count": 5,
+    "bytes": 31339,
+    "file": "analysis/gameplay/extracted/data/game_levels.json",
+    "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705"
+  },
+  "main_game_rule_json": {
+    "HardModifiers.FamAlcoholMaxMultiplier": 1.5,
+    "InitialAlcoholMax": 14,
+    "file": "analysis/gameplay/extracted/data/main_game_rule.json",
+    "sha256": "caa7ec3e0222765ec5c56dcf00e5b4e8469c6908a6a65a7bf1e22ebc19c655c7"
+  },
+  "p16_agent39_level_data_evidence": {
+    "cdo_constructor_va": "0x144de6870",
+    "cdo_defaults": {
+      "LevelIndex": 1,
+      "RerollCostBase": 10,
+      "SoulDropCount": 3,
+      "SoulSpotCandidates": [
+        8,
+        7,
+        3,
+        9
+      ],
+      "UniqueSoulDrawRate": 80,
+      "VictoryCoinMultiplier": 2
+    },
+    "cooked_levels": {
+      "asset_count": 5,
+      "fields_omitted_in_all_levels": true,
+      "levels": [
+        {
+          "asset_name": "DA_GameLevel_01",
+          "class_name": "BCS_GameLevelDataAsset",
+          "draw_fields_omitted": [
+            "SoulDropCount",
+            "UniqueSoulDrawRate",
+            "SoulSpotCandidates"
+          ],
+          "draw_fields_present": [],
+          "effective_draw": {
+            "soul_drop_count": 3,
+            "soul_spot_candidates": [
+              8,
+              7,
+              3,
+              9
+            ],
+            "unique_soul_draw_rate": 80
+          },
+          "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)",
+          "level_index": 1,
+          "level_index_serialized": false,
+          "serialized_properties": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillItems",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "serialized_property_count": 5
+        },
+        {
+          "asset_name": "DA_GameLevel_02",
+          "class_name": "BCS_GameLevelDataAsset",
+          "draw_fields_omitted": [
+            "SoulDropCount",
+            "UniqueSoulDrawRate",
+            "SoulSpotCandidates"
+          ],
+          "draw_fields_present": [],
+          "effective_draw": {
+            "soul_drop_count": 3,
+            "soul_spot_candidates": [
+              8,
+              7,
+              3,
+              9
+            ],
+            "unique_soul_draw_rate": 80
+          },
+          "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)",
+          "level_index": 2,
+          "level_index_serialized": true,
+          "serialized_properties": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillComboBaseChance",
+            "FamSkillCombos",
+            "FamSkillItems",
+            "LevelIndex",
+            "LevelLook",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "serialized_property_count": 10
+        },
+        {
+          "asset_name": "DA_GameLevel_03",
+          "class_name": "BCS_GameLevelDataAsset",
+          "draw_fields_omitted": [
+            "SoulDropCount",
+            "UniqueSoulDrawRate",
+            "SoulSpotCandidates"
+          ],
+          "draw_fields_present": [],
+          "effective_draw": {
+            "soul_drop_count": 3,
+            "soul_spot_candidates": [
+              8,
+              7,
+              3,
+              9
+            ],
+            "unique_soul_draw_rate": 80
+          },
+          "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)",
+          "level_index": 3,
+          "level_index_serialized": true,
+          "serialized_properties": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillComboBaseChance",
+            "FamSkillCombos",
+            "FamSkillItems",
+            "KeyItemsLostOnLevelStart",
+            "KeyItemsReturnedOnWin",
+            "LevelIndex",
+            "LevelLook",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "serialized_property_count": 12
+        },
+        {
+          "asset_name": "DA_GameLevel_04",
+          "class_name": "BCS_GameLevelDataAsset",
+          "draw_fields_omitted": [
+            "SoulDropCount",
+            "UniqueSoulDrawRate",
+            "SoulSpotCandidates"
+          ],
+          "draw_fields_present": [],
+          "effective_draw": {
+            "soul_drop_count": 3,
+            "soul_spot_candidates": [
+              8,
+              7,
+              3,
+              9
+            ],
+            "unique_soul_draw_rate": 80
+          },
+          "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)",
+          "level_index": 4,
+          "level_index_serialized": true,
+          "serialized_properties": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillComboBaseChance",
+            "FamSkillCombos",
+            "FamSkillItems",
+            "LevelIndex",
+            "LevelLook",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM",
+            "SearchFamTexture"
+          ],
+          "serialized_property_count": 11
+        },
+        {
+          "asset_name": "DA_GameLevel_05",
+          "class_name": "BCS_GameLevelDataAsset",
+          "draw_fields_omitted": [
+            "SoulDropCount",
+            "UniqueSoulDrawRate",
+            "SoulSpotCandidates"
+          ],
+          "draw_fields_present": [],
+          "effective_draw": {
+            "soul_drop_count": 3,
+            "soul_spot_candidates": [
+              8,
+              7,
+              3,
+              9
+            ],
+            "unique_soul_draw_rate": 80
+          },
+          "effective_source": "CDO ctor 0x144de6870 defaults (all draw fields omitted)",
+          "level_index": 5,
+          "level_index_serialized": true,
+          "serialized_properties": [
+            "AdvanceCondition",
+            "BattleBGMByAlcohol",
+            "FamSkillItems",
+            "LevelIndex",
+            "RerollCostBase",
+            "Rounds",
+            "SearchBGM"
+          ],
+          "serialized_property_count": 7
+        }
+      ],
+      "sha256": "d832d43a6ab688ceb538ecfe373c031c0de91a09dcf0be8ca9e6f120937bb705",
+      "source_file": "analysis/gameplay/extracted/data/game_levels.json",
+      "tracked_fields": [
+        "SoulDropCount",
+        "UniqueSoulDrawRate",
+        "SoulSpotCandidates"
+      ]
+    },
+    "draw_field_reads": [
+      {
+        "bytes": "e840e9fdff",
+        "call_target_va": "0x144e0aec0",
+        "field_offset": null,
+        "name": "draw_get_level_data_call",
+        "note": "call 0x144e0aec0 (GetLevelData) with level index from [rsp+0x34]",
+        "va": "0x144e2c57b"
+      },
+      {
+        "bytes": "488b7860",
+        "field_offset": "+0x60",
+        "name": "draw_soul_spot_candidates_ptr",
+        "note": "mov rdi,[rax+0x60] -> SoulSpotCandidates TArray data ptr",
+        "va": "0x144e2c5a6"
+      },
+      {
+        "bytes": "4c637868",
+        "field_offset": "+0x68",
+        "name": "draw_soul_spot_candidates_count",
+        "note": "movsxd r15,[rax+0x68] -> SoulSpotCandidates TArray count",
+        "va": "0x144e2c5ad"
+      },
+      {
+        "bytes": "45395558",
+        "field_offset": "+0x58",
+        "name": "draw_soul_drop_count_compare",
+        "note": "cmp [r13+0x58],r10d (SoulDropCount vs filtered candidate count)",
+        "va": "0x144e2c717"
+      },
+      {
+        "bytes": "450f4c5558",
+        "field_offset": "+0x58",
+        "name": "draw_soul_drop_count_clamp",
+        "note": "cmovl r10d,[r13+0x58] (limit = min(filtered_count, SoulDropCount))",
+        "va": "0x144e2c727"
+      },
+      {
+        "bytes": "41394d5c",
+        "field_offset": "+0x5c",
+        "name": "draw_unique_rate_compare",
+        "note": "cmp [r13+0x5c],ecx with ecx=100 (UniqueSoulDrawRate)",
+        "va": "0x144e2c74e"
+      },
+      {
+        "bytes": "410f4c4d5c",
+        "field_offset": "+0x5c",
+        "name": "draw_unique_rate_clamp",
+        "note": "cmovl ecx,[r13+0x5c] (weight_cap = min(100, max(0, rate)))",
+        "va": "0x144e2c75b"
+      }
+    ],
+    "file": "analysis/gameplay/p16_agent39_level_data_evidence.json",
+    "sha256": "e5f0eb314f6b8812b7a9786116a8fda965d220245a37342e73751a3e9ea252cc",
+    "spot_default_candidates": [
+      {
+        "byte": 8,
+        "has_map_actor": true,
+        "interact_point_asset": null,
+        "name": "PaintingLeft",
+        "spot_short": "PaintingLeft"
+      },
+      {
+        "byte": 7,
+        "has_map_actor": true,
+        "interact_point_asset": null,
+        "name": "PaintingRight",
+        "spot_short": "PaintingRight"
+      },
+      {
+        "byte": 3,
+        "has_map_actor": true,
+        "interact_point_asset": null,
+        "name": "Gramophone",
+        "spot_short": "Gramophone"
+      },
+      {
+        "byte": 9,
+        "has_map_actor": true,
+        "interact_point_asset": null,
+        "name": "Armor",
+        "spot_short": "Armor"
+      }
+    ]
+  },
+  "port_observed": {
+    "drink_intoxication_examples": [
+      {
+        "detail": "actor=Player drink=10 delta=1 outcome=Safe intoxication=1/14",
+        "line": 210,
+        "tick": 2575
+      },
+      {
+        "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+        "line": 211,
+        "tick": 2575
+      },
+      {
+        "detail": "actor=Player drink=10 delta=1 outcome=Safe intoxication=2/14",
+        "line": 296,
+        "tick": 2580
+      },
+      {
+        "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+        "line": 297,
+        "tick": 2580
+      },
+      {
+        "detail": "actor=Player drink=10 delta=1 outcome=Safe intoxication=3/14",
+        "line": 381,
+        "tick": 2585
+      },
+      {
+        "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+        "line": 382,
+        "tick": 2585
+      },
+      {
+        "detail": "actor=Player drink=10 delta=2 outcome=Safe intoxication=2/14",
+        "line": 475,
+        "tick": 2590
+      },
+      {
+        "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+        "line": 476,
+        "tick": 2590
+      },
+      {
+        "detail": "actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14",
+        "line": 575,
+        "tick": 2596
+      },
+      {
+        "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+        "line": 576,
+        "tick": 2596
+      },
+      {
+        "detail": "actor=Player drink=40 delta=18 outcome=Busted intoxication=118/14",
+        "line": 669,
+        "tick": 2601
+      },
+      {
+        "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+        "line": 670,
+        "tick": 2601
+      }
+    ],
+    "trace_evidence_header_bar_round": "(560-entry reference trace hash be9a6e1aeb039f74)",
+    "trace_level_runtime": [
+      {
+        "data": {
+          "seq": 10,
+          "state": "Start"
+        },
+        "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+        "name": "level_runtime",
+        "record_line": 140,
+        "tick": 2571,
+        "type": "event"
+      }
+    ]
+  },
+  "schema": "fix08-agent52-rule-provenance/1"
+}

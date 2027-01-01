@@ -1,0 +1,26 @@
+{
+  "all_other_lines_byte_identical": true,
+  "differing_fields_on_line_1": [
+    "evidence"
+  ],
+  "differing_line_numbers": [
+    1
+  ],
+  "post": {
+    "bytes": 99258,
+    "commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+    "lines": 733,
+    "path": "C:\\dgps4-a52\\work\\fix08_a52\\runs\\run1\\trace.jsonl",
+    "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+  },
+  "post_evidence_literal": "(560-entry reference trace hash be9a6e1aeb039f74)",
+  "prefix": {
+    "bytes": 99258,
+    "commit": "a520f1f10b4615923f5560f90e2937974afea171",
+    "lines": 733,
+    "path": "C:\\dgps4-a52\\work\\fix08_a52\\prefix_runs\\r1\\trace.jsonl",
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  },
+  "prefix_evidence_literal": "(559-entry reference trace hash be9a6e1aeb039f74)",
+  "schema": "fix08-agent52-trace-prefix-vs-post/1"
+}

@@ -1,0 +1,253 @@
+{
+  "agent31": {
+    "checks": [
+      {
+        "id": "runs_completed",
+        "ok": true
+      },
+      {
+        "id": "determinism",
+        "ok": true
+      },
+      {
+        "id": "acceptance_all_runs",
+        "ok": true
+      }
+    ],
+    "committed_checks": [
+      {
+        "id": "runs_completed",
+        "ok": true
+      },
+      {
+        "id": "determinism",
+        "ok": true
+      },
+      {
+        "id": "acceptance_all_runs",
+        "ok": true
+      }
+    ],
+    "committed_golden_check": null,
+    "committed_pass": true,
+    "committed_runs": [
+      "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+      "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+    ],
+    "determinism": true,
+    "fresh_pass": true,
+    "golden_check": null,
+    "runs_requested": 2,
+    "trace_sha": [
+      "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+      "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+    ]
+  },
+  "agent35": {
+    "committed_gap_ids": [
+      "eventscript_vm_not_linked",
+      "post_title_stages_have_no_input_records",
+      "hand_authored_stage_transitions",
+      "growth_transition_inputs",
+      "save_format_p73_host_payload",
+      "audio_cue_semantics_scope",
+      "original_golden_gate_status",
+      "docs_honesty_keywords"
+    ],
+    "committed_hard": {
+      "deliverables.cmake_wired": null,
+      "deliverables.docs_parity_playthrough": null,
+      "deliverables.reference_trace_and_golden": null,
+      "deliverables.runner_source": null,
+      "deliverables.task_report": null,
+      "recovered.module_linkage": null,
+      "recovered.no_cleanroom_or_placeholder_code": null,
+      "recovered.p86_scoring_conformance": null,
+      "run.binary_present": null,
+      "run.deterministic": null,
+      "trace.audio_cues_resolve": null,
+      "trace.audio_projection_matches_table": null,
+      "trace.av_cue_table_regenerates": null,
+      "trace.canonical": null,
+      "trace.cue_types": null,
+      "trace.header_and_summary": null,
+      "trace.p14_schema_valid": null,
+      "trace.save_load_digest_pairs": null,
+      "trace.screen_coverage": null,
+      "trace.video_assets_resolve": null
+    },
+    "committed_hard_flat": {
+      "deliverables.cmake_wired": true,
+      "deliverables.docs_parity_playthrough": true,
+      "deliverables.reference_trace_and_golden": true,
+      "deliverables.runner_source": true,
+      "deliverables.task_report": true,
+      "recovered.module_linkage": true,
+      "recovered.no_cleanroom_or_placeholder_code": true,
+      "recovered.p86_scoring_conformance": true,
+      "run.binary_present": true,
+      "run.deterministic": true,
+      "trace.audio_cues_resolve": true,
+      "trace.audio_projection_matches_table": true,
+      "trace.av_cue_table_regenerates": true,
+      "trace.canonical": true,
+      "trace.cue_types": true,
+      "trace.header_and_summary": true,
+      "trace.p14_schema_valid": true,
+      "trace.save_load_digest_pairs": true,
+      "trace.screen_coverage": true,
+      "trace.video_assets_resolve": true
+    },
+    "committed_trace_sha": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+    "committed_verdict": "PASS",
+    "docs_keywords_missing_committed": {},
+    "docs_keywords_missing_fresh": {},
+    "fresh_gap_ids": [
+      "eventscript_vm_not_linked",
+      "post_title_stages_have_no_input_records",
+      "hand_authored_stage_transitions",
+      "growth_transition_inputs",
+      "save_format_p73_host_payload",
+      "audio_cue_semantics_scope",
+      "original_golden_gate_status",
+      "docs_honesty_keywords"
+    ],
+    "fresh_hard": {
+      "deliverables.cmake_wired": null,
+      "deliverables.docs_parity_playthrough": null,
+      "deliverables.reference_trace_and_golden": null,
+      "deliverables.runner_source": null,
+      "deliverables.task_report": null,
+      "recovered.module_linkage": null,
+      "recovered.no_cleanroom_or_placeholder_code": null,
+      "recovered.p86_scoring_conformance": null,
+      "run.binary_present": null,
+      "run.deterministic": null,
+      "trace.audio_cues_resolve": null,
+      "trace.audio_projection_matches_table": null,
+      "trace.av_cue_table_regenerates": null,
+      "trace.canonical": null,
+      "trace.cue_types": null,
+      "trace.header_and_summary": null,
+      "trace.p14_schema_valid": null,
+      "trace.save_load_digest_pairs": null,
+      "trace.screen_coverage": null,
+      "trace.video_assets_resolve": null
+    },
+    "fresh_hard_flat": {
+      "deliverables.cmake_wired": true,
+      "deliverables.docs_parity_playthrough": true,
+      "deliverables.reference_trace_and_golden": true,
+      "deliverables.runner_source": true,
+      "deliverables.task_report": true,
+      "recovered.module_linkage": true,
+      "recovered.no_cleanroom_or_placeholder_code": true,
+      "recovered.p86_scoring_conformance": true,
+      "run.binary_present": true,
+      "run.deterministic": true,
+      "trace.audio_cues_resolve": true,
+      "trace.audio_projection_matches_table": true,
+      "trace.av_cue_table_regenerates": true,
+      "trace.canonical": true,
+      "trace.cue_types": true,
+      "trace.header_and_summary": true,
+      "trace.p14_schema_valid": true,
+      "trace.save_load_digest_pairs": true,
+      "trace.screen_coverage": true,
+      "trace.video_assets_resolve": true
+    },
+    "fresh_trace_sha": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+    "fresh_verdict": "PASS",
+    "hard_checks_equal": true
+  },
+  "agent47": {
+    "checks_passed": 79,
+    "checks_total": 79,
+    "committed_sha": "7be1eee48e1c926229e6f2ab1815a50744379e7209cd9dfcfff1984b94256fe8",
+    "failures": [],
+    "fresh_json_equals_committed_bytes": true,
+    "fresh_ok": true,
+    "fresh_sha": "7be1eee48e1c926229e6f2ab1815a50744379e7209cd9dfcfff1984b94256fe8"
+  },
+  "agent47_historical": {
+    "checks_passed": 78,
+    "failures": [
+      {
+        "detail": "expected 'f142f4eacaa64e57', got 'be9a6e1aeb039f74'",
+        "id": "session.trace_hash",
+        "ok": false
+      }
+    ],
+    "ok": false
+  },
+  "agent9": {
+    "committed_checks": {
+      "audio_provenance": true,
+      "boot_prefix": true,
+      "determinism": true,
+      "linkage": true,
+      "p14_schema": true,
+      "p20_profile": true,
+      "p20_trace_tool": true,
+      "save_load": true,
+      "ui_provenance": true,
+      "video_provenance": true
+    },
+    "committed_gaps": [],
+    "committed_pass": true,
+    "committed_runs": [
+      {
+        "exit_code": null,
+        "trace_sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      },
+      {
+        "exit_code": null,
+        "trace_sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      }
+    ],
+    "fresh_checks": {
+      "audio_provenance": true,
+      "boot_prefix": true,
+      "determinism": true,
+      "linkage": true,
+      "p14_schema": true,
+      "p20_profile": true,
+      "p20_trace_tool": true,
+      "save_load": true,
+      "ui_provenance": true,
+      "video_provenance": true
+    },
+    "fresh_gaps": [],
+    "fresh_pass": true,
+    "fresh_pass_map": {
+      "audio_provenance": true,
+      "boot_prefix": true,
+      "determinism": true,
+      "linkage": true,
+      "p14_schema": true,
+      "p20_profile": true,
+      "p20_trace_tool": true,
+      "save_load": true,
+      "ui_provenance": true,
+      "video_provenance": true
+    },
+    "fresh_runs": [
+      {
+        "exit_code": null,
+        "trace_sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      },
+      {
+        "exit_code": null,
+        "trace_sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      }
+    ]
+  },
+  "ref_flow": {
+    "byte_equal": true,
+    "committed_sha": "46255f282c1d1b902b1c3ad0297b6804893348d1d6fad82305198cf1334325fa",
+    "fresh_sha": "46255f282c1d1b902b1c3ad0297b6804893348d1d6fad82305198cf1334325fa",
+    "trace_bytes": 137275,
+    "trace_sha": "88de08c891eb17ae92433a2f68ffcb93a7a9508dea319c923cab2821c238a694"
+  },
+  "schema": "fix08-agent52-fresh-tool-compare/1"
+}

@@ -1,0 +1,39 @@
+{
+  "files": {
+    "fresh_tool_compare.json": {
+      "bytes": 8134,
+      "sha256": "b2bd18c3c21f97b8336c2725699b60183a3cfd8c200bd8898eb43c981e069300"
+    },
+    "negative_controls.json": {
+      "bytes": 7073,
+      "sha256": "7c3f50ce2571bc9417b82caf7cabfe57f2c1af405642e4f1dbfdd34bc62f0a11"
+    },
+    "rule_provenance.json": {
+      "bytes": 11904,
+      "sha256": "ec620ce4864e284afa1677f05f9d8885bfc656b20be5716a785be9d7443bb3b5"
+    },
+    "save_crosscheck_original_vs_port.json": {
+      "bytes": 11678,
+      "sha256": "e119697d978a3840acef037ec812839b30c6870f51901cf8b4a65ab3e9ece14c"
+    },
+    "stale_pin_scan.json": {
+      "bytes": 9067,
+      "sha256": "3da069b4b38d064f8c5bd9c10b8475384334004953484c9070f8c878799b5115"
+    },
+    "tests_and_build.json": {
+      "bytes": 4695,
+      "sha256": "ded566b1dafbc66d6b8a7860523866765cf563d53b8858b320b621d01c481e3e"
+    },
+    "trace_prefix_vs_post.json": {
+      "bytes": 891,
+      "sha256": "7da432018f830a10e3adf2c69b446d7b34fafe7f0e8402ad018595666c6e4fcd"
+    },
+    "verify_summary.json": {
+      "bytes": 10771,
+      "sha256": "c577c9457e98acd9167516317bbc2b09b683b50497bb49e8ae82c097b09510ea"
+    }
+  },
+  "head": "b956bab1ec962d6a9812c77233629d853534f8df",
+  "owner_commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+  "schema": "fix08-agent52-evidence-index/1"
+}

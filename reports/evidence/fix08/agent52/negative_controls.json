@@ -1,0 +1,150 @@
+{
+  "cases": {
+    "av_cue_table_check": {
+      "argv": [
+        "--check"
+      ],
+      "last_lines": [
+        "OK C:\\dgps4-a52\\repo\\analysis\\parity\\p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213"
+      ],
+      "passed": true,
+      "rc": 0
+    },
+    "golden_regen": {
+      "argv": [
+        "golden",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "--label",
+        "p20.full_playthrough",
+        "--out-golden",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\regen_golden_fresh.json"
+      ],
+      "last_lines": [
+        "GOLDEN label=p20.full_playthrough sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733 path=regen_golden_fresh.json"
+      ],
+      "passed": true,
+      "rc": 0
+    },
+    "old_committed_trace_validate": {
+      "argv": [
+        "validate",
+        "--trace",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\old_trace_a520f1f1.jsonl"
+      ],
+      "last_lines": [
+        "PASS trace=old_trace_a520f1f1.jsonl sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 bytes=99102 records=732 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load"
+      ],
+      "passed": true,
+      "rc": 0
+    },
+    "old_committed_trace_vs_new_golden": {
+      "argv": [
+        "check-golden",
+        "--trace",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\old_trace_a520f1f1.jsonl",
+        "--golden",
+        "analysis/parity/p20_trace_golden.json"
+      ],
+      "last_lines": [
+        "FAIL golden=p20.full_playthrough trace_sha256=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 bytes=99102 records=732",
+        "  ERROR trace_sha256: golden='a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7' actual='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8'",
+        "  ERROR trace_bytes: golden=99258 actual=99102",
+        "  ERROR records: golden=733 actual=732",
+        "  ERROR record_counts: golden={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+        "  ERROR cues: golden={'audio': 14, 'event': 558, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 557, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+        "  ERROR save_load: digest/matches differ from golden"
+      ],
+      "passed": false,
+      "rc": 1
+    },
+    "old_golden_vs_new_trace": {
+      "argv": [
+        "check-golden",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "--golden",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\old_golden_a520f1f1.json"
+      ],
+      "last_lines": [
+        "FAIL golden=p20.full_playthrough trace_sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733",
+        "  ERROR trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7'",
+        "  ERROR trace_bytes: golden=99102 actual=99258",
+        "  ERROR records: golden=732 actual=733",
+        "  ERROR record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+        "  ERROR cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+        "  ERROR save_load: digest/matches differ from golden"
+      ],
+      "passed": false,
+      "rc": 1
+    },
+    "run_parity_validate": {
+      "argv": [
+        "validate",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl"
+      ],
+      "last_lines": [
+        "VALID trace=analysis/parity/p20_full_playthrough.trace.jsonl records=733 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      ],
+      "passed": true,
+      "rc": 0
+    },
+    "tampered_golden_check": {
+      "argv": [
+        "check-golden",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "--golden",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\tampered_golden.json"
+      ],
+      "last_lines": [
+        "FAIL golden=p20.full_playthrough trace_sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733",
+        "  ERROR trace_sha256: golden='0000000000000000000000000000000000000000000000000000000000000000' actual='a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7'"
+      ],
+      "passed": false,
+      "rc": 1
+    },
+    "tampered_golden_records_check": {
+      "argv": [
+        "check-golden",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "--golden",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\tampered_golden_records.json"
+      ],
+      "last_lines": [
+        "FAIL golden=p20.full_playthrough trace_sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733",
+        "  ERROR records: golden=732 actual=733"
+      ],
+      "passed": false,
+      "rc": 1
+    },
+    "tampered_summary_validate": {
+      "argv": [
+        "validate",
+        "--trace",
+        "C:\\dgps4-a52\\work\\fix08_a52\\tmp\\tampered_summary.jsonl"
+      ],
+      "last_lines": [
+        "FAIL trace=tampered_summary.jsonl sha256=5b412673aca2017efde530616af551f2f2bc920433133886a9803480a7a9c80c bytes=99260 records=0 source= scenario= covered=-",
+        "  ERROR tampered_summary.jsonl: invalid trace: record 732: field 'result' must be one of ['ok', 'error', 'quit', 'timeout']"
+      ],
+      "passed": false,
+      "rc": 1
+    }
+  },
+  "committed_golden_sha256": "a77d93eb0348f3297f04177222e39ba00cfb1644aaeb1d976c692dc78916c9d0",
+  "golden_regen_byte_equal_committed": true,
+  "golden_regen_bytes": 2595,
+  "golden_regen_sha256": "a77d93eb0348f3297f04177222e39ba00cfb1644aaeb1d976c692dc78916c9d0",
+  "input_tamper": {
+    "old_golden_a520f1f1": "golden committed at a520f1f1 (732 rec, trace 8b579471...)",
+    "old_trace_a520f1f1": "trace committed at a520f1f1 (99102 B 8b579471...)",
+    "regen": "regenerated golden with --label p20.full_playthrough must equal committed",
+    "tampered_golden": "p20_trace_golden.json trace_sha256 replaced with zeros",
+    "tampered_golden_records": "p20_trace_golden.json records 733->732",
+    "tampered_summary": "summary.json sha256 field replaced with zeros (tampered copy in work tmp)"
+  },
+  "schema": "fix08-agent52-negative-controls/1"
+}

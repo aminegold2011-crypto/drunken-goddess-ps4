@@ -1,0 +1,311 @@
+{
+  "branch": "agent-52/help-fix08",
+  "build": {
+    "binary": {
+      "bytes": 5894406,
+      "sha256": "00c988cd6e582cfb46338b93b1b421c19afb10d3fae2b4bd91ff3aa98b99734d"
+    },
+    "build_dir": "C:\\dgps4-a52\\work\\fix08_a52\\build_cand",
+    "cmake": "cmake version 3.31.6",
+    "cmake_cache": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_CXX_COMPILER": "C:/mingw64/bin/g++.exe",
+      "CMAKE_MAKE_PROGRAM": "C:/ProgramData/chocolatey/bin/ninja.exe",
+      "DG_BUILD_TESTS": "ON"
+    },
+    "compiler": "g++ (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0",
+    "ninja": "1.13.2",
+    "note": "independent build; binary differs from owner build only by build path/embedding (same source, same compiler 14.2.0)",
+    "owner_reported_binary_sha256": "1df32cbfd265057598a2744bd9e4b0fa05c74be4cefcbd7bb75a256725325a89"
+  },
+  "committed_artifacts": {
+    "analysis/parity/p20_agent21_reference_flow_evidence.json": {
+      "owner_tree": {
+        "bytes": 7959,
+        "sha256": "46255f282c1d1b902b1c3ad0297b6804893348d1d6fad82305198cf1334325fa"
+      },
+      "worktree": {
+        "bytes": 7959,
+        "sha256": "46255f282c1d1b902b1c3ad0297b6804893348d1d6fad82305198cf1334325fa"
+      },
+      "worktree_equals_owner": true
+    },
+    "analysis/parity/p20_agent31_full_run_acceptance.json": {
+      "owner_tree": {
+        "bytes": 10041,
+        "sha256": "a32d00bd930312fce5015f84e91f50ca6f5174c4ee4c10619b8343de47c8f4d0"
+      },
+      "worktree": {
+        "bytes": 10041,
+        "sha256": "a32d00bd930312fce5015f84e91f50ca6f5174c4ee4c10619b8343de47c8f4d0"
+      },
+      "worktree_equals_owner": true
+    },
+    "analysis/parity/p20_agent35_acceptance_audit.json": {
+      "owner_tree": {
+        "bytes": 38733,
+        "sha256": "bcdfb87f2771f60251ff51dfbf4fce351d8bbdaac3e8a3ff701f30451121cee8"
+      },
+      "worktree": {
+        "bytes": 38733,
+        "sha256": "bcdfb87f2771f60251ff51dfbf4fce351d8bbdaac3e8a3ff701f30451121cee8"
+      },
+      "worktree_equals_owner": true
+    },
+    "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json": {
+      "owner_tree": {
+        "bytes": 10294,
+        "sha256": "7be1eee48e1c926229e6f2ab1815a50744379e7209cd9dfcfff1984b94256fe8"
+      },
+      "worktree": {
+        "bytes": 10294,
+        "sha256": "7be1eee48e1c926229e6f2ab1815a50744379e7209cd9dfcfff1984b94256fe8"
+      },
+      "worktree_equals_owner": true
+    },
+    "analysis/parity/p20_agent9_host_integration.json": {
+      "owner_tree": {
+        "bytes": 27206,
+        "sha256": "2c84da2cb9a18668f5dc6750bba2f58cf6b8bd6d931fab9ebc4dc7bebc15dc3f"
+      },
+      "worktree": {
+        "bytes": 27206,
+        "sha256": "2c84da2cb9a18668f5dc6750bba2f58cf6b8bd6d931fab9ebc4dc7bebc15dc3f"
+      },
+      "worktree_equals_owner": true
+    },
+    "analysis/parity/p20_full_playthrough.trace.jsonl": {
+      "owner_tree": {
+        "bytes": 99258,
+        "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      },
+      "worktree": {
+        "bytes": 99258,
+        "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      },
+      "worktree_equals_owner": true
+    },
+    "analysis/parity/p20_trace_golden.json": {
+      "owner_tree": {
+        "bytes": 2595,
+        "sha256": "a77d93eb0348f3297f04177222e39ba00cfb1644aaeb1d976c692dc78916c9d0"
+      },
+      "worktree": {
+        "bytes": 2595,
+        "sha256": "a77d93eb0348f3297f04177222e39ba00cfb1644aaeb1d976c692dc78916c9d0"
+      },
+      "worktree_equals_owner": true
+    },
+    "docs/parity_playthrough.md": {
+      "owner_tree": {
+        "bytes": 24873,
+        "sha256": "eb68887644adaafe5c976581fee7f90e5117604e9a55bf12d10161b74e598b19"
+      },
+      "worktree": {
+        "bytes": 24873,
+        "sha256": "eb68887644adaafe5c976581fee7f90e5117604e9a55bf12d10161b74e598b19"
+      },
+      "worktree_equals_owner": true
+    },
+    "reports/tasks/fix08.md": {
+      "owner_tree": {
+        "bytes": 17877,
+        "sha256": "15553cfc6c308d7fa60859e4a7e8b5ec8440d6388e19be72e06649556bde86a0"
+      },
+      "worktree": {
+        "bytes": 17877,
+        "sha256": "15553cfc6c308d7fa60859e4a7e8b5ec8440d6388e19be72e06649556bde86a0"
+      },
+      "worktree_equals_owner": true
+    },
+    "src/playthrough/playthrough.cpp": {
+      "owner_tree": {
+        "bytes": 68622,
+        "sha256": "1d20ae2602e73c5f4d6801fed1c2989fb3668bb4ba731ce715fe53a4c9b8b21d"
+      },
+      "worktree": {
+        "bytes": 68622,
+        "sha256": "1d20ae2602e73c5f4d6801fed1c2989fb3668bb4ba731ce715fe53a4c9b8b21d"
+      },
+      "worktree_equals_owner": true
+    },
+    "tests/parity/test_p20_agent21_reference_flow.py": {
+      "owner_tree": {
+        "bytes": 24921,
+        "sha256": "616c64d0a2d55d1afadaa9513bc005644c58319b5ea08adde389a0298368002a"
+      },
+      "worktree": {
+        "bytes": 24921,
+        "sha256": "616c64d0a2d55d1afadaa9513bc005644c58319b5ea08adde389a0298368002a"
+      },
+      "worktree_equals_owner": true
+    },
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py": {
+      "owner_tree": {
+        "bytes": 11993,
+        "sha256": "b67f16c12857a6d12e26ad706d2b816c4fa6d07638465db5b9fc9d420f8429a4"
+      },
+      "worktree": {
+        "bytes": 11993,
+        "sha256": "b67f16c12857a6d12e26ad706d2b816c4fa6d07638465db5b9fc9d420f8429a4"
+      },
+      "worktree_equals_owner": true
+    },
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py": {
+      "owner_tree": {
+        "bytes": 59567,
+        "sha256": "aa475565a9b4d5e7fe04878943c1feff3b083e3a19fa2990b276b097c5646b7b"
+      },
+      "worktree": {
+        "bytes": 59567,
+        "sha256": "aa475565a9b4d5e7fe04878943c1feff3b083e3a19fa2990b276b097c5646b7b"
+      },
+      "worktree_equals_owner": true
+    },
+    "tools/parity/p20_agent47_scoring_flow_audit.py": {
+      "owner_tree": {
+        "bytes": 22003,
+        "sha256": "3a8d0f893b7b1dbf000caf92134c4332c1444eb6cabdc3932d0514687f083e87"
+      },
+      "worktree": {
+        "bytes": 22003,
+        "sha256": "3a8d0f893b7b1dbf000caf92134c4332c1444eb6cabdc3932d0514687f083e87"
+      },
+      "worktree_equals_owner": true
+    }
+  },
+  "head_merge_commit": "b956bab1ec962d6a9812c77233629d853534f8df",
+  "owner_commit": "e536140f0f374fe19f4474d7304c5b0f39e1421d",
+  "owner_files_diff_in_merge": [],
+  "owner_files_unchanged_in_merge": true,
+  "owner_parent_candidate_base": "a520f1f10b4615923f5560f90e2937974afea171",
+  "owner_parent_matches_base": true,
+  "owner_touched_files": [
+    "analysis/parity/p20_agent21_reference_flow_evidence.json",
+    "analysis/parity/p20_agent31_full_run_acceptance.json",
+    "analysis/parity/p20_agent35_acceptance_audit.json",
+    "analysis/parity/p20_agent47_p86_scoring_flow_evidence.json",
+    "analysis/parity/p20_agent9_host_integration.json",
+    "analysis/parity/p20_full_playthrough.trace.jsonl",
+    "analysis/parity/p20_trace_golden.json",
+    "docs/parity_playthrough.md",
+    "reports/tasks/fix08.md",
+    "src/playthrough/playthrough.cpp",
+    "tests/parity/test_p20_agent21_reference_flow.py",
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py",
+    "tools/parity/p20_agent21_reference_flow/run_reference_flow.py",
+    "tools/parity/p20_agent47_scoring_flow_audit.py"
+  ],
+  "post_fix_runs": {
+    "run1": {
+      "GameData": {
+        "bytes": 4623,
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "SystemData": {
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      },
+      "settings": {
+        "bytes": 464,
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      },
+      "summary": {
+        "bytes": 2189,
+        "sha256": "9ee9fe4c372fcb75f07f5e0a75cf3ba15d840644aaa745e033c64c7e53e3d8f0"
+      },
+      "trace": {
+        "bytes": 99258,
+        "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      }
+    },
+    "run2": {
+      "GameData": {
+        "bytes": 4623,
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "SystemData": {
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      },
+      "settings": {
+        "bytes": 464,
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      },
+      "summary": {
+        "bytes": 2189,
+        "sha256": "9ee9fe4c372fcb75f07f5e0a75cf3ba15d840644aaa745e033c64c7e53e3d8f0"
+      },
+      "trace": {
+        "bytes": 99258,
+        "sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      }
+    }
+  },
+  "post_run1_equals_committed_artifacts": {
+    "trace_equals_committed_trace": true
+  },
+  "post_run1_equals_run2_byte_identical": {
+    "GameData": true,
+    "SystemData": true,
+    "settings": true,
+    "summary": true,
+    "trace": true
+  },
+  "prefix_candidate_runs_before_owner_fix": {
+    "r1": {
+      "GameData": {
+        "bytes": 4623,
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "SystemData": {
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      },
+      "settings": {
+        "bytes": 464,
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      },
+      "summary": {
+        "bytes": 2189,
+        "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+      },
+      "trace": {
+        "bytes": 99258,
+        "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+      }
+    },
+    "r2": {
+      "GameData": {
+        "bytes": 4623,
+        "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+      },
+      "SystemData": {
+        "bytes": 1869,
+        "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+      },
+      "settings": {
+        "bytes": 464,
+        "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+      },
+      "summary": {
+        "bytes": 2189,
+        "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+      },
+      "trace": {
+        "bytes": 99258,
+        "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+      }
+    }
+  },
+  "schema": "fix08-agent52-verify-summary/1",
+  "summary_post_vs_prefix": {
+    "diff_fields_only_sha256": true,
+    "post_body_records": 731,
+    "post_records": 733,
+    "post_sha256": "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+    "prefix_body_records": 731,
+    "prefix_records": 733,
+    "prefix_sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+  }
+}

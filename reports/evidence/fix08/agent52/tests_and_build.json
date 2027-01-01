@@ -1,0 +1,142 @@
+{
+  "ctest": {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "work\\fix08_a52\\build_cand",
+      "-j",
+      "4",
+      "--output-on-failure"
+    ],
+    "rc": 0,
+    "summary_lines": [
+      "100% tests passed, 0 tests failed out of 198",
+      "Total Test time (real) =  22.22 sec"
+    ]
+  },
+  "original_probes": {
+    "p16_agent28_search_provenance_probe": {
+      "argv": [
+        "python",
+        "tools/rev/p16_agent28_search_provenance_probe.py",
+        "--check"
+      ],
+      "rc": 0,
+      "tail": [
+        "exe size=151393064 sha256=9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 image_base=0x140000000",
+        "checks 81/81 passed; failed=0"
+      ]
+    },
+    "p16_agent32_fam_exe_probe": {
+      "argv": [
+        "python",
+        "tools/rev/p16_agent32_fam_exe_probe.py",
+        "--check"
+      ],
+      "rc": 0,
+      "tail": [
+        "p16_agent32_fam_exe_probe: alcohol_max=238 cost_scaler=234 weight_scaling=150 compare_op64=104 compare_op32=104 combine_categories=37 total=867",
+        "vectors_sha256=10c987b2d1961a9d58d17574fe7423117aa5e08c7a45fd93b19cdf4f7231220a",
+        "CHECK OK"
+      ]
+    },
+    "p16_agent39_level_data_probe": {
+      "argv": [
+        "python",
+        "tools/rev/p16_agent39_level_data_probe.py",
+        "--check"
+      ],
+      "rc": 0,
+      "tail": [
+        "p16 agent-39 probe: OK 122/122 checks; evidence matches C:\\dgps4-a52\\repo\\analysis\\gameplay\\p16_agent39_level_data_evidence.json"
+      ]
+    },
+    "p87_agent11_level_cost_probe": {
+      "argv": [
+        "python",
+        "tools/rev/p87_agent11_level_cost_probe.py",
+        "--check"
+      ],
+      "rc": 0,
+      "tail": [
+        "p87_agent11_level_cost_probe: functions=13 instructions=553 getrerollcost_e8_callers=1 getrerollcost_e9_tail_jumpers=0 getrerollcost_abs64_refs=0 wrapper_abs64_refs=2 checks=16 sha256=f3ef6b23069efd1981d4098d35e6107988cb263f96f24b434c9f84f188232572 bytes=101826",
+        "CHECK OK"
+      ]
+    }
+  },
+  "schema": "fix08-agent52-tests-and-build/1",
+  "trace_tool": {
+    "check_golden": {
+      "argv": [
+        "python",
+        "tools/parity/p20_trace_tool.py",
+        "check-golden",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl",
+        "--golden",
+        "analysis/parity/p20_trace_golden.json"
+      ],
+      "output_tail": "PASS golden=p20.full_playthrough trace_sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733",
+      "rc": 0
+    },
+    "determinism": {
+      "argv": [
+        "python",
+        "tools/parity/p20_trace_tool.py",
+        "determinism",
+        "--trace",
+        "work/fix08_a52/runs/run1/trace.jsonl",
+        "--trace",
+        "work/fix08_a52/runs/run2/trace.jsonl",
+        "--json"
+      ],
+      "identical": true,
+      "pass": true,
+      "rc": 0,
+      "sha256": [
+        "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7",
+        "a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7"
+      ]
+    },
+    "validate": {
+      "argv": [
+        "python",
+        "tools/parity/p20_trace_tool.py",
+        "validate",
+        "--trace",
+        "analysis/parity/p20_full_playthrough.trace.jsonl"
+      ],
+      "output_tail": "PASS trace=analysis/parity/p20_full_playthrough.trace.jsonl sha256=a130a3f0c0fc4808fce40bdb2459d793ad864b0833b1e1715c91400a20a791b7 bytes=99258 records=733 source=port scenario=p20.full_playthrough covered=boot,title,menu,bar_round,search,result,pause,settings,save,load",
+      "rc": 0
+    }
+  },
+  "unittest_p20": {
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests\\parity",
+      "-p",
+      "test_p20*.py",
+      "-v"
+    ],
+    "env": {
+      "DG_P20_21_BUILD_DIR": "C:\\dgps4-a52\\work\\fix08_a52\\build_cand"
+    },
+    "note": "without DG_P20_21_BUILD_DIR the reference-flow integration test looks for repo build\\bin\\dg_boot_harness_cli and errors in this clean worktree; with the independent build dir all 150 tests pass (1 live-harness test skipped by design).",
+    "rc": 0,
+    "skip_lines": [
+      "test_boot_harness_replay_is_deterministic_but_not_full_p20 (test_p20_agent31_acceptance.RealHarnessIntegrationTests.test_boot_harness_replay_is_deterministic_but_not_full_p20) ... skipped 'set DG_P20_RUN_ACCEPTANCE_LIVE=1 to run the live harness check'"
+    ],
+    "tail": [
+      "test_record_validation_errors (test_p20_trace_tool.RecordTests.test_record_validation_errors) ... ok",
+      "----------------------------------------------------------------------",
+      "Ran 150 tests in 9.872s",
+      "OK (skipped=1)"
+    ]
+  }
+}

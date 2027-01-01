@@ -1,0 +1,436 @@
+{
+  "by_category": {
+    "docs_labeled_historical": 1,
+    "fix08_owner_report_old_pins_as_history": 4,
+    "historical_audit_or_split_doc": 4,
+    "historical_or_rejection_vector_in_tool_test": 14,
+    "historical_report_or_pre_p86_artifact": 44,
+    "synced_memory_snapshot_historical_status": 4
+  },
+  "head": "b956bab1",
+  "note": "scans old p20 pin hex strings across repo text files; excludes reports/evidence/fix08/agent52 (this evidence set); historical reports/artifacts and labeled-historical/rejection-vector references are retained as history",
+  "occurrences": {
+    "agent-kit/files/memory/ACTIVE_TASK.md": {
+      "category": "synced_memory_snapshot_historical_status",
+      "count": 2,
+      "lines": [
+        {
+          "line": 56,
+          "pin": "8b579471"
+        },
+        {
+          "line": 65,
+          "pin": "8b579471"
+        }
+      ],
+      "lines_total": 2
+    },
+    "agent-kit/files/memory/projects/DrunkenGoddess-PS4/status.md": {
+      "category": "synced_memory_snapshot_historical_status",
+      "count": 2,
+      "lines": [
+        {
+          "line": 34,
+          "pin": "8b579471"
+        },
+        {
+          "line": 44,
+          "pin": "8b579471"
+        }
+      ],
+      "lines_total": 2
+    },
+    "analysis/parity/p20_agent9_trace_pre_p86.jsonl": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 2,
+      "lines": [
+        {
+          "line": 1,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 730,
+          "pin": "18ab3286"
+        }
+      ],
+      "lines_total": 2
+    },
+    "docs/parity_playthrough.md": {
+      "category": "docs_labeled_historical",
+      "count": 1,
+      "lines": [
+        {
+          "line": 156,
+          "pin": "f142f4ea"
+        }
+      ],
+      "lines_total": 1
+    },
+    "docs/ps4/ORIGINAL_VS_PORT_PARITY_AUDIT.md": {
+      "category": "historical_audit_or_split_doc",
+      "count": 1,
+      "lines": [
+        {
+          "line": 155,
+          "pin": "8b579471"
+        }
+      ],
+      "lines_total": 1
+    },
+    "docs/ps4/P93_P95_BIG_TEAM_SPLIT.md": {
+      "category": "historical_audit_or_split_doc",
+      "count": 3,
+      "lines": [
+        {
+          "line": 29,
+          "pin": "8b579471"
+        },
+        {
+          "line": 63,
+          "pin": "8b579471"
+        },
+        {
+          "line": 112,
+          "pin": "8b579471"
+        }
+      ],
+      "lines_total": 3
+    },
+    "reports/evidence/p93/agent13/closure_a44.json": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 3,
+      "lines": [
+        {
+          "line": 10,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 86,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 87,
+          "pin": "18ab3286"
+        }
+      ],
+      "lines_total": 3
+    },
+    "reports/helpers/p20-agent-21.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 2,
+      "lines": [
+        {
+          "line": 108,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 296,
+          "pin": "18ab3286"
+        }
+      ],
+      "lines_total": 2
+    },
+    "reports/helpers/p20-agent-35.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 4,
+      "lines": [
+        {
+          "line": 89,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 89,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 252,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 278,
+          "pin": "9b591e95"
+        }
+      ],
+      "lines_total": 4
+    },
+    "reports/helpers/p20-agent-47.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 6,
+      "lines": [
+        {
+          "line": 71,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 71,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 71,
+          "pin": "2107e5fb"
+        },
+        {
+          "line": 97,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 116,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 154,
+          "pin": "9b591e95"
+        }
+      ],
+      "lines_total": 6
+    },
+    "reports/helpers/p91-agent-15.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 4,
+      "lines": [
+        {
+          "line": 20,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 55,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 158,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 206,
+          "pin": "18ab3286"
+        }
+      ],
+      "lines_total": 4
+    },
+    "reports/helpers/p95-agent-1.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 3,
+      "lines": [
+        {
+          "line": 110,
+          "pin": "8b579471"
+        },
+        {
+          "line": 111,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 328,
+          "pin": "8b579471"
+        }
+      ],
+      "lines_total": 3
+    },
+    "reports/tasks/fix08.md": {
+      "category": "fix08_owner_report_old_pins_as_history",
+      "count": 4,
+      "lines": [
+        {
+          "line": 8,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 9,
+          "pin": "7a3a1ba2"
+        },
+        {
+          "line": 47,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 96,
+          "pin": "9b591e95"
+        }
+      ],
+      "lines_total": 4
+    },
+    "reports/tasks/p20.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 18,
+      "lines": [
+        {
+          "line": 12,
+          "pin": "8b579471"
+        },
+        {
+          "line": 15,
+          "pin": "48d78693"
+        },
+        {
+          "line": 40,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 41,
+          "pin": "9e84f08d"
+        },
+        {
+          "line": 42,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 44,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 51,
+          "pin": "7a3a1ba2"
+        },
+        {
+          "line": 90,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 90,
+          "pin": "9e84f08d"
+        },
+        {
+          "line": 108,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 108,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 131,
+          "pin": "8b579471"
+        },
+        {
+          "line": 135,
+          "pin": "8b579471"
+        },
+        {
+          "line": 139,
+          "pin": "8b579471"
+        },
+        {
+          "line": 143,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 148,
+          "pin": "8b579471"
+        },
+        {
+          "line": 161,
+          "pin": "8b579471"
+        },
+        {
+          "line": 166,
+          "pin": "f142f4ea"
+        }
+      ],
+      "lines_total": 18
+    },
+    "reports/tasks/p86.md": {
+      "category": "historical_report_or_pre_p86_artifact",
+      "count": 2,
+      "lines": [
+        {
+          "line": 140,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 140,
+          "pin": "2107e5fb"
+        }
+      ],
+      "lines_total": 2
+    },
+    "tests/gameplay/test_main_game_session_scenario.cpp": {
+      "category": "historical_or_rejection_vector_in_tool_test",
+      "count": 2,
+      "lines": [
+        {
+          "line": 92,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 196,
+          "pin": "9e84f08d"
+        }
+      ],
+      "lines_total": 2
+    },
+    "tests/parity/test_p20_agent47_scoring_flow_audit.py": {
+      "category": "historical_or_rejection_vector_in_tool_test",
+      "count": 3,
+      "lines": [
+        {
+          "line": 159,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 159,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 160,
+          "pin": "f142f4ea"
+        }
+      ],
+      "lines_total": 3
+    },
+    "tools/parity/p20_agent47_scoring_flow_audit.py": {
+      "category": "historical_or_rejection_vector_in_tool_test",
+      "count": 9,
+      "lines": [
+        {
+          "line": 14,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 14,
+          "pin": "2107e5fb"
+        },
+        {
+          "line": 15,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 16,
+          "pin": "9e84f08d"
+        },
+        {
+          "line": 32,
+          "pin": "18ab3286"
+        },
+        {
+          "line": 58,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 58,
+          "pin": "9b591e95"
+        },
+        {
+          "line": 483,
+          "pin": "f142f4ea"
+        },
+        {
+          "line": 483,
+          "pin": "9b591e95"
+        }
+      ],
+      "lines_total": 9
+    }
+  },
+  "pins": [
+    "8b579471",
+    "7a3a1ba2",
+    "f142f4ea",
+    "9b591e95",
+    "18ab3286",
+    "9e84f08d",
+    "2107e5fb",
+    "48d78693"
+  ],
+  "schema": "fix08-agent52-stale-pin-scan/1",
+  "unclassified": []
+}
