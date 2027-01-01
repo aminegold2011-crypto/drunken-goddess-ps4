@@ -2801,6 +2801,76 @@ public:
 // GameOver (G10 Retry / G11 Title)
 // ---------------------------------------------------------------------------
 
+namespace {
+
+// WB_GameOver UMG bytecode "On Retry" (G10) / "On Title" (G11): the handlers
+// live on the WB_GameOver widget itself (analysis/ui/umg_bytecode_lift.json
+// entries 3956 / 4116), not on GA_MainGameState_GameOver. They must therefore
+// work both in GameOverState and when WB_Ending_Kari creates and shows
+// WB_GameOver directly in Ending_01/Ending_02 (fix12 F7 removed the legacy
+// T28 transition into GameOverState).
+EventResult handle_wb_gameover_navigation(StateMachine& sm, SessionContext& ctx,
+                                          std::string_view trace_state,
+                                          const Event& event) {
+    const bool retry = event.type == session_events::kGameOverRetry;
+    const bool title = event.type == session_events::kGameOverTitle;
+    if (!retry && !title) {
+        return EventResult::PassThrough;
+    }
+    const scoring::ResultScreenLayout layout =
+        scoring::result_screen_layout(ctx.challenge_choice_only);
+    if (ctx.presentation) {
+        ctx.presentation->start_camera_fade(layout.fade_out_delay_seconds);
+    }
+    if (retry) {
+        // WB_GameOver On Retry: fade + 0.6s Delay -> ResetProgressForNewGame ->
+        // AsyncSaveData -> GetRetryOpenLevelOptions -> OpenLevelBySoftObjectPtr.
+        ctx.record("gameover_retry", trace_state, sm.tick_index(),
+                   "On Retry WB_Choise right button fade_out_delay=" +
+                       std::to_string(layout.fade_out_delay_seconds));
+        ctx.progress->reset_progress_for_new_game();
+        ctx.record("reset_progress_for_new_game", trace_state, sm.tick_index(),
+                   "K[40] @1252 lp=" + std::to_string(ctx.progress->get_lp()));
+        ctx.progress->async_save_data();
+        ctx.record("async_save_data", trace_state, sm.tick_index(),
+                   "K[42] @1324 AsyncSaveData");
+        // K[44] Not_PreBool(bChallengeChoiceOnly) -> K[45] set bStartNewGame.
+        const bool start_new_game = !ctx.challenge_choice_only;
+        ctx.progress->set_b_start_new_game(start_new_game);
+        ctx.record("set_b_start_new_game", trace_state, sm.tick_index(),
+                   "value=" + bool_text(start_new_game) +
+                       " K[44]-K[45] Not_PreBool(bChallengeChoiceOnly)");
+        std::string options;
+        if (ctx.policies.retry_open_level_options) {
+            options = ctx.policies.retry_open_level_options(ctx);
+        }
+        ctx.record("transition", trace_state, sm.tick_index(),
+                   "to=LV_Sandbox_MainGame G10 options=" +
+                       (options.empty() ? std::string("<empty>") : options));
+        if (ctx.navigation) {
+            ctx.navigation->open_level_by_soft_object_ptr(layout.retry_map, true, options);
+        }
+        ctx.level_exited = true;
+        sm.request_clear();
+    } else {
+        // WB_GameOver On Title: fade + 0.6s Delay -> OpenLevelBySoftObjectPtr(Boot, "From=Menu?").
+        ctx.record("gameover_title", trace_state, sm.tick_index(),
+                   "On Title WB_Choise left button fade_out_delay=" +
+                       std::to_string(layout.fade_out_delay_seconds));
+        ctx.record("transition", trace_state, sm.tick_index(),
+                   "to=Boot G11 options=" + std::string(layout.title_option));
+        if (ctx.navigation) {
+            ctx.navigation->open_level_by_soft_object_ptr(layout.title_map, true,
+                                                          layout.title_option);
+        }
+        ctx.level_exited = true;
+        sm.request_clear();
+    }
+    return EventResult::Consumed;
+}
+
+}  // namespace
+
 class GameOverState final : public SessionStateBase {
 public:
     explicit GameOverState(std::shared_ptr<SessionContext> ctx)
@@ -3379,6 +3449,14 @@ public:
         begin_gameplay_state(*ctx_, StateIndex::Ending_01, sm);
         run_ending_family(sm, ctx_, StateIndex::Ending_01, 1, "no state transition; direct WB_GameOver widget");
     }
+
+protected:
+    // Ending_01 shows WB_GameOver directly (WB_Ending_Kari @45/@98), so the
+    // widget's On Retry / On Title handlers remain live even though the state
+    // no longer transitions to GameOverState (fix12 F7).
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        return handle_wb_gameover_navigation(sm, *ctx_, name(), event);
+    }
 };
 
 class Ending02State final : public SessionStateBase {
@@ -3393,6 +3471,11 @@ public:
         // behavior is hypothesized in b05 (Q2).
         run_ending_family(sm, ctx_, StateIndex::Ending_02, 2,
                           "inherited ending family hypothesis (Q2; no state transition)");
+    }
+
+protected:
+    EventResult handle_game_event(StateMachine& sm, const Event& event) override {
+        return handle_wb_gameover_navigation(sm, *ctx_, name(), event);
     }
 };
 
