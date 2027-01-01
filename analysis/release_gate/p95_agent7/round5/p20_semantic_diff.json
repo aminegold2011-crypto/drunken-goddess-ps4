@@ -1,0 +1,463 @@
+{
+ "fresh": {
+  "bytes": 99258,
+  "path": "a7_r5_evidence/fresh_trace.jsonl",
+  "records": 733,
+  "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+ },
+ "generated_utc": "2027-01-01T00:45:19Z",
+ "golden": {
+  "bytes": 99102,
+  "path": "analysis/parity/p20_full_playthrough.trace.jsonl",
+  "records": 732,
+  "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+ },
+ "normalization": "event.data.seq removed before comparison (seq renumbers after inserted level_runtime event); all other fields compared exactly",
+ "schema": "dgps4.p95_agent7.p20_semantic_diff.v1",
+ "semantic_diff": [
+  {
+   "golden": [
+    {
+     "capture_tool": "dg_playthrough (p20 host composition)",
+     "description": "<<502 chars>>",
+     "evidence": "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash f142f4eacaa64e57) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run).",
+     "provenance": "port host composition (p20): recovered modules dg_boot_harness replay_boot_flow prefix + dg_gameplay_session full-round scenario + dg_search_runtime + dg_ui/UiFlowRuntime real extracted layouts + dg_scoring_ui + dg_save recovered GVAS/INI save/load + p13 recovered AV cue table projection",
+     "scenario": "p20.full_playthrough",
+     "schema": "dg-parity-trace-v1",
+     "screens": [
+      "boot",
+      "title",
+      "menu",
+      "bar_round",
+      "gameplay",
+      "search",
+      "result",
+      "save",
+      "load",
+      "settings",
+      "pause",
+      "video"
+     ],
+     "source": "port",
+     "tick_rate": 60,
+     "type": "header"
+    }
+   ],
+   "golden_range": [
+    0,
+    1
+   ],
+   "new": [
+    {
+     "capture_tool": "dg_playthrough (p20 host composition)",
+     "description": "<<502 chars>>",
+     "evidence": "Stage provenance: boot/title/pause/settings from dg_boot_harness replay_boot_flow (data/config/boot_harness_scenarios.json; Boot.umap order p48/p02); menu from WB_DifficultySelect (analysis/ui/layouts) + scoring_ui::bind_difficulty_select; bar_round from r15 run_full_round_scenario seed=20261229 (559-entry reference trace hash be9a6e1aeb039f74) + WB_MainGame/WB_MainGame_Board; search from r18 SearchRuntime default catalog (event log hash 6851bd110e522968) + WB_SearchMode; result from WB_GameOver/WB_Choise + scoring_ui::bind_game_over; save/load from p73 dg_save recovered UE 5.8 format (GVAS BCS_SaveGame GameData.sav, GVAS BCS_SystemSaveGame SystemData.sav, GameUserSettings.ini BCS_GameUserSettings section); audio cues from analysis/parity/p20_av_cue_table.json sha256 5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 (tools/parity/p20_build_av_cue_table.py extracting the unconditional direct PlaySE/PlayBGM commands recovered by tools/gameplay/recover_av_cues.py p13, emitted at each executed script's dispatch tick in the r15 scenario). Original shipping exe reference sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 (not re-executed by this host run).",
+     "provenance": "port host composition (p20): recovered modules dg_boot_harness replay_boot_flow prefix + dg_gameplay_session full-round scenario + dg_search_runtime + dg_ui/UiFlowRuntime real extracted layouts + dg_scoring_ui + dg_save recovered GVAS/INI save/load + p13 recovered AV cue table projection",
+     "scenario": "p20.full_playthrough",
+     "schema": "dg-parity-trace-v1",
+     "screens": [
+      "boot",
+      "title",
+      "menu",
+      "bar_round",
+      "gameplay",
+      "search",
+      "result",
+      "save",
+      "load",
+      "settings",
+      "pause",
+      "video"
+     ],
+     "source": "port",
+     "tick_rate": 60,
+     "type": "header"
+    }
+   ],
+   "new_range": [
+    0,
+    1
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [],
+   "golden_range": [
+    139,
+    139
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Start"
+     },
+     "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+     "name": "level_runtime",
+     "tick": 2571,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    139,
+    140
+   ],
+   "op": "insert"
+  },
+  {
+   "golden": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14",
+     "name": "drink",
+     "tick": 2575,
+     "type": "event"
+    }
+   ],
+   "golden_range": [
+    209,
+    210
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+     "name": "drink",
+     "tick": 2575,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    210,
+    211
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14",
+     "name": "drink",
+     "tick": 2580,
+     "type": "event"
+    }
+   ],
+   "golden_range": [
+    295,
+    296
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+     "name": "drink",
+     "tick": 2580,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    296,
+    297
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14",
+     "name": "drink",
+     "tick": 2585,
+     "type": "event"
+    }
+   ],
+   "golden_range": [
+    380,
+    381
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+     "name": "drink",
+     "tick": 2585,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    381,
+    382
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14",
+     "name": "drink",
+     "tick": 2590,
+     "type": "event"
+    }
+   ],
+   "golden_range": [
+    474,
+    475
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+     "name": "drink",
+     "tick": 2590,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    475,
+    476
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+     "name": "drink",
+     "tick": 2596,
+     "type": "event"
+    }
+   ],
+   "golden_range": [
+    574,
+    575
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+     "name": "drink",
+     "tick": 2596,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    575,
+    576
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+     "name": "drink",
+     "tick": 2601,
+     "type": "event"
+    }
+   ],
+   "golden_range": [
+    668,
+    669
+   ],
+   "new": [
+    {
+     "data": {
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+     "name": "drink",
+     "tick": 2601,
+     "type": "event"
+    }
+   ],
+   "new_range": [
+    669,
+    670
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "action": "save",
+     "result": "ok",
+     "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+     "size": 5752,
+     "slot": "GameData",
+     "tick": 2651,
+     "type": "save"
+    }
+   ],
+   "golden_range": [
+    723,
+    724
+   ],
+   "new": [
+    {
+     "action": "save",
+     "result": "ok",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "size": 4623,
+     "slot": "GameData",
+     "tick": 2651,
+     "type": "save"
+    }
+   ],
+   "new_range": [
+    724,
+    725
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "action": "load",
+     "result": "ok",
+     "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+     "size": 5752,
+     "slot": "GameData",
+     "tick": 2671,
+     "type": "save"
+    }
+   ],
+   "golden_range": [
+    727,
+    728
+   ],
+   "new": [
+    {
+     "action": "load",
+     "result": "ok",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "size": 4623,
+     "slot": "GameData",
+     "tick": 2671,
+     "type": "save"
+    }
+   ],
+   "new_range": [
+    728,
+    729
+   ],
+   "op": "replace"
+  },
+  {
+   "golden": [
+    {
+     "counters": {
+      "audio_cue_bgm": 5,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 14,
+      "audio_cue_scripts": 5,
+      "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "body_records": 730,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2674,
+      "menu_bound": 27,
+      "records": 732,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 5752,
+      "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "save_settings_bytes": 464,
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "save_system_bytes": 1869,
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "script_dispatches": 57,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash": "6851bd110e522968",
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 559,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 32,
+      "session_trace_hash": "f142f4eacaa64e57"
+     },
+     "final_screen": "load",
+     "result": "ok",
+     "tick": 2674,
+     "type": "summary"
+    }
+   ],
+   "golden_range": [
+    731,
+    732
+   ],
+   "new": [
+    {
+     "counters": {
+      "audio_cue_bgm": 5,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 14,
+      "audio_cue_scripts": 5,
+      "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "body_records": 731,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2674,
+      "menu_bound": 27,
+      "records": 733,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "save_settings_bytes": 464,
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "save_system_bytes": 1869,
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "script_dispatches": 57,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash": "6851bd110e522968",
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 560,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 32,
+      "session_trace_hash": "be9a6e1aeb039f74"
+     },
+     "final_screen": "load",
+     "result": "ok",
+     "tick": 2674,
+     "type": "summary"
+    }
+   ],
+   "new_range": [
+    732,
+    733
+   ],
+   "op": "replace"
+  }
+ ],
+ "semantic_opcode_count": 11
+}

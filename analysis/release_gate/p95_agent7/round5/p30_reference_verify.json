@@ -1,0 +1,249 @@
+{
+  "checks": [
+    {
+      "detail": "analysis\\bundle_v2\\reference.json",
+      "name": "reference.parse",
+      "ok": true
+    },
+    {
+      "detail": "got 'dg.ps4-bundle-reference/1'",
+      "name": "reference.schema",
+      "ok": true
+    },
+    {
+      "detail": "got 'bundle-uniform720-v2', expected 'bundle-uniform720-v2'",
+      "name": "reference.label",
+      "ok": true
+    },
+    {
+      "detail": "got 'game-bundle-v2'",
+      "name": "reference.build_id",
+      "ok": true
+    },
+    {
+      "detail": "got ['SHA256SUMS', 'bundle_lock.json', 'manifest.json', 'sha256_index.json'], expected ['SHA256SUMS', 'bundle_lock.json', 'manifest.json', 'sha256_index.json']",
+      "name": "reference.files.keys",
+      "ok": true
+    },
+    {
+      "detail": "declared bytes=1131680 sha256='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953', actual bytes=1131680 sha256='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'",
+      "name": "reference.files.manifest.json",
+      "ok": true
+    },
+    {
+      "detail": "declared bytes=21630 sha256='f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43', actual bytes=21630 sha256='f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43'",
+      "name": "reference.files.bundle_lock.json",
+      "ok": true
+    },
+    {
+      "detail": "declared bytes=15061 sha256='aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6', actual bytes=15061 sha256='aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6'",
+      "name": "reference.files.sha256_index.json",
+      "ok": true
+    },
+    {
+      "detail": "declared bytes=8165 sha256='294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8', actual bytes=8165 sha256='294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8'",
+      "name": "reference.files.SHA256SUMS",
+      "ok": true
+    },
+    {
+      "detail": "extras=[] missing=[] subdirs=[]",
+      "name": "reference.dir.contents",
+      "ok": true
+    },
+    {
+      "detail": "counts={'packs': 10, 'entries': 2681, 'loose_entries': 85}",
+      "name": "reference.counts.relation",
+      "ok": true
+    },
+    {
+      "detail": "totals={'pack_bytes': 2444803422, 'loose_bytes': 118386369, 'total_bytes': 2563189791}",
+      "name": "reference.totals.relation",
+      "ok": true
+    },
+    {
+      "detail": "analysis\\bundle_v2\\manifest.json",
+      "name": "reference.manifest.parse",
+      "ok": true
+    },
+    {
+      "detail": "got 'dg.asset-manifest/1'",
+      "name": "reference.manifest.schema",
+      "ok": true
+    },
+    {
+      "detail": "got '/app0/assets'",
+      "name": "reference.manifest.asset_root",
+      "ok": true
+    },
+    {
+      "detail": "got 'game-bundle-v2', reference 'game-bundle-v2'",
+      "name": "reference.manifest.build_id",
+      "ok": true
+    },
+    {
+      "detail": "packs=10 valid=10",
+      "name": "reference.manifest.packs",
+      "ok": true
+    },
+    {
+      "detail": "entries=2681 valid_paths=2681",
+      "name": "reference.manifest.entries",
+      "ok": true
+    },
+    {
+      "detail": "manifest packs=10 entries=2681 loose=85; reference={'packs': 10, 'entries': 2681, 'loose_entries': 85}",
+      "name": "reference.manifest.counts",
+      "ok": true
+    },
+    {
+      "detail": "manifest pack=2444803422 loose=118386369; reference={'pack_bytes': 2444803422, 'loose_bytes': 118386369, 'total_bytes': 2563189791}",
+      "name": "reference.manifest.totals",
+      "ok": true
+    },
+    {
+      "detail": "96 entries",
+      "name": "reference.SHA256SUMS.parse",
+      "ok": true
+    },
+    {
+      "detail": "extra=[] missing=[]",
+      "name": "reference.SHA256SUMS.coverage",
+      "ok": true
+    },
+    {
+      "detail": "mismatched entries: []",
+      "name": "reference.SHA256SUMS.hashes",
+      "ok": true
+    },
+    {
+      "detail": "analysis\\bundle_v2\\sha256_index.json",
+      "name": "reference.index.parse",
+      "ok": true
+    },
+    {
+      "detail": "got 'sha256'",
+      "name": "reference.index.algorithm",
+      "ok": true
+    },
+    {
+      "detail": "entries=96 expected=96",
+      "name": "reference.index.files",
+      "ok": true
+    },
+    {
+      "detail": "mismatched: []",
+      "name": "reference.index.values",
+      "ok": true
+    },
+    {
+      "detail": "analysis\\bundle_v2\\bundle_lock.json",
+      "name": "reference.lock.parse",
+      "ok": true
+    },
+    {
+      "detail": "got 'dg.game-bundle-lock/1'",
+      "name": "reference.lock.schema",
+      "ok": true
+    },
+    {
+      "detail": "got 'game-bundle-v2'",
+      "name": "reference.lock.build_id",
+      "ok": true
+    },
+    {
+      "detail": "got True",
+      "name": "reference.lock.complete",
+      "ok": true
+    },
+    {
+      "detail": "gaps={'budget_overage_bytes': 0, 'missing_fragments': [], 'missing_payloads': {}, 'omitted_empty_fragments': []}",
+      "name": "reference.lock.gaps",
+      "ok": true
+    },
+    {
+      "detail": "lock={'bytes': 1131680, 'entries': 2681, 'loose': 85, 'packs': 10, 'path': 'manifest.json', 'sha256': 'e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'} actual bytes=1131680 sha='e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953'",
+      "name": "reference.lock.manifest.sha256",
+      "ok": true
+    },
+    {
+      "detail": "lock={'bytes': 15061, 'path': 'sha256_index.json', 'sha256': 'aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6'} actual bytes=15061 sha='aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6'",
+      "name": "reference.lock.sha256_index.sha256",
+      "ok": true
+    },
+    {
+      "detail": "lock={'bytes': 8165, 'path': 'SHA256SUMS', 'sha256': '294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8'} actual bytes=8165 sha='294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8'",
+      "name": "reference.lock.sha256sums.sha256",
+      "ok": true
+    },
+    {
+      "detail": "mismatches={}",
+      "name": "reference.lock.totals",
+      "ok": true
+    },
+    {
+      "detail": "budget_compliant=True",
+      "name": "reference.lock.budget",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 37,
+    "total": 37
+  },
+  "errors": [],
+  "expected": {
+    "bundle_entries": null,
+    "bundle_loose_bytes": null,
+    "bundle_loose_entries": null,
+    "bundle_pack_bytes": null,
+    "bundle_packs": null,
+    "bundle_total_bytes": null,
+    "reference_label": "bundle-uniform720-v2"
+  },
+  "generated_utc": "2027-01-01T00:36:56Z",
+  "mode": "reference",
+  "ok": true,
+  "reference_dir": "analysis\\bundle_v2",
+  "release_dir": null,
+  "schema": "dg.ps4-p30-verification-result/1",
+  "summary": {
+    "reference": {
+      "build_id": "game-bundle-v2",
+      "counts": {
+        "entries": 2681,
+        "loose_entries": 85,
+        "packs": 10
+      },
+      "files": {
+        "SHA256SUMS": {
+          "bytes": 8165,
+          "sha256": "294a0307752bc906f81f00baae9dc53af5aa7ec97d5867aa44f56832cffcc9c8"
+        },
+        "bundle_lock.json": {
+          "bytes": 21630,
+          "sha256": "f5ca5af289f41f8de6fe01d42ed9aab4cc57afa0f137ca62e98798b58aaf6e43"
+        },
+        "manifest.json": {
+          "bytes": 1131680,
+          "sha256": "e74af7a2dbd5a71e31aa850bffa21bca8d87d45befd6f89010824fddc0754953"
+        },
+        "sha256_index.json": {
+          "bytes": 15061,
+          "sha256": "aa97b981106b203aed1f30e4fca42e9a9d2f28d864cab768aa591726f31b40e6"
+        }
+      },
+      "label": "bundle-uniform720-v2",
+      "reference_dir": "analysis\\bundle_v2",
+      "reference_file_sha256": "11333767ea300b7153ba3d2e4272a03c6361a99ac2940fad1591114e7036c85c",
+      "totals": {
+        "loose_bytes": 118386369,
+        "pack_bytes": 2444803422,
+        "total_bytes": 2563189791
+      }
+    }
+  },
+  "tool": "tools/ps4/release_gate/verify_p30_release.py",
+  "verdict": "PASS",
+  "warnings": []
+}

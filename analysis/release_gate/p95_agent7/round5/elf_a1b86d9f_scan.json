@@ -1,0 +1,42 @@
+{
+ "bytes": 8561560,
+ "declared_canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+ "generated_utc": "2027-01-01T00:45:19Z",
+ "schema": "dgps4.p95_agent7.elf_scan.v1",
+ "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+ "source": "copied from agent-30 C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf",
+ "token_counts": {
+  "/Git/": 0,
+  "/app0": 17,
+  "/app0/assets/shaders": 1,
+  "AppData": 0,
+  "C:/": 0,
+  "C:\\": 0,
+  "DG_PS4_SHADER_DIR": 1,
+  "DG_VIDEO_ENABLE_OPENH264": 2,
+  "FFmpeg": 5,
+  "OpenH264": 6,
+  "Program Files": 0,
+  "decode hook factory": 1,
+  "dgps4-a": 0,
+  "ps4_decode_hook": 1,
+  "ps4_ffmpeg": 1
+ },
+ "video_decode_strings": [
+  "OpenH264 v2.6.0 software decode hook + in-tree MP4 demuxer compiled in (DG_VIDEO_ENABLE_OPENH264=ON)",
+  "software-openh264 was selected but createPs4OpenH264DecodeHook() returned null: ",
+  "PS4 decode hook readFrame failed",
+  "FFmpeg software decode hook compiled in (DG_VIDEO_ENABLE_FFMPEG=ON)",
+  "video preload failed: PS4 decode hook factory returned null",
+  "FFmpeg software decode hook is not compiled in this build (FFmpeg development files were not found at configure time)",
+  "PS4 video decode hook is not open: ",
+  "PS4 decode hook returned invalid VideoInfo",
+  "PS4 decode hook open failed",
+  "no PS4 decode backend available: no software decoder (FFmpeg or OpenH264) is built and hardware-videodec2 is not enabled",
+  "DG_VIDEO_ENABLE_OPENH264=OFF: OpenH264 software decode hook not compiled in this build",
+  "PS4 decode hook returned wrong frame byte count",
+  "auto selected software-openh264 (self-contained software path; FFmpeg hook not built and hardware decode not enabled)",
+  "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+  "_ZN2dg5video27createPs4OpenH264DecodeHookEv"
+ ]
+}

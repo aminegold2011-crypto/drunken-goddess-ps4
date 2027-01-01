@@ -1,0 +1,103 @@
+{
+  "checked_utc": "2027-01-01T00:42:31Z",
+  "public_releases": [
+    {
+      "tag": "ps4-fake-pkg-v2.0",
+      "draft": false,
+      "prerelease": true,
+      "updated_at": "2026-12-30T14:44:01Z",
+      "assets": [
+        {
+          "name": "build-info.txt",
+          "size": 2614,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:24:04Z"
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "size": 1992294400,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:42:55Z"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 800,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:42:45Z"
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "size": 582549504,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:43:56Z"
+        },
+        {
+          "name": "package-report.json",
+          "size": 82266,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:44:00Z"
+        },
+        {
+          "name": "release-manifest.json",
+          "size": 1758,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:44:01Z"
+        },
+        {
+          "name": "reproduce.sh",
+          "size": 5064,
+          "state": "uploaded",
+          "updated_at": "2026-12-30T14:44:01Z"
+        }
+      ]
+    },
+    {
+      "tag": "ps4-fake-pkg-v1.0",
+      "draft": false,
+      "prerelease": true,
+      "updated_at": "2026-12-29T22:36:33Z",
+      "assets": [
+        {
+          "name": "package-report.json",
+          "size": 78199,
+          "state": "uploaded",
+          "updated_at": "2026-12-29T22:35:15Z"
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-aa",
+          "size": 1992294400,
+          "state": "uploaded",
+          "updated_at": "2026-12-29T22:36:32Z"
+        },
+        {
+          "name": "build-info.txt",
+          "size": 2105,
+          "state": "uploaded",
+          "updated_at": "2026-12-29T22:35:15Z"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 509,
+          "state": "uploaded",
+          "updated_at": "2026-12-29T22:35:15Z"
+        },
+        {
+          "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg.part-ab",
+          "size": 561840128,
+          "state": "uploaded",
+          "updated_at": "2026-12-29T22:35:52Z"
+        }
+      ]
+    }
+  ],
+  "v21_public_release_present": false,
+  "remote_tags": [
+    "agent-state",
+    "bundle-uniform720-v1",
+    "bundle-uniform720-v2",
+    "originals",
+    "ps4-fake-pkg-v1.0",
+    "ps4-fake-pkg-v2.0"
+  ],
+  "v21_tag_present": false
+}
