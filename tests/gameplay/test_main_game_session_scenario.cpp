@@ -81,22 +81,24 @@ DG_TEST(r15_full_round_scenario_golden) {
     const ScenarioResult second = run_full_round_scenario();
 
     DG_CHECK_EQ(first.name, std::string("full_round"));
-    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(568));
-    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(568));
+    DG_CHECK_EQ(first.trace.size(), static_cast<std::size_t>(581));
+    DG_CHECK_EQ(second.trace.size(), static_cast<std::size_t>(581));
     DG_CHECK_EQ(first.ticks, 32ULL);
     DG_CHECK_EQ(second.ticks, 32ULL);
-    // Combined fix12 golden (p20 recovered bar rules/state machine + p86
-    // scoring + p87 level runtime + a16 F3/F4/F8 decoded scripts + a25 P03-C
-    // overkill wiring + a49 R2-1/R2-2 condition defaults): 568 entries, 32
-    // ticks, hash aa251774ca587d40. p87 adds the Start-state level_runtime
-    // line (+1 vs 559). a16 adds the BustPlayer CS_Battle_Lose RemainLife=1
-    // script argument line and the T25 WB_CoinFlip -> WB_CoinFlipResult
-    // (IsFront=true, WaitDelay=2.0) lines (+2 -> 562, hash
-    // 0518e3a233655d38). a25 P03-C adds six overkill Cheer lines (ticks
-    // 5,10,15,20,26,31) and wires overkill_excess / battle_alcohol_score into
-    // the recovered p07 U08 CalcVictoryCoinReward (4 x 200 base -> coins x2
-    // = 1600): +6 = 568 entries, hash aa251774ca587d40.
-    DG_CHECK_EQ(first.trace_hash, std::string("aa251774ca587d40"));
+    // fix12 golden on integrated head bf31797d + a18 F5 (8898db4e) (base:
+    // p20 recovered bar rules/state machine + p86 scoring + p87 level runtime
+    // + a16 F3/F4/F8 decoded scripts + a25 P03-C overkill wiring + a49
+    // R2-1/R2-2 condition defaults = 568 entries, hash aa251774ca587d40).
+    // a18 F5 expands the synchronous GameOver lifecycle to the original
+    // WB_GameOver Kismet and adds exactly 13 rows (+13 = 581): wb_gameover_create
+    // K@508, skip_button SetSkipAvailable(false) @2338, gauge_init @2466-2471,
+    // delay K@2660, 4x status_up_item GetLevelParams@131/@611, gauge_update
+    // @846, skip_button ResetSkip/SetSkipAvailable(true) @1082/@1114,
+    // finish_update @4367, delay @4400, choice_ui @2771. Retry/title detail
+    // strings also carry both fade fields (0.5 choice + 0.6 delay).
+    // 581 entries, 32 ticks, hash 090192b9b954a3d9 (seed 12345:
+    // 581 entries, hash dcf65f02bf92e7c2).
+    DG_CHECK_EQ(first.trace_hash, std::string("090192b9b954a3d9"));
     DG_CHECK_EQ(second.trace_hash, first.trace_hash);
     DG_CHECK_EQ(first.trace_text, second.trace_text);
     DG_CHECK_EQ(first.visited_states, second.visited_states);
@@ -107,7 +109,7 @@ DG_TEST(r15_full_round_scenario_golden) {
     DG_CHECK(first.trace_text.rfind(
                  "1|1|map_enter|MapEntry|options=From=NewGame?", 0) == 0);
     const std::string last_line =
-        "568|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
+        "581|32|transition|GameOver|to=LV_Sandbox_MainGame G10 options=From=NewGame?";
     DG_CHECK(first.trace_text.size() > last_line.size());
     DG_CHECK(first.trace_text.compare(first.trace_text.size() - last_line.size(),
                                       last_line.size(), last_line) == 0);
@@ -194,11 +196,11 @@ DG_TEST(r15_full_round_scenario_golden) {
     // Seed sensitivity of the deterministic host RNG (deck draws / bucket masks).
     const ScenarioResult other_seed = run_full_round_scenario(12345);
     DG_CHECK_EQ(other_seed.ticks, 32ULL);
-    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(568));
-    // Combined fix12 golden seed 12345 (pre-p87 p20 golden 9e84f08d4bc2958c;
-    // refreshed after p87 level_runtime/FamAlcoholMax + a16 BustPlayer lines +
-    // a25 P03-C overkill wiring: 568 entries, hash 11582cb9482299e1).
-    DG_CHECK_EQ(other_seed.trace_hash, std::string("11582cb9482299e1"));
+    DG_CHECK_EQ(other_seed.trace.size(), static_cast<std::size_t>(581));
+    // Combined fix12 golden seed 12345 on bf31797d + a18 F5: base 568 entries
+    // / hash 11582cb9482299e1 + the same 13 WB_GameOver lifecycle rows = 581
+    // entries, hash dcf65f02bf92e7c2.
+    DG_CHECK_EQ(other_seed.trace_hash, std::string("dcf65f02bf92e7c2"));
     DG_CHECK(other_seed.trace_hash != first.trace_hash);
     DG_CHECK(other_seed.trace_text != first.trace_text);
     const ScenarioResult other_seed_again = run_full_round_scenario(12345);

@@ -2393,6 +2393,11 @@ private:
                    "ResetSkip @1082 SetSkipAvailable(true) @1114 skip_available=true");
         flow->skip_available = true;
         if (ctx.growth_pause_after_start) {
+            // The pause window starts at completion, not at GameOver entry: a
+            // deferred RunScriptAsync callback can complete several ticks after
+            // on_enter and must still hold OnFinishUpdate until the following
+            // update tick (a kGameOverSkipGrowth event may arrive first).
+            flow->started_tick = sm.tick_index();
             flow->paused_after_start = true;
         } else {
             finish_growth(ctx, sm, flow, false);

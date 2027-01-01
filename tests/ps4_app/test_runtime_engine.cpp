@@ -193,9 +193,10 @@ int main() {
   // fix12 F8: launch_gameplay ran the 57 session scripts through
   // StoryScriptRunner over the loaded decoded story bundle (126 scripts).
   // a25 P03-C added the 6 overkill trace rows and turn-4 coin reward (a22
-  // AddBattleXP) on top of the a16/a49 562-entry round, so the merged trace is
-  // 568 entries / aa251774ca587d40 (seed 20261229).
-  CHECK_STR(status.gameplay_trace_hash, std::string("aa251774ca587d40"));
+  // AddBattleXP) on top of the a16/a49 562-entry round -> 568 entries /
+  // aa251774ca587d40 (seed 20261229). bf31797d + a18 F5 adds 13 WB_GameOver
+  // lifecycle rows -> 581 entries / 090192b9b954a3d9.
+  CHECK_STR(status.gameplay_trace_hash, std::string("090192b9b954a3d9"));
   CHECK_EQ(status.gameplay_script_executions, 57);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator now reads a dg::event_runtime RuntimeState (game_level=1,

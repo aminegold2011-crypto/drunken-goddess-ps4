@@ -371,13 +371,13 @@ int main() {
       dg::gameplay::session::run_full_round_scenario();
   CHECK_STR(round.name, std::string("full_round"));
   CHECK(round.ticks == 32);
-  // Combined fix12 golden (p20 recovered bar rules/state machine + p86
-  // scoring + p87 level runtime + a16 BustPlayer CS_Battle_Lose RemainLife
-  // args / WB_CoinFlip / WaitDelay lines + a25 P03-C overkill wiring + a49
-  // R2-1/R2-2 condition defaults): 568 trace entries, 32 ticks, hash
-  // aa251774ca587d40 (pre-p87 p95 candidate 559; p87 +1; a16 +2; a25 +6
-  // overkill Cheer lines and wired victory_coin reward).
-  CHECK(round.trace.size() == 568);
+  // fix12 golden on integrated head bf31797d + a18 F5 (8898db4e): base
+  // 568 trace entries / hash aa251774ca587d40 (p20 recovered bar rules/state
+  // machine + p86 scoring + p87 level runtime + a16 BustPlayer lines + a25
+  // P03-C overkill wiring + a49 R2-1/R2-2 condition defaults) + 13 GameOver
+  // WB_GameOver lifecycle rows = 581 entries, 32 ticks, hash
+  // 090192b9b954a3d9.
+  CHECK(round.trace.size() == 581);
   CHECK(round.visited_states.size() == 15);
   CHECK(round.visited_states.front() == std::string("MapEntry"));
   CHECK(round.visited_states.back() == std::string("GameOver"));
