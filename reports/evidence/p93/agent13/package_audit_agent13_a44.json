@@ -1,0 +1,697 @@
+{
+ "tool": "agent13 verify_final_pkg",
+ "uroot": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract\\uroot",
+ "elf_app0_refs": [
+  "/app0",
+  "/app0/",
+  "/app0/assets",
+  "/app0/assets/prepared_movies_manifest.json",
+  "/app0/assets/shaders",
+  "/app0/eboot.bin",
+  "/app0/movies/prepared_movies_manifest.json",
+  "/app0/prepared_movies_manifest.json"
+ ],
+ "checks": [
+  {
+   "group": "elf",
+   "name": "elf.sha256",
+   "ok": true,
+   "detail": "got='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' want='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'"
+  },
+  {
+   "group": "elf",
+   "name": "elf.bytes",
+   "ok": true,
+   "detail": "got=8561560 want=8561560"
+  },
+  {
+   "group": "elf",
+   "name": "elf.host_token.C:/",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "elf",
+   "name": "elf.host_token.C:\\",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "elf",
+   "name": "elf.host_token.D:/",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "elf",
+   "name": "elf.host_token.Program Files",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "elf",
+   "name": "elf.host_token.\\Users\\",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "elf",
+   "name": "elf.clean_shader_token_count",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "group": "elf",
+   "name": "elf.clean_shader_token_nul_delimited",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "group": "elf",
+   "name": "elf.mangled_shader_token",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "elf",
+   "name": "elf.app0_ref_exists./app0/assets",
+   "ok": true,
+   "detail": "uroot/assets"
+  },
+  {
+   "group": "elf",
+   "name": "elf.app0_ref_exists./app0/assets/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "uroot/assets/prepared_movies_manifest.json"
+  },
+  {
+   "group": "elf",
+   "name": "elf.app0_ref_exists./app0/assets/shaders",
+   "ok": true,
+   "detail": "uroot/assets/shaders"
+  },
+  {
+   "group": "elf",
+   "name": "elf.app0_ref_exists./app0/eboot.bin",
+   "ok": true,
+   "detail": "uroot/eboot.bin"
+  },
+  {
+   "group": "elf",
+   "name": "elf.app0_ref_exists./app0/movies/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "uroot/movies/prepared_movies_manifest.json"
+  },
+  {
+   "group": "elf",
+   "name": "elf.app0_ref_optional./app0/prepared_movies_manifest.json",
+   "ok": true,
+   "detail": "fallback candidate; exists=False"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.sha256",
+   "ok": true,
+   "detail": "got='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70' want='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70'"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.bytes",
+   "ok": true,
+   "detail": "got=6904240 want=6904240"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.bytes_vs_build_info",
+   "ok": true,
+   "detail": "got=6904240 want=6904240"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.program_files_token",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.mangled_shader_token",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.clean_shader_token",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.clean_shader_token_nul_delimited",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.c_slash_only_create_fself_metadata",
+   "ok": true,
+   "detail": "got=True want=True"
+  },
+  {
+   "group": "eboot",
+   "name": "eboot.c_slash_count",
+   "ok": true,
+   "detail": "count=1 (create-fself -in metadata only)"
+  },
+  {
+   "group": "bootpins",
+   "name": "bootpin.analysis/gameplay/blueprint_probe.json.sha256",
+   "ok": true,
+   "detail": "got='f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9' want='f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9'"
+  },
+  {
+   "group": "bootpins",
+   "name": "bootpin.analysis/gameplay/blueprint_probe.json.bytes",
+   "ok": true,
+   "detail": "got=119926 want=119926"
+  },
+  {
+   "group": "bootpins",
+   "name": "bootpin.analysis/gameplay/extracted/event_scripts/title.json.sha256",
+   "ok": true,
+   "detail": "got='f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d' want='f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d'"
+  },
+  {
+   "group": "bootpins",
+   "name": "bootpin.analysis/gameplay/extracted/event_scripts/title.json.bytes",
+   "ok": true,
+   "detail": "got=8457 want=8457"
+  },
+  {
+   "group": "bootpins",
+   "name": "bootpin.analysis/video/video_inventory.json.sha256",
+   "ok": true,
+   "detail": "got='a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817' want='a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817'"
+  },
+  {
+   "group": "bootpins",
+   "name": "bootpin.analysis/video/video_inventory.json.bytes",
+   "ok": true,
+   "detail": "got=491557 want=491557"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.assets/prepared_movies_manifest.json.sha256",
+   "ok": true,
+   "detail": "got='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' want='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.assets/prepared_movies_manifest.json.bytes",
+   "ok": true,
+   "detail": "got=292017 want=292017"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.analysis/video/prepared_movies_manifest.json.sha256",
+   "ok": true,
+   "detail": "got='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' want='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.analysis/video/prepared_movies_manifest.json.bytes",
+   "ok": true,
+   "detail": "got=292017 want=292017"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.movies/prepared_movies_manifest.json.sha256",
+   "ok": true,
+   "detail": "got='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' want='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.movies/prepared_movies_manifest.json.bytes",
+   "ok": true,
+   "detail": "got=292017 want=292017"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.three_copies_same_sha",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.three_copies_same_bytes",
+   "ok": true,
+   "detail": "got=1 want=1"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.not_stale_action_policy",
+   "ok": true,
+   "detail": "shas=['370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'] stale_prefix=1df0c144"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.schema",
+   "ok": true,
+   "detail": "got='dgps4.prepared-movies.v1' want='dgps4.prepared-movies.v1'"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.policy",
+   "ok": true,
+   "detail": "got='uniform720' want='uniform720'"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.inputs",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.outputs",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.passed",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.failed",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.escalated",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.actions",
+   "ok": true,
+   "detail": "got={'transcode': 85} want={'transcode': 85}"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.output_resolutions",
+   "ok": true,
+   "detail": "got={'1280x720': 85} want={'1280x720': 85}"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.output_video_profiles",
+   "ok": true,
+   "detail": "got={'High@L4.0': 85} want={'High@L4.0': 85}"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.checks",
+   "ok": true,
+   "detail": "got={'probe_ok': 85, 'faststart_ok': 85, 'decode_ok': 85, 'frames_ok': 85, 'fps_ok': 85, 'duration_ok': 85, 'audio_ok': 85, 'no_ctts_ok': 85} want={'probe_ok': 85, 'faststart_ok': 85, 'decode_ok': 85, 'frames_ok': 85, 'fps_ok': 85, 'duration_ok': 85, 'audio_ok': 85, 'no_ctts_ok': 85}"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.output_bytes",
+   "ok": true,
+   "detail": "got=118386369 want=118386369"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.summary.pack_digest_sha256",
+   "ok": true,
+   "detail": "got='a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa' want='a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa'"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.source_manifest_sha_prefix",
+   "ok": true,
+   "detail": "5a3c8e2bcfc87cea"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.source_manifest.videos",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.videos_len",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.indices_0_84",
+   "ok": true,
+   "detail": "got=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84] want=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.records_bad",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "group": "movies",
+   "name": "manifest.recomputed_pack_digest",
+   "ok": true,
+   "detail": "got='a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa' want='a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa'"
+  },
+  {
+   "group": "movies",
+   "name": "movies.payload_mismatches",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "group": "movies",
+   "name": "movies.assets_video_copy_mismatches",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "group": "movies",
+   "name": "movies.tkhd_dims_1280x720_bad",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "group": "movies",
+   "name": "movies.total_bytes",
+   "ok": true,
+   "detail": "got=118386369 want=118386369"
+  },
+  {
+   "group": "movies",
+   "name": "movies.loose_count",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "movies",
+   "name": "movies.assets_video_count",
+   "ok": true,
+   "detail": "got=85 want=85"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/clear.frag.sb.sha256",
+   "ok": true,
+   "detail": "got='be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630' want='be391a2b3606e4bc9d4142727384b420062429ca7346000ea4d17cfdaf1c2630'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/clear.frag.sb.bytes",
+   "ok": true,
+   "detail": "got=240 want=240"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_2d.frag.sb.sha256",
+   "ok": true,
+   "detail": "got='411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192' want='411de9fafa40b7ab4b07e1575cb021db0677ad91e871522bd7fef83167030192'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_2d.frag.sb.bytes",
+   "ok": true,
+   "detail": "got=340 want=340"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_2d.vert.sb.sha256",
+   "ok": true,
+   "detail": "got='7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d' want='7a93aa8f021362e376cd1f69c23a68f162e2526c58df1ce1d2b25f7dd459540d'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_2d.vert.sb.bytes",
+   "ok": true,
+   "detail": "got=228 want=228"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_scene3d.frag.sb.sha256",
+   "ok": true,
+   "detail": "got='3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb' want='3bde95459652b1471b6728f2da925dfcb42bb1a06cc32a3281b7a50b0a3e12fb'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_scene3d.frag.sb.bytes",
+   "ok": true,
+   "detail": "got=384 want=384"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_scene3d.vert.sb.sha256",
+   "ok": true,
+   "detail": "got='7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3' want='7842340086b0fd04ed37654515e40b6696b5ed60f60e5280306f9ccf47abc9e3'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/dg_scene3d.vert.sb.bytes",
+   "ok": true,
+   "detail": "got=308 want=308"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/tri_static.frag.sb.sha256",
+   "ok": true,
+   "detail": "got='a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f' want='a85b5ac8f4fd4089d3a8943e11f22c597705de02da05ea24567d046bdb93200f'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/tri_static.frag.sb.bytes",
+   "ok": true,
+   "detail": "got=248 want=248"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/tri_static.vert.sb.sha256",
+   "ok": true,
+   "detail": "got='dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c' want='dbc2c7f4d19c29a23c5361049cd7dac299ed6c40f36dfc0e153ced7a9e13183c'"
+  },
+  {
+   "group": "shaders",
+   "name": "shader.assets/shaders/tri_static.vert.sb.bytes",
+   "ok": true,
+   "detail": "got=304 want=304"
+  },
+  {
+   "group": "shaders",
+   "name": "shaders.exact_sb_set",
+   "ok": true,
+   "detail": "got=['assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb'] want=['assets/shaders/clear.frag.sb', 'assets/shaders/dg_2d.frag.sb', 'assets/shaders/dg_2d.vert.sb', 'assets/shaders/dg_scene3d.frag.sb', 'assets/shaders/dg_scene3d.vert.sb', 'assets/shaders/tri_static.frag.sb', 'assets/shaders/tri_static.vert.sb']"
+  },
+  {
+   "group": "report",
+   "name": "report.schema",
+   "ok": true,
+   "detail": "got='dg.ps4-package-report/1' want='dg.ps4-package-report/1'"
+  },
+  {
+   "group": "report",
+   "name": "report.status",
+   "ok": true,
+   "detail": "got='ok' want='ok'"
+  },
+  {
+   "group": "report",
+   "name": "report.mode",
+   "ok": true,
+   "detail": "got='full' want='full'"
+  },
+  {
+   "group": "report",
+   "name": "report.extra_asset_file_count",
+   "ok": true,
+   "detail": "got=321 want=321"
+  },
+  {
+   "group": "report",
+   "name": "report.extra_asset_total_bytes",
+   "ok": true,
+   "detail": "got=191388946 want=191388946"
+  },
+  {
+   "group": "report",
+   "name": "report.staging.extras_len",
+   "ok": true,
+   "detail": "got=321 want=321"
+  },
+  {
+   "group": "report",
+   "name": "report.staging.files_len",
+   "ok": true,
+   "detail": "got=423 want=423"
+  },
+  {
+   "group": "report",
+   "name": "report.staging.asset_file_count",
+   "ok": true,
+   "detail": "got=96 want=96"
+  },
+  {
+   "group": "report",
+   "name": "report.extras_prefix_counts",
+   "ok": true,
+   "detail": "got={'assets': 8, 'analysis': 184, 'data': 43, 'movies': 86} want={'analysis': 184, 'movies': 86, 'data': 43, 'assets': 8}"
+  },
+  {
+   "group": "report",
+   "name": "report.package.sha256",
+   "ok": true,
+   "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+  },
+  {
+   "group": "report",
+   "name": "report.package.bytes",
+   "ok": true,
+   "detail": "got=2784952320 want=2784952320"
+  },
+  {
+   "group": "report",
+   "name": "report.app.elf.sha256",
+   "ok": true,
+   "detail": "got='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' want='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'"
+  },
+  {
+   "group": "report",
+   "name": "report.app.elf.bytes",
+   "ok": true,
+   "detail": "got=8561560 want=8561560"
+  },
+  {
+   "group": "report",
+   "name": "report.app.eboot.sha256",
+   "ok": true,
+   "detail": "got='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70' want='38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70'"
+  },
+  {
+   "group": "report",
+   "name": "report.app.fself",
+   "ok": true,
+   "detail": "got='created-from-elf' want='created-from-elf'"
+  },
+  {
+   "group": "report",
+   "name": "report.extras_extracted_mismatches",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "group": "report",
+   "name": "report.pkg_extract.checked_files",
+   "ok": true,
+   "detail": "got=421 want=421"
+  },
+  {
+   "group": "report",
+   "name": "report.pkg_extract.matched_files",
+   "ok": true,
+   "detail": "got=421 want=421"
+  },
+  {
+   "group": "report",
+   "name": "report.pkg_extract.mismatches",
+   "ok": true,
+   "detail": "got=[] want=[]"
+  },
+  {
+   "group": "report",
+   "name": "report.pkg_validate.exit_code",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "report",
+   "name": "report.pkg_validate.ok_checks",
+   "ok": true,
+   "detail": "got=28 want=28"
+  },
+  {
+   "group": "report",
+   "name": "report.pkg_validate.fail_checks",
+   "ok": true,
+   "detail": "got=0 want=0"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.elf_sha256",
+   "ok": true,
+   "detail": "got='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7' want='a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.elf_bytes",
+   "ok": true,
+   "detail": "got='8561560' want='8561560'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.packaging",
+   "ok": true,
+   "detail": "got='ok' want='ok'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.split_release",
+   "ok": true,
+   "detail": "got='0' want='0'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.render_ps4_gnm",
+   "ok": true,
+   "detail": "got='ON' want='ON'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.extra_file_count",
+   "ok": true,
+   "detail": "got='321' want='321'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.extra_asset_file_count",
+   "ok": true,
+   "detail": "got='321' want='321'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.prepared_movies_manifest_sha256",
+   "ok": true,
+   "detail": "got='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f' want='370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.pkg_sha256",
+   "ok": true,
+   "detail": "got='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755' want='c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755'"
+  },
+  {
+   "group": "build_info",
+   "name": "build_info.pkg_bytes",
+   "ok": true,
+   "detail": "got='2784952320' want='2784952320'"
+  }
+ ],
+ "summary": {
+  "total": 112,
+  "passed": 112,
+  "failed": 0
+ },
+ "verdict": "PASS",
+ "failures": [],
+ "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+ "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+}

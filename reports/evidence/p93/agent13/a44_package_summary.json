@@ -1,0 +1,86 @@
+{
+ "schema": "dgps4.p93.agent13.canonical-a44-summary/1",
+ "pkg": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "magic": "7f434e54"
+ },
+ "app": {
+  "eboot": {
+   "bytes": 6904240,
+   "magic": "4f153d1d",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.eboot.bin",
+   "sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+  },
+  "elf": {
+   "bytes": 8561560,
+   "magic": "7f454c46",
+   "path": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\out\\drunken_goddess.elf",
+   "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "fself": "created-from-elf",
+  "oelf": null
+ },
+ "build_info": {
+  "content_id": "IV0000-DGOD00001_00-DRUNKENGODDESS00",
+  "title": "Drunken Goddess Reflux",
+  "title_id": "DGOD00001",
+  "version": "1.00"
+ },
+ "staging": {
+  "files": 423,
+  "extra_asset_file_count": 321,
+  "extra_asset_total_bytes": 191388946,
+  "asset_file_count": 96,
+  "extras_prefix_counts": {
+   "analysis": 184,
+   "movies": 86,
+   "data": 43,
+   "assets": 8
+  }
+ },
+ "validation": {
+  "pkg_validate": {
+   "exit_code": 0,
+   "fail_checks": 0,
+   "log": "full-package.pkg-build.txt",
+   "log_sha256": "5ce9906626b6dc2e04d7e5a07acc608fd44de8580aac3f41cef2a2d994db976b",
+   "ok_checks": 28,
+   "ok_types": {
+    "Hash": 25,
+    "Limit": 1,
+    "Signature": 2
+   }
+  },
+  "pkg_extract": {
+   "checked_files": 421,
+   "exit_code": 0,
+   "extract_dir": "C:\\dgps4-a30\\work\\p93_a44_final_p95p87\\build\\package-work\\extract",
+   "extract_removed": false,
+   "log": "pkg-extract.log",
+   "log_sha256": "d189eed2cf94c851ba7bb026912d44e421fc851c0d09f6cc758068d5817666b5",
+   "matched_files": 421,
+   "mismatches": [],
+   "root": "uroot"
+  },
+  "pkg_listentries": {
+   "entries": 14,
+   "has_icon0_png": true,
+   "has_param_sfo": true,
+   "log": "pkg-listentries.txt",
+   "log_sha256": "9176dd00532de5b26d6acae793b7e4f9b20cf17526f41d8f068651656df014b0"
+  }
+ },
+ "agent13_extract_audit": {
+  "tool": "tools/ps4/p93/agent13/verify_final_pkg_agent13.py",
+  "verdict": "PASS",
+  "summary": {
+   "total": 112,
+   "passed": 112,
+   "failed": 0
+  },
+  "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+  "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70"
+ }
+}

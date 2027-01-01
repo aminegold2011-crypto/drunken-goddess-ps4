@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""Verify the p93 final PS4 GNM-ON runtime ELF and its p28 GNM source blobs.
+"""Verify the p93 pre-fix PS4 GNM-ON ELF build and its 5 p28 GNM source blobs.
+
+HISTORICAL / DO NOT USE AS A RELEASE APPROVAL (superseded 2027-01-01):
+be81fbd2 is the pre-fix ELF built through Git Bash without MSYS_NO_PATHCONV=1;
+it embeds the host-mangled shader directory
+``C:/Program Files/Git/app0/assets/shaders`` at 0x531030 and was REJECTED after
+the PS4 crash investigation.  The canonical final ELF is a1b86d9f
+(p95+p87 on 5ad3c14a, 8,561,560 B) and the current extracted-tree audit tool
+is ``verify_final_pkg_agent13.py`` in this directory.  This script is kept only
+to reproduce the pre-fix build evidence (8424520 B, sha256 be81fbd2...).
 
 Agent-13 (helper for p93) independent reproduction: building the tree at
 origin/agent-51/help-p92 ef7b95f4 with the five GNM files from
 origin/agent-13/p28 (5b7ab1b0) using OpenOrbis v0.5.4 + OpenGNM libopengnm.a
 (sha256 fd82adff...) + clang/lld 20.1.8 + cmake 3.31.6 + ninja 1.13.2 produces
-the exact v2.1 candidate ELF byte-for-byte (8424520 B, sha256 be81fbd2...).
+the exact pre-fix ELF byte-for-byte.
 
 Usage:
   python verify_final_elf.py --elf <drunken_goddess.elf> \
