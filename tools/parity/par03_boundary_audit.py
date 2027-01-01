@@ -389,8 +389,8 @@ fields("B148_xp_exact_level2", "add_battle_xp",
        suffix="::params")
 defect("B148_xp_exact_level2", "add_battle_xp", "M3",
        {"events": [["effective_xp_changed", 30], ["one_shot_flag_broadcast", True],
-                   ["level_changed", [1, 2]]]},
-       "exe order: +0x158 effective, +0xb0 one-shot (inside ApplyLevelRow) before +0x148 level; port puts one_shot last and injects synthetic alcohol_max_changed")
+                   ["cached_alcohol_changed", [0, 16]], ["level_changed", [1, 2]]]},
+       "exe order with harness default cached_alcohol_flag=0 (emulated 0x144e05570: 0x158, 0xb0, 0xa0, 0x148): +0x158 effective, +0xb0 one-shot (inside ApplyLevelRow), +0xa0 cached-alcohol {0,16}, +0x148 level; port put one_shot last, lacked cached state, and injected synthetic alcohol_max_changed")
 fields("B149_xp_just_below_level2", "add_battle_xp",
        {"state.total_xp": 29, "state.level": 1, "state.alcohol_max": 0,
         "state.hand_limit": 0, "state.broadcast_flag": 1,
