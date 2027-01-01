@@ -1,0 +1,107 @@
+{
+ "target": "RageReaction.cs",
+ "baseline_sha256": "752fd8e4753f2c432c88b6ee143a47e1ba49654a4c5c917859e8398b71522ee3",
+ "override_sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+ "override_bytes": 26195,
+ "override_lines": 1045,
+ "baseline": {
+  "lines": 3183,
+  "bytes": 84254,
+  "marker_breakdown": {
+   "//IL_": 153,
+   "NoteDecompilerIssue": 79,
+   "Method not found @": 46
+  },
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "files_zero_error_zero_markers_reported": 272,
+  "markers_total": 23496
+ },
+ "after": {
+  "errors": 12689,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "files_zero_error_zero_markers_reported": 273,
+  "markers_total": 23218
+ },
+ "target_before": {
+  "errors": 159,
+  "markers": 278
+ },
+ "target_after": {
+  "errors": 0,
+  "markers": 0
+ },
+ "delta": {
+  "errors": 160,
+  "markers": 278,
+  "files_with_errors": 1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1
+ },
+ "conservation": {
+  "target_error_reduction": 159,
+  "collateral_error_reduction": 1,
+  "collateral_marker_reduction": 0,
+  "errors_delta_equals_target_plus_collateral": true,
+  "errors_delta_equals_target_before": false,
+  "markers_delta_equals_target_before": true,
+  "only_target_changed": false,
+  "non_target_changes_only_decreases": true
+ },
+ "fixed_error_files": [
+  "PartCondition.cs",
+  "RageReaction.cs"
+ ],
+ "cleared_marker_files": [
+  "RageReaction.cs"
+ ],
+ "regressions": [],
+ "non_target_changes": [
+  {
+   "file": "PartCondition.cs",
+   "errors_before": 118,
+   "errors_after": 117,
+   "markers_before": 194,
+   "markers_after": 194
+  }
+ ],
+ "non_target_change_note": "PartCondition.cs (unmodified raw388 baseline) instantiates the compiler-generated nested iterator RageReaction.<WaitLine>d__76 at line 242 (twice: cols 24 and 72) and assigns its <>4__this at line 245 (col 17) -> 3 CS0122 errors before. Replacing that compiler-generated class with a natural C# yield iterator (per tam20 reconstruction rules) turns both line-242 references into CS0426 -> 2 errors after: net 118 -> 117 errors (-1), markers unchanged (194). Non-regression collateral; cascading only from the removed nested type name; the file still needs its own clean override.",
+ "override_scan": {
+  "active_marker_count": 0,
+  "active_markers": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "hard_tokens": {
+   "TODO": 0,
+   "FIXME": 0,
+   "NotImplementedException": 0,
+   "NotSupportedException": 0
+  },
+  "throw_new": 0,
+  "forbidden_total": 0,
+  "hypothesis_occurrences": 14,
+  "hypothesis_lines": [
+   204,
+   244,
+   269,
+   295,
+   313,
+   504,
+   556,
+   572,
+   578,
+   688,
+   735,
+   772,
+   800,
+   958
+  ]
+ },
+ "ok": true
+}

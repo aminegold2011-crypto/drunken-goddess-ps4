@@ -1,0 +1,253 @@
+{
+ "schema": "tam20-agent42-il-loss/1",
+ "owner": "agent-42",
+ "task": "tam20",
+ "target": "RageReaction.cs",
+ "baseline_sha256": "752fd8e4753f2c432c88b6ee143a47e1ba49654a4c5c917859e8398b71522ee3",
+ "override_sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+ "status": "clean 0-error / 0-active-marker override delivered; every inferred site is HYPOTHESIS-labelled in the source and listed below; no method was dropped",
+ "raw388_stats": {
+  "//IL_": 153,
+  "NoteDecompilerIssue": 79,
+  "Method not found @": 46,
+  "active_markers_total": 278
+ },
+ "method_not_found_addresses": {
+  "18032C750": 16,
+  "180002430": 10,
+  "180003CD0": 4,
+  "18032B9C0": 3,
+  "18032C370": 3,
+  "180335080": 2,
+  "18101C140": 2,
+  "181B31120": 2,
+  "18032B9E0": 1,
+  "1803B1560": 1,
+  "180502690": 1,
+  "1805026D0": 1
+ },
+ "method_not_found_total_occurrences": 46,
+ "method_not_found_notes": {
+  "18032C750": "compiler-generated IEnumerator.Reset() NotSupportedException path in all 8 iterator state machines (2 each: AskChoiceText, AskChoicesText, FadeOutLine, Play, PlayAngryText, Shake, TypeLine, WaitLine); natural C# iterators let the compiler emit Reset() again",
+  "180002430": "ICollection<T>.get_Count erased metadata loads: texts/list/extraChoiceButtons counts in AskChoicesText (7), line pause/cue counts in TypeLine (2), bubbleLine.Faces.Count in ShowLineText (1)",
+  "180003CD0": "IList/List indexer get_Item erased metadata loads: AskChoicesText (1), TypeLine Pauses/Cues indexing (3)",
+  "18032B9C0": "ShowChoiceTitle (3) array-initializer type/null guard tokens for the typeof(...) component array passed to new GameObject",
+  "18032C370": "ShowChoiceTitle (3) cast/type guard tokens inside the typeof(...) component array initializer",
+  "18032B9E0": "ShowChoiceTitle (1) shared error-epilogue token of the component-array initializer guards (lifter plumbing only)",
+  "18101C140": "AskChoicesText (2) extraChoiceButtons foreach enumerator fetch token (List<Button>.GetEnumerator); replaced by a direct foreach",
+  "180335080": "AdvanceFaces (2) loop-condition epilogue token (raw388 lines 3017/3021); replaced by while (next < line.Faces.Count && shown >= line.Faces[next])",
+  "181B31120": "AudioSource.set_clip in PlayArinVoice (raw388 line 2711) and PlayArinCueVoice (raw388 line 2767)",
+  "1803B1560": "Mathf.Sin call inside Shake (raw388 line 1154) after surviving elapsed * 60f load",
+  "180502690": "property getter erased in Update after ArinRequest.Instance null guard (raw388 lines 1901-1909); reconstructed as ArinRequest.Instance.IsSaying",
+  "1805026D0": "property getter erased in Update after MassageEnding.Instance null guard (raw388 lines 1910-1918); reconstructed as MassageEnding.Instance.IsPlaying"
+ },
+ "unmanaged_memory_loads": [
+  {
+   "message": "Unmanaged memory load: [v77 @ r10_v3 (Il2CppClass<System.Collections.Generic.List`1<System.Int32>>)+12E]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [v78 @ r10_v5 (Il2CppClass<System.Collections.Generic.List`1<System.Int32>>)+12E]",
+   "occurrences": 2
+  },
+  {
+   "message": "Unmanaged memory load: [181F44CC0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [1829A735B]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v1043 @ rdx_v67 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v1060 @ r8_v21 (Il2CppClass<UnityEngine.UI.LayoutElement>)+2F8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v1060 @ r8_v21 (Il2CppClass<UnityEngine.UI.LayoutElement>)+300]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v1182 @ r8_v30 (System.IntPtr)+2B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v1186 @ r8_v35 (System.IntPtr)+2D0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v219 @ rax_v24+162]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v220 @ rax_v21+B8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v357 @ r8_v12+8+v416 @ rcx_v21*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v357 @ r8_v12+v362 @ rcx_v19*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v548 @ r9_v6 (UnityEngine.Vector2[])+24+v88 @ rdi_v7 (RageReaction+<Shake>d__94)*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v65 @ r8_v3+8+v297 @ rcx_v26*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v65 @ r8_v3+v241 @ rax_v29*8]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v77 @ r10_v3 (Il2CppClass<System.Collections.Generic.List`1<System.Int32>>)+B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v78 @ r10_v5 (Il2CppClass<System.Collections.Generic.List`1<System.Int32>>)+B0]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v835 @ rdx_v71 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  },
+  {
+   "message": "Unmanaged memory load: [v998 @ rdx_v69 (Il2CppClass<System.Type[]>)+40]",
+   "occurrences": 1
+  }
+ ],
+ "unmanaged_memory_loads_total": 22,
+ "other_decompiler_issues": {
+  "Unknown call target operand: \\": 5,
+  "Indirect call: [v1182 @ r8_v30 (System.IntPtr)+2A8] (should have been resolved before IL gen)": 1,
+  "Indirect call: [v1186 @ r8_v35 (System.IntPtr)+2C8] (should have been resolved before IL gen)": 1,
+  "Indirect call: [v302 @ rdx_v4] (should have been resolved before IL gen)": 1,
+  "Indirect call: [v421 @ r8_v5] (should have been resolved before IL gen)": 1,
+  "Invalid instruction: 240 Invalid \\\"Jump target not found in method: 0x1805A0EC0\\\"": 1,
+  "Invalid instruction: 63 Invalid \\\"Jump target not found in method: 0x1805A73E8\\\"": 1
+ },
+ "note_decompiler_issue_breakdown": {
+  "total_calls": 79,
+  "method_not_found": 46,
+  "unmanaged_memory_load": 22,
+  "indirect_call": 4,
+  "invalid_instruction": 2,
+  "unknown_call_target_value_box": 5
+ },
+ "play_state_machine_note": "raw388 lines 816-894: the nested compiler-generated class RageReaction.<Play>d__43 only preserves field names (state of type MassageState, string part, string angryKey, bool isStrong, string convo, int n) plus a 32-byte MoveNext stub; its body is entirely lost at raw388 line 874: Invalid instruction: 63 Invalid \"Jump target not found in method: 0x1805A73E8\". The natural C# Play iterator in the override is a HYPOTHESIS reconstruction built from surviving helpers/fields (PlayAngryText, PickAngryKey, BeginTalk/Finish/SetUILocked, ShowPlayerLine/ShowLineText/WaitLine, AskChoice/LastChoiceIsFirst, highArousalThreshold/smGain) and the rage_voice key families in VoiceReferenceReel.cs.",
+ "hypothesis_sites": [
+  {
+   "line": 204,
+   "method": "Update",
+   "reconstruction": "ArinRequest.Instance.IsSaying / MassageEnding.Instance.IsPlaying guard reads",
+   "raw_evidence": "raw388 lines 1895-1920: both singleton null guards survive, each followed by Method not found @180502690 / @1805026D0 plus an erased bool load lowered to (nint)0 != 0",
+   "confidence": "medium: matching boolean state on the two singletons that hold dialogue/ending state while faceReleasePending is cleared"
+  },
+  {
+   "line": 244,
+   "method": "Play",
+   "reconstruction": "entire Play state-machine body (state, part, angryKey, isStrong, convo, n)",
+   "raw_evidence": "raw388 lines 816-894: nested <Play>d__43 stub, MoveNext body lost to Invalid instruction: 63 Invalid \"Jump target not found in method: 0x1805A73E8\" (line 874); only state-machine field names survive",
+   "confidence": "low-medium for exact flow; high for key families (VoiceReferenceReel rage_strong_low_N / rage_strong_high_N / rage_weak_N) and state fields"
+  },
+  {
+   "line": 269,
+   "method": "Play",
+   "reconstruction": "AskChoice(\"rage_strong\", \"rage_weak\") option keys and placement",
+   "raw_evidence": "AskChoice/AskChoiceText are otherwise unreferenced by the surviving IL; AskChoiceText sets LastChoiceIsFirst which the isStrong local needs; key strings inferred from voice key prefixes",
+   "confidence": "low (exact language keys not recoverable)"
+  },
+  {
+   "line": 295,
+   "method": "Play",
+   "reconstruction": "S/M gain rule: AddS(smGain) when strong, AddM(smGain) when weak, only at state.arousal >= highArousalThreshold, then uiManager.UpdateSM()",
+   "raw_evidence": "raw388: highArousalThreshold/smGain ([Header(\"S/M\")]) have no surviving references outside the lost Play body; ArinRequest/PartCondition use AddM + uiManager.UpdateSM() at high arousal",
+   "confidence": "medium-low (field names/threshold survive; direction strong->S / weak->M inferred)"
+  },
+  {
+   "line": 313,
+   "method": "Play",
+   "reconstruction": "Finish(unlockUI: !lockUI) at end of scene",
+   "raw_evidence": "Play stub takes bool lockUI; SleepCutController calls Play(\"sleep\", null, lockUI: true), ActionOrderManager passes false; Finish(bool unlockUI) is the only unlock path",
+   "confidence": "medium-high"
+  },
+  {
+   "line": 504,
+   "method": "AskChoicesText",
+   "reconstruction": "column.sizeDelta height = columnSize.y + (texts.Count - 2) * (rowHeight + spacing), x unchanged",
+   "raw_evidence": "raw388 lines 158-676 (<AskChoicesText>d__72): column, layoutGroup, texts, columnSize, strongButton and extraChoiceButtons survive; Vector2 constructor operands and the row-height arithmetic were erased (unmanaged loads + Unknown call target il2cpp_value_box at line 610)",
+   "confidence": "medium (uses two surviving texts.Count reads, layoutGroup.spacing and template rect height; exact padding/offset unknown)"
+  },
+  {
+   "line": 556,
+   "method": "ShowChoiceTitle",
+   "reconstruction": "anchorMin/anchorMax/pivot = Vector2.one",
+   "raw_evidence": "raw388 lines 2148-2570: new GameObject(\"ChoiceTitle\", typeof(RectTransform), typeof(Text), typeof(LayoutElement)) survives, but all three Vector2 struct stores were erased during array-init lowering",
+   "confidence": "low-medium (top-right anchor/pivot inferred for a title parked above the choice column)"
+  },
+  {
+   "line": 572,
+   "method": "ShowChoiceTitle",
+   "reconstruction": "Outline.effectColor = Color.black, effectDistance = new Vector2(1f, -2f)",
+   "raw_evidence": "raw388: AddComponent<Outline> survives; color struct erased and effectDistance vector erased with only the constants 1 and -2 visible",
+   "confidence": "medium (surviving -2 scalar plus standard UI outline values)"
+  },
+  {
+   "line": 578,
+   "method": "ShowChoiceTitle",
+   "reconstruction": "titleRect.sizeDelta = (column.rect.width, fontSize * 1.5f); anchoredPosition = (0, choiceTitleGap)",
+   "raw_evidence": "raw388: column.rect.width load, fontSize * 1.5f multiplication, literal 0 and choiceTitleGap load survive as scalars; the Vector2 constructor operands were lost",
+   "confidence": "medium-high (all scalars and order recovered)"
+  },
+  {
+   "line": 688,
+   "method": "Shake",
+   "reconstruction": "offset = Mathf.Sin(elapsed * 60f) * shakeAmount * (1f - elapsed / shakeDuration), applied on X",
+   "raw_evidence": "raw388 lines 1008-1243 (<Shake>d__94): elapsed * 60f load survives at line 1153; Method not found @1803B1560 (Mathf.Sin) at line 1154; shakeDuration/shakeAmount loads and horizontal offset store survive; attenuation expression erased",
+   "confidence": "medium-low (frequency 60, linear decay and X axis inferred)"
+  },
+  {
+   "line": 735,
+   "method": "PlayArinVoice",
+   "reconstruction": "voice.clip = clip before voice.Play()",
+   "raw_evidence": "raw388 line 2711 (PlayArinVoice): Method not found @181B31120 directly before the resolved voice.Play() call and clip.length store; voice.Stop() precedes",
+   "confidence": "high (setter is the only AudioSource call missing between Stop and Play)"
+  },
+  {
+   "line": 772,
+   "method": "PlayArinCueVoice",
+   "reconstruction": "voice.clip = clip before voice.Play() (same erased setter)",
+   "raw_evidence": "raw388 line 2767 (PlayArinCueVoice): Method not found @181B31120 with the same Stop/clip/Play shape after PickReaction(key + \"_cue\")",
+   "confidence": "high (same pattern as PlayArinVoice)"
+  },
+  {
+   "line": 800,
+   "method": "ShowLineText",
+   "reconstruction": "bodyPoseController.BeginFaceStages(key, bubbleLine.Faces.Count)",
+   "raw_evidence": "raw388 ShowLineText (2779-2870): Method not found @180002430 at the stage-count argument; bubbleLine.Faces.Count is the surviving per-line stage list",
+   "confidence": "medium-high (only matching per-line stage count)"
+  },
+  {
+   "line": 958,
+   "method": "FadeOutLine",
+   "reconstruction": "color.a = baseAlpha * (1f - t / lineFadeOutDuration)",
+   "raw_evidence": "raw388 lines 677-815 (<FadeOutLine>d__115): lineFadeOutDuration comparison, text.color load/store and baseAlpha survive; alpha arithmetic erased to (Color)(ref obj) / unmanaged load",
+   "confidence": "medium (linear fade from stored base alpha to 0)"
+  }
+ ],
+ "hypothesis_occurrences": 14,
+ "residual_limitations": [
+  "The whole Play scene flow (choice prompting, follow-up conversation loop, S/M award, lockUI handling) cannot be proven from the shipped IL because <Play>d__43.MoveNext is lost (Invalid instruction: 63 / 0x1805A73E8, raw388 line 874).",
+  "Erased Vector2/Color/float operands at the ShowChoiceTitle, AskChoicesText, Shake and FadeOutLine HYPOTHESIS sites are reconstructed from surviving scalars, field defaults and surrounding IL; exact constants (title anchors, outline color/distance, shake decay/frequency, column growth padding, fade curve) remain unproven.",
+  "Update's cleared guarded property reads (180502690 / 1805026D0) are mapped by semantic inference to ArinRequest.IsSaying and MassageEnding.IsPlaying; the raw metadata tokens are unresolved.",
+  "No original text/audio assets are present on this RDP (C:\\dgps4-cache\\original absent), so language keys (rage_strong/rage_weak/part_/rage_angry_N/rage_strong_low_N/rage_strong_high_N/rage_weak_N) could only be checked against VoiceReferenceReel.cs and LanguageManager conventions, not against the shipped text tables.",
+  "PartCondition.cs (unmodified baseline) references the compiler-generated nested type RageReaction.<WaitLine>d__76 at line 242 (twice, cols 24 and 72) and line 245 (col 17): 3 CS0122 diagnostics before; after replacing it with a natural iterator those become 2 CS0426 diagnostics on line 242 (118 -> 117 errors, markers unchanged 194). That file still needs its own clean override."
+ ]
+}

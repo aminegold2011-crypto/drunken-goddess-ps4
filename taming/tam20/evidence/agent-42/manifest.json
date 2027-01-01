@@ -1,0 +1,244 @@
+{
+ "schema": "tam20-agent42-manifest/1",
+ "task": "tam20",
+ "helper": "agent-42",
+ "branch": "agent-42/help-tam20",
+ "target": "RageReaction.cs",
+ "generated_utc": "2027-01-01",
+ "toolchain": {
+  "dotnet_sdk": "10.0.405",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "refs": "C:\\taming\\unityrefs\\refs2 (271 dll, Unity 6000.0.85f1)",
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "ilspy": "11.3.0.10298",
+  "raw_decompile": "C:\\taming\\raw388",
+  "python": "3.12.10"
+ },
+ "baseline": {
+  "file": "RageReaction.cs",
+  "sha256": "752fd8e4753f2c432c88b6ee143a47e1ba49654a4c5c917859e8398b71522ee3",
+  "bytes": 84254,
+  "lines": 3183,
+  "errors": 159,
+  "warnings": 13,
+  "warning_codes": {
+   "CS8500": 12,
+   "CS1718": 1
+  },
+  "markers": 278,
+  "marker_breakdown": {
+   "//IL_": 153,
+   "NoteDecompilerIssue": 79,
+   "Method not found @": 46
+  },
+  "error_codes": {
+   "CS0030": 74,
+   "CS0019": 19,
+   "CS0037": 18,
+   "CS0122": 15,
+   "CS1061": 12,
+   "CS0266": 11,
+   "CS0165": 3,
+   "CS0023": 2,
+   "CS0029": 2,
+   "CS1510": 2,
+   "CS0117": 1
+  }
+ },
+ "override": {
+  "file": "RageReaction.cs",
+  "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+  "bytes": 26195,
+  "lines": 1045,
+  "errors": 0,
+  "warnings": 0,
+  "diagnostic_lines_after": 0,
+  "markers": 0,
+  "hypothesis_occurrences": 14,
+  "hypothesis_lines": [
+   204,
+   244,
+   269,
+   295,
+   313,
+   504,
+   556,
+   572,
+   578,
+   688,
+   735,
+   772,
+   800,
+   958
+  ],
+  "forbidden_tokens": {
+   "TODO": 0,
+   "FIXME": 0,
+   "NotImplementedException": 0,
+   "NotSupportedException": 0,
+   "throw new": 0
+  },
+  "forbidden_total": 0,
+  "natural_iterators": 8,
+  "outer_methods_preserved": "43/43",
+  "outer_fields_preserved": "38/38 (22 serialized + 16 private)",
+  "properties_preserved": 14
+ },
+ "full_tree": {
+  "sources": 388,
+  "refs": 271,
+  "before": {
+   "errors": 12849,
+   "files_with_errors": 111,
+   "files_zero_error": 277,
+   "files_zero_error_zero_markers": 271,
+   "files_zero_error_zero_markers_reported": 272,
+   "markers_total": 23496,
+   "warnings_total": 935
+  },
+  "after": {
+   "errors": 12689,
+   "files_with_errors": 110,
+   "files_zero_error": 278,
+   "files_zero_error_zero_markers": 272,
+   "files_zero_error_zero_markers_reported": 273,
+   "markers_total": 23218,
+   "warnings_total": 922
+  },
+  "delta": {
+   "errors": 160,
+   "markers": 278,
+   "files_with_errors": 1,
+   "files_zero_error": 1,
+   "files_zero_error_zero_markers": 1
+  },
+  "conservation": {
+   "target_error_reduction": 159,
+   "collateral_error_reduction": 1,
+   "collateral_marker_reduction": 0,
+   "errors_delta_equals_target_plus_collateral": true,
+   "errors_delta_equals_target_before": false,
+   "markers_delta_equals_target_before": true,
+   "only_target_changed": false,
+   "non_target_changes_only_decreases": true
+  },
+  "regressions": [],
+  "non_target_changes": [
+   {
+    "file": "PartCondition.cs",
+    "errors_before": 118,
+    "errors_after": 117,
+    "markers_before": 194,
+    "markers_after": 194
+   }
+  ],
+  "non_target_change_note": "PartCondition.cs (unmodified raw388 baseline) instantiates the compiler-generated nested iterator RageReaction.<WaitLine>d__76 at line 242 (twice: cols 24 and 72) and assigns its <>4__this at line 245 (col 17) -> 3 CS0122 errors before. Replacing that compiler-generated class with a natural C# yield iterator (per tam20 reconstruction rules) turns both line-242 references into CS0426 -> 2 errors after: net 118 -> 117 errors (-1), markers unchanged (194). Non-regression collateral; cascading only from the removed nested type name; the file still needs its own clean override.",
+  "source_diff": {
+   "changed_files": [
+    "RageReaction.cs"
+   ],
+   "changed_cs_files": [
+    "RageReaction.cs"
+   ],
+   "unchanged_other_cs_files": 387,
+   "baseline_total_files": 710,
+   "candidate_total_files": 710
+  }
+ },
+ "deliverables": {
+  "override_canonical": {
+   "path": "taming/tam20/overrides/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+   "bytes": 26195,
+   "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+   "lines": 1045
+  },
+  "helper_drop_source": {
+   "path": "taming/tam20/helpers/agent-42/Assets/Scripts/Assembly-CSharp/RageReaction.cs",
+   "bytes": 26195,
+   "sha256": "83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19",
+   "lines": 1045
+  },
+  "helper_readme": {
+   "path": "taming/tam20/helpers/agent-42/README.md",
+   "bytes": 1437,
+   "sha256": "b0e18082fff274f5c12f4ff6c67399df122ef2b9d6ac099bf70e4a5d15687459",
+   "lines": 21
+  },
+  "report": {
+   "path": "reports/helpers/tam20-agent-42.md",
+   "bytes": 9182,
+   "sha256": "431d983c28279f7aad7bbeb75dcfb74e27a751f263d35b4799283b2ef75677ee",
+   "lines": 40
+  },
+  "helper_drop_matches_canonical": true
+ },
+ "evidence_files": [
+  {
+   "path": "taming/tam20/evidence/agent-42/README.md",
+   "bytes": 6634,
+   "sha256": "caad62ae363ded619c48c74d3b3eb038955a8f96ef53212c0bedf8baa107818e",
+   "lines": 65
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/blockers.json",
+   "bytes": 14440,
+   "sha256": "3697526b576c8e9081a95325a3eced03f97119daf24fa5a5d7d3c27fa1399233",
+   "lines": 253
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/collateral_partcondition.txt",
+   "bytes": 1218,
+   "sha256": "fd649883f3dffe371d447d50eb2c64af3fa8830949e5697773e27b4caf43f7ff",
+   "lines": 16
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/compile_after.json",
+   "bytes": 19023,
+   "sha256": "21efdaf14e26ed688b7a5e0f05619fd085d78262f80d34194a470daad17b9cc1",
+   "lines": 546
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/compile_before.json",
+   "bytes": 19036,
+   "sha256": "d3a6ff099f9dce3ff389a25038571300c48573efe87f38bc25dc0ca8964aad89",
+   "lines": 546
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/compile_run.txt",
+   "bytes": 3052,
+   "sha256": "d94420596501deec64dc4d8307a414c3e3123f8c5b19a73d3cc4ca7de20ff5c1",
+   "lines": 41
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/il_loss_blockers.md",
+   "bytes": 15361,
+   "sha256": "4635ef8410e1ad11db432e1fb8a507cf59272c4f5aea797ea06504b9a53e1b41",
+   "lines": 130
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/target_after_diagnostics.txt",
+   "bytes": 142,
+   "sha256": "204f00bb906a281dcf9a6437830264956f74cf60cd20d8a4d74e0771e54dce67",
+   "lines": 2
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/target_before_diagnostics.txt",
+   "bytes": 20955,
+   "sha256": "5fd017d3950aac889f8c9e3ca8232ba6ee0155b6ec9003d8aa5438f636652c64",
+   "lines": 172
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/tools/verify_helper.py",
+   "bytes": 9608,
+   "sha256": "66095df641c8e82615d4f1298f338b7d634217a2f72b9cc9597bb8ae665e8482",
+   "lines": 215
+  },
+  {
+   "path": "taming/tam20/evidence/agent-42/verification.json",
+   "bytes": 2924,
+   "sha256": "4e2423db141c20424cab9bec45bc06c8df835d098bafeabb15e63eefbe243a88",
+   "lines": 107
+  }
+ ],
+ "verification_ok": true
+}

@@ -1,0 +1,16 @@
+PartCondition.cs collateral change (unmodified raw388 baseline file; not edited by agent-42)
+
+Per-file totals: before 118 errors / 194 active markers; after 117 errors / 194 active markers (-1 error, 0 markers).
+Cause: baseline PartCondition.cs constructs the compiler-generated nested iterator RageReaction.<WaitLine>d__76.
+The RageReaction.cs override replaces that compiler-generated class with a natural C# yield iterator
+(per tam20 reconstruction rules), so the nested type name no longer exists. Cascading only; no new error kind.
+
+BEFORE (3 diagnostics):
+PartCondition.cs(242,24): error CS0122: 'RageReaction._003CWaitLine_003Ed__76' is inaccessible due to its protection level
+PartCondition.cs(242,72): error CS0122: 'RageReaction._003CWaitLine_003Ed__76' is inaccessible due to its protection level
+PartCondition.cs(245,17): error CS0122: 'RageReaction._003CWaitLine_003Ed__76._003C_003E4__this' is inaccessible due to its protection level
+
+AFTER (2 diagnostics):
+PartCondition.cs(242,24): error CS0426: The type name '_003CWaitLine_003Ed__76' does not exist in the type 'RageReaction'
+PartCondition.cs(242,72): error CS0426: The type name '_003CWaitLine_003Ed__76' does not exist in the type 'RageReaction'
+

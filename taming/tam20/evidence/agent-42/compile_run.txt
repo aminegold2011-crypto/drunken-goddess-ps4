@@ -1,0 +1,41 @@
+commands and results (agent-42, tam20, 2027-01-01)
+
+toolchain: dotnet SDK 10.0.405 / csc.dll, 271 Unity 6000.0.85f1 reference assemblies
+(C:\taming\unityrefs\refs2) + real System.Runtime.CompilerServices.Unsafe.dll; compile_real.py
+with absolute --src and cwd = --src.
+
+1) baseline full-tree compile (388 .cs / 271 refs)
+   cwd: C:\taming\baseline_wave3
+   python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log C:\dgps4-a42\work\tam20-a42\baseline2.log --json C:\dgps4-a42\work\tam20-a42\baseline2.json
+   -> {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 272}
+   target RageReaction.cs diagnostics: 172 lines = 159 errors + 13 warnings (12 CS8500, 1 CS1718)
+   target RageReaction.cs markers: 278 = 153 //IL_ + 79 NoteDecompilerIssue + 46 Method not found @
+   full-tree errors code deltas captured in compile_before.json; tree warnings 935
+
+2) candidate full-tree compile (388 .cs / 271 refs; baseline copy with only RageReaction.cs replaced by override sha256 83b9d677211b33c41cdd7a25bc384fafa4d392f2c535f4494309c99fbba98a19)
+   cwd: C:\dgps4-a42\work\tam20-a42\cand
+   python C:\taming\tools\compile_real.py --src C:\dgps4-a42\work\tam20-a42\cand --log C:\dgps4-a42\work\tam20-a42\candidate.log --json C:\dgps4-a42\work\tam20-a42\candidate.json
+   -> {"rc": 1, "sources": 388, "refs": 271, "errors": 12689, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 273}
+   target RageReaction.cs diagnostics: 0 lines (0 errors, 0 warnings)
+   target RageReaction.cs markers: 0
+   tree warnings 922 (-13 = target warnings only)
+   full-tree file comparison vs baseline: 1 file changed of 710 (RageReaction.cs); 387 other .cs unchanged
+
+3) verification
+   python taming\tam20\evidence\agent-42\tools\verify_helper.py \
+     --before-json taming\tam20\evidence\agent-42\compile_before.json \
+     --after-json taming\tam20\evidence\agent-42\compile_after.json \
+     --target RageReaction.cs --before-src C:\taming\baseline_wave3 \
+     --override taming\tam20\overrides\Assets\Scripts\Assembly-CSharp\RageReaction.cs \
+     --out taming\tam20\evidence\agent-42\verification.json
+   -> ok: true; delta errors -160 (159 target + 1 collateral), markers -278; conservation true;
+      regressions []; non_target_changes [PartCondition.cs 118 -> 117 errors, markers 194 -> 194];
+      non_target_changes_only_decreases true; forbidden_total 0; active_marker_count 0;
+      hypothesis_occurrences 14
+
+note on summary counts: compile_real.py reports files_zero_error_zero_markers 272 (before) and
+273 (after) because per_file_markers keys use forward slashes while per_file_errors keys use
+backslashes for nested files; the single nested file with 0 markers and 1 error
+(WRMY/Lobby/LobbyEasterEggs.cs) is counted as clean in both runs (+1 constant offset).
+Normalized recomputation from the per-file maps gives 271 -> 272 (+1) for zero-error + 0-marker
+files; the normalized figures are what verification.json uses.
