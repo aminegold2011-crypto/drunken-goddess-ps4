@@ -1,0 +1,136 @@
+{
+  "schema": "dgps4.p95.agent12.crash-closure.v1",
+  "task": "p95",
+  "helper": "agent-12",
+  "generated_utc": "2027-01-01T02:20:00Z",
+  "user_report": {
+    "source_url": "https://gofile.io/d/izfkEH6A",
+    "filename": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+    "bytes": 2783248384,
+    "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "symptom": "PS4 crash error on boot (reported by user; no console log captured in fleet)"
+  },
+  "interim": {
+    "package_sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+    "bytes": 2783248384,
+    "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+    "elf_bytes": 7950664,
+    "eboot_sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f",
+    "eboot_bytes": 6372928,
+    "host_shader_path_token": "C:/Program Files/Git/app0/assets/shaders",
+    "host_shader_path_offset": "0x4d892b",
+    "boot_pins_present": 0,
+    "boot_pins_required": 3,
+    "movie_manifest_sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+    "movie_manifest_bytes": 165744,
+    "boot_slice_exit": 1,
+    "boot_slice_ok": false,
+    "boot_slice_ticks": 1,
+    "boot_slice_trace_hash": "8aa089cfd8f274bd",
+    "boot_slice_error_code": "AssetMissing",
+    "boot_slice_error": "AssetMissing: missing asset: Boot.umap",
+    "evidence": "work/meta_a30/interim_full_evidence.json; p93 agent12/agent13/agent27 closure evidence; host boot-slice differential reproduced by p95 helpers a6/a14/a38/a54"
+  },
+  "withdrawn_a50": {
+    "source_url": "https://gofile.io/d/3riUYlij",
+    "package_sha256_prefix": "14681c9e",
+    "bytes": 2784821248,
+    "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8",
+    "note": "Not the interim package. Rejected upload embedding host-mangled ELF be81fbd2; must not ship."
+  },
+  "canonical": {
+    "source_url": "https://gofile.io/d/mIkbc6ge",
+    "mirror_urls": [
+      "https://gofile.io/d/shdjU7So",
+      "https://gofile.io/d/bIQhZEZ8"
+    ],
+    "package_sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+    "bytes": 2784952320,
+    "md5": "2ff15c6578807a96f54cb398f18ca41a",
+    "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "elf_bytes": 8561560,
+    "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+    "eboot_bytes": 6904240,
+    "host_tokens_in_elf": 0,
+    "clean_shader_path_literal": "/app0/assets/shaders",
+    "clean_shader_path_offset": "0x5459b5",
+    "boot_pins_present": 3,
+    "boot_pins_required": 3,
+    "boot_pins": {
+      "analysis/gameplay/blueprint_probe.json": {
+        "bytes": 119926,
+        "sha256": "f65d1295f70028d79c125ce370d10f20cff5c79fef6c9543f98d83f7754a92f9"
+      },
+      "analysis/gameplay/extracted/event_scripts/title.json": {
+        "bytes": 8457,
+        "sha256": "f393fbe3eca5bf17a26304eeb232956f08a7791f76efb6e202af200c9a03756d"
+      },
+      "analysis/video/video_inventory.json": {
+        "bytes": 491557,
+        "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+      }
+    },
+    "movie_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "movie_manifest_bytes": 292017,
+    "movie_manifest_policy": "uniform720",
+    "movie_manifest_copies_in_payload": 3,
+    "movie_count": 85,
+    "movie_pack_digest_prefix": "a670e088",
+    "payload_files": 422,
+    "payload_extras": 321,
+    "fresh_download_checks": "63/63 PASS",
+    "fresh_download_evidence": "analysis/release_gate/p95_owner/official_verify.json (sha256 b9141771c9d494b8f66848c7e7d7b2fe6a10622fdf0548821a6ea42bb264d593)",
+    "boot_slice_exit": 0,
+    "boot_slice_ok": true,
+    "boot_slice_reached_title": true,
+    "boot_slice_ticks": 2482,
+    "boot_slice_trace_hash": "f476557f2ade1144",
+    "boot_slice_assets_loaded": "12/12",
+    "negative_control_minus_3_boot_pins": {
+      "exit": 1,
+      "error": "AssetMissing: missing asset: Boot.umap",
+      "ticks": 1,
+      "trace_hash": "8aa089cfd8f274bd"
+    },
+    "residual_gaps": [
+      "ELF a1b86d9f built with DG_VIDEO_ENABLE_OPENH264=OFF (0 WelsCreateDecoder; PS4 movie decode non-functional)",
+      "p16 search_native_rules delta 7fbce423 absent from build source 5ad3c14a",
+      "tag ps4-fake-pkg-v2.1 (35e15dee) is not a descendant of declared source 5ad3c14a (merge-base a8fc9f2a)",
+      "repo default analysis/video/prepared_movies_manifest.json is still stale 1df0c144 in every audited tree"
+    ]
+  },
+  "root_causes": [
+    {
+      "id": "C1",
+      "cause": "missing /app0 boot pins in interim payload (0/3)",
+      "status": "FIXED_HOST_VERIFIED_CONSOLE_PENDING",
+      "evidence": "canonical c1d9a22a has 3/3 pins; removing all 3 from canonical uroot reproduces AssetMissing Boot.umap tick 1 trace 8aa089cfd8f274bd"
+    },
+    {
+      "id": "C2",
+      "cause": "stale action-policy movie manifest 1df0c144 embedded instead of uniform720 370f53cf",
+      "status": "FIXED_HOST_VERIFIED_CONSOLE_PENDING",
+      "evidence": "canonical payload carries 3x 370f53cf (292,017 B, 85/85 1280x720); repo default manifest still 1df0c144 (residual rebuild risk)"
+    },
+    {
+      "id": "C3",
+      "cause": "host-mangled MSYS shader path in interim ELF/eboot",
+      "status": "FIXED_HOST_VERIFIED_CONSOLE_PENDING",
+      "evidence": "interim ELF d6942f9a has C:/Program Files/Git/app0/assets/shaders @0x4d892b; canonical ELF a1b86d9f has 0 host tokens and NUL-clean /app0/assets/shaders @0x5459b5"
+    },
+    {
+      "id": "C4",
+      "cause": "host boot-slice failure on interim extract",
+      "status": "FIXED_HOST_VERIFIED_CONSOLE_PENDING",
+      "evidence": "interim-shaped extract exits 1 AssetMissing Boot.umap tick 1 trace 8aa089cfd8f274bd; canonical exits 0 reached_title=true ticks=2482 trace f476557f2ade1144 assets 12/12"
+    },
+    {
+      "id": "C5",
+      "cause": "physical PS4 boot/crash re-test of canonical c1d9a22a",
+      "status": "PENDING_CONSOLE",
+      "evidence": "no PS4 console hardware run exists; all 12 hardware gates PENDING (0 PASS)"
+    }
+  ],
+  "final_status": "HOST_FIX_VERIFIED_CONSOLE_PENDING",
+  "release_ready": false
+}

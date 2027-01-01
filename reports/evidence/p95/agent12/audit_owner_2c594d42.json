@@ -1,0 +1,367 @@
+{
+  "acceptance": "BLOCKED",
+  "advisories": [
+    {
+      "detail": "listed=['official_verify.json', 'official_verify.log', 'bootslice_positive.json', 'bootslice_negative.txt'] present=['official_verify.json', 'bootslice_positive.json', 'bootslice_negative.txt'] missing=['official_verify.log']",
+      "id": "V01",
+      "title": "p95_owner/README.md file table matches committed files"
+    },
+    {
+      "detail": "not JSON despite .json extension: bytes=362 first_line=b'ok=true' error=Expecting value: line 1 column 1 (char 0)",
+      "id": "V02",
+      "title": "p95_owner/bootslice_positive.json is valid JSON"
+    },
+    {
+      "detail": "post_run_git_status_porcelain_count=1 git_status_post='?? analysis/release_gate/final.refresh_staging/' bundle_truth_gate_tree_dirty=True",
+      "id": "V03",
+      "title": "refresh run leaves the audited worktree clean"
+    }
+  ],
+  "blockers": [
+    {
+      "detail": "status=BLOCKED exit_code=2 release_ready=False host_checks_passed=False",
+      "id": "A01",
+      "title": "live release gate is RELEASE_READY (exit 0)"
+    },
+    {
+      "detail": "pass=0 pending=12 fail=0 record_complete=False",
+      "id": "A02",
+      "title": "12/12 physical PS4 console hardware gates PASS"
+    },
+    {
+      "detail": "PASS=5 non_pass={'host_build_tests': 'FAIL', 'release_artifacts': 'BLOCKED', 'parity_original': 'BLOCKED', 'p28_runtime': 'BLOCKED', 'p29_device_markers': 'FAIL', 'p30_release': 'BLOCKED', 'p31_hardware_attempt': 'FAIL', 'p34_performance': 'FAIL', 'docs_claims': 'BLOCKED'}",
+      "id": "A03",
+      "title": "all live release-gate components PASS"
+    },
+    {
+      "detail": "p93_final=d8d0a25f resolved=d8d0a25f634d is_ancestor=False reports/tasks/p93.md=False bytes=0",
+      "id": "A04",
+      "title": "p93 final delivery is integrated in the audited tree"
+    },
+    {
+      "detail": "canonical_pkg=c1d9a22a canonical_elf=a1b86d9f artifact_verify_ok=True mode=release counts={'failed': 0, 'passed': 161, 'total': 161} problems=['SHA256SUMS.txt lacks canonical package sha256', 'SHA256SUMS.txt references withdrawn 50899a05', 'release-manifest package sha 50899a05d768 != c1d9a22a', 'release-manifest references withdrawn 50899a05', 'build-info.txt lacks canonical pkg/elf sha256', 'build-info.txt references withdrawn 50899a05']",
+      "id": "A05",
+      "title": "canonical c1d9a22a p93 artifact evidence is committed in the tree"
+    },
+    {
+      "detail": "sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab bytes=165744 uniform720=False stale_action_policy=True",
+      "id": "A06",
+      "title": "repo default prepared_movies_manifest.json is the canonical uniform720 manifest 370f53cf"
+    },
+    {
+      "detail": "release_artifacts=BLOCKED p30_release=BLOCKED",
+      "id": "A07",
+      "title": "release_artifacts and p30_release gate components PASS"
+    },
+    {
+      "detail": "sha256=8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304 schema=dgps4.p85.release-gate-verdict.v1 generated_utc=2026-12-30T15:41:38Z tree_head=df88f5dd0d5d tree_branch=agent-2/p85 blockers=15 stale=True reasons=['generated_utc 2026-12-30T15:41:38Z < bundle 2027-01-01T01:17:33Z', 'blockers 15 != live gate 19']",
+      "id": "A08",
+      "title": "analysis/release_gate/final_verdict.json is refreshed and matches the live gate verdict"
+    },
+    {
+      "detail": "tag=ps4-fake-pkg-v2.1@35e15deebadc declared_source=5ad3c14a@5ad3c14af199 source_is_ancestor_of_tag=False merge_base=a8fc9f2a99a2 tag_files=1588 source_files=2821 release_gate_py_in_tag=False",
+      "id": "A09",
+      "title": "published tag is a descendant of the declared build source and can rebuild the artifact"
+    },
+    {
+      "detail": "crash_closure final_status=HOST_FIX_VERIFIED_CONSOLE_PENDING interim_pkg=6c41166548b9 canonical_pkg=c1d9a22a29b8",
+      "id": "A10",
+      "title": "user-reported PS4 crash fix is verified on physical PS4 console hardware"
+    }
+  ],
+  "checks": [
+    {
+      "detail": "schema=dgps4.p85.release-gate-verdict.v1 status=BLOCKED exit_code=2 release_ready=False host_checks_passed=False console pass=0 pending=12 fail=0",
+      "group": "truth",
+      "id": "T01",
+      "ok": true,
+      "title": "live gate verdict is schema-valid and fail-closed"
+    },
+    {
+      "detail": "pass=0 pending=12 fail=0 rows=12 truth_errors=0",
+      "group": "truth",
+      "id": "T02",
+      "ok": true,
+      "title": "console gate counts are complete (12) with zero truth errors"
+    },
+    {
+      "detail": "files=44 file_count=44 verified=44 mismatch=0 generated_at=2027-01-01T01:17:33Z",
+      "group": "truth",
+      "id": "T03",
+      "ok": true,
+      "title": "committed final/ evidence_manifest anchors every bundle file"
+    },
+    {
+      "detail": "generated_utc=2027-01-01T01:17:33Z candidate_head=4bf6eace09be tree_head=2c594d427ecd candidate_is_ancestor=True components=13 blockers=19 gate_blockers=19 blockers_multiset_equal=True component_status_equal=True",
+      "group": "truth",
+      "id": "T04",
+      "ok": true,
+      "title": "committed components.json matches the live gate rerun"
+    },
+    {
+      "detail": "bundle={status=pending, exit_code=3, truth_error_count=0, doc_counts={'pass': 0, 'pending': 12, 'fail': 0, 'unknown': 0}, pending_rows=12, verified_passes=0} live={status=pending exit_code=3 truth_error_count=0 pending_rows=12 verified_passes=0}",
+      "group": "truth",
+      "id": "T05",
+      "ok": true,
+      "title": "bundle truth_gate.json matches live truth gate rerun and stays unsigned"
+    },
+    {
+      "detail": "bundle={strict=True, status=PASS, findings=0, blockers=0, warnings=0, rules_triggered=0, files_scanned=292} live={strict=True, status=PASS, findings=0, blockers=0, warnings=0, rules_triggered=0, files_scanned=292}",
+      "group": "truth",
+      "id": "T06",
+      "ok": true,
+      "title": "bundle strict placeholder result matches live rerun"
+    },
+    {
+      "detail": "bundle ok=True mode=reference counts={'failed': 0, 'passed': 37, 'total': 37} | live ok=True mode=reference counts={'failed': 0, 'passed': 37, 'total': 37}",
+      "group": "truth",
+      "id": "T07",
+      "ok": true,
+      "title": "bundle p30 reference verification matches live rerun"
+    },
+    {
+      "detail": "schema=dgps4.p95.evidence-refresh-run.v1 steps=29 tree_head=4bf6eace09be host_build_rc=0 ctest=198/198 bundle_tree_label=p95-owner-4bf6eace",
+      "group": "truth",
+      "id": "T08",
+      "ok": true,
+      "title": "refresh_run_agent4.json records a clean 29-step refresh with host build rc=0"
+    },
+    {
+      "detail": "exists=True bytes=9759 headings=['Summary', 'Findings', 'Changes', 'Verification', 'Handoff / Next steps'] unchecked_boxes=False",
+      "group": "truth",
+      "id": "T09",
+      "ok": true,
+      "title": "owner reports/tasks/p95.md exists with required final sections and no unchecked boxes"
+    },
+    {
+      "detail": "report_claims_refreshed_final_verdict=True signoff_calls_it_p95_refreshed_run=True top_level_final_verdict_stale=True (sha256=8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304 schema=dgps4.p85.release-gate-verdict.v1 generated_utc=2026-12-30T15:41:38Z tree_head=df88f5dd0d5d tree_branch=agent-2/p85 blockers=15 stale=True reasons=['generated_utc 2026-12-30T15:41:38Z < bundle 2027-01-01T01:17:33Z', 'blockers 15 != live gate 19'])",
+      "group": "truth",
+      "id": "T10",
+      "ok": false,
+      "title": "reports/tasks/p95.md and release_signoff.md refreshed-verdict claims match the committed final_verdict.json"
+    },
+    {
+      "detail": "promise_text_present=True heading_present=False headings=['Summary', 'Findings', 'Changes', 'Verification', 'Handoff / Next steps'] report_bytes=9759",
+      "group": "truth",
+      "id": "T11",
+      "ok": false,
+      "title": "gate-results section promised in p95.md is actually present"
+    },
+    {
+      "detail": "interim_elf=d6942f9a interim_mentioned=False withdrawn_a50_elf=be81fbd2 withdrawn_elf_near_interim_crash_text=True",
+      "group": "truth",
+      "id": "T12",
+      "ok": false,
+      "title": "p95.md attributes the interim crash ELF to the real interim ELF, not the withdrawn a50 ELF"
+    },
+    {
+      "detail": "claim_present=True p93_ref=origin/agent-51/p93 sha=d8d0a25f634d p93_report_in_ref=True bytes=17757 tag_ps4-fake-pkg-v2.1=35e15deebadc",
+      "group": "truth",
+      "id": "T13",
+      "ok": false,
+      "title": "p95.md does not carry the stale 'p93 publication not confirmed' claim"
+    },
+    {
+      "detail": "signoff_claims_closure_table=True has_closure_table=False has_gate_results_heading=False has_gate_exit_code=False",
+      "group": "truth",
+      "id": "T14",
+      "ok": false,
+      "title": "release_signoff.md closure-table / exact-commands pointer resolves inside p95.md"
+    },
+    {
+      "detail": "listed=['official_verify.json', 'official_verify.log', 'bootslice_positive.json', 'bootslice_negative.txt'] present=['official_verify.json', 'bootslice_positive.json', 'bootslice_negative.txt'] missing=['official_verify.log']",
+      "group": "advisory",
+      "id": "V01",
+      "ok": false,
+      "title": "p95_owner/README.md file table matches committed files"
+    },
+    {
+      "detail": "not JSON despite .json extension: bytes=362 first_line=b'ok=true' error=Expecting value: line 1 column 1 (char 0)",
+      "group": "advisory",
+      "id": "V02",
+      "ok": false,
+      "title": "p95_owner/bootslice_positive.json is valid JSON"
+    },
+    {
+      "detail": "post_run_git_status_porcelain_count=1 git_status_post='?? analysis/release_gate/final.refresh_staging/' bundle_truth_gate_tree_dirty=True",
+      "group": "advisory",
+      "id": "V03",
+      "ok": false,
+      "title": "refresh run leaves the audited worktree clean"
+    },
+    {
+      "detail": "status=BLOCKED exit_code=2 release_ready=False host_checks_passed=False",
+      "group": "acceptance",
+      "id": "A01",
+      "ok": false,
+      "title": "live release gate is RELEASE_READY (exit 0)"
+    },
+    {
+      "detail": "pass=0 pending=12 fail=0 record_complete=False",
+      "group": "acceptance",
+      "id": "A02",
+      "ok": false,
+      "title": "12/12 physical PS4 console hardware gates PASS"
+    },
+    {
+      "detail": "PASS=5 non_pass={'host_build_tests': 'FAIL', 'release_artifacts': 'BLOCKED', 'parity_original': 'BLOCKED', 'p28_runtime': 'BLOCKED', 'p29_device_markers': 'FAIL', 'p30_release': 'BLOCKED', 'p31_hardware_attempt': 'FAIL', 'p34_performance': 'FAIL', 'docs_claims': 'BLOCKED'}",
+      "group": "acceptance",
+      "id": "A03",
+      "ok": false,
+      "title": "all live release-gate components PASS"
+    },
+    {
+      "detail": "p93_final=d8d0a25f resolved=d8d0a25f634d is_ancestor=False reports/tasks/p93.md=False bytes=0",
+      "group": "acceptance",
+      "id": "A04",
+      "ok": false,
+      "title": "p93 final delivery is integrated in the audited tree"
+    },
+    {
+      "detail": "canonical_pkg=c1d9a22a canonical_elf=a1b86d9f artifact_verify_ok=True mode=release counts={'failed': 0, 'passed': 161, 'total': 161} problems=['SHA256SUMS.txt lacks canonical package sha256', 'SHA256SUMS.txt references withdrawn 50899a05', 'release-manifest package sha 50899a05d768 != c1d9a22a', 'release-manifest references withdrawn 50899a05', 'build-info.txt lacks canonical pkg/elf sha256', 'build-info.txt references withdrawn 50899a05']",
+      "group": "acceptance",
+      "id": "A05",
+      "ok": false,
+      "title": "canonical c1d9a22a p93 artifact evidence is committed in the tree"
+    },
+    {
+      "detail": "sha256=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab bytes=165744 uniform720=False stale_action_policy=True",
+      "group": "acceptance",
+      "id": "A06",
+      "ok": false,
+      "title": "repo default prepared_movies_manifest.json is the canonical uniform720 manifest 370f53cf"
+    },
+    {
+      "detail": "release_artifacts=BLOCKED p30_release=BLOCKED",
+      "group": "acceptance",
+      "id": "A07",
+      "ok": false,
+      "title": "release_artifacts and p30_release gate components PASS"
+    },
+    {
+      "detail": "sha256=8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304 schema=dgps4.p85.release-gate-verdict.v1 generated_utc=2026-12-30T15:41:38Z tree_head=df88f5dd0d5d tree_branch=agent-2/p85 blockers=15 stale=True reasons=['generated_utc 2026-12-30T15:41:38Z < bundle 2027-01-01T01:17:33Z', 'blockers 15 != live gate 19']",
+      "group": "acceptance",
+      "id": "A08",
+      "ok": false,
+      "title": "analysis/release_gate/final_verdict.json is refreshed and matches the live gate verdict"
+    },
+    {
+      "detail": "tag=ps4-fake-pkg-v2.1@35e15deebadc declared_source=5ad3c14a@5ad3c14af199 source_is_ancestor_of_tag=False merge_base=a8fc9f2a99a2 tag_files=1588 source_files=2821 release_gate_py_in_tag=False",
+      "group": "acceptance",
+      "id": "A09",
+      "ok": false,
+      "title": "published tag is a descendant of the declared build source and can rebuild the artifact"
+    },
+    {
+      "detail": "crash_closure final_status=HOST_FIX_VERIFIED_CONSOLE_PENDING interim_pkg=6c41166548b9 canonical_pkg=c1d9a22a29b8",
+      "group": "acceptance",
+      "id": "A10",
+      "ok": false,
+      "title": "user-reported PS4 crash fix is verified on physical PS4 console hardware"
+    }
+  ],
+  "committed_bundle": {
+    "blocker_count": 19,
+    "candidate_tree": {
+      "branch": "agent-2/p95",
+      "head": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49"
+    },
+    "component_count": 13,
+    "evidence_manifest_files": 44,
+    "evidence_manifest_verified": true,
+    "generated_utc": "2027-01-01T01:17:33Z",
+    "refresh_steps": 29
+  },
+  "counts": {
+    "advisories": 3,
+    "blockers": 10,
+    "checks_passed": 9,
+    "checks_total": 27,
+    "findings": 5
+  },
+  "findings": [
+    {
+      "detail": "report_claims_refreshed_final_verdict=True signoff_calls_it_p95_refreshed_run=True top_level_final_verdict_stale=True (sha256=8f615b4d954b8572a38238a3cb31b0a78f858a719c87f6108adf2dfae65de304 schema=dgps4.p85.release-gate-verdict.v1 generated_utc=2026-12-30T15:41:38Z tree_head=df88f5dd0d5d tree_branch=agent-2/p85 blockers=15 stale=True reasons=['generated_utc 2026-12-30T15:41:38Z < bundle 2027-01-01T01:17:33Z', 'blockers 15 != live gate 19'])",
+      "id": "T10",
+      "title": "reports/tasks/p95.md and release_signoff.md refreshed-verdict claims match the committed final_verdict.json"
+    },
+    {
+      "detail": "promise_text_present=True heading_present=False headings=['Summary', 'Findings', 'Changes', 'Verification', 'Handoff / Next steps'] report_bytes=9759",
+      "id": "T11",
+      "title": "gate-results section promised in p95.md is actually present"
+    },
+    {
+      "detail": "interim_elf=d6942f9a interim_mentioned=False withdrawn_a50_elf=be81fbd2 withdrawn_elf_near_interim_crash_text=True",
+      "id": "T12",
+      "title": "p95.md attributes the interim crash ELF to the real interim ELF, not the withdrawn a50 ELF"
+    },
+    {
+      "detail": "claim_present=True p93_ref=origin/agent-51/p93 sha=d8d0a25f634d p93_report_in_ref=True bytes=17757 tag_ps4-fake-pkg-v2.1=35e15deebadc",
+      "id": "T13",
+      "title": "p95.md does not carry the stale 'p93 publication not confirmed' claim"
+    },
+    {
+      "detail": "signoff_claims_closure_table=True has_closure_table=False has_gate_results_heading=False has_gate_exit_code=False",
+      "id": "T14",
+      "title": "release_signoff.md closure-table / exact-commands pointer resolves inside p95.md"
+    }
+  ],
+  "gate": {
+    "blocker_count": 19,
+    "components": {
+      "device_evaluator_machinery": "PASS",
+      "docs_claims": "BLOCKED",
+      "evidence_integrity": "PASS",
+      "host_build_tests": "FAIL",
+      "no_placeholder": "PASS",
+      "p28_runtime": "BLOCKED",
+      "p29_device_markers": "FAIL",
+      "p30_release": "BLOCKED",
+      "p31_hardware_attempt": "FAIL",
+      "p34_performance": "FAIL",
+      "parity_original": "BLOCKED",
+      "release_artifacts": "BLOCKED",
+      "release_pipeline": "PASS",
+      "signoff_truth": "PASS"
+    },
+    "console": {
+      "gates_fail": 0,
+      "gates_pass": 0,
+      "gates_pending": 12,
+      "record_complete": false,
+      "status": "PENDING",
+      "truth_errors": 0
+    },
+    "exit_code": 2,
+    "generated_utc": "2027-01-01T02:00:14Z",
+    "host_checks_passed": false,
+    "release_ready": false,
+    "schema": "dgps4.p85.release-gate-verdict.v1",
+    "status": "BLOCKED"
+  },
+  "generated_utc": "2027-01-01T02:10:36Z",
+  "inputs": {
+    "crash_ledger_sha256": "64949748f07e8ef37cf7abfee96d986af3b73046ee8079c2e40859c95f18169f",
+    "declared_source": "5ad3c14a",
+    "gate_json_sha256": "63155ab226da59f0942538747c7b299e91728f1313d164e8dad893b544451b10",
+    "p30ref_json_sha256": "d8ba8b67cdce9a5efac9942297234e48422ecdafeb96216acafc68af2c23ed13",
+    "p93_final": "d8d0a25f",
+    "p93_ref": "origin/agent-51/p93",
+    "p93_ref_sha": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "placeholders_json_sha256": "a0d6cbb85f6409db9b3d408eb8ffcb41b2fc9f5385331f1ebc86d7914dcbbf52",
+    "tag_ref": "ps4-fake-pkg-v2.1",
+    "tag_sha": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "truth_json_sha256": "debc1090e16f768bed24440e359187ba80f42e28befb7273412d61b779e8cb8f"
+  },
+  "label": "owner-2c594d42",
+  "overall": "INCONSISTENT_BLOCKED",
+  "release_ready": false,
+  "schema": "dgps4.p95.agent12.signoff-audit.v1",
+  "tool": "tools/ps4/p95/agent12/verify_p95_signoff_evidence.py",
+  "tree": {
+    "branch": "HEAD",
+    "head": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "root": "C:\\dgps4-a12\\work\\p95_2c59_wt"
+  },
+  "truthfulness": "INCONSISTENT"
+}

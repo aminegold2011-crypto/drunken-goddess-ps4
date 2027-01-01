@@ -1,0 +1,85 @@
+{
+  "schema": "dgps4.p95.agent12.artifact-ledger.v1",
+  "task": "p95",
+  "helper": "agent-12",
+  "generated_utc": "2027-01-01T02:20:00Z",
+  "note": "Hashes and provenance pins collected from real local/peer evidence in this repo. Prefix-only entries are explicitly marked; no full hash is invented.",
+  "artifacts": [
+    {
+      "name": "TEST-INCOMPLETE-NOT-RELEASE-interim-6c411665.pkg",
+      "kind": "interim_test_package_user_crash",
+      "sha256": "6c41166548b9588d84bfcf3a9a592ccc409105c2f79b61a75a0a0b7dec343191",
+      "bytes": 2783248384,
+      "source": "https://gofile.io/d/izfkEH6A",
+      "status": "REJECTED_INCOMPLETE_CRASHDEFECT",
+      "elf_sha256": "d6942f9ad43896a168a41db8db8bab3c1f82e20825b71f91506e9ffea7538f35",
+      "eboot_sha256": "7922a2a2d695c710905ce5bf7639705bba3fbe6f680b4c6b3022d599732f716f"
+    },
+    {
+      "name": "withdrawn-a50-14681c9e.pkg",
+      "kind": "withdrawn_upload",
+      "sha256_prefix": "14681c9e",
+      "bytes": 2784821248,
+      "source": "https://gofile.io/d/3riUYlij",
+      "status": "WITHDRAWN_DO_NOT_SHIP",
+      "elf_sha256": "be81fbd26f89799e79adee0a50ad48f445991f3d8e471930894545311479c6a8"
+    },
+    {
+      "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+      "kind": "canonical_v2.1_single_file_package",
+      "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+      "md5": "2ff15c6578807a96f54cb398f18ca41a",
+      "bytes": 2784952320,
+      "source": "https://gofile.io/d/mIkbc6ge (mirrors shdjU7So, bIQhZEZ8)",
+      "status": "CANONICAL_PUBLISHED_HOST_VERIFIED_CONSOLE_PENDING",
+      "elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "elf_bytes": 8561560,
+      "elf_source_commit_prefix": "5ad3c14a",
+      "eboot_sha256": "38ff5b9ef7352b13c3d36c1678b983803f69380ab7b27dea4418f623e5d1eb70",
+      "eboot_bytes": 6904240,
+      "p93_evidence_verify": "reports/evidence/p93/verify_p30_release_v21_artifact.json (160/160 PASS, mode=release)",
+      "notes": "elf_source_commit_prefix is the 8-hex prefix 5ad3c14a as reported in build-info/reproduce; full 40-hex not independently confirmed here. OpenH264=OFF in this ELF."
+    },
+    {
+      "name": "successor-a19-515bfc8f.pkg",
+      "kind": "unpublished_successor",
+      "sha256_prefix": "515bfc8f",
+      "bytes": 2784952320,
+      "status": "UNPUBLISHED_NOT_ADOPTED_PEER_EVIDENCE",
+      "elf_sha256_prefix": "9f39fd06",
+      "notes": "p16-hardened only; OpenH264 OFF; no release metadata; peer evidence on agent-45 only."
+    },
+    {
+      "name": "successor-a19-961a4c82.pkg",
+      "kind": "unpublished_successor",
+      "sha256_prefix": "961a4c82",
+      "bytes": 2785411072,
+      "status": "UNPUBLISHED_NOT_ADOPTED_PEER_EVIDENCE",
+      "elf_sha256_prefix": "881542f9",
+      "notes": "p16 + OpenH264 ON hook, but PS4 app has no movie playback callsites/AAC; no release metadata; peer evidence on agent-45 only."
+    },
+    {
+      "name": "uniform720 prepared_movies_manifest.json",
+      "kind": "canonical_payload_manifest",
+      "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+      "bytes": 292017,
+      "status": "CANONICAL_PAYLOAD_ONLY_NOT_REPO_DEFAULT"
+    },
+    {
+      "name": "action_policy prepared_movies_manifest.json (repo default)",
+      "kind": "stale_repo_default_manifest",
+      "sha256": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "bytes": 165744,
+      "status": "STALE_RISK_IN_ALL_AUDITED_TREES"
+    }
+  ],
+  "git_refs": {
+    "tag_ps4-fake-pkg-v2.1": "35e15deebadc136b9ad76ed51be3d407c6d2afa2",
+    "declared_source_5ad3c14a": "prefix 5ad3c14a",
+    "p93_final_delivery": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+    "p95_owner_audited_tip": "2c594d427ecd8ce812937b0572227aa940326d69",
+    "p95_owner_evidence_commit": "4bf6eace09bed2e67c4a5e47717a58f98bb63a49",
+    "merged_candidate_audited": "2cf1f27599c7115260851086d80089120f0a6470",
+    "tag_merge_base_with_source": "a8fc9f2a99a2a44a6eb0f12235395ec40e551abf"
+  }
+}
