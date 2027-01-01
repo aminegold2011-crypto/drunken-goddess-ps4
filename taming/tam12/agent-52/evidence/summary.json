@@ -1,0 +1,234 @@
+{
+  "schema": "tam12-agent-52-shader-validator/1",
+  "agent": 52,
+  "task": "tam12",
+  "slice": "tam05 shader/support overlay + preflight validator + invariants",
+  "validator_root_cause": {
+    "script": "scripts/taming/validate_taming_project.py (MDRG main 4fcdb10, also tam07 candidate scripts copy)",
+    "check": "if \"DummyShaderTextExporter\" in shader_text: dummy_shaders.append(...) (line 222)",
+    "warning_text": "%d/%d shader(s) are AssetRipper DummyShaderTextExporter stubs",
+    "why_false_positive": "Both UI shaders are reconstructed bodies, not AssetRipper stubs; only their header comment quoted the token 'DummyShaderTextExporter' from the stub they preserve properties from. Substring match cannot distinguish comment mention from the actual stub line '//DummyShaderTextExporter'."
+  },
+  "fix": {
+    "what": "Reword header comment in UI_HeartSaturation.shader and UI_Multiply.shader (and matching build_overlay.py string constants) to 'AssetRipper placeholder shader'; shader code/properties unchanged. Updated sha256/bytes for the two entries in tam05_manifest.json.",
+    "files": {
+      "Assets/Shader/UI_HeartSaturation.shader": {
+        "before_sha256": "db30164a4d43c59ef8c6bcd5f1255874bc2f728052a80d9e0d991183833d005f",
+        "before_bytes": 3857,
+        "after_sha256": "446fa7f55155b1b43d713b66ac7485d00bca3badb20a56b0c26141e6b83de0c2",
+        "after_bytes": 3859
+      },
+      "Assets/Shader/UI_Multiply.shader": {
+        "before_sha256": "b17d27bdaf1544815ca2fa73c8bae1c0da71193a2583f8d199fc5f9f547cd861",
+        "before_bytes": 3621,
+        "after_sha256": "566dcf2d0424b4b9e185f0bc2020570cd600b1aab8453ba923a7bcf2104928a0",
+        "after_bytes": 3623
+      }
+    },
+    "manifest_updated": "tam05_manifest.json files[] entries updated for the two targets (other 89 entries and summary unchanged)"
+  },
+  "tests": {
+    "test_tam05": "Ran 14 tests OK (0.097s)",
+    "tam07_workflow_invariants": "RESULT: PASS (11/11 checks passed)",
+    "tam07_ci_unit_tests": "Ran 16 tests OK (0.694s)",
+    "tam06_ci_unit_tests": "Ran 31 tests OK (6.391s)"
+  },
+  "preflight_validate": {
+    "tam07_candidate_52770793666_plus_fixed_UI_shaders": {
+      "file": "validate_candfix_707.json",
+      "unity_version": "6000.0.85f1",
+      "all_cs": 396,
+      "scripts_cs": 386,
+      "firstpass_cs": 9,
+      "plugin_dlls": 24,
+      "scenes": [
+        "Assets/Scenes/OpeningTitle.unity",
+        "Assets/Scenes/StartMenu.unity",
+        "Assets/Scenes/Opening.unity",
+        "Assets/Scenes/Lobby.unity",
+        "Assets/Scenes/MassageRoom.unity",
+        "Assets/Scenes/Reception.unity",
+        "Assets/Scenes/DateSkip.unity",
+        "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      ],
+      "dummy_shaders": 0,
+      "dummy_shader_files": [],
+      "dummy_class_cs": 0,
+      "zero_byte_cs": [],
+      "missing_cs_meta": 0,
+      "hard_marker_files": 4,
+      "hard_marker_occurrences": 5,
+      "errors": [
+        "4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+      ],
+      "warnings": []
+    },
+    "pristine52746669712+tam05_fixed_only": {
+      "file": "validate_f466_tam05_fixed.json",
+      "unity_version": "6000.0.85f1",
+      "all_cs": 340,
+      "scripts_cs": 331,
+      "firstpass_cs": 8,
+      "plugin_dlls": 24,
+      "scenes": [
+        "Assets/Scenes/OpeningTitle.unity",
+        "Assets/Scenes/StartMenu.unity",
+        "Assets/Scenes/Opening.unity",
+        "Assets/Scenes/Lobby.unity",
+        "Assets/Scenes/MassageRoom.unity",
+        "Assets/Scenes/Reception.unity",
+        "Assets/Scenes/DateSkip.unity",
+        "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      ],
+      "dummy_shaders": 0,
+      "dummy_shader_files": [],
+      "dummy_class_cs": 295,
+      "zero_byte_cs": [
+        "Assets/Scripts/Assembly-CSharp/DemoShowcase.cs",
+        "Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs"
+      ],
+      "missing_cs_meta": 11,
+      "hard_marker_files": 16,
+      "hard_marker_occurrences": 217,
+      "errors": [
+        "16 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/AlphaFade.cs, Assets/Scripts/Assembly-CSharp/CharacterInteractionMenu.cs, Assets/Scripts/Assembly-CSharp/ConfirmWindowManager.cs, Assets/Scripts/Assembly-CSharp/CustomerManager.cs, Assets/Scripts/Assembly-CSharp/DialogueManager.cs, Assets/Scripts/Assembly-CSharp/DialogueMarkup.cs, Assets/Scripts/Assembly-CSharp/DialogueTrigger.cs, Assets/Scripts/Assembly-CSharp/DoorOpen.cs, Assets/Scripts/Assembly-CSharp/FadeInOut.cs, Assets/Scripts/Assembly-CSharp/Letterbox16x9.cs, Assets/Scripts/Assembly-CSharp/LobbyLanguageManager.cs, Assets/Scripts/Assembly-CSharp/LobbyUIManager.cs, Assets/Scripts/Assembly-CSharp/MapManager.cs, Assets/Scripts/Assembly-CSharp/PlayerManager.cs, Assets/Scripts/Assembly-CSharp/VoiceReferenceReel.cs"
+      ],
+      "warnings": [
+        "2 zero-byte C# file(s): Assets/Scripts/Assembly-CSharp/DemoShowcase.cs, Assets/Scripts/Assembly-CSharp/Hstatus2Manager.cs",
+        "295 C# file(s) are still Dummy class stubs",
+        "11 C# file(s) have no .cs.meta: Assets/Editor/iOSBuild.cs, Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs, Assets/Scripts/Assembly-CSharp/ArinTolerance.cs, Assets/Scripts/Assembly-CSharp/CustomerSlot.cs, Assets/Scripts/Assembly-CSharp/Dialogue.cs, Assets/Scripts/Assembly-CSharp/LoadingType.cs, Assets/Scripts/Assembly-CSharp/LockerData.cs, Assets/Scripts/Assembly-CSharp/LockerType.cs, Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs, Assets/Scripts/Assembly-CSharp/PartNeglect.cs, Assets/Scripts/Assembly-CSharp/PlayerData.cs"
+      ]
+    },
+    "pristine52770793666+tam05_fixed_only": {
+      "file": "validate_f707_tam05_fixed.json",
+      "unity_version": "6000.0.85f1",
+      "all_cs": 396,
+      "scripts_cs": 386,
+      "firstpass_cs": 9,
+      "plugin_dlls": 24,
+      "scenes": [
+        "Assets/Scenes/OpeningTitle.unity",
+        "Assets/Scenes/StartMenu.unity",
+        "Assets/Scenes/Opening.unity",
+        "Assets/Scenes/Lobby.unity",
+        "Assets/Scenes/MassageRoom.unity",
+        "Assets/Scenes/Reception.unity",
+        "Assets/Scenes/DateSkip.unity",
+        "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      ],
+      "dummy_shaders": 0,
+      "dummy_shader_files": [],
+      "dummy_class_cs": 0,
+      "zero_byte_cs": [],
+      "missing_cs_meta": 67,
+      "hard_marker_files": 6,
+      "hard_marker_occurrences": 18,
+      "errors": [
+        "6 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenModuleUI.cs, Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPage.cs"
+      ],
+      "warnings": [
+        "67 C# file(s) have no .cs.meta: Assets/Editor/iOSBuild.cs, Assets/Plugins/Assembly-CSharp-firstpass/Cpp2ILInjected/Cpp2ILHelpers.cs, Assets/Plugins/Assembly-CSharp-firstpass/DG/Tweening/DOTweenCYInstruction.cs, Assets/Scripts/Assembly-CSharp/ArinTolerance.cs, Assets/Scripts/Assembly-CSharp/Cpp2ILInjected/Cpp2ILHelpers.cs, Assets/Scripts/Assembly-CSharp/CustomerSlot.cs, Assets/Scripts/Assembly-CSharp/Dialogue.cs, Assets/Scripts/Assembly-CSharp/Fetish.cs, Assets/Scripts/Assembly-CSharp/LanguageManager.cs, Assets/Scripts/Assembly-CSharp/LoadingType.cs, Assets/Scripts/Assembly-CSharp/LockerData.cs, Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerHotspotKind.cs, Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerResult.cs, Assets/Scripts/Assembly-CSharp/LockerMiniGame/LockerReturn.cs, Assets/Scripts/Assembly-CSharp/LockerMiniGame/RoomPhase.cs, Assets/Scripts/Assembly-CSharp/LockerMiniGame/SkillPathSet.cs, Assets/Scripts/Assembly-CSharp/LockerType.cs, Assets/Scripts/Assembly-CSharp/MapPlayerData.cs, Assets/Scripts/Assembly-CSharp/MassageActionInfo.cs, Assets/Scripts/Assembly-CSharp/MassagePartProgress.cs, Assets/Scripts/Assembly-CSharp/PartNeglect.cs, Assets/Scripts/Assembly-CSharp/PlayerData.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/EndReason.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/ExpressionRotationMode.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/GuestSpawnInfo.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/ArousalLevel.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/B2Context.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/BodyArmGroup.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/CommandCategory.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/DanaPose.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/ExpressionCategory.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/GuestActionState.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/GuestFace1State.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/GuestGender.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/GuestRoute1Status.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/GuestServiceContext.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/GuestStep.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/LangCode.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/MasturbationType.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/MenuEntry.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceCategory.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/ObedienceTier.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/OrgasmStage.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/OutfitState.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/Reaction.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/Route1Outcome.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/SexTempo.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/SubmissionLevel.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/TimeOption.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/TouchCategory.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/TouchEffect.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPermission.cs, Assets/Scripts/Assembly-CSharp/Reception/Data/TouchPoseTable.cs, Assets/Scripts/Assembly-CSharp/Reception/UI/ChoiceItem.cs, Assets/Scripts/Assembly-CSharp/SleepCutAction.cs, Assets/Scripts/Assembly-CSharp/SleepCutActionMode.cs, Assets/Scripts/Assembly-CSharp/StatusPageBuilder.cs, Assets/Scripts/Assembly-CSharp/StatusPageOptions.cs, Assets/Scripts/Assembly-CSharp/StatusRow.cs, Assets/Scripts/Assembly-CSharp/StatusRowStyle.cs, Assets/Scripts/Assembly-CSharp/WRMY/IAchievementBackend.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatEntry.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageCast.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatStageSettings.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChatState.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/ChoiceRowHover.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/XwitterPost.cs"
+      ]
+    },
+    "tam07_candidate_52770793666_UNFIXED": {
+      "file": "validate_tam07_before_707.json",
+      "unity_version": "6000.0.85f1",
+      "all_cs": 396,
+      "scripts_cs": 386,
+      "firstpass_cs": 9,
+      "plugin_dlls": 24,
+      "scenes": [
+        "Assets/Scenes/OpeningTitle.unity",
+        "Assets/Scenes/StartMenu.unity",
+        "Assets/Scenes/Opening.unity",
+        "Assets/Scenes/Lobby.unity",
+        "Assets/Scenes/MassageRoom.unity",
+        "Assets/Scenes/Reception.unity",
+        "Assets/Scenes/DateSkip.unity",
+        "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      ],
+      "dummy_shaders": 2,
+      "dummy_shader_files": [
+        "Assets/Shader/UI_HeartSaturation.shader",
+        "Assets/Shader/UI_Multiply.shader"
+      ],
+      "dummy_class_cs": 0,
+      "zero_byte_cs": [],
+      "missing_cs_meta": 0,
+      "hard_marker_files": 4,
+      "hard_marker_occurrences": 5,
+      "errors": [
+        "4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+      ],
+      "warnings": [
+        "2/56 shader(s) are AssetRipper DummyShaderTextExporter stubs"
+      ]
+    },
+    "candidate+fixed_UI_shaders+tam09+tam10+tam11_local_overrides": {
+      "file": "validate_wave2_local_707.json",
+      "unity_version": "6000.0.85f1",
+      "all_cs": 396,
+      "scripts_cs": 386,
+      "firstpass_cs": 9,
+      "plugin_dlls": 24,
+      "scenes": [
+        "Assets/Scenes/OpeningTitle.unity",
+        "Assets/Scenes/StartMenu.unity",
+        "Assets/Scenes/Opening.unity",
+        "Assets/Scenes/Lobby.unity",
+        "Assets/Scenes/MassageRoom.unity",
+        "Assets/Scenes/Reception.unity",
+        "Assets/Scenes/DateSkip.unity",
+        "Assets/LockerMiniGame/Scenes/LockerMiniGame.unity",
+        "Assets/LockerMiniGame/ChangingRoom/Scenes/ChangingRoomMiniGame.unity"
+      ],
+      "dummy_shaders": 0,
+      "dummy_shader_files": [],
+      "dummy_class_cs": 0,
+      "zero_byte_cs": [],
+      "missing_cs_meta": 0,
+      "hard_marker_files": 4,
+      "hard_marker_occurrences": 5,
+      "errors": [
+        "4 C# file(s) contain unrecovered IL markers that cannot compile: Assets/Scripts/Assembly-CSharp/ActionEntryButton.cs, Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs, Assets/Scripts/Assembly-CSharp/Reception/Controllers/CommandExecutor.cs, Assets/Scripts/Assembly-CSharp/WRMY/Lobby/HStatusPage.cs"
+      ],
+      "warnings": []
+    }
+  },
+  "verify_overlay": {
+    "verify707.json": {
+      "ok": true,
+      "checks_passed": 16,
+      "checks_total": 16,
+      "guid_mode": "reexport_project_guids_preserved",
+      "counts": {
+        "materials": 54,
+        "shader_assets_Assets_Shader": 59,
+        "overlay_files": 91
+      }
+    },
+    "verify466.json": {
+      "ok": true,
+      "checks_passed": 16,
+      "checks_total": 16,
+      "guid_mode": "base_guid_preserved",
+      "counts": {
+        "materials": 54,
+        "shader_assets_Assets_Shader": 59,
+        "overlay_files": 91
+      }
+    }
+  },
+  "exports": {
+    "mdrg_main": "4fcdb108046176bd626e7ed0981ce727f546e13f",
+    "export_run_52770793666_artifact": 18248449635,
+    "export_zip_sha256": "27edb3c6cf84be5ab8ba8d9a3a7764df2e24d1062baeb7392e5ef108e06db2af",
+    "inner_export_zip_sha256": "7ea29ccc08cff0dfca9a2a08260c418829b16fd3d8ea6d15fa0b3e1b6d7b5a34",
+    "export_run_52746669712_artifact": 18239028385,
+    "export_466_zip_sha256": "33eb2a52cd7fe92503a73131803a1295b984d2d75b5d41b2efab88c4c51d9c13"
+  }
+}

@@ -1,0 +1,19 @@
+--- a/taming/assets/README.md
++++ b/taming/assets/README.md
+@@ -51,3 +51,16 @@
+ * The two game-specific UI shaders (`UI/HeartSaturation`, `UI/Multiply`) have
+   reconstructed bodies (property blocks verbatim from stubs) driven by material,
+   scene and script evidence; original shader bodies were not exported.  See report.
++
++## Preflight validator and reconstructed UI shader comments (tam12)
++
++`scripts/taming/validate_taming_project.py` flags any `.shader` whose text contains
++the literal token `DummyShaderTextExporter` as an AssetRipper stub.  The two
++reconstructed shaders (`UI/HeartSaturation`, `UI/Multiply`) are real bodies, but
++their header comment originally said "Property block is verbatim from the
++DummyShaderTextExporter stub exported by AssetRipper", which tripped that
++substring check as a false positive (2/56 stubs).  tam12 rewrote only that
++comment line to "Property block is verbatim from the AssetRipper placeholder
++shader exported for this asset." - shader code and property blocks are unchanged
++(see `reports/helpers/tam12-agent-52.md`).  `tam05_manifest.json` hashes for the
++two shaders were updated accordingly.

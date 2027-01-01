@@ -1,0 +1,11 @@
+--- a/taming/assets/overlay/Assets/Shader/UI_HeartSaturation.shader
++++ b/taming/assets/overlay/Assets/Shader/UI_HeartSaturation.shader
+@@ -1,6 +1,6 @@
+ // tam05 reconstruction of "UI/HeartSaturation" (original body not exported).
+-// Property block is verbatim from the DummyShaderTextExporter stub exported by
+-// AssetRipper. Rendering follows Unity's built-in UI/Default conventions
++// Property block is verbatim from the AssetRipper placeholder shader exported
++// for this asset. Rendering follows Unity's built-in UI/Default conventions
+ // (Transparent queue, Stencil block, SrcAlpha OneMinusSrcAlpha, UI clip rect).
+ // _Saturation is driven by Reception.UI.StatusHeartsUI.cs via
+ // material.SetFloat("_Saturation", ...) and defaults to 0 in

@@ -1,0 +1,11 @@
+--- a/taming/assets/overlay/Assets/Shader/UI_Multiply.shader
++++ b/taming/assets/overlay/Assets/Shader/UI_Multiply.shader
+@@ -1,6 +1,6 @@
+ // tam05 reconstruction of "UI/Multiply" (original body not exported).
+-// Property block is verbatim from the DummyShaderTextExporter stub exported by
+-// AssetRipper. The shader is used by MultiplyMaterial.mat on the full-screen
++// Property block is verbatim from the AssetRipper placeholder shader exported
++// for this asset. The shader is used by MultiplyMaterial.mat on the full-screen
+ // "night" Image in Lobby.unity (1920x1080, no sprite, vertex colour
+ // (0.584,0.627,0.749,1)); Blend DstColor Zero multiplies the framebuffer by the
+ // Image tint (white default texture * vertex colour * _Color), which is the
