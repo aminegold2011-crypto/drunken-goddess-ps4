@@ -1,0 +1,115 @@
+{
+  "baseline": {
+    "compile_json": "C:\\taming\\base32.json",
+    "source_tree": "C:\\taming\\harness\\combined",
+    "sources": 388,
+    "refs": 167,
+    "errors": 13968,
+    "files_with_errors": 139,
+    "files_zero_error": 249,
+    "files_zero_error_zero_markers": 226,
+    "markers_total": 27540
+  },
+  "runs": [
+    {
+      "label": "owner_overrides_2",
+      "compile_json": "C:\\taming\\rev32\\after.json",
+      "source_tree": "C:\\taming\\rev32\\combined",
+      "sources": 388,
+      "refs": 167,
+      "errors": 13292,
+      "files_with_errors": 137,
+      "files_zero_error": 251,
+      "files_zero_error_zero_markers": 228,
+      "markers_total": 26392,
+      "changed_files": [
+        {
+          "file": "Lobby/DateSkip/CalendarGridUI.cs",
+          "errors_before": 290,
+          "errors_after": 0,
+          "markers_before": 476,
+          "markers_after": 0
+        },
+        {
+          "file": "TargetManager.cs",
+          "errors_before": 386,
+          "errors_after": 0,
+          "markers_before": 672,
+          "markers_after": 0
+        }
+      ]
+    },
+    {
+      "label": "agent15_ActionListPanel_only",
+      "compile_json": "C:\\taming\\rev32\\a15.json",
+      "source_tree": "C:\\taming\\rev32\\a15tree",
+      "sources": 388,
+      "refs": 167,
+      "errors": 13639,
+      "files_with_errors": 138,
+      "files_zero_error": 250,
+      "files_zero_error_zero_markers": 227,
+      "markers_total": 27006,
+      "changed_files": [
+        {
+          "file": "ActionListPanel.cs",
+          "errors_before": 329,
+          "errors_after": 0,
+          "markers_before": 534,
+          "markers_after": 0
+        }
+      ]
+    },
+    {
+      "label": "owner_overrides_2_plus_agent15_ActionListPanel",
+      "compile_json": "C:\\taming\\rev32\\combo3.json",
+      "source_tree": "C:\\taming\\rev32\\combo3",
+      "sources": 388,
+      "refs": 167,
+      "errors": 12963,
+      "files_with_errors": 136,
+      "files_zero_error": 252,
+      "files_zero_error_zero_markers": 229,
+      "markers_total": 25858,
+      "changed_files": [
+        {
+          "file": "ActionListPanel.cs",
+          "errors_before": 329,
+          "errors_after": 0,
+          "markers_before": 534,
+          "markers_after": 0
+        },
+        {
+          "file": "Lobby/DateSkip/CalendarGridUI.cs",
+          "errors_before": 290,
+          "errors_after": 0,
+          "markers_before": 476,
+          "markers_after": 0
+        },
+        {
+          "file": "TargetManager.cs",
+          "errors_before": 386,
+          "errors_after": 0,
+          "markers_before": 672,
+          "markers_after": 0
+        }
+      ]
+    }
+  ],
+  "hashes": {
+    "owner_TargetManager.cs": {
+      "sha256": "88ba7442a949cca85036aed827eb005acb9af5dc1269328207a9665ea969f48c",
+      "bytes": 20846
+    },
+    "owner_CalendarGridUI.cs": {
+      "sha256": "5d6c785ab2a5dc0fde1311ae101da6c7a1054895e526bd614fea3e0a35f8e220",
+      "bytes": 14992
+    },
+    "agent15_ActionListPanel.cs": {
+      "sha256": "60f2a4d214aa0ab7fef34e18241c77d154851a4058276d76935b179516579a91",
+      "bytes": 15921
+    }
+  },
+  "compile_command": "python C:\\taming\\harness\\tools\\compile_real.py --src <tree> --log <log> --json <json> --refs C:\\taming\\harness\\unityrefs\\refs2 --real-unsafe C:\\taming\\harness\\System.Runtime.CompilerServices.Unsafe.dll",
+  "harness": "C:\\taming\\harness\\tools\\compile_real.py (local copy of owner taming/tam09/tools/compile_real.py), Roslyn csc from installed .NET SDK, 388 sources / 167 refs"
+}
