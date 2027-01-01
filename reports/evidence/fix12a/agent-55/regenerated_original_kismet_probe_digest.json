@@ -1,0 +1,240 @@
+{
+ "schema": "fix12a-agent47-original-kismet-probe-digest-v1",
+ "probe": {
+  "source": "tools/gameplay/state_probe + original shipping exe usmap",
+  "probe_sha256": "acb3de0ad3112f635287abca6cdd021064edc859fa4cf8513decc85be2ef77d9",
+  "probe_bytes": 541462,
+  "state_probe_schema": "dgps4.state_probe/1",
+  "cue4parse_version": "1.2.2.202612",
+  "engine": {
+   "egame": "GAME_UE5_8"
+  },
+  "mappings": {
+   "source": "generated_from_shipping_executable",
+   "usmap_bytes": 1651197,
+   "usmap_sha256": "d43af4f51953947968efc9240a9eb132e35e58495910d6eb671f879fc08ad0de",
+   "committed": false
+  },
+  "assets": [
+   "CS_Battle_Draw.uasset",
+   "CS_Battle_Win.uasset",
+   "CS_EVENT_010_00.uasset",
+   "GA_MainGameState_BustBartender.uasset",
+   "GA_MainGameState_BustBoth.uasset"
+  ]
+ },
+ "checks": [
+  {
+   "id": "probe.assets_loaded",
+   "pass": true,
+   "detail": "state_probe loaded all 5 original assets, 0 failed",
+   "actual": {
+    "loaded": 5,
+    "failed": 0
+   }
+  },
+  {
+   "id": "bustboth.asset_present",
+   "pass": true,
+   "detail": "BustBoth asset in probe"
+  },
+  {
+   "id": "bustboth.callback_entries",
+   "pass": true,
+   "detail": "BustBoth callback exports enter ubergraph at @508/@532/@556/@580",
+   "actual": {
+    "OnFailed": 508,
+    "OnAborted": 532,
+    "OnCompleted": 556,
+    "OnStarted": 580
+   }
+  },
+  {
+   "id": "bustboth.ubergraph_end_ability",
+   "pass": true,
+   "detail": "K2_EndAbility @10"
+  },
+  {
+   "id": "bustboth.ubergraph_script",
+   "pass": true,
+   "detail": "RunScriptAsync CS_Battle_Draw @127, Activate @467"
+  },
+  {
+   "id": "bustboth.callbacks_bound",
+   "pass": true,
+   "detail": "OnStarted/OnCompleted/OnAborted/OnFailed bound to RunScriptAsync",
+   "actual": [
+    234,
+    298,
+    362,
+    426
+   ]
+  },
+  {
+   "id": "bustboth.callbacks_store_then_jump",
+   "pass": true,
+   "detail": "callbacks store Instance then jump: Failed/Aborted/Completed -> @10 K2_EndAbility, Started -> @609 Return",
+   "actual": {
+    "OnFailed": {
+     "entry": 508,
+     "next": 527,
+     "target": 10,
+     "ok": true
+    },
+    "OnAborted": {
+     "entry": 532,
+     "next": 551,
+     "target": 10,
+     "ok": true
+    },
+    "OnCompleted": {
+     "entry": 556,
+     "next": 575,
+     "target": 10,
+     "ok": true
+    },
+    "OnStarted": {
+     "entry": 580,
+     "next": 599,
+     "target": 609,
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "bustbartender.asset_present",
+   "pass": true,
+   "detail": "BustBartender asset in probe"
+  },
+  {
+   "id": "bustbartender.callback_entries",
+   "pass": true,
+   "detail": "BustBartender callback exports enter ubergraph at @4239/@4259/@4279/@4299",
+   "actual": {
+    "OnFailed": 4239,
+    "OnAborted": 4259,
+    "OnCompleted": 4279,
+    "OnStarted": 4299
+   }
+  },
+  {
+   "id": "bustbartender.callbacks_store_then_pop",
+   "pass": true,
+   "detail": "all four RunScriptAsync callbacks are EX_LetObj + EX_PopExecutionFlow no-ops",
+   "actual": {
+    "OnFailed": {
+     "entry": 4239,
+     "next": 4258,
+     "next_stmt": "EX_PopExecutionFlow<EX_PopExecutionFlow>",
+     "ok": true
+    },
+    "OnAborted": {
+     "entry": 4259,
+     "next": 4278,
+     "next_stmt": "EX_PopExecutionFlow<EX_PopExecutionFlow>",
+     "ok": true
+    },
+    "OnCompleted": {
+     "entry": 4279,
+     "next": 4298,
+     "next_stmt": "EX_PopExecutionFlow<EX_PopExecutionFlow>",
+     "ok": true
+    },
+    "OnStarted": {
+     "entry": 4299,
+     "next": 4318,
+     "next_stmt": "EX_PopExecutionFlow<EX_PopExecutionFlow>",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "bustbartender.markfamwon_switch",
+   "pass": true,
+   "detail": "MarkFamWon @4349 -> Temp_bool @4391 -> SwitchValue @4546 true->CS_EVENT_010_00 / false->CS_Battle_Win -> RunScriptAsync -> Activate @4926"
+  },
+  {
+   "id": "bustbartender.recover_coin_flip_gate",
+   "pass": true,
+   "detail": "K2_ActivateAbility @6117 JumpIfNot bIsRecoverCoinFlip (false->@6168 Bust->@6183 Jump @4319; true->@6153 Start CoinFlip)"
+  },
+  {
+   "id": "bustbartender.coin_flip_widget_not_on_bust_path",
+   "pass": true,
+   "detail": "WB_CoinFlip_C @4963 belongs to the Start CoinFlip branch, not @6183 Bust -> @4319"
+  },
+  {
+   "id": "bustbartender.no_other_result_script",
+   "pass": true,
+   "detail": "only CS_EVENT_010_00/CS_Battle_Win script constants in ubergraph"
+  },
+  {
+   "id": "script.CS_EVENT_010_00.count",
+   "pass": true,
+   "detail": "CS_EVENT_010_00 top-level Commands count 57",
+   "actual": 57
+  },
+  {
+   "id": "script.CS_EVENT_010_00.indices",
+   "pass": true,
+   "detail": "CS_EVENT_010_00 decoded command indices",
+   "actual": {
+    "8": "BP_ChobiCommand_AddCoinBattleWin_C",
+    "20": "BP_ChobiCommand_HideCoinUI_C",
+    "21": "BCS_ChobiCommand_HideOverkillBonus",
+    "41": "BP_ChobiCommand_HideCoinUI_C",
+    "44": "BCS_ChobiCommand_ShowLevelUp",
+    "46": "BCS_ChobiCommand_StartSearchMode"
+   }
+  },
+  {
+   "id": "script.CS_EVENT_010_00.if_show_overkill",
+   "pass": true,
+   "detail": "If@7 ThenCommands contains ShowOverkillBonus (nested, before AddCoin@8)"
+  },
+  {
+   "id": "script.CS_Battle_Win.count",
+   "pass": true,
+   "detail": "CS_Battle_Win top-level Commands count 64",
+   "actual": 64
+  },
+  {
+   "id": "script.CS_Battle_Win.indices",
+   "pass": true,
+   "detail": "CS_Battle_Win decoded command indices",
+   "actual": {
+    "26": "BP_ChobiCommand_AddCoinBattleWin_C",
+    "53": "BP_ChobiCommand_HideCoinUI_C",
+    "54": "BCS_ChobiCommand_HideOverkillBonus",
+    "60": "BCS_ChobiCommand_ShowLevelUp"
+   }
+  },
+  {
+   "id": "script.CS_Battle_Win.start_search_nested",
+   "pass": true,
+   "detail": "CS_Battle_Win has 3 nested StartSearchMode command exports"
+  },
+  {
+   "id": "script.CS_Battle_Draw.count",
+   "pass": true,
+   "detail": "CS_Battle_Draw top-level Commands count 48",
+   "actual": 48
+  },
+  {
+   "id": "script.CS_Battle_Draw.indices",
+   "pass": true,
+   "detail": "CS_Battle_Draw decoded command indices",
+   "actual": {
+    "26": "BP_ChobiCommand_AddCoinBattleWin_C",
+    "30": "BP_ChobiCommand_HideCoinUI_C",
+    "45": "BCS_ChobiCommand_RestartMainGame"
+   }
+  }
+ ],
+ "summary": {
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "result": "PASS"
+ }
+}

@@ -1,0 +1,467 @@
+===== dg_gameplay_session_tests =====
+Running 63 dg_gameplay_session tests
+[ RUN  ] fix12_agent6_retry_command_branches_exact_bytes
+[  OK  ] fix12_agent6_retry_command_branches_exact_bytes
+[ RUN  ] fix12_agent6_reset_progress_branches_exact_bytes
+[  OK  ] fix12_agent6_reset_progress_branches_exact_bytes
+[ RUN  ] fix12_agent6_default_policy_reads_state_when_engaged
+[  OK  ] fix12_agent6_default_policy_reads_state_when_engaged
+[ RUN  ] fix12_agent6_story_runner_applies_retry_commands
+[  OK  ] fix12_agent6_story_runner_applies_retry_commands
+[ RUN  ] fix12_agent6_gameover_retry_applies_reset_progress_state
+[  OK  ] fix12_agent6_gameover_retry_applies_reset_progress_state
+[ RUN  ] fix12_agent6_end_to_end_runner_state_shared_with_session
+[  OK  ] fix12_agent6_end_to_end_runner_state_shared_with_session
+[ RUN  ] fix12_story_runner_executes_battle_lose_with_remain_life_args
+[  OK  ] fix12_story_runner_executes_battle_lose_with_remain_life_args
+[ RUN  ] fix12_story_runner_executes_event_020_and_game_over
+[  OK  ] fix12_story_runner_executes_event_020_and_game_over
+[ RUN  ] fix12_bust_player_story_runner_args_and_t25
+[  OK  ] fix12_bust_player_story_runner_args_and_t25
+[ RUN  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+[  OK  ] fix12_bust_player_t23_waits_for_on_completed_and_on_aborted
+[ RUN  ] fix12_result_scripts_missing_fault_routes_to_abort_without_commands
+[  OK  ] fix12_result_scripts_missing_fault_routes_to_abort_without_commands
+[ RUN  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+[  OK  ] fix12_bust_player_on_failed_distinct_from_on_aborted_and_on_completed
+[ RUN  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+[  OK  ] fix12_bust_player_rng_coin_flip_deterministic_and_overridable
+[ RUN  ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner
+[  OK  ] fix12_full_round_scenario_executes_decoded_scripts_via_story_runner
+[ RUN  ] fix12_story_runner_evaluates_conditions_from_runtime_state
+[  OK  ] fix12_story_runner_evaluates_conditions_from_runtime_state
+[ RUN  ] fix12_story_runner_faulted_script_uses_on_aborted
+[  OK  ] fix12_story_runner_faulted_script_uses_on_aborted
+[ RUN  ] fix12_story_runner_unfinished_script_aborts_t23
+[  OK  ] fix12_story_runner_unfinished_script_aborts_t23
+[ RUN  ] fix12_f7_ending_flow_decoded_script_effects_applied_once
+[  OK  ] fix12_f7_ending_flow_decoded_script_effects_applied_once
+[ RUN  ] fix12_run_script_body_hook_failure_and_bundle_success
+[  OK  ] fix12_run_script_body_hook_failure_and_bundle_success
+[ RUN  ] r15_full_round_scenario_golden
+[  OK  ] r15_full_round_scenario_golden
+[ RUN  ] r15_reduce_alcohol_primary_and_secondary_flow
+[  OK  ] r15_reduce_alcohol_primary_and_secondary_flow
+[ RUN  ] r15_custom_deck_and_first_cheers
+[  OK  ] r15_custom_deck_and_first_cheers
+[ RUN  ] r15_coin_flip_branches
+[  OK  ] r15_coin_flip_branches
+[ RUN  ] r15_cheer_bust_routing_player
+[  OK  ] r15_cheer_bust_routing_player
+[ RUN  ] r15_cheer_bust_routing_bartender_and_both
+[  OK  ] r15_cheer_bust_routing_bartender_and_both
+[ RUN  ] r15_bust_player_decision_branches
+[  OK  ] r15_bust_player_decision_branches
+[ RUN  ] r15_game_over_growth_and_navigation
+[  OK  ] r15_game_over_growth_and_navigation
+[ RUN  ] fix12_f5_gameover_waits_for_script_completion
+[  OK  ] fix12_f5_gameover_waits_for_script_completion
+[ RUN  ] fix12_f5_gameover_growth_lifecycle_order_and_level_up
+[  OK  ] fix12_f5_gameover_growth_lifecycle_order_and_level_up
+[ RUN  ] fix12_f5_gameover_level_up_only_notifies_without_choice
+[  OK  ] fix12_f5_gameover_level_up_only_notifies_without_choice
+[ RUN  ] fix12_f5_gameover_challenge_choice_only_lifecycle
+[  OK  ] fix12_f5_gameover_challenge_choice_only_lifecycle
+[ RUN  ] fix12_f5_gameover_skip_growth_event
+[  OK  ] fix12_f5_gameover_skip_growth_event
+[ RUN  ] fix12_f5_gameover_retry_title_use_both_fade_fields
+[  OK  ] fix12_f5_gameover_retry_title_use_both_fade_fields
+[ RUN  ] r15_progress_add_battle_xp_recovered_semantics
+[  OK  ] r15_progress_add_battle_xp_recovered_semantics
+[ RUN  ] r15_ending_family_flows
+[  OK  ] r15_ending_family_flows
+[ RUN  ] r15_pause_menu_block_and_open
+[  OK  ] r15_pause_menu_block_and_open
+[ RUN  ] p86_recovered_victory_coin_default_in_session
+[  OK  ] p86_recovered_victory_coin_default_in_session
+[ RUN  ] fix12_cheer_overkill_wiring_states_hooks_and_observer
+[  OK  ] fix12_cheer_overkill_wiring_states_hooks_and_observer
+[ RUN  ] fix12_bust_both_draw_coin_flow_deferred
+[  OK  ] fix12_bust_both_draw_coin_flow_deferred
+[ RUN  ] fix12a_bust_both_restart_keeps_round_and_level_runtime
+[  OK  ] fix12a_bust_both_restart_keeps_round_and_level_runtime
+[ RUN  ] fix12_bustbartender_result_lifecycle_and_script_choice
+[  OK  ] fix12_bustbartender_result_lifecycle_and_script_choice
+[ RUN  ] fix12_run_script_body_before_completed_and_abort_skips_body
+[  OK  ] fix12_run_script_body_before_completed_and_abort_skips_body
+[ RUN  ] fix12a_result_script_command_order_matches_decoded
+[  OK  ] fix12a_result_script_command_order_matches_decoded
+[ RUN  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+[  OK  ] fix12a_bust_both_draw_coin_excludes_overkill_for_busted_player
+[ RUN  ] r15_map_entry_new_game_sync_and_trace
+[  OK  ] r15_map_entry_new_game_sync_and_trace
+[ RUN  ] r15_map_entry_new_game_deferred_async
+[  OK  ] r15_map_entry_new_game_deferred_async
+[ RUN  ] r15_map_entry_continue_and_direct_branches
+[  OK  ] r15_map_entry_continue_and_direct_branches
+[ RUN  ] r15_install_and_enter_state_entrypoints
+[  OK  ] r15_install_and_enter_state_entrypoints
+[ RUN  ] r15_play_drink_to_board_cancel_reroll_accept
+[  OK  ] r15_play_drink_to_board_cancel_reroll_accept
+[ RUN  ] r15_trick_card_and_glass_selection
+[  OK  ] r15_trick_card_and_glass_selection
+[ RUN  ] r15_select_glass_bartender_branches
+[  OK  ] r15_select_glass_bartender_branches
+[ RUN  ] r15_selected_glass_both_turn_end_and_cheer_pop
+[  OK  ] r15_selected_glass_both_turn_end_and_cheer_pop
+[ RUN  ] r15_suggest_change_rules_paths
+[  OK  ] r15_suggest_change_rules_paths
+[ RUN  ] r15_draw_card_and_choice_skill_item
+[  OK  ] r15_draw_card_and_choice_skill_item
+[ RUN  ] r15_evidence_state_table_matches_b05_json
+[  OK  ] r15_evidence_state_table_matches_b05_json
+[ RUN  ] r15_evidence_transition_table_matches_b05_json
+[  OK  ] r15_evidence_transition_table_matches_b05_json
+[ RUN  ] r15_names_enums_and_state_factories
+[  OK  ] r15_names_enums_and_state_factories
+[ RUN  ] r15_map_entry_option_parser
+[  OK  ] r15_map_entry_option_parser
+[ RUN  ] r15_memory_services
+[  OK  ] r15_memory_services
+[ RUN  ] r15_default_policies_and_rig_merge
+[  OK  ] r15_default_policies_and_rig_merge
+[ RUN  ] r15_title_handoff_helpers
+[  OK  ] r15_title_handoff_helpers
+[ RUN  ] r15_trace_format_and_hash
+[  OK  ] r15_trace_format_and_hash
+[ RUN  ] fix12c_f6_retry_open_level_witness_table
+fix12c_f6_witness: base_rows=64 raw_rows=210 counts new=49 continue=4 empty=11
+[  OK  ] fix12c_f6_retry_open_level_witness_table
+Summary: 63/63 tests passed, 0 failed checks
+===== dg_scoring_tests =====
+Running 18 dg_scoring tests
+[ RUN  ] evidence_unresolved_and_sources_invariants
+[  OK  ] evidence_unresolved_and_sources_invariants
+[ RUN  ] catalog_difficulty_rules_and_hard_modifiers
+[  OK  ] catalog_difficulty_rules_and_hard_modifiers
+[ RUN  ] difficulty_selection_and_preview
+[  OK  ] difficulty_selection_and_preview
+[ RUN  ] xp_table_prefix_sums_and_level_lookup
+[  OK  ] xp_table_prefix_sums_and_level_lookup
+[ RUN  ] battle_xp_and_level_param_rows
+[  OK  ] battle_xp_and_level_param_rows
+[ RUN  ] gauge_increment_finish_and_state
+[  OK  ] gauge_increment_finish_and_state
+[ RUN  ] gauge_level_up_cap_and_difficulty_switch
+[  OK  ] gauge_level_up_cap_and_difficulty_switch
+[ RUN  ] gauge_skip_to_end_behaviour
+[  OK  ] gauge_skip_to_end_behaviour
+[ RUN  ] growth_status_up_and_display_names
+[  OK  ] growth_status_up_and_display_names
+[ RUN  ] growth_choice_dialog_layout_and_plan
+[  OK  ] growth_choice_dialog_layout_and_plan
+[ RUN  ] endings_table_follow_up_and_layouts
+[  OK  ] endings_table_follow_up_and_layouts
+[ RUN  ] coin_step_plan_and_animator
+[  OK  ] coin_step_plan_and_animator
+[ RUN  ] victory_coin_reward_and_battle_flow
+[  OK  ] victory_coin_reward_and_battle_flow
+[ RUN  ] deck_bonus_overkill_and_board_score
+[  OK  ] deck_bonus_overkill_and_board_score
+[ RUN  ] progression_unlocks_and_level_advance
+[  OK  ] progression_unlocks_and_level_advance
+[ RUN  ] trick_ranks_and_required_text
+[  OK  ] trick_ranks_and_required_text
+[ RUN  ] end_to_end_growth_transition_and_event_helpers
+[  OK  ] end_to_end_growth_transition_and_event_helpers
+[ RUN  ] fix12a_agent16_is_fam_overkill_excludes_busted_player
+[  OK  ] fix12a_agent16_is_fam_overkill_excludes_busted_player
+Summary: 18/18 tests passed, 0 failed checks
+===== dg_event_runtime_tests =====
+[ RUN      ] event_p17_agent38.golden_manifest_and_sources
+[       OK ] event_p17_agent38.golden_manifest_and_sources
+[ RUN      ] event_p17_agent38.golden_corpus_126_rows
+[       OK ] event_p17_agent38.golden_corpus_126_rows
+[ RUN      ] event_p17_agent38.command_173_dispatch_matrix
+[       OK ] event_p17_agent38.command_173_dispatch_matrix
+[ RUN      ] event_p17_agent38.condition_53_class_matrix
+[       OK ] event_p17_agent38.condition_53_class_matrix
+[ RUN      ] event_p17_agent38.real_suite_126_execution
+[       OK ] event_p17_agent38.real_suite_126_execution
+[ RUN      ] event_p17_agent38.real_dangling_run_script_branch
+[       OK ] event_p17_agent38.real_dangling_run_script_branch
+[ RUN      ] event_p17_agent24_bp.golden_document_contract
+[       OK ] event_p17_agent24_bp.golden_document_contract
+[ RUN      ] event_p17_agent24_bp.decoded_exports_independent
+[       OK ] event_p17_agent24_bp.decoded_exports_independent
+[ RUN      ] event_p17_agent24_bp.programs_and_dossier_steps
+[       OK ] event_p17_agent24_bp.programs_and_dossier_steps
+[ RUN      ] event_p17_agent24_bp.context_matrix_vectors
+[       OK ] event_p17_agent24_bp.context_matrix_vectors
+[ RUN      ] event_p17_agent24_bp.unused_letterbox_sim_and_rejection
+[       OK ] event_p17_agent24_bp.unused_letterbox_sim_and_rejection
+[ RUN      ] event_p17_agent24_bp.delay_and_reward_semantics
+[       OK ] event_p17_agent24_bp.delay_and_reward_semantics
+[ RUN      ] event_p17_agent24_bp.sync_widget_guards_and_property
+[       OK ] event_p17_agent24_bp.sync_widget_guards_and_property
+[ RUN      ] event_recovered_vm_agent29.contract_table
+[       OK ] event_recovered_vm_agent29.contract_table
+[ RUN      ] event_recovered_vm_agent29.core_state_machine
+[       OK ] event_recovered_vm_agent29.core_state_machine
+[ RUN      ] event_recovered_vm_agent29.wait_and_async_resume
+[       OK ] event_recovered_vm_agent29.wait_and_async_resume
+[ RUN      ] event_recovered_vm_agent29.errors_fail_loudly
+[       OK ] event_recovered_vm_agent29.errors_fail_loudly
+[ RUN      ] event_recovered_vm_agent29.conditions_cbs_and_policy
+[       OK ] event_recovered_vm_agent29.conditions_cbs_and_policy
+[ RUN      ] event_recovered_vm_agent29.condition_resolver_hooks
+[       OK ] event_recovered_vm_agent29.condition_resolver_hooks
+[ RUN      ] event_recovered_vm_agent29.cond_array_and_switch_case_match
+[       OK ] event_recovered_vm_agent29.cond_array_and_switch_case_match
+[ RUN      ] event_recovered_vm_agent29.if_semantics
+[       OK ] event_recovered_vm_agent29.if_semantics
+[ RUN      ] event_recovered_vm_agent29.switch_case_weight
+[       OK ] event_recovered_vm_agent29.switch_case_weight
+[ RUN      ] event_recovered_vm_agent29.random_weighted_selection
+[       OK ] event_recovered_vm_agent29.random_weighted_selection
+[ RUN      ] event_recovered_vm_agent29.call_function_and_noop_commands
+[       OK ] event_recovered_vm_agent29.call_function_and_noop_commands
+[ RUN      ] event_recovered_vm_agent29.jump_semantics
+[       OK ] event_recovered_vm_agent29.jump_semantics
+[ RUN      ] event_recovered_vm_agent29.native_yield_policies
+[       OK ] event_recovered_vm_agent29.native_yield_policies
+[ RUN      ] event_recovered_vm_agent29.bp_command_dispatch
+[       OK ] event_recovered_vm_agent29.bp_command_dispatch
+[ RUN      ] event_recovered_vm_agent29.run_script_success
+[       OK ] event_recovered_vm_agent29.run_script_success
+[ RUN      ] event_recovered_vm_agent29.run_script_missing_target
+[       OK ] event_recovered_vm_agent29.run_script_missing_target
+[ RUN      ] event_recovered_vm_agent29.run_script_recursion_and_depth
+[       OK ] event_recovered_vm_agent29.run_script_recursion_and_depth
+[ RUN      ] event_recovered_vm_agent29.corpus_all_false_parity
+[       OK ] event_recovered_vm_agent29.corpus_all_false_parity
+[ RUN      ] event_recovered_vm_agent29.corpus_all_true_parity
+[       OK ] event_recovered_vm_agent29.corpus_all_true_parity
+[ RUN      ] event_p17_agent29_vectors.vector_manifest_matches_decoded_corpus
+[       OK ] event_p17_agent29_vectors.vector_manifest_matches_decoded_corpus
+[ RUN      ] event_p17_agent29_vectors.bp_commands_not_unknown
+[       OK ] event_p17_agent29_vectors.bp_commands_not_unknown
+[ RUN      ] event_p17_agent29_vectors.wait_ignores_max_wait_seconds
+[       OK ] event_p17_agent29_vectors.wait_ignores_max_wait_seconds
+[ RUN      ] event_p17_agent29_vectors.run_script_missing_target_literal
+[       OK ] event_p17_agent29_vectors.run_script_missing_target_literal
+[ RUN      ] event_p17_agent29_vectors.run_script_self_recursion_literal
+[       OK ] event_p17_agent29_vectors.run_script_self_recursion_literal
+[ RUN      ] event_p17_agent29_vectors.run_script_indirect_recursion_literal
+[       OK ] event_p17_agent29_vectors.run_script_indirect_recursion_literal
+[ RUN      ] event_p17_agent29_vectors.run_script_nested_depth_limit_literal
+[       OK ] event_p17_agent29_vectors.run_script_nested_depth_limit_literal
+[ RUN      ] event_p17_agent29_vectors.jump_uses_first_target_path_entry
+[       OK ] event_p17_agent29_vectors.jump_uses_first_target_path_entry
+[ RUN      ] event_p17_agent29_vectors.random_no_positive_weights_no_frame
+[       OK ] event_p17_agent29_vectors.random_no_positive_weights_no_frame
+[ RUN      ] event_p17_agent29_vectors.random_omitted_weight_defaults_to_one
+[       OK ] event_p17_agent29_vectors.random_omitted_weight_defaults_to_one
+[ RUN      ] event_p17_agent29_vectors.case_pushes_commands_ignoring_conditions
+[       OK ] event_p17_agent29_vectors.case_pushes_commands_ignoring_conditions
+[ RUN      ] event_p17_agent29_vectors.corpus_126_strict_and_deterministic
+[       OK ] event_p17_agent29_vectors.corpus_126_strict_and_deterministic
+[ RUN      ] event_cbs_recovered_metadata_matches_contract
+[       OK ] event_cbs_recovered_metadata_matches_contract
+[ RUN      ] event_cbs_recovered_p09_behavioral_vectors
+[       OK ] event_cbs_recovered_p09_behavioral_vectors
+[ RUN      ] event_cbs_recovered_if_vectors
+[       OK ] event_cbs_recovered_if_vectors
+[ RUN      ] event_cbs_recovered_switch_vectors
+[       OK ] event_cbs_recovered_switch_vectors
+[ RUN      ] event_cbs_recovered_callfunction_vectors
+[       OK ] event_cbs_recovered_callfunction_vectors
+[ RUN      ] event_cbs_recovered_noop_vectors
+[       OK ] event_cbs_recovered_noop_vectors
+[ RUN      ] event_cbs_recovered_native_semantics_regressions
+[       OK ] event_cbs_recovered_native_semantics_regressions
+[ RUN      ] event_bcs_recovered_metadata_matches_p09_contract
+[       OK ] event_bcs_recovered_metadata_matches_p09_contract
+[ RUN      ] event_bcs_recovered_ctor_defaults
+[       OK ] event_bcs_recovered_ctor_defaults
+[ RUN      ] event_bcs_recovered_wait_helper_vectors
+[       OK ] event_bcs_recovered_wait_helper_vectors
+[ RUN      ] event_bcs_recovered_handler_vectors
+[       OK ] event_bcs_recovered_handler_vectors
+[ RUN      ] event_bcs_recovered_126_script_regression
+[       OK ] event_bcs_recovered_126_script_regression
+[ RUN      ] event_recovered_core.bp_program_table
+[       OK ] event_recovered_core.bp_program_table
+[ RUN      ] event_recovered_core.bp_execution_add_coin_battle_win
+[       OK ] event_recovered_core.bp_execution_add_coin_battle_win
+[ RUN      ] event_recovered_core.bp_execution_hide_coin_ui
+[       OK ] event_recovered_core.bp_execution_hide_coin_ui
+[ RUN      ] event_recovered_core.bp_execution_select_glass_guide
+[       OK ] event_recovered_core.bp_execution_select_glass_guide
+[ RUN      ] event_recovered_core.run_script_success_and_copy
+[       OK ] event_recovered_core.run_script_success_and_copy
+[ RUN      ] event_recovered_core.run_script_missing_and_not_compiled
+[       OK ] event_recovered_core.run_script_missing_and_not_compiled
+[ RUN      ] event_recovered_core.run_script_recursion_and_depth_limit
+[       OK ] event_recovered_core.run_script_recursion_and_depth_limit
+[ RUN      ] event_recovered_core.jump_execute_and_relocation
+[       OK ] event_recovered_core.jump_execute_and_relocation
+[ RUN      ] event_recovered_core.random_weighted_selection
+[       OK ] event_recovered_core.random_weighted_selection
+[ RUN      ] event_recovered_core.case_weight_shared_execute
+[       OK ] event_recovered_core.case_weight_shared_execute
+[ RUN      ] event_recovered_core.wait_semantics
+[       OK ] event_recovered_core.wait_semantics
+[ RUN      ] event_recovered_core.corpus_126_scripts
+[       OK ] event_recovered_core.corpus_126_scripts
+[ RUN      ] event_harness.catalog_and_handler_coverage
+[       OK ] event_harness.catalog_and_handler_coverage
+[ RUN      ] event_harness.synthetic_all_classes_and_unknown_contract
+[       OK ] event_harness.synthetic_all_classes_and_unknown_contract
+[ RUN      ] event_harness.unlisted_command_class_is_explicit_unknown
+[       OK ] event_harness.unlisted_command_class_is_explicit_unknown
+[ RUN      ] event_harness.missing_targets_and_jump_resolution
+[       OK ] event_harness.missing_targets_and_jump_resolution
+[ RUN      ] event_harness.condition_args_and_wait_driving
+[       OK ] event_harness.condition_args_and_wait_driving
+[ RUN      ] event_harness.real_suite_jsonl_determinism
+[       OK ] event_harness.real_suite_jsonl_determinism
+[ RUN      ] event_vm.real_library_condition_coverage
+[ r14-conditions ] exports=6547 conditions=367 chobi=237 (71 true / 166 false) core=130 (10 true / 120 false) chobi_classes=38
+[       OK ] event_vm.real_library_condition_coverage
+[ RUN      ] event_vm.real_library_full_run
+[ r14-run ] scripts=126 finished=126 faulted=0 steps=3911 advances=442 choices=16 timer_steps=3312 externals=15 events=3159 commands=4728
+[ r14-run ] lifecycle=570 control=644 typed=1945 generic=0 unclassified=0 routed=1945 unrouted=0
+[ r14-run ] categories: actor=12 animation=143 audio=227 board=35 camera=142 comic=181 control=644 dialogue=441 effect=12 fade=331 flow=19 gameplay=93 glass=19 input=6 level=23 lifecycle=570 movie=33 save=37 system=2 ui=112 wait=77
+[ r14-run ] generic_classes:
+[ r14-run ] conditions: handled=185 unhandled=0 classes=35 dialogue_records=518 presentation_records=1009
+[ r14-run ] state: game_level=1 challenge_rounds_advanced=0 challenge_bgm_level=1 challenge_save_bgm=0 battle_round=0 bar_drink_used=1 bar_drink_count=1 coins=50 fam_in_room=0 endings=11 reached=11 tips=4 paintings=3 one_night=1 level_advanced=0
+[ r14-run ] baseline_smoke: events=3200 commands=4784 diagnostics=30 trace=deec35e17870388f
+[       OK ] event_vm.real_library_full_run
+[ RUN      ] event_vm.determinism_and_trace_hash
+[ r14-determinism ] events=3159 commands=4728 diagnostics=30 trace_hash=808fd6871d44d446 (per-script XOR) repeat=identical
+[       OK ] event_vm.determinism_and_trace_hash
+[ RUN      ] event_vm.real_script_condition_branching
+[       OK ] event_vm.real_script_condition_branching
+[ RUN      ] event_router.classification_table
+[       OK ] event_router.classification_table
+[ RUN      ] event_router.recording_mock_routing
+[       OK ] event_router.recording_mock_routing
+[ RUN      ] event_router.unbound_services_counted_unrouted
+[       OK ] event_router.unbound_services_counted_unrouted
+[ RUN      ] event_router.runtime_services_mutate_state
+[       OK ] event_router.runtime_services_mutate_state
+[ RUN      ] event_router.concrete_approve_level_advance
+[       OK ] event_router.concrete_approve_level_advance
+[ RUN      ] event_router.runtime_gameplay_apply_battle_overkill
+[       OK ] event_router.runtime_gameplay_apply_battle_overkill
+[ RUN      ] event_router.runtime_services_save_round_trip
+[       OK ] event_router.runtime_services_save_round_trip
+[ RUN      ] event_router.runtime_presentation_audio_dialogue_state
+[       OK ] event_router.runtime_presentation_audio_dialogue_state
+[ RUN      ] event_router.rebind_runtime_services_tracks_new_state
+[       OK ] event_router.rebind_runtime_services_tracks_new_state
+[ RUN      ] event_router.runtime_presentation_bp_commands
+[       OK ] event_router.runtime_presentation_bp_commands
+[ RUN      ] event_conditions.runtime_class_table_and_core_fallback
+[       OK ] event_conditions.runtime_class_table_and_core_fallback
+[ RUN      ] event_conditions.property_predicates
+[       OK ] event_conditions.property_predicates
+[ RUN      ] event_conditions.propertyless_value_defaults_to_one
+[       OK ] event_conditions.propertyless_value_defaults_to_one
+[ RUN      ] event_conditions.bnegate_is_applied_by_vm_only
+[       OK ] event_conditions.bnegate_is_applied_by_vm_only
+[ RUN      ] event_conditions.flag_predicates
+[       OK ] event_conditions.flag_predicates
+[ RUN      ] event_conditions.identifiers_and_save_bridges
+[       OK ] event_conditions.identifiers_and_save_bridges
+[ RUN      ] event_conditions.level_and_fam_bridges
+[       OK ] event_conditions.level_and_fam_bridges
+[ RUN      ] event_conditions.evaluator_chain_stats_and_mocks
+[       OK ] event_conditions.evaluator_chain_stats_and_mocks
+[==========] 96 test(s) run, 0 failed
+===== dg_scoring_ui_tests =====
+Running 11 scoring_ui tests
+[ RUN  ] catalog_and_binder_load
+[  OK  ] catalog_and_binder_load
+[ RUN  ] runtime_overrides_and_dynamic_template_children
+[  OK  ] runtime_overrides_and_dynamic_template_children
+[ RUN  ] difficulty_select_normal_and_hard
+  [hash] WB_DifficultySelect default = 0x878ACE2BFE30C091 (nodes=104 solid=2 texture=0 unresolved=23 text_blocks=24 text_quads=153 focus=0)
+  [hash] WB_DifficultySelect normal = 0xBE19C7F985A2B44D (nodes=103 solid=2 texture=0 unresolved=21 text_blocks=24 text_quads=290 focus=0)
+  [hash] WB_DifficultySelect hard = 0xA58C3DA59EF9DA54 (nodes=103 solid=2 texture=0 unresolved=21 text_blocks=24 text_quads=290 focus=0)
+[  OK  ] difficulty_select_normal_and_hard
+[ RUN  ] difficulty_select_preview_hook_and_language
+[  OK  ] difficulty_select_preview_hook_and_language
+[ RUN  ] game_over_growth_and_choice
+  [hash] WB_GameOver default = 0x80EDDBF0C4E62B55 (nodes=29 solid=2 texture=0 unresolved=6 text_blocks=8 text_quads=20 focus=0)
+  [hash] WB_GameOver level-up = 0x6AA09A0BCD6F93E5 (nodes=61 solid=2 texture=0 unresolved=12 text_blocks=18 text_quads=90 focus=0)
+  [hash] WB_Choise bound = 0xAF03E1F122836968 (nodes=33 solid=0 texture=0 unresolved=6 text_blocks=3 text_quads=26 focus=0)
+[  OK  ] game_over_growth_and_choice
+[ RUN  ] game_over_challenge_only_and_status_row_hidden_rule
+  [hash] WB_GameOver default (challenge test) = 0x80EDDBF0C4E62B55 (nodes=29 solid=2 texture=0 unresolved=6 text_blocks=8 text_quads=20 focus=0)
+  [hash] WB_GameOver challenge-only = 0x2DE9E9126CCB8B25 (nodes=3 solid=1 texture=0 unresolved=1 text_blocks=0 text_quads=0 focus=0)
+[  OK  ] game_over_challenge_only_and_status_row_hidden_rule
+[ RUN  ] ending_bindings_normal_full_and_invalid
+  [hash] WB_Ending default = 0x2547ED09DBEDA888 (nodes=12 solid=1 texture=0 unresolved=2 text_blocks=2 text_quads=15 focus=0)
+  [hash] WB_Ending ending 1 normal = 0xAF1AEFF6B1CE6618 (nodes=12 solid=1 texture=0 unresolved=2 text_blocks=3 text_quads=48 focus=0)
+  [hash] WB_Ending ending 10 full = 0x1919E588F67E5D72 (nodes=14 solid=3 texture=0 unresolved=2 text_blocks=4 text_quads=84 focus=0)
+[  OK  ] ending_bindings_normal_full_and_invalid
+[ RUN  ] deck_bonus_bindings_and_u09_hook
+  [hash] WB_MainGame_DrinkDeckBonus default = 0xECD423937C34716C (nodes=25 solid=0 texture=0 unresolved=4 text_blocks=2 text_quads=17 focus=0)
+  [hash] WB_MainGame_DrinkDeckBonus recovered U09 = 0x04C2ABDCE5D288AE (nodes=25 solid=0 texture=0 unresolved=4 text_blocks=5 text_quads=56 focus=0)
+  [hash] WB_MainGame_DrinkDeckBonus U09 = 0xBACF4D05C8E46E50 (nodes=25 solid=0 texture=0 unresolved=4 text_blocks=5 text_quads=56 focus=0)
+[  OK  ] deck_bonus_bindings_and_u09_hook
+[ RUN  ] coin_widget_and_animator_flow
+  [hash] WB_Coin default = 0x45F18E6A568D4751 (nodes=7 solid=0 texture=0 unresolved=2 text_blocks=1 text_quads=3 focus=0)
+  [hash] WB_Coin gain start = 0x9B9CD62BFB2B8E2E (nodes=8 solid=0 texture=0 unresolved=2 text_blocks=2 text_quads=6 focus=0)
+  [hash] WB_Coin gain done = 0x2C81C6332599309E (nodes=8 solid=0 texture=0 unresolved=2 text_blocks=2 text_quads=6 focus=0)
+  [hash] WB_Coin lose start = 0xBC30655B88353BB1 (nodes=8 solid=0 texture=0 unresolved=2 text_blocks=2 text_quads=6 focus=0)
+[  OK  ] coin_widget_and_animator_flow
+[ RUN  ] board_score_bindings_and_count_steps
+  [hash] WB_MainGame_Board_Score default = 0xA34F60C75083BCDA (nodes=6 solid=0 texture=0 unresolved=1 text_blocks=3 text_quads=7 focus=0)
+  [hash] WB_MainGame_Board_Score up = 0xC90A7FEDB16B639B (nodes=6 solid=0 texture=0 unresolved=1 text_blocks=3 text_quads=9 focus=0)
+  [hash] WB_MainGame_Board_Score down = 0x4747563ABBB0B2B9 (nodes=6 solid=0 texture=0 unresolved=1 text_blocks=3 text_quads=8 focus=0)
+[  OK  ] board_score_bindings_and_count_steps
+[ RUN  ] overkill_is_data_only_because_widget_tree_is_empty
+[  OK  ] overkill_is_data_only_because_widget_tree_is_empty
+Summary: 11/11 tests passed, 0 failed checks
+===== dg_scoring_ui_p16_agent29_tests =====
+Running 10 p16_agent29_scoring_ui_conformance tests
+[ RUN  ] p16_agent29_resolve_key_real_tables_and_missing_keys_fail_visible
+[  OK  ] p16_agent29_resolve_key_real_tables_and_missing_keys_fail_visible
+[ RUN  ] p16_agent29_difficulty_and_ending_bindings_use_real_tables
+[  OK  ] p16_agent29_difficulty_and_ending_bindings_use_real_tables
+[ RUN  ] p16_agent29_status_rows_resolve_keys_and_keep_raw_identity
+[  OK  ] p16_agent29_status_rows_resolve_keys_and_keep_raw_identity
+[ RUN  ] p16_agent29_choice_dialog_hide_retry_and_coin_gating
+[  OK  ] p16_agent29_choice_dialog_hide_retry_and_coin_gating
+[ RUN  ] p16_agent29_overkill_recovered_predicate_and_resolved
+[  OK  ] p16_agent29_overkill_recovered_predicate_and_resolved
+[ RUN  ] p16_agent29_deck_bonus_recovered_aggregate_and_hooks
+[  OK  ] p16_agent29_deck_bonus_recovered_aggregate_and_hooks
+[ RUN  ] p16_agent29_recovered_differential_parity
+[  OK  ] p16_agent29_recovered_differential_parity
+[ RUN  ] p16_agent29_coin_widget_recovered_plan_and_animator
+[  OK  ] p16_agent29_coin_widget_recovered_plan_and_animator
+[ RUN  ] p16_agent29_board_score_play_rate_and_plan_parity
+[  OK  ] p16_agent29_board_score_play_rate_and_plan_parity
+[ RUN  ] p16_agent29_result_script_plan_coverage
+[  OK  ] p16_agent29_result_script_plan_coverage
+Summary: 10/10 tests passed, 0 failed checks
+===== dg_fix12_agent51_overkill_bridge_tests =====
+dg_fix12_agent51_overkill_bridge_tests: PASS
+===== dg_fix12_agent9_saved_progress_bridge_tests =====
+dg_fix12_agent9_saved_progress_bridge_tests: all passed
+===== dg_ps4_runtime_engine_tests =====
+runtime engine board state: tilt_cmds=1 baseline_saves=1 reset_cmds=1 restored=1 noops=0 baseline_saved=0 tilted=0 remove_all_glasses=3 show=2 hide=3 visible=0 last_show_speed=1.000 last_hide_speed=1.000
+dg_ps4_runtime_engine_tests: PASS
+===== dg_p16_agent47_scoring_facade_tests =====
+Running 8 dg_p16_agent47_scoring_facade tests
+[ RUN  ] p16_agent47_rule_defaults_and_xp_table_parity
+[  OK  ] p16_agent47_rule_defaults_and_xp_table_parity
+[ RUN  ] p16_agent47_battle_xp_and_preview_parity
+[  OK  ] p16_agent47_battle_xp_and_preview_parity
+[ RUN  ] p16_agent47_level_rows_lp_and_display_key_parity
+[  OK  ] p16_agent47_level_rows_lp_and_display_key_parity
+[ RUN  ] p16_agent47_coin_signed_step_and_victory_parity
+[  OK  ] p16_agent47_coin_signed_step_and_victory_parity
+[ RUN  ] p16_agent47_deck_bonus_and_overkill_parity
+[  OK  ] p16_agent47_deck_bonus_and_overkill_parity
+[ RUN  ] p16_agent47_advance_and_key_item_parity
+[  OK  ] p16_agent47_advance_and_key_item_parity
+[ RUN  ] p16_agent47_trick_rank_parity
+[  OK  ] p16_agent47_trick_rank_parity
+[ RUN  ] p16_agent47_growth_gauge_and_transition_parity
+[  OK  ] p16_agent47_growth_gauge_and_transition_parity
+Summary: 8/8 tests passed, 0 failed checks
