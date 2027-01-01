@@ -1,0 +1,530 @@
+{
+ "task": "fix12 helper agent-43 round 5",
+ "verified_candidate": {
+  "ref": "origin/agent-20/fix12",
+  "commit": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c",
+  "note": "owner head unchanged during verification; fresh detached worktree work/wt_a43_verify; fresh MinGW Release build work/build_a43 (135/135 ninja steps)"
+ },
+ "original_exe": {
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000"
+ },
+ "build": {
+  "system": "CMake + Ninja + C:/mingw64/bin/g++.exe Release",
+  "dg_build_tests": "ON",
+  "build_steps": "135/135"
+ },
+ "ctest": {
+  "passed": 195,
+  "total": 201,
+  "failed": 6,
+  "failed_tests": [
+   "gameplay.session_controller (#137)",
+   "dg_ps4_runtime_real_flow_tests (#185)",
+   "dg_ps4_runtime_engine_tests (#186)",
+   "dg_fix12_agent51_overkill_bridge_tests (#190)",
+   "dg_playthrough_tests (#199)",
+   "dg_playthrough_cli (#200)"
+  ],
+  "cause": "stale pins/goldens: expect 576 entries / 32 ticks / 3a80607ffc002bcb and records=748/746; actual 597 / 153 / d4693f732f73531a and records=769/767"
+ },
+ "full_round_trace_fresh": {
+  "entries": 597,
+  "ticks": 153,
+  "hash_field": "d4693f732f73531a",
+  "bytes_lf": 37533,
+  "sha256_lf": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c",
+  "deterministic": "two consecutive runs identical content (LF vs CRLF only)"
+ },
+ "p20_playthrough_fresh": {
+  "records": 769,
+  "body_records": 767,
+  "final_tick": 2795,
+  "final_screen": "load",
+  "sha256": "a419bbc5c4e0046e30c4cab21078041a25fc5af0b9642301750ffc682f8e8dd7",
+  "bytes": 106311,
+  "runs_identical": true
+ },
+ "p20_audit": {
+  "checks_total": 79,
+  "checks_passed": 77,
+  "ok": false,
+  "failures": [
+   {
+    "detail": "expected 589, got 597",
+    "id": "session.entries",
+    "ok": false
+   },
+   {
+    "detail": "expected '571eb369dfbe3c52', got 'd4693f732f73531a'",
+    "id": "session.trace_hash",
+    "ok": false
+   }
+  ]
+ },
+ "par03_boundary_audit": {
+  "boundary_total": 171,
+  "boundary_passed": 171,
+  "boundary_failed": 0,
+  "defect_probes_total": 7,
+  "defect_probes_fixed": 0,
+  "defect_probes_open": 7,
+  "defect_by_class": {
+   "M1": {
+    "total": 1,
+    "pass": 0,
+    "open": 1
+   },
+   "M5": {
+    "total": 3,
+    "pass": 0,
+    "open": 3
+   },
+   "M6": {
+    "total": 1,
+    "pass": 0,
+    "open": 1
+   },
+   "M2": {
+    "total": 1,
+    "pass": 0,
+    "open": 1
+   },
+   "M3": {
+    "total": 1,
+    "pass": 0,
+    "open": 1
+   }
+  },
+  "checks_total": 178,
+  "mismatch_count": 7,
+  "verdict": "BOUNDARY_PASS_KNOWN_DEFECTS_OPEN"
+ },
+ "par03_boundary_defects": [
+  {
+   "check": "B29_effective_xp_diff257_hard15::defect_M1",
+   "defect": "M1",
+   "subchecks": [
+    {
+     "path": "__root__",
+     "expected": 55,
+     "actual": 37,
+     "missing": false,
+     "pass": false
+    }
+   ]
+  },
+  {
+   "check": "B32_add_coin_clamp_zero::defect_M5",
+   "defect": "M5",
+   "subchecks": [
+    {
+     "path": "events[1]",
+     "expected": [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 1
+      }
+     ],
+     "actual": [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     "missing": false,
+     "pass": false
+    }
+   ]
+  },
+  {
+   "check": "B37_set_coin_negative::defect_M5",
+   "defect": "M5",
+   "subchecks": [
+    {
+     "path": "events[1]",
+     "expected": [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 1
+      }
+     ],
+     "actual": [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     "missing": false,
+     "pass": false
+    }
+   ]
+  },
+  {
+   "check": "B40_set_coin_intmin::defect_M5",
+   "defect": "M5",
+   "subchecks": [
+    {
+     "path": "events[1]",
+     "expected": [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 1
+      }
+     ],
+     "actual": [
+      "COIN_ZERO",
+      {
+       "fname_va": 5495835608,
+       "value": 0
+      }
+     ],
+     "missing": false,
+     "pass": false
+    }
+   ]
+  },
+  {
+   "check": "B64_deck_special_byte256::defect_M6",
+   "defect": "M6",
+   "subchecks": [
+    {
+     "path": "__root__",
+     "expected": {
+      "sum_alcohol": 30,
+      "special_count": 0,
+      "same_alcohol_count": 1,
+      "bonus": 30
+     },
+     "actual": {
+      "bonus": 35,
+      "same_alcohol_count": 1,
+      "special_count": 1,
+      "sum_alcohol": 30
+     },
+     "missing": false,
+     "pass": false
+    }
+   ]
+  },
+  {
+   "check": "B144_apply_row6::defect_M2",
+   "defect": "M2",
+   "subchecks": [
+    {
+     "path": "state.broadcast_flag",
+     "expected": 1,
+     "actual": 0,
+     "missing": false,
+     "pass": false
+    }
+   ]
+  },
+  {
+   "check": "B148_xp_exact_level2::defect_M3",
+   "defect": "M3",
+   "subchecks": [
+    {
+     "path": "events",
+     "expected": [
+      [
+       "effective_xp_changed",
+       30
+      ],
+      [
+       "one_shot_flag_broadcast",
+       true
+      ],
+      [
+       "cached_alcohol_changed",
+       [
+        0,
+        16
+       ]
+      ],
+      [
+       "level_changed",
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "actual": [
+      [
+       "effective_xp_changed",
+       30
+      ],
+      [
+       "alcohol_max_changed",
+       [
+        0,
+        16
+       ]
+      ],
+      [
+       "level_changed",
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       "one_shot_flag_broadcast",
+       true
+      ]
+     ],
+     "missing": false,
+     "pass": false
+    }
+   ]
+  }
+ ],
+ "par03_independent_exe_audit": {
+  "verdict": "PASS",
+  "checks_total": 216,
+  "checks_passed": 216,
+  "checks_failed": 0,
+  "by_group": {
+   "exe_identity": {
+    "total": 5,
+    "pass": 5,
+    "fail": 0
+   },
+   "rodata": {
+    "total": 31,
+    "pass": 31,
+    "fail": 0
+   },
+   "fresh_data_hash": {
+    "total": 24,
+    "pass": 24,
+    "fail": 0
+   },
+   "source_of_truth": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0
+   },
+   "cooked_data": {
+    "total": 93,
+    "pass": 93,
+    "fail": 0
+   },
+   "candidate_metadata": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0
+   },
+   "instruction_anchor": {
+    "total": 32,
+    "pass": 32,
+    "fail": 0
+   },
+   "defect_anchor": {
+    "total": 4,
+    "pass": 4,
+    "fail": 0
+   }
+  }
+ },
+ "cpp_vs_exe_conformance": {
+  "summary": {
+   "MATCH": 148,
+   "MISMATCH": 45
+  },
+  "vector_count": 198,
+  "by_group": {
+   "effective_total_xp": {
+    "MATCH": 14,
+    "MISMATCH": 5
+   },
+   "effective_total_xp_thunk_0x144e0ad70": {
+    "MATCH": 5
+   },
+   "get_difficulty": {
+    "MATCH": 8
+   },
+   "calc_level_for_xp": {
+    "MATCH": 25,
+    "MISMATCH": 1
+   },
+   "get_cumulative_xp_table": {
+    "MATCH": 5,
+    "MISMATCH": 1
+   },
+   "get_difficulty_preview": {
+    "MATCH": 4,
+    "MISMATCH": 2
+   },
+   "apply_level_row": {
+    "MISMATCH": 11
+   },
+   "add_battle_xp": {
+    "MISMATCH": 19
+   },
+   "apply_coin_gained_multiplier": {
+    "MATCH": 16
+   },
+   "get_excess_alcohol": {
+    "MATCH": 6
+   },
+   "is_fam_overkill": {
+    "MATCH": 9
+   },
+   "calc_victory_coin_reward": {
+    "MATCH": 18
+   },
+   "add_coin_helper": {
+    "MATCH": 16,
+    "MISMATCH": 3
+   },
+   "set_coin_wrapper": {
+    "MATCH": 2,
+    "MISMATCH": 2
+   },
+   "calc_drink_deck_bonus": {
+    "MATCH": 20,
+    "MISMATCH": 1
+   }
+  },
+  "register_residuals": 5,
+  "mismatch_names": {
+   "effective_total_xp": [
+    "hard_posinf_37",
+    "hard_neginf_37",
+    "hard_nan_37",
+    "difficulty_0x101_hard_lowbyte",
+    "difficulty_0xFFFFFF01_lowbyte"
+   ],
+   "calc_level_for_xp": [
+    "difficulty_0x101_xp30"
+   ],
+   "get_cumulative_xp_table": [
+    "difficulty_0x101_hard_lowbyte"
+   ],
+   "get_difficulty_preview": [
+    "difficulty_0x101",
+    "posinf_mult"
+   ],
+   "apply_level_row": [
+    "row6_full_f1ec0_flag0",
+    "exe_broadcast_flag_set",
+    "exe_cached_1e8_update",
+    "alcohol_unchanged_still_sets_flag_broadcast",
+    "flag1_calc_cached_unchanged",
+    "flag1_cached_changes_only_a0",
+    "synthetic_caps_row_fields",
+    "synthetic_null_rule_caps",
+    "synthetic_caps_row_fields_flag0_f1ec0",
+    "synthetic_null_rule_flag1_f1ec0",
+    "row1_f1ec0_flag0"
+   ],
+   "add_battle_xp": [
+    "xp50_level2_broadcast_sequence",
+    "xp150_level5_lp_gain_broadcast_sequence",
+    "xp50_flag_already1",
+    "huge_xp_saturate_broadcast_sequence",
+    "hard_mult1.5_broadcast_sequence",
+    "final_level_forces_hard_broadcast_sequence",
+    "posinf_mult_hard_broadcast_sequence",
+    "levelup_with_1ec0_a0_extra_broadcast_sequence",
+    "no_levelup_flag_0",
+    "earlyout_amount0_run7",
+    "earlyout_amount0_run0",
+    "earlyout_amount0_run7_flag1",
+    "earlyout_negative_amount_run7",
+    "earlyout_table_null_xp50_run7",
+    "earlyout_table_null_xp50_run0",
+    "rows_nonnull_control",
+    "levelup_with_1ec0_cached_old7_base35_flag0",
+    "levelup_flag1_f1ec0_cached_old7_base35",
+    "saturate_exact_intmax"
+   ],
+   "add_coin_helper": [
+    "old100_to_0_coin_zero",
+    "old100_neg10_to_0_coin_zero",
+    "old50_neg_cap_to_0_store"
+   ],
+   "set_coin_wrapper": [
+    "set_0_from_300_coin_zero",
+    "set_neg5_clamp0"
+   ],
+   "calc_drink_deck_bonus": [
+    "special_raw_256_byte0"
+   ]
+  }
+ },
+ "script_command_spec": {
+  "script_checks": "81/81",
+  "exe_checks": "7/7",
+  "exe_match": true,
+  "anchors_ok": "23/23",
+  "classes_ok": "57/57",
+  "spec_canonical_sha256": "9aeead55b88c626f33c6e59b1e382f674469ee595e47ebed338554c2ca670dc3",
+  "json_sha256": "c8fca01ea3700adcdd0fce3654a292f392524a62d7c49844ae10a0364b96cf97"
+ },
+ "condition_default_probe": {
+  "offline_checks": "11/11",
+  "exe_checks": "7/7",
+  "exe_match": true,
+  "constructors_ok": "6/6",
+  "probe_canonical_sha256": "4fc6828c3d9d18619e6ead4e68ff7af77f9abe50a0816fea8645dab7a75aed44"
+ },
+ "p07_validate_exe": {
+  "data": "5/5 PASS",
+  "vectors": "414/414 PASS units=30",
+  "dossier": "30/30 resolved=18 partial=12 blocked=0 PASS",
+  "constants": "111/111 PASS",
+  "exe": "88/88 fingerprints + 14/14 data_checks PASS",
+  "overall": "PASS"
+ },
+ "evidence_file_hashes": {
+  "ctest_c73.txt": {
+   "bytes": 41453,
+   "sha256": "e1ade9dbf47b0f0fb8d56570309f1217e7b2fc3a0b15ff83139f502ddf57c9a5"
+  },
+  "cpp_vs_exe_conformance_c73.json": {
+   "bytes": 135543,
+   "sha256": "973102018baecc92dd60431657ea370cbb5fdcd117c836041bff58e623db6f97"
+  },
+  "par03_boundary_audit_c73.json": {
+   "bytes": 112169,
+   "sha256": "32ae089bfe1e157164a7b7e4362a0e9511cd0f9228c51e892c38edabe19cc354"
+  },
+  "par03_independent_exe_audit.json": {
+   "bytes": 61585,
+   "sha256": "a65f27fd4627d65b84bcc241e8148ce659c4e9b172426cd7a2f91e8775aac2a3"
+  },
+  "p07_validate_exe_c73.txt": {
+   "bytes": 392,
+   "sha256": "b1465a75a585a8b6f921d6d25d6a9c6441d0b9ce3b145dd36ad3d1757aec391d"
+  },
+  "r15_trace_c73.txt": {
+   "bytes": 37533,
+   "sha256": "162868c6aa1799742baa4dbeb8f8048dc503aab3677f6fff164ceae44257bc8c"
+  },
+  "p20_audit_c73.json": {
+   "bytes": 11012,
+   "sha256": "ce0154361e127795379889ed8f476af25adb0ccab746bb5dc24324f6282251e4"
+  },
+  "script_command_spec_c73.txt": {
+   "bytes": 1455,
+   "sha256": "ad66d73dc0a18588857a928f16492e9a26e1ee5bac235ea68e80bd358ac0ae3a"
+  },
+  "condition_default_probe_c73.txt": {
+   "bytes": 709,
+   "sha256": "0c673eab56b21bc23bdae61c66bdd50671fa591e706bcba16386c4bf18c86375"
+  },
+  "markfamwon_disasm_a43.txt": {
+   "bytes": 2771,
+   "sha256": "98dced9d76a8fe56bcb7c7653f675c9dd1db89bb348a1282729b0de3700fe3db"
+  }
+ }
+}

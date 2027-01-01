@@ -221,8 +221,12 @@ def compare_group(group, exe, cpp):
         state = cpp["state"]
         diffs = []
         for exe_key, cpp_key in LEVEL_FIELD_MAP:
-            if not strict_equal(exe[exe_key], state[cpp_key]):
-                diffs.append(f"{exe_key}: exe={exe[exe_key]!r} cpp={state[cpp_key]!r}")
+            # Older candidate adapters (pre-fix03) omit newer state fields such
+            # as cached_alcohol; report that as a concrete mismatch instead of
+            # crashing the whole comparison.
+            cpp_val = state.get(cpp_key, "<missing>")
+            if cpp_val == "<missing>" or not strict_equal(exe[exe_key], cpp_val):
+                diffs.append(f"{exe_key}: exe={exe[exe_key]!r} cpp={cpp_val!r}")
         cpp_bcasts = level_canon_from_events(cpp["events"])
         if not strict_equal(exe["broadcast_canon"], cpp_bcasts):
             diffs.append(
@@ -232,25 +236,29 @@ def compare_group(group, exe, cpp):
 
     if group == "add_battle_xp":
         state = cpp["state"]
+        result = cpp.get("result") or {}
         diffs = []
         for exe_key, cpp_key in XP_STATE_FIELD_MAP:
-            if not strict_equal(exe[exe_key], state[cpp_key]):
-                diffs.append(f"{exe_key}: exe={exe[exe_key]!r} cpp={state[cpp_key]!r}")
-        cpp_eff = cpp["result"]["effective_xp"]
+            cpp_val = state.get(cpp_key, "<missing>")
+            if cpp_val == "<missing>" or not strict_equal(exe[exe_key], cpp_val):
+                diffs.append(f"{exe_key}: exe={exe[exe_key]!r} cpp={cpp_val!r}")
+        cpp_eff = result.get("effective_xp", "<missing>")
         if not strict_equal(exe["effective_xp"], cpp_eff):
             diffs.append(f"effective_xp: exe={exe['effective_xp']!r} cpp={cpp_eff!r}")
-        cpp_seq = xp_sequence_from_events(cpp["events"])
+        cpp_seq = xp_sequence_from_events(cpp.get("events", []))
         if not strict_equal(exe["broadcast_seq"], cpp_seq):
             diffs.append(
                 f"broadcast_seq: exe={exe['broadcast_seq']!r} cpp={cpp_seq!r}"
             )
-        if not strict_equal(exe["total_xp"], cpp["result"]["total_xp"]):
+        cpp_total = result.get("total_xp", "<missing>")
+        if not strict_equal(exe["total_xp"], cpp_total):
             diffs.append(
-                f"result.total_xp: exe={exe['total_xp']!r} cpp={cpp['result']['total_xp']!r}"
+                f"result.total_xp: exe={exe['total_xp']!r} cpp={cpp_total!r}"
             )
-        if not strict_equal(exe["level"], cpp["result"]["level"]):
+        cpp_level = result.get("level", "<missing>")
+        if not strict_equal(exe["level"], cpp_level):
             diffs.append(
-                f"result.level: exe={exe['level']!r} cpp={cpp['result']['level']!r}"
+                f"result.level: exe={exe['level']!r} cpp={cpp_level!r}"
             )
         return not diffs, "; ".join(diffs)
 

@@ -179,6 +179,56 @@ class CompareGroupTests(unittest.TestCase):
         ok, detail = mod.compare_group("apply_level_row", exe, cpp_bad)
         self.assertFalse(ok)
         self.assertIn("broadcast_canon", detail)
+        # Pre-fix03 adapters omit cached_alcohol from PlayerState JSON: report
+        # a concrete missing-field mismatch instead of raising KeyError.
+        cpp_missing = json.loads(json.dumps(cpp))
+        del cpp_missing["state"]["cached_alcohol"]
+        ok, detail = mod.compare_group("apply_level_row", exe, cpp_missing)
+        self.assertFalse(ok)
+        self.assertIn("cached_1e8", detail)
+        self.assertIn("<missing>", detail)
+        # Same for add_battle_xp state/result fields.
+        exe_xp = {
+            "total_xp": 50,
+            "level": 2,
+            "lp": 0,
+            "max_lp": 0,
+            "alcohol_max": 16,
+            "trick_count": 0,
+            "hand_limit": 3,
+            "soul_capacity": 3,
+            "soul_variety": 7,
+            "run_alcohol_consumed": 0,
+            "broadcast_flag": 1,
+            "effective_xp": 50,
+            "cached_1e8": 0,
+            "broadcast_seq": ["0x158", "0xb0", "0x148"],
+        }
+        cpp_xp_missing = {
+            "state": {
+                "total_xp": 50,
+                "level": 2,
+                "lp": 0,
+                "max_lp": 0,
+                "alcohol_max": 16,
+                "trick_count": 0,
+                "hand_limit": 3,
+                "soul_capacity": 3,
+                "soul_variety": 7,
+                "run_alcohol_consumed": 0,
+                "broadcast_flag": 1,
+            },
+            "events": [
+                ["effective_xp_changed", 50],
+                ["one_shot_flag_broadcast", True],
+                ["level_changed", [1, 2]],
+            ],
+            "result": {"total_xp": 50, "level": 2, "effective_xp": 50},
+        }
+        ok, detail = mod.compare_group("add_battle_xp", exe_xp, cpp_xp_missing)
+        self.assertFalse(ok)
+        self.assertIn("cached_1e8", detail)
+        self.assertIn("<missing>", detail)
 
     def test_add_battle_xp(self):
         exe = {
