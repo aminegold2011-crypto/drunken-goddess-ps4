@@ -6,7 +6,7 @@ Candidate evaluated: `origin/agent-2/p95` @ `2c594d42` (includes p73 GVAS/INI co
 732-record trace; not merged to `main`)
 Date: 2027-01-01
 
-## Verdict
+## Summary
 
 | Sub-area | Verdict | Key evidence |
 |---|---|---|
@@ -34,6 +34,8 @@ Because the original build is a Windows UE 5.8 Shipping executable and this RDP 
 `analysis/gameplay/save_format_recovered.json` and `b20_token_evidence.json`, (b) committed
 fixtures/vectors whose provenance states byte-identity with original probe captures, and
 (c) a fresh local scan of the original exe to re-confirm the class/slot/settings strings.
+
+## Findings
 
 ## 1. Original save schema (source of truth)
 
