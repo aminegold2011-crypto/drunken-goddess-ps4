@@ -1,0 +1,35 @@
+
+0000000141f9c040 <src_strerror>:
+144daa340: 6f                          	outsd	dx, dword ptr [rsi]
+144daa341: 48 89 45 6f                 	mov	qword ptr [rbp + 0x6f], rax
+144daa345: 48 8d 8e f0 00 00 00        	lea	rcx, [rsi + 0xf0]
+144daa34c: e8 5f 8b 55 fd              	call	0x142302eb0 <src_strerror+0x366e70>
+144daa351: 48 8d 8e 00 01 00 00        	lea	rcx, [rsi + 0x100]
+144daa358: 4d 8b c4                    	mov	r8, r12
+144daa35b: 33 d2                       	xor	edx, edx
+144daa35d: e8 ce e7 ff ff              	call	0x144da8b30 <src_strerror+0x2e0caf0>
+144daa362: 8b 86 24 01 00 00           	mov	eax, dword ptr [rsi + 0x124]
+144daa368: 48 8d 8e 10 01 00 00        	lea	rcx, [rsi + 0x110]
+144daa36f: 48 8d 55 6f                 	lea	rdx, [rbp + 0x6f]
+144daa373: 89 45 6f                    	mov	dword ptr [rbp + 0x6f], eax
+144daa376: 44 89 6d 73                 	mov	dword ptr [rbp + 0x73], r13d
+144daa37a: e8 31 8b 55 fd              	call	0x142302eb0 <src_strerror+0x366e70>
+144daa37f: 80 7d 7f 00                 	cmp	byte ptr [rbp + 0x7f], 0x0
+144daa383: 0f 85 e1 00 00 00           	jne	0x144daa46a <src_strerror+0x2e0e42a>
+144daa389: 8b 86 2c 01 00 00           	mov	eax, dword ptr [rsi + 0x12c]
+144daa38f: 39 86 24 01 00 00           	cmp	dword ptr [rsi + 0x124], eax
+144daa395: 0f 8c cf 00 00 00           	jl	0x144daa46a <src_strerror+0x2e0e42a>
+144daa39b: 48 8d 8e c8 01 00 00        	lea	rcx, [rsi + 0x1c8]
+144daa3a2: c6 86 20 01 00 00 01        	mov	byte ptr [rsi + 0x120], 0x1
+144daa3a9: e8 f2 a6 75 fc              	call	0x141504aa0 <.text+0x1503aa0>
+144daa3ae: 48 8b d8                    	mov	rbx, rax
+144daa3b1: 48 85 c0                    	test	rax, rax
+144daa3b4: 74 4e                       	je	0x144daa404 <src_strerror+0x2e0e3c4>
+144daa3b6: 33 c9                       	xor	ecx, ecx
+144daa3b8: e8 d3 11 f4 ff              	call	0x144ceb590 <src_strerror+0x2d4f550>
+144daa3bd: 48 8b 53 10                 	mov	rdx, qword ptr [rbx + 0x10]
+144daa3c1: 4c 8d 40 30                 	lea	r8, [rax + 0x30]
+144daa3c5: 48 63 40 38                 	movsxd	rax, dword ptr [rax + 0x38]
+144daa3c9: 3b 42 38                    	cmp	eax, dword ptr [rdx + 0x38]
+144daa3cc: 7f 36                       	jg	0x144daa404 <src_strerror+0x2e0e3c4>
+144daa3ce: 48 8b c8                    	mov	rcx, rax

@@ -1,0 +1,44 @@
+
+0000000141f9c040 <src_strerror>:
+144df5ed0: 40 57                       	push	rdi
+144df5ed2: 48 83 ec 30                 	sub	rsp, 0x30
+144df5ed6: 80 79 58 00                 	cmp	byte ptr [rcx + 0x58], 0x0
+144df5eda: 48 8b f9                    	mov	rdi, rcx
+144df5edd: 0f 84 b2 00 00 00           	je	0x144df5f95 <src_strerror+0x2e59f55>
+144df5ee3: 80 b9 58 04 00 00 00        	cmp	byte ptr [rcx + 0x458], 0x0
+144df5eea: 0f 85 a5 00 00 00           	jne	0x144df5f95 <src_strerror+0x2e59f55>
+144df5ef0: 48 8b 01                    	mov	rax, qword ptr [rcx]
+144df5ef3: 48 89 5c 24 40              	mov	qword ptr [rsp + 0x40], rbx
+144df5ef8: c6 81 59 04 00 00 01        	mov	byte ptr [rcx + 0x459], 0x1
+144df5eff: ff 90 f8 02 00 00           	call	qword ptr [rax + 0x2f8]
+144df5f05: 48 8b 87 b0 00 00 00        	mov	rax, qword ptr [rdi + 0xb0]
+144df5f0c: 48 8d 5c 24 20              	lea	rbx, [rsp + 0x20]
+144df5f11: 48 89 44 24 20              	mov	qword ptr [rsp + 0x20], rax
+144df5f16: 48 8b 87 b8 00 00 00        	mov	rax, qword ptr [rdi + 0xb8]
+144df5f1d: 48 89 44 24 28              	mov	qword ptr [rsp + 0x28], rax
+144df5f22: 48 8b 0b                    	mov	rcx, qword ptr [rbx]
+144df5f25: 48 85 c9                    	test	rcx, rcx
+144df5f28: 74 24                       	je	0x144df5f4e <src_strerror+0x2e59f0e>
+144df5f2a: 48 8b 81 40 03 00 00        	mov	rax, qword ptr [rcx + 0x340]
+144df5f31: 48 85 c0                    	test	rax, rax
+144df5f34: 74 18                       	je	0x144df5f4e <src_strerror+0x2e59f0e>
+144df5f36: c6 80 20 01 00 00 00        	mov	byte ptr [rax + 0x120], 0x0
+144df5f3d: 45 33 c0                    	xor	r8d, r8d
+144df5f40: 48 8b 89 40 03 00 00        	mov	rcx, qword ptr [rcx + 0x340]
+144df5f47: 33 d2                       	xor	edx, edx
+144df5f49: e8 c2 50 fb ff              	call	0x144dab010 <src_strerror+0x2e0efd0>
+144df5f4e: 48 83 c3 08                 	add	rbx, 0x8
+144df5f52: 48 8d 44 24 30              	lea	rax, [rsp + 0x30]
+144df5f57: 48 3b d8                    	cmp	rbx, rax
+144df5f5a: 75 c6                       	jne	0x144df5f22 <src_strerror+0x2e59ee2>
+144df5f5c: 80 7f 58 00                 	cmp	byte ptr [rdi + 0x58], 0x0
+144df5f60: 48 8b 5c 24 40              	mov	rbx, qword ptr [rsp + 0x40]
+144df5f65: 74 0e                       	je	0x144df5f75 <src_strerror+0x2e59f35>
+144df5f67: 32 c0                       	xor	al, al
+144df5f69: 88 87 59 04 00 00           	mov	byte ptr [rdi + 0x459], al
+144df5f6f: 48 83 c4 30                 	add	rsp, 0x30
+144df5f73: 5f                          	pop	rdi
+144df5f74: c3                          	ret
+144df5f75: 48 8b 07                    	mov	rax, qword ptr [rdi]
+144df5f78: 48 8b cf                    	mov	rcx, rdi
+144df5f7b: c6 87 58 04 00 00 00        	mov	byte ptr [rdi + 0x458], 0x0

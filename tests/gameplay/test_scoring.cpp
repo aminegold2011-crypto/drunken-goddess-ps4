@@ -1386,6 +1386,44 @@ DG_TEST(victory_coin_reward_and_battle_flow) {
   DG_CHECK(has_rule(unknown.events, "g02.coin.battle_flow"));
 }
 
+DG_TEST(fix12a_is_fam_overkill_player_busted_gate) {
+  // Original IsFamOverkill 0x144df26b0 checks the live player status byte
+  // +0x120 == 0 (0x144df2724..0x144df2765); Bust sets it to 1 (0x144daa3a2)
+  // and RestartMainGame clears it (0x144df5f36). CalcVictoryCoinReward
+  // 0x144ded2b0 calls IsFamOverkill at 0x144ded350 and only adds
+  // Rule.OverkillCoinPerAlcohol (+0xf0, default 5) * excess when true.
+  VictoryCoinInput input;
+  input.alcohol_score = 34;
+  input.overkill_excess = 11;  // Fam 17/6 => excess 11 >= margin 10
+
+  VictoryCoinReward safe = evaluate_victory_coin_reward(input);
+  DG_CHECK(safe.resolved);
+  DG_CHECK_EQ(safe.coins_before_multipliers, 2 * 34 + 5 * 11);  // 123
+  DG_CHECK_EQ(safe.coins, 123);
+
+  VictoryCoinInput busted_input = input;
+  busted_input.player_busted = true;
+  VictoryCoinReward busted = evaluate_victory_coin_reward(busted_input);
+  DG_CHECK(busted.resolved);
+  DG_CHECK_EQ(busted.coins_before_multipliers, 2 * 34);  // 68, no overkill
+  DG_CHECK_EQ(busted.coins, 68);
+  DG_CHECK(!busted.multipliers_applied);
+
+  OverkillEvaluation safe_overkill = evaluate_overkill(17, 6);
+  DG_CHECK_EQ(safe_overkill.excess, 11);
+  DG_CHECK(safe_overkill.overkill);
+  DG_CHECK(safe_overkill.resolved);
+
+  OverkillEvaluation busted_overkill = evaluate_overkill(17, 6, ScoringHooks{}, true);
+  DG_CHECK_EQ(busted_overkill.excess, 11);
+  DG_CHECK(!busted_overkill.overkill);
+  DG_CHECK(busted_overkill.resolved);
+
+  // Below margin stays false regardless of the player status byte.
+  DG_CHECK(!evaluate_overkill(15, 6).overkill);
+  DG_CHECK(!evaluate_overkill(15, 6, ScoringHooks{}, true).overkill);
+}
+
 DG_TEST(deck_bonus_overkill_and_board_score) {
   double mult = -1.0;
   bool known = false;

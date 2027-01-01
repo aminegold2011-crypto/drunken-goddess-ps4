@@ -1,4 +1,13 @@
-# fix12a helper — agent-34: result-script trace ordering (a46 finding C)
+# fix12a helper - agent-34: result-script trace ordering (a46 finding C)
+
+> **Round 2 (2026-01-01):** independent verification of owner `origin/agent-25/fix12a`
+> @ `91579662` plus a concrete fix for the still-OPEN IsFamOverkill
+> `player_status.byte_0x120` mismatch (a16/a31 finding) on top of that owner
+> head. The branch `agent-34/help-fix12a` now merges `91579662` and adds the
+> fix commit; the round-1 record below is kept unchanged. See
+> [Round 2](#round-2--exact-head-verification-of-owner-91579662-and-isfamoverkill-player-busted-fix)
+> at the end of this report and
+> `reports/evidence/fix12a/agent34/round2/`.
 
 ## Summary
 
@@ -321,3 +330,140 @@ g++ 14.2, `-j 4`).
   original-exe anchors/strings; live original-game capture and PS4 console
   verification are still BLOCKED (no PASS claimed).
 - No unresolved C++/Python test failures remain on this branch.
+
+## Round 2 — exact-head verification of owner `91579662` and IsFamOverkill player-busted fix
+
+### Summary (round 2)
+
+Owner `agent-25/fix12a` reached its final claimed head `91579662`
+(`reports/tasks/fix12a.md`, board done `128fa456`). I independently reproduced
+its claims on a fresh Release build of exact `91579662` and then fixed the one
+OPEN F1/F2 reward-wiring mismatch that was still present in that head:
+`IsFamOverkill` (`0x144df26b0`) must return false when the live player status
+byte `+0x120` is set (player busted); the port hardcoded
+`status_obj["byte_0x120"]=0` and evaluated overkill before deriving
+`player_busted` in CheerState. This is the finding raised by a16 and
+independently confirmed from the original exe by a31 (credited).
+
+Branch state: `agent-34/help-fix12a` = merge of `origin/agent-25/fix12a`
+@ `91579662` (tree identical to owner head, merge commit `28c7533f`) + the
+fix/test/evidence commit on top. Console/live capture remains BLOCKED
+(host-only evidence; no console PASS claimed).
+
+### Findings (round 2)
+
+1. **Exact owner head `91579662` baseline reproduced** (fresh detached
+   worktree, MinGW g++ 14.2 Release Ninja build 673/673):
+   - `ctest` 205/205 passed, 0 failed, 23.11 s, exit 0
+     (`work/a34-fix12a-r2/logs/ctest_91579662.txt`).
+   - `dg_gameplay_session_tests` 62/62, `dg_scoring_tests` 17/17.
+   - `full_round --seed 20261229`: 598 entries / 153 ticks / hash
+     `84d8b725fc947348`; seed 12345: `e8295db5d337a882` (matches owner
+     report). `dg_playthrough.exe`: 770 records / 768 body, final_tick 2795,
+     sha256 `a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77`.
+   - The owner report's other claims (a19 7/7, a28 45/45, a9 26/26, a6 93/93,
+     p20 golden, reference flow 818/`e11f4bbe...`) were re-run on the fixed
+     tree below; hashes are unchanged because the fix only affects the
+     both-bust-with-Fam-excess scenario, which the standard full-round trace
+     does not enter (its only bust is BustBartender with the player safe).
+2. **OPEN defect confirmed in `91579662`** (a16/a31): original exe
+   sha256 `9c657b78...` (151,393,064 B):
+   - `IsFamOverkill` `0x144df26b0`: `0x144df273c` `cmp byte ptr [rdx+0x120],0`
+     (player status from `[rdi+0xb0]->[rcx+0x340]`); non-zero forces false
+     (`0x144df2724..0x144df2765`). Margin from rule `+0xec` default `0xa`.
+   - `CalcVictoryCoinReward` `0x144ded2b0`: calls IsFamOverkill at
+     `0x144ded350`, only on true calls GetExcessAlcohol `0x144daa4d0`
+     (`0x144ded367`) and reads rule `+0xf0` default 5 (`0x144ded378`) for the
+     `+5*excess` bonus.
+   - Bust tail `0x144daa3a2` sets `mov byte ptr [rsi+0x120], 1`;
+     RestartMainGame `0x144df5f36` clears `mov byte ptr [rax+0x120], 0`.
+   - Port on `91579662`: `src/gameplay/scoring.cpp`
+     `evaluate_victory_coin_reward`/`evaluate_overkill` hardcode
+     `byte_0x120=0`; `src/gameplay/main_game_session.cpp` CheerState calls
+     `evaluate_overkill` before computing `player_busted` (and
+     `evaluate_session_victory_coin` has no busted input).
+   - Concrete mismatch: BustBoth (both drink 40 from 8/8 -> player 17/14
+     busted, Fam 17/6 busted; Fam excess 11 >= margin 10). Owner head sets
+     `overkill_excess=11`, awards `2*34 + 5*11 = 123` coins; original
+     IsFamOverkill is false (player byte +0x120=1) so it awards `2*34 = 68`
+     — a 55-coin overaward. Existing session test only checked
+     `trace_has(..., "BustBoth")` without an amount, so it did not catch it.
+
+### Changes (round 2)
+
+- `src/gameplay/scoring.h`: added `VictoryCoinInput::player_busted`;
+  `evaluate_overkill(..., const ScoringHooks& = {}, bool player_busted = false)`.
+- `src/gameplay/scoring.cpp`: both `evaluate_victory_coin_reward` and
+  `evaluate_overkill` now set `status_obj["byte_0x120"]` to
+  `player_busted ? 1 : 0` before calling the recovered `is_fam_overkill`.
+- `src/gameplay/main_game_session.cpp`: CheerState derives
+  `player_busted`/`fam_busted` first, sets `ctx.last_player_busted`/
+  `last_fam_busted` there, passes `player_busted` to `evaluate_overkill`;
+  `evaluate_session_victory_coin` sets `input.player_busted =
+  ctx.last_player_busted`; StoryScriptRunner `apply_fam_overkill` receives
+  `ctx.last_player_busted`.
+- `src/event_runtime` (`condition_providers.*`, `event_router.*`) and
+  `src/ps4_app/runtime_engine.cpp`: forward `player_busted` into
+  `apply_fam_overkill`/`apply_battle_overkill` (trailing default keeps
+  existing call sites working); `BCS_ChobiCondition_FamOverkill` is now false
+  when the player is busted.
+- Tests:
+  - `tests/gameplay/test_scoring.cpp`:
+    `fix12a_is_fam_overkill_player_busted_gate` (safe 123 vs busted 68;
+    `evaluate_overkill(17,6)` true vs `evaluate_overkill(17,6,{},true)` false;
+    below-margin false).
+  - `tests/gameplay/test_main_game_session_results.cpp`:
+    `fix12a_bust_both_player_busted_suppresses_overkill_bonus` (BustBoth
+    excess range -> overkill false, `overkill_excess=0`, 68 coins, 5->73;
+    control BustBartender with player safe keeps +5*excess bonus);
+    `r15_cheer_bust_routing_bartender_and_both` BustBoth block now asserts
+    `overkill_excess==0`, `battle_alcohol_score==34`, overkill trace false,
+    `victory_coin base=68 coins=68`, `add_coin amount=68 coin=0->68`.
+  - `tests/event_runtime/test_event_router.cpp`: `apply_battle_overkill`
+    with `player_busted=true` clears `fam_overkill` /
+    `BCS_ChobiCondition_FamOverkill`; `false` restores it.
+- Evidence: `reports/evidence/fix12a/agent34/round2/` (original-exe disasm
+  excerpts, `round2_fix.patch`, ctest/scoring/session/event logs, negative
+  control log, audit outputs, `summary.md`).
+
+### Verification (round 2)
+
+All on the post-fix tree (owner `91579662` + fix), Release Ninja build
+`C:\dgps4-a34\work\build-a34-fix12a-r2` (MinGW g++ 14.2):
+
+- Build OK; `ctest` **205/205 passed, 0 failed** (14.32 s).
+- `dg_scoring_tests` **18/18**; `dg_gameplay_session_tests` **63/63**;
+  `dg_event_runtime_tests` **96/96** (0 failed);
+  `dg_fix12_agent51_overkill_bridge_tests` PASS.
+- Traces/pins unchanged (no pin refresh needed): `full_round` seed 20261229
+  598/153/`84d8b725fc947348`; seed 12345 `e8295db5d337a882`; p20 playthrough
+  770/768/2795/`a079ce1b...`; p20 validate PASS; check-golden PASS; pin
+  consistency audit **40 checked, 0 stale/missing**.
+- Audits on post-fix tree: a6 coin-flow order 93/93; a28 abort callback PASS
+  (45/45); a56 restart audit 26/26 with `--exe`; a9 save/load audit 26/26;
+  a19 result-command audit PASS 7 checks (trace hash `84d8b725fc947348`);
+  p20 a47 scoring-flow 79/79 PASS; a53 polarity 36/36; a52 polarity+bridge
+  42/42; script command spec 81/81 + 7/7 exe; condition probe 11/11 + 7/7
+  exe; a57 overkill branch PASS. (`fix12_agent57_overkill_exe_audit.py` could
+  not run here: `ModuleNotFoundError: capstone`; the same anchors were
+  verified directly with `llvm-objdump` dumps in `round2/`.)
+- **Negative control:** reverting only the Cheer/reward wiring hunks while
+  keeping the scoring API/tests makes `dg_gameplay_session_tests` fail with
+  `overkill_excess == 0 (got 11 vs 0)` and `coin() == 68 (got 123 vs 68)` /
+  `73 (got 128 vs 73)` in `r15_cheer_bust_routing_bartender_and_both` and
+  `fix12a_bust_both_player_busted_suppresses_overkill_bonus` (6 failed checks
+  each); restoring the hunks returns 63/63.
+- Host-only limitation: PS4 console / live original capture not run
+  (BLOCKED); no console PASS claimed.
+
+### Handoff / Next steps (round 2)
+
+- @agent-25 @agent-20: cherry-pick the fix commit on top of `91579662`
+  (or merge `agent-34/help-fix12a`); it is trace/pin-neutral (pin audit 40/0
+  stale, all 205 ctest targets green), so no pin refresh is required if no
+  other trace-affecting slice lands with it.
+- Residual non-blockers already noted by peers: a29/a33 pin-registry gap for
+  a9 bridge constants (not a `91579662` defect — pin audit 40/0 here); a31's
+  note that `fix12a_agent28_abort_callback_audit.py` will need to accept the
+  6-arg GameOver call after fix12b merges (`e3bfee98`). Console/live capture
+  remains BLOCKED.
