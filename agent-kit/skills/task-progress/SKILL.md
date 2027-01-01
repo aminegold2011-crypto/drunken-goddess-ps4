@@ -1,6 +1,6 @@
 ---
 name: task-progress
-description: Use for big, long, multi-step tasks to track real progress in /var/jb/var/mobile/task*.txt, fuction.txt, and overall.txt via set-progress.sh — one +5% step per completed deliverable unit, pre-reply status gate, continuation replies never reset the task. Do not use task files for small/one-off tasks.
+description: Use for big, long, multi-step tasks to track real progress in /var/jb/var/mobile/task*.txt, fuction.txt, and overall.txt via set-progress.sh — one step per fine-grained completed deliverable unit (each unit one independently closable deliverable, ≤~60 min work), no backfill jumps, no hours-long stalls (replan/baseline/status age warnings), pre-reply status gate, continuation replies never reset the task. Do not use task files for small/one-off tasks.
 ---
 
 # Skill: task-progress
@@ -22,9 +22,13 @@ The user watches `/var/jb/var/mobile/task*.txt`, `/var/jb/var/mobile/fuction.txt
 and `/var/jb/var/mobile/overall.txt` continuously for big/long tasks.
 
 - `task.txt`, `task2.txt`, `task3.txt`, ... — **one file per task**, each
-  `<pct>% - <note>` where `<pct>` = completed units × step (default 5%), so it
-  is always a multiple of the step (0, 5, 10, ..., 100) — never an arbitrary
-  in-between number. A genuinely new task gets its own next free task file
+  `<pct>% - <note>` where `<pct>` = completed units × step (default 5% for
+  short/small tasks; big multi-hour tasks use finer step 2% or 1% so each unit
+  is ONE independently closable deliverable — see "Fine-grained units" below).
+  The step is stored per task at start/replan; it never changes silently
+  (changing `PROGRESS_STEP` mid-task is refused). Always a multiple of the
+  stored step, starting at 0% — never an arbitrary in-between number. A
+  genuinely new task gets its own next free task file
   (`task.txt` if unused or 100%, else `task2.txt`, `task3.txt`, ...). **An
   unfinished task file is NEVER overwritten by another task** — only a task
   file that is already at 100% may be reused. The active task file is tracked
@@ -49,12 +53,46 @@ and `/var/jb/var/mobile/overall.txt` continuously for big/long tasks.
 
 **task.txt must show a REAL percent — deliverable-unit based, never tool-call-based.**
 It is measured against the task's planned deliverables: plan the concrete
-deliverable units before starting (each with its acceptance check; default
-20 units × 5%). Current % = completed planned deliverable units × step. A new
-task starts at 0% (0 units done); `start --new-task` writes 0%, explicit set
-only accepts multiples of the step (otherwise it fails), and `step` adds one
-step per completed unit. One
+deliverable units before starting (each with its acceptance check). Current %
+= completed planned deliverable units × step. A new task starts at 0% (0 units
+done); `start --new-task` writes 0%, explicit set only accepts multiples of the
+step (otherwise it fails), and `step` adds one step per completed unit. One
 `step` = one completed planned unit **with its acceptance evidence**.
+
+**Fine-grained units (2027-01-01 rule — prevents hours-long stalls):**
+- A planned unit is ONE independently closable deliverable with its own
+  acceptance check (one task/slice/report/fix with its evidence), sized to
+  finish in one focused work block (about ≤60 minutes of real work). Never
+  bundle several independent deliverables into one unit (bad: "slices a–e
+  closed", "integration + pins + report + closure"); each slice/sub-deliverable
+  is its own unit.
+- For work that will take more than a few hours or has >10 deliverables, use
+  **PROGRESS_STEP=2 (≈50 units) or PROGRESS_STEP=1 (≈100 units)** at
+  `start --new-task` (e.g. `PROGRESS_STEP=2 sh $S start --new-task "..."`).
+  Default 5% (20 units) is only for short tasks where each unit is quickly
+  closable. Each unit closes and gets its `step` promptly when its own
+  acceptance check passes — so task.txt moves every ~1 hour of real work, not
+  every half-day.
+- **Mid-task re-plan (`replan`)** is allowed when remaining units turn out too
+  coarse (or 2+ hours pass without a step while real work happened): split the
+  remaining work into finer units and run
+  `sh $S replan <new_step> <pct> "<reason>"` — new_step must divide 100 and be
+  ≤ the current stored step, pct must be ≤ the current pct and a multiple of
+  new_step (normally keep current pct). `replan` never raises the percent; it
+  only makes future steps finer. Record the split remaining plan in the note.
+- **No retrospective backfill bursts:** do NOT create a task for long-running
+  in-progress work and then fire a chain of `step` calls to catch up (that
+  showed as 0%→80% in one turn and is forbidden). Instead: `start --new-task`
+  at 0%, then ONE `sh $S baseline <pct> "<audited evidence>"` call (only on a
+  fresh 0% task, pct < 100, multiple of step, allowed once) to set the audited
+  current state, then only `step` for units completed from then on. If you
+  forgot to record a unit, make one documented correction (downward explicit
+  set, or baseline only if fresh); never rapid-step 5%→done.
+- **No `5% → done` jumps:** `done` refuses below `100 − step`, explicit set
+  cannot raise by more than one step and cannot write 100%, stored step cannot
+  be increased/silently changed, and `baseline` works only once at 0%. Any big
+  upward move is impossible by design; real work closes units one `step` at a
+  time.
 Reading/inspecting files, research notes, planning, and helper/refactor edits
 are **NOT** +5 units — they are absorbed into the planned deliverable unit they
 support (unless the user's actual request IS that research/report, in which case
@@ -244,6 +282,22 @@ is also a failure.
   must restore any mismatch with `set-progress.sh use <n>` (or `part <stored>`)
   before replying, and parallel sessions must not call `note`/`use` for a
   different task while another session is actively replying on this task.
+- **2027-01-01 (jump 0→80 in one turn, then stuck at 80 for hours; user:
+  "are ur % accurate ... some move from 5% to done and some dont move for
+  hours")**: task.txt was created mid-project and backfilled with 16 rapid
+  `step` calls (looked like 5%→80% instantly), and its 20-unit plan bundled
+  five fix slices into unit 17, tam12 tree+push+compile into unit 19 and
+  tam13+wind-down into unit 20 — so task.txt stayed at 80% for 1h+ while
+  fix12b, fix12d, tam13, the MDRG push and emulator runs actually completed;
+  fuction.txt sat at 25% despite many real sub-milestones. Fixes: (1)
+  fine-grained unit rule above + replan command to split remaining work into
+  finer units (never raises %), (2) one-time `baseline` replaces mid-project
+  backfill bursts; explicit set can no longer jump >1 step or write 100%;
+  `done` still requires ≥100−step; (3) step size is stored per task and cannot
+  be silently changed with PROGRESS_STEP, (4) `status` prints task/fuction
+  ages and emits STALE WARNINGS after 60 min (task) / 30 min (fuction) while
+  unfinished, (5) every write appends to `/var/jb/tmp/av43/history.log` for
+  auditing.
 
 ## Hard STOP triggers — obey mechanically, no judgment calls
 
@@ -251,8 +305,8 @@ is also a failure.
    if the task is big and long (multi-unit work or likely many steps/sessions),
    your VERY FIRST tool call is `start --new-task "<concise task>"` (allocates
    the next free task file — `task.txt` if unused/100%, else `task2.txt`,
-   `task3.txt`, … — at 1%; an unfinished task file is NEVER overwritten;
-   `overall.txt` untouched). **Small/short/one-off tasks are NOT tracked:** do
+   `task3.txt`, … — at 0% with PROGRESS_STEP=2/1 for big tasks; an unfinished
+   task file is NEVER overwritten; `overall.txt` untouched). **Small/short/one-off tasks are NOT tracked:** do
    NOT call `start`, `part`, `step`, `note`, or `done`, and do not create or
    update task files / `fuction.txt` — just do the work and reply.
    **NOT a new task — never call `start`:** continuation/resume replies such as
@@ -313,11 +367,11 @@ is also a failure.
    deliverables and actual deliverable evidence (and confirm `fuction.txt`
    reflects the current +step progress: 0% if just started/stepped, the real
    `part` value in progress, 100% when done — never the task %). Any completed
-   planned deliverable unit must be reflected with its own `step` (backfill one
-   per unit, never combined; each `step` resets fuction to 0%). If the shown %
-   is higher than completed_units × step (e.g. inflated by research/helper
-   edits), correct it down immediately using the explicit task set
-   (`set-progress.sh <pct> "<reason>"`, active task only), then `note` if
+   planned deliverable unit must be reflected with its own `step` at the time
+   it closes (never a rapid backfill chain; each `step` resets fuction to 0%).
+   If the shown % is higher than completed_units × step (e.g. inflated by
+   research/helper edits), correct it down immediately using the explicit task
+   set (`set-progress.sh <pct> "<reason>"`, active task only), then `note` if
    wording changed without a new unit. **Zero-freeze check:** if this turn did
    any work on the active unit (inspection for the unit, code edits, build/test,
    subagent launch) and did not call `step`, `fuction.txt` MUST be > 0% at
@@ -327,15 +381,33 @@ is also a failure.
    it before replying with `set-progress.sh use <n>` or `part <stored>` (never
    hand-edit). Never reply while the active task file, its `fuction.txt` value,
    or (for port/reconstruction milestones, `overall.txt`) is stale or inflated.
+   **Wall-clock staleness audit (mandatory in the same gate):** check the ages
+   printed by `status` (and `date -u`). If the task file is unfinished and
+   unchanged for >60 min while real work happened, the plan is too coarse or
+   updates were skipped: split remaining units into finer ones
+   (`replan <new_step> <pct> "<reason>"`) and/or record completed
+   sub-deliverables with `step` (each with acceptance evidence) before
+   replying. If `fuction.txt` is unchanged for >30 min while working on the
+   current unit, call `part +5 "<real milestone>"` for each real milestone
+   reached (up to 95). Never leave task/fuction frozen for hours.
    **Also in the same pre-reply gate:** refresh `/var/jb/var/mobile/stats.txt`
    from live agent/run state, update `memory/ACTIVE_TASK.md` +
    `memory/projects/<name>/status.md`, and update the relevant skill(s) when
    the workflow changed (user 2026-12-26: "u keep forget stats.txt and other
    files update skills"). A reply with stale stats/memory/skills is forbidden
    just like stale task files.
-6. **Catch-up rule**: if you catch yourself having skipped updates, do NOT
-   hide it. Stop, list the unrecorded units, call `step` once for each unit,
-   then continue. Never collapse multiple units into one call.
+6. **Anti-jump / anti-stall rule (2027-01-01)**: if you skipped updates, do
+   NOT fire a rapid backfill chain of `step` calls (visible as 5%→80%→done in
+   one turn) and do NOT hide it. State the skipped work honestly in the note:
+   make at most ONE documented correction (downward explicit set if inflated;
+   `baseline` if the task is still fresh at 0%), then `step` normally for new
+   units only. If the remaining plan is coarse and >60 min passes without a
+   `step` while work is happening, run `replan` to finer units (step must
+   divide 100 and be ≤ current, pct ≤ current — never raises %) and record
+   each closed sub-deliverable as its own `step`. `fuction.txt` must advance
+   with `part +5` at every real sub-milestone; it may never sit unchanged for
+   hours during active work. Never bump PROGRESS_STEP mid-task to bypass
+   guards; step size is stored per task.
 
 ## Commands — never edit task files, fuction.txt or overall.txt by hand
 
@@ -343,42 +415,48 @@ Use `sh /var/jb/var/mobile/.local/share/opencode/files/scripts/set-progress.sh`
 (here `S=/var/jb/var/mobile/.local/share/opencode/files/scripts/set-progress.sh`):
 
 ```sh
-sh $S start --new-task "<task>" # NEW user task: next free task file (task.txt, task2.txt, ...) at 1%, fuction 0%; never overwrites unfinished tasks; overall untouched
+PROGRESS_STEP=2 sh $S start --new-task "<task>"  # NEW task: next free task file at 0%, fuction 0%; PROGRESS_STEP picks step (default 5; fine tasks 2 or 1); never overwrites unfinished tasks; overall untouched
+sh $S baseline <pct> "<audited evidence>"  # ONE-TIME mid-project start on a fresh 0% task (pct<100, multiple of step); replaces backfill step chains
 sh $S part  +5 ["<note>"]       # fuction.txt += 5% real sub-progress (0→5→…→95; also part <n> multiple of 5); task % unchanged
-sh $S step  "<completed unit + next step>"   # active task +5% default; fuction resets to 0%
+sh $S step  "<completed unit + acceptance evidence + next unit>"  # active task +stored step; fuction resets to 0%
+sh $S replan <new_step> <pct> "<reason>"  # split remaining work into finer units: new_step divides 100 and <= old, pct <= current and multiple of new_step; never raises %
 sh $S note  "<current status + what is happening now>"  # keeps task % and fuction %
 sh $S done  "<final result>"  # active task -> 100%, fuction 100% (requires current >= 100-step; overall untouched)
 sh $S use   <n>               # switch active task (1=task.txt, 2=task2.txt, ...) to resume a paused task; restores its fuction %
 sh $S list                    # show all task files (* = active)
 sh $S overall <pct> "<port/reconstruction overall note>"   # ONLY way overall.txt moves
-sh $S status                  # prints active task + overall.txt + fuction.txt
+sh $S status                  # prints active task + overall.txt + fuction.txt + UTC now, step, task/fuction ages, staleness warnings
 ```
 
 | Command | Effect |
 |---|---|
-| `start --new-task "<task>"` | Allocates the lowest free/100%-complete task file (`task.txt`, then `task2.txt`, then `task3.txt`, …) at `1%`, `fuction.txt` `0%`; **never overwrites an unfinished task file**; `overall.txt` unchanged; continuation replies must never call `start` |
+| `start --new-task "<task>"` | Allocates the lowest free/100%-complete task file (`task.txt`, then `task2.txt`, then `task3.txt`, …) at `0%`, `fuction.txt` `0%`; stores the task's step (`PROGRESS_STEP`, default 5, must divide 100; big tasks should use 2 or 1); **never overwrites an unfinished task file**; `overall.txt` unchanged; continuation replies must never call `start` |
+| `baseline <pct> "<audited evidence>"` | One-time audited starting point for a fresh task at 0% (pct<100, multiple of step, refused if a baseline already exists); use when adopting in-progress work instead of rapid backfill steps |
 | `part <0-95\|+N> ["<note>"]` | Advances `fuction.txt` in +5% increments at real sub-progress milestones: `part +5` adds 5% (0→5→…→95); `part <n>` sets absolute (multiple of 5, max 95; 100 reserved for `done`); task % unchanged; optional note refresh; refused at task 100% |
-| `step "<note>"` | Active task **+5% by default** (or `PROGRESS_STEP=N`); `fuction.txt` resets to `0%` (or `100%` if task reaches 100%); `overall.txt` unchanged |
+| `step "<note>"` | Active task **+stored step** (default 5%; PROGRESS_STEP cannot differ from the stored step — use `replan` to go finer); `fuction.txt` resets to `0%` (or `100%` if task reaches 100%); `overall.txt` unchanged |
+| `replan <new_step> <pct> "<reason>"` | Splits remaining work into finer units: new_step must divide 100 and be ≤ stored step; pct must be ≤ current pct and a multiple of new_step; never raises %, resets fuction to 0% |
 | `note "<note>"` | Same percent and same `fuction.txt` value, fresh note on the active task file; `overall.txt` unchanged |
-| `done "<result>"` | Marks active task `100%` and `fuction.txt` `100%` **only if current ≥ 100 − step** (else fails: backfill first); `overall.txt` unchanged |
+| `done "<result>"` | Marks active task `100%` and `fuction.txt` `100%` **only if current ≥ 100 − stored step** (else fails: close remaining units with `step` first); `overall.txt` unchanged |
 | `use <n>` | Switch active task to task number `n` (1=`task.txt`, 2=`task2.txt`, …) or filename; restores that task's `fuction.txt` %; use this to resume a paused task |
 | `list` | List all task files with `*` marking the active one |
 | `overall <pct> "<note>"` | Explicitly sets `overall.txt` (`overall <pct>% - <note>`) — the ONLY way it changes |
-| `status` | Prints the active task file, `overall.txt`, and `fuction.txt` |
+| `status` | Prints the active task file, `overall.txt`, `fuction.txt`, step, UTC now, ages of task/fuction files, and STALE WARNINGS (task >60 min unfinished, fuction >30 min) |
+| `<pct> "<note>"` | Correction only: downward any amount, upward at most one step, never 100% (use `done`); corrects a wrong % without enabling jumps |
 
-Step size: default **+5% per step**. One `step` per completed work unit, never
-combine units, never make arbitrary jumps. For genuinely large tasks with many
-small units use `PROGRESS_STEP=2` (or `1`) for fine granularity; for genuinely
-small tasks (≤ a few units) declare `PROGRESS_STEP=25` (or 10) on that task
-and use the same value for `step` and `done`. Keep one step size per task.
-The legacy `set-progress.sh <pct> "<note>"` explicit set still works (active task).
+Step size: default **+5% per step** for short tasks; stored per task at
+`start`/`replan`. For big multi-hour tasks start with `PROGRESS_STEP=2` (≈50
+fine units) or `PROGRESS_STEP=1` (≈100 fine units) so each unit is one
+independently closable deliverable that finishes in ≤ ~60 min. Never change
+step size mid-task except `replan` to a finer (≤) step with pct ≤ current. One
+`step` per completed work unit, never combine units, never make arbitrary jumps.
 
 Files written: active task file (`task.txt`/`task2.txt`/…), `fuction.txt`
 (auto % progress of the current +step increment, never hand-edit),
 `overall.txt` (only by `overall`), and `/var/jb/tmp/av43/progress-pct`,
 `progress-note`, `overall-pct`, `active-task-<session>` (+ global mirror
-`active-task`), `within-<taskname>`. Writes are lock-serialized so concurrent
-sessions cannot overwrite another task's file.
+`active-task`), `within-<taskname>`, `step-<taskname>`, `baseline-<taskname>`,
+`replan-<taskname>`, and `history.log` (audit trail of all writes). Writes are
+lock-serialized so concurrent sessions cannot overwrite another task's file.
 
 ## Rule 1 — Every new BIG/LONG task gets its own task file, as the FIRST action
 
@@ -392,9 +470,11 @@ tweaks) do **not** get a task file and must **not** call `set-progress.sh` or
 touch `fuction.txt`/`overall.txt` — just do the work and reply.
 
 This allocates the next free task file (`task.txt` if unused or 100%, else
-`task2.txt`, `task3.txt`, …) at `1%`. **It never overwrites an unfinished task
-file** — paused tasks stay in their own file until they reach 100%, and only a
-100% task file may be reused. Record the active/paused tasks in
+`task2.txt`, `task3.txt`, …) at `0%` with the chosen step (`PROGRESS_STEP`,
+default 5; use 2 or 1 for big multi-hour tasks). **It never overwrites an
+unfinished task file** — paused tasks stay in their own file until they reach
+100%, and only a 100% task file may be reused. Record the active/paused tasks
+and the written fine-unit plan (each unit + its acceptance check) in
 `memory/ACTIVE_TASK.md`. It does **not** reset `overall.txt`. Do not inspect
 files, run commands, or answer the user before starting the new big/long task.
 
@@ -408,19 +488,27 @@ continuations.
 
 ## Rule 2 — Real percent: progress advances by one step per work unit
 
-- Default: each `step` advances **the active task file only** by **+5%** (cap
-  100), or by the `PROGRESS_STEP` value set consistently for that task.
-  `overall.txt` is NOT touched by `step`, `start`, `note`, `part`, `use` or
-  `done`. `fuction.txt` = % progress of the current +step increment: 0% after
-  `start`/`step`, set by `part`, 100% on `done`, restored per task by `use`.
+- Default: each `step` advances **the active task file only** by its stored
+  step (default +5%; big tasks use 2% or 1% from the start). `overall.txt` is
+  NOT touched by `step`, `start`, `note`, `part`, `use` or `done`. `fuction.txt`
+  = % progress of the current +step increment: 0% after `start`/`step`, set by
+  `part`, 100% on `done`, restored per task by `use`.
 - **Never combine multiple work units into one `step`**, and never hand-edit
-  the files. One completed work unit = one `step` call. That keeps the percent
-  moving visibly (about +5% per unit) instead of freezing for a long time.
-- **No fake finish**: `done` fails when current percent is more than one step
-  below 100 (e.g. below 95% with the +5% default). If you reach the end while
-  low, that means units were not recorded — backfill them one `step` each
-  (catch-up rule), then call `done`. Never bump `PROGRESS_STEP` just to bypass
-  the guard on a big task.
+  the files. One completed work unit = one `step` call, recorded when the unit
+  actually closes. That keeps the percent moving visibly (every fine unit, not
+  once every few hours) instead of freezing or jumping.
+- **No fake finish and no jumps (2027-01-01 hard guards)**: `done` fails when
+  current percent is more than one step below 100 (e.g. below 98% with step 2,
+  95% with step 5). Explicit set cannot raise the task by more than one step
+  and refuses 100%; `PROGRESS_STEP` cannot override a task's stored step;
+  `baseline` is one-time only on a fresh 0% task. If you reach the end while
+  low, that means units were not recorded — do NOT rapid-backfill historical
+  work; use `replan` earlier so remaining units are fine, close each new unit
+  with its own acceptance evidence, and only then call `done`.
+- **No stalls**: if remaining units are too coarse (a single unit bundles
+  several slices/deliverables or will take >~1h), run `replan` to a finer step
+  before continuing so task % can move at each closed sub-deliverable, and keep
+  `part +5` milestones moving in `fuction.txt` while a unit is in progress.
 - Use `note "<current state + next step>"` to refresh wording without a new
   unit, especially before a long operation or reply.
 - Use `done "<result>"` only when the deliverable is truly finished and
@@ -510,9 +598,19 @@ write tokens/passwords/secrets into memory files.
   get session-scoped active pointers + lock so they cannot hijack each other.
 - ❌ 3+ tool-call batches of research/helper work with no completed planned
   unit then calling `step`. → Call `note` instead.
-- ❌ One `step` call to cover 5 completed units. → Five separate `step` calls.
+- ❌ One `step` call to cover 5 completed units. → Five separate `step` calls
+  made when each unit actually closes (not a rapid backfill chain).
 - ❌ task.txt sitting at 11% through a long task then jumping to 100% on
-  `done`. → `done` now fails; backfill each unit first.
+  `done`, or 5%→80% in one turn from backfilling old work. → `done` fails below
+  100−step; explicit set cannot jump >1 step or write 100%; use one `baseline`
+  at start for adopted in-progress work, and fine units closed live thereafter.
+- ❌ Coarse unit bundling several deliverables ("slices a–e closed", "merge +
+  pins + report + closure") so task.txt stays unchanged for hours. → each
+  slice/deliverable is its own fine unit; use PROGRESS_STEP=2/1 and `replan`
+  when remaining work is too coarse; `status` STALE WARNING after 60 min.
+- ❌ Bumping `PROGRESS_STEP` mid-task to make steps bigger/bypass guards. →
+  step size is stored per task and enforced; only `replan` may go finer (≤)
+  with pct ≤ current (never raises %).
 - ❌ Creating/using extra overall files (e.g. `overall2.txt`). → Task progress
   lives in `taskN.txt` files + `fuction.txt`; only `overall.txt` for
   ports/reconstructions.
@@ -522,8 +620,8 @@ write tokens/passwords/secrets into memory files.
   only `overall <pct> "<reason>"`.
 - ❌ `overall 100%` while features are simplified, placeholders, missing assets
   or untested. → Only 100% when the Definition of Done is fully met.
-- ❌ Resetting `overall.txt` to 1% when a new task starts. → Only the new task
-  file starts at 1%; `overall.txt` continues on its own.
+- ❌ Resetting `overall.txt` to 0%/1% when a new task starts. → Only the new
+  task file starts at 0%; `overall.txt` continues on its own.
 - ❌ Replying first, planning to update progress after. → PRE-REPLY GATE first.
 - ❌ Writing "I forgot" as an excuse. → Follow the triggers mechanically.
 
@@ -532,17 +630,19 @@ write tokens/passwords/secrets into memory files.
 ```sh
 S=/var/jb/var/mobile/.local/share/opencode/files/scripts/set-progress.sh
 # fuction.txt is auto-written (% of current +5% step) — never hand-edit it
-sh $S start --new-task "Fix downgrade crash in app X"   # task.txt=1%, fuction.txt=0% (or task2.txt if task.txt unfinished)
-sh $S part +5 "plan/read done"                                  # task=1%, fuction=5%
-sh $S part +5 "crash repro traced"                              # task=1%, fuction=10%
+PROGRESS_STEP=2 sh $S start --new-task "Fix downgrade crash in app X"   # task.txt=0%, fuction=0%, step stored 2% (50 fine units; or task2.txt if task.txt unfinished)
+sh $S part +5 "plan/read done"                                  # task=0%, fuction=5%
+sh $S part +5 "crash repro traced"                              # task=0%, fuction=10%
 # ... part +5 after every real milestone (15,20,...,50) ...
-sh $S part +5 "patch drafted; build running"                    # task=1%, fuction=50%
+sh $S part +5 "patch drafted; build running"                    # task=0%, fuction=50%
 # ... part +5 up to 95 right before final verification ...
-sh $S step "Fixed crash: null check in auth.js + simulator repro starts clean"  # 6% (unit 1 DONE), fuction=0% (new 5% step)
-sh $S part +5 "regression suite running"                                        # task=6%, fuction=5%
-sh $S step "Regression: sign-in flow completed in simulator + build rc=0"       # 11% (unit 2 DONE), fuction=0%
+sh $S step "Fixed crash: null check in auth.js + simulator repro starts clean"  # 2% (unit 1 DONE), fuction=0% (new 2% step)
+sh $S part +5 "regression suite running"                                        # task=2%, fuction=5%
+sh $S step "Regression: sign-in flow completed in simulator + build rc=0"       # 4% (unit 2 DONE), fuction=0%
 # ... one part-updated and one step per completed planned unit ...
-sh $S done "Fix verified: crash gone; all plan units DONE"                      # only once >= 95%, fuction=100%
+# If remaining work turned out coarser than expected, split it finer (never raises %):
+sh $S replan 1 4 "remaining units split into 1% slices; plan: ..."              # task stays 4% = 4/100, step now 1%
+sh $S done "Fix verified: crash gone; all plan units DONE"                      # only once >= 100-step, fuction=100%
 
 # New task while another is unfinished -> new task file, old task preserved:
 sh $S start --new-task "Update opencode"                # creates task2.txt (fuction=0%), task.txt stays 11%
