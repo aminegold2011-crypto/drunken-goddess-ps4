@@ -1,0 +1,690 @@
+{
+ "candidate": {
+  "build": "MinGW g++ 14.2.0 / CMake 3.31.6 / Ninja 1.13.2 Release",
+  "build_dir": "work/p95_agent12_build_2c59",
+  "dg_playthrough_exe": {
+   "sha256": "f31aea715df2edee14029d0116e491d5fae23d86792b3ce894c54b46f5ef487d"
+  },
+  "file_sha256": {
+   "analysis/parity/p20_full_playthrough.trace.jsonl": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8",
+   "analysis/parity/p20_trace_golden.json": "48d7869389cc875c0ee6634ab586535c903063040b4636927e3c3acf165bee76",
+   "docs/parity_playthrough.md": "e4b21d3eea64bbeb0456b0b03099e5356b70cfbc3ad928d0ef948bccafa300ba",
+   "src/gameplay/main_game_session.cpp": "86fca4147274bab1a113fc7e9d02a585eeebf7a0b3038aa4680af6bc2e053d8f",
+   "src/gameplay/search_runtime.cpp": "59b649294163c72d391b20f294848086c96123b40c461711a8d4268c5973b5d6",
+   "src/playthrough/playthrough.cpp": "7fb33e9cf87969d560dd44c368b3700e183ddece5dc8ae8ffe1123646645ec6c",
+   "src/save/src/bcs_save.cpp": "41cc89ad942d3ede48e46b19adfb933a4ca5f99c23cd7e518baf4c7f1043d536",
+   "tools/parity/p20_trace_tool.py": "2c32454a60b342bf9d1e600679cdfb24dfb84931ec4ac7e26243b6913809d708"
+  },
+  "merge_diff_file_count": 39,
+  "merge_diff_touches_p20_playthrough_parity": false,
+  "p93_commit": "d8d0a25f634d0058f6997891dc3a73ffde1f6945",
+  "p95_commit": "2c594d427ecd8ce812937b0572227aa940326d69",
+  "scratch_merge_commit": "2cf1f27599c7115260851086d80089120f0a6470"
+ },
+ "diff_committed_vs_fresh": {
+  "aligned_mismatches": [
+   {
+    "fresh": {
+     "data": {
+      "seq": 81,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/6",
+     "name": "drink",
+     "tick": 2575,
+     "type": "event"
+    },
+    "fresh_line": 211,
+    "old": {
+     "data": {
+      "seq": 80,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=1/14",
+     "name": "drink",
+     "tick": 2575,
+     "type": "event"
+    },
+    "old_line": 210
+   },
+   {
+    "fresh": {
+     "data": {
+      "seq": 167,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/6",
+     "name": "drink",
+     "tick": 2580,
+     "type": "event"
+    },
+    "fresh_line": 297,
+    "old": {
+     "data": {
+      "seq": 166,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=2/14",
+     "name": "drink",
+     "tick": 2580,
+     "type": "event"
+    },
+    "old_line": 296
+   },
+   {
+    "fresh": {
+     "data": {
+      "seq": 252,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/6",
+     "name": "drink",
+     "tick": 2585,
+     "type": "event"
+    },
+    "fresh_line": 382,
+    "old": {
+     "data": {
+      "seq": 251,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=1 outcome=Safe intoxication=3/14",
+     "name": "drink",
+     "tick": 2585,
+     "type": "event"
+    },
+    "old_line": 381
+   },
+   {
+    "fresh": {
+     "data": {
+      "seq": 346,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/6",
+     "name": "drink",
+     "tick": 2590,
+     "type": "event"
+    },
+    "fresh_line": 476,
+    "old": {
+     "data": {
+      "seq": 345,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=40 delta=18 outcome=Busted intoxication=118/14",
+     "name": "drink",
+     "tick": 2590,
+     "type": "event"
+    },
+    "old_line": 475
+   },
+   {
+    "fresh": {
+     "data": {
+      "seq": 442,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+     "name": "drink",
+     "tick": 2596,
+     "type": "event"
+    },
+    "fresh_line": 576,
+    "old": {
+     "data": {
+      "seq": 441,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+     "name": "drink",
+     "tick": 2596,
+     "type": "event"
+    },
+    "old_line": 575
+   },
+   {
+    "fresh": {
+     "data": {
+      "seq": 534,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/6",
+     "name": "drink",
+     "tick": 2601,
+     "type": "event"
+    },
+    "fresh_line": 670,
+    "old": {
+     "data": {
+      "seq": 533,
+      "state": "Cheer"
+     },
+     "detail": "actor=Fam drink=10 delta=2 outcome=Safe intoxication=2/14",
+     "name": "drink",
+     "tick": 2601,
+     "type": "event"
+    },
+    "old_line": 669
+   },
+   {
+    "fresh": {
+     "action": "save",
+     "result": "ok",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "size": 4623,
+     "slot": "GameData",
+     "tick": 2651,
+     "type": "save"
+    },
+    "fresh_line": 725,
+    "old": {
+     "action": "save",
+     "result": "ok",
+     "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+     "size": 5752,
+     "slot": "GameData",
+     "tick": 2651,
+     "type": "save"
+    },
+    "old_line": 724
+   },
+   {
+    "fresh": {
+     "action": "load",
+     "result": "ok",
+     "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+     "size": 4623,
+     "slot": "GameData",
+     "tick": 2671,
+     "type": "save"
+    },
+    "fresh_line": 729,
+    "old": {
+     "action": "load",
+     "result": "ok",
+     "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+     "size": 5752,
+     "slot": "GameData",
+     "tick": 2671,
+     "type": "save"
+    },
+    "old_line": 728
+   },
+   {
+    "fresh": {
+     "counters": {
+      "audio_cue_bgm": 5,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 14,
+      "audio_cue_scripts": 5,
+      "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "body_records": 731,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2674,
+      "menu_bound": 27,
+      "records": 733,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 4623,
+      "save_profile_sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+      "save_settings_bytes": 464,
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "save_system_bytes": 1869,
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "script_dispatches": 57,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash": "6851bd110e522968",
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 560,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 32,
+      "session_trace_hash": "be9a6e1aeb039f74"
+     },
+     "final_screen": "load",
+     "result": "ok",
+     "tick": 2674,
+     "type": "summary"
+    },
+    "fresh_line": 733,
+    "old": {
+     "counters": {
+      "audio_cue_bgm": 5,
+      "audio_cue_one_shot": 9,
+      "audio_cue_records": 14,
+      "audio_cue_scripts": 5,
+      "av_cue_table_sha256": "5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052",
+      "body_records": 730,
+      "boot_harness_records": 108,
+      "boot_harness_ticks": 2550,
+      "final_tick": 2674,
+      "menu_bound": 27,
+      "records": 732,
+      "result_bound": 37,
+      "result_status_rows": 4,
+      "save_profile_bytes": 5752,
+      "save_profile_sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+      "save_settings_bytes": 464,
+      "save_settings_sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83",
+      "save_system_bytes": 1869,
+      "save_system_sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071",
+      "script_dispatches": 57,
+      "search_coins": 50,
+      "search_events": 8,
+      "search_log_hash": "6851bd110e522968",
+      "search_log_hash_low32": 240265576,
+      "search_rabbit_coin": 50,
+      "session_entries": 559,
+      "session_score_records": 1,
+      "session_states": 15,
+      "session_ticks": 32,
+      "session_trace_hash": "f142f4eacaa64e57"
+     },
+     "final_screen": "load",
+     "result": "ok",
+     "tick": 2674,
+     "type": "summary"
+    },
+    "old_line": 732
+   }
+  ],
+  "aligned_semantic_mismatch_count": 9,
+  "event_name_count_diffs": {
+   "level_runtime": {
+    "new": 1,
+    "old": 0
+   }
+  },
+  "header_evidence_changed": true,
+  "header_note": "fresh line 1 still hardcodes '559-entry reference trace hash' while summary session_entries=560; commit 94027af5 fixes this dynamically but is not an ancestor of 2c594d42",
+  "inserted_record": {
+   "fresh_line_140": {
+    "data": {
+     "seq": 10,
+     "state": "Start"
+    },
+    "detail": "level=1 round=1 fam_alcohol_max=6 round_cost_base=10 hard=false",
+    "name": "level_runtime",
+    "tick": 2571,
+    "type": "event"
+   }
+  },
+  "raw_differing_lines_upto_732": 594,
+  "raw_identical_lines": 138,
+  "summary_counter_diffs": {
+   "body_records": {
+    "new": 731,
+    "old": 730
+   },
+   "records": {
+    "new": 733,
+    "old": 732
+   },
+   "save_profile_bytes": {
+    "new": 4623,
+    "old": 5752
+   },
+   "save_profile_sha256": {
+    "new": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+    "old": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+   },
+   "session_entries": {
+    "new": 560,
+    "old": 559
+   },
+   "session_trace_hash": {
+    "new": "be9a6e1aeb039f74",
+    "old": "f142f4eacaa64e57"
+   }
+  }
+ },
+ "fresh_candidate_runs": {
+  "determinism": "identical traces and save bytes across two fresh output dirs",
+  "run1": {
+   "body_records": 731,
+   "cli": "ok=1 records=733 body_records=731 final_tick=2674 final_screen=load sha256=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58",
+   "final_screen": "load",
+   "final_tick": 2674,
+   "records": 733,
+   "summary": {
+    "bytes": 2189,
+    "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+   },
+   "trace": {
+    "bytes": 99258,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+   }
+  },
+  "run2": {
+   "body_records": 731,
+   "final_screen": "load",
+   "final_tick": 2674,
+   "records": 733,
+   "summary": {
+    "bytes": 2189,
+    "sha256": "02991068deea3e4b00ee5ee231b595376c5eb8cc77de011c77c655b90dc26608"
+   },
+   "trace": {
+    "bytes": 99258,
+    "sha256": "47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58"
+   }
+  },
+  "save_state": {
+   "GameData.sav": {
+    "bytes": 4623,
+    "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851"
+   },
+   "GameUserSettings.ini": {
+    "bytes": 464,
+    "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   },
+   "SystemData.sav": {
+    "bytes": 1869,
+    "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+   }
+  }
+ },
+ "golden_tree_reproduction": {
+  "body_records": 730,
+  "commit": "4838870172f38f0925c02722a5799bccef1c88cc",
+  "exe_sha256": "5161038d070fd820560c7c779848f47b1ea22ccc787ff08b42a28e2739ce73e3",
+  "note": "last commit touching p20 trace/golden/docs/evidence; rebuilt worktree work/par06_48388701_wt, build dir work/par06_build_48388701",
+  "records": 732,
+  "save_state": {
+   "GameData.sav": {
+    "bytes": 5752,
+    "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7"
+   },
+   "GameUserSettings.ini": {
+    "bytes": 464,
+    "sha256": "e57b3c0a171a7eb0d530e9ef333ab75c9fa200094ec1001c7ca586db60088f83"
+   },
+   "SystemData.sav": {
+    "bytes": 1869,
+    "sha256": "d007c2b837d04c2766c3f941fe713940939fd2419b59345c7b4044ad15c05071"
+   }
+  },
+  "trace": {
+   "bytes": 99102,
+   "sha256": "8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8"
+  },
+  "trace_matches_committed_golden": true
+ },
+ "helper": "agent-12",
+ "original_reference": {
+  "fresh_header_claim": "Reference port trace, not an original capture; original shipping exe sha256 ... (not re-executed by this host run)",
+  "original_cache": "C:\\dgps4-cache\\original (re-fetched/verified via bin/ps4-fetch.py ensure; 108 files, 1,195,382,739 B)",
+  "original_goldens": [
+   "tools/parity/goldens/originals/p02/p02.full_flow.jsonl (178 records)",
+   "tools/parity/goldens/originals/p49/p49.boot_title.jsonl (32 records)",
+   "tools/parity/goldens/originals/p49/p49.late_flow.jsonl (106 records)"
+  ],
+  "original_goldens_gate": "reference-only, gate=false; no save records/digests and no per-tick EventScript trace; p02/p49 have no audio records",
+  "p89_original_parity": "ORIGINAL_PARITY_GAP: 0/6 exact-profile diffs, 0/6 runtime-profile diffs, 0/6 semantic matches, 0 port screenshots vs 66 original screenshot records",
+  "screen_sequence_observations": "original p02/p49 states include cutscene (story_a1, opening_quote, rule_change_cutin, round_end_dialogue) absent from port header.screens; port adds gameplay/video/save stage states; ordering differs (original p02 result->pause->settings->pause->title->load->bar_round; port result->save->load); port trace is host-composed at fixed tick bases",
+  "shipping_exe": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe 151,393,064 B sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "verdict": "save/load and per-tick event parity vs live original BLOCKED (no original capture/save bytes runnable from committed evidence); only recovered schema conformance verified"
+ },
+ "proposed_regeneration": {
+  "note": "helper did not modify candidate golden/docs/source; owner/integrator must regenerate on p95/p20 branch and refresh stale evidence",
+  "proposed_golden": "reports/evidence/par06/agent12/proposed_p20_trace_golden.json",
+  "proposed_golden_check_golden_rc": 0,
+  "proposed_golden_sha256": "75341afa11140aff0dffc0bc440c5b224604e93a5a7f62e469166dcc226d1574",
+  "tool": "python tools/parity/p20_trace_tool.py golden --trace <fresh> --label p20.full_playthrough --out-golden <out>"
+ },
+ "row": "P06-A",
+ "save_delta": {
+  "new": {
+   "bytes": 4623,
+   "schema_keys": 46,
+   "schema_match": true,
+   "search_field_match": true,
+   "sha256": "7d65aa3294a208b114342350c57565373368253fcd4cdf74525b248445e5d851",
+   "unknown_fields": []
+  },
+  "new_soul_assignments": [
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_GREED01",
+     "SpotName": "PaintingRight"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_PRIDE01",
+     "SpotName": "PaintingLeft"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_CHARITY01",
+     "SpotName": "Armor"
+    },
+    "unknown": []
+   }
+  ],
+  "old": {
+   "bytes": 5752,
+   "schema_keys": 46,
+   "schema_match": true,
+   "sha256": "7a3a1ba2acc03c40b250a6670efb455377340b18541ae2462eab9732247961e7",
+   "unknown_fields": []
+  },
+  "old_soul_assignments": [
+   {
+    "fields": {
+     "SoulID": "SOULS_SPECIAL_GOLD01",
+     "SpotName": "WallMirror"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_SPECIAL_SILVER01",
+     "SpotName": "WallMirror"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_ICE01",
+     "SpotName": "ToiletMirror"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_ICE02",
+     "SpotName": "ToiletMirror"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_ICE03",
+     "SpotName": "ToiletMirror"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_PRIDE03",
+     "SpotName": "Gramophone"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_ORDER01",
+     "SpotName": "GramophoneBox"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_LUST03",
+     "SpotName": "PaintingRight"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_GLUTTONY02",
+     "SpotName": "PaintingLeft"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_ENVY01",
+     "SpotName": "Armor"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_GREED04",
+     "SpotName": "CounterShelf"
+    },
+    "unknown": []
+   },
+   {
+    "fields": {
+     "SoulID": "SOULS_UNIQUE_ENVY03",
+     "SpotName": "FamWallet"
+    },
+    "unknown": []
+   }
+  ],
+  "only_differing_leaf": "SearchState.fields.SoulAssignments length 12 -> 3",
+  "root_cause": "pre-p16 clean-room fixed+shuffled placement (12 entries) replaced by recovered place_catalog_souls placement (3 entries) merged via ed674676 (p95 assemble) / 3230ea62; all other 45 top-level values and GVAS header/trailer identical; byte delta -1129 B",
+  "top_level_value_diff_keys": [
+   "SearchState"
+  ]
+ },
+ "schema": "dgps4.par06.p06a.agent12.evidence.v1",
+ "stale_pin_locations": [
+  "analysis/parity/p20_full_playthrough.trace.jsonl (732/8b579471)",
+  "analysis/parity/p20_trace_golden.json (732/8b579471/GameData 5752 7a3a1ba2)",
+  "docs/parity_playthrough.md lines 25,32,53,141-166,207-208,214-226,266-287 (732/559/f142f4ea/8b579471/5752/185 tests/150 tests)",
+  "reports/tasks/p20.md (732/8b579471/5752 claims)",
+  "analysis/parity/p20_agent9_host_integration.json (25 lines with stale values)",
+  "analysis/parity/p20_agent31_full_run_acceptance.json (20 lines with stale values)",
+  "analysis/parity/p20_agent35_acceptance_audit.json (33 lines with stale values)",
+  "tools/parity/p20_agent47_scoring_flow_audit.py P86_SESSION_ENTRIES=559, default P86_SESSION_TRACE_HASH=9b591e95711a7b4e",
+  "tools/parity/p20_agent21_reference_flow/run_reference_flow.py lines 585-586,935-943 (559/f142f4eacaa64e57)",
+  "tests/parity/test_p20_agent21_reference_flow.py lines 240-246 (559/f142f4eacaa64e57)",
+  "src/playthrough/playthrough.cpp line ~1449 hardcodes '559-entry reference trace hash' in header evidence (actual 560)",
+  "tests/parity/test_p20_agent47_scoring_flow_audit.py synthetic fixtures use 559"
+ ],
+ "task": "par06",
+ "validators_on_fresh_trace": {
+  "ctest_targeted_11": {
+   "failed": 0,
+   "note": "includes dg_playthrough_tests, dg_playthrough_cli (PASS regex updated to records=733 body_records=731), dg_p20_edge_flows_tests, dg_save_*, dg_replay_*",
+   "passed": 11,
+   "rc": 0
+  },
+  "p20_agent31_check": {
+   "output": "PASS (dg-p20-acceptance-check-v1) 9/9 checks",
+   "rc": 0
+  },
+  "p20_agent35_acceptance_audit": {
+   "failed_detail": "reference_trace_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 trace_sha=47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58 golden_sha=8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8 golden_error=None",
+   "failed_hard_checks": [
+    "deliverables.reference_trace_and_golden"
+   ],
+   "gaps": 8,
+   "hard_checks_ok": 17,
+   "hard_checks_total": 18,
+   "rc": 2,
+   "verdict": "FAIL"
+  },
+  "p20_agent47_scoring_flow_audit_default": {
+   "checks_passed": 77,
+   "checks_total": 79,
+   "failures": [
+    {
+     "detail": "expected 559, got 560",
+     "id": "session.entries",
+     "ok": false
+    },
+    {
+     "detail": "expected '9b591e95711a7b4e', got 'be9a6e1aeb039f74'",
+     "id": "session.trace_hash",
+     "ok": false
+    }
+   ],
+   "rc": 1
+  },
+  "p20_agent47_scoring_flow_audit_merged_hash": {
+   "checks_passed": 78,
+   "checks_total": 79,
+   "failures": [
+    {
+     "detail": "expected 559, got 560",
+     "id": "session.entries",
+     "ok": false
+    }
+   ],
+   "rc": 1
+  },
+  "p20_agent9_host_integration_check": {
+   "checks": {
+    "audio_provenance": true,
+    "boot_prefix": true,
+    "determinism": true,
+    "linkage": true,
+    "p14_schema": true,
+    "p20_profile": true,
+    "p20_trace_tool": true,
+    "save_load": true,
+    "ui_provenance": true,
+    "video_provenance": true
+   },
+   "gaps": [],
+   "pass": true,
+   "rc": 0
+  },
+  "p20_build_av_cue_table_check": {
+   "output": "OK analysis/parity/p20_av_cue_table.json sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213",
+   "rc": 0
+  },
+  "p20_trace_tool_check_golden": {
+   "errors": [
+    "trace_sha256: golden='8b579471bca03c72d49cae8211b87d056533d2c3f9905e9387834e57d8e342d8' actual='47417b66e81e5f3919dbf66a590bb8138d8ce5b51328ad385efa5e3506c40f58'",
+    "trace_bytes: golden=99102 actual=99258",
+    "records: golden=732 actual=733",
+    "record_counts: golden={'audio': 14, 'event': 557, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2} actual={'audio': 14, 'event': 558, 'header': 1, 'input': 39, 'save': 8, 'score': 4, 'state': 74, 'summary': 1, 'ui': 32, 'video': 2}",
+    "cues: golden={'audio': 14, 'event': 557, 'input': 39, 'save': 8, 'ui': 32, 'video': 2} actual={'input': 39, 'event': 558, 'audio': 14, 'video': 2, 'ui': 32, 'save': 8}",
+    "save_load: digest/matches differ from golden"
+   ],
+   "pass": false,
+   "rc": 1
+  },
+  "p20_trace_tool_determinism": {
+   "output": "PASS determinism runs=2 identical=true sha256=47417b66... bytes=99258 records=733",
+   "rc": 0
+  },
+  "p20_trace_tool_validate": {
+   "output": "PASS ... sha256=47417b66... bytes=99258 records=733 covered=boot,title,menu,bar_round,search,result,pause,settings,save,load",
+   "rc": 0
+  },
+  "run_parity_validate": {
+   "output": "VALID records=733 source=port scenario=p20.full_playthrough screens=boot,title,menu,bar_round,gameplay,search,result,save,load,settings,pause,video sha256=47417b66...",
+   "rc": 0
+  },
+  "unittest_parity_test_p20_star": {
+   "ran": 134,
+   "rc": 0,
+   "result": "OK (skipped=2)"
+  }
+ },
+ "verdict": "MISMATCH (stale p20 reference trace/golden/docs/evidence on candidate; fresh candidate run is deterministic and schema-valid; original save/trace parity BLOCKED/ORIGINAL_PARITY_GAP)"
+}
