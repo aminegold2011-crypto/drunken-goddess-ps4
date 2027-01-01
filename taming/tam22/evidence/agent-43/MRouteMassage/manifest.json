@@ -1,0 +1,137 @@
+{
+ "task": "tam22",
+ "helper": "agent-43",
+ "role": "helper",
+ "branch": "agent-43/help-tam22",
+ "round": 3,
+ "date_utc": "2027-01-01",
+ "slice": "MRouteMassage.cs (full-file clean override; 84 -> 0 errors, 195 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd lifted-IL dump of MRouteMassage.cs (C:\\dgps4-a43\\work\\tam22\\il\\MRouteMassage.il.txt, 133,737 B)",
+   "ILSpy 11.3.0.10298 C# decompile (C:\\taming\\ilspy_all\\MRouteMassage.cs, 49,546 B, 1,457 lines)",
+   "raw stripped source baseline_w3\\MRouteMassage.cs for field/method signatures, headers and attributes"
+  ],
+  "methods": {
+   "MRouteMassage+<>c__DisplayClass47_1..ctor": "0x1c6814",
+   "MRouteMassage+<>c__DisplayClass47_1.PlaySequence b__0": "0x1c683c",
+   "MRouteMassage+<>c__DisplayClass47_1.PlaySequence b__1": "0x1c68c8",
+   "MRouteMassage+<PlaySequence>d__47..ctor": "0x1c68e0",
+   "MRouteMassage+<PlaySequence>d__47.Dispose": "0x276f",
+   "MRouteMassage+<PlaySequence>d__47.MoveNext": "0x1c6900",
+   "MRouteMassage+<PlaySequence>d__47.IEnumerator<object>.get_Current": "0x1c715c",
+   "MRouteMassage+<PlaySequence>d__47.IEnumerator.Reset": "0x1c7170",
+   "MRouteMassage+<PlaySequence>d__47.IEnumerator.get_Current": "0x1c71c0",
+   "MRouteMassage+<RebelRoutine>d__51..ctor": "0x1c71d4",
+   "MRouteMassage+<RebelRoutine>d__51.Dispose": "0x2771",
+   "MRouteMassage+<RebelRoutine>d__51.MoveNext": "0x1c71f4",
+   "MRouteMassage+<RebelRoutine>d__51.IEnumerator<object>.get_Current": "0x1c7e44",
+   "MRouteMassage+<RebelRoutine>d__51.IEnumerator.Reset": "0x1c7e58",
+   "MRouteMassage+<RebelRoutine>d__51.IEnumerator.get_Current": "0x1c7ea8",
+   "get_Instance": "0x667e8",
+   "set_Instance": "0x66800",
+   "get_IsOn": "0x6681c",
+   "get_State": "0x668a0",
+   "Awake": "0x668f0",
+   "OnDestroy": "0x66908",
+   "ResolveOn": "0x6695c",
+   "Start": "0x66b44",
+   "PlaySequence": "0x66bb0",
+   "ActionZones": "0x66c14",
+   "ApplyAction": "0x6712c",
+   "AddMGauge": "0x6776c",
+   "AddMGauge b__50_0": "0x67b68",
+   "RebelRoutine": "0x67960",
+   "MRouteMassage..ctor": "0x679b0"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\tools\\compile_real.py",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "baseline_target": {
+  "errors": 84,
+  "active_markers": 195,
+  "error_codes": {
+   "CS0019": 17,
+   "CS0030": 41,
+   "CS0104": 2,
+   "CS0117": 2,
+   "CS0122": 3,
+   "CS0165": 1,
+   "CS0266": 5,
+   "CS1061": 13
+  },
+  "baseline_file_sha256": "9127113162927a5428c883a14a603fb84f39c8da3d3fb9b12e2959810790c467",
+  "baseline_file_bytes": 43547,
+  "baseline_file_lines": 1406
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12765,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23301,
+  "hard_markers_total": 0
+ },
+ "after_target": {
+  "errors": 0,
+  "active_markers": 0
+ },
+ "delta": {
+  "errors": -84,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -195,
+  "hard_markers": 0,
+  "target_errors": -84,
+  "target_markers": -195
+ },
+ "override": {
+  "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs",
+  "bytes": 18128,
+  "lines": 466,
+  "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+  "hypothesis_labels": 6,
+  "active_marker_scan": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "hard_marker_scan": {}
+ },
+ "hypotheses": [
+  ".ctor Vector2 defaults: paired 32-bit float immediates restored as (720,48), (0.3,0.08), (0.08,0.3), (0.15,0.4), (0.3,0.7) plus Vector2.zero barOffset; component order follows field tooltips.",
+  ".ctor Color defaults: six packed 4-byte constants restored as Color32(r,g,b,a) in field declaration order (barColor dark, limitZoneColor blue, mZoneColor pink, weakColor grey, properColor green, harshColor red); the weak/proper/harsh palette is semantically unambiguous.",
+  "Lerp restoration: lifted `(0 - field) * t + field` expressions restored as Mathf.Lerp(field.x, field.y, t) in ActionZones (limitZoneWidth, mZoneWidth) and RebelRoutine (properWidth, harshShare).",
+  "MTimingBar.Run 4th argument: uninitialized float locals in PlaySequence and RebelRoutine restored as needleSpeedVariance (serialized 0.25f, otherwise stored and never loaded; matches MTimingBar.Run default).",
+  "MTimingBar.Create(barSize, barOffset, barColor): lost Vector2/Color args restored from the serialized fields (Color local survived pointing at barColor).",
+  "PlayActionSequence 4th argument: uninitialized bool local -> default allowFastForward=false (argument omitted).",
+  "DisplayClass47_1.PlaySequence callback: lost indirect delegate call restored as onActionStarted?.Invoke(index, duration), using captured per-iteration index (set but otherwise unread) and matching sibling SRouteMassage null-checked onStarted; then surviving `if (info != null) ApplyAction(info, hit, duration)`.",
+  "ApplyAction: lost State.limit store after clamp restored before the log (`State.limit = Mathf.Clamp(State.limit + delta, 0f, 100f)`); lost boxed log args restored from format placeholders as info.level and delta.",
+  "AddMGauge: AnimateLevelGauge lost duration/onLevelUp locals restored as the method duration parameter and `() => { if (uiManager != null) uiManager.UpdateSM(); }` (the lambda body survives at 0x67b68).",
+  "ResolveOn: Cpp2IL null-check artifacts removed; logic uses MassageModeUI.Instance.CurrentMode == Mode.MRoute when available, else DataManager.instance.nowPlayer.smChoice == 2 when available, else false.",
+  "Iterators/lambdas: PlaySequence and RebelRoutine written as ordinary C# iterators and closures so the compiler emits its own nested state-machine/display types instead of preserving the lifted compiler-generated nested types; no external file references those nested types."
+ ]
+}

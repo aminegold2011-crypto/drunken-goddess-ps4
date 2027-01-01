@@ -1,0 +1,22 @@
+agent-43 / tam22 / MRouteMassage.cs Roslyn verification (2027-01-01)
+
+Commands (cwd C:\taming):
+  python C:\taming\tools\compile_real.py --src C:\taming\baseline_wave3 --log ...\base_w3.log --json ...\base_w3.json
+  python C:\taming\tools\compile_real.py --src C:\dgps4-a43\work\tam22\tree_after --log ...\after2.log --json ...\after2.json
+  python C:\taming\tools\compile_real.py --src C:\dgps4-a43\work\tam22\tree_after --log ...\after3.log --json ...\after3.json
+
+Baseline stdout:
+  {"rc": 1, "sources": 388, "refs": 271, "errors": 12849, "files_with_errors": 111, "files_zero_error": 277, "files_zero_error_zero_markers": 271}
+
+After stdout (run 1 == run 2):
+  {"rc": 1, "sources": 388, "refs": 271, "errors": 12765, "files_with_errors": 110, "files_zero_error": 278, "files_zero_error_zero_markers": 272}
+
+After JSON identical across runs: True
+After error-line multiset identical across runs: True (line order differs; same per-file/per-code tallies)
+Target MRouteMassage.cs: errors 84 -> 0, active markers 195 -> 0
+Error changes: [{"file": "MRouteMassage.cs", "before": 84, "after": 0, "delta": -84}]
+Marker changes: [{"file": "MRouteMassage.cs", "before": 195, "after": 0, "delta": -195}]
+Per-code delta: {"CS0019": -17, "CS0030": -41, "CS0104": -2, "CS0117": -2, "CS0122": -3, "CS0165": -1, "CS0266": -5, "CS1061": -13}
+Tree diff files: ["MRouteMassage.cs"]
+Conservation checks: 21/21 pass; all_ok=True
+Override sha256: 940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073 (18128 bytes, 466 lines, 6 HYPOTHESIS occurrences)

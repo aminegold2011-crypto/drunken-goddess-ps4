@@ -1,0 +1,230 @@
+{
+ "schema": "tam22-agent-43-roslyn-verification/1",
+ "task": "tam22",
+ "helper": "agent-43",
+ "branch": "agent-43/help-tam22",
+ "round": 3,
+ "date_utc": "2027-01-01",
+ "target": "MRouteMassage.cs",
+ "harness": {
+  "compile_script": "C:\\taming\\tools\\compile_real.py",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\Roslyn\\bincore\\csc.dll",
+  "csc_flags": "-nologo -noconfig -nostdlib+ -target:library -langversion:latest -unsafe+ -deterministic+ -debug- -optimize- -nowarn:CS0436,CS0618,CS0649,CS0169,CS0414,CS0219,CS0162,CS0168,CS1998,CS0108,CS0109,CS0114,CS0660,CS0661,CS0472,CS0252,CS0253,CS1701,CS1702",
+  "refs": "C:\\taming\\unityrefs\\refs2",
+  "refs_count": 271,
+  "real_unsafe": "C:\\taming\\System.Runtime.CompilerServices.Unsafe.dll",
+  "real_unsafe_sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9",
+  "baseline_tree": "C:\\taming\\baseline_wave3 (wave-3 merged 388-source baseline)",
+  "after_tree": "C:\\dgps4-a43\\work\\tam22\\tree_after (baseline + agent-43 MRouteMassage.cs override; only MRouteMassage.cs differs; all other 387 sources byte-identical)",
+  "key_normalization": "both compiles were run with cwd C:\\taming and absolute --src paths, so compile_real.py emitted clean tree-relative posix keys; normalized totals recomputed directly from per_file_errors/per_file_markers",
+  "baseline_ledger_note": "the owner ledger lists baseline zero-error+zero-marker as 275; the normalized wave-3 compile on this VM yields 271 before / 272 after. The 4-file offset is the previously documented csc relative-key prefix artifact (some files counted as zero-error while their error keys carried a tree prefix); both sides of this evidence use the same normalized key set."
+ },
+ "before": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 271,
+  "markers_total": 23496,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "before_per_code_top": {
+  "CS0030": 6795,
+  "CS1061": 1463,
+  "CS0019": 1235,
+  "CS0266": 769,
+  "CS0037": 685,
+  "CS0122": 680,
+  "CS0029": 294,
+  "CS0023": 211,
+  "CS0104": 169,
+  "CS0117": 147,
+  "CS1503": 77,
+  "CS1510": 67,
+  "CS1950": 43,
+  "CS1678": 26,
+  "CS0165": 26,
+  "CS0234": 26,
+  "CS1661": 23,
+  "CS0177": 17,
+  "CS0079": 16,
+  "CS0269": 13,
+  "CS0272": 12,
+  "CS0103": 12,
+  "CS0123": 12,
+  "CS0716": 9,
+  "CS0191": 9,
+  "CS0161": 2,
+  "CS8172": 2,
+  "CS0020": 2,
+  "CS0149": 2,
+  "CS0246": 2,
+  "CS0128": 2,
+  "CS1686": 1
+ },
+ "before_target": {
+  "file": "MRouteMassage.cs",
+  "errors": 84,
+  "active_markers": 195,
+  "error_codes": {
+   "CS0019": 17,
+   "CS0030": 41,
+   "CS0104": 2,
+   "CS0117": 2,
+   "CS0122": 3,
+   "CS0165": 1,
+   "CS0266": 5,
+   "CS1061": 13
+  },
+  "log_lines": 84
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12765,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 272,
+  "markers_total": 23301,
+  "hard_markers_total": 0,
+  "hard_marker_files": []
+ },
+ "after_per_code_top": {
+  "CS0030": 6754,
+  "CS1061": 1450,
+  "CS0019": 1218,
+  "CS0266": 764,
+  "CS0037": 685,
+  "CS0122": 677,
+  "CS0029": 294,
+  "CS0023": 211,
+  "CS0104": 167,
+  "CS0117": 145,
+  "CS1503": 77,
+  "CS1510": 67,
+  "CS1950": 43,
+  "CS1678": 26,
+  "CS0234": 26,
+  "CS0165": 25,
+  "CS1661": 23,
+  "CS0177": 17,
+  "CS0079": 16,
+  "CS0269": 13,
+  "CS0272": 12,
+  "CS0103": 12,
+  "CS0123": 12,
+  "CS0716": 9,
+  "CS0191": 9,
+  "CS0161": 2,
+  "CS8172": 2,
+  "CS0020": 2,
+  "CS0149": 2,
+  "CS0246": 2,
+  "CS0128": 2,
+  "CS1686": 1
+ },
+ "after_target": {
+  "file": "MRouteMassage.cs",
+  "errors": 0,
+  "active_markers": 0,
+  "hard_markers": 0,
+  "log_lines": 0
+ },
+ "delta": {
+  "errors": -84,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -195,
+  "hard_markers": 0,
+  "target_errors": -84,
+  "target_markers": -195
+ },
+ "per_code_delta": {
+  "CS0019": -17,
+  "CS0030": -41,
+  "CS0104": -2,
+  "CS0117": -2,
+  "CS0122": -3,
+  "CS0165": -1,
+  "CS0266": -5,
+  "CS1061": -13
+ },
+ "per_code_delta_matches_target_before_codes": true,
+ "error_decreases": [
+  {
+   "file": "MRouteMassage.cs",
+   "before": 84,
+   "after": 0,
+   "delta": -84
+  }
+ ],
+ "marker_decreases": [
+  {
+   "file": "MRouteMassage.cs",
+   "before": 195,
+   "after": 0,
+   "delta": -195
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": []
+ },
+ "tree_diff_files": [
+  "MRouteMassage.cs"
+ ],
+ "determinism": {
+  "after_rerun_json_equal": true,
+  "after_rerun_normalized_errors_equal": true,
+  "after_rerun_per_file_markers_equal": true,
+  "after_rerun_per_code_equal": true,
+  "after_rerun_summary_equal": true,
+  "log_error_line_multiset_equal": true,
+  "note": "csc emits the same error lines in a different order across runs; counts/JSON tallies are stable"
+ },
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_errors_changed": true,
+   "no_other_file_markers_changed": true,
+   "only_target_file_differs_between_trees": true,
+   "target_zero_errors": true,
+   "target_zero_active_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "baseline_tree_hard_markers_zero": true,
+   "after_tree_hard_markers_zero": true,
+   "sources_388_both": true,
+   "refs_271_both": true,
+   "determinism_after_rerun": true
+  },
+  "all_ok": true
+ },
+ "override": {
+  "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/MRouteMassage.cs",
+  "bytes": 18128,
+  "lines": 466,
+  "sha256": "940c8114916a50b370c48607f674a8860073e5bfd83b905779452b9021d5f073",
+  "hypothesis_labels": 6,
+  "active_marker_scan": {
+   "//IL_": 0,
+   "NoteDecompilerIssue": 0,
+   "Method not found @": 0
+  },
+  "hard_marker_scan": {}
+ }
+}
