@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-34",
   "branch": "agent-34/session-log",
-  "latest": "20270101T102531Z-sesd2f5a",
-  "updated_at": "2027-01-01T10:25:33Z",
+  "latest": "20270101T105331Z-sesd2f35",
+  "updated_at": "2027-01-01T10:53:49Z",
   "seasons": [
     {
       "id": "20261231T134101Z-sesd33ab",
@@ -242,6 +242,20 @@
       "json": "history/20270101T102531Z-sesd2f5a.json",
       "md_bytes": 849142,
       "json_bytes": 909403
+    },
+    {
+      "id": "20270101T105331Z-sesd2f35",
+      "archived_at": "2027-01-01T10:53:31Z",
+      "session_id": "ses_d2f3531f5ffeFWTKnVKimEenxk",
+      "title": "fix12a coin flow and reward",
+      "reason": "free_limit_replace",
+      "run_id": "53120439059",
+      "session_updated": "2027-01-01T10:53:18Z",
+      "message_count": 114,
+      "md": "history/20270101T105331Z-sesd2f35.md",
+      "json": "history/20270101T105331Z-sesd2f35.json",
+      "md_bytes": 603202,
+      "json_bytes": 641415
     }
   ]
 }
