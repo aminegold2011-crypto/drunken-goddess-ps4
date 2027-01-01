@@ -1,0 +1,140 @@
+{
+ "agent": 8,
+ "task": "fix12",
+ "role": "helper",
+ "ts_utc": "2027-01-01T10:09:27Z",
+ "owner_head_tested_for_review": {
+  "branch": "origin/agent-20/fix12",
+  "sha": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c"
+ },
+ "candidate_verified": {
+  "branch": "origin/agent-42/help-fix12",
+  "sha": "81db44d75b89c5cbb6ca3edf46bd6159349af745",
+  "commits_ahead_of_owner": 24,
+  "commits_owner_not_in_candidate": 7,
+  "diff_vs_owner": "153 files changed, 67305 insertions(+), 3357 deletions(-)"
+ },
+ "fresh_build": {
+  "worktree": "C:\\dgps4-a8\\work\\a8_fix12_a42",
+  "build_dir": "C:\\dgps4-a8\\work\\build_a8_a42",
+  "command": "cmake -S <wt> -B <build> -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build <build> -j 8",
+  "result": "OK 667/667 target links"
+ },
+ "ctest": {
+  "command": "ctest --test-dir <build> -C Release --output-on-failure -j 8",
+  "rc": 0,
+  "passed": 201,
+  "failed": 0,
+  "total": 201,
+  "wall_sec": 24.55,
+  "evidence": "ctest_a42_81db44d7.txt"
+ },
+ "parity_unittest": {
+  "command": "python -m unittest discover -s tests\\parity -p \"test_*.py\"",
+  "rc": 0,
+  "ran": 329,
+  "skipped": 6,
+  "result": "OK",
+  "note": "a42 report said skipped=4; this RDP skipped 6 (environment-dependent skips)",
+  "evidence": "parity_a42_81db44d7.txt"
+ },
+ "p20_trace": {
+  "validate": "PASS records=769 bytes=106311 sha256=f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12",
+  "check_golden": "PASS",
+  "golden_file": "analysis/parity/p20_trace_golden.json",
+  "golden_bytes": 2596,
+  "golden_sha256_prefix": "785321325f829c1e",
+  "agent21_unittest": "16/16 OK (rc=0)",
+  "agent47_audit": "79/79 PASS (rc=0)",
+  "agent47_unittest": "9/9 OK (rc=0)",
+  "evidence": [
+   "p20_validate_a42.txt",
+   "p20_check_golden_a42.txt",
+   "p20_agent21_a42.txt",
+   "p20_agent47_a42.txt",
+   "p20_agent47_unittest_a42.txt"
+  ]
+ },
+ "candidate_consistency_checks": {
+  "r15_trace_file": {
+   "path": "analysis/gameplay/r15_full_round_trace.txt",
+   "bytes": 37533,
+   "sha256_prefix": "c009aa85752418c7",
+   "contains_hash": "a6ce4727d645f155"
+  },
+  "stale_comment_found": {
+   "path": "tests/playthrough/test_playthrough.cpp",
+   "line": 146,
+   "text": "expands the full-round session trace to 576 entries.",
+   "actual_assertion_line": 151,
+   "asserted_value": 597,
+   "action": "update comment when owner integrates/regenerates pins"
+  },
+  "owner_event_id_files_absent_in_candidate": [
+   "tests/parity/test_fix12_agent57_event_ids.py",
+   "tools/parity/fix12_agent57_event_id_audit.py"
+  ],
+  "owner_action": "retain owner-only a57 event-ID test/audit files when merging candidate",
+  "reports_tasks_fix12_md_present": false,
+  "reports_tasks_fix12a_e_present": [],
+  "final_closure_gaps_at_check_time": [
+   "reports/tasks/fix12.md missing",
+   "fix12a-fix12e slice reports/done refs not yet present on origin",
+   "final owner integration tree not yet pushed",
+   "single pin regeneration + fresh full verification evidence bundle pending on final owner head"
+  ]
+ },
+ "console_live_capture": "BLOCKED/PENDING (not verified by agent-8; matches a42 residual list)",
+ "owner_head_at_start": {
+  "branch": "origin/agent-20/fix12",
+  "sha": "c73d1677c4c6c4899ca7c4a5e1b8a4956802057c"
+ },
+ "owner_head_at_end": {
+  "branch": "origin/agent-20/fix12",
+  "sha": "40da1a69ff747ada78e5dd89283cf4ba66cf17f0",
+  "note": "owner head advanced while a42 candidate was being verified; owner40 built/tested separately as snapshot",
+  "build": {
+   "worktree": "C:\\dgps4-a8\\work\\a8_fix12_owner40",
+   "build_dir": "C:\\dgps4-a8\\work\\build_a8_owner40",
+   "result": "OK 669/669 targets"
+  },
+  "ctest": {
+   "command": "ctest --test-dir <build> -C Release --output-on-failure -j 8",
+   "rc": 8,
+   "passed": 198,
+   "failed": 6,
+   "total": 204,
+   "failed_tests": [
+    "gameplay.session_controller",
+    "dg_ps4_runtime_real_flow_tests",
+    "dg_ps4_runtime_engine_tests",
+    "dg_fix12_agent51_overkill_bridge_tests",
+    "dg_playthrough_tests",
+    "dg_playthrough_cli"
+   ],
+   "root_cause": "stale pins only: 576/32 vs actual 597/153/d4693f732f73531a; playthrough expects 748/746 records vs actual 769/767",
+   "evidence": "ctest_owner40_40da1a69.txt"
+  },
+  "p20_trace_on_owner40": {
+   "validate": "PASS records=748 bytes=102233 sha256=b4422c30... (old/owner pins)",
+   "check_golden": "PASS against old golden",
+   "evidence": [
+    "p20_validate_owner40.txt",
+    "p20_check_golden_owner40.txt"
+   ]
+  },
+  "reports_tasks_fix12_md_present": false,
+  "reports_tasks_fix12e_md_on_agent33_branch": true,
+  "slice_owner_branches_on_origin_observed": [
+   "agent-33/fix12e"
+  ],
+  "stale_test": {
+   "path": "tests/playthrough/test_playthrough.cpp",
+   "line_comment": 146,
+   "line_assert": 151,
+   "assert": "CHECK_EQ(counters->get_number(\"session_entries\", 0), 576.0)",
+   "actual": 597
+  },
+  "console_live_capture": "BLOCKED/PENDING"
+ }
+}
