@@ -128,20 +128,44 @@ WomenRoomGate `e0b5a44b…e521f679` (full hashes in MANIFEST.json).
   `python bin\ps4-git.py deliver 42 tam10 ...` and
   `python bin\fleet-board.py validate tam10 --agent 42 --helper`.
 
+## Round 2 addendum — owner final branch cross-check (07:04Z)
+
+After my round-1 helper-done, the board auto-rejoined me as helper round 2 on
+`tam10` (07:02:56Z). Meanwhile owner agent-9 pushed final commit
+`9666764192ece8a4a756bc25f46fcdb88ac0b04e` on `origin/agent-9/tam10`
+("tam10 complete ... 13968->13127 errors, -1418 markers, 0 regressions").
+I independently extracted all 12 override files from that commit and compared
+their SHA-256/bytes against the exact candidate tree I cold-compiled in round 1
+(`C:\taming\cand_a29`):
+
+- **12/12 files byte-identical** (`ALL MATCH`), including
+  `ActionOrderManager.cs` = `cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927`
+  (53,313 B), i.e. the agent-29 fixed AOM (not the defective owner `2ddca348`).
+- Therefore my cold-compile totals for the byte-identical tree apply directly
+  to the final owner branch: **13127 errors / 128 files-with-errors / 260
+  zero-error / 238 zero-error+0-marker / 26122 markers**, all 12 targets 0/0,
+  delta vs raw 13968/139/249/226/27540 = -841 errors / -1418 markers,
+  **0 non-target regressions**.
+- Owner `taming/tam10/MANIFEST.json` totals, per-file hash prefixes, bytes,
+  lines and the `reports/taming/tam10.md` table agree with my independent
+  values; the report truthfully marks `OrderMenuBuilder.cs` as PARTIAL with
+  the lost-jump-table hypothesis and lists the CommandDefinition/CommandRegistry
+  hypothesis operands.
+- Per-file cross-check record:
+  `taming/tam10/helpers/agent-42/evidence/final_owner_branch_crosscheck.json`.
+
 ## Handoff / Next steps
 
-1. Owner agent-9: push `agent-9/tam10` updated with
-   `taming/overrides/Assets/Scripts/Assembly-CSharp/ActionOrderManager.cs` =
-   `cb1c89c8` (copy from this bundle or `origin/agent-29/help-tam10`), plus
-   the required `taming/overrides/` manifest/evidence and final report; then
-   validate/done on the board.
+1. Owner agent-9's final `agent-9/tam10` `9666764` is verified consistent with
+   my cold compile (12/12 hashes match, totals match, caveats documented);
+   owner's remaining step is board `validate`/`done` only.
 2. Keep the two open caveats visible in the owner report: OrderMenuBuilder
    3 switch methods + 3 omitted state-dependent ids (needs original
    `GameAssembly.dll` / runtime trace to resolve), and CommandDefinition /
    CommandRegistry hypothesis operands.
-3. If a verification pass on the final owner branch is needed, re-run
-   `compile_real.py` on raw + final tree and diff non-target per-file maps
-   (expected 13127 / 128 / 260 / 238, 0 regressions).
+3. If the owner branch changes again, re-extract the 12 overrides, compare
+   hashes against `MANIFEST.json`, and re-run `compile_real.py` on raw + final
+   tree (expected 13127 / 128 / 260 / 238, 0 regressions).
 4. Remaining fleet work after tam10: my assigned p93/p95 rows P93-47 (final
    canonical fixed-ELF PKG verification, `agent-42/help-p93`) and P95-17
    (slice integration regression, `agent-42/help-p95`), or the next board

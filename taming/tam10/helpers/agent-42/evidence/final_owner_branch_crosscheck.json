@@ -1,0 +1,111 @@
+{
+ "schema": "tam10-final-owner-branch-crosscheck-v1",
+ "helper": "agent-42",
+ "owner": "agent-9",
+ "owner_branch": "origin/agent-9/tam10",
+ "owner_commit": "9666764192ece8a4a756bc25f46fcdb88ac0b04e",
+ "crosschecked_at_utc": "2027-01-01T07:04:34Z",
+ "agent42_verified_candidate": "C:/taming/cand_a29 (raw pass5 combined + 11 owner overrides + agent-29 fixed ActionOrderManager cb1c89c8)",
+ "all_12_files_byte_identical": true,
+ "compile_totals_from_agent42_cold_compile_of_identical_tree": {
+  "errors": 13127,
+  "files_with_errors": 128,
+  "files_zero_error": 260,
+  "files_zero_error_zero_markers": 238,
+  "marker_total": 26122
+ },
+ "raw_pass5_totals": {
+  "errors": 13968,
+  "files_with_errors": 139,
+  "files_zero_error": 249,
+  "files_zero_error_zero_markers": 226,
+  "marker_total": 27540
+ },
+ "regressions_non_target_files": 0,
+ "files": [
+  {
+   "file": "ActionOrderManager.cs",
+   "sha256_owner_final": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+   "sha256_agent42_verified_candidate": "cb1c89c8a806ff032c9d5894ab3dc5176a73e60a26a1826a14badef36e68b927",
+   "bytes": 53313,
+   "match": true
+  },
+  {
+   "file": "ArinIdleTalk.cs",
+   "sha256_owner_final": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+   "sha256_agent42_verified_candidate": "58f436108b1da5d4ab1e30f1b39412bd12eda573236ac84bec997d57a7f2fdac",
+   "bytes": 2571,
+   "match": true
+  },
+  {
+   "file": "ConfirmWindowManager.cs",
+   "sha256_owner_final": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+   "sha256_agent42_verified_candidate": "f39924794b3639a92ba62af6bfced442954537ca3b2929320bfd5886e27c8cb2",
+   "bytes": 4872,
+   "match": true
+  },
+  {
+   "file": "CharacterInteractionMenu.cs",
+   "sha256_owner_final": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+   "sha256_agent42_verified_candidate": "6a96e335a4f6dddcbfc27d97a6cb430e80b43659c7d77787ece5d490aefe4923",
+   "bytes": 12098,
+   "match": true
+  },
+  {
+   "file": "MTimingBar.cs",
+   "sha256_owner_final": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+   "sha256_agent42_verified_candidate": "f4e205db0a1f5a1dabe0d801766e426c074850f8e212a2976a45b342aad4a271",
+   "bytes": 11032,
+   "match": true
+  },
+  {
+   "file": "Reception/Utils/DanaVoiceManager.cs",
+   "sha256_owner_final": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+   "sha256_agent42_verified_candidate": "a3140ac96d505f613d1789839a0dc323e6eaca216add9b2970c33e979fd5bf9e",
+   "bytes": 3767,
+   "match": true
+  },
+  {
+   "file": "Reception/Controllers/CommandRegistry.cs",
+   "sha256_owner_final": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+   "sha256_agent42_verified_candidate": "804f4aa56414c269a08e8ed3c49cf68ae3e679cf522c82672d7fbec0e2e99361",
+   "bytes": 10365,
+   "match": true
+  },
+  {
+   "file": "Reception/Controllers/DanaController.cs",
+   "sha256_owner_final": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+   "sha256_agent42_verified_candidate": "81e47c5b500000e7e3b0cf9817e3b39da8980b4e4e4ea319cf89a0b776c1a23f",
+   "bytes": 25651,
+   "match": true
+  },
+  {
+   "file": "Reception/Controllers/OrderMenuBuilder.cs",
+   "sha256_owner_final": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+   "sha256_agent42_verified_candidate": "2572bfc866ad56f0326a6520574fb329eda11cbcba84e4a8ab994788d2ca4aa9",
+   "bytes": 9524,
+   "match": true
+  },
+  {
+   "file": "Reception/Data/CommandDefinition.cs",
+   "sha256_owner_final": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+   "sha256_agent42_verified_candidate": "c54af5b70d3e6ed01f9bfc78f792dd80a909a56126e49bd49e477f126072ef40",
+   "bytes": 796,
+   "match": true
+  },
+  {
+   "file": "Reception/UI/CommandBox.cs",
+   "sha256_owner_final": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+   "sha256_agent42_verified_candidate": "f62e95c3726d8e257cc635ff4f42fd7a236fa59986b92a4f521e51e31631d98c",
+   "bytes": 19701,
+   "match": true
+  },
+  {
+   "file": "LockerMiniGame/WomenRoomGate.cs",
+   "sha256_owner_final": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+   "sha256_agent42_verified_candidate": "e0b5a44b69623fb4553d487f70a0e04dff8d01b30568b0e3875b8e07e521f679",
+   "bytes": 16878,
+   "match": true
+  }
+ ]
+}
