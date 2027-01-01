@@ -1,0 +1,13 @@
+host_ucrtbase__finite: {'1.5': 1, '+0.0': 1, '-0.0': 1, '-2.0': 1, '+inf': 0, '-inf': 0, 'nan': 0}
+iat_slot_stub 0x51000100
+callsite_bytes_before ff15b3a9ae01 match True
+mult=+inf             hook_arg=['inf'] exe=37 port=37 MATCH
+mult=-inf             hook_arg=['-inf'] exe=37 port=37 MATCH
+mult=nan              hook_arg=['nan'] exe=37 port=37 MATCH
+mult=-0.0             hook_arg=['-0.0'] exe=0 port=0 MATCH
+mult=-2.0             hook_arg=['-2.0'] exe=37 port=37 MATCH
+mult=0.0              hook_arg=['0.0'] exe=0 port=0 MATCH
+mult=1.5              hook_arg=['1.5'] exe=55 port=55 MATCH
+mult=3.0e38(f32->inf) hook_arg=['3.0000000054977558e+38'] exe=2147483647 port=2147483647 MATCH
+callsite_bytes_after  ff15b3a9ae01 match True
+control_always_finite_hook_on_+inf => 2147483647 (matches fa616d3c 2147483647 regression)

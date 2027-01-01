@@ -1,0 +1,107 @@
+exe_sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082
+exe_size 151393064
+image_base 0x140000000
+=== M1 GetEffectiveTotalXP @ 0x144e07f00
+bytes@ 0x144e07f00 48895c24084889742410574883ec300f
+--- disasm 0x144e07f00 bytes=48895c24084889742410574883ec300f29742420488bf90fb6dae8618767ff33f68bd384c00f45d680fa017512488b87d00200004885c074064883c040eb05e87ce2fdff8b9f5002000085dbf30f1070440f5ac60f48deff15b3a9ae0185c074080f57c00f2ff07308f30f1035c7e3b1
+  0x144e07f00: mov qword ptr [rsp + 8], rbx
+  0x144e07f05: mov qword ptr [rsp + 0x10], rsi
+  0x144e07f0a: push rdi
+  0x144e07f0b: sub rsp, 0x30
+  0x144e07f0f: movaps xmmword ptr [rsp + 0x20], xmm6
+  0x144e07f14: mov rdi, rcx
+  0x144e07f17: movzx ebx, dl
+  0x144e07f1a: call 0x144480680
+  0x144e07f1f: xor esi, esi
+  0x144e07f21: mov edx, ebx
+  0x144e07f23: test al, al
+  0x144e07f25: cmovne edx, esi
+  0x144e07f28: cmp dl, 1
+  0x144e07f2b: jne 0x144e07f3f
+  0x144e07f2d: mov rax, qword ptr [rdi + 0x2d0]
+  0x144e07f34: test rax, rax
+  0x144e07f37: je 0x144e07f3f
+  0x144e07f39: add rax, 0x40
+  0x144e07f3d: jmp 0x144e07f44
+  0x144e07f3f: call 0x144de61c0
+  0x144e07f44: mov ebx, dword ptr [rdi + 0x250]
+  0x144e07f4a: test ebx, ebx
+  0x144e07f4c: movss xmm6, dword ptr [rax + 0x44]
+  0x144e07f51: cvtps2pd xmm0, xmm6
+  0x144e07f54: cmovs ebx, esi
+  0x144e07f57: call qword ptr [rip + 0x1aea9b3]
+  0x144e07f5d: test eax, eax
+  0x144e07f5f: je 0x144e07f69
+  0x144e07f61: xorps xmm0, xmm0
+  0x144e07f64: comiss xmm6, xmm0
+  0x144e07f67: jae 0x144e07f71
+=== M5 SetCoin/AddSaveStat @ 0x144e12810
+bytes@ 0x144e12810 41b001e908000000cccccccccccccccc
+--- disasm 0x144e12810 bytes=41b001e908000000cccccccccccccccc48895c2420565741564883ec20488b81d0020000450fb6f0488bd94885c07408
+  0x144e12810: mov r8b, 1
+  0x144e12813: jmp 0x144e12820
+  0x144e12818: int3 
+  0x144e12819: int3 
+  0x144e1281a: int3 
+  0x144e1281b: int3 
+  0x144e1281c: int3 
+  0x144e1281d: int3 
+  0x144e1281e: int3 
+  0x144e1281f: int3 
+  0x144e12820: mov qword ptr [rsp + 0x20], rbx
+  0x144e12825: push rsi
+  0x144e12826: push rdi
+  0x144e12827: push r14
+  0x144e12829: sub rsp, 0x20
+  0x144e1282d: mov rax, qword ptr [rcx + 0x2d0]
+  0x144e12834: movzx r14d, r8b
+  0x144e12838: mov rbx, rcx
+  0x144e1283b: test rax, rax
+  0x144e1283e: je 0x144e12848
+=== M5 COIN_ZERO @ 0x144e128b0
+bytes@ 0x144e128b0 2685ff7522488d151ca3b202488d4c24
+--- disasm 0x144e128b0 bytes=2685ff7522488d151ca3b202488d4c2440e85a1e4ffc41b801000000488bcd488b10e80975fcff4584f674253bfe7e21
+  0x144e128b0: test edi, edi
+  0x144e128b3: jne 0x144e128d7
+  0x144e128b5: lea rdx, [rip + 0x2b2a31c]
+  0x144e128bc: lea rcx, [rsp + 0x40]
+  0x144e128c1: call 0x141304720
+  0x144e128c6: mov r8d, 1
+  0x144e128cc: mov rcx, rbp
+  0x144e128cf: mov rdx, qword ptr [rax]
+  0x144e128d2: call 0x144dd9de0
+  0x144e128d7: test r14b, r14b
+  0x144e128da: je 0x144e12901
+  0x144e128dc: cmp edi, esi
+  0x144e128de: jle 0x144e12901
+=== M6 is_special @ 0x144dece90
+bytes@ 0x144dece90 55d44c895de044895de84d3bf40f8402
+--- disasm 0x144dece90 bytes=55d44c895de044895de84d3bf40f8402010000498b364885f60f84d70000008b464c41014500807e4800740341ff078b7e4c3bca74374d85c9488d55d8418d4bff490f45d14823cf8b048a83f8ff741d
+  0x144dece90: push rbp
+=== ShippingDemoFlag @ 0x144480680
+bytes@ 0x144480680 32c0c3cccccccccccccccccccccccccc
+--- disasm 0x144480680 bytes=32c0c3cccccccccccccccccccccccccc
+  0x144480680: xor al, al
+  0x144480682: ret 
+  0x144480683: int3 
+  0x144480684: int3 
+  0x144480685: int3 
+  0x144480686: int3 
+  0x144480687: int3 
+  0x144480688: int3 
+  0x144480689: int3 
+  0x14448068a: int3 
+  0x14448068b: int3 
+  0x14448068c: int3 
+  0x14448068d: int3 
+  0x14448068e: int3 
+  0x14448068f: int3 
+=== IAT 0x1468F2910: api-ms-win-crt-math-l1-1-0.dll!_finite
+IAT slot bytes: 14b3620800000000
+fallback 1.0f @0x146926338: 0000803f
+CHECK 0x144e07f57 want=ff15b3a9ae01 got=ff15b3a9ae01 OK  call [rip+0x1aea9b3] -> 0x1468f2910
+CHECK 0x144e128c6 want=41b801000000 got=41b801000000 OK  mov r8d,1
+CHECK 0x144e12810 want=None got=None OK  wrapper
+CHECK 0x144deceb6 want=807e48007403 got=807e48007403 OK  cmp byte ptr [rsi+0x48],0; je +3
+CHECK 0x144480680 want=32c0c3 got=32c0c3 OK  xor al,al; ret
+computed_call_target 0x1468f2910 api-ms-win-crt-math-l1-1-0.dll!_finite

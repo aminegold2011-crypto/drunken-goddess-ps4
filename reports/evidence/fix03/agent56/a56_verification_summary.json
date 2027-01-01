@@ -1,0 +1,168 @@
+{
+ "agent": "agent-56",
+ "role": "fix03 helper: independent re-verification on own RDP (fresh RDP, fresh original cache, fresh out-of-tree C++ build)",
+ "verified_owner_heads": [
+  {
+   "commit": "8a4bf1317a0d870c5e085b37bda5af19b97a8685",
+   "note": "first verified head; all scoring code/vectors/pins/tests"
+  },
+  {
+   "commit": "0aafad13055789a4ca2dc5d5458b7ad8a1e9d207",
+   "tree": "8aa420228325462dc7f46cd4884a7d66cfa86cac",
+   "note": "latest owner head; delta vs 8a4bf131 is only reports/evidence/fix03/par03_probe43_fix03b.py (repo-relative CAND) and reports/tasks/fix03.md; 197/197 re-run confirmed on this head"
+  }
+ ],
+ "original_exe": {
+  "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+  "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "size": 151393064,
+  "image_base": "0x140000000"
+ },
+ "exe_anchor_checks": {
+  "0x144e07f57": {
+   "bytes": "ff15b3a9ae01",
+   "meaning": "call qword ptr [rip+0x1aea9b3] -> 0x1468f2910",
+   "resolved_iat": "api-ms-win-crt-math-l1-1-0.dll!_finite",
+   "fallback_1.0f_at_0x146926338": "0000803f"
+  },
+  "0x144e128c6": {
+   "bytes": "41b801000000",
+   "meaning": "mov r8d,1 (COIN_ZERO AddSaveStat value)"
+  },
+  "0x144e12810": {
+   "bytes": "41b001e908000000",
+   "meaning": "mov r8b,1; jmp 0x144e12820 (SetCoin wrapper / helper)"
+  },
+  "0x144deceb6": {
+   "bytes": "807e48007403",
+   "meaning": "cmp byte ptr [rsi+0x48],0; je +3 (is_special low byte)"
+  },
+  "0x144480680": {
+   "bytes": "32c0c3",
+   "meaning": "xor al,al; ret (ShippingDemoFlag constant 0)"
+  },
+  "status": "5/5 byte checks PASS; 1 IAT import resolved"
+ },
+ "host_crt_finite": {
+  "ucrtbase!_finite": {
+   "1.5": 1,
+   "0.0": 1,
+   "-0.0": 1,
+   "-2.0": 1,
+   "+inf": 0,
+   "-inf": 0,
+   "nan": 0
+  }
+ },
+ "direct_finite_probe": {
+  "callsite_bytes_unchanged": true,
+  "hook_invocations_per_call": 1,
+  "exe_vs_port": {
+   "+inf": "37/37",
+   "-inf": "37/37",
+   "nan": "37/37",
+   "-0.0": "0/0",
+   "-2.0": "37/37",
+   "0.0": "0/0",
+   "1.5": "55/55",
+   "3.0e38(f32 finite, >INT_MAX)": "2147483647/2147483647"
+  },
+  "control_always_finite_hook_on_+inf": 2147483647,
+  "control_matches_fa616d3c_regression": true
+ },
+ "adapted_197_case_probe": {
+  "head": "0aafad13055789a4ca2dc5d5458b7ad8a1e9d207",
+  "summary": {
+   "MATCH": 197
+  },
+  "total": 197,
+  "lf_normalized_sha256": "3c13b38ce56a3ba279166fe640acd5a9fa029b1602262213a5ad3ff9d2d96b3e",
+  "matches_owner_archive_byte_for_byte_lf": true,
+  "per_case_results_identical_to_owner": true,
+  "raw_windows_crlf_regeneration_sha256": "a8eeb7218d8fb1e1ce5743f2241efcad20e515dcd37ccabd729316a040b62fc4",
+  "portability": "ran in own worktree with C:\\dgps4-a37 junction removed; repo-relative CAND resolved",
+  "baseline_fa616d3c_negative_control": {
+   "summary": {
+    "MATCH": 186,
+    "MISMATCH": 11
+   },
+   "total": 197,
+   "mismatch_groups": {
+    "effective_total_xp +inf": 3,
+    "get_difficulty_preview +inf": 1,
+    "add_battle_xp +inf": 1,
+    "add_coin_helper COIN_ZERO": 3,
+    "set_coin_wrapper COIN_ZERO": 2,
+    "calc_drink_deck_bonus is_special=256": 1
+   }
+  }
+ },
+ "owner_201_case_probe": {
+  "total": 201,
+  "match": 200,
+  "mismatch": 0,
+  "other": 1,
+  "other_case": "MODEL_ONLY_PARAM get_difficulty demo_build_model_only",
+  "lf_normalized_sha256": "f3228698c0f79969c1f07111a002ae70ea7ea2a5b5d206d4b917dd5a42a14125",
+  "identical_to_owner_archive": true
+ },
+ "extra_m5_m6_probe": {
+  "total": 6,
+  "match": 6,
+  "mismatch": 0,
+  "lf_normalized_sha256": "1b5207ead82fece5129f26355ae609890540af3be6f6c6a2229898736c872de7",
+  "identical_to_owner_archive": true
+ },
+ "python_validators": {
+  "p07_validate_exe": {
+   "rc": 0,
+   "output_sha256": "a706cc531f56a91711c11d6ebcde527ba67fe5d03f9c7ca1868ff4fd737a0ecc",
+   "identical_to_owner_output": true,
+   "lines": [
+    "[data] hashes 5/5 PASS",
+    "[vectors] 476/476 PASS units=30",
+    "[dossier] items 30/30 resolved=18 partial=12 blocked=0 referenced_vectors=476 PASS",
+    "[constants] 111/111 PASS",
+    "[exe] sha256/size + image_base + fingerprints 88/88 + data_checks 14/14 PASS",
+    "OVERALL PASS"
+   ]
+  },
+  "gen_scoring_recovered_data_check": "src/gameplay/scoring_recovered_data.inc sha256=0d4a4b27d60802e9272001d485b19eb97d1f7efe33b2d35fc44861616e91f20c",
+  "scoring_conformance_audit_corpus": "vectors=476 unique_ids=476 runners=61 units=30; canonical_sha256=20fbaaa6d9215702d7150c9e5d1d5e0ddfd13c3acf925c7cb0b1c0e94c0033ec; model_sha256=6cd56642...; PASS",
+  "result_ui_static_audit": "total: 366 checks, 0 failed",
+  "result_ui_oracle_check": "crosschecked 109 p07 vectors (differences=0, known=0, unexpected=0); OK"
+ },
+ "pytest": {
+  "focused": "44 passed, 1 skipped, 39 subtests passed (test_p16_agent57_cleanroom_audit.py, test_p16_agent45_signed_number.py, test_p16_agent4_result_ui_audit.py)",
+  "literal_audit_3_failures_pre_existing": "tests/gameplay/test_p16_agent52_generated_data_literals.py asserts files=6 but a520f1f1/fa616d3c/8a4bf131 all have 7 src/gameplay/*_data.inc; not introduced by fix03"
+ },
+ "cpp": {
+  "toolchain": "g++ (MinGW-w64) 15.2.0, CMake 4.5.0, Ninja 1.13.2",
+  "configure": "cmake -S <worktree> -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DDG_BUILD_TESTS=ON",
+  "build": "658 steps, rc0 (ninja no work to do on re-run)",
+  "ctest": "100% tests passed out of 198 (26.05 s), 0 failed",
+  "direct_targets": {
+   "dg_scoring_recovered_tests": "476/476 matched (0 failed); Overkill NaN/SSE 19/19 passed",
+   "dg_scoring_tests": "17/17 tests passed, 0 failed checks",
+   "dg_p16_agent47_scoring_facade_tests": "8/8 tests passed, 0 failed checks",
+   "dg_scoring_ui_recovered_tests": "2/2 tests passed; 96/476 slice matched (deck=15; 380 out-of-slice)",
+   "dg_scoring_ui_p16_agent7_crosscheck": "2/2 tests passed; 121/121 handled vectors matched"
+  },
+  "cpp_probe_fix03": {
+   "output_sha256_lf": "3d9de655a5e7a7d8c99f3aaf8a4b64cbb7ebd4cc88dc4f3f600dbdcfdcde01ec",
+   "identical_to_owner_output": true,
+   "highlights": "M1_inf_37=37 M1_inf_0=0 M1_inf_neg5=0 M1_nan_37=37 M1_neginf_37=37 M1_negzero_37=0; M3_posinf_hard total=47 eff=47 level=2; M5 COIN_ZERO value 1; M6 0/1/256/257/512/-1/65537 -> 0/1/0/1/0/1/1"
+  },
+  "conformance_harness_extra": "p07_476: 476/476 exact; extra: 72/72 exact; [result] PASS"
+ },
+ "verified_pins": {
+  "count": 15,
+  "note": "14/15 pins matched as read; the only mismatch was the probe results JSON in my worktree after my own CRLF regeneration; the committed git blob LF sha matches owner pin 3c13b38c... exactly (verified via git show HEAD:...)"
+ },
+ "informational_findings": [
+  "Archived adapted probe hard-coded CAND=C:\\dgps4-a37\\repo at 8a4bf131; owner fixed in 0aafad13 with WORK.parents[2]. I verified 0aafad13 runs without the junction.",
+  "Running par03_probe43_fix03b.py on Windows writes CRLF JSON, so the raw file hash differs from the LF-normalized committed/declared sha (3c13b38c...); LF-normalized regeneration is byte-identical.",
+  "add_coin_helper no-op early-out return register: exe leaves EAX=min(cap,edx) (e.g. -5 for old=0, target -5) while port returns 0. State/events identical. Owner disclosed. Disasm of 7 callers of 0x144e12810 shows none consumes EAX except AddCoin/SetCoin thunks which pass it through; non-early-out path leaves EAX as last-call garbage, so it is not a defined game-visible return value. Non-blocking.",
+  "Pre-existing pytest failures in test_p16_agent52_generated_data_literals.py (3) are due to 7 *_data.inc files vs assert 6 on base a520f1f1; fix referenced on fix07 (86b62eb6) but not duplicated in fix03."
+ ]
+}

@@ -1,0 +1,104 @@
+=== xrefs to AddCoin 0x144d1b310: 0
+=== xrefs to SetCoin 0x144d28010: 0
+=== xrefs to helper_wrapper 0x144e12810: 7
+  call site 0x144d1b3a2
+    0x144d1b3a2: call 0x144e12810
+    0x144d1b3a7: mov rbx, qword ptr [rsp + 0x38]
+    0x144d1b3ac: mov rsi, qword ptr [rsp + 0x40]
+    0x144d1b3b1: add rsp, 0x20
+    0x144d1b3b5: pop rdi
+    0x144d1b3b6: ret 
+    0x144d1b3b7: int3 
+    0x144d1b3b8: int3 
+    0x144d1b3b9: int3 
+    0x144d1b3ba: int3 
+    0x144d1b3bb: int3 
+    0x144d1b3bc: int3 
+    0x144d1b3bd: int3 
+    0x144d1b3be: int3 
+    0x144d1b3bf: int3 
+    0x144d1b3c0: mov qword ptr [rsp + 8], rbx
+    0x144d1b3c5: mov qword ptr [rsp + 0x18], rsi
+  call site 0x144d2807e
+    0x144d2807e: call 0x144e12810
+    0x144d28083: mov rbx, qword ptr [rsp + 0x30]
+    0x144d28088: mov rsi, qword ptr [rsp + 0x40]
+    0x144d2808d: add rsp, 0x20
+    0x144d28091: pop rdi
+    0x144d28092: ret 
+    0x144d28093: int3 
+    0x144d28094: int3 
+    0x144d28095: int3 
+    0x144d28096: int3 
+    0x144d28097: int3 
+    0x144d28098: int3 
+    0x144d28099: int3 
+    0x144d2809a: int3 
+    0x144d2809b: int3 
+    0x144d2809c: int3 
+    0x144d2809d: int3 
+    0x144d2809e: int3 
+  call site 0x144d7252d
+    0x144d7252d: call 0x144e12810
+    0x144d72532: xor al, al
+    0x144d72534: add rsp, 0x20
+    0x144d72538: pop rbx
+    0x144d72539: ret 
+    0x144d7253a: int3 
+    0x144d7253b: int3 
+    0x144d7253c: int3 
+    0x144d7253d: int3 
+    0x144d7253e: int3 
+    0x144d7253f: int3 
+    0x144d72540: push rbx
+    0x144d72542: sub rsp, 0x20
+    0x144d72546: mov rbx, rcx
+    0x144d72549: call 0x144d56330
+    0x144d7254e: lea rax, [rip + 0x2aecd33]
+  call site 0x144dcc7ef
+    0x144dcc7ef: call 0x144e12810
+    0x144dcc7f4: mov rcx, rbx
+    0x144dcc7f7: add rsp, 0x20
+    0x144dcc7fb: pop rbx
+    0x144dcc7fc: jmp 0x144d19300
+    0x144dcc801: int3 
+    0x144dcc802: int3 
+    0x144dcc803: int3 
+    0x144dcc804: int3 
+    0x144dcc805: int3 
+    0x144dcc806: int3 
+    0x144dcc807: int3 
+    0x144dcc808: int3 
+    0x144dcc809: int3 
+    0x144dcc80a: int3 
+    0x144dcc80b: int3 
+    0x144dcc80c: int3 
+    0x144dcc80d: int3 
+    0x144dcc80e: int3 
+    0x144dcc80f: int3 
+  call site 0x144df3360
+    0x144df3360: call 0x144e12810
+    0x144df3365: inc dword ptr [rbx + 0x678]
+    0x144df336b: lea r9, [rsp + 0x58]
+    0x144df3370: cmp qword ptr [rbx + 0x688], 0
+    0x144df3378: lea r8, [rsp + 0x50]
+    0x144df337d: lea rdx, [rsp + 0x60]
+  call site 0x144df3556
+    0x144df3556: call 0x144e12810
+    0x144df355b: cmp byte ptr [rdi + 0x4a0], 0
+    0x144df3562: je 0x144df3582
+    0x144df3564: mov rax, qword ptr [rdi + 0x4b0]
+    0x144df356b: test rax, rax
+    0x144df356e: je 0x144df3582
+    0x144df3570: cmp dword ptr [rax + 0x34], r15d
+    0x144df3574: jne 0x144df3582
+    0x144df3576: sub ebx, dword ptr [rbp + 0x238]
+  call site 0x144e2958a
+    0x144e2958a: call 0x144e12810
+    0x144e2958f: mov rax, qword ptr [rbp + 0x88]
+    0x144e29596: mov ecx, dword ptr [r15 + 0x80]
+    0x144e2959d: mov r8, rax
+    0x144e295a0: shr r8, 0x20
+    0x144e295a4: add r8d, eax
+    0x144e295a7: mov r11d, r8d
+    0x144e295aa: mov edx, r8d
