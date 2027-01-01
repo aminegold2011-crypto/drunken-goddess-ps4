@@ -1,0 +1,43 @@
+{
+  "exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "bytes": 151393064
+  },
+  "owner_branch": "agent-22/fix12c",
+  "owner_head": "04cb1fcfb038bd3a04a8756617349542908fcdfe",
+  "traces": {
+    "r15_full_round_trace.txt": [
+      37533,
+      "c009aa85752418c7c8854ecd2d9c2d5b400b57ae0952af46edef0dcdd255f606"
+    ],
+    "p20_full_playthrough.trace.jsonl": [
+      106311,
+      "f1d10cbae8fd421ed3849d76ebfe03b516045779e7d93b83eb03799a61adbe12"
+    ],
+    "p20_trace_golden.json": [
+      2624,
+      "734a32b10917646555c58264f38dff470428b826bfcc93d9fa1b2fc94f206437"
+    ]
+  },
+  "agent10_probe_outputs": {
+    "retry_open_level_options_probe.json": [
+      27748,
+      "794663db94a7ab6a0b3a5862add1adfb577623c69a54d86aee0e3594376bbabb"
+    ],
+    "retry_writers_probe.json": [
+      79921,
+      "0f55aab7ef85077eee2a2ad38cefa45990c81353c64adf698bd6a64aa98f34ff"
+    ],
+    "p20_agent21_reference_flow_evidence.json": [
+      7960,
+      "679651d61a2b2e7019c15dd592dba9c1ff83e4363c5986249075d5181eb68fdb"
+    ]
+  },
+  "fixed_ledger": {
+    "f6_witness_ledger.json": [
+      64936,
+      "9c3321ac31a6f9ce97b04853eb3bd500c7fb55308cf561b9bd1d8f22b78ac411"
+    ]
+  }
+}

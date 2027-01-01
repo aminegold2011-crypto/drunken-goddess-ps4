@@ -646,8 +646,14 @@ def main() -> int:
         for p in problems:
             print("PROBLEM:", p)
         return 1
-    print(f"wrote: {out_path.relative_to(repo).as_posix()}")
-    print(f"wrote: {out_text.relative_to(repo).as_posix()}")
+    def display_path(path: Path) -> str:
+        try:
+            return path.relative_to(repo).as_posix()
+        except ValueError:
+            return str(path)
+
+    print(f"wrote: {display_path(out_path)}")
+    print(f"wrote: {display_path(out_text)}")
     return 0
 
 
