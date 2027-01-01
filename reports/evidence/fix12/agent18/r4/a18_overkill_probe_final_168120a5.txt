@@ -1,0 +1,32 @@
+BUSTBOTH outcome=BustBoth player=17/14 fam=17/6 excess=0 score=34 delta=68 coin=75 player_busted=1
+TRACE t=1 overkill|Cheer|player=17/14 fam=17/6 excess=11 margin=10 overkill=false alcohol_score=34
+TRACE t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+TRACE t=1 victory_coin|BustBoth|base=68 coins=68 resolved=true unresolved=
+TRACE t=1 add_coin|BustBoth|amount=68 coin=7->75
+PASS BustBoth outcome
+PASS BustBoth last_player_busted
+PASS BustBoth overkill_excess==0 (original: no overkill for busted player)
+PASS BustBoth battle_alcohol_score==34
+PASS BustBoth victory_coin base=68 coins=68 (no +5*11 overkill bonus)
+PASS BustBoth last_coin_delta==68
+PASS BustBoth progress coin 7->75
+BUSTBARTENDER outcome=BustBartender player=1/14 fam=17/6 excess=11 score=18 delta=91 coin=98 player_busted=0
+PASS BustBartender outcome
+PASS BustBartender player not busted
+PASS BustBartender overkill_excess==11
+PASS BustBartender victory_coin base=91 coins=91 (2*18 + 5*11)
+PASS BustBartender last_coin_delta==91
+PASS BustBartender progress coin 7->98
+RECMODEL score=30 excess=12 b0x120=0: overkill=1 reward=120 base=120
+RECMODEL score=30 excess=12 b0x120=1: overkill=0 reward=60 base=60
+PASS recovered model b0x120=0 overkill=true reward=120
+PASS recovered model b0x120=1 overkill=false reward=60
+evaluate_overkill(22,10) safe=1 busted=0 excess=12 margin=10
+PASS evaluate_overkill(22,10, safe) -> true
+PASS evaluate_overkill(22,10, busted) -> false
+facade victory_coin(30,excess 12) safe=120 busted=60
+PASS facade victory_coin safe == 120
+PASS facade victory_coin busted == 60
+PASS bridge apply_fam_overkill(22,10,busted) -> false
+PASS bridge apply_fam_overkill(22,10,safe) -> true
+a18_overkill_busted_probe: 21 passed, 0 failed (total 21)

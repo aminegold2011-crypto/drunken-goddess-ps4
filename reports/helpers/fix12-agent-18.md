@@ -1,5 +1,145 @@
 # fix12 - F5 GameOver enter / WB_GameOver lifecycle (agent-18 helper)
 
+## Round 4 - independent verification of owner final head, IsFamOverkill player-busted (+0x120) defect/fix, P95-04 blocker trace (af2ddd78 -> 9480e9de/1dda000e -> delivered e4803e4d / source 168120a5)
+
+### Round 4 Summary
+
+Independent round-4 verification on a fresh RDP (`C:\dgps4-a18`, MinGW g++ 14.2.0,
+CMake/Ninja, Python 3.12.10, capstone 5.0.7/pefile, 4 cores `-j 4`). Original exe
+`C:\dgps4-cache\original\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe`
+is 151,393,064 B sha256 `9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082`.
+
+1. **Baseline `af2ddd78` (source `5cb71c28`)**: fresh Release build OK, ctest
+   205/205, session 69/69, all owner pins reproduce byte-exact (r15 seed 20261229
+   `598/153/84d8b725fc947348` 37,580 B sha256 `4417b1ab...`; seed 12345
+   `e8295db5d337a882` sha256 `d59f5e2c...`; p20 770/768/106,429 B sha256
+   `a079ce1b...` final_tick 2795 deterministic; pin audit PASS 40/0; par03
+   boundary 171/171 + 7/7; par03 independent exe audit 216/216; AV cue table
+   `5c38fa85...` 25,213 B; parity unittests 407 OK skipped=4; a49 exe audit
+   22/22). **Not rubber-stamped**: found a real product defect (below) plus a
+   stale helper tool (a28 audit 44/45).
+2. **Confirming original-exe evidence (re-derived bytes, own script)**: original
+   `IsFamOverkill 0x144df26b0` reads the live player DrinkerStatus
+   `[rdi+0xb0] -> [rcx+0x340] -> cmp byte ptr [rdx+0x120],0` at
+   `0x144df273c`/`0x144df2763`; a busted player (`+0x120 != 0`) returns false.
+   `CalcVictoryCoinReward 0x144ded2b0` calls it at `0x144ded350` and skips the
+   `+OverkillCoinPerAlcohol(+0xf0, default 5) * excess` term at
+   `0x144ded3a1` when false. Port `af2ddd78` hardcoded
+   `status_obj["byte_0x120"]=0` in `src/gameplay/scoring.cpp:1887,2152` and had
+   no `player_busted` input; `main_game_session.cpp:2203` evaluated overkill
+   **before** computing `player_busted` at `:2242`, so `BustBoth` paid
+   `2*34 + 5*11 = 123` coins instead of `2*34 = 68` and `ShowOverkillBonus`
+   fired for a busted player.
+3. **Candidate fixes verified**: `9480e9de` (a21) built clean, ctest 205/205,
+   session 70/70, pins identical, own probe 21/21, all traces/p20/ref-flow
+   identical; static `a16` audit 38/40 (the 2 fails are a16's own test-name
+   literals, all product checks PASS). a16 `1dda000e` static audit 40/40 (not
+   built independently by this helper).
+4. **Delivered final tree**: while verifying, owner pushed `e4803e4d`
+   (`origin/agent-20/fix12`, `done/fix12` = `069b645b`) with source tree
+   `168120a5` integrating all helper fixes (a16 overkill gate, a14 persist/int32,
+   a6 a28 tool, a2 endings delta, a49 retry reset, a28 pin registry, a37 growth
+   widget wiring, a21/a31 evidence). Re-verified source `168120a5` from a fresh
+   build: **build OK, ctest 206/206, session 71/71, pins 54/54 (0 stale, 3
+   artifacts OK), r15/p20/reference-flow pins byte-identical, par03 boundary
+   171/171 + 7/7, par03 independent exe audit 216/216, a16 audit 40/40, a28
+   audit 45/45, own overkill probe 21/21** (BustBoth now 68/coin 7->75, control
+   BustBartender still 91). No new defect found on `168120a5`.
+5. **P95-04 (included row)**: traced the p95 open blockers against `af2ddd78`
+   and `168120a5` with real commands: no CONFLICT/INCOMPLETE register statuses;
+   the gameplay index pin is clean, but p34 evidence source pin, story
+   `compile_story.py --check`, `reconcile_release_gaps_agent11.py --check`,
+   p89 BOM, missing root `RELEASE_NOTES.md`, and repo movie-manifest drift remain
+   OPEN evidence/doc gaps on the delivered tree; PS4 hardware 0/12 remains
+   BLOCKED.
+
+### Round 4 Findings
+
+| id | finding | evidence |
+| --- | --- | --- |
+| R4-F1 | **IsFamOverkill player-busted mismatch on `af2ddd78`** (confirmed defect; fixed in `168120a5`) | `overkill_exe_anchors.json`/`.txt`; `a18_overkill_probe_baseline_af2ddd78.txt` (BustBoth `player=17/14 fam=17/6 excess=11 overkill=true base=123 coins=123 coin=7->130`, 11 pass/6 fail); `a18_overkill_probe_fix21_9480e9de.txt` and `a18_overkill_probe_final_168120a5.txt` (21/21: `overkill=false base=68 coins=68 coin=7->75`, control BustBartender 91) |
+| R4-F2 | Stale a28 abort-callback audit on `af2ddd78`/`9480e9de`: 44/45, FAIL `gameover_callbacks_shared_completion` because it expected 5 args while fix12b F5 merged 6-arg `run_script("CS_Battle_GameOver", true, on_done, ScriptRunArgs{}, on_done, on_done)`; fixed in final tree (45/45, `on_failed=on_done`) | `a28_abort_callback_audit_baseline.txt`, `..._fix21.txt`, `..._final.txt` |
+| R4-F3 | `af2ddd78` baseline audit failures (`a16` 26/40) confirm the product API/vector/bridge checks missing; on `168120a5` the a16 tool passes 40/40, and engine/src anchors present (`scoring.h:361,910`; `scoring.cpp:1890-1891,2157-2158`; `main_game_session.cpp:2225-2227,2250,2573,4011`; `runtime_engine.cpp:780`; `scoring_ui.cpp:628,643`) | `a16_overkill_audit_baseline_af2ddd78.txt`, `a16_overkill_audit_a21_9480e9de.json`, `a16_overkill_audit_a16_1dda000e.txt`, `a16_overkill_audit_final_168120a5.json` |
+| R4-F4 | P95-04 trace: `data/gameplay/index.json` sha256 `ce1c8587...` no longer contains `7599992a` (RESOLVED); still OPEN on `168120a5`: p34 evidence `source.sha256=80db1c7b...` vs actual `src/render/software_backend.cpp` `7179a4b9...`; `compile_story.py --check` mismatches story_bundle (expected `1292aaaa...` got `07185bc0...`, both 3,475,630 B) and story_index (expected `b90cff5c...` got `b587603b...`); `reconcile_release_gaps_agent11.py --check` FAIL 2 (`docs/ps4/release_signoff.md` bytes 14840 vs actual 16218, sha256 `159693ab...` vs `fa7b77aa...`); `analysis/parity/p89_live_capture_a34/run_config.json` starts `ef bb bf 7b` (BOM); root `RELEASE_NOTES.md` absent; `prepared_movies_manifest.json` `1df0c144...` | `p95_04_blocker_trace_af2ddd78.json` (incl. `final_tree_recheck` on `168120a5`) |
+| R4-F5 | Owner final report claims on `e4803e4d`/`168120a5` independently reproduced: ctest 206/206, session 71/71, pin audit 54 pins/0 stale/3 artifacts OK, r15 `4417b1ab...`/`d59f5e2c...`, p20 `a079ce1b...` 770 records, ref flow `e11f4bbe...` 63/63 | `r4_verification_summary.json`, `ctest_final_168120a5.txt`, `session_tests_final_168120a5.txt`, `pin_audit_final_168120a5.txt`, `p20_*_final.txt`, `p20_reference_flow_final.txt`, `par03_*_final*` |
+| R4-F6 | Truthfully BLOCKED residuals unchanged: PS4 hardware 0/12, B_RUNTIME_CAPTURE, B_BP_BYTECODE, B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT; a54 D2/D4/D5/D6 and Ending_02 `CS_EVENT_100_00` documented open residuals | final report `reports/tasks/fix12.md` on `e4803e4d`; no console/hardware in fleet |
+
+### Round 4 Verification (commands actually run)
+
+```text
+cmake -S work\wt-a18-<tree> -B work\build-a18-<tree> -G Ninja -DCMAKE_BUILD_TYPE=Release
+      -DCMAKE_C_COMPILER=C:/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=C:/mingw64/bin/c++.exe
+cmake --build work\build-a18-<tree> -j 4
+  af2ddd78   : BUILD_RC=0 (673 targets)
+  9480e9de   : BUILD_RC=0 (673 targets)
+  168120a5   : BUILD_RC=0 (675 targets)
+ctest --test-dir work\build-a18-<tree> --output-on-failure -j 4
+  af2ddd78   : 100% tests passed, 0 tests failed out of 205
+  9480e9de   : 100% tests passed, 0 tests failed out of 205
+  168120a5   : 100% tests passed, 0 tests failed out of 206
+work\build-a18-<tree>\bin\dg_gameplay_session_tests.exe
+  af2ddd78   : Summary: 69/69 tests passed, 0 failed checks
+  9480e9de   : Summary: 70/70 tests passed, 0 failed checks
+  168120a5   : Summary: 71/71 tests passed, 0 failed checks
+dg_gameplay_session_trace.exe full_round [--seed 12345]  (raw cmd /c redirect)
+  all trees: 598 entries / 153 ticks / 84d8b725fc947348; 37,580 B sha256 4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2
+             seed 12345: e8295db5d337a882; 37,580 B sha256 d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b
+dg_playthrough.exe --repo-root <tree> --out ... --trace ... --summary ...  (x2)
+  all trees: ok=1 records=770 body_records=768 final_tick=2795 final_screen=load
+             sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 106,429 B
+p20_trace_tool.py validate / check-golden / determinism (2 traces): all PASS / PASS / identical=true
+fix12_pin_consistency_audit.py --repo-root . --build-dir <build>
+  af2ddd78 / 9480e9de: PASS, 40 pins checked, 0 stale/missing, 3 artifacts OK
+  168120a5          : PASS, 54 pins checked, 0 stale/missing, 3 artifacts OK
+par03_boundary_audit.py: all trees 171/171 boundary, 178 checks, 7/7 defect probes, open=0 BOUNDARY_PASS
+par03_independent_exe_audit.py --exe <orig> --candidate-root . --data-dir analysis\gameplay\extracted\data
+  af2ddd78 / 168120a5: checks=216 passed=216 failed=0 verdict=PASS
+p20_agent21_reference_flow\run_reference_flow.py --repo-root . --build-dir <build> --runs 2 ...
+  9480e9de / 168120a5: records=818 bytes=146463 sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true checks=63 passed
+p20_build_av_cue_table.py --check: OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213
+fix12d_agent49_ending_fade_dedup_exe.py --exe <orig>: checks 22/22 passed, RESULT PASS
+python -m unittest discover -s tests\parity -p "test_*.py": Ran 407 tests in 396.094s, OK (skipped=4)
+verify_overkill_exe_anchors.py --exe <orig> --out overkill_exe_anchors.json: sha_match=True, VERDICT PASS
+a18_overkill_busted_probe (own probe built against each tree):
+  af2ddd78: 11 passed, 6 failed / 17 (BustBoth base=123 coins=123 coin 7->130; expected 68/68/7->75)
+  9480e9de: 21 passed, 0 failed / 21
+  168120a5: 21 passed, 0 failed / 21
+a16_overkill_busted_audit.py: af2ddd78 26/40; 9480e9de 38/40 (2 a16 test-name literals only);
+  1dda000e 40/40 (static); 168120a5 40/40 (tool from tree)
+fix12a_agent28_abort_callback_audit.py: af2ddd78 44/45 FAIL gameover_callbacks_shared_completion;
+  9480e9de 44/45 FAIL same; 168120a5 45/45 PASS
+```
+
+### Round 4 Changes
+
+- Added evidence only under `reports/evidence/fix12/agent18/r4/`:
+  `verify_overkill_exe_anchors.py`, `overkill_exe_anchors.{json,txt}`,
+  `a18_overkill_busted_probe.cpp`, `a18_overkill_probe_{baseline_af2ddd78,fix21_9480e9de,final_168120a5}.txt`,
+  `a16_overkill_audit_*.{txt,json}`, `a28_abort_callback_audit_*.txt`,
+  `ctest_*`, `session_tests_*`, `trace_full_round_*`, `p20_*`, `pin_audit_*`,
+  `par03_*`, `unittest_parity_baseline.txt`, `a49_ending_fade_dedup_exe.txt`,
+  `p95_04_blocker_trace_af2ddd78.json`, `r4_verification_summary.json`.
+- No product source edited by agent-18; defect/fix verification is independent
+  (private worktrees `work\wt-a18-final` @ `af2ddd78`, `work\wt-a18-fix21` @
+  `9480e9de`, `work\wt-a18-fix16` @ `1dda000e`, `work\wt-a18-final2` @
+  `168120a5`; builds under `work\build-a18-*`, all outside git).
+- Appended this Round 4 section to `reports/helpers/fix12-agent-18.md`.
+
+### Round 4 Handoff / Next steps
+
+- **Delivered final tree verified green on host**: `origin/agent-20/fix12`
+  `e4803e4d` (source `168120a5`), `done/fix12` `069b645b`. Helper disposition:
+  independent verification complete; earlier defect R4-F1 is fixed and
+  reproduced as fixed; no blocking mismatch remains on `168120a5` for the
+  verified scope. Integration to `main` is the integrator's decision.
+- **Open non-blocking gaps on `168120a5`** (for docs/evidence owners, not
+  product code): p95 evidence/doc drift listed in R4-F4 (p34 pin, `--check`
+  story/reconcile drifts, p89 BOM, `RELEASE_NOTES.md`, movie manifest), plus
+  the documented residuals in `reports/tasks/fix12.md` (`a54` D2/D4/D5/D6,
+  Ending_02 `CS_EVENT_100_00`).
+- **BLOCKED (do not claim PASS)**: PS4 hardware 0/12, B_RUNTIME_CAPTURE,
+  B_BP_BYTECODE, B_RETRY_OPTION_BYTES, B_SHOW_GROWTH_LEFT.
+
 ## Round 3 - independent original-exe audits via peer original cache + owner-head verification (a56 interim, owner c73d1677)
 
 ### Round 3 Summary

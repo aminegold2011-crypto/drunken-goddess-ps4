@@ -1,0 +1,27 @@
+BUSTBOTH outcome=BustBoth player=17/14 fam=17/6 excess=11 score=34 delta=123 coin=130 player_busted=1
+TRACE t=1 overkill|Cheer|player=17/14 fam=17/6 excess=11 margin=10 overkill=true alcohol_score=34
+TRACE t=1 busted_select|Cheer|isBustedPlayer=true isBustedBartender=true
+TRACE t=1 victory_coin|BustBoth|base=123 coins=123 resolved=true unresolved=
+TRACE t=1 add_coin|BustBoth|amount=123 coin=7->130
+PASS BustBoth outcome
+PASS BustBoth last_player_busted
+FAIL BustBoth overkill_excess==0 (original: no overkill for busted player)
+PASS BustBoth battle_alcohol_score==34
+FAIL BustBoth victory_coin base=68 coins=68 (no +5*11 overkill bonus)
+FAIL BustBoth last_coin_delta==68
+FAIL BustBoth progress coin 7->75
+BUSTBARTENDER outcome=BustBartender player=1/14 fam=17/6 excess=11 score=18 delta=91 coin=98 player_busted=0
+PASS BustBartender outcome
+PASS BustBartender player not busted
+PASS BustBartender overkill_excess==11
+PASS BustBartender victory_coin base=91 coins=91 (2*18 + 5*11)
+PASS BustBartender last_coin_delta==91
+PASS BustBartender progress coin 7->98
+RECMODEL score=30 excess=12 b0x120=0: overkill=1 reward=120 base=120
+RECMODEL score=30 excess=12 b0x120=1: overkill=0 reward=60 base=60
+PASS recovered model b0x120=0 overkill=true reward=120
+PASS recovered model b0x120=1 overkill=false reward=60
+BASELINE evaluate_overkill(22,10) overkill=1 excess=12 margin=10 (no player_busted parameter exists)
+FAIL API can express player_busted and suppress overkill (missing on baseline)
+FAIL bridge apply_fam_overkill with busted player -> false (missing on baseline)
+a18_overkill_busted_probe: 11 passed, 6 failed (total 17)

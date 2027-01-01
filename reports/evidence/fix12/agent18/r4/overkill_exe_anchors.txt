@@ -1,0 +1,74 @@
+exe sha256 9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082 bytes 151393064 sha_match=True
+[IsFamOverkill]
+  status_ptr_stack_load: 0x144df2724: mov rcx, qword ptr [rdi + 0xb0]
+  status_ptr_0x340_load: 0x144df2730: mov rdx, qword ptr [rcx + 0x340]
+  player_busted_cmp_0x120: 0x144df273c: cmp byte ptr [rdx + 0x120], 0
+  call_GetExcessAlcohol_0x144daa4d0: 0x144df26f5: call 0x144daa4d0
+  rule_margin_0xec: 0x144df270d: mov eax, dword ptr [rax + 0xec]
+  window_around_0x120:
+    0x144df272e: je 0x144df2749
+    0x144df2730: mov rdx, qword ptr [rcx + 0x340]
+    0x144df2737: test rdx, rdx
+    0x144df273a: je 0x144df2749
+    0x144df273c: cmp byte ptr [rdx + 0x120], 0
+    0x144df2743: je 0x144df2749
+    0x144df2745: mov dl, 1
+    0x144df2747: jmp 0x144df274b
+    0x144df2749: xor dl, dl
+    0x144df274b: test rbx, rbx
+    0x144df274e: je 0x144df2779
+    0x144df2750: test rcx, rcx
+    0x144df2753: je 0x144df2779
+    0x144df2755: cmp qword ptr [rcx + 0x340], 0
+    0x144df275d: je 0x144df2779
+    0x144df275f: cmp esi, eax
+    0x144df2761: jl 0x144df2779
+    0x144df2763: test dl, dl
+    0x144df2765: jne 0x144df2779
+    0x144df2767: mov al, 1
+    0x144df2769: mov rbx, qword ptr [rsp + 0x30]
+    0x144df276e: mov rsi, qword ptr [rsp + 0x38]
+  branch_after_cmp: 0x144df2743: je 0x144df2749
+  branch_ok: True
+[CalcVictoryCoinReward]
+  call_IsFamOverkill_0x144df26b0: 0x144ded350: call 0x144df26b0
+  call_GetExcessAlcohol_0x144daa4d0: 0x144ded367: call 0x144daa4d0
+  rule_overkill_coin_per_alcohol_0xf0: 0x144ded378: mov ecx, dword ptr [rcx + 0xf0]
+  window_around_call_IsFamOverkill:
+    0x144ded330: mov eax, dword ptr [rax + 0x54]
+    0x144ded333: jmp 0x144ded33a
+    0x144ded335: mov eax, 2
+    0x144ded33a: test eax, eax
+    0x144ded33c: cmovs eax, r14d
+    0x144ded340: movsxd rbp, eax
+    0x144ded343: lea eax, [rdi + rsi]
+    0x144ded346: movsxd rcx, eax
+    0x144ded349: imul rbp, rcx
+    0x144ded34d: mov rcx, rbx
+    0x144ded350: call 0x144df26b0
+    0x144ded355: test al, al
+    0x144ded357: je 0x144ded3a1
+    0x144ded359: mov rcx, qword ptr [rbx + 0xb8]
+    0x144ded360: mov rcx, qword ptr [rcx + 0x340]
+    0x144ded367: call 0x144daa4d0
+    0x144ded36c: mov rcx, qword ptr [rbx + 0x2d0]
+    0x144ded373: test rcx, rcx
+    0x144ded376: je 0x144ded386
+    0x144ded378: mov ecx, dword ptr [rcx + 0xf0]
+    0x144ded37e: test ecx, ecx
+    0x144ded380: cmovs ecx, r14d
+    0x144ded384: jmp 0x144ded38b
+    0x144ded386: mov ecx, 5
+    0x144ded38b: movsxd rcx, ecx
+    0x144ded38e: xorps xmm0, xmm0
+    0x144ded391: cdqe
+    0x144ded393: imul rcx, rax
+    0x144ded397: add rcx, rbp
+    0x144ded39a: cvtsi2sd xmm0, rcx
+    0x144ded39f: jmp 0x144ded3a9
+    0x144ded3a1: xorps xmm0, xmm0
+    0x144ded3a4: cvtsi2sd xmm0, rbp
+    0x144ded3a9: roundpd xmm2, xmm0, 1
+    0x144ded3af: minsd xmm2, qword ptr [rip + 0x1b6cdd9]
+    0x144ded3b7: xorps xmm0, xmm0
+VERDICT: PASS

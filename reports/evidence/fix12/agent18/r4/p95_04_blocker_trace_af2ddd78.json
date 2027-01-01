@@ -1,0 +1,89 @@
+{
+  "row": "P95-04",
+  "agent": 18,
+  "task": "fix12 helper",
+  "candidate": "origin/agent-20/fix12 af2ddd78458ae5eb3d7feb75f4518c10e05eeb44 (refreshed fix12 final head)",
+  "method": "trace P95 open blocker list from reports/tasks/p95.md 'Open blockers / limits' against the refreshed fix12 source tree C:/dgps4-a18/work/wt-a18-final; real commands, no rubber-stamp",
+  "checks": [
+    {
+      "id": "P95-04-A",
+      "blocker": "data/gameplay/index.json pre-refresh pin 7599992a (p93/p95 package provenance drift)",
+      "command": "Select-String -Path data/gameplay/index.json -Pattern 7599992a -Quiet ; Get-FileHash data/gameplay/index.json",
+      "observed": "7599992a absent; data/gameplay/index.json sha256 ce1c8587cbdfa41983ddc9956a158b425afbd5c672c27cfd8547ea17575404bb",
+      "status_on_candidate": "RESOLVED_IN_SOURCE_TREE",
+      "note": "source tree no longer carries the pre-refresh pin; packaging rebuild/provenance is a p93 artifact matter"
+    },
+    {
+      "id": "P95-04-B",
+      "blocker": "p34 PS4 build evidence pins stale software_backend.cpp hash (source 7179a4b9 vs evidence 80db1c7b)",
+      "command": "Get-FileHash src/render/software_backend.cpp -Algorithm SHA256 ; read analysis/perf/p34_ps4_build_evidence.json source.sha256",
+      "observed": "actual src/render/software_backend.cpp sha256 7179a4b9bd1e7d489be555674b4c7bc6b2637055c674e2eb241871bbc5c929e8; evidence source.sha256 80db1c7bc15528ef19d9bf92589a203bfac5efa41ade6d5348c01f057fb839cc",
+      "status_on_candidate": "OPEN_EVIDENCE_DRIFT",
+      "note": "file moved src/ps4_app -> src/render (last change 3230ea62 2026-12-30); analysis/perf evidence pin not refreshed on fix12 head"
+    },
+    {
+      "id": "P95-04-C",
+      "blocker": "compile_story.py --check fails on EOL/loose-vs-packed story bundle hash",
+      "command": "python tools/assets/compile_story.py --check",
+      "observed": "ERROR mismatch analysis/gameplay/story_bundle.json expected 1292aaaa... got 07185bc0...; story_index.json expected b90cff5c... got b587603b... (same byte counts)",
+      "status_on_candidate": "OPEN",
+      "note": "reproduced on Windows checkout; same byte counts, hash mismatch consistent with EOL/loose-vs-packed drift noted in p95 report"
+    },
+    {
+      "id": "P95-04-D",
+      "blocker": "reconcile_release_gaps_agent11.py --check fails on docs baseline drift",
+      "command": "python tools/ps4/release_gate/reconcile_release_gaps_agent11.py --root . --check",
+      "observed": "FAIL (2 errors): baseline docs/ps4/release_signoff.md bytes drift pinned 14840 actual 16218; sha256 drift pinned 159693ab... actual fa7b77aa...",
+      "status_on_candidate": "OPEN_DOC_BASELINE_DRIFT"
+    },
+    {
+      "id": "P95-04-E",
+      "blocker": "BOM in analysis/parity/p89_live_capture_a34/run_config.json fails JSON/asset validations",
+      "command": "python -c read first 4 bytes (ef bb bf 7b) + json.loads(text) -> Unexpected UTF-8 BOM",
+      "observed": "first bytes ef bb bf 7b; json.loads -> Unexpected UTF-8 BOM (decode using utf-8-sig)",
+      "status_on_candidate": "OPEN"
+    },
+    {
+      "id": "P95-04-F",
+      "blocker": "root RELEASE_NOTES.md absent for doc audit",
+      "command": "Test-Path RELEASE_NOTES.md",
+      "observed": "False",
+      "status_on_candidate": "OPEN"
+    },
+    {
+      "id": "P95-04-G",
+      "blocker": "repo-tip prepared_movies_manifest.json action-policy 1df0c144 vs canonical package uniform720 370f53cf",
+      "command": "Get-FileHash analysis/video/prepared_movies_manifest.json -Algorithm SHA256",
+      "observed": "1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab",
+      "status_on_candidate": "OPEN_DOCUMENTED_DRIFT",
+      "note": "matches p95 documented deliberate action-policy vs package uniform720 divergence; package-side uniform720 cannot be re-verified here without the PKG"
+    },
+    {
+      "id": "P95-04-H",
+      "blocker": "physical PS4 console boot/crash re-test + 12 hardware gates",
+      "command": "no console hardware in fleet",
+      "observed": "0/12 hardware gates PASS (PENDING), unchanged",
+      "status_on_candidate": "BLOCKED_NO_HARDWARE"
+    },
+    {
+      "id": "P95-04-I",
+      "blocker": "canonical PKG provenance / embedded ELF a1b86d9f OPENH264=OFF / p93 final single-file PKG",
+      "command": "not re-run: PKG artifacts are not present on this RDP (source verification only)",
+      "observed": "out of scope for fix12 source helper; p93 owner/helpers own package-level verification",
+      "status_on_candidate": "NOT_VERIFIED_PACKAGE_LEVEL"
+    }
+  ],
+  "summary": {
+    "resolved_in_source": 1,
+    "open_evidence_or_doc_gaps_on_fix12_head": 6,
+    "blocked_no_hardware": 1,
+    "not_verified_package_level": 1,
+    "conclusion": "P95-04 refreshed-candidate trace: no CONFLICT/INCOMPLETE blocker was found resolved by fix12 except the gameplay index pin; p34 evidence pin, story --check, reconcile docs baseline, p89 BOM, RELEASE_NOTES.md and movie-manifest repo drift remain OPEN on af2ddd78 and are non-product-code evidence/doc gaps; PS4 hardware remains BLOCKED (0/12). Product-code defect found on the same head: IsFamOverkill player-busted +0x120 mismatch (see overkill_exe_anchors.json and probe outputs)."
+  },
+  "final_tree_recheck": {
+    "commit": "168120a5f6b9ec46497091e4d248b481722fbfdc",
+    "method": "same real commands re-run on C:/dgps4-a18/work/wt-a18-final2",
+    "observed": "identical results: index.json ce1c8587... no 7599992a; p34 evidence 80db1c7b vs source 7179a4b9; p89 BOM; RELEASE_NOTES.md absent; prepared_movies_manifest 1df0c144...; reconcile_release_gaps_agent11 FAIL 2 baseline docs/ps4/release_signoff.md drift errors; compile_story --check mismatch story_bundle/story_index same byte counts",
+    "conclusion": "no P95-04 blocker changed on the delivered final tree; CONFLICT/INCOMPLETE statuses absent from the register; evidence/doc gaps stay OPEN, PS4 hardware stays BLOCKED 0/12"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "agent": 18,
+  "task": "fix12 helper (Round 4 independent verification)",
+  "toolchain": "Windows RDP C:\\dgps4-a18, MinGW g++ 14.2.0, CMake 3.31.x Ninja, Python 3.12.10, capstone 5.0.7/pefile; 4 logical CPUs (-j 4)",
+  "original_exe": {
+    "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+    "bytes": 151393064,
+    "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+  },
+  "trees": {
+    "baseline_af2ddd78": {
+      "ref": "origin/agent-20/fix12 af2ddd78458ae5eb3d7feb75f4518c10e05eeb44 (source 5cb71c28)",
+      "build": "fresh Release ninja -j 4: BUILD_RC=0 (673 targets)",
+      "ctest": "205/205 passed (0 failed)",
+      "session_tests": "69/69 passed, 0 failed checks",
+      "r15_full_round_seed20261229": "entries=598 ticks=153 hash=84d8b725fc947348 bytes=37580 sha256=4417b1ab7c413e494a58e9f52f5be95bf6a094f9b80d6d9c3bed40472ee91ec2",
+      "r15_full_round_seed12345": "entries=598 ticks=153 hash=e8295db5d337a882 bytes=37580 sha256=d59f5e2cc99778fd3d9f5a42b578ef79e88f9a3e6d6e83a159b00206c901ea9b",
+      "p20_playthrough": "2 runs identical: records=770 body=768 bytes=106429 sha256=a079ce1b51189c0b977fe4e5133f6faf527a3a66a65227db30c38b8b19928f77 final_tick=2795 final_screen=load; validate PASS, check-golden PASS, determinism identical=true",
+      "pin_audit": "PASS 40 pins checked, 0 stale/missing, 3 artifacts OK",
+      "par03_boundary": "171/171 boundary, 178 checks, 7/7 defect probes, open=0 BOUNDARY_PASS",
+      "par03_independent_exe_audit": "216/216 passed, 0 failed, verdict=PASS",
+      "av_cue_table": "OK sha256=5c38fa85d3e4673ab0ca9f325ae587b1425e187e7822a691fd504bc08efff052 bytes=25213",
+      "a49_ending_fade_dedup_exe": "22/22 passed, 0 failed, RESULT PASS",
+      "parity_unittests": "Ran 407 tests, OK (skipped=4), RC=0",
+      "a16_overkill_busted_audit": "26/40 passed, 14 failed (all product/API/vector checks fail: player_busted missing)",
+      "a28_abort_callback_audit": "44/45 passed, 1 FAIL gameover_callbacks_shared_completion (stale 5-arg expectation vs merged 6-arg GameOver run_script)",
+      "own_overkill_probe": "11 passed, 6 failed / 17: BustBoth player=17/14 busted fam=17/6 excess=11 overkill=true victory_coin base=123 coins=123 progress coin 7->130 (original expects overkill=false base=68 coins=68 coin 7->75); control BustBartender 91 PASS; recovered model b0x120=0 -> 120, b0x120=1 -> 60 PASS"
+    },
+    "candidate_a21_9480e9de": {
+      "ref": "detached single commit 9480e9de on af2ddd78 (helper agent-21; origin/agent-21/help-fix12 82620512)",
+      "build": "fresh Release ninja -j 4: BUILD_RC=0 (673 targets)",
+      "ctest": "205/205 passed (0 failed)",
+      "session_tests": "70/70 passed, 0 failed checks",
+      "r15_full_round": "seed 20261229 4417b1ab... 37580 B hash 84d8b725fc947348; seed 12345 d59f5e2c... 37580 B hash e8295db5d337a882 (identical to baseline)",
+      "p20_playthrough": "2 runs identical a079ce1b... 106429 B records=770 final_tick=2795; validate/golden/determinism PASS",
+      "pin_audit": "PASS 40 pins, 0 stale",
+      "par03_boundary": "171/171, 7/7, BOUNDARY_PASS",
+      "reference_flow": "818 records 146463 B sha256=e11f4bbe267915424eb89d1c14a4680f7038263a9c75ea1d4ee381728bae0219 runs=2 deterministic=true 63/63 checks passed",
+      "a16_overkill_busted_audit": "38/40 (only 2 failures are a16's own test-name literals absent in a21 tests; all product, vector and bridge checks PASS)",
+      "a28_abort_callback_audit": "44/45 (same stale tool expectation as baseline)",
+      "own_overkill_probe": "21/21 passed (HAVE_BUSTED_API): BustBoth base=68 coins=68 coin 7->75 overkill_excess=0; BustBartender 91 unchanged"
+    },
+    "candidate_a16_1dda000e": {
+      "ref": "detached commit 1dda000e (helper agent-16; origin/agent-16/help-fix12 bc878e70)",
+      "verification": "static a16 audit only (not built): 40/40 passed, 0 failed"
+    },
+    "owner_final_168120a5": {
+      "ref": "origin/agent-20/fix12 e4803e4d (source 168120a5f6b9ec46497091e4d248b481722fbfdc; done/fix12 069b645b)",
+      "build": "fresh Release ninja -j 4: BUILD_RC=0 (675 targets)",
+      "ctest": "206/206 passed (0 failed)",
+      "session_tests": "71/71 passed, 0 failed checks",
+      "r15_full_round": "seed 20261229 4417b1ab... 37580 B hash 84d8b725fc947348; seed 12345 d59f5e2c... 37580 B hash e8295db5d337a882",
+      "p20_playthrough": "2 runs identical a079ce1b... 106429 B records=770 final_tick=2795; validate/check-golden/determinism PASS",
+      "pin_audit": "PASS 54 pins checked, 0 stale/missing, 3 artifacts OK (3 artifacts OK)",
+      "par03_boundary": "171/171 boundary, 178 checks, 7/7 defect probes, open=0 BOUNDARY_PASS",
+      "par03_independent_exe_audit": "216/216 passed, 0 failed, verdict=PASS",
+      "reference_flow": "818 records 146463 B sha256=e11f4bbe... runs=2 deterministic=true checks=63 passed",
+      "a16_overkill_busted_audit": "40/40 passed, 0 failed",
+      "a28_abort_callback_audit": "45/45 passed, 0 failed",
+      "own_overkill_probe": "21/21 passed (BustBoth base=68 coins=68 coin 7->75 overkill_excess=0; BustBartender 91; facade safe=120 busted=60; bridge safe=true busted=false)"
+    }
+  },
+  "defect_confirmed_on_af2ddd78": {
+    "original_exe_anchors": {
+      "IsFamOverkill": "0x144df26b0: 0x144df26f5 call GetExcessAlcohol 0x144daa4d0; 0x144df270d mov eax,[rax+0xec]; 0x144df2724 mov rcx,[rdi+0xb0]; 0x144df2730 mov rdx,[rcx+0x340]; 0x144df273c cmp byte ptr [rdx+0x120],0; 0x144df2743 je 0x144df2749; 0x144df2745 mov dl,1; 0x144df2749 xor dl,dl; 0x144df275f cmp esi,eax; 0x144df2761 jl 0x144df2779; 0x144df2763 test dl,dl; 0x144df2765 jne 0x144df2779; 0x144df2767 mov al,1",
+      "CalcVictoryCoinReward": "0x144ded2b0: 0x144ded350 call IsFamOverkill 0x144df26b0; 0x144ded357 je 0x144ded3a1 (skip overkill term); 0x144ded367 call GetExcessAlcohol; 0x144ded378 mov ecx,[rcx+0xf0]; 0x144ded393 imul rcx,rax; 0x144ded397 add rcx,rbp",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+      "evidence": "reports/evidence/fix12/agent18/r4/overkill_exe_anchors.json + verify_overkill_exe_anchors.py"
+    },
+    "port_mismatch_on_af2ddd78": {
+      "files": [
+        "src/gameplay/scoring.cpp:1887 status_obj[\"byte_0x120\"] = 0 (hardcoded) in evaluate_victory_coin_reward",
+        "src/gameplay/scoring.cpp:2152 status_obj[\"byte_0x120\"] = 0 (hardcoded) in evaluate_overkill",
+        "src/gameplay/scoring.h VictoryCoinInput/evaluate_overkill have no player_busted input",
+        "src/gameplay/main_game_session.cpp:2203 evaluate_overkill called before player_busted computed at :2242; ctx.overkill_excess set at :2205 flows to victory coin (:2528) and ShowOverkillBonus (:2593)"
+      ],
+      "effect": "BustBoth (player busted, fam excess 11 >= margin 10) pays erroneous overkill bonus 5*11: 123 coins instead of 68; ShowOverkillBonus is shown for a busted player"
+    },
+    "fix_in_final_168120a5": {
+      "commits": "d899995c (a16), afl... (a21 not merged), final integration 168120a5",
+      "files": [
+        "src/gameplay/scoring.h:361,910 player_busted",
+        "src/gameplay/scoring.cpp:1890-1891,2157-2158 byte_0x120 = player_busted ? 1 : 0",
+        "src/gameplay/main_game_session.cpp:2225-2227 bust flags before overkill, 2250 evaluate_overkill(...,player_busted), 2573 input.player_busted, 4011 full-round apply_fam_overkill(...,ctx.last_player_busted)",
+        "src/ps4_app/runtime_engine.cpp:780 forwards ctx.last_player_busted",
+        "src/event_runtime condition_providers.hpp:346 / condition_providers.cpp / event_router.apply_battle_overkill",
+        "src/scoring_ui/scoring_ui.cpp:628,643 bind_overkill player_busted"
+      ],
+      "verified": "own probe 21/21; a16 audit 40/40; ctest 206/206; session 71/71; pins unchanged 54/0"
+    }
+  },
+  "stale_tools_on_af2ddd78": {
+    "a28_abort_callback_audit": "44/45 FAIL gameover_callbacks_shared_completion because tool expects 5-arg CS_Battle_GameOver while fix12b F5 merged 6-arg run_script with on_failed=on_done; fixed in final tree (45/45)"
+  },
+  "blocked_truthful": [
+    "PS4 hardware 0/12 (no console)",
+    "B_RUNTIME_CAPTURE",
+    "B_BP_BYTECODE",
+    "B_RETRY_OPTION_BYTES",
+    "B_SHOW_GROWTH_LEFT (slot-84 thunk undecoded)"
+  ]
+}
