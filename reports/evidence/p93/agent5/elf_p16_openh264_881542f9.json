@@ -1,0 +1,660 @@
+{
+  "all_section_count": 563,
+  "bool_flags": {
+    "createPs4OpenH264DecodeHook": {
+      "defined_count": 1,
+      "file_offset": 4967984,
+      "head_hex": "554889e54156534889fbbf00020000e8",
+      "size": 322,
+      "symbol": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+      "value": "0x4b8e30"
+    },
+    "createPs4VideoDecodeHook": {
+      "defined_count": 2,
+      "file_offset": 4963408,
+      "head_hex": "554889e5415741564154534881ecb000",
+      "size": 784,
+      "symbol": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb",
+      "value": "0x4b7c50"
+    },
+    "ps4FfmpegHookCompiled": {
+      "defined_count": 1,
+      "file_offset": 4967936,
+      "head_hex": "554889e531c05dc3",
+      "returns_true": false,
+      "size": 8,
+      "symbol": "_ZN2dg5video21ps4FfmpegHookCompiledEv",
+      "value": "0x4b8e00"
+    },
+    "ps4OpenH264HookCompiled": {
+      "defined_count": 1,
+      "file_offset": 4967968,
+      "head_hex": "554889e5b0015dc3",
+      "returns_true": true,
+      "size": 8,
+      "symbol": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+      "value": "0x4b8e20"
+    }
+  },
+  "bytes": 9092056,
+  "clean_shader_token": {
+    "contexts": [
+      {
+        "position": 5935621,
+        "post_hex": "0070733420676e6d2064657669636520726573697a652066",
+        "pre_hex": "657273696f6e0053655374617274656400566f6963655374617274656400566f69636552656a65637465640042433700"
+      }
+    ],
+    "nul_terminated_count": 1,
+    "nul_wrapped_count": 1,
+    "raw_count": 1,
+    "raw_positions": [
+      5935621
+    ],
+    "token": "/app0/assets/shaders"
+  },
+  "decode_symbols": {
+    "ISVCDecoder": {
+      "defined": [],
+      "defined_count": 0,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "OpenH264DecodeHook": {
+      "defined": [
+        {
+          "bind": 0,
+          "name": "_ZTVN2dg5video12_GLOBAL__N_118OpenH264DecodeHookE",
+          "size": 88,
+          "table": ".symtab",
+          "type": 1,
+          "value": "0x6bfe30"
+        },
+        {
+          "bind": 0,
+          "name": "_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHookD2Ev",
+          "size": 350,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8f80"
+        },
+        {
+          "bind": 0,
+          "name": "_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHookD0Ev",
+          "size": 33,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b90e0"
+        },
+        {
+          "bind": 0,
+          "name": "_ZNK2dg5video12_GLOBAL__N_118OpenH264DecodeHook17queryCapabilitiesEv",
+          "size": 101,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b9110"
+        },
+        {
+          "bind": 0,
+          "name": "_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook4openERKNS0_16Ps4DecoderConfigEPNS0_9VideoInfoEPNSt3__112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          "size": 3952,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b9180"
+        },
+        {
+          "bind": 0,
+          "name": "_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook12resetDecoderEPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE",
+          "size": 609,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4bb7f0"
+        },
+        {
+          "bind": 0,
+          "name": "_ZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook9readFrameEjRNSt3__16vectorIhNS3_9allocatorIhEEEEPNS3_12basic_stringIcNS3_11char_traitsIcEENS5_IcEEEE",
+          "size": 5596,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4ba0f0"
+        },
+        {
+          "bind": 0,
+          "name": "_ZZN2dg5video12_GLOBAL__N_118OpenH264DecodeHook11buildAnnexBEjPNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEE10kStartCode",
+          "size": 4,
+          "table": ".symtab",
+          "type": 1,
+          "value": "0x5daa59"
+        }
+      ],
+      "defined_count": 16,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "Ps4VideoDecodeSource": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video26createPs4VideoDecodeSourceENSt3__110unique_ptrINS0_18Ps4VideoDecodeHookENS1_14default_deleteIS3_EEEERKNS0_16Ps4DecoderConfigE",
+          "size": 198,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8a90"
+        },
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video20Ps4VideoDecodeSourceC2ENSt3__110unique_ptrINS0_18Ps4VideoDecodeHookENS2_14default_deleteIS4_EEEE",
+          "size": 78,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b7f60"
+        },
+        {
+          "bind": 1,
+          "name": "_ZTVN2dg5video20Ps4VideoDecodeSourceE",
+          "size": 88,
+          "table": ".symtab",
+          "type": 1,
+          "value": "0x6bfd40"
+        },
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video20Ps4VideoDecodeSourceD2Ev",
+          "size": 125,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b7fb0"
+        },
+        {
+          "bind": 1,
+          "name": "_ZNK2dg5video20Ps4VideoDecodeSource6isOpenEv",
+          "size": 24,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8030"
+        },
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video20Ps4VideoDecodeSource5closeEv",
+          "size": 46,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8050"
+        },
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video20Ps4VideoDecodeSourceD0Ev",
+          "size": 33,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8080"
+        },
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video20Ps4VideoDecodeSourceD1Ev",
+          "size": 125,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b7fb0"
+        }
+      ],
+      "defined_count": 17,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "WelsCreateDecoder": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "WelsCreateDecoder",
+          "size": 52,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4d3ad0"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "WelsDestroyDecoder": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "WelsDestroyDecoder",
+          "size": 18,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4d3b10"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "WelsGetCodecVersion": {
+      "defined": [],
+      "defined_count": 0,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "createPs4FfmpegDecodeHook": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video25createPs4FfmpegDecodeHookEv",
+          "size": 16,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8e10"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "createPs4OpenH264DecodeHook": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video27createPs4OpenH264DecodeHookEv",
+          "size": 322,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8e30"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "createPs4VideoDecodeHook": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video24createPs4VideoDecodeHookEv",
+          "size": 345,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b7af0"
+        },
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video24createPs4VideoDecodeHookENS0_16Ps4DecodeBackendEb",
+          "size": 784,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b7c50"
+        }
+      ],
+      "defined_count": 2,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "createPs4VideoDecodeSource": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video26createPs4VideoDecodeSourceENSt3__110unique_ptrINS0_18Ps4VideoDecodeHookENS1_14default_deleteIS3_EEEERKNS0_16Ps4DecoderConfigE",
+          "size": 198,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8a90"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "ps4FfmpegHookCompiled": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video21ps4FfmpegHookCompiledEv",
+          "size": 8,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8e00"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "ps4OpenH264HookCompiled": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video23ps4OpenH264HookCompiledEv",
+          "size": 8,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b8e20"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "queryPs4VideoBackendAvailability": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video32queryPs4VideoBackendAvailabilityEv",
+          "size": 186,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4b7a30"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    },
+    "selectPs4DecodeBackend": {
+      "defined": [
+        {
+          "bind": 1,
+          "name": "_ZN2dg5video22selectPs4DecodeBackendENS0_16Ps4DecodeBackendERKNS0_27Ps4VideoBackendAvailabilityEb",
+          "size": 2584,
+          "table": ".symtab",
+          "type": 2,
+          "value": "0x4c6200"
+        }
+      ],
+      "defined_count": 1,
+      "undefined_count": 0,
+      "undefined_sample": []
+    }
+  },
+  "elf_header": {
+    "e_ehsize": 64,
+    "e_entry": 760728,
+    "e_flags": 0,
+    "e_machine": 62,
+    "e_phentsize": 56,
+    "e_phnum": 9,
+    "e_phoff": 64,
+    "e_shentsize": 64,
+    "e_shnum": 563,
+    "e_shoff": 9056024,
+    "e_shstrndx": 561,
+    "e_type": 3,
+    "e_version": 1
+  },
+  "host_token_scan": {
+    "/Users/": {
+      "count": 0,
+      "first_positions": []
+    },
+    "/c/dgps4": {
+      "count": 0,
+      "first_positions": []
+    },
+    "AppData": {
+      "count": 0,
+      "first_positions": []
+    },
+    "C:/": {
+      "count": 0,
+      "first_positions": []
+    },
+    "C:/Program Files/Git": {
+      "count": 0,
+      "first_positions": []
+    },
+    "C:\\": {
+      "count": 0,
+      "first_positions": []
+    },
+    "Program Files": {
+      "count": 0,
+      "first_positions": []
+    },
+    "\\Users\\": {
+      "count": 0,
+      "first_positions": []
+    },
+    "dgps4-a": {
+      "count": 0,
+      "first_positions": []
+    }
+  },
+  "key_sections": {
+    ".bss": {
+      "addr": 7128160,
+      "offset": 7144536,
+      "size": 30456,
+      "type": 8
+    },
+    ".data": {
+      "addr": 7127120,
+      "offset": 7143504,
+      "size": 144,
+      "type": 1
+    },
+    ".data.rel.ro": {
+      "addr": 6979584,
+      "offset": 6995968,
+      "size": 98736,
+      "type": 1
+    },
+    ".dynamic": {
+      "addr": 7078328,
+      "offset": 7094712,
+      "size": 432,
+      "type": 6
+    },
+    ".dynstr": {
+      "addr": 5406308,
+      "offset": 5422692,
+      "size": 6460,
+      "type": 3
+    },
+    ".dynsym": {
+      "addr": 5395984,
+      "offset": 5412368,
+      "size": 7032,
+      "type": 11
+    },
+    ".eh_frame": {
+      "addr": 6166800,
+      "offset": 6183184,
+      "size": 498260,
+      "type": 1
+    },
+    ".got": {
+      "addr": 7094272,
+      "offset": 7110656,
+      "size": 1672,
+      "type": 1
+    },
+    ".plt": {
+      "addr": 5393456,
+      "offset": 5409840,
+      "size": 2528,
+      "type": 1
+    },
+    ".rodata": {
+      "addr": 5642576,
+      "offset": 5658960,
+      "size": 524224,
+      "type": 1
+    },
+    ".shstrtab": {
+      "addr": 0,
+      "offset": 7613512,
+      "size": 95181,
+      "type": 3
+    },
+    ".strtab": {
+      "addr": 0,
+      "offset": 7708693,
+      "size": 1347330,
+      "type": 3
+    },
+    ".symtab": {
+      "addr": 0,
+      "offset": 7144648,
+      "size": 468864,
+      "type": 2
+    },
+    ".text": {
+      "addr": 0,
+      "offset": 16384,
+      "size": 5393444,
+      "type": 1
+    }
+  },
+  "load_segments": [
+    {
+      "filesz": 5395984,
+      "flags": 5,
+      "index": 0,
+      "memsz": 5395984,
+      "offset": 16384,
+      "vaddr": 0
+    },
+    {
+      "filesz": 1567504,
+      "flags": 4,
+      "index": 1,
+      "memsz": 1567504,
+      "offset": 5412368,
+      "vaddr": 5395984
+    },
+    {
+      "filesz": 116360,
+      "flags": 6,
+      "index": 2,
+      "memsz": 116360,
+      "offset": 6995968,
+      "vaddr": 6979584
+    },
+    {
+      "filesz": 17496,
+      "flags": 6,
+      "index": 3,
+      "memsz": 47960,
+      "offset": 7127040,
+      "vaddr": 7110656
+    }
+  ],
+  "markers": {
+    "av_loop_adapter_string": {
+      "count": 0,
+      "first_offset": -1
+    },
+    "av_runtime_string": {
+      "count": 0,
+      "first_offset": -1
+    },
+    "avplayer_rejected_msg": {
+      "count": 3,
+      "first_offset": 5779286
+    },
+    "bframe_reject_msg": {
+      "count": 1,
+      "first_offset": 5946709
+    },
+    "decode_hook_null_msg": {
+      "count": 1,
+      "first_offset": 5824077
+    },
+    "fam_character_runtime_string": {
+      "count": 0,
+      "first_offset": -1
+    },
+    "ffmpeg_compiled_msg": {
+      "count": 1,
+      "first_offset": 5815237
+    },
+    "ffmpeg_not_compiled_msg": {
+      "count": 1,
+      "first_offset": 5848515
+    },
+    "isvc_decoder_string": {
+      "count": 1,
+      "first_offset": 5825824
+    },
+    "openh264_backend_string": {
+      "count": 1,
+      "first_offset": 5723850
+    },
+    "openh264_compiled_msg": {
+      "count": 1,
+      "first_offset": 5680515
+    },
+    "openh264_factory_string": {
+      "count": 2,
+      "first_offset": 5708521
+    },
+    "openh264_not_compiled_msg": {
+      "count": 1,
+      "first_offset": 5975793
+    },
+    "openh264_off_marker": {
+      "count": 1,
+      "first_offset": 5975763
+    },
+    "openh264_on_marker": {
+      "count": 1,
+      "first_offset": 5680587
+    },
+    "video_preload_failed_msg": {
+      "count": 16,
+      "first_offset": 5706640
+    },
+    "video_smoke_string": {
+      "count": 0,
+      "first_offset": -1
+    },
+    "videodec2_not_enabled_msg": {
+      "count": 1,
+      "first_offset": 5837770
+    },
+    "wels_create_decoder_string": {
+      "count": 2,
+      "first_offset": 6054306
+    }
+  },
+  "needed_libs": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+  ],
+  "path": "C:\\dgps4-a5\\work\\p93-a5\\bin\\drunken_goddess_a19_p16_oh264.elf",
+  "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+  "symbol_counts": {
+    "defined": 19511,
+    "defined_by_type": {
+      "6": 1,
+      "file": 503,
+      "func": 13764,
+      "notype": 2929,
+      "object": 2314
+    },
+    "defined_unique_names": 16951,
+    "total": 19827,
+    "undefined": 316,
+    "undefined_by_type": {
+      "func": 316
+    },
+    "undefined_unique_names": 158
+  },
+  "verdict": {
+    "any_decode_hook_ready": true,
+    "ffmpeg_compiled_flag_true": false,
+    "ffmpeg_decoder_ready": false,
+    "isvc_decoder_string_present": true,
+    "isvc_decoder_symbol_defined": false,
+    "openH264_decoder_ready": true,
+    "openh264_backend_string_present": true,
+    "openh264_compiled_flag_true": true,
+    "openh264_factory_defined": true,
+    "wels_create_decoder_defined": true
+  }
+}

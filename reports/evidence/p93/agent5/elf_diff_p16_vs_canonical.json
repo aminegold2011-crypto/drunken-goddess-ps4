@@ -1,0 +1,90 @@
+{
+  "added_openh264_classified_count": 0,
+  "added_other_symbols_count": 0,
+  "added_other_symbols_sample": [],
+  "base": {
+    "bytes": 8561560,
+    "path": "C:\\dgps4-a5\\work\\p93-a5\\bin\\drunken_goddess.elf",
+    "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7"
+  },
+  "base_needed_libs": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+  ],
+  "bytes_delta": 0,
+  "defined_symbols_added_count": 0,
+  "defined_symbols_removed_count": 0,
+  "elf_entry_equal": true,
+  "host_token_deltas": {},
+  "marker_deltas": {},
+  "needed_libs_equal": true,
+  "other": {
+    "bytes": 8561560,
+    "path": "C:\\dgps4-a5\\work\\p93-a5\\bin\\drunken_goddess_a19_p16_fixed.elf",
+    "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3"
+  },
+  "other_needed_libs": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+  ],
+  "phdr_count_delta": 0,
+  "removed_other_symbols_count": 0,
+  "removed_symbols_sample": [],
+  "section_size_deltas": {
+    ".text": {
+      "base": 4998911,
+      "delta": 16,
+      "other": 4998927
+    }
+  },
+  "symbol_counts": {
+    "base": {
+      "defined": 18783,
+      "defined_by_type": {
+        "6": 1,
+        "file": 464,
+        "func": 13222,
+        "notype": 2908,
+        "object": 2188
+      },
+      "defined_unique_names": 16256,
+      "total": 19073,
+      "undefined": 290,
+      "undefined_by_type": {
+        "func": 290
+      },
+      "undefined_unique_names": 145
+    },
+    "other": {
+      "defined": 18783,
+      "defined_by_type": {
+        "6": 1,
+        "file": 464,
+        "func": 13222,
+        "notype": 2908,
+        "object": 2188
+      },
+      "defined_unique_names": 16256,
+      "total": 19073,
+      "undefined": 290,
+      "undefined_by_type": {
+        "func": 290
+      },
+      "undefined_unique_names": 145
+    }
+  },
+  "verdict": {
+    "base_decoder_ready": false,
+    "other_decoder_ready": false,
+    "same_needed_libs": true,
+    "zero_removed_defined_symbols": true
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "added_openh264_classified_count": 605,
+  "added_other_symbols_count": 90,
+  "added_other_symbols_sample": [
+    "CopySpsPps",
+    "DestroyPicBuff",
+    "EventCreate",
+    "EventDestroy",
+    "EventPost",
+    "EventReset",
+    "EventWait",
+    "GetCPUCount",
+    "GetVclNalTemporalId",
+    "InitDecFuncs",
+    "InitPredFunc",
+    "PadMBChroma_c",
+    "PadMBLuma_c",
+    "ResetDecStatNums",
+    "ResetReorderingPictureBuffers",
+    "SemCreate",
+    "SemDestroy",
+    "SemRelease",
+    "SemWait",
+    "SyncPictureResolutionExt",
+    "UpdateDecStat",
+    "UpdateDecStatFreezingInfo",
+    "UpdateDecStatNoFreezingInfo",
+    "_ZN12_GLOBAL__N_110McChroma_cEPKhiPhissii",
+    "_ZN12_GLOBAL__N_110PixelAvg_cEPhiPKhiS2_iii",
+    "_ZN12_GLOBAL__N_112McHorVer01_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer02_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer03_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer10_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer11_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer12_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer13_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer20_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer21_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer22_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer23_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer30_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer31_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer32_cEPKhiPhiii",
+    "_ZN12_GLOBAL__N_112McHorVer33_cEPKhiPhiii"
+  ],
+  "base": {
+    "bytes": 8561560,
+    "path": "C:\\dgps4-a5\\work\\p93-a5\\bin\\drunken_goddess_a19_p16_fixed.elf",
+    "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3"
+  },
+  "base_needed_libs": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+  ],
+  "bytes_delta": 530496,
+  "defined_symbols_added_count": 695,
+  "defined_symbols_removed_count": 0,
+  "elf_entry_equal": true,
+  "host_token_deltas": {},
+  "marker_deltas": {
+    "bframe_reject_msg": {
+      "base": 0,
+      "delta": 1,
+      "other": 1
+    },
+    "isvc_decoder_string": {
+      "base": 0,
+      "delta": 1,
+      "other": 1
+    },
+    "openh264_backend_string": {
+      "base": 0,
+      "delta": 1,
+      "other": 1
+    },
+    "wels_create_decoder_string": {
+      "base": 0,
+      "delta": 2,
+      "other": 2
+    }
+  },
+  "needed_libs_equal": true,
+  "other": {
+    "bytes": 9092056,
+    "path": "C:\\dgps4-a5\\work\\p93-a5\\bin\\drunken_goddess_a19_p16_oh264.elf",
+    "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+  },
+  "other_needed_libs": [
+    "libkernel.so",
+    "libScePad.so",
+    "libSceAudioOut.so",
+    "libSceUserService.so",
+    "libSceGnmDriver.so",
+    "libSceVideoOut.so"
+  ],
+  "phdr_count_delta": 0,
+  "removed_other_symbols_count": 0,
+  "removed_symbols_sample": [],
+  "section_size_deltas": {
+    ".bss": {
+      "base": 30400,
+      "delta": 56,
+      "other": 30456
+    },
+    ".data.rel.ro": {
+      "base": 98312,
+      "delta": 424,
+      "other": 98736
+    },
+    ".dynstr": {
+      "base": 6268,
+      "delta": 192,
+      "other": 6460
+    },
+    ".dynsym": {
+      "base": 6720,
+      "delta": 312,
+      "other": 7032
+    },
+    ".eh_frame": {
+      "base": 476916,
+      "delta": 21344,
+      "other": 498260
+    },
+    ".got": {
+      "base": 1616,
+      "delta": 56,
+      "other": 1672
+    },
+    ".plt": {
+      "base": 2320,
+      "delta": 208,
+      "other": 2528
+    },
+    ".rodata": {
+      "base": 478717,
+      "delta": 45507,
+      "other": 524224
+    },
+    ".shstrtab": {
+      "base": 95066,
+      "delta": 115,
+      "other": 95181
+    },
+    ".strtab": {
+      "base": 1309933,
+      "delta": 37397,
+      "other": 1347330
+    },
+    ".symtab": {
+      "base": 451080,
+      "delta": 17784,
+      "other": 468864
+    },
+    ".text": {
+      "base": 4998927,
+      "delta": 394517,
+      "other": 5393444
+    }
+  },
+  "symbol_counts": {
+    "base": {
+      "defined": 18783,
+      "defined_by_type": {
+        "6": 1,
+        "file": 464,
+        "func": 13222,
+        "notype": 2908,
+        "object": 2188
+      },
+      "defined_unique_names": 16256,
+      "total": 19073,
+      "undefined": 290,
+      "undefined_by_type": {
+        "func": 290
+      },
+      "undefined_unique_names": 145
+    },
+    "other": {
+      "defined": 19511,
+      "defined_by_type": {
+        "6": 1,
+        "file": 503,
+        "func": 13764,
+        "notype": 2929,
+        "object": 2314
+      },
+      "defined_unique_names": 16951,
+      "total": 19827,
+      "undefined": 316,
+      "undefined_by_type": {
+        "func": 316
+      },
+      "undefined_unique_names": 158
+    }
+  },
+  "verdict": {
+    "base_decoder_ready": false,
+    "other_decoder_ready": true,
+    "same_needed_libs": true,
+    "zero_removed_defined_symbols": true
+  }
+}

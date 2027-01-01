@@ -1,0 +1,140 @@
+{
+  "bootslice": {
+    "decoder_symbol_hits": [],
+    "has_ConvertedBootMediaPlayer": true,
+    "no_decoder_symbols": true,
+    "play_sets_timer_duration": true,
+    "references_video_inventory_json": true,
+    "update_advances_elapsed_timer": true,
+    "uses_metadata_verified_logo": true
+  },
+  "call_path": {
+    "engine_load_manifest_lines": [
+      {
+        "line": 522,
+        "text": "if (service->loadManifest(manifest_path, &report, &video_error)) {"
+      }
+    ],
+    "engine_story_script_hits": [
+      {
+        "line": 255,
+        "text": "bool run_story_script(std::string_view script_or_alias, std::string* error);"
+      },
+      {
+        "line": 915,
+        "text": "bool RuntimeEngine::Impl::run_story_script(std::string_view script_or_alias,"
+      },
+      {
+        "line": 1052,
+        "text": "bool RuntimeEngine::runStoryScript(std::string_view script_or_alias,"
+      },
+      {
+        "line": 1054,
+        "text": "return impl_->run_story_script(script_or_alias, error);"
+      }
+    ],
+    "engine_video_preload_or_play_callsites": 0,
+    "engine_video_preload_or_play_hits": [],
+    "engine_video_update_lines": [
+      {
+        "line": 280,
+        "text": "const dg::runtime::VideoServiceUpdateResult update = owner.video_service->update(dt);"
+      }
+    ],
+    "ports_preload_or_play_lines": [],
+    "ports_video_wiring_lines": [
+      {
+        "line": 119,
+        "text": "std::unique_ptr<dg::runtime::Ps4VideoPresentation> presentation;"
+      },
+      {
+        "line": 425,
+        "text": "dg::runtime::Ps4VideoPresentationConfig presentation_config;"
+      },
+      {
+        "line": 426,
+        "text": "video_config = dg::runtime::makePs4VideoServiceConfig("
+      },
+      {
+        "line": 444,
+        "text": "impl_->presentation = std::make_unique<dg::runtime::Ps4VideoPresentation>("
+      },
+      {
+        "line": 464,
+        "text": "if (impl_->video->loadManifest(candidate, &report, &manifest_error)) {"
+      },
+      {
+        "line": 577,
+        "text": "const dg::runtime::Ps4VideoPresentationTick tick ="
+      },
+      {
+        "line": 578,
+        "text": "impl_->presentation->tick(deltaSeconds,"
+      },
+      {
+        "line": 611,
+        "text": "(void)impl_->video->update(deltaSeconds);"
+      },
+      {
+        "line": 616,
+        "text": "// presentation->tick(); the non-presenter path updated it in the renderer"
+      },
+      {
+        "line": 727,
+        "text": "(void)impl_->video->stop();"
+      }
+    ],
+    "ps4_app_decode_hook_callsites": 0,
+    "ps4_app_decode_hook_hits": [],
+    "ps4_app_fam_runtime_hits": [],
+    "ps4_app_fam_runtime_references": 0,
+    "ps4_app_host_player_hits": [],
+    "ps4_app_host_player_references": 0,
+    "ps4_app_presentation_service_wiring_callsites": 0,
+    "ps4_app_presentation_service_wiring_hits": [],
+    "ps4_app_video_preload_or_play_callsites": 0,
+    "ps4_app_video_preload_or_play_hits": []
+  },
+  "entry_config": {
+    "allow_missing_assets_false": true,
+    "default_asset_root": true,
+    "default_repo_root_app0": true,
+    "enable_boot_slice_true": true,
+    "enable_video_from_ports": true,
+    "ports_enable_video_default_true": true
+  },
+  "event_router": {
+    "bind_runtime_services_adopts_presentation": false,
+    "bind_runtime_services_body": "{\n  adopt_audio_service(std::make_unique<RuntimeAudioService>(state));\n  auto gameplay_service =\n      std::make_unique<RuntimeGameplayService>(state, catalog);\n  RuntimeGameplayService& reference = *gameplay_service;\n  adopt_gameplay_service(std::move(gameplay_service));\n  adopt_save_service(std::make_unique<RuntimeSaveService>(state));\n  return reference;\n}",
+    "movie_category_routes_to_presentation": true,
+    "null_presentation_marks_unrouted": true
+  },
+  "files_scanned_ps4_app": 15,
+  "repo": "C:\\dgps4-a5\\work\\p93-a5\\src",
+  "story_bundle": {
+    "asset_scripts": 126,
+    "movie_class_counts": {
+      "BCS_ChobiCommand_HideFullscreenMovie": 3,
+      "BCS_ChobiCommand_PauseMovie": 1,
+      "BCS_ChobiCommand_PlayFullscreenMovie": 9,
+      "BCS_ChobiCommand_PlayMovie": 13,
+      "BCS_ChobiCommand_PlaySkillMovie": 2,
+      "BCS_ChobiCommand_PreloadMovie": 2,
+      "BCS_ChobiCommand_StopMovie": 1,
+      "BCS_ChobiCommand_WaitFullscreenMovie": 4,
+      "BCS_ChobiCommand_WaitMovieTime": 2
+    },
+    "movie_command_instances_total": 37,
+    "path": "analysis/gameplay/story_bundle.json",
+    "scripts_with_movie_commands": 16
+  },
+  "verdict": {
+    "bootslice_depends_on_video_decoder": false,
+    "bootslice_logo_playback_is_metadata_timer_only": true,
+    "ps4_app_calls_decode_hook": false,
+    "ps4_app_has_movie_play_callsite": false,
+    "ps4_app_has_presentation_service": false,
+    "ps4_app_uses_fam_character_runtime": false,
+    "ps4_app_uses_host_av_player": false
+  }
+}

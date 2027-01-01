@@ -1,0 +1,564 @@
+{
+  "artifacts": {
+    "boot_config": {
+      "bytes": 43321,
+      "path": "C:\\dgps4-a5\\work\\p93-a5\\canonical\\boot_config.json",
+      "sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2"
+    },
+    "exe": {
+      "bytes": 151393064,
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64\\PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping.exe",
+      "sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082"
+    },
+    "inventory": {
+      "bytes": 491557,
+      "path": "C:\\dgps4-a5\\work\\p93-a5\\canonical\\video_inventory.json",
+      "sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817"
+    },
+    "manifest": {
+      "bytes": 292015,
+      "path": "C:\\dgps4-a5\\work\\p93-a5\\neg\\tampered_manifest.json",
+      "sha256": "f2d768b74a1e31a6c0df14824a3346142f8019cf33a4d6d60610d994d1f884bf"
+    },
+    "pak": {
+      "bytes": 592471391,
+      "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+      "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+    }
+  },
+  "boot_logo_checks": {
+    "EN": {
+      "inventory_bytes": 83715183,
+      "inventory_name": "T_PRERENDER_OP_EN",
+      "inventory_present": true,
+      "inventory_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "uri": "Movie/Logo/T_PRERENDER_OP_EN.mp4"
+    },
+    "JP": {
+      "inventory_bytes": 83685215,
+      "inventory_name": "T_PRERENDER_OP_JP",
+      "inventory_present": true,
+      "inventory_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "uri": "Movie/Logo/T_PRERENDER_OP_JP.mp4"
+    },
+    "SC": {
+      "inventory_bytes": 53918832,
+      "inventory_name": "T_PRERENDER_OP_SC",
+      "inventory_present": true,
+      "inventory_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "uri": "Movie/Logo/T_PRERENDER_OP_SC.mp4"
+    }
+  },
+  "canonical_manifest": {
+    "actions": {
+      "transcode": 85
+    },
+    "bf0_arg_count": 85,
+    "has_ctts": {
+      "False": 85
+    },
+    "input_bytes": 484012981,
+    "issues": [
+      {
+        "filename": "T_EVENT_010_090.mp4",
+        "issue": "input_mismatch"
+      }
+    ],
+    "levels": {
+      "40": 85
+    },
+    "matched_inventory_inputs": 84,
+    "output_bytes": 118386369,
+    "policy": "uniform720",
+    "profiles": {
+      "High": 85
+    },
+    "summary": {
+      "actions": {
+        "transcode": 85
+      },
+      "checks": {
+        "audio_ok": 85,
+        "decode_ok": 85,
+        "duration_ok": 85,
+        "faststart_ok": 85,
+        "fps_ok": 85,
+        "frames_ok": 85,
+        "no_ctts_ok": 85,
+        "probe_ok": 85
+      },
+      "escalated": 0,
+      "failed": 0,
+      "input_audio_tracks": 84,
+      "input_bytes": 484012981,
+      "input_duration_seconds": 354.18329,
+      "inputs": 85,
+      "output_bytes": 118386369,
+      "output_duration_seconds": 354.183332,
+      "output_ratio": 0.244593,
+      "output_resolutions": {
+        "1280x720": 85
+      },
+      "output_video_profiles": {
+        "High@L4.0": 85
+      },
+      "outputs": 85,
+      "pack_digest_recipe": "sha256 over ASCII lines 'index\\taction\\tinput_sha256\\toutput_sha256\\toutput_bytes\\n' for index 0..84 in ascending order",
+      "pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "passed": 85,
+      "wall_seconds": 14.341
+    },
+    "uniform720_high_l40_no_ctts_bf0": 85,
+    "videos": 85
+  },
+  "checks": {
+    "all_85_original_movies_ftyp_and_sha256_verified": true,
+    "boot_config_3_logo_movies_in_inventory": true,
+    "manifest_85_match_inventory_inputs": false,
+    "manifest_85_uniform720_no_ctts_bf0": true,
+    "manifest_all_transcode": true,
+    "manifest_has_ctts_all_false": true,
+    "manifest_high_l40": true,
+    "manifest_output_bytes_match": true,
+    "manifest_pack_digest_pinned": true,
+    "manifest_summary_85_85_0": true,
+    "manifest_summary_checks_all_85": true,
+    "manifest_video_count_85": true,
+    "movie_categories_match": true,
+    "movie_count_85": true,
+    "movie_total_bytes_match": true,
+    "original_exe_has_PlayFamTrickCutIn": true,
+    "original_exe_has_movie_command_classes_utf16le": true,
+    "original_exe_pinned_sha256": true,
+    "original_global_ucas_has_movie_command_classes": true,
+    "original_pak_bytes_match_inventory": true,
+    "original_pak_lists_logo_movies": true,
+    "original_pak_lists_movie_categories": true,
+    "original_pak_sha256_recorded": true,
+    "original_ucas_utoc_list_logo_and_movie_paths": true
+  },
+  "original_exe_string_scan": {
+    "BCS_ChobiCommand_PauseMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126259858
+    },
+    "BCS_ChobiCommand_PlayFullscreenMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126277874
+    },
+    "BCS_ChobiCommand_PlayMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126244874
+    },
+    "BCS_ChobiCommand_PlaySkillMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126252898
+    },
+    "BCS_ChobiCommand_PreloadMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126276242
+    },
+    "BCS_ChobiCommand_StopMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126376426
+    },
+    "Bacchus/Movie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 0,
+      "utf16le_first_offset": -1
+    },
+    "Movie/Event": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 0,
+      "utf16le_first_offset": -1
+    },
+    "Movie/Logo": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 0,
+      "utf16le_first_offset": -1
+    },
+    "MoviePlayer": {
+      "ascii_count": 5,
+      "ascii_first_offset": 118933384,
+      "utf16le_count": 10,
+      "utf16le_first_offset": 111003128
+    },
+    "OpenAndPlayMovie": {
+      "ascii_count": 2,
+      "ascii_first_offset": 126143621,
+      "utf16le_count": 5,
+      "utf16le_first_offset": 126084466
+    },
+    "PlayFamTrickCutIn": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126274820
+    },
+    "PlayFullscreenMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 2,
+      "utf16le_first_offset": 126277908
+    },
+    "PlayMovie": {
+      "ascii_count": 8,
+      "ascii_first_offset": 126143628,
+      "utf16le_count": 9,
+      "utf16le_first_offset": 126084480
+    },
+    "PlaySkillMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 3,
+      "utf16le_first_offset": 126252932
+    },
+    "PreloadMovie": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 3,
+      "utf16le_first_offset": 126276276
+    },
+    "T_PRERENDER_OP_EN": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 0,
+      "utf16le_first_offset": -1
+    },
+    "T_PRERENDER_OP_JP": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 0,
+      "utf16le_first_offset": -1
+    },
+    "T_PRERENDER_OP_SC": {
+      "ascii_count": 0,
+      "ascii_first_offset": -1,
+      "utf16le_count": 0,
+      "utf16le_first_offset": -1
+    }
+  },
+  "original_inventory": {
+    "category_counts": {
+      "Event": 14,
+      "Fam": 54,
+      "Logo": 3,
+      "Player": 14
+    },
+    "logo_movies": [
+      {
+        "category": "Logo",
+        "data_offset": 292827189,
+        "data_size": 83715183,
+        "ftyp_ok": true,
+        "name": "T_PRERENDER_OP_EN",
+        "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+        "sha256_matches_inventory": true
+      },
+      {
+        "category": "Logo",
+        "data_offset": 376543285,
+        "data_size": 83685215,
+        "ftyp_ok": true,
+        "name": "T_PRERENDER_OP_JP",
+        "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+        "sha256_matches_inventory": true
+      },
+      {
+        "category": "Logo",
+        "data_offset": 460228661,
+        "data_size": 53918832,
+        "ftyp_ok": true,
+        "name": "T_PRERENDER_OP_SC",
+        "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+        "sha256_matches_inventory": true
+      }
+    ],
+    "mismatches": [],
+    "movies": 85,
+    "per_movie_sample": [
+      {
+        "category": "Event",
+        "data_offset": 107800629,
+        "data_size": 1265876,
+        "ftyp_ok": true,
+        "name": "T_EVENT_010_090",
+        "relative_path": "Event/T_EVENT_010_090.mp4",
+        "sha256_matches_inventory": true
+      },
+      {
+        "category": "Event",
+        "data_offset": 109068341,
+        "data_size": 2474057,
+        "ftyp_ok": true,
+        "name": "T_EVENT_030_030",
+        "relative_path": "Event/T_EVENT_030_030.mp4",
+        "sha256_matches_inventory": true
+      },
+      {
+        "category": "Event",
+        "data_offset": 111544373,
+        "data_size": 6482153,
+        "ftyp_ok": true,
+        "name": "T_PRERENDER_CORRIDO",
+        "relative_path": "Event/T_PRERENDER_CORRIDO.mp4",
+        "sha256_matches_inventory": true
+      }
+    ],
+    "summary_from_inventory": {
+      "by_category": {
+        "Event": {
+          "movie_count": 14,
+          "total_bytes": 114515253,
+          "total_duration_seconds": 74.566666
+        },
+        "Fam": {
+          "movie_count": 54,
+          "total_bytes": 70432027,
+          "total_duration_seconds": 91.08329
+        },
+        "Logo": {
+          "movie_count": 3,
+          "total_bytes": 221319230,
+          "total_duration_seconds": 121.625001
+        },
+        "Player": {
+          "movie_count": 14,
+          "total_bytes": 77746471,
+          "total_duration_seconds": 66.908333
+        }
+      },
+      "movie_count": 85,
+      "total_bytes": 484012981
+    },
+    "total_bytes": 484012981,
+    "verified_ftyp_and_sha256": 85
+  },
+  "original_package_scan": {
+    "containers": {
+      "global.ucas": {
+        "bytes": 3485872,
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\global.ucas",
+        "present": true,
+        "sha256": "40c9c3bb050cf4eaf2c863e80603dae1b67347465b276fccf5de6bcacef17412"
+      },
+      "pak": {
+        "bytes": 592471391,
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.pak",
+        "present": true,
+        "sha256": "5ce71aed856d5d417ae661e52989a24842a5222c9a825f3c8b416287e12664bb"
+      },
+      "ucas": {
+        "bytes": 390163568,
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.ucas",
+        "present": true,
+        "sha256": "03a5b87ed0fb7629b01eb1ec83505112cb2949485d56c89b75fd157a1b198d4b"
+      },
+      "utoc": {
+        "bytes": 849459,
+        "path": "C:\\dgps4-cache\\original\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Paks\\PUKEY_GODDESS_SHOT_TRICK-Windows.utoc",
+        "present": true,
+        "sha256": "6a4290fe24af158daa1630ae76bb4a34b855ae01df088b4e911c7aec40ba89e0"
+      }
+    },
+    "tokens": {
+      "global.ucas:BCS_ChobiCommand_PlayMovie": {
+        "container": "global.ucas",
+        "count": 2,
+        "first_offset": 571325,
+        "present": true,
+        "token": "BCS_ChobiCommand_PlayMovie"
+      },
+      "global.ucas:BCS_ChobiCommand_PreloadMovie": {
+        "container": "global.ucas",
+        "count": 2,
+        "first_offset": 571672,
+        "present": true,
+        "token": "BCS_ChobiCommand_PreloadMovie"
+      },
+      "global.ucas:LogoMovie": {
+        "container": "global.ucas",
+        "count": 4,
+        "first_offset": 568515,
+        "present": true,
+        "token": "LogoMovie"
+      },
+      "global.ucas:OpenAndPlayMovie": {
+        "container": "global.ucas",
+        "count": 6,
+        "first_offset": 565318,
+        "present": true,
+        "token": "OpenAndPlayMovie"
+      },
+      "global.ucas:PlayFamTrickCutIn": {
+        "container": "global.ucas",
+        "count": 2,
+        "first_offset": 571233,
+        "present": true,
+        "token": "PlayFamTrickCutIn"
+      },
+      "global.ucas:PlayMovie": {
+        "container": "global.ucas",
+        "count": 10,
+        "first_offset": 565325,
+        "present": true,
+        "token": "PlayMovie"
+      },
+      "pak:Bacchus/Movie": {
+        "container": "pak",
+        "count": 23,
+        "first_offset": 592464226,
+        "present": true,
+        "token": "Bacchus/Movie"
+      },
+      "pak:Movie/Event": {
+        "container": "pak",
+        "count": 1,
+        "first_offset": 592464290,
+        "present": true,
+        "token": "Movie/Event"
+      },
+      "pak:Movie/Fam": {
+        "container": "pak",
+        "count": 19,
+        "first_offset": 592464788,
+        "present": true,
+        "token": "Movie/Fam"
+      },
+      "pak:Movie/Logo": {
+        "container": "pak",
+        "count": 1,
+        "first_offset": 592468633,
+        "present": true,
+        "token": "Movie/Logo"
+      },
+      "pak:T_PRERENDER_OP_EN": {
+        "container": "pak",
+        "count": 1,
+        "first_offset": 592468653,
+        "present": true,
+        "token": "T_PRERENDER_OP_EN"
+      },
+      "pak:T_PRERENDER_OP_JP": {
+        "container": "pak",
+        "count": 1,
+        "first_offset": 592468682,
+        "present": true,
+        "token": "T_PRERENDER_OP_JP"
+      },
+      "pak:T_PRERENDER_OP_SC": {
+        "container": "pak",
+        "count": 1,
+        "first_offset": 592468711,
+        "present": true,
+        "token": "T_PRERENDER_OP_SC"
+      },
+      "ucas:Bacchus/Movie": {
+        "container": "ucas",
+        "count": 246,
+        "first_offset": 10836663,
+        "present": true,
+        "token": "Bacchus/Movie"
+      },
+      "ucas:Movie/Event": {
+        "container": "ucas",
+        "count": 41,
+        "first_offset": 54637297,
+        "present": true,
+        "token": "Movie/Event"
+      },
+      "ucas:Movie/Fam": {
+        "container": "ucas",
+        "count": 166,
+        "first_offset": 39619709,
+        "present": true,
+        "token": "Movie/Fam"
+      },
+      "ucas:Movie/Logo": {
+        "container": "ucas",
+        "count": 10,
+        "first_offset": 54898838,
+        "present": true,
+        "token": "Movie/Logo"
+      },
+      "ucas:T_PRERENDER_OP_EN": {
+        "container": "ucas",
+        "count": 3,
+        "first_offset": 54938935,
+        "present": true,
+        "token": "T_PRERENDER_OP_EN"
+      },
+      "ucas:T_PRERENDER_OP_JP": {
+        "container": "ucas",
+        "count": 3,
+        "first_offset": 54952055,
+        "present": true,
+        "token": "T_PRERENDER_OP_JP"
+      },
+      "ucas:T_PRERENDER_OP_SC": {
+        "container": "ucas",
+        "count": 3,
+        "first_offset": 54898807,
+        "present": true,
+        "token": "T_PRERENDER_OP_SC"
+      },
+      "utoc:T_PRERENDER_OP_EN": {
+        "container": "utoc",
+        "count": 1,
+        "first_offset": 598467,
+        "present": true,
+        "token": "T_PRERENDER_OP_EN"
+      },
+      "utoc:T_PRERENDER_OP_JP": {
+        "container": "utoc",
+        "count": 1,
+        "first_offset": 534022,
+        "present": true,
+        "token": "T_PRERENDER_OP_JP"
+      },
+      "utoc:T_PRERENDER_OP_SC": {
+        "container": "utoc",
+        "count": 1,
+        "first_offset": 591325,
+        "present": true,
+        "token": "T_PRERENDER_OP_SC"
+      }
+    }
+  },
+  "story_bundle_census": {
+    "movie_class_counts": {
+      "BCS_ChobiCommand_HideFullscreenMovie": 3,
+      "BCS_ChobiCommand_PauseMovie": 1,
+      "BCS_ChobiCommand_PlayFullscreenMovie": 9,
+      "BCS_ChobiCommand_PlayMovie": 13,
+      "BCS_ChobiCommand_PlaySkillMovie": 2,
+      "BCS_ChobiCommand_PreloadMovie": 2,
+      "BCS_ChobiCommand_StopMovie": 1,
+      "BCS_ChobiCommand_WaitFullscreenMovie": 4,
+      "BCS_ChobiCommand_WaitMovieTime": 2
+    },
+    "movie_command_instances_total": 37,
+    "story_bundle": "analysis/gameplay/story_bundle.json"
+  },
+  "verdict": {
+    "all_checks_pass": false,
+    "failed_checks": [
+      "manifest_85_match_inventory_inputs"
+    ]
+  }
+}

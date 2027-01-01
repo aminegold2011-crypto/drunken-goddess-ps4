@@ -1,0 +1,47 @@
+{
+  "controls": [
+    {
+      "checks_passed": 29,
+      "checks_total": 36,
+      "description": "run --mode suite with --elf-canonical pointing at the OPENH264=ON ELF (8a3b199b) and --elf-openh264 at the canonical ELF (a1b86d9f)",
+      "evidence_file": "negative_swapped_elfs_audit.json",
+      "exit_code": 1,
+      "failed_checks": [
+        "canonical_elf_sha256_pinned",
+        "canonical_elf_decoder_not_ready_documented_gap",
+        "openh264_on_elf_sha256_pinned",
+        "openh264_on_elf_decoder_ready",
+        "openh264_on_elf_only_adds_symbols_no_removals",
+        "p16_openh264_equals_openh264_on_plus_p16_text_delta",
+        "p16_openh264_equals_p16_plus_openh264_delta"
+      ],
+      "name": "swapped_elf_pins_in_suite",
+      "verdict": "VIDEO_READINESS_AUDIT_FAIL"
+    },
+    {
+      "description": "run --mode original with a copy of canonical prepared_movies_manifest.json where videos[0].input.sha256 (T_EVENT_010_090.mp4) is zeroed",
+      "evidence_file": "negative_tampered_manifest.json",
+      "exit_code": 1,
+      "name": "tampered_manifest_input_sha256",
+      "verdict": {
+        "all_checks_pass": false,
+        "failed_checks": [
+          "manifest_85_match_inventory_inputs"
+        ]
+      }
+    },
+    {
+      "description": "run --mode elf on a text file",
+      "exit_code": 2,
+      "name": "non_elf_input",
+      "stderr": "error: not an ELF file"
+    }
+  ],
+  "schema": "dgps4.p93.agent5.negative-controls.v1",
+  "self_test": {
+    "passed": 16,
+    "total": 16,
+    "verdict": "PASS"
+  },
+  "tool_sha256": "bfef4fa5d4091f440188477034484ca09f1be88d0c69fab537051bed76461a70"
+}

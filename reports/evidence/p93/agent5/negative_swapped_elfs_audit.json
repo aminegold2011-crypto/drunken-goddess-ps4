@@ -1,0 +1,422 @@
+{
+  "artifact_files": {
+    "elf_canonical_a1b86d9f.json": "elf_canonical_a1b86d9f.json",
+    "elf_diff_openh264_on_vs_canonical.json": "elf_diff_openh264_on_vs_canonical.json",
+    "elf_diff_p16_openh264_vs_canonical.json": "elf_diff_p16_openh264_vs_canonical.json",
+    "elf_diff_p16_openh264_vs_openh264_on.json": "elf_diff_p16_openh264_vs_openh264_on.json",
+    "elf_diff_p16_openh264_vs_p16.json": "elf_diff_p16_openh264_vs_p16.json",
+    "elf_diff_p16_vs_canonical.json": "elf_diff_p16_vs_canonical.json",
+    "elf_openh264_on_8a3b199b.json": "elf_openh264_on_8a3b199b.json",
+    "elf_p16_fixed_9f39fd06.json": "elf_p16_fixed_9f39fd06.json",
+    "elf_p16_openh264_881542f9.json": "elf_p16_openh264_881542f9.json",
+    "original_game_video_comparison.json": "original_game_video_comparison.json",
+    "source_callpath_audit.json": "source_callpath_audit.json",
+    "video_readiness_audit.json": "video_readiness_audit.json"
+  },
+  "checks": {
+    "canonical_and_openh264_elfs_exclude_fam_av_smoke": true,
+    "canonical_boot_config_sha_pinned": true,
+    "canonical_elf_decoder_not_ready_documented_gap": false,
+    "canonical_elf_has_null_factory_error_string": true,
+    "canonical_elf_sha256_pinned": false,
+    "canonical_elf_single_clean_shader_token": true,
+    "canonical_elf_zero_host_tokens": true,
+    "canonical_manifest_sha_pinned": true,
+    "canonical_video_inventory_sha_pinned": true,
+    "openh264_on_elf_decoder_ready": false,
+    "openh264_on_elf_only_adds_symbols_no_removals": false,
+    "openh264_on_elf_same_needed_libs_as_canonical": true,
+    "openh264_on_elf_sha256_pinned": false,
+    "openh264_on_elf_single_clean_shader_token": true,
+    "openh264_on_elf_zero_host_tokens": true,
+    "original_all_checks_pass": true,
+    "original_exe_movie_classes_present": true,
+    "p16_elf_decoder_still_not_ready": true,
+    "p16_elf_sha256_pinned": true,
+    "p16_openh264_elf_decoder_ready": true,
+    "p16_openh264_elf_only_adds_symbols_no_removals": true,
+    "p16_openh264_elf_same_needed_libs_as_canonical": true,
+    "p16_openh264_elf_sha256_pinned": true,
+    "p16_openh264_elf_single_clean_shader_token": true,
+    "p16_openh264_elf_zero_host_tokens": true,
+    "p16_openh264_equals_openh264_on_plus_p16_text_delta": false,
+    "p16_openh264_equals_p16_plus_openh264_delta": false,
+    "source_bootslice_no_decoder_dependency": true,
+    "source_entry_config_app0_bootslice_video": true,
+    "source_event_router_bind_has_no_presentation": true,
+    "source_ps4_app_no_decode_hook_calls": true,
+    "source_ps4_app_no_fam_character_runtime": true,
+    "source_ps4_app_no_host_av_player": true,
+    "source_ps4_app_no_presentation_service": true,
+    "source_ps4_app_zero_movie_play_callsites": true,
+    "story_bundle_has_movie_commands": true
+  },
+  "checks_passed": 29,
+  "checks_total": 36,
+  "failed_checks": [
+    "canonical_elf_sha256_pinned",
+    "canonical_elf_decoder_not_ready_documented_gap",
+    "openh264_on_elf_sha256_pinned",
+    "openh264_on_elf_decoder_ready",
+    "openh264_on_elf_only_adds_symbols_no_removals",
+    "p16_openh264_equals_openh264_on_plus_p16_text_delta",
+    "p16_openh264_equals_p16_plus_openh264_delta"
+  ],
+  "generated_by": "tools/ps4/p93/agent5/audit_video_readiness_agent5.py",
+  "pinned": {
+    "canonical_boot_config_sha256": "79292385cd714a6988385a7e52bc5a276411196f9e15824049511c2e985750c2",
+    "canonical_elf_bytes": 8561560,
+    "canonical_elf_sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+    "canonical_manifest_sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f",
+    "canonical_video_inventory_sha256": "a706f8b9012a70c7389b613f1ea1e422e86ceb462394071f8036afc786080817",
+    "manifest_output_bytes": 118386369,
+    "manifest_pack_digest": "a670e088",
+    "movie_categories": {
+      "Event": 14,
+      "Fam": 54,
+      "Logo": 3,
+      "Player": 14
+    },
+    "movie_count": 85,
+    "movie_input_bytes": 484012981,
+    "openh264_on_elf_bytes": 9092056,
+    "openh264_on_elf_sha256": "8a3b199b44d062ad45c901a848828d5caa5d237df615eeab492f4c823650f7d4",
+    "original_exe_bytes": 151393064,
+    "original_exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+    "original_pak_bytes": 592471391,
+    "p16_fixed_elf_bytes": 8561560,
+    "p16_fixed_elf_sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3",
+    "p16_openh264_elf_bytes": 9092056,
+    "p16_openh264_elf_sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d"
+  },
+  "schema": "dgps4.p93.agent5.video-readiness.v1",
+  "summary": {
+    "canonical_elf": {
+      "bytes": 9092056,
+      "decoder_ready": true,
+      "null_factory_msg_count": 1,
+      "sha256": "8a3b199b44d062ad45c901a848828d5caa5d237df615eeab492f4c823650f7d4",
+      "wels_defined": true
+    },
+    "elf_diff_openh264_on": {
+      "added_defined_symbols": 0,
+      "added_other_symbols_count": 0,
+      "bytes_delta": -530496,
+      "removed_defined_symbols": 695,
+      "same_needed_libs": true,
+      "section_size_deltas": {
+        ".bss": {
+          "base": 30456,
+          "delta": -56,
+          "other": 30400
+        },
+        ".data.rel.ro": {
+          "base": 98736,
+          "delta": -424,
+          "other": 98312
+        },
+        ".dynstr": {
+          "base": 6460,
+          "delta": -192,
+          "other": 6268
+        },
+        ".dynsym": {
+          "base": 7032,
+          "delta": -312,
+          "other": 6720
+        },
+        ".eh_frame": {
+          "base": 498260,
+          "delta": -21344,
+          "other": 476916
+        },
+        ".got": {
+          "base": 1672,
+          "delta": -56,
+          "other": 1616
+        },
+        ".plt": {
+          "base": 2528,
+          "delta": -208,
+          "other": 2320
+        },
+        ".rodata": {
+          "base": 524224,
+          "delta": -45507,
+          "other": 478717
+        },
+        ".shstrtab": {
+          "base": 95181,
+          "delta": -115,
+          "other": 95066
+        },
+        ".strtab": {
+          "base": 1347330,
+          "delta": -37397,
+          "other": 1309933
+        },
+        ".symtab": {
+          "base": 468864,
+          "delta": -17784,
+          "other": 451080
+        },
+        ".text": {
+          "base": 5393428,
+          "delta": -394517,
+          "other": 4998911
+        }
+      }
+    },
+    "elf_diff_p16": {
+      "added_defined_symbols": 0,
+      "bytes_delta": -530496,
+      "removed_defined_symbols": 695,
+      "section_size_deltas": {
+        ".bss": {
+          "base": 30456,
+          "delta": -56,
+          "other": 30400
+        },
+        ".data.rel.ro": {
+          "base": 98736,
+          "delta": -424,
+          "other": 98312
+        },
+        ".dynstr": {
+          "base": 6460,
+          "delta": -192,
+          "other": 6268
+        },
+        ".dynsym": {
+          "base": 7032,
+          "delta": -312,
+          "other": 6720
+        },
+        ".eh_frame": {
+          "base": 498260,
+          "delta": -21344,
+          "other": 476916
+        },
+        ".got": {
+          "base": 1672,
+          "delta": -56,
+          "other": 1616
+        },
+        ".plt": {
+          "base": 2528,
+          "delta": -208,
+          "other": 2320
+        },
+        ".rodata": {
+          "base": 524224,
+          "delta": -45507,
+          "other": 478717
+        },
+        ".shstrtab": {
+          "base": 95181,
+          "delta": -115,
+          "other": 95066
+        },
+        ".strtab": {
+          "base": 1347330,
+          "delta": -37397,
+          "other": 1309933
+        },
+        ".symtab": {
+          "base": 468864,
+          "delta": -17784,
+          "other": 451080
+        },
+        ".text": {
+          "base": 5393428,
+          "delta": -394501,
+          "other": 4998927
+        }
+      }
+    },
+    "elf_diff_p16_openh264_vs_canonical": {
+      "added_defined_symbols": 0,
+      "bytes_delta": 0,
+      "removed_defined_symbols": 0,
+      "same_needed_libs": true,
+      "section_size_deltas": {
+        ".text": {
+          "base": 5393428,
+          "delta": 16,
+          "other": 5393444
+        }
+      }
+    },
+    "elf_diff_p16_openh264_vs_openh264_on": {
+      "added_defined_symbols": 695,
+      "bytes_delta": 530496,
+      "removed_defined_symbols": 0,
+      "same_needed_libs": true,
+      "section_size_deltas": {
+        ".bss": {
+          "base": 30400,
+          "delta": 56,
+          "other": 30456
+        },
+        ".data.rel.ro": {
+          "base": 98312,
+          "delta": 424,
+          "other": 98736
+        },
+        ".dynstr": {
+          "base": 6268,
+          "delta": 192,
+          "other": 6460
+        },
+        ".dynsym": {
+          "base": 6720,
+          "delta": 312,
+          "other": 7032
+        },
+        ".eh_frame": {
+          "base": 476916,
+          "delta": 21344,
+          "other": 498260
+        },
+        ".got": {
+          "base": 1616,
+          "delta": 56,
+          "other": 1672
+        },
+        ".plt": {
+          "base": 2320,
+          "delta": 208,
+          "other": 2528
+        },
+        ".rodata": {
+          "base": 478717,
+          "delta": 45507,
+          "other": 524224
+        },
+        ".shstrtab": {
+          "base": 95066,
+          "delta": 115,
+          "other": 95181
+        },
+        ".strtab": {
+          "base": 1309933,
+          "delta": 37397,
+          "other": 1347330
+        },
+        ".symtab": {
+          "base": 451080,
+          "delta": 17784,
+          "other": 468864
+        },
+        ".text": {
+          "base": 4998911,
+          "delta": 394533,
+          "other": 5393444
+        }
+      }
+    },
+    "openh264_on_elf": {
+      "bytes": 8561560,
+      "decoder_ready": false,
+      "isvc_decoder_string_present": false,
+      "needed_libs": [
+        "libkernel.so",
+        "libScePad.so",
+        "libSceAudioOut.so",
+        "libSceUserService.so",
+        "libSceGnmDriver.so",
+        "libSceVideoOut.so"
+      ],
+      "ps4OpenH264HookCompiled_head_hex": "554889e531c05dc3",
+      "sha256": "a1b86d9f9535428e85a8eb0a7fd7a9049558e1f8f3ee342b67a33d3babf549b7",
+      "wels_defined": false
+    },
+    "original": {
+      "exe_movie_class_utf16_counts": {
+        "BCS_ChobiCommand_PauseMovie": 2,
+        "BCS_ChobiCommand_PlayFullscreenMovie": 2,
+        "BCS_ChobiCommand_PlayMovie": 2,
+        "BCS_ChobiCommand_PlaySkillMovie": 2,
+        "BCS_ChobiCommand_PreloadMovie": 2,
+        "BCS_ChobiCommand_StopMovie": 2,
+        "PlayFamTrickCutIn": 2
+      },
+      "manifest_output_bytes": 118386369,
+      "manifest_pack_digest_sha256": "a670e0887376326a3bc8139589a1eeeff7ec25889ed30a5a04a59cb0788feaaa",
+      "manifest_uniform720_ok": 85,
+      "movie_bytes": 484012981,
+      "movies_verified": 85,
+      "original_package_container_bytes": {
+        "global.ucas": 3485872,
+        "pak": 592471391,
+        "ucas": 390163568,
+        "utoc": 849459
+      },
+      "original_package_token_counts": {
+        "global.ucas:BCS_ChobiCommand_PlayMovie": 2,
+        "global.ucas:BCS_ChobiCommand_PreloadMovie": 2,
+        "global.ucas:LogoMovie": 4,
+        "global.ucas:OpenAndPlayMovie": 6,
+        "global.ucas:PlayFamTrickCutIn": 2,
+        "global.ucas:PlayMovie": 10,
+        "pak:Bacchus/Movie": 23,
+        "pak:Movie/Event": 1,
+        "pak:Movie/Fam": 19,
+        "pak:Movie/Logo": 1,
+        "pak:T_PRERENDER_OP_EN": 1,
+        "pak:T_PRERENDER_OP_JP": 1,
+        "pak:T_PRERENDER_OP_SC": 1,
+        "ucas:Bacchus/Movie": 246,
+        "ucas:Movie/Event": 41,
+        "ucas:Movie/Fam": 166,
+        "ucas:Movie/Logo": 10,
+        "ucas:T_PRERENDER_OP_EN": 3,
+        "ucas:T_PRERENDER_OP_JP": 3,
+        "ucas:T_PRERENDER_OP_SC": 3,
+        "utoc:T_PRERENDER_OP_EN": 1,
+        "utoc:T_PRERENDER_OP_JP": 1,
+        "utoc:T_PRERENDER_OP_SC": 1
+      }
+    },
+    "p16_elf": {
+      "bytes": 8561560,
+      "decoder_ready": false,
+      "sha256": "9f39fd066c4553e5cc008961f15a8ebc272d6c58aee6d993a38cbb9a347d6dd3"
+    },
+    "p16_openh264_elf": {
+      "bytes": 9092056,
+      "decoder_ready": true,
+      "isvc_decoder_string_present": true,
+      "needed_libs": [
+        "libkernel.so",
+        "libScePad.so",
+        "libSceAudioOut.so",
+        "libSceUserService.so",
+        "libSceGnmDriver.so",
+        "libSceVideoOut.so"
+      ],
+      "ps4OpenH264HookCompiled_head_hex": "554889e5b0015dc3",
+      "sha256": "881542f990d92e116d967c2e5bacb7685650d7226cb15099ac53bf41280dc11d",
+      "wels_defined": true
+    },
+    "source": {
+      "bootslice_logo_playback_is_metadata_timer_only": true,
+      "ps4_app_decode_hook_callsites": 0,
+      "ps4_app_presentation_service_wiring_callsites": 0,
+      "ps4_app_video_preload_or_play_callsites": 0,
+      "story_bundle_movie_class_counts": {
+        "BCS_ChobiCommand_HideFullscreenMovie": 3,
+        "BCS_ChobiCommand_PauseMovie": 1,
+        "BCS_ChobiCommand_PlayFullscreenMovie": 9,
+        "BCS_ChobiCommand_PlayMovie": 13,
+        "BCS_ChobiCommand_PlaySkillMovie": 2,
+        "BCS_ChobiCommand_PreloadMovie": 2,
+        "BCS_ChobiCommand_StopMovie": 1,
+        "BCS_ChobiCommand_WaitFullscreenMovie": 4,
+        "BCS_ChobiCommand_WaitMovieTime": 2
+      },
+      "story_bundle_movie_command_instances": 37
+    }
+  },
+  "verdict": "VIDEO_READINESS_AUDIT_FAIL"
+}
