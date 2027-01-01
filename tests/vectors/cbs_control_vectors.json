@@ -6,9 +6,9 @@
  "description": "Host-independent vectors for the recovered CBS control-flow handlers (If / switch_case_match / Switch / CallFunction) and the shared Comment/Label/Log no-op leaf. Expected values are derived from the verified native disassembly and cross-checked against the published p09 behavioral vectors plus the 126-script decoded corpus.",
  "source": {
   "decoded_sha256": "4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c",
-  "recovered_sha256": "c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642",
+  "recovered_sha256": "3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d",
   "schema_sha256": "d53eb1efd5288e851e36fd23f90c570bae8dbea51630879dee8689a80b257ed2",
-  "p09_vectors_sha256": "9d7793311fce4c665160cfc376263a9719bbf4a8e1fa7a9a5dad431202b91837"
+  "p09_vectors_sha256": "4669c708d7307412b7b601bd8867426d651774a654a5ea5781f479cf7cf96481"
  },
  "counts": {
   "p09_behavioral": 10,
@@ -68,7 +68,7 @@
   {
    "id": "cond.switch_match_false",
    "kind": "switch_match",
-   "description": "Switch case matcher returns ret=1,out=false on first false condition.",
+   "description": "Switch case matcher returns ret=1,out=false on first false condition (0x14448e329 clears out then ret 1).",
    "p09_input": {
     "condition_values": [
      true,
@@ -115,13 +115,13 @@
   {
    "id": "cond.switch_match_aborted",
    "kind": "switch_match",
-   "description": "Switch case matcher returns ret=0 (abort) when generation changes.",
+   "description": "Switch case matcher returns ret=0 (abort) when generation changes or state is 3/4; out byte was initialized to 1 at 0x14448e2aa and abort leaves it untouched.",
    "p09_input": {
     "abort_during_eval": true
    },
    "p09_expected": {
     "ret": 0,
-    "matched": false
+    "matched": true
    },
    "evidence": "0x14448e290",
    "vector": {

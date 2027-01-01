@@ -4371,6 +4371,24 @@ class VectorOracle:
         value = float(match.group(1))
         return struct.unpack("<f", struct.pack("<f", value))[0]
 
+    @staticmethod
+    def _f32(value: float) -> float:
+        return struct.unpack("<f", struct.pack("<f", value))[0]
+
+    def _random_roll(self, rng_value: int) -> float:
+        """Native roll: (rand()&0x7fff) -> float32 mulss -> minss/maxss.
+
+        0x14448e6b0 / 0x14448f6a0 converts the masked integer to float32,
+        multiplies by float32 bits 0x38000100 with mulss, then clamps with
+        minss 1.0f and maxss 0.0f. At r=32767 the float32 product rounds to
+        exactly 1.0f.
+        """
+        raw = self._f32(float(int(rng_value) & 0x7FFF))
+        roll = self._f32(raw * self._random_scale())
+        roll = min(roll, 1.0)
+        roll = max(roll, 0.0)
+        return self._f32(roll)
+
     def _compare_op(self, op: int, a: Any, b: Any) -> bool:
         if op == 0:
             return a == b
@@ -4546,6 +4564,17 @@ class VectorOracle:
             wait_core = self.vm_core_by_id.get("wait_helper") or {}
             summary = str(wait_core.get("summary") or "")
             cmd_wait_flag = 1 if "cmd+0x4d=1" in summary else 0
+            seconds = self._f32(float(inp.get("Seconds", 0.0)))
+            aborted = bool(inp.get("aborting", False))
+            manager = bool(inp.get("timer_manager_available", True))
+            delay = 0.0 if aborted else seconds
+            timer_allocated = False
+            if not manager:
+                delay = max(delay, 0.0)
+                timer_allocated = "0x28" in summary
+            callback_registered = (
+                "0x144486980" in summary or "0x144486cf0" in summary
+            ) and cmd_wait_flag == 1
             async_resume = (
                 "post_exec then next command"
                 if execute_return and cmd_wait_flag == 1
@@ -4554,6 +4583,10 @@ class VectorOracle:
             return {
                 "execute_return": bool(execute_return),
                 "cmd_wait_flag": cmd_wait_flag,
+                "wait_delay_seconds": self._f32(delay),
+                "wait_aborted": aborted,
+                "wait_callback_registered": bool(callback_registered),
+                "wait_timer_allocated": timer_allocated,
                 "async_resume": async_resume,
             }
         if vid == "vm.jump_registers_ctx_target":
@@ -4635,14 +4668,12 @@ class VectorOracle:
             values = list(inp.get("values") or [])
             if not values:
                 return {"result": False, "evaluated_count": 0}
-            evaluated = 0
+            # 0x1444afbb0 calls slot84 for every entry and keeps the minimum
+            # AL byte with cmovb; there is no early exit on false.
             result = True
             for value in values:
-                evaluated += 1
-                result = bool(value)
-                if not result:
-                    break
-            return {"result": result, "evaluated_count": evaluated}
+                result = bool(value) and result
+            return {"result": result, "evaluated_count": len(values)}
         if vid == "cond.compare_ops":
             pairs = inp.get("pairs") or []
             all_match = all(
@@ -4694,14 +4725,18 @@ class VectorOracle:
             return {"result": bool(result)}
         if vid == "cond.cbs_random_threshold":
             common_prob = float(inp.get("Probability", 0.5))
-            scale = self._random_scale()
             all_match = True
             for case in inp.get("rng_cases") or []:
-                prob = float(case.get("Probability", common_prob))
-                prob = min(max(prob, 0.0), 1.0)
-                roll = (int(case.get("rng", 0)) & 0x7FFF) * scale
-                roll = min(max(roll, 0.0), 1.0)
-                got = roll < prob
+                prob = self._f32(float(case.get("Probability", common_prob)))
+                # 0x14448f6a0: minss 1.0f / maxss 0.0f in float32, then
+                # comiss prob,roll; seta => prob > roll (strict).
+                if not (prob < 1.0):
+                    prob = 1.0
+                if not (prob > 0.0):
+                    prob = 0.0
+                prob = self._f32(prob)
+                roll = self._random_roll(int(case.get("rng", 0)))
+                got = prob > roll
                 all_match = all_match and bool(got) == bool(case.get("expected"))
             return {"all_match": bool(all_match)}
         if vid == "cond.switch_match_true":
@@ -4712,9 +4747,11 @@ class VectorOracle:
             return {"ret": 1, "matched": bool(all(bool(v) for v in values))}
         if vid == "cond.switch_match_aborted":
             aborted = bool(inp.get("abort_during_eval"))
+            # *out is initialized to 1 at 0x14448e2aa before the loop; the
+            # abort branch at 0x14448e32f returns AL=0 without clearing *out.
             return {
                 "ret": 0 if aborted else 1,
-                "matched": False if aborted else True,
+                "matched": True,
             }
         raise ValueError("unhandled condition behavioral vector: " + vid)
 
@@ -4819,15 +4856,20 @@ class VectorOracle:
             candidates = list(inp.get("candidates") or [])
             weights = []
             for candidate in candidates:
-                weight = float(candidate.get("weight", 0.0))
+                if candidate is None:
+                    # Null candidate pointer: rejected as weight 0.0f, no error.
+                    weights.append(0.0)
+                    continue
+                weight = self._f32(float(candidate.get("weight", 1.0)))
                 weights.append(
-                    weight if math.isfinite(weight) and weight > 0.0 else 0.0
+                    weight
+                    if math.isfinite(weight) and weight > 0.0
+                    else 0.0
                 )
             total = sum(weights)
             if total <= 0.0:
                 return {"returns": 0, "frame_pushed": False}
-            rng = int(inp.get("rng_int", 0)) & 0x7FFF
-            roll = min(max(rng * self._random_scale(), 0.0), 1.0)
+            roll = self._random_roll(int(inp.get("rng_int", 0)))
             threshold = roll * total
             selected = None
             cumulative = 0.0
@@ -4836,14 +4878,15 @@ class VectorOracle:
                 if weight > 0.0:
                     last_positive = index
                 cumulative += weight
-                if threshold < cumulative:
+                if cumulative > threshold:
                     selected = index
                     break
             if selected is None:
                 selected = last_positive
             pushed = selected is not None
             formula = (
-                "roll=(rng&0x7fff)*3.051851e-05; clamp roll [0,1]; "
+                "roll=float32((rng&0x7fff)*float32(0x38000100=3.051851e-05)); "
+                "clamp roll [0,1]; "
                 "pick first cumulative > roll*total else last positive"
             )
             return {

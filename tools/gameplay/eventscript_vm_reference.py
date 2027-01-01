@@ -14,11 +14,30 @@ from __future__ import annotations
 
 import copy
 import json
+import struct
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+# 0x14448e6b0 Random / 0x14448f6a0 CBS_Condition_Random load float32 bits
+# 0x38000100 (3.0518509447574615e-05) and multiply with mulss in single
+# precision, then minss 1.0f and maxss 0.0f. At r=32767 the float32 product
+# rounds to exactly 1.0f.
+RAND_SCALE_FLOAT32 = struct.unpack('<f', struct.pack('<I', 0x38000100))[0]
+
+
+def _f32(value):
+    return struct.unpack('<f', struct.pack('<f', value))[0]
+
+
+def rand_roll_unit(raw_int):
+    """(rand() & 0x7fff) -> float32 mulss -> minss 1.0f -> maxss 0.0f."""
+    roll = _f32(_f32(float(int(raw_int) & 0x7fff)) * RAND_SCALE_FLOAT32)
+    roll = min(roll, 1.0)
+    roll = max(roll, 0.0)
+    return _f32(roll)
 
 
 def _ref_index(v):
@@ -48,7 +67,15 @@ class RuntimeCommand:
     frame_index: int = 0
     finished: int = 0
     wait_flag: int = 0
+    # CBS_Command_Wait loads float Seconds (+0x80) and passes it as float32 to
+    # wait_helper 0x144486710 (cmd+0x4d reset by cmd_init 0x144486310 then set 1;
+    # ctx+0x135 aborting forces delay 0; timer callback 0x144486980 scheduled or
+    # null-manager fallback allocates 0x28 bytes at 0x1444867f4).
     wait_seconds: float = 0.0
+    wait_delay_seconds: float = 0.0
+    wait_aborted: bool = False
+    wait_timer_allocated: bool = False
+    wait_callback_registered: bool = False
     selected_case: list = field(default_factory=list)
     selected_candidate: list = field(default_factory=list)
     sub_commands: list = field(default_factory=list)
@@ -61,18 +88,23 @@ class EventScriptReferenceVM:
     STATE_IDLE, STATE_ACTIVE, STATE_WAITING, STATE_ABORTING, STATE_STOPPED = 0, 1, 2, 3, 4
 
     def __init__(self, recovered, decoded, *, condition_policy='all_false',
-                 native_yield_policy='classify', rng_int=0, args=None,
-                 result_index=0, result_tag='None', max_ticks=20000,
+                 native_yield_policy='classify', rand_source: Callable | None = None,
+                 args=None, result_index=0, result_tag='None', max_ticks=20000,
                  auto_resume=True, condition_resolver: Callable | None = None,
                  bcs_condition_resolver: Callable | None = None,
-                 nested_script_depth_limit=None):
+                 nested_script_depth_limit=8,
+                 wait_timer_manager_available=True,
+                 script_compile_state: Callable | None = None,
+                 call_function_env: Callable | None = None):
         self.recovered = recovered
         self.decoded = decoded
         self.assets = {a['asset_path']: a for a in decoded['assets']}
         self.export_cache = {}
         self.condition_policy = condition_policy
         self.native_yield_policy = native_yield_policy
-        self.rng_int = rng_int
+        # rand_source() returns the C rand() result; None behaves like
+        # rand()==0 so structural dry runs stay deterministic.
+        self.rand_source = rand_source
         self.args = args
         self.result_index = result_index
         self.result_tag = result_tag
@@ -80,7 +112,17 @@ class EventScriptReferenceVM:
         self.auto_resume = auto_resume
         self.condition_resolver = condition_resolver
         self.bcs_condition_resolver = bcs_condition_resolver
+        # 0x14448eb60 depth limit clamps negative values to 0 (cmovs) and
+        # rejects when depth >= limit. The native limit is
+        # [uclass+0x118]->[cdo+0xa8] from /Script/ChobiScript.CBS_Settings,
+        # whose cooked DefaultGame.ini value is MaxNestedScriptDepth=8
+        # (analysis/metadata/engine.json).
         self.nested_script_depth_limit = nested_script_depth_limit
+        self.wait_timer_manager_available = wait_timer_manager_available
+        # 0x144487d30 script compile state: 4 compiled, <=0 never compiled,
+        # >0 != 4 stale. None = compiled (4) for decoded library scripts.
+        self.script_compile_state = script_compile_state
+        self.call_function_env = call_function_env
 
         self.state = self.STATE_IDLE
         self.generation = 0
@@ -102,6 +144,11 @@ class EventScriptReferenceVM:
         self.error = None
         self.status = 'not_started'
         self.bp_executions: list[dict] = []
+        self.last_call_function_result: dict | None = None
+
+    def _rand_roll(self):
+        raw = self.rand_source() if self.rand_source is not None else 0
+        return rand_roll_unit(raw)
 
     # ---- helpers ---------------------------------------------------------
     def _export(self, asset_path, idx):
@@ -250,7 +297,23 @@ class EventScriptReferenceVM:
                 return False
         return True
 
+    def jump_register(self, cmd):
+        """0x14448aa80(ctx, cmd): write ctx+0xb8 only when the four guards pass."""
+        if self.current_cmd is not cmd:
+            return False
+        if cmd.generation != self.generation:
+            return False
+        if self.state in (self.STATE_ABORTING, self.STATE_STOPPED):
+            return False
+        if cmd.sequence != self.sequence:
+            return False
+        self.jump_target = cmd
+        return True
+
     def jump_handler(self, cmd):
+        # Original 0x144488c50 clears ctx+0xb8 before validating; the TargetPath
+        # relocation below is a host abstraction of the FName destination lookup.
+        self.jump_target = None
         if cmd.generation != self.generation or self.state in (self.STATE_ABORTING, self.STATE_STOPPED):
             return False
         props = cmd.properties
@@ -335,13 +398,16 @@ class EventScriptReferenceVM:
                 return not (str(expected) == 'None')
             return str(value) == str(expected)
         if cls == 'CBS_Condition_Random':
-            prob = float(props.get('Probability', props.get('Value', 0.5)))
-            prob = max(0.0, min(1.0, prob))
-            # The native handler materializes 3.051851e-05 as float32 0x38000100
-            # and multiplies in double precision: 32767 * c = 0.9999999990686774.
-            roll = ((self.rng_int & 0x7fff) * 3.0518509447574615e-05)
-            roll = max(0.0, min(1.0, roll))
-            return roll < prob
+            prob = _f32(float(props.get('Probability', props.get('Value', 0.5))))
+            # 0x14448f6a0: movss xmm1,[rbx+0x38]; minss 1.0f; maxss 0.0f;
+            # comiss prob, roll; seta => prob > roll (strict, float32).
+            if not (prob < 1.0):
+                prob = 1.0
+            if not (prob > 0.0):
+                prob = 0.0
+            prob = _f32(prob)
+            roll = self._rand_roll()
+            return prob > roll
         if cls == 'BCS_ChobiCondition_DemoBuild':
             return False
         if self.bcs_condition_resolver is not None:
@@ -360,29 +426,33 @@ class EventScriptReferenceVM:
         return True
 
     def cond_array(self, asset_path, refs):
-        """0x1444afbb0 cond_array: empty array returns false; AND over entries."""
+        """0x1444afbb0 cond_array: empty array false; evaluates every entry (no early exit)."""
         if not refs:
             return False
+        all_true = True
         for idx in refs:
             val, _ = self.eval_condition_export(asset_path, idx)
             if not val:
-                return False
-        return True
+                all_true = False
+        return all_true
 
     def switch_case_match(self, asset_path, case_export_index):
-        """0x14448e290: out flag true; false condition returns (1,false); abort returns (0,false)."""
+        """0x14448e290: out=1 init; per slot eval/null-true then single guard; abort returns (0,out untouched=1); false sets out=0 and returns (1,false); empty returns (1,true) no guard."""
         gen = self.generation
+        matched = True
         export = self._export(asset_path, case_export_index)
         cond_refs = self._command_refs(asset_path, export, 'Conditions')
         for idx in cond_refs:
+            try:
+                self._export(asset_path, idx)
+                slot_val, _ = self.eval_condition_export(asset_path, idx)
+            except StopIteration:
+                slot_val = True
             if self.generation != gen or self.state in (self.STATE_ABORTING, self.STATE_STOPPED):
-                return 0, False
-            val, _ = self.eval_condition_export(asset_path, idx)
-            if not val:
+                return 0, matched
+            if not slot_val:
                 return 1, False
-        if self.generation != gen or self.state in (self.STATE_ABORTING, self.STATE_STOPPED):
-            return 0, False
-        return 1, True
+        return 1, matched
 
     # ---- command execution ----------------------------------------------
     def execute_command(self, cmd):
@@ -406,7 +476,7 @@ class EventScriptReferenceVM:
         if cls == 'CBS_Command_RunScript':
             return self._exec_run_script(cmd)
         if cls == 'CBS_Command_Jump':
-            self.jump_target = cmd
+            self.jump_register(cmd)
             return False
         if cls in ('CBS_Command_Comment', 'CBS_Command_Label', 'CBS_Command_Log'):
             return False
@@ -451,15 +521,49 @@ class EventScriptReferenceVM:
         return True
 
     def _exec_wait(self, cmd):
+        # 0x14448f1f0 loads float32 Seconds (+0x80) and calls wait_helper
+        # 0x144486710; AL=1 after the call.
+        seconds = _f32(float(cmd.properties.get('Seconds', 0.0)))
         cmd.wait_flag = 1
-        cmd.wait_seconds = float(cmd.properties.get('Seconds', 0.0))
+        cmd.wait_seconds = seconds
+        # wait_helper: cmd_init clears cmd+0x4d, then sets it to 1; ctx+0x135
+        # aborting forces delay 0; timer manager present -> callback 0x144486980
+        # scheduled, absent -> 0x28B fallback allocation with callback 0x144486cf0.
+        cmd.wait_flag = 1
+        aborted = self.state in (self.STATE_ABORTING, self.STATE_STOPPED)
+        cmd.wait_aborted = aborted
+        delay = 0.0 if aborted else seconds
+        if not self.wait_timer_manager_available:
+            delay = max(delay, 0.0)
+            cmd.wait_timer_allocated = True
+        else:
+            cmd.wait_timer_allocated = False
+        cmd.wait_delay_seconds = _f32(delay)
+        cmd.wait_callback_registered = True
         return True
 
     def _exec_call_function(self, cmd):
-        # Recovered: resolves active context, UFunction by name, validates Args, ProcessEvent; void return.
+        # Recovered 0x14448da90: resolves active context (0x144486a90), target
+        # object, UFunction by name, converts Args (0x14448d3f0), calls
+        # ProcessEvent (vtable +0x250), destroys params (+0x138), returns AL=0.
         fn = cmd.properties.get('FunctionName', '')
+        args = cmd.properties.get('Args') or []
+        env = None
+        if self.call_function_env is not None:
+            env = self.call_function_env(fn, args, self) or {}
+        result = {
+            'execute_return': 0,
+            'function_name_nonzero': bool(fn),
+            'active_context_resolved': bool(env.get('active_context_resolved', True)) if env else True,
+            'target_object_resolved': bool(env.get('target_object_resolved', True)) if env else True,
+            'function_found': bool(env.get('function_found', True)) if env else True,
+            'arg_count': len(args),
+            'process_event_invoked': bool(env.get('function_found', True)) if env else bool(fn),
+            'function_name': fn,
+        }
+        self.last_call_function_result = result
         self.events.append({'tick': self.ticks, 'kind': 'call_function', 'function': fn,
-                            'args_count': len(cmd.properties.get('Args') or [])})
+                            'args_count': len(args)})
         return False
 
     def _push_property(self, cmd, prop, kind='nested'):
@@ -507,32 +611,51 @@ class EventScriptReferenceVM:
         cand_refs = self._command_refs(cmd.asset_path, export, 'Candidates')
         weights = []
         for cand in cand_refs:
-            ref_export = self._export(cmd.asset_path, cand)
+            try:
+                ref_export = self._export(cmd.asset_path, cand)
+            except StopIteration:
+                weights.append(0.0)  # null candidate pointer -> weight 0.0f
+                continue
             w = props_of(ref_export).get('Weight', 1.0)
             try:
-                w = float(w)
+                w = _f32(float(w))
             except (TypeError, ValueError):
                 w = 0.0
-            if not (w > 0.0) or w != w or w == float('inf'):
+            if w != w:  # NaN skipped by comiss/jbe
                 w = 0.0
             weights.append(w)
-        total = sum(weights)
-        if total <= 0.0:
+        # 0x14448e7e8: rand() is consumed once after the weight array is
+        # built and BEFORE the sum/validation loop; failing Randoms still
+        # advance the RNG.
+        roll = self._rand_roll()
+        total = 0.0
+        last_positive = None
+        for i, w in enumerate(weights):
+            if not (w > 0.0) or w in (float('inf'), float('-inf')):
+                continue
+            total += float(w)
+            last_positive = i
+        if not (total > 0.0) or last_positive is None:
             return False
-        roll = max(0.0, min(1.0, (self.rng_int & 0x7fff) * 3.0518509447574615e-05))
+        threshold = roll * total
         pick = None
         cumulative = 0.0
         for i, w in enumerate(weights):
-            if w <= 0.0:
+            if not (w > 0.0) or w in (float('inf'), float('-inf')):
                 continue
-            pick = i
-            cumulative += w
-            if roll * total < cumulative:
+            cumulative += float(w)
+            if cumulative > threshold:
+                pick = i
                 break
         if pick is None:
+            pick = last_positive
+        chosen = cand_refs[pick]
+        try:
+            self._export(cmd.asset_path, chosen)
+        except StopIteration:
             return False
-        cmd.selected_candidate = [cand_refs[pick]]
-        self.frames.append(Frame(cmd.asset_path, [cand_refs[pick]], 0, 'selected_candidate'))
+        cmd.selected_candidate = [chosen]
+        self.frames.append(Frame(cmd.asset_path, [chosen], 0, 'selected_candidate'))
         self.nested_frame_pushed = True
         return True
 
@@ -547,6 +670,22 @@ class EventScriptReferenceVM:
                 'return': 0, 'frame_pushed': False,
             })
             return False
+        # 0x144487d30 compiled-cache check runs before the call-chain walk:
+        # state 4 = compiled; <=0 never compiled; >0 != 4 stale.
+        if self.script_compile_state is not None:
+            compile_state = self.script_compile_state(target)
+        else:
+            compile_state = 4
+        if compile_state != 4:
+            detail = ('The script has never been compiled' if compile_state <= 0
+                      else 'The compiled command cache is stale')
+            self.diagnostics.append({
+                'tick': self.ticks, 'command': 'CBS_Command_RunScript', 'source_asset': cmd.asset_path,
+                'export_index': cmd.export_index, 'target_path': path, 'target_asset': target,
+                'reason': 'the target script is not compiled: ' + detail,
+                'string_va': '0x14756c360', 'return': 0, 'frame_pushed': False,
+            })
+            return False
         if target in chain:
             msg = ('the target script is the one that started this run'
                    if chain and target == chain[0]
@@ -554,14 +693,20 @@ class EventScriptReferenceVM:
             self.diagnostics.append({
                 'tick': self.ticks, 'command': 'CBS_Command_RunScript', 'source_asset': cmd.asset_path,
                 'export_index': cmd.export_index, 'target_path': path, 'target_asset': target,
-                'reason': msg, 'return': 0, 'frame_pushed': False,
+                'reason': msg, 'string_va': '0x14756c430' if (chain and target == chain[0]) else '0x14756c3b0',
+                'return': 0, 'frame_pushed': False,
             })
             return False
-        if self.nested_script_depth_limit is not None and sum(1 for a in chain if a != chain[0]) >= self.nested_script_depth_limit:
+        # Depth limit [settings+0x118]+0xa8 at 0x14448ed83; negative clamped to 0
+        # (cmovs r8d,r12d 0x14448ed8d); reject when nested depth >= limit.
+        depth_limit = max(0, int(self.nested_script_depth_limit))
+        nested_depth = sum(1 for a in chain[1:] if a != chain[0]) if chain else 0
+        if nested_depth >= depth_limit:
             self.diagnostics.append({
                 'tick': self.ticks, 'command': 'CBS_Command_RunScript', 'source_asset': cmd.asset_path,
                 'export_index': cmd.export_index, 'target_path': path, 'target_asset': target,
-                'reason': 'the nested script depth limit was reached', 'return': 0, 'frame_pushed': False,
+                'reason': 'the nested script depth limit of %d was reached' % depth_limit,
+                'string_va': '0x14756c4a0', 'return': 0, 'frame_pushed': False,
             })
             return False
         # success: copies target root command array into SubCommands, pushes frame; version/timestamp metadata

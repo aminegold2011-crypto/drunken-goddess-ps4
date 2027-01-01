@@ -27,6 +27,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <deque>
 #include <functional>
 #include <map>
@@ -35,6 +36,7 @@
 #include <string_view>
 #include <vector>
 
+#include "dg/story/recovered_cbs_control.hpp"
 #include "dg/story/script.hpp"
 
 namespace dg {
@@ -124,13 +126,29 @@ class RecoveredVm;
 struct VmConfig {
   ConditionPolicy condition_policy = ConditionPolicy::AllFalse;
   NativeYieldPolicy native_yield_policy = NativeYieldPolicy::Classify;
-  int rng_int = 0;
+  // Random / CBS_Condition_Random call rand() (IAT 0x1468f2e28) and mask the
+  // 32-bit result with 0x7fff. Tests inject a deterministic source; production
+  // uses the C runtime rand().
+  std::function<int()> rand_source = []() { return std::rand(); };
   std::optional<Json> args;
   int result_index = 0;
   std::string result_tag = "None";
   int max_ticks = 20000;
   bool auto_resume = true;
-  int nested_script_depth_limit = -1;  // <0 disables the recovered depth check
+  // 0x14448eb60..0x14448ed94: nested script depth limit read from the CBS
+  // settings class-default object: 0x14448ed68 loads [uclass+0x118] (CDO via
+  // 0x14447a580) then dword [cdo+0xa8]. The cooked setting is
+  // [/Script/ChobiScript.CBS_Settings] MaxNestedScriptDepth=8
+  // (analysis/metadata/engine.json configs.default_game_ini.
+  // chobi_script_settings.MaxNestedScriptDepth, extracted from the original
+  // DefaultGame.ini by tools/analyze_engine_metadata.py). Negative values are
+  // clamped to 0 by cmovs r8d,r12d and therefore reject every RunScript.
+  int nested_script_depth_limit = 8;
+  // wait_helper 0x14448675e calls [cmd->vtable+0x170] to obtain the timer
+  // manager. When the manager is present the normal timer paths are used
+  // (0x144485d00 / 0x144485fc0); when absent the 0x1444867f4 slow path
+  // allocates a 0x28-byte closure (0x141166460, callback 0x144486cf0).
+  bool wait_timer_manager_available = true;
 
   // Optional host hooks. condition_resolver runs before the CBS/BCS raw
   // evaluation and returns the final wrapped result directly (it bypasses
@@ -141,6 +159,17 @@ struct VmConfig {
       condition_resolver;
   std::function<std::optional<bool>(std::string_view, const Export&, RecoveredVm&)>
       bcs_condition_resolver;
+  // 0x144487d30 compiled-cache state of the RunScript target: 4 = the compiled
+  // command cache is current; <=0 = never compiled; >0 and != 4 = stale.
+  // Host substitute: decoded library scripts are treated as compiled (4)
+  // unless a test injects another state.
+  std::function<int(std::string_view)> script_compile_state =
+      [](std::string_view) { return 4; };
+  // 0x14448da90 CallFunction environment hook (active context, target object,
+  // UFunction metadata and argument converter, see cbs_command_call_function_execute).
+  std::function<recovered::CallFunctionEnvironment(
+      const std::string& function_name, const Json* args, RecoveredVm&)>
+      call_function_env;
 };
 
 struct Frame {
@@ -168,7 +197,14 @@ struct RuntimeCommand {
   std::size_t frame_index = 0;
   int finished = 0;
   int wait_flag = 0;
-  double wait_seconds = 0.0;
+  // CBS_Command_Wait loads float Seconds at cmd+0x80 and passes it as float32
+  // to wait_helper 0x144486710.
+  float wait_seconds = 0.0f;
+  // wait_helper side effects (0x144486310 cmd_init + 0x144486710 wait_helper):
+  float wait_delay_seconds = 0.0f;   // elapsed delay passed to the timer (0 if aborted)
+  bool wait_aborted = false;         // ctx+0x135 nonzero forced delay 0
+  bool wait_timer_allocated = false; // null timer-manager path allocated 0x28B closure
+  bool wait_callback_registered = false; // 0x144486980 / 0x144486cf0 callback scheduled
   std::vector<int> selected_case;
   std::vector<int> selected_candidate;
   std::vector<int> sub_commands;
@@ -240,7 +276,12 @@ class RecoveredVm {
   void stop_run(bool forced = false);
   void pump();
   bool post_exec(RuntimeCommand& cmd);
+  // 0x144488c50: consumes and clears the pending ctx+0xb8 target, validates
+  // generation/state, then relocates through relocate_jump_target().
   bool jump_handler(const RuntimeCommand& cmd);
+  // 0x14448aa80(ctx, cmd): registers ctx+0xb8 = cmd only when ctx+0xc8 == cmd,
+  // ctx generation == cmd+0x40, ctx state is not 3/4 and ctx+0x118 == cmd+0x44.
+  bool jump_register(RuntimeCommand& cmd);
   bool abort();
 
   static bool compare_op(int op, double lhs, double rhs);
@@ -286,6 +327,9 @@ class RecoveredVm {
   const RuntimeCommand* jump_target() const { return jump_target_; }
   bool nested_frame_pushed() const { return nested_frame_pushed_; }
   const ScriptLibrary& library() const { return library_; }
+  const recovered::CallFunctionResult& last_call_function_result() const {
+    return last_call_function_result_;
+  }
 
  private:
   const Script* script_exact(std::string_view asset_path) const;
@@ -296,11 +340,19 @@ class RecoveredVm {
   std::optional<int64_t> source_version(std::string_view asset_path) const;
   bool eval_condition_raw(std::string_view class_name,
                           const Export& export_value);
+  // Host abstraction of 0x144488c50's FName command-list relocation: resolves
+  // TargetPath {Section,Index} through execution_order_export_indices and
+  // resets the root frame cursor (see the comment on the definition).
+  bool relocate_jump_target(const RuntimeCommand& cmd);
   bool exec_if(RuntimeCommand& cmd);
   bool exec_switch(RuntimeCommand& cmd);
   bool exec_random(RuntimeCommand& cmd);
   bool exec_run_script(RuntimeCommand& cmd);
   bool exec_wait(RuntimeCommand& cmd);
+  // 0x144486710 wait_helper(cmd, float seconds): sets cmd+0x4d=1, resolves the
+  // weak context (ctx+0x135 aborting forces delay 0), obtains the timer manager
+  // via vtable+0x170 and schedules/immediately triggers the timer callback.
+  void wait_helper(RuntimeCommand& cmd, float seconds);
   bool exec_call_function(RuntimeCommand& cmd);
   bool push_property(RuntimeCommand& cmd, std::string_view property,
                      std::string_view kind);
@@ -315,6 +367,7 @@ class RecoveredVm {
   VmState state_ = VmState::Idle;
   int generation_ = 0;
   int sequence_ = 0;
+  recovered::CallFunctionResult last_call_function_result_;
   std::vector<Frame> frames_;
   std::vector<PendingCallback> callbacks_;
   std::deque<RuntimeCommand> command_pool_;

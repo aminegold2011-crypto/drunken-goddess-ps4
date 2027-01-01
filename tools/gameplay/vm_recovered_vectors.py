@@ -273,10 +273,12 @@ def build_vectors(recovered, decoded, decoded_path):
         {'state': 1, 'frame_pushed': True},
         '0x14448b2d0 pump; 0x144486e60 frame_push; ctx+0x133')
     add('vm.wait_helper_sets_wait_flag', 'test_reference_vm_core_behaviors',
-        'CBS_Command_Wait', 'Wait tail-calls wait_helper and returns 1; wait flag cmd+0x4d is set; callback resumes.',
+        'CBS_Command_Wait', 'Wait loads float32 Seconds (+0x80), tail-calls wait_helper 0x144486710(cmd, delay) and returns 1; wait_helper clears then sets cmd+0x4d=1, resolves ctx+0x135 aborting (forces delay 0), schedules callback 0x144486980 via timer manager (or 0x28B fallback allocation 0x141166460 with callback 0x144486cf0 when manager is null); callback resumes.',
         {'Seconds': 0.0},
-        {'execute_return': True, 'cmd_wait_flag': 1, 'async_resume': 'post_exec then next command'},
-        '0x14448f1f0 Execute; 0x144486710 wait_helper; 0x144486980 async_cb')
+        {'execute_return': True, 'cmd_wait_flag': 1, 'wait_delay_seconds': 0.0,
+         'wait_aborted': False, 'wait_callback_registered': True,
+         'wait_timer_allocated': False, 'async_resume': 'post_exec then next command'},
+        '0x14448f1f0 Execute; 0x144486710 wait_helper; 0x144486310 cmd_init; 0x144486980 async_cb')
     add('vm.jump_registers_ctx_target', 'test_reference_vm_core_behaviors',
         'CBS_Command_Jump', 'Jump returns 0 and registers ctx+0xb8; post_exec jump handler relocates frames.',
         {'Label': 'L', 'TargetPath': [{'Section': 'None', 'Index': 1}], 'bBackward': False},
@@ -319,9 +321,9 @@ def build_vectors(recovered, decoded, decoded_path):
         'vm_core:cond_array', 'cond_array 0x1444afbb0 returns false for an empty condition array (AND identity differs from If).',
         {'refs': []}, {'result': False}, '0x1444afbb0 cond_array')
     add('cond.array_and_short_circuit', 'test_reference_vm_condition_behaviors',
-        'vm_core:cond_array', 'cond_array ANDs conditions and early-exits on first false.',
-        {'values': [True, False, True]}, {'result': False, 'evaluated_count': 2},
-        '0x1444afbb0 cond_array')
+        'vm_core:cond_array', 'cond_array 0x1444afbb0 ANDs conditions by evaluating every entry (no early exit; legacy id name) and takes the minimum AL byte.',
+        {'values': [True, False, True]}, {'result': False, 'evaluated_count': 3},
+        '0x1444afbb0 cond_array: pre-loop slot84 + i=1..count-1 loop, cmovb')
     add('cond.compare_ops', 'test_reference_vm_condition_behaviors',
         'vm_core:compare_op', 'ECBS_CompareOp mapping: 0 ==, 1 !=, 2 <, 3 <=, 4 >, 5 >=.',
         {'pairs': [{'op': 0, 'a': 2, 'b': 2, 'expected': True}, {'op': 1, 'a': 2, 'b': 2, 'expected': False},
@@ -347,19 +349,20 @@ def build_vectors(recovered, decoded, decoded_path):
         'CBS_Condition_ArgTag', 'ArgTag compares tag FName; absent tag path returns inverted bool (!equal).',
         {'Key': 'K', 'Tag': 'TagA', 'args': {}}, {'result': True}, '0x14448f510')
     add('cond.cbs_random_threshold', 'test_reference_vm_condition_behaviors',
-        'CBS_Condition_Random', 'Random condition: ((rand()&0x7fff)*3.051851e-05) < clamp(prob,0,1).',
-        {'Probability': 0.5, 'rng_cases': [{'rng': 0, 'expected': True}, {'rng': 16384, 'expected': False},
-                                           {'Probability': 1.0, 'rng': 32767, 'expected': True}]},
-        {'all_match': True}, '0x14448f6a0; ctor 0x14448f660 default 0.5f')
+        'CBS_Condition_Random', 'Random condition 0x14448f6a0: float32 prob = minss(maxss([rbx+0x38],0.0f),1.0f), float32 roll = (rand()&0x7fff) * float32(0x38000100=3.051851e-05) with mulss; comiss prob,roll; seta => prob > roll STRICT. At r=32767 roll rounds to exactly 1.0f so Probability=1.0 is false; r=16384 roll=0.5000153 so Probability=0.5 is false.',
+        {'Probability': 0.5, 'rng_cases': [{'rng': 0, 'expected': True}, {'rng': 16383, 'expected': True},
+                                           {'rng': 16384, 'expected': False},
+                                           {'Probability': 1.0, 'rng': 32767, 'expected': False}]},
+        {'all_match': True}, '0x14448f6a0; mulss 0x38000100 0x146952cb4; minss 1.0f 0x146926338; ctor 0x14448f660 default 0.5f')
     add('cond.switch_match_true', 'test_reference_vm_condition_behaviors',
         'vm_core:switch_case_match', 'Switch case matcher returns ret=1,out=true when all conditions pass.',
         {'condition_values': [True, True]}, {'ret': 1, 'matched': True}, '0x14448e290')
     add('cond.switch_match_false', 'test_reference_vm_condition_behaviors',
-        'vm_core:switch_case_match', 'Switch case matcher returns ret=1,out=false on first false condition.',
+        'vm_core:switch_case_match', 'Switch case matcher returns ret=1,out=false on first false condition (0x14448e329 clears out then ret 1).',
         {'condition_values': [True, False, True]}, {'ret': 1, 'matched': False}, '0x14448e290')
     add('cond.switch_match_aborted', 'test_reference_vm_condition_behaviors',
-        'vm_core:switch_case_match', 'Switch case matcher returns ret=0 (abort) when generation changes.',
-        {'abort_during_eval': True}, {'ret': 0, 'matched': False}, '0x14448e290')
+        'vm_core:switch_case_match', 'Switch case matcher returns ret=0 (abort) when generation changes or state is 3/4; out byte was initialized to 1 at 0x14448e2aa and abort leaves it untouched.',
+        {'abort_during_eval': True}, {'ret': 0, 'matched': True}, '0x14448e290')
 
     # CBS control flow
     add('cbs.if_empty_conditions_true', 'test_reference_vm_control_flow',
@@ -401,15 +404,15 @@ def build_vectors(recovered, decoded, decoded_path):
         {'returns': 1, 'frame_pushed': True, 'weight_read_by_execute': False},
         '0x14448e150 shared Execute; FName Commands 0x14755b250')
     add('cbs.random_weighted_selection', 'test_reference_vm_control_flow',
-        'CBS_Command_Random', 'Random sums positive finite candidate weights, selects using ((rand()&0x7fff)*3.051851e-05), appends selected candidate to SelectedCandidate and pushes it; returns 1 when selected else 0.',
+        'CBS_Command_Random', 'Random reads float32 candidate weights (null candidate=0, no error), calls rand() once after building the weight array and before validation (even when all weights are zero), sums positive finite weights in double, computes roll via float32 mulss (rand()&0x7fff)*3.051851e-05f then minss 1.0f/maxss 0.0f, picks first double cumulative > roll*total else last positive, appends selected candidate to SelectedCandidate and pushes it; returns 1 when selected else 0.',
         {'candidates': [{'weight': 1.0, 'commands': ['Comment']},
                         {'weight': 3.0, 'commands': ['Label']}],
          'rng_int': 0},
         {'selected_ordinal': 0, 'returns': 1, 'frame_pushed': True,
-         'formula': 'roll=(rng&0x7fff)*3.051851e-05; clamp roll [0,1]; pick first cumulative > roll*total else last positive'},
-        '0x14448e6b0 Random')
+         'formula': 'roll=float32((rng&0x7fff)*float32(0x38000100=3.051851e-05)); clamp roll [0,1]; pick first cumulative > roll*total else last positive'},
+        '0x14448e6b0 Random; mulss 0x146952cb4; minss 0x146926338; rand IAT 0x1468f2e28')
     add('cbs.random_no_positive_weights', 'test_reference_vm_control_flow',
-        'CBS_Command_Random', 'Random with no positive candidate weights returns 0.',
+        'CBS_Command_Random', 'Random with no positive candidate weights consumes one rand() draw and returns 0.',
         {'candidates': [{'weight': 0.0}, {'weight': -1.0}]}, {'returns': 0, 'frame_pushed': False},
         '0x14448e6b0; xor bl,bl at 0x14448e9a3')
     add('cbs.runscript_success_pushes_frame', 'test_reference_vm_control_flow',

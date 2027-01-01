@@ -21910,7 +21910,7 @@
     "semantics": {
      "source": "p38_curated_semantics",
      "confidence": "confirmed_decompiled_curated",
-     "summary": "CBS Random (weighted selection): iterates Candidates (cmd+0x80 ptr / +0x88 count), reads float weight at candidate+0x80 (0 if candidate null); scales rand()&0x7fff by 3.051851e-05, sums positive finite weights, clamps roll to [0,1], selects first index where roll*total < cumulative else last positive index. On selection: resets SelectedCandidate array (+0x90/+0x98/+0x9c), appends candidate, frame_push SelectedCandidate FName (0x14755f980); returns 1 when a candidate was selected (mov bl,1 at 0x14448e99a) else 0 (xor bl,bl at 0x14448e9a3); tail `movzx eax, bl`.",
+     "summary": "CBS Random (weighted selection): iterates Candidates (cmd+0x80 ptr / +0x88 count), reads float32 weight at candidate+0x80 (0 if candidate null) into a float array; calls rand() once at 0x14448e7e8 after building the array and before validation (a failing Random still consumes one RNG draw); computes float32 roll = (rand()&0x7fff) * float32(0x38000100=3.051851e-05) with mulss; sums positive finite weights in double (_finite 0x1468f2910), tracking the last positive index; total<=0 or no positive finite candidate returns 0 without selection; clamps roll to [0,1] (minss 1.0f/maxss 0.0f) and selects first index where double cumulative > roll*total else last positive index. On selection: resets SelectedCandidate array (+0x90/+0x98/+0x9c), appends candidate, frame_push SelectedCandidate FName (0x14755f980); returns 1 when a candidate was selected (mov bl,1 at 0x14448e99a) else 0 (xor bl,bl at 0x14448e9a3); tail `movzx eax, bl`.",
      "return_class": "void_or_unspecified",
      "return_raw_tokens": [
       ""
@@ -22021,7 +22021,7 @@
     "semantics": {
      "source": "p38_curated_semantics",
      "confidence": "confirmed_decompiled_curated",
-     "summary": "CBS RunScript: resolves script asset weakptr at cmd+0x80 through 0x144484390; missing/unresolved logs `the script asset could not be resolved` (0x14756c310) or `the target script is not compiled: %s` (0x14756c360) and returns 0; rejects self/context recursion along call chain (0x14447c740/0x14447c820) with messages `the target script is already running further up the call chain` (0x14756c3b0) / `the target script is the one that started this run` (0x14756c430); enforces nested depth limit with `the nested script depth limit of %d was reached` (0x14756c4a0). On success copies asset subcommand array into cmd+0x90/+0x98 (count/ptr/cap at +0x90/+0x98/+0x9c), stores asset version cmd+0xc8, timestamp cmd+0xd0, ctx weakptr cmd+0xc0, pushes frame on `SubCommands` (0x147560120), returns 1.",
+     "summary": "CBS RunScript: resolves script asset weakptr at cmd+0x80 through 0x144484390; missing/unresolved logs `the script asset could not be resolved` (0x14756c310) and returns 0; the compiled-state check 0x144487d30 (state 4 compiled; <=0 never compiled; >0 != 4 stale) logs `the target script is not compiled: %s` (0x14756c360) with detail 0x14756c180/0x14756c1d0 and returns 0; rejects self/context recursion along call chain (0x14447c740/0x14447c820) with messages `the target script is already running further up the call chain` (0x14756c3b0) / `the target script is the one that started this run` (0x14756c430); enforces nested depth limit [uclass+0x118]->[cdo+0xa8] (CBS_Settings MaxNestedScriptDepth=8 in DefaultGame.ini per analysis/metadata/engine.json; negative limits cmovs-clamped to 0 and reject every RunScript) with `the nested script depth limit of %d was reached` (0x14756c4a0). On success copies asset subcommand array into cmd+0x90/+0x98 (count/ptr/cap at +0x90/+0x98/+0x9c), stores asset version cmd+0xc8, timestamp cmd+0xd0, ctx weakptr cmd+0xc0, pushes frame on `SubCommands` (0x147560120), returns 1.",
      "return_class": "returns_false_or_dynamic",
      "return_raw_tokens": [
       "uVar7 & 0xffffffffffffff00",
@@ -26542,7 +26542,7 @@
    "size": 163,
    "size_basis": "pdata exact range (0x14448e290-0x14448e333)",
    "role": "Switch case condition-list matcher",
-   "summary": "Switch case matcher (163 bytes, disassembly verified): out flag set true initially; iterates condition pointer list ({ptr at [rcx], count at [rcx+8]}) calling cond_wrap 0x144486ff0(cond,ctx) for each non-null entry (null entries pass); if a condition is false it sets out flag=0 and returns 1; if all pass sets/keeps out flag=1 and returns 1; returns 0 (abort) if ctx generation +0x114 changes or state +0x110 is 3/4.",
+   "summary": "Switch case matcher (163 bytes, disassembly verified): out flag is set to 1 at 0x14448e2aa before the empty-list check; iterates condition pointer list ({ptr at [rcx], count at [rcx+8]}) calling cond_wrap 0x144486ff0(cond,ctx) for each non-null entry (null entries pass); a single generation/state guard runs per iteration; if a condition is false it sets out flag=0 at 0x14448e329 and returns 1; an empty list returns 1 with out=1 and no guard; abort returns 0 leaving out untouched (still 1).",
    "evidence_kind": "disassembly",
    "evidence_file": null,
    "excerpt_sha256": "0e06c9358013b1116fc7b4706a0856170d0077968c40bba7dca73dafc33b8cf3",
@@ -26614,7 +26614,7 @@
    "size": 149,
    "size_basis": "pdata start + contiguous pdata fragment group end (size 149, first chunk 62)",
    "role": "AND evaluation of condition array",
-   "summary": "Condition array AND helper: if count (+0x58)==0 returns false; otherwise iterates pointer array (+0x50) calling slot84 (+0x2a0) on each condition, combining with logical AND and early exit on false.",
+   "summary": "Condition array AND helper (0x1444afbb0): if count (+0x58)==0 returns false; otherwise calls slot84 (+0x2a0) on the first condition and then on every remaining entry in the pointer array (+0x50), keeping the minimum AL byte with cmovb (logical AND, no early exit on false).",
    "evidence_kind": "ghidra_pseudocode",
    "evidence_file": "decomp_vm/cond_array.c",
    "excerpt_sha256": "3e22267df656cd71f1868f6adaea9cbd109a5cc49981ccca058570142b5c9994",
@@ -27540,16 +27540,20 @@
    "id": "vm.wait_helper_sets_wait_flag",
    "test_method": "test_reference_vm_core_behaviors",
    "opcode": "CBS_Command_Wait",
-   "description": "Wait tail-calls wait_helper and returns 1; wait flag cmd+0x4d is set; callback resumes.",
+   "description": "Wait loads float32 Seconds (+0x80), tail-calls wait_helper 0x144486710(cmd, delay) and returns 1; wait_helper clears then sets cmd+0x4d=1, resolves ctx+0x135 aborting (forces delay 0), schedules callback 0x144486980 via timer manager (or 0x28B fallback allocation 0x141166460 with callback 0x144486cf0 when manager is null); callback resumes.",
    "input": {
     "Seconds": 0.0
    },
    "expected": {
     "execute_return": true,
     "cmd_wait_flag": 1,
+    "wait_delay_seconds": 0.0,
+    "wait_aborted": false,
+    "wait_callback_registered": true,
+    "wait_timer_allocated": false,
     "async_resume": "post_exec then next command"
    },
-   "evidence": "0x14448f1f0 Execute; 0x144486710 wait_helper; 0x144486980 async_cb"
+   "evidence": "0x14448f1f0 Execute; 0x144486710 wait_helper; 0x144486310 cmd_init; 0x144486980 async_cb"
   },
   {
    "id": "vm.jump_registers_ctx_target",
@@ -27700,7 +27704,7 @@
    "id": "cond.array_and_short_circuit",
    "test_method": "test_reference_vm_condition_behaviors",
    "opcode": "vm_core:cond_array",
-   "description": "cond_array ANDs conditions and early-exits on first false.",
+   "description": "cond_array 0x1444afbb0 ANDs conditions by evaluating every entry (no early exit; legacy id name) and takes the minimum AL byte.",
    "input": {
     "values": [
      true,
@@ -27710,9 +27714,9 @@
    },
    "expected": {
     "result": false,
-    "evaluated_count": 2
+    "evaluated_count": 3
    },
-   "evidence": "0x1444afbb0 cond_array"
+   "evidence": "0x1444afbb0 cond_array: pre-loop slot84 + i=1..count-1 loop, cmovb"
   },
   {
    "id": "cond.compare_ops",
@@ -27860,12 +27864,16 @@
    "id": "cond.cbs_random_threshold",
    "test_method": "test_reference_vm_condition_behaviors",
    "opcode": "CBS_Condition_Random",
-   "description": "Random condition: ((rand()&0x7fff)*3.051851e-05) < clamp(prob,0,1).",
+   "description": "Random condition 0x14448f6a0: float32 prob = minss(maxss([rbx+0x38],0.0f),1.0f), float32 roll = (rand()&0x7fff) * float32(0x38000100=3.051851e-05) with mulss; comiss prob,roll; seta => prob > roll STRICT. At r=32767 roll rounds to exactly 1.0f so Probability=1.0 is false; r=16384 roll=0.5000153 so Probability=0.5 is false.",
    "input": {
     "Probability": 0.5,
     "rng_cases": [
      {
       "rng": 0,
+      "expected": true
+     },
+     {
+      "rng": 16383,
       "expected": true
      },
      {
@@ -27875,14 +27883,14 @@
      {
       "Probability": 1.0,
       "rng": 32767,
-      "expected": true
+      "expected": false
      }
     ]
    },
    "expected": {
     "all_match": true
    },
-   "evidence": "0x14448f6a0; ctor 0x14448f660 default 0.5f"
+   "evidence": "0x14448f6a0; mulss 0x38000100 0x146952cb4; minss 1.0f 0x146926338; ctor 0x14448f660 default 0.5f"
   },
   {
    "id": "cond.switch_match_true",
@@ -27905,7 +27913,7 @@
    "id": "cond.switch_match_false",
    "test_method": "test_reference_vm_condition_behaviors",
    "opcode": "vm_core:switch_case_match",
-   "description": "Switch case matcher returns ret=1,out=false on first false condition.",
+   "description": "Switch case matcher returns ret=1,out=false on first false condition (0x14448e329 clears out then ret 1).",
    "input": {
     "condition_values": [
      true,
@@ -27923,13 +27931,13 @@
    "id": "cond.switch_match_aborted",
    "test_method": "test_reference_vm_condition_behaviors",
    "opcode": "vm_core:switch_case_match",
-   "description": "Switch case matcher returns ret=0 (abort) when generation changes.",
+   "description": "Switch case matcher returns ret=0 (abort) when generation changes or state is 3/4; out byte was initialized to 1 at 0x14448e2aa and abort leaves it untouched.",
    "input": {
     "abort_during_eval": true
    },
    "expected": {
     "ret": 0,
-    "matched": false
+    "matched": true
    },
    "evidence": "0x14448e290"
   },
@@ -28109,7 +28117,7 @@
    "id": "cbs.random_weighted_selection",
    "test_method": "test_reference_vm_control_flow",
    "opcode": "CBS_Command_Random",
-   "description": "Random sums positive finite candidate weights, selects using ((rand()&0x7fff)*3.051851e-05), appends selected candidate to SelectedCandidate and pushes it; returns 1 when selected else 0.",
+   "description": "Random reads float32 candidate weights (null candidate=0, no error), calls rand() once after building the weight array and before validation (even when all weights are zero), sums positive finite weights in double, computes roll via float32 mulss (rand()&0x7fff)*3.051851e-05f then minss 1.0f/maxss 0.0f, picks first double cumulative > roll*total else last positive, appends selected candidate to SelectedCandidate and pushes it; returns 1 when selected else 0.",
    "input": {
     "candidates": [
      {
@@ -28131,15 +28139,15 @@
     "selected_ordinal": 0,
     "returns": 1,
     "frame_pushed": true,
-    "formula": "roll=(rng&0x7fff)*3.051851e-05; clamp roll [0,1]; pick first cumulative > roll*total else last positive"
+    "formula": "roll=float32((rng&0x7fff)*float32(0x38000100=3.051851e-05)); clamp roll [0,1]; pick first cumulative > roll*total else last positive"
    },
-   "evidence": "0x14448e6b0 Random"
+   "evidence": "0x14448e6b0 Random; mulss 0x146952cb4; minss 0x146926338; rand IAT 0x1468f2e28"
   },
   {
    "id": "cbs.random_no_positive_weights",
    "test_method": "test_reference_vm_control_flow",
    "opcode": "CBS_Command_Random",
-   "description": "Random with no positive candidate weights returns 0.",
+   "description": "Random with no positive candidate weights consumes one rand() draw and returns 0.",
    "input": {
     "candidates": [
      {

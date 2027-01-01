@@ -7,7 +7,7 @@ regenerate and run `--check` after p09 updates.
 Artifacts:
 
 - `analysis/gameplay/eventscript_handler_contract.json` (machine contract)
-- `analysis/gameplay/eventscript_vm_recovered.json` (p09 source dossier, sha256 `c12451a6f23266ac68e058e393e118b43916abac222693e89b5c2d08f0d66642`)
+- `analysis/gameplay/eventscript_vm_recovered.json` (p09 source dossier, sha256 `3c1541bbcb4b555e2755de47475e27247f31eaf1f52ce5ec9a5a277995c64b7d`)
 - `analysis/gameplay/event_scripts_decoded.json` (126 scripts, sha256 `4033434e0ee73f341e68dfb9763e86ad9f560c735302889e9608a86a394dd52c`)
 
 ## Coverage summary
