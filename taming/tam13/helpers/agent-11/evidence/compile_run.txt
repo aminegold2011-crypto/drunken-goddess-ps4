@@ -1,0 +1,36 @@
+tam13 helper agent-11 — full-tree compile evidence
+
+IL source: C:\taming\il\Assembly-CSharp.dll
+IL SHA-256: 7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9
+
+Trial tree: C:\taming\trial_batch (copy of calibrated merged tree with the 5 overrides
+under Assets/Scripts/Assembly-CSharp/ swapped in; baseline C:\taming\logs\merged.json)
+
+Command:
+python -X utf8 C:\taming\tools\compile_real.py --src C:\taming\trial_batch --log C:\taming\logs\batch_trial.log --json C:\taming\logs\batch_trial.json --csc "C:\Program Files\dotnet\sdk\9.0.321\Roslyn\bincore\csc.dll"
+
+Harness output:
+{"rc": 1, "sources": 388, "refs": 167, "errors": 12126, "files_with_errors": 113, "files_zero_error": 275, "files_zero_error_zero_markers": 254}
+top codes: [('CS0030', 6917), ('CS1061', 1286), ('CS0019', 1271), ('CS0266', 789), ('CS0037', 711), ('CS0029', 315), ('CS1503', 275), ('CS0023', 212), ('CS1510', 72), ('CS1950', 43), ('CS0165', 27), ('CS1678', 26)]
+
+Per-file check from batch_trial.json:
+LockerMiniGame/ArinFaceScript.cs errors 0 markers 0 (baseline 26 / 30)
+MassageActionTable.cs errors 0 markers 0 (baseline 21 / 30)
+WRMY/Lobby/ArinChat.cs errors 0 markers 0 (baseline 22 / 25)
+LineFormat.cs errors 0 markers 0 (baseline 21 / 37)
+WRMY/Lobby/LaundryBasketTalk.cs errors 0 markers 0 (baseline 29 / 31)
+
+Regression diff vs C:\taming\logs\merged.json (per_file_errors and per_file_markers):
+regressions [] 0
+
+Totals:
+baseline: 12245 errors / 118 files_with_errors / 270 files_zero_error / 249 files_zero_error_zero_markers
+after:    12126 errors / 113 files_with_errors / 275 files_zero_error / 254 files_zero_error_zero_markers
+delta:    -119 errors / -5 files_with_errors / +5 files_zero_error / +5 files_zero_error_zero_markers
+
+Static marker scan on repo override files:
+LockerMiniGame/ArinFaceScript.cs lines=223 markers=0 nreArtifacts=0 bytes=5245
+MassageActionTable.cs lines=218 markers=0 nreArtifacts=0 bytes=5807
+LineFormat.cs lines=120 markers=0 nreArtifacts=0 bytes=3623
+WRMY/Lobby/ArinChat.cs lines=251 markers=0 nreArtifacts=0 bytes=6712
+WRMY/Lobby/LaundryBasketTalk.cs lines=178 markers=0 nreArtifacts=0 bytes=6494

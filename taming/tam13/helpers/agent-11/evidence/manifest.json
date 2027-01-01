@@ -1,0 +1,68 @@
+{
+  "task": "tam13",
+  "helper": "agent-11",
+  "il_dll_sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "compile_command": "python -X utf8 C:\\taming\\tools\\compile_real.py --src C:\\taming\\trial_batch --log C:\\taming\\logs\\batch_trial.log --json C:\\taming\\logs\\batch_trial.json --csc \"C:\\Program Files\\dotnet\\sdk\\9.0.321\\Roslyn\\bincore\\csc.dll\"",
+  "baseline": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 12245,
+    "files_with_errors": 118,
+    "files_zero_error": 270,
+    "files_zero_error_zero_markers": 249
+  },
+  "after": {
+    "rc": 1,
+    "sources": 388,
+    "refs": 167,
+    "errors": 12126,
+    "files_with_errors": 113,
+    "files_zero_error": 275,
+    "files_zero_error_zero_markers": 254
+  },
+  "files": [
+    {
+      "file": "LockerMiniGame/ArinFaceScript.cs",
+      "baseline_errors": 26,
+      "baseline_markers": 30,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "16f5ecae84c57571cb580fefd42ce38610a2dcaa2e7430ad83074ef63c5a9f3f"
+    },
+    {
+      "file": "MassageActionTable.cs",
+      "baseline_errors": 21,
+      "baseline_markers": 30,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "6a9685a203ffb82b637dce35b4f3181f3104277de5c2f4320d2f84b22c1a0797"
+    },
+    {
+      "file": "WRMY/Lobby/ArinChat.cs",
+      "baseline_errors": 22,
+      "baseline_markers": 25,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "8baeac183dd934913c24a63f7eeb3665625457a2162111ba168fdeb81265e2e1"
+    },
+    {
+      "file": "LineFormat.cs",
+      "baseline_errors": 21,
+      "baseline_markers": 37,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "ed4856cf835d9d1d1d7065821e804978c90e552e0da74f496470da15c31919b2"
+    },
+    {
+      "file": "WRMY/Lobby/LaundryBasketTalk.cs",
+      "baseline_errors": 29,
+      "baseline_markers": 31,
+      "after_errors": 0,
+      "after_markers": 0,
+      "sha256": "8918a265e030846e65301fa9448fb69b92e16082f09ddf14eb11c8cb54bac80c"
+    }
+  ],
+  "regressions": [],
+  "other_files_regressed": 0
+}
