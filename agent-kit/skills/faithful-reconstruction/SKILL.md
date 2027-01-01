@@ -153,5 +153,9 @@ as the original when the original code or UI was never run.
 - Use `reverse-engineer-anything` / REA for actual extraction and decompilation;
   save Evidence and cite it in the ledger.
 - Use `ios-port-playbook` for engine-specific pipelines and iOS packaging rules.
-- Project-specific findings go in
-  `~/.local/share/opencode/files/memory/projects/<name>/`, not in this skill.
+- Project-specific findings go in the project's own docs/reports in `repo\`
+  or the share folder snapshot at
+  `repo\agent-kit\files\memory\projects\<name>\` /
+  `%USERPROFILE%\.local\share\opencode\files\memory\projects\<name>\`
+  (provisioned fresh from the repo share snapshot on each RDP; local changes are
+  not restored), not in this skill.
