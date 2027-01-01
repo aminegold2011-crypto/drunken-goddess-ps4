@@ -2179,4 +2179,54 @@ DG_TEST(end_to_end_growth_transition_and_event_helpers) {
   }
 }
 
+DG_TEST(growth_transition_initial_level_params_old_equals_new) {
+  const ScoringCatalog& catalog = default_catalog();
+  GrowthTransitionInput input;
+  input.difficulty = Difficulty::Normal;
+  input.total_xp_before = 0;
+  input.player_level_before = 1;
+  input.run_alcohol_consumed = 10;
+  GrowthTransitionResult plain = simulate_growth_transition(catalog, input);
+  DG_CHECK(plain.ok);
+  DG_CHECK(plain.level_up_diffs.empty());
+  DG_CHECK_EQ(plain.status_items.size(), static_cast<std::size_t>(4));
+  int equal_rows = 0;
+  for (const StatusUpItem& item : plain.status_items) {
+    // Original MakeLevelParamsFromRow 0x144e03bd0 (flag 0) emits all four
+    // descriptors with OldValue == NewValue (recovered H4/U04).
+    DG_CHECK_EQ(item.old_value, item.new_value);
+    DG_CHECK(!item.arrow_visible);
+    DG_CHECK(!item.new_visible);
+  }
+  for (const ScoringEvent& event : plain.events) {
+    if (event.type == EventType::StatusUpEqual) {
+      ++equal_rows;
+    }
+  }
+  DG_CHECK_EQ(equal_rows, 4);
+  DG_CHECK(!has_type(plain.events, EventType::StatusUpChanged));
+  check_events_registered(plain.events);
+
+  // Level-up diffs still use MakeLevelUpParamDiff (flag 1) changed-only rows
+  // and update the existing map items to old -> new with arrow/new visible.
+  GrowthTransitionInput levelup = input;
+  levelup.total_xp_before = 28;
+  levelup.run_alcohol_consumed = 2;
+  GrowthTransitionResult up = simulate_growth_transition(catalog, levelup);
+  DG_CHECK(up.ok);
+  DG_CHECK_EQ(up.level_up_diffs.size(), static_cast<std::size_t>(2));
+  DG_CHECK(has_type(up.events, EventType::StatusUpChanged));
+  bool saw_alcohol = false;
+  for (const StatusUpItem& item : up.status_items) {
+    if (item.category == "SYS_05BTN_MNU_020") {
+      saw_alcohol = true;
+      DG_CHECK_EQ(item.old_value, 15);
+      DG_CHECK_EQ(item.new_value, 16);
+      DG_CHECK(item.arrow_visible);
+      DG_CHECK(item.new_visible);
+    }
+  }
+  DG_CHECK(saw_alcohol);
+}
+
 int main() { return run_gameplay_test_suite("dg_scoring"); }

@@ -2493,7 +2493,13 @@ GrowthTransitionResult simulate_growth_transition(const ScoringCatalog& catalog,
   for (const LevelStatRow& row : initial_rows) {
     const std::string category =
         std::string(row.display_key.empty() ? row.parameter_name : row.display_key);
-    StatusUpUpdate update = status_list.add_or_update(category, 0, row.value);
+    // Recovered MakeLevelParamsFromRow 0x144e03bd0 (flag 0, H4/U04):
+    // GetLevelParams emits all 4 descriptors with OldValue == NewValue == the
+    // current row value, so the initial Add Status Up Item rows are equal
+    // (arrow/new hidden, no StatUp SE per WB_GameOver_StatusUp @290/@353).
+    // Evidence: agent-44 F5 disassembly of 0x144e03bd0/0x144e03c10 and the
+    // recovered H4_U04_001_level_params_row1 vector.
+    StatusUpUpdate update = status_list.add_or_update(category, row.value, row.value);
     append_events(result.events, update.events);
   }
 
