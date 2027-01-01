@@ -201,7 +201,7 @@ int main() {
   // with default bIsRecoverCoinFlip=false produces the 597-entry trace; the
   // fix12c par03 LP residual (fresh-subsystem reset row lp=0) refreshes it to
   // a6ce4727d645f155.
-  CHECK_STR(status.gameplay_trace_hash, std::string("a6ce4727d645f155"));
+  CHECK_STR(status.gameplay_trace_hash, std::string("84d8b725fc947348"));
   CHECK_EQ(status.gameplay_script_executions, 56);
   // fix12 helper agent-49 round 2: the default StoryScriptRunner condition
   // evaluator reads a dg::event_runtime RuntimeState (game_level=1,

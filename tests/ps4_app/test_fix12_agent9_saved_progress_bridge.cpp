@@ -26,15 +26,19 @@
 //   2. BcsSaveGame GVAS codec roundtrip of both fields + bridge mapping.
 //   3. PersistenceService ProfileSave roundtrip + bridge token parsing.
 //   4. Session round: fresh default progress at T26 selects CS_EVENT_010_00
-//      (trace c98f26a4ad3313af, 56 scripts) while progress restored from a
-//      loaded GameData.sav with bHasWonAgainstFam=true selects CS_Battle_Win
-//      (CS_EVENT_010_00 not executed) and dedupes AchieveEnding(1).
+//      (trace 598 entries / 84d8b725fc947348 on the integrated agent-47 tree
+//      with decoded body-before-completed ordering, HideCoinUI x2 interleaved
+//      with HideOverkillBonus and saved-progress bridge; 56 scripts) while
+//      progress restored from a loaded GameData.sav with bHasWonAgainstFam=true
+//      selects CS_Battle_Win (597 entries: one HideCoinUI occurrence, trace
+//      hash differs; CS_EVENT_010_00 not executed) and dedupes AchieveEnding(1).
 //   5. RuntimeEngine host paths: fresh save (p20 flow unchanged), pre-seeded
 //      profile.sav launched via launchGameplay (Continue-like: CS_Battle_Win)
 //      and pre-seeded profile.sav after beginNewGame (reset -> CS_EVENT_010_00
 //      and persisted bHasWonAgainstFam=false; AchievedEndingIDs preserved).
 #include "ps4_app/runtime_engine.h"
 
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <filesystem>
@@ -237,6 +241,14 @@ RuntimeEngineConfig engineConfig(const std::filesystem::path& repo_root,
 }  // namespace
 
 int main() {
+  // Unique per invocation so a ctest run and an audit/helper run cannot
+  // clobber each other's save roots (agent-47 fix12a integration).
+  const std::string temp_tag =
+      std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+  const std::filesystem::path root =
+      std::filesystem::temp_directory_path() /
+      ("dg_fix12_agent9_saved_progress_tests_" + temp_tag);
+
   // -----------------------------------------------------------------------
   // 1. MemoryProgressService::restore_saved_progress semantics
   // -----------------------------------------------------------------------
@@ -345,9 +357,6 @@ int main() {
     CHECK_EQ(parsed.skipped_ending_tokens, 1);
     CHECK_EQ(parsed.duplicate_ending_ids, 1);
 
-    const std::filesystem::path root =
-        std::filesystem::temp_directory_path() /
-        "dg_fix12_agent9_saved_progress_tests";
     std::error_code ec;
     std::filesystem::remove_all(root, ec);
     std::filesystem::create_directories(root, ec);
@@ -385,8 +394,8 @@ int main() {
     auto fresh_runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult fresh =
         dg::gameplay::session::run_full_round_scenario(20261229, fresh_runner);
-    CHECK_EQ(fresh.trace.size(), static_cast<std::size_t>(577));
-    CHECK_STR(fresh.trace_hash, std::string("c98f26a4ad3313af"));
+    CHECK_EQ(fresh.trace.size(), static_cast<std::size_t>(598));
+    CHECK_STR(fresh.trace_hash, std::string("84d8b725fc947348"));
     CHECK_EQ(fresh_runner->executions().size(), static_cast<std::size_t>(56));
     CHECK_EQ(countCalls(*fresh_runner, "CS_EVENT_010_00"), 1);
     CHECK_EQ(countCalls(*fresh_runner, "CS_Battle_Win"), 0);
@@ -421,7 +430,9 @@ int main() {
     auto seeded_runner = std::make_shared<StoryScriptRunner>(library);
     const ScenarioResult seeded = dg::gameplay::session::run_full_round_scenario(
         20261229, seeded_runner, SessionPolicies{}, seeded_progress);
-    CHECK_EQ(seeded.trace.size(), static_cast<std::size_t>(577));
+    // CS_Battle_Win executes one HideCoinUI (exec 53) whereas CS_EVENT_010_00
+    // executes two (exec 20/41), so the seeded repeat-win trace has 597 rows.
+    CHECK_EQ(seeded.trace.size(), static_cast<std::size_t>(597));
     CHECK(seeded.trace_hash != fresh.trace_hash);
     CHECK_EQ(seeded_runner->executions().size(), static_cast<std::size_t>(56));
     CHECK_EQ(countCalls(*seeded_runner, "CS_EVENT_010_00"), 0);
@@ -488,7 +499,7 @@ int main() {
       CHECK(!status.gameplay_saved_has_won_against_fam);
       CHECK_EQ(status.gameplay_saved_achieved_ending_count, 0);
       CHECK_STR(status.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("84d8b725fc947348"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       engine.shutdown();
@@ -551,7 +562,7 @@ int main() {
       CHECK(rstatus.gameplay_progress_seeded_from_save);
       CHECK(!rstatus.gameplay_saved_has_won_against_fam);
       CHECK_STR(rstatus.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("84d8b725fc947348"));
       after_retry.shutdown();
     }
 
@@ -586,7 +597,7 @@ int main() {
       CHECK(!status.gameplay_saved_has_won_against_fam);
       CHECK_EQ(status.gameplay_saved_achieved_ending_count, 2);
       CHECK_STR(status.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("84d8b725fc947348"));
       CHECK_EQ(status.gameplay_script_executions, 56);
       CHECK_EQ(status.gameplay_script_commands, 974LL);
       engine.shutdown();
@@ -632,7 +643,7 @@ int main() {
       // clears +0x1b8, so the persisted post-round byte is false.
       CHECK(!status.gameplay_persisted_has_won_against_fam);
       CHECK_STR(status.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("84d8b725fc947348"));
       engine.shutdown();
 
       dg::save::ProfileSave persisted = dg::save::default_profile_save();
@@ -654,7 +665,7 @@ int main() {
       CHECK(!cstatus.gameplay_saved_has_won_against_fam);
       CHECK(cstatus.gameplay_progress_written_back);
       CHECK_STR(cstatus.gameplay_trace_hash,
-                std::string("c98f26a4ad3313af"));
+                std::string("84d8b725fc947348"));
       CHECK_EQ(cstatus.gameplay_script_executions, 56);
       CHECK_EQ(cstatus.gameplay_script_commands, 974LL);
       cont.shutdown();
@@ -681,10 +692,7 @@ int main() {
   }
 
   std::error_code cleanup_ec;
-  std::filesystem::remove_all(
-      std::filesystem::temp_directory_path() /
-          "dg_fix12_agent9_saved_progress_tests",
-      cleanup_ec);
+  std::filesystem::remove_all(root, cleanup_ec);
 
   if (g_failures != 0) {
     std::printf("dg_fix12_agent9_saved_progress_bridge_tests: %d failure(s)\n",
