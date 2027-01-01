@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-4",
   "branch": "agent-4/session-log",
-  "latest": "20270101T054105Z-sesd304e",
-  "updated_at": "2027-01-01T05:41:07Z",
+  "latest": "20270101T063728Z-sesd3039",
+  "updated_at": "2027-01-01T06:37:30Z",
   "seasons": [
     {
       "id": "20261231T134155Z-sesd33aa",
@@ -144,6 +144,20 @@
       "json": "history/20270101T054105Z-sesd304e.json",
       "md_bytes": 610785,
       "json_bytes": 643015
+    },
+    {
+      "id": "20270101T063728Z-sesd3039",
+      "archived_at": "2027-01-01T06:37:28Z",
+      "session_id": "ses_d30399a23ffeRtZRfbM0DP6rFl",
+      "title": "fix01 boot flow and PS4 recompile helper",
+      "reason": "task_complete:fix01",
+      "run_id": "53092963856",
+      "session_updated": "2027-01-01T06:36:19Z",
+      "message_count": 124,
+      "md": "history/20270101T063728Z-sesd3039.md",
+      "json": "history/20270101T063728Z-sesd3039.json",
+      "md_bytes": 850392,
+      "json_bytes": 902408
     }
   ]
 }
