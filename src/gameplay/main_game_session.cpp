@@ -451,19 +451,68 @@ void MemoryProgressService::achieve_ending(int ending_id) {
     }
 }
 
+void MemoryProgressService::reset_recovered_progress_baseline() {
+    // Recovered BCS_PlayerProgressSubsystem::ResetOrTransitionCore 0x144e106f0
+    // reset path (@0x144e10cb7..0x144e111ff, p16_agent10_lp_start_evidence.json;
+    // re-verified disassembly in reports/evidence/fix12/agent48/):
+    //   saved = {level +0x24c, xp +0x250, diff +0x254}; DeleteOldSave 0x144e11540;
+    //   diff = saved.diff; xp = max(0, saved.xp);
+    //   threshold = GetEffectiveTotalXP(xp, effective difficulty) 0x144e0ad70;
+    //   candidate = CalcLevelForXP(threshold, effective difficulty) 0x144e07fb0
+    //               (row XPToThisLevelHard if Hard else XPToThisLevel);
+    //   level = clamp(candidate, 1, GetMaxPlayerLevel 0x144e0b670);
+    //   row = GetLevelRow(level); ApplyLevelRow 0x144e05e50 ->
+    //   MaxLP (+0x248) = LP (+0x244) = row.LP raw (row 1 = 0; bands
+    //   1-2:0, 3-5:1, 6-9:2, 10-20:3 from DT_PlayerLevelStatus).
+    // The host's old initial_lp=3 restore did not model this recompute.
+    const rec_scoring::Rule rule;
+    const std::vector<rec_scoring::PlayerLevelRow>& rows =
+        rec_scoring::default_level_rows();
+    rec_scoring::PlayerState probe;
+    probe.difficulty =
+        snapshot_.difficulty == scoring::Difficulty::Hard ? 1LL : 0LL;
+    probe.current_game_level = snapshot_.current_game_level;
+    // GetDifficulty (scoring_recovered::get_difficulty): demo flag false in
+    // Shipping; final game level hard override when rule GameLevelCount (>1)
+    // matches; else the difficulty byte.
+    const long long difficulty =
+        rec_scoring::get_difficulty(probe, &rule, false);
+    const long long xp =
+        static_cast<long long>(std::max(0, snapshot_.total_xp));
+    const long long threshold =
+        rec_scoring::effective_total_xp(xp, difficulty, &rule);
+    const long long candidate =
+        rec_scoring::calc_level_for_xp(threshold, difficulty, &rows, &rule);
+    const long long max_level = rec_scoring::max_player_level(&rows, &rule);
+    const long long level = std::max(1LL, std::min(max_level, candidate));
+    snapshot_.total_xp = static_cast<int>(xp);
+    snapshot_.player_level = static_cast<int>(level);
+    if (const rec_scoring::PlayerLevelRow* row =
+            rec_scoring::get_level_row(&rows, level)) {
+        snapshot_.max_lp = static_cast<int>(row->lp);
+        snapshot_.lp = static_cast<int>(row->lp);
+    }
+}
+
 void MemoryProgressService::reset_progress_for_new_game() {
-    snapshot_.lp = snapshot_.initial_lp;
-    snapshot_.max_lp = snapshot_.initial_lp;
+    // Recovered ResetProgressForNewGame 0x144d273e0 -> ResetOrTransitionCore
+    // 0x144e106f0 reset path.  LP/MaxLP come from the level row recomputed
+    // from saved XP/difficulty, not from a host initial_lp constant.
+    reset_recovered_progress_baseline();
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++reset_count_;
 }
 
 void MemoryProgressService::start_new_game_with_difficulty(scoring::Difficulty difficulty) {
+    // Recovered StartNewGameWithDifficulty impl 0x144e13350: guard bytes
+    // +0x418/+0x419, optional Precheck only when +0x3f0==1, clear +0x1b0/
+    // +0x1d4, write difficulty byte +0x254 (Shipping demo flag 0x144480680 is
+    // false, so the argument is kept), then ResetOrTransitionCore 0x144e106f0.
+    // On success only NotifyHelper 0x144e124c0 runs - no extra LP write.
     snapshot_.difficulty = difficulty;
     snapshot_.start_new_game = true;
-    snapshot_.lp = snapshot_.initial_lp;
-    snapshot_.max_lp = snapshot_.initial_lp;
+    reset_recovered_progress_baseline();
     snapshot_.run_alcohol_consumed = 0;
     snapshot_.fam_won = false;
     ++new_game_count_;
