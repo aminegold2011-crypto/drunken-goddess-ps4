@@ -2,8 +2,8 @@
   "version": 2,
   "agent": "agent-2",
   "branch": "agent-2/session-log",
-  "latest": "20270101T024721Z-sesd30f2",
-  "updated_at": "2027-01-01T02:47:22Z",
+  "latest": "20270101T031011Z-sesd30d4",
+  "updated_at": "2027-01-01T03:10:18Z",
   "seasons": [
     {
       "id": "20261231T134121Z-sesd33aa",
@@ -88,6 +88,20 @@
       "json": "history/20270101T024721Z-sesd30f2.json",
       "md_bytes": 763086,
       "json_bytes": 815059
+    },
+    {
+      "id": "20270101T031011Z-sesd30d4",
+      "archived_at": "2027-01-01T03:10:11Z",
+      "session_id": "ses_d30d4112dffeTMVJVeeODgkvwv",
+      "title": "tam07 taming integration merge",
+      "reason": "task_complete:tam07",
+      "run_id": "53078018147",
+      "session_updated": "2027-01-01T03:09:15Z",
+      "message_count": 80,
+      "md": "history/20270101T031011Z-sesd30d4.md",
+      "json": "history/20270101T031011Z-sesd30d4.json",
+      "md_bytes": 366153,
+      "json_bytes": 393300
     }
   ]
 }
