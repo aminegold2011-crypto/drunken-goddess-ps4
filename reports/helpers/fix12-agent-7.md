@@ -192,7 +192,7 @@ Capstone 5.0.7 and pefile 2024.8.26 installed for independent exe probes.
 | AV cue table | `python tools\parity\p20_build_av_cue_table.py --repo . --check` | **OK** `analysis\parity\p20_av_cue_table.json` sha256 `5c38fa85...` 25,213 B |
 | lifecycle probe | `powershell -File tools\gameplay\fix12_lifecycle_probe\run_probe.ps1 -BuildDir build_a7_fix12 -CandidateRoot . -OutJson ...` | compiles from final tree; **checks=61 passed=61 failed=0** |
 | parity python tests | `python -m unittest discover -s tests\parity -p "test_*.py"` | **Ran 410 tests in 110.317s, OK (skipped=4), exit 0** |
-| original exe anchors (Capstone) | independent `work\a7_orig_probe.py` + `work\a7_orig_growth_probe.py` on `<orig>` | **5/5 anchor checks + 15/15 growth-widget exe checks PASS** (details in Findings) |
+| original exe anchors (Capstone) | independent `work\a7_orig_probe.py` + `work\a7_orig_growth_probe.py` on `<orig>` | **6/6 anchor checks + 15/15 growth-widget exe checks PASS** (details in Findings) |
 | story compile check | `python tools\assets\compile_story.py --check` | **rc=1 — pre-existing LF/CRLF schema pin mismatch (Finding 7); fails identically on `origin/main` 19ab3e97** |
 
 Evidence bundle: `reports/evidence/fix12/agent-7/` (47 files). Nothing original

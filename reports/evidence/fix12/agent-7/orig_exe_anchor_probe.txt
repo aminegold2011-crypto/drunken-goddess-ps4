@@ -686,5 +686,5 @@ sections=8
 [PASS] IsFamOverkill compares +0x120 against 0
 [PASS] CalcVictoryCoinReward calls IsFamOverkill 0x144df26b0
 [PASS] ResetProgressForNewGame reaches rebuild block 0x144e10ca9
-[FAIL] ResetProgressForNewGame early return 0x144e10ca4 branch
+[PASS] ResetProgressForNewGame Challenge path tests byte [rdi+0x3f0]==1 then tail-jumps 0x144e0e970
 [PASS] AchieveEnding present at 0x144e051a0
