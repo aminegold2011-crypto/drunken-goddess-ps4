@@ -1,0 +1,874 @@
+{
+ "schema": "dgps4.fix09.agent41.boot-logo-parity/1",
+ "derived_from": {
+  "audit_json": "reports/evidence/p93/agent41/agent41_p93_final_audit.json",
+  "audit_json_sha256": "e9589a9b4af5e3b652992b139d5792675f80f850d859167b5ff356347b80bc9b",
+  "audit_json_bytes": 58397,
+  "audit_generated_utc": "2027-01-01T05:44:17Z",
+  "audit_verdict": "PASS_INTEGRITY",
+  "audit_fix09_parity_verdict": "OPEN_GAPS"
+ },
+ "package": {
+  "name": "IV0000-DGOD00001_00-DRUNKENGODDESS00.pkg",
+  "bytes": 2784952320,
+  "sha256": "c1d9a22a29b881b25b205877cc79ebd85a6ad1f528719abfc37963a8c5b5f755",
+  "md5": "2ff15c6578807a96f54cb398f18ca41a",
+  "magic": "7f434e54"
+ },
+ "fix09_parity_checks": [
+  {
+   "name": "single_app0_movies_layout",
+   "ok": false,
+   "detail": "movies_mp4=85 assets_video_mp4=85 manifest_copies=3 duplicate_overhead_bytes=118970403"
+  },
+  {
+   "name": "no_duplicate_loose_movies_in_staging",
+   "ok": false,
+   "detail": "staging_extras_movies=86 staging_assets_loose=85 staging_assets_manifest=1"
+  },
+  {
+   "name": "single_prepared_manifest_copy",
+   "ok": false,
+   "detail": "copies=['assets/prepared_movies_manifest.json', 'analysis/video/prepared_movies_manifest.json', 'movies/prepared_movies_manifest.json']"
+  },
+  {
+   "name": "bundle_manifest_no_loose_video_entries",
+   "ok": false,
+   "detail": "bundle_manifest_loose_video_entries=85 sample=['video/movie_00.mp4', 'video/movie_01.mp4'] (requires AssetRegistry::validate_loose_on_mount=false or bundle manifest relocation)"
+  },
+  {
+   "name": "in_tree_prepared_manifest_canonical",
+   "ok": false,
+   "detail": "branch_manifest_bytes=165744 branch_manifest_sha=1df0c14414401366c59c44a4c5a43f14fa69e60f9571ebc88e2050af2dea7fab canonical=370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f (owner fix09 28aa3efd has canonical; main c51e2131 stale)"
+  },
+  {
+   "name": "boot_logo_language_rule_matches_original",
+   "ok": false,
+   "detail": "source_exact_only=True mismatches=['ja-JP', 'ja_JP', 'japanese', 'jaX', 'zh-Hans-CN', 'zh-hans-cn', 'zh-CN', 'zh-cn', 'ZH-CN', 'zh-SG', 'zh-sg', 'ZH-SG']"
+  },
+  {
+   "name": "boot_config_logo_map_covers_original_culture_variants",
+   "ok": false,
+   "detail": "boot_config_map_keys=['de', 'en', 'es-419', 'es-ES', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'zh-Hans', 'zh-Hant'] (15 canonical UI languages only)"
+  },
+  {
+   "name": "boot_logo_timing_matches_original",
+   "ok": true,
+   "detail": "logo_media=40.541667 fallback=40.541667 notice_total=5.5 fade_in=0.5 hold=4.5 fade_out=0.5"
+  },
+  {
+   "name": "packaged_logo_payload_matches_original_encoding",
+   "ok": false,
+   "detail": "port={'T_PRERENDER_OP_EN': (1280, 720, 'High@L4.0', 40.541667), 'T_PRERENDER_OP_JP': (1280, 720, 'High@L4.0', 40.541667), 'T_PRERENDER_OP_SC': (1280, 720, 'High@L4.0', 40.541667)} original=(1920,1080,High@L4.2,40.541667)"
+  },
+  {
+   "name": "packaged_logo_duration_frames_fps_match_original",
+   "ok": true,
+   "detail": "{\"T_PRERENDER_OP_EN\": {\"frames\": 973, \"fps\": \"24/1\", \"dur\": 40.541667, \"audio\": [\"mp4a\", 2, 48000], \"faststart\": true, \"ctts\": false}, \"T_PRERENDER_OP_JP\": {\"frames\": 973, \"fps\": \"24/1\", \"dur\": 40.541667, \"audio\": [\"mp4a\", 2, 48000], \"faststart\": true, \"ctts\": false}, \"T_PRERENDER_OP_SC\": {\"frames\": 973, \"fps\": \"24/1\", \"dur\": 40.541667, \"audio\": [\"mp4a\", 2, 48000], \"faststart\": true, \"ctts\": false}}"
+  },
+  {
+   "name": "boot_config_logo_hashes_match_packaged_payloads",
+   "ok": false,
+   "detail": "{\"EN\": {\"boot_config_bytes\": 83715183, \"boot_config_sha256\": \"3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423\", \"packaged_bytes\": 20567661, \"packaged_sha256\": \"6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05\", \"match\": false}, \"JP\": {\"boot_config_bytes\": 83685215, \"boot_config_sha256\": \"d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57\", \"packaged_bytes\": 20693764, \"packaged_sha256\": \"a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974\", \"match\": false}, \"SC\": {\"boot_config_bytes\": 53918832, \"boot_config_sha256\": \"a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a\", \"packaged_bytes\": 20171956, \"packaged_sha256\": \"bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a\", \"match\": false}}"
+  },
+  {
+   "name": "boot_media_player_opens_decodes_packaged_mp4",
+   "ok": false,
+   "detail": "play_body_len=1435 opens_or_decodes=False; ConvertedBootMediaPlayer only matches metadata URI and advances elapsed timer (detail field itself says payload_present=false)"
+  },
+  {
+   "name": "package_elf_has_real_ps4_video_decoder",
+   "ok": false,
+   "detail": "WelsCreateDecoder=0 Wels=0 avcodec_open2=0 avformat_open_input=0 FFmpeg_avcodec_open2_failed_str=0 decode_hook_factory_null_str=1 DG_VIDEO_ENABLE_OPENH264=OFF_str=1 (both software decoder hooks uncompiled at build time)"
+  },
+  {
+   "name": "runtime_validate_loose_on_mount_disabled",
+   "ok": false,
+   "detail": "src/runtime/app_assets.cpp still sets options.validate_loose_on_mount = true; bundle manifest loose paths video/movie_XX.mp4 require /app0/assets/video"
+  }
+ ],
+ "evidence_notes": [
+  {
+   "name": "p92_shader_manifest_git_bytes_match_declared_hash",
+   "ok": false,
+   "detail": "git_copy_lf_bytes=2954 sha=456d857f33c8ecf94d6d97a78d4cf45446190c566bc592d74c337e83b5811073; declared(build-time CRLF) bytes=3059 sha=8cfd506e4228032e6230e67b6ec270e3d9ae130a50a5bf455af7a218e0bd3cd2; reports/evidence/p92/shader-manifest.json was LF-normalized on commit without -text"
+  }
+ ],
+ "movies_layout": {
+  "canonical_payload_dir": "/app0/movies",
+  "canonical_payload_count": 85,
+  "duplicate_payload_dir": "/app0/assets/video",
+  "duplicate_payload_count": 85,
+  "duplicate_payload_bytes": 118386369,
+  "manifest_copies": {
+   "assets/prepared_movies_manifest.json": {
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "analysis/video/prepared_movies_manifest.json": {
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   },
+   "movies/prepared_movies_manifest.json": {
+    "bytes": 292017,
+    "sha256": "370f53cf05afeefb445bff4fabfd66cf770543409b6f0aab2d7b152254cb3b8f"
+   }
+  },
+  "duplicate_overhead_bytes": 118970403,
+  "staging_extras_movies": 86,
+  "staging_assets_loose": 85
+ },
+ "boot_logo": {
+  "original_rule": "ci prefix 'ja' -> JP; ci prefix 'zh-Hans' -> SC; ci equal 'zh-CN'/'zh-SG' -> SC; else EN (null JP/SC falls back to EN)",
+  "port_source_rule": "exact ci 'ja' -> JP; exact ci 'zh-Hans' -> SC; else EN",
+  "language_matrix": [
+   {
+    "code": "en",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "ja",
+    "original": "JP",
+    "port": "JP",
+    "match": true
+   },
+   {
+    "code": "JA",
+    "original": "JP",
+    "port": "JP",
+    "match": true
+   },
+   {
+    "code": "ja-JP",
+    "original": "JP",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "ja_JP",
+    "original": "JP",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "japanese",
+    "original": "JP",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "jaX",
+    "original": "JP",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "jp",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "zh-Hans",
+    "original": "SC",
+    "port": "SC",
+    "match": true
+   },
+   {
+    "code": "zh-hans",
+    "original": "SC",
+    "port": "SC",
+    "match": true
+   },
+   {
+    "code": "ZH-HANS",
+    "original": "SC",
+    "port": "SC",
+    "match": true
+   },
+   {
+    "code": "zh-Hans-CN",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "zh-hans-cn",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "zh-CN",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "zh-cn",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "ZH-CN",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "zh-SG",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "zh-sg",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "ZH-SG",
+    "original": "SC",
+    "port": "EN",
+    "match": false
+   },
+   {
+    "code": "zh-Hant",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "zh-Hant-TW",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "zh",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "ko",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "fr",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "de",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "es-419",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "pt-BR",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   },
+   {
+    "code": "",
+    "original": "EN",
+    "port": "EN",
+    "match": true
+   }
+  ],
+  "mismatch_codes": [
+   "ja-JP",
+   "ja_JP",
+   "japanese",
+   "jaX",
+   "zh-Hans-CN",
+   "zh-hans-cn",
+   "zh-CN",
+   "zh-cn",
+   "ZH-CN",
+   "zh-SG",
+   "zh-sg",
+   "ZH-SG"
+  ],
+  "original_logos": {
+   "T_PRERENDER_OP_EN": {
+    "pak_offset": 292827189,
+    "bytes": 83715183,
+    "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+    "mp4": {
+     "width": 1920,
+     "height": 1080,
+     "profile_level": "High@L4.2",
+     "profile": "High",
+     "level": "4.2",
+     "frames": 973,
+     "fps": "24/1",
+     "duration_seconds": 40.541667,
+     "has_ctts": false,
+     "faststart": true,
+     "audio_codec_tag": "mp4a",
+     "audio_channels": 2,
+     "audio_sample_rate": 48000,
+     "audio_packets": 1902,
+     "movie_seconds": 40.576,
+     "top_level_boxes": [
+      "ftyp",
+      "moov",
+      "uuid",
+      "free",
+      "mdat"
+     ]
+    },
+    "mp4_full": {
+     "movie": {
+      "version": 0,
+      "timescale": 90000,
+      "duration": 3651840,
+      "seconds": 40.576
+     },
+     "video": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 973,
+      "fps": "24/1",
+      "duration_seconds": 40.541666666666664,
+      "has_ctts": false,
+      "codec_tag": "avc1",
+      "avcC": {
+       "configurationVersion": 1,
+       "profile_idc": 100,
+       "profile": "High",
+       "compat": 0,
+       "level_idc": 42,
+       "level": "4.2",
+       "profile_level": "High@L4.2",
+       "raw_hex": "0164002affe10016"
+      },
+      "timescale": 24000
+     },
+     "audio": {
+      "codec_tag": "mp4a",
+      "channels": 2,
+      "sample_rate": 48000,
+      "packets": 1902,
+      "media_seconds": 40.576,
+      "timescale": 48000
+     },
+     "major_brand": "mp42",
+     "compatible_brands": [
+      "mp42",
+      "mp41"
+     ],
+     "top_level_boxes": [
+      {
+       "type": "ftyp",
+       "size": 24
+      },
+      {
+       "type": "moov",
+       "size": 15839
+      },
+      {
+       "type": "uuid",
+       "size": 6293
+      },
+      {
+       "type": "free",
+       "size": 3897
+      },
+      {
+       "type": "mdat",
+       "size": 83689130
+      }
+     ]
+    }
+   },
+   "T_PRERENDER_OP_JP": {
+    "pak_offset": 376543285,
+    "bytes": 83685215,
+    "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+    "mp4": {
+     "width": 1920,
+     "height": 1080,
+     "profile_level": "High@L4.2",
+     "profile": "High",
+     "level": "4.2",
+     "frames": 973,
+     "fps": "24/1",
+     "duration_seconds": 40.541667,
+     "has_ctts": false,
+     "faststart": true,
+     "audio_codec_tag": "mp4a",
+     "audio_channels": 2,
+     "audio_sample_rate": 48000,
+     "audio_packets": 1902,
+     "movie_seconds": 40.576,
+     "top_level_boxes": [
+      "ftyp",
+      "moov",
+      "uuid",
+      "free",
+      "mdat"
+     ]
+    },
+    "mp4_full": {
+     "movie": {
+      "version": 0,
+      "timescale": 90000,
+      "duration": 3651840,
+      "seconds": 40.576
+     },
+     "video": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 973,
+      "fps": "24/1",
+      "duration_seconds": 40.541666666666664,
+      "has_ctts": false,
+      "codec_tag": "avc1",
+      "avcC": {
+       "configurationVersion": 1,
+       "profile_idc": 100,
+       "profile": "High",
+       "compat": 0,
+       "level_idc": 42,
+       "level": "4.2",
+       "profile_level": "High@L4.2",
+       "raw_hex": "0164002affe10016"
+      },
+      "timescale": 24000
+     },
+     "audio": {
+      "codec_tag": "mp4a",
+      "channels": 2,
+      "sample_rate": 48000,
+      "packets": 1902,
+      "media_seconds": 40.576,
+      "timescale": 48000
+     },
+     "major_brand": "mp42",
+     "compatible_brands": [
+      "mp42",
+      "mp41"
+     ],
+     "top_level_boxes": [
+      {
+       "type": "ftyp",
+       "size": 24
+      },
+      {
+       "type": "moov",
+       "size": 15839
+      },
+      {
+       "type": "uuid",
+       "size": 6293
+      },
+      {
+       "type": "free",
+       "size": 3897
+      },
+      {
+       "type": "mdat",
+       "size": 83659162
+      }
+     ]
+    }
+   },
+   "T_PRERENDER_OP_SC": {
+    "pak_offset": 460228661,
+    "bytes": 53918832,
+    "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+    "mp4": {
+     "width": 1920,
+     "height": 1080,
+     "profile_level": "High@L4.2",
+     "profile": "High",
+     "level": "4.2",
+     "frames": 973,
+     "fps": "24/1",
+     "duration_seconds": 40.541667,
+     "has_ctts": false,
+     "faststart": true,
+     "audio_codec_tag": "mp4a",
+     "audio_channels": 2,
+     "audio_sample_rate": 48000,
+     "audio_packets": 1902,
+     "movie_seconds": 40.576,
+     "top_level_boxes": [
+      "ftyp",
+      "moov",
+      "uuid",
+      "free",
+      "mdat"
+     ]
+    },
+    "mp4_full": {
+     "movie": {
+      "version": 0,
+      "timescale": 90000,
+      "duration": 3651840,
+      "seconds": 40.576
+     },
+     "video": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 973,
+      "fps": "24/1",
+      "duration_seconds": 40.541666666666664,
+      "has_ctts": false,
+      "codec_tag": "avc1",
+      "avcC": {
+       "configurationVersion": 1,
+       "profile_idc": 100,
+       "profile": "High",
+       "compat": 0,
+       "level_idc": 42,
+       "level": "4.2",
+       "profile_level": "High@L4.2",
+       "raw_hex": "0164002affe10016"
+      },
+      "timescale": 24000
+     },
+     "audio": {
+      "codec_tag": "mp4a",
+      "channels": 2,
+      "sample_rate": 48000,
+      "packets": 1902,
+      "media_seconds": 40.576,
+      "timescale": 48000
+     },
+     "major_brand": "mp42",
+     "compatible_brands": [
+      "mp42",
+      "mp41"
+     ],
+     "top_level_boxes": [
+      {
+       "type": "ftyp",
+       "size": 24
+      },
+      {
+       "type": "moov",
+       "size": 15839
+      },
+      {
+       "type": "uuid",
+       "size": 6293
+      },
+      {
+       "type": "free",
+       "size": 3897
+      },
+      {
+       "type": "mdat",
+       "size": 53892779
+      }
+     ]
+    }
+   }
+  },
+  "port_logos": {
+   "T_PRERENDER_OP_EN": {
+    "index": 68,
+    "output_relpath": "movies/movie_68.mp4",
+    "width": 1280,
+    "height": 720,
+    "profile_level": "High@L4.0",
+    "profile": "High",
+    "level": "4.0",
+    "frames": 973,
+    "fps": "24/1",
+    "duration_seconds": 40.541667,
+    "has_ctts": false,
+    "faststart": true,
+    "audio_codec_tag": "mp4a",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_packets": 1902,
+    "movie_seconds": 40.541667,
+    "top_level_boxes": [
+     "ftyp",
+     "moov",
+     "free",
+     "mdat"
+    ]
+   },
+   "T_PRERENDER_OP_JP": {
+    "index": 69,
+    "output_relpath": "movies/movie_69.mp4",
+    "width": 1280,
+    "height": 720,
+    "profile_level": "High@L4.0",
+    "profile": "High",
+    "level": "4.0",
+    "frames": 973,
+    "fps": "24/1",
+    "duration_seconds": 40.541667,
+    "has_ctts": false,
+    "faststart": true,
+    "audio_codec_tag": "mp4a",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_packets": 1902,
+    "movie_seconds": 40.541667,
+    "top_level_boxes": [
+     "ftyp",
+     "moov",
+     "free",
+     "mdat"
+    ]
+   },
+   "T_PRERENDER_OP_SC": {
+    "index": 70,
+    "output_relpath": "movies/movie_70.mp4",
+    "width": 1280,
+    "height": 720,
+    "profile_level": "High@L4.0",
+    "profile": "High",
+    "level": "4.0",
+    "frames": 973,
+    "fps": "24/1",
+    "duration_seconds": 40.541667,
+    "has_ctts": false,
+    "faststart": true,
+    "audio_codec_tag": "mp4a",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_packets": 1902,
+    "movie_seconds": 40.541667,
+    "top_level_boxes": [
+     "ftyp",
+     "moov",
+     "free",
+     "mdat"
+    ]
+   }
+  },
+  "boot_config": {
+   "logo_movies": {
+    "EN": "Movie/Logo/T_PRERENDER_OP_EN.mp4",
+    "JP": "Movie/Logo/T_PRERENDER_OP_JP.mp4",
+    "SC": "Movie/Logo/T_PRERENDER_OP_SC.mp4"
+   },
+   "logo_media_movie_duration_seconds": 40.541667,
+   "logo_media_originals": {
+    "EN": {
+     "audio": "AAC-LC 48000 Hz stereo",
+     "bytes": 83715183,
+     "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_EN.uasset",
+     "relative_path": "Logo/T_PRERENDER_OP_EN.mp4",
+     "sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+    },
+    "JP": {
+     "audio": "AAC-LC 48000 Hz stereo",
+     "bytes": 83685215,
+     "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_JP.uasset",
+     "relative_path": "Logo/T_PRERENDER_OP_JP.mp4",
+     "sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+    },
+    "SC": {
+     "audio": "AAC-LC 48000 Hz stereo",
+     "bytes": 53918832,
+     "companion_asset": "Bacchus/Movie/Logo/T_PRERENDER_OP_SC.uasset",
+     "relative_path": "Logo/T_PRERENDER_OP_SC.mp4",
+     "sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "video": "1920x1080 H.264 High@L4.2 24fps 973 frames yuv420p"
+    }
+   },
+   "logo_media_hashes_vs_packaged": {
+    "EN": {
+     "boot_config_bytes": 83715183,
+     "boot_config_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+     "packaged_bytes": 20567661,
+     "packaged_sha256": "6badd1bab26d38f4eab30940a8072e08a762934caefb61b3c0c20e00cfbfce05",
+     "match": false
+    },
+    "JP": {
+     "boot_config_bytes": 83685215,
+     "boot_config_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+     "packaged_bytes": 20693764,
+     "packaged_sha256": "a72717add20866128a0219047f292f5e34e5db8504f56dc6d4716647060aa974",
+     "match": false
+    },
+    "SC": {
+     "boot_config_bytes": 53918832,
+     "boot_config_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+     "packaged_bytes": 20171956,
+     "packaged_sha256": "bf4044890a1fde39b86eb8e1f38105e112997eb3736e4539171bbbe66e0b600a",
+     "match": false
+    }
+   },
+   "timing_seconds": {
+    "fade_in_seconds": 0.25,
+    "hold_seconds": 0.75,
+    "load_timeout_seconds": 10.0,
+    "logo_fallback_duration_seconds": 40.541667,
+    "min_input_seconds": 0.5,
+    "min_loading_seconds": 0.05,
+    "splash_seconds": 0.1,
+    "timeout_seconds": 5.0
+   },
+   "notice_timeline_total_seconds": 5.5,
+   "logo_variant_for_language": {
+    "de": "EN",
+    "en": "EN",
+    "es-419": "EN",
+    "es-ES": "EN",
+    "fr": "EN",
+    "it": "EN",
+    "ja": "JP",
+    "ko": "EN",
+    "pl": "EN",
+    "pt-BR": "EN",
+    "ru": "EN",
+    "th": "EN",
+    "tr": "EN",
+    "zh-Hans": "SC",
+    "zh-Hant": "EN"
+   },
+   "logo_variant_rule": {
+    "bytecode_function": "WB_Title_Logo.Update Image",
+    "comparison": "KismetStringLibrary:NotEqual_StriStri (case-insensitive exact string equality switch)",
+    "default": "EN",
+    "non_aliases": [
+     "zh-Hant",
+     "zh",
+     "jp",
+     "zh-hans-CN",
+     "ja-JP"
+    ],
+    "switch_cases": {
+     "en": "EN",
+     "ja": "JP",
+     "zh-Hans": "SC"
+    },
+    "textures": {
+     "EN": "BACCHUS_logo_mihon_EN",
+     "JP": "BACCHUS_logo_mihon_JP_fix",
+     "SC": "BACCHUS_logo_A_RGB_SC_20260416"
+    },
+    "widget_switcher_index": {
+     "EN": 0,
+     "JP": 1,
+     "SC": 2
+    }
+   }
+  }
+ },
+ "original_logo_selector": {
+  "exe_sha256": "9c657b7870bdf0cb08d55b69c1507cf6adcf12938b225bd1109d7616cc5aa082",
+  "image_base": "0x140000000",
+  "function_va": "0x144e488c0",
+  "function_rva": "0x4e488c0",
+  "function_file_offset": "0x4e47ec0",
+  "function_len": 347,
+  "function_bytes_sha256": "e203c0894651d0707ec5467483ebe5c3ab105f9fd9c46e330d1d14c6846df220",
+  "literals": {
+   "ja": "ja",
+   "zh-Hans": "zh-Hans",
+   "zh-CN": "zh-CN",
+   "zh-SG": "zh-SG",
+   "empty": ""
+  },
+  "rule_evidence": {
+   "starts_with": "0x144e48959 compares language with UTF-16 'ja' (len 2) via 0x14117b870 -> 0x1411a9210 (ASCII case-insensitive) then loads [this+0x348] (JP)",
+   "starts_with_2": "0x144e48983 compares language with UTF-16 'zh-Hans' (len 7) -> [this+0x358] (SC)",
+   "wcsicmp": "0x1411a8eb0 compares full UTF-16 strings (ASCII case-insensitive via lowercase table) against 'zh-CN' and 'zh-SG' -> SC",
+   "default": "loads [this+0x350] (EN); null JP/SC pointer falls back to [this+0x350] (EN)"
+  }
+ },
+ "decoder_evidence": {
+  "elf": {
+   "/app0/movies": 1,
+   "/app0/assets/video": 0,
+   "prepared_movies_manifest.json": 6,
+   "analysis/video/prepared_movies_manifest.json": 2,
+   "/app0/movies/prepared_movies_manifest.json": 1,
+   "/app0/assets/prepared_movies_manifest.json": 1,
+   "/app0/prepared_movies_manifest.json": 1,
+   "PS4 decode hook factory returned null": 1,
+   "DG_VIDEO_ENABLE_OPENH264=OFF": 1,
+   "DG_VIDEO_ENABLE_OPENH264=ON": 1,
+   "DG_VIDEO_ENABLE_FFMPEG=OFF": 0,
+   "DG_VIDEO_ENABLE_FFMPEG=ON": 1,
+   "OpenH264 software decode hook not compiled": 1,
+   "FFmpeg software decode hook is not compiled": 1,
+   "no software decoder (FFmpeg or OpenH264) is built": 1,
+   "avcodec_open2": 0,
+   "avformat_open_input": 0,
+   "avcodec_": 0,
+   "avformat_": 0,
+   "FFmpeg avcodec_open2 failed": 0,
+   "FFmpeg avformat_open_input failed": 0,
+   "WelsCreateDecoder": 0,
+   "Wels": 0,
+   "OpenH264": 6,
+   "FFmpeg": 5,
+   "PS4 decode hook open failed": 1
+  },
+  "eboot_embedded_host_path": [
+   "C:/dgps4-a30/work/p93_a44_final_p95p87/out/drunken_goddess.elf"
+  ],
+  "eboot_embedded_host_path_offset": "0x65c1a9",
+  "elf_host_paths": [],
+  "elf_source_paths": [
+   "src/DwarfInstructions.h",
+   "src/DwarfParser.h",
+   "src/cxa_demangle.cpp",
+   "src/demangle/ItaniumDemangle.h",
+   "src/gameplay/bar_rules.cpp",
+   "src/render/ps4/ps4_gcm_hooks.cpp",
+   "src/render/ps4/ps4_vulkan_hooks.cpp"
+  ]
+ },
+ "source_citations": [
+  {
+   "file": "src/gameplay/boot_sequence.cpp",
+   "lines": "132-143",
+   "symbol": "logo_variant_for_language",
+   "finding": "exact case-insensitive 'ja' -> JP, 'zh-Hans' -> SC, else EN; does not implement the original GetLocalizedLogoMovie prefix rule"
+  },
+  {
+   "file": "src/bootslice/boot_slice.cpp",
+   "lines": "1240-1244",
+   "symbol": "ConvertedBootMediaPlayer metadata",
+   "finding": "info.payload_present = false; metadata verified from video_inventory.json + boot_config.json only"
+  },
+  {
+   "file": "src/bootslice/boot_slice.cpp",
+   "lines": "1295-1339",
+   "symbol": "ConvertedBootMediaPlayer::play",
+   "finding": "matches URI against the 3 metadata entries and starts an elapsed timer; never opens or decodes an MP4"
+  },
+  {
+   "file": "src/runtime/app_assets.cpp",
+   "lines": "126",
+   "symbol": "mount options",
+   "finding": "options.validate_loose_on_mount = true, so the 85 bundle-manifest loose entries video/movie_XX.mp4 force /app0/assets/video to stay present"
+  },
+  {
+   "file": "src/runtime/video_service.cpp",
+   "lines": "318-322",
+   "symbol": "PS4 video preload",
+   "finding": "createPs4VideoDecodeHook() returns null in the shipped build -> 'video preload failed: PS4 decode hook factory returned null'"
+  }
+ ]
+}
