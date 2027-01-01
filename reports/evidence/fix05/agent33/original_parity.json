@@ -1,0 +1,1058 @@
+{
+  "schema": "fix05.agent33.original_parity.v1",
+  "helper": "agent-33",
+  "task": "fix05",
+  "tools": {
+    "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-essentials_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "hook_probe": "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+    "python": "3.12.10"
+  },
+  "originals_root": "C:\\dgps4-a33\\work\\fix05_verify\\originals",
+  "movies": {
+    "EN": {
+      "kind": "logo",
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_EN.mp4",
+      "bytes": 83715183,
+      "mp4_sha256": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "83715183",
+          "bit_rate": "16519337"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "973",
+            "duration": "40.541667",
+            "time_base": "1/24000",
+            "color_range": null,
+            "color_space": null,
+            "color_transfer": null,
+            "color_primaries": null
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "1902",
+            "duration": "40.541667"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 973,
+      "ffmpeg_pcm_s16le_48k_stereo": {
+        "bytes": 7784000,
+        "frames": 1946000,
+        "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "expected_frames": 1946000,
+        "expected_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "ffmpeg_rgba_frames": {
+        "0": {
+          "bytes": 8294400,
+          "sha256": "ebb6641ce6c570a74faa782c3abb4bee30d054e485662646cca8edc38de1c5ec",
+          "min_channel": 53,
+          "max_channel": 255
+        },
+        "480": {
+          "bytes": 8294400,
+          "sha256": "e3c00e1812e938428015690c14ec69e73fd261ebcb370d7d337d8593596b5a3c",
+          "min_channel": 0,
+          "max_channel": 255
+        },
+        "972": {
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 0
+        }
+      },
+      "hook_probe": {
+        "frames": {
+          "0": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+              "0",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\EN_f0.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=0 bytes=8294400",
+            "stderr": "",
+            "frame_index": 0,
+            "bytes": 8294400,
+            "rgba_sha256": "32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df"
+          },
+          "480": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+              "480",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\EN_f480.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=480 bytes=8294400",
+            "stderr": "",
+            "frame_index": 480,
+            "bytes": 8294400,
+            "rgba_sha256": "e9f935f802aa023ddd901546325b2defa36687830f87d3a3d25a0345e204c669"
+          },
+          "972": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_EN.mp4",
+              "972",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\EN_f972.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=972 bytes=8294400",
+            "stderr": "",
+            "frame_index": 972,
+            "bytes": 8294400,
+            "rgba_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+          }
+        },
+        "refs": {
+          "0": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 3,
+              "mean_abs": 0.0478,
+              "rmse": 0.2445,
+              "psnr_db": 60.36,
+              "identical": false
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 15,
+              "mean_abs": 0.3384,
+              "rmse": 1.9135,
+              "psnr_db": 42.49,
+              "identical": false
+            }
+          },
+          "480": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 14,
+              "mean_abs": 0.7217,
+              "rmse": 0.9924,
+              "psnr_db": 48.2,
+              "identical": false
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 26,
+              "mean_abs": 1.7481,
+              "rmse": 3.6783,
+              "psnr_db": 36.82,
+              "identical": false
+            }
+          },
+          "972": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "rmse": 0.0,
+              "psnr_db": "inf",
+              "identical": true
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "rmse": 0.0,
+              "psnr_db": "inf",
+              "identical": true
+            }
+          }
+        }
+      }
+    },
+    "JP": {
+      "kind": "logo",
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_JP.mp4",
+      "bytes": 83685215,
+      "mp4_sha256": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "83685215",
+          "bit_rate": "16513423"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "973",
+            "duration": "40.541667",
+            "time_base": "1/24000",
+            "color_range": null,
+            "color_space": null,
+            "color_transfer": null,
+            "color_primaries": null
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "1902",
+            "duration": "40.541667"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 973,
+      "ffmpeg_pcm_s16le_48k_stereo": {
+        "bytes": 7784000,
+        "frames": 1946000,
+        "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "expected_frames": 1946000,
+        "expected_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "ffmpeg_rgba_frames": {
+        "0": {
+          "bytes": 8294400,
+          "sha256": "623ad2bd43896d0b539c1f84853a2bdd0159eedf5d977af53c2b5d666c4c264e",
+          "min_channel": 53,
+          "max_channel": 255
+        },
+        "480": {
+          "bytes": 8294400,
+          "sha256": "18c690b6028e454323d5c87ecb9f31506c8d48f4e5beff305c7aeca8e0203cdb",
+          "min_channel": 0,
+          "max_channel": 255
+        },
+        "972": {
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 0
+        }
+      },
+      "hook_probe": {
+        "frames": {
+          "0": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+              "0",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\JP_f0.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=0 bytes=8294400",
+            "stderr": "",
+            "frame_index": 0,
+            "bytes": 8294400,
+            "rgba_sha256": "7cc89743c67ac7b84158741e8bc99e04ae3c8a7ba9d6725ac934843fb2bcf9a8"
+          },
+          "480": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+              "480",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\JP_f480.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=480 bytes=8294400",
+            "stderr": "",
+            "frame_index": 480,
+            "bytes": 8294400,
+            "rgba_sha256": "8f0c0ee3014a3de1dbdc02a02189098562d7109d4e1a5c245716bb538725a03e"
+          },
+          "972": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_JP.mp4",
+              "972",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\JP_f972.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=972 bytes=8294400",
+            "stderr": "",
+            "frame_index": 972,
+            "bytes": 8294400,
+            "rgba_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+          }
+        },
+        "refs": {
+          "0": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 3,
+              "mean_abs": 0.0479,
+              "rmse": 0.2455,
+              "psnr_db": 60.33,
+              "identical": false
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 16,
+              "mean_abs": 0.3384,
+              "rmse": 1.9136,
+              "psnr_db": 42.49,
+              "identical": false
+            }
+          },
+          "480": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 13,
+              "mean_abs": 0.7214,
+              "rmse": 0.9933,
+              "psnr_db": 48.19,
+              "identical": false
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 27,
+              "mean_abs": 1.7479,
+              "rmse": 3.6793,
+              "psnr_db": 36.82,
+              "identical": false
+            }
+          },
+          "972": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "rmse": 0.0,
+              "psnr_db": "inf",
+              "identical": true
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "rmse": 0.0,
+              "psnr_db": "inf",
+              "identical": true
+            }
+          }
+        }
+      }
+    },
+    "SC": {
+      "kind": "logo",
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Logo/T_PRERENDER_OP_SC.mp4",
+      "bytes": 53918832,
+      "mp4_sha256": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "40.541667",
+          "size": "53918832",
+          "bit_rate": "10639687"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "High",
+            "pix_fmt": "yuv420p",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "973",
+            "duration": "40.541667",
+            "time_base": "1/24000",
+            "color_range": null,
+            "color_space": null,
+            "color_transfer": null,
+            "color_primaries": null
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "1902",
+            "duration": "40.541667"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 973,
+      "ffmpeg_pcm_s16le_48k_stereo": {
+        "bytes": 7784000,
+        "frames": 1946000,
+        "sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc",
+        "expected_frames": 1946000,
+        "expected_sha256": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+      },
+      "ffmpeg_rgba_frames": {
+        "0": {
+          "bytes": 8294400,
+          "sha256": "504e33dcaa950a355472d82e6827d68b904080a3189caf2259ad3da268cf4a8a",
+          "min_channel": 49,
+          "max_channel": 255
+        },
+        "480": {
+          "bytes": 8294400,
+          "sha256": "635f471dd3bb50f64c9ee91ed3078bc101b8972b98f3a86fbf6146cb0a00a2a2",
+          "min_channel": 0,
+          "max_channel": 255
+        },
+        "972": {
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99",
+          "min_channel": 0,
+          "max_channel": 255,
+          "nonblack_pixels": 0
+        }
+      },
+      "hook_probe": {
+        "frames": {
+          "0": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+              "0",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\SC_f0.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=0 bytes=8294400",
+            "stderr": "",
+            "frame_index": 0,
+            "bytes": 8294400,
+            "rgba_sha256": "d394675bcd16ef15b9c77764eb821c4521858da911d4a9958ff4a7ac7250386b"
+          },
+          "480": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+              "480",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\SC_f480.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=480 bytes=8294400",
+            "stderr": "",
+            "frame_index": 480,
+            "bytes": 8294400,
+            "rgba_sha256": "d12fdaf6e4437da374c623fa7820e0dfe3777e7d19f03059b85655ffa80fcf98"
+          },
+          "972": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Logo\\T_PRERENDER_OP_SC.mp4",
+              "972",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\SC_f972.rgba"
+            ],
+            "returncode": 0,
+            "stdout": "open_h264_hook_compiled=1\r\nbackend=ps4-openh264-software-decode width=1920 height=1080 fps=24.000000 frames=973 duration=40.541667 format=rgba8 frame=972 bytes=8294400",
+            "stderr": "",
+            "frame_index": 972,
+            "bytes": 8294400,
+            "rgba_sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+          }
+        },
+        "refs": {
+          "0": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 3,
+              "mean_abs": 0.0486,
+              "rmse": 0.2476,
+              "psnr_db": 60.25,
+              "identical": false
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 16,
+              "mean_abs": 0.3392,
+              "rmse": 1.9143,
+              "psnr_db": 42.49,
+              "identical": false
+            }
+          },
+          "480": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 14,
+              "mean_abs": 0.7233,
+              "rmse": 0.9961,
+              "psnr_db": 48.16,
+              "identical": false
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 27,
+              "mean_abs": 1.747,
+              "rmse": 3.6805,
+              "psnr_db": 36.81,
+              "identical": false
+            }
+          },
+          "972": {
+            "vs_ffmpeg_bt709_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "rmse": 0.0,
+              "psnr_db": "inf",
+              "identical": true
+            },
+            "vs_ffmpeg_bt601_limited": {
+              "comparable": true,
+              "bytes": 8294400,
+              "max_abs": 0,
+              "mean_abs": 0.0,
+              "rmse": 0.0,
+              "psnr_db": "inf",
+              "identical": true
+            }
+          }
+        }
+      }
+    },
+    "movie_00": {
+      "kind": "movie0_action_policy",
+      "relative_path": "PUKEY_GODDESS_SHOT_TRICK/Content/Bacchus/Movie/Event/T_EVENT_010_090.mp4",
+      "bytes": 1265876,
+      "mp4_sha256": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d",
+      "ffprobe": {
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "1.083333",
+          "size": "1265876",
+          "bit_rate": "9348010"
+        },
+        "video": [
+          {
+            "codec_name": "h264",
+            "profile": "Main",
+            "pix_fmt": "yuv420p",
+            "width": 1320,
+            "height": 600,
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "26",
+            "duration": "1.083333",
+            "time_base": "1/24000",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709"
+          }
+        ],
+        "audio": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "nb_frames": "52",
+            "duration": "1.083333"
+          }
+        ]
+      },
+      "decoded_video_frame_count": 26,
+      "ffmpeg_pcm_s16le_48k_stereo": {
+        "bytes": 208000,
+        "frames": 52000,
+        "sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c",
+        "expected_frames": 52000,
+        "expected_sha256": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+      },
+      "ffmpeg_rgba_frames": {
+        "0": {
+          "bytes": 3168000,
+          "sha256": "d607bad51ddb167f575e4467d9b2a99711b5aad5cae3c953ebd82feaef6c7b8d",
+          "min_channel": 0,
+          "max_channel": 255
+        }
+      },
+      "hook_probe": {
+        "frames": {
+          "0": {
+            "command": [
+              "C:/dgps4-a33/work/fix05_verify/fix05_agent33_openh264_probe.exe",
+              "C:\\dgps4-a33\\work\\fix05_verify\\originals\\PUKEY_GODDESS_SHOT_TRICK\\Content\\Bacchus\\Movie\\Event\\T_EVENT_010_090.mp4",
+              "0",
+              "C:\\Users\\RDP\\AppData\\Local\\Temp\\fix05_a33_parity_o3knvt5k\\movie_00_f0.rgba"
+            ],
+            "returncode": 4,
+            "stdout": "open_h264_hook_compiled=1",
+            "stderr": "open failed: OpenH264 decode hook: composition offsets (B-frame reordering) are not supported; the prepared movie pack has none"
+          }
+        },
+        "refs": {}
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "EN: mp4 sha256",
+      "ok": true,
+      "detail": "3fa300817f7a11313616ba2a15ac6532c5d9fb3531c2098c23875c90f2882423"
+    },
+    {
+      "check": "EN: bytes == ffprobe format.size",
+      "ok": true,
+      "detail": {
+        "file_bytes": 83715183,
+        "ffprobe_size": 83715183
+      }
+    },
+    {
+      "check": "EN: one h264 video stream",
+      "ok": true
+    },
+    {
+      "check": "EN: decoded frame count == nb_frames",
+      "ok": true,
+      "detail": {
+        "decoded": 973,
+        "nb_frames": "973"
+      }
+    },
+    {
+      "check": "EN: PCM frame count",
+      "ok": true,
+      "detail": 1946000
+    },
+    {
+      "check": "EN: PCM sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "EN: frame 0 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "EN: frame 480 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "EN: frame 972 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "EN: tail frame 972 is black RGB",
+      "ok": true,
+      "detail": {
+        "nonblack_pixels": 0
+      }
+    },
+    {
+      "check": "EN: hook frame 0 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "EN: hook frame 0 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 3,
+        "mean_abs": 0.0478,
+        "rmse": 0.2445,
+        "psnr_db": 60.36,
+        "identical": false
+      }
+    },
+    {
+      "check": "EN: hook frame 0 sha256 == agent-13 golden",
+      "ok": true,
+      "detail": "32731f4b47885d3b4f95968d17193edda666ec8567b95fa53b07fed603ceb2df"
+    },
+    {
+      "check": "EN: hook frame 0 closer to BT.709 than BT.601",
+      "ok": true,
+      "detail": {
+        "bt709_psnr_db": 60.36,
+        "bt601_psnr_db": 42.49
+      }
+    },
+    {
+      "check": "EN: hook frame 480 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "EN: hook frame 480 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 14,
+        "mean_abs": 0.7217,
+        "rmse": 0.9924,
+        "psnr_db": 48.2,
+        "identical": false
+      }
+    },
+    {
+      "check": "EN: hook frame 972 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "EN: hook frame 972 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "rmse": 0.0,
+        "psnr_db": "inf",
+        "identical": true
+      }
+    },
+    {
+      "check": "EN: hook tail frame 972 == FFmpeg RGBA sha256",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "EN: hook tail frame 972 == fade-to-black golden",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "JP: mp4 sha256",
+      "ok": true,
+      "detail": "d71372d4e483d77fd1582645b803f3b211ab374acb88a4b33c1e3f9bb267ca57"
+    },
+    {
+      "check": "JP: bytes == ffprobe format.size",
+      "ok": true,
+      "detail": {
+        "file_bytes": 83685215,
+        "ffprobe_size": 83685215
+      }
+    },
+    {
+      "check": "JP: one h264 video stream",
+      "ok": true
+    },
+    {
+      "check": "JP: decoded frame count == nb_frames",
+      "ok": true,
+      "detail": {
+        "decoded": 973,
+        "nb_frames": "973"
+      }
+    },
+    {
+      "check": "JP: PCM frame count",
+      "ok": true,
+      "detail": 1946000
+    },
+    {
+      "check": "JP: PCM sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "JP: frame 0 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "JP: frame 480 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "JP: frame 972 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "JP: tail frame 972 is black RGB",
+      "ok": true,
+      "detail": {
+        "nonblack_pixels": 0
+      }
+    },
+    {
+      "check": "JP: hook frame 0 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "JP: hook frame 0 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 3,
+        "mean_abs": 0.0479,
+        "rmse": 0.2455,
+        "psnr_db": 60.33,
+        "identical": false
+      }
+    },
+    {
+      "check": "JP: hook frame 480 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "JP: hook frame 480 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 13,
+        "mean_abs": 0.7214,
+        "rmse": 0.9933,
+        "psnr_db": 48.19,
+        "identical": false
+      }
+    },
+    {
+      "check": "JP: hook frame 972 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "JP: hook frame 972 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "rmse": 0.0,
+        "psnr_db": "inf",
+        "identical": true
+      }
+    },
+    {
+      "check": "JP: hook tail frame 972 == FFmpeg RGBA sha256",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "JP: hook tail frame 972 == fade-to-black golden",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "SC: mp4 sha256",
+      "ok": true,
+      "detail": "a9d4badb1d4dcdb2698e224b5076de2b89723ca939bb36353a4e62d1b98f8d0a"
+    },
+    {
+      "check": "SC: bytes == ffprobe format.size",
+      "ok": true,
+      "detail": {
+        "file_bytes": 53918832,
+        "ffprobe_size": 53918832
+      }
+    },
+    {
+      "check": "SC: one h264 video stream",
+      "ok": true
+    },
+    {
+      "check": "SC: decoded frame count == nb_frames",
+      "ok": true,
+      "detail": {
+        "decoded": 973,
+        "nb_frames": "973"
+      }
+    },
+    {
+      "check": "SC: PCM frame count",
+      "ok": true,
+      "detail": 1946000
+    },
+    {
+      "check": "SC: PCM sha256",
+      "ok": true,
+      "detail": "4a828b2f4f8034d4a7f066fc4a06b070ac07adfa489f28a047ee54728e4921dc"
+    },
+    {
+      "check": "SC: frame 0 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "SC: frame 480 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "SC: frame 972 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "SC: tail frame 972 is black RGB",
+      "ok": true,
+      "detail": {
+        "nonblack_pixels": 0
+      }
+    },
+    {
+      "check": "SC: hook frame 0 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "SC: hook frame 0 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 3,
+        "mean_abs": 0.0486,
+        "rmse": 0.2476,
+        "psnr_db": 60.25,
+        "identical": false
+      }
+    },
+    {
+      "check": "SC: hook frame 480 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "SC: hook frame 480 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 14,
+        "mean_abs": 0.7233,
+        "rmse": 0.9961,
+        "psnr_db": 48.16,
+        "identical": false
+      }
+    },
+    {
+      "check": "SC: hook frame 972 decoded",
+      "ok": true,
+      "detail": 8294400
+    },
+    {
+      "check": "SC: hook frame 972 vs FFmpeg BT.709 PSNR >= 40 dB",
+      "ok": true,
+      "detail": {
+        "comparable": true,
+        "bytes": 8294400,
+        "max_abs": 0,
+        "mean_abs": 0.0,
+        "rmse": 0.0,
+        "psnr_db": "inf",
+        "identical": true
+      }
+    },
+    {
+      "check": "SC: hook tail frame 972 == FFmpeg RGBA sha256",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "SC: hook tail frame 972 == fade-to-black golden",
+      "ok": true,
+      "detail": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+    },
+    {
+      "check": "movie_00: mp4 sha256",
+      "ok": true,
+      "detail": "6a3a400293abac597c005ab48116e9380af06002ffadc2f872a149e7b6a6e68d"
+    },
+    {
+      "check": "movie_00: bytes == ffprobe format.size",
+      "ok": true,
+      "detail": {
+        "file_bytes": 1265876,
+        "ffprobe_size": 1265876
+      }
+    },
+    {
+      "check": "movie_00: one h264 video stream",
+      "ok": true
+    },
+    {
+      "check": "movie_00: decoded frame count == nb_frames",
+      "ok": true,
+      "detail": {
+        "decoded": 26,
+        "nb_frames": "26"
+      }
+    },
+    {
+      "check": "movie_00: PCM frame count",
+      "ok": true,
+      "detail": 52000
+    },
+    {
+      "check": "movie_00: PCM sha256",
+      "ok": true,
+      "detail": "6c723ebf7fe7876c11a4f5b6703c794f060a612ff1c6f816ec2f0ac79ae97a1c"
+    },
+    {
+      "check": "movie_00: frame 0 RGBA bytes == width*height*4",
+      "ok": true,
+      "detail": 3168000
+    },
+    {
+      "check": "movie_00: original ctts stream rejected by OpenH264 hook (expected)",
+      "ok": true,
+      "detail": "open failed: OpenH264 decode hook: composition offsets (B-frame reordering) are not supported; the prepared movie pack has none"
+    }
+  ],
+  "summary": {
+    "checks": 64,
+    "passed": 64,
+    "failed": 0,
+    "all_ok": true
+  }
+}
