@@ -79,7 +79,25 @@ $exe = Join-Path $WorkDir "fix12_lifecycle_probe.exe"
 
 # Candidate headers must come first so the probe compiles against this tree.
 $candIncludes = @("-I$($candFull -replace '\\','/')/src", "-I$($candFull -replace '\\','/')/src/gameplay/..")
-& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 -c $probe -o $obj
+
+# ProgressService::mark_fam_won() is `void` on the base tree and `bool` on
+# candidates that mirror the original MarkFamWon() return value; select the
+# matching override for RecordingProgress.
+$markFamWonBool = 0
+$hasOutCoinUi = 0
+$sessionHeader = Join-Path $candFull "src\gameplay\main_game_session.h"
+if (Test-Path $sessionHeader) {
+    $hdrText = Get-Content $sessionHeader -Raw
+    if ($hdrText -match 'virtual\s+bool\s+mark_fam_won\s*\(\s*\)') {
+        $markFamWonBool = 1
+    }
+    if ($hdrText -match 'virtual\s+void\s+out_coin_ui\s*\(') {
+        $hasOutCoinUi = 1
+    }
+}
+Write-Output "mark_fam_won_signature=$(if ($markFamWonBool -eq 1) { 'bool' } else { 'void' }) out_coin_ui_sink=$(if ($hasOutCoinUi -eq 1) { 'yes' } else { 'no' })"
+
+& $cxx @cflags @($candIncludes + $includes) -DDG_PLATFORM_WINDOWS=1 "-DFIX12_PROBE_MARK_FAM_WON_BOOL=$markFamWonBool" "-DFIX12_PROBE_HAS_OUT_COIN_UI=$hasOutCoinUi" -c $probe -o $obj
 if ($LASTEXITCODE -ne 0) { throw "probe compile failed rc=$LASTEXITCODE" }
 & $cxx @linkFlags $obj -o $exe @libArgs
 if ($LASTEXITCODE -ne 0) { throw "probe link failed rc=$LASTEXITCODE" }

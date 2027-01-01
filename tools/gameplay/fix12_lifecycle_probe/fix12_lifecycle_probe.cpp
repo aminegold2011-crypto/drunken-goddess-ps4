@@ -7,7 +7,8 @@
 //
 // Expected behaviour is taken from the ORIGINAL shipping assets decoded by
 // tools/gameplay/state_probe (see
-// reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json):
+// reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json and
+// reports/evidence/fix12/agent-23/original_f1_f2_command_blueprints.json):
 //   * F5 GameOver:  GA_MainGameState_GameOver K2_ActivateAbility -> @108
 //     RunScriptAsync(CS_Battle_GameOver); OnStarted @736->780 is a no-op;
 //     OnCompleted @712, OnAborted @688, OnFailed @489 all reach @508 which
@@ -18,19 +19,35 @@
 //     once (sync @244), formats "Ending ID {ID}" @563, SetText @654/@699,
 //     Delay(5.0) @744, AchieveEnding @829, then creates WB_GameOver_C @45
 //     directly (AddToPlayerScreen @98). No second CS_Battle_GameOver.
-//   * F2 BustBartender/T26: Bust entry 6909 -> 6183 -> @4319 MarkFamWon()
-//     @4349 -> Temp_bool -> @4410 CS_EVENT_010_00 / @4429 CS_Battle_Win ->
-//     RunScriptAsync(SwitchValue) @4546 -> bind 4 callbacks @4670-4885 ->
-//     Activate @4926 -> Create WB_CoinFlip_C @4963 + AddToViewport @5035.
-//     Only ONE script is selected by the MarkFamWon return value;
-//     CalcVictoryCoinReward @1596 / AddCoin @1646 / Delay(3) @1687 sit in
-//     the later coin-UI continuation reached from the @1367 Delay resume.
+//   * F2 BustBartender/T26 (v2 strict, original_f1_f2_command_blueprints):
+//     K2_ActivateAbility @6117 JumpIfNot bIsRecoverCoinFlip -> false @6168
+//     local Bust -> @6909 -> @6183 -> @4319 MarkFamWon() @4349 (returns true
+//     only when this call newly sets fam-won) -> Temp_bool @4391 ->
+//     SwitchValue @4546: true -> @4410 CS_EVENT_010_00, false -> @4429
+//     CS_Battle_Win -> RunScriptAsync @4546 -> Activate @4926 -> Pop @4962.
+//     WB_CoinFlip_C @4963 + AddToViewport @5035 live ONLY in Start CoinFlip
+//     (@6153, bIsRecoverCoinFlip == true), NOT on the default Bust path.
+//   * F1/F2 AddCoinBattleWin (BP_ChobiCommand_AddCoinBattleWin @182): enumerates
+//     WB_MainGame, virtual Pop Coin UI @310, Delay(0.5) SkipOffset=26 @346,
+//     resume @26 CalcVictoryCoinReward @56 -> PlayerProgress.AddCoin @136 ->
+//     FinishExecute @15. No timeline/CurveFloat sequence; WB_MainGame is not
+//     hidden. WinItemDrop TimelineFloat @3758 belongs only to Start Select
+//     Reward Item @7302 -> spawn BP_SkillItem_C @3328.
+//   * F1 HideCoinUI (BP_ChobiCommand_HideCoinUI @279): GetAllWidgetsOfClass(
+//     WB_MainGame_C), if non-empty Array_Get(0) -> virtual Out Coin UI @208
+//     (WB_MainGame.Out Coin UI @15 -> WB_Coin.End), FinishExecute; it never
+//     hides/removes WB_MainGame.
 //   * F1/F7 BustBoth/T27: GA_MainGameState_BustBoth K2_ActivateAbility entry
 //     604 -> @127 RunScriptAsync(CS_Battle_Draw), binds OnStarted/OnCompleted/
 //     OnAborted/OnFailed, @467 Activate; OnStarted no-op, the three completion
 //     callbacks call K2_EndAbility @10. CS_Battle_Draw export 18 executes
-//     AddCoinBattleWin (PopCoinUI -> Delay(0.5) -> CalcVictoryCoinReward ->
-//     AddCoin(reward)) + HideCoinUI + RestartMainGame. No WB_Ending_Kari.
+//     AddCoinBattleWin + HideCoinUI + RestartMainGame (decoded execution order
+//     AddCoinBattleWin @26 -> HideCoinUI @30 -> RestartMainGame @45). No
+//     WB_Ending_Kari.
+//   * Result script command order (decoded event_scripts_decoded.json):
+//     AddCoinBattleWin -> HideCoinUI -> HideOverkillBonus -> ShowLevelUp ->
+//     StartSearchMode (ShowOverkillBonus is guarded by FamOverkill/overkill>0;
+//     HideOverkillBonus is a separate unconditional command).
 //
 // This probe is a review/diagnostic tool: it never modifies the session and
 // reports every check as PASS/FAIL with expected vs actual. It compiles against
@@ -183,10 +200,22 @@ public:
         inner_->add_coin(amount);
     }
     int coin() const override { return inner_->coin(); }
+#if defined(FIX12_PROBE_MARK_FAM_WON_BOOL) && FIX12_PROBE_MARK_FAM_WON_BOOL
+    // Candidates that model the original bool MarkFamWon() return (true only
+    // when bFamWon +0x1b8 transitions 0 -> 1) expose ProgressService::mark_fam_won
+    // as returning bool. run_probe.ps1 detects the header signature and sets
+    // FIX12_PROBE_MARK_FAM_WON_BOOL so one probe source compiles against both
+    // the legacy void interface and the corrected bool interface.
+    bool mark_fam_won() override {
+        log_->add("progress.mark_fam_won");
+        return inner_->mark_fam_won();
+    }
+#else
     void mark_fam_won() override {
         log_->add("progress.mark_fam_won");
         inner_->mark_fam_won();
     }
+#endif
     bool fam_won() const override { return inner_->fam_won(); }
     int get_run_alcohol_consumed() const override { return inner_->get_run_alcohol_consumed(); }
     int add_battle_xp(int amount) override {
@@ -243,6 +272,14 @@ public:
         log_->add("presentation.hide_widget:" + std::string(widget));
         inner_->hide_widget(widget);
     }
+#if defined(FIX12_PROBE_HAS_OUT_COIN_UI) && FIX12_PROBE_HAS_OUT_COIN_UI
+    // Candidates that model the original HideCoinUI -> WB_MainGame.Out Coin UI()
+    // virtual with a dedicated PresentationService sink expose out_coin_ui().
+    void out_coin_ui(std::string_view widget) override {
+        log_->add("presentation.out_coin_ui:" + std::string(widget));
+        inner_->out_coin_ui(widget);
+    }
+#endif
     void set_text(std::string_view target, std::string_view value) override {
         log_->add("presentation.set_text:" + std::string(target) + "=" + std::string(value));
         inner_->set_text(target, value);
@@ -456,6 +493,44 @@ int count_calls(const RecordingRunner& runner, std::string_view script, int* asy
     return total;
 }
 
+int trace_count(const SessionContext& ctx, std::string_view action,
+                std::string_view detail_needle = {}) {
+    int n = 0;
+    for (const SessionTraceEntry& e : ctx.trace) {
+        if (e.action == action &&
+            (detail_needle.empty() || e.detail.find(detail_needle) != std::string::npos)) {
+            ++n;
+        }
+    }
+    return n;
+}
+
+int count_play_sequences(const EventLog& log, std::string_view needle) {
+    static const std::string kPrefix = "presentation.play_sequence:";
+    int n = 0;
+    for (const std::string& entry : log.entries) {
+        if (entry.compare(0, kPrefix.size(), kPrefix) == 0 &&
+            entry.find(needle) != std::string::npos) {
+            ++n;
+        }
+    }
+    return n;
+}
+
+std::string list_play_sequences(const EventLog& log) {
+    static const std::string kPrefix = "presentation.play_sequence:";
+    std::string out;
+    for (const std::string& entry : log.entries) {
+        if (entry.compare(0, kPrefix.size(), kPrefix) == 0) {
+            if (!out.empty()) {
+                out += ",";
+            }
+            out += entry.substr(kPrefix.size());
+        }
+    }
+    return out.empty() ? std::string("<none>") : out;
+}
+
 // ---------------------------------------------------------------------------
 // F5: GameOver lifecycle
 // ---------------------------------------------------------------------------
@@ -623,6 +698,16 @@ Scenario probe_bustboth() {
     const bool restart_after = restart_idx >= 0 && completed_idx >= 0 && restart_idx > completed_idx;
     const int coin_after = rig.progress->coin();
     sc.after_state = rig.top_state();
+    const int victory_count = trace_count(ctx, "victory_coin");
+    const int victory_idx = trace_index(ctx, "victory_coin", "");
+    const int add_coin_log_count = rig.log.count("progress.add_coin:");
+    const int win_itemdrop_sequences = count_play_sequences(rig.log, "WinItemDrop");
+    const int hide_wb_main_after = rig.log.count("presentation.hide_widget:WB_MainGame");
+    const int out_coin_ui_count = rig.log.count("presentation.out_coin_ui:WB_MainGame");
+    const int add_cmd_idx = trace_index(ctx, "script_command", "AddCoinBattleWin");
+    const int hide_cmd_idx = trace_index(ctx, "script_command", "HideCoinUI");
+    const bool draw_order_ok = add_cmd_idx >= 0 && hide_cmd_idx > add_cmd_idx &&
+                               restart_idx > hide_cmd_idx;
 
     add_check(sc, "draw_script_called_once_async",
               "CS_Battle_Draw calls==1 async=true (@127 RunScriptAsync)",
@@ -659,6 +744,49 @@ Scenario probe_bustboth() {
               "top=" + sc.after_state + " script_completed_idx=" + std::to_string(completed_idx) +
                   " restart_idx=" + std::to_string(restart_idx),
               restart_after);
+    add_check(sc, "draw_award_once_after_completion",
+              "victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: "
+              "CalcVictoryCoinReward @56 -> AddCoin @136)",
+              "victory_coin_count=" + std::to_string(victory_count) + " victory_idx=" +
+                  std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
+                  " add_coin_log=" + std::to_string(add_coin_log_count),
+              victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
+                  victory_idx > completed_idx,
+              "Original BP_ChobiCommand_AddCoinBattleWin_C: Pop Coin UI -> Delay(0.5) -> "
+              "CalcVictoryCoinReward -> AddCoin; single award per command.");
+    add_check(sc, "draw_no_win_itemdrop_sequence",
+              "play_sequence containing WinItemDrop count==0 "
+              "(CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758)",
+              "sequences=" + list_play_sequences(rig.log) + " winitemdrop_count=" +
+                  std::to_string(win_itemdrop_sequences),
+              win_itemdrop_sequences == 0);
+    add_check(sc, "draw_hide_coin_ui_not_hide_wb_maingame",
+              "presentation.hide_widget:WB_MainGame count==0 "
+              "(HideCoinUI @208 calls WB_MainGame.Out Coin UI -> WB_Coin.End @15)",
+              "hide_wb_maingame_count=" + std::to_string(hide_wb_main_after),
+              hide_wb_main_after == 0,
+              "Original HideCoinUI never hides/removes WB_MainGame; it calls the Out Coin UI "
+              "virtual on the first WB_MainGame widget.");
+    add_check(sc, "draw_hide_coin_ui_out_coin_ui_sink",
+              "presentation.out_coin_ui:WB_MainGame count>=1 "
+              "(HideCoinUI @208 -> WB_MainGame.Out Coin UI virtual -> WB_Coin.End @15)",
+              "out_coin_ui_count=" + std::to_string(out_coin_ui_count) +
+                  " ideal_sink_present=" +
+#if defined(FIX12_PROBE_HAS_OUT_COIN_UI) && FIX12_PROBE_HAS_OUT_COIN_UI
+                  "yes",
+#else
+                  "no",
+#endif
+              out_coin_ui_count >= 1,
+              "BP_ChobiCommand_HideCoinUI_C enumerates WB_MainGame_C, checks "
+              "Array_IsNotEmpty and calls Out Coin UI on Array_Get(0); WB_MainGame.Out Coin UI "
+              "@15 invokes WB_Coin.End.");
+    add_check(sc, "draw_command_order_addcoin_hidecoin_restart",
+              "script_command AddCoinBattleWin < HideCoinUI < RestartMainGame "
+              "(decoded CS_Battle_Draw execution order @26 -> @30 -> @45)",
+              "addcoin_idx=" + std::to_string(add_cmd_idx) + " hidecoin_idx=" +
+                  std::to_string(hide_cmd_idx) + " restart_idx=" + std::to_string(restart_idx),
+              draw_order_ok);
 
     sc.log = rig.log.entries;
     sc.script_calls = dump_calls(*rig.runner);
@@ -674,10 +802,12 @@ Scenario probe_bustbartender(bool initial_fam_won) {
     Scenario sc;
     sc.name = initial_fam_won ? "f2_bustbartender_t26_fam_already_won" : "f2_bustbartender_t26";
     sc.question =
-        "Original BustBartender calls MarkFamWon (@4349), selects exactly ONE of "
-        "CS_EVENT_010_00 (true) / CS_Battle_Win (false) and calls RunScriptAsync @4546, "
-        "then creates WB_CoinFlip_C @4963 + AddToViewport @5035; AddCoin @1646 is in the "
-        "later Delay(3) @1687 coin-UI continuation";
+        "Original BustBartender K2_ActivateAbility @6117 gate: bIsRecoverCoinFlip=false -> "
+        "Bust @6168 -> MarkFamWon @4349 (true only if newly won) -> SwitchValue @4546 "
+        "(true -> CS_EVENT_010_00 @4410, false -> CS_Battle_Win @4429) -> RunScriptAsync "
+        "@4546; default path creates NO WB_CoinFlip (only Start CoinFlip @6153 creates it); "
+        "completion commands AddCoinBattleWin (no timeline) -> HideCoinUI (Out Coin UI, not "
+        "hide WB_MainGame) -> HideOverkillBonus -> ShowLevelUp -> StartSearchMode";
 
     Rig rig(false, make_snapshot(5, 3, 0, 1, 0, initial_fam_won));
     rig.enter(StateIndex::BustBartender);
@@ -699,11 +829,14 @@ Scenario probe_bustbartender(bool initial_fam_won) {
             all_async = false;
         }
     }
+    const std::string selected_script =
+        has_event_script ? "CS_EVENT_010_00" : (has_win_script ? "CS_Battle_Win" : "");
     const int fam_won_before = rig.log.count("progress.mark_fam_won");
     const int fam_idx = rig.log.first("progress.mark_fam_won");
     const int script_idx = rig.log.first("script:");
     const int coin_idx = rig.log.first("progress.add_coin");
     const int coin_flip_widget = rig.log.count("presentation.show_widget:WB_CoinFlip");
+    const int coin_flip_result_widget = rig.log.count("presentation.show_widget:WB_CoinFlipResult");
     const int coin_before_pump = rig.progress->coin();
 
     rig.pump();
@@ -711,6 +844,29 @@ Scenario probe_bustbartender(bool initial_fam_won) {
 
     const int coin_after = rig.progress->coin();
     sc.after_state = rig.top_state();
+    const std::size_t call_count_after = rig.runner->calls().size();
+    const int fam_won_after = rig.log.count("progress.mark_fam_won");
+    const int coinflip_widgets_after = rig.log.count("presentation.show_widget:WB_CoinFlip") +
+                                        rig.log.count("presentation.show_widget:WB_CoinFlipResult");
+    const int add_coin_log_count = rig.log.count("progress.add_coin:");
+    const int victory_count = trace_count(ctx, "victory_coin");
+    const int victory_idx = trace_index(ctx, "victory_coin", "");
+    const int completed_idx = trace_index(ctx, "script_completed", selected_script);
+    const int win_itemdrop_sequences = count_play_sequences(rig.log, "WinItemDrop");
+    const int hide_wb_main_after = rig.log.count("presentation.hide_widget:WB_MainGame");
+    const int out_coin_ui_count = rig.log.count("presentation.out_coin_ui:WB_MainGame");
+    const int add_cmd_idx = trace_index(ctx, "script_command", "AddCoinBattleWin");
+    const int hide_cmd_idx = trace_index(ctx, "script_command", "HideCoinUI");
+    const int hide_over_idx = trace_index(ctx, "script_command", "HideOverkillBonus");
+    const int level_idx = trace_index(ctx, "script_command", "ShowLevelUp");
+    const int search_idx = trace_index(ctx, "script_command", "StartSearchMode");
+    const int show_over_idx = trace_index(ctx, "script_command", "ShowOverkillBonus");
+    const int overkill_widget_show = rig.log.count("presentation.show_widget:WB_OverkillBonus");
+    const bool result_order_ok = add_cmd_idx >= 0 && hide_cmd_idx > add_cmd_idx &&
+                                 hide_over_idx > hide_cmd_idx && level_idx > hide_over_idx &&
+                                 search_idx > level_idx;
+    const bool polarity_ok = initial_fam_won ? (has_win_script && !has_event_script)
+                                             : (has_event_script && !has_win_script);
 
     add_check(sc, "single_script_call_at_entry",
               "script calls==1 at T26 entry (one of CS_EVENT_010_00/CS_Battle_Win)",
@@ -725,22 +881,46 @@ Scenario probe_bustbartender(bool initial_fam_won) {
     add_check(sc, "script_call_is_async", "RunScriptAsync @4546 -> async=true",
               all_async && call_count_before > 0 ? "async=true" : "sync/mixed", all_async &&
                   call_count_before > 0);
+    add_check(sc, "script_polarity_matches_mark_fam_won",
+              initial_fam_won
+                  ? "initial fam_won=true -> MarkFamWon returns false -> CS_Battle_Win "
+                    "(SwitchValue false case @4429/@4546)"
+                  : "initial fam_won=false -> MarkFamWon returns true -> CS_EVENT_010_00 "
+                    "(SwitchValue true case @4410/@4546)",
+              "initial_fam_won=" + std::string(initial_fam_won ? "true" : "false") +
+                  " selected=" + (selected_script.empty() ? std::string("<none>") : selected_script),
+              polarity_ok,
+              "Original MarkFamWon (exe 0x144e0d530) returns true only when this call sets "
+              "save+0x1b8 (first win); @4391 copies the return to Temp_bool_Variable used as "
+              "the @4546 SwitchValue index.");
     add_check(sc, "mark_fam_won_before_script",
               "MarkFamWon (@4349) before first script invocation (@4546)",
               "mark_idx=" + std::to_string(fam_idx) + " script_idx=" + std::to_string(script_idx) +
                   " mark_calls=" + std::to_string(fam_won_before),
               fam_won_before == 1 && fam_idx >= 0 && script_idx >= 0 && fam_idx < script_idx);
+    add_check(sc, "mark_fam_won_called_once",
+              "progress.mark_fam_won count==1 total (after script completion/pump)",
+              "before=" + std::to_string(fam_won_before) + " after=" + std::to_string(fam_won_after),
+              fam_won_before == 1 && fam_won_after == 1);
     add_check(sc, "mark_fam_won_before_add_coin",
-              "MarkFamWon (@4349) before AddCoin (@1646 in later Delay(3) @1687 path)",
+              "MarkFamWon (@4349) before AddCoin (script AddCoinBattleWin @136 / PopCoin @1646)",
               "mark_idx=" + std::to_string(fam_idx) + " coin_idx=" + std::to_string(coin_idx),
               fam_idx >= 0 && (coin_idx < 0 || fam_idx < coin_idx),
               "Original control flow: Bust(6909)->6183->4319 MarkFamWon -> select/RunScriptAsync -> "
-              "WB_CoinFlip; CalcVictoryCoinReward@1596/AddCoin@1646/Delay(3)@1687 are at "
-              "statements [43]-[46] after [36]-[41] (Delay resume 1367 -> Out Coin UI@1485 -> "
-              "OnPressedAccept@1521 -> Pop@1535), not between MarkFamWon and RunScriptAsync.");
-    add_check(sc, "wb_coinflip_shown_at_entry",
-              "show_widget WB_CoinFlip after RunScriptAsync Activate (Create @4963, AddToViewport @5035)",
-              "count=" + std::to_string(coin_flip_widget), coin_flip_widget >= 1);
+              "Pop@4962; default path does NOT create WB_CoinFlip. CalcVictoryCoinReward@1596/"
+              "AddCoin@1646/Delay(3)@1687 sit in PopCoin's own continuation; AddCoinBattleWin "
+              "also awards after Delay(0.5). Whether both execute in one battle stays BLOCKED "
+              "on live original runtime capture.");
+    add_check(sc, "no_wb_coinflip_on_default_entry",
+              "show_widget WB_CoinFlip/WB_CoinFlipResult count==0 "
+              "(Start CoinFlip @6153 only when bIsRecoverCoinFlip=true; default @6117 -> Bust @6168)",
+              "before_pump=" + std::to_string(coin_flip_widget + coin_flip_result_widget) +
+                  " after_pump=" + std::to_string(coinflip_widgets_after),
+              coinflip_widgets_after == 0 && coin_flip_widget == 0 && coin_flip_result_widget == 0,
+              "Original WB_CoinFlip_C Create @4963 / AddToViewport @5035 are reachable only from "
+              "Start CoinFlip (@7297 -> @7160); K2_ActivateAbility @6117 JumpIfNot "
+              "bIsRecoverCoinFlip -> false @6168 Bust -> @4319 MarkFamWon -> @4546 RunScriptAsync "
+              "-> @4962 PopExecutionFlow.");
     add_check(sc, "coin_not_awarded_before_pump",
               "no coin award before script runs/completes (AddCoin @1646 later path)",
               "coin=" + std::to_string(coin_before_pump) + " (start 5) -> after_pump=" +
@@ -749,6 +929,69 @@ Scenario probe_bustbartender(bool initial_fam_won) {
     add_check(sc, "state_before_pump", "state stays BustBartender before RunScriptAsync completes",
               sc.before_state, sc.before_state == "BustBartender",
               "recorded: port replaces state synchronously in on_enter on base/owner WIP.");
+    add_check(sc, "result_no_extra_script_call",
+              "total script calls==1 after pump (single RunScriptAsync @4546)",
+              "before=" + std::to_string(call_count_before) + " after=" +
+                  std::to_string(call_count_after),
+              call_count_after == 1 && call_count_before == 1);
+    add_check(sc, "result_award_once_after_completion",
+              "victory_coin trace count==1 after script_completed (AddCoinBattleWin @26: "
+              "CalcVictoryCoinReward @56 -> AddCoin @136)",
+              "victory_coin_count=" + std::to_string(victory_count) + " victory_idx=" +
+                  std::to_string(victory_idx) + " completed_idx=" + std::to_string(completed_idx) +
+                  " add_coin_log=" + std::to_string(add_coin_log_count),
+              victory_count == 1 && victory_idx >= 0 && completed_idx >= 0 &&
+                  victory_idx > completed_idx,
+              "Original AddCoinBattleWin runs CalcVictoryCoinReward @56 -> AddCoin @136 once "
+              "after Delay(0.5) @346; no timeline/curve is played.");
+    add_check(sc, "result_commands_after_script_completion",
+              "script_command AddCoinBattleWin executes after script_completed",
+              "completed_idx=" + std::to_string(completed_idx) + " addcoin_idx=" +
+                  std::to_string(add_cmd_idx),
+              completed_idx >= 0 && add_cmd_idx > completed_idx);
+    add_check(sc, "result_no_win_itemdrop_sequence",
+              "play_sequence containing WinItemDrop count==0 "
+              "(CurveFloat_WinItemDrop belongs only to Start Select Reward Item @7302 -> @3758)",
+              "sequences=" + list_play_sequences(rig.log) + " winitemdrop_count=" +
+                  std::to_string(win_itemdrop_sequences),
+              win_itemdrop_sequences == 0);
+    add_check(sc, "hide_coin_ui_not_hide_wb_maingame",
+              "presentation.hide_widget:WB_MainGame count==0 "
+              "(HideCoinUI @208 calls WB_MainGame.Out Coin UI -> WB_Coin.End @15)",
+              "hide_wb_maingame_count=" + std::to_string(hide_wb_main_after),
+              hide_wb_main_after == 0,
+              "Original HideCoinUI enumerates WB_MainGame_C and calls virtual Out Coin UI on "
+              "Array_Get(0) when the array is non-empty; it never hides/removes WB_MainGame.");
+    add_check(sc, "hide_coin_ui_out_coin_ui_sink",
+              "presentation.out_coin_ui:WB_MainGame count>=1 "
+              "(HideCoinUI @208 -> WB_MainGame.Out Coin UI virtual -> WB_Coin.End @15)",
+              "out_coin_ui_count=" + std::to_string(out_coin_ui_count) +
+                  " ideal_sink_present=" +
+#if defined(FIX12_PROBE_HAS_OUT_COIN_UI) && FIX12_PROBE_HAS_OUT_COIN_UI
+                  "yes",
+#else
+                  "no",
+#endif
+              out_coin_ui_count >= 1,
+              "BP_ChobiCommand_HideCoinUI_C calls Out Coin UI on the first WB_MainGame_C "
+              "widget; WB_MainGame.Out Coin UI @15 invokes WB_Coin.End.");
+    add_check(sc, "result_command_order",
+              "script_command AddCoinBattleWin < HideCoinUI < HideOverkillBonus < ShowLevelUp "
+              "< StartSearchMode (decoded CS_Battle_Win / CS_EVENT_010_00 command order)",
+              "addcoin_idx=" + std::to_string(add_cmd_idx) + " hidecoin_idx=" +
+                  std::to_string(hide_cmd_idx) + " hideover_idx=" + std::to_string(hide_over_idx) +
+                  " levelup_idx=" + std::to_string(level_idx) + " search_idx=" +
+                  std::to_string(search_idx),
+              result_order_ok);
+    add_check(sc, "hide_overkill_bonus_without_overkill",
+              "HideOverkillBonus executed while ShowOverkillBonus absent (ctx.overkill_excess=0)",
+              "hideover_idx=" + std::to_string(hide_over_idx) + " showover_idx=" +
+                  std::to_string(show_over_idx) + " overkill_widget_show=" +
+                  std::to_string(overkill_widget_show),
+              hide_over_idx >= 0 && show_over_idx < 0 && overkill_widget_show == 0,
+              "Decoded scripts: ShowOverkillBonus is behind the FamOverkill If, HideOverkillBonus "
+              "is a separate unconditional top-level command (CS_Battle_Win #54, "
+              "CS_EVENT_010_00 #21).");
 
     sc.log = rig.log.entries;
     sc.script_calls = dump_calls(*rig.runner);
@@ -827,9 +1070,11 @@ int main(int argc, char** argv) {
     std::ostringstream oss;
     oss << "{\n";
     oss << "  \"probe\": \"fix12_lifecycle_probe\",\n";
-    oss << "  \"generated_by\": \"agent-23 helper fix12 (independent lifecycle probe)\",\n";
-    oss << "  \"evidence\": "
-           "\"reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json\",\n";
+    oss << "  \"probe_version\": 2,\n";
+    oss << "  \"generated_by\": \"agent-23 helper fix12 (independent lifecycle probe v2)\",\n";
+    oss << "  \"evidence\": ["
+           "\"reports/evidence/fix12/agent-23/original_kismet_lifecycle_evidence.json\","
+           "\"reports/evidence/fix12/agent-23/original_f1_f2_command_blueprints.json\"],\n";
     oss << "  \"summary\": {\"checks\": " << total << ", \"passed\": " << passed
         << ", \"failed\": " << (total - passed) << "},\n";
     oss << "  \"scenarios\": {\n";
