@@ -1,0 +1,2752 @@
+{
+  "schema": "dgps4.ui_widget_layout/1",
+  "package": "/Game/Bacchus/Art/UI/Setting/WB_Setting",
+  "file": "Bacchus/Art/UI/Setting/WB_Setting.uasset",
+  "asset_name": "WB_Setting",
+  "counts": {
+    "exports": 94,
+    "widgets": 44,
+    "widgets_reachable": 44,
+    "slot_exports": 43,
+    "widget_slots": 43,
+    "texts": 27,
+    "animations": 0,
+    "asset_refs": 10,
+    "unresolved_refs": 0,
+    "issues": 0
+  },
+  "class_hierarchy": [
+    "WB_Setting_C",
+    "BCS_SettingMenuWidget",
+    "BCS_MenuRootWidget",
+    "UINavWidget",
+    "UserWidget",
+    "Widget",
+    "Visual",
+    "Object"
+  ],
+  "widget_blueprint": {
+    "class_export": "WB_Setting_C",
+    "class_export_index": 84,
+    "parent_class": "BCS_SettingMenuWidget",
+    "class_hierarchy": [
+      "WB_Setting_C",
+      "BCS_SettingMenuWidget",
+      "BCS_MenuRootWidget",
+      "UINavWidget",
+      "UserWidget",
+      "Widget",
+      "Visual",
+      "Object"
+    ],
+    "widget_tree_export": "WidgetTree",
+    "widget_tree_export_index": 93,
+    "root_widget_export": "Root",
+    "animation_names": [],
+    "dynamic_binding_objects": [],
+    "cooked_property_guids": {},
+    "default_class_object_export": "Default__WB_Setting_C",
+    "default_class_object_export_index": 62,
+    "defaults": {
+      "TabDescriptions": [
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_020",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_021",
+          "source_string": "",
+          "localized_string": ""
+        },
+        {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_022",
+          "source_string": "",
+          "localized_string": ""
+        }
+      ],
+      "LanguageButtonClass": {
+        "name": "WB_Setting_ChoiceButtonLang_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C",
+        "kind": "import"
+      },
+      "OptionListClass": {
+        "name": "WB_Setting_OptionList_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionList.WB_Setting_OptionList_C",
+        "kind": "import"
+      },
+      "ConfirmDialogClass": {
+        "name": "WB_Setting_Confirm_C",
+        "class": "WidgetBlueprintGeneratedClass",
+        "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm.WB_Setting_Confirm_C",
+        "kind": "import"
+      },
+      "bHasScriptImplementedTick": false,
+      "bHasScriptImplementedPaint": false
+    },
+    "b_class_requires_native_tick": true,
+    "extra_properties": {
+      "bCanCallInitializedWithoutPlayerContext": true
+    }
+  },
+  "root_widget": "Root",
+  "widgets": [
+    {
+      "path": "Root",
+      "name": "Root",
+      "export_index": 2,
+      "class": "CanvasPanel",
+      "class_hierarchy": [
+        "CanvasPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": null,
+      "depth": 0,
+      "reachable_from_root": true,
+      "slot": null,
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/InputBlocker",
+        "Root/PanelOverlay"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/InputBlocker",
+      "name": "InputBlocker",
+      "export_index": 16,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_0",
+        "export_index": 3,
+        "class": "CanvasPanelSlot",
+        "order": 0,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "max": {
+              "x": 1.0,
+              "y": 1.0
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        "auto_size": false,
+        "z_order": -1
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ColorAndOpacity": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.8,
+          "hex": "CC000000"
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay",
+      "name": "PanelOverlay",
+      "export_index": 20,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root",
+      "depth": 1,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "CanvasPanelSlot_1",
+        "export_index": 4,
+        "class": "CanvasPanelSlot",
+        "order": 1,
+        "layout_data": {
+          "anchors": {
+            "min": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "max": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "offsets": {
+            "left": 0.0,
+            "top": 0.0,
+            "right": 0.0,
+            "bottom": 0.0
+          },
+          "alignment": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        "auto_size": true,
+        "z_order": 0
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/BackgroundBlur_106",
+        "Root/PanelOverlay/BackgroundImage",
+        "Root/PanelOverlay/Content",
+        "Root/PanelOverlay/WB_Common_Frame"
+      ],
+      "children_count": 4
+    },
+    {
+      "path": "Root/PanelOverlay/BackgroundBlur_106",
+      "name": "BackgroundBlur_106",
+      "export_index": 0,
+      "class": "BackgroundBlur",
+      "class_hierarchy": [
+        "BackgroundBlur",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_6",
+        "export_index": 30,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "BlurStrength": 3.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/BackgroundImage",
+      "name": "BackgroundImage",
+      "export_index": 15,
+      "class": "Image",
+      "class_hierarchy": [
+        "Image",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 27,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 40.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Brush": {
+          "ImageType": "ESlateBrushImageType::FullColor",
+          "ImageSize": {
+            "x": 984.0,
+            "y": 530.0
+          },
+          "ResourceObject": {
+            "name": "DialogueBox_sub",
+            "class": "Texture2D",
+            "path": "/Game/Bacchus/Art/UI/Setting/Texture/DialogueBox_sub.DialogueBox_sub",
+            "kind": "import"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content",
+      "name": "Content",
+      "export_index": 39,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 28,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 130.0,
+          "top": 150.0,
+          "right": 130.0,
+          "bottom": 150.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/WB_MainGame_DialogueText",
+        "Root/PanelOverlay/Content/UINavSectionsPanel",
+        "Root/PanelOverlay/Content/HeaderOverlay",
+        "Root/PanelOverlay/Content/UINavSwitcher",
+        "Root/PanelOverlay/Content/FooterOverlay"
+      ],
+      "children_count": 5
+    },
+    {
+      "path": "Root/PanelOverlay/Content/WB_MainGame_DialogueText",
+      "name": "WB_MainGame_DialogueText",
+      "export_index": 61,
+      "class": "WB_MainGame_DialogueText_C",
+      "class_hierarchy": [
+        "WB_MainGame_DialogueText_C",
+        "BCS_DialogueTextWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_6",
+        "export_index": 59,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 50.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel",
+      "name": "UINavSectionsPanel",
+      "export_index": 7,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 55,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 30.0,
+          "top": 0.0,
+          "right": 30.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic",
+        "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound",
+        "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic",
+      "name": "TabBasic",
+      "export_index": 71,
+      "class": "WB_Setting_TabButton_C",
+      "class_hierarchy": [
+        "WB_Setting_TabButton_C",
+        "BCS_SettingTabButton",
+        "UINavSectionButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSectionsPanel",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 12,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 10.0,
+          "top": 0.0,
+          "right": 10.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_010",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabSound",
+      "name": "TabSound",
+      "export_index": 73,
+      "class": "WB_Setting_TabButton_C",
+      "class_hierarchy": [
+        "WB_Setting_TabButton_C",
+        "BCS_SettingTabButton",
+        "UINavSectionButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSectionsPanel",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 13,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 10.0,
+          "top": 0.0,
+          "right": 10.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_011",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage",
+      "name": "TabLanguage",
+      "export_index": 72,
+      "class": "WB_Setting_TabButton_C",
+      "class_hierarchy": [
+        "WB_Setting_TabButton_C",
+        "BCS_SettingTabButton",
+        "UINavSectionButton",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSectionsPanel",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_2",
+        "export_index": 14,
+        "class": "HorizontalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 10.0,
+          "top": 0.0,
+          "right": 10.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_012",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/HeaderOverlay",
+      "name": "HeaderOverlay",
+      "export_index": 18,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_2",
+        "export_index": 56,
+        "class": "VerticalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 14.0,
+          "right": 0.0,
+          "bottom": 6.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText",
+        "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/PanelOverlay/Content/HeaderOverlay/DescriptionText",
+      "name": "DescriptionText",
+      "export_index": 33,
+      "class": "TextBlock",
+      "class_hierarchy": [
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/HeaderOverlay",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 24,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "StringTableEntry",
+        "flags": "0",
+        "text": "",
+        "table": "DA_LocalizeTextData_UI",
+        "key": "SYS_05BTN_SET_020",
+        "source_string": "",
+        "localized_string": ""
+      },
+      "font": {
+        "FontObject": {
+          "name": "Font_Main",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+          "kind": "import"
+        },
+        "TypefaceFontName": "Default"
+      },
+      "properties": {
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.7,
+            "g": 0.7,
+            "b": 0.7,
+            "a": 1.0,
+            "hex": "DADADA"
+          }
+        },
+        "Justification": "ETextJustify::Center"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/HeaderOverlay/DefaultButton",
+      "name": "DefaultButton",
+      "export_index": 83,
+      "class": "WB_UINavButton_Text_C",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/HeaderOverlay",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 25,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 20.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Right",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Button Style": {
+          "Normal": {
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 532.0,
+              "y": 109.0
+            },
+            "ResourceObject": {
+              "name": "title03_Button_Normal_",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Normal_.title03_Button_Normal_",
+              "kind": "import"
+            }
+          },
+          "Hovered": {
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 532.0,
+              "y": 108.0
+            },
+            "ResourceObject": {
+              "name": "title03_Button_Hovered_",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Hovered_.title03_Button_Hovered_",
+              "kind": "import"
+            }
+          },
+          "Pressed": {
+            "ImageType": "ESlateBrushImageType::FullColor",
+            "ImageSize": {
+              "x": 532.0,
+              "y": 108.0
+            },
+            "ResourceObject": {
+              "name": "title03_Button_Pressed_",
+              "class": "Texture2D",
+              "path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Pressed_.title03_Button_Pressed_",
+              "kind": "import"
+            }
+          }
+        },
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_050",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "TextDefaultColor": {
+          "r": 0.1,
+          "g": 0.1,
+          "b": 0.1,
+          "a": 1.0,
+          "hex": "595959"
+        },
+        "Navigation": {
+          "name": "WidgetNavigation_1",
+          "class": "WidgetNavigation",
+          "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.WB_Setting_C:WidgetTree.DefaultButton.WidgetNavigation_1",
+          "kind": "export",
+          "export_index": 85
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher",
+      "name": "UINavSwitcher",
+      "export_index": 89,
+      "class": "WidgetSwitcher",
+      "class_hierarchy": [
+        "WidgetSwitcher",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_3",
+        "export_index": 57,
+        "class": "VerticalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 10.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic",
+      "name": "PageBasic",
+      "export_index": 5,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_0",
+        "export_index": 90,
+        "class": "WidgetSwitcherSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "name": "ColBasicLeft",
+      "export_index": 35,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 8,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 20.0,
+          "top": 0.0,
+          "right": 20.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed"
+      ],
+      "children_count": 6
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality",
+      "name": "Row_Quality",
+      "export_index": 66,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 40,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_030",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Navigation": {
+          "name": "WidgetNavigation_1",
+          "class": "WidgetNavigation",
+          "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.WB_Setting_C:WidgetTree.Row_Quality.WidgetNavigation_1",
+          "kind": "export",
+          "export_index": 87
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode",
+      "name": "Row_WindowMode",
+      "export_index": 70,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 41,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::WindowMode",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_031",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution",
+      "name": "Row_Resolution",
+      "export_index": 67,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_2",
+        "export_index": 42,
+        "class": "VerticalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::Resolution",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_032",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate",
+      "name": "Row_FrameRate",
+      "export_index": 63,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_3",
+        "export_index": 43,
+        "class": "VerticalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::FrameRate",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_033",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect",
+      "name": "Row_SpecialScreenEffect",
+      "export_index": 68,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_4",
+        "export_index": 44,
+        "class": "VerticalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::SpecialScreenEffect",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_ADD_000",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed",
+      "name": "Row_TextSpeed",
+      "export_index": 69,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_6",
+        "export_index": 45,
+        "class": "VerticalBoxSlot",
+        "order": 5,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::TextSpeed",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_034",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight",
+      "name": "ColBasicRight",
+      "export_index": 36,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 9,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 20.0,
+          "top": 0.0,
+          "right": 20.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout"
+      ],
+      "children_count": 5
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity",
+      "name": "Row_LookSensitivity",
+      "export_index": 74,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 46,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_035",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Item": "EBCS_SettingItem::LookSensitivity",
+        "MinValue": 10.0,
+        "Interval": 10.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert",
+      "name": "Row_LookInvert",
+      "export_index": 65,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_2",
+        "export_index": 47,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::LookInvert",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_036",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView",
+      "name": "Row_SearchFieldOfView",
+      "export_index": 75,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_3",
+        "export_index": 48,
+        "class": "VerticalBoxSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_ADD_010",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Item": "EBCS_SettingItem::SearchFieldOfView",
+        "MinValue": 70.0,
+        "MaxValue": 110.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed",
+      "name": "Row_SearchMoveSpeed",
+      "export_index": 76,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_5",
+        "export_index": 50,
+        "class": "VerticalBoxSlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_ADD_020",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Item": "EBCS_SettingItem::SearchMoveSpeed",
+        "MinValue": 50.0,
+        "MaxValue": 130.0,
+        "Interval": 10.0
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout",
+      "name": "Row_KeyboardLayout",
+      "export_index": 64,
+      "class": "WB_Setting_OptionRow_C",
+      "class_hierarchy": [
+        "WB_Setting_OptionRow_C",
+        "BCS_SettingOptionRow",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_4",
+        "export_index": 49,
+        "class": "VerticalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 6.0,
+          "right": 0.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Item": "EBCS_SettingItem::KeyboardLayout",
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_070",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound",
+      "name": "PageSound",
+      "export_index": 6,
+      "class": "HorizontalBox",
+      "class_hierarchy": [
+        "HorizontalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_1",
+        "export_index": 91,
+        "class": "WidgetSwitcherSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft",
+      "name": "ColSoundLeft",
+      "export_index": 37,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageSound",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_0",
+        "export_index": 10,
+        "class": "HorizontalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 20.0,
+          "top": 0.0,
+          "right": 20.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster",
+      "name": "Row_VolumeMaster",
+      "export_index": 78,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 51,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 8.0,
+          "right": 0.0,
+          "bottom": 30.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_040",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Navigation": {
+          "name": "WidgetNavigation_1",
+          "class": "WidgetNavigation",
+          "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.WB_Setting_C:WidgetTree.Row_VolumeMaster.WidgetNavigation_1",
+          "kind": "export",
+          "export_index": 88
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM",
+      "name": "Row_VolumeBGM",
+      "export_index": 77,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 52,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 8.0,
+          "right": 0.0,
+          "bottom": 30.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_041",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Item": "EBCS_SettingItem::VolumeBGM"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight",
+      "name": "ColSoundRight",
+      "export_index": 38,
+      "class": "VerticalBox",
+      "class_hierarchy": [
+        "VerticalBox",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageSound",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "HorizontalBoxSlot_1",
+        "export_index": 11,
+        "class": "HorizontalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 20.0,
+          "top": 0.0,
+          "right": 20.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE",
+        "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice"
+      ],
+      "children_count": 2
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE",
+      "name": "Row_VolumeSE",
+      "export_index": 79,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_0",
+        "export_index": 53,
+        "class": "VerticalBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 8.0,
+          "right": 0.0,
+          "bottom": 30.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_042",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Item": "EBCS_SettingItem::VolumeSE"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice",
+      "name": "Row_VolumeVoice",
+      "export_index": 80,
+      "class": "WB_Setting_VolumeRow_C",
+      "class_hierarchy": [
+        "WB_Setting_VolumeRow_C",
+        "BCS_SettingVolumeRow",
+        "UINavSlider",
+        "UINavHorizontalComponent",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_1",
+        "export_index": 54,
+        "class": "VerticalBoxSlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 8.0,
+          "right": 0.0,
+          "bottom": 30.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Top",
+        "size": {
+          "rule": "ESlateSizeRule::Fill",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "LabelText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_043",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "Item": "EBCS_SettingItem::VolumeVoice"
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage",
+      "name": "PageLanguage",
+      "export_index": 19,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "WidgetSwitcherSlot_2",
+        "export_index": 92,
+        "class": "WidgetSwitcherSlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0",
+      "name": "SizeBox_0",
+      "export_index": 31,
+      "class": "SizeBox",
+      "class_hierarchy": [
+        "SizeBox",
+        "ContentWidget",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage",
+      "depth": 5,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 26,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 30.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "WidthOverride": 1500.0,
+        "HeightOverride": 350.0,
+        "bOverride_WidthOverride": true,
+        "bOverride_HeightOverride": true
+      },
+      "children": [
+        "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel"
+      ],
+      "children_count": 1
+    },
+    {
+      "path": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0/LanguageButtonPanel",
+      "name": "LanguageButtonPanel",
+      "export_index": 34,
+      "class": "UniformGridPanel",
+      "class_hierarchy": [
+        "UniformGridPanel",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/UINavSwitcher/PageLanguage/SizeBox_0",
+      "depth": 6,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "SizeBoxSlot_0",
+        "export_index": 32,
+        "class": "SizeBoxSlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "SlotPadding": {
+          "Left": 10.0,
+          "Top": 10.0,
+          "Right": 10.0,
+          "Bottom": 10.0
+        },
+        "Navigation": {
+          "name": "WidgetNavigation_0",
+          "class": "WidgetNavigation",
+          "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting.WB_Setting_C:WidgetTree.LanguageButtonPanel.WidgetNavigation_0",
+          "kind": "export",
+          "export_index": 86
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/FooterOverlay",
+      "name": "FooterOverlay",
+      "export_index": 17,
+      "class": "Overlay",
+      "class_hierarchy": [
+        "Overlay",
+        "PanelWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content",
+      "depth": 3,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "VerticalBoxSlot_4",
+        "export_index": 58,
+        "class": "VerticalBoxSlot",
+        "order": 4,
+        "padding": {
+          "left": 0.0,
+          "top": 8.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill",
+        "size": {
+          "rule": "ESlateSizeRule::Automatic",
+          "value": 1.0
+        }
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {},
+      "children": [
+        "Root/PanelOverlay/Content/FooterOverlay/DecideButton",
+        "Root/PanelOverlay/Content/FooterOverlay/BackButton",
+        "Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph"
+      ],
+      "children_count": 3
+    },
+    {
+      "path": "Root/PanelOverlay/Content/FooterOverlay/DecideButton",
+      "name": "DecideButton",
+      "export_index": 82,
+      "class": "WB_UINavButton_Text_C",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/FooterOverlay",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_0",
+        "export_index": 21,
+        "class": "OverlaySlot",
+        "order": 0,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Center",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "In Width Override": 450.0,
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_051",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/FooterOverlay/BackButton",
+      "name": "BackButton",
+      "export_index": 81,
+      "class": "WB_UINavButton_Text_C",
+      "class_hierarchy": [
+        "WB_UINavButton_Text_C",
+        "UINavComponent",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/FooterOverlay",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_1",
+        "export_index": 22,
+        "class": "OverlaySlot",
+        "order": 1,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 12.0,
+          "bottom": 4.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Right",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Bottom"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "Button Style": {
+          "ClickedSlateSound": {
+            "ResourceObject": {
+              "name": "CancelSelected",
+              "class": "SoundWave",
+              "path": "/Game/Bacchus/Audio/SE/CancelSelected.CancelSelected",
+              "kind": "import"
+            }
+          }
+        },
+        "In Width Override": 310.0,
+        "In Height Override": 56.0,
+        "ComponentText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_052",
+          "source_string": "",
+          "localized_string": ""
+        },
+        "FontOverride": {
+          "FontObject": {
+            "name": "Font_Main",
+            "class": "Font",
+            "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+            "kind": "import"
+          },
+          "TypefaceFontName": "Main"
+        },
+        "bOverride_Font": true
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph",
+      "name": "BackGuideGlyph",
+      "export_index": 1,
+      "class": "BCS_ButtonGuideGlyph",
+      "class_hierarchy": [
+        "BCS_ButtonGuideGlyph",
+        "TextBlock",
+        "TextLayoutWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay/Content/FooterOverlay",
+      "depth": 4,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_2",
+        "export_index": 23,
+        "class": "OverlaySlot",
+        "order": 2,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 26.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Right",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Center"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::HitTestInvisible",
+      "render_opacity": 1.0,
+      "text": {
+        "history_type": "Base",
+        "flags": "Immutable",
+        "text": "Text Block",
+        "key": "TextBlockDefaultValue",
+        "namespace": "UMG",
+        "source_string": "Text Block",
+        "localized_string": "Text Block"
+      },
+      "font": {
+        "FontObject": {
+          "name": "promptfont_Font",
+          "class": "Font",
+          "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+          "kind": "import"
+        },
+        "TypefaceFontName": "None",
+        "Size": 28.0
+      },
+      "properties": {
+        "Action": "EBCS_ButtonGuideAction::Back",
+        "ColorAndOpacity": {
+          "SpecifiedColor": {
+            "r": 0.02,
+            "g": 0.02,
+            "b": 0.02,
+            "a": 1.0,
+            "hex": "262626"
+          }
+        }
+      },
+      "children": [],
+      "children_count": 0
+    },
+    {
+      "path": "Root/PanelOverlay/WB_Common_Frame",
+      "name": "WB_Common_Frame",
+      "export_index": 60,
+      "class": "WB_Common_Frame_C",
+      "class_hierarchy": [
+        "WB_Common_Frame_C",
+        "BCS_CommonFrameWidget",
+        "UserWidget",
+        "Widget",
+        "Visual",
+        "Object"
+      ],
+      "parent": "Root/PanelOverlay",
+      "depth": 2,
+      "reachable_from_root": true,
+      "slot": {
+        "export": "OverlaySlot_3",
+        "export_index": 29,
+        "class": "OverlaySlot",
+        "order": 3,
+        "padding": {
+          "left": 0.0,
+          "top": 0.0,
+          "right": 0.0,
+          "bottom": 0.0
+        },
+        "horizontal_alignment": "EHorizontalAlignment::HAlign_Fill",
+        "vertical_alignment": "EVerticalAlignment::VAlign_Fill"
+      },
+      "b_is_variable": false,
+      "visibility": "ESlateVisibility::Visible",
+      "render_opacity": 1.0,
+      "properties": {
+        "HeadingText": {
+          "history_type": "StringTableEntry",
+          "flags": "0",
+          "text": "",
+          "table": "DA_LocalizeTextData_UI",
+          "key": "SYS_05BTN_SET_000",
+          "source_string": "",
+          "localized_string": ""
+        }
+      },
+      "children": [],
+      "children_count": 0
+    }
+  ],
+  "orphan_widget_paths": [],
+  "texts": [
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSectionsPanel/TabBasic.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_010",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSectionsPanel/TabSound.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_011",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSectionsPanel/TabLanguage.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_012",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/HeaderOverlay/DescriptionText.Text",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_020",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_050",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Quality.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_030",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_WindowMode.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_031",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_Resolution.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_032",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_FrameRate.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_033",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_SpecialScreenEffect.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_ADD_000",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicLeft/Row_TextSpeed.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_034",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookSensitivity.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_035",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_LookInvert.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_036",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchFieldOfView.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_ADD_010",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_SearchMoveSpeed.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_ADD_020",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageBasic/ColBasicRight/Row_KeyboardLayout.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_070",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeMaster.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_040",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundLeft/Row_VolumeBGM.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_041",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeSE.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_042",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/UINavSwitcher/PageSound/ColSoundRight/Row_VolumeVoice.LabelText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_043",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/FooterOverlay/DecideButton.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_051",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/FooterOverlay/BackButton.ComponentText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_052",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "widget:Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph.Text",
+      "history_type": "Base",
+      "flags": "Immutable",
+      "text": "Text Block",
+      "key": "TextBlockDefaultValue",
+      "namespace": "UMG",
+      "source_string": "Text Block",
+      "localized_string": "Text Block"
+    },
+    {
+      "location": "widget:Root/PanelOverlay/WB_Common_Frame.HeadingText",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_000",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_Setting_C.TabDescriptions[0]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_020",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_Setting_C.TabDescriptions[1]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_021",
+      "source_string": "",
+      "localized_string": ""
+    },
+    {
+      "location": "default:Default__WB_Setting_C.TabDescriptions[2]",
+      "history_type": "StringTableEntry",
+      "flags": "0",
+      "text": "",
+      "table": "DA_LocalizeTextData_UI",
+      "key": "SYS_05BTN_SET_022",
+      "source_string": "",
+      "localized_string": ""
+    }
+  ],
+  "animations": [],
+  "asset_refs": [
+    {
+      "name": "title03_Button_Hovered_",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Hovered_.title03_Button_Hovered_",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.Button Style.Hovered.ResourceObject"
+      ]
+    },
+    {
+      "name": "title03_Button_Normal_",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Normal_.title03_Button_Normal_",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.Button Style.Normal.ResourceObject"
+      ]
+    },
+    {
+      "name": "title03_Button_Pressed_",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Common/Texture/title03_Button_Pressed_.title03_Button_Pressed_",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DefaultButton.Button Style.Pressed.ResourceObject"
+      ]
+    },
+    {
+      "name": "DialogueBox_sub",
+      "class": "Texture2D",
+      "path": "/Game/Bacchus/Art/UI/Setting/Texture/DialogueBox_sub.DialogueBox_sub",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/BackgroundImage.Brush.ResourceObject"
+      ]
+    },
+    {
+      "name": "WB_Setting_ChoiceButtonLang_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_ChoiceButtonLang.WB_Setting_ChoiceButtonLang_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_C.LanguageButtonClass"
+      ]
+    },
+    {
+      "name": "WB_Setting_Confirm_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_Confirm.WB_Setting_Confirm_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_C.ConfirmDialogClass"
+      ]
+    },
+    {
+      "name": "WB_Setting_OptionList_C",
+      "class": "WidgetBlueprintGeneratedClass",
+      "path": "/Game/Bacchus/Art/UI/Setting/WB_Setting_OptionList.WB_Setting_OptionList_C",
+      "kind": "object_ref",
+      "referenced_by": [
+        "default:Default__WB_Setting_C.OptionListClass"
+      ]
+    },
+    {
+      "name": "CancelSelected",
+      "class": "SoundWave",
+      "path": "/Game/Bacchus/Audio/SE/CancelSelected.CancelSelected",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackButton.Button Style.ClickedSlateSound.ResourceObject"
+      ]
+    },
+    {
+      "name": "Font_Main",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/Composite/Font_Main.Font_Main",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackButton.FontOverride.FontObject",
+        "widget:Root/PanelOverlay/Content/HeaderOverlay/DescriptionText.Font.FontObject"
+      ]
+    },
+    {
+      "name": "promptfont_Font",
+      "class": "Font",
+      "path": "/Game/Bacchus/Gameplay/Font/promptfont_Font.promptfont_Font",
+      "kind": "object_ref",
+      "referenced_by": [
+        "widget:Root/PanelOverlay/Content/FooterOverlay/BackGuideGlyph.Font.FontObject"
+      ]
+    }
+  ],
+  "unresolved_refs": [],
+  "issues": [],
+  "screens": {
+    "primary": "settings",
+    "groups": [
+      "settings",
+      "game_menu"
+    ]
+  }
+}
