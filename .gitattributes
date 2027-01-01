@@ -1,0 +1,18 @@
+# Default policy: text files are normalized to LF in the repository and checked
+# out with LF on every platform. Binary/byte-exact fixtures opt out below.
+* text=auto eol=lf
+
+# Byte-for-byte committed test fixtures must never receive CRLF conversion on
+# Windows checkouts (dgpack and asset round-trip tests compare exact bytes).
+tests/fixtures/** -text
+tests/text/fixtures/** -text
+*.dgpack -text
+
+# Generated JSON data carries committed sha256 hashes; normalize to LF on every
+# platform so Windows checkouts see the exact bytes hashed at generation time.
+analysis/**/*.json text eol=lf
+data/**/*.json text eol=lf
+
+# Raw/binary golden images and documentation artifacts are pinned by SHA-256
+# and must stay byte-identical across checkouts.
+*.ppm -text
