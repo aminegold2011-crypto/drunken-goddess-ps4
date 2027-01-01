@@ -1,0 +1,180 @@
+{
+ "task": "tam22",
+ "helper": "agent-48",
+ "role": "helper",
+ "branch": "agent-48/help-tam22",
+ "round": 2,
+ "date_utc": "2027-01-01",
+ "slice": "ArinNextPanel.cs (full-file clean override; 89 -> 0 errors, 121 -> 0 active markers)",
+ "il_source": {
+  "dll": "Assembly-CSharp.dll recovered by Cpp2IL (host-only, not committed)",
+  "bytes": 3726848,
+  "sha256": "7AB8169764DB07236536AD198B7B1FD02585D9180608A336DC318C745CC147B9",
+  "tools": [
+   "ilspycmd 11.3.0.10298 IL dump (C:\\dgps4-a48\\work\\tam22\\il\\ArinNextPanel.il, 87,633 B, 2,680 lines)",
+   "ILSpy 11.3.0.10298 C# decompile (C:\\taming\\ilspy_all\\ArinNextPanel.cs, 29,606 B, 848 lines)",
+   "raw stripped source baseline_w3\\ArinNextPanel.cs for field/method signatures and serialized tooltips"
+  ],
+  "methods": {
+   "Awake": "0x3c0f0",
+   "OnDestroy": "0x3c12c",
+   "SetActions": "0x3c160",
+   "SetPicks": "0x3c22c",
+   "SetActiveRow": "0x3c2f8",
+   "Build": "0x3c470",
+   "ApplyTexts": "0x3d158",
+   "NewText": "0x3d510",
+   "CopyStyle": "0x3d88c",
+   "AddLayoutHeight": "0x3dab8",
+   "Stretch": "0x3db34",
+   ".ctor": "0x3db94"
+  }
+ },
+ "compiler": {
+  "harness": "C:\\taming\\compile_real.py (rebuilt harness copy of taming/tam13/tools/compile_real.py)",
+  "csc": "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll",
+  "sources": 388,
+  "refs": 271,
+  "refs_dir": "C:\\taming\\unityrefs\\refs2 (270 Unity 6000.0.85f1 DLLs) + real System.Runtime.CompilerServices.Unsafe.dll"
+ },
+ "baseline": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12849,
+  "files_with_errors": 111,
+  "files_zero_error": 277,
+  "files_zero_error_zero_markers": 275,
+  "markers_total": 23496,
+  "hard_markers_total": 0
+ },
+ "after": {
+  "rc": 1,
+  "sources": 388,
+  "refs": 271,
+  "errors": 12760,
+  "files_with_errors": 110,
+  "files_zero_error": 278,
+  "files_zero_error_zero_markers": 276,
+  "markers_total": 23375,
+  "hard_markers_total": 0
+ },
+ "delta": {
+  "errors": -89,
+  "files_with_errors": -1,
+  "files_zero_error": 1,
+  "files_zero_error_zero_markers": 1,
+  "markers": -121,
+  "hard_markers": 0,
+  "target_errors": -89,
+  "target_markers": -121
+ },
+ "files": [
+  {
+   "file": "ArinNextPanel.cs",
+   "repo_path": "taming/tam22/overrides/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "helper_copy": "taming/tam22/helpers/agent-48/Assets/Scripts/Assembly-CSharp/ArinNextPanel.cs",
+   "bytes": 16007,
+   "lines": 355,
+   "sha256": "1e9b9c1e551b0b691bd5cfcedccd03ff0506a8cb384f79db25832b067286cc5c",
+   "baseline_errors": 89,
+   "baseline_markers": 121,
+   "after_errors": 0,
+   "after_markers": 0,
+   "active_marker_scan": 0,
+   "hard_marker_scan": 0,
+   "compiler_diagnostics_for_file": 0,
+   "hypothesis_labels": 35,
+   "no_cpp2il_markers": true
+  }
+ ],
+ "regressions": {
+  "per_file_errors": [],
+  "per_file_markers": [],
+  "other_zero_status_changes": []
+ },
+ "tree_diff_files": [
+  "ArinNextPanel.cs"
+ ],
+ "conservation": {
+  "all_files_checked": 388,
+  "checks": {
+   "before_totals_match_expected_baseline": true,
+   "after_totals_match_expected": true,
+   "error_delta_conserved": true,
+   "marker_delta_conserved": true,
+   "per_code_delta_matches_target_before_log": true,
+   "zero_error_file_delta_conserved": true,
+   "zero_error_zero_marker_delta_conserved": true,
+   "no_error_regressions_in_any_file": true,
+   "no_marker_regressions_in_any_file": true,
+   "no_other_file_zero_status_changed": true,
+   "only_target_file_differs_between_trees": true,
+   "target_zero_errors": true,
+   "target_zero_active_markers": true,
+   "target_zero_hard_markers": true,
+   "override_no_active_marker_text": true,
+   "override_no_hard_marker_text": true,
+   "sources_388_both": true,
+   "refs_271_both": true
+  },
+  "all_ok": true
+ },
+ "il_recovered": [
+  "Fields: const RowCount=3; titleStyleFrom (Text), titleFontSize=34, titleColor, titleSpacing=8, rowSpacing=8, rowHeight, badgeSize, rowFontSize=24, rowColor, rowTextColor, badgeColor, laterRowAlpha=0.55 [Range(0,1)], pickColor; private title + readonly lists rowTexts/pickTexts/rowBackgrounds/badges/keys/picks; serialized tooltips/headers preserved from metadata",
+  "Awake: Build(); LanguageManager.OnLanguageChanged += ApplyTexts",
+  "OnDestroy: LanguageManager.OnLanguageChanged -= ApplyTexts",
+  "SetActions(IList<string>): keys.Clear(); if (actionKeys != null) keys.AddRange(actionKeys); ApplyTexts()",
+  "SetPicks(IList<string>): picks.Clear(); if (pickKeys != null) picks.AddRange(pickKeys); ApplyTexts()",
+  "SetActiveRow(int): active = index < 0 ? 0 : index; loop over rowBackgrounds.Count; sets rowBackgrounds[i].color, badges[i].color, rowTexts[i].color using the i == active test; arms dropped in lift -> active row base color, other rows base color with alpha * laterRowAlpha (HYPOTHESIS)",
+  "Build: RectTransform rect=(RectTransform)transform; VerticalLayoutGroup layout=GetComponent or AddComponent<VerticalLayoutGroup>(); childControlWidth=true, childControlHeight=true, childForceExpandWidth=true, childForceExpandHeight=false, spacing=rowSpacing; title=NewText(\"Title\", rect, titleFontSize, titleColor, anchor*); if titleStyleFrom!=null CopyStyle; LayoutElement on title: titleHeight=(float)title.fontSize*1.3f+titleSpacing; titleLayout.minHeight=titleLayout.preferredHeight=titleHeight-rowSpacing*; rowH = rowHeight>0 ? rowHeight : Mathf.Max(rowFontSize*1.6f, (rect.rect.height - titleHeight - rowSpacing*2)/3)*; badgeD = badgeSize>0 ? badgeSize : rowH*0.68f; for i in 0..2: Row{i+1} GameObject(RectTransform,Image) parent rect, RoundedSprite.Apply(rowImage,12f), rowImage.color=rowColor*, raycastTarget=false, rowBackgrounds.Add, AddLayoutHeight(rowGo,rowH); Badge GameObject(RectTransform,Image) parent row, badgeRect anchors/pivot/sizeDelta/anchoredPosition*, RoundedSprite.Apply(badgeImage,badgeD*0.5f), badgeImage.color=badgeColor*, raycastTarget=false, badges.Add*; Number NewText(\"Number\", badgeRect, round(badgeD*0.55f)*, Color.white*, anchor*) fontStyle=Bold text=(i+1).ToString(), Stretch(number,0,0); Label NewText(\"Label\", rowGo.transform, rowFontSize, rowTextColor, anchor*) Stretch(label, (rowH-badgeD)*0.5f+4f+badgeD+12f, 12f), rowTexts.Add; Pick NewText(\"Pick\", rowGo.transform, rowFontSize-2, pickColor, anchor*) Stretch(pick,12f,14f), pickTexts.Add; ApplyTexts()",
+  "ApplyTexts: if title==null return; font=LanguageManager.GetCurrentFont(); if font!=null { title.font=font; foreach Text in GetComponentsInChildren<Text>(true) t.font=font; } title.text=LanguageManager.GetText(\"sm_arin_next\"); rowTexts[j].text = (j<keys.Count && !IsNullOrEmpty(keys[j])) ? LanguageManager.GetText(keys[j]) : \"\\u2014\" (EM DASH verified in ILSpy output); pickTexts[k].text = (k<picks.Count && !IsNullOrEmpty(picks[k])) ? LanguageManager.GetText(picks[k]) : \"\"",
+  "NewText: GameObject(name, RectTransform, Text) parent(false); Text t=GetComponent<Text>(); fontSize=size; color=color; alignment=alignment; horizontalOverflow=Overflow(1); verticalOverflow=Overflow(1); raycastTarget=false; return t",
+  "CopyStyle: to.fontSize=from.fontSize; to.fontStyle=from.fontStyle; to.color=from.color; foreach Shadow source in from.GetComponents<Shadow>(): Shadow copy=to.gameObject.AddComponent<Shadow>()*; copy.effectColor=source.effectColor; copy.effectDistance=source.effectDistance; copy.useGraphicAlpha=source.useGraphicAlpha",
+  "AddLayoutHeight: LayoutElement l=go.AddComponent<LayoutElement>(); l.minHeight=height; l.preferredHeight=height*",
+  "Stretch: anchorMin=(0,0); anchorMax=(1,1); pivot=(0.5,0.5); offsetMin=(left,0); offsetMax=(-right,0) (all five lost into one uninitialized Vector2 in lift -> HYPOTHESIS, conventional helper)"
+ ],
+ "hypotheses": [
+  ".ctor Color defaults: titleColor/rowTextColor load lost static constant (\"Unmanaged memory load: [181F44CC0]\"); rowColor/badgeColor/pickColor load a lost Color local; left default(Color) instead of inventing values; numeric defaults restored as field initializers (34, 8f, 8f, 24, 0.55f)",
+  "SetActiveRow: both arms of i == active are empty in lifted IL; active row = base colors, other rows = same rgb with alpha * laterRowAlpha (exact fade formula HYPOTHESIS)",
+  "Build TextAnchor args lost: Title=MiddleCenter, Number=MiddleCenter, Label=MiddleLeft, Pick=MiddleRight",
+  "Build badge RectTransform values lost (one uninitialized Vector2): anchors/pivot left-middle, size badgeD x badgeD, anchoredPosition x=(rowH-badgeD)*0.5f+4f from leading term of surviving label-left formula",
+  "Build Number text size/color lost: fontSize=Mathf.RoundToInt(badgeD*0.55f), Color.white",
+  "Build row background color loads dropped: restored rowColor; badge image Color local dropped: restored badgeColor",
+  "Build dead computation (i != 0 ? 0.8f : 1f) * <lost field> not consumed by any surviving call; omitted as lifted-CFG leftover",
+  "Build duplicate badges.Add(component); badges.Add(null) lift artifact: restored single Add (null entry would make badges[1] null and throw in SetActiveRow)",
+  "Build rect.rect.height load dropped into uninitialized Vector2 local: restored rect.rect.height",
+  "Stretch five setters read one uninitialized Vector2: restored standard full-stretch (anchorMin=zero, anchorMax=one, pivot=center, offsetMin=(left,0), offsetMax=(-right,0))",
+  "CopyStyle lost AddComponent type token: AddComponent<Shadow>() and copy effectColor/effectDistance/useGraphicAlpha",
+  "AddLayoutHeight preferredHeight store dropped after minHeight: restored minHeight=preferredHeight=height"
+ ],
+ "evidence_files": {
+  "compile_before.json": {
+   "bytes": 19107,
+   "sha256": "35f2ab5d74e1ad93f91567ed80adfef610e0661feb27d167c44fdffb3c5fbab7"
+  },
+  "compile_after.json": {
+   "bytes": 19072,
+   "sha256": "37704e6b6f062730d20b5acf52b3ccf8e928532dbffc4b833981fed1c836c826"
+  },
+  "verification.json": {
+   "bytes": 4462,
+   "sha256": "d1888141b7bd82cfdc4717fc4c7cd0086ca7a305c13e69614859362c4df6dedd"
+  },
+  "compile_run.txt": {
+   "bytes": 3542,
+   "sha256": "d70e2561e76dee11f43a4ee47bbfa3397ba861ea2068a7cfabce3ad58b3dc158"
+  },
+  "baseline_ArinNextPanel_errors.txt": {
+   "bytes": 13587,
+   "sha256": "392d4e5a910ee56187c5c05da3dc4b5afa786ec06a1dcac1a1a225305f46595b"
+  },
+  "build_evidence.py": {
+   "bytes": 29559,
+   "sha256": "934f0d155dc14561a59f51e362b1e1539aabcc601792645fcfa4cab4b13138ef"
+  }
+ },
+ "not_done": [
+  "ArinNextPanel.cs only in this round; other cluster-H files remain for owner/other helpers. No partial candidates were left behind."
+ ]
+}
